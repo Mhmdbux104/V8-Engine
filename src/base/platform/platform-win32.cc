@@ -1235,7 +1235,7 @@ void OS::SignalCodeMovingGC() {}
 
 
 int OS::ActivationFrameAlignment() {
-#ifdef _WIN64
+#ifdef V8_TARGET_WIN64
   return 16;  // Windows 64-bit ABI requires the stack to be 16-byte aligned.
 #elif defined(__MINGW32__)
   // With gcc 4.4 the tree vectorization optimizer can generate code

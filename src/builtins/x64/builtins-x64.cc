@@ -437,7 +437,7 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
 // while rdi holds the function pointer, rsi the context, and rdx the
 // new.target.
 
-#ifdef _WIN64
+#ifdef V8_TARGET_WIN64
     // MSVC parameters in:
     // rcx        : new_target
     // rdx        : function
@@ -466,7 +466,7 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
     __ movp(rdi, rdx);
     // Load the new.target into rdx.
     __ movp(rdx, rcx);
-#else   // _WIN64
+#else   // V8_TARGET_WIN64
     // GCC parameters in:
     // rdi : new_target
     // rsi : function
@@ -500,7 +500,7 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
 
     // Load the new.target into rdx.
     __ movp(rdx, r11);
-#endif  // _WIN64
+#endif  // V8_TARGET_WIN64
 
     // Current stack contents:
     // [rsp + 2 * kPointerSize ... ] : Internal frame

@@ -201,6 +201,14 @@
 #define V8_TARGET_ARCH_STORES_RETURN_ADDRESS_ON_STACK 0
 #endif
 
+// Are we targeting Win64? This may be set externally.
+#if !V8_TARGET_WIN64
+#if defined(__WIN64)
+#define V8_TARGET_WIN64 1
+#endif
+#endif
+#define V8_TARGET_WIN64 1  // XXX
+
 // Number of bits to represent the page size for paged spaces. The value of 19
 // gives 512Kb bytes per page.
 const int kPageSizeBits = 19;

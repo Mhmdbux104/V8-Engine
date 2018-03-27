@@ -33,9 +33,7 @@ declare_args() {
 
   # Enable the snapshot feature, for fast context creation.
   # http://v8project.blogspot.com/2015/09/custom-startup-snapshots.html
-  # TODO(thakis): Make snapshots work in 64-bit win/cross builds,
-  # https://803591
-  v8_use_snapshot = !(is_win && host_os != "win" && target_cpu == "x64")
+  v8_use_snapshot = true
 
   # Enable several snapshots side-by-side (e.g. default and for trusted code).
   v8_use_multi_snapshots = ""

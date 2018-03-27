@@ -76,6 +76,13 @@ class BuiltinArguments : public Arguments {
 //
 // In the body of the builtin function the arguments can be accessed
 // through the BuiltinArguments object args.
+
+#if defined(V8_TARGET_WIN64) && !defined(__WIN64)
+#define MSABI __attribute__((ms_abi))
+#else
+#define MSABI
+#endif
+
 // TODO(cbruni): add global flag to check whether any tracing events have been
 // enabled.
 #define BUILTIN(name)                                                         \
@@ -92,6 +99,8 @@ class BuiltinArguments : public Arguments {
     return Builtin_Impl_##name(args, isolate);                                \
   }                                                                           \
                                                                               \
+  MUST_USE_RESULT Object* Builtin_##name(                                     \
+      int args_length, Object** args_object, Isolate* isolate) MSABI;         \
   MUST_USE_RESULT Object* Builtin_##name(                                     \
       int args_length, Object** args_object, Isolate* isolate) {              \
     DCHECK(isolate->context() == nullptr || isolate->context()->IsContext()); \

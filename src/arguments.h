@@ -78,6 +78,12 @@ double ClobberDoubleRegisters(double x1, double x2, double x3, double x4);
 #define CLOBBER_DOUBLE_REGISTERS()
 #endif
 
+#if defined(V8_TARGET_WIN64) && !defined(__WIN64)
+#define MSABI __attribute__((ms_abi))
+#else
+#define MSABI
+#endif
+
 // TODO(cbruni): add global flag to check whether any tracing events have been
 // enabled.
 #define RUNTIME_FUNCTION_RETURNS_TYPE(Type, Name)                             \
@@ -92,6 +98,7 @@ double ClobberDoubleRegisters(double x1, double x2, double x3, double x4);
     return __RT_impl_##Name(args, isolate);                                   \
   }                                                                           \
                                                                               \
+  Type Name(int args_length, Object** args_object, Isolate* isolate) MSABI;   \
   Type Name(int args_length, Object** args_object, Isolate* isolate) {        \
     DCHECK(isolate->context() == nullptr || isolate->context()->IsContext()); \
     CLOBBER_DOUBLE_REGISTERS();                                               \

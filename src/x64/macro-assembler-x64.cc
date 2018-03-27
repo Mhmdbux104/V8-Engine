@@ -2272,7 +2272,7 @@ void MacroAssembler::EnterExitFramePrologue(bool save_rax,
 
 void MacroAssembler::EnterExitFrameEpilogue(int arg_stack_space,
                                             bool save_doubles) {
-#ifdef _WIN64
+#ifdef V8_TARGET_WIN64
   const int kShadowSpace = 4;
   arg_stack_space += kShadowSpace;
 #endif
@@ -2379,8 +2379,7 @@ void MacroAssembler::LeaveExitFrameEpilogue() {
   movp(c_entry_fp_operand, Immediate(0));
 }
 
-
-#ifdef _WIN64
+#ifdef V8_TARGET_WIN64
 static const int kRegisterPassedArguments = 4;
 #else
 static const int kRegisterPassedArguments = 6;
@@ -2401,7 +2400,7 @@ int TurboAssembler::ArgumentStackSlotsForCFunctionCall(int num_arguments) {
   // On AMD64 ABI (Linux/Mac) the first six arguments are passed in registers
   // and the caller does not reserve stack slots for them.
   DCHECK_GE(num_arguments, 0);
-#ifdef _WIN64
+#ifdef V8_TARGET_WIN64
   const int kMinimumStackSlots = kRegisterPassedArguments;
   if (num_arguments < kMinimumStackSlots) return kMinimumStackSlots;
   return num_arguments;

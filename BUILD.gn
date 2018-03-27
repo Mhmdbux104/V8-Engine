@@ -494,6 +494,10 @@ config("toolchain") {
       # ldflags are not pushed to dependants.
       ldflags += [ "/STACK:2097152" ]
     }
+
+    if (current_os == "win") {
+      defines += [ "V8_TARGET_WIN64" ]  # XXX: Doesn't get set when building snapshot?
+    }
   }
   if (is_android && v8_android_log_stdout) {
     defines += [ "V8_ANDROID_LOG_STDOUT" ]

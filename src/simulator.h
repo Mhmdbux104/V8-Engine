@@ -87,11 +87,15 @@ class SimulatorStack : public v8::internal::AllStatic {
 template <typename Return, typename... Args>
 class GeneratedCode {
  public:
-  using Signature = Return(Args...);
+#if defined(V8_TARGET_WIN64) && !defined(__WIN64)
+  typedef Return (*FnPtr)(Args...) __attribute__((ms_abi));
+#else
+  typedef Return (*FnPtr)(Args...);
+#endif
 
   template <typename T>
   static GeneratedCode FromAddress(Isolate* isolate, T* addr) {
-    return GeneratedCode(isolate, reinterpret_cast<Signature*>(addr));
+    return GeneratedCode(isolate, reinterpret_cast<FnPtr>(addr));
   }
 
   static GeneratedCode FromCode(Code* code) {
@@ -114,8 +118,8 @@ class GeneratedCode {
  private:
   friend class GeneratedCode<Return(Args...)>;
   Isolate* isolate_;
-  Signature* fn_ptr_;
-  GeneratedCode(Isolate* isolate, Signature* fn_ptr)
+  FnPtr fn_ptr_;
+  GeneratedCode(Isolate* isolate, FnPtr fn_ptr)
       : isolate_(isolate), fn_ptr_(fn_ptr) {}
 };
 

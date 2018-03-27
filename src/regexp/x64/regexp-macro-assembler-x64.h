@@ -116,7 +116,7 @@ class RegExpMacroAssemblerX64: public NativeRegExpMacroAssembler {
   static const int kReturn_eip = kFramePointer + kRegisterSize;
   static const int kFrameAlign = kReturn_eip + kRegisterSize;
 
-#ifdef _WIN64
+#ifdef V8_TARGET_WIN64
   // Parameters (first four passed as registers, but with room on stack).
   // In Microsoft 64-bit Calling Convention, there is room on the callers
   // stack (before the return address) to spill parameter registers. We
@@ -155,7 +155,7 @@ class RegExpMacroAssemblerX64: public NativeRegExpMacroAssembler {
   static const int kIsolate = kDirectCall + kRegisterSize;
 #endif
 
-#ifdef _WIN64
+#ifdef V8_TARGET_WIN64
   // Microsoft calling convention has three callee-saved registers
   // (that we are using). We push these after the frame pointer.
   static const int kBackup_rsi = kFramePointer - kRegisterSize;

@@ -684,10 +684,15 @@ namespace internal {
   FOR_EACH_INTRINSIC_RETURN_PAIR(F)   \
   FOR_EACH_INTRINSIC_RETURN_OBJECT(F)
 
+#if defined(V8_TARGET_WIN64) && !defined(__WIN64)
+#define MSABI __attribute__((ms_abi))
+#else
+#define MSABI
+#endif
 
 #define F(name, nargs, ressize)                                 \
   Object* Runtime_##name(int args_length, Object** args_object, \
-                         Isolate* isolate);
+                         Isolate* isolate) MSABI;
 FOR_EACH_INTRINSIC_RETURN_OBJECT(F)
 #undef F
 

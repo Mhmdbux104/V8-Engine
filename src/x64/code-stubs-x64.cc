@@ -284,7 +284,7 @@ void CEntryStub::Generate(MacroAssembler* masm) {
 
   ProfileEntryHookStub::MaybeCallEntryHook(masm);
 
-#ifdef _WIN64
+#ifdef V8_TARGET_WIN64
   // Windows 64-bit ABI passes arguments in rcx, rdx, r8, r9. It requires the
   // stack to be aligned to 16 bytes. It only allows a single-word to be
   // returned in register rax. Larger return sizes must be written to an address
@@ -306,7 +306,7 @@ void CEntryStub::Generate(MacroAssembler* masm) {
   const Register kCCallArg3 = rcx;
   const int kArgExtraStackSpace = 0;
   const int kMaxRegisterResultSize = 2;
-#endif  // _WIN64
+#endif  // V8_TARGET_WIN64
 
   // Enter the exit frame that transitions from JavaScript to C++.
   int arg_stack_space =
@@ -465,13 +465,13 @@ void JSEntryStub::Generate(MacroAssembler* masm) {
     __ pushq(r13);
     __ pushq(r14);
     __ pushq(r15);
-#ifdef _WIN64
+#ifdef V8_TARGET_WIN64
     __ pushq(rdi);  // Only callee save in Win64 ABI, argument in AMD64 ABI.
     __ pushq(rsi);  // Only callee save in Win64 ABI, argument in AMD64 ABI.
 #endif
     __ pushq(rbx);
 
-#ifdef _WIN64
+#ifdef V8_TARGET_WIN64
     // On Win64 XMM6-XMM15 are callee-save
     __ subp(rsp, Immediate(EntryFrameConstants::kXMMRegistersBlockSize));
     __ movdqu(Operand(rsp, EntryFrameConstants::kXMMRegisterSize * 0), xmm6);
@@ -554,7 +554,7 @@ void JSEntryStub::Generate(MacroAssembler* masm) {
   }
 
   // Restore callee-saved registers (X64 conventions).
-#ifdef _WIN64
+#ifdef V8_TARGET_WIN64
   // On Win64 XMM6-XMM15 are callee-save
   __ movdqu(xmm6, Operand(rsp, EntryFrameConstants::kXMMRegisterSize * 0));
   __ movdqu(xmm7, Operand(rsp, EntryFrameConstants::kXMMRegisterSize * 1));
@@ -570,7 +570,7 @@ void JSEntryStub::Generate(MacroAssembler* masm) {
 #endif
 
   __ popq(rbx);
-#ifdef _WIN64
+#ifdef V8_TARGET_WIN64
   // Callee save on in Win64 ABI, arguments/volatile in AMD64 ABI.
   __ popq(rsi);
   __ popq(rdi);
@@ -1181,7 +1181,7 @@ void CallApiCallbackStub::Generate(MacroAssembler* masm) {
   // FunctionCallbackInfo::length_.
   __ Set(StackSpaceOperand(2), argc);
 
-#if defined(__MINGW64__) || defined(_WIN64)
+#if defined(__MINGW64__) || defined(V8_TARGET_WIN64)
   Register arguments_arg = rcx;
   Register callback_arg = rdx;
 #else
@@ -1213,7 +1213,7 @@ void CallApiCallbackStub::Generate(MacroAssembler* masm) {
 
 
 void CallApiGetterStub::Generate(MacroAssembler* masm) {
-#if defined(__MINGW64__) || defined(_WIN64)
+#if defined(__MINGW64__) || defined(V8_TARGET_WIN64)
   Register getter_arg = r8;
   Register accessor_info_arg = rdx;
   Register name_arg = rcx;
