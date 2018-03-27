@@ -2491,12 +2491,30 @@ void Builtins::Generate_ConstructFunction(MacroAssembler* masm) {
   // rbx to contain either an AllocationSite or undefined.
   __ LoadRoot(rbx, Heap::kUndefinedValueRootIndex);
 
+  Label check_builtin_id, call_builtins_stub, call_generic_stub;
+
   // Tail call to the function-specific construct stub (still in the caller
   // context at this point).
   __ movp(rcx, FieldOperand(rdi, JSFunction::kSharedFunctionInfoOffset));
-  __ movp(rcx, FieldOperand(rcx, SharedFunctionInfo::kConstructStubOffset));
-  __ leap(rcx, FieldOperand(rcx, Code::kHeaderSize));
-  __ jmp(rcx);
+  __ movp(rcx, FieldOperand(rcx, SharedFunctionInfo::kFunctionDataOffset));
+  __ JumpIfSmi(rcx, &check_builtin_id, Label::kNear);
+  __ CmpObjectType(rcx, FUNCTION_TEMPLATE_INFO_TYPE, rcx);
+  __ j(equal, &call_builtins_stub, Label::kNear);
+  __ j(always, &call_generic_stub, Label::kNear);
+
+  __ bind(&check_builtin_id);
+  __ SmiToInteger32(rcx, rcx);
+  __ cmpw(rcx, Immediate(Builtins::kCompileLazy));
+  __ j(equal, &call_generic_stub, Label::kNear);
+
+  __ bind(&call_builtins_stub);
+  __ Jump(BUILTIN_CODE(masm->isolate(), JSBuiltinsConstructStub),
+          RelocInfo::CODE_TARGET);
+
+  __ bind(&call_generic_stub);
+  __ Jump(
+      BUILTIN_CODE(masm->isolate(), JSConstructStubGenericUnrestrictedReturn),
+      RelocInfo::CODE_TARGET);
 }
 
 // static
