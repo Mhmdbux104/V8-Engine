@@ -59,6 +59,7 @@ class Bootstrapper final {
       v8::Local<v8::ObjectTemplate> global_object_template,
       v8::ExtensionConfiguration* extensions, size_t context_snapshot_index,
       v8::DeserializeEmbedderFieldsCallback embedder_fields_deserializer,
+      Handle<MicrotaskQueue> microtask_queue,
       GlobalContextType context_type = FULL_CONTEXT);
 
   Handle<JSGlobalProxy> NewRemoteContext(
