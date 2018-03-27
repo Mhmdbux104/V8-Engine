@@ -981,6 +981,11 @@ class Isolate {
   }
 #endif
 
+  AllocationSpace internalize_space() { return internalize_space_; }
+  void set_internalize_space(AllocationSpace space) {
+    internalize_space_ = space;
+  }
+
   Factory* factory() { return reinterpret_cast<Factory*>(this); }
 
   static const int kJSRegexpStaticOffsetsVectorSize = 128;
@@ -1553,6 +1558,9 @@ class Isolate {
 
   // Whether the isolate has been created for snapshotting.
   bool serializer_enabled_;
+
+  // The space internalized strings should be created in.
+  AllocationSpace internalize_space_ = OLD_SPACE;
 
   // True if fatal error has been signaled for this isolate.
   bool has_fatal_error_;
