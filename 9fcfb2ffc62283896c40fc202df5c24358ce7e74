@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8df2663_5b7e32b7",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-03-27T15:35:35Z",
+      "side": 1,
+      "message": "Please add a comment. How extracted relates to each of the cases?",
+      "range": {
+        "startLine": 601,
+        "startChar": 7,
+        "endLine": 601,
+        "endChar": 26
+      },
+      "revId": "9fcfb2ffc62283896c40fc202df5c24358ce7e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8fa089d_29c17528",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2832,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-03-27T15:35:35Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the clearing below be sufficient?",
+      "range": {
+        "startLine": 2832,
+        "startChar": 6,
+        "endLine": 2832,
+        "endChar": 38
+      },
+      "revId": "9fcfb2ffc62283896c40fc202df5c24358ce7e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af17e77a_4f72caf7",
+        "filename": "src/objects/map.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-03-27T15:35:35Z",
+      "side": 1,
+      "message": "Can we simply have a custom Map::BodyDescriptor?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 40
+      },
+      "revId": "9fcfb2ffc62283896c40fc202df5c24358ce7e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
