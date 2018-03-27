@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "628832fb_96895bf9",
+        "filename": "src/compiler/ia32/instruction-codes-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-03-27T17:13:47Z",
+      "side": 1,
+      "message": "This looks a little strange next to the other SSE/AVX prefixed opcodes. Is there a reason it\u0027s prefixed by IA32? Should we prefix all the SSE/AVX opcodes with IA32 to match the existing opcodes?\n\nAlso should we have an AVX version for SConvert? I\u0027ve heard that mixing SSE/AVX can have performance problems.",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 36
+      },
+      "revId": "8f9b9d7b8dbee2f42e2d0f31f0cffad2b400b678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
