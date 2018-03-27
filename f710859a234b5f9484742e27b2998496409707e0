@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "2a5aa802_f10de796",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-03-27T10:53:14Z",
+      "side": 1,
+      "message": "Yes, we can have this discussion later and move on with the refactoring.\n\nI would prefer hiding the immovable property of chunks behind the allocation interface. If you want an immovable object, tell it the allocator and it will take care of it.",
+      "parentUuid": "617a929e_b32f9d51",
+      "range": {
+        "startLine": 65,
+        "startChar": 21,
+        "endLine": 65,
+        "endChar": 54
+      },
+      "revId": "f710859a234b5f9484742e27b2998496409707e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12bb88fc_01b09cb7",
         "filename": "src/heap/factory.cc",
         "patchSetId": 7
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "ef356694_8280e81e",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-03-27T10:53:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1b2f7c1e_daef9d22",
+      "range": {
+        "startLine": 98,
+        "startChar": 21,
+        "endLine": 98,
+        "endChar": 47
+      },
+      "revId": "f710859a234b5f9484742e27b2998496409707e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f90f3f83_1071a211",
         "filename": "src/heap/factory.cc",
         "patchSetId": 7
@@ -178,6 +226,30 @@
       "side": 1,
       "message": "These are custom-tailored helpers for the templatized functions below, so while technically this code could live anywhere, I think it belongs here. (Isn\u0027t that what anonymous namespaces are for?)\n\nTaking a step back, what we could do is have much less custom logic in the factory, and instead move lines 512 - 1253 to src/objects/string.cc (which doesn\u0027t exist yet), packaged as \"static Handle\u003cString\u003e String::New...(Isolate*, ...)\" or so; and similar for pretty much every other kind of object. Personally I think I would like that design; however it is the opposite of the goal you expressed earlier, which is to have the Factory (or, more generally, src/heap/*) be the single source of fully initialized objects.",
       "parentUuid": "f90f3f83_1071a211",
+      "range": {
+        "startLine": 670,
+        "startChar": 0,
+        "endLine": 670,
+        "endChar": 9
+      },
+      "revId": "f710859a234b5f9484742e27b2998496409707e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6ced9ff_e71bab33",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-03-27T10:53:14Z",
+      "side": 1,
+      "message": "I think it is alright of heap calls utility functions in string.",
+      "parentUuid": "ef55800b_da7614dc",
       "range": {
         "startLine": 670,
         "startChar": 0,
@@ -237,6 +309,30 @@
     },
     {
       "key": {
+        "uuid": "dcf26982_5852c513",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1544,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-03-27T10:53:14Z",
+      "side": 1,
+      "message": "Yeah, somehow crash differently. Let\u0027s write that somewhere on a TODO list :)",
+      "parentUuid": "a835e559_dbdd0ee6",
+      "range": {
+        "startLine": 1544,
+        "startChar": 23,
+        "endLine": 1544,
+        "endChar": 46
+      },
+      "revId": "f710859a234b5f9484742e27b2998496409707e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85305296_2694a9b5",
         "filename": "src/heap/factory.cc",
         "patchSetId": 7
@@ -272,6 +368,30 @@
       "side": 1,
       "message": "I had to; and as I wrote before I agree that it\u0027s not great. The reason is that we can\u0027t do GC with an active CodePageCollectionMemoryModificationScope (per the DCHECK in CodeSpaceMemoryModificationScope), so we can\u0027t have one across the call to AllocateRaw (which includes the retry-after-gc logic); however the following all need the ability to modify code space:\n(1) allocation itself (PagedSpace::AllocateRawUnaligned), because it sometimes creates fillers in SlowRefillLinearAllocationArea,\n(2) profiling (Heap::OnAllocationEvent) because it always creates a filler,\n(3) discarding of movable allocation result if we need immovability (below),\n(4) and finally initialization of the code object (below).\n\nI would love to find a better solution for this, but I think that deserves its own CL. It also requires a good idea for how to solve it -- I\u0027d suggest a quick meeting with stakeholders (you, Michi, anyone else?).\n\nIf you think that the current approach in this CL is not acceptable even temporarily, then my suggestion would be to reinstate the CALL_HEAP_FUNCTION macro for this one use site, and for now keep handling code allocations like we used to.",
       "parentUuid": "85305296_2694a9b5",
+      "range": {
+        "startLine": 2393,
+        "startChar": 2,
+        "endLine": 2393,
+        "endChar": 12
+      },
+      "revId": "f710859a234b5f9484742e27b2998496409707e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e500c889_ce686d14",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2393,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-03-27T10:53:14Z",
+      "side": 1,
+      "message": "The idea of the Collection scope was to reduce X-\u003eW-\u003eX switches. We could incorporate the logic with the space scope used by the GC to keep the old implementation.\nIn the GC, when the space scope closes check for each memory chunk that it is not part of the active collection scope. If it is part, then do not switch back to X.\nThis is more complicated then what we have on ToT but it would avoid uneccesary switches during allocation.\n\nWe should make that change right away because your change will most likely cause performance regressions.",
+      "parentUuid": "812d382b_5bcb0679",
       "range": {
         "startLine": 2393,
         "startChar": 2,
