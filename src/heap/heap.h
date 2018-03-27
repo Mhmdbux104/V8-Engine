@@ -2807,11 +2807,12 @@ class VerifySmisVisitor : public RootVisitor {
 };
 
 // Space iterator for iterating over all the paged spaces of the heap: Map
-// space, old space, code space and cell space.  Returns
-// each space in turn, and null when it is done.
+// space, old space, code space, cell space and optionally read only space.
+// Returns each space in turn, and null when it is done.
 class V8_EXPORT_PRIVATE PagedSpaces BASE_EMBEDDED {
  public:
-  explicit PagedSpaces(Heap* heap) : heap_(heap), counter_(OLD_SPACE) {}
+  explicit PagedSpaces(Heap* heap, bool include_read_only = false)
+      : heap_(heap), counter_(include_read_only ? RO_SPACE : OLD_SPACE) {}
   PagedSpace* next();
 
  private:
