@@ -67,20 +67,25 @@ def FetchDeps(v8_path):
 
   # Check out depot_tools if necessary.
   depot_tools = node_common.EnsureDepotTools(v8_path, True)
+  sys.path.append(depot_tools)
+  import gclient
 
   temporary_git = EnsureGit(v8_path)
+  old_env = os.environ.copy()
+  old_cwd = os.getcwd()
   try:
     print "Fetching dependencies."
-    env = os.environ.copy()
     # gclient needs to have depot_tools in the PATH.
-    env["PATH"] = depot_tools + os.pathsep + env["PATH"]
+    os.environ["PATH"] = depot_tools + os.pathsep + os.environ["PATH"]
     spec = "solutions = %s" % GCLIENT_SOLUTION
-    subprocess.check_call(["gclient", "sync", "--spec", spec],
-                          cwd=os.path.join(v8_path, os.path.pardir),
-                          env=env)
+    # Temporarily change current working directory.
+    os.chdir(os.path.join(v8_path, os.path.pardir))
+    gclient.main(["sync", "--spec", spec])
   except:
     raise
   finally:
+    os.chdir(old_cwd)
+    os.environ = old_env
     if temporary_git:
       node_common.UninitGit(v8_path)
     # Clean up .gclient_entries file.
