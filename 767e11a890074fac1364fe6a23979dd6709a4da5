@@ -16,6 +16,24 @@
       "revId": "767e11a890074fac1364fe6a23979dd6709a4da5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ebeef73_36032f0b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2237,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-27T10:00:16Z",
+      "side": 1,
+      "message": "We could, it\u0027d be a small memory increase on builtins of course.\n\nHowever, I\u0027m not sure it would help much, I have a strong suspicion that the slowdown is from indirection cache misses rather than the branches. I could compare against the root SFI map instead, but that would (probably?) get slowed down by isolate-independentification in the future.",
+      "parentUuid": "4e2c1466_046c466f",
+      "revId": "767e11a890074fac1364fe6a23979dd6709a4da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
