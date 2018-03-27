@@ -173,7 +173,8 @@ AllocationResult Heap::AllocateOneByteInternalizedString(
   // Allocate string.
   HeapObject* result = nullptr;
   {
-    AllocationResult allocation = AllocateRaw(size, OLD_SPACE);
+    AllocationResult allocation =
+        AllocateRaw(size, isolate()->internalize_space());
     if (!allocation.To(&result)) return allocation;
   }
 
