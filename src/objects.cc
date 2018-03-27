@@ -9079,19 +9079,13 @@ Handle<Map> Map::Normalize(Handle<Map> fast_map, PropertyNormalizationMode mode,
       // applied to the shared map, dependent code and weak cell cache.
       Handle<Map> fresh = Map::CopyNormalized(fast_map, mode);
 
+      DCHECK_EQ(0, memcmp(fresh->address(), new_map->address(),
+                          kDependentCodeOffset));
       if (new_map->is_prototype_map()) {
         // For prototype maps, the PrototypeInfo is not copied.
-        DCHECK_EQ(0, memcmp(fresh->address(), new_map->address(),
-                            kTransitionsOrPrototypeInfoOffset));
-        DCHECK_EQ(fresh->raw_transitions(), Smi::kZero);
-        STATIC_ASSERT(kDescriptorsOffset ==
-                      kTransitionsOrPrototypeInfoOffset + kPointerSize);
-        DCHECK_EQ(0, memcmp(HeapObject::RawField(*fresh, kDescriptorsOffset),
-                            HeapObject::RawField(*new_map, kDescriptorsOffset),
-                            kDependentCodeOffset - kDescriptorsOffset));
+        DCHECK_EQ(fresh->raw_transitions(), MaybeObject::FromSmi(Smi::kZero));
       } else {
-        DCHECK_EQ(0, memcmp(fresh->address(), new_map->address(),
-                            Map::kDependentCodeOffset));
+        DCHECK_EQ(fresh->raw_transitions(), new_map->raw_transitions());
       }
       STATIC_ASSERT(Map::kWeakCellCacheOffset ==
                     Map::kDependentCodeOffset + kPointerSize);

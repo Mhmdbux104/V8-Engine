@@ -16,6 +16,10 @@
 namespace v8 {
 namespace internal {
 
+template <int strong_start_offset, int strong_end_offset, int weak_start_offset,
+          int weak_end_offset, int size>
+class FixedBodyDescriptorWithWeakFields;
+
 #define VISITOR_ID_LIST(V) \
   V(AllocationSite)        \
   V(BigInt)                \
@@ -405,7 +409,7 @@ class Map : public HeapObject {
   // [raw_transitions]: Provides access to the transitions storage field.
   // Don't call set_raw_transitions() directly to overwrite transitions, use
   // the TransitionArray::ReplaceTransitions() wrapper instead!
-  DECL_ACCESSORS(raw_transitions, Object)
+  DECL_ACCESSORS(raw_transitions, MaybeObject)
   // [prototype_info]: Per-prototype metadata. Aliased with transitions
   // (which prototype maps don't have).
   DECL_ACCESSORS(prototype_info, Object)
@@ -789,16 +793,18 @@ class Map : public HeapObject {
   V(kBitField3Offset, kUInt32Size)                                          \
   V(k64BitArchPaddingOffset, kPointerSize == kUInt32Size ? 0 : kUInt32Size) \
   /* Pointer fields. */                                                     \
-  V(kPointerFieldsBeginOffset, 0)                                           \
+  V(kStrongPointerFieldsBeginOffset, 0)                                     \
   V(kPrototypeOffset, kPointerSize)                                         \
   V(kConstructorOrBackPointerOffset, kPointerSize)                          \
-  V(kTransitionsOrPrototypeInfoOffset, kPointerSize)                        \
   V(kDescriptorsOffset, kPointerSize)                                       \
   V(kLayoutDescriptorOffset, FLAG_unbox_double_fields ? kPointerSize : 0)   \
   V(kDependentCodeOffset, kPointerSize)                                     \
   V(kWeakCellCacheOffset, kPointerSize)                                     \
   V(kPrototypeValidityCellOffset, kPointerSize)                             \
-  V(kPointerFieldsEndOffset, 0)                                             \
+  V(kStrongPointerFieldsEndOffset, 0)                                       \
+  V(kWeakPointerFieldsBeginOffset, 0)                                       \
+  V(kTransitionsOrPrototypeInfoOffset, kPointerSize)                        \
+  V(kWeakPointerFieldsEndOffset, 0)                                         \
   /* Total size. */                                                         \
   V(kSize, 0)
 
@@ -807,8 +813,9 @@ class Map : public HeapObject {
 
   STATIC_ASSERT(kInstanceTypeOffset == Internals::kMapInstanceTypeOffset);
 
-  typedef FixedBodyDescriptor<kPointerFieldsBeginOffset,
-                              kPointerFieldsEndOffset, kSize>
+  typedef FixedBodyDescriptorWithWeakFields<
+      kStrongPointerFieldsBeginOffset, kStrongPointerFieldsEndOffset,
+      kWeakPointerFieldsBeginOffset, kWeakPointerFieldsEndOffset, kSize>
       BodyDescriptor;
 
   // Compares this map to another to see if they describe equivalent objects.
