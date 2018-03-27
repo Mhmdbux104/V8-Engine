@@ -84,6 +84,35 @@ class FixedBodyDescriptor final : public BodyDescriptorBase {
   static inline int SizeOf(Map* map, HeapObject* object) { return kSize; }
 };
 
+// Like FixedBodyDescriptor, but there are both strong and weak fields.
+template <int strong_start_offset, int strong_end_offset, int weak_start_offset,
+          int weak_end_offset, int size>
+class FixedBodyDescriptorWithWeakFields final : public BodyDescriptorBase {
+ public:
+  STATIC_ASSERT(strong_end_offset <= weak_start_offset);
+  static const int kStartOffset = strong_start_offset;
+  static const int kEndOffset = weak_end_offset;
+  static const int kSize = size;
+
+  static bool IsValidSlot(Map* map, HeapObject* obj, int offset) {
+    return offset >= kStartOffset && offset < kEndOffset;
+  }
+
+  template <typename ObjectVisitor>
+  static inline void IterateBody(Map* map, HeapObject* obj, ObjectVisitor* v) {
+    IteratePointers(obj, strong_start_offset, strong_end_offset, v);
+    IterateMaybeWeakPointers(obj, weak_start_offset, weak_end_offset, v);
+  }
+
+  template <typename ObjectVisitor>
+  static inline void IterateBody(Map* map, HeapObject* obj, int object_size,
+                                 ObjectVisitor* v) {
+    IterateBody(map, obj, v);
+  }
+
+  static inline int SizeOf(Map* map, HeapObject* object) { return kSize; }
+};
+
 
 // This class describes a body of an object of a variable size
 // in which all pointer fields are located in the [start_offset, object_size)
