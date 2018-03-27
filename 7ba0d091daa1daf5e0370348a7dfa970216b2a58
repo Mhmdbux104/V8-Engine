@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "caee7665_3b734582",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6258,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-27T15:07:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "706ca37c_be3f6e8a",
+      "range": {
+        "startLine": 6258,
+        "startChar": 40,
+        "endLine": 6258,
+        "endChar": 44
+      },
+      "revId": "7ba0d091daa1daf5e0370348a7dfa970216b2a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "798acae6_729000ac",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-27T15:02:46Z",
       "side": 1,
       "message": "Just moving this around so it is in the same place in the .cc and .h files",
+      "range": {
+        "startLine": 1215,
+        "startChar": 8,
+        "endLine": 1215,
+        "endChar": 41
+      },
+      "revId": "7ba0d091daa1daf5e0370348a7dfa970216b2a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3b675f2_66440827",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-27T15:07:56Z",
+      "side": 1,
+      "message": "I like :)",
+      "parentUuid": "798acae6_729000ac",
       "range": {
         "startLine": 1215,
         "startChar": 8,
