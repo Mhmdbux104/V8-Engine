@@ -1493,10 +1493,16 @@ TNode<Object> CodeStubAssembler::LoadMapPrototype(SloppyTNode<Map> map) {
 
 TNode<PrototypeInfo> CodeStubAssembler::LoadMapPrototypeInfo(
     SloppyTNode<Map> map, Label* if_no_proto_info) {
+  Label if_strong_heap_object(this);
   CSA_ASSERT(this, IsMap(map));
-  Node* prototype_info =
+  Node* maybe_prototype_info =
       LoadObjectField(map, Map::kTransitionsOrPrototypeInfoOffset);
-  GotoIf(TaggedIsSmi(prototype_info), if_no_proto_info);
+  Node* prototype_info;
+  DispatchMaybeObject(maybe_prototype_info, if_no_proto_info, if_no_proto_info,
+                      if_no_proto_info, &if_strong_heap_object,
+                      &prototype_info);
+
+  BIND(&if_strong_heap_object);
   GotoIfNot(WordEqual(LoadMap(prototype_info),
                       LoadRoot(Heap::kPrototypeInfoMapRootIndex)),
             if_no_proto_info);
@@ -1676,6 +1682,34 @@ TNode<Object> CodeStubAssembler::LoadWeakCellValue(
     GotoIf(WordEqual(value, IntPtrConstant(0)), if_cleared);
   }
   return value;
+}
+
+void CodeStubAssembler::DispatchMaybeObject(Node* maybe_object, Label* if_smi,
+                                            Label* if_cleared, Label* if_weak,
+                                            Label* if_strong,
+                                            Node** extracted) {
+  Label inner_if_smi(this), inner_if_weak(this);
+
+  GotoIf(TaggedIsSmi(maybe_object), &inner_if_smi);
+
+  GotoIf(WordEqual(maybe_object, IntPtrConstant(reinterpret_cast<intptr_t>(
+                                     HeapObjectReference::ClearedValue()))),
+         if_cleared);
+
+  GotoIf(WordEqual(WordAnd(maybe_object, IntPtrConstant(kWeakHeapObjectMask)),
+                   IntPtrConstant(kWeakHeapObjectMask)),
+         &inner_if_weak);
+
+  *extracted = maybe_object;
+  Goto(if_strong);
+
+  BIND(&inner_if_smi);
+  *extracted = maybe_object;
+  Goto(if_smi);
+
+  BIND(&inner_if_weak);
+  *extracted = WordAnd(maybe_object, IntPtrConstant(~kWeakHeapObjectMask));
+  Goto(if_weak);
 }
 
 Node* CodeStubAssembler::LoadFixedArrayElement(Node* object, Node* index_node,
