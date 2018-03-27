@@ -146,6 +146,8 @@ TEST(StressJS) {
   factory->NewJSObject(function);
   function->set_code(
       CcTest::i_isolate()->builtins()->builtin(Builtins::kEmptyFunction));
+  CHECK_EQ(Builtins::kIllegal, function->shared()->builtin_id());
+  function->shared()->set_builtin_id(Builtins::kEmptyFunction);
   // Patch the map to have an accessor for "get".
   Handle<Map> map(function->initial_map());
   Handle<DescriptorArray> instance_descriptors(map->instance_descriptors());
