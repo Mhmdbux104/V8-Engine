@@ -1,0 +1,406 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e0e9b91_9ef5fcef",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-27T15:49:22Z",
+      "side": 1,
+      "message": "Please be consistent as to whether you check initially for IsLdrLiteralX or this.",
+      "range": {
+        "startLine": 539,
+        "startChar": 2,
+        "endLine": 539,
+        "endChar": 67
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2554b8c1_844ce3b1",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-27T15:49:22Z",
+      "side": 1,
+      "message": "nit - else {",
+      "range": {
+        "startLine": 705,
+        "startChar": 3,
+        "endLine": 705,
+        "endChar": 0
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ce42f94_73add58c",
+        "filename": "src/arm64/assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-27T15:49:22Z",
+      "side": 1,
+      "message": "Are runtime calls encoded as near jumps calls? I\u0027m not sure how that could be guaranteed given we don\u0027t have control over how close the C++ code is to the code space.",
+      "range": {
+        "startLine": 161,
+        "startChar": 38,
+        "endLine": 161,
+        "endChar": 62
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1a13b81_395139f2",
+        "filename": "src/arm64/assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-27T15:49:22Z",
+      "side": 1,
+      "message": "Why is this 2?",
+      "range": {
+        "startLine": 163,
+        "startChar": 4,
+        "endLine": 163,
+        "endChar": 5
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feb06e30_7b2dcb2f",
+        "filename": "src/arm64/assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-27T15:49:22Z",
+      "side": 1,
+      "message": "I guess these LdrLiteral\u0027s get emitted from far jumps / calls? Is there any way we could separate these requests without having to parse the current instruction? I\u0027m fine with this as-is if it will go away once the WASM CL lands - is that possible?",
+      "range": {
+        "startLine": 610,
+        "startChar": 10,
+        "endLine": 610,
+        "endChar": 41
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bf26327_8e0b3c41",
+        "filename": "src/arm64/assembler-arm64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3224,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-27T15:49:22Z",
+      "side": 1,
+      "message": "Please add DCHECKS to ensure the previous setting is as expected (given this doesn\u0027t deal with nesting).",
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11701660_a665a8d1",
+        "filename": "src/arm64/assembler-arm64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3603,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-27T15:49:22Z",
+      "side": 1,
+      "message": "I don\u0027t think this needs to be a constant, just inline during initialization. Also, let\u0027s make it a power of two (either 64 or 128).",
+      "range": {
+        "startLine": 3601,
+        "startChar": 1,
+        "endLine": 3603,
+        "endChar": 0
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e12359e4_e729e3d0",
+        "filename": "src/arm64/code-stubs-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-27T15:49:22Z",
+      "side": 1,
+      "message": "Is it possible to fix this later? If so could you add a TODO.",
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d61456d3_f76d04e6",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2013,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-27T15:49:22Z",
+      "side": 1,
+      "message": "This seems inconsistent - they don\u0027t check the near_branches_allowed() predicate.",
+      "range": {
+        "startLine": 2007,
+        "startChar": 2,
+        "endLine": 2013,
+        "endChar": 26
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a4831f8_127aee1a",
+        "filename": "src/arm64/macro-assembler-arm64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-27T15:49:22Z",
+      "side": 1,
+      "message": "Is this needed or can you use near_jump directly? If it is useful, please make it private and make the offset an int64_t since it\u0027s not a pointer.",
+      "range": {
+        "startLine": 883,
+        "startChar": 12,
+        "endLine": 883,
+        "endChar": 20
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc452232_0e769918",
+        "filename": "src/arm64/macro-assembler-arm64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-27T15:49:22Z",
+      "side": 1,
+      "message": "Is this used? If not please remove, otherwise please make it private and change offset to be an int64_t since it\u0027s not an Address.",
+      "range": {
+        "startLine": 887,
+        "startChar": 12,
+        "endLine": 887,
+        "endChar": 26
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6e553ca_e758ff5a",
+        "filename": "src/arm64/macro-assembler-arm64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-27T15:49:22Z",
+      "side": 1,
+      "message": "Please make this Address (it only ever seems to be called with Address anyway).",
+      "range": {
+        "startLine": 892,
+        "startChar": 20,
+        "endLine": 892,
+        "endChar": 27
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02fdee54_7da8456e",
+        "filename": "src/arm64/macro-assembler-arm64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1297,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-27T15:49:22Z",
+      "side": 1,
+      "message": "static",
+      "range": {
+        "startLine": 1297,
+        "startChar": 2,
+        "endLine": 1297,
+        "endChar": 6
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1de3aad_3bacb17a",
+        "filename": "src/assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-27T15:49:22Z",
+      "side": 1,
+      "message": "This shouldn\u0027t really be virtual, it should be defined in each of the architectures Assembler class as no-ops explicitly instead.",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 49
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62828989_3b094dd3",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2931,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-27T15:49:22Z",
+      "side": 1,
+      "message": "Is it possible to fix this later? If so could you add a TODO.",
+      "range": {
+        "startLine": 2931,
+        "startChar": 13,
+        "endLine": 2931,
+        "endChar": 33
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ef2b636_fc7cc573",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-27T15:49:22Z",
+      "side": 1,
+      "message": "Is this temporary? If so, please add a TODO to remove this and the set_near_branches_allowed function from Assembler. Also could you call it something more generic, like set_code_may_move_code_space or similar, since we don\u0027t disable near branches with this function on other architectures.\n\n If not, we need to find a better way to do this since it\u0027s confusing that it only disables near branches on Arm64 despite being an architecture independent assembler function.",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 67
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66e91f39_d39e5130",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-27T15:49:22Z",
+      "side": 1,
+      "message": "MustSortRelocInfoBeforeVisiting",
+      "range": {
+        "startLine": 447,
+        "startChar": 11,
+        "endLine": 447,
+        "endChar": 24
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a27ff07f_b8acb255",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-27T15:49:22Z",
+      "side": 1,
+      "message": "Maybe I missed the comments earlier, but why is this necessary when it wasn\u0027t necessary for x64 or other architectures that embed pc-relative branches in the code?",
+      "range": {
+        "startLine": 454,
+        "startChar": 6,
+        "endLine": 458,
+        "endChar": 7
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
