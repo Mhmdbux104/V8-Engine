@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6a3f5a2c_7ade9b69",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1787,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-03-27T05:58:41Z",
+      "side": 1,
+      "message": "You are right that I should handle the dst\u003d\u003dsrc case here. While in the new solution there\u0027s no need to handle it.",
+      "parentUuid": "facdf344_3fb2725f",
+      "range": {
+        "startLine": 1787,
+        "startChar": 0,
+        "endLine": 1787,
+        "endChar": 50
+      },
+      "revId": "06f184bf3ceba14e037034e937083ae33e772202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f23b6816_c5feb039",
         "filename": "src/compiler/ia32/code-generator-ia32.cc",
         "patchSetId": 1
@@ -93,6 +117,24 @@
       "revId": "06f184bf3ceba14e037034e937083ae33e772202",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26cb90eb_64e9592c",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1800,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-03-27T05:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e0e7298_4ad00871",
+      "revId": "06f184bf3ceba14e037034e937083ae33e772202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
