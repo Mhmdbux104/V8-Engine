@@ -1678,6 +1678,34 @@ TNode<Object> CodeStubAssembler::LoadWeakCellValue(
   return value;
 }
 
+void CodeStubAssembler::DispatchMaybeObject(Node* maybe_object, Label* if_smi,
+                                            Label* if_cleared, Label* if_weak,
+                                            Label* if_strong,
+                                            Node** extracted) {
+  Label inner_if_smi(this), inner_if_weak(this);
+
+  GotoIf(TaggedIsSmi(maybe_object), &inner_if_smi);
+
+  GotoIf(WordEqual(maybe_object, IntPtrConstant(reinterpret_cast<intptr_t>(
+                                     HeapObjectReference::ClearedValue()))),
+         if_cleared);
+
+  GotoIf(WordEqual(WordAnd(maybe_object, IntPtrConstant(kWeakHeapObjectMask)),
+                   IntPtrConstant(kWeakHeapObjectMask)),
+         &inner_if_weak);
+
+  *extracted = maybe_object;
+  Goto(if_strong);
+
+  BIND(&inner_if_smi);
+  *extracted = maybe_object;
+  Goto(if_smi);
+
+  BIND(&inner_if_weak);
+  *extracted = WordXor(maybe_object, IntPtrConstant(kWeakHeapObjectMask));
+  Goto(if_weak);
+}
+
 Node* CodeStubAssembler::LoadFixedArrayElement(Node* object, Node* index_node,
                                                int additional_offset,
                                                ParameterMode parameter_mode) {
