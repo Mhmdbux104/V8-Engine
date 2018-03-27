@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e2c1466_046c466f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2237,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-03-27T05:14:03Z",
+      "side": 1,
+      "message": "Couldn\u0027t we avoid this case by always putting in a FeebackCell, which either points to a SFI or a FeedbackVector (with an SFI)?",
+      "revId": "767e11a890074fac1364fe6a23979dd6709a4da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
