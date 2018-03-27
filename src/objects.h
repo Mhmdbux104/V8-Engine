@@ -369,6 +369,7 @@ const int kStubMinorKeyBits = kSmiValueSize - kStubMajorKeyBits - 1;
   V(ALLOCATION_MEMENTO_TYPE)                                    \
   V(ALLOCATION_SITE_TYPE)                                       \
   V(ASYNC_GENERATOR_REQUEST_TYPE)                               \
+  V(CALL_HANDLER_INFO_TYPE)                                     \
   V(CONTEXT_EXTENSION_TYPE)                                     \
   V(DEBUG_INFO_TYPE)                                            \
   V(FUNCTION_TEMPLATE_INFO_TYPE)                                \
@@ -528,6 +529,7 @@ const int kStubMinorKeyBits = kSmiValueSize - kStubMajorKeyBits - 1;
   V(ALLOCATION_MEMENTO, AllocationMemento, allocation_memento)               \
   V(ALLOCATION_SITE, AllocationSite, allocation_site)                        \
   V(ASYNC_GENERATOR_REQUEST, AsyncGeneratorRequest, async_generator_request) \
+  V(CALL_HANDLER_INFO, CallHandlerInfo, call_handler_info)                   \
   V(CONTEXT_EXTENSION, ContextExtension, context_extension)                  \
   V(DEBUG_INFO, DebugInfo, debug_info)                                       \
   V(FUNCTION_TEMPLATE_INFO, FunctionTemplateInfo, function_template_info)    \
@@ -722,6 +724,7 @@ enum InstanceType : uint16_t {
   ALLOCATION_MEMENTO_TYPE,
   ALLOCATION_SITE_TYPE,
   ASYNC_GENERATOR_REQUEST_TYPE,
+  CALL_HANDLER_INFO_TYPE,
   CONTEXT_EXTENSION_TYPE,
   DEBUG_INFO_TYPE,
   FUNCTION_TEMPLATE_INFO_TYPE,
@@ -958,7 +961,6 @@ template <class C> inline bool Is(Object* obj);
   V(BreakPointInfo)                       \
   V(ByteArray)                            \
   V(BytecodeArray)                        \
-  V(CallHandlerInfo)                      \
   V(Callable)                             \
   V(Cell)                                 \
   V(ClassBoilerplate)                     \
@@ -4589,7 +4591,7 @@ class InterceptorInfo: public Struct {
   DISALLOW_IMPLICIT_CONSTRUCTORS(InterceptorInfo);
 };
 
-class CallHandlerInfo : public Tuple3 {
+class CallHandlerInfo : public Struct {
  public:
   DECL_ACCESSORS(callback, Object)
   DECL_ACCESSORS(js_callback, Object)
@@ -4597,11 +4599,18 @@ class CallHandlerInfo : public Tuple3 {
 
   DECL_CAST(CallHandlerInfo)
 
+  inline bool IsSideEffectFreeCallHandlerInfo() const;
+
+  // Dispatched behavior.
+  DECL_PRINTER(CallHandlerInfo)
+  DECL_VERIFIER(CallHandlerInfo)
+
   Address redirected_callback() const;
 
-  static const int kCallbackOffset = kValue1Offset;
-  static const int kJsCallbackOffset = kValue2Offset;
-  static const int kDataOffset = kValue3Offset;
+  static const int kCallbackOffset = HeapObject::kHeaderSize;
+  static const int kJsCallbackOffset = kCallbackOffset + kPointerSize;
+  static const int kDataOffset = kJsCallbackOffset + kPointerSize;
+  static const int kSize = kDataOffset + kPointerSize;
 
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(CallHandlerInfo);

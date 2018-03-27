@@ -836,6 +836,10 @@ bool BuiltinHasNoSideEffect(Builtins::Name id) {
     case Builtins::kMakeSyntaxError:
     case Builtins::kMakeRangeError:
     case Builtins::kMakeURIError:
+    // API call builtins.
+    case Builtins::kHandleApiCall:
+    case Builtins::kHandleApiCallAsFunction:
+    case Builtins::kHandleApiCallAsConstructor:
       return true;
     default:
       if (FLAG_trace_side_effect_free_debug_evaluate) {
@@ -942,6 +946,12 @@ bool DebugEvaluate::CallbackHasNoSideEffect(Object* callback_info) {
     if (info->has_no_side_effect()) return true;
     if (FLAG_trace_side_effect_free_debug_evaluate) {
       PrintF("[debug-evaluate] API Interceptor may cause side effect.\n");
+    }
+  } else if (callback_info->IsCallHandlerInfo()) {
+    CallHandlerInfo* info = CallHandlerInfo::cast(callback_info);
+    if (info->IsSideEffectFreeCallHandlerInfo()) return true;
+    if (FLAG_trace_side_effect_free_debug_evaluate) {
+      PrintF("[debug-evaluate] API CallHandlerInfo may cause side effect.\n");
     }
   }
   return false;

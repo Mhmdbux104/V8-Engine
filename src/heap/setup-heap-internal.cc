@@ -345,6 +345,9 @@ bool Heap::CreateInitialMaps() {
 
     ALLOCATE_VARSIZE_MAP(BOILERPLATE_DESCRIPTION_TYPE, boilerplate_description)
 
+    ALLOCATE_MAP(CALL_HANDLER_INFO_TYPE, CallHandlerInfo::kSize,
+                 side_effect_free_call_handler_info)
+
     ALLOCATE_VARSIZE_MAP(FIXED_ARRAY_TYPE, native_context)
     native_context_map()->set_visitor_id(kVisitNativeContext);
 
