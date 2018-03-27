@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c01a86c8_90f834c8",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2509,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-03-27T17:29:43Z",
+      "side": 1,
+      "message": "This looks a bit brittle to me. I\u0027d be fine with landing as-is for now, but middle-term find a better way to do this. Can\u0027t we put this into a bit on the SFI instead?",
+      "revId": "d006710fd3c72b39e35e7458b7cf1c03f33ef4f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
