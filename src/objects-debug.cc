@@ -1659,6 +1659,8 @@ void PreParsedScopeData::PreParsedScopeDataVerify() {
   CHECK(child_data()->IsFixedArray());
 }
 
+void MicrotaskQueue::MicrotaskQueueVerify() {}
+
 #endif  // VERIFY_HEAP
 
 #ifdef DEBUG
