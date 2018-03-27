@@ -40,6 +40,7 @@
 #include "src/detachable-vector.h"
 #include "src/execution.h"
 #include "src/frames-inl.h"
+#include "src/futex-emulation.h"
 #include "src/gdb-jit.h"
 #include "src/global-handles.h"
 #include "src/globals.h"

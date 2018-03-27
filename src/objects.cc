@@ -19072,6 +19072,10 @@ void JSArrayBuffer::Setup(Handle<JSArrayBuffer> array_buffer, Isolate* isolate,
   array_buffer->set_is_neuterable(shared == SharedFlag::kNotShared);
   array_buffer->set_is_shared(shared == SharedFlag::kShared);
 
+  if (shared == SharedFlag::kShared) {
+    i::FutexEmulation::CreatedSharedArrayBuffer();
+  }
+
   Handle<Object> heap_byte_length =
       isolate->factory()->NewNumberFromSize(byte_length);
   CHECK(heap_byte_length->IsSmi() || heap_byte_length->IsHeapNumber());
