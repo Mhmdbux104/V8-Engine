@@ -22,6 +22,30 @@
       "revId": "eb8981e016aa32327307c299c694b1a4cd72d674",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87bb5578_af7a45ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-03-27T22:24:18Z",
+      "side": 1,
+      "message": "It\u0027s added automatically via one of my scripts whenever I run presubmit locally. When I upload with --bypass-hooks, this flag is not added.",
+      "parentUuid": "21ce8a6e_ee366ae7",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "eb8981e016aa32327307c299c694b1a4cd72d674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
