@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d868e3f9_f7345e6c",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-28T11:35:22Z",
+      "side": 1,
+      "message": "How about adding them to the common mixins?\n\nWhy don\u0027t the gpu bots require build numbers? Aren\u0027t they standard chromium recipes?",
+      "range": {
+        "startLine": 141,
+        "startChar": 6,
+        "endLine": 141,
+        "endChar": 78
+      },
+      "revId": "e1ebcdb0d63a5be3a2adbc663327b8278a6cf3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
