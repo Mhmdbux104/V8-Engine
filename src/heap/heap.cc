@@ -2487,7 +2487,7 @@ void Heap::ConfigureInitialOldGenerationSize() {
 AllocationResult Heap::AllocatePartialMap(InstanceType instance_type,
                                           int instance_size) {
   Object* result = nullptr;
-  AllocationResult allocation = AllocateRaw(Map::kSize, MAP_SPACE);
+  AllocationResult allocation = AllocateRaw(Map::kSize, RO_SPACE);
   if (!allocation.To(&result)) return allocation;
   // Map::cast cannot be used due to uninitialized map field.
   Map* map = reinterpret_cast<Map*>(result);
@@ -2673,15 +2673,16 @@ AllocationResult Heap::AllocatePropertyCell(Name* name) {
   return result;
 }
 
-
-AllocationResult Heap::AllocateWeakCell(HeapObject* value) {
+AllocationResult Heap::AllocateWeakCell(HeapObject* value,
+                                        AllocationSpace space) {
   int size = WeakCell::kSize;
   STATIC_ASSERT(WeakCell::kSize <= kMaxRegularHeapObjectSize);
   HeapObject* result = nullptr;
   {
-    AllocationResult allocation = AllocateRaw(size, OLD_SPACE);
+    AllocationResult allocation = AllocateRaw(size, space);
     if (!allocation.To(&result)) return allocation;
   }
+  DCHECK(weak_cell_map());
   result->set_map_after_allocation(weak_cell_map(), SKIP_WRITE_BARRIER);
   WeakCell::cast(result)->initialize(value);
   return result;
@@ -3675,7 +3676,8 @@ AllocationResult Heap::AllocateInternalizedStringImpl(T t, int chars,
   // Allocate string.
   HeapObject* result = nullptr;
   {
-    AllocationResult allocation = AllocateRaw(size, OLD_SPACE);
+    AllocationResult allocation =
+        AllocateRaw(size, isolate()->internalize_space());
     if (!allocation.To(&result)) return allocation;
   }
 
@@ -3753,12 +3755,11 @@ AllocationResult Heap::AllocateRawTwoByteString(int length,
   return result;
 }
 
-
-AllocationResult Heap::AllocateEmptyFixedArray() {
+AllocationResult Heap::AllocateEmptyFixedArray(AllocationSpace space) {
   int size = FixedArray::SizeFor(0);
   HeapObject* result = nullptr;
   {
-    AllocationResult allocation = AllocateRaw(size, OLD_SPACE);
+    AllocationResult allocation = AllocateRaw(size, space);
     if (!allocation.To(&result)) return allocation;
   }
   // Initialize the object.
@@ -3834,10 +3835,9 @@ AllocationResult Heap::CopyAndTenureFixedCOWArray(FixedArray* src) {
   return result;
 }
 
-
 AllocationResult Heap::AllocateEmptyFixedTypedArray(
-    ExternalArrayType array_type) {
-  return AllocateFixedTypedArray(0, array_type, false, TENURED);
+    ExternalArrayType array_type, PretenureFlag pretenure) {
+  return AllocateFixedTypedArray(0, array_type, false, pretenure);
 }
 
 namespace {
@@ -4029,7 +4029,8 @@ AllocationResult Heap::AllocatePropertyArray(int length,
                                              PretenureFlag pretenure) {
   // Allow length = 0 for the empty_property_array singleton.
   DCHECK_LE(0, length);
-  DCHECK_IMPLIES(length == 0, pretenure == TENURED);
+  DCHECK_IMPLIES(length == 0,
+                 pretenure == TENURED || pretenure == TENURED_READ_ONLY);
 
   DCHECK(!InNewSpace(undefined_value()));
   HeapObject* result = nullptr;
