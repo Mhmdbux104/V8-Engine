@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86536fce_7aabdf88",
+        "filename": "src/globals.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-28T08:27:31Z",
+      "side": 1,
+      "message": "Nit: comment should also be updated.",
+      "revId": "8cfe79aa2806ccc299820ffd707e410093a6de87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "546ee01d_50e6d318",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1782,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-28T08:27:31Z",
+      "side": 1,
+      "message": "Nit: Deferring to heap owners, but what about a switch statement now that there\u0027s 3 values?",
+      "revId": "8cfe79aa2806ccc299820ffd707e410093a6de87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0b9ac66_9f3b2446",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-28T08:27:31Z",
+      "side": 1,
+      "message": "Would it make sense to switch the space for internalized strings on isolate()-\u003eserializer_active() instead of explicitly setting it?",
+      "revId": "8cfe79aa2806ccc299820ffd707e410093a6de87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
