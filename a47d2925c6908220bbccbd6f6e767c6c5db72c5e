@@ -22,6 +22,30 @@
       "revId": "a47d2925c6908220bbccbd6f6e767c6c5db72c5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad02203c_9ddd010e",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-03-28T10:56:39Z",
+      "side": 1,
+      "message": "Categories on this special side-by-side console are just for grouping corresponding buildbot and LUCI builders together. This console is only to be used by infra folks to visually check if corresponding LUCI and buildbot builders are producing same results for same revisions. On developer-relevant consoles, we\u0027ll use categories for grouping logically similar builders together as you suggest, e.g. see https://crrev.com/c/982628.",
+      "parentUuid": "cf154f31_bc1e32d0",
+      "range": {
+        "startLine": 172,
+        "startChar": 24,
+        "endLine": 172,
+        "endChar": 33
+      },
+      "revId": "a47d2925c6908220bbccbd6f6e767c6c5db72c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
