@@ -16,6 +16,24 @@
       "revId": "d006710fd3c72b39e35e7458b7cf1c03f33ef4f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7300fa73_29d7aef0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2509,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-03-28T14:09:49Z",
+      "side": 1,
+      "message": "Yeah it is way cleaner with a bit on the SFI. Also requires a lot less native code so I think it makes sense to do this now, to avoid writing this code 8 times and then deleting it. PTAL at the new patchset",
+      "parentUuid": "c01a86c8_90f834c8",
+      "revId": "d006710fd3c72b39e35e7458b7cf1c03f33ef4f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
