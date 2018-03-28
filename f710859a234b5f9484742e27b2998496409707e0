@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "f278bdd2_4835e68a",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-03-28T20:17:53Z",
+      "side": 1,
+      "message": "OK; later patch sets already contain a TODO comment to that effect :-)",
+      "parentUuid": "2a5aa802_f10de796",
+      "range": {
+        "startLine": 65,
+        "startChar": 21,
+        "endLine": 65,
+        "endChar": 54
+      },
+      "revId": "f710859a234b5f9484742e27b2998496409707e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12bb88fc_01b09cb7",
         "filename": "src/heap/factory.cc",
         "patchSetId": 7
@@ -262,6 +286,30 @@
     },
     {
       "key": {
+        "uuid": "776da9ce_ede94fef",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-03-28T20:17:53Z",
+      "side": 1,
+      "message": "Let\u0027s leave this for now, as it\u0027s an orthogonal change (if we decide to do it). In this CL, these helpers just move from heap.cc to factory.cc, along with their callers.",
+      "parentUuid": "d6ced9ff_e71bab33",
+      "range": {
+        "startLine": 670,
+        "startChar": 0,
+        "endLine": 670,
+        "endChar": 9
+      },
+      "revId": "f710859a234b5f9484742e27b2998496409707e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8026a85a_8849bd44",
         "filename": "src/heap/factory.cc",
         "patchSetId": 7
@@ -321,6 +369,30 @@
       "side": 1,
       "message": "Yeah, somehow crash differently. Let\u0027s write that somewhere on a TODO list :)",
       "parentUuid": "a835e559_dbdd0ee6",
+      "range": {
+        "startLine": 1544,
+        "startChar": 23,
+        "endLine": 1544,
+        "endChar": 46
+      },
+      "revId": "f710859a234b5f9484742e27b2998496409707e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fff83683_7b103d57",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1544,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-03-28T20:17:53Z",
+      "side": 1,
+      "message": "I\u0027ve added an entry to the code health backlog spreadsheet.",
+      "parentUuid": "dcf26982_5852c513",
       "range": {
         "startLine": 1544,
         "startChar": 23,
