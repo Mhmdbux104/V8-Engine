@@ -50,6 +50,24 @@
       "revId": "8cfe79aa2806ccc299820ffd707e410093a6de87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4d83515_4c3ff1a7",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-28T11:54:08Z",
+      "side": 1,
+      "message": "I don\u0027t think it should be serializer_active, since we want them in the RO_SPACE for no-snapshot builds, but I like the idea.  Maybe we could check if we are bootstrapping and internalize in the RO_SPACE during bootstrapping?",
+      "parentUuid": "f0b9ac66_9f3b2446",
+      "revId": "8cfe79aa2806ccc299820ffd707e410093a6de87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
