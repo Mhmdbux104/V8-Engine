@@ -1385,7 +1385,7 @@ class RuntimeCallTimerScope {
   SC(liftoff_unsupported_functions, V8.LiftoffUnsupportedFunctions)
 
 // This file contains all the v8 counters that are in use.
-class Counters : public std::enable_shared_from_this<Counters> {
+class Counters {
  public:
   explicit Counters(Isolate* isolate);
 
