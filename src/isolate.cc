@@ -2594,6 +2594,7 @@ void Isolate::ClearSerializerData() {
 void Isolate::Deinit() {
   TRACE_ISOLATE(deinit);
 
+  heap_.InitializeTearDown();
   debug()->Unload();
 
   if (concurrent_recompilation_enabled()) {
