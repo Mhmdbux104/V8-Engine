@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50a8957e_e28d2ed2",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-28T08:49:00Z",
+      "side": 1,
+      "message": "nit: With different length short names, the vertical bars might have different sizes, which might not be eye candy... not sure how to resolve though. A definable minimal breadth would be nice. Or artificial spaces? With 3 builders, it will probably not be too bad.",
+      "revId": "d6722128f446bd713fe0ee378de20e8220aa005a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
