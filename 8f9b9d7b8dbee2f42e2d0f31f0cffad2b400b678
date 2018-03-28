@@ -22,6 +22,30 @@
       "revId": "8f9b9d7b8dbee2f42e2d0f31f0cffad2b400b678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bbcf1db_8e4ba767",
+        "filename": "src/compiler/ia32/instruction-codes-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-03-28T01:49:59Z",
+      "side": 1,
+      "message": "I use IA32 prefix when the SSE and AVX versions have the same inputs/outputs/implementation logics and use a macro instruction (Cvtdq2ps for SConvert) to select SSE or AVX version. Actually, I also used IA32I32x4Splat, IA32I32x4Neg before, mainly for reduce duplication.\nAnd I use distinct SSE/AVX prefixes when they have different inputs/outputs/implementation logics.\nSConvert will use vcvtdq2ps when AVX is enabled, so the AVX version is already there.",
+      "parentUuid": "628832fb_96895bf9",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 36
+      },
+      "revId": "8f9b9d7b8dbee2f42e2d0f31f0cffad2b400b678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
