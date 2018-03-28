@@ -22,6 +22,30 @@
       "revId": "39fcb5402b5ce7d3a05f63e74ca4b0fabeb3bd88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "098296cb_e88bcd6c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2614,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-03-28T08:19:22Z",
+      "side": 0,
+      "message": "A drive-by change, since TrimDescriptorArray above already does it.",
+      "parentUuid": "a9880d18_1440fe32",
+      "range": {
+        "startLine": 2614,
+        "startChar": 3,
+        "endLine": 2614,
+        "endChar": 36
+      },
+      "revId": "39fcb5402b5ce7d3a05f63e74ca4b0fabeb3bd88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

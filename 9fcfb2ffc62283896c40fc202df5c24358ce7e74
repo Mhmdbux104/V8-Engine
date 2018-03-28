@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "30a5aa66_09817a89",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-03-28T08:19:22Z",
+      "side": 1,
+      "message": "Done:\n\n  // Figures out whether the value of maybe_object is:\n  // - a SMI (jump to \"if_smi\", \"extracted\" will be the SMI value)\n  // - a cleared weak reference (jump to \"if_cleared\", \"extracted\" will be\n  // untouched)\n  // - a weak reference (jump to \"if_weak\", \"extracted\" will be the object\n  // pointed to)\n  // - a strong reference (jump to \"if_strong\", \"extracted\" will be the object\n  // pointed to)",
+      "parentUuid": "b8df2663_5b7e32b7",
+      "range": {
+        "startLine": 601,
+        "startChar": 7,
+        "endLine": 601,
+        "endChar": 26
+      },
+      "revId": "9fcfb2ffc62283896c40fc202df5c24358ce7e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8fa089d_29c17528",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "9fcfb2ffc62283896c40fc202df5c24358ce7e74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9326b95_4075322e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2832,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-03-28T08:19:22Z",
+      "side": 1,
+      "message": "Ahh... took a while to wrap my head around this!\n\nSince the simple transition is now not a weakcell, but an in-place weak ref, and the TrimDescriptorArray stuff only happens when the map which is the target of the simple transition, it is indeed OK to drop this.",
+      "parentUuid": "a8fa089d_29c17528",
+      "range": {
+        "startLine": 2832,
+        "startChar": 6,
+        "endLine": 2832,
+        "endChar": 38
+      },
+      "revId": "9fcfb2ffc62283896c40fc202df5c24358ce7e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
