@@ -1,0 +1,276 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fce677c_41d30113",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4265,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-28T15:02:32Z",
+      "side": 1,
+      "message": "Please double-check that this doesn\u0027t send all regexps onto the slow path by changing the initial prototype map. See https://cs.chromium.org/chromium/src/v8/src/bootstrapper.cc?l\u003d2416\u0026rcl\u003ddc4e621b82ff8fa3820326d7df5d9c0a0bf5c0fb.",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b817aca_c71557f6",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4286,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-28T15:02:32Z",
+      "side": 1,
+      "message": "If this isn\u0027t needed, just leave the default value for now.",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2db7bdab_c3cf9bbe",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-28T15:02:32Z",
+      "side": 1,
+      "message": "native_context is unused",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4988296_51002ca8",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-28T15:02:32Z",
+      "side": 1,
+      "message": "Nit: For consistency, just TNode\u003cString\u003e pattern;",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c6898f6_56747e58",
+        "filename": "src/builtins/builtins-regexp-gen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-28T15:02:32Z",
+      "side": 1,
+      "message": "Can this be moved to the .cc file?",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f39ec5fc_b790de7c",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-28T15:02:32Z",
+      "side": 1,
+      "message": "Nice.",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50fe84dd_a5d1cd5e",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-28T15:02:32Z",
+      "side": 1,
+      "message": "Leftover?",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6733eb06_d08c4262",
+        "filename": "src/heap-symbols.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-28T15:02:32Z",
+      "side": 1,
+      "message": "Nit: alpha-sort",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d805329_e3528d5a",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-28T15:02:32Z",
+      "side": 1,
+      "message": "Is this needed? If possible, I\u0027d prefer explicitly including this file at use-sites.",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77775943_400d8578",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-28T15:02:32Z",
+      "side": 1,
+      "message": "Also here (see comment in next file).",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34ff6758_8e8ab216",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-28T15:02:32Z",
+      "side": 1,
+      "message": "Could this be just the header (not -inl)?",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "546f1c84_cbb26691",
+        "filename": "src/objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3175,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-28T15:02:32Z",
+      "side": 1,
+      "message": "Q: What\u0027s this needed for?",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6073fc5d_8c833421",
+        "filename": "src/objects/js-regexp-string-iterator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-28T15:02:32Z",
+      "side": 1,
+      "message": "Nit: I realize this is adapted from the array iterator, but I find the \u0027inobject property\u0027 phrasing a bit confusing. To my understanding, in-object properties are JS-exposed properties that are stored at a static location within the object. My notes on this from back in 2016:\n\nObject layout:\n\n-----------------------\n| header\n-----------------------\n| internal fields\n-----------------------\n| in-object properties\n-----------------------\n| unused_fields\n-----------------------\n\n* Internal fields are just for internal use and not visible in JS.\n* In-object properties are like internal fields but visible to JS.\n* Unused fields is where JS adds new fields created from JS.\n\nSo please s/inobject/internal/.",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b4bc8d6_a85b1ce2",
+        "filename": "src/objects/js-regexp-string-iterator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-28T15:02:32Z",
+      "side": 1,
+      "message": "Nit: Our convention is \u0027regexp\u0027. And perhaps we could stick closer to spec names, i.e.: iterating_regexp, iterated_string.",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44caa1a2_efdafa10",
+        "filename": "test/mjsunit/harmony/string-matchAll.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-28T15:02:32Z",
+      "side": 1,
+      "message": "This is my main objection against the \u0027matchAll\u0027 name. I can already see the stack overflow threads asking why matchAll doesn\u0027t also return \u0027b\u0027 in this case. Anyways, moving on..",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01087482_5fc46324",
+        "filename": "test/mjsunit/harmony/string-matchAll.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-28T15:02:32Z",
+      "side": 1,
+      "message": "assertSame(2, regex.lastIndex) here and below the iter.next() call please :)",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
