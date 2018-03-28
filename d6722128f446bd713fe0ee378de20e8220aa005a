@@ -16,6 +16,24 @@
       "revId": "d6722128f446bd713fe0ee378de20e8220aa005a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aec4ff6_dd1c1a0f",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-03-28T09:20:40Z",
+      "side": 1,
+      "message": "It\u0027s not possible to add artificial spaces because Milo escapes HTML, e.g. \u0026nbsp; will be printed verbatim, and normal spaces will be ignored by browser when rendering the page. Min-width is a feature request for Milo - please file a bug.",
+      "parentUuid": "50a8957e_e28d2ed2",
+      "revId": "d6722128f446bd713fe0ee378de20e8220aa005a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
