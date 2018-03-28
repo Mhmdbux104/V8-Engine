@@ -22,6 +22,30 @@
       "revId": "e1ebcdb0d63a5be3a2adbc663327b8278a6cf3ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fb7a7e6_fa89d640",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-03-28T13:02:41Z",
+      "side": 1,
+      "message": "Ken is working on GPU builders... most likely he\u0027ll need build-numbers too, but I am leaving that to him.\n\nAs for adding them to common mixins... these builders are only sharing linux64 and master-client-v8 mixins, but adding build_numbers to either of them does not really express the actual requirement: \u0027builders that run V8 recipe and configured as either \"tester\" or \"builder_tester\" in builders.py should use build numbers\u0027. I can only see creating new \u0027tester\u0027 and \u0027builder_tester\u0027 mixins as logical here, but didn\u0027t want to create two mixins just for that. Do you think I should?",
+      "parentUuid": "d868e3f9_f7345e6c",
+      "range": {
+        "startLine": 141,
+        "startChar": 6,
+        "endLine": 141,
+        "endChar": 78
+      },
+      "revId": "e1ebcdb0d63a5be3a2adbc663327b8278a6cf3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
