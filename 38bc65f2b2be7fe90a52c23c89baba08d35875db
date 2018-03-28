@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0d82ee2_b7a35345",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-03-28T11:39:18Z",
+      "side": 1,
+      "message": "mfc1 and Mfhc1 do this without the need of pushing on stack",
+      "revId": "38bc65f2b2be7fe90a52c23c89baba08d35875db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "925d190b_cadfe0f9",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-03-28T11:39:18Z",
+      "side": 1,
+      "message": "mtc1 and Mthc1 do the same thing without stack",
+      "revId": "38bc65f2b2be7fe90a52c23c89baba08d35875db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
