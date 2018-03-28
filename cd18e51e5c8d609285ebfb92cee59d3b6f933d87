@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbaa1f7c_ae4ac783",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5949,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-03-28T13:37:08Z",
+      "side": 1,
+      "message": "How about naming it StartTearDown()?",
+      "range": {
+        "startLine": 5949,
+        "startChar": 11,
+        "endLine": 5949,
+        "endChar": 29
+      },
+      "revId": "cd18e51e5c8d609285ebfb92cee59d3b6f933d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b21001c9_e10bb611",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5952,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-03-28T13:37:08Z",
+      "side": 1,
+      "message": "Please check that the state is TEAR_DOWN",
+      "range": {
+        "startLine": 5952,
+        "startChar": 0,
+        "endLine": 5952,
+        "endChar": 18
+      },
+      "revId": "cd18e51e5c8d609285ebfb92cee59d3b6f933d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
