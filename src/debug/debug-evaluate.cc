@@ -840,6 +840,10 @@ bool BuiltinHasNoSideEffect(Builtins::Name id) {
     case Builtins::kMakeSyntaxError:
     case Builtins::kMakeRangeError:
     case Builtins::kMakeURIError:
+    // API call builtins.
+    case Builtins::kHandleApiCall:
+    case Builtins::kHandleApiCallAsFunction:
+    case Builtins::kHandleApiCallAsConstructor:
       return true;
     default:
       if (FLAG_trace_side_effect_free_debug_evaluate) {
@@ -886,8 +890,12 @@ bool DebugEvaluate::FunctionHasNoSideEffect(Handle<SharedFunctionInfo> info) {
     return true;
   } else {
     // Check built-ins against whitelist.
-    int builtin_index =
-        info->HasBuiltinId() ? info->builtin_id() : Builtins::kNoBuiltinId;
+    int builtin_index = Builtins::kNoBuiltinId;
+    if (info->HasBuiltinId()) {
+      builtin_index = info->builtin_id();
+    } else if (info->GetCode()->is_builtin()) {
+      builtin_index = info->GetCode()->builtin_index();
+    }
     DCHECK_NE(Builtins::kDeserializeLazy, builtin_index);
     if (Builtins::IsBuiltinId(builtin_index) &&
         BuiltinHasNoSideEffect(static_cast<Builtins::Name>(builtin_index))) {
@@ -945,6 +953,12 @@ bool DebugEvaluate::CallbackHasNoSideEffect(Object* callback_info) {
     if (info->has_no_side_effect()) return true;
     if (FLAG_trace_side_effect_free_debug_evaluate) {
       PrintF("[debug-evaluate] API Interceptor may cause side effect.\n");
+    }
+  } else if (callback_info->IsCallHandlerInfo()) {
+    CallHandlerInfo* info = CallHandlerInfo::cast(callback_info);
+    if (info->IsSideEffectFreeCallHandlerInfo()) return true;
+    if (FLAG_trace_side_effect_free_debug_evaluate) {
+      PrintF("[debug-evaluate] API CallHandlerInfo may cause side effect.\n");
     }
   }
   return false;
