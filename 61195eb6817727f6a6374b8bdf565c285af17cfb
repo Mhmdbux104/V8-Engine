@@ -45,6 +45,98 @@
       "revId": "61195eb6817727f6a6374b8bdf565c285af17cfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3957866d_cb9fa1f0",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2800,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-03-28T19:54:06Z",
+      "side": 1,
+      "message": "nit: outdated name",
+      "range": {
+        "startLine": 2800,
+        "startChar": 41,
+        "endLine": 2800,
+        "endChar": 64
+      },
+      "revId": "61195eb6817727f6a6374b8bdf565c285af17cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e94ef21_79b8fedc",
+        "filename": "src/transitions-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-03-28T19:54:06Z",
+      "side": 1,
+      "message": "nit: just return here and in line 139 directly, drop lines 127, 135, 140, and 145.",
+      "range": {
+        "startLine": 134,
+        "startChar": 6,
+        "endLine": 134,
+        "endChar": 11
+      },
+      "revId": "61195eb6817727f6a6374b8bdf565c285af17cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b36f1429_ee7b2ead",
+        "filename": "src/transitions.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-03-28T19:54:06Z",
+      "side": 1,
+      "message": "nit: strictly speaking, you don\u0027t need this, because you\u0027re not looking at any state before the next Reload() in line 121. If you find that too brittle, you can either keep this Reload() (for a small perf cost), or replace it with:\n#if DEBUG\n      needs_reload_ \u003d true;\n#endif",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 47
+      },
+      "revId": "61195eb6817727f6a6374b8bdf565c285af17cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75c8f92b_b9ef26d4",
+        "filename": "src/transitions.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-03-28T19:54:06Z",
+      "side": 1,
+      "message": "nit: I\u0027d s/simple_transition/*map/ here, because the former is a raw pointer, which is being kept alive across the possible GC via the latter.",
+      "range": {
+        "startLine": 110,
+        "startChar": 46,
+        "endLine": 110,
+        "endChar": 63
+      },
+      "revId": "61195eb6817727f6a6374b8bdf565c285af17cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
