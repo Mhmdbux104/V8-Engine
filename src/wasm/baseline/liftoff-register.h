@@ -103,10 +103,11 @@ class LiftoffRegister {
     }
   }
 
-  static LiftoffRegister ForPair(Register low, Register high) {
+  static LiftoffRegister ForPair(LiftoffRegister low, LiftoffRegister high) {
     DCHECK(kNeedI64RegPair);
     DCHECK_NE(low, high);
-    storage_t combined_code = low.code() | high.code() << kBitsPerGpRegCode |
+    storage_t combined_code = low.gp().code() |
+                              high.gp().code() << kBitsPerGpRegCode |
                               1 << (2 * kBitsPerGpRegCode);
     return LiftoffRegister(combined_code);
   }
