@@ -70,6 +70,29 @@
       "revId": "39fcb5402b5ce7d3a05f63e74ca4b0fabeb3bd88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1e687bf_69ff66c7",
+        "filename": "src/transitions.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-03-28T11:07:26Z",
+      "side": 0,
+      "message": "I am not sure that the Reload was only because of WeakCellForMap.\nWe don\u0027t know the state of the accessor because the Insert call.",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 71
+      },
+      "revId": "39fcb5402b5ce7d3a05f63e74ca4b0fabeb3bd88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f27fd97_32e365ad",
+        "filename": "src/transitions.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-03-28T11:07:26Z",
+      "side": 1,
+      "message": "I think we need to Reload() here because it allocates.",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 62
+      },
+      "revId": "3e07b6af1d654f819a90201fdc7ee440afd20c22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
