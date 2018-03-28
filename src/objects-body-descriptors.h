@@ -84,7 +84,6 @@ class FixedBodyDescriptor final : public BodyDescriptorBase {
   static inline int SizeOf(Map* map, HeapObject* object) { return kSize; }
 };
 
-
 // This class describes a body of an object of a variable size
 // in which all pointer fields are located in the [start_offset, object_size)
 // interval.
