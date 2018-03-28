@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf154f31_bc1e32d0",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-28T10:36:08Z",
+      "side": 1,
+      "message": "Why differentiate between Future and FutureDbg? Wouldn\u0027t it be better to have both future bots in one category?",
+      "range": {
+        "startLine": 172,
+        "startChar": 24,
+        "endLine": 172,
+        "endChar": 33
+      },
+      "revId": "a47d2925c6908220bbccbd6f6e767c6c5db72c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
