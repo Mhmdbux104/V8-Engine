@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5a7cd981_19168f5f",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1377,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-03-28T14:59:58Z",
+      "side": 1,
+      "message": "Correct, fp needs to be aligned. The way we drop a frame in TurboAssembler::LeaveFrame, we move the frame pointer into the stack pointer and pop the top two slots into fp and lr. If fp were to be unaligned, we would perform unaligned stack accesses at this point.\n\nThe last of the parameters generally will also be aligned, due to the way they\u0027d normally be pushed on the stack before calling a function or builtin. After pushing the parameters on the stack, the stack pointer would point to the last parameter, and has to be aligned. If we need to pad the arguments, the padding would be pushed before parameter 0. When dropping parameters, we again assume they have been padded to maintain alignment, so the padding is relevant for frames constructed in the deoptimizer as well.",
+      "parentUuid": "70dcb68e_f0a9129f",
+      "range": {
+        "startLine": 1377,
+        "startChar": 12,
+        "endLine": 1377,
+        "endChar": 27
+      },
+      "revId": "81ccb712845a003f2f6a495aecdc1b97ac55af98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb786379_ba78f1a7",
         "filename": "src/deoptimizer.cc",
         "patchSetId": 4
