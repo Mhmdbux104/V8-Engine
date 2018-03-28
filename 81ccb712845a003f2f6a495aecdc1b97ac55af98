@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70dcb68e_f0a9129f",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1377,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-03-28T14:32:23Z",
+      "side": 1,
+      "message": "@georgia.kouveli: On ARM64, I guess we need fp aligned, is that correct? Do we also need the top of builtin-param m to be aligned (as it\u0027s 16bytes away, so it is aligned, I am asking because I would add the needs-alignment comment there as well)?",
+      "range": {
+        "startLine": 1377,
+        "startChar": 12,
+        "endLine": 1377,
+        "endChar": 27
+      },
+      "revId": "81ccb712845a003f2f6a495aecdc1b97ac55af98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb786379_ba78f1a7",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-03-28T14:32:23Z",
+      "side": 1,
+      "message": "JSFunction has been in the frame before; I just added the comment here.",
+      "range": {
+        "startLine": 1382,
+        "startChar": 9,
+        "endLine": 1382,
+        "endChar": 29
+      },
+      "revId": "81ccb712845a003f2f6a495aecdc1b97ac55af98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a035cb9e_ef7bd059",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-03-28T14:32:23Z",
+      "side": 1,
+      "message": "This is what I added.",
+      "range": {
+        "startLine": 1384,
+        "startChar": 9,
+        "endLine": 1384,
+        "endChar": 30
+      },
+      "revId": "81ccb712845a003f2f6a495aecdc1b97ac55af98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
