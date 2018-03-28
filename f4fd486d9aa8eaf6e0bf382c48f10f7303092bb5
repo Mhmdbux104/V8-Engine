@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92d0e35e_5a7bf234",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-03-28T11:13:10Z",
+      "side": 1,
+      "message": "Please add code in the destructor that destroys the global handle if it is not null.\nSimilar to NativeModule::~NativeModule()",
+      "range": {
+        "startLine": 103,
+        "startChar": 3,
+        "endLine": 103,
+        "endChar": 19
+      },
+      "revId": "f4fd486d9aa8eaf6e0bf382c48f10f7303092bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
