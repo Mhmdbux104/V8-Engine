@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "532bacf1_7571777b",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-03-28T13:26:30Z",
+      "side": 1,
+      "message": "This would be a TVARIABLE(Object, prototype_info) to allow for Smi or HeapObject.",
+      "range": {
+        "startLine": 1488,
+        "startChar": 11,
+        "endLine": 1488,
+        "endChar": 25
+      },
+      "revId": "61195eb6817727f6a6374b8bdf565c285af17cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a0d6788_ea5888f1",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-03-28T13:26:30Z",
+      "side": 1,
+      "message": "This would work best as a TNode\u003cIntPtrT\u003e I think.",
+      "range": {
+        "startLine": 1675,
+        "startChar": 44,
+        "endLine": 1675,
+        "endChar": 62
+      },
+      "revId": "61195eb6817727f6a6374b8bdf565c285af17cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
