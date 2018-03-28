@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "21064dac_a9039756",
+        "filename": "src/globals.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-03-28T20:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86536fce_7aabdf88",
+      "revId": "8cfe79aa2806ccc299820ffd707e410093a6de87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "546ee01d_50e6d318",
         "filename": "src/heap/heap.h",
         "patchSetId": 16
@@ -33,6 +51,24 @@
       "revId": "8cfe79aa2806ccc299820ffd707e410093a6de87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "932c7017_50767e69",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1782,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-03-28T20:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "546ee01d_50e6d318",
+      "revId": "8cfe79aa2806ccc299820ffd707e410093a6de87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -68,6 +104,24 @@
       "revId": "8cfe79aa2806ccc299820ffd707e410093a6de87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adb8231b_55934239",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-03-28T20:48:27Z",
+      "side": 1,
+      "message": "I think that would be reasonable but for now I\u0027m trying to limit the impact of this patch. Ideally I would just add the specific strings required for the maps and oddballs but I think that\u0027s more work (that would then be undone) than just adding the entire string table.",
+      "parentUuid": "e4d83515_4c3ff1a7",
+      "revId": "8cfe79aa2806ccc299820ffd707e410093a6de87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
