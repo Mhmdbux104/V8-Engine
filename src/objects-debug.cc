@@ -136,6 +136,7 @@ void HeapObject::HeapObjectVerify() {
       FixedArray::cast(this)->FixedArrayVerify();
       break;
     case WEAK_FIXED_ARRAY_TYPE:
+    case WEAK_FIXED_ARRAY_LIST_TYPE:
       WeakFixedArray::cast(this)->WeakFixedArrayVerify();
       break;
     case FIXED_DOUBLE_ARRAY_TYPE:

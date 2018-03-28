@@ -135,6 +135,7 @@ using v8::MemoryPressureLevel;
   V(Map, small_ordered_hash_set_map, SmallOrderedHashSetMap)                   \
   V(Map, string_table_map, StringTableMap)                                     \
   V(Map, weak_fixed_array_map, WeakFixedArrayMap)                              \
+  V(Map, weak_fixed_array_list_map, WeakFixedArrayListMap)                     \
   /* String maps */                                                            \
   V(Map, native_source_string_map, NativeSourceStringMap)                      \
   V(Map, string_map, StringMap)                                                \
@@ -253,7 +254,7 @@ using v8::MemoryPressureLevel;
   V(FixedArray, microtask_queue, MicrotaskQueue)                               \
   V(FixedArray, detached_contexts, DetachedContexts)                           \
   V(HeapObject, retaining_path_targets, RetainingPathTargets)                  \
-  V(ArrayList, retained_maps, RetainedMaps)                                    \
+  V(WeakFixedArrayList, retained_maps, RetainedMaps)                           \
   /* Indirection lists for isolate-independent builtins */                     \
   V(FixedArray, builtins_constants_table, BuiltinsConstantsTable)              \
   /* Feedback vectors that we need for code coverage or type profile */        \
@@ -1919,7 +1920,7 @@ class Heap {
   void AddToRingBuffer(const char* string);
   void GetFromRingBuffer(char* buffer);
 
-  void CompactRetainedMaps(ArrayList* retained_maps);
+  void CompactRetainedMaps(WeakFixedArrayList* retained_maps);
 
   void CollectGarbageOnMemoryPressure();
 
@@ -2244,6 +2245,9 @@ class Heap {
   template <typename T>
   MUST_USE_RESULT AllocationResult CopyArrayAndGrow(T* src, int grow_by,
                                                     PretenureFlag pretenure);
+
+  MUST_USE_RESULT AllocationResult CopyWeakFixedArrayAndGrow(
+      WeakFixedArray* src, int grow_by, PretenureFlag pretenure);
 
   // Make a copy of src, also grow the copy, and return the copy.
   MUST_USE_RESULT AllocationResult CopyPropertyArrayAndGrow(

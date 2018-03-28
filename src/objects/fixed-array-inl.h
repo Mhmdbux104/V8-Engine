@@ -18,6 +18,7 @@ TYPE_CHECKER(FixedArrayExact, FIXED_ARRAY_TYPE)
 TYPE_CHECKER(FixedDoubleArray, FIXED_DOUBLE_ARRAY_TYPE)
 TYPE_CHECKER(FixedArrayOfWeakCells, FIXED_ARRAY_TYPE)
 TYPE_CHECKER(WeakFixedArray, WEAK_FIXED_ARRAY_TYPE)
+TYPE_CHECKER(WeakFixedArrayList, WEAK_FIXED_ARRAY_LIST_TYPE)
 
 CAST_ACCESSOR(ArrayList)
 CAST_ACCESSOR(ByteArray)
@@ -28,6 +29,7 @@ CAST_ACCESSOR(FixedTypedArrayBase)
 CAST_ACCESSOR(TemplateList)
 CAST_ACCESSOR(FixedArrayOfWeakCells)
 CAST_ACCESSOR(WeakFixedArray)
+CAST_ACCESSOR(WeakFixedArrayList)
 
 SMI_ACCESSORS(FixedArrayBase, length, kLengthOffset)
 SYNCHRONIZED_SMI_ACCESSORS(FixedArrayBase, length, kLengthOffset)
@@ -232,8 +234,36 @@ void WeakFixedArray::Set(int index, MaybeObject* value) {
   WEAK_WRITE_BARRIER(GetHeap(), this, offset, value);
 }
 
+void WeakFixedArray::Set(int index, MaybeObject* value, WriteBarrierMode mode) {
+  DCHECK_NE(map(), GetHeap()->fixed_cow_array_map());
+  DCHECK_GE(index, 0);
+  DCHECK_LT(index, this->length());
+  int offset = OffsetOfElementAt(index);
+  RELAXED_WRITE_FIELD(this, offset, value);
+  CONDITIONAL_WEAK_WRITE_BARRIER(GetHeap(), this, offset, value, mode);
+}
+
 MaybeObject** WeakFixedArray::data_start() {
   return HeapObject::RawMaybeWeakField(this, kHeaderSize);
+}
+
+int WeakFixedArrayList::Length() const {
+  if (WeakFixedArray::cast(this)->length() == 0) return 0;
+  return Smi::ToInt(WeakFixedArray::cast(this)->Get(kLengthIndex)->ToSmi());
+}
+
+void WeakFixedArrayList::SetLength(int length) {
+  return WeakFixedArray::cast(this)->Set(
+      kLengthIndex, MaybeObject::FromObject(Smi::FromInt(length)));
+}
+
+MaybeObject* WeakFixedArrayList::Get(int index) const {
+  return WeakFixedArray::cast(this)->Get(kFirstIndex + index);
+}
+
+void WeakFixedArrayList::Set(int index, MaybeObject* obj,
+                             WriteBarrierMode mode) {
+  WeakFixedArray::cast(this)->Set(kFirstIndex + index, obj, mode);
 }
 
 Object* FixedArrayOfWeakCells::Get(int index) const {
