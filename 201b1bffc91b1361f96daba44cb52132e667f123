@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "11fefba5_0303a98b",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2242,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-03-29T09:03:10Z",
+      "side": 1,
+      "message": "Yes I think we should get rid of JSConstructStubGeneric and do all of that inside ConstructFunction, checking the bit there. Then we can remove JSBuiltinsConstructStub too. I\u0027ll do it as a follow-up.",
+      "parentUuid": "fa992e3d_15c4e717",
+      "revId": "201b1bffc91b1361f96daba44cb52132e667f123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f232c99_e287a667",
         "filename": "src/objects/shared-function-info.h",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "201b1bffc91b1361f96daba44cb52132e667f123",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b186936_97f14d8b",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-03-29T09:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f232c99_e287a667",
+      "revId": "201b1bffc91b1361f96daba44cb52132e667f123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
