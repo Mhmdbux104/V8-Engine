@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92201e0e_507966b1",
+        "filename": "BUILD.gn",
+        "patchSetId": 76
+      },
+      "lineNbr": 3070,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-29T11:59:11Z",
+      "side": 1,
+      "message": "Can we please have build configs for ANTLR as source_set in third_party/antlr4/BUILD.gn and have that as dependency?",
+      "range": {
+        "startLine": 3070,
+        "startChar": 6,
+        "endLine": 3070,
+        "endChar": 74
+      },
+      "revId": "66a287cc5d330830b68c29d0fc3dce03d946878f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
