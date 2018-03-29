@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "aef1055c_4f400821",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4265,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-29T02:02:47Z",
+      "side": 1,
+      "message": "You\u0027re right! Good catch!\nI have added the following after installing this function, to update the regexp_prototype_map\n\n```\nnative_context()-\u003eset_regexp_prototype_map(regexp_prototype-\u003emap());\n```",
+      "parentUuid": "3fce677c_41d30113",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b817aca_c71557f6",
         "filename": "src/bootstrapper.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65735645_64f950d2",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4286,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-29T02:02:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b817aca_c71557f6",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "aa4a42cc_84804dc7",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-29T02:02:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2db7bdab_c3cf9bbe",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4988296_51002ca8",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 4
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "2cd285bc_19a344cd",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-29T02:02:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4988296_51002ca8",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c6898f6_56747e58",
         "filename": "src/builtins/builtins-regexp-gen.h",
         "patchSetId": 4
@@ -84,6 +156,24 @@
       "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88fb345a_83db840f",
+        "filename": "src/builtins/builtins-regexp-gen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-29T02:02:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c6898f6_56747e58",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "817459e9_fbc9b8d0",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-29T02:02:47Z",
+      "side": 1,
+      "message": "I need it because it\u0027s used here: https://cs.chromium.org/chromium/src/v8/src/compiler/code-assembler.h?l\u003d250\u0026rcl\u003d86ddc1d46246deae69db8ea992c85921dc159c1b\n... which kinda warps my mind.",
+      "parentUuid": "50fe84dd_a5d1cd5e",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6733eb06_d08c4262",
         "filename": "src/heap-symbols.h",
         "patchSetId": 4
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "03f300fc_fa5c408d",
+        "filename": "src/heap-symbols.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-29T02:02:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6733eb06_d08c4262",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d805329_e3528d5a",
         "filename": "src/objects-inl.h",
         "patchSetId": 4
@@ -149,6 +275,24 @@
       "writtenOn": "2018-03-28T15:02:32Z",
       "side": 1,
       "message": "Is this needed? If possible, I\u0027d prefer explicitly including this file at use-sites.",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03738a15_9c7c86c7",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-29T02:02:47Z",
+      "side": 1,
+      "message": "It\u0027s needed for https://cs.chromium.org/chromium/src/v8/src/objects-inl.h?l\u003d163-168\u0026rcl\u003d86ddc1d46246deae69db8ea992c85921dc159c1b\n\nSince the TYPE_CHECKER is defined in the \"js-regexp-string-iterator-inl.h\"",
+      "parentUuid": "2d805329_e3528d5a",
       "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -172,6 +316,24 @@
     },
     {
       "key": {
+        "uuid": "f5f72e72_56c29842",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-29T02:02:47Z",
+      "side": 1,
+      "message": "Done, renamed to regexp.",
+      "parentUuid": "77775943_400d8578",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34ff6758_8e8ab216",
         "filename": "src/objects.cc",
         "patchSetId": 4
@@ -186,6 +348,24 @@
       "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01bff3d0_53ed135e",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-29T02:02:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ff6758_8e8ab216",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -206,6 +386,24 @@
     },
     {
       "key": {
+        "uuid": "d1eaa90e_e77ffbe6",
+        "filename": "src/objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3175,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-29T02:02:47Z",
+      "side": 1,
+      "message": "Removed.  It was for bootstrapper SimpleInstallFunction, but as you commented, we can just use the default value and then this is no longer needed.\nThanks.",
+      "parentUuid": "546f1c84_cbb26691",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6073fc5d_8c833421",
         "filename": "src/objects/js-regexp-string-iterator.h",
         "patchSetId": 4
@@ -220,6 +418,24 @@
       "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77572077_a7f65a3b",
+        "filename": "src/objects/js-regexp-string-iterator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-29T02:02:47Z",
+      "side": 1,
+      "message": "Thanks for the insights! Renamed inobject -\u003e internal.",
+      "parentUuid": "6073fc5d_8c833421",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -240,6 +456,24 @@
     },
     {
       "key": {
+        "uuid": "523c4166_ab1de158",
+        "filename": "src/objects/js-regexp-string-iterator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-29T02:02:47Z",
+      "side": 1,
+      "message": "Done. Renamed to be closer to the spec, so iterating_regexp and iterating_string.",
+      "parentUuid": "6b4bc8d6_a85b1ce2",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44caa1a2_efdafa10",
         "filename": "test/mjsunit/harmony/string-matchAll.js",
         "patchSetId": 4
@@ -251,6 +485,24 @@
       "writtenOn": "2018-03-28T15:02:32Z",
       "side": 1,
       "message": "This is my main objection against the \u0027matchAll\u0027 name. I can already see the stack overflow threads asking why matchAll doesn\u0027t also return \u0027b\u0027 in this case. Anyways, moving on..",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ae4d0f8_8f818822",
+        "filename": "test/mjsunit/harmony/string-matchAll.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-29T02:02:47Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "44caa1a2_efdafa10",
       "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -271,6 +523,24 @@
       "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5f673fd_8210c411",
+        "filename": "test/mjsunit/harmony/string-matchAll.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-29T02:02:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01087482_5fc46324",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
