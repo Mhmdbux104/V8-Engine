@@ -2975,6 +2975,8 @@ bool Isolate::Init(StartupDeserializer* des) {
   interpreter_ = new interpreter::Interpreter(this);
   compiler_dispatcher_ =
       new CompilerDispatcher(this, V8::GetCurrentPlatform(), FLAG_stack_size);
+  shared_to_trampoline_ =
+      new IdentityMap<Code*, FreeStoreAllocationPolicy>(&heap_);
 
 #ifdef V8_EMBEDDED_BUILTINS
 #ifdef V8_MULTI_SNAPSHOTS

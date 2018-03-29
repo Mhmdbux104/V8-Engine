@@ -870,7 +870,7 @@ static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
 #define JUMP_IF_EQUAL(NAME)                                             \
   __ cmpb(bytecode,                                                     \
           Immediate(static_cast<int>(interpreter::Bytecode::k##NAME))); \
-  __ j(equal, if_return, Label::kNear);
+  __ j(equal, if_return, Label::kFar);
   RETURN_BYTECODE_LIST(JUMP_IF_EQUAL)
 #undef JUMP_IF_EQUAL
 
@@ -1202,7 +1202,16 @@ static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
   Smi* interpreter_entry_return_pc_offset(
       masm->isolate()->heap()->interpreter_entry_return_pc_offset());
   DCHECK_NE(interpreter_entry_return_pc_offset, Smi::kZero);
-  __ Move(rbx, BUILTIN_CODE(masm->isolate(), InterpreterEntryTrampoline));
+  __ movp(rbx, Operand(rbp, StandardFrameConstants::kFunctionOffset));
+  __ movp(rbx, FieldOperand(rbx, JSFunction::kSharedFunctionInfoOffset));
+  {
+    FrameScope frame(masm, StackFrame::INTERNAL);
+    __ Push(kReturnRegister0);
+    __ Push(rbx);
+    __ CallRuntime(Runtime::kGetInterpreterTrampoline);
+    __ Move(rbx, kReturnRegister0);
+    __ Pop(kReturnRegister0);
+  }
   __ addp(rbx, Immediate(interpreter_entry_return_pc_offset->value() +
                          Code::kHeaderSize - kHeapObjectTag));
   __ Push(rbx);
@@ -1288,7 +1297,7 @@ void Builtins::Generate_CompileLazyDeoptimizedCode(MacroAssembler* masm) {
   Generate_CompileLazy(masm);
 }
 
-static void GetSharedFunctionInfoCode(MacroAssembler* masm, Register sfi_data,
+static void GetSharedFunctionInfoCode(MacroAssembler* masm, Register sfi,
                                       Register scratch1) {
   // Figure out the SFI's code object.
   Label done;
@@ -1298,13 +1307,15 @@ static void GetSharedFunctionInfoCode(MacroAssembler* masm, Register sfi_data,
   Label check_is_pre_parsed_scope_data;
   Label check_is_function_template_info;
 
+  Register sfi_data = kScratchRegister;
+  __ movp(sfi_data, FieldOperand(sfi, SharedFunctionInfo::kFunctionDataOffset));
   Register data_type = scratch1;
 
   // IsSmi: Is builtin
   __ JumpIfNotSmi(sfi_data, &check_is_bytecode_array);
   __ Move(scratch1, ExternalReference::builtins_address(masm->isolate()));
   SmiIndex index = masm->SmiToIndex(sfi_data, sfi_data, kPointerSizeLog2);
-  __ movp(sfi_data, Operand(scratch1, index.reg, index.scale, 0));
+  __ movp(sfi, Operand(scratch1, index.reg, index.scale, 0));
   __ j(always, &done);
 
   // Get map for subsequent checks.
@@ -1315,7 +1326,12 @@ static void GetSharedFunctionInfoCode(MacroAssembler* masm, Register sfi_data,
   // IsBytecodeArray: Interpret bytecode
   __ cmpw(data_type, Immediate(BYTECODE_ARRAY_TYPE));
   __ j(not_equal, &check_is_code);
-  __ Move(sfi_data, BUILTIN_CODE(masm->isolate(), InterpreterEntryTrampoline));
+  {
+    FrameScope frame(masm, StackFrame::INTERNAL);
+    __ Push(sfi);
+    __ CallRuntime(Runtime::kGetInterpreterTrampoline);
+    __ Move(sfi, kReturnRegister0);
+  }
   __ j(always, &done);
 
   // IsCode: Run code
@@ -1327,14 +1343,14 @@ static void GetSharedFunctionInfoCode(MacroAssembler* masm, Register sfi_data,
   __ bind(&check_is_fixed_array);
   __ cmpw(data_type, Immediate(FIXED_ARRAY_TYPE));
   __ j(not_equal, &check_is_pre_parsed_scope_data);
-  __ Move(sfi_data, BUILTIN_CODE(masm->isolate(), InstantiateAsmJs));
+  __ Move(sfi, BUILTIN_CODE(masm->isolate(), InstantiateAsmJs));
   __ j(always, &done);
 
   // IsPreParsedScopeData: Compile lazy
   __ bind(&check_is_pre_parsed_scope_data);
   __ cmpw(data_type, Immediate(TUPLE2_TYPE));
   __ j(not_equal, &check_is_function_template_info);
-  __ Move(sfi_data, BUILTIN_CODE(masm->isolate(), CompileLazy));
+  __ Move(sfi, BUILTIN_CODE(masm->isolate(), CompileLazy));
   __ j(always, &done);
 
   // IsFunctionTemplateInfo: API call
@@ -1343,7 +1359,7 @@ static void GetSharedFunctionInfoCode(MacroAssembler* masm, Register sfi_data,
     __ cmpw(data_type, Immediate(FUNCTION_TEMPLATE_INFO_TYPE));
     __ Check(equal, AbortReason::kInvalidSharedFunctionInfoData);
   }
-  __ Move(sfi_data, BUILTIN_CODE(masm->isolate(), HandleApiCall));
+  __ Move(sfi, BUILTIN_CODE(masm->isolate(), HandleApiCall));
 
   __ bind(&done);
 }
@@ -1373,8 +1389,13 @@ void Builtins::Generate_CompileLazy(MacroAssembler* masm) {
   // We found no optimized code. Infer the code object needed for the SFI.
   Register entry = rcx;
   __ movp(entry, FieldOperand(closure, JSFunction::kSharedFunctionInfoOffset));
-  __ movp(entry, FieldOperand(entry, SharedFunctionInfo::kFunctionDataOffset));
+  __ Push(rax);
+  __ Push(rdx);
+  __ Push(rdi);
   GetSharedFunctionInfoCode(masm, entry, rbx);
+  __ Pop(rdi);
+  __ Pop(rdx);
+  __ Pop(rax);
 
   // If code entry points to anything other than CompileLazy, install that.
   __ Move(rbx, masm->CodeObject());

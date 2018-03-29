@@ -6,6 +6,7 @@
 #define V8_OBJECTS_SHARED_FUNCTION_INFO_INL_H_
 
 #include "src/heap/heap-inl.h"
+#include "src/identity-map.h"
 #include "src/objects/scope-info.h"
 #include "src/objects/shared-function-info.h"
 
@@ -254,7 +255,14 @@ Code* SharedFunctionInfo::GetCode() const {
   } else if (data->IsBytecodeArray()) {
     // Having a bytecode array means we are a compiled, interpreted function.
     DCHECK(HasBytecodeArray());
-    return isolate->builtins()->builtin(Builtins::kInterpreterEntryTrampoline);
+    if (FLAG_interpreted_frames_native_stack) {
+      Code* code = *isolate->shared_to_trampoline()->Get(
+          Object::cast(const_cast<SharedFunctionInfo*>(this)));
+      DCHECK(code->IsCode());
+      DCHECK(code->is_interpreter_trampoline_builtin());
+      return code;
+    }
+    return *BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
   } else if (data->IsFixedArray()) {
     // Having a fixed array means we are an asm.js/wasm function.
     DCHECK(HasAsmWasmData());

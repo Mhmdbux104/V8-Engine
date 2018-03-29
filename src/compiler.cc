@@ -290,7 +290,7 @@ bool UseAsmWasm(FunctionLiteral* literal, bool asm_wasm_broken) {
 }
 
 void InstallUnoptimizedCode(CompilationInfo* compilation_info,
-                            Isolate* isolate) {
+                            ParseInfo* parse_info, Isolate* isolate) {
   Handle<SharedFunctionInfo> shared = compilation_info->shared_info();
   DCHECK_EQ(compilation_info->shared_info()->language_mode(),
             compilation_info->literal()->language_mode());
@@ -320,6 +320,25 @@ void InstallUnoptimizedCode(CompilationInfo* compilation_info,
     DCHECK(isolate->is_block_code_coverage());
     isolate->debug()->InstallCoverageInfo(compilation_info->shared_info(),
                                           compilation_info->coverage_info());
+  }
+  if (FLAG_interpreted_frames_native_stack) {
+    Handle<Code> trampoline = BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
+    Handle<Code> code = isolate->factory()->CopyCode(trampoline);
+    // shared->set_interpreter_trampoline(*code);
+    isolate->shared_to_trampoline()->Set(shared, *code);
+
+    Handle<Script> script = parse_info->script();
+    Handle<AbstractCode> abstract_code = Handle<AbstractCode>::cast(code);
+    int line_num = Script::GetLineNumber(script, shared->StartPosition()) + 1;
+    int column_num =
+        Script::GetColumnNumber(script, shared->StartPosition()) + 1;
+    String* script_name = script->name()->IsString()
+                              ? String::cast(script->name())
+                              : isolate->heap()->empty_string();
+    CodeEventListener::LogEventsAndTags log_tag = Logger::ToNativeByScript(
+        CodeEventListener::INTERPRETED_FUNCTION_TAG, *script);
+    PROFILE(isolate, CodeCreateEvent(log_tag, *abstract_code, *shared,
+                                     script_name, line_num, column_num));
   }
 }
 
@@ -361,7 +380,7 @@ CompilationJob::Status FinalizeUnoptimizedCompilationJob(CompilationJob* job,
 
   CompilationJob::Status status = job->FinalizeJob(isolate);
   if (status == CompilationJob::SUCCEEDED) {
-    InstallUnoptimizedCode(compilation_info, isolate);
+    InstallUnoptimizedCode(compilation_info, parse_info, isolate);
     CodeEventListener::LogEventsAndTags log_tag;
     if (parse_info->is_toplevel()) {
       log_tag = compilation_info->is_eval() ? CodeEventListener::EVAL_TAG

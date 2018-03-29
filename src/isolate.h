@@ -1289,6 +1289,11 @@ class Isolate {
 
   interpreter::Interpreter* interpreter() const { return interpreter_; }
 
+  inline IdentityMap<Code*, FreeStoreAllocationPolicy>* shared_to_trampoline()
+      const {
+    return shared_to_trampoline_;
+  }
+
   AccountingAllocator* allocator() { return allocator_; }
 
   CompilerDispatcher* compiler_dispatcher() const {
@@ -1587,6 +1592,8 @@ class Isolate {
   interpreter::Interpreter* interpreter_;
 
   CompilerDispatcher* compiler_dispatcher_;
+
+  IdentityMap<Code*, FreeStoreAllocationPolicy>* shared_to_trampoline_;
 
   typedef std::pair<InterruptCallback, void*> InterruptEntry;
   std::queue<InterruptEntry> api_interrupts_queue_;
