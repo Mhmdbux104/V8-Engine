@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a457767b_48f0d1f0",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-29T07:43:55Z",
+      "side": 1,
+      "message": "Can we initialize the string list before this and then use string list entries to initialize oddballs instead of const char literals? That would have avoided the issue that we did not have \"hole\" in the string list.\n\nAlso I don\u0027t think we would ever call toString on the hole, so I would actually feel better if we crash if we tried to, instead of printing \"hole\".",
+      "range": {
+        "startLine": 470,
+        "startChar": 62,
+        "endLine": 470,
+        "endChar": 71
+      },
+      "revId": "7d29adfbad3a3911a181a3e1659d7c7860cb34ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef7c47cb_3503ded0",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-29T07:43:55Z",
+      "side": 1,
+      "message": "Can we assert that we only allocate into RO_SPACE if Heap::deserialization_complete_ is true? We set deserialization_complete_ in NotifyDeserializationComplete when heap initialization is complete. The naming is a bit misleading since we also set it when initializing from scratch.\n\nPlease also consider asserting that we only allocate into RO_SPACE if Isolate::serializer_enabled_ is true. This way we would only allow allocating into read-only space when preparing for snapshot. During regular V8 startup we would only write into RO_SPACE from the deserializer.",
+      "range": {
+        "startLine": 332,
+        "startChar": 36,
+        "endLine": 332,
+        "endChar": 58
+      },
+      "revId": "7d29adfbad3a3911a181a3e1659d7c7860cb34ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

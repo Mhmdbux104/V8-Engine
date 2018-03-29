@@ -122,6 +122,24 @@
       "revId": "8cfe79aa2806ccc299820ffd707e410093a6de87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b304b4a_fb4a0016",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-29T07:43:55Z",
+      "side": 1,
+      "message": "We should gate it not on Isolate::serializer_enabled_, but Heap::deserialization_complete_. The latter is a bit of a misnomer, since we set it to true after heap has been initialized regardless of whether through deserialization or from scratch.\n\nNote that we use the term \"bootstrapping\" for initializing a context. In this case we are talking about \"heap setup\". Eventually we do want to put internalized strings created during bootstrapping into RO_SPACE as well, but that\u0027s a bit trickier. In no-snap builds we bootstrap from scratch, and any time during runtime, so putting things into RO_SPACE seems unsafe. In snapshot builds strings created during bootstrapping are shared between contexts as it is serialzied into the partial-snapshot-cache. These strings can be safely put into RO_SPACE, but I think it makes sense to put that logic into the serializer in the same place where we decide to put strings into the partial-snapshot-cache. Let\u0027s discuss these details next week.",
+      "parentUuid": "adb8231b_55934239",
+      "revId": "8cfe79aa2806ccc299820ffd707e410093a6de87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
