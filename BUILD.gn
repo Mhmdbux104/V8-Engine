@@ -3029,6 +3029,25 @@ config("antlr-compatibility") {
 }
 
 if (current_toolchain == v8_snapshot_toolchain) {
+  action("make_torque_parser") {
+    visibility = [ ":*" ]  # Only targets in this file can depend on this.
+
+    script = "tools/make-torque-parser.py"
+
+    inputs = [
+      "src/torque/Torque.g4",
+    ]
+
+    outputs = [
+      "$target_gen_dir/parser-time-stamp.txt",
+    ]
+
+    args = [
+      rebase_path("src/torque/Torque.g4", root_build_dir),
+      rebase_path("${target_gen_dir}/parser-time-stamp.txt", root_build_dir),
+    ]
+  }
+
   v8_executable("torque") {
     visibility = [ ":*" ]  # Only targets in this file can depend on this.
 
@@ -3375,6 +3394,7 @@ if (current_toolchain == v8_snapshot_toolchain) {
     ]
 
     deps = [
+      ":make_torque_parser",
       ":v8_libbase",
       "//build/config:exe_and_shlib_deps",
       "//build/win:default_exe_manifest",
