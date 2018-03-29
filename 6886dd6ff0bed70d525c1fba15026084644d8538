@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "919bfc6f_4a8efb3e",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2018-03-29T14:57:27Z",
+      "side": 1,
+      "message": "Don\u0027t you need to check target_os? When building the snapshot, we build a host binary, so current_os will be the host OS I think?",
+      "revId": "6886dd6ff0bed70d525c1fba15026084644d8538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
