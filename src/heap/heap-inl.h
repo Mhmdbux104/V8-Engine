@@ -173,7 +173,8 @@ AllocationResult Heap::AllocateOneByteInternalizedString(
   // Allocate string.
   HeapObject* result = nullptr;
   {
-    AllocationResult allocation = AllocateRaw(size, OLD_SPACE);
+    AllocationResult allocation =
+        AllocateRaw(size, isolate()->internalize_space());
     if (!allocation.To(&result)) return allocation;
   }
 
@@ -413,6 +414,12 @@ void Heap::OnMoveEvent(HeapObject* target, HeapObject* source,
   } else if (FLAG_fuzzer_gc_analysis) {
     ++allocations_count_;
   }
+}
+
+bool Heap::CanAllocateInReadOnlySpace() {
+  return !deserialization_complete_ &&
+         (isolate()->serializer_enabled() ||
+          !isolate()->initialized_from_snapshot());
 }
 
 void Heap::UpdateAllocationsHash(HeapObject* object) {
