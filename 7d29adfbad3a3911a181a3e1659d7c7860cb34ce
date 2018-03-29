@@ -45,6 +45,30 @@
       "revId": "7d29adfbad3a3911a181a3e1659d7c7860cb34ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b823c36f_8af6751a",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-29T07:53:31Z",
+      "side": 1,
+      "message": "I would prefer we wrote the same objects into the RO_SPACE when building the snapshot or when running a nosnap build. Agreed we shouldn\u0027t be writing anything into RO_SPACE while deserializing though.",
+      "parentUuid": "ef7c47cb_3503ded0",
+      "range": {
+        "startLine": 332,
+        "startChar": 36,
+        "endLine": 332,
+        "endChar": 58
+      },
+      "revId": "7d29adfbad3a3911a181a3e1659d7c7860cb34ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
