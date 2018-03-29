@@ -92,13 +92,14 @@ class V8_EXPORT_PRIVATE StackGuard final {
   // it has been set up.
   void ClearThread(const ExecutionAccess& lock);
 
-#define INTERRUPT_LIST(V)                       \
-  V(DEBUGBREAK, DebugBreak, 0)                  \
-  V(TERMINATE_EXECUTION, TerminateExecution, 1) \
-  V(GC_REQUEST, GC, 2)                          \
-  V(INSTALL_CODE, InstallCode, 3)               \
-  V(API_INTERRUPT, ApiInterrupt, 4)             \
-  V(DEOPT_MARKED_ALLOCATION_SITES, DeoptMarkedAllocationSites, 5)
+#define INTERRUPT_LIST(V)                                         \
+  V(DEBUGBREAK, DebugBreak, 0)                                    \
+  V(TERMINATE_EXECUTION, TerminateExecution, 1)                   \
+  V(GC_REQUEST, GC, 2)                                            \
+  V(INSTALL_CODE, InstallCode, 3)                                 \
+  V(API_INTERRUPT, ApiInterrupt, 4)                               \
+  V(DEOPT_MARKED_ALLOCATION_SITES, DeoptMarkedAllocationSites, 5) \
+  V(SAB_CONTEXT_SWITCH, SharedArrayBufferContextSwitch, 6)
 
 #define V(NAME, Name, id)                                                    \
   inline bool Check##Name() { return CheckInterrupt(NAME); }                 \
