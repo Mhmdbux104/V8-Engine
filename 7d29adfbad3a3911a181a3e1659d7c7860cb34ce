@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "27a93cd7_0e00da10",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-03-29T11:27:40Z",
+      "side": 1,
+      "message": "Yes I think we could use the string list entries here directly.\n\nDon\u0027t we print the hole string as part of debugging? E.g. gdb\u003e job \u003chole object\u003e.\n\n(To give the full context, the issue with the hole string was that it got created in OLD_SPACE as not in the string table. As it was never referenced by anything other than its Oddball, when we GC\u0027ed, it deleted the hole string as nothing referenced it (RO_SPACE is not scanned). This left a FreeSpace object in OLD_SPACE, which hit the !Filler DCHECK in the serializer.).",
+      "parentUuid": "a457767b_48f0d1f0",
+      "range": {
+        "startLine": 470,
+        "startChar": 62,
+        "endLine": 470,
+        "endChar": 71
+      },
+      "revId": "7d29adfbad3a3911a181a3e1659d7c7860cb34ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef7c47cb_3503ded0",
         "filename": "src/heap/spaces-inl.h",
         "patchSetId": 17
@@ -117,6 +141,30 @@
       "revId": "7d29adfbad3a3911a181a3e1659d7c7860cb34ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee8a5130_3d725f4b",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-03-29T11:27:40Z",
+      "side": 1,
+      "message": "On x86.64 this function isn\u0027t actually called very often, so whatever check we add needs to go in AllocateRawUnaligned as well.\n\nVery happy with the first check. The second check fails for nosnap builds.\n\nSo I\u0027ve gone with the equivalent of:\n\nDCHECK_IMPLIES(identity() \u003d\u003d RO_SPACE,\n               heap()-\u003eisolate()-\u003eserializer_enabled() ||\n               !heap()-\u003eisolate()-\u003einitialized_from_snapshot());\n\nI\u0027ve wrapped up all the checks in Heap::ReadOnlyAllocationAllowed().",
+      "parentUuid": "51adf092_b57e543c",
+      "range": {
+        "startLine": 332,
+        "startChar": 36,
+        "endLine": 332,
+        "endChar": 58
+      },
+      "revId": "7d29adfbad3a3911a181a3e1659d7c7860cb34ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
