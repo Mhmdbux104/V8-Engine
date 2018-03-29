@@ -93,6 +93,30 @@
       "revId": "7d29adfbad3a3911a181a3e1659d7c7860cb34ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51adf092_b57e543c",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-29T08:28:02Z",
+      "side": 1,
+      "message": "Fair enough, but it would be good to keep the process as similar as possible between the two (even if the mksnapshot allocated more objects before sealing up the RO_SPACE).",
+      "parentUuid": "527ccbc0_a3d46dc0",
+      "range": {
+        "startLine": 332,
+        "startChar": 36,
+        "endLine": 332,
+        "endChar": 58
+      },
+      "revId": "7d29adfbad3a3911a181a3e1659d7c7860cb34ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
