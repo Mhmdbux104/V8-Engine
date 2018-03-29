@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea88d792_f45f8ff6",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-03-29T12:56:31Z",
+      "side": 1,
+      "message": "please use here li macro since the idea is to load immediate to tmp",
+      "revId": "cfa785c3d295c6837cd84bf15e66698b6a610d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
