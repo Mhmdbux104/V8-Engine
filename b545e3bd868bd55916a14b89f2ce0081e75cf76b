@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "680b4c79_e36c19e2",
+        "filename": "BUILD.gn",
+        "patchSetId": 77
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-29T12:32:58Z",
+      "side": 1,
+      "message": "This could also be made into a source_set that is part of deps, which in turn depends on :run_torque. That would mirror v8_source_set(\"v8_snapshot\")",
+      "revId": "b545e3bd868bd55916a14b89f2ce0081e75cf76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b383f992_64597194",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 77
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-29T12:32:58Z",
+      "side": 1,
+      "message": "Probably should remove these whitespaces.\n\n.tq should be added to tools/presubmit.py into RELEVANT_EXTENSIONS",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 8
+      },
+      "revId": "b545e3bd868bd55916a14b89f2ce0081e75cf76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
