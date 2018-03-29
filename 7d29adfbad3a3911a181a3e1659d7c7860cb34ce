@@ -69,6 +69,30 @@
       "revId": "7d29adfbad3a3911a181a3e1659d7c7860cb34ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "527ccbc0_a3d46dc0",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-29T08:07:53Z",
+      "side": 1,
+      "message": "I don\u0027t think we can guarantee that RO_SPACE contains the same objects for nosnap and snap builds. The delta are objects referenced by and shared between native contexts. In a no-snap build we create these objects during bootstrapping, which can be any time at runtime when we create a new native context, nothing is shared between native contexts. In a snapshot build we create the objects during deserialization of the startup snapshot as part of the partial-snapshot-cache, and native contexts share them (strings, SFIs, accessor infos etc.).\n\nSo in a snapshot build we can put more stuff into the RO_SPACE than no-snap builds. The logic for this would live in the serializer, where we encode the space for every serialized object in AllocatorT::Allocate.",
+      "parentUuid": "b823c36f_8af6751a",
+      "range": {
+        "startLine": 332,
+        "startChar": 36,
+        "endLine": 332,
+        "endChar": 58
+      },
+      "revId": "7d29adfbad3a3911a181a3e1659d7c7860cb34ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
