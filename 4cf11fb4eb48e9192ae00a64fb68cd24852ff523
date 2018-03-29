@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9738db9e_90f0faea",
+        "filename": "src/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2018-03-29T16:24:58Z",
+      "side": 1,
+      "message": "Not sure how to check this without dereferencing JSFunction/the trampoline... Any suggestions?",
+      "parentUuid": "328a9330_fd4d89d9",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 5
+      },
+      "revId": "4cf11fb4eb48e9192ae00a64fb68cd24852ff523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec0736e8_4608aca5",
         "filename": "src/interpreter/interpreter.cc",
         "patchSetId": 3
