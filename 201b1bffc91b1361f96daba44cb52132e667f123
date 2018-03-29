@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa992e3d_15c4e717",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2242,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-03-29T06:40:08Z",
+      "side": 1,
+      "message": "Could we put this check into JSConstructStubGeneric, similar to how we check for derived class constructors? This way we could just unconditionally jump to JSConstructStubGeneric here (or even make that into ConstructFunction). Or is this something that should be done in a follow-up CL?",
+      "revId": "201b1bffc91b1361f96daba44cb52132e667f123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f232c99_e287a667",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-03-29T06:40:08Z",
+      "side": 1,
+      "message": "Nit: This should be CalculateConstructAsBuiltin() as per naming convention.",
+      "revId": "201b1bffc91b1361f96daba44cb52132e667f123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
