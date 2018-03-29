@@ -140,6 +140,24 @@
       "revId": "8cfe79aa2806ccc299820ffd707e410093a6de87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a850080_2af37cf0",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-29T07:50:32Z",
+      "side": 1,
+      "message": "I agree with Yang\u0027s comment, although can we rename DeserializationComplete to something more appropriate (can be a pre or followup CL).",
+      "parentUuid": "2b304b4a_fb4a0016",
+      "revId": "8cfe79aa2806ccc299820ffd707e410093a6de87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
