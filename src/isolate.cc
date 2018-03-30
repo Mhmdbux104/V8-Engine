@@ -2484,6 +2484,8 @@ Isolate::Isolate(bool enable_serializer)
       store_stub_cache_(nullptr),
       deoptimizer_data_(nullptr),
       deoptimizer_lazy_throw_(false),
+      sab_accessor_(false),
+      has_sab_access_(false),
       materialized_object_store_(nullptr),
       capture_stack_trace_for_uncaught_exceptions_(false),
       stack_trace_for_uncaught_exceptions_frame_limit_(0),
@@ -2607,6 +2609,8 @@ void Isolate::TearDown() {
 
   // Restore the previous current isolate.
   SetIsolateThreadLocals(saved_isolate, saved_data);
+
+  i::FutexEmulation::ThreadShutdown(this);
 }
 
 

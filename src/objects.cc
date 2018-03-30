@@ -39,6 +39,7 @@
 #include "src/field-index.h"
 #include "src/field-type.h"
 #include "src/frames-inl.h"
+#include "src/futex-emulation.h"
 #include "src/globals.h"
 #include "src/ic/ic.h"
 #include "src/identity-map.h"
@@ -19120,6 +19121,10 @@ void JSArrayBuffer::Setup(Handle<JSArrayBuffer> array_buffer, Isolate* isolate,
   array_buffer->set_is_neuterable(shared == SharedFlag::kNotShared);
   array_buffer->set_is_shared(shared == SharedFlag::kShared);
   array_buffer->set_is_wasm_memory(is_wasm_memory);
+
+  if (shared == SharedFlag::kShared) {
+    i::FutexEmulation::CreatedSharedArrayBuffer(isolate);
+  }
 
   Handle<Object> heap_byte_length =
       isolate->factory()->NewNumberFromSize(byte_length);

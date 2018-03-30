@@ -7,6 +7,7 @@
 #include <limits>
 
 #include "src/base/macros.h"
+#include "src/base/platform/platform.h"
 #include "src/base/platform/time.h"
 #include "src/conversions.h"
 #include "src/handles-inl.h"
@@ -16,20 +17,42 @@
 namespace v8 {
 namespace internal {
 
+class SABContextSwitcher : public base::Thread {
+ public:
+  SABContextSwitcher()
+      : Thread(Options("SABContextSwitcher")), isolate_(nullptr) {}
+  void Run() {
+    for (;;) {
+      base::OS::Sleep(base::TimeDelta::FromMilliseconds(4));
+      Isolate* isolate = isolate_;
+      if (isolate != nullptr) {
+        isolate->stack_guard()->RequestSharedArrayBufferContextSwitch();
+      }
+    }
+  }
+  void set_isolate(Isolate* isolate) { isolate_ = isolate; }
+
+ private:
+  Isolate* isolate_;
+};
+
 base::LazyMutex FutexEmulation::mutex_ = LAZY_MUTEX_INITIALIZER;
 base::LazyInstance<FutexWaitList>::type FutexEmulation::wait_list_ =
     LAZY_INSTANCE_INITIALIZER;
-
+base::LazySemaphore<1>::type FutexEmulation::sab_access_ =
+    LAZY_SEMAPHORE_INITIALIZER;
+SABContextSwitcher* FutexEmulation::sab_context_switcher_ = nullptr;
 
 void FutexWaitListNode::NotifyWake() {
   // Lock the FutexEmulation mutex before notifying. We know that the mutex
   // will have been unlocked if we are currently waiting on the condition
   // variable.
   //
-  // The mutex may also not be locked if the other thread is currently handling
-  // interrupts, or if FutexEmulation::Wait was just called and the mutex
-  // hasn't been locked yet. In either of those cases, we set the interrupted
-  // flag to true, which will be tested after the mutex is re-locked.
+  // The mutex may also not be locked if the other thread is currently
+  // handling interrupts, or if FutexEmulation::Wait was just called and the
+  // mutex hasn't been locked yet. In either of those cases, we set the
+  // interrupted flag to true, which will be tested after the mutex is
+  // re-locked.
   base::LockGuard<base::Mutex> lock_guard(FutexEmulation::mutex_.Pointer());
   if (waiting_) {
     cond_.NotifyOne();
@@ -37,9 +60,7 @@ void FutexWaitListNode::NotifyWake() {
   }
 }
 
-
 FutexWaitList::FutexWaitList() : head_(nullptr), tail_(nullptr) {}
-
 
 void FutexWaitList::AddNode(FutexWaitListNode* node) {
   DCHECK(node->prev_ == nullptr && node->next_ == nullptr);
@@ -53,7 +74,6 @@ void FutexWaitList::AddNode(FutexWaitListNode* node) {
   node->next_ = nullptr;
   tail_ = node;
 }
-
 
 void FutexWaitList::RemoveNode(FutexWaitListNode* node) {
   if (node->prev_) {
@@ -70,7 +90,6 @@ void FutexWaitList::RemoveNode(FutexWaitListNode* node) {
 
   node->prev_ = node->next_ = nullptr;
 }
-
 
 Object* FutexEmulation::Wait(Isolate* isolate,
                              Handle<JSArrayBuffer> array_buffer, size_t addr,
@@ -120,6 +139,8 @@ Object* FutexEmulation::Wait(Isolate* isolate,
 
   Object* result;
 
+  i::FutexEmulation::PrepareToWait(isolate);
+
   while (true) {
     bool interrupted = node->interrupted_;
     node->interrupted_ = false;
@@ -135,8 +156,8 @@ Object* FutexEmulation::Wait(Isolate* isolate,
     // 2) After interrupted has been checked here, but before mutex_ is
     //    acquired: interrupted is checked again below, with mutex_ locked.
     //    Because the wakeup signal also acquires mutex_, we know it will not
-    //    be able to notify until mutex_ is released below, when waiting on the
-    //    condition variable.
+    //    be able to notify until mutex_ is released below, when waiting on
+    //    the condition variable.
     // 3) After the mutex is released in the call to WaitFor(): this
     // notification will wake up the condition variable. node->waiting() will
     // be false, so we'll loop and then check interrupts.
@@ -184,6 +205,10 @@ Object* FutexEmulation::Wait(Isolate* isolate,
   wait_list_.Pointer()->RemoveNode(node);
   node->waiting_ = false;
 
+  mutex_.Pointer()->Unlock();
+  i::FutexEmulation::ResumeFromWait(isolate);
+  mutex_.Pointer()->Lock();
+
   return result;
 }
 
@@ -213,6 +238,56 @@ Object* FutexEmulation::Wake(Isolate* isolate,
   return Smi::FromInt(waiters_woken);
 }
 
+void FutexEmulation::CreatedSharedArrayBuffer(Isolate* isolate) {
+  if (FLAG_single_threaded_sabs) {
+    if (!isolate->sab_accessor()) {
+      sab_access_.Pointer()->Wait();
+      if (sab_context_switcher_ == nullptr) {
+        sab_context_switcher_ = new SABContextSwitcher;
+        sab_context_switcher_->Start();
+      }
+      sab_context_switcher_->set_isolate(isolate);
+      isolate->set_sab_accessor(true);
+      isolate->set_has_sab_access(true);
+    }
+  }
+}
+
+void FutexEmulation::YieldExecution(Isolate* isolate) {
+  PrepareToWait(isolate);
+  ResumeFromWait(isolate);
+}
+
+void FutexEmulation::PrepareToWait(Isolate* isolate) {
+  if (FLAG_single_threaded_sabs) {
+    DCHECK(isolate->sab_accessor());
+    if (isolate->has_sab_access()) {
+      sab_context_switcher_->set_isolate(nullptr);
+      isolate->set_has_sab_access(false);
+      sab_access_.Pointer()->Signal();
+    }
+  }
+}
+
+void FutexEmulation::ResumeFromWait(Isolate* isolate) {
+  if (FLAG_single_threaded_sabs) {
+    DCHECK(isolate->sab_accessor());
+    sab_access_.Pointer()->Wait();
+    sab_context_switcher_->set_isolate(isolate);
+    isolate->set_has_sab_access(true);
+  }
+}
+
+void FutexEmulation::ThreadShutdown(Isolate* isolate) {
+  if (FLAG_single_threaded_sabs) {
+    if (isolate->sab_accessor()) {
+      PrepareToWait(isolate);
+    }
+    if (isolate->has_sab_access()) {
+      isolate->set_has_sab_access(false);
+    }
+  }
+}
 
 Object* FutexEmulation::NumWaitersForTesting(Isolate* isolate,
                                              Handle<JSArrayBuffer> array_buffer,
