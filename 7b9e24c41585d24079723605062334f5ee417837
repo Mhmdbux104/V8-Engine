@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "283e0fdd_d44c7672",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2018-03-30T20:31:41Z",
+      "side": 1,
+      "message": "Maybe a little more detail in the commit message? (plus capitalize)\nLooks to do more than just turn a thing on.",
+      "revId": "7b9e24c41585d24079723605062334f5ee417837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a26be851_f4785070",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2018-03-30T20:31:41Z",
+      "side": 1,
+      "message": "We should start a separate conversation on if it\u0027s so great to round these up to powers of 2 on 32-bit systems. That\u0027ll have issues vs asm.js in terms of adoption.",
+      "revId": "7b9e24c41585d24079723605062334f5ee417837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
