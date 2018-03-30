@@ -247,7 +247,7 @@ Heap::Heap()
   set_encountered_weak_collections(Smi::kZero);
   // Put a dummy entry in the remembered pages so we can find the list the
   // minidump even if there are no real unmapped pages.
-  RememberUnmappedPage(nullptr, false);
+  RememberUnmappedPage(0, false);
 }
 
 size_t Heap::MaxReserved() {
@@ -2974,7 +2974,8 @@ AllocationResult Heap::AllocateBytecodeArray(int length,
   instance->set_constant_pool(constant_pool);
   instance->set_handler_table(empty_byte_array());
   instance->set_source_position_table(empty_byte_array());
-  CopyBytes(instance->GetFirstBytecodeAddress(), raw_bytecodes, length);
+  CopyBytes(reinterpret_cast<byte*>(instance->GetFirstBytecodeAddress()),
+            raw_bytecodes, length);
   instance->clear_padding();
 
   return result;
@@ -3217,10 +3218,10 @@ AllocationResult Heap::AllocateFixedTypedArray(int length,
                                    SKIP_WRITE_BARRIER);
   FixedTypedArrayBase* elements = FixedTypedArrayBase::cast(object);
   elements->set_base_pointer(elements, SKIP_WRITE_BARRIER);
-  elements->set_external_pointer(
+  elements->set_external_pointer(reinterpret_cast<void*>(
       ExternalReference::fixed_typed_array_base_data_offset(isolate())
           .address(),
-      SKIP_WRITE_BARRIER);
+      SKIP_WRITE_BARRIER));
   elements->set_length(length);
   if (initialize) memset(elements->DataPtr(), 0, elements->DataSize());
   return elements;
@@ -4115,7 +4116,8 @@ AllocationResult Heap::AllocateFeedbackMetadata(int slot_count) {
 
   // Initialize the data section to 0.
   int data_size = size - FeedbackMetadata::kHeaderSize;
-  byte* data_start = result->address() + FeedbackMetadata::kHeaderSize;
+  byte* data_start = reinterpret_cast<byte*>(result->address() +
+                                             FeedbackMetadata::kHeaderSize);
   memset(data_start, 0, data_size);
   return result;
 }
@@ -5116,8 +5118,7 @@ void Heap::ZapFromSpace() {
        PageRange(new_space_->FromSpaceStart(), new_space_->FromSpaceEnd())) {
     for (Address cursor = page->area_start(), limit = page->area_end();
          cursor < limit; cursor += kPointerSize) {
-      Memory::Address_at(cursor) =
-          reinterpret_cast<Address>(kFromSpaceZapValue);
+      Memory::Address_at(cursor) = static_cast<Address>(kFromSpaceZapValue);
     }
   }
 }
@@ -6665,15 +6666,13 @@ void Heap::ExternalStringTable::TearDown() {
 
 
 void Heap::RememberUnmappedPage(Address page, bool compacted) {
-  uintptr_t p = reinterpret_cast<uintptr_t>(page);
   // Tag the page pointer to make it findable in the dump file.
   if (compacted) {
-    p ^= 0xC1EAD & (Page::kPageSize - 1);  // Cleared.
+    page ^= 0xC1EAD & (Page::kPageSize - 1);  // Cleared.
   } else {
-    p ^= 0x1D1ED & (Page::kPageSize - 1);  // I died.
+    page ^= 0x1D1ED & (Page::kPageSize - 1);  // I died.
   }
-  remembered_unmapped_pages_[remembered_unmapped_pages_index_] =
-      reinterpret_cast<Address>(p);
+  remembered_unmapped_pages_[remembered_unmapped_pages_index_] = page;
   remembered_unmapped_pages_index_++;
   remembered_unmapped_pages_index_ %= kRememberedUnmappedPages;
 }

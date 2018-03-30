@@ -44,19 +44,19 @@ class CWasmEntryArgTester {
   }
 
   template <typename... Rest>
-  void WriteToBuffer(uint8_t* buf, Rest... rest) {
+  void WriteToBuffer(Address buf, Rest... rest) {
     static_assert(sizeof...(rest) == 0, "this is the base case");
   }
 
   template <typename First, typename... Rest>
-  void WriteToBuffer(uint8_t* buf, First first, Rest... rest) {
+  void WriteToBuffer(Address buf, First first, Rest... rest) {
     WriteUnalignedValue(buf, first);
     WriteToBuffer(buf + sizeof(first), rest...);
   }
 
   void CheckCall(Args... args) {
     std::vector<uint8_t> arg_buffer(sizeof...(args) * 8);
-    WriteToBuffer(arg_buffer.data(), args...);
+    WriteToBuffer(reinterpret_cast<Address>(arg_buffer.data()), args...);
 
     Handle<Object> receiver = isolate_->factory()->undefined_value();
     Handle<Object> buffer_obj(reinterpret_cast<Object*>(arg_buffer.data()),
@@ -69,7 +69,7 @@ class CWasmEntryArgTester {
                                     ->get();
     Handle<Object> call_args[]{
         Handle<Object>::cast(isolate_->factory()->NewForeign(
-            wasm_code_->instructions().start(), TENURED)),
+            wasm_code_->instruction_start(), TENURED)),
         handle(reinterpret_cast<Object*>(wasm_context), isolate_), buffer_obj};
     static_assert(
         arraysize(call_args) == compiler::CWasmEntryParameters::kNumParameters,
@@ -82,7 +82,8 @@ class CWasmEntryArgTester {
     CHECK_EQ(0, Smi::ToInt(*return_obj.ToHandleChecked()));
 
     // Check the result.
-    ReturnType result = ReadUnalignedValue<ReturnType>(arg_buffer.data());
+    ReturnType result = ReadUnalignedValue<ReturnType>(
+        reinterpret_cast<Address>(arg_buffer.data()));
     ReturnType expected = expected_fn_(args...);
     if (std::is_floating_point<ReturnType>::value) {
       CHECK_DOUBLE_EQ(expected, result);

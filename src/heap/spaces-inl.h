@@ -171,7 +171,7 @@ size_t PagedSpace::RelinkFreeListCategories(Page* page) {
 }
 
 bool PagedSpace::TryFreeLast(HeapObject* object, int object_size) {
-  if (allocation_info_.top() != nullptr) {
+  if (allocation_info_.top() != 0) {
     const Address object_address = object->address();
     if ((allocation_info_.top() - object_size) == object_address) {
       allocation_info_.set_top(object_address);
@@ -355,7 +355,7 @@ AllocationResult PagedSpace::AllocateRaw(int size_in_bytes,
       SupportsInlineAllocation()) {
     // Generated code decreased the top() pointer to do folded allocations.
     // The top_on_previous_step_ can be one byte beyond the current page.
-    DCHECK_NOT_NULL(top());
+    DCHECK_NE(top(), 0);
     DCHECK_EQ(Page::FromAllocationAreaAddress(top()),
               Page::FromAllocationAreaAddress(top_on_previous_step_ - 1));
     top_on_previous_step_ = top();
@@ -395,7 +395,8 @@ AllocationResult NewSpace::AllocateRawAligned(int size_in_bytes,
   int filler_size = Heap::GetFillToAlign(top, alignment);
   int aligned_size_in_bytes = size_in_bytes + filler_size;
 
-  if (allocation_info_.limit() - top < aligned_size_in_bytes) {
+  if (allocation_info_.limit() - top <
+      static_cast<uintptr_t>(aligned_size_in_bytes)) {
     // See if we can create room.
     if (!EnsureAllocation(size_in_bytes, alignment)) {
       return AllocationResult::Retry();
@@ -471,7 +472,7 @@ size_t LargeObjectSpace::Available() {
 
 
 LocalAllocationBuffer LocalAllocationBuffer::InvalidBuffer() {
-  return LocalAllocationBuffer(nullptr, LinearAllocationArea(nullptr, nullptr));
+  return LocalAllocationBuffer(nullptr, LinearAllocationArea(0, 0));
 }
 
 
@@ -491,7 +492,7 @@ LocalAllocationBuffer LocalAllocationBuffer::FromResult(Heap* heap,
 bool LocalAllocationBuffer::TryMerge(LocalAllocationBuffer* other) {
   if (allocation_info_.top() == other->allocation_info_.limit()) {
     allocation_info_.set_top(other->allocation_info_.top());
-    other->allocation_info_.Reset(nullptr, nullptr);
+    other->allocation_info_.Reset(0, 0);
     return true;
   }
   return false;

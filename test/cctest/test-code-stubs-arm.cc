@@ -54,7 +54,7 @@ ConvertDToIFunc MakeConvertDToIFuncTrampoline(Isolate* isolate,
 
   DoubleToIStub stub(isolate, destination_reg);
 
-  byte* start = stub.GetCode()->instruction_start();
+  Address start = stub.GetCode()->instruction_start();
 
   // Save callee save registers.
   __ Push(r7, r6, r5, r4);

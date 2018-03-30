@@ -2583,9 +2583,8 @@ Node* WasmGraphBuilder::CallDirect(uint32_t index, Node** args, Node*** rets,
   wasm::FunctionSig* sig = env_->module->functions[index].sig;
 
   // Just encode the function index. This will be patched at instantiation.
-  Address code = reinterpret_cast<Address>(index);
-  args[0] = jsgraph()->RelocatableIntPtrConstant(
-      reinterpret_cast<intptr_t>(code), RelocInfo::WASM_CALL);
+  Address code = static_cast<Address>(index);
+  args[0] = jsgraph()->RelocatableIntPtrConstant(code, RelocInfo::WASM_CALL);
 
   return BuildWasmCall(sig, args, rets, position);
 }
@@ -3019,13 +3018,12 @@ void WasmGraphBuilder::BuildJSToWasmWrapper(wasm::WasmCode* wasm_code,
   // compile time and patched at instance build time.
   DCHECK_NULL(wasm_context_);
   wasm_context_ = jsgraph()->RelocatableIntPtrConstant(
-      reinterpret_cast<uintptr_t>(wasm_context_address),
-      RelocInfo::WASM_CONTEXT_REFERENCE);
+      wasm_context_address, RelocInfo::WASM_CONTEXT_REFERENCE);
 
   Address instr_start =
-      wasm_code == nullptr ? nullptr : wasm_code->instructions().start();
+      wasm_code == nullptr ? 0 : wasm_code->instruction_start();
   Node* wasm_code_node = jsgraph()->RelocatableIntPtrConstant(
-      reinterpret_cast<intptr_t>(instr_start), RelocInfo::JS_TO_WASM_CALL);
+      instr_start, RelocInfo::JS_TO_WASM_CALL);
   if (!wasm::IsJSCompatibleSignature(sig_)) {
     // Throw a TypeError. Use the js_context of the calling javascript function
     // (passed as a parameter), such that the generated code is js_context
@@ -3270,12 +3268,11 @@ void WasmGraphBuilder::BuildWasmToWasmWrapper(wasm::WasmCode* wasm_code,
   int pos = 0;
   // Add the wasm code target.
   Address instr_start =
-      wasm_code == nullptr ? nullptr : wasm_code->instructions().start();
+      wasm_code == nullptr ? 0 : wasm_code->instruction_start();
   args[pos++] = jsgraph()->RelocatableIntPtrConstant(
-      reinterpret_cast<intptr_t>(instr_start), RelocInfo::JS_TO_WASM_CALL);
+      instr_start, RelocInfo::JS_TO_WASM_CALL);
   // Add the wasm_context of the other instance.
-  args[pos++] = jsgraph()->IntPtrConstant(
-      reinterpret_cast<uintptr_t>(new_context_address));
+  args[pos++] = jsgraph()->IntPtrConstant(new_context_address);
   // Add the parameters starting from index 1 since the parameter with index 0
   // is the old wasm_context.
   for (int i = 0; i < wasm_count; ++i) {
