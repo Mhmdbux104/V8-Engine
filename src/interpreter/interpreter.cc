@@ -115,9 +115,8 @@ size_t Interpreter::GetDispatchTableIndex(Bytecode bytecode,
 void Interpreter::IterateDispatchTable(RootVisitor* v) {
   for (int i = 0; i < kDispatchTableSize; i++) {
     Address code_entry = dispatch_table_[i];
-    Object* code = code_entry == nullptr
-                       ? nullptr
-                       : Code::GetCodeFromTargetAddress(code_entry);
+    Object* code =
+        code_entry == 0 ? nullptr : Code::GetCodeFromTargetAddress(code_entry);
     Object* old_code = code;
     v->VisitRootPointer(Root::kDispatchTable, nullptr, &code);
     if (code != old_code) {
@@ -235,7 +234,7 @@ CompilationJob* Interpreter::NewCompilationJob(
 }
 
 bool Interpreter::IsDispatchTableInitialized() const {
-  return dispatch_table_[0] != nullptr;
+  return dispatch_table_[0] != 0;
 }
 
 const char* Interpreter::LookupNameOfBytecodeHandler(Code* code) {

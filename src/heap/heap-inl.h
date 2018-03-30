@@ -180,15 +180,14 @@ AllocationResult Heap::AllocateOneByteInternalizedString(
   // String maps are all immortal immovable objects.
   result->set_map_after_allocation(map, SKIP_WRITE_BARRIER);
   // Set length and hash fields of the allocated string.
-  String* answer = String::cast(result);
+  SeqOneByteString* answer = SeqOneByteString::cast(result);
   answer->set_length(str.length());
   answer->set_hash_field(hash_field);
 
   DCHECK_EQ(size, answer->Size());
 
   // Fill in the characters.
-  MemCopy(answer->address() + SeqOneByteString::kHeaderSize, str.start(),
-          str.length());
+  MemCopy(answer->GetChars(), str.start(), str.length());
 
   return answer;
 }
@@ -211,15 +210,14 @@ AllocationResult Heap::AllocateTwoByteInternalizedString(Vector<const uc16> str,
 
   result->set_map_after_allocation(map);
   // Set length and hash fields of the allocated string.
-  String* answer = String::cast(result);
+  SeqTwoByteString* answer = SeqTwoByteString::cast(result);
   answer->set_length(str.length());
   answer->set_hash_field(hash_field);
 
   DCHECK_EQ(size, answer->Size());
 
   // Fill in the characters.
-  MemCopy(answer->address() + SeqTwoByteString::kHeaderSize, str.start(),
-          str.length() * kUC16Size);
+  MemCopy(answer->GetChars(), str.start(), str.length() * kUC16Size);
 
   return answer;
 }

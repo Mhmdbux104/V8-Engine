@@ -54,8 +54,7 @@ void UnpackAndRegisterProtectedInstructions(
 
     if (code->HasTrapHandlerIndex()) continue;
 
-    Address base = code->instructions().start();
-
+    Address base = code->instruction_start();
     size_t size = code->instructions().size();
     const int index =
         RegisterHandlerData(base, size, code->protected_instructions().size(),

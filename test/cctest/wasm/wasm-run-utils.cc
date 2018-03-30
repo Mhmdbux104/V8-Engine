@@ -106,10 +106,10 @@ Handle<JSFunction> TestingModuleBuilder::WrapCode(uint32_t index) {
   // Wrap the code so it can be called as a JS function.
   Link();
   wasm::WasmCode* code = native_module_->GetCode(index);
-  byte* context_address =
+  Address context_address =
       test_module_.has_memory
-          ? reinterpret_cast<byte*>(instance_object_->wasm_context()->get())
-          : nullptr;
+          ? reinterpret_cast<Address>(instance_object_->wasm_context()->get())
+          : 0;
   Handle<Code> ret_code = compiler::CompileJSToWasmWrapper(
       isolate_, &test_module_, code, index, context_address,
       trap_handler::IsTrapHandlerEnabled());
@@ -173,8 +173,8 @@ void TestingModuleBuilder::PopulateIndirectFunctionTable() {
       int sig_id = test_module_.signature_map.Find(function.sig);
       function_table->set(compiler::FunctionTableSigOffset(j),
                           Smi::FromInt(sig_id));
-      auto start =
-          native_module_->GetCode(function.func_index)->instructions().start();
+      Address start =
+          native_module_->GetCode(function.func_index)->instruction_start();
       wasm_context->table[j].context = wasm_context;
       wasm_context->table[j].sig_id = sig_id;
       wasm_context->table[j].target = start;
