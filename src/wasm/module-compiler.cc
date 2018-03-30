@@ -217,7 +217,7 @@ class JSToWasmWrapperCache {
       RelocIterator it(*code, RelocInfo::ModeMask(RelocInfo::JS_TO_WASM_CALL));
       DCHECK(!it.done());
       it.rinfo()->set_js_to_wasm_address(
-          wasm_code == nullptr ? nullptr : wasm_code->instructions().start());
+          wasm_code == nullptr ? 0 : wasm_code->instruction_start());
       return code;
     }
 
@@ -234,7 +234,7 @@ class JSToWasmWrapperCache {
   // sig_map_ maps signatures to an index in code_cache_.
   wasm::SignatureMap sig_map_;
   std::vector<Handle<Code>> code_cache_;
-  Address context_address_ = nullptr;
+  Address context_address_ = 0;
 };
 
 // A helper class to simplify instantiating a module from a compiled module.
@@ -452,8 +452,8 @@ Address CompileLazy(Isolate* isolate) {
   } else {
     wasm_caller_code =
         isolate->wasm_engine()->code_manager()->LookupCode(it.frame()->pc());
-    offset = Just(static_cast<uint32_t>(
-        it.frame()->pc() - wasm_caller_code->instructions().start()));
+    offset = Just(static_cast<uint32_t>(it.frame()->pc() -
+                                        wasm_caller_code->instruction_start()));
     if (instance.is_null()) {
       // Then this is a direct call (otherwise we would have attached the
       // instance via deopt data to the lazy compile stub). Just use the
@@ -509,7 +509,7 @@ Address CompileLazy(Isolate* isolate) {
     // See EnsureExportedLazyDeoptData: exp_deopt_data[0...(len-1)] are pairs
     // of <export_table, index> followed by undefined values. Use this
     // information here to patch all export tables.
-    Address target = result->instructions().start();
+    Address target = result->instruction_start();
     for (int idx = 0, end = exp_deopt_data->length(); idx < end; idx += 2) {
       if (exp_deopt_data->get(idx)->IsUndefined(isolate)) break;
       DisallowHeapAllocation no_gc;
@@ -525,7 +525,7 @@ Address CompileLazy(Isolate* isolate) {
         func_index, isolate->heap()->undefined_value());
   }
 
-  return result->instructions().start();
+  return result->instruction_start();
 }
 
 compiler::ModuleEnv CreateModuleEnvFromCompiledModule(
@@ -664,7 +664,7 @@ const WasmCode* WasmExtractWasmToWasmCallee(const WasmCodeManager* code_manager,
                   ->code_manager()                                             \
                   ->GetCodeFromStartAddress(it.rinfo()->js_to_wasm_address())  \
                   ->kind());                                                   \
-    it.rinfo()->set_js_to_wasm_address(new_target->instructions().start());    \
+    it.rinfo()->set_js_to_wasm_address(new_target->instruction_start());       \
     it.next();                                                                 \
     DCHECK(it.done());                                                         \
   } while (0)
@@ -705,8 +705,7 @@ const wasm::WasmCode* LazyCompilationOrchestrator::CompileFromJsToWasm(
                     ->code_manager()
                     ->GetCodeFromStartAddress(it.rinfo()->js_to_wasm_address())
                     ->kind());
-      it.rinfo()->set_js_to_wasm_address(
-          callee_compiled->instructions().start());
+      it.rinfo()->set_js_to_wasm_address(callee_compiled->instruction_start());
       ++patched;
     }
     DCHECK_LT(0, patched);
@@ -766,7 +765,7 @@ const wasm::WasmCode* LazyCompilationOrchestrator::CompileDirectCall(
          !it.done(); it.next()) {
       // TODO(clemensh): Introduce safe_cast<T, bool> which (D)CHECKS
       // (depending on the bool) against limits of T and then static_casts.
-      size_t offset_l = it.rinfo()->pc() - wasm_caller->instructions().start();
+      size_t offset_l = it.rinfo()->pc() - wasm_caller->instruction_start();
       DCHECK_GE(kMaxInt, offset_l);
       int offset = static_cast<int>(offset_l);
       int byte_pos =
@@ -846,8 +845,7 @@ const wasm::WasmCode* LazyCompilationOrchestrator::CompileDirectCall(
                     ->code_manager()
                     ->GetCodeFromStartAddress(it.rinfo()->wasm_call_address())
                     ->kind());
-      it.rinfo()->set_wasm_call_address(
-          callee_compiled->instructions().start());
+      it.rinfo()->set_wasm_call_address(callee_compiled->instruction_start());
       ++patched;
     }
     DCHECK_EQ(non_compiled_functions.size(), idx);
@@ -2219,7 +2217,7 @@ int InstanceBuilder::ProcessImports(Handle<WasmInstanceObject> instance) {
           auto& entry = wasm_context->table[i];
           entry.context = imported_instance->wasm_context()->get();
           entry.sig_id = module_->signature_map.Find(sig);
-          entry.target = exported_code->instructions().start();
+          entry.target = exported_code->instruction_start();
         }
 
         num_imported_tables++;
@@ -2687,7 +2685,7 @@ void InstanceBuilder::LoadTableSegments(Handle<WasmInstanceObject> instance) {
             isolate_, native_module, func_index, table_instance.function_table,
             table_index, &num_table_exports);
         Handle<Foreign> as_foreign = isolate_->factory()->NewForeign(
-            wasm_code->instructions().start(), TENURED);
+            wasm_code->instruction_start(), TENURED);
         table_instance.function_table->set(
             compiler::FunctionTableCodeOffset(table_index), *as_foreign);
 
@@ -2695,7 +2693,7 @@ void InstanceBuilder::LoadTableSegments(Handle<WasmInstanceObject> instance) {
         auto& entry = wasm_context->table[table_index];
         entry.sig_id = sig_id;
         entry.context = wasm_context;
-        entry.target = wasm_code->instructions().start();
+        entry.target = wasm_code->instruction_start();
 
         if (!table_instance.table_object.is_null()) {
           // Update the table object's other dispatch tables.

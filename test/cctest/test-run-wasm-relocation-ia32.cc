@@ -35,7 +35,7 @@ TEST(WasmRelocationIa32ContextReference) {
   DummyStaticFunction(nullptr);
   int32_t imm = 1234567;
 
-  __ mov(eax, Immediate(reinterpret_cast<Address>(imm),
+  __ mov(eax, Immediate(static_cast<Address>(imm),
                         RelocInfo::WASM_CONTEXT_REFERENCE));
   __ nop();
   __ ret(0);
@@ -54,9 +54,10 @@ TEST(WasmRelocationIa32ContextReference) {
 #ifdef OBJECT_PRINT
   OFStream os(stdout);
   code->Print(os);
-  byte* begin = code->instruction_start();
-  byte* end = begin + code->instruction_size();
-  disasm::Disassembler::Disassemble(stdout, begin, end);
+  Address begin = code->instruction_start();
+  Address end = code->instruction_end();
+  disasm::Disassembler::Disassemble(stdout, reinterpret_cast<byte*>(begin),
+                                    reinterpret_cast<byte*>(end));
 #endif
 
   int offset = 1234;
@@ -78,8 +79,9 @@ TEST(WasmRelocationIa32ContextReference) {
 #ifdef OBJECT_PRINT
   code->Print(os);
   begin = code->instruction_start();
-  end = begin + code->instruction_size();
-  disasm::Disassembler::Disassemble(stdout, begin, end);
+  end = code->instruction_end();
+  disasm::Disassembler::Disassemble(stdout, reinterpret_cast<byte*>(begin),
+                                    reinterpret_cast<byte*>(end));
 #endif
 }
 

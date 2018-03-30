@@ -1809,7 +1809,7 @@ Handle<PreParsedScopeData> Factory::NewPreParsedScopeData() {
 }
 
 Handle<JSObject> Factory::NewExternal(void* value) {
-  Handle<Foreign> foreign = NewForeign(static_cast<Address>(value));
+  Handle<Foreign> foreign = NewForeign(reinterpret_cast<Address>(value));
   Handle<JSObject> external = NewJSObjectFromMap(external_map());
   external->SetEmbedderField(0, *foreign);
   return external;

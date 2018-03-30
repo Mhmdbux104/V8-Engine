@@ -88,7 +88,7 @@ Address RelocInfo::target_internal_reference() {
 
 Address RelocInfo::target_internal_reference_address() {
   DCHECK(IsInternalReference(rmode_) || IsInternalReferenceEncoded(rmode_));
-  return reinterpret_cast<Address>(pc_);
+  return pc_;
 }
 
 Address RelocInfo::target_address() {
@@ -110,7 +110,7 @@ Address RelocInfo::target_address_address() {
   // instruction bits, the size of the target will be zero, indicating that the
   // serializer should not step forward in memory after a target is resolved
   // and written.
-  return reinterpret_cast<Address>(pc_);
+  return pc_;
 }
 
 Address RelocInfo::constant_pool_entry_address() {
@@ -199,14 +199,13 @@ void RelocInfo::WipeOut() {
          IsInternalReference(rmode_) || IsInternalReferenceEncoded(rmode_));
   if (IsInternalReference(rmode_)) {
     // Jump table entry
-    Memory::Address_at(pc_) = nullptr;
+    Memory::Address_at(pc_) = 0;
   } else if (IsInternalReferenceEncoded(rmode_)) {
     // mov sequence
     // Currently used only by deserializer, no need to flush.
-    Assembler::set_target_address_at(pc_, constant_pool_, nullptr,
-                                     SKIP_ICACHE_FLUSH);
+    Assembler::set_target_address_at(pc_, constant_pool_, 0, SKIP_ICACHE_FLUSH);
   } else {
-    Assembler::set_target_address_at(pc_, constant_pool_, nullptr);
+    Assembler::set_target_address_at(pc_, constant_pool_, 0);
   }
 }
 
@@ -258,7 +257,7 @@ Address Assembler::target_address_at(Address pc, Address constant_pool) {
 
   if (BRASL == op1 || BRCL == op1) {
     int32_t dis = static_cast<int32_t>(instr_1 & 0xFFFFFFFF) * 2;
-    return reinterpret_cast<Address>(reinterpret_cast<uint64_t>(pc) + dis);
+    return pc + dis;
   }
 
 #if V8_TARGET_ARCH_S390X
@@ -270,18 +269,18 @@ Address Assembler::target_address_at(Address pc, Address constant_pool) {
       reinterpret_cast<const byte*>(pc + instr1_length));
   // IIHF for hi_32, IILF for lo_32
   if (IIHF == op1 && IILF == op2) {
-    return reinterpret_cast<Address>(((instr_1 & 0xFFFFFFFF) << 32) |
-                                     ((instr_2 & 0xFFFFFFFF)));
+    return static_cast<Address>(((instr_1 & 0xFFFFFFFF) << 32) |
+                                ((instr_2 & 0xFFFFFFFF)));
   }
 #else
   // IILF loads 32-bits
   if (IILF == op1 || CFI == op1) {
-    return reinterpret_cast<Address>((instr_1 & 0xFFFFFFFF));
+    return static_cast<Address>((instr_1 & 0xFFFFFFFF));
   }
 #endif
 
   UNIMPLEMENTED();
-  return (Address)0;
+  return 0;
 }
 
 // This sets the branch destination (which gets loaded at the call address).
@@ -290,14 +289,14 @@ Address Assembler::target_address_at(Address pc, Address constant_pool) {
 // There is a FIXED_SEQUENCE assumption here
 void Assembler::deserialization_set_special_target_at(
     Address instruction_payload, Code* code, Address target) {
-  set_target_address_at(instruction_payload,
-                        code ? code->constant_pool() : nullptr, target);
+  set_target_address_at(instruction_payload, code ? code->constant_pool() : 0,
+                        target);
 }
 
 void Assembler::deserialization_set_target_internal_reference_at(
     Address pc, Address target, RelocInfo::Mode mode) {
   if (RelocInfo::IsInternalReferenceEncoded(mode)) {
-    set_target_address_at(pc, nullptr, target, SKIP_ICACHE_FLUSH);
+    set_target_address_at(pc, 0, target, SKIP_ICACHE_FLUSH);
   } else {
     Memory::Address_at(pc) = target;
   }

@@ -64,8 +64,8 @@ CodeSpecialization::CodeSpecialization(Isolate* isolate, Zone* zone) {}
 CodeSpecialization::~CodeSpecialization() {}
 
 void CodeSpecialization::RelocateWasmContextReferences(Address new_context) {
-  DCHECK_NOT_NULL(new_context);
-  DCHECK_NULL(new_wasm_context_address_);
+  DCHECK_NE(new_context, 0);
+  DCHECK_EQ(new_wasm_context_address_, 0);
   new_wasm_context_address_ = new_context;
 }
 
@@ -129,7 +129,7 @@ bool CodeSpecialization::ApplyToWholeModule(NativeModule* native_module,
           break;
         case RelocInfo::JS_TO_WASM_CALL: {
           const WasmCode* new_code = native_module->GetCode(exp.index);
-          it.rinfo()->set_js_to_wasm_address(new_code->instructions().start(),
+          it.rinfo()->set_js_to_wasm_address(new_code->instruction_start(),
                                              icache_flush_mode);
         } break;
         default:
@@ -173,7 +173,7 @@ bool CodeSpecialization::ApplyToWasmCode(wasm::WasmCode* code,
         // position iterator forward to that position to find the byte offset of
         // the respective call. Then extract the call index from the module wire
         // bytes to find the new compiled function.
-        size_t offset = it.rinfo()->pc() - code->instructions().start();
+        size_t offset = it.rinfo()->pc() - code->instruction_start();
         if (!patch_direct_calls_helper) {
           patch_direct_calls_helper.emplace(relocate_direct_calls_module_,
                                             code);
@@ -184,7 +184,7 @@ bool CodeSpecialization::ApplyToWasmCode(wasm::WasmCode* code,
             patch_direct_calls_helper->decoder,
             patch_direct_calls_helper->func_bytes + byte_pos);
         const WasmCode* new_code = native_module->GetCode(called_func_index);
-        it.rinfo()->set_wasm_call_address(new_code->instructions().start(),
+        it.rinfo()->set_wasm_call_address(new_code->instruction_start(),
                                           icache_flush_mode);
         changed = true;
       } break;
