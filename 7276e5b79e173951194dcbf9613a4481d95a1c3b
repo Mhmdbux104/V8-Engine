@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f720ac61_7572e874",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-31T07:14:11Z",
+      "side": 1,
+      "message": "Just curious, when do you run into this situation? The SharedFunctionInfo must have no builtin-id, but the code does.",
+      "range": {
+        "startLine": 896,
+        "startChar": 32,
+        "endLine": 896,
+        "endChar": 42
+      },
+      "revId": "7276e5b79e173951194dcbf9613a4481d95a1c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
