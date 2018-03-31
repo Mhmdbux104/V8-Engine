@@ -269,7 +269,7 @@ void WasmTableObject::Grow(Isolate* isolate, uint32_t count) {
     for (uint32_t j = old_size; j < new_size; j++) {
       wasm_context->table[j].sig_id = kInvalidSigIndex;
       wasm_context->table[j].context = nullptr;
-      wasm_context->table[j].target = nullptr;
+      wasm_context->table[j].target = 0;
     }
     wasm_context->table_size = new_size;
   }
@@ -316,7 +316,7 @@ void WasmTableObject::UpdateDispatchTables(
     auto& entry = to_instance->wasm_context()->get()->table[table_index];
     entry.sig_id = sig_id;
     entry.context = from_instance->wasm_context()->get();
-    entry.target = wasm_code->instructions().start();
+    entry.target = wasm_code->instruction_start();
   }
 }
 
@@ -334,7 +334,7 @@ void WasmTableObject::ClearDispatchTables(Handle<WasmTableObject> table,
     auto& entry = to_instance->wasm_context()->get()->table[index];
     entry.sig_id = kInvalidSigIndex;
     entry.context = nullptr;
-    entry.target = nullptr;
+    entry.target = 0;
   }
 }
 
@@ -344,12 +344,9 @@ Handle<JSArrayBuffer> GrowMemoryBuffer(Isolate* isolate,
                                        uint32_t pages, uint32_t maximum_pages,
                                        bool use_trap_handler) {
   if (!old_buffer->is_growable()) return Handle<JSArrayBuffer>::null();
-  Address old_mem_start = nullptr;
+  void* old_mem_start = old_buffer->backing_store();
   uint32_t old_size = 0;
-  if (!old_buffer.is_null()) {
-    old_mem_start = static_cast<Address>(old_buffer->backing_store());
-    CHECK(old_buffer->byte_length()->ToUint32(&old_size));
-  }
+  CHECK(old_buffer->byte_length()->ToUint32(&old_size));
   DCHECK_EQ(0, old_size % wasm::kWasmPageSize);
   uint32_t old_pages = old_size / wasm::kWasmPageSize;
   DCHECK_GE(std::numeric_limits<uint32_t>::max(),
@@ -397,9 +394,8 @@ Handle<JSArrayBuffer> GrowMemoryBuffer(Isolate* isolate,
     Handle<JSArrayBuffer> new_buffer;
     new_buffer = wasm::NewArrayBuffer(isolate, new_size, use_trap_handler);
     if (new_buffer.is_null() || old_size == 0) return new_buffer;
-    Address new_mem_start = static_cast<Address>(new_buffer->backing_store());
-    memcpy(new_mem_start, old_mem_start, old_size);
-    DCHECK(old_buffer.is_null() || !old_buffer->is_shared());
+    memcpy(new_buffer->backing_store(), old_mem_start, old_size);
+    DCHECK(!old_buffer->is_shared());
     constexpr bool free_memory = true;
     i::wasm::DetachMemoryBuffer(isolate, old_buffer, free_memory);
     return new_buffer;
@@ -541,7 +537,7 @@ bool WasmInstanceObject::EnsureIndirectFunctionTableWithMinimumSize(
     auto entry = indirect_function_table_entry_at(static_cast<int>(j));
     entry->sig_id = kInvalidSigIndex;
     entry->context = nullptr;
-    entry->target = nullptr;
+    entry->target = 0;
   }
   set_indirect_function_table_size(new_size);
   set_indirect_function_table(new_storage);
@@ -1011,8 +1007,9 @@ Handle<ByteArray> GetDecodedAsmJsOffsetTable(
   wasm::AsmJsOffsetsResult asm_offsets;
   {
     DisallowHeapAllocation no_gc;
-    const byte* bytes_start = offset_table->GetDataStartAddress();
-    const byte* bytes_end = bytes_start + offset_table->length() - 1;
+    byte* bytes_start = offset_table->GetDataStartAddress();
+    byte* bytes_end = reinterpret_cast<byte*>(
+        reinterpret_cast<Address>(bytes_start) + offset_table->length() - 1);
     asm_offsets = wasm::DecodeAsmJsOffsets(bytes_start, bytes_end);
   }
   // Wasm bytes must be valid and must contain asm.js offset table.
@@ -1444,8 +1441,9 @@ Vector<const uint8_t> WasmSharedModuleData::GetRawFunctionName(
   SeqOneByteString* bytes = module_bytes();
   wasm::WireBytesRef name = module()->LookupName(bytes, func_index);
   DCHECK_GE(bytes->length(), name.end_offset());
-  return Vector<const uint8_t>(bytes->GetCharsAddress() + name.offset(),
-                               name.length());
+  return Vector<const uint8_t>(
+      reinterpret_cast<uint8_t*>(bytes->GetCharsAddress() + name.offset()),
+      name.length());
 }
 
 int WasmSharedModuleData::GetFunctionOffset(uint32_t func_index) {
