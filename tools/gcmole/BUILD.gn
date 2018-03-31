@@ -23,6 +23,7 @@ group("v8_run_gcmole") {
     "../../testing/gtest/include/gtest/gtest_prod.h",
     "../../third_party/googletest/src/googletest/include/gtest/gtest_prod.h",
     "../../third_party/icu/source/",
+    "$target_gen_dir/../../builtin-definitions-from-idl.h",
   ]
 
   if (v8_gcmole) {
