@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "213e02dd_04fd4d16",
+        "filename": "src/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-03-31T01:36:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6a8f857_2427c9e6",
+      "range": {
+        "startLine": 1498,
+        "startChar": 26,
+        "endLine": 1498,
+        "endChar": 61
+      },
+      "revId": "be5847ec2a0c2220392309bfd0e2d175a7a988f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f192b630_471ca7eb",
         "filename": "src/heap/setup-heap-internal.cc",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-30T18:00:48Z",
       "side": 1,
       "message": "Let\u0027s allocate both maps here, not one implicitly and one explicitly. Let\u0027s mirror what we do for SharedFunctionInfos like below. SharedFunctionInfo is a Struct type too, but we don\u0027t allocate it implicitly, nor do we use NewStruct with instance type for allocation. It\u0027s not in STRUCT_LIST, and I think we should remove CALL_HANDLER_INFO_TYPE from there too because it\u0027s not that simple of a struct anymore.",
+      "range": {
+        "startLine": 350,
+        "startChar": 17,
+        "endLine": 350,
+        "endChar": 39
+      },
+      "revId": "be5847ec2a0c2220392309bfd0e2d175a7a988f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b46e0e5d_7ea63f20",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-03-31T01:36:41Z",
+      "side": 1,
+      "message": "Ok, done explicitly, removed from STRUCT_LIST, created with New instead of NewStruct.",
+      "parentUuid": "f192b630_471ca7eb",
       "range": {
         "startLine": 350,
         "startChar": 17,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "aaf4a21b_a3278d60",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-03-31T01:36:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c969aabf_d87c81c1",
+      "range": {
+        "startLine": 1550,
+        "startChar": 22,
+        "endLine": 1550,
+        "endChar": 43
+      },
+      "revId": "be5847ec2a0c2220392309bfd0e2d175a7a988f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1dbac1f_18f90334",
         "filename": "src/objects-inl.h",
         "patchSetId": 8
@@ -91,6 +163,30 @@
       "revId": "be5847ec2a0c2220392309bfd0e2d175a7a988f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17e90d77_39161c2d",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2404,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-03-31T01:36:41Z",
+      "side": 1,
+      "message": "Done w/ DCHECK",
+      "parentUuid": "d1dbac1f_18f90334",
+      "range": {
+        "startLine": 2404,
+        "startChar": 22,
+        "endLine": 2404,
+        "endChar": 53
+      },
+      "revId": "be5847ec2a0c2220392309bfd0e2d175a7a988f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "2b523664_ddd0b03f",
+        "filename": "src/objects.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4631,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-03-31T01:36:41Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "8f6fade5_645edb07",
+      "range": {
+        "startLine": 4631,
+        "startChar": 31,
+        "endLine": 4631,
+        "endChar": 37
+      },
+      "revId": "be5847ec2a0c2220392309bfd0e2d175a7a988f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80ad2d53_87e48e43",
         "filename": "src/objects.h",
         "patchSetId": 8
@@ -137,6 +257,30 @@
       "revId": "be5847ec2a0c2220392309bfd0e2d175a7a988f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cfad590_517433f4",
+        "filename": "src/objects.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4647,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-03-31T01:36:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80ad2d53_87e48e43",
+      "range": {
+        "startLine": 4647,
+        "startChar": 49,
+        "endLine": 4647,
+        "endChar": 60
+      },
+      "revId": "be5847ec2a0c2220392309bfd0e2d175a7a988f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
