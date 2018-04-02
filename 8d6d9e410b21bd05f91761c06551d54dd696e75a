@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9820f2ca_426bdd1e",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-02T23:53:37Z",
+      "side": 1,
+      "message": "trigger needs a type, as of today, it can only be gitiles trigger.\nNote, that we don\u0027t have schedule-based trigger becauase each job already has schedule field -- so just put this schedule into that job, which afais you\u0027ve already partially done.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "8d6d9e410b21bd05f91761c06551d54dd696e75a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
