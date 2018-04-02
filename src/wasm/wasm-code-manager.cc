@@ -908,7 +908,7 @@ bool WasmCodeManager::Commit(Address start, size_t size) {
     return false;
   }
   // This API assumes main thread
-  isolate_->AdjustAmountOfExternalAllocatedMemory(size);
+  //isolate_->AdjustAmountOfExternalAllocatedMemory(size);
   if (WouldGCHelp()) {
     // This API does not assume main thread, and would schedule
     // a GC if called from a different thread, instead of synchronously
@@ -1081,8 +1081,8 @@ void WasmCodeManager::FreeNativeModuleMemories(NativeModule* native_module) {
   size_t freed_mem = native_module->committed_memory_;
   DCHECK(IsAligned(freed_mem, AllocatePageSize()));
   remaining_uncommitted_.Increment(freed_mem);
-  isolate_->AdjustAmountOfExternalAllocatedMemory(
-      -static_cast<int64_t>(freed_mem));
+  // isolate_->AdjustAmountOfExternalAllocatedMemory(
+  //     -static_cast<int64_t>(freed_mem));
 }
 
 // TODO(wasm): We can make this more efficient if needed. For
