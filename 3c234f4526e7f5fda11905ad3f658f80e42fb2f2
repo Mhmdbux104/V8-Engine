@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f50662c0_f0525ef6",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-04-02T20:54:50Z",
+      "side": 1,
+      "message": "Clarification: Is this for cleanup, or do the version need more bytes to work with?",
+      "revId": "3c234f4526e7f5fda11905ad3f658f80e42fb2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a67b9385_7b2cb27f",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-04-02T20:54:50Z",
+      "side": 1,
+      "message": "Do any of the tests use this macro? If they do, looks like WASM_EXEC_TEST above is doing the same thing, and this can be deleted.",
+      "revId": "3c234f4526e7f5fda11905ad3f658f80e42fb2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
