@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3093e5d_5c342489",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-02T23:34:50Z",
+      "side": 1,
+      "message": "many (all?) bots here appear to be changing remote state. Thus, chances are you\u0027ll need to give extra permissions to these bots. Hence, you should be using different service accounts for them, not the default one in luci.v8.ci bucket. In fact, you should use separate account for the roller into chromium/src and for those which modify just v8 repos (good hygiene)",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 5
+      },
+      "revId": "d0b9d4d96426670b0c6a3ec175a4df89feb5a57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a94a54b9_8e88e6a7",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-02T23:34:50Z",
+      "side": 1,
+      "message": "https://crontab.guru/#7-59/30_*_*_*_*  \u003d\u003e i don\u0027t get it. Do you want it run at 7 and 47?",
+      "range": {
+        "startLine": 64,
+        "startChar": 13,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "d0b9d4d96426670b0c6a3ec175a4df89feb5a57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
