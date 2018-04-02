@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0f5ba619_a7191f6e",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-02T18:40:57Z",
+      "side": 1,
+      "message": "Let\u0027s not add these to the whitelist. See comment below.",
+      "range": {
+        "startLine": 844,
+        "startChar": 19,
+        "endLine": 844,
+        "endChar": 33
+      },
+      "revId": "7276e5b79e173951194dcbf9613a4481d95a1c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f720ac61_7572e874",
         "filename": "src/debug/debug-evaluate.cc",
         "patchSetId": 9
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "This case occurred in my test in this CL, `TEST(CallHandlerHasNoSideEffect)`, where I create a FunctionTemplate w/ empty call handler and no builtin_id.\n\nAfter Leszek\u0027s patch, we no longer checked `info-\u003ecode()-\u003ebuiltin_index()`, but for test case Builtins::kHandleApiCall \u003d\u003d GetCode()-\u003ebuiltin_index().",
       "parentUuid": "f720ac61_7572e874",
+      "range": {
+        "startLine": 896,
+        "startChar": 32,
+        "endLine": 896,
+        "endChar": 42
+      },
+      "revId": "7276e5b79e173951194dcbf9613a4481d95a1c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc882c38_4c39e8f9",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-02T18:40:57Z",
+      "side": 1,
+      "message": "Ah I see. So we have a function that is not a builtin, but is implemented as builtin code.\n\nCan we be more strict here?\n\nI\u0027d imagine that we should differentiate three cases:\n- info-\u003eHasBytecodeArray(), functions compiled from JS (line 868)\n- info-\u003eIsApiFunction(), where the code is Builtins::kHandleApiCall\n- info-\u003eHasBuiltinId(), function is a builtin implemented with code from the isolate-\u003ebuiltins()\n\nThis way, we do not need this extra case here. The reason I\u0027d like it this way is that we do not accidentally allow cases to slip through where a function is not a builtin, but we do a builtin check here.",
+      "parentUuid": "9ca21525_f1fa18ea",
       "range": {
         "startLine": 896,
         "startChar": 32,
