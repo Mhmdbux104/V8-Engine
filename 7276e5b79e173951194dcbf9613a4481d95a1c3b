@@ -22,6 +22,30 @@
       "revId": "7276e5b79e173951194dcbf9613a4481d95a1c3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ca21525_f1fa18ea",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-04-02T00:09:20Z",
+      "side": 1,
+      "message": "This case occurred in my test in this CL, `TEST(CallHandlerHasNoSideEffect)`, where I create a FunctionTemplate w/ empty call handler and no builtin_id.\n\nAfter Leszek\u0027s patch, we no longer checked `info-\u003ecode()-\u003ebuiltin_index()`, but for test case Builtins::kHandleApiCall \u003d\u003d GetCode()-\u003ebuiltin_index().",
+      "parentUuid": "f720ac61_7572e874",
+      "range": {
+        "startLine": 896,
+        "startChar": 32,
+        "endLine": 896,
+        "endChar": 42
+      },
+      "revId": "7276e5b79e173951194dcbf9613a4481d95a1c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
