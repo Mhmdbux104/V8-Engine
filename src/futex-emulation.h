@@ -34,6 +34,7 @@ template <typename T>
 class Handle;
 class Isolate;
 class JSArrayBuffer;
+class SABContextSwitcher;
 
 class FutexWaitListNode {
  public:
@@ -101,6 +102,24 @@ class FutexEmulation : public AllStatic {
   static Object* Wake(Isolate* isolate, Handle<JSArrayBuffer> array_buffer,
                       size_t addr, uint32_t num_waiters_to_wake);
 
+  // Yield to other SharedArrayBuffer accessors when creating new
+  // SharedArrayBuffer.
+  // Note this change of state.
+  static void CreatedSharedArrayBuffer(Isolate* isolate);
+
+  // Yield to other SharedArrayBuffer accessors due to a simulated context
+  // switch.
+  static void YieldExecution(Isolate* isolate);
+
+  // Yield to other SharedArrayBuffer accessors before and after actions
+  // that would block.
+  static void PrepareToWait(Isolate* isolate);
+  static void ResumeFromWait(Isolate* isolate);
+
+  // Yield to other SharedArrayBuffer accessors (if any) before a thread
+  // shuts down. Does not assume a thread uses SharedArrayBuffers.
+  static void ThreadShutdown(Isolate* isolate);
+
   // Return the number of threads waiting on |addr|. Should only be used for
   // testing.
   static Object* NumWaitersForTesting(Isolate* isolate,
@@ -112,6 +131,9 @@ class FutexEmulation : public AllStatic {
 
   static base::LazyMutex mutex_;
   static base::LazyInstance<FutexWaitList>::type wait_list_;
+  static base::LazySemaphore<1>::type sab_access_;
+  static SABContextSwitcher* sab_context_switcher_;
+  static Isolate* sab_accessor_running_;
 };
 }  // namespace internal
 }  // namespace v8

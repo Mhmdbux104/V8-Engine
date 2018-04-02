@@ -514,6 +514,10 @@ DEFINE_BOOL(minimal, false,
 DEFINE_NEG_IMPLICATION(minimal, opt)
 DEFINE_NEG_IMPLICATION(minimal, use_ic)
 
+// Flags for SharedArrayBuffer modulation.
+DEFINE_BOOL(single_threaded_sabs, true,
+            "mux a single thread for all SharedArrayBuffers")
+
 // Flags for native WebAssembly.
 DEFINE_BOOL(expose_wasm, true, "expose wasm interface to JavaScript")
 DEFINE_BOOL(assume_asmjs_origin, false,
