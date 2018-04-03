@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "5f59c09a_ce939bfc",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-03T22:26:36Z",
+      "side": 1,
+      "message": "First link above is correct doc. You don\u0027t need new system service account, as you correctly figured out.\n\nYou are right in that the second service account overrides builder_deafults. So, indeed you\u0027ll have to grant it additional permissions such as read access in GS buckets, though iiuc what these special bots do, you wouldn\u0027t need to grant all of them taht you\u0027ve granted to your existing service account.",
+      "parentUuid": "3b867673_983e41da",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 5
+      },
+      "revId": "d0b9d4d96426670b0c6a3ec175a4df89feb5a57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a94a54b9_8e88e6a7",
         "filename": "luci-scheduler.cfg",
         "patchSetId": 5
