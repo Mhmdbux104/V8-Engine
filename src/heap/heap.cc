@@ -3347,6 +3347,7 @@ AllocationResult Heap::AllocateCode(
 
 AllocationResult Heap::CopyCode(Code* code, CodeDataContainer* data_container) {
   AllocationResult allocation;
+  CodePageCollectionMemoryModificationScope code_allocation(this);
 
   HeapObject* result = nullptr;
   // Allocate an object the same size as the code object.
