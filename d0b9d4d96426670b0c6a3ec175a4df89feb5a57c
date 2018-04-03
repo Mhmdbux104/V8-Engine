@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3b867673_983e41da",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-04-03T14:42:18Z",
+      "side": 1,
+      "message": "QQ: If I configure these bots to use a different service account via service_account field (I assume it overrides the value from builder_defaults), would I also have to grant same permissions that were granted to default service account v8-ci-builder@chops-service-accounts.iam.gserviceaccount.com? E.g. \"Storage Object Viewer\" of gs://chrome-wintoolchain to download win toolchain. Or can I somehow inherit permissions granted to v8-ci-builder@ and add additional permissions needed for auto-rolling?",
+      "parentUuid": "0e612bc7_3a48d3c1",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 5
+      },
+      "revId": "d0b9d4d96426670b0c6a3ec175a4df89feb5a57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a94a54b9_8e88e6a7",
         "filename": "luci-scheduler.cfg",
         "patchSetId": 5
