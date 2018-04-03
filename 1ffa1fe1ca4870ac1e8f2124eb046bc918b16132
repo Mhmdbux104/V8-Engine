@@ -373,6 +373,24 @@
       "revId": "1ffa1fe1ca4870ac1e8f2124eb046bc918b16132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47a1949e_809555fd",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2624,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-03T16:09:48Z",
+      "side": 1,
+      "message": "Oh, I see. In that case, we should have a WasmRunner::SetNumberOfFunctions method (which only needs to be called if there is more than one function), and check in NewFunction that we don\u0027t add more functions than that number.\nThe destructor of WasmRunner could also check that we did not add less functions.",
+      "parentUuid": "cb48ca3b_d5d2d35a",
+      "revId": "1ffa1fe1ca4870ac1e8f2124eb046bc918b16132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
