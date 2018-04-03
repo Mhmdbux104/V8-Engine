@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b9ef5385_dc4a304a",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-04-03T22:38:13Z",
+      "side": 1,
+      "message": "This is to make sure we allocate one Wasm page. Trap handlers require memory to be a multiple of the page size, but this was only using 32 bytes which wasn\u0027t enough.",
+      "parentUuid": "f50662c0_f0525ef6",
+      "revId": "3c234f4526e7f5fda11905ad3f658f80e42fb2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a67b9385_7b2cb27f",
         "filename": "test/cctest/wasm/wasm-run-utils.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "3c234f4526e7f5fda11905ad3f658f80e42fb2f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "659d666e_3e323423",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-04-03T22:38:13Z",
+      "side": 1,
+      "message": "I just deleted it and got no compile errors, so it looks like it\u0027s not being used.",
+      "parentUuid": "a67b9385_7b2cb27f",
+      "revId": "3c234f4526e7f5fda11905ad3f658f80e42fb2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
