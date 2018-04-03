@@ -125,7 +125,8 @@ class LiftoffCompiler {
                   SourcePositionTableBuilder* source_position_table_builder,
                   std::vector<trap_handler::ProtectedInstructionData>*
                       protected_instructions,
-                  Zone* compilation_zone, std::unique_ptr<Zone>* codegen_zone)
+                  Zone* compilation_zone, std::unique_ptr<Zone>* codegen_zone,
+                  WasmCode** func_code_pos)
       : asm_(liftoff_asm),
         descriptor_(
             GetLoweredCallDescriptor(compilation_zone, call_descriptor)),
@@ -140,7 +141,8 @@ class LiftoffCompiler {
         protected_instructions_(protected_instructions),
         compilation_zone_(compilation_zone),
         codegen_zone_(codegen_zone),
-        safepoint_table_builder_(compilation_zone_) {}
+        safepoint_table_builder_(compilation_zone_),
+        wasm_code_pos_(func_code_pos) {}
 
   ~LiftoffCompiler() { BindUnboundLabels(nullptr); }
 
@@ -259,6 +261,45 @@ class LiftoffCompiler {
     if (ool.continuation) __ bind(ool.continuation.get());
   }
 
+  // Inserts a check the optimized version of this code already exists. If so,
+  // it redirects execution to the optimized code.
+  void AddCheckForOptimizedCode() {
+    // Check whether we have an optimized function before
+    // continuing to execute the Liftoff-compiled code.
+    LiftoffRegList pinned;
+    LiftoffRegister wasm_code_addr = __ GetUnusedRegister(kGpReg);
+    LiftoffRegister target_code_addr = __ GetUnusedRegister(kGpReg);
+    LiftoffRegister pc = __ GetUnusedRegister(kGpReg);
+
+    // Get the current code's target address ({instructions_.start()}).
+    __ ComputeCodeStartAddress(pc.gp());
+
+    static constexpr LoadType kPointerLoadType =
+        kPointerSize == 8 ? LoadType::kI64Load : LoadType::kI32Load;
+    uintptr_t uintptr = reinterpret_cast<uintptr_t>(wasm_code_pos_);
+    WasmValue wasm_code_pos_value = kPointerSize == 8
+                                        ? WasmValue(int64_t{uintptr})
+                                        : WasmValue(int32_t{uintptr});
+    // Get the address of the WasmCode* currently stored in the code table.
+    __ LoadConstant(target_code_addr, wasm_code_pos_value);
+    // Load the corresponding WasmCode*.
+    __ Load(wasm_code_addr, target_code_addr.gp(), Register::no_reg(), 0,
+            kPointerLoadType, pinned);
+    // Load its target address ({instuctions_.start()}).
+    __ Load(target_code_addr, wasm_code_addr.gp(), Register::no_reg(),
+            OFFSET_OF(WasmCode, instructions_start_), kPointerLoadType, pinned);
+
+    // If the current code's target address is the same as the
+    // target address of the stored WasmCode, then continue executing, otherwise
+    // jump to the updated WasmCode.
+    Label next;
+    __ emit_cond_jump(kEqual, &next, kPointerLoadType.value_type(),
+                      target_code_addr.gp(), pc.gp());
+    __ LeaveFrame(StackFrame::WASM_COMPILED);
+    __ emit_jump(target_code_addr.gp());
+    __ bind(&next);
+  }
+
   void StartFunctionBody(Decoder* decoder, Control* block) {
     __ EnterFrame(StackFrame::WASM_COMPILED);
     __ set_has_frame(true);
@@ -270,13 +311,7 @@ class LiftoffCompiler {
     // finish compilation without errors even if we hit unimplemented
     // LiftoffAssembler methods.
     if (DidAssemblerBailout(decoder)) return;
-    // Parameter 0 is the wasm context.
-    uint32_t num_params =
-        static_cast<uint32_t>(decoder->sig_->parameter_count());
-    for (uint32_t i = 0; i < __ num_locals(); ++i) {
-      if (!CheckSupportedType(decoder, kTypes_ilfd, __ local_type(i), "param"))
-        return;
-    }
+
     // Input 0 is the call target, the context is at 1.
     constexpr int kContextParameterIndex = 1;
     // Store the context parameter to a special stack slot.
@@ -285,7 +320,16 @@ class LiftoffCompiler {
     DCHECK(context_loc.IsRegister());
     DCHECK(!context_loc.IsAnyRegister());
     Register context_reg = Register::from_code(context_loc.AsRegister());
+
+    // Parameter 0 is the wasm context.
+    uint32_t num_params =
+        static_cast<uint32_t>(decoder->sig_->parameter_count());
+    for (uint32_t i = 0; i < __ num_locals(); ++i) {
+      if (!CheckSupportedType(decoder, kTypes_ilfd, __ local_type(i), "param"))
+        return;
+    }
     __ SpillContext(context_reg);
+
     // Input 0 is the code target, 1 is the context. First parameter at 2.
     uint32_t input_idx = kContextParameterIndex + 1;
     for (uint32_t param_idx = 0; param_idx < num_params; ++param_idx) {
@@ -327,6 +371,9 @@ class LiftoffCompiler {
     StackCheck(0);
 
     DCHECK_EQ(__ num_locals(), __ cache_state()->stack_height());
+    if (FLAG_wasm_tier_up) {
+      AddCheckForOptimizedCode();
+    }
   }
 
   void GenerateOutOfLineCode(OutOfLineCode& ool) {
@@ -1440,6 +1487,10 @@ class LiftoffCompiler {
   // patch the actually needed stack size in the end.
   uint32_t pc_offset_stack_frame_construction_ = 0;
 
+  // Points to the cell within the {code_table_} of the NativeModule,
+  // which points to the function that should be compiled.
+  WasmCode** wasm_code_pos_ = nullptr;
+
   void TraceCacheState(Decoder* decoder) const {
 #ifdef DEBUG
     if (!FLAG_trace_liftoff || !FLAG_trace_wasm_decoder) return;
@@ -1476,11 +1527,14 @@ bool compiler::WasmCompilationUnit::ExecuteLiftoffCompilation() {
   auto call_descriptor = compiler::GetWasmCallDescriptor(&zone, func_body_.sig);
   base::Optional<TimedHistogramScope> liftoff_compile_time_scope(
       base::in_place, counters()->liftoff_compile_time());
+  wasm::WasmCode** wasm_code_pos =
+      native_module_->code_table()->data() + func_index_;
   wasm::WasmFullDecoder<wasm::Decoder::kValidate, wasm::LiftoffCompiler>
       decoder(&zone, module, func_body_, &liftoff_.asm_, call_descriptor, env_,
               runtime_exception_support_,
               &liftoff_.source_position_table_builder_,
-              protected_instructions_.get(), &zone, &liftoff_.codegen_zone_);
+              protected_instructions_.get(), &zone, &liftoff_.codegen_zone_,
+              wasm_code_pos);
   decoder.Decode();
   liftoff_compile_time_scope.reset();
   if (!decoder.interface().ok()) {

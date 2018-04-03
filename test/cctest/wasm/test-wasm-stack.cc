@@ -103,6 +103,11 @@ void CheckComputeLocation(v8::internal::Isolate* i_isolate, Handle<Object> exc,
 // Call from JS to wasm to JS and throw an Error from JS.
 WASM_EXEC_TEST(CollectDetailedWasmStack_ExplicitThrowFromJs) {
   WasmRunner<void> r(execution_mode);
+  r.builder()
+      .instance_object()
+      ->compiled_module()
+      ->GetNativeModule()
+      ->ResizeCodeTableForTest(2);
   TestSignatures sigs;
 
   Handle<FixedArray> js_imports_table =
