@@ -577,6 +577,18 @@ void LiftoffAssembler::Move(LiftoffRegister dst, LiftoffRegister src,
   }
 }
 
+void LiftoffAssembler::ParallelRegisterMove(
+    std::initializer_list<
+        std::tuple<LiftoffRegister, LiftoffRegister, ValueType>>
+        tuples) {
+  StackTransferRecipe stack_transfers(this);
+  for (auto tuple : tuples) {
+    if (std::get<0>(tuple) == std::get<1>(tuple)) continue;
+    stack_transfers.MoveRegister(std::get<0>(tuple), std::get<1>(tuple),
+                                 std::get<2>(tuple));
+  }
+}
+
 LiftoffRegister LiftoffAssembler::SpillOneRegister(LiftoffRegList candidates,
                                                    LiftoffRegList pinned) {
   // Spill one cached value to free a register.
