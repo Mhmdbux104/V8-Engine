@@ -2621,6 +2621,11 @@ WASM_EXEC_TEST(ExprBlock_nested_ifs) {
 WASM_EXEC_TEST(SimpleCallIndirect) {
   TestSignatures sigs;
   WasmRunner<int32_t, int32_t> r(execution_mode);
+  r.builder()
+      .instance_object()
+      ->compiled_module()
+      ->GetNativeModule()
+      ->ResizeCodeTableForTest(2);
 
   WasmFunctionCompiler& t1 = r.NewFunction(sigs.i_ii());
   BUILD(t1, WASM_I32_ADD(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)));
@@ -2655,6 +2660,11 @@ WASM_EXEC_TEST(SimpleCallIndirect) {
 WASM_EXEC_TEST(MultipleCallIndirect) {
   TestSignatures sigs;
   WasmRunner<int32_t, int32_t, int32_t, int32_t> r(execution_mode);
+  r.builder()
+      .instance_object()
+      ->compiled_module()
+      ->GetNativeModule()
+      ->ResizeCodeTableForTest(3);
 
   WasmFunctionCompiler& t1 = r.NewFunction(sigs.i_ii());
   BUILD(t1, WASM_I32_ADD(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)));
@@ -2698,6 +2708,11 @@ WASM_EXEC_TEST(MultipleCallIndirect) {
 WASM_EXEC_TEST(CallIndirect_EmptyTable) {
   TestSignatures sigs;
   WasmRunner<int32_t, int32_t> r(execution_mode);
+  r.builder()
+      .instance_object()
+      ->compiled_module()
+      ->GetNativeModule()
+      ->ResizeCodeTableForTest(2);
 
   // One function.
   WasmFunctionCompiler& t1 = r.NewFunction(sigs.i_ii());
@@ -2721,6 +2736,11 @@ WASM_EXEC_TEST(CallIndirect_EmptyTable) {
 WASM_EXEC_TEST(CallIndirect_canonical) {
   TestSignatures sigs;
   WasmRunner<int32_t, int32_t> r(execution_mode);
+  r.builder()
+      .instance_object()
+      ->compiled_module()
+      ->GetNativeModule()
+      ->ResizeCodeTableForTest(4);
 
   WasmFunctionCompiler& t1 = r.NewFunction(sigs.i_ii());
   BUILD(t1, WASM_I32_ADD(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)));
