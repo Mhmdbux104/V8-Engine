@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0e612bc7_3a48d3c1",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-04-03T09:19:43Z",
+      "side": 1,
+      "message": "That\u0027s a good point, but I am still not sure how to create service accounts. Is this the ultimate guide for it: https://chrome-internal.googlesource.com/infra/infra_internal/+/master/doc/luci/new_service_account.md? There is also https://chrome-internal.googlesource.com/infra/infra_internal/+/master/doc/luci/new_swarming_pool.md#system-service-account-setup, but I guess that one is specific to system service accounts only.",
+      "parentUuid": "d3093e5d_5c342489",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 5
+      },
+      "revId": "d0b9d4d96426670b0c6a3ec175a4df89feb5a57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a94a54b9_8e88e6a7",
         "filename": "luci-scheduler.cfg",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "d0b9d4d96426670b0c6a3ec175a4df89feb5a57c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1588c65_55f43a24",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-04-03T09:19:43Z",
+      "side": 1,
+      "message": "I want to run it at 7 and 37. This replicates https://chromium.googlesource.com/chromium/tools/build/+/5216d333bda3d320803cb16160cad0ff5f832cf2/masters/master.client.v8.fyi/master.cfg#348.",
+      "parentUuid": "a94a54b9_8e88e6a7",
+      "range": {
+        "startLine": 64,
+        "startChar": 13,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "d0b9d4d96426670b0c6a3ec175a4df89feb5a57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
