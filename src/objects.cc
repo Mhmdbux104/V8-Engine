@@ -13809,8 +13809,25 @@ void SharedFunctionInfo::DisableOptimization(BailoutReason reason) {
   }
 }
 
+namespace {
+
+HeapObject* OuterScopeInfoForSharedFunctionInfo(Isolate* isolate,
+                                                FunctionLiteral* lit,
+                                                bool is_toplevel) {
+  if (!is_toplevel) {
+    Scope* outer_scope = lit->scope()->GetOuterScopeWithContext();
+    if (outer_scope) {
+      return *outer_scope->scope_info();
+    }
+  }
+  return isolate->heap()->the_hole_value();
+}
+
+}  // anonymous namespace
+
 void SharedFunctionInfo::InitFromFunctionLiteral(
-    Handle<SharedFunctionInfo> shared_info, FunctionLiteral* lit) {
+    Handle<SharedFunctionInfo> shared_info, FunctionLiteral* lit,
+    bool is_toplevel) {
   // When adding fields here, make sure DeclarationScope::AnalyzePartially is
   // updated accordingly.
   shared_info->set_internal_formal_parameter_count(lit->parameter_count());
@@ -13839,6 +13856,11 @@ void SharedFunctionInfo::InitFromFunctionLiteral(
                  IsClassConstructor(lit->kind()));
   shared_info->set_requires_instance_fields_initializer(
       lit->requires_instance_fields_initializer());
+
+  shared_info->set_is_toplevel(is_toplevel);
+  shared_info->set_outer_scope_info(OuterScopeInfoForSharedFunctionInfo(
+      shared_info->GetIsolate(), lit, is_toplevel));
+
   // For lazy parsed functions, the following flags will be inaccurate since we
   // don't have the information yet. They're set later in
   // SetSharedFunctionFlagsFromLiteral (compiler.cc), when the function is
