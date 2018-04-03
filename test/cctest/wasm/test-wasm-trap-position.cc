@@ -106,6 +106,12 @@ WASM_EXEC_TEST(Unreachable) {
 WASM_EXEC_TEST(IllegalLoad) {
   WasmRunner<void> r(execution_mode, "main",
                      compiler::kRuntimeExceptionSupport);
+  r.builder()
+      .instance_object()
+      ->compiled_module()
+      ->GetNativeModule()
+      ->ResizeCodeTableForTest(2);
+
   TestSignatures sigs;
 
   r.builder().AddMemory(0L);
