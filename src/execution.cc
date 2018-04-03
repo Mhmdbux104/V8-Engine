@@ -541,6 +541,15 @@ Object* StackGuard::HandleInterrupts() {
     isolate_->InvokeApiInterruptCallbacks();
   }
 
+  if (CheckAndClearInterrupt(SAB_CONTEXT_SWITCH)) {
+    if (FLAG_trace_interrupts) {
+      if (any_interrupt_handled) PrintF(", ");
+      PrintF("SAB_CONTEXT_SWITCH");
+      any_interrupt_handled = true;
+    }
+    i::FutexEmulation::YieldExecution(isolate_);
+  }
+
   if (FLAG_trace_interrupts) {
     if (!any_interrupt_handled) {
       PrintF("No interrupt flags set");
