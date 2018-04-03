@@ -46,6 +46,30 @@
       "revId": "8d6d9e410b21bd05f91761c06551d54dd696e75a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d9f25aa_0bc1ba7a",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-03T22:31:50Z",
+      "side": 1,
+      "message": "thanks for filing a bug.\nfrankly, i don\u0027t see why in this specific case it\u0027s a regression  -- either you list X builder names OR repeat the same \"schedule: ...\" X times.",
+      "parentUuid": "6425bdc3_88337813",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "8d6d9e410b21bd05f91761c06551d54dd696e75a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
