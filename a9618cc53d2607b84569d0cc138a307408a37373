@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c5e02a0f_2af68ac6",
+        "filename": "src/date.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-04-03T17:19:14Z",
+      "side": 1,
+      "message": "It\u0027s more complicated. We need something like this in date.cc, but in the header (date.h), we have to keep local_offset_ms_ . \n\n#ifdef V8_INTL_SUPPORT\n  if (!FLAG_icu_timezone_data) {\n#endif\n  local_offset_ms_ \u003d kInvalidLocalOffsetInMs;\n#ifdef V8_INTL_SUPPORT\n  }\n#endif",
+      "parentUuid": "5cd2991c_98ced088",
+      "revId": "a9618cc53d2607b84569d0cc138a307408a37373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5eb2f957_188e29bc",
         "filename": "test/mozilla/mozilla.status",
         "patchSetId": 39
