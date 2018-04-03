@@ -198,6 +198,24 @@
       "revId": "00fc388649df6b365fe3a8a210fb2d1a5b46a7d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a89c302b_46be051e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-03T11:55:12Z",
+      "side": 1,
+      "message": "Ups, I misread the code. I read int64_t{sizeof(uintptr_t)}, because something similar was used in another CL I reviewed recently. Sorry.",
+      "parentUuid": "c07be881_44eadbb6",
+      "revId": "00fc388649df6b365fe3a8a210fb2d1a5b46a7d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
