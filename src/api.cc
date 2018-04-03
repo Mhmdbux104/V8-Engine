@@ -8400,6 +8400,25 @@ void Isolate::DiscardThreadSpecificMetadata() {
   isolate->DiscardPerThreadDataForThisThread();
 }
 
+void Isolate::PrepareToWait() {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  i::FutexEmulation::PrepareToWait(isolate);
+}
+
+void Isolate::ResumeFromWait() {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  i::FutexEmulation::ResumeFromWait(isolate);
+}
+
+void Isolate::StartConcurrency() {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  i::FutexEmulation::CreateSharedArrayBuffer(isolate);
+}
+
+void Isolate::ThreadShutdown() {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  i::FutexEmulation::ThreadShutdown(isolate);
+}
 
 void Isolate::Enter() {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);

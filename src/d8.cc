@@ -1407,6 +1407,7 @@ void Shell::WorkerNew(const v8::FunctionCallbackInfo<v8::Value>& args) {
     return;
   }
 
+  isolate->StartConcurrency();
   {
     base::LockGuard<base::Mutex> lock_guard(workers_mutex_.Pointer());
     if (workers_.size() >= kMaxWorkers) {
@@ -1468,6 +1469,7 @@ void Shell::WorkerGetMessage(const v8::FunctionCallbackInfo<v8::Value>& args) {
     return;
   }
 
+  isolate->PrepareToWait();
   std::unique_ptr<SerializationData> data = worker->GetMessage();
   if (data) {
     Local<Value> value;
@@ -1475,6 +1477,7 @@ void Shell::WorkerGetMessage(const v8::FunctionCallbackInfo<v8::Value>& args) {
       args.GetReturnValue().Set(value);
     }
   }
+  isolate->ResumeFromWait();
 }
 
 
@@ -1494,6 +1497,8 @@ void Shell::QuitOnce(v8::FunctionCallbackInfo<v8::Value>* args) {
   int exit_code = (*args)[0]
                       ->Int32Value(args->GetIsolate()->GetCurrentContext())
                       .FromMaybe(0);
+  Isolate* isolate = args->GetIsolate();
+  isolate->ThreadShutdown();
   CleanupWorkers();
   args->GetIsolate()->Exit();
   OnExit(args->GetIsolate());
@@ -2074,6 +2079,8 @@ void Shell::WriteLcovData(v8::Isolate* isolate, const char* file) {
 }
 
 void Shell::OnExit(v8::Isolate* isolate) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  i::FutexEmulation::ThreadShutdown(i_isolate);
   // Dump basic block profiling data.
   if (i::BasicBlockProfiler* profiler =
           reinterpret_cast<i::Isolate*>(isolate)->basic_block_profiler()) {
@@ -2686,12 +2693,17 @@ void Worker::ExecuteInThread() {
                                        .ToLocalChecked()).ToLocalChecked();
           if (onmessage->IsFunction()) {
             Local<Function> onmessage_fun = Local<Function>::Cast(onmessage);
+            i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+            i::FutexEmulation::CreatedSharedArrayBuffer(i_isolate);
             // Now wait for messages
             while (true) {
+              i::FutexEmulation::PrepareToWait(i_isolate);
               in_semaphore_.Wait();
+              i::FutexEmulation::ResumeFromWait(i_isolate);
               std::unique_ptr<SerializationData> data;
               if (!in_queue_.Dequeue(&data)) continue;
               if (!data) {
+                i::FutexEmulation::ThreadShutdown(i_isolate);
                 break;
               }
               v8::TryCatch try_catch(isolate);
@@ -2953,6 +2965,8 @@ int Shell::RunMain(Isolate* isolate, int argc, char* argv[], bool last_run) {
       options.isolate_sources[i].WaitForThread();
     }
   }
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  i::FutexEmulation::ThreadShutdown(i_isolate);
   CleanupWorkers();
   return 0;
 }
