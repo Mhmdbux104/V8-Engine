@@ -146,6 +146,12 @@ class V8_EXPORT_PRIVATE WasmCode final {
 
   enum FlushICache : bool { kFlushICache = true, kNoFlushICache = false };
 
+  // Points to {instructions_.start()}. It is used for tiering, when
+  // we check if optimized code is available during the the prologue
+  // of Liftoff-compiled code. It is required to be public, as we
+  // need to access it via an offset.
+  const byte* const instructions_start;
+
  private:
   friend class NativeModule;
 
@@ -157,7 +163,8 @@ class V8_EXPORT_PRIVATE WasmCode final {
            size_t safepoint_table_offset, size_t handler_table_offset,
            std::shared_ptr<ProtectedInstructions> protected_instructions,
            Tier tier)
-      : instructions_(instructions),
+      : instructions_start(instructions.start()),
+        instructions_(instructions),
         reloc_info_(std::move(reloc_info)),
         reloc_size_(reloc_size),
         source_position_table_(std::move(source_pos)),
@@ -174,6 +181,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
     DCHECK_LE(safepoint_table_offset, instructions.size());
     DCHECK_LE(constant_pool_offset, instructions.size());
     DCHECK_LE(handler_table_offset, instructions.size());
+    DCHECK_EQ(instructions_.start(), instructions_start);
   }
 
   Vector<byte> instructions_;
@@ -284,6 +292,8 @@ class V8_EXPORT_PRIVATE NativeModule final {
   void SetCompiledModule(Handle<WasmCompiledModule>);
 
   uint32_t num_imported_functions() const { return num_imported_functions_; }
+
+  std::vector<WasmCode*>* code_table() { return &code_table_; }
 
   size_t committed_memory() const { return committed_memory_; }
   const size_t instance_id = 0;
