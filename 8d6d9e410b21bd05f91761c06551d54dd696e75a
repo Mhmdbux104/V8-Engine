@@ -70,6 +70,30 @@
       "revId": "8d6d9e410b21bd05f91761c06551d54dd696e75a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60992290_4598f62b",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-04-03T22:42:37Z",
+      "side": 1,
+      "message": "It\u0027s a regression because one needs to repeat the schedule and it makes it easier to make a mistake by updating one, but not others. But I agree that it is not likely to cause us too many issues. These schedules are hardly ever updated anyhow. It\u0027s just that intuitively I\u0027ve expected triggers with just a schedule to work.",
+      "parentUuid": "0d9f25aa_0bc1ba7a",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "8d6d9e410b21bd05f91761c06551d54dd696e75a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
