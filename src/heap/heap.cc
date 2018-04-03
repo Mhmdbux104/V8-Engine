@@ -4641,6 +4641,8 @@ class MemoryPressureInterruptTask : public CancelableTask {
 };
 
 void Heap::CheckMemoryPressure() {
+  if (checking_memory_pressure_) return;
+  checking_memory_pressure_ = true;
   if (HighMemoryPressure()) {
     // The optimizing compiler may be unnecessarily holding on to memory.
     isolate()->AbortConcurrentOptimization(BlockingBehavior::kDontBlock);
@@ -4659,6 +4661,7 @@ void Heap::CheckMemoryPressure() {
     event.time_ms = MonotonicallyIncreasingTimeInMs();
     memory_reducer_->NotifyPossibleGarbage(event);
   }
+  checking_memory_pressure_ = false;
 }
 
 void Heap::CollectGarbageOnMemoryPressure() {

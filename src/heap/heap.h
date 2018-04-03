@@ -2662,6 +2662,8 @@ class Heap {
   // stores the option of the corresponding target.
   std::map<int, RetainingPathOption> retaining_path_target_option_;
 
+  bool checking_memory_pressure_;
+
   // Classes in "heap" can be friends.
   friend class AlwaysAllocateScope;
   friend class ConcurrentMarking;
