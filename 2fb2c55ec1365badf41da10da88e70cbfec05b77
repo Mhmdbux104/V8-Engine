@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10f4ffa4_c8033df9",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-04-03T09:44:21Z",
+      "side": 1,
+      "message": "Why don\u0027t you call this right after calling\nint ret \u003d madvise(address, size, MADV_FREE_REUSABLE);\nin ReclaimInaccessibleMemory?\n\nIt thinks this would be cleaner and would correspond to your description of calling them as pairs.",
+      "range": {
+        "startLine": 361,
+        "startChar": 9,
+        "endLine": 361,
+        "endChar": 10
+      },
+      "revId": "2fb2c55ec1365badf41da10da88e70cbfec05b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
