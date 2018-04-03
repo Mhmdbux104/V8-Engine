@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68a93905_83ee47ba",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-03T12:19:41Z",
+      "side": 1,
+      "message": "This should be the same as \"LoadType::ForValueType(kWasmIntPtr)\".",
+      "revId": "1ffa1fe1ca4870ac1e8f2124eb046bc918b16132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6423afa_180a506e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-03T12:19:41Z",
+      "side": 1,
+      "message": "Please add a TODO here that this needs RelocInfo.",
+      "revId": "1ffa1fe1ca4870ac1e8f2124eb046bc918b16132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76519656_d9c9277c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-03T12:19:41Z",
+      "side": 1,
+      "message": "Can we name this \"cont\" (for \"continuation\")?",
+      "range": {
+        "startLine": 295,
+        "startChar": 10,
+        "endLine": 295,
+        "endChar": 14
+      },
+      "revId": "1ffa1fe1ca4870ac1e8f2124eb046bc918b16132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4739b9aa_93101cd5",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-03T12:19:41Z",
+      "side": 1,
+      "message": "This is kWasmIntPtr.",
+      "range": {
+        "startLine": 296,
+        "startChar": 37,
+        "endLine": 296,
+        "endChar": 66
+      },
+      "revId": "1ffa1fe1ca4870ac1e8f2124eb046bc918b16132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "493904a8_88bac5f0",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-03T12:19:41Z",
+      "side": 1,
+      "message": "Why did you move this code?\nAlso, this comment seems outdated. Please remove it.",
+      "revId": "1ffa1fe1ca4870ac1e8f2124eb046bc918b16132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cb8a63d_a6f717e7",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-03T12:19:41Z",
+      "side": 1,
+      "message": "Please add a TODO to move this check further up if possible.",
+      "revId": "1ffa1fe1ca4870ac1e8f2124eb046bc918b16132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "272de8a8_b61a6cca",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-03T12:19:41Z",
+      "side": 1,
+      "message": "suggestion: \"which corresponds to the currently compiled function\"?",
+      "revId": "1ffa1fe1ca4870ac1e8f2124eb046bc918b16132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aeb3e65_112dc988",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-03T12:19:41Z",
+      "side": 1,
+      "message": "Oh no, this is horrible :)\n\nWhat about a \"constexpr int kInstructionStartOffset\" which is validated (by static_assert if possible, DCHECK otherwise) in the WasmCode constructor?",
+      "revId": "1ffa1fe1ca4870ac1e8f2124eb046bc918b16132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05d32955_02a78480",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-03T12:19:41Z",
+      "side": 1,
+      "message": "Can we make this return a \"const std::vector\u0026\"?",
+      "revId": "1ffa1fe1ca4870ac1e8f2124eb046bc918b16132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c233344_d9e328e8",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2624,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-03T12:19:41Z",
+      "side": 1,
+      "message": "Can we put this inside the NewFunction method?",
+      "revId": "1ffa1fe1ca4870ac1e8f2124eb046bc918b16132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

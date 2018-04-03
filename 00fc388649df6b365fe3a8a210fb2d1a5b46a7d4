@@ -96,6 +96,46 @@
     },
     {
       "key": {
+        "uuid": "73174c27_551dc8cf",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-03T12:19:41Z",
+      "side": 1,
+      "message": "This is a pointer into the code table, so maybe \"code_table_entry\"?",
+      "range": {
+        "startLine": 129,
+        "startChar": 29,
+        "endLine": 129,
+        "endChar": 42
+      },
+      "revId": "00fc388649df6b365fe3a8a210fb2d1a5b46a7d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88733aeb_658e1e88",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-03T12:19:41Z",
+      "side": 1,
+      "message": "Same for the field name.",
+      "revId": "00fc388649df6b365fe3a8a210fb2d1a5b46a7d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2cbdfda_d8a9d9ea",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 8
@@ -143,6 +183,23 @@
     },
     {
       "key": {
+        "uuid": "af540edd_7cb0641e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-03T12:19:41Z",
+      "side": 1,
+      "message": "This LiftoffRegList is never filled, so all the registers below might return the same register. Please use the \"pinned.set(__ GetUnusedRegister(kGpReg, pinned))\" pattern that\u0027s also used in other code.",
+      "revId": "00fc388649df6b365fe3a8a210fb2d1a5b46a7d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "33a2123a_ae470524",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 8
@@ -154,6 +211,30 @@
       "writtenOn": "2018-04-03T11:40:16Z",
       "side": 1,
       "message": "In my opinion, this variable name is misleading because pc has a special meaning for assembly code. {code_start_address} would be less ambiguous. Clemens, what do you think?",
+      "range": {
+        "startLine": 272,
+        "startChar": 20,
+        "endLine": 272,
+        "endChar": 22
+      },
+      "revId": "00fc388649df6b365fe3a8a210fb2d1a5b46a7d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a43ed3a_437ec320",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-03T12:19:41Z",
+      "side": 1,
+      "message": "I agree.",
+      "parentUuid": "33a2123a_ae470524",
       "range": {
         "startLine": 272,
         "startChar": 20,
