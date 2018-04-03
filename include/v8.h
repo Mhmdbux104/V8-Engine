@@ -7186,6 +7186,11 @@ class V8_EXPORT Isolate {
    */
   void DiscardThreadSpecificMetadata();
 
+  void PrepareToWait();
+  void ResumeFromWait();
+  void StartConcurrency();
+  void ThreadShutdown();
+
   /**
    * Associate embedder-specific data with the isolate. |slot| has to be
    * between 0 and GetNumberOfDataSlots() - 1.
