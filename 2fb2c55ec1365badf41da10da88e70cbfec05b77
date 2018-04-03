@@ -22,6 +22,30 @@
       "revId": "2fb2c55ec1365badf41da10da88e70cbfec05b77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb27e674_5e27d09d",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1115906
+      },
+      "writtenOn": "2018-04-03T14:00:25Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t think I was clear in the explanation.\n\nMADV_FREE_REUSABLE marks the pages as reusable by the OS, and discounts the pages immediately from accounting. \n\nIf we were to then immediately reuse the pages [by touching them], they would still show up as discounted. [This will eventually be corrected, see the more detailed update in the crbug.]\n\nI also screwed up the code, I\u0027m missing a conditional for access !\u003d kNoAccess.",
+      "parentUuid": "10f4ffa4_c8033df9",
+      "range": {
+        "startLine": 361,
+        "startChar": 9,
+        "endLine": 361,
+        "endChar": 10
+      },
+      "revId": "2fb2c55ec1365badf41da10da88e70cbfec05b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
