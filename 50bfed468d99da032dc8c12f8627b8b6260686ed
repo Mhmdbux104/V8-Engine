@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "28f2e660_d7bbfe49",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-04-03T18:18:39Z",
+      "side": 1,
+      "message": "Thanks, I wrote the spec but just copied this code from elsewhere in the file :-O\n\nSpec is not really too much in flux (FF has implemented) so we should try to match its behavior.",
+      "parentUuid": "632b840e_f3b92154",
+      "range": {
+        "startLine": 723,
+        "startChar": 4,
+        "endLine": 723,
+        "endChar": 68
+      },
+      "revId": "50bfed468d99da032dc8c12f8627b8b6260686ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc8b511a_03c9a9c3",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "50bfed468d99da032dc8c12f8627b8b6260686ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1052551_4144caba",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-04-03T18:18:39Z",
+      "side": 1,
+      "message": "Oops, this call site was supposed to pass in an empty buffer. The buffer is only meant to be passed in when creating an exported global.",
+      "parentUuid": "dc8b511a_03c9a9c3",
+      "range": {
+        "startLine": 519,
+        "startChar": 22,
+        "endLine": 519,
+        "endChar": 61
+      },
+      "revId": "50bfed468d99da032dc8c12f8627b8b6260686ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "263e9432_570ac8f0",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-04-03T18:18:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b658bba3_e29f0eca",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 60
+      },
+      "revId": "50bfed468d99da032dc8c12f8627b8b6260686ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18c0e778_1b819e23",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "50bfed468d99da032dc8c12f8627b8b6260686ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2652f27_44c9123f",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-04-03T18:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18c0e778_1b819e23",
+      "range": {
+        "startLine": 529,
+        "startChar": 6,
+        "endLine": 529,
+        "endChar": 28
+      },
+      "revId": "50bfed468d99da032dc8c12f8627b8b6260686ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
