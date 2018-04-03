@@ -310,7 +310,6 @@ void TurboAssembler::Mov(const Register& rd, const Operand& operand,
 
   if (operand.NeedsRelocation(this)) {
     Ldr(dst, operand);
-
   } else if (operand.IsImmediate()) {
     // Call the macro assembler for generic immediates.
     Mov(dst, operand.ImmediateValue());
@@ -1703,12 +1702,18 @@ void TurboAssembler::CallStubDelayed(CodeStub* stub) {
   Label start_call;
   Bind(&start_call);
 #endif
-  UseScratchRegisterScope temps(this);
-  Register temp = temps.AcquireX();
-  Ldr(temp, Operand::EmbeddedCode(stub));
-  Blr(temp);
+  if (near_branches_allowed()) {
+    Operand operand = Operand::EmbeddedCode(stub);
+    near_call(operand.heap_object_request());
+  } else {
+    UseScratchRegisterScope temps(this);
+    Register temp = temps.AcquireX();
+    Ldr(temp, Operand::EmbeddedCode(stub));
+    Blr(temp);
+  }
 #ifdef DEBUG
-  AssertSizeOfCodeGeneratedSince(&start_call, kCallSizeWithRelocation);
+  AssertSizeOfCodeGeneratedSince(
+      &start_call, near_branches_allowed() ? kNearCallSize : kFarCallSize);
 #endif
 }
 
@@ -1839,28 +1844,41 @@ void TurboAssembler::CallCFunction(Register function, int num_of_reg_args,
 
 void TurboAssembler::Jump(Register target) { Br(target); }
 
-void TurboAssembler::Jump(intptr_t target, RelocInfo::Mode rmode,
+void TurboAssembler::Jump(int64_t offset, RelocInfo::Mode rmode,
                           Condition cond) {
   if (cond == nv) return;
-  UseScratchRegisterScope temps(this);
-  Register temp = temps.AcquireX();
   Label done;
   if (cond != al) B(NegateCondition(cond), &done);
-  Mov(temp, Operand(target, rmode));
-  Br(temp);
+  if (CanUseNearCallOrJump(rmode)) {
+    DCHECK(IsNearCallOffset(offset));
+    near_jump(static_cast<int>(offset), rmode);
+  } else {
+    UseScratchRegisterScope temps(this);
+    Register temp = temps.AcquireX();
+    uint64_t imm = reinterpret_cast<uint64_t>(pc_) + offset * kInstructionSize;
+    Mov(temp, Immediate(imm, rmode));
+    Br(temp);
+  }
   Bind(&done);
 }
 
 void TurboAssembler::Jump(Address target, RelocInfo::Mode rmode,
                           Condition cond) {
-  DCHECK(!RelocInfo::IsCodeTarget(rmode));
-  Jump(reinterpret_cast<intptr_t>(target), rmode, cond);
+  int64_t offset =
+      reinterpret_cast<int64_t>(target) - reinterpret_cast<int64_t>(pc_);
+  DCHECK_EQ(offset % kInstructionSize, 0);
+  offset = offset / static_cast<int>(kInstructionSize);
+  Jump(reinterpret_cast<intptr_t>(offset), rmode, cond);
 }
 
 void TurboAssembler::Jump(Handle<Code> code, RelocInfo::Mode rmode,
                           Condition cond) {
   DCHECK(RelocInfo::IsCodeTarget(rmode));
-  Jump(reinterpret_cast<intptr_t>(code.address()), rmode, cond);
+  if (CanUseNearCallOrJump(rmode)) {
+    Jump(static_cast<intptr_t>(GetCodeTargetIndex(code)), rmode, cond);
+  } else {
+    Jump(code.address(), rmode, cond);
+  }
 }
 
 void TurboAssembler::Call(Register target) {
@@ -1877,20 +1895,6 @@ void TurboAssembler::Call(Register target) {
 #endif
 }
 
-void TurboAssembler::Call(Label* target) {
-  BlockPoolsScope scope(this);
-#ifdef DEBUG
-  Label start_call;
-  Bind(&start_call);
-#endif
-
-  Bl(target);
-
-#ifdef DEBUG
-  AssertSizeOfCodeGeneratedSince(&start_call, CallSize(target));
-#endif
-}
-
 // TurboAssembler::CallSize is sensitive to changes in this function, as it
 // requires to know how many instructions are used to branch to the target.
 void TurboAssembler::Call(Address target, RelocInfo::Mode rmode) {
@@ -1900,33 +1904,31 @@ void TurboAssembler::Call(Address target, RelocInfo::Mode rmode) {
   Bind(&start_call);
 #endif
 
-  UseScratchRegisterScope temps(this);
-  Register temp = temps.AcquireX();
-
-  if (RelocInfo::IsNone(rmode)) {
-    // Addresses are 48 bits so we never need to load the upper 16 bits.
-    uint64_t imm = reinterpret_cast<uint64_t>(target);
-    // If we don't use ARM tagged addresses, the 16 higher bits must be 0.
-    DCHECK_EQ((imm >> 48) & 0xFFFF, 0);
-    movz(temp, (imm >> 0) & 0xFFFF, 0);
-    movk(temp, (imm >> 16) & 0xFFFF, 16);
-    movk(temp, (imm >> 32) & 0xFFFF, 32);
+  if (CanUseNearCallOrJump(rmode)) {
+    int64_t offset =
+        reinterpret_cast<int64_t>(target) - reinterpret_cast<int64_t>(pc_);
+    offset = offset / static_cast<int>(kInstructionSize);
+    DCHECK(IsNearCallOffset(offset));
+    near_call(static_cast<int>(offset), rmode);
   } else {
-    Ldr(temp, Immediate(reinterpret_cast<intptr_t>(target), rmode));
+    IndirectCall(target, rmode);
   }
-  Blr(temp);
 #ifdef DEBUG
   AssertSizeOfCodeGeneratedSince(&start_call, CallSize(target, rmode));
 #endif
 }
 
 void TurboAssembler::Call(Handle<Code> code, RelocInfo::Mode rmode) {
+  BlockPoolsScope scope(this);
 #ifdef DEBUG
   Label start_call;
   Bind(&start_call);
 #endif
-
-  Call(code.address(), rmode);
+  if (CanUseNearCallOrJump(rmode)) {
+    near_call(GetCodeTargetIndex(code), rmode);
+  } else {
+    IndirectCall(code.address(), rmode);
+  }
 
 #ifdef DEBUG
   // Check the size of the code generated.
@@ -1939,8 +1941,19 @@ void TurboAssembler::Call(ExternalReference target) {
   Register temp = temps.AcquireX();
   // Immediate is in charge of setting the relocation mode to
   // EXTERNAL_REFERENCE.
-  Ldr(temp, Immediate(target));
+  Mov(temp, Immediate(target));
   Call(temp);
+}
+
+void TurboAssembler::IndirectCall(Address target, RelocInfo::Mode rmode) {
+  UseScratchRegisterScope temps(this);
+  Register temp = temps.AcquireX();
+  Mov(temp, Immediate(reinterpret_cast<int64_t>(target), rmode));
+  Blr(temp);
+}
+
+bool TurboAssembler::IsNearCallOffset(int64_t offset) {
+  return is_int26(offset);
 }
 
 void TurboAssembler::CallForDeoptimization(Address target,
@@ -1957,12 +1970,21 @@ void TurboAssembler::CallForDeoptimization(Address target,
 
   // Deoptimisation table entries require the call address to be in x16, in
   // order to compute the entry id.
+  // TODO(all): Put the entry id back in the table now that we are using
+  // a direct branch for the call and do not need to set up x16.
   DCHECK(temp.Is(x16));
-  Ldr(temp, Immediate(reinterpret_cast<intptr_t>(target), rmode));
-  Blr(temp);
+  uint64_t imm = reinterpret_cast<uint64_t>(target);
+  Mov(temp, Immediate(imm, rmode));
+
+  int64_t offset = reinterpret_cast<int64_t>(target) -
+                   reinterpret_cast<int64_t>(isolate_data().code_range_start_);
+  DCHECK_EQ(offset % kInstructionSize, 0);
+  offset = offset / static_cast<int>(kInstructionSize);
+  DCHECK(IsNearCallOffset(offset));
+  near_call(static_cast<int>(offset), rmode);
 
 #ifdef DEBUG
-  AssertSizeOfCodeGeneratedSince(&start_call, CallSize(target, rmode));
+  AssertSizeOfCodeGeneratedSince(&start_call, kNearCallSize + kInstructionSize);
 #endif
 }
 
@@ -1971,23 +1993,14 @@ int TurboAssembler::CallSize(Register target) {
   return kInstructionSize;
 }
 
-int TurboAssembler::CallSize(Label* target) {
-  USE(target);
-  return kInstructionSize;
-}
-
 int TurboAssembler::CallSize(Address target, RelocInfo::Mode rmode) {
   USE(target);
-
-  return RelocInfo::IsNone(rmode) ? kCallSizeWithoutRelocation
-                                  : kCallSizeWithRelocation;
+  return CanUseNearCallOrJump(rmode) ? kNearCallSize : kFarCallSize;
 }
 
 int TurboAssembler::CallSize(Handle<Code> code, RelocInfo::Mode rmode) {
   USE(code);
-
-  return RelocInfo::IsNone(rmode) ? kCallSizeWithoutRelocation
-                                  : kCallSizeWithRelocation;
+  return CanUseNearCallOrJump(rmode) ? kNearCallSize : kFarCallSize;
 }
 
 void MacroAssembler::TryRepresentDoubleAsInt(Register as_int, VRegister value,

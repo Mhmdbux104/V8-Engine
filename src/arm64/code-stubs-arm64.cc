@@ -72,6 +72,10 @@ void DoubleToIStub::Generate(MacroAssembler* masm) {
   // exponents >= 84, we can guarantee that 63 <= exponent < 84.
 
   if (masm->emit_debug_code()) {
+    // We cannot allow near branches here, as WebAssembly code creates a copy
+    // of this stub which calls into the runtime.
+    // TODO(arm64): Remove when direct calls are supported for WebAssembly.
+    Assembler::FarBranchesOnlyScope scope(masm);
     __ Cmp(exponent, HeapNumber::kExponentBias + 63);
     // Exponents less than this should have been handled by the Fcvt case.
     __ Check(ge, AbortReason::kUnexpectedValue);
@@ -650,9 +654,9 @@ void JSEntryStub::Generate(MacroAssembler* masm) {
   __ Ret();
 }
 
-// The entry hook is a Push (stp) instruction, followed by a call.
+// The entry hook is a Push (stp) instruction, followed by a near call.
 static const unsigned int kProfileEntryHookCallSize =
-    (1 * kInstructionSize) + Assembler::kCallSizeWithRelocation;
+    (1 * kInstructionSize) + Assembler::kNearCallSize;
 
 void ProfileEntryHookStub::MaybeCallEntryHookDelayed(TurboAssembler* tasm,
                                                      Zone* zone) {
@@ -742,12 +746,9 @@ void DirectCEntryStub::Generate(MacroAssembler* masm) {
 
 void DirectCEntryStub::GenerateCall(MacroAssembler* masm,
                                     Register target) {
-  intptr_t code =
-      reinterpret_cast<intptr_t>(GetCode().location());
-  __ Mov(lr, Operand(code, RelocInfo::CODE_TARGET));
-  __ Mov(x10, target);
   // Branch to the stub.
-  __ Blr(lr);
+  __ Mov(x10, target);
+  __ Call(GetCode(), RelocInfo::CODE_TARGET);
 }
 
 template<class T>

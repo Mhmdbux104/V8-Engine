@@ -79,7 +79,7 @@ ConvertDToIFunc MakeConvertDToIFuncTrampoline(Isolate* isolate,
   queue.PushQueued();
 
   // Call through to the actual stub.
-  __ Call(start, RelocInfo::EXTERNAL_REFERENCE);
+  __ IndirectCall(start, RelocInfo::CODE_TARGET);
 
   __ Drop(2, kDoubleSize);
 
