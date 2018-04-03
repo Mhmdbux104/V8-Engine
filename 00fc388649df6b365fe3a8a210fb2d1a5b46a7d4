@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d74ca55c_f346df78",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-03T11:48:53Z",
+      "side": 1,
+      "message": "Yes, I\u0027ll turn it off as soon as all try bots have run through. I want to make sure that it runs through all tests even if it will be turned off for now.",
+      "parentUuid": "37047bcf_edfa090d",
+      "range": {
+        "startLine": 545,
+        "startChar": 26,
+        "endLine": 545,
+        "endChar": 30
+      },
+      "revId": "00fc388649df6b365fe3a8a210fb2d1a5b46a7d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94642853_6236aa52",
         "filename": "src/flag-definitions.h",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2018-04-03T11:40:16Z",
       "side": 1,
       "message": "to the optimizing compiler?",
+      "range": {
+        "startLine": 546,
+        "startChar": 44,
+        "endLine": 546,
+        "endChar": 52
+      },
+      "revId": "00fc388649df6b365fe3a8a210fb2d1a5b46a7d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "658e0a4d_323a12b1",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-03T11:48:53Z",
+      "side": 1,
+      "message": "Oops, thanks!",
+      "parentUuid": "94642853_6236aa52",
       "range": {
         "startLine": 546,
         "startChar": 44,
@@ -68,6 +116,30 @@
       "revId": "00fc388649df6b365fe3a8a210fb2d1a5b46a7d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ed62a39_eb91d87f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-03T11:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2cbdfda_d8a9d9ea",
+      "range": {
+        "startLine": 264,
+        "startChar": 20,
+        "endLine": 264,
+        "endChar": 21
+      },
+      "revId": "00fc388649df6b365fe3a8a210fb2d1a5b46a7d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +177,24 @@
       "writtenOn": "2018-04-03T11:40:16Z",
       "side": 1,
       "message": "Doesn\u0027t this just load the value from address {4} or {8}?",
+      "revId": "00fc388649df6b365fe3a8a210fb2d1a5b46a7d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c07be881_44eadbb6",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-03T11:48:53Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean?",
+      "parentUuid": "5c42a220_2041eb4a",
       "revId": "00fc388649df6b365fe3a8a210fb2d1a5b46a7d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
