@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e00f336_3a2a2a44",
+        "filename": "src/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2631,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-04-04T15:38:31Z",
+      "side": 1,
+      "message": "Smi::kZero seems like a safer choice, no?",
+      "revId": "8c089685915cb298e8cfea902583b99555923a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2cb9ece_b061f8a0",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 13852,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-04-04T15:38:31Z",
+      "side": 1,
+      "message": "I\u0027d move this function on the FunctionLiteral. If you go with Smi::kZero you don\u0027t need the isolate here either.",
+      "revId": "8c089685915cb298e8cfea902583b99555923a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73499a05_b5f56fb9",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-04-04T15:38:31Z",
+      "side": 1,
+      "message": "DCHECK(!HasFeedbackMetadata());",
+      "revId": "8c089685915cb298e8cfea902583b99555923a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b301c88_d1b0b496",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-04-04T15:38:31Z",
+      "side": 1,
+      "message": "DisallowHeapAllocation no_gc;",
+      "revId": "8c089685915cb298e8cfea902583b99555923a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3310ae3a_98d0c738",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-04-04T15:38:31Z",
+      "side": 1,
+      "message": "raw_outer_scope_info_or_feedback_metadata might indicate better that you should not use this from the outside (also it\u0027s longer, hence much harder to type 😉).",
+      "revId": "8c089685915cb298e8cfea902583b99555923a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
