@@ -19275,7 +19275,9 @@ Handle<JSArrayBuffer> JSTypedArray::MaterializeArrayBuffer(
 Handle<JSArrayBuffer> JSTypedArray::GetBuffer() {
   Handle<JSArrayBuffer> array_buffer(JSArrayBuffer::cast(buffer()),
                                      GetIsolate());
-  if (array_buffer->was_neutered() ||
+
+  Handle<FixedTypedArrayBase> e(FixedTypedArrayBase::cast(elements()));
+  if (e->base_pointer() == nullptr || array_buffer->was_neutered() ||
       array_buffer->backing_store() != nullptr ||
       array_buffer->is_wasm_memory()) {
     return array_buffer;
