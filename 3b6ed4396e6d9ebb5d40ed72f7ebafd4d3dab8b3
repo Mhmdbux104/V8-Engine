@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61830422_f103eb2c",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-04-04T13:50:14Z",
+      "side": 1,
+      "message": "Maybe also add \n  DCHECK(CanAllocateInReadOnlySpace())\nhere.",
+      "revId": "3b6ed4396e6d9ebb5d40ed72f7ebafd4d3dab8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fb51f58_c26b0ddf",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2695,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-04-04T13:50:14Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL",
+      "range": {
+        "startLine": 2695,
+        "startChar": 2,
+        "endLine": 2695,
+        "endChar": 8
+      },
+      "revId": "3b6ed4396e6d9ebb5d40ed72f7ebafd4d3dab8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40fea584_de459e0b",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-04-04T13:50:14Z",
+      "side": 1,
+      "message": "WeakCellForMap() should actually allocate the WeakCell, so the allocation below should not be needed.\n\nAlso, please add a comment explaining that this eagerly initializes the weak cell cache and it\u0027s needed for RO_SPACE handling.",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "3b6ed4396e6d9ebb5d40ed72f7ebafd4d3dab8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
