@@ -46,6 +46,30 @@
       "revId": "2fb2c55ec1365badf41da10da88e70cbfec05b77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18b23673_27036a59",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-04-04T06:45:16Z",
+      "side": 1,
+      "message": "Oh, I see. That makes sense now. I was a bit confused :)\n\nWe call SetPermission quite often in V8 - not only for committing and uncomitting memory, but also during code allocation and garbage collection to perform writeable -\u003e executable -\u003e writable transitions of code memory. I hope the extra system call does not cause a performance regression. Let\u0027s watch out for perf alerts.",
+      "parentUuid": "eb27e674_5e27d09d",
+      "range": {
+        "startLine": 361,
+        "startChar": 9,
+        "endLine": 361,
+        "endChar": 10
+      },
+      "revId": "2fb2c55ec1365badf41da10da88e70cbfec05b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

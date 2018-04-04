@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e5536f4_4e8f49da",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-04-04T06:45:16Z",
+      "side": 1,
+      "message": "Can you please add a TODO(erikchen) that describes when this can be removed and also link to the crbug?",
+      "revId": "c853b56fefdd0a1e2d9928f9e1357dd4f2fdba4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
