@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5b0f939_b9c00399",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3119,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-04T07:39:27Z",
+      "side": 1,
+      "message": "kHasNoSideEffect would sound more consistent.",
+      "range": {
+        "startLine": 3119,
+        "startChar": 44,
+        "endLine": 3119,
+        "endChar": 59
+      },
+      "revId": "4cb8febd9cc7e8fc20393f38868ce497de215878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b818c0d9_bb29ccc9",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3258,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-04T07:39:27Z",
+      "side": 1,
+      "message": "Please add a comment that this only describes the getter. Also rename this to something like getter_side_effect_type.",
+      "range": {
+        "startLine": 3258,
+        "startChar": 21,
+        "endLine": 3258,
+        "endChar": 37
+      },
+      "revId": "4cb8febd9cc7e8fc20393f38868ce497de215878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4364e0d9_9ae01ceb",
+        "filename": "test/cctest/test-api-accessors.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-04T07:39:27Z",
+      "side": 1,
+      "message": "Let\u0027s check that calling the setter throws.",
+      "range": {
+        "startLine": 283,
+        "startChar": 13,
+        "endLine": 283,
+        "endChar": 27
+      },
+      "revId": "4cb8febd9cc7e8fc20393f38868ce497de215878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
