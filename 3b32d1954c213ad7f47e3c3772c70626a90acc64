@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5c70ecf_87802f21",
+        "filename": "tools/gcmole/BUILD.gn",
+        "patchSetId": 94
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-04T12:44:51Z",
+      "side": 1,
+      "message": "In order to depend on those files, the target v8_run_gcmole should also depend on the target that makes those files. Otherwise, it might be possible to break the incremental build.",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 57
+      },
+      "revId": "3b32d1954c213ad7f47e3c3772c70626a90acc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
