@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "64b7aa54_c68bf737",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-04T08:44:00Z",
+      "side": 1,
+      "message": "Just in case you want to check your implementation, or compare it against implementations in other browsers, here is a short code snippet as a starting point ...\n\nfunction MakeLogger(value, name) {\n  var handler \u003d {\n    get: function(target, property, receiver) {\n      console.log(\"[[Get]] - #\" + name + \", \u0027\" + String(property) + \"\u0027\");\n      return Reflect.get(...arguments);\n    },\n    has: function(target, property) {\n      console.log(\"[[Has]] - #\" + name + \", \u0027\" + String(property) + \"\u0027\");\n      return Reflect.has(...arguments);\n    },\n  };\n  return new Proxy(Object(value), handler);\n}\n\nvar t \u003d MakeLogger({toString: () \u003d\u003e \"f64\"}, \"type\");\nvar m \u003d MakeLogger({valueOf: () \u003d\u003e true}, \"muta\");\nvar d \u003d MakeLogger({type: t, mutable: m}, \"desc\");\nnew WebAssembly.Global(d);",
+      "parentUuid": "28f2e660_d7bbfe49",
+      "range": {
+        "startLine": 723,
+        "startChar": 4,
+        "endLine": 723,
+        "endChar": 68
+      },
+      "revId": "50bfed468d99da032dc8c12f8627b8b6260686ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc8b511a_03c9a9c3",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 2
