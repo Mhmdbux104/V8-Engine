@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72568e81_d6d6c040",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8235,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-04-04T17:13:19Z",
+      "side": 1,
+      "message": "Please simplify this section by having only one #ifdef:\n\n#if defined(V8_TARGET_BIG_ENDIAN)\n  if (!Is64()) {\n    StoreNoWriteBarrier(rep, backing_store, offset, var_high.value());\n    StoreNoWriteBarrier(rep, backing_store,\n                        IntPtrAdd(offset, IntPtrConstant(kPointerSize)),\n                        var_low.value());\n  } else {\n    StoreNoWriteBarrier(rep, backing_store, offset, var_low.value());\n  }\n#else\n  StoreNoWriteBarrier(rep, backing_store, offset, var_low.value());\n  if (!Is64()) {\n    StoreNoWriteBarrier(rep, backing_store,\n                        IntPtrAdd(offset, IntPtrConstant(kPointerSize)),\n                        var_high.value());\n  }\n#endif",
+      "range": {
+        "startLine": 8235,
+        "startChar": 0,
+        "endLine": 8235,
+        "endChar": 33
+      },
+      "revId": "1a90502083783aacef7589b718a125cdf058fa74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
