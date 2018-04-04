@@ -13,6 +13,20 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
+namespace liftoff {
+
+inline void ChangeEndiannessLoad(LiftoffAssembler* assm, LiftoffRegister dst,
+                                 LoadType type) {
+  assm->BAILOUT("ChangeEndiannessLoad");
+}
+
+inline void ChangeEndiannessStore(LiftoffAssembler* assm, LiftoffRegister src,
+                                  LoadType type) {
+  assm->BAILOUT("ChangeEndiannessStore");
+}
+
+};  // namespace liftoff
+
 uint32_t LiftoffAssembler::PrepareStackFrame() {
   BAILOUT("PrepareStackFrame");
   return 0;
