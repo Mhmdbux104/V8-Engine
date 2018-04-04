@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "525c2491_2b9bc7d0",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 11
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-04T14:22:07Z",
+      "side": 1,
+      "message": "Does this cover netrc for pushing to v8 repo?",
+      "range": {
+        "startLine": 121,
+        "startChar": 20,
+        "endLine": 121,
+        "endChar": 42
+      },
+      "revId": "65df13c7c4f40ce4f05e86e597c96c9229ae0d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49ec4ef7_d8ec0a7a",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 11
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-04T14:22:07Z",
+      "side": 1,
+      "message": "I assume this will need mixins: \"autoroll-service-account\", too, since it\u0027s pushing to v8 repo.",
+      "range": {
+        "startLine": 192,
+        "startChar": 12,
+        "endLine": 192,
+        "endChar": 28
+      },
+      "revId": "65df13c7c4f40ce4f05e86e597c96c9229ae0d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c5b5f3b_7bb3ed5d",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 11
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-04T14:22:07Z",
+      "side": 1,
+      "message": "As discussed in today\u0027s meeting, please don\u0027t migrate the node win builders. They\u0027ll just die for now.",
+      "range": {
+        "startLine": 292,
+        "startChar": 2,
+        "endLine": 296,
+        "endChar": 3
+      },
+      "revId": "65df13c7c4f40ce4f05e86e597c96c9229ae0d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
