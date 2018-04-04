@@ -22,6 +22,30 @@
       "revId": "e76a9d00ae9b03d1aeaa6f36af8f4238eb61d5fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "486920bd_6962f860",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-04T13:27:47Z",
+      "side": 1,
+      "message": "Good catch! Fixed.",
+      "parentUuid": "d6e28a35_3d97524a",
+      "range": {
+        "startLine": 44,
+        "startChar": 14,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "e76a9d00ae9b03d1aeaa6f36af8f4238eb61d5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
