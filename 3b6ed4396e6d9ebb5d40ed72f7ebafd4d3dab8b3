@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6b92f582_6db4cacb",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-04T20:36:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61830422_f103eb2c",
+      "revId": "3b6ed4396e6d9ebb5d40ed72f7ebafd4d3dab8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fb51f58_c26b0ddf",
         "filename": "src/heap/heap.cc",
         "patchSetId": 22
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "8eb202c8_8bb7b18a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2695,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-04T20:36:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fb51f58_c26b0ddf",
+      "range": {
+        "startLine": 2695,
+        "startChar": 2,
+        "endLine": 2695,
+        "endChar": 8
+      },
+      "revId": "3b6ed4396e6d9ebb5d40ed72f7ebafd4d3dab8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40fea584_de459e0b",
         "filename": "src/heap/setup-heap-internal.cc",
         "patchSetId": 22
@@ -62,6 +104,30 @@
       "revId": "3b6ed4396e6d9ebb5d40ed72f7ebafd4d3dab8b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38528adf_40b5ac00",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-04T20:36:20Z",
+      "side": 1,
+      "message": "Ah sorry. I seem to have left two different implementations in the code. Thanks.\n\nWeakCellForMap doesn\u0027t work (leads to crashes) so i used the second implementation.",
+      "parentUuid": "40fea584_de459e0b",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "3b6ed4396e6d9ebb5d40ed72f7ebafd4d3dab8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
