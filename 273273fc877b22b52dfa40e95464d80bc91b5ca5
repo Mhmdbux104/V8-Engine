@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d859765_3c5b070d",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-04T15:27:08Z",
+      "side": 1,
+      "message": "nit: just ExecuteUnoptimizedCompileJobs",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 39
+      },
+      "revId": "273273fc877b22b52dfa40e95464d80bc91b5ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb2fec7f_c5fc0348",
+        "filename": "src/compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-04T15:27:08Z",
+      "side": 1,
+      "message": "no prepare? nice, that will make some of the logic clearer.",
+      "range": {
+        "startLine": 218,
+        "startChar": 7,
+        "endLine": 218,
+        "endChar": 17
+      },
+      "revId": "273273fc877b22b52dfa40e95464d80bc91b5ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
