@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e9d6fd0_0294893a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1454,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-04T12:56:00Z",
+      "side": 1,
+      "message": "This can now also be removed (I think it was never needed anyway).",
+      "revId": "1304d16ae4709f8ecf29d5e36df66b3b1c72a851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
