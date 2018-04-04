@@ -16,6 +16,47 @@
       "revId": "1304d16ae4709f8ecf29d5e36df66b3b1c72a851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42f14d01_e5c0276f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1454,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-04T13:44:56Z",
+      "side": 1,
+      "message": "As discussed offline: I left the scope here to ensure that this task remains idempotent with respect to the context. This also ensure that there is no stale pointer after the task finishes. Otherwise the context of the last unit would remain alive until someone else happens to do a context switch on the Isolate, which sounds like it could turn into a leak.",
+      "parentUuid": "1e9d6fd0_0294893a",
+      "revId": "1304d16ae4709f8ecf29d5e36df66b3b1c72a851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcd0728d_e9b8bed2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-04T13:44:56Z",
+      "side": 1,
+      "message": "As discussed offline: I moved this into the {thrower.error()} case to reduce the scope of when the native context is set even further.",
+      "range": {
+        "startLine": 1484,
+        "startChar": 0,
+        "endLine": 1485,
+        "endChar": 70
+      },
+      "revId": "1304d16ae4709f8ecf29d5e36df66b3b1c72a851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
