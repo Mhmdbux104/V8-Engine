@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18ef3635_0a5b5353",
+        "filename": "src/managed.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-04T16:51:03Z",
+      "side": 1,
+      "message": "nit: You can drop the \"Managed\u003cCppType\u003e::\" part, similar to the \"\u0026NativeDelete\" above.",
+      "revId": "9e7cb7c35877caf165460e776037bf5fd0adda0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a1d5fe9_891c3335",
+        "filename": "src/managed.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-04T16:51:03Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "9e7cb7c35877caf165460e776037bf5fd0adda0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
