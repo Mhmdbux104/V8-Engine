@@ -14,6 +14,7 @@
 #include "src/conversions.h"
 #include "src/debug/debug.h"
 #include "src/frames-inl.h"
+#include "src/identity-map.h"
 #include "src/isolate-inl.h"
 #include "src/messages.h"
 #include "src/parsing/parse-info.h"
@@ -608,6 +609,22 @@ RUNTIME_FUNCTION(Runtime_ReportMessage) {
   isolate->ReportPendingMessagesFromJavaScript();
   isolate->clear_pending_exception();
   return isolate->heap()->undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_GetInterpreterTrampoline) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_CHECKED(Object, obj, 0);
+  DCHECK(obj->IsSharedFunctionInfo());
+  if (!FLAG_interpreted_frames_native_stack) {
+    return *BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
+  }
+  SharedFunctionInfo* shared = SharedFunctionInfo::cast(obj);
+  Code* code = Code::cast(shared->bytecode_array()->constant_pool()->get(0));
+  DCHECK(code->IsCode());
+  DCHECK(code->is_interpreter_trampoline_builtin());
+
+  return code;
 }
 
 }  // namespace internal

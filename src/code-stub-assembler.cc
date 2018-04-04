@@ -10858,7 +10858,9 @@ TNode<Code> CodeStubAssembler::GetSharedFunctionInfoCode(
   // IsBytecodeArray: Interpret bytecode
   BIND(&check_is_bytecode_array);
   DCHECK(!Builtins::IsLazy(Builtins::kInterpreterEntryTrampoline));
-  sfi_code = HeapConstant(BUILTIN_CODE(isolate(), InterpreterEntryTrampoline));
+  Node* const runtime_result = CallRuntime(Runtime::kGetInterpreterTrampoline,
+                                           NoContextConstant(), shared_info);
+  sfi_code = UncheckedCast<Code>(runtime_result);
   Goto(&done);
 
   // IsCode: Run code

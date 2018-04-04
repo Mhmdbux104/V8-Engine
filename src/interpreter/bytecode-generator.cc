@@ -1012,6 +1012,10 @@ void BytecodeGenerator::AllocateDeferredConstants(Isolate* isolate,
   }
 }
 
+size_t BytecodeGenerator::PrependInterpreterTrampoline() {
+  return builder()->AllocateInterpreterTrampolineConstantPoolEntry();
+}
+
 void BytecodeGenerator::GenerateBytecode(uintptr_t stack_limit) {
   DisallowHeapAllocation no_allocation;
   DisallowHandleAllocation no_handles;

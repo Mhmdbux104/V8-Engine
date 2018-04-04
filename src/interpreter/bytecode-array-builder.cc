@@ -1480,6 +1480,10 @@ size_t BytecodeArrayBuilder::AllocateDeferredConstantPoolEntry() {
   return constant_array_builder()->InsertDeferred();
 }
 
+size_t BytecodeArrayBuilder::AllocateInterpreterTrampolineConstantPoolEntry() {
+  return constant_array_builder()->InsertInterpreterTrampolineSymbol();
+}
+
 void BytecodeArrayBuilder::SetDeferredConstantPoolEntry(size_t entry,
                                                         Handle<Object> object) {
   constant_array_builder()->SetDeferredAt(entry, object);

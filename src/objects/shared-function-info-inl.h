@@ -254,7 +254,13 @@ Code* SharedFunctionInfo::GetCode() const {
   } else if (data->IsBytecodeArray()) {
     // Having a bytecode array means we are a compiled, interpreted function.
     DCHECK(HasBytecodeArray());
-    return isolate->builtins()->builtin(Builtins::kInterpreterEntryTrampoline);
+    if (FLAG_interpreted_frames_native_stack) {
+      Code* code = Code::cast(this->bytecode_array()->constant_pool()->get(0));
+      DCHECK(code->IsCode());
+      DCHECK(code->is_interpreter_trampoline_builtin());
+      return code;
+    }
+    return *BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
   } else if (data->IsFixedArray()) {
     // Having a fixed array means we are an asm.js/wasm function.
     DCHECK(HasAsmWasmData());

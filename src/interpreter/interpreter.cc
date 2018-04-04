@@ -14,7 +14,7 @@
 #include "src/counters-inl.h"
 #include "src/interpreter/bytecode-generator.h"
 #include "src/interpreter/bytecodes.h"
-#include "src/log.h"
+#include "src/log-inl.h"
 #include "src/objects-inl.h"
 #include "src/objects/shared-function-info.h"
 #include "src/parsing/parse-info.h"
@@ -39,6 +39,7 @@ class InterpreterCompilationJob final : public CompilationJob {
 
  private:
   BytecodeGenerator* generator() { return &generator_; }
+  size_t interpreter_trampoline_constant_pool_idx_;
 
   Zone zone_;
   CompilationInfo compilation_info_;
@@ -191,6 +192,14 @@ InterpreterCompilationJob::Status InterpreterCompilationJob::ExecuteJobImpl() {
   // then ASTs from different functions may be intersperse when printed.
   MaybePrintAst(parse_info(), compilation_info());
 
+  if (FLAG_interpreted_frames_native_stack) {
+    interpreter_trampoline_constant_pool_idx_ =
+        generator()->PrependInterpreterTrampoline();
+    // Interpreter Trampoline should be stored at the first slot of the constant
+    // pool, otherwise we won't be able to find it again in the future.
+    DCHECK_EQ(interpreter_trampoline_constant_pool_idx_, 0);
+  }
+
   generator()->GenerateBytecode(stack_limit());
 
   if (generator()->HasStackOverflow()) {
@@ -211,6 +220,27 @@ InterpreterCompilationJob::Status InterpreterCompilationJob::FinalizeJobImpl(
       generator()->FinalizeBytecode(isolate, parse_info()->script());
   if (generator()->HasStackOverflow()) {
     return FAILED;
+  }
+
+  if (FLAG_interpreted_frames_native_stack) {
+    Handle<SharedFunctionInfo> shared = compilation_info()->shared_info();
+    Handle<Code> trampoline = BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
+    Handle<Code> code = isolate->factory()->CopyCode(trampoline);
+    bytecodes->constant_pool()->set(
+        static_cast<int>(interpreter_trampoline_constant_pool_idx_), *code);
+
+    Handle<Script> script = parse_info()->script();
+    Handle<AbstractCode> abstract_code = Handle<AbstractCode>::cast(code);
+    int line_num = Script::GetLineNumber(script, shared->StartPosition()) + 1;
+    int column_num =
+        Script::GetColumnNumber(script, shared->StartPosition()) + 1;
+    String* script_name = script->name()->IsString()
+                              ? String::cast(script->name())
+                              : isolate->heap()->empty_string();
+    CodeEventListener::LogEventsAndTags log_tag = Logger::ToNativeByScript(
+        CodeEventListener::INTERPRETED_FUNCTION_TAG, *script);
+    PROFILE(isolate, CodeCreateEvent(log_tag, *abstract_code, *shared,
+                                     script_name, line_num, column_num));
   }
 
   if (ShouldPrintBytecode(compilation_info()->shared_info())) {

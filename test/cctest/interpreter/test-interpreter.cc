@@ -5029,6 +5029,30 @@ TEST(InterpreterGenerators) {
   }
 }
 
+TEST(InterpreterWithNativeStack) {
+  i::FLAG_interpreted_frames_native_stack = true;
+  i::FLAG_write_protect_code_memory = false;
+
+  HandleAndZoneScope handles;
+  i::Isolate* isolate = handles.main_isolate();
+
+  const char* source_text =
+      "function testInterpreterWithNativeStack(a,b) { return a + b };";
+
+  i::Handle<i::Object> o = v8::Utils::OpenHandle(*v8_compile(source_text));
+  i::Handle<i::JSFunction> f = i::Handle<i::JSFunction>::cast(o);
+
+  CHECK(f->shared()->HasBytecodeArray());
+  i::Code* code = f->shared()->GetCode();
+  i::Handle<i::Code> interpreter_entry_trampoline =
+      BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
+
+  CHECK(code->IsCode());
+  CHECK(code->is_interpreter_trampoline_builtin());
+  CHECK_NE(code->instruction_start(),
+           interpreter_entry_trampoline->instruction_start());
+}
+
 }  // namespace interpreter
 }  // namespace internal
 }  // namespace v8

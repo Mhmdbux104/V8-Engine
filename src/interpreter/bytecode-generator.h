@@ -32,6 +32,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
       CompilationInfo* info, const AstStringConstants* ast_string_constants,
       ZoneVector<FunctionLiteral*>* eager_inner_literals);
 
+  size_t PrependInterpreterTrampoline();
   void GenerateBytecode(uintptr_t stack_limit);
   Handle<BytecodeArray> FinalizeBytecode(Isolate* isolate,
                                          Handle<Script> script);
