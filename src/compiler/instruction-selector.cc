@@ -2898,7 +2898,7 @@ uint8_t InstructionSelector::CanonicalizeShuffle(Node* node) {
   static const int kMaxLaneIndex = 15;
   static const int kMaxShuffleIndex = 31;
 
-  const uint8_t* shuffle = OpParameter<uint8_t*>(node->op());
+  const uint8_t* shuffle = S8x16ShuffleOf(node->op());
   uint8_t mask = kMaxShuffleIndex;
   // If shuffle is unary, set 'mask' to ignore the high bit of the indices.
   // Replace any unused source with the other.
