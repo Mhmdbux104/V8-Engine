@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67909491_4cc4ce5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-04-04T13:32:06Z",
+      "side": 1,
+      "message": "Does this need updated given the string allocation change?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 68
+      },
+      "revId": "d492804063f6ead0d1244eb63e1c1b331f51baa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "248f5fc8_e1c07c0d",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-04-04T13:32:06Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 177,
+        "startChar": 26,
+        "endLine": 177,
+        "endChar": 52
+      },
+      "revId": "d492804063f6ead0d1244eb63e1c1b331f51baa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e209e987_7bc2404e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3691,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-04-04T13:32:06Z",
+      "side": 1,
+      "message": "How about using CanAllocateInReadOnlySpace() here instead?",
+      "range": {
+        "startLine": 3691,
+        "startChar": 26,
+        "endLine": 3691,
+        "endChar": 51
+      },
+      "revId": "d492804063f6ead0d1244eb63e1c1b331f51baa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
