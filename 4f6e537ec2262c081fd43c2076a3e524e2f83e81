@@ -16,6 +16,24 @@
       "revId": "4f6e537ec2262c081fd43c2076a3e524e2f83e81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07a1abcf_1c29ddee",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-04T08:03:25Z",
+      "side": 1,
+      "message": "This name makes clear that the object itself is the key, not that it contains a key.\n\nThe existing \"WeakMap\" is not enough because users do not realize that the object is the key in a WeakMap. See the linked bug in CL description.\n\nDo you have any suggestions? Would you prefer just \"key in WeakMap\"? This one is ambiguous though.",
+      "parentUuid": "02839019_1a3f0b1c",
+      "revId": "4f6e537ec2262c081fd43c2076a3e524e2f83e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
