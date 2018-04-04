@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "630d1756_d2c426ee",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2800,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-04T14:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3957866d_cb9fa1f0",
+      "range": {
+        "startLine": 2800,
+        "startChar": 41,
+        "endLine": 2800,
+        "endChar": 64
+      },
+      "revId": "61195eb6817727f6a6374b8bdf565c285af17cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e94ef21_79b8fedc",
         "filename": "src/transitions-inl.h",
         "patchSetId": 19
@@ -91,6 +115,30 @@
       "revId": "61195eb6817727f6a6374b8bdf565c285af17cfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52b23521_84a98a72",
+        "filename": "src/transitions-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-04T14:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e94ef21_79b8fedc",
+      "range": {
+        "startLine": 134,
+        "startChar": 6,
+        "endLine": 134,
+        "endChar": 11
+      },
+      "revId": "61195eb6817727f6a6374b8bdf565c285af17cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "444c822f_15a2edba",
+        "filename": "src/transitions.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-04T14:20:56Z",
+      "side": 1,
+      "message": "The bug was in this code, so I fixed \u0026 refactored this. Now there\u0027s only one Reload.",
+      "parentUuid": "b36f1429_ee7b2ead",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 47
+      },
+      "revId": "61195eb6817727f6a6374b8bdf565c285af17cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75c8f92b_b9ef26d4",
         "filename": "src/transitions.cc",
         "patchSetId": 19
@@ -137,6 +209,30 @@
       "revId": "61195eb6817727f6a6374b8bdf565c285af17cfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "899fa922_af88fd9d",
+        "filename": "src/transitions.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-04T14:20:56Z",
+      "side": 1,
+      "message": "This part also got clarified by the refactoring \u0026 added DCHECK. IMO in the new CL, using simple_transition here is clearer (there\u0027s an assert that it\u0027s the same as *map).",
+      "parentUuid": "75c8f92b_b9ef26d4",
+      "range": {
+        "startLine": 110,
+        "startChar": 46,
+        "endLine": 110,
+        "endChar": 63
+      },
+      "revId": "61195eb6817727f6a6374b8bdf565c285af17cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

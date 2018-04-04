@@ -22,6 +22,30 @@
       "revId": "d55e98d7f5e1c7ec540eefb2ddbbc0bad5b19534",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54022fac_0558f6b8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2614,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-04T14:20:56Z",
+      "side": 0,
+      "message": "This is already done by TrimDescriptorArray. So, nope, this wasn\u0027t the bug :)",
+      "parentUuid": "62518a4f_1ef347f0",
+      "range": {
+        "startLine": 2614,
+        "startChar": 4,
+        "endLine": 2614,
+        "endChar": 36
+      },
+      "revId": "d55e98d7f5e1c7ec540eefb2ddbbc0bad5b19534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
