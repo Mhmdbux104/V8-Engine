@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "39ca36b7_d25ee688",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4265,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-04T10:43:56Z",
+      "side": 1,
+      "message": "Not sure if this may also need SetShouldBeFastPrototypeMap as in the link above (otherwise the prototype map could be dictionary mode).",
+      "parentUuid": "aef1055c_4f400821",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b817aca_c71557f6",
         "filename": "src/bootstrapper.cc",
         "patchSetId": 4
@@ -229,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "e803a804_5876acb6",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-04T10:43:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "817459e9_fbc9b8d0",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6733eb06_d08c4262",
         "filename": "src/heap-symbols.h",
         "patchSetId": 4
@@ -296,6 +332,24 @@
       "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c7e1e8a_107580d7",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-04T10:43:56Z",
+      "side": 1,
+      "message": "Right, thanks.",
+      "parentUuid": "03738a15_9c7c86c7",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -398,6 +452,24 @@
       "side": 1,
       "message": "Removed.  It was for bootstrapper SimpleInstallFunction, but as you commented, we can just use the default value and then this is no longer needed.\nThanks.",
       "parentUuid": "546f1c84_cbb26691",
+      "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8b15206_c6d02325",
+        "filename": "src/objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3175,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-04T10:43:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d1eaa90e_e77ffbe6",
       "revId": "397adfc2d40d46842599289ce66ca896e9262b03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

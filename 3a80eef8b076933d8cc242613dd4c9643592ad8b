@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dad6c58_5c390457",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-04T10:43:56Z",
+      "side": 1,
+      "message": "Maybe we should leave a TODO somewhere to possibly add a fast path in the future. Did you forget a ToString_Inline here?",
+      "revId": "3a80eef8b076933d8cc242613dd4c9643592ad8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11b14d9b_ed2a857b",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-04T10:43:56Z",
+      "side": 1,
+      "message": "Nit: Calling SlowFlagGetter directly may be more explicit, same with Slow{Load,Store}LastIndex.",
+      "revId": "3a80eef8b076933d8cc242613dd4c9643592ad8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daa63a86_b6ba70a4",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2035,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-04T10:43:56Z",
+      "side": 1,
+      "message": "Interesting, I guess this can happen if `Set(obj, \"lastIndex\", 0, true)` is intercepted and e.g. sets `regexp[@@match] \u003d false`..",
+      "revId": "3a80eef8b076933d8cc242613dd4c9643592ad8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68573824_933d117e",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-04T10:43:56Z",
+      "side": 1,
+      "message": "Nit: Branch probably generates better code than GotoIfNot/Goto.",
+      "revId": "3a80eef8b076933d8cc242613dd4c9643592ad8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7adf3e9d_94b129d9",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-04T10:43:56Z",
+      "side": 1,
+      "message": "Did you keep the inner or intentionally? This could just be Word32Or(global_flag, unicode_flag).",
+      "revId": "3a80eef8b076933d8cc242613dd4c9643592ad8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e0a5eea_cf09de09",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3127,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-04T10:43:56Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s keep the iterating_regexp / iterated_string naming convention.",
+      "revId": "3a80eef8b076933d8cc242613dd4c9643592ad8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6816fd9d_fa510da2",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3141,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-04T10:43:56Z",
+      "side": 1,
+      "message": "Note that this is very very slow. We\u0027ll want to optimize here first, see e.g. RegExpPrototypeMatchBody.",
+      "revId": "3a80eef8b076933d8cc242613dd4c9643592ad8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
