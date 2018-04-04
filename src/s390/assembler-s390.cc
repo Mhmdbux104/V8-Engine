@@ -260,7 +260,9 @@ Register ToRegister(int num) {
 const int RelocInfo::kApplyMask =
     RelocInfo::kCodeTargetMask | 1 << RelocInfo::INTERNAL_REFERENCE;
 
-bool RelocInfo::IsCodedSpecially() {
+bool RelocInfo::IsPCRelative() const { return IsCodeTarget(rmode_); }
+
+bool RelocInfo::IsCodedSpecially() const {
   // The deserializer needs to know whether a pointer is specially
   // coded.  Being specially coded on S390 means that it is an iihf/iilf
   // instruction sequence, and that is always the case inside code

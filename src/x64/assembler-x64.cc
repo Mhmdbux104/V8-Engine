@@ -4850,7 +4850,11 @@ const int RelocInfo::kApplyMask =
     RelocInfo::kCodeTargetMask | 1 << RelocInfo::RUNTIME_ENTRY |
     1 << RelocInfo::INTERNAL_REFERENCE | 1 << RelocInfo::WASM_CALL;
 
-bool RelocInfo::IsCodedSpecially() {
+bool RelocInfo::IsPCRelative() const {
+  return IsCodeTarget(rmode_) || IsRuntimeEntry(rmode_);
+}
+
+bool RelocInfo::IsCodedSpecially() const {
   // The deserializer needs to know whether a pointer is specially coded.  Being
   // specially coded on x64 means that it is a relative 32 bit address, as used
   // by branch instructions.
