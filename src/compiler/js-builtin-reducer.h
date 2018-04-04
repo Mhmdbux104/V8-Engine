@@ -42,12 +42,12 @@ class V8_EXPORT_PRIVATE JSBuiltinReducer final
   Reduction ReduceTypedArrayToStringTag(Node* node);
   Reduction ReduceArrayIsArray(Node* node);
 
-  Reduction ReduceCollectionIterator(Node* node,
-                                     InstanceType collection_instance_type,
-                                     int collection_iterator_map_index);
-  Reduction ReduceCollectionSize(Node* node,
-                                 InstanceType collection_instance_type);
-  Reduction ReduceCollectionIteratorNext(
+  Reduction ReduceCollectionIteration(Node* node,
+                                      InstanceType collection_instance_type,
+                                      int collection_iterator_map_index);
+  Reduction ReduceCollectionPrototypeSize(
+      Node* node, InstanceType collection_instance_type);
+  Reduction ReduceCollectionIteratorPrototypeNext(
       Node* node, int entry_size, Handle<HeapObject> empty_collection,
       InstanceType collection_iterator_instance_type_first,
       InstanceType collection_iterator_instance_type_last);
