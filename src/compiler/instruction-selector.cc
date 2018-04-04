@@ -1259,7 +1259,7 @@ void InstructionSelector::VisitNode(Node* node) {
     case IrOpcode::kHeapConstant:
       return MarkAsReference(node), VisitConstant(node);
     case IrOpcode::kNumberConstant: {
-      double value = OpParameter<double>(node->op());
+      double value = NumberConstantOf(node->op());
       if (!IsSmiDouble(value)) MarkAsReference(node);
       return VisitConstant(node);
     }

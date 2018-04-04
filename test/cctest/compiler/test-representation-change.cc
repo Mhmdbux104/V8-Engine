@@ -60,7 +60,7 @@ class RepresentationChangerTester : public HandleAndZoneScope,
 
   void CheckFloat32Constant(Node* n, float expected) {
     CHECK_EQ(IrOpcode::kFloat32Constant, n->opcode());
-    float fval = OpParameter<float>(n->op());
+    float fval = Float32ConstantOf(n->op());
     CHECK_FLOAT_EQ(expected, fval);
   }
 

@@ -30,7 +30,7 @@ class X64OperandGenerator final : public OperandGenerator {
                value <= std::numeric_limits<int32_t>::max();
       }
       case IrOpcode::kNumberConstant: {
-        const double value = OpParameter<double>(node->op());
+        const double value = NumberConstantOf(node->op());
         return bit_cast<int64_t>(value) == 0;
       }
       default:

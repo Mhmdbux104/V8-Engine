@@ -58,10 +58,10 @@ class MipsOperandGenerator final : public OperandGenerator {
 
   double GetFloatConstantValue(Node* node) {
     if (node->opcode() == IrOpcode::kFloat32Constant) {
-      return OpParameter<float>(node->op());
+      return Float32ConstantOf(node->op());
     }
     DCHECK_EQ(IrOpcode::kFloat64Constant, node->opcode());
-    return OpParameter<double>(node->op());
+    return Float64ConstantOf(node->op());
   }
 
   bool CanBeImmediate(Node* node, InstructionCode opcode) {

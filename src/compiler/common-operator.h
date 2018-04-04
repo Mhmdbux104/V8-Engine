@@ -408,7 +408,14 @@ V8_EXPORT_PRIVATE IfValueParameters const& IfValueParametersOf(
 
 const FrameStateInfo& FrameStateInfoOf(const Operator* op) WARN_UNUSED_RESULT;
 
-Handle<HeapObject> HeapConstantOf(const Operator* op) WARN_UNUSED_RESULT;
+V8_EXPORT_PRIVATE Handle<HeapObject> HeapConstantOf(const Operator* op)
+    WARN_UNUSED_RESULT;
+V8_EXPORT_PRIVATE float Float32ConstantOf(const Operator* op)
+    WARN_UNUSED_RESULT;
+V8_EXPORT_PRIVATE double Float64ConstantOf(const Operator* op)
+    WARN_UNUSED_RESULT;
+V8_EXPORT_PRIVATE double NumberConstantOf(const Operator* op)
+    WARN_UNUSED_RESULT;
 
 // Interface for building common operators that can be used at any level of IR,
 // including JavaScript, mid-level, and low-level.

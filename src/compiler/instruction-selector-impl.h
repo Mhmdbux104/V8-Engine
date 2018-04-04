@@ -291,13 +291,14 @@ class OperandGenerator {
       case IrOpcode::kInt64Constant:
         return Constant(OpParameter<int64_t>(node->op()));
       case IrOpcode::kFloat32Constant:
-        return Constant(OpParameter<float>(node->op()));
+        return Constant(Float32ConstantOf(node->op()));
       case IrOpcode::kRelocatableInt32Constant:
       case IrOpcode::kRelocatableInt64Constant:
         return Constant(OpParameter<RelocatablePtrConstantInfo>(node->op()));
       case IrOpcode::kFloat64Constant:
+        return Constant(Float64ConstantOf(node->op()));
       case IrOpcode::kNumberConstant:
-        return Constant(OpParameter<double>(node->op()));
+        return Constant(NumberConstantOf(node->op()));
       case IrOpcode::kExternalConstant:
       case IrOpcode::kComment:
         return Constant(OpParameter<ExternalReference>(node->op()));
