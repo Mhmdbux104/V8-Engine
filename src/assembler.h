@@ -496,10 +496,13 @@ class RelocInfo {
   // Do not forget to flush the icache afterwards!
   INLINE(void apply(intptr_t delta));
 
+  // Is the pointer this relocation info refers to encoded in a PC-relative way?
+  bool IsPCRelative() const;
+
   // Is the pointer this relocation info refers to coded like a plain pointer
   // or is it strange in some way (e.g. relative or patched into a series of
   // instructions).
-  bool IsCodedSpecially();
+  bool IsCodedSpecially() const;
 
   // The static pendant to IsCodedSpecially, just for off-heap targets. Used
   // during deserialization, when we don't actually have a RelocInfo handy.

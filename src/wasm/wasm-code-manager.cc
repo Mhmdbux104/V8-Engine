@@ -75,9 +75,8 @@ void PatchTrampolineAndStubCalls(
                         new_code->constant_pool(),
                         RelocInfo::kCodeTargetMask | RelocInfo::kApplyMask);
        !it.done(); it.next()) {
-    bool relocate =
-        RelocInfo::ModeMask(it.rinfo()->rmode()) & RelocInfo::kApplyMask;
     if (RelocInfo::IsCodeTarget(it.rinfo()->rmode())) {
+      bool relocate = it.rinfo()->IsPCRelative();
       Address target = it.rinfo()->target_address() - (relocate ? delta : 0);
 #if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_S390X
       auto found = reverse_lookup.find(target);

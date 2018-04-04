@@ -144,8 +144,9 @@ Register ToRegister(int num) {
 const int RelocInfo::kApplyMask = 1 << RelocInfo::INTERNAL_REFERENCE |
                                   1 << RelocInfo::INTERNAL_REFERENCE_ENCODED;
 
+bool RelocInfo::IsPCRelative() const { return false; }
 
-bool RelocInfo::IsCodedSpecially() {
+bool RelocInfo::IsCodedSpecially() const {
   // The deserializer needs to know whether a pointer is specially
   // coded.  Being specially coded on PPC means that it is a lis/ori
   // instruction sequence or is a constant pool entry, and these are

@@ -159,14 +159,16 @@ CPURegList CPURegList::GetSafepointSavedRegisters() {
 
 const int RelocInfo::kApplyMask = 1 << RelocInfo::INTERNAL_REFERENCE;
 
-
-bool RelocInfo::IsCodedSpecially() {
-  // The deserializer needs to know whether a pointer is specially coded. Being
-  // specially coded on ARM64 means that it is a movz/movk sequence. We don't
-  // generate those for relocatable pointers.
+bool RelocInfo::IsPCRelative() const {
+  // TODO(arm64): Update this for PC-relative branches when we start using them.
   return false;
 }
 
+bool RelocInfo::IsCodedSpecially() const {
+  // The deserializer needs to know whether a pointer is specially coded. Being
+  // specially coded on ARM64 means that it is a PC-relative pointer.
+  return IsPCRelative();
+}
 
 bool RelocInfo::IsInConstantPool() {
   Instruction* instr = reinterpret_cast<Instruction*>(pc_);

@@ -325,8 +325,9 @@ void CpuFeatures::PrintFeatures() {
 // static
 const int RelocInfo::kApplyMask = 0;
 
+bool RelocInfo::IsPCRelative() const { return false; }
 
-bool RelocInfo::IsCodedSpecially() {
+bool RelocInfo::IsCodedSpecially() const {
   // The deserializer needs to know whether a pointer is specially coded.  Being
   // specially coded on ARM means that it is a movw/movt instruction. We don't
   // generate those for relocatable pointers.
