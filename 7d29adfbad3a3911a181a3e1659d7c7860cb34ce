@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "0d217129_82028e74",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-04T13:01:42Z",
+      "side": 1,
+      "message": "Sorry I missed Yang\u0027s update. I\u0027ve updated now and completely removed internalize_space_.",
+      "parentUuid": "cd1364e0_8d043b5a",
+      "range": {
+        "startLine": 459,
+        "startChar": 13,
+        "endLine": 459,
+        "endChar": 34
+      },
+      "revId": "7d29adfbad3a3911a181a3e1659d7c7860cb34ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a457767b_48f0d1f0",
         "filename": "src/heap/setup-heap-internal.cc",
         "patchSetId": 17
