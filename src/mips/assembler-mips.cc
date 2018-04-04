@@ -187,8 +187,9 @@ const int RelocInfo::kApplyMask = RelocInfo::kCodeTargetMask |
                                   1 << RelocInfo::INTERNAL_REFERENCE |
                                   1 << RelocInfo::INTERNAL_REFERENCE_ENCODED;
 
+bool RelocInfo::IsPCRelative() const { return false; }
 
-bool RelocInfo::IsCodedSpecially() {
+bool RelocInfo::IsCodedSpecially() const {
   // The deserializer needs to know whether a pointer is specially coded.  Being
   // specially coded on MIPS means that it is a lui/ori instruction, and that is
   // always the case inside code objects.

@@ -190,7 +190,12 @@ const int RelocInfo::kApplyMask =
     RelocInfo::kCodeTargetMask | 1 << RelocInfo::RUNTIME_ENTRY |
     1 << RelocInfo::INTERNAL_REFERENCE | 1 << RelocInfo::JS_TO_WASM_CALL;
 
-bool RelocInfo::IsCodedSpecially() {
+bool RelocInfo::IsPCRelative() const {
+  return IsRuntimeEntry(rmode_) || IsCodeTarget(rmode_) ||
+         rmode_ == RelocInfo::JS_TO_WASM_CALL;
+}
+
+bool RelocInfo::IsCodedSpecially() const {
   // The deserializer needs to know whether a pointer is specially coded.  Being
   // specially coded on IA32 means that it is a relative address, as used by
   // branch instructions.  These are also the ones that need changing when a
