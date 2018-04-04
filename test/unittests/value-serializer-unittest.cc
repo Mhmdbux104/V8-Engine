@@ -2427,8 +2427,9 @@ class ValueSerializerTestWithWasm : public ValueSerializerTest {
   Local<WasmCompiledModule> MakeWasm() {
     Context::Scope scope(serialization_context());
     return WasmCompiledModule::DeserializeOrCompile(
-               isolate(), {nullptr, 0},
-               {kIncrementerWasm, sizeof(kIncrementerWasm)})
+               isolate(), MemorySpan<const uint8_t>(nullptr, 0),
+               MemorySpan<const uint8_t>(kIncrementerWasm,
+                                         sizeof(kIncrementerWasm)))
         .ToLocalChecked();
   }
 

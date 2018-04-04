@@ -238,26 +238,21 @@ class WasmSerializationTest {
   }
 
   void ClearSerializedData() {
-    serialized_bytes_.first = nullptr;
-    serialized_bytes_.second = 0;
+    serialized_bytes_ = nullptr;
+    serialized_size_ = 0;
   }
 
   void InvalidateVersion() {
     uint32_t* slot = reinterpret_cast<uint32_t*>(
-        const_cast<uint8_t*>(serialized_bytes_.first) +
-        SerializedCodeData::kVersionHashOffset);
+        serialized_bytes_ + SerializedCodeData::kVersionHashOffset);
     *slot = Version::Hash() + 1;
   }
 
-  void InvalidateWireBytes() {
-    memset(const_cast<uint8_t*>(wire_bytes_.first), '\0',
-           wire_bytes_.second / 2);
-  }
+  void InvalidateWireBytes() { memset(wire_bytes_, '\0', wire_size_ / 2); }
 
   void InvalidateLength() {
     uint32_t* slot = reinterpret_cast<uint32_t*>(
-        const_cast<uint8_t*>(serialized_bytes_.first) +
-        SerializedCodeData::kPayloadLengthOffset);
+        serialized_bytes_ + SerializedCodeData::kPayloadLengthOffset);
     *slot = 0u;
   }
 
@@ -281,7 +276,7 @@ class WasmSerializationTest {
                                                current_isolate());
       CHECK_EQ(
           memcmp(compiled_part->shared()->module_bytes()->GetCharsAddress(),
-                 wire_bytes().first, wire_bytes().second),
+                 wire_bytes_, wire_size_),
           0);
     }
     Handle<WasmInstanceObject> instance =
@@ -313,12 +308,12 @@ class WasmSerializationTest {
   static const char* kFunctionName;
 
   Zone* zone() { return &zone_; }
-  const v8::WasmCompiledModule::CallerOwnedBuffer& wire_bytes() const {
-    return wire_bytes_;
+  const v8::MemorySpan<const uint8_t> wire_bytes() const {
+    return v8::MemorySpan<const uint8_t>(wire_bytes_, wire_size_);
   }
 
-  const v8::WasmCompiledModule::CallerOwnedBuffer& serialized_bytes() const {
-    return serialized_bytes_;
+  const v8::MemorySpan<const uint8_t> serialized_bytes() const {
+    return v8::MemorySpan<const uint8_t>(serialized_bytes_, serialized_size_);
   }
 
   void SetUp() {
@@ -359,9 +354,10 @@ class WasmSerializationTest {
       data_ = v8_compiled_module->Serialize();
     }
 
-    wire_bytes_ = {const_cast<const uint8_t*>(bytes), bytes_size};
-
-    serialized_bytes_ = {data_.first.get(), data_.second};
+    wire_bytes_ = const_cast<uint8_t*>(bytes);
+    wire_size_ = bytes_size;
+    serialized_bytes_ = const_cast<uint8_t*>(data_.first.get());
+    serialized_size_ = data_.second;
 
     v8::Isolate::CreateParams create_params;
     create_params.array_buffer_allocator =
@@ -383,8 +379,10 @@ class WasmSerializationTest {
   v8::internal::AccountingAllocator allocator_;
   Zone zone_;
   v8::WasmCompiledModule::SerializedModule data_;
-  v8::WasmCompiledModule::CallerOwnedBuffer wire_bytes_;
-  v8::WasmCompiledModule::CallerOwnedBuffer serialized_bytes_;
+  uint8_t* wire_bytes_;
+  size_t wire_size_;
+  uint8_t* serialized_bytes_;
+  size_t serialized_size_;
   v8::Isolate* current_isolate_v8_;
 };
 
