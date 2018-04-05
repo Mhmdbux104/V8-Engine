@@ -100,6 +100,23 @@ void CodeSerializer::SerializeObject(HeapObject* obj, HowToCode how_to_code,
 
   if (SerializeBackReference(obj, how_to_code, where_to_point, skip)) return;
 
+  PagedSpace* read_only_space = isolate()->heap()->read_only_space();
+  if (read_only_space->Contains(obj)) {
+    Address address = obj->address();
+    Page* page = Page::FromAddress(address);
+    uint32_t chunk_index = 0;
+    for (Page* p : *read_only_space) {
+      if (p == page) break;
+      ++chunk_index;
+    }
+    uint32_t chunk_offset = static_cast<uint32_t>(page->Offset(address));
+    SerializerReference back_reference =
+        SerializerReference::BackReference(RO_SPACE, chunk_index, chunk_offset);
+    reference_map()->Add(obj, back_reference);
+    CHECK(SerializeBackReference(obj, how_to_code, where_to_point, skip));
+    return;
+  }
+
   FlushSkip(skip);
 
   if (obj->IsCode()) {
