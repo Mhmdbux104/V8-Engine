@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03174a9a_d26d018b",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-05T09:20:22Z",
+      "side": 0,
+      "message": "Let\u0027s keep this output.",
+      "range": {
+        "startLine": 275,
+        "startChar": 5,
+        "endLine": 275,
+        "endChar": 49
+      },
+      "revId": "723f5c88b5b18c003d6ff7ea92ebcf0fa581fb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
