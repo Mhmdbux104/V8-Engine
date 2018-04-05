@@ -642,7 +642,7 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
         chunk);
   }
 
-  DCHECK_EQ(kFlagsOffset, OFFSET_OF(MemoryChunk, flags_));
+  DCHECK_EQ(kFlagsOffset, offsetof(MemoryChunk, flags_));
 
   if (executable == EXECUTABLE) {
     chunk->SetFlag(IS_EXECUTABLE);
