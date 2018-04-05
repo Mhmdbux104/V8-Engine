@@ -34,6 +34,80 @@
       "revId": "0a9e4448c6fdf32e29fd32fcff7789ebc06884a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "877f2693_f7da1260",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-04-05T14:50:22Z",
+      "side": 1,
+      "message": "This is only true in one place? Since it only occurs in a DCHECK here, maybe it\u0027s not worth having this argument and we can just do the DCHECK at the single call site.",
+      "range": {
+        "startLine": 41,
+        "startChar": 61,
+        "endLine": 41,
+        "endChar": 74
+      },
+      "revId": "0a9e4448c6fdf32e29fd32fcff7789ebc06884a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "287fbb0e_b60c2ba4",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-04-05T14:50:22Z",
+      "side": 1,
+      "message": "Nit: remove negations and swap.",
+      "revId": "0a9e4448c6fdf32e29fd32fcff7789ebc06884a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bee2768_3859a355",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-04-05T14:50:22Z",
+      "side": 1,
+      "message": "Nit: remove the negation and swap the branches.",
+      "revId": "0a9e4448c6fdf32e29fd32fcff7789ebc06884a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aa4706e_a2fb5923",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-04-05T14:50:22Z",
+      "side": 1,
+      "message": "This seems unused, please remove.",
+      "revId": "0a9e4448c6fdf32e29fd32fcff7789ebc06884a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
