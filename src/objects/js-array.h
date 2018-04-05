@@ -293,6 +293,9 @@ class JSTypedArray : public JSArrayBufferView {
 
   Handle<JSArrayBuffer> GetBuffer();
 
+  // Whether the buffer's backing store is on-heap or off-heap.
+  inline bool is_on_heap() const;
+
   static inline MaybeHandle<JSTypedArray> Validate(Isolate* isolate,
                                                    Handle<Object> receiver,
                                                    const char* method_name);
@@ -308,8 +311,7 @@ class JSTypedArray : public JSArrayBufferView {
       kSize + v8::ArrayBufferView::kEmbedderFieldCount * kPointerSize;
 
  private:
-  static Handle<JSArrayBuffer> MaterializeArrayBuffer(
-      Handle<JSTypedArray> typed_array);
+  Handle<JSArrayBuffer> MaterializeArrayBuffer();
 #ifdef VERIFY_HEAP
   DECL_ACCESSORS(raw_length, Object)
 #endif
