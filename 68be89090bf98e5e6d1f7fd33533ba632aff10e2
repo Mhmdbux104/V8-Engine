@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b3e55b93_25669783",
+        "filename": "src/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-05T12:39:05Z",
+      "side": 0,
+      "message": "We have it implicitly by not allowing one to set feedback metadata twice.",
+      "parentUuid": "13a75f5d_1b3ce621",
+      "revId": "68be89090bf98e5e6d1f7fd33533ba632aff10e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ddc3cb6a_28c44bf9",
         "filename": "src/compiler.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "68be89090bf98e5e6d1f7fd33533ba632aff10e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "168a8af4_72030b18",
+        "filename": "src/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-05T12:39:05Z",
+      "side": 0,
+      "message": "No longer a problem, with parse_info gone from optimizing compilation entirely. Previously, it was null anyway.",
+      "parentUuid": "ddc3cb6a_28c44bf9",
+      "revId": "68be89090bf98e5e6d1f7fd33533ba632aff10e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

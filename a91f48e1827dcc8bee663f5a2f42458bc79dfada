@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "24a19702_b5e98380",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-05T12:39:05Z",
+      "side": 1,
+      "message": "This is the same behaviour as parse_info, so it shouldn\u0027t be any different.",
+      "parentUuid": "41da900a_61a28520",
+      "revId": "a91f48e1827dcc8bee663f5a2f42458bc79dfada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecabbe35_8d471929",
         "filename": "src/debug/liveedit.cc",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "f0233891_2b25482c",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-05T12:39:05Z",
+      "side": 1,
+      "message": "Added a DCHECK, and removed this one in case it messes with top-level code that has no outer scope info.",
+      "parentUuid": "ecabbe35_8d471929",
+      "revId": "a91f48e1827dcc8bee663f5a2f42458bc79dfada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "256796c4_d93a8b90",
         "filename": "src/parsing/parse-info.cc",
         "patchSetId": 4
@@ -50,6 +86,24 @@
       "revId": "a91f48e1827dcc8bee663f5a2f42458bc79dfada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fc38352_84d1614c",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-05T12:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "256796c4_d93a8b90",
+      "revId": "a91f48e1827dcc8bee663f5a2f42458bc79dfada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

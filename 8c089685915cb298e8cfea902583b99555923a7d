@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "76e0bef6_e3337e79",
+        "filename": "src/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2631,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-05T12:39:05Z",
+      "side": 1,
+      "message": "I like the hole because then this is a) always a heap object, and b) has the semantics of not having any reasonable value.",
+      "parentUuid": "4e00f336_3a2a2a44",
+      "revId": "8c089685915cb298e8cfea902583b99555923a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2cb9ece_b061f8a0",
         "filename": "src/objects.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "8c089685915cb298e8cfea902583b99555923a7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fe36dcd_457cdf5f",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 13852,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-05T12:39:05Z",
+      "side": 1,
+      "message": "I don\u0027t like this on function literal, but I moved it back into InitFromFunctionLiteral since the outer scope info should be pre-initialized to the hole already.",
+      "parentUuid": "d2cb9ece_b061f8a0",
+      "revId": "8c089685915cb298e8cfea902583b99555923a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ecb07ad3_66068dfc",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-05T12:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73499a05_b5f56fb9",
+      "revId": "8c089685915cb298e8cfea902583b99555923a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b301c88_d1b0b496",
         "filename": "src/objects/shared-function-info-inl.h",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "c11738d8_28f3fd32",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-05T12:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b301c88_d1b0b496",
+      "revId": "8c089685915cb298e8cfea902583b99555923a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3310ae3a_98d0c738",
         "filename": "src/objects/shared-function-info.h",
         "patchSetId": 3
@@ -84,6 +156,24 @@
       "revId": "8c089685915cb298e8cfea902583b99555923a7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4acb85b4_045897c4",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-05T12:39:05Z",
+      "side": 1,
+      "message": "Done, makes sense.",
+      "parentUuid": "3310ae3a_98d0c738",
+      "revId": "8c089685915cb298e8cfea902583b99555923a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
