@@ -16,6 +16,24 @@
       "revId": "6e30bafca27e6b67cfeb4c24da2a996b4078fd37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dca205f7_683f5620",
+        "filename": "src/ppc/assembler-ppc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-04-05T19:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97da5076_9d4f296b",
+      "revId": "6e30bafca27e6b67cfeb4c24da2a996b4078fd37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
