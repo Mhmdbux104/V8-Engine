@@ -912,7 +912,7 @@ FunctionMirror.prototype.sourceLocation = function() {
   if (this.resolved()) {
     var script = this.script();
     if (script) {
-      return script.locationFromPosition(this.sourcePosition_(), true);
+      return %ScriptPositionInfo(script, this.sourcePosition_(), true);
     }
   }
 };
@@ -1362,7 +1362,7 @@ GeneratorMirror.prototype.sourceLocation = function() {
   if (!IS_UNDEFINED(pos)) {
     var script = this.func().script();
     if (script) {
-      return script.locationFromPosition(pos, true);
+      return %ScriptPositionInfo(script, pos, true);
     }
   }
 };
@@ -2287,7 +2287,7 @@ ScriptMirror.prototype.value = function() {
 
 
 ScriptMirror.prototype.name = function() {
-  return this.script_.name || this.script_.nameOrSourceURL();
+  return this.script_.name || this.script_.source_url;
 };
 
 
@@ -2339,7 +2339,7 @@ ScriptMirror.prototype.lineCount = function() {
 
 ScriptMirror.prototype.locationFromPosition = function(
     position, include_resource_offset) {
-  return this.script_.locationFromPosition(position, include_resource_offset);
+  return %ScriptPositionInfo(this.script_, position, !!include_resource_offset);
 };
 
 
