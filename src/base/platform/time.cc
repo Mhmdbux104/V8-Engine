@@ -459,16 +459,7 @@ struct timeval Time::ToTimeval() const {
 
 // static
 TimeTicks TimeTicks::HighResolutionNow() {
-  static bool verified_high_resolution_available = false;
-  if (!verified_high_resolution_available) {
-    if (!TimeTicks::IsHighResolution()) {
-      OS::PrintError(
-          "\n\n"
-          "WARNING: High-resolution TimeTicks are not available on this system."
-          "\n\n");
-    }
-    verified_high_resolution_available = true;
-  }
+  DCHECK(TimeTicks::IsHighResolution());
   return TimeTicks::Now();
 }
 
