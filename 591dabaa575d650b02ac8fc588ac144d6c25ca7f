@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e90c9739_a70d23e9",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1211945
+      },
+      "writtenOn": "2018-04-05T14:02:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "485df845_40236f03",
+      "revId": "591dabaa575d650b02ac8fc588ac144d6c25ca7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a94d77cf_f2741c46",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2018-04-05T13:31:12Z",
       "side": 1,
       "message": "This will clobber the {value} register, which might still be needed afterwards. {PopToRegister()} does not always return a register with a single user.",
+      "revId": "591dabaa575d650b02ac8fc588ac144d6c25ca7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfba483b_fc921a38",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1211945
+      },
+      "writtenOn": "2018-04-05T14:02:52Z",
+      "side": 1,
+      "message": "Is it really possible for something like that to happen? As I understand, {Load,Store}Mem are complete operations, is it possible for some code to take assumptions of register values after their execution? Since it is baseline compiler, will there be a part of code where it will skip loading of a value to register since it has been done in some previous operation (I haven\u0027t noticed something like that to happen for now)? \n\nIf this is a problem, then we can use src and dst registers in ChangeEndianness functions, but that might require us to use additional Move instruction on little endian or some work-around.",
+      "parentUuid": "a94d77cf_f2741c46",
       "revId": "591dabaa575d650b02ac8fc588ac144d6c25ca7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d3279234_83ad900d",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1211945
+      },
+      "writtenOn": "2018-04-05T14:02:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6892d2ff_ea6f0e2c",
+      "revId": "591dabaa575d650b02ac8fc588ac144d6c25ca7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e9b7287_6bf38d07",
         "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "591dabaa575d650b02ac8fc588ac144d6c25ca7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "473abd8d_0c10f1d2",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1211945
+      },
+      "writtenOn": "2018-04-05T14:02:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3e9b7287_6bf38d07",
+      "revId": "591dabaa575d650b02ac8fc588ac144d6c25ca7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
