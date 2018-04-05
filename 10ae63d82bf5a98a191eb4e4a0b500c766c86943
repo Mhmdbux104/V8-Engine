@@ -22,6 +22,30 @@
       "revId": "10ae63d82bf5a98a191eb4e4a0b500c766c86943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88962446_50263f91",
+        "filename": "src/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3432,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-04-05T12:34:08Z",
+      "side": 1,
+      "message": "Thanks, I just didn\u0027t realized that. Now, I changed it to produce code cache in a different isolate and consume code cache in the current isolate. It was crashing earlier, because we disposed of the isolate in which we consumed the cache.",
+      "parentUuid": "5b4d6088_900c7d98",
+      "range": {
+        "startLine": 3432,
+        "startChar": 33,
+        "endLine": 3432,
+        "endChar": 56
+      },
+      "revId": "10ae63d82bf5a98a191eb4e4a0b500c766c86943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
