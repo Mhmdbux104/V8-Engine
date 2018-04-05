@@ -19227,20 +19227,18 @@ bool JSArrayBuffer::SetupAllocatingData(Handle<JSArrayBuffer> array_buffer,
   return true;
 }
 
+Handle<JSArrayBuffer> JSTypedArray::MaterializeArrayBuffer() {
+  DCHECK(is_on_heap());
 
-Handle<JSArrayBuffer> JSTypedArray::MaterializeArrayBuffer(
-    Handle<JSTypedArray> typed_array) {
-
-  Handle<Map> map(typed_array->map());
-  Isolate* isolate = typed_array->GetIsolate();
+  Handle<Map> map(this->map());
+  Isolate* isolate = GetIsolate();
 
   DCHECK(IsFixedTypedArrayElementsKind(map->elements_kind()));
 
   Handle<FixedTypedArrayBase> fixed_typed_array(
-      FixedTypedArrayBase::cast(typed_array->elements()));
+      FixedTypedArrayBase::cast(elements()));
 
-  Handle<JSArrayBuffer> buffer(JSArrayBuffer::cast(typed_array->buffer()),
-                               isolate);
+  Handle<JSArrayBuffer> buffer(JSArrayBuffer::cast(this->buffer()), isolate);
   // This code does not know how to materialize from wasm buffers.
   DCHECK(!buffer->is_wasm_memory());
 
@@ -19263,25 +19261,22 @@ Handle<JSArrayBuffer> JSTypedArray::MaterializeArrayBuffer(
          fixed_typed_array->DataSize());
   Handle<FixedTypedArrayBase> new_elements =
       isolate->factory()->NewFixedTypedArrayWithExternalPointer(
-          fixed_typed_array->length(), typed_array->type(),
+          fixed_typed_array->length(), type(),
           static_cast<uint8_t*>(buffer->backing_store()));
 
-  typed_array->set_elements(*new_elements);
+  set_elements(*new_elements);
+  DCHECK(!is_on_heap());
 
   return buffer;
 }
 
-
 Handle<JSArrayBuffer> JSTypedArray::GetBuffer() {
-  Handle<JSArrayBuffer> array_buffer(JSArrayBuffer::cast(buffer()),
-                                     GetIsolate());
-  if (array_buffer->was_neutered() ||
-      array_buffer->backing_store() != nullptr ||
-      array_buffer->is_wasm_memory()) {
+  if (!is_on_heap()) {
+    Handle<JSArrayBuffer> array_buffer(JSArrayBuffer::cast(buffer()),
+                                       GetIsolate());
     return array_buffer;
   }
-  Handle<JSTypedArray> self(this);
-  return MaterializeArrayBuffer(self);
+  return MaterializeArrayBuffer();
 }
 
 Handle<PropertyCell> PropertyCell::InvalidateEntry(
