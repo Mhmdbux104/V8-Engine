@@ -511,9 +511,9 @@ void Assembler::target_at_put(int pos, int target_pos, bool* is_branch) {
     case kUnboundAddLabelOffsetOpcode: {
       // dst = base + position + immediate
       Instr operands = instr_at(pos + kInstrSize);
-      Register dst = Register::from_code((operands >> 21) & 0x1F);
-      Register base = Register::from_code((operands >> 16) & 0x1F);
-      int32_t offset = target_pos + SIGN_EXT_IMM16(operands & kImm16Mask);
+      Register dst = Register::from_code((operands >> 27) & 0x1F);
+      Register base = Register::from_code((operands >> 22) & 0x1F);
+      int32_t offset = target_pos + SIGN_EXT_IMM16(operands & kImm22Mask);
       PatchingAssembler patcher(isolate_data(),
                                 reinterpret_cast<byte*>(buffer_ + pos), 2);
       patcher.bitwise_add32(dst, base, offset);
@@ -1483,11 +1483,11 @@ void Assembler::add_label_offset(Register dst, Register base, Label* label,
     DCHECK_EQ(0, link & 3);
     link >>= 2;
     DCHECK(is_int26(link));
-    DCHECK(is_int16(delta));
+    DCHECK(is_int22(delta));
 
     BlockTrampolinePoolScope block_trampoline_pool(this);
     emit(kUnboundAddLabelOffsetOpcode | (link & kImm26Mask));
-    emit(dst.code() * B21 | base.code() * B16 | (delta & kImm16Mask));
+    emit(dst.code() * B27 | base.code() * B22 | (delta & kImm22Mask));
   }
 }
 
