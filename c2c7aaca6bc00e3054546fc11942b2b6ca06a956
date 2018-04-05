@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c6b1203_13699380",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 85
+      },
+      "lineNbr": 1664,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-05T14:29:10Z",
+      "side": 1,
+      "message": "IDL -\u003e Torque|Tq",
+      "range": {
+        "startLine": 1664,
+        "startChar": 67,
+        "endLine": 1664,
+        "endChar": 70
+      },
+      "revId": "c2c7aaca6bc00e3054546fc11942b2b6ca06a956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9120614_ea917024",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 85
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-05T14:29:10Z",
+      "side": 1,
+      "message": "Nit: line too long (here and bunch of places below).",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 82
+      },
+      "revId": "c2c7aaca6bc00e3054546fc11942b2b6ca06a956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99dba3b2_f52ae279",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 85
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-05T14:29:10Z",
+      "side": 1,
+      "message": "Why does not this have type annotation?",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 13
+      },
+      "revId": "c2c7aaca6bc00e3054546fc11942b2b6ca06a956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6afbcb5_0ce656d3",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 85
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-05T14:29:10Z",
+      "side": 1,
+      "message": "When would this happen?",
+      "range": {
+        "startLine": 53,
+        "startChar": 56,
+        "endLine": 53,
+        "endChar": 73
+      },
+      "revId": "c2c7aaca6bc00e3054546fc11942b2b6ca06a956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9782cae6_710cdce9",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 85
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-05T14:29:10Z",
+      "side": 1,
+      "message": "Nit: I find this indexing a bit inconsistent with JavaScript because the context is not counted here. Perhaps we could write this as\n\njavascript builtin ArraySpliceIDL(context: Context, ...arguments)",
+      "range": {
+        "startLine": 107,
+        "startChar": 20,
+        "endLine": 107,
+        "endChar": 32
+      },
+      "revId": "c2c7aaca6bc00e3054546fc11942b2b6ca06a956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1c421b1_1d995660",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 85
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-05T14:29:10Z",
+      "side": 1,
+      "message": "Line too long here and below.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 83
+      },
+      "revId": "c2c7aaca6bc00e3054546fc11942b2b6ca06a956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "321f2d31_755c1e1c",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 85
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-05T14:29:10Z",
+      "side": 1,
+      "message": "Is this necessary? I thought this would be handled by the \u003d\u003d, !\u003d for Object.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 55
+      },
+      "revId": "c2c7aaca6bc00e3054546fc11942b2b6ca06a956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48a5dba4_0734d982",
+        "filename": "src/torque/ast-generator.cc",
+        "patchSetId": 85
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-05T14:29:10Z",
+      "side": 1,
+      "message": "Some proper error reporting should happen here.",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 24
+      },
+      "revId": "c2c7aaca6bc00e3054546fc11942b2b6ca06a956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc01610e_44a65bbd",
+        "filename": "src/torque/declaration-visitor.h",
+        "patchSetId": 85
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-05T14:29:10Z",
+      "side": 1,
+      "message": "Not sure what these comments mean.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 68
+      },
+      "revId": "c2c7aaca6bc00e3054546fc11942b2b6ca06a956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c9397a5_dd6d35cb",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 85
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-05T14:29:10Z",
+      "side": 1,
+      "message": "Non-const references are strongly discouraged by Chromium style guide.",
+      "range": {
+        "startLine": 197,
+        "startChar": 3,
+        "endLine": 197,
+        "endChar": 35
+      },
+      "revId": "c2c7aaca6bc00e3054546fc11942b2b6ca06a956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

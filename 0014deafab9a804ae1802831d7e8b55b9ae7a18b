@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "900d6c47_02f5d5f1",
+        "filename": "src/torque/declaration-visitor.h",
+        "patchSetId": 97
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-05T14:29:10Z",
+      "side": 1,
+      "message": "I am not sure why this is necessary?",
+      "range": {
+        "startLine": 202,
+        "startChar": 42,
+        "endLine": 202,
+        "endChar": 44
+      },
+      "revId": "0014deafab9a804ae1802831d7e8b55b9ae7a18b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df25baa0_c5f1ecc1",
+        "filename": "src/torque/declaration-visitor.h",
+        "patchSetId": 97
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-05T14:29:10Z",
+      "side": 1,
+      "message": "Why is this templated? Could not it just be AstNode*?",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 20
+      },
+      "revId": "0014deafab9a804ae1802831d7e8b55b9ae7a18b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74abccf5_c4e2e006",
+        "filename": "src/torque/declaration-visitor.h",
+        "patchSetId": 97
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-05T14:29:10Z",
+      "side": 1,
+      "message": "This True/False label on source position trick would deserve a comment somewhere.",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 57
+      },
+      "revId": "0014deafab9a804ae1802831d7e8b55b9ae7a18b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24b956af_0997cf28",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 97
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-05T14:29:10Z",
+      "side": 1,
+      "message": "I am a bi confused why we start the condition scope here?\n\nIt looks like we are doing the condition only after we do branches (could we generate the if statement in the natural order, without the lambdas?).",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 237,
+        "endChar": 55
+      },
+      "revId": "0014deafab9a804ae1802831d7e8b55b9ae7a18b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd24d20d_3fdb7fe2",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 97
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-05T14:29:10Z",
+      "side": 1,
+      "message": "Nit: Compatible",
+      "range": {
+        "startLine": 855,
+        "startChar": 26,
+        "endLine": 855,
+        "endChar": 47
+      },
+      "revId": "0014deafab9a804ae1802831d7e8b55b9ae7a18b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90ec2f04_56bacdb0",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 97
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-05T14:29:10Z",
+      "side": 1,
+      "message": "Nit: capital V",
+      "range": {
+        "startLine": 183,
+        "startChar": 14,
+        "endLine": 183,
+        "endChar": 35
+      },
+      "revId": "0014deafab9a804ae1802831d7e8b55b9ae7a18b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
