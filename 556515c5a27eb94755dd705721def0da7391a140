@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5177b5d5_a31377ec",
+        "filename": "src/snapshot/default-serializer-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-05T20:15:03Z",
+      "side": 1,
+      "message": "Nevermind my comment above. I misunderstood the intention here. You are using deserialization_complete() to distinguish between serializing the isolate, where we do want to fall through to the else case, and serializing for code cache.\n\nI think the current way is fine. deserialization_complete() basically says that RO_SPACE is now established and will no longer change. We could add some assertions somewhere in src/heap/ to make sure we no longer allocate RO_SPACE pages after deserialization_complete_ has been set to true (if we don\u0027t already have that).",
+      "parentUuid": "30c7f354_8c57e194",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "556515c5a27eb94755dd705721def0da7391a140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e340a47e_12526f5d",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 1
@@ -107,6 +131,30 @@
       "side": 1,
       "message": "Same as above, just DCHECK that deserialization_complete().",
       "parentUuid": "e340a47e_12526f5d",
+      "range": {
+        "startLine": 285,
+        "startChar": 6,
+        "endLine": 285,
+        "endChar": 58
+      },
+      "revId": "556515c5a27eb94755dd705721def0da7391a140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fd16350_3397cb2c",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-05T20:15:03Z",
+      "side": 1,
+      "message": "Nevermind that comment above.\n\nI\u0027d argue though that this code is equivalent to allocator()-\u003eGetObject, since we only ever allocate RO_SPACE pages once when we deserialize the initial heap from startup snapshot.",
+      "parentUuid": "fb09505b_ca434e0e",
       "range": {
         "startLine": 285,
         "startChar": 6,
