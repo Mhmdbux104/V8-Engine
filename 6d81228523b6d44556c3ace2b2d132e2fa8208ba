@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5d28e349_17815c2d",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-04-05T13:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e0e9b91_9ef5fcef",
+      "range": {
+        "startLine": 539,
+        "startChar": 2,
+        "endLine": 539,
+        "endChar": 67
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2554b8c1_844ce3b1",
         "filename": "src/arm64/assembler-arm64-inl.h",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b202d409_b7753e3a",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-04-05T13:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2554b8c1_844ce3b1",
+      "range": {
+        "startLine": 705,
+        "startChar": 3,
+        "endLine": 705,
+        "endChar": 0
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0765b61a_85900632",
+        "filename": "src/arm64/assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-04-05T13:45:45Z",
+      "side": 1,
+      "message": "No, runtime calls are encoded as far calls. Runtime entries use the EXTERNAL_REFERENCE rmode. RUNTIME_ENTRY is used for deopt entries, which are generated in the code space (I\u0027m not sure why the name RUNTIME_ENTRY is as it is).",
+      "parentUuid": "6ce42f94_73add58c",
+      "range": {
+        "startLine": 161,
+        "startChar": 38,
+        "endLine": 161,
+        "endChar": 62
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1a13b81_395139f2",
         "filename": "src/arm64/assembler-arm64.cc",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52620b68_3a820bb0",
+        "filename": "src/arm64/assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-04-05T13:45:45Z",
+      "side": 1,
+      "message": "Oops, typo. This mode doesn\u0027t need to be included actually - JS_TO_WASM calls are far calls. This was accidentally including RUNTIME_ENTRY in the mask again, which didn\u0027t have an effect.",
+      "parentUuid": "d1a13b81_395139f2",
+      "range": {
+        "startLine": 163,
+        "startChar": 4,
+        "endLine": 163,
+        "endChar": 5
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "d3f36473_336dd4ec",
+        "filename": "src/arm64/assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-04-05T13:45:45Z",
+      "side": 1,
+      "message": "Yes, this will go away once the WASM CL lands, added a TODO.",
+      "parentUuid": "feb06e30_7b2dcb2f",
+      "range": {
+        "startLine": 610,
+        "startChar": 10,
+        "endLine": 610,
+        "endChar": 41
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bf26327_8e0b3c41",
         "filename": "src/arm64/assembler-arm64.h",
         "patchSetId": 6
@@ -131,6 +251,24 @@
       "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd38fa52_5ee05ee1",
+        "filename": "src/arm64/assembler-arm64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3224,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-04-05T13:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bf26327_8e0b3c41",
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "012be29d_324bd44d",
+        "filename": "src/arm64/assembler-arm64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3603,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-04-05T13:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11701660_a665a8d1",
+      "range": {
+        "startLine": 3601,
+        "startChar": 1,
+        "endLine": 3603,
+        "endChar": 0
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e12359e4_e729e3d0",
         "filename": "src/arm64/code-stubs-arm64.cc",
         "patchSetId": 6
@@ -171,6 +333,24 @@
       "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53aff26e_23ad81eb",
+        "filename": "src/arm64/code-stubs-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-04-05T13:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e12359e4_e729e3d0",
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "71af2f8b_932fc1e7",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2013,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-04-05T13:45:45Z",
+      "side": 1,
+      "message": "Neither do their corresponding Call() functions, they just map to a single instruction, so they don\u0027t need to either. (I didn\u0027t modify these two Call methods). I spotted that Call(Label*) is not used anywhere, though, so removed it.",
+      "parentUuid": "d61456d3_f76d04e6",
+      "range": {
+        "startLine": 2007,
+        "startChar": 2,
+        "endLine": 2013,
+        "endChar": 26
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a4831f8_127aee1a",
         "filename": "src/arm64/macro-assembler-arm64.h",
         "patchSetId": 6
@@ -217,6 +421,30 @@
       "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "100e3c61_e9c3e67e",
+        "filename": "src/arm64/macro-assembler-arm64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-04-05T13:45:45Z",
+      "side": 1,
+      "message": "It\u0027s useful, it selects between near and far jumps and also handles conditional jumps. Made it private.",
+      "parentUuid": "2a4831f8_127aee1a",
+      "range": {
+        "startLine": 883,
+        "startChar": 12,
+        "endLine": 883,
+        "endChar": 20
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -243,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "8fd2de9f_e1eda2f0",
+        "filename": "src/arm64/macro-assembler-arm64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-04-05T13:45:45Z",
+      "side": 1,
+      "message": "This is called from the code generator with an Address. I\u0027ve just mistakenly renamed the argument, so restoring to how it was before.",
+      "parentUuid": "bc452232_0e769918",
+      "range": {
+        "startLine": 887,
+        "startChar": 12,
+        "endLine": 887,
+        "endChar": 26
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6e553ca_e758ff5a",
         "filename": "src/arm64/macro-assembler-arm64.h",
         "patchSetId": 6
@@ -263,6 +515,30 @@
       "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2c3907a_afc19613",
+        "filename": "src/arm64/macro-assembler-arm64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-04-05T13:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6e553ca_e758ff5a",
+      "range": {
+        "startLine": 892,
+        "startChar": 20,
+        "endLine": 892,
+        "endChar": 27
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -289,6 +565,30 @@
     },
     {
       "key": {
+        "uuid": "30b033d2_44412675",
+        "filename": "src/arm64/macro-assembler-arm64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1297,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-04-05T13:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02fdee54_7da8456e",
+      "range": {
+        "startLine": 1297,
+        "startChar": 2,
+        "endLine": 1297,
+        "endChar": 6
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1de3aad_3bacb17a",
         "filename": "src/assembler.h",
         "patchSetId": 6
@@ -309,6 +609,30 @@
       "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e05bd9f4_0ca237c2",
+        "filename": "src/assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-04-05T13:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1de3aad_3bacb17a",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 49
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -335,6 +659,30 @@
     },
     {
       "key": {
+        "uuid": "ffd4d98f_adf601b4",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2931,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-04-05T13:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62828989_3b094dd3",
+      "range": {
+        "startLine": 2931,
+        "startChar": 13,
+        "endLine": 2931,
+        "endChar": 33
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ef2b636_fc7cc573",
         "filename": "src/compiler/code-generator.cc",
         "patchSetId": 6
@@ -355,6 +703,30 @@
       "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3652d3a5_61440873",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-04-05T13:45:45Z",
+      "side": 1,
+      "message": "Yes, it is temporary.",
+      "parentUuid": "1ef2b636_fc7cc573",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 67
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -381,6 +753,30 @@
     },
     {
       "key": {
+        "uuid": "8b10c8a1_edaa2522",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-04-05T13:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66e91f39_d39e5130",
+      "range": {
+        "startLine": 447,
+        "startChar": 11,
+        "endLine": 447,
+        "endChar": 24
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a27ff07f_b8acb255",
         "filename": "src/objects-body-descriptors-inl.h",
         "patchSetId": 6
@@ -401,6 +797,30 @@
       "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aff6234_767ac6c9",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-04-05T13:45:45Z",
+      "side": 1,
+      "message": "This is because we use a mixture pc-relative branches and constant pool loads, which x64 does not use constant pools. target_address_address points to the instruction for the branches and to the constant pool entry for the constant pool loads. RelocInfo is sorted by PC for encoding in the code object and when getting serialized, needs to be sorted by target_address_address, which won\u0027t be the case if it is also sorted by PC if you have a sequence like:\n\nbl #address1\n...\nldr x1, #constant_pool\nbr x1\n...\nbl #address2\n\nconstant_pool:\n...\n\nWe\u0027ve encoded RelocInfo in the order of PC (1st bl, ldr, 2nd bl) but need to access it in the order of target_address_address (1st bl, 2nd bl, ldr).",
+      "parentUuid": "a27ff07f_b8acb255",
+      "range": {
+        "startLine": 454,
+        "startChar": 6,
+        "endLine": 458,
+        "endChar": 7
+      },
+      "revId": "6d81228523b6d44556c3ace2b2d132e2fa8208ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
