@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb930572_3da7b019",
+        "filename": "src/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2018-04-05T04:05:27Z",
+      "side": 1,
+      "message": "We should update add_label_offset to better handle the delta \u003d 0 case.  I\u0027d expect the constantPool label to be unbounded.  If so, we\u0027d actually generate two bitwise_add32, first by the 2nd instr in add_label_offset which would add delta \u003d\u003d 0, followed by the explicit bitwise_add32 in this function?  The first one would be a nop. \n\nPerhaps the better solution is to put this logic into add_label_offset itself by identifying a 3rd variant that would emit 3 instructions instead, and reloc logic would effectively patch in the bitwise_add32 sequence for when delta exceeds int16 range.",
+      "revId": "3cd3739c506a93d6af4d7b9dda7fd803fdfaaaf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
