@@ -46,9 +46,9 @@ WASM_COMPILED_EXEC_TEST(I64AtomicOr) {
 WASM_COMPILED_EXEC_TEST(I64AtomicXor) {
   RunU64BinOp(execution_mode, kExprI64AtomicXor, Xor);
 }
-WASM_COMPILED_EXEC_TEST(I64AtomicExchange) {
-  RunU64BinOp(execution_mode, kExprI64AtomicExchange, Exchange);
-}
+// WASM_COMPILED_EXEC_TEST(I64AtomicExchange) {
+//   RunU64BinOp(execution_mode, kExprI64AtomicExchange, Exchange);
+// }
 
 void RunU32BinOp(WasmExecutionMode execution_mode, WasmOpcode wasm_op,
                  Uint32BinOp expected_op) {
@@ -86,9 +86,9 @@ WASM_COMPILED_EXEC_TEST(I64AtomicOr32U) {
 WASM_COMPILED_EXEC_TEST(I64AtomicXor32U) {
   RunU32BinOp(execution_mode, kExprI64AtomicXor32U, Xor);
 }
-WASM_COMPILED_EXEC_TEST(I64AtomicExchange32U) {
-  RunU32BinOp(execution_mode, kExprI64AtomicExchange32U, Exchange);
-}
+// WASM_COMPILED_EXEC_TEST(I64AtomicExchange32U) {
+//  RunU32BinOp(execution_mode, kExprI64AtomicExchange32U, Exchange);
+// }
 
 void RunU16BinOp(WasmExecutionMode mode, WasmOpcode wasm_op,
                  Uint16BinOp expected_op) {
@@ -126,9 +126,9 @@ WASM_COMPILED_EXEC_TEST(I64AtomicOr16U) {
 WASM_COMPILED_EXEC_TEST(I64AtomicXor16U) {
   RunU16BinOp(execution_mode, kExprI64AtomicXor16U, Xor);
 }
-WASM_COMPILED_EXEC_TEST(I64AtomicExchange16U) {
-  RunU16BinOp(execution_mode, kExprI64AtomicExchange16U, Exchange);
-}
+// WASM_COMPILED_EXEC_TEST(I64AtomicExchange16U) {
+//  RunU16BinOp(execution_mode, kExprI64AtomicExchange16U, Exchange);
+// }
 
 void RunU8BinOp(WasmExecutionMode execution_mode, WasmOpcode wasm_op,
                 Uint8BinOp expected_op) {
@@ -166,10 +166,11 @@ WASM_COMPILED_EXEC_TEST(I64AtomicOr8U) {
 WASM_COMPILED_EXEC_TEST(I64AtomicXor8U) {
   RunU8BinOp(execution_mode, kExprI64AtomicXor8U, Xor);
 }
-WASM_COMPILED_EXEC_TEST(I64AtomicExchange8U) {
-  RunU8BinOp(execution_mode, kExprI64AtomicExchange8U, Exchange);
-}
+// WASM_COMPILED_EXEC_TEST(I64AtomicExchange8U) {
+//  RunU8BinOp(execution_mode, kExprI64AtomicExchange8U, Exchange);
+//}
 
+#if V8_TARGET_ARCH_X64
 WASM_COMPILED_EXEC_TEST(I64AtomicCompareExchange) {
   EXPERIMENTAL_FLAG_SCOPE(threads);
   WasmRunner<uint64_t, uint64_t, uint64_t> r(execution_mode);
@@ -389,6 +390,8 @@ WASM_COMPILED_EXEC_TEST(I64AtomicStoreLoad8U) {
     CHECK_EQ(*i, r.builder().ReadMemory(&memory[0]));
   }
 }
+#endif  // V8_TARGET_ARCH_X64
+
 }  // namespace test_run_wasm_atomics_64
 }  // namespace wasm
 }  // namespace internal
