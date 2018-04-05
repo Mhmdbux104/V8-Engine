@@ -34,6 +34,24 @@
       "revId": "3cd3739c506a93d6af4d7b9dda7fd803fdfaaaf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6ecb8a3_af25950b",
+        "filename": "src/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2018-04-05T18:12:34Z",
+      "side": 1,
+      "message": "The delta of zero was used in the new code you added in this patch. :)",
+      "parentUuid": "a448d133_265f2617",
+      "revId": "3cd3739c506a93d6af4d7b9dda7fd803fdfaaaf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
