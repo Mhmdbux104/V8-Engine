@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "be31731f_40f9a0e4",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-04-05T22:32:28Z",
+      "side": 1,
+      "message": "The reason is that down below we load memory at offset 8, so it needs to be accounted for here. I replaced this with a constant to make the connection more clear.",
+      "parentUuid": "794c554c_b9b2cbad",
+      "revId": "168e38baf3f64a6a117e0ebb682d3159e30b289b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b214d40_1e6ab45a",
         "filename": "test/cctest/wasm/test-run-wasm.cc",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2018-04-05T18:29:21Z",
       "side": 1,
       "message": "Nit: Would it be possible to update the kMemSize variable to have the actual memory size, instead of padding index below? It\u0027s a little non-intuitive that the kMemSize variable now has an unrelated value in it. Same for test below.",
+      "revId": "168e38baf3f64a6a117e0ebb682d3159e30b289b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79423346_fc37eebf",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-04-05T22:32:28Z",
+      "side": 1,
+      "message": "I refactored and renamed some things. What do you think?",
+      "parentUuid": "7b214d40_1e6ab45a",
       "revId": "168e38baf3f64a6a117e0ebb682d3159e30b289b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
