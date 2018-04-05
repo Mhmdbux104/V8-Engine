@@ -498,7 +498,7 @@ struct WeakObjects {
   // TODO(marja): For old space, we only need the slot, not the host
   // object. Optimize this by adding a different storage for old space.
   Worklist<std::pair<HeapObject*, HeapObjectReference**>, 64> weak_references;
-  Worklist<std::pair<HeapObject*, Code*>, 64> weak_objects_in_code;
+  Worklist<std::pair<HeapObject*, Code*>, 64> weak_new_objects_in_code;
 };
 
 // Collector for young and old generation.
@@ -714,9 +714,13 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
     weak_objects_.weak_references.Push(kMainThread, std::make_pair(host, slot));
   }
 
-  void AddWeakObjectInCode(HeapObject* object, Code* code) {
-    weak_objects_.weak_objects_in_code.Push(kMainThread,
-                                            std::make_pair(object, code));
+  void AddWeakNewSpaceObjectInCode(HeapObject* object, Code* code) {
+    weak_objects_.weak_new_objects_in_code.Push(kMainThread,
+                                                std::make_pair(object, code));
+  }
+
+  void AddWeakOldSpaceObjectInCode(HeapObject* object, Code* code) {
+    weak_old_objects_in_code_.insert(std::make_pair(object, code));
   }
 
   Sweeper* sweeper() { return sweeper_; }
@@ -889,6 +893,7 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
 
   MarkingWorklist marking_worklist_;
   WeakObjects weak_objects_;
+  std::multimap<HeapObject*, Code*> weak_old_objects_in_code_;
 
   // Candidates for pages that should be evacuated.
   std::vector<Page*> evacuation_candidates_;

@@ -241,8 +241,18 @@ void MarkingVisitor<fixed_array_mode, retaining_path_mode,
   collector_->RecordRelocSlot(host, rinfo, object);
   if (!host->IsWeakObject(object)) {
     MarkObject(host, object);
-  } else if (!marking_state()->IsBlackOrGrey(object)) {
-    collector_->AddWeakObjectInCode(object, host);
+  } else {
+    // printf("object color check %p %d\n", object,
+    // marking_state()->IsBlackOrGrey(object));
+    if (!marking_state()->IsBlackOrGrey(object)) {
+      if (heap_->InNewSpace(object)) {
+        collector_->AddWeakNewSpaceObjectInCode(object, host);
+      } else {
+        // FIXME: does the multimap insert the same value multiple times.... i
+        // guess yes.
+        collector_->AddWeakOldSpaceObjectInCode(object, host);
+      }
+    }
   }
 }
 
