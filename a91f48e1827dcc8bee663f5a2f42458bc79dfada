@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41da900a_61a28520",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-04-05T09:43:47Z",
+      "side": 1,
+      "message": "This won\u0027t take FLAG_stack_size into account I think, not sure if that\u0027s an issue for tests.",
+      "revId": "a91f48e1827dcc8bee663f5a2f42458bc79dfada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecabbe35_8d471929",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-04-05T09:43:47Z",
+      "side": 1,
+      "message": ".. also no existing feedback metadata the changed SFI would have to mock with.",
+      "revId": "a91f48e1827dcc8bee663f5a2f42458bc79dfada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "256796c4_d93a8b90",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-04-05T09:43:47Z",
+      "side": 1,
+      "message": "This should probably go into a helper SFI::GetOuterScopeInfo.",
+      "revId": "a91f48e1827dcc8bee663f5a2f42458bc79dfada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
