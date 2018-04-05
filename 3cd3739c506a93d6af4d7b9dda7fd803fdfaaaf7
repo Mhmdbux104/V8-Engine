@@ -16,6 +16,24 @@
       "revId": "3cd3739c506a93d6af4d7b9dda7fd803fdfaaaf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a448d133_265f2617",
+        "filename": "src/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-04-05T17:06:47Z",
+      "side": 1,
+      "message": "1. I don\u0027t think in any case, delta could be 0 since we won\u0027t initialize constant pool register in the very beginning of a function.\n2. Yes, constant pool label is unbounded until constant pool are emitted at the very end.\n3. I have updated the original add_label_offset to handle delta up to 22 bits, which should be sufficient in most case. 16-bit delta was only got overflowed in one test case.",
+      "parentUuid": "bb930572_3da7b019",
+      "revId": "3cd3739c506a93d6af4d7b9dda7fd803fdfaaaf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
