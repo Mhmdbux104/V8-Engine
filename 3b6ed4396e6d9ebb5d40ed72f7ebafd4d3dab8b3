@@ -200,6 +200,30 @@
       "revId": "3b6ed4396e6d9ebb5d40ed72f7ebafd4d3dab8b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b677c73_be4174f1",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-05T08:25:18Z",
+      "side": 1,
+      "message": "... for certain roots ...\n\nHow would that work internalized strings? The string table is in the root table and is not in RO_SPACE.\n\nI think we\u0027d have a lot of special cases...",
+      "parentUuid": "c3fda03a_5b1157e7",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "3b6ed4396e6d9ebb5d40ed72f7ebafd4d3dab8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
