@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a1cdf156_c70ee286",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 11
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-04-05T15:11:07Z",
+      "side": 1,
+      "message": "At this point this service account has not been granted any special rights. I\u0027ll be experimentally switching between LUCI prod/not-prod and fixing errors as they will appear.",
+      "parentUuid": "525c2491_2b9bc7d0",
+      "range": {
+        "startLine": 121,
+        "startChar": 20,
+        "endLine": 121,
+        "endChar": 42
+      },
+      "revId": "65df13c7c4f40ce4f05e86e597c96c9229ae0d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49ec4ef7_d8ec0a7a",
         "filename": "cr-buildbucket.cfg",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b690510d_2ee2a2ec",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 11
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-04-05T15:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49ec4ef7_d8ec0a7a",
+      "range": {
+        "startLine": 192,
+        "startChar": 12,
+        "endLine": 192,
+        "endChar": 28
+      },
+      "revId": "65df13c7c4f40ce4f05e86e597c96c9229ae0d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c5b5f3b_7bb3ed5d",
         "filename": "luci-milo.cfg",
         "patchSetId": 11
@@ -68,6 +116,30 @@
       "revId": "65df13c7c4f40ce4f05e86e597c96c9229ae0d8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6a6d665_695936ec",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 11
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-04-05T15:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c5b5f3b_7bb3ed5d",
+      "range": {
+        "startLine": 292,
+        "startChar": 2,
+        "endLine": 296,
+        "endChar": 3
+      },
+      "revId": "65df13c7c4f40ce4f05e86e597c96c9229ae0d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
