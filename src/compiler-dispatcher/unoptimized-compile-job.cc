@@ -77,8 +77,8 @@ UnoptimizedCompileJob::UnoptimizedCompileJob(Isolate* isolate,
       trace_compiler_dispatcher_jobs_(FLAG_trace_compiler_dispatcher_jobs) {
   DCHECK(!shared_->is_toplevel());
   // TODO(rmcilroy): Handle functions with non-empty outer scope info.
-  DCHECK(shared_->outer_scope_info()->IsTheHole(isolate) ||
-         ScopeInfo::cast(shared_->outer_scope_info())->length() == 0);
+  DCHECK(shared_->GetOuterScopeInfo()->IsTheHole(isolate) ||
+         ScopeInfo::cast(shared_->GetOuterScopeInfo())->length() == 0);
   HandleScope scope(isolate);
   Handle<Script> script(Script::cast(shared_->script()), isolate);
   Handle<String> source(String::cast(script->source()), isolate);
@@ -206,9 +206,10 @@ void UnoptimizedCompileJob::PrepareOnMainThread(Isolate* isolate) {
 
   parser_.reset(new Parser(parse_info_.get()));
   MaybeHandle<ScopeInfo> outer_scope_info;
-  if (!shared_->outer_scope_info()->IsTheHole(isolate) &&
-      ScopeInfo::cast(shared_->outer_scope_info())->length() > 0) {
-    outer_scope_info = handle(ScopeInfo::cast(shared_->outer_scope_info()));
+  HeapObject* sfi_outer_scope_info = shared_->GetOuterScopeInfo();
+  if (!sfi_outer_scope_info->IsTheHole(isolate) &&
+      ScopeInfo::cast(sfi_outer_scope_info)->length() > 0) {
+    outer_scope_info = handle(ScopeInfo::cast(sfi_outer_scope_info));
   }
   parser_->DeserializeScopeChain(parse_info_.get(), outer_scope_info);
 

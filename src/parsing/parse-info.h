@@ -39,7 +39,7 @@ class V8_EXPORT_PRIVATE ParseInfo {
  public:
   explicit ParseInfo(AccountingAllocator* zone_allocator);
   ParseInfo(Handle<Script> script);
-  ParseInfo(Handle<SharedFunctionInfo> shared);
+  ParseInfo(Handle<SharedFunctionInfo> shared, bool allow_reparse = false);
 
   ~ParseInfo();
 
@@ -52,6 +52,8 @@ class V8_EXPORT_PRIVATE ParseInfo {
   AstValueFactory* GetOrCreateAstValueFactory();
 
   Zone* zone() const { return zone_.get(); }
+
+  std::shared_ptr<Zone> shared_zone() const { return zone_; }
 
   // Sets this parse info to share the same zone as |other|
   void ShareZone(ParseInfo* other);
