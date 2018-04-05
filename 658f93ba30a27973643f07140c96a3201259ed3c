@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "066759ab_1801de8f",
+        "filename": "test/mjsunit/regress/wasm/regress-827806.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-05T18:09:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1a44bbdd_db20d2c3",
+      "revId": "658f93ba30a27973643f07140c96a3201259ed3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bec48d27_704a14cd",
         "filename": "test/mjsunit/regress/wasm/regress-827806.js",
         "patchSetId": 4
@@ -116,6 +134,24 @@
       "revId": "658f93ba30a27973643f07140c96a3201259ed3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df75bcf8_6b8fb6b5",
+        "filename": "test/mjsunit/regress/wasm/regress-827806.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-05T18:09:34Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t know that d8 provides a \"console\" object.",
+      "parentUuid": "aaba85f2_a8c4ed06",
+      "revId": "658f93ba30a27973643f07140c96a3201259ed3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
