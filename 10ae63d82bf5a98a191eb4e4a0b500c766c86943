@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b4d6088_900c7d98",
+        "filename": "src/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3432,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-05T11:35:23Z",
+      "side": 1,
+      "message": "Strictly speaking this changes the behavior. We now start the shell with a new context, whereas previously we would have a context modified by the preceding script. Is there a reason we need to do this?",
+      "range": {
+        "startLine": 3432,
+        "startChar": 33,
+        "endLine": 3432,
+        "endChar": 56
+      },
+      "revId": "10ae63d82bf5a98a191eb4e4a0b500c766c86943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
