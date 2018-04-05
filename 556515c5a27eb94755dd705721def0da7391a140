@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "3b5679d8_e139d13d",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-05T18:24:40Z",
+      "side": 1,
+      "message": "Can we package this into a function called SerializeReadOnlyObject with the same semantics as SerializeBackReference, i.e. return true if case applies, otherwise return false.",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 3
+      },
+      "revId": "556515c5a27eb94755dd705721def0da7391a140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "256acfc8_0a6fc796",
         "filename": "src/snapshot/default-serializer-allocator.cc",
         "patchSetId": 1
@@ -13,6 +36,30 @@
       "writtenOn": "2018-04-05T13:33:28Z",
       "side": 1,
       "message": "a different allocator could help here too",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "556515c5a27eb94755dd705721def0da7391a140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30c7f354_8c57e194",
+        "filename": "src/snapshot/default-serializer-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-05T18:24:40Z",
+      "side": 1,
+      "message": "I don\u0027t consider this a hack. If deserialization_complete(), then we can indeed consider the RO_SPACE object to be already allocated.\n\nBut I\u0027d rather have \n\n} else if (space \u003d\u003d RO_SPACE) {\n  DCHECK(serializer_-\u003eisolate()-\u003eheap()-\u003edeserialization_complete());\n  return true;\n}\n\nWe never deserialize from code cache if the heap has not been set up yet.",
+      "parentUuid": "256acfc8_0a6fc796",
       "range": {
         "startLine": 73,
         "startChar": 4,
@@ -41,6 +88,53 @@
         "startChar": 6,
         "endLine": 285,
         "endChar": 58
+      },
+      "revId": "556515c5a27eb94755dd705721def0da7391a140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb09505b_ca434e0e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-05T18:24:40Z",
+      "side": 1,
+      "message": "Same as above, just DCHECK that deserialization_complete().",
+      "parentUuid": "e340a47e_12526f5d",
+      "range": {
+        "startLine": 285,
+        "startChar": 6,
+        "endLine": 285,
+        "endChar": 58
+      },
+      "revId": "556515c5a27eb94755dd705721def0da7391a140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3b240cb_1286c775",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-05T18:24:40Z",
+      "side": 1,
+      "message": "There should be no such fall through.",
+      "range": {
+        "startLine": 295,
+        "startChar": 6,
+        "endLine": 295,
+        "endChar": 20
       },
       "revId": "556515c5a27eb94755dd705721def0da7391a140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
