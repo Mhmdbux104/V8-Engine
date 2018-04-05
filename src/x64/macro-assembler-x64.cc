@@ -2135,6 +2135,8 @@ void MacroAssembler::CheckDebugHook(Register fun, Register new_target,
   {
     FrameScope frame(this,
                      has_frame() ? StackFrame::NONE : StackFrame::INTERNAL);
+    StackArgumentsAccessor args(rbp, expected);
+    movp(kScratchRegister, args.GetReceiverOperand());
     if (expected.is_reg()) {
       Integer32ToSmi(expected.reg(), expected.reg());
       Push(expected.reg());
@@ -2148,6 +2150,7 @@ void MacroAssembler::CheckDebugHook(Register fun, Register new_target,
     }
     Push(fun);
     Push(fun);
+    Push(kScratchRegister);
     CallRuntime(Runtime::kDebugOnFunctionCall);
     Pop(fun);
     if (new_target.is_valid()) {

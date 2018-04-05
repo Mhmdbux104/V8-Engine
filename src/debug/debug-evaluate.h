@@ -40,6 +40,7 @@ class DebugEvaluate : public AllStatic {
   enum SideEffectState {
     kHasSideEffects,
     kRequiresRuntimeChecks,
+    kHasNoSideEffectOnTemporaryObjects,
     kHasNoSideEffect
   };
   static SideEffectState FunctionGetSideEffectState(
