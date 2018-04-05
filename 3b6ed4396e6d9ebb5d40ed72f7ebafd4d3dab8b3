@@ -176,6 +176,30 @@
       "revId": "3b6ed4396e6d9ebb5d40ed72f7ebafd4d3dab8b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3fda03a_5b1157e7",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-05T07:09:53Z",
+      "side": 1,
+      "message": "I guess you would need a way to ensure transitive allocations all end up in RO_SPACE.\n\nI wonder whether it\u0027s not simpler to make the decision where to put an object in the serializer. The no-snapshot build allocates nothing to RO_SPACE, and during serialization, we switch to a serializer instance for RO_SPACE for certain roots. This would mirror what we do for the partial snapshot cache.\n\nJust food for thought :)",
+      "parentUuid": "874d7b3c_1f77843c",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "3b6ed4396e6d9ebb5d40ed72f7ebafd4d3dab8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
