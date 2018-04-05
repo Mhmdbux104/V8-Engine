@@ -122,6 +122,10 @@ class ObjectVisitor BASE_EMBEDDED {
 
   // Visits an off-heap target in the instruction stream.
   virtual void VisitOffHeapTarget(Code* host, RelocInfo* rinfo) {}
+
+  // Some visitors need to sort the relocation info by the
+  // target_address_address.
+  virtual bool MustSortRelocInfoBeforeVisiting() const { return false; }
 };
 
 }  // namespace internal

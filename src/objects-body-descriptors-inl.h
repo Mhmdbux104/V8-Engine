@@ -422,6 +422,30 @@ class Code::BodyDescriptor final : public BodyDescriptorBase {
     return true;
   }
 
+  class Compare {
+   public:
+    bool operator()(RelocInfo x, RelocInfo y) {
+      // Everything that does not use target_address_address will compare equal.
+      uint64_t x_num = 0;
+      uint64_t y_num = 0;
+      if (HasTargetAddressAddress(x.rmode())) {
+        x_num = reinterpret_cast<uint64_t>(x.target_address_address());
+      }
+      if (HasTargetAddressAddress(y.rmode())) {
+        y_num = reinterpret_cast<uint64_t>(y.target_address_address());
+      }
+      return x_num > y_num;
+    }
+
+   private:
+    static bool HasTargetAddressAddress(RelocInfo::Mode mode) {
+      return RelocInfo::IsEmbeddedObject(mode) ||
+             RelocInfo::IsCodeTarget(mode) ||
+             RelocInfo::IsExternalReference(mode) ||
+             RelocInfo::IsRuntimeEntry(mode);
+    }
+  };
+
   template <typename ObjectVisitor>
   static inline void IterateBody(Map* map, HeapObject* obj, ObjectVisitor* v) {
     int mode_mask = RelocInfo::kCodeTargetMask |
@@ -435,9 +459,23 @@ class Code::BodyDescriptor final : public BodyDescriptorBase {
     // GC does not visit data/code in the header and in the body directly.
     IteratePointers(obj, kRelocationInfoOffset, kDataStart, v);
 
-    RelocIterator it(Code::cast(obj), mode_mask);
-    for (; !it.done(); it.next()) {
-      it.rinfo()->Visit(v);
+    if (v->MustSortRelocInfoBeforeVisiting()) {
+      std::priority_queue<RelocInfo, std::vector<RelocInfo>, Compare>
+          reloc_queue;
+      RelocIterator it(Code::cast(obj), mode_mask);
+      for (; !it.done(); it.next()) {
+        reloc_queue.push(*it.rinfo());
+      }
+      while (!reloc_queue.empty()) {
+        RelocInfo rinfo = reloc_queue.top();
+        reloc_queue.pop();
+        rinfo.Visit(v);
+      }
+    } else {
+      RelocIterator it(Code::cast(obj), mode_mask);
+      for (; !it.done(); it.next()) {
+        it.rinfo()->Visit(v);
+      }
     }
   }
 
