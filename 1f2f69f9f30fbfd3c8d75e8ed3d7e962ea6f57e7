@@ -46,6 +46,30 @@
       "revId": "1f2f69f9f30fbfd3c8d75e8ed3d7e962ea6f57e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73e4b6be_d36da222",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3512,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-05T12:46:43Z",
+      "side": 1,
+      "message": "We know the number of posted background tasks, it\u0027s {num_background_tasks_}. We could just post new background tasks here until {num_background_tasks_ \u003d\u003d compilation_units_.size()}. Then this function would be idempotent.",
+      "parentUuid": "38926681_42956282",
+      "range": {
+        "startLine": 3512,
+        "startChar": 46,
+        "endLine": 3512,
+        "endChar": 56
+      },
+      "revId": "1f2f69f9f30fbfd3c8d75e8ed3d7e962ea6f57e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
