@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f490c7c_823ce42a",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-05T13:41:04Z",
+      "side": 1,
+      "message": "nit: We could make this three lines of the form \"if (...) continue;\".",
+      "range": {
+        "startLine": 872,
+        "startChar": 4,
+        "endLine": 876,
+        "endChar": 46
+      },
+      "revId": "93295427d11c2b1f9052f1f7dad4b8cff527353c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
