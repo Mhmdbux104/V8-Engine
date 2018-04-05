@@ -298,6 +298,16 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
   }
 }
 
+void LiftoffAssembler::ChangeEndiannessLoad(LiftoffRegister dst,
+                                            LoadType type) {
+  // Pseudo-instruction.
+}
+
+void LiftoffAssembler::ChangeEndiannessStore(LiftoffRegister src,
+                                             StoreType type) {
+  // Pseudo-instruction.
+}
+
 void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
                                            uint32_t caller_slot_idx,
                                            ValueType type) {

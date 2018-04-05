@@ -55,6 +55,16 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
   BAILOUT("Store");
 }
 
+void LiftoffAssembler::ChangeEndiannessLoad(LiftoffRegister dst,
+                                            LoadType type) {
+  BAILOUT("ChangeEndiannessLoad");
+}
+
+void LiftoffAssembler::ChangeEndiannessStore(LiftoffRegister src,
+                                             StoreType type) {
+  BAILOUT("ChangeEndiannessStore");
+}
+
 void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
                                            uint32_t caller_slot_idx,
                                            ValueType type) {

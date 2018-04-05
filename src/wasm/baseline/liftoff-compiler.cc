@@ -1244,6 +1244,7 @@ class LiftoffCompiler {
                        Builtins::kThrowWasmTrapMemOutOfBounds,
                        protected_load_pc);
     }
+    __ ChangeEndiannessLoad(value, type);
     __ PushRegister(value_type, value);
 
     if (FLAG_wasm_trace_memory) {
@@ -1266,6 +1267,7 @@ class LiftoffCompiler {
     Register addr = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
     __ LoadFromContext(addr, offsetof(WasmContext, mem_start), kPointerSize);
     uint32_t protected_store_pc = 0;
+    __ ChangeEndiannessStore(value, type);
     __ Store(addr, index, operand.offset, value, type, pinned,
              &protected_store_pc);
     if (env_->use_trap_handler) {
