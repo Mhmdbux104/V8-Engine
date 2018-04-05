@@ -22,6 +22,30 @@
       "revId": "1f2f69f9f30fbfd3c8d75e8ed3d7e962ea6f57e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38926681_42956282",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3512,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-05T12:39:48Z",
+      "side": 1,
+      "message": "No. If you repeatedly add single units, and the background tasks don\u0027t immediately start running, then you will first spawn 1 new task, then 2, then 3 and so on. So you will end up with way more tasks than compilation units.",
+      "parentUuid": "a5f484be_3f480746",
+      "range": {
+        "startLine": 3512,
+        "startChar": 46,
+        "endLine": 3512,
+        "endChar": 56
+      },
+      "revId": "1f2f69f9f30fbfd3c8d75e8ed3d7e962ea6f57e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
