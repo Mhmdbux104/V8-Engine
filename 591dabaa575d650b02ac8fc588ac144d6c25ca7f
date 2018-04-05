@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "621c6474_c7252f2e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-05T18:41:59Z",
+      "side": 1,
+      "message": "This situation can easily happen. If you execute several \"get_local 0\" for example, the register holding local 0 will be pushed onto the value stack several times (it\u0027s use counter is \u003e1). PopToRegister will decrement this use count by one and return the register. If we then clobber it, the following instructions will use the clobbered register value.\n\nHaving to (unconditionally) use a separate register is a bit unfortunate. Sorry for mentioning this again, but I think putting the \"change endianness\" functionality inside the Load/Store would circumvent this.\nIf you really don\u0027t want to do this right now, I am fine with landing as-is (after fixing the register clobber), and potentially optimizing this later.",
+      "parentUuid": "bfba483b_fc921a38",
+      "revId": "591dabaa575d650b02ac8fc588ac144d6c25ca7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6892d2ff_ea6f0e2c",
         "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
         "patchSetId": 3
