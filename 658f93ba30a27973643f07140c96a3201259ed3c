@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5364654e_5e4ff456",
+        "filename": "test/mjsunit/regress/wasm/regress-827806.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-05T07:40:23Z",
+      "side": 1,
+      "message": "2018",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "658f93ba30a27973643f07140c96a3201259ed3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92d5572e_5e156d40",
+        "filename": "test/mjsunit/regress/wasm/regress-827806.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-05T07:40:23Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be sufficient to remove all of this and just keep the for loop below?",
+      "revId": "658f93ba30a27973643f07140c96a3201259ed3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bec48d27_704a14cd",
+        "filename": "test/mjsunit/regress/wasm/regress-827806.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-05T07:40:23Z",
+      "side": 1,
+      "message": "This will fail if ever executed, right?",
+      "revId": "658f93ba30a27973643f07140c96a3201259ed3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
