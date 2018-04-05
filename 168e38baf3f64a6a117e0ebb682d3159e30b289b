@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "794c554c_b9b2cbad",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-04-05T18:29:21Z",
+      "side": 1,
+      "message": "Could you explain the boundary calculation here? I think it should be num_bytes - WasmOpcodes::MemSize(machineTypes[m]);.",
+      "revId": "168e38baf3f64a6a117e0ebb682d3159e30b289b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b214d40_1e6ab45a",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-04-05T18:29:21Z",
+      "side": 1,
+      "message": "Nit: Would it be possible to update the kMemSize variable to have the actual memory size, instead of padding index below? It\u0027s a little non-intuitive that the kMemSize variable now has an unrelated value in it. Same for test below.",
+      "revId": "168e38baf3f64a6a117e0ebb682d3159e30b289b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
