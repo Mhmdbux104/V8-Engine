@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70d71246_50d89b2d",
+        "filename": "gni/v8.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-05T16:46:15Z",
+      "side": 1,
+      "message": "guess you also need to guard id with is_clang. I.e. the same guards used to add the config.",
+      "range": {
+        "startLine": 124,
+        "startChar": 5,
+        "endLine": 124,
+        "endChar": 24
+      },
+      "revId": "2444c30975d91cc3bf0d45bfdf680b96d8de9e64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
