@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "485df845_40236f03",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-05T13:31:12Z",
+      "side": 1,
+      "message": "Please just replace this by \"// Nop.\".",
+      "revId": "591dabaa575d650b02ac8fc588ac144d6c25ca7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a94d77cf_f2741c46",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-05T13:31:12Z",
+      "side": 1,
+      "message": "This will clobber the {value} register, which might still be needed afterwards. {PopToRegister()} does not always return a register with a single user.",
+      "revId": "591dabaa575d650b02ac8fc588ac144d6c25ca7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6892d2ff_ea6f0e2c",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-05T13:31:12Z",
+      "side": 1,
+      "message": "This might return a register which is part of the {pinned} set of the calling Store method. In that case, we will clobber a register whose value must be preserved. You will have to pass the pinned registers to this method.",
+      "revId": "591dabaa575d650b02ac8fc588ac144d6c25ca7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e9b7287_6bf38d07",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-05T13:31:12Z",
+      "side": 1,
+      "message": "Again just \"// Nop.\".",
+      "revId": "591dabaa575d650b02ac8fc588ac144d6c25ca7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
