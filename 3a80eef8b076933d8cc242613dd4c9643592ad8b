@@ -226,6 +226,24 @@
       "revId": "3a80eef8b076933d8cc242613dd4c9643592ad8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa6fe988_b2260e3e",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3141,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-05T09:47:00Z",
+      "side": 1,
+      "message": "Yup pretty much, thanks. Even better: BranchIfFastRegExp, since that\u0027s what IsFastRegExp uses internally :)",
+      "parentUuid": "95a2928e_9ae8d9d5",
+      "revId": "3a80eef8b076933d8cc242613dd4c9643592ad8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
