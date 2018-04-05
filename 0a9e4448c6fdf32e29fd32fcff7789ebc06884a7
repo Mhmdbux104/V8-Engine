@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9568fc7_935e5271",
+        "filename": "src/compiler-dispatcher/unoptimized-compile-job.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-04-05T13:46:02Z",
+      "side": 1,
+      "message": "GetOuterScopeInfo is always combined with this check.\n\nMaybe we could make this a bit more ergonomic:\n\n  if (shared_-\u003eHasOuterScopeInfo()) {\n    outer_scope_info \u003d shared_-\u003eGetOuterScopeInfo();\n  }\n\nHasOuterScopeInfo could do the hole_check (this way we don\u0027t expose this directly anyway).",
+      "revId": "0a9e4448c6fdf32e29fd32fcff7789ebc06884a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c20053bb_8de32b3a",
+        "filename": "src/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2631,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-04-05T13:46:02Z",
+      "side": 1,
+      "message": "Humm sort of, Smi::kZero \u003d\u003d nullptr and you\u0027ll inevitably crash at runtime, while the_hole might keep on running without the explicit checks in release mode.\n\nAnyway, the_hole was there before, so I\u0027m fine with keeping it.",
+      "parentUuid": "76e0bef6_e3337e79",
+      "revId": "8c089685915cb298e8cfea902583b99555923a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2cb9ece_b061f8a0",
         "filename": "src/objects.cc",
         "patchSetId": 3
