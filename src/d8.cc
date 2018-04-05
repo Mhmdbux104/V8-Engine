@@ -2916,7 +2916,6 @@ bool Shell::SetOptions(int argc, char* argv[]) {
   return true;
 }
 
-
 int Shell::RunMain(Isolate* isolate, int argc, char* argv[], bool last_run) {
   for (int i = 1; i < options.num_isolates; ++i) {
     options.isolate_sources[i].StartExecuteInThread();
@@ -3423,8 +3422,16 @@ int Shell::Main(int argc, char* argv[]) {
         Isolate::Scope isolate_scope(isolate2);
 
         result = RunMain(isolate2, argc, argv, true);
+        evaluation_context_.Reset();
       }
       isolate2->Dispose();
+      // Restore the state, so the shell can continue.
+      {
+        HandleScope scope(isolate);
+        options.compile_options = v8::ScriptCompiler::kNoCompileOptions;
+        Local<Context> context = CreateEvaluationContext(isolate);
+        evaluation_context_.Reset(isolate, context);
+      }
     } else {
       bool last_run = true;
       result = RunMain(isolate, argc, argv, last_run);
