@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "256acfc8_0a6fc796",
+        "filename": "src/snapshot/default-serializer-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-05T13:33:28Z",
+      "side": 1,
+      "message": "a different allocator could help here too",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "556515c5a27eb94755dd705721def0da7391a140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e340a47e_12526f5d",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-05T13:33:28Z",
+      "side": 1,
+      "message": "I wonder if we shouldn\u0027t use a different Allocator for the CodeSerializer so that this hack isn\u0027t necessary.",
+      "range": {
+        "startLine": 285,
+        "startChar": 6,
+        "endLine": 285,
+        "endChar": 58
+      },
+      "revId": "556515c5a27eb94755dd705721def0da7391a140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
