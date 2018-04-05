@@ -152,6 +152,24 @@
       "revId": "658f93ba30a27973643f07140c96a3201259ed3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5f9a5e_22675fe4",
+        "filename": "test/mjsunit/regress/wasm/regress-827806.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-04-05T18:11:59Z",
+      "side": 1,
+      "message": "Ah, good point. I guess that is a little surprising :)",
+      "parentUuid": "df75bcf8_6b8fb6b5",
+      "revId": "658f93ba30a27973643f07140c96a3201259ed3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
