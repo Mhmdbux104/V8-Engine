@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2cb4ce1_d51c23a7",
+        "filename": "src/debug/mirrors.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-05T14:37:16Z",
+      "side": 1,
+      "message": "Just making sure - is script a ScriptMirror or Script object?",
+      "revId": "062bb94337fe082ab85d99495335fa006eee2467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73df453c_76180a97",
+        "filename": "src/debug/mirrors.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-05T14:37:16Z",
+      "side": 1,
+      "message": "Likewise here.",
+      "revId": "062bb94337fe082ab85d99495335fa006eee2467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9131d992_8d096818",
+        "filename": "test/debugger/debug/debug-sourceinfo.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-05T14:37:16Z",
+      "side": 1,
+      "message": "Nit:\n\n  function locationFromPosition(position) {",
+      "revId": "062bb94337fe082ab85d99495335fa006eee2467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
