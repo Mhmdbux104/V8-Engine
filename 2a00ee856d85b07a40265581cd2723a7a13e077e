@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9e981a1_1f271c20",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-04-05T12:07:14Z",
+      "side": 1,
+      "message": "s/Indepentent/Independent/\n\nAlso, is it possible to move this to the platform-independent implementation? Actually, perhaps the liftoff compiler can simply do this on all 32-bit platforms.",
+      "revId": "2a00ee856d85b07a40265581cd2723a7a13e077e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
