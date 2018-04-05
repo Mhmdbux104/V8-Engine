@@ -2572,22 +2572,50 @@ void MarkCompactCollector::ClearNonLiveReferences() {
   DCHECK(weak_objects_.weak_cells.IsGlobalEmpty());
   DCHECK(weak_objects_.transition_arrays.IsGlobalEmpty());
   DCHECK(weak_objects_.weak_references.IsGlobalEmpty());
-  DCHECK(weak_objects_.weak_objects_in_code.IsGlobalEmpty());
+  DCHECK(weak_objects_.weak_new_objects_in_code.IsGlobalEmpty());
 }
 
 void MarkCompactCollector::MarkDependentCodeForDeoptimization() {
   std::pair<HeapObject*, Code*> weak_object_in_code;
-  while (weak_objects_.weak_objects_in_code.Pop(kMainThread,
-                                                &weak_object_in_code)) {
+  while (weak_objects_.weak_new_objects_in_code.Pop(kMainThread,
+                                                    &weak_object_in_code)) {
     HeapObject* object = weak_object_in_code.first;
     Code* code = weak_object_in_code.second;
+    // printf("checking %p (%d), code %p (%d)\n", object,
+    // non_atomic_marking_state()->IsBlackOrGrey(object), code,
+    // non_atomic_marking_state()->IsBlackOrGrey(code));
     if (!non_atomic_marking_state()->IsBlackOrGrey(object) &&
         !code->marked_for_deoptimization()) {
+      // printf("deopt\n");
       code->SetMarkedForDeoptimization("weak objects");
       code->InvalidateEmbeddedObjects();
       have_code_to_deoptimize_ = true;
     }
   }
+  auto it = weak_old_objects_in_code_.begin();
+  while (it != weak_old_objects_in_code_.end()) {
+    HeapObject* object = it->first;
+    // printf("checking %p (%d), code %p (%d)\n", object,
+    // non_atomic_marking_state()->IsBlackOrGrey(object), code,
+    // non_atomic_marking_state()->IsBlackOrGrey(code));
+    if (!non_atomic_marking_state()->IsBlackOrGrey(object)) {
+      // printf("deopt\n");
+      while (it != weak_old_objects_in_code_.end() && it->first == object) {
+        Code* code = it->second;
+        if (!code->marked_for_deoptimization()) {
+          code->SetMarkedForDeoptimization("weak objects");
+          code->InvalidateEmbeddedObjects();
+          have_code_to_deoptimize_ = true;
+        }
+        ++it;
+      }
+    } else {
+      while (it != weak_old_objects_in_code_.end() && it->first == object) {
+        ++it;
+      }
+    }
+  }
+  weak_old_objects_in_code_.clear();
 }
 
 void MarkCompactCollector::ClearSimpleMapTransition(
@@ -2879,7 +2907,7 @@ void MarkCompactCollector::AbortWeakObjects() {
   weak_objects_.weak_cells.Clear();
   weak_objects_.transition_arrays.Clear();
   weak_objects_.weak_references.Clear();
-  weak_objects_.weak_objects_in_code.Clear();
+  weak_objects_.weak_new_objects_in_code.Clear();
 }
 
 void MarkCompactCollector::RecordRelocSlot(Code* host, RelocInfo* rinfo,

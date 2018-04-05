@@ -662,9 +662,10 @@ void IncrementalMarking::UpdateWeakReferencesAfterScavenge() {
         }
         return true;
       });
-  weak_objects_->weak_objects_in_code.Update(
+  weak_objects_->weak_new_objects_in_code.Update(
       [](std::pair<HeapObject*, Code*> slot_in,
          std::pair<HeapObject*, Code*>* slot_out) -> bool {
+        // printf("updating weak objects in code pair\n");
         HeapObject* heap_obj = slot_in.first;
         MapWord map_word = heap_obj->map_word();
         if (map_word.IsForwardingAddress()) {
