@@ -218,7 +218,10 @@ class V8_EXPORT_PRIVATE CompilationJob {
   uintptr_t stack_limit() const { return stack_limit_; }
 
   State state() const { return state_; }
-  ParseInfo* parse_info() const { return parse_info_; }
+  ParseInfo* parse_info() const {
+    DCHECK_NOT_NULL(parse_info_);
+    return parse_info_;
+  }
   CompilationInfo* compilation_info() const { return compilation_info_; }
   virtual size_t AllocatedMemory() const { return 0; }
 

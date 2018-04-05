@@ -1203,9 +1203,16 @@ void SharedFunctionInfo::SharedFunctionInfoPrint(std::ostream& os) {  // NOLINT
     os << "\n - no debug info";
   }
   os << "\n - scope info: " << Brief(scope_info());
+  if (!is_compiled()) {
+    os << "\n - outer scope info: " << Brief(outer_scope_info());
+  }
   os << "\n - length: " << length();
   os << "\n - feedback_metadata: ";
-  feedback_metadata()->FeedbackMetadataPrint(os);
+  if (HasFeedbackMetadata()) {
+    feedback_metadata()->FeedbackMetadataPrint(os);
+  } else {
+    os << "<none>";
+  }
   os << "\n";
 }
 

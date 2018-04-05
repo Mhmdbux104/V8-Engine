@@ -38,7 +38,7 @@ ParseInfo::ParseInfo(AccountingAllocator* zone_allocator)
       source_range_map_(nullptr),
       literal_(nullptr) {}
 
-ParseInfo::ParseInfo(Handle<SharedFunctionInfo> shared)
+ParseInfo::ParseInfo(Handle<SharedFunctionInfo> shared, bool allow_reparse)
     : ParseInfo(shared->GetIsolate()->allocator()) {
   Isolate* isolate = shared->GetIsolate();
   InitFromIsolate(isolate);
@@ -66,7 +66,13 @@ ParseInfo::ParseInfo(Handle<SharedFunctionInfo> shared)
   set_module(script->origin_options().IsModule());
   DCHECK(!(is_eval() && is_module()));
 
-  Handle<HeapObject> scope_info(shared->outer_scope_info());
+  DCHECK_IMPLIES(!allow_reparse, !shared->is_compiled());
+  Handle<HeapObject> scope_info(
+      !allow_reparse || !shared->is_compiled()
+          ? shared->outer_scope_info()
+          : shared->scope_info()->HasOuterScopeInfo()
+                ? HeapObject::cast(shared->scope_info()->OuterScopeInfo())
+                : isolate->heap()->the_hole_value());
   if (!scope_info->IsTheHole(isolate) &&
       Handle<ScopeInfo>::cast(scope_info)->length() > 0) {
     set_outer_scope_info(Handle<ScopeInfo>::cast(scope_info));
@@ -77,7 +83,7 @@ ParseInfo::ParseInfo(Handle<SharedFunctionInfo> shared)
   // has the appropriate slots.
   set_collect_type_profile(
       isolate->is_collecting_type_profile() &&
-      (shared->feedback_metadata()->is_empty()
+      (!shared->HasFeedbackMetadata()
            ? script->IsUserJavaScript()
            : shared->feedback_metadata()->HasTypeProfileSlot()));
   if (block_coverage_enabled() && script->IsUserJavaScript()) {
