@@ -240,31 +240,16 @@ void ReleaseHandlerData(int index) {
   free(data);
 }
 
-bool RegisterDefaultSignalHandler() {
-#if V8_TRAP_HANDLER_SUPPORTED
-  CHECK(!g_is_default_signal_handler_registered);
-
-  struct sigaction action;
-  action.sa_sigaction = HandleSignal;
-  action.sa_flags = SA_SIGINFO;
-  sigemptyset(&action.sa_mask);
-  // {sigaction} installs a new custom segfault handler. On success, it returns
-  // 0. If we get a nonzero value, we report an error to the caller by returning
-  // false.
-  if (sigaction(SIGSEGV, &action, &g_old_handler) != 0) {
-    return false;
-  }
-
-  g_is_default_signal_handler_registered = true;
-  return true;
-#else
-  return false;
-#endif
-}
-
 size_t GetRecoveredTrapCount() {
   return gRecoveredTrapCount.load(std::memory_order_relaxed);
 }
+
+#if !V8_TRAP_HANDLER_SUPPORTED
+// This version is provided for systems that do not support trap handlers.
+// Otherwise, the correct one should be implemented in the appropriate
+// platform-specific handler-outside.cc.
+bool RegisterDefaultTrapHandler() { return false; }
+#endif
 
 bool g_is_trap_handler_enabled;
 
@@ -273,7 +258,7 @@ bool EnableTrapHandler(bool use_v8_signal_handler) {
     return false;
   }
   if (use_v8_signal_handler) {
-    g_is_trap_handler_enabled = RegisterDefaultSignalHandler();
+    g_is_trap_handler_enabled = RegisterDefaultTrapHandler();
     return g_is_trap_handler_enabled;
   }
   g_is_trap_handler_enabled = true;
