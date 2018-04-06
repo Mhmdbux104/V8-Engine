@@ -110,7 +110,7 @@ void ScopeIterator::TryParseAndRetrieveScopes(ScopeIterator::Option option) {
     }
   } else {
     // Inner function.
-    info.reset(new ParseInfo(shared_info));
+    info.reset(new ParseInfo(shared_info, true));
   }
   if (parsing::ParseAny(info.get(), shared_info, isolate_) &&
       Rewriter::Rewrite(info.get())) {
