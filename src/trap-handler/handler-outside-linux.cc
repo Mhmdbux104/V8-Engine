@@ -28,6 +28,11 @@ namespace v8 {
 namespace internal {
 namespace trap_handler {
 
+// When using the default signal handler, we save the old one to restore in case
+// V8 chooses not to handle the signal.
+extern struct sigaction g_old_handler;
+extern bool g_is_default_signal_handler_registered;
+
 #if V8_TRAP_HANDLER_SUPPORTED
 bool RegisterDefaultTrapHandler() {
   CHECK(!g_is_default_signal_handler_registered);

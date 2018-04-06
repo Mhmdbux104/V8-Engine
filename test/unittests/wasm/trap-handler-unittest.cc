@@ -13,7 +13,7 @@
 
 namespace {
 
-#if V8_TRAP_HANDLER_SUPPORTED
+#if V8_TRAP_HANDLER_SUPPORTED && V8_OS_LINUX
 
 void CrashOnPurpose() { *reinterpret_cast<volatile int*>(42); }
 

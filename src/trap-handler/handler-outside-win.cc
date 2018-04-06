@@ -19,14 +19,22 @@
 //
 // For the code that runs in the signal handler itself, see handler-inside.cc.
 
+#include <windows.h>
+
+#undef CONST  // windows.h defines CONST which conflicts with the one in
+              // src/flags.h
+
+#include "src/trap-handler/trap-handler.h"
+
 namespace v8 {
 namespace internal {
 namespace trap_handler {
 
 #if V8_TRAP_HANDLER_SUPPORTED
 bool RegisterDefaultTrapHandler() {
-  // Not yet implemented
-  return false;
+  ULONG const first = TRUE;
+  AddVectoredExceptionHandler(first, UnhandledExceptionFilter);
+  return true;
 }
 #endif
 
