@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70d91bed_687d3d9b",
+        "filename": "src/base/platform/time.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-06T06:45:25Z",
+      "side": 1,
+      "message": "DCHECK",
+      "range": {
+        "startLine": 462,
+        "startChar": 7,
+        "endLine": 462,
+        "endChar": 14
+      },
+      "revId": "987ec15ac02eb950b6548bbc9ced22567ae17892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8adc44ce_912956f3",
+        "filename": "src/base/platform/time.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-06T06:45:25Z",
+      "side": 1,
+      "message": "hpayer or gab may be better owners for this :)",
+      "range": {
+        "startLine": 465,
+        "startChar": 10,
+        "endLine": 465,
+        "endChar": 17
+      },
+      "revId": "987ec15ac02eb950b6548bbc9ced22567ae17892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
