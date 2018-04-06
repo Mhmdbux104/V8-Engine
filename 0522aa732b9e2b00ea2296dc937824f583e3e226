@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "f3545b34_ef2d115e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3044,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-04-06T14:14:08Z",
+      "side": 1,
+      "message": "Oh nooos, didn\u0027t save. Here we go.",
+      "parentUuid": "8e4744d4_4cad4ac6",
+      "range": {
+        "startLine": 3043,
+        "startChar": 4,
+        "endLine": 3044,
+        "endChar": 59
+      },
+      "revId": "0522aa732b9e2b00ea2296dc937824f583e3e226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e5018d2_8a9eaa77",
         "filename": "src/heap/heap.cc",
         "patchSetId": 2
@@ -116,6 +140,30 @@
       "revId": "0522aa732b9e2b00ea2296dc937824f583e3e226",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8b5bb45_ff9c01ea",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3052,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-04-06T14:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e5018d2_8a9eaa77",
+      "range": {
+        "startLine": 3051,
+        "startChar": 3,
+        "endLine": 3052,
+        "endChar": 61
+      },
+      "revId": "0522aa732b9e2b00ea2296dc937824f583e3e226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
