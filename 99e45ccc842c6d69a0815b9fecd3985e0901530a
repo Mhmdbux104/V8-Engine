@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3940d7e0_cc06e467",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2499,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-04-06T06:06:27Z",
+      "side": 1,
+      "message": "DCHECK(CanAllocateInReadOnlySpace());",
+      "revId": "99e45ccc842c6d69a0815b9fecd3985e0901530a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b4a42bf_02559dca",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2688,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-04-06T06:06:27Z",
+      "side": 1,
+      "message": "We cannot allow WeakCells in the young generation. Please add a DCHECK here that checks for old space or ro space.",
+      "range": {
+        "startLine": 2687,
+        "startChar": 64,
+        "endLine": 2688,
+        "endChar": 0
+      },
+      "revId": "99e45ccc842c6d69a0815b9fecd3985e0901530a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08b52cf9_bc8e3982",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3691,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-04-06T06:06:27Z",
+      "side": 1,
+      "message": "I am still not super happy with an implicit global mode switch for allocation. How do we make sure that we do not allocate an internalized string in ro space that should not go there?",
+      "range": {
+        "startLine": 3691,
+        "startChar": 26,
+        "endLine": 3691,
+        "endChar": 52
+      },
+      "revId": "99e45ccc842c6d69a0815b9fecd3985e0901530a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8d04c4e_2c18e156",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-04-06T06:06:27Z",
+      "side": 1,
+      "message": "Instead of passing in a space, we usually use the pretenure flag to make a higher-level decision where the object should end up. Can you do this here as well?",
+      "range": {
+        "startLine": 2337,
+        "startChar": 26,
+        "endLine": 2337,
+        "endChar": 41
+      },
+      "revId": "99e45ccc842c6d69a0815b9fecd3985e0901530a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01441755_5b0cb2aa",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-04-06T06:06:27Z",
+      "side": 1,
+      "message": "Instead of passing in a space, we usually use the pretenure flag to make a higher-level decision where the object should end up. Can you do this here as well?",
+      "range": {
+        "startLine": 2359,
+        "startChar": 38,
+        "endLine": 2359,
+        "endChar": 53
+      },
+      "revId": "99e45ccc842c6d69a0815b9fecd3985e0901530a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aa53254_1ac367fa",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-04-06T06:06:27Z",
+      "side": 1,
+      "message": "fix comment: or read-only space.",
+      "range": {
+        "startLine": 1918,
+        "startChar": 24,
+        "endLine": 1918,
+        "endChar": 25
+      },
+      "revId": "99e45ccc842c6d69a0815b9fecd3985e0901530a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "475797ae_3d542a03",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2374,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-04-06T06:06:27Z",
+      "side": 1,
+      "message": "fix comment: or read-only space.",
+      "range": {
+        "startLine": 2373,
+        "startChar": 25,
+        "endLine": 2374,
+        "endChar": 0
+      },
+      "revId": "99e45ccc842c6d69a0815b9fecd3985e0901530a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3256b437_98ef273a",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3455,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-04-06T06:06:27Z",
+      "side": 1,
+      "message": "fix comment: or read-only space.",
+      "range": {
+        "startLine": 3454,
+        "startChar": 20,
+        "endLine": 3455,
+        "endChar": 0
+      },
+      "revId": "99e45ccc842c6d69a0815b9fecd3985e0901530a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
