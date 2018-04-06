@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "117e01db_a9e4ee82",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-06T09:41:49Z",
+      "side": 1,
+      "message": "Yang, wdyt about not special-casing code-serialization vs. startup-serialization at all, and instead making sure that BackReference bytecodes for RO_SPACE objects always use to page/byte_offset schema (instead of referencing reserved chunks)?\n\nThat could be implemented in allocator()-\u003eGetObject() and we wouldn\u0027t need to special-case on deserialization_complete() at all.",
+      "parentUuid": "9fd16350_3397cb2c",
+      "range": {
+        "startLine": 285,
+        "startChar": 6,
+        "endLine": 285,
+        "endChar": 58
+      },
+      "revId": "556515c5a27eb94755dd705721def0da7391a140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3b240cb_1286c775",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 1
