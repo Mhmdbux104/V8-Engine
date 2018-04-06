@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76fcc33a_fa2808c1",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2908,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-06T12:30:07Z",
+      "side": 1,
+      "message": "background_task_runner will be deprecated soonish, see https://chromium-review.googlesource.com/c/v8/v8/+/978443. Could you use CallOnWorkerThread() instead?",
+      "revId": "d320f5bd0fc9d67827a9a1d937272445e598b8a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
