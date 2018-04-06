@@ -93,6 +93,30 @@
       "revId": "fadbbab39b29b7c5709cc082e76b3d2c81cc0335",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af64f5bc_a20eec17",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-06T12:00:28Z",
+      "side": 1,
+      "message": "Ack. Even better. Thanks!",
+      "parentUuid": "31c9c430_b1297ea3",
+      "range": {
+        "startLine": 375,
+        "startChar": 14,
+        "endLine": 375,
+        "endChar": 23
+      },
+      "revId": "fadbbab39b29b7c5709cc082e76b3d2c81cc0335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
