@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "24ab7a44_7559adbb",
+        "filename": "src/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-06T13:42:33Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "2b35cb09_35e1e02d",
+      "range": {
+        "startLine": 423,
+        "startChar": 46,
+        "endLine": 423,
+        "endChar": 47
+      },
+      "revId": "0522aa732b9e2b00ea2296dc937824f583e3e226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98e6dcf7_dfb9a116",
         "filename": "src/heap/heap.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-04-06T12:39:00Z",
       "side": 1,
       "message": "Shouldn\u0027t we check for clear_memory_mode?",
+      "range": {
+        "startLine": 3043,
+        "startChar": 4,
+        "endLine": 3044,
+        "endChar": 59
+      },
+      "revId": "0522aa732b9e2b00ea2296dc937824f583e3e226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e4744d4_4cad4ac6",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3044,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-06T13:42:33Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "98e6dcf7_dfb9a116",
       "range": {
         "startLine": 3043,
         "startChar": 4,
@@ -100,6 +148,24 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "665209bb_018e121c",
+      "revId": "0522aa732b9e2b00ea2296dc937824f583e3e226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e048822_0bc89eb4",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-06T13:42:33Z",
+      "side": 1,
+      "message": "Ack. With just one (or two) call-site we could just drop the default value completely. No strong opinion though.",
+      "parentUuid": "76a5f1e8_185f889f",
       "revId": "0522aa732b9e2b00ea2296dc937824f583e3e226",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
