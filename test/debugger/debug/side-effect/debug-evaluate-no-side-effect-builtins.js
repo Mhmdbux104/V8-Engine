@@ -71,20 +71,20 @@ function listener(event, exec_state, event_data, data) {
       "forEach", "every", "some", "reduce", "reduceRight", "find", "filter",
       "map", "findIndex"
     ];
-    var fails = ["toString", "join", "toLocaleString", "pop", "push", "reverse",
-      "shift", "unshift", "splice", "sort", "copyWithin"];
+    var fails = ["toString", "join", "toLocaleString", "pop", "reverse",
+      "shift", "unshift", "splice", "copyWithin", "sort", "fill", "push"];
     for (f of Object.getOwnPropertyNames(Array.prototype)) {
       if (typeof Array.prototype[f] === "function") {
         if (fails.includes(f)) {
           if (function_param.includes(f)) {
-            fail(`[1, 2, 3].${f}(()=>{});`);
+            fail(`array.${f}(()=>{});`);
           } else {
-            fail(`[1, 2, 3].${f}();`);
+            fail(`array.${f}();`);
           }
         } else if (function_param.includes(f)) {
-          exec_state.frame(0).evaluate(`[1, 2, 3].${f}(()=>{});`, true);
+          exec_state.frame(0).evaluate(`array.${f}(()=>{});`, true);
         } else {
-          exec_state.frame(0).evaluate(`[1, 2, 3].${f}();`, true);
+          exec_state.frame(0).evaluate(`array.${f}();`, true);
         }
       }
     }
