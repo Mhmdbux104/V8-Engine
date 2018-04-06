@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cfd238f_77d74b13",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 98
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-04-06T10:09:37Z",
+      "side": 1,
+      "message": "I would have expected this file to explicitly depend on base.tq.",
+      "revId": "62469d8e5b3eaeec2ca76477b9381267705f17c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
