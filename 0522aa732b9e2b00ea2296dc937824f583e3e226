@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b35cb09_35e1e02d",
+        "filename": "src/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-04-06T12:28:58Z",
+      "side": 1,
+      "message": "I would prefer using 0 as the clearing value since the PageAllocator will give use pages pre-initialized with 0.",
+      "range": {
+        "startLine": 423,
+        "startChar": 46,
+        "endLine": 423,
+        "endChar": 47
+      },
+      "revId": "0522aa732b9e2b00ea2296dc937824f583e3e226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "665209bb_018e121c",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-04-06T12:28:58Z",
+      "side": 1,
+      "message": "I set the default to kDontClearFreedMemory. I am not worried about unintentional not clearing since we will only have one call site in the sweeper (for now).",
+      "revId": "0522aa732b9e2b00ea2296dc937824f583e3e226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
