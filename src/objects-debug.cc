@@ -141,6 +141,9 @@ void HeapObject::HeapObjectVerify() {
     case WEAK_FIXED_ARRAY_TYPE:
       WeakFixedArray::cast(this)->WeakFixedArrayVerify();
       break;
+    case WEAK_FIXED_ARRAY_LIST_TYPE:
+      WeakFixedArrayList::cast(this)->WeakFixedArrayListVerify();
+      break;
     case FIXED_DOUBLE_ARRAY_TYPE:
       FixedDoubleArray::cast(this)->FixedDoubleArrayVerify();
       break;
@@ -550,6 +553,12 @@ void FixedArray::FixedArrayVerify() {
 
 void WeakFixedArray::WeakFixedArrayVerify() {
   for (int i = 0; i < length(); i++) {
+    MaybeObject::VerifyMaybeObjectPointer(Get(i));
+  }
+}
+
+void WeakFixedArrayList::WeakFixedArrayListVerify() {
+  for (int i = 0; i < Length(); i++) {
     MaybeObject::VerifyMaybeObjectPointer(Get(i));
   }
 }

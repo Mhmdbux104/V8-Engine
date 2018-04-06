@@ -2235,6 +2235,11 @@ int HeapObject::SizeFromMap(Map* map) const {
     return WeakFixedArray::SizeFor(
         reinterpret_cast<const WeakFixedArray*>(this)->synchronized_length());
   }
+  if (instance_type == WEAK_FIXED_ARRAY_LIST_TYPE) {
+    return WeakFixedArrayList::SizeFor(
+        reinterpret_cast<const WeakFixedArrayList*>(this)
+            ->synchronized_length());
+  }
   if (instance_type >= FIRST_FIXED_TYPED_ARRAY_TYPE &&
       instance_type <= LAST_FIXED_TYPED_ARRAY_TYPE) {
     return reinterpret_cast<const FixedTypedArrayBase*>(this)->TypedArraySize(

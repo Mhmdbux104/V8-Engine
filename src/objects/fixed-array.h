@@ -254,6 +254,8 @@ class WeakFixedArray : public HeapObject {
   // Setter that uses write barrier.
   inline void Set(int index, MaybeObject* value);
 
+  inline void Set(int index, MaybeObject* value, WriteBarrierMode mode);
+
   static constexpr int SizeFor(int length) {
     return kHeaderSize + length * kPointerSize;
   }
@@ -279,16 +281,64 @@ class WeakFixedArray : public HeapObject {
   static const int kMaxLength =
       (FixedArray::kMaxSize - kHeaderSize) / kPointerSize;
 
- private:
+ protected:
   static int OffsetOfElementAt(int index) {
     return kHeaderSize + index * kPointerSize;
   }
 
+ private:
   friend class Heap;
 
   static const int kFirstIndex = 1;
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(WeakFixedArray);
+};
+
+// WeakFixedArrayList is a WeakFixedArray with static convenience methods for
+// adding more elements. The Length() method returns the number of elements in
+// the list, not the allocated size. The number of elements is stored at
+// kLengthIndex and is updated with every insertion. The elements of the
+// ArrayList are stored in the underlying FixedArray starting at
+// kFirstIndex. The array grows dynamically with O(1) amortized insertion.
+class WeakFixedArrayList : public WeakFixedArray {
+ public:
+  DECL_CAST(WeakFixedArrayList)
+  DECL_VERIFIER(WeakFixedArrayList)
+
+  static Handle<WeakFixedArrayList> Add(Handle<WeakFixedArrayList> array,
+                                        Handle<HeapObject> obj1, Smi* obj2);
+
+  // Returns the number of elements in the list, not the allocated size, which
+  // is length(). Lower and upper case length() return different results!
+  inline int Length() const;
+
+  // Sets the Length(). Does not change the underlying storage capacity, i.e.,
+  // length().
+  inline void SetLength(int length);
+
+  inline MaybeObject* Get(int index) const;
+
+  // Set the element at index to obj. The underlying array must be large enough.
+  // If you need to grow the WeakFixedArrayList, use the static Add() methods
+  // instead.
+  inline void Set(int index, MaybeObject* obj,
+                  WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
+  // Gives access to raw memory which stores the array's data.
+  inline MaybeObject** data_start();
+
+  bool IsFull();
+
+ private:
+  static Handle<WeakFixedArrayList> EnsureSpace(
+      Handle<WeakFixedArrayList> array, int length);
+
+  // Length is stored twice, first the capacity, then the actual length. Maybe
+  // rename one to capacity? Maybe not?  FIXME
+  static const int kLengthIndex = 0;
+  static const int kFirstIndex = 1;
+
+  DISALLOW_IMPLICIT_CONSTRUCTORS(WeakFixedArrayList);
 };
 
 // Deprecated. Use WeakFixedArray instead.
