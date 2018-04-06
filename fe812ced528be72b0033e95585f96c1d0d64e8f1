@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f324deae_f86ef769",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2812,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-06T11:51:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e78d79b8_092b15d8",
+      "revId": "fe812ced528be72b0033e95585f96c1d0d64e8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a39d5bf1_e4f65149",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-04-06T10:29:39Z",
       "side": 1,
       "message": "What does the spec say about JS numbers? Because this would mean that SMIs and HeapNumbers are just passed as-is. Not sure if that is the intention of the spec.",
+      "revId": "fe812ced528be72b0033e95585f96c1d0d64e8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f50435a4_9500b917",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2897,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-06T11:51:32Z",
+      "side": 1,
+      "message": "The spec does not clearly define how JS numbers should be handled. I wrote a mail to rossberg to clarify this issue.",
+      "parentUuid": "a39d5bf1_e4f65149",
       "revId": "fe812ced528be72b0033e95585f96c1d0d64e8f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
