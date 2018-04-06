@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99357bb7_1652064d",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-06T13:02:28Z",
+      "side": 1,
+      "message": "Why do we need this include everywhere now?",
+      "revId": "30fe7324f7622479c3475686d13a138893a95c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07182bfb_fedf2bf7",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-06T13:02:28Z",
+      "side": 1,
+      "message": "This is not needed, UNREACHABLE() does not return.",
+      "revId": "30fe7324f7622479c3475686d13a138893a95c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ba9e6fe_bd6a05a8",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-06T13:02:28Z",
+      "side": 1,
+      "message": "The LiftoffRegList also just stores a bitmask of all registers in that list. We could just introduce methods to extract the gp RegList and the fp RegList. That would be a single mask and potentially shift operation. {count} is just GetNumRegsSet.",
+      "revId": "30fe7324f7622479c3475686d13a138893a95c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a70bebe_af9a45c3",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-06T13:02:28Z",
+      "side": 1,
+      "message": "not: this is not really needed, \"reg.fp()\" internally DCHECKs this.",
+      "revId": "30fe7324f7622479c3475686d13a138893a95c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ed319ca_0ddd4e05",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-06T13:02:28Z",
+      "side": 1,
+      "message": "Was there a problem with \"null MovableLabels\"?\nJust curious. It was meant as a simple optimization, but if it caused problems, it\u0027s of course OK to simplify it as you did.",
+      "revId": "30fe7324f7622479c3475686d13a138893a95c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
