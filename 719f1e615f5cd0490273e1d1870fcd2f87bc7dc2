@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88d6abe9_71123664",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2126,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-04-06T15:22:07Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the types be already guaranteed by TNode-ness of the arguments?",
+      "revId": "719f1e615f5cd0490273e1d1870fcd2f87bc7dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b24d3a0b_96cefc5e",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3540,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-04-06T15:22:07Z",
+      "side": 1,
+      "message": "It would be nice to load map only once.",
+      "range": {
+        "startLine": 3540,
+        "startChar": 19,
+        "endLine": 3540,
+        "endChar": 32
+      },
+      "revId": "719f1e615f5cd0490273e1d1870fcd2f87bc7dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4215ec4_570aac4e",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-04-06T15:22:07Z",
+      "side": 1,
+      "message": "TNode\u003cSmi\u003e and unchecked cast.\nAnd why SloppyTNode\u003cObject\u003e?",
+      "range": {
+        "startLine": 154,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 7
+      },
+      "revId": "719f1e615f5cd0490273e1d1870fcd2f87bc7dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83f5237c_e3a48e84",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-04-06T15:22:07Z",
+      "side": 1,
+      "message": "TNode\u003cHeapObject\u003e",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 7
+      },
+      "revId": "719f1e615f5cd0490273e1d1870fcd2f87bc7dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c04a1a1d_01da4361",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-04-06T15:22:07Z",
+      "side": 1,
+      "message": "TNode\u003cJSArray\u003e",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 7
+      },
+      "revId": "719f1e615f5cd0490273e1d1870fcd2f87bc7dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a84e35c2_228c63b9",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-04-06T15:22:07Z",
+      "side": 1,
+      "message": "TNode\u003cObject\u003e",
+      "range": {
+        "startLine": 649,
+        "startChar": 2,
+        "endLine": 649,
+        "endChar": 7
+      },
+      "revId": "719f1e615f5cd0490273e1d1870fcd2f87bc7dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eb16177_dcdf9fd8",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-04-06T15:22:07Z",
+      "side": 1,
+      "message": "TNode\u003cFixedArrayBase\u003e",
+      "range": {
+        "startLine": 1064,
+        "startChar": 2,
+        "endLine": 1064,
+        "endChar": 7
+      },
+      "revId": "719f1e615f5cd0490273e1d1870fcd2f87bc7dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbc4df4b_e5c41c31",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-04-06T15:22:07Z",
+      "side": 1,
+      "message": "TNode\u003cFixedArrayBase\u003e",
+      "range": {
+        "startLine": 1070,
+        "startChar": 2,
+        "endLine": 1070,
+        "endChar": 7
+      },
+      "revId": "719f1e615f5cd0490273e1d1870fcd2f87bc7dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69c40b70_dcbf22ba",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2310,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-04-06T15:22:07Z",
+      "side": 1,
+      "message": "TNode\u003cIntPtrT\u003e",
+      "range": {
+        "startLine": 2310,
+        "startChar": 41,
+        "endLine": 2310,
+        "endChar": 47
+      },
+      "revId": "719f1e615f5cd0490273e1d1870fcd2f87bc7dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c38b167e_77417f6a",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2313,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-04-06T15:22:07Z",
+      "side": 1,
+      "message": "TNode\u003cIntPtrT\u003e",
+      "range": {
+        "startLine": 2313,
+        "startChar": 41,
+        "endLine": 2313,
+        "endChar": 46
+      },
+      "revId": "719f1e615f5cd0490273e1d1870fcd2f87bc7dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44655eba_601456dd",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-04-06T15:22:07Z",
+      "side": 1,
+      "message": "TNode\u003cObject\u003e",
+      "range": {
+        "startLine": 2314,
+        "startChar": 41,
+        "endLine": 2314,
+        "endChar": 61
+      },
+      "revId": "719f1e615f5cd0490273e1d1870fcd2f87bc7dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
