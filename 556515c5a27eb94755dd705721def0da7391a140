@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "933351c4_ac20a6e7",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-06T09:53:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b5679d8_e139d13d",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 3
+      },
+      "revId": "556515c5a27eb94755dd705721def0da7391a140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "256acfc8_0a6fc796",
         "filename": "src/snapshot/default-serializer-allocator.cc",
         "patchSetId": 1
@@ -93,6 +117,30 @@
       "revId": "556515c5a27eb94755dd705721def0da7391a140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47fd0364_873e5a56",
+        "filename": "src/snapshot/default-serializer-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-06T09:53:33Z",
+      "side": 1,
+      "message": "Removed the HACK comment and replaced it with an explanation.\n\nI think we already have that assertion. (That\u0027s the assertion that triggered this entire change!)",
+      "parentUuid": "5177b5d5_a31377ec",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "556515c5a27eb94755dd705721def0da7391a140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -235,6 +283,30 @@
       "revId": "556515c5a27eb94755dd705721def0da7391a140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a80e45dc_46e3a99f",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-06T09:53:33Z",
+      "side": 1,
+      "message": "Assume this comment is also to be disregarded now given your other comment.",
+      "parentUuid": "a3b240cb_1286c775",
+      "range": {
+        "startLine": 295,
+        "startChar": 6,
+        "endLine": 295,
+        "endChar": 20
+      },
+      "revId": "556515c5a27eb94755dd705721def0da7391a140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
