@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3ce5b036_e961738f",
+        "filename": "src/debug/mirrors.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-06T07:37:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2cb4ce1_d51c23a7",
+      "revId": "062bb94337fe082ab85d99495335fa006eee2467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73df453c_76180a97",
         "filename": "src/debug/mirrors.js",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "999fc40a_9e30b0b4",
+        "filename": "src/debug/mirrors.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-06T07:37:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73df453c_76180a97",
+      "revId": "062bb94337fe082ab85d99495335fa006eee2467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9131d992_8d096818",
         "filename": "test/debugger/debug/debug-sourceinfo.js",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "062bb94337fe082ab85d99495335fa006eee2467",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c5b82c4_36f10c5f",
+        "filename": "test/debugger/debug/debug-sourceinfo.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-06T07:37:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9131d992_8d096818",
+      "revId": "062bb94337fe082ab85d99495335fa006eee2467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
