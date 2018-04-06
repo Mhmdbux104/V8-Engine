@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "ec19733c_f3bf5dcf",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-06T11:51:50Z",
+      "side": 1,
+      "message": "Done, removed entirely (including the DCHECK) -- didn\u0027t add a DCHECK since this defaulted to false and false was the less permissive case. This was only really for testing during dev anyway.",
+      "parentUuid": "877f2693_f7da1260",
+      "range": {
+        "startLine": 41,
+        "startChar": 61,
+        "endLine": 41,
+        "endChar": 74
+      },
+      "revId": "0a9e4448c6fdf32e29fd32fcff7789ebc06884a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "287fbb0e_b60c2ba4",
         "filename": "src/parsing/parse-info.cc",
         "patchSetId": 8
@@ -74,6 +98,24 @@
       "revId": "0a9e4448c6fdf32e29fd32fcff7789ebc06884a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd7ed0d8_fc75c490",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-06T11:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "287fbb0e_b60c2ba4",
+      "revId": "0a9e4448c6fdf32e29fd32fcff7789ebc06884a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "70bccb42_370ccfdf",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-06T11:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bee2768_3859a355",
+      "revId": "0a9e4448c6fdf32e29fd32fcff7789ebc06884a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0aa4706e_a2fb5923",
         "filename": "src/parsing/parse-info.h",
         "patchSetId": 8
@@ -108,6 +168,24 @@
       "revId": "0a9e4448c6fdf32e29fd32fcff7789ebc06884a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32b95d92_dc473ffb",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-06T11:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0aa4706e_a2fb5923",
+      "revId": "0a9e4448c6fdf32e29fd32fcff7789ebc06884a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
