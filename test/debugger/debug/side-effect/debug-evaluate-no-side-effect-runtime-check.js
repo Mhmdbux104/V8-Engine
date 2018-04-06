@@ -60,6 +60,13 @@ function return_literal_with_data_property(a) {
 
 success({foo: 1}, `return_literal_with_data_property('foo')`);
 
+// SetAdd builtin on temrporary object
+var set = new Set([1,2]);
+fail(`set.add(3).size`);
+success(2, `new Set([1,2]).size`);
+success(1, `new Set().add(1).size`);
+success(1, `new Set([1,1]).size`);
+
 function success(expectation, source) {
   const result = Debug.evaluateGlobal(source, true).value();
   if (expectation !== undefined) assertEquals(expectation, result);
