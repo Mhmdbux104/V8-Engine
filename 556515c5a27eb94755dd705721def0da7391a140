@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "6312a208_087b92f4",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-06T09:46:32Z",
+      "side": 1,
+      "message": "SGTM. I just discussed with Dan that we could also do this in a follow up CL.\n\nI was under the impression that page + offset would be the same as chunk + offset. But I guess the page offset includes the page header, where as the chunk offset starts at usable memory area?",
+      "parentUuid": "117e01db_a9e4ee82",
+      "range": {
+        "startLine": 285,
+        "startChar": 6,
+        "endLine": 285,
+        "endChar": 58
+      },
+      "revId": "556515c5a27eb94755dd705721def0da7391a140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3b240cb_1286c775",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 1
