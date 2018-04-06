@@ -2168,6 +2168,7 @@ void MacroAssembler::CheckDebugHook(Register fun, Register new_target,
   Cbz(x4, &skip_hook);
 
   {
+    Ldr(x4, MemOperand(sp, actual.reg(), LSL, kPointerSizeLog2));
     FrameScope frame(this,
                      has_frame() ? StackFrame::NONE : StackFrame::INTERNAL);
 
@@ -2181,8 +2182,7 @@ void MacroAssembler::CheckDebugHook(Register fun, Register new_target,
     SmiTag(expected_reg);
     SmiTag(actual_reg);
     Push(expected_reg, actual_reg, new_target, fun);
-
-    PushArgument(fun);
+    Push(fun, x4);
     CallRuntime(Runtime::kDebugOnFunctionCall);
 
     // Restore values from stack.

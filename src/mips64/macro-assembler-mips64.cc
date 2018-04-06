@@ -4454,6 +4454,9 @@ void MacroAssembler::CheckDebugHook(Register fun, Register new_target,
   Branch(&skip_hook, eq, t0, Operand(zero_reg));
 
   {
+    DCHECK(actual.is_reg());
+    Dlsa(at, sp, actual.reg(), kPointerSizeLog2);
+    Ld(t0, MemOperand(at));
     FrameScope frame(this,
                      has_frame() ? StackFrame::NONE : StackFrame::INTERNAL);
     if (expected.is_reg()) {
@@ -4469,6 +4472,7 @@ void MacroAssembler::CheckDebugHook(Register fun, Register new_target,
     }
     Push(fun);
     Push(fun);
+    Push(t0);
     CallRuntime(Runtime::kDebugOnFunctionCall);
     Pop(fun);
     if (new_target.is_valid()) {
