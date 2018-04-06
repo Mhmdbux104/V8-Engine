@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3e9f7006_81902422",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2499,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-06T11:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3940d7e0_cc06e467",
+      "revId": "99e45ccc842c6d69a0815b9fecd3985e0901530a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b4a42bf_02559dca",
         "filename": "src/heap/heap.cc",
         "patchSetId": 24
@@ -39,6 +57,30 @@
       "revId": "99e45ccc842c6d69a0815b9fecd3985e0901530a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1b1ba9d_3dbc3d4e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2688,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-06T11:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b4a42bf_02559dca",
+      "range": {
+        "startLine": 2687,
+        "startChar": 64,
+        "endLine": 2688,
+        "endChar": 0
+      },
+      "revId": "99e45ccc842c6d69a0815b9fecd3985e0901530a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -89,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "80823a73_db80a380",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3691,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-06T11:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5254085_a231c42d",
+      "range": {
+        "startLine": 3691,
+        "startChar": 26,
+        "endLine": 3691,
+        "endChar": 52
+      },
+      "revId": "99e45ccc842c6d69a0815b9fecd3985e0901530a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8d04c4e_2c18e156",
         "filename": "src/heap/heap.h",
         "patchSetId": 24
@@ -112,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "3bb4c770_708e7738",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-06T11:21:51Z",
+      "side": 1,
+      "message": "Actually we only ever call this with RO_SPACE now (from setup-heap-internal) so I\u0027ve inlined it (and added a DCHECK(CanAllocateInReadOnlySpace()).",
+      "parentUuid": "b8d04c4e_2c18e156",
+      "range": {
+        "startLine": 2337,
+        "startChar": 26,
+        "endLine": 2337,
+        "endChar": 41
+      },
+      "revId": "99e45ccc842c6d69a0815b9fecd3985e0901530a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01441755_5b0cb2aa",
         "filename": "src/heap/heap.h",
         "patchSetId": 24
@@ -132,6 +222,30 @@
       "revId": "99e45ccc842c6d69a0815b9fecd3985e0901530a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51184b5e_de9091d9",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-06T11:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01441755_5b0cb2aa",
+      "range": {
+        "startLine": 2359,
+        "startChar": 38,
+        "endLine": 2359,
+        "endChar": 53
+      },
+      "revId": "99e45ccc842c6d69a0815b9fecd3985e0901530a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -181,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "0feffc48_ce63811e",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2374,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-06T11:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "475797ae_3d542a03",
+      "range": {
+        "startLine": 2373,
+        "startChar": 25,
+        "endLine": 2374,
+        "endChar": 0
+      },
+      "revId": "99e45ccc842c6d69a0815b9fecd3985e0901530a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3256b437_98ef273a",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 24
@@ -201,6 +339,30 @@
       "revId": "99e45ccc842c6d69a0815b9fecd3985e0901530a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68e8a148_61c37669",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3455,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-06T11:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3256b437_98ef273a",
+      "range": {
+        "startLine": 3454,
+        "startChar": 20,
+        "endLine": 3455,
+        "endChar": 0
+      },
+      "revId": "99e45ccc842c6d69a0815b9fecd3985e0901530a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
