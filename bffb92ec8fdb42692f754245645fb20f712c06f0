@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fbd63cd_64ccd1a5",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-06T14:31:36Z",
+      "side": 1,
+      "message": "Nit: The naming convention is lower-case: string-matchall.js",
+      "revId": "bffb92ec8fdb42692f754245645fb20f712c06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52cf5a3d_ee2722f7",
+        "filename": "test/js-perf-test/Strings/string-matchAll.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-06T14:31:36Z",
+      "side": 1,
+      "message": "Why not\n\n [{ name: \"BuiltinString\",\n    setup: setupString,\n    bench: ... },\n  ...\n ].forEach(...)\n\ninstead of going through Object.entries?\n\nActually, after looking at the rest: what about defining the two \u0027Run\u0027 functions, and just naively creating the benchmarks with\n\n   new BenchmarkSuite(`StringMatchAll`, [20], [\n    new Benchmark(\"...name...\", false, false, 0, ...run..., ...setup...)\n  ]);\n\nAnyways, just nits but that seems much simpler to me :)",
+      "revId": "bffb92ec8fdb42692f754245645fb20f712c06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cc96212_6d4d57be",
+        "filename": "test/js-perf-test/Strings/string-matchAll.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-06T14:31:36Z",
+      "side": 1,
+      "message": "Nit: space here and below",
+      "revId": "bffb92ec8fdb42692f754245645fb20f712c06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
