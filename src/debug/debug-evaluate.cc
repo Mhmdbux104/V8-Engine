@@ -349,6 +349,7 @@ bool IntrinsicHasNoSideEffect(Runtime::FunctionId id) {
   V(HasComplexElements)                  \
   V(NewArray)                            \
   V(NormalizeElements)                   \
+  V(RemoveArrayHoles)                    \
   V(TrySliceSimpleNonFastElements)       \
   V(TypedArrayGetBuffer)                 \
   /* Errors */                           \
@@ -413,6 +414,7 @@ bool IntrinsicHasNoSideEffect(Runtime::FunctionId id) {
   V(HasInPrototypeChain)                 \
   V(MaxSmi)                              \
   V(NewObject)                           \
+  V(SmiLexicographicCompare)             \
   V(StringMaxLength)                     \
   /* Test */                             \
   V(GetOptimizationStatus)               \
@@ -841,7 +843,24 @@ DebugEvaluate::SideEffectState BuiltinGetSideEffectState(Builtins::Name id) {
     case Builtins::kMakeRangeError:
     case Builtins::kMakeURIError:
       return DebugEvaluate::kHasNoSideEffect;
+    // Set builtins.
+    case Builtins::kSetIteratorPrototypeNext:
     case Builtins::kSetPrototypeAdd:
+    case Builtins::kSetPrototypeClear:
+    case Builtins::kSetPrototypeDelete:
+    // Array builtins.
+    case Builtins::kArrayIteratorPrototypeNext:
+    case Builtins::kArrayPrototypePop:
+    case Builtins::kArrayPrototypePush:
+    case Builtins::kArrayPrototypeShift:
+    case Builtins::kArrayUnshift:
+    // Map builtins.
+    case Builtins::kMapIteratorPrototypeNext:
+    case Builtins::kMapPrototypeClear:
+    case Builtins::kMapPrototypeDelete:
+    case Builtins::kMapPrototypeSet:
+    // RegExp builtins.
+    case Builtins::kRegExpPrototypeTest:
       return DebugEvaluate::kHasNoSideEffectOnTemporaryObjects;
     default:
       if (FLAG_trace_side_effect_free_debug_evaluate) {
