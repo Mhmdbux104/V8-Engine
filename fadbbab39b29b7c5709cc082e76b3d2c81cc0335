@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4820742_eda4377f",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-06T10:44:54Z",
+      "side": 1,
+      "message": "nit: Is it possible to just turn this into an embedded {Zone zone_;} field now?",
+      "range": {
+        "startLine": 776,
+        "startChar": 2,
+        "endLine": 776,
+        "endChar": 30
+      },
+      "revId": "fadbbab39b29b7c5709cc082e76b3d2c81cc0335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81a47c5a_94fb2ad3",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-06T10:44:54Z",
+      "side": 1,
+      "message": "suggestion: The term \"decompile\" sounds somewhat misleading like \"disassemble\". How would you feel about calling this {FlushCode} and {CanFlushCode} instead? Or alternatively {RemoveCode} instead.",
+      "range": {
+        "startLine": 375,
+        "startChar": 14,
+        "endLine": 375,
+        "endChar": 23
+      },
+      "revId": "fadbbab39b29b7c5709cc082e76b3d2c81cc0335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
