@@ -69,6 +69,24 @@
       "revId": "fe812ced528be72b0033e95585f96c1d0d64e8f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c3dc7c_532ba0a9",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2897,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-06T12:24:49Z",
+      "side": 1,
+      "message": "Andreas wrote that the implementation I have here would be his preferred implementation. However, apparently Luke preferred something else because there were implementation issues in SpiderMonkey. I would propose that you discuss this issue next week, and that I land this CL as it is at the moment.",
+      "parentUuid": "f50435a4_9500b917",
+      "revId": "fe812ced528be72b0033e95585f96c1d0d64e8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
