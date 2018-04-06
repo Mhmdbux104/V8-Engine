@@ -1021,12 +1021,19 @@ void MacroAssembler::CheckDebugHook(Register fun, Register new_target,
     if (actual.is_reg()) {
       SmiTag(actual.reg());
       Push(actual.reg());
+      SmiUntag(actual.reg());
     }
     if (new_target.is_valid()) {
       Push(new_target);
     }
     Push(fun);
     Push(fun);
+    if (actual.is_reg()) {
+      Push(Operand(ebp, actual.reg(), times_pointer_size, kPointerSize * 2));
+    } else {
+      Push(Operand(ebp,
+                   actual.immediate() * times_pointer_size + kPointerSize * 2));
+    }
     CallRuntime(Runtime::kDebugOnFunctionCall);
     Pop(fun);
     if (new_target.is_valid()) {
