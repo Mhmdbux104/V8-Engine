@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "98e6dcf7_dfb9a116",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3044,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-06T12:39:00Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we check for clear_memory_mode?",
+      "range": {
+        "startLine": 3043,
+        "startChar": 4,
+        "endLine": 3044,
+        "endChar": 59
+      },
+      "revId": "0522aa732b9e2b00ea2296dc937824f583e3e226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e5018d2_8a9eaa77",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3052,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-06T12:39:00Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 3051,
+        "startChar": 3,
+        "endLine": 3052,
+        "endChar": 61
+      },
+      "revId": "0522aa732b9e2b00ea2296dc937824f583e3e226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "665209bb_018e121c",
         "filename": "src/heap/heap.h",
         "patchSetId": 2
@@ -39,6 +85,24 @@
       "revId": "0522aa732b9e2b00ea2296dc937824f583e3e226",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76a5f1e8_185f889f",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-06T12:39:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "665209bb_018e121c",
+      "revId": "0522aa732b9e2b00ea2296dc937824f583e3e226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
