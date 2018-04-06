@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53a3e74f_b814b414",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-04-06T17:59:52Z",
+      "side": 1,
+      "message": "This is a little ugly, I\u0027m wondering if there\u0027s a nicer way to do this. Unfortunately, handling `value` must be done in different parts according to the spec. Not sure it\u0027s worth changing however.",
+      "revId": "611154f4f899d4ae4ab8ceec99fc92595f582000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
