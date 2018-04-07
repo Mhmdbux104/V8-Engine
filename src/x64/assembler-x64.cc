@@ -424,6 +424,7 @@ void Assembler::GetCode(Isolate* isolate, CodeDesc* desc) {
   }
 }
 
+void Assembler::AddRelocInfo(RelocInfo::Mode mode) { RecordRelocInfo(mode); }
 
 void Assembler::Align(int m) {
   DCHECK(base::bits::IsPowerOfTwo(m));
@@ -4861,7 +4862,8 @@ bool RelocInfo::IsCodedSpecially() {
 bool RelocInfo::IsInConstantPool() {
   return false;
 }
-
+void RelocInfo::set_constant(byte* target, WriteBarrierMode write_barrier_mode,
+                             ICacheFlushMode icache_flush_mode) {}
 
 }  // namespace internal
 }  // namespace v8

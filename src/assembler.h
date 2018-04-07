@@ -396,6 +396,9 @@ class RelocInfo {
     // cannot be encoded as part of another record.
     PC_JUMP,
 
+    // Used to identify
+    WASM_CODE_TABLE_ENTRY,
+
     // Pseudo-types
     NUMBER_OF_MODES,
     NONE,  // never recorded value
@@ -511,6 +514,8 @@ class RelocInfo {
       WriteBarrierMode write_barrier_mode = UPDATE_WRITE_BARRIER,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
 
+  void set_constant(uint64_t value);
+
   void set_global_handle(Address address, ICacheFlushMode icache_flush_mode =
                                               FLUSH_ICACHE_IF_NEEDED);
   void set_wasm_call_address(
@@ -538,6 +543,8 @@ class RelocInfo {
   INLINE(void set_target_cell(
       Cell* cell, WriteBarrierMode write_barrier_mode = UPDATE_WRITE_BARRIER,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED));
+  INLINE(void set_wasm_code_table_entry(
+      Address, ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED));
   INLINE(void set_target_external_reference(
       Address, ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED));
 
@@ -619,6 +626,8 @@ class RelocInfo {
   Address constant_pool_ = nullptr;
   Flags flags_;
   friend class RelocIterator;
+  void set_constant(byte* target, WriteBarrierMode write_barrier_mode,
+                    ICacheFlushMode icache_flush_mode);
 };
 
 

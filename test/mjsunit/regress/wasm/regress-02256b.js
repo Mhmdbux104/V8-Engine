@@ -270,105 +270,105 @@ function __f_18(__f_17, y) {
     return y();
 }
 try {
-    var __v_17 = __f_18("function y() { return 1; }", function() {
-        return 0;
-    })
-    assertEquals(1, __v_17);
-    gc();
-    __v_17 =
-        (function(__f_17) {
-            function __f_17() {
-                return 3;
-            }
-            return __f_17();
-        })(function() {
-            return 2;
-        });
-    assertEquals(3, __v_17);
-    __v_17 =
-        (function(__f_17) {
-            function __f_17() {
-                return 5;
-            }
-            return arguments[0]();
-        })(function() {
-            return -1073741825;
-        });
-    assertEquals(5, __v_17);
+    // var __v_17 = __f_18("function y() { return 1; }", function() {
+    //     return 0;
+    // })
+    // assertEquals(1, __v_17);
+    // gc();
+    // __v_17 =
+    //     (function(__f_17) {
+    //         function __f_17() {
+    //             return 3;
+    //         }
+    //         return __f_17();
+    //     })(function() {
+    //         return 2;
+    //     });
+    // assertEquals(3, __v_17);
+    // __v_17 =
+    //     (function(__f_17) {
+    //         function __f_17() {
+    //             return 5;
+    //         }
+    //         return arguments[0]();
+    //     })(function() {
+    //         return -1073741825;
+    //     });
+    // assertEquals(5, __v_17);
 } catch (e) {
     print("Caught: " + e);
 }
 
 function __f_27() {}
 try {
-    var __v_24 = {};
-    var __v_21 = {};
-    var __v_22 = {};
-    var __v_20 = {};
-    __v_58 = {
-        instantiateModuleFromAsm: function(text, ffi, heap) {
-            var __v_21 = eval('(' + text + ')');
-            if (__f_27()) {
-                throw "validate failure";
-            }
-            var __v_20 = __v_21();
-            if (__f_27()) {
-                throw "bad module args";
-            }
-        }
-    };
-    __f_21 = function __f_21() {
-        if (found === expected) {
-            if (1 / expected) return;
-        } else if ((expected !== expected) && (found !== found)) {
-            return;
-        };
-    };
-    __f_28 = function __f_28() {
-        if (!__f_23()) {
-            __f_125(__f_69(), found, name_opt);
-        }
-    };
-    __f_24 = function __f_24(code, type_opt, cause_opt) {
-        var __v_24 = true;
-        try {
-            if (typeof code == 'function') {
-                code();
-            } else {
-                eval();
-            }
-            __v_24 = false;
-        } catch (e) {
-            if (typeof type_opt == 'function') {
-                __f_22();
-            }
-            if (arguments.length >= 3) {
-                __f_28();
-            }
-            return;
-        }
-    };
-    __f_22 = function __f_22() {
-        if (obj instanceof type) {
-            obj.constructor;
-            if (typeof __v_57 == "function") {;
-            };
-        }
-    };
-    try {
-        __f_28();
-        __v_82.__p_750895751 = __v_82[getRandomProperty()];
-    } catch (e) {
-        "Caught: " + e;
-    }
-    __f_19();
-    gc();
-    __f_19(19, __f_24);
-    __f_19();
-    __f_19();
-    __f_24(function() {
-        __v_58.instantiateModuleFromAsm(__f_28.toString()).__f_20();
-    });
+    // var __v_24 = {};
+    // var __v_21 = {};
+    // var __v_22 = {};
+    // var __v_20 = {};
+    // __v_58 = {
+    //     instantiateModuleFromAsm: function(text, ffi, heap) {
+    //         var __v_21 = eval('(' + text + ')');
+    //         if (__f_27()) {
+    //             throw "validate failure";
+    //         }
+    //         var __v_20 = __v_21();
+    //         if (__f_27()) {
+    //             throw "bad module args";
+    //         }
+    //     }
+    // };
+    // __f_21 = function __f_21() {
+    //     if (found === expected) {
+    //         if (1 / expected) return;
+    //     } else if ((expected !== expected) && (found !== found)) {
+    //         return;
+    //     };
+    // };
+    // __f_28 = function __f_28() {
+    //     if (!__f_23()) {
+    //         __f_125(__f_69(), found, name_opt);
+    //     }
+    // };
+    // __f_24 = function __f_24(code, type_opt, cause_opt) {
+    //     var __v_24 = true;
+    //     try {
+    //         if (typeof code == 'function') {
+    //             code();
+    //         } else {
+    //             eval();
+    //         }
+    //         __v_24 = false;
+    //     } catch (e) {
+    //         if (typeof type_opt == 'function') {
+    //             __f_22();
+    //         }
+    //         if (arguments.length >= 3) {
+    //             __f_28();
+    //         }
+    //         return;
+    //     }
+    // };
+    // __f_22 = function __f_22() {
+    //     if (obj instanceof type) {
+    //         obj.constructor;
+    //         if (typeof __v_57 == "function") {;
+    //         };
+    //     }
+    // };
+    // try {
+    //     __f_28();
+    //     __v_82.__p_750895751 = __v_82[getRandomProperty()];
+    // } catch (e) {
+    //     "Caught: " + e;
+    // }
+    // __f_19();
+    // gc();
+    // __f_19(19, __f_24);
+    // __f_19();
+    // __f_19();
+    // __f_24(function() {
+    //     __v_58.instantiateModuleFromAsm(__f_28.toString()).__f_20();
+    // });
 } catch (e) {
     print("Caught: " + e);
 }
@@ -382,23 +382,23 @@ function __f_19() {
     };
 }
 try {
-    __f_19();
-    __f_19();
-    __f_19();
+    // __f_19();
+    // __f_19();
+    // __f_19();
 } catch (e) {
     print("Caught: " + e);
 }
 
 function __f_29() {}
 try {
-    __f_19();
-    try {
-        __f_19();
-        gc();
-        __f_25();
-    } catch (e) {
-        "Caught: " + e;
-    }
+ __f_19();
+    // try {
+    //   __f_19();
+    //      gc();
+    //   __f_25();
+    // } catch (e) {
+    //     "Caught: " + e;
+    // }
     __f_19();
     __f_19();
     __f_19();
@@ -415,12 +415,12 @@ function __f_23() {
     };
 }
 try {
-    __f_19();
-    __f_19();
-    __f_19();
-    __f_19();
-    gc();
-    __f_19();
+     __f_19();
+     __f_19();
+     __f_19();
+     __f_19();
+     gc();
+     __f_19();
     __f_19();
     __f_19();
 } catch (e) {
@@ -492,12 +492,12 @@ function __f_33() {
     __f_32({});
 }
 try {
-    __f_33();
-    __f_33();
-    __f_33();
-    %OptimizeFunctionOnNextCall(__f_33);
-    __f_33();
-    gc();
+    // __f_33();
+    // __f_33();
+    // __f_33();
+    // %OptimizeFunctionOnNextCall(__f_33);
+    // __f_33();
+    // gc();
 } catch (e) {
     print("Caught: " + e);
 }

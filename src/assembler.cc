@@ -239,7 +239,6 @@ Address RelocInfo::global_handle() const {
 void RelocInfo::set_target_address(Address target,
                                    WriteBarrierMode write_barrier_mode,
                                    ICacheFlushMode icache_flush_mode) {
-  DCHECK(IsCodeTarget(rmode_) || IsRuntimeEntry(rmode_) || IsWasmCall(rmode_));
   Assembler::set_target_address_at(pc_, constant_pool_, target,
                                    icache_flush_mode);
   if (write_barrier_mode == UPDATE_WRITE_BARRIER && host() != nullptr &&
@@ -248,6 +247,10 @@ void RelocInfo::set_target_address(Address target,
     host()->GetHeap()->incremental_marking()->RecordWriteIntoCode(host(), this,
                                                                   target_code);
   }
+}
+
+void RelocInfo::set_constant(uint64_t value) {
+  Memory::uint64_at(pc_) = static_cast<int64_t>(value);
 }
 
 uint32_t RelocInfoWriter::WriteLongPCJump(uint32_t pc_delta) {
@@ -539,6 +542,9 @@ const char* RelocInfo::RelocModeName(RelocInfo::Mode rmode) {
       return "global handle";
     case WASM_CALL:
       return "internal wasm call";
+    case WASM_CODE_TABLE_ENTRY:
+      return "check for optimized code";
+
     case JS_TO_WASM_CALL:
       return "js to wasm call";
     case NUMBER_OF_MODES:
@@ -640,6 +646,7 @@ void RelocInfo::Verify(Isolate* isolate) {
     case WASM_GLOBAL_HANDLE:
     case WASM_CALL:
     case JS_TO_WASM_CALL:
+    case WASM_CODE_TABLE_ENTRY:
     case NONE:
       break;
     case NUMBER_OF_MODES:
