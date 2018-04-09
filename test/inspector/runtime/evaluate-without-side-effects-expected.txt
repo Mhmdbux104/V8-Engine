@@ -10,6 +10,19 @@ Test throwOnSideEffect: false
         }
     }
 }
+Test calling safe on tmp objects function on object created using API, with throwOnSideEffect: true
+{
+    id : <messageId>
+    result : {
+        result : {
+            className : Array
+            description : Array(1)
+            objectId : <objectId>
+            subtype : array
+            type : object
+        }
+    }
+}
 Test expression with side-effect, with throwOnSideEffect: true
 {
     id : <messageId>

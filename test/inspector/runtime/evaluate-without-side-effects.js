@@ -24,6 +24,16 @@ Protocol.Debugger.onPaused(message => {
     throwOnSideEffect: false
   }));
 
+  InspectorTest.log("Test calling safe on tmp objects function on object created using API, with throwOnSideEffect: true");
+  InspectorTest.logMessage(await Protocol.Runtime.evaluate({
+    expression: `(() => {
+      let o = inspector.createObjectUsingAPI(Array.prototype);
+      o.push(42);
+      return o;
+    })()`,
+    throwOnSideEffect: true
+  }));
+
   InspectorTest.log("Test expression with side-effect, with throwOnSideEffect: true");
   InspectorTest.logMessage(await Protocol.Runtime.evaluate({
     expression: "x = 3; x;",

@@ -711,6 +711,12 @@ class InspectorExtension : public IsolateData::SetupGlobalTask {
         ToV8String(isolate, "setAllowCodeGenerationFromStrings"),
         v8::FunctionTemplate::New(
             isolate, &InspectorExtension::SetAllowCodeGenerationFromStrings));
+    inspector->Set(ToV8String(isolate, "createObjectUsingAPI"),
+                   v8::FunctionTemplate::New(
+                       isolate, &InspectorExtension::CreateObjectUsingAPI,
+                       v8::Local<v8::Value>(), v8::Local<v8::Signature>(), 0,
+                       v8::ConstructorBehavior::kAllow,
+                       v8::SideEffectType::kHasNoSideEffect));
     global->Set(ToV8String(isolate, "inspector"), inspector);
   }
 
@@ -971,6 +977,14 @@ class InspectorExtension : public IsolateData::SetupGlobalTask {
     }
     args.GetIsolate()->GetCurrentContext()->AllowCodeGenerationFromStrings(
         args[0].As<v8::Boolean>()->Value());
+  }
+
+  static void CreateObjectUsingAPI(
+      const v8::FunctionCallbackInfo<v8::Value>& args) {
+    v8::Local<v8::Object> object = v8::Object::New(args.GetIsolate());
+    object->SetPrototype(args.GetIsolate()->GetCurrentContext(), args[0])
+        .ToChecked();
+    args.GetReturnValue().Set(object->Clone());
   }
 };
 
