@@ -2110,6 +2110,26 @@ Node* CodeStubAssembler::LoadJSFunctionPrototype(Node* function,
   return var_result.value();
 }
 
+Node* CodeStubAssembler::LoadSharedFunctionInfoBytecodeArray(Node* shared) {
+  CSA_ASSERT(this, TaggedIsNotSmi(shared));
+  CSA_ASSERT(this, IsSharedFunctionInfo(shared));
+
+  Node* function_data =
+      LoadObjectField(shared, SharedFunctionInfo::kFunctionDataOffset);
+
+  VARIABLE(var_result, MachineRepresentation::kTagged, function_data);
+  Label done(this, &var_result);
+
+  GotoIfNot(HasInstanceType(function_data, INTERPRETER_HOLDER_TYPE), &done);
+  Node* bytecode_array =
+      LoadObjectField(function_data, InterpreterHolder::kBytecodeArrayOffset);
+  var_result.Bind(bytecode_array);
+  Goto(&done);
+
+  BIND(&done);
+  return var_result.value();
+}
+
 void CodeStubAssembler::StoreHeapNumberValue(SloppyTNode<HeapNumber> object,
                                              SloppyTNode<Float64T> value) {
   StoreObjectFieldNoWriteBarrier(object, HeapNumber::kValueOffset, value,
@@ -11014,16 +11034,17 @@ TNode<Code> CodeStubAssembler::GetSharedFunctionInfoCode(
   BIND(&check_instance_type);
   TNode<Int32T> data_type = LoadInstanceType(CAST(sfi_data));
 
-  int32_t case_values[] = {BYTECODE_ARRAY_TYPE, CODE_TYPE, FIXED_ARRAY_TYPE,
-                           TUPLE2_TYPE};
+  int32_t case_values[] = {BYTECODE_ARRAY_TYPE, INTERPRETER_HOLDER_TYPE,
+                           CODE_TYPE, FIXED_ARRAY_TYPE, TUPLE2_TYPE};
   Label check_is_bytecode_array(this);
+  Label check_is_interpreter_holder(this);
   Label check_is_code(this);
   Label check_is_fixed_array(this);
   Label check_is_pre_parsed_scope_data(this);
   Label check_is_function_template_info(this);
-  Label* case_labels[] = {&check_is_bytecode_array, &check_is_code,
-                          &check_is_fixed_array,
-                          &check_is_pre_parsed_scope_data};
+  Label* case_labels[] = {
+      &check_is_bytecode_array, &check_is_interpreter_holder, &check_is_code,
+      &check_is_fixed_array, &check_is_pre_parsed_scope_data};
   STATIC_ASSERT(arraysize(case_values) == arraysize(case_labels));
   Switch(data_type, &check_is_function_template_info, case_values, case_labels,
          arraysize(case_labels));
@@ -11032,6 +11053,12 @@ TNode<Code> CodeStubAssembler::GetSharedFunctionInfoCode(
   BIND(&check_is_bytecode_array);
   DCHECK(!Builtins::IsLazy(Builtins::kInterpreterEntryTrampoline));
   sfi_code = HeapConstant(BUILTIN_CODE(isolate(), InterpreterEntryTrampoline));
+  Goto(&done);
+
+  // IsInterpreterHolder: Interpret bytecode
+  BIND(&check_is_interpreter_holder);
+  sfi_code = CAST(LoadObjectField(
+      CAST(sfi_data), InterpreterHolder::kInterpreterTrampolineOffset));
   Goto(&done);
 
   // IsCode: Run code

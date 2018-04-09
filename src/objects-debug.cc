@@ -1717,6 +1717,12 @@ void PreParsedScopeData::PreParsedScopeDataVerify() {
   CHECK(child_data()->IsFixedArray());
 }
 
+void InterpreterHolder::InterpreterHolderVerify() {
+  CHECK(IsInterpreterHolder());
+  CHECK(bytecode_array()->IsBytecodeArray());
+  CHECK(interpreter_trampoline()->IsCode());
+}
+
 #endif  // VERIFY_HEAP
 
 #ifdef DEBUG

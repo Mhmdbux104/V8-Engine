@@ -828,6 +828,10 @@ void LiveEdit::ReplaceFunctionCode(
     // new bytecode.
     shared_info->FlushCompiled();
     shared_info->set_bytecode_array(new_shared_info->bytecode_array());
+    if (new_shared_info->function_data()->IsInterpreterHolder()) {
+      shared_info->set_interpreter_trampoline(
+          new_shared_info->interpreter_trampoline());
+    }
 
     if (shared_info->HasBreakInfo()) {
       // Existing break points will be re-applied. Reset the debug info here.
