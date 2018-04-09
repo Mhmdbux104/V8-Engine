@@ -1,0 +1,232 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e894b16b_b273595e",
+        "filename": "src/assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-09T07:40:08Z",
+      "side": 1,
+      "message": "Please change to \"wasm code table entry\".",
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f89c51b_21c30945",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-09T07:40:08Z",
+      "side": 1,
+      "message": "Please add an implication after this definition:\nDEFINE_IMPLICATION(wasm_tier_up, liftoff);",
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2daead66_0cd7aeb7",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-09T07:40:08Z",
+      "side": 1,
+      "message": "\"optimizing\", not \"optimized\".",
+      "range": {
+        "startLine": 547,
+        "startChar": 44,
+        "endLine": 547,
+        "endChar": 53
+      },
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb6dfe28_5076646b",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-09T07:40:08Z",
+      "side": 1,
+      "message": "nit: newline before this method.",
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "117713bd_2a261fcb",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-09T07:40:08Z",
+      "side": 1,
+      "message": "Please add a \"TODO(clemensh): Reduce number of temporary registers.\".",
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f010192_905cdb20",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-09T07:40:08Z",
+      "side": 1,
+      "message": "This TODO is done, right?",
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43545e13_ed668070",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-09T07:40:08Z",
+      "side": 1,
+      "message": "This DCHECK is quite general, we should move it to the start of the method.",
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97699c68_dafdd0fd",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-09T07:40:08Z",
+      "side": 1,
+      "message": "Replace \"Points to\" by \"Offset of\".",
+      "range": {
+        "startLine": 144,
+        "startChar": 5,
+        "endLine": 144,
+        "endChar": 14
+      },
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bae729b8_6a95c96f",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-09T07:40:08Z",
+      "side": 1,
+      "message": "typo: duplicate \"the\"",
+      "range": {
+        "startLine": 145,
+        "startChar": 52,
+        "endLine": 145,
+        "endChar": 59
+      },
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa19c888_af029ccc",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-09T07:40:08Z",
+      "side": 1,
+      "message": "obsolete (not used to compute an offset).",
+      "range": {
+        "startLine": 146,
+        "startChar": 31,
+        "endLine": 147,
+        "endChar": 37
+      },
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2184e081_79b79555",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-09T07:40:08Z",
+      "side": 1,
+      "message": "This accessor can be const.",
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3995b5e0_0f2a47a1",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-09T07:40:08Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this have happened in AddFunction already (line 33 above)?\nIf this line can be removed, you might also be able to simplify ResizeCodeTableForTesting again.",
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
