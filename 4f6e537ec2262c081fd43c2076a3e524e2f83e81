@@ -52,6 +52,24 @@
       "revId": "4f6e537ec2262c081fd43c2076a3e524e2f83e81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea54f776_7ca3cf9b",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-09T06:56:22Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "9823a286_a45960c5",
+      "revId": "4f6e537ec2262c081fd43c2076a3e524e2f83e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
