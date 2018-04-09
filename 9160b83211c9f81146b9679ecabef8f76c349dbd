@@ -22,6 +22,30 @@
       "revId": "9160b83211c9f81146b9679ecabef8f76c349dbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f11d667c_ef49a962",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-09T13:54:06Z",
+      "side": 0,
+      "message": "Ack. I have no idea what this code was supposed to do anyway :)",
+      "parentUuid": "544f24a6_04304db0",
+      "range": {
+        "startLine": 1810,
+        "startChar": 16,
+        "endLine": 1810,
+        "endChar": 31
+      },
+      "revId": "9160b83211c9f81146b9679ecabef8f76c349dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
