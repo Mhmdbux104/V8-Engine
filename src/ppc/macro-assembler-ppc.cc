@@ -838,6 +838,11 @@ void TurboAssembler::LoadPC(Register dst) {
   mflr(dst);
 }
 
+void TurboAssembler::ComputeCodeStartAddress(Register dst) {
+  LoadPC(dst);
+  addi(dst, dst, Operand(-pc_offset() + 4));
+}
+
 void TurboAssembler::LoadConstantPoolPointerRegister() {
   LoadPC(kConstantPoolRegister);
   int32_t delta = -pc_offset() + 4;
