@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "91d563d1_0f606909",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-09T14:21:53Z",
+      "side": 1,
+      "message": "InterpreterEntryTrampoline does come up high in perf traces, so +1 to at least a performance measurement.",
+      "parentUuid": "d1207855_abaf5959",
+      "range": {
+        "startLine": 924,
+        "startChar": 5,
+        "endLine": 924,
+        "endChar": 22
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b11eefbd_56f8eb23",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 7
@@ -319,6 +343,30 @@
       "side": 1,
       "message": "They\u0027re not here for safety, but to avoid a ContainsSlow check in a frame we know can\u0027t be an InterpreterFrame. Haven\u0027t compared performance between having them or not though. I can remove them if you want.",
       "parentUuid": "c2d3a7a9_ff088645",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 19
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f533f1a2_fa5b3699",
+        "filename": "src/frames.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-09T14:21:53Z",
+      "side": 1,
+      "message": "Add that as a comment and I\u0027m happy with them being there.",
+      "parentUuid": "67354e1e_ca570b29",
       "range": {
         "startLine": 186,
         "startChar": 0,
