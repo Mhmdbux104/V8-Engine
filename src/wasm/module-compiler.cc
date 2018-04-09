@@ -183,7 +183,7 @@ class JSToWasmWrapperCache {
       RelocIterator it(*code, RelocInfo::ModeMask(RelocInfo::JS_TO_WASM_CALL));
       DCHECK(!it.done());
       it.rinfo()->set_js_to_wasm_address(
-          wasm_code == nullptr ? nullptr : wasm_code->instructions().start());
+          wasm_code == nullptr ? 0 : wasm_code->instruction_start());
       return code;
     }
 
@@ -391,7 +391,7 @@ Address CompileLazy(Isolate* isolate,
   } else {
     wasm_caller_code =
         isolate->wasm_engine()->code_manager()->LookupCode(it.frame()->pc());
-    auto offset = it.frame()->pc() - wasm_caller_code->instructions().start();
+    auto offset = it.frame()->pc() - wasm_caller_code->instruction_start();
     caller_ret_offset = static_cast<int32_t>(offset);
     DCHECK_EQ(offset, caller_ret_offset);
   }
@@ -439,7 +439,7 @@ Address CompileLazy(Isolate* isolate,
     Handle<WasmInstanceObject> caller_instance(
         WasmInstanceObject::GetOwningInstance(wasm_caller_code), isolate);
     WasmModule* module = caller_instance->compiled_module()->shared()->module();
-    Address old_target = lazy_stub->instructions().start();
+    Address old_target = lazy_stub->instruction_start();
     // TODO(wasm): this is O(n^2), since we scan the entire IFT and imports
     // for every lazy compile. Introduce limited scanning.
     for (unsigned i = 0; i < module->num_imported_functions; i++) {
@@ -457,7 +457,7 @@ Address CompileLazy(Isolate* isolate,
     }
   }
 
-  return result->instructions().start();
+  return result->instruction_start();
 }
 
 compiler::ModuleEnv CreateModuleEnvFromCompiledModule(
@@ -587,7 +587,7 @@ const wasm::WasmCode* LazyCompilationOrchestrator::CompileFromJsToWasm(
                   ->code_manager()
                   ->GetCodeFromStartAddress(it.rinfo()->js_to_wasm_address())
                   ->kind());
-    it.rinfo()->set_js_to_wasm_address(callee_compiled->instructions().start());
+    it.rinfo()->set_js_to_wasm_address(callee_compiled->instruction_start());
     TRACE_LAZY("Patched 1 location in js-to-wasm %p.\n", *js_to_wasm_caller);
 
 #ifdef DEBUG
@@ -650,7 +650,7 @@ const wasm::WasmCode* LazyCompilationOrchestrator::CompileDirectCall(
          !it.done(); it.next()) {
       // TODO(clemensh): Introduce safe_cast<T, bool> which (D)CHECKS
       // (depending on the bool) against limits of T and then static_casts.
-      size_t offset_l = it.rinfo()->pc() - wasm_caller->instructions().start();
+      size_t offset_l = it.rinfo()->pc() - wasm_caller->instruction_start();
       DCHECK_GE(kMaxInt, offset_l);
       int offset = static_cast<int>(offset_l);
       int byte_pos =
@@ -720,8 +720,7 @@ const wasm::WasmCode* LazyCompilationOrchestrator::CompileDirectCall(
                     ->code_manager()
                     ->GetCodeFromStartAddress(it.rinfo()->wasm_call_address())
                     ->kind());
-      it.rinfo()->set_wasm_call_address(
-          callee_compiled->instructions().start());
+      it.rinfo()->set_wasm_call_address(callee_compiled->instruction_start());
       ++patched;
     }
     DCHECK_EQ(direct_callees.size(), pos);

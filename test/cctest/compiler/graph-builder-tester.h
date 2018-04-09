@@ -244,7 +244,7 @@ class GraphBuilderTester : public HandleAndZoneScope,
     return result;
   }
 
-  virtual byte* Generate() {
+  Address Generate() override {
     if (code_.is_null()) {
       Zone* zone = graph()->zone();
       auto call_descriptor =
