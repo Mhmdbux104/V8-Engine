@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "6c23b22a_09ce83f3",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-09T14:39:33Z",
+      "side": 1,
+      "message": "Pretty much, yeah. Try octane and sunspider first, they\u0027re deprecated as far as benchmarks go but they do run with d8 and they can give at least a first-order approximation. AcmeAir is also a good benchmark if you want to compile Node rather than chromium.",
+      "parentUuid": "89b4a59d_f147ee47",
+      "range": {
+        "startLine": 924,
+        "startChar": 5,
+        "endLine": 924,
+        "endChar": 22
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b11eefbd_56f8eb23",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 7
