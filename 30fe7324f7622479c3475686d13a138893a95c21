@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b8cc6278_8046531c",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1273292
+      },
+      "writtenOn": "2018-04-09T18:30:13Z",
+      "side": 1,
+      "message": "AArch64 needs the macro-assembler. Because the liftoff definition is inlined, we need it for every file which include the liftoff compiler. We can\u0027t add it directly in the aarch64 file because we can\u0027t add includes in an inl file.",
+      "parentUuid": "99357bb7_1652064d",
+      "revId": "30fe7324f7622479c3475686d13a138893a95c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "07182bfb_fedf2bf7",
         "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "30fe7324f7622479c3475686d13a138893a95c21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39fdadb3_1bd8be64",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1273292
+      },
+      "writtenOn": "2018-04-09T18:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07182bfb_fedf2bf7",
+      "revId": "30fe7324f7622479c3475686d13a138893a95c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "4893042c_7ab01b05",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1273292
+      },
+      "writtenOn": "2018-04-09T18:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ba9e6fe_bd6a05a8",
+      "revId": "30fe7324f7622479c3475686d13a138893a95c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a70bebe_af9a45c3",
         "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "4edfe39c_bd4ed167",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1273292
+      },
+      "writtenOn": "2018-04-09T18:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a70bebe_af9a45c3",
+      "revId": "30fe7324f7622479c3475686d13a138893a95c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ed319ca_0ddd4e05",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2018-04-06T13:02:28Z",
       "side": 1,
       "message": "Was there a problem with \"null MovableLabels\"?\nJust curious. It was meant as a simple optimization, but if it caused problems, it\u0027s of course OK to simplify it as you did.",
+      "revId": "30fe7324f7622479c3475686d13a138893a95c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c721ac01_a40c99b2",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1273292
+      },
+      "writtenOn": "2018-04-09T18:30:13Z",
+      "side": 1,
+      "message": "The code which uses the labels didn\u0027t check everywhere that the label was defined. It was a good optimization but problems can only be detected for AArch64. I think that it\u0027s easier if AArch64 has a behavior consistent with other architectures.",
+      "parentUuid": "4ed319ca_0ddd4e05",
       "revId": "30fe7324f7622479c3475686d13a138893a95c21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
