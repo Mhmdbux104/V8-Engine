@@ -499,8 +499,14 @@
         {
           "name": "Sort",
           "main": "run.js",
-          "resources": ["sort.js"],
-          "test_flags": ["sort"]
+          "resources": ["sort.js", "sort-comparefn.js"],
+          "results_regexp": "^%s\\-TypedArrays\\(Score\\): (.+)$",
+          "tests": [
+            {"name": "SortIntTypes"},
+            {"name": "SortFloatTypes"},
+            {"name": "SortCustomCompareFnIntTypes"},
+            {"name": "SortCustomCompareFnFloatTypes"}
+          ]
         },
         {
           "name": "SubarrayNoSpecies",
