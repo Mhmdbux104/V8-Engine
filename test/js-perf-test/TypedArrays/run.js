@@ -3,12 +3,13 @@
 // found in the LICENSE file.
 
 load('../base.js');
-load(arguments[0] + '.js');
+load('sort.js');
+load('sort-comparefn.js')
 
 var success = true;
 
 function PrintResult(name, result) {
-  print(`TypedArrays-${name}(Score): ${result}`);
+  print(`${name}-TypedArrays(Score): ${result}`);
 }
 
 function PrintError(name, error) {
