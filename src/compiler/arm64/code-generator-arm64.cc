@@ -401,10 +401,22 @@ void EmitWordLoadPoisoningIfNeeded(CodeGenerator* codegen,
     __ asm_instr(i.OutputRegister32(), i.TempRegister(0));             \
   } while (0)
 
+#define ASSEMBLE_ATOMIC64_LOAD_INTEGER(asm_instr)                      \
+  do {                                                                 \
+    __ Add(i.TempRegister(0), i.InputRegister(0), i.InputRegister(1)); \
+    __ asm_instr(i.OutputRegister(), i.TempRegister(0));               \
+  } while (0)
+
 #define ASSEMBLE_ATOMIC_STORE_INTEGER(asm_instr)                       \
   do {                                                                 \
     __ Add(i.TempRegister(0), i.InputRegister(0), i.InputRegister(1)); \
     __ asm_instr(i.InputRegister32(2), i.TempRegister(0));             \
+  } while (0)
+
+#define ASSEMBLE_ATOMIC64_STORE_INTEGER(asm_instr)                     \
+  do {                                                                 \
+    __ Add(i.TempRegister(0), i.InputRegister(0), i.InputRegister(1)); \
+    __ asm_instr(i.InputRegister(2), i.TempRegister(0));               \
   } while (0)
 
 #define ASSEMBLE_ATOMIC_EXCHANGE_INTEGER(load_instr, store_instr)      \
@@ -416,6 +428,16 @@ void EmitWordLoadPoisoningIfNeeded(CodeGenerator* codegen,
     __ store_instr(i.TempRegister32(1), i.InputRegister32(2),          \
                    i.TempRegister(0));                                 \
     __ Cbnz(i.TempRegister32(1), &exchange);                           \
+  } while (0)
+
+#define ASSEMBLE_ATOMIC64_EXCHANGE_INTEGER(load_instr, store_instr)           \
+  do {                                                                        \
+    Label exchange;                                                           \
+    __ Add(i.TempRegister(0), i.InputRegister(0), i.InputRegister(1));        \
+    __ Bind(&exchange);                                                       \
+    __ load_instr(i.OutputRegister(), i.TempRegister(0));                     \
+    __ store_instr(i.TempRegister(1), i.InputRegister(2), i.TempRegister(0)); \
+    __ Cbnz(i.TempRegister(1), &exchange);                                    \
   } while (0)
 
 #define ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER(load_instr, store_instr, ext) \
@@ -431,6 +453,21 @@ void EmitWordLoadPoisoningIfNeeded(CodeGenerator* codegen,
                    i.TempRegister(0));                                         \
     __ Cbnz(i.TempRegister32(1), &compareExchange);                            \
     __ Bind(&exit);                                                            \
+  } while (0)
+
+#define ASSEMBLE_ATOMIC64_COMPARE_EXCHANGE_INTEGER(load_instr, store_instr,   \
+                                                   ext)                       \
+  do {                                                                        \
+    Label compareExchange;                                                    \
+    Label exit;                                                               \
+    __ Add(i.TempRegister(0), i.InputRegister(0), i.InputRegister(1));        \
+    __ Bind(&compareExchange);                                                \
+    __ load_instr(i.OutputRegister(), i.TempRegister(0));                     \
+    __ Cmp(i.OutputRegister(), Operand(i.InputRegister(2), ext));             \
+    __ B(ne, &exit);                                                          \
+    __ store_instr(i.TempRegister(1), i.InputRegister(3), i.TempRegister(0)); \
+    __ Cbnz(i.TempRegister(1), &compareExchange);                             \
+    __ Bind(&exit);                                                           \
   } while (0)
 
 #define ASSEMBLE_ATOMIC_BINOP(load_instr, store_instr, bin_instr)      \
@@ -1611,6 +1648,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ Sxtb(i.OutputRegister(0), i.OutputRegister(0));
       break;
     case kWord32AtomicLoadUint8:
+    case kArm64Word64AtomicLoadUint8:
       ASSEMBLE_ATOMIC_LOAD_INTEGER(Ldarb);
       break;
     case kWord32AtomicLoadInt16:
@@ -1618,25 +1656,37 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ Sxth(i.OutputRegister(0), i.OutputRegister(0));
       break;
     case kWord32AtomicLoadUint16:
+    case kArm64Word64AtomicLoadUint16:
       ASSEMBLE_ATOMIC_LOAD_INTEGER(Ldarh);
       break;
     case kWord32AtomicLoadWord32:
+    case kArm64Word64AtomicLoadUint32:
       ASSEMBLE_ATOMIC_LOAD_INTEGER(Ldar);
       break;
+    case kArm64Word64AtomicLoadUint64:
+      ASSEMBLE_ATOMIC64_LOAD_INTEGER(Ldar);
+      break;
     case kWord32AtomicStoreWord8:
+    case kArm64Word64AtomicStoreWord8:
       ASSEMBLE_ATOMIC_STORE_INTEGER(Stlrb);
       break;
     case kWord32AtomicStoreWord16:
+    case kArm64Word64AtomicStoreWord16:
       ASSEMBLE_ATOMIC_STORE_INTEGER(Stlrh);
       break;
     case kWord32AtomicStoreWord32:
+    case kArm64Word64AtomicStoreWord32:
       ASSEMBLE_ATOMIC_STORE_INTEGER(Stlr);
+      break;
+    case kArm64Word64AtomicStoreWord64:
+      ASSEMBLE_ATOMIC64_STORE_INTEGER(Stlr);
       break;
     case kWord32AtomicExchangeInt8:
       ASSEMBLE_ATOMIC_EXCHANGE_INTEGER(ldaxrb, stlxrb);
       __ Sxtb(i.OutputRegister(0), i.OutputRegister(0));
       break;
     case kWord32AtomicExchangeUint8:
+    case kArm64Word64AtomicExchangeUint8:
       ASSEMBLE_ATOMIC_EXCHANGE_INTEGER(ldaxrb, stlxrb);
       break;
     case kWord32AtomicExchangeInt16:
@@ -1644,16 +1694,22 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ Sxth(i.OutputRegister(0), i.OutputRegister(0));
       break;
     case kWord32AtomicExchangeUint16:
+    case kArm64Word64AtomicExchangeUint16:
       ASSEMBLE_ATOMIC_EXCHANGE_INTEGER(ldaxrh, stlxrh);
       break;
     case kWord32AtomicExchangeWord32:
+    case kArm64Word64AtomicExchangeUint32:
       ASSEMBLE_ATOMIC_EXCHANGE_INTEGER(ldaxr, stlxr);
+      break;
+    case kArm64Word64AtomicExchangeUint64:
+      ASSEMBLE_ATOMIC64_EXCHANGE_INTEGER(ldaxr, stlxr);
       break;
     case kWord32AtomicCompareExchangeInt8:
       ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER(ldaxrb, stlxrb, UXTB);
       __ Sxtb(i.OutputRegister(0), i.OutputRegister(0));
       break;
     case kWord32AtomicCompareExchangeUint8:
+    case kArm64Word64AtomicCompareExchangeUint8:
       ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER(ldaxrb, stlxrb, UXTB);
       break;
     case kWord32AtomicCompareExchangeInt16:
@@ -1661,10 +1717,15 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ Sxth(i.OutputRegister(0), i.OutputRegister(0));
       break;
     case kWord32AtomicCompareExchangeUint16:
+    case kArm64Word64AtomicCompareExchangeUint16:
       ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER(ldaxrh, stlxrh, UXTH);
       break;
     case kWord32AtomicCompareExchangeWord32:
+    case kArm64Word64AtomicCompareExchangeUint32:
       ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER(ldaxr, stlxr, UXTW);
+      break;
+    case kArm64Word64AtomicCompareExchangeUint64:
+      ASSEMBLE_ATOMIC64_COMPARE_EXCHANGE_INTEGER(ldaxr, stlxr, UXTX);
       break;
 #define ATOMIC_BINOP_CASE(op, inst)                    \
   case kWord32Atomic##op##Int8:                        \
@@ -1707,11 +1768,15 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
 #undef ASSEMBLE_ATOMIC_LOAD_INTEGER
 #undef ASSEMBLE_ATOMIC_STORE_INTEGER
 #undef ASSEMBLE_ATOMIC_EXCHANGE_INTEGER
+#undef ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER
 #undef ASSEMBLE_ATOMIC_BINOP
 #undef ASSEMBLE_ATOMIC64_BINOP
+#undef ASSEMBLE_ATOMIC64_LOAD_INTEGER
+#undef ASSEMBLE_ATOMIC64_STORE_INTEGER
+#undef ASSEMBLE_ATOMIC64_EXCHANGE_INTEGER
+#undef ASSEMBLE_ATOMIC64_COMPARE_EXCHANGE_INTEGER
 #undef ASSEMBLE_IEEE754_BINOP
 #undef ASSEMBLE_IEEE754_UNOP
-#undef ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER
 
 #define SIMD_UNOP_CASE(Op, Instr, FORMAT)            \
   case Op:                                           \
