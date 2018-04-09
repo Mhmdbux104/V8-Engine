@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5b21c43_bc53809e",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-04-09T23:14:18Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we use jsgraph_-\u003eInt32Constant and shouldn\u0027t it be -1?",
+      "range": {
+        "startLine": 1206,
+        "startChar": 65,
+        "endLine": 1206,
+        "endChar": 66
+      },
+      "revId": "846bb64cd948975a1e7dde63d7ed3ec67adb9235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
