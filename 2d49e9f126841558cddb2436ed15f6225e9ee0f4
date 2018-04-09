@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8a6966a2_5f4bb7c7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-09T15:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fffc9eac_45f5a8c2",
+      "revId": "2d49e9f126841558cddb2436ed15f6225e9ee0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ae77135_8b729a92",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "2d49e9f126841558cddb2436ed15f6225e9ee0f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "348deae5_728ba436",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3094,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-09T15:06:35Z",
+      "side": 1,
+      "message": "As discussed offline: Made this a \"DCHECK(!failed_);\", and still don\u0027t take a lock. I am not sure why this \"!failed_\" was here in the first place, but I don\u0027t just want to remove it.",
+      "parentUuid": "7ae77135_8b729a92",
+      "revId": "2d49e9f126841558cddb2436ed15f6225e9ee0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
