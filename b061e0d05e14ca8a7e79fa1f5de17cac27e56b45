@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2969e924_e94fb8e3",
+        "filename": "test/js-perf-test/TypedArrays/sort-comparefn.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-09T15:15:52Z",
+      "side": 1,
+      "message": "Nit: 2018",
+      "revId": "b061e0d05e14ca8a7e79fa1f5de17cac27e56b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96ddc77f_84aa925d",
+        "filename": "test/js-perf-test/TypedArrays/sort-comparefn.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-09T15:15:52Z",
+      "side": 1,
+      "message": "Nit: for new code we usually use new-style \u0027let\u0027 and \u0027const\u0027 variables. Also, the constructor list could be:\n\n [ { name: \"Uint8\", ctor: Uint8Array },\n   ... ]\n\nWhich would make accesses below more readable.",
+      "revId": "b061e0d05e14ca8a7e79fa1f5de17cac27e56b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f85997e_fd70d121",
+        "filename": "test/js-perf-test/TypedArrays/sort-comparefn.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-09T15:15:52Z",
+      "side": 1,
+      "message": "Should we keep this and sort.js in the same file to not repeat boilerplate things like constructor lists and benchmark setup?",
+      "revId": "b061e0d05e14ca8a7e79fa1f5de17cac27e56b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da0a634f_4e14c710",
+        "filename": "test/js-perf-test/TypedArrays/sort-comparefn.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-09T15:15:52Z",
+      "side": 1,
+      "message": "This could be:\n\n  for (let bench of constructors) {\n    ... bench.name ... bench.ctor\n  }",
+      "revId": "b061e0d05e14ca8a7e79fa1f5de17cac27e56b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "242af961_0e67c938",
+        "filename": "test/js-perf-test/TypedArrays/sort-comparefn.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-09T15:15:52Z",
+      "side": 1,
+      "message": "Could be const",
+      "revId": "b061e0d05e14ca8a7e79fa1f5de17cac27e56b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c37497ae_ec6d5997",
+        "filename": "test/js-perf-test/TypedArrays/sort-comparefn.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-09T15:15:52Z",
+      "side": 1,
+      "message": "Why this subclass? Wouldn\u0027t this be simpler:\n\n  return new Benchmark(\u0027Sort\u0027 + name, ...., SortingFunction, SetupFunction, TeardownFunction)?",
+      "revId": "b061e0d05e14ca8a7e79fa1f5de17cac27e56b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
