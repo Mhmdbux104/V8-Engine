@@ -497,6 +497,30 @@
     },
     {
       "key": {
+        "uuid": "f347bbbf_5ef5e07c",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2018-04-09T19:06:09Z",
+      "side": 1,
+      "message": "I don\u0027t mind doing it, but changing bytecode_array to BytecodeArray would result in at least 23 file changes (45 lines), most of them unrelated to this CL. I\u0027ll upload one Patch-set with the other comments from this file and a separate one for this change, so it\u0027s easier to revert if we decide it\u0027s not worth it.\n\nI could also do this in a follow-up CL if you want.",
+      "parentUuid": "f7e60f04_33d55503",
+      "range": {
+        "startLine": 437,
+        "startChar": 35,
+        "endLine": 437,
+        "endChar": 49
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "900d3db6_90e976f6",
         "filename": "src/objects/shared-function-info-inl.h",
         "patchSetId": 7
