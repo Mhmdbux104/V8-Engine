@@ -46,6 +46,30 @@
       "revId": "9160b83211c9f81146b9679ecabef8f76c349dbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12a19d6d_62171479",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-09T13:58:16Z",
+      "side": 0,
+      "message": "Was a copy-paste leftover from other testers in this file it seems. :)",
+      "parentUuid": "f11d667c_ef49a962",
+      "range": {
+        "startLine": 1810,
+        "startChar": 16,
+        "endLine": 1810,
+        "endChar": 31
+      },
+      "revId": "9160b83211c9f81146b9679ecabef8f76c349dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
