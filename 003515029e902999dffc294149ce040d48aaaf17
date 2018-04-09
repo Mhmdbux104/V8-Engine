@@ -324,6 +324,24 @@
     },
     {
       "key": {
+        "uuid": "62b03d41_df42f8dc",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-09T08:48:02Z",
+      "side": 1,
+      "message": "I think I see your point, but I support Kim\u0027s reasoning, and I prefer the current code for the reasons she mentioned.",
+      "parentUuid": "34747490_6acffe19",
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43545e13_ed668070",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 17
@@ -619,6 +637,24 @@
       "revId": "003515029e902999dffc294149ce040d48aaaf17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35381768_f886d9b3",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-09T08:48:02Z",
+      "side": 1,
+      "message": "Oh, I see. Thanks for the explanation.",
+      "parentUuid": "386a6ea8_aa090cc5",
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
