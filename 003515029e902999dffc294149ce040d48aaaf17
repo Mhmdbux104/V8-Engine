@@ -177,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "d2a3b4ea_278109a3",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-09T08:23:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "241086ee_f8b6d200",
+      "range": {
+        "startLine": 278,
+        "startChar": 7,
+        "endLine": 278,
+        "endChar": 31
+      },
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "117713bd_2a261fcb",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 17
@@ -258,6 +282,24 @@
       "writtenOn": "2018-04-09T08:14:13Z",
       "side": 1,
       "message": "Is there a reason why you don\u0027t just do a code_table()[func_index_] access, or a code_table().at(func_index_)?",
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fef84d97_557177d0",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-09T08:23:41Z",
+      "side": 1,
+      "message": "I could probably use \u0026code_table()[func_index_] (since I need the address). But not having the accessor ([]) might make it more obvious that we don\u0027t want to access an element, but just its address. I have no strong opinion on this one though, so if you think it looks better with \u0026[], then I can change it.",
+      "parentUuid": "ff0d32cd_d78b2d6c",
       "revId": "003515029e902999dffc294149ce040d48aaaf17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -454,6 +496,24 @@
       "revId": "003515029e902999dffc294149ce040d48aaaf17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b90626b9_9c4af7cf",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-09T08:23:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f89abfa0_9de97600",
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
