@@ -342,6 +342,24 @@
     },
     {
       "key": {
+        "uuid": "f04c401b_77ebc709",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-09T08:58:59Z",
+      "side": 1,
+      "message": "Ok, in that case I\u0027ll leave it as is.",
+      "parentUuid": "34747490_6acffe19",
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43545e13_ed668070",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 17
@@ -602,6 +620,24 @@
       "revId": "003515029e902999dffc294149ce040d48aaaf17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd6c7beb_541a5495",
+        "filename": "src/wasm/wasm-code-specialization.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-09T08:58:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eff6a21_42a3406d",
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
