@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "89b4a59d_f147ee47",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2018-04-09T14:33:26Z",
+      "side": 1,
+      "message": "To run Speedometer (is this the right URL? http://browserbench.org/Speedometer2.0/) I need to build Chromium with my V8 patch applied, right?",
+      "parentUuid": "91d563d1_0f606909",
+      "range": {
+        "startLine": 924,
+        "startChar": 5,
+        "endLine": 924,
+        "endChar": 22
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b11eefbd_56f8eb23",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 7
