@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "afb10f31_679bbe23",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-04-09T18:38:47Z",
+      "side": 1,
+      "message": "This is useful, thanks!",
+      "parentUuid": "64b7aa54_c68bf737",
+      "range": {
+        "startLine": 723,
+        "startChar": 4,
+        "endLine": 723,
+        "endChar": 68
+      },
+      "revId": "50bfed468d99da032dc8c12f8627b8b6260686ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc8b511a_03c9a9c3",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 2
