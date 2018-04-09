@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "f01d87a2_cd8e8add",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-09T11:31:02Z",
+      "side": 1,
+      "message": "Can we call it something else than \"InterpreterHolder\"? \"Holder\" already means something in the context of object lookups. I\u0027d prefer \"InterpreterData\".",
+      "range": {
+        "startLine": 530,
+        "startChar": 35,
+        "endLine": 530,
+        "endChar": 52
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a8e1dcc_9bd8a66a",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-09T11:31:02Z",
+      "side": 1,
+      "message": "This is a misnomer. We are not storing a bytecode array anywhere. We are loading it from the InterpreterHolder.",
+      "range": {
+        "startLine": 920,
+        "startChar": 6,
+        "endLine": 920,
+        "endChar": 27
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1207855_abaf5959",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-09T11:31:02Z",
+      "side": 1,
+      "message": "We only ever need this for perf, in which case we have cloned the InterpreterEntryTrampoline.\n\nHow about introducing a copy of the InterpreterEntryTrampoline that we only use for perf, and in that case always expect an InterpreterHolder? That way the performance of the original InterpreterEntryTrampoline will not be affected. It\u0027s also lazily deserialized and this way does not affect memory footprint.\n\nLeszek, WDYT?",
+      "range": {
+        "startLine": 924,
+        "startChar": 5,
+        "endLine": 924,
+        "endChar": 22
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b11eefbd_56f8eb23",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 7
@@ -18,6 +87,52 @@
         "startChar": 5,
         "endLine": 1369,
         "endChar": 24
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dccd311_d6bc0ff6",
+        "filename": "src/compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-09T11:31:02Z",
+      "side": 1,
+      "message": "Can we factor out this whole part into a separate function for better readability?",
+      "range": {
+        "startLine": 332,
+        "startChar": 7,
+        "endLine": 332,
+        "endChar": 45
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76368c60_78870d93",
+        "filename": "src/compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-09T11:31:02Z",
+      "side": 1,
+      "message": "Can we restrict this scope to only around CopyCode?",
+      "range": {
+        "startLine": 333,
+        "startChar": 6,
+        "endLine": 333,
+        "endChar": 38
       },
       "revId": "c69d350480db2f4909a36c161af519d3833370fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
