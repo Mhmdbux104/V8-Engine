@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "15a99dbb_624f1af4",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2018-04-09T14:17:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f01d87a2_cd8e8add",
+      "range": {
+        "startLine": 530,
+        "startChar": 35,
+        "endLine": 530,
+        "endChar": 52
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a8e1dcc_9bd8a66a",
         "filename": "src/builtins/arm/builtins-arm.cc",
         "patchSetId": 7
@@ -118,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "fab76fd7_f851df1b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2018-04-09T14:17:25Z",
+      "side": 1,
+      "message": "Done here and elsewhere (CSA and SharedFunctionInfo)",
+      "parentUuid": "b11eefbd_56f8eb23",
+      "range": {
+        "startLine": 1369,
+        "startChar": 5,
+        "endLine": 1369,
+        "endChar": 24
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1dccd311_d6bc0ff6",
         "filename": "src/compiler.cc",
         "patchSetId": 7
@@ -141,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "882389f8_0276187f",
+        "filename": "src/compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2018-04-09T14:17:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dccd311_d6bc0ff6",
+      "range": {
+        "startLine": 332,
+        "startChar": 7,
+        "endLine": 332,
+        "endChar": 45
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76368c60_78870d93",
         "filename": "src/compiler.cc",
         "patchSetId": 7
@@ -161,6 +233,30 @@
       "revId": "c69d350480db2f4909a36c161af519d3833370fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26ba62df_4c11da86",
+        "filename": "src/compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2018-04-09T14:17:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76368c60_78870d93",
+      "range": {
+        "startLine": 333,
+        "startChar": 6,
+        "endLine": 333,
+        "endChar": 38
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -314,6 +410,30 @@
       "writtenOn": "2018-04-09T10:22:34Z",
       "side": 1,
       "message": "if we have a separate interpreter holder setter, let\u0027s also have a separate getter and set the interpreter trampoline on that.",
+      "range": {
+        "startLine": 468,
+        "startChar": 26,
+        "endLine": 468,
+        "endChar": 48
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b57094c_b2f6e96c",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2018-04-09T14:17:25Z",
+      "side": 1,
+      "message": "A separate getter is a good idea, but I don\u0027t think setting the interpreter trampoline lazily inside it will work. What if we try to get the trampoline from generated code before it\u0027s set?",
+      "parentUuid": "c153a244_74d6817b",
       "range": {
         "startLine": 468,
         "startChar": 26,
