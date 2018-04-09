@@ -1290,17 +1290,31 @@ class BackgroundCompileTask : public CancelableTask {
 
   void RunInternal() override {
     TRACE_COMPILE("(3b) Compiling...\n");
-    while (compilation_state_->CanAcceptWork()) {
-      if (compilation_state_->failed()) break;
-      DisallowHandleAllocation no_handle;
-      DisallowHeapAllocation no_allocation;
-
-      if (!FetchAndExecuteCompilationUnit(compilation_state_)) {
-        break;
-      }
+    bool can_execute_unit;
+    while (true) {
+      can_execute_unit = compilation_state_->CanAcceptWork();
+      if (!can_execute_unit || compilation_state_->failed()) break;
+      if (!FetchAndExecuteCompilationUnit(compilation_state_)) break;
     }
 
+    // We are either throttled, or compilation failed, or there is no more
+    // unit. This task is about to stop.
     compilation_state_->OnBackgroundTaskStopped();
+
+    // If we stopped because of throttling, check again (after reducing the
+    // number of running background tasks) whether we should start another
+    // background task ({RestartBackgroundTasks} internally checks whether more
+    // work should be produced, i.e. throttling is disabled by then).
+    // This fixes a deadlock which happens if
+    // 1) the finisher finished all outstanding tasks, but did not start a
+    //    background task because the maximum was running already, and at the
+    //    same time
+    // 2) all background tasks detected that they cannot produce more work
+    //    because of throttling, but did not call {OnBackgroundTaskStopped}
+    //    yet.
+    if (!can_execute_unit) {
+      compilation_state_->RestartBackgroundTasks(1);
+    }
   }
 
  private:
