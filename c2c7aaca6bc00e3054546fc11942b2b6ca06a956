@@ -283,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "c13633db_60b95fd6",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 85
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-04-09T10:30:39Z",
+      "side": 1,
+      "message": "Yeah, this is currently kind of weird. In order to do this:\n\na: Smi\nif (a \u003d\u003d 5) { ... }\n\nWe need both the implicit conversion from const_int31 to Smi and the Smi/Smi comparison operators, because Torque won\u0027t both implicitly convert and upcast at the same to to match the Object/Object version.\n\nI think the whole matching of types/parameter lists needs to be revisited, not sure if we should do it in this CL or make that a more thoughtful, longer-term task after we figure out how it should really work.",
+      "parentUuid": "321f2d31_755c1e1c",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 55
+      },
+      "revId": "c2c7aaca6bc00e3054546fc11942b2b6ca06a956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48a5dba4_0734d982",
         "filename": "src/torque/ast-generator.cc",
         "patchSetId": 85
