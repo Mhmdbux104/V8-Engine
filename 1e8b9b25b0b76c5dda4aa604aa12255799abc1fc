@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a579500f_bde1a6c1",
+        "filename": "test/debugger/debugger.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-09T07:07:34Z",
+      "side": 1,
+      "message": "nit: debug/debug-stepout-scope-part*",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 34
+      },
+      "revId": "1e8b9b25b0b76c5dda4aa604aa12255799abc1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
