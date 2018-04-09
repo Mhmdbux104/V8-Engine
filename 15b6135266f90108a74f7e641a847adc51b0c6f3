@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4980e1c_c0aad09c",
+        "filename": "BUILD.gn",
+        "patchSetId": 104
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1187164
+      },
+      "writtenOn": "2018-04-09T05:05:02Z",
+      "side": 1,
+      "message": "question... is there any way to write a gn rule which would automate adding file outputs for Torque files?",
+      "revId": "15b6135266f90108a74f7e641a847adc51b0c6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
