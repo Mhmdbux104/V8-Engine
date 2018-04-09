@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "544f24a6_04304db0",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-09T13:32:59Z",
+      "side": 0,
+      "message": "Drive-by fix because my local LSAN reported a leak here.",
+      "range": {
+        "startLine": 1810,
+        "startChar": 16,
+        "endLine": 1810,
+        "endChar": 31
+      },
+      "revId": "9160b83211c9f81146b9679ecabef8f76c349dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
