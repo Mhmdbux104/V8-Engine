@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fda5891f_bd159b47",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-09T09:00:01Z",
+      "side": 1,
+      "message": "update comment?",
+      "range": {
+        "startLine": 217,
+        "startChar": 39,
+        "endLine": 217,
+        "endChar": 57
+      },
+      "revId": "2beb192ce78635fe365fa778967b02c96e9ed31a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
