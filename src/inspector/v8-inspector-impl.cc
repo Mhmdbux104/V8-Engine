@@ -376,4 +376,12 @@ void V8InspectorImpl::forEachSession(
   }
 }
 
+void V8InspectorImpl::objectAllocated(void* ptr) {
+  m_debugger->objectAllocated(ptr);
+}
+
+void V8InspectorImpl::objectExposed(void* ptr, v8::Local<v8::Object> object) {
+  m_debugger->objectExposed(ptr, object);
+}
+
 }  // namespace v8_inspector

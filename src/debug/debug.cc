@@ -44,6 +44,15 @@ class Debug::TemporaryObjectsTracker : public HeapObjectAllocationTracker {
 
   void AllocationEvent(Address addr, int) override { objects_.insert(addr); }
 
+  void ExternalObjectAllocated(void* ptr) { external_objects_.insert(ptr); }
+
+  void ExternalObjectExposed(void* ptr, Address addr) {
+    auto it = external_objects_.find(ptr);
+    if (it == external_objects_.end()) {
+      objects_.erase(addr);
+    }
+  }
+
   void MoveEvent(Address from, Address to, int) override {
     if (from == to) return;
     base::LockGuard<base::Mutex> guard(&mutex_);
@@ -65,6 +74,7 @@ class Debug::TemporaryObjectsTracker : public HeapObjectAllocationTracker {
 
  private:
   std::unordered_set<Address> objects_;
+  std::unordered_set<void*> external_objects_;
   base::Mutex mutex_;
   DISALLOW_COPY_AND_ASSIGN(TemporaryObjectsTracker);
 };
@@ -2449,6 +2459,16 @@ bool Debug::PerformSideEffectCheckAtBytecode(InterpretedFrame* frame) {
   // Throw an uncatchable termination exception.
   isolate_->TerminateExecution();
   return false;
+}
+
+void Debug::ObjectAllocated(void* ptr) {
+  if (!temporary_objects_) return;
+  temporary_objects_->ExternalObjectAllocated(ptr);
+}
+
+void Debug::ObjectExposed(void* ptr, Handle<JSReceiver> object) {
+  if (!temporary_objects_) return;
+  temporary_objects_->ExternalObjectExposed(ptr, object->address());
 }
 
 void LegacyDebugDelegate::PromiseEventOccurred(

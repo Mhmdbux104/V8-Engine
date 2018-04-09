@@ -1100,4 +1100,12 @@ void V8Debugger::dumpAsyncTaskStacksStateForTest() {
   fprintf(stdout, "\n");
 }
 
+void V8Debugger::objectAllocated(void* ptr) {
+  v8::debug::ObjectAllocated(m_isolate, ptr);
+}
+
+void V8Debugger::objectExposed(void* ptr, v8::Local<v8::Object> object) {
+  v8::debug::ObjectExposed(m_isolate, ptr, object);
+}
+
 }  // namespace v8_inspector
