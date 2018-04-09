@@ -154,6 +154,29 @@
     },
     {
       "key": {
+        "uuid": "241086ee_f8b6d200",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-09T08:14:13Z",
+      "side": 1,
+      "message": "Nit: This function does not only check for optimized code but actually jumps to the optimized code if it exists. Maybe this behavior should be reflected in the name. Maybe {JumpToOptimizedCodeIfExisting}?",
+      "range": {
+        "startLine": 278,
+        "startChar": 7,
+        "endLine": 278,
+        "endChar": 31
+      },
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "117713bd_2a261fcb",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 17
@@ -221,6 +244,23 @@
       "revId": "003515029e902999dffc294149ce040d48aaaf17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff0d32cd_d78b2d6c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-09T08:14:13Z",
+      "side": 1,
+      "message": "Is there a reason why you don\u0027t just do a code_table()[func_index_] access, or a code_table().at(func_index_)?",
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -400,6 +440,23 @@
     },
     {
       "key": {
+        "uuid": "f89abfa0_9de97600",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-09T08:14:13Z",
+      "side": 1,
+      "message": "There should be no newline here I think.",
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2184e081_79b79555",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 17
@@ -432,6 +489,23 @@
       "revId": "003515029e902999dffc294149ce040d48aaaf17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9eff6a21_42a3406d",
+        "filename": "src/wasm/wasm-code-specialization.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-09T08:14:13Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
