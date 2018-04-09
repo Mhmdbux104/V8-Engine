@@ -16,6 +16,24 @@
       "revId": "6dae2a1086c2d34e5502d12caaa060dbd924515e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "935ebdc9_38e3915d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-09T15:04:46Z",
+      "side": 1,
+      "message": "Ack. Reworked completely now to avoid this.",
+      "parentUuid": "52079daf_b5225cce",
+      "revId": "6dae2a1086c2d34e5502d12caaa060dbd924515e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
