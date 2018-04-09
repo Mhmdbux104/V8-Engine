@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "0e20f573_0fabc7e7",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-04-09T19:22:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "935b4b26_422bf2bf",
+      "revId": "611154f4f899d4ae4ab8ceec99fc92595f582000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6800c784_853050be",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 4
@@ -48,6 +66,30 @@
       "writtenOn": "2018-04-09T08:46:54Z",
       "side": 1,
       "message": "suggestion: Maybe I am missing something, but the allocation of the \"WasmGlobalObject\" is not observable from JavaScript. Couldn\u0027t we just move the allocation up to before the \"value\" is handled and merge the two switches into one? This should also avoid having the three local variables (i.e. \"i32_value\", \"f32_value\" \u0026 \"f64_value\") above.",
+      "range": {
+        "startLine": 768,
+        "startChar": 0,
+        "endLine": 775,
+        "endChar": 3
+      },
+      "revId": "611154f4f899d4ae4ab8ceec99fc92595f582000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7b8ee99_09d95e2f",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-04-09T19:22:21Z",
+      "side": 1,
+      "message": "I guess you\u0027re right, I thought that the allocation was observable because it could fail and throw, but generally the JS spec doesn\u0027t mention this, right?",
+      "parentUuid": "6800c784_853050be",
       "range": {
         "startLine": 768,
         "startChar": 0,
@@ -83,6 +125,30 @@
     },
     {
       "key": {
+        "uuid": "ebdc91da_4f150f06",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-04-09T19:22:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa7df87f_dbbc33a8",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 15
+      },
+      "revId": "611154f4f899d4ae4ab8ceec99fc92595f582000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5dadc5f2_4b9908b3",
         "filename": "src/wasm/wasm-objects-inl.h",
         "patchSetId": 4
@@ -103,6 +169,30 @@
       "revId": "611154f4f899d4ae4ab8ceec99fc92595f582000",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc72eadb_b6bdddbd",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-04-09T19:22:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dadc5f2_4b9908b3",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "revId": "611154f4f899d4ae4ab8ceec99fc92595f582000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -129,6 +219,30 @@
     },
     {
       "key": {
+        "uuid": "dc55cfa9_951fc06c",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-04-09T19:22:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "218d98b4_4430c8d8",
+      "range": {
+        "startLine": 524,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 24
+      },
+      "revId": "611154f4f899d4ae4ab8ceec99fc92595f582000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a373db7f_91d63d92",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 4
@@ -149,6 +263,30 @@
       "revId": "611154f4f899d4ae4ab8ceec99fc92595f582000",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4331debb_665d5174",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-04-09T19:22:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a373db7f_91d63d92",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 33
+      },
+      "revId": "611154f4f899d4ae4ab8ceec99fc92595f582000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
