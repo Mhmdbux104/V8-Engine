@@ -391,6 +391,24 @@
       "revId": "1ffa1fe1ca4870ac1e8f2124eb046bc918b16132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c3442fd_661be3bd",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2624,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-09T05:59:41Z",
+      "side": 1,
+      "message": "After our discussion on Tuesday, I changed it to reserve kMaxFunctions prior to resizing (done with pair programming with Clemens).",
+      "parentUuid": "47a1949e_809555fd",
+      "revId": "1ffa1fe1ca4870ac1e8f2124eb046bc918b16132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
