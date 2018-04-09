@@ -16,6 +16,139 @@
       "revId": "611154f4f899d4ae4ab8ceec99fc92595f582000",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "935b4b26_422bf2bf",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-09T08:46:54Z",
+      "side": 1,
+      "message": "See comment below.",
+      "parentUuid": "53a3e74f_b814b414",
+      "revId": "611154f4f899d4ae4ab8ceec99fc92595f582000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6800c784_853050be",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-09T08:46:54Z",
+      "side": 1,
+      "message": "suggestion: Maybe I am missing something, but the allocation of the \"WasmGlobalObject\" is not observable from JavaScript. Couldn\u0027t we just move the allocation up to before the \"value\" is handled and merge the two switches into one? This should also avoid having the three local variables (i.e. \"i32_value\", \"f32_value\" \u0026 \"f64_value\") above.",
+      "range": {
+        "startLine": 768,
+        "startChar": 0,
+        "endLine": 775,
+        "endChar": 3
+      },
+      "revId": "611154f4f899d4ae4ab8ceec99fc92595f582000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa7df87f_dbbc33a8",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-09T08:46:54Z",
+      "side": 1,
+      "message": "This stores the offset as an untagged pointer, which is only supported with a special visitor. I think we should to stick with storing the offset as a SMI for now. This only works by accident because the only offset being stores here for now is \"0\", it would crash otherwise. Please undo this change.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 15
+      },
+      "revId": "611154f4f899d4ae4ab8ceec99fc92595f582000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dadc5f2_4b9908b3",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-09T08:46:54Z",
+      "side": 1,
+      "message": "nit: It is surprising that this simple accessors requires handles, normally our all-lowercase accessors are non-handlified. Lets use raw pointers here. I think we can just drop the {buffer} local variable completely and use the {array_buffer} getter throughout this method.",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "revId": "611154f4f899d4ae4ab8ceec99fc92595f582000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "218d98b4_4430c8d8",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-09T08:46:54Z",
+      "side": 1,
+      "message": "nit: Since the allocation can fail now, we should return a {MaybeHandle\u003cWasmGlobalObject\u003e} instead.",
+      "range": {
+        "startLine": 524,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 24
+      },
+      "revId": "611154f4f899d4ae4ab8ceec99fc92595f582000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a373db7f_91d63d92",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-09T08:46:54Z",
+      "side": 1,
+      "message": "nit: This method is dangerous because in general backing stores for JSArrayBuffer objects can still relocate if they are allocated on-heap, making the result of this method a stale pointer. Since this method seems to only be used as a helper for the getters/setters below, I\u0027d vote to make it private and add a comment in this regard.",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 33
+      },
+      "revId": "611154f4f899d4ae4ab8ceec99fc92595f582000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
