@@ -9894,6 +9894,17 @@ bool debug::SetFunctionBreakpoint(v8::Local<v8::Function> function,
                                                     condition_string, id);
 }
 
+void debug::ObjectAllocated(v8::Isolate* v8_isolate, void* ptr) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  isolate->debug()->ObjectAllocated(ptr);
+}
+
+void debug::ObjectExposed(v8::Isolate* v8_isolate, void* ptr,
+                          v8::Local<v8::Object> object) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  isolate->debug()->ObjectExposed(ptr, Utils::OpenHandle(*object));
+}
+
 Local<String> CpuProfileNode::GetFunctionName() const {
   const i::ProfileNode* node = reinterpret_cast<const i::ProfileNode*>(this);
   i::Isolate* isolate = node->isolate();

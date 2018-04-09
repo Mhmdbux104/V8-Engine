@@ -349,6 +349,9 @@ class Debug {
   bool PerformSideEffectCheckForCallback(Handle<Object> callback_info);
   bool PerformSideEffectCheckAtBytecode(InterpretedFrame* frame);
 
+  void ObjectAllocated(void* ptr);
+  void ObjectExposed(void* ptr, Handle<JSReceiver> object);
+
   // Flags and states.
   DebugScope* debugger_entry() {
     return reinterpret_cast<DebugScope*>(
