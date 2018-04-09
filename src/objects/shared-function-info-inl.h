@@ -5,6 +5,7 @@
 #ifndef V8_OBJECTS_SHARED_FUNCTION_INFO_INL_H_
 #define V8_OBJECTS_SHARED_FUNCTION_INFO_INL_H_
 
+#include "src/factory.h"
 #include "src/heap/heap-inl.h"
 #include "src/objects/scope-info.h"
 #include "src/objects/shared-function-info.h"
@@ -18,6 +19,11 @@ namespace internal {
 CAST_ACCESSOR(PreParsedScopeData)
 ACCESSORS(PreParsedScopeData, scope_data, PodArray<uint8_t>, kScopeDataOffset)
 ACCESSORS(PreParsedScopeData, child_data, FixedArray, kChildDataOffset)
+
+CAST_ACCESSOR(InterpreterData)
+ACCESSORS(InterpreterData, bytecode_array, BytecodeArray, kBytecodeArrayOffset)
+ACCESSORS(InterpreterData, interpreter_trampoline, Code,
+          kInterpreterTrampolineOffset)
 
 TYPE_CHECKER(SharedFunctionInfo, SHARED_FUNCTION_INFO_TYPE)
 CAST_ACCESSOR(SharedFunctionInfo)
@@ -291,6 +297,11 @@ Code* SharedFunctionInfo::GetCode() const {
     // Having a code object means we should run it.
     DCHECK(HasCodeObject());
     return Code::cast(data);
+  } else if (data->IsInterpreterData()) {
+    Code* code = interpreter_trampoline();
+    DCHECK(code->IsCode());
+    DCHECK(code->is_interpreter_trampoline_builtin());
+    return code;
   }
   UNREACHABLE();
 }
@@ -417,17 +428,52 @@ FunctionTemplateInfo* SharedFunctionInfo::get_api_func_data() {
 }
 
 bool SharedFunctionInfo::HasBytecodeArray() const {
-  return function_data()->IsBytecodeArray();
+  return function_data()->IsBytecodeArray() ||
+         function_data()->IsInterpreterData();
 }
 
 BytecodeArray* SharedFunctionInfo::bytecode_array() const {
   DCHECK(HasBytecodeArray());
-  return BytecodeArray::cast(function_data());
+  if (function_data()->IsBytecodeArray()) {
+    return BytecodeArray::cast(function_data());
+  } else {
+    DCHECK(function_data()->IsInterpreterData());
+    return InterpreterData::cast(function_data())->bytecode_array();
+  }
 }
 
 void SharedFunctionInfo::set_bytecode_array(BytecodeArray* bytecode) {
   DCHECK(function_data() == Smi::FromEnum(Builtins::kCompileLazy));
-  set_function_data(bytecode);
+  if (FLAG_interpreted_frames_native_stack) {
+    Isolate* isolate = GetIsolate();
+    Handle<InterpreterData> interpreter_data = Handle<InterpreterData>::cast(
+        isolate->factory()->NewStruct(INTERPRETER_DATA_TYPE, TENURED));
+    interpreter_data->set_bytecode_array(bytecode);
+#if DEBUG
+    interpreter_data->set_interpreter_trampoline(*BUILTIN_CODE(isolate, Abort));
+#else
+    interpreter_data->set_interpreter_trampoline(
+        *BUILTIN_CODE(isolate, InterpreterEntryTrampoline));
+#endif
+    set_function_data(*interpreter_data);
+  } else {
+    set_function_data(bytecode);
+  }
+}
+
+Code* SharedFunctionInfo::interpreter_trampoline() const {
+  DCHECK(FLAG_interpreted_frames_native_stack);
+  DCHECK(HasBytecodeArray());
+  DCHECK(function_data()->IsInterpreterData());
+  return Code::cast(
+      InterpreterData::cast(function_data())->interpreter_trampoline());
+}
+
+void SharedFunctionInfo::set_interpreter_trampoline(Code* code) const {
+  DCHECK(FLAG_interpreted_frames_native_stack);
+  DCHECK(HasBytecodeArray());
+  DCHECK(function_data()->IsInterpreterData());
+  InterpreterData::cast(function_data())->set_interpreter_trampoline(code);
 }
 
 bool SharedFunctionInfo::HasAsmWasmData() const {
