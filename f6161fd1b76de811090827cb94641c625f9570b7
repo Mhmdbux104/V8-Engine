@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c61629c_9d8db3f7",
+        "filename": "test/js-perf-test/Strings/string-matchAll.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-09T07:09:21Z",
+      "side": 1,
+      "message": "Just curious, why create 1 suite per benchmark instead of adding them all to one suite?",
+      "revId": "f6161fd1b76de811090827cb94641c625f9570b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
