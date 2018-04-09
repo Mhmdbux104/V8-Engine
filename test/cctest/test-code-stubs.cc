@@ -37,6 +37,7 @@
 #include "src/heap/factory.h"
 #include "src/macro-assembler.h"
 #include "src/objects-inl.h"
+#include "src/simulator.h"
 #include "test/cctest/cctest.h"
 #include "test/cctest/test-code-stubs.h"
 
@@ -97,7 +98,9 @@ void RunOneTruncationTestWithTest(ConvertDToICallWrapper callWrapper,
 
 int32_t DefaultCallWrapper(ConvertDToIFunc func,
                            double from) {
-  return (*func)(from);
+  auto f = GeneratedCode<ConvertDToIFuncType>::FromAddress(CcTest::i_isolate(),
+                                                           func);
+  return f.Call(from);
 }
 
 
