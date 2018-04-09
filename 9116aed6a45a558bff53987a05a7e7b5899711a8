@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccc70246_fa305186",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3313,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-04-09T12:54:17Z",
+      "side": 1,
+      "message": "We could move this to its own file *if* we also move a few shared classes into something like \"mark-compact-base.{h,cc}. Not sure it\u0027s worth it.\n\n(E.g., we need Evacuator, RecordMigrateSlotVisitor, ...)",
+      "range": {
+        "startLine": 3313,
+        "startChar": 7,
+        "endLine": 3313,
+        "endChar": 22
+      },
+      "revId": "9116aed6a45a558bff53987a05a7e7b5899711a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
