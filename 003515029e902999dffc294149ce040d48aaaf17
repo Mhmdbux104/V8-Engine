@@ -306,6 +306,24 @@
     },
     {
       "key": {
+        "uuid": "34747490_6acffe19",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-09T08:38:19Z",
+      "side": 1,
+      "message": "I admit that I would prefer \u0026code_table()[func_index_], mostly because of my C++ deficiencies I guess. With the const between the two * I missed the pointer pointer...",
+      "parentUuid": "fef84d97_557177d0",
+      "revId": "003515029e902999dffc294149ce040d48aaaf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43545e13_ed668070",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 17
