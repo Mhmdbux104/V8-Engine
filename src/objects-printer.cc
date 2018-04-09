@@ -277,6 +277,11 @@ void HeapObject::HeapObjectPrint(std::ostream& os) {  // NOLINT
     case WEAK_FIXED_ARRAY_TYPE:
       WeakFixedArray::cast(this)->WeakFixedArrayPrint(os);
       break;
+    case WEAK_FIXED_ARRAY_LIST_TYPE:
+      reinterpret_cast<WeakFixedArray*>(this)->WeakFixedArrayPrint(os);
+      break;
+    // WeakFixedArrayList::cast(this)->WeakFixedArrayListPrint(os);
+    // break;
     case INTERNALIZED_STRING_TYPE:
     case EXTERNAL_INTERNALIZED_STRING_TYPE:
     case ONE_BYTE_INTERNALIZED_STRING_TYPE:

@@ -883,6 +883,9 @@ bool V8HeapExplorer::ExtractReferencesPass1(int entry, HeapObject* obj) {
     ExtractFeedbackVectorReferences(entry, FeedbackVector::cast(obj));
   } else if (obj->IsWeakFixedArray()) {
     ExtractWeakFixedArrayReferences(entry, WeakFixedArray::cast(obj));
+  } else if (obj->IsWeakFixedArrayList()) {
+    ExtractWeakFixedArrayReferences(entry,
+                                    reinterpret_cast<WeakFixedArray*>(obj));
   }
   return true;
 }

@@ -3012,6 +3012,9 @@ VisitorId Map::GetVisitorId(Map* map) {
     case WEAK_FIXED_ARRAY_TYPE:
       return kVisitWeakFixedArray;
 
+    case WEAK_FIXED_ARRAY_LIST_TYPE:
+      return kVisitWeakFixedArrayList;
+
     case FIXED_DOUBLE_ARRAY_TYPE:
       return kVisitFixedDoubleArray;
 
@@ -10344,6 +10347,19 @@ Handle<FixedArray> EnsureSpaceInFixedArray(Handle<FixedArray> array,
   return array;
 }
 
+Handle<WeakFixedArrayList> EnsureSpaceInWeakFixedArrayList(
+    Handle<WeakFixedArrayList> array, int length) {
+  int capacity = array->length();
+  if (capacity < length) {
+    Isolate* isolate = array->GetIsolate();
+    int new_capacity = length;
+    new_capacity = new_capacity + Max(new_capacity / 2, 2);
+    int grow_by = new_capacity - capacity;
+    array = isolate->factory()->CopyWeakFixedArrayListAndGrow(array, grow_by);
+  }
+  return array;
+}
+
 }  // namespace
 
 // static
@@ -10356,6 +10372,38 @@ Handle<ArrayList> ArrayList::EnsureSpace(Handle<ArrayList> array, int length) {
     Handle<ArrayList>::cast(ret)->SetLength(0);
   }
   return Handle<ArrayList>::cast(ret);
+}
+
+// static
+Handle<WeakFixedArrayList> WeakFixedArrayList::Add(
+    Handle<WeakFixedArrayList> array, Handle<HeapObject> obj1, Smi* obj2) {
+  int length = array->Length();
+  array = EnsureSpace(array, length + 2);
+  // GC might have deleted elements from the array; reload length.
+  length = array->Length();
+  array->Set(length, HeapObjectReference::Weak(*obj1));
+  array->Set(length + 1, MaybeObject::FromSmi(obj2));
+  array->SetLength(length + 2);
+  return array;
+}
+
+bool WeakFixedArrayList::IsFull() {
+  int capacity = length();
+  return kFirstIndex + Length() == capacity;
+}
+
+// static
+Handle<WeakFixedArrayList> WeakFixedArrayList::EnsureSpace(
+    Handle<WeakFixedArrayList> array, int length) {
+  const bool empty = (array->length() == 0);
+  auto ret = EnsureSpaceInWeakFixedArrayList(array, kFirstIndex + length);
+  if (empty) {
+    ret->set_map_no_write_barrier(
+        array->GetHeap()->weak_fixed_array_list_map());
+
+    ret->SetLength(0);
+  }
+  return ret;
 }
 
 Handle<RegExpMatchInfo> RegExpMatchInfo::ReserveCaptures(

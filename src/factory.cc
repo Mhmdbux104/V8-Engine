@@ -1410,6 +1410,14 @@ Handle<FixedArray> Factory::CopyFixedArrayAndGrow(Handle<FixedArray> array,
       FixedArray);
 }
 
+Handle<WeakFixedArrayList> Factory::CopyWeakFixedArrayListAndGrow(
+    Handle<WeakFixedArrayList> array, int grow_by, PretenureFlag pretenure) {
+  CALL_HEAP_FUNCTION(isolate(),
+                     isolate()->heap()->CopyWeakFixedArrayListAndGrow(
+                         *array, grow_by, pretenure),
+                     WeakFixedArrayList);
+}
+
 Handle<PropertyArray> Factory::CopyPropertyArrayAndGrow(
     Handle<PropertyArray> array, int grow_by, PretenureFlag pretenure) {
   DCHECK_LE(0, grow_by);
