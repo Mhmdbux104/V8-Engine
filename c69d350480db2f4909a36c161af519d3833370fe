@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b11eefbd_56f8eb23",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-09T10:22:34Z",
+      "side": 1,
+      "message": "Let\u0027s stick this on the end of the list of checks, since it\u0027s expected to be uncommon.",
+      "range": {
+        "startLine": 1369,
+        "startChar": 5,
+        "endLine": 1369,
+        "endChar": 24
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2d3a7a9_ff088645",
+        "filename": "src/frames.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-09T10:22:34Z",
+      "side": 1,
+      "message": "Are these checks necessary if we\u0027re already checking the PC?",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 19
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aabf01d_132ac415",
+        "filename": "src/frames.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-09T10:22:34Z",
+      "side": 1,
+      "message": "Yes, I think this is a good idea.",
+      "range": {
+        "startLine": 198,
+        "startChar": 25,
+        "endLine": 198,
+        "endChar": 54
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7e60f04_33d55503",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-09T10:22:34Z",
+      "side": 1,
+      "message": "nit: if a field is somehow calculated rather than directly loaded we change the method name to CamelCase.",
+      "range": {
+        "startLine": 437,
+        "startChar": 35,
+        "endLine": 437,
+        "endChar": 49
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "900d3db6_90e976f6",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-09T10:22:34Z",
+      "side": 1,
+      "message": "I\u0027d rather have a separate interpeter_holder setter if possible.",
+      "range": {
+        "startLine": 447,
+        "startChar": 25,
+        "endLine": 447,
+        "endChar": 43
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "092a92cd_6a3ff2b9",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-09T10:22:34Z",
+      "side": 1,
+      "message": "Note: allocating in a non-static method is bad, because we could trigger a GC and move the SFI object -- anything that\u0027s holding a raw pointer instead of a Handle will have a bad time.",
+      "range": {
+        "startLine": 453,
+        "startChar": 32,
+        "endLine": 453,
+        "endChar": 41
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c153a244_74d6817b",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-09T10:22:34Z",
+      "side": 1,
+      "message": "if we have a separate interpreter holder setter, let\u0027s also have a separate getter and set the interpreter trampoline on that.",
+      "range": {
+        "startLine": 468,
+        "startChar": 26,
+        "endLine": 468,
+        "endChar": 48
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
