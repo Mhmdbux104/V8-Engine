@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "744238a6_57bd142f",
+        "filename": "test/js-perf-test/ArraySort/sort.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-04-10T14:45:44Z",
+      "side": 1,
+      "message": "Math.random is overridden in this benchmark suite:\nhttps://cs.chromium.org/chromium/src/v8/test/js-perf-test/base.js?l\u003d97\u0026rcl\u003d4acb5079f52db3390eb9d79f44860ebe9afbfd75",
+      "parentUuid": "f8de11ab_5166e84b",
+      "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19536842_32185476",
         "filename": "test/js-perf-test/ArraySort/sort.js",
         "patchSetId": 2
