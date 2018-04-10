@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "c805b49d_892c5bac",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-04-10T14:04:44Z",
+      "side": 1,
+      "message": "I just moved the clearing of the map here.",
+      "parentUuid": "69a5235e_559cfb72",
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e075a91e_cf321ee7",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3
@@ -56,6 +74,30 @@
       "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf1bc39b_63772daf",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-04-10T14:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e075a91e_cf321ee7",
+      "range": {
+        "startLine": 401,
+        "startChar": 4,
+        "endLine": 401,
+        "endChar": 8
+      },
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +124,30 @@
     },
     {
       "key": {
+        "uuid": "7652908f_e01a7fd4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-04-10T14:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d0f99c8_79cdb672",
+      "range": {
+        "startLine": 401,
+        "startChar": 34,
+        "endLine": 403,
+        "endChar": 48
+      },
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f7c865d_0122f8bd",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3
@@ -96,6 +162,24 @@
       "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ea95504_195a01ed",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-04-10T14:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f7c865d_0122f8bd",
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +206,30 @@
     },
     {
       "key": {
+        "uuid": "c0f12173_6e715340",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-04-10T14:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a08f96d_350e610d",
+      "range": {
+        "startLine": 428,
+        "startChar": 29,
+        "endLine": 428,
+        "endChar": 76
+      },
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf585896_1bbb251e",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3
@@ -136,6 +244,24 @@
       "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b500da89_2403c1b0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-04-10T14:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf585896_1bbb251e",
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -156,6 +282,24 @@
     },
     {
       "key": {
+        "uuid": "7d839e34_a2e56f3e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-04-10T14:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbbd478d_b369d7a1",
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "528a97e0_23ea07b5",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3
@@ -170,6 +314,24 @@
       "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f44b701b_aad200d5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-04-10T14:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "528a97e0_23ea07b5",
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -190,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "f5d6ea96_f804b908",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-04-10T14:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05d515c9_bcb726e1",
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bd398ad_27dd099f",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3
@@ -201,6 +381,24 @@
       "writtenOn": "2018-04-10T09:46:07Z",
       "side": 1,
       "message": "Can\u0027t we just put the IndirectPatcher on the NativeModule, as a unique_ptr?",
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3ddb52d_a67fa7ab",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-04-10T14:04:44Z",
+      "side": 1,
+      "message": "No, the idea is that it is per instance, since tables are per instance and can be mutated. Also, because of the way IFT initializations work, they can be at different offsets in different instances. This way it is robust to (rare) mutation as well.",
+      "parentUuid": "8bd398ad_27dd099f",
       "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -221,6 +419,24 @@
       "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a2288b5_287a4437",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-04-10T14:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce0670d2_961137fc",
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
