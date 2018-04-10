@@ -283,6 +283,14 @@ AllocationResult Heap::AllocateRawWeakFixedArray(int length,
   return AllocateRawArray(WeakFixedArray::SizeFor(length), pretenure);
 }
 
+AllocationResult Heap::AllocateRawWeakArrayList(int length,
+                                                PretenureFlag pretenure) {
+  if (length < 0 || length > WeakArrayList::kMaxLength) {
+    FatalProcessOutOfMemory("invalid array length");
+  }
+  return AllocateRawArray(WeakArrayList::SizeFor(length), pretenure);
+}
+
 AllocationResult Heap::AllocateRaw(int size_in_bytes, AllocationSpace space,
                                    AllocationAlignment alignment) {
   DCHECK(AllowHandleAllocation::IsAllowed());
