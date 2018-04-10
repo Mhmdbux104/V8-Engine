@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "227a89f8_c91d463e",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-10T12:48:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "805e718b_749bf7b8",
+      "range": {
+        "startLine": 504,
+        "startChar": 10,
+        "endLine": 509,
+        "endChar": 11
+      },
+      "revId": "b061e0d05e14ca8a7e79fa1f5de17cac27e56b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2969e924_e94fb8e3",
         "filename": "test/js-perf-test/TypedArrays/sort-comparefn.js",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "b061e0d05e14ca8a7e79fa1f5de17cac27e56b45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25f4bac8_18100508",
+        "filename": "test/js-perf-test/TypedArrays/sort-comparefn.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-10T12:48:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2969e924_e94fb8e3",
+      "revId": "b061e0d05e14ca8a7e79fa1f5de17cac27e56b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "ea4b1a55_ec03fc4a",
+        "filename": "test/js-perf-test/TypedArrays/sort-comparefn.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-10T12:48:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96ddc77f_84aa925d",
+      "revId": "b061e0d05e14ca8a7e79fa1f5de17cac27e56b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f85997e_fd70d121",
         "filename": "test/js-perf-test/TypedArrays/sort-comparefn.js",
         "patchSetId": 2
@@ -73,6 +133,24 @@
       "revId": "b061e0d05e14ca8a7e79fa1f5de17cac27e56b45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "488c0ab8_b006b5c5",
+        "filename": "test/js-perf-test/TypedArrays/sort-comparefn.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-10T12:48:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f85997e_fd70d121",
+      "revId": "b061e0d05e14ca8a7e79fa1f5de17cac27e56b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "6d1e301b_89d39668",
+        "filename": "test/js-perf-test/TypedArrays/sort-comparefn.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-10T12:48:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da0a634f_4e14c710",
+      "revId": "b061e0d05e14ca8a7e79fa1f5de17cac27e56b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "242af961_0e67c938",
         "filename": "test/js-perf-test/TypedArrays/sort-comparefn.js",
         "patchSetId": 2
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "ae66ec4e_c969b424",
+        "filename": "test/js-perf-test/TypedArrays/sort-comparefn.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-10T12:48:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "242af961_0e67c938",
+      "revId": "b061e0d05e14ca8a7e79fa1f5de17cac27e56b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c37497ae_ec6d5997",
         "filename": "test/js-perf-test/TypedArrays/sort-comparefn.js",
         "patchSetId": 2
@@ -124,6 +238,24 @@
       "revId": "b061e0d05e14ca8a7e79fa1f5de17cac27e56b45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0d2c166_551b896b",
+        "filename": "test/js-perf-test/TypedArrays/sort-comparefn.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-10T12:48:40Z",
+      "side": 1,
+      "message": "The setup function needs the constructor and the the sort function needs to know the comparison functions. In the new patchset I create closures (I think) instead of doing a subclass. Might need a closer look though.",
+      "parentUuid": "c37497ae_ec6d5997",
+      "revId": "b061e0d05e14ca8a7e79fa1f5de17cac27e56b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
