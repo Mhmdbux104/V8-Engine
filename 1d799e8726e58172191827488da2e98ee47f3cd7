@@ -34,6 +34,24 @@
       "revId": "1d799e8726e58172191827488da2e98ee47f3cd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "688ca782_c7569b1f",
+        "filename": "src/compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2018-04-10T04:48:59Z",
+      "side": 1,
+      "message": "When the function is in interpreted mode, we don\u0027t have a code object associated with it (we only have a code object when the function is optimized). The first implementation was storing the trampoline in the SharedFunctionInfo::code field, but this field was removed. We tried having a side table (using IdentityMap), storing it in the BytecodeArray::constant_pool field, and this last approach, which seems to be the safer and with less friction so far.",
+      "parentUuid": "89fe1072_ce8e315c",
+      "revId": "1d799e8726e58172191827488da2e98ee47f3cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

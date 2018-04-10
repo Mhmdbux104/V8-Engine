@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "595e6143_4658e220",
+        "filename": "src/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2018-04-10T04:48:59Z",
+      "side": 1,
+      "message": "Fixed on Patch-set 7",
+      "parentUuid": "9738db9e_90f0faea",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 5
+      },
+      "revId": "4cf11fb4eb48e9192ae00a64fb68cd24852ff523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec0736e8_4608aca5",
         "filename": "src/interpreter/interpreter.cc",
         "patchSetId": 3
@@ -119,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "f9ade7d2_4807b0af",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2018-04-10T04:48:59Z",
+      "side": 1,
+      "message": "New approach takes care of that",
+      "parentUuid": "be0c292a_61982338",
+      "range": {
+        "startLine": 252,
+        "startChar": 22,
+        "endLine": 252,
+        "endChar": 29
+      },
+      "revId": "4cf11fb4eb48e9192ae00a64fb68cd24852ff523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f09294d5_ef0519d6",
         "filename": "test/cctest/interpreter/test-interpreter.cc",
         "patchSetId": 3
@@ -130,6 +178,30 @@
       "writtenOn": "2018-03-15T19:41:57Z",
       "side": 1,
       "message": "There is no need to unset the flag.",
+      "range": {
+        "startLine": 5074,
+        "startChar": 5,
+        "endLine": 5074,
+        "endChar": 41
+      },
+      "revId": "4cf11fb4eb48e9192ae00a64fb68cd24852ff523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68ca83e0_e0479bb7",
+        "filename": "test/cctest/interpreter/test-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5074,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2018-04-10T04:48:59Z",
+      "side": 1,
+      "message": "Removed :)",
+      "parentUuid": "f09294d5_ef0519d6",
       "range": {
         "startLine": 5074,
         "startChar": 5,

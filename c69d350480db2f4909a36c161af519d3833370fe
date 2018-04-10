@@ -263,6 +263,30 @@
     },
     {
       "key": {
+        "uuid": "fa905105_451fc374",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2018-04-10T04:48:59Z",
+      "side": 1,
+      "message": "Won\u0027t be changed since Speedometer didn\u0027t show significant overhead to justify it",
+      "parentUuid": "b9fbef31_05b270a2",
+      "range": {
+        "startLine": 924,
+        "startChar": 5,
+        "endLine": 924,
+        "endChar": 22
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b11eefbd_56f8eb23",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 7
@@ -566,6 +590,30 @@
       "revId": "c69d350480db2f4909a36c161af519d3833370fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "247f8c40_aff1d04e",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2018-04-10T04:48:59Z",
+      "side": 1,
+      "message": "Addressed in Patch-set 11",
+      "parentUuid": "f347bbbf_5ef5e07c",
+      "range": {
+        "startLine": 437,
+        "startChar": 35,
+        "endLine": 437,
+        "endChar": 49
+      },
+      "revId": "c69d350480db2f4909a36c161af519d3833370fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
