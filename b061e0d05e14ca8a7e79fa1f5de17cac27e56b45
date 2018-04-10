@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "805e718b_749bf7b8",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-04-10T08:23:03Z",
+      "side": 1,
+      "message": "These 4 tests will be run in the same process sequentially. If you want them to be run in different processes (I\u0027d recommend that) then each one will have to be a sub-item, like how we have multiple \"Set\" benchmarks above.",
+      "range": {
+        "startLine": 504,
+        "startChar": 10,
+        "endLine": 509,
+        "endChar": 11
+      },
+      "revId": "b061e0d05e14ca8a7e79fa1f5de17cac27e56b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2969e924_e94fb8e3",
         "filename": "test/js-perf-test/TypedArrays/sort-comparefn.js",
         "patchSetId": 2

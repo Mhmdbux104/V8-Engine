@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20ee28be_5e06458e",
+        "filename": "test/js-perf-test/TypedArrays/run.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-04-10T08:23:03Z",
+      "side": 0,
+      "message": "This will break the other typed array benchmarks. E.g. SliceNoSpecies also uses run.js and passes \"test_flags\": [\"slice-nospecies\"]. That means arguments[0] will be \"slice-nospecies\". You could do the same thing by passing \"test_flags\": [\"sort\"]. Then you wouldn\u0027t need to change this load.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 27
+      },
+      "revId": "001814ee90ac882a08d1e7e8e9e3c468efc6329a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
