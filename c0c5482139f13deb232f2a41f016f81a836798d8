@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0ba5d5e7_898bfa83",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-10T12:08:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe9bf19a_58cb5671",
+      "range": {
+        "startLine": 89,
+        "startChar": 50,
+        "endLine": 89,
+        "endChar": 56
+      },
+      "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69834211_1c4a9c10",
         "filename": "src/heap/factory.cc",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78172649_8666bca4",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-10T12:08:28Z",
+      "side": 1,
+      "message": "Fixing this in a separate CL",
+      "parentUuid": "69834211_1c4a9c10",
+      "range": {
+        "startLine": 90,
+        "startChar": 60,
+        "endLine": 90,
+        "endChar": 69
+      },
+      "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "541e6c92_2bc7a0fb",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1851,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-10T12:08:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b32b028_5c9d0e20",
+      "range": {
+        "startLine": 1851,
+        "startChar": 2,
+        "endLine": 1851,
+        "endChar": 8
+      },
+      "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc4bad00_1ac94e7f",
         "filename": "src/objects-body-descriptors-inl.h",
         "patchSetId": 10
@@ -91,6 +163,30 @@
       "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fd4a090_b2c30892",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-10T12:08:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc4bad00_1ac94e7f",
+      "range": {
+        "startLine": 288,
+        "startChar": 11,
+        "endLine": 288,
+        "endChar": 25
+      },
+      "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "0affa298_a281c0d2",
+        "filename": "src/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3016,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-10T12:08:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14f2204c_1933eb47",
+      "range": {
+        "startLine": 3016,
+        "startChar": 13,
+        "endLine": 3016,
+        "endChar": 32
+      },
+      "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3c9e6e3_4c726451",
         "filename": "src/objects/fixed-array.h",
         "patchSetId": 10
@@ -137,6 +257,30 @@
       "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9696fb5_b0b10c63",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-10T12:08:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3c9e6e3_4c726451",
+      "range": {
+        "startLine": 319,
+        "startChar": 35,
+        "endLine": 319,
+        "endChar": 41
+      },
+      "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "b471fde7_fb16d368",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-10T12:08:28Z",
+      "side": 1,
+      "message": "Yes, in Factory::CopyWeakArrayListAndGrow",
+      "parentUuid": "ab516047_f356d3f1",
+      "range": {
+        "startLine": 324,
+        "startChar": 1,
+        "endLine": 324,
+        "endChar": 36
+      },
+      "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b04b6980_0c67e283",
         "filename": "src/objects/fixed-array.h",
         "patchSetId": 10
@@ -183,6 +351,30 @@
       "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3931d8dc_558b04a1",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-10T12:08:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b04b6980_0c67e283",
+      "range": {
+        "startLine": 342,
+        "startChar": 19,
+        "endLine": 342,
+        "endChar": 29
+      },
+      "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
