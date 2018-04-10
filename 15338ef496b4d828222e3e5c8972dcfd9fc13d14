@@ -405,6 +405,24 @@
     },
     {
       "key": {
+        "uuid": "5f97bd80_054bcc89",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-10T14:12:29Z",
+      "side": 1,
+      "message": "Oh, makes sense. Thanks.",
+      "parentUuid": "b3ddb52d_a67fa7ab",
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce0670d2_961137fc",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 3
