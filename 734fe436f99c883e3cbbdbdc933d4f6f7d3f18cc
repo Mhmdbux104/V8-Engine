@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5323298_db48564b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-10T09:47:17Z",
+      "side": 1,
+      "message": "Let\u0027s pull this out into a GetSharedFunctionInfoBytecode function (similar to GetSharedFunctionInfoCode)",
+      "range": {
+        "startLine": 637,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 39
+      },
+      "revId": "734fe436f99c883e3cbbdbdc933d4f6f7d3f18cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
