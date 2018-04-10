@@ -33,6 +33,12 @@ static const char* kBuild = "shipping";
 static const char* kBuild = "non-shipping";
 #endif
 
+#if defined(V8_EMBEDDED_BUILTINS)
+static const char* kEmbeddedBuiltinsStatus = " with embedded builtins";
+#else
+static const char* kEmbeddedBuiltinsStatus = "";
+#endif
+
 class MockArrayBufferAllocator : public v8::ArrayBuffer::Allocator {
  public:
   void* Allocate(size_t length) override { return nullptr; }
@@ -129,8 +135,8 @@ static int DumpHeapConstants(const char* argv0) {
 #undef DUMP_MARKER
   }
 
-  i::PrintF("\n# This set of constants is generated from a %s build.\n",
-            kBuild);
+  i::PrintF("\n# This set of constants is generated from a %s build%s.\n",
+            kBuild, kEmbeddedBuiltinsStatus);
 
   // Teardown.
   isolate->Dispose();
