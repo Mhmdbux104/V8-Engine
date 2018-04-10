@@ -1092,6 +1092,8 @@ void LiftoffAssembler::DeallocateStackSlot(uint32_t size) {
   addp(rsp, Immediate(size));
 }
 
+Register LiftoffAssembler::GetNoParameterRegister() { return kScratchRegister; }
+
 #undef REQUIRE_CPU_FEATURE
 
 }  // namespace wasm
