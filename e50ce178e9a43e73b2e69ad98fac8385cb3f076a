@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "14bdd551_f4d76f88",
+        "filename": "test/js-perf-test/ArraySort/sort.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-10T14:53:55Z",
+      "side": 1,
+      "message": "Oh nice, didn\u0027t know that!",
+      "parentUuid": "744238a6_57bd142f",
+      "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19536842_32185476",
         "filename": "test/js-perf-test/ArraySort/sort.js",
         "patchSetId": 2
@@ -85,6 +103,24 @@
       "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0587a39d_5d541636",
+        "filename": "test/js-perf-test/ArraySort/sort.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-10T14:53:55Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "19536842_32185476",
+      "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
