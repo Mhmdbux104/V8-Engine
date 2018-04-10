@@ -16,6 +16,24 @@
       "revId": "227ef50f107df1ee16ea78f755a33506c5090d05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "284f86eb_1f9fe6bb",
+        "filename": "tools/cfi/blacklist.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1238767
+      },
+      "writtenOn": "2018-04-10T20:26:11Z",
+      "side": 1,
+      "message": "The problem is not casting between intptr_t and an address, but rather than the function pointer\u0027s type doesn\u0027t match called function\u0027s type signature.\n\nIn the case of InvokeAccessorGetterCallback the function pointer is of type void(v8::Local\u003cv8::Name\u003e, const v8::PropertyCallbackInfo\u003cv8::Value\u003e \u0026) but the called function\u0027s first argument can actually be v8::Local\u003cv8::String\u003e. This is a valid conversion in v8 because the v8::Local constructor does custom type checking to allow construction from other v8::Locals with valid \u0027down casts\u0027 like these; however, cfi-icall is not currently aware of this and matches on the exact type.\n\nIn the case of PostGarbageCollectionProcessing weak_callback_ is of type void(const v8::WeakCallbackInfo\u003cvoid\u003e \u0026) but it can point to a function like ResettingFinalizer (in test/cctest/test-global-handles.cc) that is of type void(v8::WeakCallbackInfo\u003cv8::Global\u003cv8::Object\u003e \u003e const\u0026). The cast looks like it happens in PersistentBase\u003cT\u003e::SetWeak() [include/v8.h:9328]",
+      "parentUuid": "d3845f59_1ca1a59f",
+      "revId": "227ef50f107df1ee16ea78f755a33506c5090d05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
