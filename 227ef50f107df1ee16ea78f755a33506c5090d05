@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3845f59_1ca1a59f",
+        "filename": "tools/cfi/blacklist.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-10T07:39:33Z",
+      "side": 1,
+      "message": "Even with cfi-icall, shouldn\u0027t it be possible to pass around function pointers and call them eventually?\nI understand that in InvokeAccessorGetterCallback, the problem is casting between intptr_t, Address (which is byte*), and the function type.\nBut where is the problem with weak_callback_?",
+      "revId": "227ef50f107df1ee16ea78f755a33506c5090d05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
