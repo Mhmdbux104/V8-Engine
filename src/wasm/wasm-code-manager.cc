@@ -372,8 +372,7 @@ void NativeModule::CloneCodeHelper::CloneAndPatchCode(
       case WasmCode::kLazyStub: {
         // Use the first anonymous lazy compile stub hit in this loop as the
         // canonical copy for all further ones by remembering it locally via
-        // the {anonymous_lazy_builtin} variable. All non-anonymous such stubs
-        // are just cloned directly via {CloneLazyBuiltinInto} below.
+        // the {anonymous_lazy_builtin} variable.
         if (!original_code->IsAnonymous()) {
           WasmCode* new_code = cloning_native_module_->CloneCode(
               original_code, WasmCode::kNoFlushICache);
@@ -449,6 +448,7 @@ NativeModule::NativeModule(uint32_t num_functions, uint32_t num_imports,
                            WasmCodeManager* code_manager)
     : instance_id(next_id_.Increment(1)),
       code_table_(num_functions),
+      lazy_compile_stubs_(num_functions),
       num_imported_functions_(num_imports),
       compilation_state_(NewCompilationState(
           reinterpret_cast<Isolate*>(code_manager->isolate_))),
@@ -854,15 +854,19 @@ WasmCode* NativeModule::Lookup(Address pc) {
   return nullptr;
 }
 
-WasmCode* NativeModule::CloneLazyBuiltinInto(
-    const WasmCode* code, uint32_t index, WasmCode::FlushICache flush_icache) {
-  DCHECK_EQ(wasm::WasmCode::kLazyStub, code->kind());
-  DCHECK(code->IsAnonymous());
-  WasmCode* ret = CloneCode(code, WasmCode::kNoFlushICache);
-  RelocateCode(ret, code, flush_icache);
-  code_table_[index] = ret;
-  ret->index_ = Just(index);
-  return ret;
+WasmCode* NativeModule::GetIndirectlyCallableCode(uint32_t func_index) {
+  WasmCode* code = GetCode(func_index);
+  if (code && code->kind() == WasmCode::kLazyStub && code->IsAnonymous()) {
+    WasmCode* cloned_code = lazy_compile_stubs_[func_index];
+    if (cloned_code == nullptr) {
+      cloned_code = CloneCode(code, WasmCode::kNoFlushICache);
+      RelocateCode(cloned_code, code, WasmCode::kFlushICache);
+      cloned_code->index_ = Just(func_index);
+      lazy_compile_stubs_[func_index] = cloned_code;
+    }
+    return cloned_code;
+  }
+  return code;
 }
 
 void NativeModule::CloneTrampolinesAndStubs(
