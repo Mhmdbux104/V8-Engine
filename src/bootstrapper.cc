@@ -1431,7 +1431,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                           factory->getOwnPropertyDescriptors_string(),
                           Builtins::kObjectGetOwnPropertyDescriptors, 1, false);
     SimpleInstallFunction(object_function, "getOwnPropertyNames",
-                          Builtins::kObjectGetOwnPropertyNames, 1, false);
+                          Builtins::kObjectGetOwnPropertyNames, 1, true);
     SimpleInstallFunction(object_function, "getOwnPropertySymbols",
                           Builtins::kObjectGetOwnPropertySymbols, 1, false);
     SimpleInstallFunction(object_function, "is",
