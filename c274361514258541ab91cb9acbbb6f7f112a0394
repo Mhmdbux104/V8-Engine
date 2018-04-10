@@ -16,6 +16,23 @@
       "revId": "c274361514258541ab91cb9acbbb6f7f112a0394",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d50bb74e_c7180a41",
+        "filename": "src/compiler/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2167,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2018-04-10T18:42:25Z",
+      "side": 1,
+      "message": "Offline, Rodolph has pointed out to me that base and index don\u0027t need to be Unique, as, if you check the code generator, it\u0027s safe for them to alias the temp register. The last time base and index are read is when they\u0027re used to generate the store address in temp.",
+      "revId": "c274361514258541ab91cb9acbbb6f7f112a0394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
