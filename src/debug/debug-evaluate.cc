@@ -614,6 +614,7 @@ bool BuiltinHasNoSideEffect(Builtins::Name id) {
     case Builtins::kArrayPrototypeKeys:
     case Builtins::kArrayPrototypeSlice:
     case Builtins::kArrayForEach:
+    case Builtins::kArrayForEachTorque:
     case Builtins::kArrayEvery:
     case Builtins::kArraySome:
     case Builtins::kArrayConcat:

@@ -380,21 +380,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   template <class... TArgs>
   TNode<HeapObject> Call(TNode<Context> context, TNode<Object> callable,
                          TNode<JSReceiver> receiver, TArgs... args) {
-    int argc = static_cast<int>(sizeof...(args));
-    Node* arity = Int32Constant(argc);
     return UncheckedCast<HeapObject>(CallJS(
         CodeFactory::Call(isolate(), ConvertReceiverMode::kNotNullOrUndefined),
-        context, callable, arity, receiver, args...));
+        context, callable, receiver, args...));
   }
 
   template <class... TArgs>
   TNode<HeapObject> Call(TNode<Context> context, TNode<Object> callable,
                          TNode<Object> receiver, TArgs... args) {
-    int argc = static_cast<int>(sizeof...(args));
-    Node* arity = Int32Constant(argc);
-    return UncheckedCast<HeapObject>(CallJS(CodeFactory::Call(isolate()),
-                                            context, callable, arity, receiver,
-                                            args...));
+    return UncheckedCast<HeapObject>(CallJS(
+        CodeFactory::Call(isolate()), context, callable, receiver, args...));
   }
 
   template <class A, class F, class G>

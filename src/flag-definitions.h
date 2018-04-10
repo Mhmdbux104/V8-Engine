@@ -842,6 +842,7 @@ DEFINE_BOOL(builtins_in_stack_traces, false,
             "show built-in functions in stack traces")
 DEFINE_BOOL(enable_experimental_builtins, false,
             "enable new csa-based experimental builtins")
+DEFINE_BOOL(enable_experimental_foreach, true, "enable new csa-based foreach")
 DEFINE_BOOL(disallow_code_generation_from_strings, false,
             "disallow eval and friends")
 
