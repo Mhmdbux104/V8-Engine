@@ -214,6 +214,43 @@ Response ensureContext(V8InspectorImpl* inspector, int contextGroupId,
   return Response::OK();
 }
 
+struct TerminateTaskData {
+  TerminateTaskData(V8InspectorImpl* inspector, int contextGroupId,
+                    int sessionId, int evaluationId)
+      : m_inspector(inspector),
+        m_contextGroupId(contextGroupId),
+        m_sessionId(sessionId),
+        m_evaluationId(evaluationId) {}
+  V8InspectorImpl* m_inspector;
+  int m_contextGroupId;
+  int m_sessionId;
+  int m_evaluationId;
+};
+
+class TerminateTask : public v8::Task {
+ public:
+  explicit TerminateTask(std::unique_ptr<TerminateTaskData> data)
+      : m_data(std::move(data)) {}
+  void Run() {
+    m_data->m_inspector->isolate()->RequestInterrupt(InterruptCallback,
+                                                     m_data.release());
+  }
+
+  static void InterruptCallback(v8::Isolate* isolate, void* raw_data) {
+    std::unique_ptr<TerminateTaskData> data(
+        static_cast<TerminateTaskData*>(raw_data));
+    V8InspectorSessionImpl* session = data->m_inspector->sessionById(
+        data->m_contextGroupId, data->m_sessionId);
+    if (!session) return;
+    V8RuntimeAgentImpl* agent = session->runtimeAgent();
+    if (!agent) return;
+    agent->terminateEvaluationIfStillRunning(data->m_evaluationId);
+  }
+
+ private:
+  std::unique_ptr<TerminateTaskData> m_data;
+};
+
 }  // namespace
 
 V8RuntimeAgentImpl::V8RuntimeAgentImpl(
@@ -233,7 +270,7 @@ void V8RuntimeAgentImpl::evaluate(
     Maybe<int> executionContextId, Maybe<bool> returnByValue,
     Maybe<bool> generatePreview, Maybe<bool> userGesture,
     Maybe<bool> awaitPromise, Maybe<bool> throwOnSideEffect,
-    std::unique_ptr<EvaluateCallback> callback) {
+    Maybe<double> timeout, std::unique_ptr<EvaluateCallback> callback) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
                "EvaluateScript");
   int contextId = 0;
@@ -259,6 +296,25 @@ void V8RuntimeAgentImpl::evaluate(
   // Temporarily enable allow evals for inspector.
   scope.allowCodeGenerationFromStrings();
 
+  int evaluationId = ++m_lastEvaluationId;
+  m_runningEvaluations.insert(evaluationId);
+
+  std::shared_ptr<v8::TaskRunner> taskRunner;
+  if (timeout.isJust()) {
+    taskRunner = v8::debug::GetCurrentPlatform()->GetWorkerThreadsTaskRunner(
+        m_inspector->isolate());
+    if (!taskRunner) {
+      callback->sendFailure(
+          Response::Error("Timeout is not supported by embedder"));
+      return;
+    }
+    auto data = v8::base::make_unique<TerminateTaskData>(
+        m_inspector, m_session->contextGroupId(), m_session->sessionId(),
+        evaluationId);
+    taskRunner->PostDelayedTask(
+        v8::base::make_unique<TerminateTask>(std::move(data)),
+        timeout.fromJust() * 1000.0);
+  }
   v8::MaybeLocal<v8::Value> maybeResultValue;
   {
     v8::MicrotasksScope microtasksScope(m_inspector->isolate(),
@@ -276,6 +332,7 @@ void V8RuntimeAgentImpl::evaluate(
     return;
   }
 
+  m_runningEvaluations.erase(evaluationId);
   if (!awaitPromise.fromMaybe(false) || scope.tryCatch().HasCaught()) {
     wrapEvaluateResultAsync(scope.injectedScript(), maybeResultValue,
                             scope.tryCatch(), objectGroup.fromMaybe(""),
@@ -287,6 +344,13 @@ void V8RuntimeAgentImpl::evaluate(
       m_session, maybeResultValue, objectGroup.fromMaybe(""),
       returnByValue.fromMaybe(false), generatePreview.fromMaybe(false),
       EvaluateCallbackWrapper<EvaluateCallback>::wrap(std::move(callback)));
+}
+
+void V8RuntimeAgentImpl::terminateEvaluationIfStillRunning(int evaluationId) {
+  if (m_runningEvaluations.find(evaluationId) == m_runningEvaluations.end()) {
+    return;
+  }
+  m_inspector->debugger()->terminateExecution(nullptr);
 }
 
 void V8RuntimeAgentImpl::awaitPromise(
