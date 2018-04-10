@@ -22,6 +22,30 @@
       "revId": "734fe436f99c883e3cbbdbdc933d4f6f7d3f18cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0c4c3a1_71d3b2dc",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2018-04-10T13:16:21Z",
+      "side": 1,
+      "message": "Done on all builtins :)",
+      "parentUuid": "d5323298_db48564b",
+      "range": {
+        "startLine": 637,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 39
+      },
+      "revId": "734fe436f99c883e3cbbdbdc933d4f6f7d3f18cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
