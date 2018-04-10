@@ -707,23 +707,24 @@ Address CompileLazy(Isolate* isolate,
   //==========================================================================
   if (indirectly_called) {
     DCHECK_NOT_NULL(wasm_caller_code);
-    Handle<WasmInstanceObject> caller_instance(
-        WasmInstanceObject::GetOwningInstance(wasm_caller_code), isolate);
+    DisallowHeapAllocation no_gc;
+    WasmInstanceObject* caller_instance =
+        WasmInstanceObject::GetOwningInstance(wasm_caller_code);
     WasmModule* module = caller_instance->compiled_module()->shared()->module();
     Address old_target = lazy_stub->instructions().start();
     // TODO(wasm): this is O(n^2), since we scan the entire IFT and imports
     // for every lazy compile. Introduce limited scanning.
     for (unsigned i = 0; i < module->num_imported_functions; i++) {
-      auto entry = caller_instance->imported_function_entry_at(i);
+      ImportedFunctionEntry entry(caller_instance, i);
       if (entry.target() == old_target) {
-        entry.set(target_instance, result);
+        entry.set(*target_instance, result);
       }
     }
     for (unsigned i = 0; i < caller_instance->indirect_function_table_size();
          i++) {
-      auto entry = caller_instance->indirect_function_table_entry_at(i);
+      IndirectFunctionTableEntry entry(caller_instance, i);
       if (entry.target() == old_target) {
-        entry.set(entry.sig_id(), target_instance, result);
+        entry.set(entry.sig_id(), *target_instance, result);
       }
     }
   }
@@ -1849,9 +1850,9 @@ int InstanceBuilder::ProcessImports(Handle<WasmInstanceObject> instance) {
             return -1;
           }
           // The import reference is the instance object itself.
-          auto entry = instance->imported_function_entry_at(func_index);
           auto wasm_code = imported_function->GetWasmCode();
-          entry.set(imported_instance, wasm_code);
+          ImportedFunctionEntry(*instance, func_index)
+              .set(*imported_instance, wasm_code);
           native_module->SetCode(func_index, wasm_code);
         } else {
           // The imported function is a callable.
@@ -1864,8 +1865,8 @@ int InstanceBuilder::ProcessImports(Handle<WasmInstanceObject> instance) {
 
           WasmCode* wasm_code = native_module->AddCodeCopy(
               wrapper_code, wasm::WasmCode::kWasmToJsWrapper, func_index);
-          auto entry = instance->imported_function_entry_at(func_index);
-          entry.set(js_receiver, wasm_code);
+          ImportedFunctionEntry(*instance, func_index)
+              .set(*js_receiver, wasm_code);
         }
         num_imported_functions++;
         break;
@@ -1940,9 +1941,9 @@ int InstanceBuilder::ProcessImports(Handle<WasmInstanceObject> instance) {
           FunctionSig* sig = imported_instance->module()
                                  ->functions[exported_code->index()]
                                  .sig;
-          auto entry = instance->indirect_function_table_entry_at(i);
-          entry.set(module_->signature_map.Find(sig), imported_instance,
-                    exported_code);
+          IndirectFunctionTableEntry(*instance, i)
+              .set(module_->signature_map.Find(sig), *imported_instance,
+                   exported_code);
         }
         num_imported_tables++;
         break;
@@ -2312,8 +2313,8 @@ void InstanceBuilder::LoadTableSegments(Handle<WasmInstanceObject> instance) {
         wasm::WasmCode* wasm_code =
             CloneLazyCompileStubIfNeeded(isolate_, native_module, func_index);
 
-        auto entry = instance->indirect_function_table_entry_at(table_index);
-        entry.set(sig_id, instance, wasm_code);
+        IndirectFunctionTableEntry(*instance, table_index)
+            .set(sig_id, *instance, wasm_code);
 
         if (!table_instance.table_object.is_null()) {
           // Update the table object's other dispatch tables.
