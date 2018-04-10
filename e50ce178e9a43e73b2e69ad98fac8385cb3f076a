@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b641828_08323638",
+        "filename": "test/js-perf-test/ArraySort/run.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-10T14:42:39Z",
+      "side": 1,
+      "message": "Nit: Omitting the teardown function should also work.",
+      "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7433e1d5_4715d488",
+        "filename": "test/js-perf-test/ArraySort/run.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-10T14:42:39Z",
+      "side": 1,
+      "message": "This isn\u0027t used anywhere, is it?",
+      "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8de11ab_5166e84b",
+        "filename": "test/js-perf-test/ArraySort/sort.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-10T14:42:39Z",
+      "side": 1,
+      "message": "We probably want the contents to be deterministic for reproducible benchmark results. Maybe a simple seedable pseudo-random number generator (https://en.wikipedia.org/wiki/Xorshift)? Or just \u0027array.length - i\u0027 (i.e. sorted in reverse)?",
+      "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19536842_32185476",
+        "filename": "test/js-perf-test/ArraySort/sort.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-10T14:42:39Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4218c659_eba573ed",
+        "filename": "test/js-perf-test/ArraySort/sort.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-10T14:42:39Z",
+      "side": 1,
+      "message": "Note that Smi limits are different on 32-bit platforms, so this might not be a dictionary array on ia32.",
+      "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3ea9189_665e89df",
+        "filename": "test/js-perf-test/ArraySort/sort.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-10T14:42:39Z",
+      "side": 1,
+      "message": "Another way to organize this is: have a single benchmarking function that just calls array.sort(), and construct an array of the proper kind in the setup function. Then we wouldn\u0027t have to construct all array kinds each time and the code may be a bit simpler.\n\nDon\u0027t have a very strong opinion on this though..",
+      "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc78567e_a253f095",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-10T14:42:39Z",
+      "side": 1,
+      "message": "Might be a good idea to split these up as well as Peter suggested in the other CL https://chromium-review.googlesource.com/c/v8/v8/+/1000774/2/test/js-perf-test/JSTests.json.",
+      "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
