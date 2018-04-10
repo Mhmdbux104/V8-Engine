@@ -34,6 +34,7 @@ MORE_VARIANTS = [
   "stress_background_compile",
   "stress_incremental_marking",
   "wasm_traps",
+  "liftoff",
 ]
 
 VARIANT_ALIASES = {
