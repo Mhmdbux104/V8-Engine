@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "69834211_1c4a9c10",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-10T10:20:38Z",
+      "side": 1,
+      "message": "We need to force allocation in OLD_SPACE for WeakArrayList because currently we are not clearing recorded weak references that die during scavenge in UpdateWeakReferencesAfterScavenge.",
+      "range": {
+        "startLine": 90,
+        "startChar": 60,
+        "endLine": 90,
+        "endChar": 69
+      },
+      "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b32b028_5c9d0e20",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1851,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-10T10:20:38Z",
+      "side": 1,
+      "message": "Nit: DCHECK_GE",
+      "range": {
+        "startLine": 1851,
+        "startChar": 2,
+        "endLine": 1851,
+        "endChar": 8
+      },
+      "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc4bad00_1ac94e7f",
         "filename": "src/objects-body-descriptors-inl.h",
         "patchSetId": 10
@@ -87,6 +133,29 @@
         "startChar": 35,
         "endLine": 319,
         "endChar": 41
+      },
+      "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab516047_f356d3f1",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-10T10:20:38Z",
+      "side": 1,
+      "message": "Is this used?",
+      "range": {
+        "startLine": 324,
+        "startChar": 1,
+        "endLine": 324,
+        "endChar": 36
       },
       "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
