@@ -1,0 +1,243 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f8e255b_4b33cc90",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-10T09:46:07Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be \"-1 - index\"?\nThe index is being computed as \"-1 - i\", and \"-1 - (-1 - i)\" would be \"i\" again.",
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69a5235e_559cfb72",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-10T09:46:07Z",
+      "side": 1,
+      "message": "Maybe put \"DCHECK(mapping_.empty())\" here.",
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e075a91e_cf321ee7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-10T09:46:07Z",
+      "side": 1,
+      "message": "I would prefer the actual type here.",
+      "range": {
+        "startLine": 401,
+        "startChar": 4,
+        "endLine": 401,
+        "endChar": 8
+      },
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d0f99c8_79cdb672",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-10T09:46:07Z",
+      "side": 1,
+      "message": "You can just use \"caller_instance-\u003emodule()\".",
+      "range": {
+        "startLine": 401,
+        "startChar": 34,
+        "endLine": 403,
+        "endChar": 48
+      },
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f7c865d_0122f8bd",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-10T09:46:07Z",
+      "side": 1,
+      "message": "Revert this condition (if (!\u003d) continue) and you save one level of nesting.",
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a08f96d_350e610d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-10T09:46:07Z",
+      "side": 1,
+      "message": "I would prefer hoisting this computation out of the loop, even though it should be cheap and could potentially be hoisted by the compiler.",
+      "range": {
+        "startLine": 428,
+        "startChar": 29,
+        "endLine": 428,
+        "endChar": 76
+      },
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf585896_1bbb251e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-10T09:46:07Z",
+      "side": 1,
+      "message": "Same: Revert condition to save one level of nesting.",
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbbd478d_b369d7a1",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-10T09:46:07Z",
+      "side": 1,
+      "message": "Either remove or use TRACE_LAZY.",
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "528a97e0_23ea07b5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-10T09:46:07Z",
+      "side": 1,
+      "message": "Either remove or use TRACE_LAZY.",
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05d515c9_bcb726e1",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-10T09:46:07Z",
+      "side": 1,
+      "message": "This can be an unordered_map, for performance reasons.",
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bd398ad_27dd099f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-10T09:46:07Z",
+      "side": 1,
+      "message": "Can\u0027t we just put the IndirectPatcher on the NativeModule, as a unique_ptr?",
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce0670d2_961137fc",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-10T09:46:07Z",
+      "side": 1,
+      "message": "For wasm, this is (currently) not being used. Would it make sense to allocate it lazily?",
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05b8828f_a52c0aa1",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-10T09:46:07Z",
+      "side": 1,
+      "message": "You could save some indentation by reversing this condition, and just putting \"return code\" in the body.",
+      "revId": "15338ef496b4d828222e3e5c8972dcfd9fc13d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
