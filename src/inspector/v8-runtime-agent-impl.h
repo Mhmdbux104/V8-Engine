@@ -64,6 +64,7 @@ class V8RuntimeAgentImpl : public protocol::Runtime::Backend {
                 Maybe<int> executionContextId, Maybe<bool> returnByValue,
                 Maybe<bool> generatePreview, Maybe<bool> userGesture,
                 Maybe<bool> awaitPromise, Maybe<bool> throwOnSideEffect,
+                Maybe<double> timeout,
                 std::unique_ptr<EvaluateCallback>) override;
   void awaitPromise(const String16& promiseObjectId, Maybe<bool> returnByValue,
                     Maybe<bool> generatePreview,
@@ -117,6 +118,8 @@ class V8RuntimeAgentImpl : public protocol::Runtime::Backend {
   void messageAdded(V8ConsoleMessage*);
   bool enabled() const { return m_enabled; }
 
+  void terminateEvaluationIfStillRunning(int id);
+
  private:
   bool reportMessage(V8ConsoleMessage*, bool generatePreview);
 
@@ -127,6 +130,8 @@ class V8RuntimeAgentImpl : public protocol::Runtime::Backend {
   bool m_enabled;
   protocol::HashMap<String16, std::unique_ptr<v8::Global<v8::Script>>>
       m_compiledScripts;
+  int m_lastEvaluationId = 0;
+  std::unordered_set<int> m_runningEvaluations;
 
   DISALLOW_COPY_AND_ASSIGN(V8RuntimeAgentImpl);
 };
