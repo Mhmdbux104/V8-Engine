@@ -22,6 +22,30 @@
       "revId": "3288938d12bcc9194b801f737114ef25505fe5e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c0f5e8a_5e112a8b",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1724,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-04-10T12:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "105d936a_14544aec",
+      "range": {
+        "startLine": 1724,
+        "startChar": 9,
+        "endLine": 1724,
+        "endChar": 15
+      },
+      "revId": "3288938d12bcc9194b801f737114ef25505fe5e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
