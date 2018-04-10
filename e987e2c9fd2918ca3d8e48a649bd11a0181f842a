@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbda7ff7_57b33109",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-04-10T13:57:17Z",
+      "side": 1,
+      "message": "use ternary operation here:\n\nlet thisArg: Object \u003d arguments.length \u003e 1 ? arguments[1] : undefined;",
+      "range": {
+        "startLine": 355,
+        "startChar": 28,
+        "endLine": 355,
+        "endChar": 37
+      },
+      "revId": "e987e2c9fd2918ca3d8e48a649bd11a0181f842a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
