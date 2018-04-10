@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf963fe7_e7b15b5f",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-04-10T02:48:47Z",
+      "side": 1,
+      "message": "Nit: the Set/Array/Map additions can be added to the existing sections above",
+      "range": {
+        "startLine": 846,
+        "startChar": 11,
+        "endLine": 846,
+        "endChar": 19
+      },
+      "revId": "abb2f7ba98f9068b964480b72e9b0c7464912fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
