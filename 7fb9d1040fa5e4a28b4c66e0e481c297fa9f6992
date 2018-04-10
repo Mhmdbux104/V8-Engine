@@ -16,6 +16,24 @@
       "revId": "7fb9d1040fa5e4a28b4c66e0e481c297fa9f6992",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90fea27a_cbf72295",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-04-10T00:51:57Z",
+      "side": 1,
+      "message": "I had it one of my earlier versions, but figured it was a little non-intuitive to read based on having to say which type of register to use, but makes sense given that they\u0027re doing almost the same thing. I\u0027ve updated the latest patch to use combined macros to compare, can keep if it\u0027s better this way.",
+      "parentUuid": "61819a02_d7e905f9",
+      "revId": "7fb9d1040fa5e4a28b4c66e0e481c297fa9f6992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
