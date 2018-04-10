@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe9bf19a_58cb5671",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-10T09:36:01Z",
+      "side": 1,
+      "message": "This should be capacity.",
+      "range": {
+        "startLine": 89,
+        "startChar": 50,
+        "endLine": 89,
+        "endChar": 56
+      },
+      "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc4bad00_1ac94e7f",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-10T09:36:01Z",
+      "side": 1,
+      "message": "The length of ArrayList is a Smi so it is safe to visit it.\nThere is no need to specialize on the header size, just use the existing body descriptor renamed to WeakArrayBodyDescriptor.",
+      "range": {
+        "startLine": 288,
+        "startChar": 11,
+        "endLine": 288,
+        "endChar": 25
+      },
+      "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14f2204c_1933eb47",
+        "filename": "src/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3016,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-10T09:36:01Z",
+      "side": 1,
+      "message": "Let\u0027s use a single visitor id for weak fixed array and weak array list: kVisitWeakArray because they can use the same body descriptor.",
+      "range": {
+        "startLine": 3016,
+        "startChar": 13,
+        "endLine": 3016,
+        "endChar": 32
+      },
+      "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3c9e6e3_4c726451",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-10T09:36:01Z",
+      "side": 1,
+      "message": "This should be \u0027capacity\u0027. Can we call it SizeForCapacity to avoid potential bugs?",
+      "range": {
+        "startLine": 319,
+        "startChar": 35,
+        "endLine": 319,
+        "endChar": 41
+      },
+      "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b04b6980_0c67e283",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-10T09:36:01Z",
+      "side": 1,
+      "message": "kMaxCapacity?",
+      "range": {
+        "startLine": 342,
+        "startChar": 19,
+        "endLine": 342,
+        "endChar": 29
+      },
+      "revId": "c0c5482139f13deb232f2a41f016f81a836798d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
