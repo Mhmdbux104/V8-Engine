@@ -22,6 +22,30 @@
       "revId": "846bb64cd948975a1e7dde63d7ed3ec67adb9235",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75bcf8b6_f879fe86",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-04-10T05:14:49Z",
+      "side": 1,
+      "message": "Thanks for reminding. I firstly use the definition in https://github.com/WebAssembly/simd/blob/master/proposals/simd/SIMD.md#boolean-horizontal-reductions, but after checking the arm and mips implementation I think -1 is better here.\nDone.",
+      "parentUuid": "c5b21c43_bc53809e",
+      "range": {
+        "startLine": 1206,
+        "startChar": 65,
+        "endLine": 1206,
+        "endChar": 66
+      },
+      "revId": "846bb64cd948975a1e7dde63d7ed3ec67adb9235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
