@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0dca98a_3994f3c4",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-10T09:53:36Z",
+      "side": 1,
+      "message": "nit: The word \"stub\" here is ambiguous, how about \"non-JavaScript continuations\" or something similar instead?",
+      "range": {
+        "startLine": 1459,
+        "startChar": 67,
+        "endLine": 1459,
+        "endChar": 72
+      },
+      "revId": "5f7a820d7311216207072f9900f5af4628780760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53174fcf_907597d2",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1731,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-10T09:53:36Z",
+      "side": 1,
+      "message": "nit: Lets not add the explanation why this slot exist to the printout, having it in the comment is good enough IMHO.",
+      "range": {
+        "startLine": 1731,
+        "startChar": 34,
+        "endLine": 1731,
+        "endChar": 63
+      },
+      "revId": "5f7a820d7311216207072f9900f5af4628780760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0aa0757_8fad370a",
+        "filename": "src/frame-constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-10T09:53:36Z",
+      "side": 1,
+      "message": "nit: Lets drop the empty newline for readability.",
+      "range": {
+        "startLine": 256,
+        "startChar": 1,
+        "endLine": 258,
+        "endChar": 78
+      },
+      "revId": "5f7a820d7311216207072f9900f5af4628780760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
