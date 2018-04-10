@@ -16,6 +16,24 @@
       "revId": "f6161fd1b76de811090827cb94641c625f9570b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b9c0689_2cda32fb",
+        "filename": "test/js-perf-test/Strings/string-matchAll.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-04-10T03:24:12Z",
+      "side": 1,
+      "message": "I found this a bit easier to isolate performance issues.\nInstead of one single score...\n\n\n\u003e\u003e\u003e Running suite: JSTests/Strings/StringMatchAll\n\u003e\u003e\u003e Stdout (#1):\nStringMatchAll-Strings(Score): 776\n\n\n... you get the breakdown with one per suite...\n\n\n\u003e\u003e\u003e Running suite: JSTests/Strings/StringMatchAll\n\u003e\u003e\u003e Stdout (#1):\nStringMatchAllBuiltinRegExpIteratorCreation-Strings(Score): 11568\nStringMatchAllBuiltinStringIteratorCreation-Strings(Score): 13552\nStringMatchAllBuiltinString-Strings(Score): 389\nStringMatchAllManualString-Strings(Score): 448\nStringMatchAllBuiltinRegExp-Strings(Score): 388\nStringMatchAllManualRegExp-Strings(Score): 451\nStringMatchAllBuiltinZeroWidth-Strings(Score): 123\nStringMatchAllBuiltinZeroWidthUnicode-Strings(Score): 120\n\n\nI was following this style of breakdown from the StringSubstring benchmarks.\nLet me know if you\u0027d rather have a single rolled up score.\n\nThanks.",
+      "parentUuid": "3c61629c_9d8db3f7",
+      "revId": "f6161fd1b76de811090827cb94641c625f9570b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
