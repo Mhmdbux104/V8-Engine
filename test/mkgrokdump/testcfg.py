@@ -16,7 +16,8 @@ class TestSuite(testsuite.TestSuite):
     super(TestSuite, self).__init__(*args, **kwargs)
 
     v8_path = os.path.dirname(os.path.dirname(os.path.abspath(self.root)))
-    self.expected_path = os.path.join(v8_path, 'tools', 'v8heapconst.py')
+    self.expected_path_default = os.path.join(v8_path, 'tools', 'v8heapconst.py')
+    self.expected_path_embedded = os.path.join(v8_path, 'tools', 'v8heapconst_embedded.py')
 
   def ListTests(self):
     test = self._create_test(SHELL)
@@ -41,7 +42,9 @@ class TestCase(testcase.TestCase):
 
   @property
   def output_proc(self):
-    return mkgrokdump.OutProc(self.expected_outcomes, self.suite.expected_path)
+    return mkgrokdump.OutProc(self.expected_outcomes,
+                              self.suite.expected_path_default,
+                              self.suite.expected_path_embedded)
 
 
 def GetSuite(*args, **kwargs):
