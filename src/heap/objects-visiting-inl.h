@@ -56,6 +56,8 @@ ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit(Map* map,
       return visitor->VisitStruct(map, object);
     case kVisitFreeSpace:
       return visitor->VisitFreeSpace(map, FreeSpace::cast(object));
+    case kVisitWeakArray:
+      return visitor->VisitWeakArray(map, object);
     case kVisitorIdCount:
       UNREACHABLE();
   }
@@ -189,6 +191,15 @@ int NewSpaceVisitor<ConcreteVisitor>::VisitJSApiObject(Map* map,
                                                        JSObject* object) {
   ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
   return visitor->VisitJSObject(map, object);
+}
+
+template <typename ResultType, typename ConcreteVisitor>
+ResultType HeapVisitor<ResultType, ConcreteVisitor>::VisitWeakArray(
+    Map* map, HeapObject* object) {
+  ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
+  int size = WeakArrayBodyDescriptor::SizeOf(map, object);
+  WeakArrayBodyDescriptor::IterateBody(map, object, size, visitor);
+  return size;
 }
 
 }  // namespace internal
