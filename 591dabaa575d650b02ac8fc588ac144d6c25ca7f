@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "df45412e_8fe9d1c4",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1211945
+      },
+      "writtenOn": "2018-04-10T07:44:02Z",
+      "side": 1,
+      "message": "Okay, that explains the problem... Well, if situation is like that, we will go with adding functionality inside Load/Store and add additional bool is_mem{Load/Store} as parameter.",
+      "parentUuid": "621c6474_c7252f2e",
+      "revId": "591dabaa575d650b02ac8fc588ac144d6c25ca7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6892d2ff_ea6f0e2c",
         "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
         "patchSetId": 3
