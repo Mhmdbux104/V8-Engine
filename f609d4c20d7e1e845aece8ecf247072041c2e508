@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7efed56_61f67827",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2018-04-10T10:42:43Z",
+      "side": 1,
+      "message": "The temp register destination for this store holds a flag indicating that the store was successful, so it\u0027s a 32-bit result register for both 32-bit and 64-bit stores. If this works for all locations in which this macro is used, it might be clearer to keep this as TempRegister32.\n\nSimilarly for COMPARE_EXCHANGE and BINOP, below.",
+      "revId": "f609d4c20d7e1e845aece8ecf247072041c2e508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
