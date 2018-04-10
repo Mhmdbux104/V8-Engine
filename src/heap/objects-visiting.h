@@ -56,7 +56,8 @@ class JSWeakCollection;
   V(TransitionArray)             \
   V(WasmInstanceObject)          \
   V(WeakCell)                    \
-  V(WeakFixedArray)
+  V(WeakFixedArray)              \
+  V(WeakArrayList)
 
 // The base class for visitors that need to dispatch on object type. The default
 // behavior of all visit functions is to iterate body of the given object using

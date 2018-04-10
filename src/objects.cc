@@ -3012,6 +3012,9 @@ VisitorId Map::GetVisitorId(Map* map) {
     case WEAK_FIXED_ARRAY_TYPE:
       return kVisitWeakFixedArray;
 
+    case WEAK_ARRAY_LIST_TYPE:
+      return kVisitWeakArrayList;
+
     case FIXED_DOUBLE_ARRAY_TYPE:
       return kVisitFixedDoubleArray;
 
@@ -10344,6 +10347,18 @@ Handle<FixedArray> EnsureSpaceInFixedArray(Handle<FixedArray> array,
   return array;
 }
 
+Handle<WeakArrayList> EnsureSpaceInWeakArrayList(Handle<WeakArrayList> array,
+                                                 int new_length) {
+  int capacity = array->capacity();
+  if (capacity < new_length) {
+    Isolate* isolate = array->GetIsolate();
+    new_length = new_length + Max(new_length / 2, 2);
+    int grow_by = new_length - capacity;
+    array = isolate->factory()->CopyWeakArrayListAndGrow(array, grow_by);
+  }
+  return array;
+}
+
 }  // namespace
 
 // static
@@ -10352,10 +10367,37 @@ Handle<ArrayList> ArrayList::EnsureSpace(Handle<ArrayList> array, int length) {
   auto ret = EnsureSpaceInFixedArray(array, kFirstIndex + length);
   if (empty) {
     ret->set_map_no_write_barrier(array->GetHeap()->array_list_map());
-
     Handle<ArrayList>::cast(ret)->SetLength(0);
   }
   return Handle<ArrayList>::cast(ret);
+}
+
+// static
+Handle<WeakArrayList> WeakArrayList::Add(Handle<WeakArrayList> array,
+                                         Handle<HeapObject> obj1, Smi* obj2) {
+  int length = array->length();
+  array = EnsureSpace(array, length + 2);
+  // Check that GC didn't remove elements from the array.
+  DCHECK_EQ(array->length(), length);
+  array->Set(length, HeapObjectReference::Weak(*obj1));
+  array->Set(length + 1, MaybeObject::FromSmi(obj2));
+  array->set_length(length + 2);
+  return array;
+}
+
+bool WeakArrayList::IsFull() { return length() == capacity(); }
+
+// static
+Handle<WeakArrayList> WeakArrayList::EnsureSpace(Handle<WeakArrayList> array,
+                                                 int length) {
+  const bool empty = (array->capacity() == 0);
+  auto ret = EnsureSpaceInWeakArrayList(array, length);
+  if (empty) {
+    ret->set_map_no_write_barrier(array->GetHeap()->weak_array_list_map());
+
+    ret->set_length(0);
+  }
+  return ret;
 }
 
 Handle<RegExpMatchInfo> RegExpMatchInfo::ReserveCaptures(
