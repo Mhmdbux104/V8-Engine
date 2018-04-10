@@ -16,6 +16,24 @@
       "revId": "5994c4b32232ceffca80b21e5dab0f9d6e52655f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eca9dc89_08c44c68",
+        "filename": "test/js-perf-test/TypedArrays/sort.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-04-10T12:40:32Z",
+      "side": 1,
+      "message": "They won\u0027t actually be run in parallel, just sequentially in different processes. Plus, \u0027load()\u0027 in d8 is extremely low-tech: It basically acts as if you copy-pasted the contents of the loaded file into the current file at the site of the load(). So this is fine.",
+      "parentUuid": "74094c60_5c6f4d78",
+      "revId": "5994c4b32232ceffca80b21e5dab0f9d6e52655f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
