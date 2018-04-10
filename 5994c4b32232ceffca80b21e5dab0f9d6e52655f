@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "2449c737_42769df4",
+        "filename": "test/js-perf-test/TypedArrays/sort.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-10T14:30:18Z",
+      "side": 1,
+      "message": "Nit: Just inline this above in CreateBenchmarks?",
+      "revId": "5994c4b32232ceffca80b21e5dab0f9d6e52655f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1612bbba_7c9dcdbd",
+        "filename": "test/js-perf-test/TypedArrays/sort.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-10T14:30:18Z",
+      "side": 1,
+      "message": "Nit: Could also be const.",
+      "revId": "5994c4b32232ceffca80b21e5dab0f9d6e52655f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74094c60_5c6f4d78",
         "filename": "test/js-perf-test/TypedArrays/sort.js",
         "patchSetId": 3
@@ -52,6 +86,40 @@
       "revId": "5994c4b32232ceffca80b21e5dab0f9d6e52655f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6368dfc4_4099b756",
+        "filename": "test/js-perf-test/TypedArrays/sort.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-10T14:30:18Z",
+      "side": 1,
+      "message": "Nit: Could be inlined at the call site. And what about\n\n new constructor(initialLargeArray)\n\n+ removal of initialLargeFloat64Array?",
+      "revId": "5994c4b32232ceffca80b21e5dab0f9d6e52655f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22a7454b_1181b654",
+        "filename": "test/js-perf-test/TypedArrays/sort.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-10T14:30:18Z",
+      "side": 1,
+      "message": "This if should probably be outside the closure:\n\n  if (...) {\n    return () \u003d\u003e array_to_sort.sort();\n  } else {\n    for (...) ...\n  }\n\nWhat about creating two distinct \u0027CreateSortFn...\u0027 functions, one taking no args, and one taking two? Then we wouldn\u0027t have for...of iteration within the benching function.",
+      "revId": "5994c4b32232ceffca80b21e5dab0f9d6e52655f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
