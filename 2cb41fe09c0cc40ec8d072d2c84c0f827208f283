@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7a803a3_bc501ce6",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-04-10T11:08:32Z",
+      "side": 1,
+      "message": "Why not Object? JSCalls can return smis too.\n\nI\u0027d expect to see these definitions in CodeAssembler.",
+      "range": {
+        "startLine": 381,
+        "startChar": 8,
+        "endLine": 381,
+        "endChar": 18
+      },
+      "revId": "2cb41fe09c0cc40ec8d072d2c84c0f827208f283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91669cdc_92fc6ae9",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-04-10T11:08:32Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "2cb41fe09c0cc40ec8d072d2c84c0f827208f283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
