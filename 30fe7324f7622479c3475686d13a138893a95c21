@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7826d21d_a5684ed8",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-10T10:25:40Z",
+      "side": 1,
+      "message": "Hm, I see. That\u0027s unfortunate, but I don\u0027t see another solution.",
+      "parentUuid": "b8cc6278_8046531c",
+      "revId": "30fe7324f7622479c3475686d13a138893a95c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07182bfb_fedf2bf7",
         "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
         "patchSetId": 1
@@ -174,6 +192,24 @@
       "revId": "30fe7324f7622479c3475686d13a138893a95c21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e78e759_1aab6c30",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-10T10:25:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c721ac01_a40c99b2",
+      "revId": "30fe7324f7622479c3475686d13a138893a95c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
