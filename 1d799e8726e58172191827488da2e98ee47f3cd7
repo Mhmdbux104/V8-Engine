@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89fe1072_ce8e315c",
+        "filename": "src/compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-04-10T04:12:19Z",
+      "side": 1,
+      "message": "I don\u0027t have all the context on this CL, so apologies if this had already been discussed: Is there a particular reason why we cannot put the interpreter_data onto the code object (i.e. somewhere in the header or as a special embedded object pointer)? That way we wouldn\u0027t need to introduce all these changes which are necessary to support both InterpreterData and BytecodeArray in the SharedFunctionInfo::bytecode_array slot.",
+      "revId": "1d799e8726e58172191827488da2e98ee47f3cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
