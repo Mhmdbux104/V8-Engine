@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "513bfb77_0dbf5c04",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1388,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-10T18:28:34Z",
+      "side": 1,
+      "message": "Can we have a comment what this is?",
+      "range": {
+        "startLine": 1383,
+        "startChar": 4,
+        "endLine": 1388,
+        "endChar": 55
+      },
+      "revId": "45e372ecb7b9173aa1e3fbfe4c451a555a84f66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2f3cd16_0a47c07b",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-10T18:28:34Z",
+      "side": 1,
+      "message": "Is this actually used in case of stepping? If not, I prefer pushing some sentinel value, e.g. the_hole, and asserting in Runtime_DebugOnFunctionCall that we see this value iff we are stepping.",
+      "range": {
+        "startLine": 551,
+        "startChar": 0,
+        "endLine": 552,
+        "endChar": 21
+      },
+      "revId": "45e372ecb7b9173aa1e3fbfe4c451a555a84f66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "225396a5_8ae3ab51",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2378,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-10T18:28:34Z",
+      "side": 1,
+      "message": "The control flow here is a bit confusing. The fact that HasNoSideEffect is stateful complicates things. Can we refactor this a bit? What I would like to see is a SharedFunctionInfo::GetSideEffectState(), which returns a SideEffectState value.\n\nInternally, it would do the computation and cache the value on two bits, which can represent:\n- Not computed, i.e. cache is not initialized\n- Has no side effects\n- Has side effect\n- Requires runtime check, which, if bytecode array exists, means that we have to instrument (kRequiresRuntimeChecks), and if bytecode array does not exist, we have to check whether the receiver is a temporary object (kHasNoSideEffectOnTemporaryObjects).\n\nThat also cleans up with the many side-effect check related flags that we expose on SharedFunctionInfo.\n\nWDYT?",
+      "range": {
+        "startLine": 2378,
+        "startChar": 27,
+        "endLine": 2378,
+        "endChar": 42
+      },
+      "revId": "45e372ecb7b9173aa1e3fbfe4c451a555a84f66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "482c50cb_5fff68b7",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-10T18:28:34Z",
+      "side": 1,
+      "message": "Let\u0027s make this a MaybeHandle",
+      "range": {
+        "startLine": 349,
+        "startChar": 30,
+        "endLine": 349,
+        "endChar": 44
+      },
+      "revId": "45e372ecb7b9173aa1e3fbfe4c451a555a84f66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
