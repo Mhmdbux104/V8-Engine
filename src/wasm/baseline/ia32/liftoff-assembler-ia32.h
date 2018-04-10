@@ -1269,6 +1269,11 @@ void LiftoffAssembler::DeallocateStackSlot(uint32_t size) {
   add(esp, Immediate(size));
 }
 
+Register LiftoffAssembler::GetNoParameterRegister() {
+  // TODO(kimanh): dummy register. Where was the parameter list?
+  return edi;
+}
+
 #undef REQUIRE_CPU_FEATURE
 
 }  // namespace wasm

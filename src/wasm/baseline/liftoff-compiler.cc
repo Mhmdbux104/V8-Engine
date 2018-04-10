@@ -216,6 +216,28 @@ class LiftoffCompiler {
     }
   }
 
+  uint32_t CollectReservedRegsForParameter(ValueType type, uint32_t input_idx,
+                                           LiftoffRegList& pinned) {
+    const int num_lowered_params = 1 + needs_reg_pair(type);
+    RegClass rc = num_lowered_params == 1 ? reg_class_for(type) : kGpReg;
+
+    for (int pair_idx = 0; pair_idx < num_lowered_params; ++pair_idx) {
+      compiler::LinkageLocation param_loc =
+          descriptor_->GetInputLocation(input_idx + pair_idx);
+      if (param_loc.IsRegister()) {
+        DCHECK(!param_loc.IsAnyRegister());
+        int reg_code = param_loc.AsRegister();
+        RegList cache_regs = rc == kGpReg ? kLiftoffAssemblerGpCacheRegs
+                                          : kLiftoffAssemblerFpCacheRegs;
+        if (cache_regs & (1 << reg_code)) {
+          LiftoffRegister in_reg = LiftoffRegister::from_code(rc, reg_code);
+          pinned.set(in_reg);
+        }
+      }
+    }
+    return num_lowered_params;
+  }
+
   // Returns the number of inputs processed (1 or 2).
   uint32_t ProcessParameter(ValueType type, uint32_t input_idx) {
     const int num_lowered_params = 1 + needs_reg_pair(type);
@@ -275,21 +297,35 @@ class LiftoffCompiler {
 
   // Inserts a check whether the optimized version of this code already exists.
   // If so, it redirects execution to the optimized code.
-  void JumpToOptimizedCodeIfExisting() {
-    // Check whether we have an optimized function before
-    // continuing to execute the Liftoff-compiled code.
-    // TODO(clemensh): Reduce number of temporary registers.
-    LiftoffRegList pinned;
-    LiftoffRegister wasm_code_addr =
-        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+  void JumpToOptimizedCodeIfExisting(LiftoffRegList pinned) {
+    // {regs_to_restore} keeps all registers that we need
+    // to restore after this prologue.
+    LiftoffRegList regs_to_restore;
+
+    // Retrieve {num_regs_required} general purpose registers for the prologue.
+    uint32_t num_regs_required = 2;
+    uint32_t num_unused_regs = __ GetNumUnusedRegisters(kGpReg, pinned);
+
+    // Push as many gp registers as we need to the stack.
+    LiftoffRegList taken_gp_regs = kGpCacheRegList & pinned;
+    for (uint32_t i = 0; i < num_regs_required - num_unused_regs; ++i) {
+      LiftoffRegister reg = taken_gp_regs.GetFirstRegSet();
+      regs_to_restore.set(reg);
+      taken_gp_regs.clear(reg);
+      pinned.clear(reg);
+    }
+    __ PushRegisters(regs_to_restore);
+
+    LiftoffRegister tmp = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LiftoffRegister target_code_addr =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
-    LiftoffRegister code_start_address =
-        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+
+    // We need one register to keep the address of the optimized
+    // code that is not used to keep parameters.
+    Register jump_target_address = __ GetNoParameterRegister();
 
     // Get the current code's target address ({instructions_.start()}).
-    __ ComputeCodeStartAddress(code_start_address.gp());
-
+    //__ ComputeCodeStartAddress(code_start_address.gp());
     static LoadType kPointerLoadType =
         LoadType::ForValueType(LiftoffAssembler::kWasmIntPtr);
     using int_t = std::conditional<kPointerSize == 8, uint64_t, uint32_t>::type;
@@ -299,21 +335,28 @@ class LiftoffCompiler {
                     WasmValue(reinterpret_cast<int_t>(code_table_entry_)),
                     RelocInfo::WASM_CODE_TABLE_ENTRY);
     // Load the corresponding WasmCode*.
-    __ Load(wasm_code_addr, target_code_addr.gp(), Register::no_reg(), 0,
-            kPointerLoadType, pinned);
+    __ Load(tmp, target_code_addr.gp(), Register::no_reg(), 0, kPointerLoadType,
+            pinned);
     // Load its target address ({instuctions_.start()}).
-    __ Load(target_code_addr, wasm_code_addr.gp(), Register::no_reg(),
+    __ Load(target_code_addr, tmp.gp(), Register::no_reg(),
             WasmCode::kInstructionStartOffset, kPointerLoadType, pinned);
+    __ Move(jump_target_address, target_code_addr.gp(),
+            LiftoffAssembler::kWasmIntPtr);
+    __ ComputeCodeStartAddress(tmp.gp());
 
     // If the current code's target address is the same as the
     // target address of the stored WasmCode, then continue executing, otherwise
     // jump to the updated WasmCode.
     Label cont;
     __ emit_cond_jump(kEqual, &cont, LiftoffAssembler::kWasmIntPtr,
-                      target_code_addr.gp(), code_start_address.gp());
+                      jump_target_address, tmp.gp());
+
+    if (!regs_to_restore.is_empty()) __ PopRegisters(regs_to_restore);
     __ LeaveFrame(StackFrame::WASM_COMPILED);
-    __ emit_jump(target_code_addr.gp());
+    __ emit_jump(jump_target_address);
     __ bind(&cont);
+
+    if (!regs_to_restore.is_empty()) __ PopRegisters(regs_to_restore);
   }
 
   void StartFunctionBody(Decoder* decoder, Control* block) {
@@ -342,6 +385,20 @@ class LiftoffCompiler {
     DCHECK(instance_loc.IsRegister());
     DCHECK(!instance_loc.IsAnyRegister());
     Register instance_reg = Register::from_code(instance_loc.AsRegister());
+
+    if (FLAG_wasm_tier_up) {
+      // Collect all registers that are allocated on function entry.
+      LiftoffRegList taken_pinned;
+      taken_pinned.set(instance_reg);
+
+      uint32_t input_idx = kInstanceParameterIndex + 1;
+      for (uint32_t param_idx = 0; param_idx < num_params; ++param_idx) {
+        input_idx += CollectReservedRegsForParameter(__ local_type(param_idx),
+                                                     input_idx, taken_pinned);
+      }
+      JumpToOptimizedCodeIfExisting(taken_pinned);
+    }
+
     __ SpillInstance(instance_reg);
     // Input 0 is the code target, 1 is the instance. First parameter at 2.
     uint32_t input_idx = kInstanceParameterIndex + 1;
@@ -384,14 +441,6 @@ class LiftoffCompiler {
     StackCheck(0);
 
     DCHECK_EQ(__ num_locals(), __ cache_state()->stack_height());
-
-    // TODO(kimanh): if possible, we want to move this check further up,
-    // in order to avoid unnecessary overhead each time we enter
-    // a Liftoff-compiled function that will jump to a Turbofan-compiled
-    // function.
-    if (FLAG_wasm_tier_up) {
-      JumpToOptimizedCodeIfExisting();
-    }
   }
 
   void GenerateOutOfLineCode(OutOfLineCode& ool) {

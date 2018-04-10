@@ -317,6 +317,10 @@ void LiftoffAssembler::DeallocateStackSlot(uint32_t size) {
   BAILOUT("DeallocateStackSlot");
 }
 
+Register LiftoffAssembler::GetNoParameterRegister() {
+  BAILOUT("GetNoParameterRegister");
+}
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8

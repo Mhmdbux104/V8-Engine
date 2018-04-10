@@ -762,6 +762,10 @@ void LiftoffAssembler::DeallocateStackSlot(uint32_t size) {
   daddiu(sp, sp, size);
 }
 
+Register LiftoffAssembler::GetNoParameterRegister() {
+  BAILOUT("GetNoParameterRegister");
+}
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
