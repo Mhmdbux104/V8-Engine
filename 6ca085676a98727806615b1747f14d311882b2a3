@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b19d242_8b96ffaf",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2250,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-10T08:47:10Z",
+      "side": 1,
+      "message": "I suppose this is the fix and the rest is refactoring?",
+      "revId": "6ca085676a98727806615b1747f14d311882b2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
