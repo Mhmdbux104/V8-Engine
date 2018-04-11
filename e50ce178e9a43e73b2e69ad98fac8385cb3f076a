@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8d554e1f_37c231c3",
+        "filename": "test/js-perf-test/ArraySort/run.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-11T05:44:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b641828_08323638",
+      "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7433e1d5_4715d488",
         "filename": "test/js-perf-test/ArraySort/run.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "838cb3bf_519d7e14",
+        "filename": "test/js-perf-test/ArraySort/run.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-11T05:44:50Z",
+      "side": 1,
+      "message": "Leftover from copying. Removed now.",
+      "parentUuid": "7433e1d5_4715d488",
+      "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -89,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "9738920f_27f53e0c",
+        "filename": "test/js-perf-test/ArraySort/sort.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-11T05:44:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14bdd551_f4d76f88",
+      "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19536842_32185476",
         "filename": "test/js-perf-test/ArraySort/sort.js",
         "patchSetId": 2
@@ -124,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "4960b9ab_843ca662",
+        "filename": "test/js-perf-test/ArraySort/sort.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-11T05:44:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0587a39d_5d541636",
+      "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4218c659_eba573ed",
         "filename": "test/js-perf-test/ArraySort/sort.js",
         "patchSetId": 2
@@ -135,6 +207,24 @@
       "writtenOn": "2018-04-10T14:42:39Z",
       "side": 1,
       "message": "Note that Smi limits are different on 32-bit platforms, so this might not be a dictionary array on ia32.",
+      "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7dbc74f_5b3a10a0",
+        "filename": "test/js-perf-test/ArraySort/sort.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-11T05:44:50Z",
+      "side": 1,
+      "message": "Is there a runtime builtin I could use to query an appropriate value? Otherwise 2 ** 15 - 1 works locally for 64 bit and might also work for ia32?",
+      "parentUuid": "4218c659_eba573ed",
       "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -158,6 +248,24 @@
     },
     {
       "key": {
+        "uuid": "0bf0ba92_88888ce6",
+        "filename": "test/js-perf-test/ArraySort/sort.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-11T05:44:50Z",
+      "side": 1,
+      "message": "My $0.02: I would leave it for now. Adding additional benchmarks (using basic and \"element kind changing\" comparison functions) will most likely cause refactorings here.",
+      "parentUuid": "a3ea9189_665e89df",
+      "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc78567e_a253f095",
         "filename": "test/js-perf-test/JSTests.json",
         "patchSetId": 2
@@ -169,6 +277,24 @@
       "writtenOn": "2018-04-10T14:42:39Z",
       "side": 1,
       "message": "Might be a good idea to split these up as well as Peter suggested in the other CL https://chromium-review.googlesource.com/c/v8/v8/+/1000774/2/test/js-perf-test/JSTests.json.",
+      "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2ccf6e5_c915d80f",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-11T05:44:50Z",
+      "side": 1,
+      "message": "Agreed. Although I suggest we wait until we have to other Array.p.sort benchmarks as well, and decide the grouping/organization then.",
+      "parentUuid": "dc78567e_a253f095",
       "revId": "e50ce178e9a43e73b2e69ad98fac8385cb3f076a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
