@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6e5c9805_f121beeb",
+        "filename": "test/js-perf-test/TypedArrays/sort.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-11T07:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2449c737_42769df4",
+      "revId": "5994c4b32232ceffca80b21e5dab0f9d6e52655f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1612bbba_7c9dcdbd",
         "filename": "test/js-perf-test/TypedArrays/sort.js",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "5994c4b32232ceffca80b21e5dab0f9d6e52655f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00c44199_9361af87",
+        "filename": "test/js-perf-test/TypedArrays/sort.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-11T07:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1612bbba_7c9dcdbd",
+      "revId": "5994c4b32232ceffca80b21e5dab0f9d6e52655f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "d9424a24_68e0d19d",
+        "filename": "test/js-perf-test/TypedArrays/sort.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-11T07:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6368dfc4_4099b756",
+      "revId": "5994c4b32232ceffca80b21e5dab0f9d6e52655f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22a7454b_1181b654",
         "filename": "test/js-perf-test/TypedArrays/sort.js",
         "patchSetId": 3
@@ -120,6 +174,24 @@
       "revId": "5994c4b32232ceffca80b21e5dab0f9d6e52655f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a4f74d8_23172721",
+        "filename": "test/js-perf-test/TypedArrays/sort.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-11T07:07:03Z",
+      "side": 1,
+      "message": "As discussed, the if is lifted out of the lambda by creating 2 different lambdas depending on the argument.",
+      "parentUuid": "22a7454b_1181b654",
+      "revId": "5994c4b32232ceffca80b21e5dab0f9d6e52655f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
