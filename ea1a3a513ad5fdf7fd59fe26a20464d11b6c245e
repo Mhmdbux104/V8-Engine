@@ -22,6 +22,30 @@
       "revId": "ea1a3a513ad5fdf7fd59fe26a20464d11b6c245e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac36b8d6_d7f1481c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2251,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-04-11T11:07:47Z",
+      "side": 1,
+      "message": "No, because the caller will only be the main thread. To be in sync with UnprotectAndRegisterMemoryChunk we could take it - it would not induce measurable overhead.",
+      "parentUuid": "b0a33712_6898d01b",
+      "range": {
+        "startLine": 2251,
+        "startChar": 29,
+        "endLine": 2251,
+        "endChar": 34
+      },
+      "revId": "ea1a3a513ad5fdf7fd59fe26a20464d11b6c245e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
