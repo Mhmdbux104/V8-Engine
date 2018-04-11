@@ -45,6 +45,30 @@
       "revId": "abb2f7ba98f9068b964480b72e9b0c7464912fb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "206de361_e816d25e",
+        "filename": "test/debugger/debug/side-effect/debug-evaluate-no-side-effect-builtins.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-04-11T14:49:51Z",
+      "side": 1,
+      "message": "I reverted change of fails - I accidentally changed an order.\nThis methods should continue to fail on non temporary objects. I added separate test for temporary objects.",
+      "parentUuid": "887da314_254ac7fb",
+      "range": {
+        "startLine": 74,
+        "startChar": 56,
+        "endLine": 74,
+        "endChar": 59
+      },
+      "revId": "abb2f7ba98f9068b964480b72e9b0c7464912fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
