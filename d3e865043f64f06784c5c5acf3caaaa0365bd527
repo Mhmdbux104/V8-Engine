@@ -22,6 +22,47 @@
       "revId": "d3e865043f64f06784c5c5acf3caaaa0365bd527",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeb4e47e_d76f6155",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-11T14:11:19Z",
+      "side": 1,
+      "message": "Hard to decide. For some platforms we might want to use the stack space differently, for caching more values or something. I think I would prefer to keep it platform specific for now.",
+      "parentUuid": "162b6aa2_81e86230",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "d3e865043f64f06784c5c5acf3caaaa0365bd527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d160b6b5_a38f85fd",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-11T14:11:19Z",
+      "side": 1,
+      "message": "Can you add a comment explaining why we subtract the pointer size?",
+      "revId": "d3e865043f64f06784c5c5acf3caaaa0365bd527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
