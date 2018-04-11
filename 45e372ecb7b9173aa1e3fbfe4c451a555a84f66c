@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "1f599ed4_5c73a37c",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-11T05:09:50Z",
+      "side": 1,
+      "message": "Is this comment still up-to-date?",
+      "parentUuid": "a30bfea8_2b1d314e",
+      "range": {
+        "startLine": 551,
+        "startChar": 0,
+        "endLine": 552,
+        "endChar": 21
+      },
+      "revId": "45e372ecb7b9173aa1e3fbfe4c451a555a84f66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "225396a5_8ae3ab51",
         "filename": "src/debug/debug.cc",
         "patchSetId": 14
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "MaybeHandle\u003cHeapObject\u003e? Since it is always some kind of value on runtime_debug side.",
       "parentUuid": "482c50cb_5fff68b7",
+      "range": {
+        "startLine": 349,
+        "startChar": 30,
+        "endLine": 349,
+        "endChar": 44
+      },
+      "revId": "45e372ecb7b9173aa1e3fbfe4c451a555a84f66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca1db0d5_d5b73cc1",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-11T05:09:50Z",
+      "side": 1,
+      "message": "Never mind this comment. but let\u0027s not call this \"maybe_receiver\", just \"receiver\".",
+      "parentUuid": "cea09e6c_17659802",
       "range": {
         "startLine": 349,
         "startChar": 30,

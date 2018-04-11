@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d01caca_72d6f8eb",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-11T05:09:50Z",
+      "side": 1,
+      "message": "Can we push the_hole here too?",
+      "range": {
+        "startLine": 566,
+        "startChar": 12,
+        "endLine": 566,
+        "endChar": 19
+      },
+      "revId": "581e04f190a9192dd7a53c6768b21da3f7ed163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75aacb2c_99e36486",
+        "filename": "src/debug/arm64/debug-arm64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-11T05:09:50Z",
+      "side": 1,
+      "message": "Nice find btw.",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 10
+      },
+      "revId": "581e04f190a9192dd7a53c6768b21da3f7ed163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72c27abb_b3d1fc81",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2403,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-11T05:09:50Z",
+      "side": 1,
+      "message": "I wonder whether we need this enum value at all. We could merge this case with kRequiresRuntimeChecks and check shared-\u003ehas_bytecode_array(). We don\u0027t make this distinction DebugEvaluate::FunctionGetSideEffectState, and only introduce it later in GetSideEffectState.",
+      "range": {
+        "startLine": 2403,
+        "startChar": 29,
+        "endLine": 2403,
+        "endChar": 63
+      },
+      "revId": "581e04f190a9192dd7a53c6768b21da3f7ed163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee88af7d_e910eda9",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2414,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-11T05:09:50Z",
+      "side": 1,
+      "message": "Can we deduplicate this code with PerformSideEffectCheckAtBytecode?",
+      "range": {
+        "startLine": 2406,
+        "startChar": 6,
+        "endLine": 2414,
+        "endChar": 19
+      },
+      "revId": "581e04f190a9192dd7a53c6768b21da3f7ed163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dd2477d_11e55be7",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1674,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-11T05:09:50Z",
+      "side": 1,
+      "message": "Can we DCHECK here that debug_execution_mode is kBreakpoints? And DCHECK that maybe_receiver is the_hole?",
+      "range": {
+        "startLine": 1674,
+        "startChar": 6,
+        "endLine": 1674,
+        "endChar": 43
+      },
+      "revId": "581e04f190a9192dd7a53c6768b21da3f7ed163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c266861_12ede4b9",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1677,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-11T05:09:50Z",
+      "side": 1,
+      "message": "Let\u0027s DCHECK that the receiver is not the_hole before this call.",
+      "range": {
+        "startLine": 1677,
+        "startChar": 8,
+        "endLine": 1677,
+        "endChar": 70
+      },
+      "revId": "581e04f190a9192dd7a53c6768b21da3f7ed163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
