@@ -2289,6 +2289,8 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
           isolate, Builtins::kPromiseCapabilityDefaultResolve,
           factory->empty_string(), 1);
       info->set_native(true);
+      info->set_function_map_index(
+          Context::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX);
       native_context()->set_promise_capability_default_resolve_shared_fun(
           *info);
 
@@ -2296,6 +2298,8 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
           isolate, Builtins::kPromiseCapabilityDefaultReject,
           factory->empty_string(), 1);
       info->set_native(true);
+      info->set_function_map_index(
+          Context::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX);
       native_context()->set_promise_capability_default_reject_shared_fun(*info);
     }
 
