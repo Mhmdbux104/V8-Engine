@@ -1650,7 +1650,10 @@ void TurboAssembler::TruncateDoubleToIDelayed(Zone* zone, Register result,
   sub(sp, sp, Operand(kDoubleSize));  // Put input on stack.
   vstr(double_input, MemOperand(sp, 0));
 
-  CallStubDelayed(new (zone) DoubleToIStub(nullptr, result));
+  CallStubDelayed(new (zone) DoubleToIStub());
+  if (result != DoubleToIStub::destination()) {
+    mov(result, DoubleToIStub::destination());
+  }
 
   add(sp, sp, Operand(kDoubleSize));
   pop(lr);

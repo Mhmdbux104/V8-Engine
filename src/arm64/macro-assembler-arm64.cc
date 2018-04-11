@@ -2315,9 +2315,11 @@ void TurboAssembler::TruncateDoubleToIDelayed(Zone* zone, Register result,
   // If we fell through then inline version didn't succeed - call stub instead.
   Push(lr, double_input);
 
-  auto stub = new (zone) DoubleToIStub(nullptr, result);
   // DoubleToIStub preserves any registers it needs to clobber.
-  CallStubDelayed(stub);
+  CallStubDelayed(new (zone) DoubleToIStub());
+  if (result != DoubleToIStub::destination()) {
+    Mov(result, DoubleToIStub::destination());
+  }
 
   DCHECK_EQ(xzr.SizeInBytes(), double_input.SizeInBytes());
   Pop(xzr, lr);  // xzr to drop the double input on the stack.

@@ -46,6 +46,8 @@ namespace test_code_stubs_x64 {
 
 ConvertDToIFunc MakeConvertDToIFuncTrampoline(Isolate* isolate,
                                               Register destination_reg) {
+  CHECK_EQ(kScratchRegister, destination_reg);
+
   HandleScope handles(isolate);
 
   size_t allocated;
@@ -132,12 +134,8 @@ TEST(ConvertDToI) {
   RunAllTruncationTests(&ConvertDToICVersion);
 #endif
 
-  Register dest_registers[] = {rax, rbx, rcx, rdx, rsi, rdi, r8, r9};
-
-  for (size_t d = 0; d < sizeof(dest_registers) / sizeof(Register); d++) {
-    RunAllTruncationTests(
-        MakeConvertDToIFuncTrampoline(isolate, dest_registers[d]));
-  }
+  RunAllTruncationTests(
+      MakeConvertDToIFuncTrampoline(isolate, kScratchRegister));
 }
 
 }  // namespace test_code_stubs_x64
