@@ -213,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a9749937_60bf215d",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1674,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-11T07:01:53Z",
+      "side": 1,
+      "message": "I see. Let\u0027s at least DCHECK that we only step when debug execution mode is kBreakpoint.",
+      "parentUuid": "e6de3b9e_24bed5b7",
+      "range": {
+        "startLine": 1674,
+        "startChar": 6,
+        "endLine": 1674,
+        "endChar": 43
+      },
+      "revId": "581e04f190a9192dd7a53c6768b21da3f7ed163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c266861_12ede4b9",
         "filename": "src/runtime/runtime-debug.cc",
         "patchSetId": 17
@@ -248,6 +272,30 @@
       "side": 1,
       "message": "on arm, it looks like we sometimes pass hole as receiver to constructor functions..",
       "parentUuid": "0c266861_12ede4b9",
+      "range": {
+        "startLine": 1677,
+        "startChar": 8,
+        "endLine": 1677,
+        "endChar": 70
+      },
+      "revId": "581e04f190a9192dd7a53c6768b21da3f7ed163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "993b3a8e_873dcf1b",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1677,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-11T07:01:53Z",
+      "side": 1,
+      "message": "I see. Never mind then.",
+      "parentUuid": "56f6e62b_9f94a165",
       "range": {
         "startLine": 1677,
         "startChar": 8,
