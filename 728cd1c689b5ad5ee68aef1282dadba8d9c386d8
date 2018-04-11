@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f3c0278_f8aea581",
+        "filename": "DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-11T05:30:55Z",
+      "side": 1,
+      "message": "The reason this back merge had to be reverted is that there are more use sites of build_for_node here.",
+      "range": {
+        "startLine": 258,
+        "startChar": 52,
+        "endLine": 258,
+        "endChar": 74
+      },
+      "revId": "728cd1c689b5ad5ee68aef1282dadba8d9c386d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
