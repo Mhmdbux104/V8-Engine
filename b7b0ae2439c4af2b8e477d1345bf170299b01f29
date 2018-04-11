@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "6cb02532_41923624",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-11T12:43:01Z",
+      "side": 1,
+      "message": "Should we add a DCHECK here that kNoParamRegister is not in param_regs?",
+      "range": {
+        "startLine": 309,
+        "startChar": 41,
+        "endLine": 309,
+        "endChar": 57
+      },
+      "revId": "b7b0ae2439c4af2b8e477d1345bf170299b01f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9121321_6b4b0514",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-11T12:43:01Z",
+      "side": 1,
+      "message": "Is it guaranteed that GetFirstRegSet is not kNoParamRegister?",
+      "range": {
+        "startLine": 314,
+        "startChar": 42,
+        "endLine": 314,
+        "endChar": 56
+      },
+      "revId": "b7b0ae2439c4af2b8e477d1345bf170299b01f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c7841dd_5f6c9f37",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 6
@@ -13,6 +59,23 @@
       "writtenOn": "2018-04-11T11:54:20Z",
       "side": 1,
       "message": "I think we can just inline this. It\u0027s just a bit check, and \"param_regs.has(tmp)\" is just as expressive as \"using_param_reg\".",
+      "revId": "b7b0ae2439c4af2b8e477d1345bf170299b01f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f942ba92_6723d188",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-11T12:43:01Z",
+      "side": 1,
+      "message": "for readability the empty line should be before {bind} and not after {bind}.",
       "revId": "b7b0ae2439c4af2b8e477d1345bf170299b01f29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
