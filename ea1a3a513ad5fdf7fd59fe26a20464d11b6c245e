@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0a33712_6898d01b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2251,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-11T10:58:14Z",
+      "side": 1,
+      "message": "Do we need to acquire the mutex for this? (unprotected_memory_chunks_mutex_)",
+      "range": {
+        "startLine": 2251,
+        "startChar": 29,
+        "endLine": 2251,
+        "endChar": 34
+      },
+      "revId": "ea1a3a513ad5fdf7fd59fe26a20464d11b6c245e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
