@@ -137,6 +137,12 @@ class LiftoffAssembler : public TurboAssembler {
       return !available_regs.is_empty();
     }
 
+    uint32_t num_unused_registers(LiftoffRegList candidates,
+                                  LiftoffRegList pinned = {}) const {
+      LiftoffRegList available_regs = candidates & ~used_registers & ~pinned;
+      return available_regs.GetNumRegsSet();
+    }
+
     LiftoffRegister unused_register(RegClass rc,
                                     LiftoffRegList pinned = {}) const {
       if (kNeedI64RegPair && rc == kGpRegPair) {
@@ -292,6 +298,18 @@ class LiftoffAssembler : public TurboAssembler {
       return cache_state_.unused_register(candidates, pinned);
     }
     return SpillOneRegister(candidates, pinned);
+  }
+
+  uint32_t GetNumUnusedRegisters(RegClass rc, LiftoffRegList pinned = {}) {
+    if (kNeedI64RegPair && rc == kGpRegPair) {
+      LiftoffRegList candidates = kGpCacheRegList;
+      uint32_t num_unused =
+          cache_state_.num_unused_registers(candidates, pinned);
+      return num_unused / 2;
+    }
+    DCHECK(rc == kGpReg || rc == kFpReg);
+    LiftoffRegList candidates = GetCacheRegList(rc);
+    return cache_state_.num_unused_registers(candidates, pinned);
   }
 
   void DropStackSlot(VarState* slot) {
@@ -526,6 +544,9 @@ class LiftoffAssembler : public TurboAssembler {
   // Reserve space in the current frame, store address to space in {addr}.
   inline void AllocateStackSlot(Register addr, uint32_t size);
   inline void DeallocateStackSlot(uint32_t size);
+
+  // Returns a register that is never used for passing parameters.
+  inline Register GetNoParameterRegister();
 
   ////////////////////////////////////
   // End of platform-specific part. //
