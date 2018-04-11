@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "53e8d103_7cb6c293",
+        "filename": "test/js-perf-test/TypedArrays/sort.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-04-11T07:56:37Z",
+      "side": 1,
+      "message": "You don\u0027t need to update the copyright year in general, although of course use the current year in new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "5994c4b32232ceffca80b21e5dab0f9d6e52655f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32397086_22d31838",
+        "filename": "test/js-perf-test/TypedArrays/sort.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-04-11T07:56:37Z",
+      "side": 1,
+      "message": "This one ends in \"Array\" and the rest don\u0027t - I guess just pick one style here?",
+      "range": {
+        "startLine": 12,
+        "startChar": 22,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "5994c4b32232ceffca80b21e5dab0f9d6e52655f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2449c737_42769df4",
         "filename": "test/js-perf-test/TypedArrays/sort.js",
         "patchSetId": 3
