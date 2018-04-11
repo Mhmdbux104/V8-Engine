@@ -2434,6 +2434,42 @@ TEST(NativeFrameStackTrace) {
   profile->Delete();
 }
 
+TEST(JITLineInfoTable) {
+  i::JITLineInfoTable* info = new JITLineInfoTable();
+
+  // Newly created tables should be empty and return NoLineNumberInfo for any
+  // lookup.
+  CHECK(info->empty());
+  int no_info = v8::CpuProfileNode::kNoLineNumberInfo;
+  CHECK_EQ(no_info, info->GetSourceLineNumber(-2147483648));
+  CHECK_EQ(no_info, info->GetSourceLineNumber(0));
+  CHECK_EQ(no_info, info->GetSourceLineNumber(1));
+  CHECK_EQ(no_info, info->GetSourceLineNumber(9));
+  CHECK_EQ(no_info, info->GetSourceLineNumber(10));
+  CHECK_EQ(no_info, info->GetSourceLineNumber(11));
+  CHECK_EQ(no_info, info->GetSourceLineNumber(19));
+  CHECK_EQ(no_info, info->GetSourceLineNumber(20));
+  CHECK_EQ(no_info, info->GetSourceLineNumber(21));
+  CHECK_EQ(no_info, info->GetSourceLineNumber(100));
+
+  info->SetPosition(10, 1);
+  info->SetPosition(20, 2);
+  CHECK(!info->empty());
+
+  CHECK_EQ(1, info->GetSourceLineNumber(-2147483648));
+  CHECK_EQ(1, info->GetSourceLineNumber(0));
+  CHECK_EQ(1, info->GetSourceLineNumber(1));
+  CHECK_EQ(1, info->GetSourceLineNumber(9));
+  CHECK_EQ(1, info->GetSourceLineNumber(10));
+  CHECK_EQ(1, info->GetSourceLineNumber(11));
+  CHECK_EQ(1, info->GetSourceLineNumber(19));
+  CHECK_EQ(2, info->GetSourceLineNumber(20));
+  CHECK_EQ(2, info->GetSourceLineNumber(21));
+  CHECK_EQ(2, info->GetSourceLineNumber(100));
+
+  delete info;
+}
+
 }  // namespace test_cpu_profiler
 }  // namespace internal
 }  // namespace v8
