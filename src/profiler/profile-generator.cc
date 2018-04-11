@@ -35,10 +35,11 @@ void JITLineInfoTable::SetPosition(int pc_offset, int line) {
 
 
 int JITLineInfoTable::GetSourceLineNumber(int pc_offset) const {
-  PcOffsetMap::const_iterator it = pc_offset_map_.lower_bound(pc_offset);
-  if (it == pc_offset_map_.end()) {
-    if (pc_offset_map_.empty()) return v8::CpuProfileNode::kNoLineNumberInfo;
-    return (--pc_offset_map_.end())->second;
+  if (pc_offset_map_.empty()) return v8::CpuProfileNode::kNoLineNumberInfo;
+
+  PcOffsetMap::const_iterator it = pc_offset_map_.upper_bound(pc_offset);
+  if (it != pc_offset_map_.begin()) {
+    return (--it)->second;
   }
   return it->second;
 }
