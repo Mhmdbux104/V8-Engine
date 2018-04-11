@@ -91,6 +91,12 @@ HeapObject* MaybeObject::GetHeapObject() {
   return RemoveWeakHeapObjectMask(reinterpret_cast<HeapObjectReference*>(this));
 }
 
+Object* MaybeObject::ToObject() {
+  DCHECK(!IsClearedWeakHeapObject());
+  DCHECK(!IsWeakHeapObject());
+  return reinterpret_cast<Object*>(this);
+}
+
 }  // namespace internal
 }  // namespace v8
 

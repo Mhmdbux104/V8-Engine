@@ -3238,7 +3238,8 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
     return NoChange();
   }
 
-  Handle<Object> feedback(nexus.GetFeedback(), isolate());
+  // FIXME: this has to change, obviously
+  Handle<Object> feedback(nexus.GetFeedback()->ToObject(), isolate());
   if (feedback->IsWeakCell()) {
     // Check if we want to use CallIC feedback here.
     if (!ShouldUseCallICFeedback(target)) return NoChange();
@@ -3601,7 +3602,9 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
       return NoChange();
     }
 
-    Handle<Object> feedback(nexus.GetFeedback(), isolate());
+    // FIXME: this needs to change
+    Handle<Object> feedback(nexus.GetFeedback()->ToStrongHeapObject(),
+                            isolate());
     if (feedback->IsAllocationSite()) {
       // The feedback is an AllocationSite, which means we have called the
       // Array function and collected transition (and pretenuring) feedback

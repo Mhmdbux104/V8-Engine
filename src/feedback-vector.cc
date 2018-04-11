@@ -38,10 +38,12 @@ bool FeedbackVectorSpec::HasTypeProfileSlot() const {
   return GetKind(slot) == FeedbackSlotKind::kTypeProfile;
 }
 
-static bool IsPropertyNameFeedback(Object* feedback) {
-  if (feedback->IsString()) return true;
-  if (!feedback->IsSymbol()) return false;
-  Symbol* symbol = Symbol::cast(feedback);
+static bool IsPropertyNameFeedback(MaybeObject* feedback) {
+  HeapObject* heap_object;
+  if (!feedback->ToStrongHeapObject(&heap_object)) return false;
+  if (heap_object->IsString()) return true;
+  if (!heap_object->IsSymbol()) return false;
+  Symbol* symbol = Symbol::cast(heap_object);
   Heap* heap = symbol->GetHeap();
   return symbol != heap->uninitialized_symbol() &&
          symbol != heap->premonomorphic_symbol() &&
@@ -230,24 +232,28 @@ Handle<FeedbackVector> FeedbackVector::New(Isolate* isolate,
       case FeedbackSlotKind::kLoadGlobalNotInsideTypeof:
       case FeedbackSlotKind::kStoreGlobalSloppy:
       case FeedbackSlotKind::kStoreGlobalStrict:
-        vector->set(index, isolate->heap()->empty_weak_cell(),
+        vector->set(index,
+                    MaybeObject::FromObject(isolate->heap()->empty_weak_cell()),
                     SKIP_WRITE_BARRIER);
         break;
       case FeedbackSlotKind::kForIn:
       case FeedbackSlotKind::kCompareOp:
       case FeedbackSlotKind::kBinaryOp:
-        vector->set(index, Smi::kZero, SKIP_WRITE_BARRIER);
+        vector->set(index, MaybeObject::FromSmi(Smi::kZero),
+                    SKIP_WRITE_BARRIER);
         break;
       case FeedbackSlotKind::kCreateClosure: {
         Handle<FeedbackCell> cell = factory->NewNoClosuresCell(undefined_value);
-        vector->set(index, *cell);
+        vector->set(index, MaybeObject::FromObject(*cell));
         break;
       }
       case FeedbackSlotKind::kLiteral:
-        vector->set(index, Smi::kZero, SKIP_WRITE_BARRIER);
+        vector->set(index, MaybeObject::FromSmi(Smi::kZero),
+                    SKIP_WRITE_BARRIER);
         break;
       case FeedbackSlotKind::kCall:
-        vector->set(index, *uninitialized_sentinel, SKIP_WRITE_BARRIER);
+        vector->set(index, MaybeObject::FromObject(*uninitialized_sentinel),
+                    SKIP_WRITE_BARRIER);
         extra_value = Smi::kZero;
         break;
       case FeedbackSlotKind::kLoadProperty:
@@ -261,7 +267,8 @@ Handle<FeedbackVector> FeedbackVector::New(Isolate* isolate,
       case FeedbackSlotKind::kStoreDataPropertyInLiteral:
       case FeedbackSlotKind::kTypeProfile:
       case FeedbackSlotKind::kInstanceOf:
-        vector->set(index, *uninitialized_sentinel, SKIP_WRITE_BARRIER);
+        vector->set(index, MaybeObject::FromObject(*uninitialized_sentinel),
+                    SKIP_WRITE_BARRIER);
         break;
 
       case FeedbackSlotKind::kInvalid:
@@ -270,7 +277,8 @@ Handle<FeedbackVector> FeedbackVector::New(Isolate* isolate,
         break;
     }
     for (int j = 1; j < entry_size; j++) {
-      vector->set(index + j, extra_value, SKIP_WRITE_BARRIER);
+      vector->set(index + j, MaybeObject::FromObject(extra_value),
+                  SKIP_WRITE_BARRIER);
     }
     i += entry_size;
   }
@@ -366,8 +374,8 @@ bool FeedbackVector::ClearSlots(Isolate* isolate) {
   while (iter.HasNext()) {
     FeedbackSlot slot = iter.Next();
 
-    Object* obj = Get(slot);
-    if (obj != uninitialized_sentinel) {
+    MaybeObject* obj = Get(slot);
+    if (obj != MaybeObject::FromObject(uninitialized_sentinel)) {
       FeedbackNexus nexus(this, slot);
       feedback_updated |= nexus.Clear();
     }
@@ -377,11 +385,12 @@ bool FeedbackVector::ClearSlots(Isolate* isolate) {
 
 Handle<FixedArray> FeedbackNexus::EnsureArrayOfSize(int length) {
   Isolate* isolate = GetIsolate();
-  Handle<Object> feedback = handle(GetFeedback(), isolate);
+  // FIXME: this needs to change
+  Handle<Object> feedback = handle(GetFeedback()->ToObject(), isolate);
   if (!feedback->IsFixedArray() ||
       FixedArray::cast(*feedback)->length() != length) {
     Handle<FixedArray> array = isolate->factory()->NewFixedArray(length);
-    SetFeedback(*array);
+    SetFeedback(MaybeObject::FromObject(*array));
     return array;
   }
   return Handle<FixedArray>::cast(feedback);
@@ -500,7 +509,8 @@ bool FeedbackNexus::ConfigureMegamorphic(IcCheckType property_type) {
   DisallowHeapAllocation no_gc;
   Isolate* isolate = GetIsolate();
   bool changed = false;
-  Symbol* sentinel = *FeedbackVector::MegamorphicSentinel(isolate);
+  MaybeObject* sentinel =
+      MaybeObject::FromObject(*FeedbackVector::MegamorphicSentinel(isolate));
   if (GetFeedback() != sentinel) {
     SetFeedback(sentinel, SKIP_WRITE_BARRIER);
     changed = true;
@@ -516,8 +526,8 @@ bool FeedbackNexus::ConfigureMegamorphic(IcCheckType property_type) {
 
 InlineCacheState FeedbackNexus::StateFromFeedback() const {
   Isolate* isolate = GetIsolate();
-  Object* feedback = GetFeedback();
-
+  MaybeObject* feedback = GetFeedback();
+  HeapObject* heap_object;
   switch (kind()) {
     case FeedbackSlotKind::kCreateClosure:
     case FeedbackSlotKind::kLiteral:
@@ -532,7 +542,7 @@ InlineCacheState FeedbackNexus::StateFromFeedback() const {
       if (feedback->IsSmi()) return MONOMORPHIC;
 
       Object* extra = GetFeedbackExtra();
-      if (!WeakCell::cast(feedback)->cleared() ||
+      if (!WeakCell::cast(feedback->ToStrongHeapObject())->cleared() ||
           extra != *FeedbackVector::UninitializedSentinel(isolate)) {
         return MONOMORPHIC;
       }
@@ -547,25 +557,31 @@ InlineCacheState FeedbackNexus::StateFromFeedback() const {
     case FeedbackSlotKind::kStoreOwnNamed:
     case FeedbackSlotKind::kLoadProperty:
     case FeedbackSlotKind::kLoadKeyed: {
-      if (feedback == *FeedbackVector::UninitializedSentinel(isolate)) {
+      if (feedback == MaybeObject::FromObject(
+                          *FeedbackVector::UninitializedSentinel(isolate))) {
         return UNINITIALIZED;
       }
-      if (feedback == *FeedbackVector::MegamorphicSentinel(isolate)) {
+      if (feedback == MaybeObject::FromObject(
+                          *FeedbackVector::MegamorphicSentinel(isolate))) {
         return MEGAMORPHIC;
       }
-      if (feedback == *FeedbackVector::PremonomorphicSentinel(isolate)) {
+      if (feedback == MaybeObject::FromObject(
+                          *FeedbackVector::PremonomorphicSentinel(isolate))) {
         return PREMONOMORPHIC;
       }
-      if (feedback->IsFixedArray()) {
+      if (feedback->ToStrongHeapObject(&heap_object) &&
+          heap_object->IsFixedArray()) {
         // Determine state purely by our structure, don't check if the maps are
         // cleared.
         return POLYMORPHIC;
       }
-      if (feedback->IsWeakCell()) {
+      // FIXME: change here
+      if (feedback->ToStrongHeapObject(&heap_object) &&
+          heap_object->IsWeakCell()) {
         // Don't check if the map is cleared.
         return MONOMORPHIC;
       }
-      if (feedback->IsName()) {
+      if (feedback->ToObject()->IsName()) {
         DCHECK(IsKeyedLoadICKind(kind()) || IsKeyedStoreICKind(kind()));
         Object* extra = GetFeedbackExtra();
         FixedArray* extra_array = FixedArray::cast(extra);
@@ -574,13 +590,17 @@ InlineCacheState FeedbackNexus::StateFromFeedback() const {
       UNREACHABLE();
     }
     case FeedbackSlotKind::kCall: {
-      if (feedback == *FeedbackVector::MegamorphicSentinel(isolate)) {
+      if (feedback == MaybeObject::FromObject(
+                          *FeedbackVector::MegamorphicSentinel(isolate))) {
         return GENERIC;
-      } else if (feedback->IsAllocationSite() || feedback->IsWeakCell()) {
+      } else if (feedback->ToStrongHeapObject(&heap_object) &&
+                 (heap_object->IsAllocationSite() ||
+                  heap_object->IsWeakCell())) {
         return MONOMORPHIC;
       }
 
-      CHECK(feedback == *FeedbackVector::UninitializedSentinel(isolate));
+      CHECK(feedback == MaybeObject::FromObject(
+                            *FeedbackVector::UninitializedSentinel(isolate)));
       return UNINITIALIZED;
     }
     case FeedbackSlotKind::kBinaryOp: {
@@ -613,17 +633,22 @@ InlineCacheState FeedbackNexus::StateFromFeedback() const {
       return MONOMORPHIC;
     }
     case FeedbackSlotKind::kInstanceOf: {
-      if (feedback == *FeedbackVector::UninitializedSentinel(isolate)) {
+      if (feedback == MaybeObject::FromObject(
+                          *FeedbackVector::UninitializedSentinel(isolate))) {
         return UNINITIALIZED;
-      } else if (feedback == *FeedbackVector::MegamorphicSentinel(isolate)) {
+      } else if (feedback ==
+                 MaybeObject::FromObject(
+                     *FeedbackVector::MegamorphicSentinel(isolate))) {
         return MEGAMORPHIC;
       }
       return MONOMORPHIC;
     }
     case FeedbackSlotKind::kStoreDataPropertyInLiteral: {
-      if (feedback == *FeedbackVector::UninitializedSentinel(isolate)) {
+      if (feedback == MaybeObject::FromObject(
+                          *FeedbackVector::UninitializedSentinel(isolate))) {
         return UNINITIALIZED;
-      } else if (feedback->IsWeakCell()) {
+      } else if (feedback->ToStrongHeapObject(&heap_object) &&
+                 heap_object->IsWeakCell()) {
         // Don't check if the map is cleared.
         return MONOMORPHIC;
       }
@@ -631,7 +656,8 @@ InlineCacheState FeedbackNexus::StateFromFeedback() const {
       return MEGAMORPHIC;
     }
     case FeedbackSlotKind::kTypeProfile: {
-      if (feedback == *FeedbackVector::UninitializedSentinel(isolate)) {
+      if (feedback == MaybeObject::FromObject(
+                          *FeedbackVector::UninitializedSentinel(isolate))) {
         return UNINITIALIZED;
       }
       return MONOMORPHIC;
@@ -769,14 +795,20 @@ int FeedbackNexus::ExtractMaps(MapHandles* maps) const {
          IsStoreInArrayLiteralICKind(kind()));
 
   Isolate* isolate = GetIsolate();
-  Object* feedback = GetFeedback();
+  MaybeObject* feedback = GetFeedback();
+  HeapObject* heap_object;
   bool is_named_feedback = IsPropertyNameFeedback(feedback);
-  if (feedback->IsFixedArray() || is_named_feedback) {
+  if ((feedback->ToStrongHeapObject(&heap_object) &&
+       heap_object->IsFixedArray()) ||
+      is_named_feedback) {
     int found = 0;
+    FixedArray* array;
     if (is_named_feedback) {
-      feedback = GetFeedbackExtra();
+      array = FixedArray::cast(GetFeedbackExtra());
+    } else {
+      // This must change to a WeakFixedArray
+      array = FixedArray::cast(feedback->ToStrongHeapObject());
     }
-    FixedArray* array = FixedArray::cast(feedback);
     const int increment = 2;
     for (int i = 0; i < array->length(); i += increment) {
       DCHECK(array->get(i)->IsWeakCell());
@@ -788,8 +820,9 @@ int FeedbackNexus::ExtractMaps(MapHandles* maps) const {
       }
     }
     return found;
-  } else if (feedback->IsWeakCell()) {
-    WeakCell* cell = WeakCell::cast(feedback);
+  } else if (feedback->ToStrongHeapObject(&heap_object) &&
+             heap_object->IsWeakCell()) {
+    WeakCell* cell = WeakCell::cast(heap_object);
     if (!cell->cleared()) {
       Map* map = Map::cast(cell->value());
       maps->push_back(handle(map, isolate));
@@ -805,14 +838,20 @@ MaybeHandle<Object> FeedbackNexus::FindHandlerForMap(Handle<Map> map) const {
          IsKeyedLoadICKind(kind()) || IsKeyedStoreICKind(kind()) ||
          IsStoreOwnICKind(kind()) || IsStoreDataPropertyInLiteralKind(kind()));
 
-  Object* feedback = GetFeedback();
+  MaybeObject* feedback = GetFeedback();
+  HeapObject* heap_object;
   Isolate* isolate = GetIsolate();
   bool is_named_feedback = IsPropertyNameFeedback(feedback);
-  if (feedback->IsFixedArray() || is_named_feedback) {
+  if ((feedback->ToStrongHeapObject(&heap_object) &&
+       heap_object->IsFixedArray()) ||
+      is_named_feedback) {
+    FixedArray* array;
     if (is_named_feedback) {
-      feedback = GetFeedbackExtra();
+      array = FixedArray::cast(GetFeedbackExtra());
+    } else {
+      // This must change to a WeakFixedArray
+      array = FixedArray::cast(feedback->ToStrongHeapObject());
     }
-    FixedArray* array = FixedArray::cast(feedback);
     const int increment = 2;
     for (int i = 0; i < array->length(); i += increment) {
       DCHECK(array->get(i)->IsWeakCell());
@@ -826,8 +865,9 @@ MaybeHandle<Object> FeedbackNexus::FindHandlerForMap(Handle<Map> map) const {
         }
       }
     }
-  } else if (feedback->IsWeakCell()) {
-    WeakCell* cell = WeakCell::cast(feedback);
+  } else if (feedback->ToStrongHeapObject(&heap_object) &&
+             heap_object->IsWeakCell()) {
+    WeakCell* cell = WeakCell::cast(heap_object);
     if (!cell->cleared()) {
       Map* cell_map = Map::cast(cell->value());
       if (cell_map == *map) {
@@ -847,15 +887,21 @@ bool FeedbackNexus::FindHandlers(ObjectHandles* code_list, int length) const {
          IsStoreOwnICKind(kind()) || IsStoreDataPropertyInLiteralKind(kind()) ||
          IsStoreInArrayLiteralICKind(kind()));
 
-  Object* feedback = GetFeedback();
+  MaybeObject* feedback = GetFeedback();
+  HeapObject* heap_object;
   Isolate* isolate = GetIsolate();
   int count = 0;
   bool is_named_feedback = IsPropertyNameFeedback(feedback);
-  if (feedback->IsFixedArray() || is_named_feedback) {
+  if ((feedback->ToStrongHeapObject(&heap_object) &&
+       heap_object->IsFixedArray()) ||
+      is_named_feedback) {
+    FixedArray* array;
     if (is_named_feedback) {
-      feedback = GetFeedbackExtra();
+      array = FixedArray::cast(GetFeedbackExtra());
+    } else {
+      // This must change to a WeakFixedArray
+      array = FixedArray::cast(feedback->ToStrongHeapObject());
     }
-    FixedArray* array = FixedArray::cast(feedback);
     const int increment = 2;
     for (int i = 0; i < array->length(); i += increment) {
       DCHECK(array->get(i)->IsWeakCell());
@@ -868,8 +914,9 @@ bool FeedbackNexus::FindHandlers(ObjectHandles* code_list, int length) const {
         count++;
       }
     }
-  } else if (feedback->IsWeakCell()) {
-    WeakCell* cell = WeakCell::cast(feedback);
+  } else if (feedback->ToStrongHeapObject(&heap_object) &&
+             heap_object->IsWeakCell()) {
+    WeakCell* cell = WeakCell::cast(heap_object);
     if (!cell->cleared()) {
       Object* code = GetFeedbackExtra();
       DCHECK(IC::IsHandler(code));
@@ -882,9 +929,9 @@ bool FeedbackNexus::FindHandlers(ObjectHandles* code_list, int length) const {
 
 Name* FeedbackNexus::FindFirstName() const {
   if (IsKeyedStoreICKind(kind()) || IsKeyedLoadICKind(kind())) {
-    Object* feedback = GetFeedback();
+    MaybeObject* feedback = GetFeedback();
     if (IsPropertyNameFeedback(feedback)) {
-      return Name::cast(feedback);
+      return Name::cast(feedback->ToStrongHeapObject());
     }
   }
   return nullptr;
@@ -953,8 +1000,9 @@ KeyedAccessStoreMode FeedbackNexus::GetKeyedAccessStoreMode() const {
 IcCheckType FeedbackNexus::GetKeyType() const {
   DCHECK(IsKeyedStoreICKind(kind()) || IsKeyedLoadICKind(kind()) ||
          IsStoreInArrayLiteralICKind(kind()));
-  Object* feedback = GetFeedback();
-  if (feedback == *FeedbackVector::MegamorphicSentinel(GetIsolate())) {
+  MaybeObject* feedback = GetFeedback();
+  if (feedback == MaybeObject::FromObject(
+                      *FeedbackVector::MegamorphicSentinel(GetIsolate()))) {
     return static_cast<IcCheckType>(Smi::ToInt(GetFeedbackExtra()));
   }
   return IsPropertyNameFeedback(feedback) ? PROPERTY : ELEMENT;
@@ -962,33 +1010,36 @@ IcCheckType FeedbackNexus::GetKeyType() const {
 
 BinaryOperationHint FeedbackNexus::GetBinaryOperationFeedback() const {
   DCHECK_EQ(kind(), FeedbackSlotKind::kBinaryOp);
-  int feedback = Smi::ToInt(GetFeedback());
+  int feedback = Smi::ToInt(GetFeedback()->ToSmi());
   return BinaryOperationHintFromFeedback(feedback);
 }
 
 CompareOperationHint FeedbackNexus::GetCompareOperationFeedback() const {
   DCHECK_EQ(kind(), FeedbackSlotKind::kCompareOp);
-  int feedback = Smi::ToInt(GetFeedback());
+  int feedback = Smi::ToInt(GetFeedback()->ToSmi());
   return CompareOperationHintFromFeedback(feedback);
 }
 
 ForInHint FeedbackNexus::GetForInFeedback() const {
   DCHECK_EQ(kind(), FeedbackSlotKind::kForIn);
-  int feedback = Smi::ToInt(GetFeedback());
+  int feedback = Smi::ToInt(GetFeedback()->ToSmi());
   return ForInHintFromFeedback(feedback);
 }
 
 Handle<FeedbackCell> FeedbackNexus::GetFeedbackCell() const {
   DCHECK_EQ(FeedbackSlotKind::kCreateClosure, kind());
-  return handle(FeedbackCell::cast(GetFeedback()));
+  return handle(FeedbackCell::cast(GetFeedback()->ToObject()));
 }
 
 MaybeHandle<JSObject> FeedbackNexus::GetConstructorFeedback() const {
   DCHECK_EQ(kind(), FeedbackSlotKind::kInstanceOf);
   Isolate* isolate = GetIsolate();
-  Object* feedback = GetFeedback();
-  if (feedback->IsWeakCell() && !WeakCell::cast(feedback)->cleared()) {
-    return handle(JSObject::cast(WeakCell::cast(feedback)->value()), isolate);
+  MaybeObject* feedback = GetFeedback();
+  HeapObject* heap_object;
+  if (feedback->ToStrongHeapObject(&heap_object) && heap_object->IsWeakCell() &&
+      !WeakCell::cast(heap_object)->cleared()) {
+    return handle(JSObject::cast(WeakCell::cast(heap_object)->value()),
+                  isolate);
   }
   return MaybeHandle<JSObject>();
 }
@@ -1011,15 +1062,17 @@ void FeedbackNexus::Collect(Handle<String> type, int position) {
   DCHECK_GE(position, 0);
   Isolate* isolate = GetIsolate();
 
-  Object* const feedback = GetFeedback();
+  MaybeObject* const feedback = GetFeedback();
 
   // Map source position to collection of types
   Handle<SimpleNumberDictionary> types;
 
-  if (feedback == *FeedbackVector::UninitializedSentinel(isolate)) {
+  if (feedback == MaybeObject::FromObject(
+                      *FeedbackVector::UninitializedSentinel(isolate))) {
     types = SimpleNumberDictionary::New(isolate, 1);
   } else {
-    types = handle(SimpleNumberDictionary::cast(feedback));
+    types =
+        handle(SimpleNumberDictionary::cast(feedback->ToStrongHeapObject()));
   }
 
   Handle<ArrayList> position_specific_types;
@@ -1045,14 +1098,15 @@ std::vector<int> FeedbackNexus::GetSourcePositions() const {
   std::vector<int> source_positions;
   Isolate* isolate = GetIsolate();
 
-  Object* const feedback = GetFeedback();
+  MaybeObject* const feedback = GetFeedback();
 
-  if (feedback == *FeedbackVector::UninitializedSentinel(isolate)) {
+  if (feedback == MaybeObject::FromObject(
+                      *FeedbackVector::UninitializedSentinel(isolate))) {
     return source_positions;
   }
 
   Handle<SimpleNumberDictionary> types = Handle<SimpleNumberDictionary>(
-      SimpleNumberDictionary::cast(feedback), isolate);
+      SimpleNumberDictionary::cast(feedback->ToStrongHeapObject()), isolate);
 
   for (int index = SimpleNumberDictionary::kElementsStartIndex;
        index < types->length(); index += SimpleNumberDictionary::kEntrySize) {
@@ -1071,14 +1125,15 @@ std::vector<Handle<String>> FeedbackNexus::GetTypesForSourcePositions(
   DCHECK(IsTypeProfileKind(kind()));
   Isolate* isolate = GetIsolate();
 
-  Object* const feedback = GetFeedback();
+  MaybeObject* const feedback = GetFeedback();
   std::vector<Handle<String>> types_for_position;
-  if (feedback == *FeedbackVector::UninitializedSentinel(isolate)) {
+  if (feedback == MaybeObject::FromObject(
+                      *FeedbackVector::UninitializedSentinel(isolate))) {
     return types_for_position;
   }
 
   Handle<SimpleNumberDictionary> types = Handle<SimpleNumberDictionary>(
-      SimpleNumberDictionary::cast(feedback), isolate);
+      SimpleNumberDictionary::cast(feedback->ToStrongHeapObject()), isolate);
 
   int entry = types->FindEntry(position);
   if (entry == SimpleNumberDictionary::kNotFound) {
@@ -1130,14 +1185,16 @@ JSObject* FeedbackNexus::GetTypeProfile() const {
   DCHECK(IsTypeProfileKind(kind()));
   Isolate* isolate = GetIsolate();
 
-  Object* const feedback = GetFeedback();
+  MaybeObject* const feedback = GetFeedback();
 
-  if (feedback == *FeedbackVector::UninitializedSentinel(isolate)) {
+  if (feedback == MaybeObject::FromObject(
+                      *FeedbackVector::UninitializedSentinel(isolate))) {
     return *isolate->factory()->NewJSObject(isolate->object_function());
   }
 
-  return *ConvertToJSObject(isolate,
-                            handle(SimpleNumberDictionary::cast(feedback)));
+  return *ConvertToJSObject(
+      isolate,
+      handle(SimpleNumberDictionary::cast(feedback->ToStrongHeapObject())));
 }
 
 void FeedbackNexus::ResetTypeProfile() {

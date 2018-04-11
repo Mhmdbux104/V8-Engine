@@ -40,6 +40,8 @@ class MaybeObject {
 
   inline HeapObject* GetHeapObject();
 
+  inline Object* ToObject();
+
   static MaybeObject* FromSmi(Smi* smi) {
     DCHECK(HAS_SMI_TAG(smi));
     return reinterpret_cast<MaybeObject*>(smi);
