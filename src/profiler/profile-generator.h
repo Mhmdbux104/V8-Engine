@@ -30,8 +30,6 @@ class JITLineInfoTable : public Malloced {
   void SetPosition(int pc_offset, int line);
   int GetSourceLineNumber(int pc_offset) const;
 
-  bool empty() const { return pc_offset_map_.empty(); }
-
  private:
   // pc_offset -> source line
   typedef std::map<int, int> PcOffsetMap;
