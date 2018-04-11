@@ -22,7 +22,8 @@ namespace liftoff {
 
 // rbp-8 holds the stack marker, rbp-16 is the instance parameter, first stack
 // slot is located at rbp-24.
-constexpr int32_t kConstantStackSpace = 16;
+constexpr int32_t kConstantStackSpace =
+    WasmCompiledFrameConstants::kFixedFrameSizeFromFp - kPointerSize;
 constexpr int32_t kFirstStackSlotOffset =
     kConstantStackSpace + LiftoffAssembler::kStackSlotSize;
 
@@ -32,7 +33,9 @@ inline Operand GetStackSlot(uint32_t index) {
 }
 
 // TODO(clemensh): Make this a constexpr variable once Operand is constexpr.
-inline Operand GetInstanceOperand() { return Operand(rbp, -16); }
+inline Operand GetInstanceOperand() {
+  return Operand(rbp, WasmCompiledFrameConstants::kWasmInstanceOffset);
+}
 
 // Use this register to store the address of the last argument pushed on the
 // stack for a call to C. This register must be callee saved according to the c

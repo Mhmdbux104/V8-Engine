@@ -22,7 +22,8 @@ namespace liftoff {
 
 // ebp-4 holds the stack marker, ebp-8 is the instance parameter, first stack
 // slot is located at ebp-16.
-constexpr int32_t kConstantStackSpace = 8;
+constexpr int32_t kConstantStackSpace =
+    WasmCompiledFrameConstants::kFixedFrameSizeFromFp - kPointerSize;
 constexpr int32_t kFirstStackSlotOffset =
     kConstantStackSpace + LiftoffAssembler::kStackSlotSize;
 
@@ -37,7 +38,9 @@ inline Operand GetHalfStackSlot(uint32_t half_index) {
 }
 
 // TODO(clemensh): Make this a constexpr variable once Operand is constexpr.
-inline Operand GetInstanceOperand() { return Operand(ebp, -8); }
+inline Operand GetInstanceOperand() {
+  return Operand(ebp, WasmCompiledFrameConstants::kWasmInstanceOffset);
+}
 
 static constexpr LiftoffRegList kByteRegs =
     LiftoffRegList::FromBits<Register::ListOf<eax, ecx, edx, ebx>()>();
