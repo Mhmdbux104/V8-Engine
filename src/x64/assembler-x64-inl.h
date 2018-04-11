@@ -246,7 +246,7 @@ void Assembler::emit_vex_prefix(Register reg, Register vreg, Operand rm,
 
 
 Address Assembler::target_address_at(Address pc, Address constant_pool) {
-  return Memory::int32_at(pc) + pc + 4;
+  return pc + Memory::int32_at(pc) + 4;
 }
 
 void Assembler::set_target_address_at(Address pc, Address constant_pool,
@@ -279,7 +279,7 @@ Handle<Code> Assembler::code_target_object_handle_at(Address pc) {
 }
 
 Address Assembler::runtime_entry_at(Address pc) {
-  return Memory::int32_at(pc) + isolate_data().code_range_start_;
+  return isolate_data().code_range_start_ + Memory::int32_at(pc);
 }
 
 // -----------------------------------------------------------------------------
@@ -359,7 +359,7 @@ Address RelocInfo::target_internal_reference() {
 
 Address RelocInfo::target_internal_reference_address() {
   DCHECK(rmode_ == INTERNAL_REFERENCE);
-  return reinterpret_cast<Address>(pc_);
+  return pc_;
 }
 
 void RelocInfo::set_target_object(HeapObject* target,

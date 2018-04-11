@@ -51,7 +51,7 @@ bool Scavenger::MigrateObject(Map* map, HeapObject* source, HeapObject* target,
                     source->address() + kPointerSize, size - kPointerSize);
 
   HeapObject* old = base::AsAtomicPointer::Release_CompareAndSwap(
-      reinterpret_cast<HeapObject**>(source->address()), map,
+      source->address().as_ptr<HeapObject*>(), map,
       MapWord::FromForwardingAddress(target).ToMap());
   if (old != map) {
     // Other task migrated the object.
@@ -152,7 +152,7 @@ void Scavenger::EvacuateThinString(Map* map, HeapObject** slot,
     // always in old space.
     DCHECK(!heap()->InNewSpace(actual));
     base::AsAtomicPointer::Relaxed_Store(
-        reinterpret_cast<Map**>(object->address()),
+        object->address().as_ptr<Map*>(),
         MapWord::FromForwardingAddress(actual).ToMap());
     return;
   }
@@ -172,7 +172,7 @@ void Scavenger::EvacuateShortcutCandidate(Map* map, HeapObject** slot,
 
     if (!heap()->InNewSpace(first)) {
       base::AsAtomicPointer::Relaxed_Store(
-          reinterpret_cast<Map**>(object->address()),
+          object->address().as_ptr<Map*>(),
           MapWord::FromForwardingAddress(first).ToMap());
       return;
     }
@@ -183,7 +183,7 @@ void Scavenger::EvacuateShortcutCandidate(Map* map, HeapObject** slot,
 
       *slot = target;
       base::AsAtomicPointer::Relaxed_Store(
-          reinterpret_cast<Map**>(object->address()),
+          object->address().as_ptr<Map*>(),
           MapWord::FromForwardingAddress(target).ToMap());
       return;
     }
@@ -191,7 +191,7 @@ void Scavenger::EvacuateShortcutCandidate(Map* map, HeapObject** slot,
     EvacuateObjectDefault(map, reinterpret_cast<HeapObjectReference**>(slot),
                           first, first->SizeFromMap(map));
     base::AsAtomicPointer::Relaxed_Store(
-        reinterpret_cast<Map**>(object->address()),
+        object->address().as_ptr<Map*>(),
         MapWord::FromForwardingAddress(*slot).ToMap());
     return;
   }
@@ -255,7 +255,7 @@ void Scavenger::ScavengeObject(HeapObjectReference** p, HeapObject* object) {
 
 SlotCallbackResult Scavenger::CheckAndScavengeObject(Heap* heap,
                                                      Address slot_address) {
-  MaybeObject** slot = reinterpret_cast<MaybeObject**>(slot_address);
+  MaybeObject** slot = slot_address.as_ptr<MaybeObject*>();
   MaybeObject* object = *slot;
   if (heap->InFromSpace(object)) {
     HeapObject* heap_object;

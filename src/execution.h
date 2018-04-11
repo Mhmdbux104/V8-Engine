@@ -129,11 +129,9 @@ class V8_EXPORT_PRIVATE StackGuard final {
   uintptr_t real_jslimit() {
     return thread_local_.real_jslimit_;
   }
-  Address address_of_jslimit() {
-    return reinterpret_cast<Address>(&thread_local_.jslimit_);
-  }
+  Address address_of_jslimit() { return Address(&thread_local_.jslimit_); }
   Address address_of_real_jslimit() {
-    return reinterpret_cast<Address>(&thread_local_.real_jslimit_);
+    return Address(&thread_local_.real_jslimit_);
   }
 
   // If the stack guard is triggered, but it is not an actual

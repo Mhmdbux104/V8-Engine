@@ -127,7 +127,6 @@ class AllStatic {
 #define BASE_EMBEDDED
 
 typedef uint8_t byte;
-typedef byte* Address;
 
 // -----------------------------------------------------------------------------
 // Constants
@@ -276,20 +275,6 @@ constexpr int kSimd128Size = 16;
 
 // Round up n to be a multiple of sz, where sz is a power of 2.
 #define ROUND_UP(n, sz) (((n) + ((sz) - 1)) & ~((sz) - 1))
-
-
-// FUNCTION_ADDR(f) gets the address of a C function f.
-#define FUNCTION_ADDR(f)                                        \
-  (reinterpret_cast<v8::internal::Address>(reinterpret_cast<intptr_t>(f)))
-
-
-// FUNCTION_CAST<F>(addr) casts an address into a function
-// of type F. Used to invoke generated code from within C.
-template <typename F>
-F FUNCTION_CAST(Address addr) {
-  return reinterpret_cast<F>(reinterpret_cast<intptr_t>(addr));
-}
-
 
 // Determine whether the architecture uses function descriptors
 // which provide a level of indirection between the function pointer

@@ -48,7 +48,7 @@ const char* V8NameConverter::NameOfAddress(byte* pc) const {
       return v8_buffer_.start();
     }
 
-    int offs = static_cast<int>(pc - code_->instruction_start());
+    int offs = static_cast<int>(Address(pc) - code_->instruction_start());
     // print as code offset, if it seems reasonable
     if (0 <= offs && offs < code_->instruction_size()) {
       SNPrintF(v8_buffer_, "%p  <+0x%x>", static_cast<void*>(pc), offs);
@@ -56,7 +56,7 @@ const char* V8NameConverter::NameOfAddress(byte* pc) const {
     }
 
     wasm::WasmCode* wasm_code =
-        isolate->wasm_engine()->code_manager()->LookupCode(pc);
+        isolate->wasm_engine()->code_manager()->LookupCode(Address(pc));
     if (wasm_code != nullptr) {
       SNPrintF(v8_buffer_, "%p  (%s)", static_cast<void*>(pc),
                GetWasmCodeKindAsString(wasm_code->kind()));

@@ -29,7 +29,7 @@ namespace internal {
     return RETURN_VALUE();                                               \
   }                                                                      \
   VMState<EXTERNAL> state(ISOLATE);                                      \
-  ExternalCallbackScope call_scope(ISOLATE, FUNCTION_ADDR(F));           \
+  ExternalCallbackScope call_scope(ISOLATE, Address(F));                 \
   PropertyCallbackInfo<API_RETURN_TYPE> callback_info(begin());
 
 #define CREATE_NAMED_CALLBACK(FUNCTION, TYPE, RETURN_TYPE, API_RETURN_TYPE,   \

@@ -105,8 +105,8 @@ Handle<LayoutDescriptor> LayoutDescriptor::EnsureCapacity(
   DCHECK(new_layout_descriptor->IsSlowLayout());
 
   if (layout_descriptor->IsSlowLayout()) {
-    memcpy(new_layout_descriptor->GetDataStartAddress(),
-           layout_descriptor->GetDataStartAddress(),
+    memcpy(new_layout_descriptor->GetDataStartAddress().as_ptr<void>(),
+           layout_descriptor->GetDataStartAddress().as_ptr<void>(),
            layout_descriptor->DataSize());
     return new_layout_descriptor;
   } else {
@@ -247,7 +247,7 @@ LayoutDescriptor* LayoutDescriptor::Trim(Heap* heap, Map* map,
     int delta = backing_store_length - new_backing_store_length;
     heap->RightTrimFixedArray(this, delta);
   }
-  memset(GetDataStartAddress(), 0, DataSize());
+  memset(GetDataStartAddress().as_ptr<void>(), 0, DataSize());
   LayoutDescriptor* layout_descriptor =
       Initialize(this, map, descriptors, num_descriptors);
   DCHECK_EQ(this, layout_descriptor);

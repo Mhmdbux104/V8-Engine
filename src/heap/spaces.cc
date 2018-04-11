@@ -129,12 +129,12 @@ bool CodeRange::SetUp(size_t requested) {
 
   // We are sure that we have mapped a block of requested addresses.
   DCHECK_GE(reservation.size(), requested);
-  Address base = reinterpret_cast<Address>(reservation.address());
+  Address base = Address(reservation.address());
 
   // On some platforms, specifically Win64, we need to reserve some pages at
   // the beginning of an executable space.
   if (reserved_area > 0) {
-    if (!reservation.SetPermissions(base, reserved_area,
+    if (!reservation.SetPermissions(base.as_ptr<void>(), reserved_area,
                                     PageAllocator::kReadWrite))
       return false;
 
@@ -211,7 +211,7 @@ Address CodeRange::AllocateRawMemory(const size_t requested_size,
     return nullptr;
   }
   *allocated = current.size;
-  DCHECK(IsAddressAligned(current.start, MemoryChunk::kAlignment));
+  DCHECK(current.start.is_aligned(MemoryChunk::kAlignment));
   if (!isolate_->heap()->memory_allocator()->CommitExecutableMemory(
           &virtual_memory_, current.start, commit_size, *allocated)) {
     *allocated = 0;
@@ -229,16 +229,17 @@ bool CodeRange::CommitRawMemory(Address start, size_t length) {
 
 
 bool CodeRange::UncommitRawMemory(Address start, size_t length) {
-  return virtual_memory_.SetPermissions(start, length,
+  return virtual_memory_.SetPermissions(start.as_ptr<void>(), length,
                                         PageAllocator::kNoAccess);
 }
 
 
 void CodeRange::FreeRawMemory(Address address, size_t length) {
-  DCHECK(IsAddressAligned(address, MemoryChunk::kAlignment));
+  DCHECK(address.is_aligned(MemoryChunk::kAlignment));
   base::LockGuard<base::Mutex> guard(&code_range_mutex_);
   free_list_.emplace_back(address, length);
-  virtual_memory_.SetPermissions(address, length, PageAllocator::kNoAccess);
+  virtual_memory_.SetPermissions(address.as_ptr<void>(), length,
+                                 PageAllocator::kNoAccess);
 }
 
 bool CodeRange::ReserveBlock(const size_t requested_size, FreeBlock* block) {
@@ -257,7 +258,7 @@ bool CodeRange::ReserveBlock(const size_t requested_size, FreeBlock* block) {
   if (aligned_requested < (block->size - Page::kPageSize)) {
     block->size = aligned_requested;
   }
-  DCHECK(IsAddressAligned(block->start, MemoryChunk::kAlignment));
+  DCHECK(block->start.is_aligned(MemoryChunk::kAlignment));
   allocation_list_[current_allocation_block_index_].start += block->size;
   allocation_list_[current_allocation_block_index_].size -= block->size;
   return true;
@@ -442,10 +443,11 @@ int MemoryAllocator::Unmapper::NumberOfChunks() {
 
 bool MemoryAllocator::CommitMemory(Address base, size_t size,
                                    Executability executable) {
-  if (!SetPermissions(base, size, PageAllocator::kReadWrite)) {
+  byte* base_ptr = base.as_ptr<byte>();
+  if (!SetPermissions(base_ptr, size, PageAllocator::kReadWrite)) {
     return false;
   }
-  UpdateAllocatedSpaceLimits(base, base + size);
+  UpdateAllocatedSpaceLimits(base_ptr, base_ptr + size);
   return true;
 }
 
@@ -465,13 +467,12 @@ void MemoryAllocator::FreeMemory(VirtualMemory* reservation,
 void MemoryAllocator::FreeMemory(Address base, size_t size,
                                  Executability executable) {
   // TODO(gc) make code_range part of memory allocator?
-  if (code_range() != nullptr &&
-      code_range()->contains(static_cast<Address>(base))) {
+  if (code_range() != nullptr && code_range()->contains(base)) {
     DCHECK(executable == EXECUTABLE);
     code_range()->FreeRawMemory(base, size);
   } else {
     DCHECK(executable == NOT_EXECUTABLE || !code_range()->valid());
-    CHECK(FreePages(base, size));
+    CHECK(FreePages(base.as_ptr<void>(), size));
   }
 }
 
@@ -566,7 +567,7 @@ void MemoryChunk::SetReadAndExecutable() {
     Address protect_start =
         address() + MemoryAllocator::CodePageAreaStartOffset();
     size_t page_size = MemoryAllocator::GetCommitPageSize();
-    DCHECK(IsAddressAligned(protect_start, page_size));
+    DCHECK(protect_start.is_aligned(page_size));
     size_t protect_size = RoundUp(area_size(), page_size);
     CHECK(SetPermissions(protect_start, protect_size,
                          PageAllocator::kReadExecute));
@@ -585,7 +586,7 @@ void MemoryChunk::SetReadAndWritable() {
     Address unprotect_start =
         address() + MemoryAllocator::CodePageAreaStartOffset();
     size_t page_size = MemoryAllocator::GetCommitPageSize();
-    DCHECK(IsAddressAligned(unprotect_start, page_size));
+    DCHECK(unprotect_start.is_aligned(page_size));
     size_t unprotect_size = RoundUp(area_size(), page_size);
     CHECK(SetPermissions(unprotect_start, unprotect_size,
                          PageAllocator::kReadWrite));
@@ -651,7 +652,7 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
           heap->code_space_memory_modification_scope_depth();
     } else {
       size_t page_size = MemoryAllocator::GetCommitPageSize();
-      DCHECK(IsAddressAligned(area_start, page_size));
+      DCHECK(area_start.is_aligned(page_size));
       size_t area_size = RoundUp(area_end - area_start, page_size);
       CHECK(SetPermissions(area_start, area_size,
                            PageAllocator::kReadWriteExecute));
@@ -900,8 +901,7 @@ MemoryChunk* MemoryAllocator::AllocateChunk(size_t reserve_area_size,
   if ((reinterpret_cast<uintptr_t>(base) + chunk_size) == 0u) {
     CHECK(!last_chunk_.IsReserved());
     last_chunk_.TakeControl(&reservation);
-    UncommitBlock(reinterpret_cast<Address>(last_chunk_.address()),
-                  last_chunk_.size());
+    UncommitBlock(Address(last_chunk_.address()), last_chunk_.size());
     size_.Decrement(chunk_size);
     if (executable == EXECUTABLE) {
       size_executable_.Decrement(chunk_size);
@@ -1044,7 +1044,7 @@ void MemoryAllocator::PreFreeMemory(MemoryChunk* chunk) {
   DCHECK(!chunk->IsFlagSet(MemoryChunk::PRE_FREED));
   LOG(isolate_, DeleteEvent("MemoryChunk", chunk));
 
-  isolate_->heap()->RememberUnmappedPage(reinterpret_cast<Address>(chunk),
+  isolate_->heap()->RememberUnmappedPage(Address(chunk),
                                          chunk->IsEvacuationCandidate());
 
   VirtualMemory* reservation = chunk->reserved_memory();
@@ -1070,7 +1070,7 @@ void MemoryAllocator::PerformFreeMemory(MemoryChunk* chunk) {
 
   VirtualMemory* reservation = chunk->reserved_memory();
   if (chunk->IsFlagSet(MemoryChunk::POOLED)) {
-    UncommitBlock(reinterpret_cast<Address>(chunk), MemoryChunk::kPageSize);
+    UncommitBlock(Address(chunk), MemoryChunk::kPageSize);
   } else {
     if (reservation->IsReserved()) {
       FreeMemory(reservation, chunk->executable());
@@ -1155,10 +1155,10 @@ MemoryChunk* MemoryAllocator::AllocatePagePooled(SpaceType* owner) {
   MemoryChunk* chunk = unmapper()->TryGetPooledMemoryChunkSafe();
   if (chunk == nullptr) return nullptr;
   const int size = MemoryChunk::kPageSize;
-  const Address start = reinterpret_cast<Address>(chunk);
+  const Address start = Address(chunk);
   const Address area_start = start + MemoryChunk::kObjectStartOffset;
   const Address area_end = start + size;
-  if (!CommitBlock(reinterpret_cast<Address>(chunk), size, NOT_EXECUTABLE)) {
+  if (!CommitBlock(Address(chunk), size, NOT_EXECUTABLE)) {
     return nullptr;
   }
   VirtualMemory reservation(start, size);
@@ -1190,7 +1190,7 @@ bool MemoryAllocator::UncommitBlock(Address start, size_t size) {
 
 void MemoryAllocator::ZapBlock(Address start, size_t size) {
   for (size_t s = 0; s + kPointerSize <= size; s += kPointerSize) {
-    Memory::Address_at(start + s) = reinterpret_cast<Address>(kZapValue);
+    Memory::Address_at(start + s) = Address(kZapValue);
   }
 }
 
@@ -1228,7 +1228,7 @@ bool MemoryAllocator::CommitExecutableMemory(VirtualMemory* vm, Address start,
                                              size_t reserved_size) {
   const size_t page_size = GetCommitPageSize();
   // All addresses and sizes must be aligned to the commit page size.
-  DCHECK(IsAddressAligned(start, page_size));
+  DCHECK(start.is_aligned(page_size));
   DCHECK_EQ(0, commit_size % page_size);
   DCHECK_EQ(0, reserved_size % page_size);
   const size_t guard_size = CodePageGuardSize();
@@ -3319,7 +3319,7 @@ LargePage* LargeObjectSpace::FindPageThreadSafe(Address a) {
 
 LargePage* LargeObjectSpace::FindPage(Address a) {
   const Address key = MemoryChunk::FromAddress(a)->address();
-  auto it = chunk_map_.find(reinterpret_cast<Address>(key));
+  auto it = chunk_map_.find(Address(key));
   if (it != chunk_map_.end()) {
     LargePage* page = it->second;
     if (page->Contains(a)) {
@@ -3350,8 +3350,7 @@ void LargeObjectSpace::InsertChunkMapEntries(LargePage* page) {
   // There may be concurrent access on the chunk map. We have to take the lock
   // here.
   base::LockGuard<base::Mutex> guard(&chunk_map_mutex_);
-  for (Address current = reinterpret_cast<Address>(page);
-       current < reinterpret_cast<Address>(page) + page->size();
+  for (Address current = Address(page); current < Address(page) + page->size();
        current += MemoryChunk::kPageSize) {
     chunk_map_[current] = page;
   }
@@ -3363,9 +3362,9 @@ void LargeObjectSpace::RemoveChunkMapEntries(LargePage* page) {
 
 void LargeObjectSpace::RemoveChunkMapEntries(LargePage* page,
                                              Address free_start) {
-  for (Address current = reinterpret_cast<Address>(::RoundUp(
+  for (Address current = Address(::RoundUp(
            reinterpret_cast<uintptr_t>(free_start), MemoryChunk::kPageSize));
-       current < reinterpret_cast<Address>(page) + page->size();
+       current < Address(page) + page->size();
        current += MemoryChunk::kPageSize) {
     chunk_map_.erase(current);
   }

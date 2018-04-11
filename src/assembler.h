@@ -161,6 +161,9 @@ class AssemblerBase: public Malloced {
 
   static const int kMinimalBufferSize = 4*KB;
 
+  static void FlushICache(Address start, size_t size) {
+    FlushICache(start.as_ptr<void>(), size);
+  }
   static void FlushICache(void* start, size_t size);
 
  protected:
@@ -480,8 +483,8 @@ class RelocInfo {
   static constexpr int ModeMask(Mode mode) { return 1 << mode; }
 
   // Accessors
-  byte* pc() const { return pc_; }
-  void set_pc(byte* pc) { pc_ = pc; }
+  Address pc() const { return pc_; }
+  void set_pc(Address pc) { pc_ = pc; }
   Mode rmode() const {  return rmode_; }
   intptr_t data() const { return data_; }
   Code* host() const { return host_; }
@@ -623,7 +626,7 @@ class RelocInfo {
   // to be relocated and not the address of the instruction
   // referencing the constant pool entry (except when rmode_ ==
   // comment).
-  byte* pc_;
+  Address pc_;
   Mode rmode_;
   intptr_t data_ = 0;
   Code* host_;
@@ -640,13 +643,13 @@ class RelocInfoWriter BASE_EMBEDDED {
   RelocInfoWriter() : pos_(nullptr), last_pc_(nullptr) {}
 
   byte* pos() const { return pos_; }
-  byte* last_pc() const { return last_pc_; }
+  Address last_pc() const { return last_pc_; }
 
   void Write(const RelocInfo* rinfo);
 
   // Update the state of the stream after reloc info buffer
   // and/or code is moved while the stream is active.
-  void Reposition(byte* pos, byte* pc) {
+  void Reposition(byte* pos, Address pc) {
     pos_ = pos;
     last_pc_ = pc;
   }
@@ -667,7 +670,7 @@ class RelocInfoWriter BASE_EMBEDDED {
   inline void WriteData(intptr_t data_delta);
 
   byte* pos_;
-  byte* last_pc_;
+  Address last_pc_;
 
   DISALLOW_COPY_AND_ASSIGN(RelocInfoWriter);
 };

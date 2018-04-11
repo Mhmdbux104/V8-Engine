@@ -933,14 +933,14 @@ bool MapWord::IsForwardingAddress() const {
 
 
 MapWord MapWord::FromForwardingAddress(HeapObject* object) {
-  Address raw = reinterpret_cast<Address>(object) - kHeapObjectTag;
-  return MapWord(reinterpret_cast<uintptr_t>(raw));
+  Address raw = Address(object) - kHeapObjectTag;
+  return MapWord(raw.as_uintptr());
 }
 
 
 HeapObject* MapWord::ToForwardingAddress() {
   DCHECK(IsForwardingAddress());
-  return HeapObject::FromAddress(reinterpret_cast<Address>(value_));
+  return HeapObject::FromAddress(Address::from_intptr(value_));
 }
 
 
@@ -956,9 +956,8 @@ void HeapObject::VerifySmiField(int offset) {
 
 
 Heap* HeapObject::GetHeap() const {
-  Heap* heap = MemoryChunk::FromAddress(
-                   reinterpret_cast<Address>(const_cast<HeapObject*>(this)))
-                   ->heap();
+  Heap* heap =
+      MemoryChunk::FromAddress(Address(const_cast<HeapObject*>(this)))->heap();
   SLOW_DCHECK(heap != nullptr);
   return heap;
 }
@@ -1227,7 +1226,7 @@ AllocationSite* AllocationMemento::GetAllocationSite() const {
 }
 
 Address AllocationMemento::GetAllocationSiteUnchecked() const {
-  return reinterpret_cast<Address>(allocation_site());
+  return Address(allocation_site());
 }
 
 void JSObject::EnsureCanContainHeapObjectElements(Handle<JSObject> object) {
@@ -1539,7 +1538,7 @@ void JSObject::RawFastDoublePropertyAsBitsAtPut(FieldIndex index,
                                                 uint64_t bits) {
   // Double unboxing is enabled only on 64-bit platforms.
   DCHECK_EQ(kDoubleSize, kPointerSize);
-  Address field_addr = FIELD_ADDR(this, index.offset());
+  byte* field_addr = FIELD_ADDR(this, index.offset());
   base::Relaxed_Store(reinterpret_cast<base::AtomicWord*>(field_addr),
                       static_cast<base::AtomicWord>(bits));
 }
@@ -2166,8 +2165,7 @@ FreeSpace* FreeSpace::next() {
   DCHECK(map() == GetHeap()->root(Heap::kFreeSpaceMapRootIndex) ||
          (!GetHeap()->deserialization_complete() && map() == nullptr));
   DCHECK_LE(kNextOffset + kPointerSize, relaxed_read_size());
-  return reinterpret_cast<FreeSpace*>(
-      Memory::Address_at(address() + kNextOffset));
+  return Memory::Address_at(address() + kNextOffset).as_ptr<FreeSpace>();
 }
 
 
@@ -2175,9 +2173,8 @@ void FreeSpace::set_next(FreeSpace* next) {
   DCHECK(map() == GetHeap()->root(Heap::kFreeSpaceMapRootIndex) ||
          (!GetHeap()->deserialization_complete() && map() == nullptr));
   DCHECK_LE(kNextOffset + kPointerSize, relaxed_read_size());
-  base::Relaxed_Store(
-      reinterpret_cast<base::AtomicWord*>(address() + kNextOffset),
-      reinterpret_cast<base::AtomicWord>(next));
+  base::Relaxed_Store((address() + kNextOffset).as_ptr<base::AtomicWord>(),
+                      reinterpret_cast<base::AtomicWord>(next));
 }
 
 
@@ -2750,11 +2747,11 @@ bool Foreign::IsNormalized(Object* value) {
 }
 
 Address Foreign::foreign_address() {
-  return AddressFrom<Address>(READ_INTPTR_FIELD(this, kForeignAddressOffset));
+  return Address::from_intptr(READ_INTPTR_FIELD(this, kForeignAddressOffset));
 }
 
 void Foreign::set_foreign_address(Address value) {
-  WRITE_INTPTR_FIELD(this, kForeignAddressOffset, OffsetFrom(value));
+  WRITE_INTPTR_FIELD(this, kForeignAddressOffset, value.as_intptr());
 }
 
 template <class Derived>
@@ -3432,9 +3429,9 @@ Object* OrderedHashTableIterator<Derived, TableType>::CurrentKey() {
 
 // Predictably converts HeapObject* or Address to uint32 by calculating
 // offset of the address in respective MemoryChunk.
-static inline uint32_t ObjectAddressForHashing(void* object) {
-  uint32_t value = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(object));
-  return value & MemoryChunk::kAlignmentMask;
+static inline uint32_t ObjectAddressForHashing(Address object) {
+  return static_cast<uint32_t>(object -
+                               object.align_to(MemoryChunk::kAlignment));
 }
 
 static inline Handle<Object> MakeEntryPair(Isolate* isolate, uint32_t index,

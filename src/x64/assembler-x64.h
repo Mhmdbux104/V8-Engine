@@ -1910,7 +1910,7 @@ class Assembler : public AssemblerBase {
   byte byte_at(int pos)  { return buffer_[pos]; }
   void set_byte_at(int pos, byte value) { buffer_[pos] = value; }
 
-  Address pc() const { return pc_; }
+  Address pc() const { return Address(pc_); }
 
  protected:
   // Call near indirect

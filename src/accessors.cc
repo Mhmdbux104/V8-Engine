@@ -38,7 +38,7 @@ Handle<AccessorInfo> Accessors::MakeAccessor(
   info->set_setter(*set);
   Address redirected = info->redirected_getter();
   if (redirected != nullptr) {
-    Handle<Object> js_get = v8::FromCData(isolate, redirected);
+    Handle<Object> js_get = v8::FromCData(isolate, redirected.as_ptr<void>());
     info->set_js_getter(*js_get);
   }
   return info;

@@ -912,7 +912,7 @@ class V8_EXPORT_PRIVATE Bytecodes final : public AllStatic {
   }
 
   static Address bytecode_size_table_address() {
-    return reinterpret_cast<Address>(const_cast<int*>(&kBytecodeSizes[0][0]));
+    return Address(&kBytecodeSizes);
   }
 
  private:

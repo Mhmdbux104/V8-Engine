@@ -163,22 +163,22 @@ IC::IC(FrameDepth depth, Isolate* isolate, Handle<FeedbackVector> vector,
   const Address entry = Isolate::c_entry_fp(isolate->thread_local_top());
   Address* constant_pool = nullptr;
   if (FLAG_enable_embedded_constant_pool) {
-    constant_pool = reinterpret_cast<Address*>(
-        entry + ExitFrameConstants::kConstantPoolOffset);
+    constant_pool =
+        (entry + ExitFrameConstants::kConstantPoolOffset).as_ptr<Address>();
   }
   Address* pc_address =
-      reinterpret_cast<Address*>(entry + ExitFrameConstants::kCallerPCOffset);
+      (entry + ExitFrameConstants::kCallerPCOffset).as_ptr<Address>();
   Address fp = Memory::Address_at(entry + ExitFrameConstants::kCallerFPOffset);
   // If there's another JavaScript frame on the stack we need to look one frame
   // further down the stack to find the frame pointer and the return address
   // stack slot.
   if (depth == EXTRA_CALL_FRAME) {
     if (FLAG_enable_embedded_constant_pool) {
-      constant_pool = reinterpret_cast<Address*>(
-          fp + StandardFrameConstants::kConstantPoolOffset);
+      constant_pool =
+          (fp + StandardFrameConstants::kConstantPoolOffset).as_ptr<Address>();
     }
     const int kCallerPCOffset = StandardFrameConstants::kCallerPCOffset;
-    pc_address = reinterpret_cast<Address*>(fp + kCallerPCOffset);
+    pc_address = (fp + kCallerPCOffset).as_ptr<Address>();
     fp = Memory::Address_at(fp + StandardFrameConstants::kCallerFPOffset);
   }
 #ifdef DEBUG

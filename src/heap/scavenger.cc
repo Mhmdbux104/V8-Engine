@@ -27,8 +27,7 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
       Object* target = *slot;
       DCHECK(!HasWeakHeapObjectTag(target));
       if (target->IsHeapObject()) {
-        HandleSlot(host, reinterpret_cast<Address>(slot),
-                   HeapObject::cast(target));
+        HandleSlot(host, Address(slot), HeapObject::cast(target));
       }
     }
   }
@@ -41,15 +40,14 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
       MaybeObject* target = *slot;
       HeapObject* heap_object;
       if (target->ToStrongOrWeakHeapObject(&heap_object)) {
-        HandleSlot(host, reinterpret_cast<Address>(slot), heap_object);
+        HandleSlot(host, Address(slot), heap_object);
       }
     }
   }
 
   inline void HandleSlot(HeapObject* host, Address slot_address,
                          HeapObject* target) {
-    HeapObjectReference** slot =
-        reinterpret_cast<HeapObjectReference**>(slot_address);
+    HeapObjectReference** slot = slot_address.as_ptr<HeapObjectReference*>();
     scavenger_->PageMemoryFence(reinterpret_cast<MaybeObject*>(target));
 
     if (heap_->InFromSpace(target)) {
@@ -126,8 +124,7 @@ void Scavenger::ScavengePage(MemoryChunk* page) {
       page, [this](SlotType type, Address host_addr, Address addr) {
         return UpdateTypedSlotHelper::UpdateTypedSlot(
             heap_->isolate(), type, addr, [this](MaybeObject** addr) {
-              return CheckAndScavengeObject(heap(),
-                                            reinterpret_cast<Address>(addr));
+              return CheckAndScavengeObject(heap(), Address(addr));
             });
       });
 

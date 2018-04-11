@@ -324,8 +324,7 @@ class TurboAssembler : public Assembler {
   }
 
   void Move(Register dst, ExternalReference ext) {
-    movp(dst, reinterpret_cast<void*>(ext.address()),
-         RelocInfo::EXTERNAL_REFERENCE);
+    movp(dst, ext.address().as_ptr<void>(), RelocInfo::EXTERNAL_REFERENCE);
   }
 
   void Move(XMMRegister dst, uint32_t src);

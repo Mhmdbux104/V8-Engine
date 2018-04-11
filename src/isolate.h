@@ -320,8 +320,7 @@ class ThreadLocalTop BASE_EMBEDDED {
   // corresponds to the place on the JS stack where the C++ handler
   // would have been if the stack were not separate.
   Address try_catch_handler_address() {
-    return reinterpret_cast<Address>(
-        v8::TryCatch::JSStackComparableAddress(try_catch_handler()));
+    return Address(v8::TryCatch::JSStackComparableAddress(try_catch_handler()));
   }
 
   void Free();
@@ -628,7 +627,7 @@ class Isolate {
 
   inline void clear_pending_message();
   Address pending_message_obj_address() {
-    return reinterpret_cast<Address>(&thread_local_top_.pending_message_obj_);
+    return Address(&thread_local_top_.pending_message_obj_);
   }
 
   inline Object* scheduled_exception();
@@ -1228,15 +1227,15 @@ class Isolate {
 #endif
 
   Address promise_hook_or_debug_is_active_address() {
-    return reinterpret_cast<Address>(&promise_hook_or_debug_is_active_);
+    return Address(&promise_hook_or_debug_is_active_);
   }
 
   Address pending_microtask_count_address() {
-    return reinterpret_cast<Address>(&pending_microtask_count_);
+    return Address(&pending_microtask_count_);
   }
 
   Address handle_scope_implementer_address() {
-    return reinterpret_cast<Address>(&handle_scope_implementer_);
+    return Address(&handle_scope_implementer_);
   }
 
   void DebugStateUpdated();

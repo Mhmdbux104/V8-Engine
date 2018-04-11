@@ -83,7 +83,7 @@ int AbstractCode::ExecutableSize() {
 
 Address AbstractCode::instruction_start() {
   if (IsCode()) {
-    return GetCode()->instruction_start();
+    return Address(GetCode()->instruction_start());
   } else {
     return GetBytecodeArray()->GetFirstBytecodeAddress();
   }
@@ -91,7 +91,7 @@ Address AbstractCode::instruction_start() {
 
 Address AbstractCode::InstructionStart() {
   if (IsCode()) {
-    return GetCode()->InstructionStart();
+    return Address(GetCode()->InstructionStart());
   } else {
     return GetBytecodeArray()->GetFirstBytecodeAddress();
   }
@@ -99,7 +99,7 @@ Address AbstractCode::InstructionStart() {
 
 Address AbstractCode::instruction_end() {
   if (IsCode()) {
-    return GetCode()->instruction_end();
+    return Address(GetCode()->instruction_end());
   } else {
     return GetBytecodeArray()->GetFirstBytecodeAddress() +
            GetBytecodeArray()->length();
@@ -116,7 +116,8 @@ Address AbstractCode::InstructionEnd() {
 }
 
 bool AbstractCode::contains(byte* inner_pointer) {
-  return (address() <= inner_pointer) && (inner_pointer <= address() + Size());
+  return (address().as_ptr<byte>() <= inner_pointer) &&
+         (inner_pointer <= address().as_ptr<byte>() + Size());
 }
 
 AbstractCode::Kind AbstractCode::kind() {
@@ -192,10 +193,12 @@ void Code::WipeOutHeader() {
 }
 
 void Code::clear_padding() {
-  memset(address() + kHeaderPaddingStart, 0, kHeaderSize - kHeaderPaddingStart);
-  Address data_end =
-      has_unwinding_info() ? unwinding_info_end() : instruction_end();
-  memset(data_end, 0, CodeSize() - (data_end - address()));
+  byte* code_addr = address().as_ptr<byte>();
+  memset(code_addr + kHeaderPaddingStart, 0, kHeaderSize - kHeaderPaddingStart);
+  byte* data_end =
+      (has_unwinding_info() ? unwinding_info_end() : instruction_end())
+          .as_ptr<byte>();
+  memset(data_end, 0, CodeSize() - (data_end - code_addr));
 }
 
 ByteArray* Code::SourcePositionTable() const {
@@ -231,18 +234,18 @@ int Code::InstructionSize() const {
   return instruction_size();
 }
 
-byte* Code::instruction_start() const {
-  return const_cast<byte*>(FIELD_ADDR_CONST(this, kHeaderSize));
+Address Code::instruction_start() const {
+  return Address(const_cast<byte*>(FIELD_ADDR_CONST(this, kHeaderSize)));
 }
 
 Address Code::InstructionStart() const {
 #ifdef V8_EMBEDDED_BUILTINS
   if (Builtins::IsOffHeapBuiltin(this)) return OffHeapInstructionStart();
 #endif
-  return instruction_start();
+  return Address(instruction_start());
 }
 
-byte* Code::instruction_end() const {
+Address Code::instruction_end() const {
   return instruction_start() + instruction_size();
 }
 
@@ -250,7 +253,7 @@ Address Code::InstructionEnd() const {
 #ifdef V8_EMBEDDED_BUILTINS
   if (Builtins::IsOffHeapBuiltin(this)) return OffHeapInstructionEnd();
 #endif
-  return instruction_end();
+  return Address(instruction_end());
 }
 
 int Code::GetUnwindingInfoSizeOffset() const {
@@ -269,14 +272,14 @@ void Code::set_unwinding_info_size(int value) {
   WRITE_UINT64_FIELD(this, GetUnwindingInfoSizeOffset(), value);
 }
 
-byte* Code::unwinding_info_start() const {
+Address Code::unwinding_info_start() const {
   DCHECK(has_unwinding_info());
-  return const_cast<byte*>(
-             FIELD_ADDR_CONST(this, GetUnwindingInfoSizeOffset())) +
+  return Address(const_cast<byte*>(
+             FIELD_ADDR_CONST(this, GetUnwindingInfoSizeOffset()))) +
          kInt64Size;
 }
 
-byte* Code::unwinding_info_end() const {
+Address Code::unwinding_info_end() const {
   DCHECK(has_unwinding_info());
   return unwinding_info_start() + unwinding_info_size();
 }
@@ -300,7 +303,7 @@ ByteArray* Code::unchecked_relocation_info() const {
   return reinterpret_cast<ByteArray*>(READ_FIELD(this, kRelocationInfoOffset));
 }
 
-byte* Code::relocation_start() const {
+Address Code::relocation_start() const {
   return unchecked_relocation_info()->GetDataStartAddress();
 }
 
@@ -308,9 +311,9 @@ int Code::relocation_size() const {
   return unchecked_relocation_info()->length();
 }
 
-byte* Code::entry() const { return instruction_start(); }
+Address Code::entry() const { return instruction_start(); }
 
-bool Code::contains(byte* inner_pointer) {
+bool Code::contains(Address inner_pointer) {
   return (address() <= inner_pointer) && (inner_pointer <= address() + Size());
 }
 
@@ -567,7 +570,7 @@ INT_ACCESSORS(CodeDataContainer, kind_specific_flags, kKindSpecificFlagsOffset)
 ACCESSORS(CodeDataContainer, next_code_link, Object, kNextCodeLinkOffset)
 
 void CodeDataContainer::clear_padding() {
-  memset(address() + kUnalignedSize, 0, kSize - kUnalignedSize);
+  memset(address().as_ptr<byte>() + kUnalignedSize, 0, kSize - kUnalignedSize);
 }
 
 byte BytecodeArray::get(int index) {
@@ -671,11 +674,12 @@ ACCESSORS(BytecodeArray, source_position_table, Object,
 
 void BytecodeArray::clear_padding() {
   int data_size = kHeaderSize + length();
-  memset(address() + data_size, 0, SizeFor(length()) - data_size);
+  memset(address().as_ptr<byte>() + data_size, 0,
+         SizeFor(length()) - data_size);
 }
 
 Address BytecodeArray::GetFirstBytecodeAddress() {
-  return reinterpret_cast<Address>(this) - kHeapObjectTag + kHeaderSize;
+  return Address(this) - kHeapObjectTag + kHeaderSize;
 }
 
 ByteArray* BytecodeArray::SourcePositionTable() {

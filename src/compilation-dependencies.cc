@@ -49,8 +49,7 @@ void CompilationDependencies::Insert(DependentCode::DependencyGroup group,
 
   if (object_wrapper_.is_null()) {
     // Allocate the wrapper if necessary.
-    object_wrapper_ =
-        isolate_->factory()->NewForeign(reinterpret_cast<Address>(this));
+    object_wrapper_ = isolate_->factory()->NewForeign(Address(this));
   }
 
   // Get the old dependent code list.

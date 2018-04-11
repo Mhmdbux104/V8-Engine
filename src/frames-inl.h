@@ -15,7 +15,7 @@ namespace v8 {
 namespace internal {
 
 inline Address StackHandler::address() const {
-  return reinterpret_cast<Address>(const_cast<StackHandler*>(this));
+  return Address(const_cast<StackHandler*>(this));
 }
 
 
@@ -26,7 +26,7 @@ inline StackHandler* StackHandler::next() const {
 
 
 inline StackHandler* StackHandler::FromAddress(Address address) {
-  return reinterpret_cast<StackHandler*>(address);
+  return address.as_ptr<StackHandler>();
 }
 
 

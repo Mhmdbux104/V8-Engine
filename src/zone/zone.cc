@@ -88,7 +88,7 @@ void* Zone::New(size_t size) {
   ASAN_POISON_MEMORY_REGION(redzone_position, kASanRedzoneBytes);
 
   // Check that the result has the proper alignment and return it.
-  DCHECK(IsAddressAligned(result, kAlignmentInBytes, 0));
+  DCHECK(result.is_aligned(kAlignmentInBytes));
   allocation_size_ += size;
   return reinterpret_cast<void*>(result);
 }

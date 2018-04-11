@@ -42,10 +42,9 @@ inline unsigned int FastD2UI(double x) {
   if (x < k2Pow52) {
     x += k2Pow52;
     uint32_t result;
-#ifndef V8_TARGET_BIG_ENDIAN
-    Address mantissa_ptr = reinterpret_cast<Address>(&x);
-#else
-    Address mantissa_ptr = reinterpret_cast<Address>(&x) + kInt32Size;
+    byte* mantissa_ptr = reinterpret_cast<byte*>(&x);
+#ifdef V8_TARGET_BIG_ENDIAN
+    mantissa_ptr += kInt32Size;
 #endif
     // Copy least significant 32 bits of mantissa.
     memcpy(&result, mantissa_ptr, sizeof(result));

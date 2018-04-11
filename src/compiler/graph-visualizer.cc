@@ -39,8 +39,7 @@ std::unique_ptr<char[]> GetVisualizerLogFileName(CompilationInfo* info,
     SNPrintF(filename, "turbo-%s-%i", debug_name.get(), optimization_id);
   } else if (info->has_shared_info()) {
     SNPrintF(filename, "turbo-%p-%i",
-             static_cast<void*>(info->shared_info()->address()),
-             optimization_id);
+             info->shared_info()->address().as_ptr<void>(), optimization_id);
   } else {
     SNPrintF(filename, "turbo-none-%i", optimization_id);
   }

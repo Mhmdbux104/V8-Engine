@@ -35,16 +35,16 @@ struct BuiltinMetadata {
 
 // clang-format off
 #define DECL_CPP(Name, ...) { #Name, Builtins::CPP, \
-                              { FUNCTION_ADDR(Builtin_##Name) }},
+                              { Address(Builtin_##Name) }},
 #define DECL_API(Name, ...) { #Name, Builtins::API, \
-                              { FUNCTION_ADDR(Builtin_##Name) }},
+                              { Address(Builtin_##Name) }},
 #ifdef V8_TARGET_BIG_ENDIAN
 #define DECL_TFJ(Name, Count, ...) { #Name, Builtins::TFJ, \
-  { reinterpret_cast<Address>(static_cast<uintptr_t>(      \
-                              Count) << (kBitsPerByte * (kPointerSize - 1))) }},
+  { Address::from_intptr(static_cast<uintptr_t>(Count)     \
+                              << (kBitsPerByte * (kPointerSize - 1))) }},
 #else
 #define DECL_TFJ(Name, Count, ...) { #Name, Builtins::TFJ, \
-                              { reinterpret_cast<Address>(Count) }},
+                              { Address::from_intptr(Count) }},
 #endif
 #define DECL_TFC(Name, ...) { #Name, Builtins::TFC, {} },
 #define DECL_TFS(Name, ...) { #Name, Builtins::TFS, {} },
@@ -96,7 +96,7 @@ const char* Builtins::Lookup(byte* pc) {
   if (initialized_) {
     for (int i = 0; i < builtin_count; i++) {
       Code* entry = Code::cast(builtins_[i]);
-      if (entry->contains(pc)) return name(i);
+      if (entry->contains(Address(pc))) return name(i);
     }
   }
   return nullptr;
@@ -146,7 +146,7 @@ void Builtins::set_builtin(int index, HeapObject* builtin) {
 
 Handle<Code> Builtins::builtin_handle(int index) {
   DCHECK(IsBuiltinId(index));
-  return Handle<Code>(reinterpret_cast<Code**>(builtin_address(index)));
+  return Handle<Code>(builtin_address(index).as_ptr<Code*>());
 }
 
 // static
@@ -157,8 +157,7 @@ int Builtins::GetStackParameterCount(Name name) {
 
 // static
 Callable Builtins::CallableFor(Isolate* isolate, Name name) {
-  Handle<Code> code(
-      reinterpret_cast<Code**>(isolate->builtins()->builtin_address(name)));
+  Handle<Code> code(isolate->builtins()->builtin_address(name).as_ptr<Code*>());
   CallDescriptors::Key key;
   switch (name) {
 // This macro is deliberately crafted so as to emit very little code,

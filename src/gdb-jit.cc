@@ -979,12 +979,10 @@ class CodeDescription BASE_EMBEDDED {
   }
 
   uintptr_t CodeStart() const {
-    return reinterpret_cast<uintptr_t>(code_->instruction_start());
+    return code_->instruction_start().as_uintptr();
   }
 
-  uintptr_t CodeEnd() const {
-    return reinterpret_cast<uintptr_t>(code_->instruction_end());
-  }
+  uintptr_t CodeEnd() const { return code_->instruction_end().as_uintptr(); }
 
   uintptr_t CodeSize() const {
     return CodeEnd() - CodeStart();

@@ -84,7 +84,7 @@ class Builtins {
 
   Address builtin_address(int index) {
     DCHECK(IsBuiltinId(index));
-    return reinterpret_cast<Address>(&builtins_[index]);
+    return Address(&builtins_[index]);
   }
 
   V8_EXPORT_PRIVATE Handle<Code> builtin_handle(int index);

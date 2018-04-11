@@ -131,7 +131,7 @@ class V8_EXPORT_PRIVATE Bitmap {
   }
 
   V8_INLINE static Bitmap* FromAddress(Address addr) {
-    return reinterpret_cast<Bitmap*>(addr);
+    return addr.as_ptr<Bitmap>();
   }
 
   inline MarkBit MarkBitFromIndex(uint32_t index) {

@@ -50,14 +50,14 @@ void StoreBuffer::SetUp() {
 
   USE(vm_limit);
   for (int i = 0; i < kStoreBuffers; i++) {
-    DCHECK(reinterpret_cast<Address>(start_[i]) >= reservation.address());
-    DCHECK(reinterpret_cast<Address>(limit_[i]) >= reservation.address());
-    DCHECK(start_[i] <= vm_limit);
-    DCHECK(limit_[i] <= vm_limit);
+    DCHECK_GE(start_[i], reservation.address());
+    DCHECK_GE(limit_[i], reservation.address());
+    DCHECK_LE(start_[i], vm_limit);
+    DCHECK_LE(limit_[i], vm_limit);
     DCHECK_EQ(0, reinterpret_cast<uintptr_t>(limit_[i]) & kStoreBufferMask);
   }
 
-  if (!reservation.SetPermissions(reinterpret_cast<Address>(start_[0]),
+  if (!reservation.SetPermissions(reinterpret_cast<void*>(start_[0]),
                                   kStoreBufferSize * kStoreBuffers,
                                   PageAllocator::kReadWrite)) {
     heap_->FatalProcessOutOfMemory("StoreBuffer::SetUp");
@@ -119,7 +119,7 @@ void StoreBuffer::MoveEntriesToRememberedSet(int index) {
       Address end = *current;
       DCHECK(!IsDeletionAddress(end));
       addr = UnmarkDeletionAddress(addr);
-      if (end) {
+      if (end != nullptr) {
         RememberedSet<OLD_TO_NEW>::RemoveRange(chunk, addr, end,
                                                SlotSet::PREFREE_EMPTY_BUCKETS);
       } else {

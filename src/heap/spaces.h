@@ -108,11 +108,10 @@ class Space;
 
 // Some assertion macros used in the debugging mode.
 
-#define DCHECK_PAGE_ALIGNED(address) \
-  DCHECK((OffsetFrom(address) & Page::kPageAlignmentMask) == 0)
+#define DCHECK_PAGE_ALIGNED(address) DCHECK(address.is_aligned(kPageSize))
 
 #define DCHECK_OBJECT_ALIGNED(address) \
-  DCHECK((OffsetFrom(address) & kObjectAlignmentMask) == 0)
+  DCHECK(address.is_aligned(kObjectAlignment))
 
 #define DCHECK_OBJECT_SIZE(size) \
   DCHECK((0 < size) && (size <= kMaxRegularHeapObjectSize))
@@ -340,8 +339,6 @@ class MemoryChunk {
   static const intptr_t kAlignment =
       (static_cast<uintptr_t>(1) << kPageSizeBits);
 
-  static const intptr_t kAlignmentMask = kAlignment - 1;
-
   static const intptr_t kSizeOffset = 0;
   static const intptr_t kFlagsOffset = kSizeOffset + kSizetSize;
   static const intptr_t kAreaStartOffset = kFlagsOffset + kIntptrSize;
@@ -407,7 +404,7 @@ class MemoryChunk {
 
   // Only works if the pointer is in the first kPageSize of the MemoryChunk.
   static MemoryChunk* FromAddress(Address a) {
-    return reinterpret_cast<MemoryChunk*>(OffsetFrom(a) & ~kAlignmentMask);
+    return a.align_to(kAlignment).as_ptr<MemoryChunk>();
   }
 
   static inline MemoryChunk* FromAnyPointerAddress(Heap* heap, Address addr);
@@ -426,9 +423,7 @@ class MemoryChunk {
              !chunk->high_water_mark_.TrySetValue(old_mark, new_mark));
   }
 
-  Address address() const {
-    return reinterpret_cast<Address>(const_cast<MemoryChunk*>(this));
-  }
+  Address address() const { return Address(const_cast<MemoryChunk*>(this)); }
 
   base::Mutex* mutex() { return mutex_; }
 
@@ -747,7 +742,7 @@ class Page : public MemoryChunk {
   // from [page_addr .. page_addr + kPageSize[. This only works if the object
   // is in fact in a page.
   static Page* FromAddress(Address addr) {
-    return reinterpret_cast<Page*>(OffsetFrom(addr) & ~kPageAlignmentMask);
+    return addr.align_to(kPageSize).as_ptr<Page>();
   }
 
   // Returns the page containing the address provided. The address can
@@ -765,12 +760,11 @@ class Page : public MemoryChunk {
 
   // Checks whether an address is page aligned.
   static bool IsAlignedToPageSize(Address addr) {
-    return (OffsetFrom(addr) & kPageAlignmentMask) == 0;
+    return addr.is_aligned(kPageSize);
   }
 
   static bool IsAtObjectStart(Address addr) {
-    return (reinterpret_cast<intptr_t>(addr) & kPageAlignmentMask) ==
-           kObjectStartOffset;
+    return (addr - addr.align_to(kPageSize)) == kObjectStartOffset;
   }
 
   static Page* ConvertNewToOld(Page* old_page);
@@ -1058,15 +1052,15 @@ class CodeRange {
  private:
   class FreeBlock {
    public:
-    FreeBlock() : start(0), size(0) {}
+    FreeBlock() : start(nullptr), size(0) {}
     FreeBlock(Address start_arg, size_t size_arg)
         : start(start_arg), size(size_arg) {
-      DCHECK(IsAddressAligned(start, MemoryChunk::kAlignment));
+      DCHECK(start.is_aligned(MemoryChunk::kAlignment));
       DCHECK(size >= static_cast<size_t>(Page::kPageSize));
     }
     FreeBlock(void* start_arg, size_t size_arg)
         : start(static_cast<Address>(start_arg)), size(size_arg) {
-      DCHECK(IsAddressAligned(start, MemoryChunk::kAlignment));
+      DCHECK(start.is_aligned(MemoryChunk::kAlignment));
       DCHECK(size >= static_cast<size_t>(Page::kPageSize));
     }
 
@@ -1114,7 +1108,7 @@ class SkipList {
 
   void Clear() {
     for (int idx = 0; idx < kSize; idx++) {
-      starts_[idx] = reinterpret_cast<Address>(-1);
+      starts_[idx] = Address::from_intptr(-1);
     }
   }
 
@@ -1136,7 +1130,8 @@ class SkipList {
   }
 
   static inline int RegionNumber(Address addr) {
-    return (OffsetFrom(addr) & Page::kPageAlignmentMask) >> kRegionSizeLog2;
+    auto offset = addr - addr.align_to(Page::kPageSize);
+    return static_cast<int>(offset >> kRegionSizeLog2);
   }
 
   static void Update(Address addr, int size) {
@@ -1334,7 +1329,7 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
 
   // Returns an indication of whether a pointer is in a space that has
   // been allocated by this MemoryAllocator.
-  V8_INLINE bool IsOutsideAllocatedSpace(const void* address) {
+  V8_INLINE bool IsOutsideAllocatedSpace(Address address) {
     return address < lowest_ever_allocated_.Value() ||
            address >= highest_ever_allocated_.Value();
   }
@@ -1412,17 +1407,21 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
   Page* InitializePagesInChunk(int chunk_id, int pages_in_chunk,
                                PagedSpace* owner);
 
-  void UpdateAllocatedSpaceLimits(void* low, void* high) {
+  void UpdateAllocatedSpaceLimits(Address low, Address high) {
     // The use of atomic primitives does not guarantee correctness (wrt.
     // desired semantics) by default. The loop here ensures that we update the
     // values only if they did not change in between.
+    void* low_ptr = low.as_ptr<void>();
+    void* high_ptr = high.as_ptr<void>();
     void* ptr = nullptr;
     do {
       ptr = lowest_ever_allocated_.Value();
-    } while ((low < ptr) && !lowest_ever_allocated_.TrySetValue(ptr, low));
+    } while ((low_ptr < ptr) &&
+             !lowest_ever_allocated_.TrySetValue(ptr, low_ptr));
     do {
       ptr = highest_ever_allocated_.Value();
-    } while ((high > ptr) && !highest_ever_allocated_.TrySetValue(ptr, high));
+    } while ((high_ptr > ptr) &&
+             !highest_ever_allocated_.TrySetValue(ptr, high_ptr));
   }
 
   void RegisterExecutableMemoryChunk(MemoryChunk* chunk) {
@@ -1970,7 +1969,7 @@ class LocalAllocationBuffer {
 class SpaceWithLinearArea : public Space {
  public:
   SpaceWithLinearArea(Heap* heap, AllocationSpace id, Executability executable)
-      : Space(heap, id, executable), top_on_previous_step_(0) {
+      : Space(heap, id, executable), top_on_previous_step_(nullptr) {
     allocation_info_.Reset(nullptr, nullptr);
   }
 
@@ -2665,11 +2664,11 @@ class NewSpace : public SpaceWithLinearArea {
   void ResetOriginalTop() {
     DCHECK_GE(top(), original_top());
     DCHECK_LE(top(), original_limit());
-    original_top_.SetValue(top());
+    original_top_.SetValue(top().as_ptr<void>());
   }
 
-  Address original_top() { return original_top_.Value(); }
-  Address original_limit() { return original_limit_.Value(); }
+  Address original_top() { return Address(original_top_.Value()); }
+  Address original_limit() { return Address(original_limit_.Value()); }
 
   // Return the address of the first object in the active semispace.
   Address bottom() { return to_space_.space_start(); }
@@ -2766,8 +2765,8 @@ class NewSpace : public SpaceWithLinearArea {
 
   // The top and the limit at the time of setting the linear allocation area.
   // These values can be accessed by background tasks.
-  base::AtomicValue<Address> original_top_;
-  base::AtomicValue<Address> original_limit_;
+  base::AtomicValue<void*> original_top_;
+  base::AtomicValue<void*> original_limit_;
 
   // The semispaces.
   SemiSpace to_space_;
