@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "716b50dd_a70962b3",
+        "filename": "src/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1682,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-04-11T20:46:17Z",
+      "side": 1,
+      "message": "It talks to tracing in its constructor.",
+      "parentUuid": "3ebbb123_1961f562",
+      "range": {
+        "startLine": 1682,
+        "startChar": 42,
+        "endLine": 1682,
+        "endChar": 63
+      },
+      "revId": "9be0aa97bdb5a37690598dbcc56e8583434872dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bbed9493_34a451a5",
         "filename": "src/profiler/tracing-cpu-profiler.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "fc26a88b_775ba060",
+        "filename": "src/profiler/tracing-cpu-profiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-04-11T20:46:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbed9493_34a451a5",
+      "range": {
+        "startLine": 17,
+        "startChar": 40,
+        "endLine": 17,
+        "endChar": 46
+      },
+      "revId": "9be0aa97bdb5a37690598dbcc56e8583434872dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97e4c6b3_f270101c",
         "filename": "src/profiler/tracing-cpu-profiler.cc",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2018-04-11T19:25:24Z",
       "side": 1,
       "message": "Would it make more sense to just return the existing profiler?",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 8
+      },
+      "revId": "9be0aa97bdb5a37690598dbcc56e8583434872dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "503f423e_7396960e",
+        "filename": "src/profiler/tracing-cpu-profiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-04-11T20:46:17Z",
+      "side": 1,
+      "message": "I can\u0027t. The ownership is passed to the client, so it would delete it eventually, and that\u0027s not what we want.",
+      "parentUuid": "97e4c6b3_f270101c",
       "range": {
         "startLine": 18,
         "startChar": 2,
