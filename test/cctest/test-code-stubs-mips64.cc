@@ -45,8 +45,9 @@ namespace internal {
 
 #define __ masm.
 
-ConvertDToIFunc MakeConvertDToIFuncTrampoline(Isolate* isolate,
-                                              Register destination_reg) {
+ConvertDToIFunc MakeConvertDToIFuncTrampoline(Isolate* isolate) {
+  Register destination_reg = DoubleToIStub::destination();
+
   HandleScope handles(isolate);
 
   size_t allocated;
@@ -54,7 +55,7 @@ ConvertDToIFunc MakeConvertDToIFuncTrampoline(Isolate* isolate,
   MacroAssembler masm(isolate, buffer, static_cast<int>(allocated),
                       v8::internal::CodeObjectRequired::kYes);
 
-  DoubleToIStub stub(isolate, destination_reg);
+  DoubleToIStub stub(isolate);
 
   byte* start = stub.GetCode()->raw_instruction_start();
 
@@ -164,15 +165,8 @@ TEST(ConvertDToI) {
   // wrong, triggering an assert on gcc.
   RunAllTruncationTests(&ConvertDToICVersion);
 #endif
-
-  Register dest_registers[] = {
-      v0, v1, a0, a1, a2, a3, a4, a5, a6, a7, t0, t1};
-
-  for (size_t d = 0; d < sizeof(dest_registers) / sizeof(Register); d++) {
-    RunAllTruncationTests(
-        RunGeneratedCodeCallWrapper,
-        MakeConvertDToIFuncTrampoline(isolate, dest_registers[d]));
-  }
+  RunAllTruncationTests(RunGeneratedCodeCallWrapper,
+                        MakeConvertDToIFuncTrampoline(isolate));
 }
 
 }  // namespace internal

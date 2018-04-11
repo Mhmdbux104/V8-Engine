@@ -36,6 +36,8 @@ void ArrayNArgumentsConstructorStub::Generate(MacroAssembler* masm) {
   __ TailCallRuntime(Runtime::kNewArray);
 }
 
+// static
+Register DoubleToIStub::destination() { return x9; }
 
 void DoubleToIStub::Generate(MacroAssembler* masm) {
   Label done;

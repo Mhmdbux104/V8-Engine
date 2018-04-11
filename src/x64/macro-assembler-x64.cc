@@ -1766,7 +1766,10 @@ void MacroAssembler::CmpInstanceType(Register map, InstanceType type) {
 }
 
 void TurboAssembler::SlowTruncateToIDelayed(Zone* zone, Register result_reg) {
-  CallStubDelayed(new (zone) DoubleToIStub(nullptr, result_reg));
+  CallStubDelayed(new (zone) DoubleToIStub());
+  if (result_reg != DoubleToIStub::destination()) {
+    movl(result_reg, DoubleToIStub::destination());
+  }
 }
 
 void MacroAssembler::DoubleToI(Register result_reg, XMMRegister input_reg,

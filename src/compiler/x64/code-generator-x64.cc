@@ -196,14 +196,24 @@ class OutOfLineTruncateDoubleToI final : public OutOfLineCode {
         zone_(gen->zone()) {}
 
   void Generate() final {
+    int additional_offset = kDoubleSize;
+    if (result_ != DoubleToIStub::destination()) {
+      // TODO(jgruber): Do the same on other architectures.
+      __ pushq(DoubleToIStub::destination());
+      additional_offset += kPointerSize;
+    }
     __ subp(rsp, Immediate(kDoubleSize));
     unwinding_info_writer_->MaybeIncreaseBaseOffsetAt(__ pc_offset(),
-                                                      kDoubleSize);
+                                                      additional_offset);
     __ Movsd(MemOperand(rsp, 0), input_);
     __ SlowTruncateToIDelayed(zone_, result_);
     __ addp(rsp, Immediate(kDoubleSize));
+    if (result_ != DoubleToIStub::destination()) {
+      // TODO(jgruber): Do the same on other architectures.
+      __ popq(DoubleToIStub::destination());
+    }
     unwinding_info_writer_->MaybeIncreaseBaseOffsetAt(__ pc_offset(),
-                                                      -kDoubleSize);
+                                                      -additional_offset);
   }
 
  private:

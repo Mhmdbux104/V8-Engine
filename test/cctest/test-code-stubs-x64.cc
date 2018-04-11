@@ -44,8 +44,9 @@ namespace test_code_stubs_x64 {
 
 #define __ masm.
 
-ConvertDToIFunc MakeConvertDToIFuncTrampoline(Isolate* isolate,
-                                              Register destination_reg) {
+ConvertDToIFunc MakeConvertDToIFuncTrampoline(Isolate* isolate) {
+  Register destination_reg = DoubleToIStub::destination();
+
   HandleScope handles(isolate);
 
   size_t allocated;
@@ -53,7 +54,7 @@ ConvertDToIFunc MakeConvertDToIFuncTrampoline(Isolate* isolate,
   MacroAssembler masm(isolate, buffer, static_cast<int>(allocated),
                       v8::internal::CodeObjectRequired::kYes);
 
-  DoubleToIStub stub(isolate, destination_reg);
+  DoubleToIStub stub(isolate);
   byte* start = stub.GetCode()->raw_instruction_start();
 
   __ pushq(rbx);
@@ -132,12 +133,7 @@ TEST(ConvertDToI) {
   RunAllTruncationTests(&ConvertDToICVersion);
 #endif
 
-  Register dest_registers[] = {rax, rbx, rcx, rdx, rsi, rdi, r8, r9};
-
-  for (size_t d = 0; d < sizeof(dest_registers) / sizeof(Register); d++) {
-    RunAllTruncationTests(
-        MakeConvertDToIFuncTrampoline(isolate, dest_registers[d]));
-  }
+  RunAllTruncationTests(MakeConvertDToIFuncTrampoline(isolate));
 }
 
 }  // namespace test_code_stubs_x64
