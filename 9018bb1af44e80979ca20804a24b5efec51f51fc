@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fc5c390_c91839b9",
+        "filename": "test/cctest/test-isolate-independent-builtins.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-11T09:01:50Z",
+      "side": 0,
+      "message": "Mostly unrelated refactoring just to make the output of this test (which can show builtins that are isolate-independent but are not marked as such) nicer.",
+      "revId": "9018bb1af44e80979ca20804a24b5efec51f51fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

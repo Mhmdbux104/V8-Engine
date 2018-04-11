@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15e14003_ab49bff4",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-11T09:01:50Z",
+      "side": 1,
+      "message": "Code size has grown due to indirections, and some near jumps are now far jumps.",
+      "revId": "151bb967fc8e1b3530b8ac914a8e0355e2c59888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ddcf4908_f1112392",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2501,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-11T09:01:50Z",
+      "side": 1,
+      "message": "There\u0027s no conditional jump instruction with a register target :{",
+      "revId": "151bb967fc8e1b3530b8ac914a8e0355e2c59888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8cb10b0_91a7cf75",
+        "filename": "src/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-11T09:01:50Z",
+      "side": 1,
+      "message": "Moved here since it\u0027s accessed from both CodeAssembler and MacroAssembler \u0026 friends.",
+      "revId": "151bb967fc8e1b3530b8ac914a8e0355e2c59888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ab8a713_64e12924",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-11T09:01:50Z",
+      "side": 1,
+      "message": "Drive-by: extended the error message to reduce confusion when others run into this CHECK failure.",
+      "revId": "151bb967fc8e1b3530b8ac914a8e0355e2c59888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87979e87_96aaacd5",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-11T09:01:50Z",
+      "side": 1,
+      "message": "We can lookup everything but the roots ptr itself (used to initialize the root register).",
+      "revId": "151bb967fc8e1b3530b8ac914a8e0355e2c59888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e177b86_d14887a9",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-11T09:01:50Z",
+      "side": 1,
+      "message": "Jump contains lookup logic, jmp does not.",
+      "revId": "151bb967fc8e1b3530b8ac914a8e0355e2c59888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
