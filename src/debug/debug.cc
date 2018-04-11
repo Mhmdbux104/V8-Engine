@@ -44,6 +44,15 @@ class Debug::TemporaryObjectsTracker : public HeapObjectAllocationTracker {
 
   void AllocationEvent(Address addr, int) override { objects_.insert(addr); }
 
+  void ExternalObjectAllocated(void* ptr) { external_objects_.insert(ptr); }
+
+  void ExternalObjectExposed(void* ptr, Address addr) {
+    auto it = external_objects_.find(ptr);
+    if (it == external_objects_.end()) {
+      objects_.erase(addr);
+    }
+  }
+
   void MoveEvent(Address from, Address to, int) override {
     if (from == to) return;
     base::LockGuard<base::Mutex> guard(&mutex_);
@@ -65,6 +74,7 @@ class Debug::TemporaryObjectsTracker : public HeapObjectAllocationTracker {
 
  private:
   std::unordered_set<Address> objects_;
+  std::unordered_set<void*> external_objects_;
   base::Mutex mutex_;
   DISALLOW_COPY_AND_ASSIGN(TemporaryObjectsTracker);
 };
@@ -2367,7 +2377,8 @@ void Debug::ClearSideEffectChecks(Handle<DebugInfo> debug_info) {
   }
 }
 
-bool Debug::PerformSideEffectCheck(Handle<JSFunction> function) {
+bool Debug::PerformSideEffectCheck(Handle<JSFunction> function,
+                                   Handle<Object> maybe_receiver) {
   DCHECK_EQ(isolate_->debug_execution_mode(), DebugInfo::kSideEffects);
   DisallowJavascriptExecution no_js(isolate_);
   if (!function->is_compiled() &&
@@ -2384,9 +2395,9 @@ bool Debug::PerformSideEffectCheck(Handle<JSFunction> function) {
     isolate_->TerminateExecution();
     return false;
   }
-  // If function has bytecode array then prepare function for debug execution
-  // to perform runtime side effect checks.
   if (function->shared()->requires_runtime_side_effect_checks()) {
+    // If function has bytecode array then prepare function for debug execution
+    // to perform runtime side effect checks.
     Handle<SharedFunctionInfo> shared(function->shared());
     DCHECK(shared->is_compiled());
     if (shared->GetCode() ==
@@ -2395,6 +2406,22 @@ bool Debug::PerformSideEffectCheck(Handle<JSFunction> function) {
     }
     GetOrCreateDebugInfo(shared);
     PrepareFunctionForDebugExecution(shared);
+  } else if (function->shared()->has_no_side_effect_on_temporary_objects()) {
+    // If function does not have bytecode it can be safe to call it with
+    // temporary object as receiver.
+    DCHECK(function->shared()->is_compiled());
+    DCHECK(!function->shared()->HasBytecodeArray());
+    if (!maybe_receiver->IsHeapObject()) return true;
+    Address address = Handle<HeapObject>::cast(maybe_receiver)->address();
+    if (temporary_objects_->HasObject(address)) return true;
+    if (FLAG_trace_side_effect_free_debug_evaluate) {
+      PrintF("[debug-evaluate] Failed runtime side effect check.\n");
+      maybe_receiver->Print();
+    }
+    side_effect_check_failed_ = true;
+    // Throw an uncatchable termination exception.
+    isolate_->TerminateExecution();
+    return false;
   }
   return true;
 }
@@ -2449,6 +2476,16 @@ bool Debug::PerformSideEffectCheckAtBytecode(InterpretedFrame* frame) {
   // Throw an uncatchable termination exception.
   isolate_->TerminateExecution();
   return false;
+}
+
+void Debug::ObjectAllocated(void* ptr) {
+  if (!temporary_objects_) return;
+  temporary_objects_->ExternalObjectAllocated(ptr);
+}
+
+void Debug::ObjectExposed(void* ptr, Handle<JSReceiver> object) {
+  if (!temporary_objects_) return;
+  temporary_objects_->ExternalObjectExposed(ptr, object->address());
 }
 
 void LegacyDebugDelegate::PromiseEventOccurred(
