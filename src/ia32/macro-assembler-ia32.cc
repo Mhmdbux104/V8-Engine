@@ -178,7 +178,10 @@ int TurboAssembler::PopCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
 }
 
 void TurboAssembler::SlowTruncateToIDelayed(Zone* zone, Register result_reg) {
-  CallStubDelayed(new (zone) DoubleToIStub(nullptr, result_reg));
+  CallStubDelayed(new (zone) DoubleToIStub());
+  if (result != DoubleToIStub::destination()) {
+    mov(result, DoubleToIStub::destination());
+  }
 }
 
 void MacroAssembler::DoubleToI(Register result_reg, XMMRegister input_reg,

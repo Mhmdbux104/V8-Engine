@@ -36,24 +36,26 @@ void ArrayNArgumentsConstructorStub::Generate(MacroAssembler* masm) {
   __ TailCallRuntime(Runtime::kNewArray);
 }
 
+// static
+Register DoubleToIStub::destination() { return kScratchRegister; }
 
 void DoubleToIStub::Generate(MacroAssembler* masm) {
-    Register final_result_reg = this->destination();
+  Register final_result_reg = destination();
 
-    Label check_negative, process_64_bits, done;
+  Label check_negative, process_64_bits, done;
 
-    // Account for return address and saved regs.
-    const int kArgumentOffset = 3 * kRegisterSize;
+  // Account for return address and saved regs.
+  const int kArgumentOffset = 3 * kRegisterSize;
 
-    MemOperand mantissa_operand(MemOperand(rsp, kArgumentOffset));
-    MemOperand exponent_operand(
-        MemOperand(rsp, kArgumentOffset + kDoubleSize / 2));
+  MemOperand mantissa_operand(MemOperand(rsp, kArgumentOffset));
+  MemOperand exponent_operand(
+      MemOperand(rsp, kArgumentOffset + kDoubleSize / 2));
 
-    Register scratch1 = no_reg;
-    Register scratch_candidates[3] = { rbx, rdx, rdi };
-    for (int i = 0; i < 3; i++) {
-      scratch1 = scratch_candidates[i];
-      if (final_result_reg != scratch1) break;
+  Register scratch1 = no_reg;
+  Register scratch_candidates[3] = {rbx, rdx, rdi};
+  for (int i = 0; i < 3; i++) {
+    scratch1 = scratch_candidates[i];
+    if (final_result_reg != scratch1) break;
     }
 
     // Since we must use rcx for shifts below, use some other register (rax)
