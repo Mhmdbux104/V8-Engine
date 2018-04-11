@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a17de28_a0c56d2a",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-11T07:31:04Z",
+      "side": 1,
+      "message": "I would prefer a recursive \"return GetNumUnusedRegisters(kGpReg, pinned) / 2;\"",
+      "revId": "407f123ca8cf9720630b9a6d0184719e34889cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2013242e_a1edf9b2",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-11T07:31:04Z",
+      "side": 1,
+      "message": "Does this have to be a method, or can we make it a constant defined in liftoff-assembler-defs.h?",
+      "revId": "407f123ca8cf9720630b9a6d0184719e34889cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1efebfc7_a2fa35d1",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-11T07:31:04Z",
+      "side": 1,
+      "message": "\"pinned\" should be renamed to something more specific. Maybe \"param_regs\"?",
+      "revId": "407f123ca8cf9720630b9a6d0184719e34889cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a37eb2fc_911f9679",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-11T07:31:04Z",
+      "side": 1,
+      "message": "As the cache state is not fully set up, please do not use these methods here. Instead, work on LiftoffRegLists directly. You might not even need the helper methods you defined. Having the two LiftoffRegLists \"param_regs\" and \"regs_to_restore\" (or renamed to \"pushed_regs\") should be enough to compute everything on that, together with kGpCacheRegList.",
+      "revId": "407f123ca8cf9720630b9a6d0184719e34889cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3084753_dc7cc166",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-11T07:31:04Z",
+      "side": 1,
+      "message": "Can\u0027t we even do this before EnterFrame?",
+      "revId": "407f123ca8cf9720630b9a6d0184719e34889cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "284cbee2_b3cc03df",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-11T07:31:04Z",
+      "side": 1,
+      "message": "I would just name this \"param_regs\" or something like that.",
+      "range": {
+        "startLine": 391,
+        "startChar": 21,
+        "endLine": 391,
+        "endChar": 33
+      },
+      "revId": "407f123ca8cf9720630b9a6d0184719e34889cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
