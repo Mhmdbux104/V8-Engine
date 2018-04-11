@@ -2247,7 +2247,13 @@ void Heap::UnprotectAndRegisterMemoryChunk(HeapObject* object) {
   UnprotectAndRegisterMemoryChunk(MemoryChunk::FromAddress(object->address()));
 }
 
+void Heap::UnregisterUnprotectedMemoryChunk(MemoryChunk* chunk) {
+  base::LockGuard<base::Mutex> guard(&unprotected_memory_chunks_mutex_);
+  unprotected_memory_chunks_.erase(chunk);
+}
+
 void Heap::ProtectUnprotectedMemoryChunks() {
+  base::LockGuard<base::Mutex> guard(&unprotected_memory_chunks_mutex_);
   DCHECK(unprotected_memory_chunks_registry_enabled_);
   for (auto chunk = unprotected_memory_chunks_.begin();
        chunk != unprotected_memory_chunks_.end(); chunk++) {
