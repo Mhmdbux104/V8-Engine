@@ -2889,6 +2889,8 @@ class ReadOnlySpace : public PagedSpace {
  public:
   ReadOnlySpace(Heap* heap, AllocationSpace id, Executability executable)
       : PagedSpace(heap, id, executable) {}
+
+  void MarkAsReadOnly();
 };
 
 // -----------------------------------------------------------------------------
