@@ -9470,6 +9470,10 @@ void debug::RemoveBreakpoint(Isolate* v8_isolate, BreakpointId id) {
   isolate->debug()->RemoveBreakpoint(id);
 }
 
+v8::Platform* debug::GetCurrentPlatform() {
+  return i::V8::GetCurrentPlatform();
+}
+
 debug::WasmScript* debug::WasmScript::Cast(debug::Script* script) {
   CHECK(script->IsWasm());
   return static_cast<WasmScript*>(script);
@@ -9892,6 +9896,17 @@ bool debug::SetFunctionBreakpoint(v8::Local<v8::Function> function,
                           : Utils::OpenHandle(*condition);
   return isolate->debug()->SetBreakpointForFunction(jsfunction,
                                                     condition_string, id);
+}
+
+void debug::ObjectAllocated(v8::Isolate* v8_isolate, void* ptr) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  isolate->debug()->ObjectAllocated(ptr);
+}
+
+void debug::ObjectExposed(v8::Isolate* v8_isolate, void* ptr,
+                          v8::Local<v8::Object> object) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  isolate->debug()->ObjectExposed(ptr, Utils::OpenHandle(*object));
 }
 
 Local<String> CpuProfileNode::GetFunctionName() const {

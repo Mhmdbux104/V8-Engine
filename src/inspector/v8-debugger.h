@@ -131,6 +131,9 @@ class V8Debugger : public v8::debug::DebugDelegate {
   std::shared_ptr<AsyncStackTrace> stackTraceFor(int contextGroupId,
                                                  const V8StackTraceId& id);
 
+  void objectAllocated(void* ptr);
+  void objectExposed(void* ptr, v8::Local<v8::Object> object);
+
  private:
   void clearContinueToLocation();
   bool shouldContinueToCurrentLocation();
