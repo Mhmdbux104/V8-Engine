@@ -262,7 +262,7 @@ class StackFrame BASE_EMBEDDED {
   }
 
   // Get the id of this stack frame.
-  Id id() const { return static_cast<Id>(OffsetFrom(caller_sp())); }
+  Id id() const { return static_cast<Id>(caller_sp().as_intptr()); }
 
   // Get the top handler from the current stack iterator.
   inline StackHandler* top_handler() const;
@@ -375,7 +375,7 @@ class EntryFrame: public StackFrame {
   // The caller stack pointer for entry frames is always zero. The
   // real information about the caller frame is available through the
   // link to the top exit frame.
-  Address GetCallerStackPointer() const override { return 0; }
+  Address GetCallerStackPointer() const override { return nullptr; }
 
  private:
   void ComputeCallerState(State* state) const override;

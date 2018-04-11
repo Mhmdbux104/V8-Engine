@@ -30,12 +30,6 @@ using GlobalHandleAddress = Address;
 class NativeModule;
 struct WasmModule;
 
-struct AddressHasher {
-  size_t operator()(const Address& addr) const {
-    return std::hash<intptr_t>()(reinterpret_cast<intptr_t>(addr));
-  }
-};
-
 // Sorted, disjoint and non-overlapping memory ranges. A range is of the
 // form [start, end). So there's no [start, end), [end, other_end),
 // because that should have been reduced to [start, other_end).

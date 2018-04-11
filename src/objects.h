@@ -1732,14 +1732,11 @@ class HeapObject: public Object {
   // Converts an address to a HeapObject pointer.
   static inline HeapObject* FromAddress(Address address) {
     DCHECK_TAG_ALIGNED(address);
-    return reinterpret_cast<HeapObject*>(address + kHeapObjectTag);
+    return (address + kHeapObjectTag).as_ptr<HeapObject>();
   }
 
   // Returns the address of this HeapObject.
-  inline Address address() const {
-    return reinterpret_cast<Address>(const_cast<HeapObject*>(this)) -
-           kHeapObjectTag;
-  }
+  inline Address address() const { return Address(this) - kHeapObjectTag; }
 
   // Iterates over pointers contained in the object (including the Map).
   // If it's not performance critical iteration use the non-templatized

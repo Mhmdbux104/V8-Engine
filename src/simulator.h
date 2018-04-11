@@ -89,9 +89,8 @@ class GeneratedCode {
  public:
   using Signature = Return(Args...);
 
-  template <typename T>
-  static GeneratedCode FromAddress(Isolate* isolate, T* addr) {
-    return GeneratedCode(isolate, reinterpret_cast<Signature*>(addr));
+  static GeneratedCode FromAddress(Isolate* isolate, Address addr) {
+    return GeneratedCode(isolate, addr.as_func_ptr<Signature>());
   }
 
   static GeneratedCode FromCode(Code* code) {

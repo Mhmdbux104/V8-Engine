@@ -869,8 +869,7 @@ void Deoptimizer::DoComputeInterpretedFrame(TranslatedFrame* translated_frame,
                      "context    ");
   if (context == isolate_->heap()->arguments_marker()) {
     Address output_address =
-        reinterpret_cast<Address>(output_[frame_index]->GetTop()) +
-        output_offset;
+        Address::from_intptr(output_[frame_index]->GetTop()) + output_offset;
     values_to_materialize_.push_back({output_address, context_pos});
   }
   value_iterator++;
@@ -882,8 +881,7 @@ void Deoptimizer::DoComputeInterpretedFrame(TranslatedFrame* translated_frame,
   WriteValueToOutput(function, 0, frame_index, output_offset, "function    ");
   if (function == isolate_->heap()->arguments_marker()) {
     Address output_address =
-        reinterpret_cast<Address>(output_[frame_index]->GetTop()) +
-        output_offset;
+        Address::from_intptr(output_[frame_index]->GetTop()) + output_offset;
     values_to_materialize_.push_back({output_address, function_iterator});
   }
 
@@ -970,13 +968,12 @@ void Deoptimizer::DoComputeInterpretedFrame(TranslatedFrame* translated_frame,
       (!is_topmost || (bailout_type_ == LAZY)) && !goto_catch_handler
           ? builtins->builtin(Builtins::kInterpreterEnterBytecodeAdvance)
           : builtins->builtin(Builtins::kInterpreterEnterBytecodeDispatch);
-  output_frame->SetPc(
-      reinterpret_cast<intptr_t>(dispatch_builtin->InstructionStart()));
+  output_frame->SetPc(dispatch_builtin->InstructionStart().as_intptr());
 
   // Update constant pool.
   if (FLAG_enable_embedded_constant_pool) {
     intptr_t constant_pool_value =
-        reinterpret_cast<intptr_t>(dispatch_builtin->constant_pool());
+        dispatch_builtin->constant_pool().as_intptr();
     output_frame->SetConstantPool(constant_pool_value);
     if (is_topmost) {
       Register constant_pool_reg =
@@ -994,8 +991,7 @@ void Deoptimizer::DoComputeInterpretedFrame(TranslatedFrame* translated_frame,
     output_frame->SetRegister(context_reg.code(), context_value);
     // Set the continuation for the topmost frame.
     Code* continuation = builtins->builtin(Builtins::kNotifyDeoptimized);
-    output_frame->SetContinuation(
-        reinterpret_cast<intptr_t>(continuation->InstructionStart()));
+    output_frame->SetContinuation(continuation->InstructionStart().as_intptr());
   }
 }
 
@@ -1105,8 +1101,7 @@ void Deoptimizer::DoComputeArgumentsAdaptorFrame(
   WriteValueToOutput(function, 0, frame_index, output_offset, "function    ");
   if (function == isolate_->heap()->arguments_marker()) {
     Address output_address =
-        reinterpret_cast<Address>(output_[frame_index]->GetTop()) +
-        output_offset;
+        Address::from_intptr(output_[frame_index]->GetTop()) + output_offset;
     values_to_materialize_.push_back({output_address, function_iterator});
   }
 
@@ -1128,13 +1123,13 @@ void Deoptimizer::DoComputeArgumentsAdaptorFrame(
   Builtins* builtins = isolate_->builtins();
   Code* adaptor_trampoline =
       builtins->builtin(Builtins::kArgumentsAdaptorTrampoline);
-  intptr_t pc_value = reinterpret_cast<intptr_t>(
-      adaptor_trampoline->InstructionStart() +
-      isolate_->heap()->arguments_adaptor_deopt_pc_offset()->value());
+  intptr_t pc_value =
+      adaptor_trampoline->InstructionStart().as_intptr() +
+      isolate_->heap()->arguments_adaptor_deopt_pc_offset()->value();
   output_frame->SetPc(pc_value);
   if (FLAG_enable_embedded_constant_pool) {
     intptr_t constant_pool_value =
-        reinterpret_cast<intptr_t>(adaptor_trampoline->constant_pool());
+        adaptor_trampoline->constant_pool().as_intptr();
     output_frame->SetConstantPool(constant_pool_value);
   }
 }
@@ -1216,7 +1211,7 @@ void Deoptimizer::DoComputeConstructStubFrame(TranslatedFrame* translated_frame,
     // a captured object, override the slot address for a captured object.
     WriteTranslatedValueToOutput(
         &value_iterator, &input_index, frame_index, output_offset, nullptr,
-        (i == 0) ? reinterpret_cast<Address>(top_address) : nullptr);
+        (i == 0) ? Address::from_intptr(top_address) : nullptr);
   }
 
   DCHECK_EQ(output_offset, output_frame->GetLastArgumentSlotOffset());
@@ -1323,13 +1318,12 @@ void Deoptimizer::DoComputeConstructStubFrame(TranslatedFrame* translated_frame,
       bailout_id == BailoutId::ConstructStubCreate()
           ? isolate_->heap()->construct_stub_create_deopt_pc_offset()->value()
           : isolate_->heap()->construct_stub_invoke_deopt_pc_offset()->value();
-  intptr_t pc_value = reinterpret_cast<intptr_t>(start + pc_offset);
+  intptr_t pc_value = start.as_intptr() + pc_offset;
   output_frame->SetPc(pc_value);
 
   // Update constant pool.
   if (FLAG_enable_embedded_constant_pool) {
-    intptr_t constant_pool_value =
-        reinterpret_cast<intptr_t>(construct_stub->constant_pool());
+    intptr_t constant_pool_value = construct_stub->constant_pool().as_intptr();
     output_frame->SetConstantPool(constant_pool_value);
     if (is_topmost) {
       Register constant_pool_reg =
@@ -1352,8 +1346,7 @@ void Deoptimizer::DoComputeConstructStubFrame(TranslatedFrame* translated_frame,
     Builtins* builtins = isolate_->builtins();
     DCHECK_EQ(LAZY, bailout_type_);
     Code* continuation = builtins->builtin(Builtins::kNotifyDeoptimized);
-    output_frame->SetContinuation(
-        reinterpret_cast<intptr_t>(continuation->InstructionStart()));
+    output_frame->SetContinuation(continuation->InstructionStart().as_intptr());
   }
 }
 
@@ -1748,7 +1741,7 @@ void Deoptimizer::DoComputeBuiltinContinuation(
     }
     if (object == isolate_->heap()->arguments_marker()) {
       Address output_address =
-          reinterpret_cast<Address>(output_[frame_index]->GetTop()) +
+          Address::from_intptr(output_[frame_index]->GetTop()) +
           output_frame_offset;
       values_to_materialize_.push_back(
           {output_address, register_values[code].iterator_});
@@ -1805,25 +1798,24 @@ void Deoptimizer::DoComputeBuiltinContinuation(
 
   Code* continuation =
       isolate()->builtins()->builtin(Builtins::kNotifyDeoptimized);
-  output_frame->SetContinuation(
-      reinterpret_cast<intptr_t>(continuation->InstructionStart()));
+  output_frame->SetContinuation(continuation->InstructionStart().as_intptr());
 }
 
 void Deoptimizer::MaterializeHeapObjects() {
-  translated_state_.Prepare(reinterpret_cast<Address>(stack_fp_));
+  translated_state_.Prepare(Address::from_intptr(stack_fp_));
 
   for (auto& materialization : values_to_materialize_) {
     Handle<Object> value = materialization.value_->GetValue();
 
     if (trace_scope_ != nullptr) {
       PrintF("Materialization [0x%08" V8PRIxPTR "] <- 0x%08" V8PRIxPTR " ;  ",
-             reinterpret_cast<intptr_t>(materialization.output_slot_address_),
+             materialization.output_slot_address_.as_intptr(),
              reinterpret_cast<intptr_t>(*value));
       value->ShortPrint(trace_scope_->file());
       PrintF(trace_scope_->file(), "\n");
     }
 
-    *(reinterpret_cast<intptr_t*>(materialization.output_slot_address_)) =
+    *(materialization.output_slot_address_.as_ptr<intptr_t>()) =
         reinterpret_cast<intptr_t>(*value);
   }
 
@@ -1837,7 +1829,7 @@ void Deoptimizer::MaterializeHeapObjects() {
   }
 
   isolate_->materialized_object_store()->Remove(
-      reinterpret_cast<Address>(stack_fp_));
+      Address::from_intptr(stack_fp_));
 }
 
 
@@ -1852,8 +1844,7 @@ void Deoptimizer::WriteTranslatedValueToOutput(
 
   if (value == isolate_->heap()->arguments_marker()) {
     Address output_address =
-        reinterpret_cast<Address>(output_[frame_index]->GetTop()) +
-        output_offset;
+        Address::from_intptr(output_[frame_index]->GetTop()) + output_offset;
     if (output_address_for_materialization == nullptr) {
       output_address_for_materialization = output_address;
     }
@@ -1886,8 +1877,7 @@ void Deoptimizer::DebugPrintOutputSlot(intptr_t value, int frame_index,
                                        const char* debug_hint_string) {
   if (trace_scope_ != nullptr) {
     Address output_address =
-        reinterpret_cast<Address>(output_[frame_index]->GetTop()) +
-        output_offset;
+        Address(output_[frame_index]->GetTop()) + output_offset;
     PrintF(trace_scope_->file(),
            "    0x%08" V8PRIxPTR ": [top + %d] <- 0x%08" V8PRIxPTR " ;  %s",
            reinterpret_cast<intptr_t>(output_address), output_offset, value,

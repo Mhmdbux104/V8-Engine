@@ -241,7 +241,7 @@ bool VirtualMemory::SetPermissions(void* address, size_t size,
 
 size_t VirtualMemory::Release(void* free_start) {
   DCHECK(IsReserved());
-  DCHECK(IsAddressAligned(static_cast<Address>(free_start), CommitPageSize()));
+  DCHECK(Address(free_start).is_aligned(CommitPageSize()));
   // Notice: Order is important here. The VirtualMemory object might live
   // inside the allocated region.
   const size_t free_size = size_ - (reinterpret_cast<size_t>(free_start) -

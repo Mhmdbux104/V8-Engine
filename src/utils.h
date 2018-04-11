@@ -149,18 +149,9 @@ int HandleObjectPointerCompare(const Handle<T>* a, const Handle<T>* b) {
 
 template <typename T, typename U>
 inline bool IsAligned(T value, U alignment) {
+  DCHECK(base::bits::IsPowerOfTwo(alignment));
   return (value & (alignment - 1)) == 0;
 }
-
-
-// Returns true if (addr + offset) is aligned.
-inline bool IsAddressAligned(Address addr,
-                             intptr_t alignment,
-                             int offset = 0) {
-  intptr_t offs = OffsetFrom(addr + offset);
-  return IsAligned(offs, alignment);
-}
-
 
 // Returns the maximum of the two parameters.
 template <typename T>

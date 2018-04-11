@@ -187,8 +187,8 @@ AllocationResult Heap::AllocateOneByteInternalizedString(
   DCHECK_EQ(size, answer->Size());
 
   // Fill in the characters.
-  MemCopy(answer->address() + SeqOneByteString::kHeaderSize, str.start(),
-          str.length());
+  MemCopy(answer->address().as_ptr<byte>() + SeqOneByteString::kHeaderSize,
+          str.start(), str.length());
 
   return answer;
 }
@@ -218,8 +218,8 @@ AllocationResult Heap::AllocateTwoByteInternalizedString(Vector<const uc16> str,
   DCHECK_EQ(size, answer->Size());
 
   // Fill in the characters.
-  MemCopy(answer->address() + SeqTwoByteString::kHeaderSize, str.start(),
-          str.length() * kUC16Size);
+  MemCopy(answer->address().as_ptr<byte>() + SeqTwoByteString::kHeaderSize,
+          str.start(), str.length() * kUC16Size);
 
   return answer;
 }
@@ -528,7 +528,7 @@ void Heap::RecordWrite(Object* object, MaybeObject** slot, MaybeObject* value) {
   if (!InNewSpace(value) || !object->IsHeapObject() || InNewSpace(object)) {
     return;
   }
-  store_buffer()->InsertEntry(reinterpret_cast<Address>(slot));
+  store_buffer()->InsertEntry(Address(slot));
 }
 
 void Heap::RecordWriteIntoCode(Code* host, RelocInfo* rinfo, Object* value) {
@@ -542,7 +542,7 @@ void Heap::RecordFixedArrayElements(FixedArray* array, int offset, int length) {
   for (int i = 0; i < length; i++) {
     if (!InNewSpace(array->get(offset + i))) continue;
     store_buffer()->InsertEntry(
-        reinterpret_cast<Address>(array->RawFieldOfElementAt(offset + i)));
+        Address(array->RawFieldOfElementAt(offset + i)));
   }
 }
 
@@ -551,7 +551,7 @@ Address* Heap::store_buffer_top_address() {
 }
 
 void Heap::CopyBlock(Address dst, Address src, int byte_size) {
-  CopyWords(reinterpret_cast<Object**>(dst), reinterpret_cast<Object**>(src),
+  CopyWords(dst.as_ptr<Object*>(), src.as_ptr<Object*>(),
             static_cast<size_t>(byte_size / kPointerSize));
 }
 
@@ -637,7 +637,7 @@ void Heap::UpdateAllocationSite(Map* map, HeapObject* object,
   // to dereference the allocation site and rather have to postpone all checks
   // till actually merging the data.
   Address key = memento_candidate->GetAllocationSiteUnchecked();
-  (*pretenuring_feedback)[reinterpret_cast<AllocationSite*>(key)]++;
+  (*pretenuring_feedback)[key.as_ptr<AllocationSite>()]++;
 }
 
 Isolate* Heap::isolate() {

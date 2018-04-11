@@ -454,15 +454,15 @@ void SeqOneByteString::SeqOneByteStringSet(int index, uint16_t value) {
 }
 
 Address SeqOneByteString::GetCharsAddress() {
-  return FIELD_ADDR(this, kHeaderSize);
+  return Address(FIELD_ADDR(this, kHeaderSize));
 }
 
 uint8_t* SeqOneByteString::GetChars() {
-  return reinterpret_cast<uint8_t*>(GetCharsAddress());
+  return GetCharsAddress().as_ptr<uint8_t>();
 }
 
 Address SeqTwoByteString::GetCharsAddress() {
-  return FIELD_ADDR(this, kHeaderSize);
+  return Address(FIELD_ADDR(this, kHeaderSize));
 }
 
 uc16* SeqTwoByteString::GetChars() {
@@ -539,7 +539,7 @@ Address ExternalString::resource_as_address() {
 }
 
 void ExternalString::set_address_as_resource(Address address) {
-  DCHECK(IsAligned(reinterpret_cast<intptr_t>(address), kPointerSize));
+  DCHECK(address.is_aligned(kPointerSize));
   *reinterpret_cast<Address*>(FIELD_ADDR(this, kResourceOffset)) = address;
   if (IsExternalOneByteString()) {
     ExternalOneByteString::cast(this)->update_data_cache();

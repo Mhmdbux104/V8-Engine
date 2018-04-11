@@ -728,7 +728,7 @@ class FrameDescription {
   Address GetFramePointerAddress() {
     int fp_offset =
         GetLastArgumentSlotOffset() - StandardFrameConstants::kCallerSPOffset;
-    return reinterpret_cast<Address>(GetFrameSlotPointer(fp_offset));
+    return Address(GetFrameSlotPointer(fp_offset));
   }
 
   RegisterValues* GetRegisterValues() { return &register_values_; }
@@ -759,24 +759,24 @@ class FrameDescription {
     register_values_.SetDoubleRegister(n, value);
   }
 
-  intptr_t GetTop() const { return top_; }
-  void SetTop(intptr_t top) { top_ = top; }
+  Address GetTop() const { return top_; }
+  void SetTop(Address top) { top_ = top; }
 
-  intptr_t GetPc() const { return pc_; }
-  void SetPc(intptr_t pc) { pc_ = pc; }
+  Address GetPc() const { return pc_; }
+  void SetPc(Address pc) { pc_ = pc; }
 
-  intptr_t GetFp() const { return fp_; }
-  void SetFp(intptr_t fp) { fp_ = fp; }
+  Address GetFp() const { return fp_; }
+  void SetFp(Address fp) { fp_ = fp; }
 
-  intptr_t GetContext() const { return context_; }
-  void SetContext(intptr_t context) { context_ = context; }
+  Address GetContext() const { return context_; }
+  void SetContext(Address context) { context_ = context; }
 
-  intptr_t GetConstantPool() const { return constant_pool_; }
-  void SetConstantPool(intptr_t constant_pool) {
+  Address GetConstantPool() const { return constant_pool_; }
+  void SetConstantPool(Address constant_pool) {
     constant_pool_ = constant_pool;
   }
 
-  void SetContinuation(intptr_t pc) { continuation_ = pc; }
+  void SetContinuation(Address pc) { continuation_ = pc; }
 
   // Argument count, including receiver.
   int parameter_count() { return parameter_count_; }
@@ -816,24 +816,23 @@ class FrameDescription {
   uintptr_t frame_size_;  // Number of bytes.
   int parameter_count_;
   RegisterValues register_values_;
-  intptr_t top_;
-  intptr_t pc_;
-  intptr_t fp_;
-  intptr_t context_;
-  intptr_t constant_pool_;
+  Address top_;
+  Address pc_;
+  Address fp_;
+  Address context_;
+  Address constant_pool_;
 
   // Continuation is the PC where the execution continues after
   // deoptimizing.
-  intptr_t continuation_;
+  Address continuation_;
 
   // This must be at the end of the object as the object is allocated larger
   // than it's definition indicate to extend this array.
-  intptr_t frame_content_[1];
+  Address frame_content_[1];
 
   intptr_t* GetFrameSlotPointer(unsigned offset) {
-    DCHECK(offset < frame_size_);
-    return reinterpret_cast<intptr_t*>(
-        reinterpret_cast<Address>(this) + frame_content_offset() + offset);
+    DCHECK_LT(offset, frame_size_);
+    return (Address(this) + frame_content_offset() + offset).as_ptr<intptr_t>();
   }
 };
 

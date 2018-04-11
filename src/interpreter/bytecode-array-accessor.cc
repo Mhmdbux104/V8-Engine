@@ -68,13 +68,13 @@ uint32_t BytecodeArrayAccessor::GetUnsignedOperand(
   DCHECK_EQ(operand_type,
             Bytecodes::GetOperandType(current_bytecode(), operand_index));
   DCHECK(Bytecodes::IsUnsignedOperandType(operand_type));
-  const uint8_t* operand_start =
+  Address operand_start =
       bytecode_array()->GetFirstBytecodeAddress() + bytecode_offset_ +
       current_prefix_offset() +
       Bytecodes::GetOperandOffset(current_bytecode(), operand_index,
                                   current_operand_scale());
-  return BytecodeDecoder::DecodeUnsignedOperand(operand_start, operand_type,
-                                                current_operand_scale());
+  return BytecodeDecoder::DecodeUnsignedOperand(
+      operand_start.as_ptr<uint8_t>(), operand_type, current_operand_scale());
 }
 
 int32_t BytecodeArrayAccessor::GetSignedOperand(
@@ -84,13 +84,13 @@ int32_t BytecodeArrayAccessor::GetSignedOperand(
   DCHECK_EQ(operand_type,
             Bytecodes::GetOperandType(current_bytecode(), operand_index));
   DCHECK(!Bytecodes::IsUnsignedOperandType(operand_type));
-  const uint8_t* operand_start =
+  Address operand_start =
       bytecode_array()->GetFirstBytecodeAddress() + bytecode_offset_ +
       current_prefix_offset() +
       Bytecodes::GetOperandOffset(current_bytecode(), operand_index,
                                   current_operand_scale());
-  return BytecodeDecoder::DecodeSignedOperand(operand_start, operand_type,
-                                              current_operand_scale());
+  return BytecodeDecoder::DecodeSignedOperand(
+      operand_start.as_ptr<uint8_t>(), operand_type, current_operand_scale());
 }
 
 uint32_t BytecodeArrayAccessor::GetFlagOperand(int operand_index) const {
@@ -134,13 +134,13 @@ FeedbackSlot BytecodeArrayAccessor::GetSlotOperand(int operand_index) const {
 Register BytecodeArrayAccessor::GetRegisterOperand(int operand_index) const {
   OperandType operand_type =
       Bytecodes::GetOperandType(current_bytecode(), operand_index);
-  const uint8_t* operand_start =
+  Address operand_start =
       bytecode_array()->GetFirstBytecodeAddress() + bytecode_offset_ +
       current_prefix_offset() +
       Bytecodes::GetOperandOffset(current_bytecode(), operand_index,
                                   current_operand_scale());
-  return BytecodeDecoder::DecodeRegisterOperand(operand_start, operand_type,
-                                                current_operand_scale());
+  return BytecodeDecoder::DecodeRegisterOperand(
+      operand_start.as_ptr<uint8_t>(), operand_type, current_operand_scale());
 }
 
 int BytecodeArrayAccessor::GetRegisterOperandRange(int operand_index) const {
@@ -238,7 +238,9 @@ bool BytecodeArrayAccessor::OffsetWithinBytecode(int offset) const {
 
 std::ostream& BytecodeArrayAccessor::PrintTo(std::ostream& os) const {
   return BytecodeDecoder::Decode(
-      os, bytecode_array()->GetFirstBytecodeAddress() + bytecode_offset_,
+      os,
+      bytecode_array()->GetFirstBytecodeAddress().as_ptr<uint8_t>() +
+          bytecode_offset_,
       bytecode_array()->parameter_count());
 }
 

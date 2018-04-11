@@ -650,13 +650,11 @@ void IncrementalMarking::UpdateWeakReferencesAfterScavenge() {
         MapWord map_word = heap_obj->map_word();
         if (map_word.IsForwardingAddress()) {
           ptrdiff_t distance_to_slot =
-              reinterpret_cast<Address>(slot_in.second) -
-              reinterpret_cast<Address>(slot_in.first);
+              Address(slot_in.second) - Address(slot_in.first);
           Address new_slot =
-              reinterpret_cast<Address>(map_word.ToForwardingAddress()) +
-              distance_to_slot;
+              Address(map_word.ToForwardingAddress()) + distance_to_slot;
           slot_out->first = map_word.ToForwardingAddress();
-          slot_out->second = reinterpret_cast<HeapObjectReference**>(new_slot);
+          slot_out->second = new_slot.as_ptr<HeapObjectReference*>();
         } else {
           *slot_out = slot_in;
         }

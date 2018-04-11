@@ -353,12 +353,12 @@ void ByteArray::set_uint32(int index, uint32_t value) {
 
 void ByteArray::clear_padding() {
   int data_size = length() + kHeaderSize;
-  memset(address() + data_size, 0, Size() - data_size);
+  memset(address().as_ptr<byte>() + data_size, 0, Size() - data_size);
 }
 
 ByteArray* ByteArray::FromDataStartAddress(Address address) {
   DCHECK_TAG_ALIGNED(address);
-  return reinterpret_cast<ByteArray*>(address - kHeaderSize + kHeapObjectTag);
+  return (address - kHeaderSize + kHeapObjectTag).as_ptr<ByteArray>();
 }
 
 int ByteArray::DataSize() const { return RoundUp(length(), kPointerSize); }
@@ -366,7 +366,7 @@ int ByteArray::DataSize() const { return RoundUp(length(), kPointerSize); }
 int ByteArray::ByteArraySize() { return SizeFor(this->length()); }
 
 Address ByteArray::GetDataStartAddress() {
-  return reinterpret_cast<Address>(this) - kHeapObjectTag + kHeaderSize;
+  return Address(this) - kHeapObjectTag + kHeaderSize;
 }
 
 template <class T>

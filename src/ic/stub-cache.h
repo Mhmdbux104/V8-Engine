@@ -48,18 +48,15 @@ class StubCache {
   enum Table { kPrimary, kSecondary };
 
   SCTableReference key_reference(StubCache::Table table) {
-    return SCTableReference(
-        reinterpret_cast<Address>(&first_entry(table)->key));
+    return SCTableReference(Address(&first_entry(table)->key));
   }
 
   SCTableReference map_reference(StubCache::Table table) {
-    return SCTableReference(
-        reinterpret_cast<Address>(&first_entry(table)->map));
+    return SCTableReference(Address(&first_entry(table)->map));
   }
 
   SCTableReference value_reference(StubCache::Table table) {
-    return SCTableReference(
-        reinterpret_cast<Address>(&first_entry(table)->value));
+    return SCTableReference(Address(&first_entry(table)->value));
   }
 
   StubCache::Entry* first_entry(StubCache::Table table) {
@@ -122,9 +119,8 @@ class StubCache {
   // of sizeof(Entry).  This makes it easier to avoid making mistakes
   // in the hashed offset computations.
   static Entry* entry(Entry* table, int offset) {
-    const int multiplier = sizeof(*table) >> Name::kHashShift;
-    return reinterpret_cast<Entry*>(reinterpret_cast<Address>(table) +
-                                    offset * multiplier);
+    constexpr int multiplier = sizeof(*table) >> Name::kHashShift;
+    return (Address(table) + offset * multiplier).as_ptr<Entry>();
   }
 
  private:

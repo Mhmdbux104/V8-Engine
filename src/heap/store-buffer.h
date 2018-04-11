@@ -50,17 +50,15 @@ class StoreBuffer {
   void MoveAllEntriesToRememberedSet();
 
   inline bool IsDeletionAddress(Address address) const {
-    return reinterpret_cast<intptr_t>(address) & kDeletionTag;
+    return address.as_intptr() & kDeletionTag;
   }
 
   inline Address MarkDeletionAddress(Address address) {
-    return reinterpret_cast<Address>(reinterpret_cast<intptr_t>(address) |
-                                     kDeletionTag);
+    return Address::from_intptr(address.as_intptr() | kDeletionTag);
   }
 
   inline Address UnmarkDeletionAddress(Address address) {
-    return reinterpret_cast<Address>(reinterpret_cast<intptr_t>(address) &
-                                     ~kDeletionTag);
+    return Address::from_intptr(address.as_intptr() & ~kDeletionTag);
   }
 
   // If we only want to delete a single slot, end should be set to null which
@@ -79,7 +77,7 @@ class StoreBuffer {
     DCHECK(store_buffer->Empty());
     DCHECK(store_buffer->mode() != StoreBuffer::NOT_IN_GC);
     Page* page = Page::FromAddress(start);
-    if (end) {
+    if (end != nullptr) {
       RememberedSet<OLD_TO_NEW>::RemoveRange(page, start, end,
                                              SlotSet::PREFREE_EMPTY_BUCKETS);
     } else {

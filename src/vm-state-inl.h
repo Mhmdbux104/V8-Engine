@@ -80,10 +80,9 @@ Address ExternalCallbackScope::scope_address() {
 #ifdef USE_SIMULATOR
   return scope_address_;
 #else
-  return reinterpret_cast<Address>(this);
+  return Address(this);
 #endif
 }
-
 
 }  // namespace internal
 }  // namespace v8

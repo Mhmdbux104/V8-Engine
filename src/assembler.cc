@@ -467,8 +467,8 @@ RelocIterator::RelocIterator(Code* code, int mode_mask)
   rinfo_.data_ = 0;
   rinfo_.constant_pool_ = code->constant_pool();
   // Relocation info is read backwards.
-  pos_ = code->relocation_start() + code->relocation_size();
-  end_ = code->relocation_start();
+  end_ = code->relocation_start().as_ptr<byte>();
+  pos_ = end_ + code->relocation_size();
   if (mode_mask_ == 0) pos_ = end_;
   next();
 }
@@ -562,7 +562,7 @@ const char* RelocInfo::RelocModeName(RelocInfo::Mode rmode) {
 }
 
 void RelocInfo::Print(Isolate* isolate, std::ostream& os) {  // NOLINT
-  os << static_cast<const void*>(pc_) << "  " << RelocModeName(rmode_);
+  os << pc_ << "  " << RelocModeName(rmode_);
   if (IsComment(rmode_)) {
     os << "  (" << reinterpret_cast<char*>(data_) << ")";
   } else if (rmode_ == DEOPT_SCRIPT_OFFSET || rmode_ == DEOPT_INLINING_ID) {
@@ -576,8 +576,7 @@ void RelocInfo::Print(Isolate* isolate, std::ostream& os) {  // NOLINT
     ExternalReferenceEncoder ref_encoder(isolate);
     os << " ("
        << ref_encoder.NameOfAddress(isolate, target_external_reference())
-       << ")  (" << static_cast<const void*>(target_external_reference())
-       << ")";
+       << ")  (" << target_external_reference() << ")";
   } else if (IsCodeTarget(rmode_)) {
     const Address code_target = target_address();
     if (flags_ & kInNativeWasmCode) {
@@ -593,7 +592,7 @@ void RelocInfo::Print(Isolate* isolate, std::ostream& os) {  // NOLINT
       }
       os << ") ";
     }
-    os << " (" << static_cast<const void*>(target_address()) << ")";
+    os << " (" << target_address() << ")";
   } else if (IsRuntimeEntry(rmode_) && isolate->deoptimizer_data() != nullptr) {
     // Depotimization bailouts are stored as runtime entries.
     int id = Deoptimizer::GetDeoptimizationId(

@@ -29,7 +29,7 @@ bool IsNoFrameRegion(i::Address address) {
     i::byte bytes[8];
     int offsets[4];
   };
-  i::byte* pc = reinterpret_cast<i::byte*>(address);
+  i::byte* pc = address.as_ptr<i::byte>();
   static Pattern patterns[] = {
 #if V8_HOST_ARCH_IA32
     // push %ebp

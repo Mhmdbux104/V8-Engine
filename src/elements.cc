@@ -286,8 +286,7 @@ static void CopyDoubleToDoubleElements(FixedArrayBase* from_base,
   to_address += kDoubleSize * to_start;
   from_address += kDoubleSize * from_start;
   int words_per_double = (kDoubleSize / kPointerSize);
-  CopyWords(reinterpret_cast<Object**>(to_address),
-            reinterpret_cast<Object**>(from_address),
+  CopyWords(to_address.as_ptr<Object*>(), from_address.as_ptr<Object*>(),
             static_cast<size_t>(words_per_double * copy_size));
 }
 

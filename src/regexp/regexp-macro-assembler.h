@@ -244,7 +244,7 @@ class NativeRegExpMacroAssembler: public RegExpMacroAssembler {
   static const byte word_character_map[256];
 
   static Address word_character_map_address() {
-    return const_cast<Address>(&word_character_map[0]);
+    return Address(&word_character_map);
   }
 
   static Result Execute(Code* code,

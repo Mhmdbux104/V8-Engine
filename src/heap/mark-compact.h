@@ -663,13 +663,11 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
   void AbortCompaction();
 
   static inline bool IsOnEvacuationCandidate(Object* obj) {
-    return Page::FromAddress(reinterpret_cast<Address>(obj))
-        ->IsEvacuationCandidate();
+    return Page::FromAddress(Address(obj))->IsEvacuationCandidate();
   }
 
   static inline bool IsOnEvacuationCandidate(MaybeObject* obj) {
-    return Page::FromAddress(reinterpret_cast<Address>(obj))
-        ->IsEvacuationCandidate();
+    return Page::FromAddress(Address(obj))->IsEvacuationCandidate();
   }
 
   void RecordRelocSlot(Code* host, RelocInfo* rinfo, Object* target);

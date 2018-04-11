@@ -373,25 +373,21 @@ class Debug {
   void set_return_value(Object* value) { thread_local_.return_value_ = value; }
 
   // Support for embedding into generated code.
-  Address is_active_address() {
-    return reinterpret_cast<Address>(&is_active_);
-  }
+  Address is_active_address() { return Address(&is_active_); }
 
   Address hook_on_function_call_address() {
-    return reinterpret_cast<Address>(&hook_on_function_call_);
+    return Address(&hook_on_function_call_);
   }
 
   Address last_step_action_address() {
-    return reinterpret_cast<Address>(&thread_local_.last_step_action_);
+    return Address(&thread_local_.last_step_action_);
   }
 
   Address suspended_generator_address() {
-    return reinterpret_cast<Address>(&thread_local_.suspended_generator_);
+    return Address(&thread_local_.suspended_generator_);
   }
 
-  Address restart_fp_address() {
-    return reinterpret_cast<Address>(&thread_local_.restart_fp_);
-  }
+  Address restart_fp_address() { return Address(&thread_local_.restart_fp_); }
 
   StepAction last_step_action() { return thread_local_.last_step_action_; }
 

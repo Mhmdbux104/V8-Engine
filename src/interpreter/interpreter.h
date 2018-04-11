@@ -72,12 +72,10 @@ class Interpreter {
 
   bool IsDispatchTableInitialized() const;
 
-  Address dispatch_table_address() {
-    return reinterpret_cast<Address>(&dispatch_table_[0]);
-  }
+  Address dispatch_table_address() { return Address(&dispatch_table_); }
 
   Address bytecode_dispatch_counters_table() {
-    return reinterpret_cast<Address>(bytecode_dispatch_counters_table_.get());
+    return Address(bytecode_dispatch_counters_table_.get());
   }
 
  private:

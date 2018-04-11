@@ -107,24 +107,24 @@ void HandleScope::DeleteExtensions(Isolate* isolate) {
 void HandleScope::ZapRange(Object** start, Object** end) {
   DCHECK_LE(end - start, kHandleBlockSize);
   for (Object** p = start; p != end; p++) {
-    *reinterpret_cast<Address*>(p) = reinterpret_cast<Address>(kHandleZapValue);
+    *reinterpret_cast<Address*>(p) = Address::from_intptr(kHandleZapValue);
   }
 }
 #endif
 
 
 Address HandleScope::current_level_address(Isolate* isolate) {
-  return reinterpret_cast<Address>(&isolate->handle_scope_data()->level);
+  return Address(&isolate->handle_scope_data()->level);
 }
 
 
 Address HandleScope::current_next_address(Isolate* isolate) {
-  return reinterpret_cast<Address>(&isolate->handle_scope_data()->next);
+  return Address(&isolate->handle_scope_data()->next);
 }
 
 
 Address HandleScope::current_limit_address(Isolate* isolate) {
-  return reinterpret_cast<Address>(&isolate->handle_scope_data()->limit);
+  return Address(&isolate->handle_scope_data()->limit);
 }
 
 CanonicalHandleScope::CanonicalHandleScope(Isolate* isolate)

@@ -351,7 +351,7 @@ AllocationResult PagedSpace::AllocateRawAligned(int size_in_bytes,
 
 AllocationResult PagedSpace::AllocateRaw(int size_in_bytes,
                                          AllocationAlignment alignment) {
-  if (top_on_previous_step_ && top() < top_on_previous_step_ &&
+  if (top_on_previous_step_ != nullptr && top() < top_on_previous_step_ &&
       SupportsInlineAllocation()) {
     // Generated code decreased the top() pointer to do folded allocations.
     // The top_on_previous_step_ can be one byte beyond the current page.
@@ -361,7 +361,7 @@ AllocationResult PagedSpace::AllocateRaw(int size_in_bytes,
     top_on_previous_step_ = top();
   }
   size_t bytes_since_last =
-      top_on_previous_step_ ? top() - top_on_previous_step_ : 0;
+      top_on_previous_step_ != nullptr ? top() - top_on_previous_step_ : 0;
 
   DCHECK_IMPLIES(!SupportsInlineAllocation(), bytes_since_last == 0);
 #ifdef V8_HOST_ARCH_32_BIT

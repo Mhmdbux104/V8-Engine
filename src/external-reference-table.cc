@@ -77,7 +77,7 @@ void ExternalReferenceTable::AddBuiltins(Isolate* isolate, int* index) {
     const char* name;
   };
   static const CBuiltinEntry c_builtins[] = {
-#define DEF_ENTRY(Name, ...) {FUNCTION_ADDR(&Builtin_##Name), "Builtin_" #Name},
+#define DEF_ENTRY(Name, ...) {Address(&Builtin_##Name), "Builtin_" #Name},
       BUILTIN_LIST_C(DEF_ENTRY)
 #undef DEF_ENTRY
   };
@@ -154,14 +154,14 @@ void ExternalReferenceTable::AddAccessors(Isolate* isolate, int* index) {
 
   static const AccessorRefTable getters[] = {
 #define ACCESSOR_INFO_DECLARATION(accessor_name, AccessorName) \
-  {FUNCTION_ADDR(&Accessors::AccessorName##Getter),            \
-   "Accessors::" #AccessorName "Getter"}, /* NOLINT(whitespace/indent) */
+  {Address(&Accessors::AccessorName##Getter),                  \
+   "Accessors::" #AccessorName "Getter"},  // NOLINT(whitespace/indent)
       ACCESSOR_INFO_LIST(ACCESSOR_INFO_DECLARATION)
 #undef ACCESSOR_INFO_DECLARATION
   };
   static const AccessorRefTable setters[] = {
 #define ACCESSOR_SETTER_DECLARATION(name) \
-  { FUNCTION_ADDR(&Accessors::name), "Accessors::" #name},
+  {Address(&Accessors::name), "Accessors::" #name},
       ACCESSOR_SETTER_LIST(ACCESSOR_SETTER_DECLARATION)
 #undef ACCESSOR_SETTER_DECLARATION
   };

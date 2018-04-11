@@ -338,10 +338,8 @@ Node* LoadElimination::AbstractField::Lookup(Node* object) const {
 namespace {
 
 bool MayAlias(MaybeHandle<Name> x, MaybeHandle<Name> y) {
-  if (!x.address()) return true;
-  if (!y.address()) return true;
-  if (x.address() != y.address()) return false;
-  return true;
+  return x.address() == nullptr || y.address() == nullptr ||
+         x.address() == y.address();
 }
 
 }  // namespace

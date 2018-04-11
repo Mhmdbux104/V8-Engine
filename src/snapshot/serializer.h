@@ -96,12 +96,13 @@ class CodeAddressMap : public CodeEventLogger {
     }
 
     base::HashMap::Entry* FindOrCreateEntry(Address code_address) {
-      return impl_.LookupOrInsert(code_address,
-                                  ComputePointerHash(code_address));
+      void* code_ptr = code_address.as_ptr<void>();
+      return impl_.LookupOrInsert(code_ptr, ComputePointerHash(code_ptr));
     }
 
     base::HashMap::Entry* FindEntry(Address code_address) {
-      return impl_.Lookup(code_address, ComputePointerHash(code_address));
+      void* code_ptr = code_address.as_ptr<void>();
+      return impl_.Lookup(code_ptr, ComputePointerHash(code_ptr));
     }
 
     void RemoveEntry(base::HashMap::Entry* entry) {
