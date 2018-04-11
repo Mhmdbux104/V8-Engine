@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d75a446_12be3da5",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-11T08:11:21Z",
+      "side": 1,
+      "message": "Can you add a comment linking to wasm-linkage.cc here so that others know where this register is coming from, or should come from?",
+      "revId": "16707c5996061c27155a42170cfa9b9f80dd480d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aec920bc_18a79885",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-11T08:11:21Z",
+      "side": 1,
+      "message": "nit: this could be a constexpr. Thanks for storing the value in a variable.",
+      "revId": "16707c5996061c27155a42170cfa9b9f80dd480d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "347d7898_a3d37f5e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-11T08:11:21Z",
+      "side": 1,
+      "message": "Should this line be removed?",
+      "revId": "16707c5996061c27155a42170cfa9b9f80dd480d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78c35e76_f24dd6e3",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-11T08:11:21Z",
+      "side": 1,
+      "message": "Could you do something like at https://cs.chromium.org/chromium/src/v8/src/wasm/baseline/liftoff-compiler.cc?q\u003dliftoff-compiler.cc\u0026sq\u003dpackage:chromium\u0026dr\u0026l\u003d1376, where you rename {tmp} before you use it to make the code more readable?",
+      "revId": "16707c5996061c27155a42170cfa9b9f80dd480d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "976f0c1d_bb238dd1",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-11T08:11:21Z",
+      "side": 1,
+      "message": "Why don\u0027t you put this whole loop into {CollectReservedRegsForParameter}?",
+      "revId": "16707c5996061c27155a42170cfa9b9f80dd480d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5937ff33_fa107335",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3300,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-11T08:11:21Z",
+      "side": 1,
+      "message": "Please use a FlagScope here (e.g. https://cs.chromium.org/chromium/src/v8/test/fuzzer/wasm-async.cc?type\u003dcs\u0026q\u003dFlagScope\u0026l\u003d66), so that the flag is reset after the test.",
+      "revId": "16707c5996061c27155a42170cfa9b9f80dd480d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
