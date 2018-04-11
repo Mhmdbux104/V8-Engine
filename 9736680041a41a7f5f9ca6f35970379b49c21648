@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "997af25a_bef5d263",
+        "filename": "src/objects.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 6027,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-04-11T12:16:30Z",
+      "side": 1,
+      "message": "This does not work. You cannot have properties in the object that aren\u0027t known to be there. Concurrent marking will not mark them and this will result in dangling pointers.\n\nSince we known while transitioning what kind of representation we want the value to have, can\u0027t we already allocate the mutable heapnumbers there and skip this loop, just keeping the above part + additional asserts?",
+      "parentUuid": "f380ab13_05390929",
+      "revId": "9736680041a41a7f5f9ca6f35970379b49c21648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58e4137c_286e193d",
         "filename": "src/objects.cc",
         "patchSetId": 28
