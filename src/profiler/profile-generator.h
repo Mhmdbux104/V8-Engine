@@ -24,13 +24,11 @@ struct TickSample;
 // the source line.
 class JITLineInfoTable : public Malloced {
  public:
-  JITLineInfoTable();
-  ~JITLineInfoTable();
+  JITLineInfoTable() {}
+  ~JITLineInfoTable() {}
 
   void SetPosition(int pc_offset, int line);
   int GetSourceLineNumber(int pc_offset) const;
-
-  bool empty() const { return pc_offset_map_.empty(); }
 
  private:
   // pc_offset -> source line
