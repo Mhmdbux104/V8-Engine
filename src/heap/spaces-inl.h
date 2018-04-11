@@ -171,7 +171,7 @@ size_t PagedSpace::RelinkFreeListCategories(Page* page) {
 }
 
 bool PagedSpace::TryFreeLast(HeapObject* object, int object_size) {
-  if (allocation_info_.top() != nullptr) {
+  if (allocation_info_.top() != kNullAddress) {
     const Address object_address = object->address();
     if ((allocation_info_.top() - object_size) == object_address) {
       allocation_info_.set_top(object_address);
@@ -323,7 +323,8 @@ AllocationResult PagedSpace::AllocateRawUnaligned(
   if (update_skip_list == UPDATE_SKIP_LIST && identity() == CODE_SPACE) {
     SkipList::Update(object->address(), size_in_bytes);
   }
-  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(object->address(), size_in_bytes);
+  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(
+      reinterpret_cast<void*>(object->address()), size_in_bytes);
   return object;
 }
 
@@ -345,7 +346,8 @@ AllocationResult PagedSpace::AllocateRawAligned(int size_in_bytes,
     object = TryAllocateLinearlyAligned(&allocation_size, alignment);
     DCHECK_NOT_NULL(object);
   }
-  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(object->address(), size_in_bytes);
+  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(
+      reinterpret_cast<void*>(object->address()), size_in_bytes);
   return object;
 }
 
@@ -356,7 +358,7 @@ AllocationResult PagedSpace::AllocateRaw(int size_in_bytes,
       SupportsInlineAllocation()) {
     // Generated code decreased the top() pointer to do folded allocations.
     // The top_on_previous_step_ can be one byte beyond the current page.
-    DCHECK_NOT_NULL(top());
+    DCHECK_NE(top(), kNullAddress);
     DCHECK_EQ(Page::FromAllocationAreaAddress(top()),
               Page::FromAllocationAreaAddress(top_on_previous_step_ - 1));
     top_on_previous_step_ = top();
@@ -396,7 +398,8 @@ AllocationResult NewSpace::AllocateRawAligned(int size_in_bytes,
   int filler_size = Heap::GetFillToAlign(top, alignment);
   int aligned_size_in_bytes = size_in_bytes + filler_size;
 
-  if (allocation_info_.limit() - top < aligned_size_in_bytes) {
+  if (allocation_info_.limit() - top <
+      static_cast<uintptr_t>(aligned_size_in_bytes)) {
     // See if we can create room.
     if (!EnsureAllocation(size_in_bytes, alignment)) {
       return AllocationResult::Retry();
@@ -415,7 +418,8 @@ AllocationResult NewSpace::AllocateRawAligned(int size_in_bytes,
     obj = heap()->PrecedeWithFiller(obj, filler_size);
   }
 
-  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj->address(), size_in_bytes);
+  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(reinterpret_cast<void*>(obj->address()),
+                                      size_in_bytes);
 
   return obj;
 }
@@ -436,7 +440,8 @@ AllocationResult NewSpace::AllocateRawUnaligned(int size_in_bytes) {
   allocation_info_.set_top(top + size_in_bytes);
   DCHECK_SEMISPACE_ALLOCATION_INFO(allocation_info_, to_space_);
 
-  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj->address(), size_in_bytes);
+  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(reinterpret_cast<void*>(obj->address()),
+                                      size_in_bytes);
 
   return obj;
 }
@@ -471,7 +476,8 @@ size_t LargeObjectSpace::Available() {
 
 
 LocalAllocationBuffer LocalAllocationBuffer::InvalidBuffer() {
-  return LocalAllocationBuffer(nullptr, LinearAllocationArea(nullptr, nullptr));
+  return LocalAllocationBuffer(
+      nullptr, LinearAllocationArea(kNullAddress, kNullAddress));
 }
 
 
@@ -491,7 +497,7 @@ LocalAllocationBuffer LocalAllocationBuffer::FromResult(Heap* heap,
 bool LocalAllocationBuffer::TryMerge(LocalAllocationBuffer* other) {
   if (allocation_info_.top() == other->allocation_info_.limit()) {
     allocation_info_.set_top(other->allocation_info_.top());
-    other->allocation_info_.Reset(nullptr, nullptr);
+    other->allocation_info_.Reset(kNullAddress, kNullAddress);
     return true;
   }
   return false;
