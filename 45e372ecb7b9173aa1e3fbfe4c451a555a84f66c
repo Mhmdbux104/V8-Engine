@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "db602ac4_d0cf4182",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1388,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-04-11T01:12:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "513bfb77_0dbf5c04",
+      "range": {
+        "startLine": 1383,
+        "startChar": 4,
+        "endLine": 1388,
+        "endChar": 55
+      },
+      "revId": "45e372ecb7b9173aa1e3fbfe4c451a555a84f66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2f3cd16_0a47c07b",
         "filename": "src/builtins/arm/builtins-arm.cc",
         "patchSetId": 14
@@ -45,6 +69,30 @@
       "revId": "45e372ecb7b9173aa1e3fbfe4c451a555a84f66c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a30bfea8_2b1d314e",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-04-11T01:12:17Z",
+      "side": 1,
+      "message": "(I can pass hole value here but for stepping we call hook as part of InvokeFunction as well and there we pass receiver. I prefer to DCHECK that when we check for side effect object is always not a hole.)\nThis idea does not work well as well since on arm64, builtin constructor gets hole as receiver :(",
+      "parentUuid": "e2f3cd16_0a47c07b",
+      "range": {
+        "startLine": 551,
+        "startChar": 0,
+        "endLine": 552,
+        "endChar": 21
+      },
+      "revId": "45e372ecb7b9173aa1e3fbfe4c451a555a84f66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f32a3f7e_254316a1",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2378,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-04-11T01:12:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "225396a5_8ae3ab51",
+      "range": {
+        "startLine": 2378,
+        "startChar": 27,
+        "endLine": 2378,
+        "endChar": 42
+      },
+      "revId": "45e372ecb7b9173aa1e3fbfe4c451a555a84f66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "482c50cb_5fff68b7",
         "filename": "src/debug/debug.h",
         "patchSetId": 14
@@ -82,6 +154,30 @@
       "writtenOn": "2018-04-10T18:28:34Z",
       "side": 1,
       "message": "Let\u0027s make this a MaybeHandle",
+      "range": {
+        "startLine": 349,
+        "startChar": 30,
+        "endLine": 349,
+        "endChar": 44
+      },
+      "revId": "45e372ecb7b9173aa1e3fbfe4c451a555a84f66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cea09e6c_17659802",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-04-11T01:12:17Z",
+      "side": 1,
+      "message": "MaybeHandle\u003cHeapObject\u003e? Since it is always some kind of value on runtime_debug side.",
+      "parentUuid": "482c50cb_5fff68b7",
       "range": {
         "startLine": 349,
         "startChar": 30,
