@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cafe4023_0787a789",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-11T11:06:23Z",
+      "side": 1,
+      "message": "nit: for future CLs, please use imperative mood (\"Remove messages.js\").\nMore about that in the style guide: https://www.chromium.org/developers/contributing-code#TOC-Writing-commit-descriptions",
+      "revId": "028d4d8107eaf61ef202675d2b82cf2c3859c2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
