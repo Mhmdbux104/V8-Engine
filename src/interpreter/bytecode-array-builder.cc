@@ -512,7 +512,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::CompareOperation(Token::Value op,
                                                              Register reg) {
   switch (op) {
     case Token::Value::EQ_STRICT:
-      OutputTestEqualStrictNoFeedback(reg);
+      OutputTestReferenceEqual(reg);
       break;
     case Token::Value::IN:
       OutputTestIn(reg);
