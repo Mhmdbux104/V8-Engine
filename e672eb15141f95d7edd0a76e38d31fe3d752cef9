@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31c7d9e5_d8389216",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-11T07:25:42Z",
+      "side": 1,
+      "message": "Why sometimes two names in builders and sometimes two builders?",
+      "range": {
+        "startLine": 289,
+        "startChar": 4,
+        "endLine": 289,
+        "endChar": 49
+      },
+      "revId": "e672eb15141f95d7edd0a76e38d31fe3d752cef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
