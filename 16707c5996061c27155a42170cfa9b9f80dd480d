@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5033d9b5_4f8b04aa",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-11T09:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d75a446_12be3da5",
+      "revId": "16707c5996061c27155a42170cfa9b9f80dd480d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aec920bc_18a79885",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "16707c5996061c27155a42170cfa9b9f80dd480d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f77fba2_95e0f73d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-11T09:12:44Z",
+      "side": 1,
+      "message": "This variable will disappear with changing to only using one additional general purpose register :). Will try to do that in the future!",
+      "parentUuid": "aec920bc_18a79885",
+      "revId": "16707c5996061c27155a42170cfa9b9f80dd480d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "cd23c008_24e90ed1",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-11T09:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "347d7898_a3d37f5e",
+      "revId": "16707c5996061c27155a42170cfa9b9f80dd480d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78c35e76_f24dd6e3",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2018-04-11T08:11:21Z",
       "side": 1,
       "message": "Could you do something like at https://cs.chromium.org/chromium/src/v8/src/wasm/baseline/liftoff-compiler.cc?q\u003dliftoff-compiler.cc\u0026sq\u003dpackage:chromium\u0026dr\u0026l\u003d1376, where you rename {tmp} before you use it to make the code more readable?",
+      "revId": "16707c5996061c27155a42170cfa9b9f80dd480d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f40591fc_c5f6d156",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-11T09:12:44Z",
+      "side": 1,
+      "message": "Now we only use two registers, I have done the renaming for tmp, but not for address_tmp. I can still add it for the other one, but the renaming might happen quite often then.",
+      "parentUuid": "78c35e76_f24dd6e3",
       "revId": "16707c5996061c27155a42170cfa9b9f80dd480d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "f8bda4c8_1522c88c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-11T09:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "976f0c1d_bb238dd1",
+      "revId": "16707c5996061c27155a42170cfa9b9f80dd480d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5937ff33_fa107335",
         "filename": "test/cctest/wasm/test-run-wasm.cc",
         "patchSetId": 3
@@ -101,6 +191,24 @@
       "revId": "16707c5996061c27155a42170cfa9b9f80dd480d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "933e3e0f_7f13540c",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3300,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-11T09:12:44Z",
+      "side": 1,
+      "message": "Thanks for the hint!",
+      "parentUuid": "5937ff33_fa107335",
+      "revId": "16707c5996061c27155a42170cfa9b9f80dd480d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

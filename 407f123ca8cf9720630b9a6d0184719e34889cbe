@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cc26f944_af1a1268",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-11T09:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a17de28_a0c56d2a",
+      "revId": "407f123ca8cf9720630b9a6d0184719e34889cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2013242e_a1edf9b2",
         "filename": "src/wasm/baseline/liftoff-assembler.h",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "407f123ca8cf9720630b9a6d0184719e34889cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1361718a_8853a428",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-11T09:12:44Z",
+      "side": 1,
+      "message": "Doesn\u0027t have to be a method, fixed!",
+      "parentUuid": "2013242e_a1edf9b2",
+      "revId": "407f123ca8cf9720630b9a6d0184719e34889cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1a8075df_e627be07",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-11T09:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1efebfc7_a2fa35d1",
+      "revId": "407f123ca8cf9720630b9a6d0184719e34889cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a37eb2fc_911f9679",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 2
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "32bffea3_605359fc",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-11T09:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a37eb2fc_911f9679",
+      "revId": "407f123ca8cf9720630b9a6d0184719e34889cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3084753_dc7cc166",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 2
@@ -84,6 +156,24 @@
       "revId": "407f123ca8cf9720630b9a6d0184719e34889cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77c94140_044a12b7",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-11T09:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3084753_dc7cc166",
+      "revId": "407f123ca8cf9720630b9a6d0184719e34889cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -107,6 +197,30 @@
       "revId": "407f123ca8cf9720630b9a6d0184719e34889cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fff28682_885e4648",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-11T09:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "284cbee2_b3cc03df",
+      "range": {
+        "startLine": 391,
+        "startChar": 21,
+        "endLine": 391,
+        "endChar": 33
+      },
+      "revId": "407f123ca8cf9720630b9a6d0184719e34889cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
