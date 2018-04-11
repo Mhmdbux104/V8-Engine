@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dff48c2d_1e03f732",
+        "filename": "src/debug/ppc/debug-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-04-11T22:22:31Z",
+      "side": 1,
+      "message": "I just would like to clarify that arm64 implementation was fixed, before it loaded 8 bytes from kFormalParameterCountOffset but we should read only 4 bytes, since size of this field 4 bytes.",
+      "revId": "a23bd65f437bd9cd31e6597460b8c1b4c3c0f6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
