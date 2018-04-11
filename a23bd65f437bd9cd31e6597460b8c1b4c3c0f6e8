@@ -16,6 +16,24 @@
       "revId": "a23bd65f437bd9cd31e6597460b8c1b4c3c0f6e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73bfd505_5b312457",
+        "filename": "src/debug/ppc/debug-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-04-11T22:32:11Z",
+      "side": 1,
+      "message": "That\u0027s right. lwz is loading 4 bytes. What I am not quite sure is how the field is initialized? It could affect big endian platforms.",
+      "parentUuid": "dff48c2d_1e03f732",
+      "revId": "a23bd65f437bd9cd31e6597460b8c1b4c3c0f6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
