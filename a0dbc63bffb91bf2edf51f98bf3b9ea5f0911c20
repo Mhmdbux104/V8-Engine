@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db6e3eba_183756ca",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-11T09:43:17Z",
+      "side": 1,
+      "message": "typo: registers",
+      "range": {
+        "startLine": 306,
+        "startChar": 35,
+        "endLine": 306,
+        "endChar": 43
+      },
+      "revId": "a0dbc63bffb91bf2edf51f98bf3b9ea5f0911c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b803a74d_5db6b9fe",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-11T09:43:17Z",
+      "side": 1,
+      "message": "You don\u0027t need this list. It will either stay empty, or contain \"tmp\". Instead of keeping this list, you could just check whether tmp is contained in param_regs.",
+      "revId": "a0dbc63bffb91bf2edf51f98bf3b9ea5f0911c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faf44e7d_b6c4d12c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-11T09:43:17Z",
+      "side": 1,
+      "message": "Missing dot.",
+      "revId": "a0dbc63bffb91bf2edf51f98bf3b9ea5f0911c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52b116af_5ec993a1",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-11T09:43:17Z",
+      "side": 1,
+      "message": "You could move this into the \"if\" above, as \"__ PushRegisters(LiftoffRegList::ForRegs(tmp));\".",
+      "revId": "a0dbc63bffb91bf2edf51f98bf3b9ea5f0911c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
