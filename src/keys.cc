@@ -367,7 +367,7 @@ MaybeHandle<FixedArray> GetOwnKeysWithElements(Isolate* isolate,
 }
 
 bool OnlyHasSimpleProperties(Map* map) {
-  return map->instance_type() > LAST_CUSTOM_ELEMENTS_RECEIVER;
+  return !map->IsCustomElementsReceiverMap();
 }
 
 }  // namespace
