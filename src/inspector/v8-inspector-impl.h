@@ -120,6 +120,9 @@ class V8InspectorImpl : public V8Inspector {
   void forEachSession(int contextGroupId,
                       std::function<void(V8InspectorSessionImpl*)> callback);
 
+  void objectAllocated(void* ptr) override;
+  void objectExposed(void* ptr, v8::Local<v8::Object> object) override;
+
  private:
   v8::Isolate* m_isolate;
   V8InspectorClient* m_client;

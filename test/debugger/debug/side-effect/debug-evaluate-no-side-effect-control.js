@@ -64,14 +64,24 @@ var successes = [
       }
     })()`
   ],
+  [6,
+<<<<<<< HEAD
+   `(function() {  // Iterator.prototype.next performs stores.
+=======
+   `(function() {
+>>>>>>> abb2f7ba98... [debugger] allow some map, set, regexp and array builtins on tmp objects..
+      var sum = 0;
+      for (let i of [1, 2, 3]) sum += i;
+      return sum;
+    })()`
+<<<<<<< HEAD
+  ]
+=======
+  ],
+>>>>>>> abb2f7ba98... [debugger] allow some map, set, regexp and array builtins on tmp objects..
 ];
 
 var fails = [
-  `(function() {  // Iterator.prototype.next performs stores.
-     var sum = 0;
-     for (let i of [1, 2, 3]) sum += i;
-     return sum;
-   })()`,
   `(function() {  // Store to scope object.
      with (o) {
        p = 2;

@@ -282,6 +282,9 @@ class V8_EXPORT V8Inspector {
   virtual std::unique_ptr<V8StackTrace> createStackTrace(
       v8::Local<v8::StackTrace>) = 0;
   virtual std::unique_ptr<V8StackTrace> captureStackTrace(bool fullStack) = 0;
+
+  virtual void objectAllocated(void* ptr) = 0;
+  virtual void objectExposed(void* ptr, v8::Local<v8::Object> object) = 0;
 };
 
 }  // namespace v8_inspector

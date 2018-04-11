@@ -537,6 +537,8 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
   {
     FrameScope scope(masm, StackFrame::INTERNAL);
     __ Push(a1, a4);
+    __ Ld(a5, FieldMemOperand(a1, JSGeneratorObject::kReceiverOffset));
+    __ Push(a5);
     __ CallRuntime(Runtime::kDebugOnFunctionCall);
     __ Pop(a1);
   }
