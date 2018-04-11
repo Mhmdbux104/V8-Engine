@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "162b6aa2_81e86230",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-11T13:56:57Z",
+      "side": 1,
+      "message": "The {kConstantStackSpace} and {kFirstStackSlotOffset} constants are defined in the same way for all architectures now. Should we move them into the \"liftoff-assembler.h\" file now? Please advise.",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "d3e865043f64f06784c5c5acf3caaaa0365bd527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
