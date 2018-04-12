@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c21ffbaf_38a669db",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3588,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-04-12T08:51:32Z",
+      "side": 1,
+      "message": "I think we can visit the ArrayLiteral first before we request the NewRegisterList and move the constructor into the args. This will reduce the number of registers used. This way, we hold onto 3 registers which VisitArrayLiteral cannnot use.Using GrowableRegister is another option.",
+      "revId": "410442529300cb0e487d14508e0998eee282a181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6574bf4d_e1139e34",
         "filename": "test/cctest/interpreter/bytecode_expectations/SuperCallAndSpread.golden",
         "patchSetId": 2
@@ -13,6 +30,24 @@
       "writtenOn": "2018-04-12T00:51:36Z",
       "side": 1,
       "message": "mythria@, do you know why the frame size got bloated?",
+      "revId": "410442529300cb0e487d14508e0998eee282a181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "295e5c74_eed1e909",
+        "filename": "test/cctest/interpreter/bytecode_expectations/SuperCallAndSpread.golden",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-04-12T08:51:32Z",
+      "side": 1,
+      "message": "This is because we reserve 3 registers before calling VisitArrayLiteral, I left a comment in the bytecode-generator.",
+      "parentUuid": "6574bf4d_e1139e34",
       "revId": "410442529300cb0e487d14508e0998eee282a181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
