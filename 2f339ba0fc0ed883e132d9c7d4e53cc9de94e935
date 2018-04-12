@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7682616d_62f21aaa",
+        "filename": "tools/release/test_scripts.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1681,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-12T08:51:14Z",
+      "side": 0,
+      "message": "lol... duplicate method... these tests are really a mess :(",
+      "range": {
+        "startLine": 1681,
+        "startChar": 2,
+        "endLine": 1681,
+        "endChar": 25
+      },
+      "revId": "2f339ba0fc0ed883e132d9c7d4e53cc9de94e935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
