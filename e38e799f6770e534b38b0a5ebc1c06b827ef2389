@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dca193b_576817a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-12T10:33:32Z",
+      "side": 1,
+      "message": "nit: new line",
+      "range": {
+        "startLine": 13,
+        "startChar": 68,
+        "endLine": 13,
+        "endChar": 93
+      },
+      "revId": "e38e799f6770e534b38b0a5ebc1c06b827ef2389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8504185_86751dc2",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-12T10:33:32Z",
+      "side": 1,
+      "message": "I would rather expose this as a separate method on BytecodeArrayBuilder, e.g. CompareReference, since it no longer follows the same semantics as EQ_STRICT (i.e. javascript\u0027s \u003d\u003d\u003d).",
+      "range": {
+        "startLine": 515,
+        "startChar": 6,
+        "endLine": 515,
+        "endChar": 36
+      },
+      "revId": "e38e799f6770e534b38b0a5ebc1c06b827ef2389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
