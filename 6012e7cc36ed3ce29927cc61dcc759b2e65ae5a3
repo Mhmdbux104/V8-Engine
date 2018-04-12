@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8aec3e08_6e60ca7f",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-12T14:22:38Z",
+      "side": 1,
+      "message": "Pls add a constant for this (here and elsewhere)\n\nOr maybe there\u0027s a suitable one already... kNoSourcePos maybe?",
+      "range": {
+        "startLine": 220,
+        "startChar": 74,
+        "endLine": 220,
+        "endChar": 76
+      },
+      "revId": "6012e7cc36ed3ce29927cc61dcc759b2e65ae5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f5315e9_e8caded2",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-12T14:22:38Z",
+      "side": 1,
+      "message": "Ooh, I like this logic :)",
+      "range": {
+        "startLine": 592,
+        "startChar": 4,
+        "endLine": 592,
+        "endChar": 34
+      },
+      "revId": "6012e7cc36ed3ce29927cc61dcc759b2e65ae5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
