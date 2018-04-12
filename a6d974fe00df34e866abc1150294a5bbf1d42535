@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f25cf6a_7704064b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2637,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-04-12T06:02:22Z",
+      "side": 1,
+      "message": "This field is defined to be kPointerSize.",
+      "range": {
+        "startLine": 2637,
+        "startChar": 26,
+        "endLine": 2637,
+        "endChar": 51
+      },
+      "revId": "a6d974fe00df34e866abc1150294a5bbf1d42535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bf5b2cc_000e0727",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3463,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-04-12T06:02:22Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 3463,
+        "startChar": 33,
+        "endLine": 3463,
+        "endChar": 54
+      },
+      "revId": "a6d974fe00df34e866abc1150294a5bbf1d42535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af20753d_f6f08e44",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3472,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-04-12T06:02:22Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 3472,
+        "startChar": 35,
+        "endLine": 3472,
+        "endChar": 56
+      },
+      "revId": "a6d974fe00df34e866abc1150294a5bbf1d42535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
