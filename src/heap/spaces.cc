@@ -3183,6 +3183,19 @@ bool PagedSpace::RawSlowRefillLinearAllocationArea(int size_in_bytes) {
 void MapSpace::VerifyObject(HeapObject* object) { CHECK(object->IsMap()); }
 #endif
 
+void ReadOnlySpace::MarkAsReadOnly() {
+  for (Page* page : *this) {
+    CHECK(SetPermissions(page->address(), page->size(), PageAllocator::kRead));
+  }
+}
+
+void ReadOnlySpace::MarkAsReadWrite() {
+  for (Page* page : *this) {
+    CHECK(SetPermissions(page->address(), page->size(),
+                         PageAllocator::kReadWrite));
+  }
+}
+
 Address LargePage::GetAddressToShrink(Address object_address,
                                       size_t object_size) {
   if (executable() == EXECUTABLE) {
