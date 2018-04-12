@@ -3578,28 +3578,42 @@ void BytecodeGenerator::VisitCallSuper(Call* expr) {
       .GetSuperConstructor(constructor);
 
   ZoneList<Expression*>* args = expr->arguments();
-  RegisterList args_regs = register_allocator()->NewGrowableRegisterList();
-  VisitArguments(args, &args_regs);
-  // The new target is loaded into the accumulator from the
-  // {new.target} variable.
-  VisitForAccumulatorValue(super->new_target_var());
-  builder()->SetExpressionPosition(expr);
+  if (super->has_spread_in_non_last_arg()) {
+    RegisterList runtime_args = register_allocator()->NewRegisterList(3);
 
-  int feedback_slot_index = feedback_index(feedback_spec()->AddCallICSlot());
+    builder()->MoveRegister(constructor, runtime_args[0]);
 
-  // When a super call contains a spread, a CallSuper AST node is only created
-  // if there is exactly one spread, and it is the last argument.
-  if (expr->only_last_arg_is_spread()) {
-    builder()->ConstructWithSpread(constructor, args_regs, feedback_slot_index);
+    DCHECK_EQ(1, args->length());
+    DCHECK(args->first()->IsArrayLiteral());
+    VisitArrayLiteral(args->first()->AsArrayLiteral());
+    builder()->StoreAccumulatorInRegister(runtime_args[1]);
+
+    VisitForRegisterValue(super->new_target_var(), runtime_args[2]);
+    builder()->CallJSRuntime(Context::REFLECT_CONSTRUCT_INDEX, runtime_args);
   } else {
-    // Call construct.
-    // TODO(turbofan): For now we do gather feedback on super constructor
-    // calls, utilizing the existing machinery to inline the actual call
-    // target and the JSCreate for the implicit receiver allocation. This
-    // is not an ideal solution for super constructor calls, but it gets
-    // the job done for now. In the long run we might want to revisit this
-    // and come up with a better way.
-    builder()->Construct(constructor, args_regs, feedback_slot_index);
+    RegisterList args_regs = register_allocator()->NewGrowableRegisterList();
+    VisitArguments(args, &args_regs);
+
+    // The new target is loaded into the accumulator from the
+    // {new.target} variable.
+    VisitForAccumulatorValue(super->new_target_var());
+    builder()->SetExpressionPosition(expr);
+
+    int feedback_slot_index = feedback_index(feedback_spec()->AddCallICSlot());
+
+    if (expr->only_last_arg_is_spread()) {
+      builder()->ConstructWithSpread(constructor, args_regs,
+                                     feedback_slot_index);
+    } else {
+      // Call construct.
+      // TODO(turbofan): For now we do gather feedback on super constructor
+      // calls, utilizing the existing machinery to inline the actual call
+      // target and the JSCreate for the implicit receiver allocation. This
+      // is not an ideal solution for super constructor calls, but it gets
+      // the job done for now. In the long run we might want to revisit this
+      // and come up with a better way.
+      builder()->Construct(constructor, args_regs, feedback_slot_index);
+    }
   }
 
   // The derived constructor has the correct bit set always, so we

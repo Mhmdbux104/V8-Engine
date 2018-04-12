@@ -2556,6 +2556,13 @@ class SuperCallReference final : public Expression {
   VariableProxy* new_target_var() const { return new_target_var_; }
   VariableProxy* this_function_var() const { return this_function_var_; }
 
+  bool has_spread_in_non_last_arg() const {
+    return HasSpreadInNonLastArg::decode(bit_field_);
+  }
+  void set_has_spread_in_non_last_arg() {
+    bit_field_ = HasSpreadInNonLastArg::update(bit_field_, true);
+  }
+
  private:
   friend class AstNodeFactory;
 
@@ -2565,10 +2572,14 @@ class SuperCallReference final : public Expression {
         this_var_(this_var),
         new_target_var_(new_target_var),
         this_function_var_(this_function_var) {
+    bit_field_ |= HasSpreadInNonLastArg::encode(false);
     DCHECK(this_var->is_this());
     DCHECK(new_target_var->raw_name()->IsOneByteEqualTo(".new.target"));
     DCHECK(this_function_var->raw_name()->IsOneByteEqualTo(".this_function"));
   }
+
+  class HasSpreadInNonLastArg
+      : public BitField<bool, Expression::kNextBitFieldIndex, 1> {};
 
   VariableProxy* this_var_;
   VariableProxy* new_target_var_;
