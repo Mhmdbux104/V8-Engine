@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9c7bcfc_80707b42",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3190,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-12T13:50:48Z",
+      "side": 1,
+      "message": "I think it would be nice to wrap this check into a helper function. It gets inlined anyways, and \"ShouldIncreaseWorkload\" is much more understandable than reading the comment above a weird check.",
+      "range": {
+        "startLine": 3188,
+        "startChar": 4,
+        "endLine": 3190,
+        "endChar": 52
+      },
+      "revId": "0f399aad4e7c929477bc8b8a9413c3a78ac1e07c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fc4aa48_5043a772",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3225,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-12T13:50:48Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 3225,
+        "startChar": 2,
+        "endLine": 3225,
+        "endChar": 39
+      },
+      "revId": "0f399aad4e7c929477bc8b8a9413c3a78ac1e07c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
