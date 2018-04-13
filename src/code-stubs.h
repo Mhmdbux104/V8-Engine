@@ -32,10 +32,8 @@ class Node;
   V(CallApiCallback)                        \
   V(CallApiGetter)                          \
   V(CEntry)                                 \
-  V(DoubleToI)                              \
   V(InternalArrayConstructor)               \
   V(JSEntry)                                \
-  V(MathPow)                                \
   V(ProfileEntryHook)                       \
   /* --- TurboFanCodeStubs --- */           \
   V(StoreSlowElement)                       \
@@ -523,20 +521,6 @@ class InternalArrayConstructorStub: public PlatformCodeStub {
   DEFINE_PLATFORM_CODE_STUB(InternalArrayConstructor, PlatformCodeStub);
 };
 
-
-class MathPowStub: public PlatformCodeStub {
- public:
-  MathPowStub() : PlatformCodeStub(nullptr) {}
-
-  CallInterfaceDescriptor GetCallInterfaceDescriptor() const override {
-    // A CallInterfaceDescriptor doesn't specify double registers (yet).
-    return ContextOnlyDescriptor(isolate());
-  }
-
- private:
-  DEFINE_PLATFORM_CODE_STUB(MathPow, PlatformCodeStub);
-};
-
 class KeyedLoadSloppyArgumentsStub : public TurboFanCodeStub {
  public:
   explicit KeyedLoadSloppyArgumentsStub(Isolate* isolate)
@@ -729,17 +713,6 @@ enum EmbedMode {
   PART_OF_IC_HANDLER,
 
   NOT_PART_OF_IC_HANDLER
-};
-
-class DoubleToIStub : public PlatformCodeStub {
- public:
-  explicit DoubleToIStub(Isolate* isolate) : PlatformCodeStub(isolate) {}
-
-  bool SometimesSetsUpAFrame() override { return false; }
-
- private:
-  DEFINE_NULL_CALL_INTERFACE_DESCRIPTOR();
-  DEFINE_PLATFORM_CODE_STUB(DoubleToI, PlatformCodeStub);
 };
 
 class StoreFastElementStub : public TurboFanCodeStub {
