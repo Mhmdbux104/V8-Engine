@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85941ce7_9e342069",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-13T11:12:48Z",
+      "side": 1,
+      "message": "nit: I think we can remove the \"Delayed\" postfix now, since this no longer triggers delayed stub generation. Applies to all architectures.",
+      "range": {
+        "startLine": 1650,
+        "startChar": 21,
+        "endLine": 1650,
+        "endChar": 45
+      },
+      "revId": "30c5c3515daa556f763598e9a6dc871ceec928d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
