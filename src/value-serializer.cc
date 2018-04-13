@@ -874,6 +874,11 @@ Maybe<bool> ValueSerializer::WriteWasmModule(Handle<WasmModuleObject> object) {
   }
 
   Handle<WasmCompiledModule> compiled_part(object->compiled_module(), isolate_);
+  if (delegate_) {
+    // First try to use the delegate to serialize the WASM module as a bundle.
+    if (wasm::SerializeNativeModule(isolate_, compiled_part, delegate_))
+      return Just(true);
+  }
   WasmEncodingTag encoding_tag = WasmEncodingTag::kRawBytes;
   WriteTag(SerializationTag::kWasmModule);
   WriteRawBytes(&encoding_tag, sizeof(encoding_tag));
@@ -1774,24 +1779,37 @@ MaybeHandle<JSObject> ValueDeserializer::ReadWasmModule() {
   const uint32_t max_valid_size = std::numeric_limits<int>::max();
   uint32_t wire_bytes_length = 0;
   Vector<const uint8_t> wire_bytes;
-  uint32_t compiled_bytes_length = 0;
-  Vector<const uint8_t> compiled_bytes;
   if (!ReadVarint<uint32_t>().To(&wire_bytes_length) ||
       wire_bytes_length > max_valid_size ||
-      !ReadRawBytes(wire_bytes_length).To(&wire_bytes) ||
-      !ReadVarint<uint32_t>().To(&compiled_bytes_length) ||
-      compiled_bytes_length > max_valid_size ||
-      !ReadRawBytes(compiled_bytes_length).To(&compiled_bytes)) {
+      !ReadRawBytes(wire_bytes_length).To(&wire_bytes)) {
     return MaybeHandle<JSObject>();
   }
 
-  // Try to deserialize the compiled module first.
+  // First try to deserialize the compiled module using the delegate.
   Handle<WasmCompiledModule> compiled_module;
   MaybeHandle<JSObject> result;
-  if (wasm::DeserializeNativeModule(isolate_, compiled_bytes, wire_bytes)
-          .ToHandle(&compiled_module)) {
-    result = WasmModuleObject::New(isolate_, compiled_module);
+  if (delegate_) {
+    if (wasm::DeserializeNativeModule(isolate_, delegate_, wire_bytes)
+            .ToHandle(&compiled_module)) {
+      result = WasmModuleObject::New(isolate_, compiled_module);
+    }
   }
+
+  if (result.is_null()) {
+    uint32_t compiled_bytes_length = 0;
+    Vector<const uint8_t> compiled_bytes;
+    if (!ReadVarint<uint32_t>().To(&compiled_bytes_length) ||
+        compiled_bytes_length > max_valid_size ||
+        !ReadRawBytes(compiled_bytes_length).To(&compiled_bytes)) {
+      return MaybeHandle<JSObject>();
+    }
+
+    if (wasm::DeserializeNativeModule(isolate_, compiled_bytes, wire_bytes)
+            .ToHandle(&compiled_module)) {
+      result = WasmModuleObject::New(isolate_, compiled_module);
+    }
+  }
+
   if (result.is_null()) {
     wasm::ErrorThrower thrower(isolate_, "ValueDeserializer::ReadWasmModule");
     result = isolate_->wasm_engine()->SyncCompile(
