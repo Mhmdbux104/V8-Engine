@@ -89,8 +89,11 @@ int32_t DoubleToInt32(double x) {
 
 bool DoubleToSmiInteger(double value, int* smi_int_value) {
   if (IsMinusZero(value)) return false;
-  int i = FastD2IChecked(value);
-  if (value != i || !Smi::IsValid(i)) return false;
+  if (!(value >= Smi::kMinValue)) return false;  // Negation to catch NaNs.
+  if (value >= Smi::kMaxValue) return false;
+  int i = static_cast<int>(value);
+  if (value != i) return false;
+  DCHECK(Smi::IsValid(i));
   *smi_int_value = i;
   return true;
 }
