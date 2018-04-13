@@ -16,6 +16,24 @@
       "revId": "a1eb663cad81e3c4a66987e488d487cd354a83f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d02f707_152f1716",
+        "filename": "test/mjsunit/array-sort.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-13T05:44:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63e2b064_7616e381",
+      "revId": "a1eb663cad81e3c4a66987e488d487cd354a83f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
