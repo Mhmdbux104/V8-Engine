@@ -22,6 +22,30 @@
       "revId": "7eb991e82076d2295d7f6bb4e3d750c3fafefc51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21458c85_c263e565",
+        "filename": "gni/v8.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1116524
+      },
+      "writtenOn": "2018-04-13T17:17:37Z",
+      "side": 1,
+      "message": "It\u0027s a matter of consistency with the rest of the codebase, mostly.\nI understand it makes the condition a bit more verbose than it could be.",
+      "parentUuid": "8e9d76ee_5547dac7",
+      "range": {
+        "startLine": 99,
+        "startChar": 33,
+        "endLine": 99,
+        "endChar": 47
+      },
+      "revId": "7eb991e82076d2295d7f6bb4e3d750c3fafefc51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
