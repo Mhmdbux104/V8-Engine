@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "038d3587_a3e508db",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2511,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-04-13T19:28:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca3c50b4_3aad16ec",
+      "revId": "d0c31ef8810885d789971d0729f962f1736c2e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fa977e4_509aa77f",
         "filename": "src/base/ieee754.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "d0c31ef8810885d789971d0729f962f1736c2e0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7098432_e081c7b5",
+        "filename": "src/base/ieee754.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-04-13T19:28:08Z",
+      "side": 1,
+      "message": "Ack. I\u0027d like to make V8 -fstrict-aliasing compatible though :-)\nThis is just a TODO because that\u0027s a longer effort and fixing this code here is not urgent today.",
+      "parentUuid": "8fa977e4_509aa77f",
+      "revId": "d0c31ef8810885d789971d0729f962f1736c2e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "04041d04_9baf36fb",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-04-13T19:28:08Z",
+      "side": 1,
+      "message": "It tries to explain that while LocationField has a method called \"decode\" that does almost the same (modulo placement of parentheses, so at a quick glance it can easily look like exactly the same), we can\u0027t use that here, because it is designed for unsigned values only. Reworded to make that clearer.",
+      "parentUuid": "92186a4d_93e6bd19",
+      "revId": "d0c31ef8810885d789971d0729f962f1736c2e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "116fa61a_41559b7a",
         "filename": "src/conversions-inl.h",
         "patchSetId": 4
@@ -70,6 +124,47 @@
     },
     {
       "key": {
+        "uuid": "a936cd19_b80b9fee",
+        "filename": "src/conversions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-04-13T19:28:08Z",
+      "side": 1,
+      "message": "Done. I\u0027ve verified that the compiler eliminates the second conversion, reusing the result of the first. In the spirit of cleanup and unification, I\u0027ve also dropped the superfluous std::isfinite check, which is covered by the min/max value comparisons.",
+      "parentUuid": "116fa61a_41559b7a",
+      "revId": "d0c31ef8810885d789971d0729f962f1736c2e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "387219df_6311c065",
+        "filename": "src/conversions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-04-13T19:28:08Z",
+      "side": 1,
+      "message": "This was the bug that made the try jobs red. Should have been \u0027\u003e\u0027.",
+      "range": {
+        "startLine": 93,
+        "startChar": 12,
+        "endLine": 93,
+        "endChar": 14
+      },
+      "revId": "d0c31ef8810885d789971d0729f962f1736c2e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dde2825f_2255a0e5",
         "filename": "src/ic/ic.cc",
         "patchSetId": 4
@@ -84,6 +179,24 @@
       "revId": "d0c31ef8810885d789971d0729f962f1736c2e0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2742eaaf_b2e11b4b",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-04-13T19:28:08Z",
+      "side": 1,
+      "message": "Different semantics: we don\u0027t care about the MinusZero check here.",
+      "parentUuid": "dde2825f_2255a0e5",
+      "revId": "d0c31ef8810885d789971d0729f962f1736c2e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
