@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca3c50b4_3aad16ec",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2511,
+      "author": {
+        "id": 1002927
+      },
+      "writtenOn": "2018-04-13T09:08:44Z",
+      "side": 1,
+      "message": "Nit: This is the same as in AsmJsParser::ValidateCase() above, except there you check for 0x80000000 instead of kMinInt and have a DCHECK. Maybe kMinInt is nicer so use that above too? And perhaps have the DCHECK here too?",
+      "revId": "d0c31ef8810885d789971d0729f962f1736c2e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "116fa61a_41559b7a",
+        "filename": "src/conversions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002927
+      },
+      "writtenOn": "2018-04-13T09:08:44Z",
+      "side": 1,
+      "message": "Could this one be implemented by checking IsSmiDouble() and just casting if that returns true? That way the checks are kept in one place.",
+      "revId": "d0c31ef8810885d789971d0729f962f1736c2e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dde2825f_2255a0e5",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1002927
+      },
+      "writtenOn": "2018-04-13T09:08:44Z",
+      "side": 1,
+      "message": "Could this use DoubleToSmiInteger() instead, or would that slow things down?",
+      "revId": "d0c31ef8810885d789971d0729f962f1736c2e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
