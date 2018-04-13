@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28de6093_6f93be0e",
+        "filename": "src/compiler/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2112,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-04-13T18:41:35Z",
+      "side": 1,
+      "message": "Would it be possible to put these inputs into an array declaration (i.e. InstructionOperand inputs[] \u003d { x, y, z }) since it appears there is a fixed count?",
+      "revId": "10233179d80ef079d8c1f31d538b90aead611b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
