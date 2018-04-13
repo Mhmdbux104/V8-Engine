@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "8fa977e4_509aa77f",
+        "filename": "src/base/ieee754.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2018-04-13T14:43:35Z",
+      "side": 1,
+      "message": "(This is true, but we rely on this working all over the place, and we build with -fno-strict-aliasing to tell the compiler to not optimize based on this type of UB.)",
+      "revId": "d0c31ef8810885d789971d0729f962f1736c2e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92186a4d_93e6bd19",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2018-04-13T14:43:35Z",
+      "side": 1,
+      "message": "Not sure what this comment is saying. Is this a TODO? If not, I don\u0027t understand the comment.",
+      "revId": "d0c31ef8810885d789971d0729f962f1736c2e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "116fa61a_41559b7a",
         "filename": "src/conversions-inl.h",
         "patchSetId": 4
