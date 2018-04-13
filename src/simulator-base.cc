@@ -64,7 +64,7 @@ void SimulatorBase::Initialize(Isolate* isolate) {
 }
 
 // static
-void* SimulatorBase::RedirectExternalReference(void* external_function,
+void* SimulatorBase::RedirectExternalReference(Address external_function,
                                                ExternalReference::Type type) {
   base::LockGuard<base::Mutex> lock_guard(Simulator::redirection_mutex());
   Redirection* redirection = Redirection::Get(external_function, type);

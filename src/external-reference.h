@@ -250,7 +250,7 @@ class ExternalReference BASE_EMBEDDED {
 
   static void SetUp();
 
-  typedef void* ExternalReferenceRedirector(void* original, Type type);
+  typedef void* ExternalReferenceRedirector(Address original, Type type);
 
   ExternalReference() : address_(nullptr) {}
   explicit ExternalReference(const SCTableReference& table_ref);
@@ -286,7 +286,7 @@ class ExternalReference BASE_EMBEDDED {
  private:
   explicit ExternalReference(void* address) : address_(address) {}
 
-  static void* Redirect(Isolate* isolate, Address address_arg,
+  static void* Redirect(Address address,
                         Type type = ExternalReference::BUILTIN_CALL);
 
   void* address_;
