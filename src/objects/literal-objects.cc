@@ -384,9 +384,13 @@ class ObjectDescriptor {
       properties_dictionary_template_->SetNextEnumerationIndex(
           next_enumeration_index_);
 
-      isolate->heap()->RightTrimFixedArray(
-          *computed_properties_,
-          computed_properties_->length() - current_computed_index_);
+      // If length is 0, then the array is the fixed empty array so no need to
+      // trim it.
+      if (computed_properties_->length() > 0) {
+        isolate->heap()->RightTrimFixedArray(
+            *computed_properties_,
+            computed_properties_->length() - current_computed_index_);
+      }
     } else {
       DCHECK(descriptor_array_template_->IsSortedNoDuplicates());
     }
