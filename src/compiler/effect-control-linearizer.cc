@@ -3167,7 +3167,12 @@ Node* EffectControlLinearizer::LowerStringFromSingleCodePoint(Node* node) {
                                   __ Int32Constant(0xDC00));
 
         // codpoint = (trail << 16) | lead;
-        code = __ Word32Or(__ Word32Shl(trail, __ Int32Constant(16)), lead);
+        code = __ Word32Or(
+#if V8_TARGET_BIG_ENDIAN
+            __ Word32Shl(lead, __ Int32Constant(16)), trail);
+#else
+            __ Word32Shl(trail, __ Int32Constant(16)), lead);
+#endif
         break;
       }
     }
