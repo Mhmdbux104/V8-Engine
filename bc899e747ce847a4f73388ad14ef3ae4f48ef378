@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9637b816_a81435c8",
+        "filename": "src/compiler/s390/code-generator-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-04-16T17:33:12Z",
+      "side": 1,
+      "message": "this won\u0027t work, since cs could fail. It has to be in a loop. See AtomicExchange and ISA.",
+      "range": {
+        "startLine": 910,
+        "startChar": 4,
+        "endLine": 910,
+        "endChar": 46
+      },
+      "revId": "bc899e747ce847a4f73388ad14ef3ae4f48ef378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d90d4061_30aa900f",
+        "filename": "src/compiler/s390/code-generator-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-04-16T17:33:12Z",
+      "side": 1,
+      "message": "You don\u0027t need this to be included in the cs loop, since cs will update prev when it fails.",
+      "range": {
+        "startLine": 926,
+        "startChar": 4,
+        "endLine": 926,
+        "endChar": 23
+      },
+      "revId": "bc899e747ce847a4f73388ad14ef3ae4f48ef378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e908bf08_64ff5423",
+        "filename": "src/compiler/s390/code-generator-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2490,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-04-16T17:33:12Z",
+      "side": 1,
+      "message": "You need lcgr/llcgr/lghr/llghr//lgfr on 64-bit.",
+      "range": {
+        "startLine": 2477,
+        "startChar": 2,
+        "endLine": 2490,
+        "endChar": 47
+      },
+      "revId": "bc899e747ce847a4f73388ad14ef3ae4f48ef378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25ec8853_f873e347",
+        "filename": "src/compiler/s390/code-generator-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2493,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-04-16T17:33:12Z",
+      "side": 1,
+      "message": "Same here: agfr/sgfr",
+      "range": {
+        "startLine": 2492,
+        "startChar": 6,
+        "endLine": 2493,
+        "endChar": 35
+      },
+      "revId": "bc899e747ce847a4f73388ad14ef3ae4f48ef378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3747e4a5_19ab98ed",
+        "filename": "src/compiler/s390/instruction-selector-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2301,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-04-16T17:33:12Z",
+      "side": 1,
+      "message": "Did you actually use this?",
+      "range": {
+        "startLine": 2299,
+        "startChar": 2,
+        "endLine": 2301,
+        "endChar": 0
+      },
+      "revId": "bc899e747ce847a4f73388ad14ef3ae4f48ef378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6324d575_c1e0fe7e",
+        "filename": "src/compiler/s390/instruction-selector-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2305,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-04-16T17:33:12Z",
+      "side": 1,
+      "message": "Can index be a immediate value?",
+      "range": {
+        "startLine": 2305,
+        "startChar": 2,
+        "endLine": 2305,
+        "endChar": 53
+      },
+      "revId": "bc899e747ce847a4f73388ad14ef3ae4f48ef378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6877726a_ef8c9a46",
+        "filename": "src/compiler/s390/instruction-selector-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2346,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-04-16T17:33:12Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 2345,
+        "startChar": 2,
+        "endLine": 2346,
+        "endChar": 79
+      },
+      "revId": "bc899e747ce847a4f73388ad14ef3ae4f48ef378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9314559a_facba8ba",
+        "filename": "src/compiler/s390/instruction-selector-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2351,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-04-16T17:33:12Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 2351,
+        "startChar": 2,
+        "endLine": 2351,
+        "endChar": 53
+      },
+      "revId": "bc899e747ce847a4f73388ad14ef3ae4f48ef378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7659aa2_9e55cb10",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-04-16T17:33:12Z",
+      "side": 1,
+      "message": "should this be removed as well?",
+      "range": {
+        "startLine": 739,
+        "startChar": 2,
+        "endLine": 739,
+        "endChar": 31
+      },
+      "revId": "bc899e747ce847a4f73388ad14ef3ae4f48ef378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
