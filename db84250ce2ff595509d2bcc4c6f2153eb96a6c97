@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ffca80ad_1452620d",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3129,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-04-16T19:22:43Z",
+      "side": 1,
+      "message": "Why not use cmov here?\n\n  mov dst, 0x1   // or any \u0027true\u0027 value\n  ptest src, src\n  cmovz dst, 0x0\n\nAlternatively, you could canonicalize the input operand as you do below, e.g. for S1x16:\n\n  pxor scratch, scratch\n  pcmpeqb scratch, src     // 0\u0027s -\u003e FF, all else -\u003e 00\n\nAnd then pack the high bits and invert to get the result:\n\n  pmovmskb dst, scratch    // all 0\u0027s -\u003e FF, all else -\u003e [00..FE]\n  xor dst, #0xFF\n\nAlso, do we need 3 distinct opcodes for these?",
+      "range": {
+        "startLine": 3129,
+        "startChar": 0,
+        "endLine": 3129,
+        "endChar": 29
+      },
+      "revId": "db84250ce2ff595509d2bcc4c6f2153eb96a6c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f9ef7ea_60c77f3a",
         "filename": "src/compiler/ia32/code-generator-ia32.cc",
         "patchSetId": 1
@@ -13,6 +36,24 @@
       "writtenOn": "2018-04-16T06:09:03Z",
       "side": 1,
       "message": "Here I use the definition \"A lane is considered \"true\" if it is non-zero.\" at https://github.com/WebAssembly/simd/blob/master/proposals/simd/SIMD.md#boolean-horizontal-reductions. If src lanes are always boolean values (either 0 or -1), we can simply use pmovmskb+cmpl.\nWhat\u0027s your opinion?",
+      "revId": "db84250ce2ff595509d2bcc4c6f2153eb96a6c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d1bc40_fac7ff20",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3148,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-04-16T19:22:43Z",
+      "side": 1,
+      "message": "We decided on the looser semantics (0 \u003d\u003d false, everything else is true) to simplify the design and avoid having boolean vector types. So it would be better to implement that.\n\n  pxor scratch, scratch\n  mov dst, 0x0\n  pcmpeqb scratch, src\n  ptest scratch, scratch\n  cmov dst, 0x1   // or any \u0027true\u0027 value",
+      "parentUuid": "7f9ef7ea_60c77f3a",
       "revId": "db84250ce2ff595509d2bcc4c6f2153eb96a6c97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
