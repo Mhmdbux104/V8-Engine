@@ -1353,12 +1353,14 @@ TF_BUILTIN(PromiseGetCapabilitiesExecutor, PromiseBuiltinsAssembler) {
                 LoadObjectField(capability, PromiseCapability::kRejectOffset)),
             &if_alreadyinvoked);
 
+  USE(resolve, reject);
   StoreObjectField(capability, PromiseCapability::kResolveOffset, resolve);
-  StoreObjectField(capability, PromiseCapability::kRejectOffset, reject);
+  //  StoreObjectField(capability, PromiseCapability::kRejectOffset, reject);
 
   Return(UndefinedConstant());
 
   BIND(&if_alreadyinvoked);
+  USE(capability);
   ThrowTypeError(context, MessageTemplate::kPromiseExecutorAlreadyInvoked);
 }
 
