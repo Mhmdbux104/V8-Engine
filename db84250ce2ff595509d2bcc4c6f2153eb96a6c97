@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f9ef7ea_60c77f3a",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3148,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-04-16T06:09:03Z",
+      "side": 1,
+      "message": "Here I use the definition \"A lane is considered \"true\" if it is non-zero.\" at https://github.com/WebAssembly/simd/blob/master/proposals/simd/SIMD.md#boolean-horizontal-reductions. If src lanes are always boolean values (either 0 or -1), we can simply use pmovmskb+cmpl.\nWhat\u0027s your opinion?",
+      "revId": "db84250ce2ff595509d2bcc4c6f2153eb96a6c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
