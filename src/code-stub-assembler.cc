@@ -1358,6 +1358,11 @@ TNode<BoolT> CodeStubAssembler::HasInstanceType(SloppyTNode<HeapObject> object,
   return InstanceTypeEqual(LoadInstanceType(object), instance_type);
 }
 
+TNode<BoolT> CodeStubAssembler::HasElementsKind(SloppyTNode<HeapObject> object,
+                                                ElementsKind kind) {
+  return ElementsKindEqual(LoadMapElementsKind(LoadMap(object)), kind);
+}
+
 TNode<BoolT>
 CodeStubAssembler::InitialArrayPrototypeHasInitialArrayPrototypeMap(
     TNode<Context> native_context) {
@@ -2307,6 +2312,7 @@ TNode<Int32T> CodeStubAssembler::EnsureArrayPushable(TNode<Map> map,
 void CodeStubAssembler::PossiblyGrowElementsCapacity(
     ParameterMode mode, ElementsKind kind, Node* array, Node* length,
     Variable* var_elements, Node* growth, Label* bailout) {
+  CSA_SLOW_ASSERT(this, HasElementsKind(array, kind));
   Label fits(this, var_elements);
   Node* capacity =
       TaggedToParameter(LoadFixedArrayBaseLength(var_elements->value()), mode);
@@ -2328,6 +2334,7 @@ TNode<Smi> CodeStubAssembler::BuildAppendJSArray(ElementsKind kind,
                                                  TVariable<IntPtrT>* arg_index,
                                                  Label* bailout) {
   CSA_SLOW_ASSERT(this, IsJSArray(array));
+  CSA_SLOW_ASSERT(this, HasElementsKind(array, kind));
   Comment("BuildAppendJSArray: %s", ElementsKindToString(kind));
   Label pre_bailout(this);
   Label success(this);
@@ -2383,6 +2390,7 @@ void CodeStubAssembler::TryStoreArrayElement(ElementsKind kind,
                                              ParameterMode mode, Label* bailout,
                                              Node* elements, Node* index,
                                              Node* value) {
+  CSA_SLOW_ASSERT(this, HasElementsKind(elements, kind));
   if (IsSmiElementsKind(kind)) {
     GotoIf(TaggedIsNotSmi(value), bailout);
   } else if (IsDoubleElementsKind(kind)) {
@@ -2401,6 +2409,7 @@ void CodeStubAssembler::TryStoreArrayElement(ElementsKind kind,
 
 void CodeStubAssembler::BuildAppendJSArray(ElementsKind kind, Node* array,
                                            Node* value, Label* bailout) {
+  CSA_SLOW_ASSERT(this, HasElementsKind(array, kind));
   CSA_SLOW_ASSERT(this, IsJSArray(array));
   Comment("BuildAppendJSArray: %s", ElementsKindToString(kind));
   ParameterMode mode = OptimalParameterMode();
@@ -3037,6 +3046,8 @@ CodeStubAssembler::AllocateUninitializedJSArrayWithElements(
   Comment("begin allocation of JSArray with elements");
   CSA_SLOW_ASSERT(this, TaggedIsPositiveSmi(length));
   CSA_SLOW_ASSERT(this, IsMap(array_map));
+  CSA_SLOW_ASSERT(this,
+                  ElementsKindEqual(LoadMapElementsKind(array_map), kind));
   int base_size = JSArray::kSize;
 
   if (allocation_site != nullptr) {
@@ -3100,6 +3111,8 @@ Node* CodeStubAssembler::AllocateJSArray(ElementsKind kind, Node* array_map,
   CSA_SLOW_ASSERT(this, IsMap(array_map));
   CSA_SLOW_ASSERT(this, TaggedIsPositiveSmi(length));
   CSA_SLOW_ASSERT(this, MatchesParameterMode(capacity, capacity_mode));
+  CSA_SLOW_ASSERT(this,
+                  ElementsKindEqual(LoadMapElementsKind(array_map), kind));
 
   int capacity_as_constant;
   Node *array = nullptr, *elements = nullptr;
@@ -3215,6 +3228,8 @@ Node* CodeStubAssembler::AllocateFixedArray(ElementsKind kind,
   // Allocate both array and elements object, and initialize the JSArray.
   Node* array = Allocate(total_size, flags);
   if (fixed_array_map != nullptr) {
+    CSA_SLOW_ASSERT(
+        this, ElementsKindEqual(LoadMapElementsKind(fixed_array_map), kind));
     // Conservatively only skip the write barrier if there are no allocation
     // flags, this ensures that the object hasn't ended up in LOS. Note that the
     // fixed array map is currently always immortal and technically wouldn't
@@ -4397,6 +4412,11 @@ void CodeStubAssembler::ThrowTypeError(Node* context,
                 arg2);
   }
   Unreachable();
+}
+
+TNode<BoolT> CodeStubAssembler::ElementsKindEqual(TNode<Int32T> elements_kind,
+                                                  ElementsKind kind) {
+  return Word32Equal(elements_kind, Int32Constant(kind));
 }
 
 TNode<BoolT> CodeStubAssembler::InstanceTypeEqual(
@@ -8415,6 +8435,7 @@ void CodeStubAssembler::EmitElementStore(Node* object, Node* key, Node* value,
                                          KeyedAccessStoreMode store_mode,
                                          Label* bailout, Node* context) {
   CSA_ASSERT(this, Word32BinaryNot(IsJSProxy(object)));
+  CSA_ASSERT(this, HasElementsKind(object, elements_kind));
 
   Node* elements = LoadElements(object);
   if (!IsSmiOrObjectElementsKind(elements_kind)) {
@@ -8511,6 +8532,7 @@ Node* CodeStubAssembler::CheckForCapacityGrow(
     Node* object, Node* elements, ElementsKind kind,
     KeyedAccessStoreMode store_mode, Node* length, Node* key,
     ParameterMode mode, bool is_js_array, Label* bailout) {
+  CSA_SLOW_ASSERT(this, HasElementsKind(object, kind));
   VARIABLE(checked_elements, MachineRepresentation::kTagged);
   Label grow_case(this), no_grow_case(this), done(this),
       grow_bailout(this, Label::kDeferred);
@@ -8577,6 +8599,7 @@ Node* CodeStubAssembler::CopyElementsOnWrite(Node* object, Node* elements,
                                              ElementsKind kind, Node* length,
                                              ParameterMode mode,
                                              Label* bailout) {
+  CSA_SLOW_ASSERT(this, HasElementsKind(object, kind));
   VARIABLE(new_elements_var, MachineRepresentation::kTagged, elements);
   Label done(this);
 

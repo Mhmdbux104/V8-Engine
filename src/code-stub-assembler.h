@@ -549,6 +549,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   // Compare the instance the type of the object against the provided one.
   TNode<BoolT> HasInstanceType(SloppyTNode<HeapObject> object,
                                InstanceType type);
+  // Compare the instance the type of the object against the provided one.
+  TNode<BoolT> HasElementsKind(SloppyTNode<HeapObject> object,
+                               ElementsKind kind);
   // Determines whether Array's prototype has changed.
   TNode<BoolT> InitialArrayPrototypeHasInitialArrayPrototypeMap(
       TNode<Context> native_context);
@@ -1242,10 +1245,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   void ThrowTypeError(Node* context, MessageTemplate::Template message,
                       Node* arg0, Node* arg1 = nullptr, Node* arg2 = nullptr);
 
-  // Type checks.
-  // Check whether the map is for an object with special properties, such as a
-  // JSProxy or an object with interceptors.
+  TNode<BoolT> ElementsKindEqual(TNode<Int32T> elements_kind,
+                                 ElementsKind kind);
   TNode<BoolT> InstanceTypeEqual(SloppyTNode<Int32T> instance_type, int type);
+  // Type checks.
   Node* IsAccessorInfo(Node* object);
   Node* IsAccessorPair(Node* object);
   Node* IsAllocationSite(Node* object);
