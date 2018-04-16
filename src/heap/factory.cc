@@ -2240,6 +2240,11 @@ Handle<JSFunction> Factory::NewFunctionFromSharedFunctionInfo(
   Handle<JSFunction> result =
       NewFunction(initial_map, info, context_or_undefined, pretenure);
 
+  if (info->is_toplevel() || info->is_wrapped()) {
+    // Report script compilation to debugger.
+    isolate()->debug()->OnAfterCompile(handle(Script::cast(info->script())));
+  }
+
   if (context_or_undefined->IsContext()) {
     // Give compiler a chance to pre-initialize.
     Compiler::PostInstantiation(result, pretenure);
@@ -2273,6 +2278,11 @@ Handle<JSFunction> Factory::NewFunctionFromSharedFunctionInfo(
             *info, "new function from shared function info");
   }
   result->set_feedback_cell(*feedback_cell);
+
+  if (info->is_toplevel() || info->is_wrapped()) {
+    // Report script compilation to debugger.
+    isolate()->debug()->OnAfterCompile(handle(Script::cast(info->script())));
+  }
 
   if (context_or_undefined->IsContext()) {
     // Give compiler a chance to pre-initialize.
