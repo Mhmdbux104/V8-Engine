@@ -3100,6 +3100,8 @@ Node* CodeStubAssembler::AllocateJSArray(ElementsKind kind, Node* array_map,
   CSA_SLOW_ASSERT(this, IsMap(array_map));
   CSA_SLOW_ASSERT(this, TaggedIsPositiveSmi(length));
   CSA_SLOW_ASSERT(this, MatchesParameterMode(capacity, capacity_mode));
+  CSA_SLOW_ASSERT(
+      this, Word32Equal(Int32Constant(kind), LoadMapElementsKind(array_map)));
 
   int capacity_as_constant;
   Node *array = nullptr, *elements = nullptr;
