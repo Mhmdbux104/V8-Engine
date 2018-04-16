@@ -722,7 +722,7 @@ void InterpreterAssembler::CollectCallableFeedback(Node* target, Node* context,
 
   // Check if we have monomorphic {target} feedback already.
   Node* feedback_element = LoadFeedbackVectorSlot(feedback_vector, slot_id);
-  Node* feedback_value = LoadWeakCellValueUnchecked(feedback_element);
+  Node* feedback_value = MakeStrong(feedback_element);
   Comment("check if monomorphic");
   Node* is_monomorphic = WordEqual(target, feedback_value);
   GotoIf(is_monomorphic, &done);
@@ -738,17 +738,17 @@ void InterpreterAssembler::CollectCallableFeedback(Node* target, Node* context,
   {
     Label initialize(this), mark_megamorphic(this);
 
-    Comment("check if weak cell");
+    Comment("check if weak reference");
     Node* is_uninitialized = WordEqual(
         feedback_element,
         HeapConstant(FeedbackVector::UninitializedSentinel(isolate())));
     GotoIf(is_uninitialized, &initialize);
-    CSA_ASSERT(this, IsWeakCell(feedback_element));
+    CSA_ASSERT(this, IsWeakReference(feedback_element));
 
-    // If the weak cell is cleared, we have a new chance to become monomorphic.
-    Comment("check if weak cell is cleared");
-    Node* is_smi = TaggedIsSmi(feedback_value);
-    Branch(is_smi, &initialize, &mark_megamorphic);
+    // If the weak reference is cleared, we have a new chance to become monomorphic.
+    Comment("check if weak reference is cleared");
+    Node* is_cleared = IsClearedWeakReference(feedback_element);
+    Branch(is_cleared, &initialize, &mark_megamorphic);
 
     BIND(&initialize);
     {
@@ -791,7 +791,7 @@ void InterpreterAssembler::CollectCallableFeedback(Node* target, Node* context,
         }
       }
       BIND(&done_loop);
-      CreateWeakCellInFeedbackVector(feedback_vector, slot_id, target);
+      StoreWeakReferenceInFeedbackVector(feedback_vector, slot_id, target);
       ReportFeedbackUpdate(feedback_vector, slot_id, "Call:Initialize");
       Goto(&done);
     }
@@ -930,7 +930,7 @@ Node* InterpreterAssembler::Construct(Node* target, Node* context,
 
   // Check if we have monomorphic {new_target} feedback already.
   Node* feedback_element = LoadFeedbackVectorSlot(feedback_vector, slot_id);
-  Node* feedback_value = LoadWeakCellValueUnchecked(feedback_element);
+  Node* feedback_value = MakeStrong(feedback_element);
   Branch(WordEqual(new_target, feedback_value), &construct, &extra_checks);
 
   BIND(&extra_checks);
@@ -945,20 +945,19 @@ Node* InterpreterAssembler::Construct(Node* target, Node* context,
                   HeapConstant(FeedbackVector::MegamorphicSentinel(isolate())));
     GotoIf(is_megamorphic, &construct);
 
-    Comment("check if weak cell");
-    Node* feedback_element_map = LoadMap(feedback_element);
-    GotoIfNot(IsWeakCellMap(feedback_element_map), &check_allocation_site);
+    Comment("check if weak reference");
+    GotoIfNot(IsWeakReference(feedback_element), &check_allocation_site);
 
-    // If the weak cell is cleared, we have a new chance to become monomorphic.
-    Comment("check if weak cell is cleared");
-    Node* is_smi = TaggedIsSmi(feedback_value);
-    Branch(is_smi, &initialize, &mark_megamorphic);
+    // If the weak reference is cleared, we have a new chance to become monomorphic.
+    Comment("check if weak reference is cleared");
+    Node* is_cleared = IsClearedWeakReference(feedback_element);
+    Branch(is_cleared, &initialize, &mark_megamorphic);
 
     BIND(&check_allocation_site);
     {
       // Check if it is an AllocationSite.
       Comment("check if allocation site");
-      GotoIfNot(IsAllocationSiteMap(feedback_element_map), &check_initialized);
+      GotoIfNot(IsAllocationSiteMap(LoadMap(feedback_element)), &check_initialized);
 
       // Make sure that {target} and {new_target} are the Array constructor.
       Node* array_function = LoadContextElement(LoadNativeContext(context),
@@ -1021,12 +1020,12 @@ Node* InterpreterAssembler::Construct(Node* target, Node* context,
 
       // Create an AllocationSite if {target} and {new_target} refer
       // to the current native context's Array constructor.
-      Label create_allocation_site(this), create_weak_cell(this);
-      GotoIfNot(WordEqual(target, new_target), &create_weak_cell);
+      Label create_allocation_site(this), store_weak_reference(this);
+      GotoIfNot(WordEqual(target, new_target), &store_weak_reference);
       Node* array_function = LoadContextElement(LoadNativeContext(context),
                                                 Context::ARRAY_FUNCTION_INDEX);
       Branch(WordEqual(target, array_function), &create_allocation_site,
-             &create_weak_cell);
+             &store_weak_reference);
 
       BIND(&create_allocation_site);
       {
@@ -1037,11 +1036,11 @@ Node* InterpreterAssembler::Construct(Node* target, Node* context,
         Goto(&construct_array);
       }
 
-      BIND(&create_weak_cell);
+      BIND(&store_weak_reference);
       {
-        CreateWeakCellInFeedbackVector(feedback_vector, slot_id, new_target);
+        StoreWeakReferenceInFeedbackVector(feedback_vector, slot_id, new_target);
         ReportFeedbackUpdate(feedback_vector, slot_id,
-                             "Construct:CreateWeakCell");
+                             "Construct:StoreWeakReference");
         Goto(&construct);
       }
     }
@@ -1109,7 +1108,7 @@ Node* InterpreterAssembler::ConstructWithSpread(Node* target, Node* context,
 
   // Check if we have monomorphic {new_target} feedback already.
   Node* feedback_element = LoadFeedbackVectorSlot(feedback_vector, slot_id);
-  Node* feedback_value = LoadWeakCellValueUnchecked(feedback_element);
+  Node* feedback_value = MakeStrong(feedback_element);
   Branch(WordEqual(new_target, feedback_value), &construct, &extra_checks);
 
   BIND(&extra_checks);
@@ -1123,15 +1122,14 @@ Node* InterpreterAssembler::ConstructWithSpread(Node* target, Node* context,
                   HeapConstant(FeedbackVector::MegamorphicSentinel(isolate())));
     GotoIf(is_megamorphic, &construct);
 
-    Comment("check if weak cell");
-    Node* is_weak_cell = WordEqual(LoadMap(feedback_element),
-                                   LoadRoot(Heap::kWeakCellMapRootIndex));
-    GotoIfNot(is_weak_cell, &check_initialized);
+    Comment("check if weak reference");
+    Node* is_weak_reference = IsWeakReference(feedback_element);
+    GotoIfNot(is_weak_reference, &check_initialized);
 
-    // If the weak cell is cleared, we have a new chance to become monomorphic.
-    Comment("check if weak cell is cleared");
-    Node* is_smi = TaggedIsSmi(feedback_value);
-    Branch(is_smi, &initialize, &mark_megamorphic);
+    // If the weak reference is cleared, we have a new chance to become monomorphic.
+    Comment("check if weak reference is cleared");
+    Node* is_cleared = IsClearedWeakReference(feedback_element);
+    Branch(is_cleared, &initialize, &mark_megamorphic);
 
     BIND(&check_initialized);
     {
@@ -1182,7 +1180,7 @@ Node* InterpreterAssembler::ConstructWithSpread(Node* target, Node* context,
         }
       }
       BIND(&done_loop);
-      CreateWeakCellInFeedbackVector(feedback_vector, slot_id, new_target);
+      StoreWeakReferenceInFeedbackVector(feedback_vector, slot_id, new_target);
       ReportFeedbackUpdate(feedback_vector, slot_id,
                            "ConstructWithSpread:Initialize");
       Goto(&construct);

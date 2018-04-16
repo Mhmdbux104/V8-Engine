@@ -1661,12 +1661,14 @@ Node* CodeStubAssembler::LoadJSValueValue(Node* object) {
 }
 
 TNode<Object> CodeStubAssembler::LoadWeakCellValueUnchecked(Node* weak_cell) {
+  CSA_ASSERT(this, IsStrongReference(weak_cell));
   // TODO(ishell): fix callers.
   return LoadObjectField(weak_cell, WeakCell::kValueOffset);
 }
 
 TNode<Object> CodeStubAssembler::LoadWeakCellValue(
     SloppyTNode<WeakCell> weak_cell, Label* if_cleared) {
+  CSA_ASSERT(this, IsStrongReference(weak_cell));
   CSA_ASSERT(this, IsWeakCell(weak_cell));
   TNode<Object> value = LoadWeakCellValueUnchecked(weak_cell);
   if (if_cleared != nullptr) {
@@ -1692,9 +1694,7 @@ void CodeStubAssembler::DispatchMaybeObject(Node* maybe_object, Label* if_smi,
                    IntPtrConstant(0)),
          &inner_if_strong);
 
-  extracted->Bind(
-      BitcastWordToTagged(WordAnd(BitcastTaggedToWord(maybe_object),
-                                  IntPtrConstant(~kWeakHeapObjectMask))));
+  extracted->Bind(MakeStrong(maybe_object));
   Goto(if_weak);
 
   BIND(&inner_if_smi);
@@ -1704,6 +1704,32 @@ void CodeStubAssembler::DispatchMaybeObject(Node* maybe_object, Label* if_smi,
   BIND(&inner_if_strong);
   extracted->Bind(maybe_object);
   Goto(if_strong);
+}
+
+Node* CodeStubAssembler::MakeWeak(Node* value) {
+  return BitcastWordToTagged(WordOr(BitcastTaggedToWord(value),
+                                    IntPtrConstant(~kWeakHeapObjectMask)));
+}
+
+Node* CodeStubAssembler::MakeStrong(Node* value) {
+  return BitcastWordToTagged(WordAnd(BitcastTaggedToWord(value),
+                                     IntPtrConstant(~kWeakHeapObjectMask)));
+}
+
+Node* CodeStubAssembler::IsClearedWeakReference(Node* value) {
+  return WordEqual(value, IntPtrConstant(kClearedWeakHeapObject));
+}
+
+Node* CodeStubAssembler::IsWeakReference(Node* value) {
+  return WordNotEqual(WordAnd(BitcastTaggedToWord(value),
+                              IntPtrConstant(kWeakHeapObjectMask)),
+                      IntPtrConstant(0));
+}
+
+Node* CodeStubAssembler::IsStrongReference(Node* value) {
+  return WordEqual(WordAnd(BitcastTaggedToWord(value),
+                           IntPtrConstant(kWeakHeapObjectMask)),
+                   IntPtrConstant(0));
 }
 
 TNode<Object> CodeStubAssembler::LoadFixedArrayElement(
@@ -4720,6 +4746,7 @@ Node* CodeStubAssembler::IsFixedArrayWithKind(Node* object, ElementsKind kind) {
 }
 
 Node* CodeStubAssembler::IsWeakCell(Node* object) {
+  CSA_ASSERT(this, IsStrongReference(object));
   return IsWeakCellMap(LoadMap(object));
 }
 
@@ -8738,21 +8765,13 @@ Node* CodeStubAssembler::CreateAllocationSiteInFeedbackVector(
   return site;
 }
 
-Node* CodeStubAssembler::CreateWeakCellInFeedbackVector(Node* feedback_vector,
-                                                        Node* slot,
-                                                        Node* value) {
-  Node* size = IntPtrConstant(WeakCell::kSize);
-  Node* cell = Allocate(size, CodeStubAssembler::kPretenured);
-
-  // Initialize the WeakCell.
-  DCHECK(Heap::RootIsImmortalImmovable(Heap::kWeakCellMapRootIndex));
-  StoreMapNoWriteBarrier(cell, Heap::kWeakCellMapRootIndex);
-  StoreObjectField(cell, WeakCell::kValueOffset, value);
-
-  // Store the WeakCell in the feedback vector.
-  StoreFeedbackVectorSlot(feedback_vector, slot, cell, UPDATE_WRITE_BARRIER, 0,
+Node* CodeStubAssembler::StoreWeakReferenceInFeedbackVector(Node* feedback_vector,
+                                                            Node* slot,
+                                                            Node* value) {
+  Node* weak_value = MakeWeak(value);
+  StoreFeedbackVectorSlot(feedback_vector, slot, weak_value, UPDATE_WRITE_BARRIER, 0,
                           CodeStubAssembler::INTPTR_PARAMETERS);
-  return cell;
+  return weak_value;
 }
 
 Node* CodeStubAssembler::BuildFastLoop(

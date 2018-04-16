@@ -647,6 +647,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   void DispatchMaybeObject(Node* maybe_object, Label* if_smi, Label* if_cleared,
                            Label* if_weak, Label* if_strong,
                            Variable* extracted);
+  Node* MakeWeak(Node* value);
+  Node* MakeStrong(Node* value);
+  Node* IsClearedWeakReference(Node* value);
+  Node* IsWeakReference(Node* value);
+  Node* IsStrongReference(Node* value);
 
   // Load an array element from a FixedArray.
   TNode<Object> LoadFixedArrayElement(
@@ -1985,10 +1990,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
 
   Node* PageFromAddress(Node* address);
 
-  // Create a new weak cell with a specified value and install it into a
-  // feedback vector.
-  Node* CreateWeakCellInFeedbackVector(Node* feedback_vector, Node* slot,
-                                       Node* value);
+  // Store a weak in-place reference into the FeedbackVector.
+  Node* StoreWeakReferenceInFeedbackVector(Node* feedback_vector, Node* slot,
+                                           Node* value);
 
   // Create a new AllocationSite and install it into a feedback vector.
   Node* CreateAllocationSiteInFeedbackVector(Node* feedback_vector, Node* slot);

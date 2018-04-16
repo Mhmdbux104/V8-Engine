@@ -82,7 +82,7 @@ Node* AccessorAssembler::TryMonomorphicCase(Node* slot, Node* vector,
   // Try to quickly handle the monomorphic case without knowing for sure
   // if we have a weak cell in feedback. We do know it's safe to look
   // at WeakCell::kValueOffset.
-  GotoIf(WordNotEqual(receiver_map, LoadWeakCellValueUnchecked(feedback)),
+  GotoIf(WordNotEqual(receiver_map, MakeStrong(feedback)),
          if_miss);
 
   Node* handler =
@@ -129,7 +129,7 @@ void AccessorAssembler::HandlePolymorphicCase(Node* receiver_map,
 
     Label next_entry(this);
     Node* cached_map =
-        LoadWeakCellValue(CAST(LoadFixedArrayElement(feedback, map_index)));
+        MakeStrong(CAST(LoadFixedArrayElement(feedback, map_index)));
     GotoIf(WordNotEqual(receiver_map, cached_map), &next_entry);
 
     // Found, now call handler.
@@ -863,6 +863,7 @@ void AccessorAssembler::HandleStoreICHandlerCase(
   BIND(&if_nonsmi_handler);
   {
     Node* handler_map = LoadMap(handler);
+    // FIXME: prob all places like this need to change!
     GotoIf(IsWeakCellMap(handler_map), &store_transition_or_global);
     Branch(IsCodeMap(handler_map), &call_handler, &if_proto_handler);
   }
@@ -881,6 +882,7 @@ void AccessorAssembler::HandleStoreICHandlerCase(
   BIND(&store_transition_or_global);
   {
     // Load value or miss if the {handler} weak cell is cleared.
+    // FIXME: does stuff like this need to change? Yes? No?
     Node* map_or_property_cell = LoadWeakCellValue(handler, miss);
 
     Label store_global(this), store_transition(this);
@@ -2414,7 +2416,7 @@ void AccessorAssembler::LoadIC_Noninlined(const LoadICParameters* p,
   // bytecode handler.
   CSA_ASSERT(this, Word32BinaryNot(IsDeprecatedMap(receiver_map)));
   CSA_ASSERT(this,
-             WordNotEqual(receiver_map, LoadWeakCellValueUnchecked(feedback)));
+             WordNotEqual(receiver_map, MakeStrong(feedback)));
   CSA_ASSERT(this, WordNotEqual(LoadMap(feedback), FixedArrayMapConstant()));
   DCHECK_EQ(MachineRepresentation::kTagged, var_handler->rep());
 
@@ -2510,7 +2512,7 @@ void AccessorAssembler::LoadGlobalIC(TNode<FeedbackVector> vector, Node* slot,
                                   ParameterToTagged(slot, slot_mode), vector);
   }
 }
-
+// FIXME: start with all usages of LoadFeedbackVectorSlot; type it.
 void AccessorAssembler::LoadGlobalIC_TryPropertyCellCase(
     TNode<FeedbackVector> vector, Node* slot,
     const LazyNode<Context>& lazy_context, ExitPoint* exit_point,
@@ -2518,19 +2520,17 @@ void AccessorAssembler::LoadGlobalIC_TryPropertyCellCase(
   Comment("LoadGlobalIC_TryPropertyCellCase");
 
   Label if_lexical_var(this), if_property_cell(this);
-  TNode<Object> maybe_weak_cell =
+  TNode<Object> maybe_weak_reference =
       LoadFeedbackVectorSlot(vector, slot, 0, slot_mode);
-  Branch(TaggedIsSmi(maybe_weak_cell), &if_lexical_var, &if_property_cell);
+  // FIXME: is there a generic "unreachable" label?
+  VARIABLE(var_feedback_value);
+  DispatchMaybeObject(maybe_weak_reference, if_lexical_var, try_handler, &if_property_cell, nullptr, &var_feedback_value);
 
   BIND(&if_property_cell);
   {
-    TNode<WeakCell> weak_cell = CAST(maybe_weak_cell);
-
-    // Load value or try handler case if the {weak_cell} is cleared.
-    TNode<PropertyCell> property_cell =
-        CAST(LoadWeakCellValue(weak_cell, try_handler));
+    // Load value or try handler case if the {property_cell} is cleared.
     TNode<Object> value =
-        LoadObjectField(property_cell, PropertyCell::kValueOffset);
+        LoadObjectField(var_feedback_value, PropertyCell::kValueOffset);
     GotoIf(WordEqual(value, TheHoleConstant()), miss);
     exit_point->Return(value);
   }
@@ -2538,7 +2538,7 @@ void AccessorAssembler::LoadGlobalIC_TryPropertyCellCase(
   BIND(&if_lexical_var);
   {
     Comment("Load lexical variable");
-    TNode<IntPtrT> lexical_handler = SmiUntag(CAST(maybe_weak_cell));
+    TNode<IntPtrT> lexical_handler = SmiUntag(CAST(feedback_value));
     TNode<IntPtrT> context_index =
         Signed(DecodeWord<FeedbackNexus::ContextIndexBits>(lexical_handler));
     TNode<IntPtrT> slot_index =
