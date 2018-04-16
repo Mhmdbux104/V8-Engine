@@ -1801,7 +1801,15 @@ VISIT_ATOMIC_BINOP(Xor)
   V(F32x4RecipSqrtApprox) \
   V(I32x4Neg)             \
   V(I16x8Neg)             \
-  V(I8x16Neg)
+  V(I8x16Neg)             \
+  V(S1x4AllTrue)          \
+  V(S1x8AllTrue)          \
+  V(S1x16AllTrue)
+
+#define SIMD_UNOP_RR_LIST(V) \
+  V(S1x4AnyTrue)             \
+  V(S1x8AnyTrue)             \
+  V(S1x16AnyTrue)
 
 #define SIMD_UNOP_PREFIX_LIST(V) \
   V(F32x4Abs)                    \
@@ -1956,6 +1964,16 @@ SIMD_SHIFT_OPCODES(VISIT_SIMD_SHIFT)
 SIMD_UNOP_LIST(VISIT_SIMD_UNOP)
 #undef VISIT_SIMD_UNOP
 #undef SIMD_UNOP_LIST
+
+#define VISIT_SIMD_UNOP_RR(Opcode)                      \
+  void InstructionSelector::Visit##Opcode(Node* node) { \
+    IA32OperandGenerator g(this);                       \
+    Emit(kIA32##Opcode, g.DefineAsRegister(node),       \
+         g.UseRegister(node->InputAt(0)));              \
+  }
+SIMD_UNOP_RR_LIST(VISIT_SIMD_UNOP_RR)
+#undef VISIT_SIMD_UNOP_RR
+#undef SIMD_UNOP_RR_LIST
 
 #define VISIT_SIMD_UNOP_PREFIX(Opcode)                                       \
   void InstructionSelector::Visit##Opcode(Node* node) {                      \
