@@ -16,6 +16,24 @@
       "revId": "b6fe63d13df4e4ef1c1d2a928485bb1c0322b797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7d753c6_0aacc218",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-16T08:38:14Z",
+      "side": 1,
+      "message": "I\u0027m trying to phase out the usage of that macro. A lot V8_DEPRECATE_SOON were added years ago and never upgraded to V8_DEPRECATED.",
+      "parentUuid": "4fee4953_264e6dae",
+      "revId": "b6fe63d13df4e4ef1c1d2a928485bb1c0322b797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
