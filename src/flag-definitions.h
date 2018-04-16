@@ -1346,7 +1346,7 @@ DEFINE_NEG_IMPLICATION(single_threaded, compiler_dispatcher)
 //
 // Parallel and concurrent GC (Orinoco) related flags.
 //
-DEFINE_BOOL(single_threaded_gc, false, "disable the use of background gc tasks")
+DEFINE_BOOL(single_threaded_gc, true, "disable the use of background gc tasks")
 DEFINE_NEG_IMPLICATION(single_threaded_gc, concurrent_marking)
 DEFINE_NEG_IMPLICATION(single_threaded_gc, concurrent_sweeping)
 DEFINE_NEG_IMPLICATION(single_threaded_gc, parallel_compaction)
