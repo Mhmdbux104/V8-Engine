@@ -35,10 +35,13 @@ class MaybeObject {
   inline bool ToStrongHeapObject(HeapObject** result);
   inline HeapObject* ToStrongHeapObject();
   inline bool IsWeakHeapObject();
+  inline bool IsWeakOrClearedHeapObject();
   inline bool ToWeakHeapObject(HeapObject** result);
   inline HeapObject* ToWeakHeapObject();
 
   inline HeapObject* GetHeapObject();
+
+  inline Object* ToObject();
 
   static MaybeObject* FromSmi(Smi* smi) {
     DCHECK(HAS_SMI_TAG(smi));
@@ -50,10 +53,7 @@ class MaybeObject {
     return reinterpret_cast<MaybeObject*>(object);
   }
 
-  static MaybeObject* MakeWeak(MaybeObject* object) {
-    DCHECK(object->IsStrongOrWeakHeapObject());
-    return AddWeakHeapObjectMask(object);
-  }
+  static inline MaybeObject* MakeWeak(MaybeObject* object);
 
 #ifdef VERIFY_HEAP
   static void VerifyMaybeObjectPointer(MaybeObject* p);

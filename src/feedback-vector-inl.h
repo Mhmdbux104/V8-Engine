@@ -145,30 +145,31 @@ FeedbackSlot FeedbackVector::ToSlot(int index) {
   return FeedbackSlot(index);
 }
 
-Object* FeedbackVector::Get(FeedbackSlot slot) const {
+MaybeObject* FeedbackVector::Get(FeedbackSlot slot) const {
   return get(GetIndex(slot));
 }
 
-Object* FeedbackVector::get(int index) const {
+MaybeObject* FeedbackVector::get(int index) const {
   DCHECK_GE(index, 0);
   DCHECK_LT(index, this->length());
   int offset = kFeedbackSlotsOffset + index * kPointerSize;
-  return RELAXED_READ_FIELD(this, offset);
+  return RELAXED_READ_WEAK_FIELD(this, offset);
 }
 
-void FeedbackVector::Set(FeedbackSlot slot, Object* value,
+void FeedbackVector::Set(FeedbackSlot slot, MaybeObject* value,
                          WriteBarrierMode mode) {
   set(GetIndex(slot), value, mode);
 }
 
-void FeedbackVector::set(int index, Object* value, WriteBarrierMode mode) {
+void FeedbackVector::set(int index, MaybeObject* value, WriteBarrierMode mode) {
   DCHECK_GE(index, 0);
   DCHECK_LT(index, this->length());
   int offset = kFeedbackSlotsOffset + index * kPointerSize;
   RELAXED_WRITE_FIELD(this, offset, value);
-  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, offset, value, mode);
+  CONDITIONAL_WEAK_WRITE_BARRIER(GetHeap(), this, offset, value, mode);
 }
 
+// FIXME: this should be RawMaybeWeakField.
 inline Object** FeedbackVector::slots_start() {
   return HeapObject::RawField(this, kFeedbackSlotsOffset);
 }
@@ -250,7 +251,7 @@ void FeedbackVector::ComputeCounts(int* with_type_info, int* generic,
     FeedbackSlot slot = iter.Next();
     FeedbackSlotKind kind = iter.kind();
 
-    Object* const obj = Get(slot);
+    MaybeObject* const obj = Get(slot);
     switch (kind) {
       case FeedbackSlotKind::kCall:
       case FeedbackSlotKind::kLoadProperty:
@@ -267,9 +268,13 @@ void FeedbackVector::ComputeCounts(int* with_type_info, int* generic,
       case FeedbackSlotKind::kStoreInArrayLiteral:
       case FeedbackSlotKind::kStoreDataPropertyInLiteral:
       case FeedbackSlotKind::kTypeProfile: {
-        if (obj->IsWeakCell() || obj->IsFixedArray() || obj->IsString()) {
+        // FIXME: does this have to change
+        HeapObject* strong_obj;
+        if (obj->IsWeakOrClearedHeapObject() ||
+            (obj->ToStrongHeapObject(&strong_obj) &&
+             (strong_obj->IsWeakFixedArray() || strong_obj->IsString()))) {
           with++;
-        } else if (obj == megamorphic_sentinel) {
+        } else if (obj == MaybeObject::FromObject(megamorphic_sentinel)) {
           gen++;
           with++;
         }
@@ -277,7 +282,7 @@ void FeedbackVector::ComputeCounts(int* with_type_info, int* generic,
         break;
       }
       case FeedbackSlotKind::kBinaryOp: {
-        int const feedback = Smi::ToInt(obj);
+        int const feedback = Smi::ToInt(obj->ToSmi());
         BinaryOperationHint hint = BinaryOperationHintFromFeedback(feedback);
         if (hint == BinaryOperationHint::kAny) {
           gen++;
@@ -289,11 +294,10 @@ void FeedbackVector::ComputeCounts(int* with_type_info, int* generic,
         break;
       }
       case FeedbackSlotKind::kCompareOp: {
-          int const feedback = Smi::ToInt(obj);
-          CompareOperationHint hint =
-              CompareOperationHintFromFeedback(feedback);
-          if (hint == CompareOperationHint::kAny) {
-            gen++;
+        int const feedback = Smi::ToInt(obj->ToSmi());
+        CompareOperationHint hint = CompareOperationHintFromFeedback(feedback);
+        if (hint == CompareOperationHint::kAny) {
+          gen++;
           }
           if (hint != CompareOperationHint::kNone) {
             with++;
@@ -302,7 +306,7 @@ void FeedbackVector::ComputeCounts(int* with_type_info, int* generic,
         break;
       }
       case FeedbackSlotKind::kForIn: {
-        int const feedback = Smi::ToInt(obj);
+        int const feedback = Smi::ToInt(obj->ToSmi());
         ForInHint hint = ForInHintFromFeedback(feedback);
         if (hint == ForInHint::kAny) {
           gen++;
@@ -314,9 +318,9 @@ void FeedbackVector::ComputeCounts(int* with_type_info, int* generic,
         break;
       }
       case FeedbackSlotKind::kInstanceOf: {
-        if (obj->IsWeakCell()) {
+        if (obj->IsWeakOrClearedHeapObject()) {
           with++;
-        } else if (obj == megamorphic_sentinel) {
+        } else if (obj == MaybeObject::FromObject(megamorphic_sentinel)) {
           gen++;
           with++;
         }
@@ -374,7 +378,9 @@ int FeedbackMetadataIterator::entry_size() const {
   return FeedbackMetadata::GetSlotSize(kind());
 }
 
-Object* FeedbackNexus::GetFeedback() const { return vector()->Get(slot()); }
+MaybeObject* FeedbackNexus::GetFeedback() const {
+  return vector()->Get(slot());
+}
 
 Object* FeedbackNexus::GetFeedbackExtra() const {
 #ifdef DEBUG
@@ -382,11 +388,15 @@ Object* FeedbackNexus::GetFeedbackExtra() const {
   DCHECK_LT(1, FeedbackMetadata::GetSlotSize(kind));
 #endif
   int extra_index = vector()->GetIndex(slot()) + 1;
-  return vector()->get(extra_index);
+  return vector()->get(extra_index)->ToObject();
+}
+
+void FeedbackNexus::SetFeedback(MaybeObject* feedback, WriteBarrierMode mode) {
+  vector()->Set(slot(), feedback, mode);
 }
 
 void FeedbackNexus::SetFeedback(Object* feedback, WriteBarrierMode mode) {
-  vector()->Set(slot(), feedback, mode);
+  SetFeedback(MaybeObject::FromObject(feedback), mode);
 }
 
 void FeedbackNexus::SetFeedbackExtra(Object* feedback_extra,
@@ -396,7 +406,7 @@ void FeedbackNexus::SetFeedbackExtra(Object* feedback_extra,
   DCHECK_LT(1, FeedbackMetadata::GetSlotSize(kind));
 #endif
   int index = vector()->GetIndex(slot()) + 1;
-  vector()->set(index, feedback_extra, mode);
+  vector()->set(index, MaybeObject::FromObject(feedback_extra), mode);
 }
 
 Isolate* FeedbackNexus::GetIsolate() const { return vector()->GetIsolate(); }
