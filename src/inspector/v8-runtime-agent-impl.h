@@ -118,6 +118,11 @@ class V8RuntimeAgentImpl : public protocol::Runtime::Backend {
   void messageAdded(V8ConsoleMessage*);
   bool enabled() const { return m_enabled; }
 
+  void reportCommandLineAPICalled(
+      const String16& type,
+      std::unique_ptr<protocol::Array<protocol::Runtime::RemoteObject>> args,
+      int executionContextId);
+
  private:
   bool reportMessage(V8ConsoleMessage*, bool generatePreview);
 

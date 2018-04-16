@@ -55,6 +55,9 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
       std::unique_ptr<protocol::Debugger::Location>,
       Maybe<String16> optionalCondition, String16*,
       std::unique_ptr<protocol::Debugger::Location>* actualLocation) override;
+  Response setBreakpointAtFunctionEntry(const String16& functionObjectId,
+                                        Maybe<String16> optionalCondition,
+                                        String16* outBreakpointId) override;
   Response removeBreakpoint(const String16& breakpointId) override;
   Response continueToLocation(std::unique_ptr<protocol::Debugger::Location>,
                               Maybe<String16> targetCallFrames) override;
@@ -120,10 +123,12 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
 
   bool enabled() const { return m_enabled; }
 
-  void setBreakpointFor(v8::Local<v8::Function> function,
+  void setBreakpointFor(v8::Local<v8::Context> context,
+                        v8::Local<v8::Function> function,
                         v8::Local<v8::String> condition,
                         BreakpointSource source);
-  void removeBreakpointFor(v8::Local<v8::Function> function,
+  void removeBreakpointFor(v8::Local<v8::Context> context,
+                           v8::Local<v8::Function> function,
                            BreakpointSource source);
   void schedulePauseOnNextStatement(
       const String16& breakReason,

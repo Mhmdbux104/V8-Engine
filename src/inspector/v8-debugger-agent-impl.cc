@@ -80,7 +80,8 @@ enum class BreakpointType {
   kByScriptHash,
   kByScriptId,
   kDebugCommand,
-  kMonitorCommand
+  kMonitorCommand,
+  kBreakpointAtEntry,
 };
 
 String16 generateBreakpointId(BreakpointType type,
@@ -599,6 +600,30 @@ Response V8DebuggerAgentImpl::setBreakpoint(
                                       location->getLineNumber(),
                                       location->getColumnNumber(0));
   if (!*actualLocation) return Response::Error("Could not resolve breakpoint");
+  *outBreakpointId = breakpointId;
+  return Response::OK();
+}
+
+Response V8DebuggerAgentImpl::setBreakpointAtFunctionEntry(
+    const String16& functionObjectId, Maybe<String16> optionalCondition,
+    String16* outBreakpointId) {
+  InjectedScript::ObjectScope scope(m_session, functionObjectId);
+  Response response = scope.initialize();
+  if (!response.isSuccess()) return response;
+  if (!scope.object()->IsFunction()) {
+    return Response::Error("Could not find function with given id");
+  }
+  v8::Local<v8::Function> function =
+      v8::Local<v8::Function>::Cast(scope.object());
+  String16 breakpointId =
+      generateBreakpointId(BreakpointType::kBreakpointAtEntry, function);
+  if (m_breakpointIdToDebuggerBreakpointIds.find(breakpointId) !=
+      m_breakpointIdToDebuggerBreakpointIds.end()) {
+    return Response::Error("Breakpoint at specified location already exists.");
+  }
+  v8::Local<v8::String> condition =
+      toV8String(m_isolate, optionalCondition.fromMaybe(String16()));
+  setBreakpointImpl(breakpointId, function, condition);
   *outBreakpointId = breakpointId;
   return Response::OK();
 }
@@ -1630,27 +1655,44 @@ void V8DebuggerAgentImpl::breakProgram(
   }
 }
 
-void V8DebuggerAgentImpl::setBreakpointFor(v8::Local<v8::Function> function,
+void V8DebuggerAgentImpl::setBreakpointFor(v8::Local<v8::Context> context,
+                                           v8::Local<v8::Function> function,
                                            v8::Local<v8::String> condition,
                                            BreakpointSource source) {
-  String16 breakpointId = generateBreakpointId(
-      source == DebugCommandBreakpointSource ? BreakpointType::kDebugCommand
-                                             : BreakpointType::kMonitorCommand,
-      function);
-  if (m_breakpointIdToDebuggerBreakpointIds.find(breakpointId) !=
-      m_breakpointIdToDebuggerBreakpointIds.end()) {
-    return;
-  }
-  setBreakpointImpl(breakpointId, function, condition);
+  V8RuntimeAgentImpl* runtimeAgent = m_session->runtimeAgent();
+  if (!runtimeAgent || !runtimeAgent->enabled()) return;
+  auto remoteObject =
+      m_session->wrapObject(context, function, String16(), false);
+  if (!remoteObject) return;
+  auto conditionObject =
+      m_session->wrapObject(context, condition, String16(), false);
+  if (!conditionObject) return;
+  auto args = protocol::Array<protocol::Runtime::RemoteObject>::create();
+  args->addItem(std::move(remoteObject));
+  args->addItem(std::move(conditionObject));
+  runtimeAgent->reportCommandLineAPICalled(
+      protocol::Runtime::CommandLineAPICalled::TypeEnum::SetFunctionBreakpoint,
+      std::move(args), InspectedContext::contextId(context));
 }
 
-void V8DebuggerAgentImpl::removeBreakpointFor(v8::Local<v8::Function> function,
+void V8DebuggerAgentImpl::removeBreakpointFor(v8::Local<v8::Context> context,
+                                              v8::Local<v8::Function> function,
                                               BreakpointSource source) {
+  V8RuntimeAgentImpl* runtimeAgent = m_session->runtimeAgent();
+  if (!runtimeAgent || !runtimeAgent->enabled()) return;
   String16 breakpointId = generateBreakpointId(
       source == DebugCommandBreakpointSource ? BreakpointType::kDebugCommand
                                              : BreakpointType::kMonitorCommand,
       function);
-  removeBreakpointImpl(breakpointId);
+  auto breakpointIdObject = m_session->wrapObject(
+      context, toV8String(m_isolate, breakpointId), String16(), false);
+  if (!breakpointIdObject) return;
+  auto args = protocol::Array<protocol::Runtime::RemoteObject>::create();
+  args->addItem(std::move(breakpointIdObject));
+  runtimeAgent->reportCommandLineAPICalled(
+      protocol::Runtime::CommandLineAPICalled::TypeEnum::
+          RemoveFunctionBreakpoint,
+      std::move(args), InspectedContext::contextId(context));
 }
 
 void V8DebuggerAgentImpl::reset() {

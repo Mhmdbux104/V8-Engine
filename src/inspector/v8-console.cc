@@ -146,6 +146,8 @@ class ConsoleHelper {
     m_inspector->forEachSession(m_groupId, callback);
   }
 
+  v8::Local<v8::Context> context() const { return m_context; }
+
  private:
   const v8::debug::ConsoleCallArguments& m_info;
   const v8::debug::ConsoleContext& m_consoleContext;
@@ -490,9 +492,11 @@ static void setFunctionBreakpoint(ConsoleHelper& helper, int sessionId,
   if (session == nullptr) return;
   if (!session->debuggerAgent()->enabled()) return;
   if (enable) {
-    session->debuggerAgent()->setBreakpointFor(function, condition, source);
+    session->debuggerAgent()->setBreakpointFor(helper.context(), function,
+                                               condition, source);
   } else {
-    session->debuggerAgent()->removeBreakpointFor(function, source);
+    session->debuggerAgent()->removeBreakpointFor(helper.context(), function,
+                                                  source);
   }
 }
 

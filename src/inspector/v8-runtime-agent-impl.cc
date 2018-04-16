@@ -739,6 +739,13 @@ void V8RuntimeAgentImpl::reportExecutionContextCreated(
   m_frontend.executionContextCreated(std::move(description));
 }
 
+void V8RuntimeAgentImpl::reportCommandLineAPICalled(
+    const String16& type,
+    std::unique_ptr<protocol::Array<protocol::Runtime::RemoteObject>> args,
+    int executionContextId) {
+  m_frontend.commandLineAPICalled(type, std::move(args), executionContextId);
+}
+
 void V8RuntimeAgentImpl::reportExecutionContextDestroyed(
     InspectedContext* context) {
   if (m_enabled && context->isReported(m_session->sessionId())) {
