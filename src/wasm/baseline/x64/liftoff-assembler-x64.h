@@ -794,13 +794,67 @@ void LiftoffAssembler::emit_f64_sqrt(DoubleRegister dst, DoubleRegister src) {
   Sqrtsd(dst, src);
 }
 
+namespace liftoff {
+template <void (TurboAssembler::*round_op)(DoubleRegister, DoubleRegister,
+                                           RoundingMode),
+          void (TurboAssembler::*cvt_op)(Register, DoubleRegister),
+          void (TurboAssembler::*cvt_back_op)(DoubleRegister, Register),
+          void (TurboAssembler::*cmp_op)(DoubleRegister, DoubleRegister),
+          bool crop_to_32_bit>
+bool EmitFloatToIntConversion(LiftoffAssembler* assm, Register dst,
+                              DoubleRegister src, Label* trap) {
+  if (!CpuFeatures::IsSupported(SSE4_1)) {
+    assm->bailout("no SSE4.1");
+    return true;
+  }
+  CpuFeatureScope feature(assm, SSE4_1);
+
+  LiftoffRegList pinned = LiftoffRegList::ForRegs(src);
+  DoubleRegister rounded =
+      pinned.set(assm->GetUnusedRegister(kFpReg, pinned)).fp();
+  DoubleRegister converted_back = assm->GetUnusedRegister(kFpReg, pinned).fp();
+
+  (assm->*round_op)(rounded, src, kRoundToZero);
+  (assm->*cvt_op)(dst, rounded);
+  if (crop_to_32_bit) assm->movl(dst, dst);
+  (assm->*cvt_back_op)(converted_back, dst);
+  (assm->*cmp_op)(converted_back, rounded);
+
+  // Jump to trap if PF is 0 (one of the operands was NaN) or they are not
+  // equal.
+  assm->j(parity_even, trap);
+  assm->j(not_equal, trap);
+  return true;
+}
+}  // namespace liftoff
+
 bool LiftoffAssembler::emit_type_conversion(WasmOpcode opcode,
                                             LiftoffRegister dst,
-                                            LiftoffRegister src) {
+                                            LiftoffRegister src, Label* trap) {
   switch (opcode) {
     case kExprI32ConvertI64:
       movl(dst.gp(), src.gp());
       return true;
+    case kExprI32SConvertF32:
+      return liftoff::EmitFloatToIntConversion<
+          &TurboAssembler::Roundss, &TurboAssembler::Cvttss2si,
+          &TurboAssembler::Cvtlsi2ss, &TurboAssembler::Ucomiss, false>(
+          this, dst.gp(), src.fp(), trap);
+    case kExprI32UConvertF32:
+      return liftoff::EmitFloatToIntConversion<
+          &TurboAssembler::Roundss, &TurboAssembler::Cvttss2siq,
+          &TurboAssembler::Cvtqsi2ss, &TurboAssembler::Ucomiss, true>(
+          this, dst.gp(), src.fp(), trap);
+    case kExprI32SConvertF64:
+      return liftoff::EmitFloatToIntConversion<
+          &TurboAssembler::Roundsd, &TurboAssembler::Cvttsd2si,
+          &TurboAssembler::Cvtlsi2sd, &TurboAssembler::Ucomisd, false>(
+          this, dst.gp(), src.fp(), trap);
+    case kExprI32UConvertF64:
+      return liftoff::EmitFloatToIntConversion<
+          &TurboAssembler::Roundsd, &TurboAssembler::Cvttsd2siq,
+          &TurboAssembler::Cvtqsi2sd, &TurboAssembler::Ucomisd, true>(
+          this, dst.gp(), src.fp(), trap);
     case kExprI32ReinterpretF32:
       Movd(dst.gp(), src.fp());
       return true;
@@ -918,7 +972,7 @@ void EmitFloatSetCond(LiftoffAssembler* assm, Condition cond, Register dst,
   Label not_nan;
 
   (assm->*cmp_op)(lhs, rhs);
-  // IF PF is one, one of the operands was Nan. This needs special handling.
+  // If PF is one, one of the operands was NaN. This needs special handling.
   assm->j(parity_odd, &not_nan, Label::kNear);
   // Return 1 for f32.ne, 0 for all other cases.
   if (cond == not_equal) {
