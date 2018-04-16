@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40e69eac_6e294213",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-16T14:39:37Z",
+      "side": 1,
+      "message": "I\u0027d inline that. It won\u0027t ever be shared. This is an indirection that makes the configs harder to read.",
+      "range": {
+        "startLine": 858,
+        "startChar": 6,
+        "endLine": 858,
+        "endChar": 37
+      },
+      "revId": "a59ebfbc64353a22af665faced429d336d2ae163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

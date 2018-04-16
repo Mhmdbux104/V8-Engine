@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "138d27a4_7b5ceb0e",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-16T14:39:37Z",
+      "side": 0,
+      "message": "Where did that go?",
+      "range": {
+        "startLine": 720,
+        "startChar": 14,
+        "endLine": 720,
+        "endChar": 39
+      },
+      "revId": "b7d7d3e0cfb49e859c665bc75a120e314e2e19aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
