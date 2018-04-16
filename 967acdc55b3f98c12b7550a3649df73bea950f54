@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a04e09d5_5a29521b",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-16T13:01:49Z",
+      "side": 1,
+      "message": "note: this is a typo, should be LSB. Will fix before landing.",
+      "range": {
+        "startLine": 375,
+        "startChar": 43,
+        "endLine": 375,
+        "endChar": 46
+      },
+      "revId": "967acdc55b3f98c12b7550a3649df73bea950f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8589f41f_9d50ae15",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-16T13:01:49Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 378,
+        "startChar": 9,
+        "endLine": 378,
+        "endChar": 12
+      },
+      "revId": "967acdc55b3f98c12b7550a3649df73bea950f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
