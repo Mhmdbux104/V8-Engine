@@ -14,8 +14,11 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
-#define REQUIRE_CPU_FEATURE(name)                                   \
-  if (!CpuFeatures::IsSupported(name)) return bailout("no " #name); \
+#define REQUIRE_CPU_FEATURE(name, ...)   \
+  if (!CpuFeatures::IsSupported(name)) { \
+    bailout("no " #name);                \
+    return __VA_ARGS__;                  \
+  }                                      \
   CpuFeatureScope feature(this, name);
 
 namespace liftoff {
@@ -918,13 +921,98 @@ void LiftoffAssembler::emit_f64_sqrt(DoubleRegister dst, DoubleRegister src) {
   Sqrtsd(dst, src);
 }
 
+namespace liftoff {
+// Convert op (double reg to reg) defined on Assembler, no tmp regs.
+template <void (Assembler::*cvt_op)(Register, DoubleRegister)>
+void CvtOp(LiftoffAssembler* assm, Register dst, DoubleRegister src,
+           LiftoffRegList pinned) {
+  (assm->*cvt_op)(dst, src);
+}
+// Convert op (reg to double reg) defined on Assembler, no tmp regs.
+template <void (Assembler::*cvt_op)(DoubleRegister, Register)>
+void CvtOp(LiftoffAssembler* assm, DoubleRegister dst, Register src,
+           LiftoffRegList pinned) {
+  (assm->*cvt_op)(dst, src);
+}
+// Convert op (reg to double reg) defined on TurboAssembler, no tmp registers.
+template <void (TurboAssembler::*cvt_op)(DoubleRegister, Register)>
+void CvtOp(LiftoffAssembler* assm, DoubleRegister dst, Register src,
+           LiftoffRegList pinned) {
+  (assm->*cvt_op)(dst, src);
+}
+// Convert op (double reg to reg) defined on TurboAssembler, one tmp double reg.
+template <void (TurboAssembler::*cvt_op)(Register, DoubleRegister,
+                                         DoubleRegister)>
+void CvtOp(LiftoffAssembler* assm, Register dst, DoubleRegister src,
+           LiftoffRegList pinned) {
+  (assm->*cvt_op)(dst, src, kScratchDoubleReg);
+}
+// Convert op (reg to double reg) defined on TurboAssembler, one tmp reg.
+template <void (TurboAssembler::*cvt_op)(DoubleRegister, Register, Register)>
+void CvtOp(LiftoffAssembler* assm, DoubleRegister dst, Register src,
+           LiftoffRegList pinned) {
+  (assm->*cvt_op)(dst, src, assm->GetUnusedRegister(kGpReg, pinned).gp());
+}
+template <
+    void (Assembler::*round_op)(DoubleRegister, DoubleRegister, RoundingMode),
+    void (*cvt_op)(LiftoffAssembler*, Register, DoubleRegister, LiftoffRegList),
+    void (*cvt_back_op)(LiftoffAssembler*, DoubleRegister, Register,
+                        LiftoffRegList),
+    void (Assembler::*cmp_op)(DoubleRegister, DoubleRegister)>
+bool EmitFloatToIntConversion(LiftoffAssembler* assm, Register dst,
+                              DoubleRegister src, Label* trap) {
+  if (!CpuFeatures::IsSupported(SSE4_1)) {
+    assm->bailout("no SSE4.1");
+    return true;
+  }
+  CpuFeatureScope feature(assm, SSE4_1);
+
+  LiftoffRegList pinned = LiftoffRegList::ForRegs(src, dst);
+  DoubleRegister rounded =
+      pinned.set(assm->GetUnusedRegister(kFpReg, pinned)).fp();
+  DoubleRegister converted_back =
+      pinned.set(assm->GetUnusedRegister(kFpReg, pinned)).fp();
+
+  (assm->*round_op)(rounded, src, kRoundToZero);
+  cvt_op(assm, dst, rounded, pinned);
+  cvt_back_op(assm, converted_back, dst, pinned);
+  (assm->*cmp_op)(converted_back, rounded);
+
+  // Jump to trap if PF is 0 (one of the operands was NaN) or they are not
+  // equal.
+  assm->j(parity_even, trap);
+  assm->j(not_equal, trap);
+  return true;
+}
+}  // namespace liftoff
+
 bool LiftoffAssembler::emit_type_conversion(WasmOpcode opcode,
                                             LiftoffRegister dst,
-                                            LiftoffRegister src) {
+                                            LiftoffRegister src, Label* trap) {
   switch (opcode) {
     case kExprI32ConvertI64:
       if (dst.gp() != src.low_gp()) mov(dst.gp(), src.low_gp());
       return true;
+    case kExprI32SConvertF32:
+      return liftoff::EmitFloatToIntConversion<
+          &Assembler::roundss, liftoff::CvtOp<&Assembler::cvttss2si>,
+          liftoff::CvtOp<&Assembler::cvtsi2ss>, &Assembler::ucomiss>(
+          this, dst.gp(), src.fp(), trap);
+    case kExprI32UConvertF32:
+      return liftoff::EmitFloatToIntConversion<
+          &Assembler::roundss, liftoff::CvtOp<&TurboAssembler::Cvttss2ui>,
+          liftoff::CvtOp<&TurboAssembler::Cvtui2ss>, &Assembler::ucomiss>(
+          this, dst.gp(), src.fp(), trap);
+    case kExprI32SConvertF64:
+      return liftoff::EmitFloatToIntConversion<
+          &Assembler::roundsd, &liftoff::CvtOp<&Assembler::cvttsd2si>,
+          liftoff::CvtOp<&TurboAssembler::Cvtsi2sd>, &Assembler::ucomisd>(
+          this, dst.gp(), src.fp(), trap);
+    case kExprI32UConvertF64:
+      return liftoff::EmitFloatToIntConversion<
+          &Assembler::roundsd, liftoff::CvtOp<&TurboAssembler::Cvttsd2ui>,
+          liftoff::CvtOp<&TurboAssembler::Cvtui2sd>, &Assembler::ucomisd>(
+          this, dst.gp(), src.fp(), trap);
     case kExprI32ReinterpretF32:
       Movd(dst.gp(), src.fp());
       return true;
