@@ -899,6 +899,38 @@ static inline int AssembleUnaryOp(Instruction* instr, _R _r, _M _m, _I _i) {
     __ asm_instr(value, operand);                        \
   } while (0)
 
+#define ASSEMBLE_ATOMIC_COMPARE_EXCHANGE(load_and_extend)     \
+  do {                                                        \
+    Register base = i.InputRegister(0);                       \
+    Register index = i.InputRegister(1);                      \
+    Register old_val = i.InputRegister(2);                    \
+    Register new_val = i.InputRegister(3);                    \
+    Register addr = i.TempRegister(0);                        \
+    __ lay(addr, MemOperand(base, index));                    \
+    __ cs(old_val, new_val, MemOperand(addr));                \
+    __ load_and_extend(i.OutputRegister(), old_val);          \
+  } while (false)
+
+#define ASSEMBLE_ATOMIC_BINOP(load_and_extend, bin_inst)      \
+  do {                                                        \
+    Register base = i.InputRegister(0);                       \
+    Register index = i.InputRegister(1);                      \
+    Register value = i.InputRegister(2);                      \
+    Register result = i.OutputRegister();                     \
+    Register prev = i.TempRegister(0);                        \
+    Register addr = i.TempRegister(1);                        \
+    Label do_cs;                                              \
+    __ lay(addr, MemOperand(base, index));                    \
+    MemOperand op = MemOperand(addr);                         \
+    __ bind(&do_cs);                                          \
+    __ LoadW(prev, op);                                       \
+    __ load_and_extend(result, prev);                         \
+    __ bin_inst(result, value);                               \
+    __ cs(prev, result, op);                                  \
+    __ bne(&do_cs, Label::kNear);                             \
+    __ load_and_extend(result, prev);                         \
+  } while (false)
+
 void CodeGenerator::AssembleDeconstructFrame() {
   __ LeaveFrame(StackFrame::MANUAL);
 }
@@ -2425,6 +2457,44 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ bne(&do_cs, Label::kNear);
       break;
     }
+
+    case kWord32AtomicCompareExchangeInt8:
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE(lcr);
+      break;
+    case kWord32AtomicCompareExchangeUint8:
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE(llcr);
+      break;
+    case kWord32AtomicCompareExchangeInt16:
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE(lhr);
+      break;
+    case kWord32AtomicCompareExchangeUint16:
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE(llhr);
+      break;
+    case kWord32AtomicCompareExchangeWord32:
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE(lr);
+      break;
+#define ATOMIC_BINOP_CASE(op, inst)           \
+  case kWord32Atomic##op##Int8:               \
+    ASSEMBLE_ATOMIC_BINOP(lcr, inst);         \
+    break;                                    \
+  case kWord32Atomic##op##Uint8:              \
+    ASSEMBLE_ATOMIC_BINOP(llcr, inst);        \
+    break;                                    \
+  case kWord32Atomic##op##Int16:              \
+    ASSEMBLE_ATOMIC_BINOP(lhr, inst);         \
+    break;                                    \
+  case kWord32Atomic##op##Uint16:             \
+    ASSEMBLE_ATOMIC_BINOP(llhr, inst);        \
+    break;                                    \
+  case kWord32Atomic##op##Word32:             \
+    ASSEMBLE_ATOMIC_BINOP(lr, inst);          \
+    break;
+      ATOMIC_BINOP_CASE(Add, Add32)
+      ATOMIC_BINOP_CASE(Sub, Sub32)
+      ATOMIC_BINOP_CASE(And, And)
+      ATOMIC_BINOP_CASE(Or, Or)
+      ATOMIC_BINOP_CASE(Xor, Xor)
+#undef ATOMIC_BINOP_CASE
     default:
       UNREACHABLE();
       break;
