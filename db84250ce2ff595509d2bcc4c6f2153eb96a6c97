@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "af2c7dcb_a2fd2f62",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3129,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-04-17T17:33:44Z",
+      "side": 1,
+      "message": "Thanks for pointing out that cmov\u0027s source operand can\u0027t be an immediate. Since we don\u0027t have a scratch register, cmov is less attractive. It would be nice to avoid a branch though. Could you reserve a TempRegister for this?\n\nBy canonicalize, I mean turn any non-zero \"boolean\" values to -1 (all 1\u0027s). Inconveniently, with SSE it\u0027s only easy to reverse-canonicalize (turn zero\u0027s to all 1\u0027s everything else to 0).\n\nSo, for AnyTrue:\n\n  pxor scratch, scratch\n  pcmpeqb scratch, src     // 0\u0027s -\u003e FF, all else -\u003e 00\n  pmovmskb dst, scratch    // all 0\u0027s -\u003e FF, all else -\u003e [00..FE]\n  xor dst, #0xFF\n\nAllTrue is harder.\n\nHave you considered adding the SETcc instruction to ia-32? It seems like it would be helpful and is implemented for x64.",
+      "parentUuid": "fd65e3b3_4751cfd7",
+      "range": {
+        "startLine": 3129,
+        "startChar": 0,
+        "endLine": 3129,
+        "endChar": 29
+      },
+      "revId": "db84250ce2ff595509d2bcc4c6f2153eb96a6c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f9ef7ea_60c77f3a",
         "filename": "src/compiler/ia32/code-generator-ia32.cc",
         "patchSetId": 1
