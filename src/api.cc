@@ -10023,9 +10023,10 @@ void CpuProfiler::CollectSample() {
   reinterpret_cast<i::CpuProfiler*>(this)->CollectSample();
 }
 
-void CpuProfiler::StartProfiling(Local<String> title, bool record_samples) {
+void CpuProfiler::StartProfiling(Local<String> title, bool record_samples,
+                                 bool enhanced_mode) {
   reinterpret_cast<i::CpuProfiler*>(this)->StartProfiling(
-      *Utils::OpenHandle(*title), record_samples);
+      *Utils::OpenHandle(*title), record_samples, enhanced_mode);
 }
 
 
