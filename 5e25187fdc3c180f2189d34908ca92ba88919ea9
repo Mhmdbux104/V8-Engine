@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "b44e2c89_ff39d6ed",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2245,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-17T12:05:48Z",
+      "side": 1,
+      "message": "I think this might actually be outdated, and we indeed only have cases where we have a context. That being said, let\u0027s only move this part to after Compiler::PostInstantiation, and clean up in a separate patch.",
+      "parentUuid": "c88d70c0_022d13dc",
+      "range": {
+        "startLine": 2245,
+        "startChar": 24,
+        "endLine": 2245,
+        "endChar": 38
+      },
+      "revId": "5e25187fdc3c180f2189d34908ca92ba88919ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "452ae168_ecd4331b",
         "filename": "src/heap/factory.cc",
         "patchSetId": 1
