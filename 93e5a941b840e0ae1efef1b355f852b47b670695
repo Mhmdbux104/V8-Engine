@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15bfb005_4fcd07b6",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-17T12:19:05Z",
+      "side": 1,
+      "message": "I think it would be better to pass in a scratch register instead of the {pinned} state. It would make it more obvious to the caller how many registers are used in this function.",
+      "range": {
+        "startLine": 927,
+        "startChar": 45,
+        "endLine": 927,
+        "endChar": 51
+      },
+      "revId": "93e5a941b840e0ae1efef1b355f852b47b670695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0e5746d_03de4529",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-17T12:19:05Z",
+      "side": 1,
+      "message": "Could you make two constants for {true} and {false} here, maybe {trap} and {no_trap}. Or an enum?",
+      "range": {
+        "startLine": 752,
+        "startChar": 61,
+        "endLine": 752,
+        "endChar": 66
+      },
+      "revId": "93e5a941b840e0ae1efef1b355f852b47b670695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b344276_421943b7",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-17T12:19:05Z",
+      "side": 1,
+      "message": "Please add a comment that this function is specifically made for a particular use case. The behavior of this function in out-of-range cases is weird otherwise.",
+      "revId": "93e5a941b840e0ae1efef1b355f852b47b670695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf870f5a_6f4b1f44",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-17T12:19:05Z",
+      "side": 1,
+      "message": "{EmitTruncateFloatToInt} would make the rounding method more obvious.",
+      "range": {
+        "startLine": 822,
+        "startChar": 12,
+        "endLine": 822,
+        "endChar": 36
+      },
+      "revId": "93e5a941b840e0ae1efef1b355f852b47b670695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87855677_20e1df76",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-17T12:19:05Z",
+      "side": 1,
+      "message": "Could you pass in the actual types ({double} and {int32_t}) here and then get the boolean values in the function from that?",
+      "range": {
+        "startLine": 864,
+        "startChar": 47,
+        "endLine": 864,
+        "endChar": 52
+      },
+      "revId": "93e5a941b840e0ae1efef1b355f852b47b670695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
