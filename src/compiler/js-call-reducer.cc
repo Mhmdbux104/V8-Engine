@@ -3323,6 +3323,7 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
       return ReduceReflectGetPrototypeOf(node);
     case Builtins::kReflectHas:
       return ReduceReflectHas(node);
+    case Builtins::kArrayForEachTorque:
     case Builtins::kArrayForEach:
       return ReduceArrayForEach(node, shared);
     case Builtins::kArrayMap:

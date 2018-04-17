@@ -388,10 +388,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
         context, callable, receiver, args...));
   }
   template <class... TArgs>
-  TNode<Object> Call(TNode<Context> context, TNode<Object> callable,
-                     TNode<Object> receiver, TArgs... args) {
-    return UncheckedCast<Object>(CallJS(CodeFactory::Call(isolate()), context,
-                                        callable, receiver, args...));
+  TNode<HeapObject> Call(TNode<Context> context, TNode<Object> callable,
+                         TNode<Object> receiver, TArgs... args) {
+    return UncheckedCast<HeapObject>(CallJS(
+        CodeFactory::Call(isolate()), context, callable, receiver, args...));
   }
 
   template <class A, class F, class G>
