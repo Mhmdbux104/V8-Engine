@@ -815,7 +815,7 @@ void TransitionArray::TransitionArrayPrint(std::ostream& os) {  // NOLINT
   HeapObject::PrintHeader(os, "TransitionArray");
   os << "\n - capacity: " << length();
   for (int i = 0; i < length(); i++) {
-    os << "\n  [" << i << "]: " << Brief(get(i));
+    os << "\n  [" << i << "]: " << MaybeObjectBrief(Get(i));
     if (i == kPrototypeTransitionsIndex) os << " (prototype transitions)";
     if (i == kTransitionLengthIndex) os << " (number of transitions)";
   }
@@ -2024,7 +2024,7 @@ void DescriptorArray::Print() {
 }
 // static
 void TransitionsAccessor::PrintOneTransition(std::ostream& os, Name* key,
-                                             Map* target, Object* raw_target) {
+                                             Map* target, MaybeObject* raw_target) {
   os << "\n     ";
 #ifdef OBJECT_PRINT
   key->NamePrint(os);
@@ -2054,8 +2054,8 @@ void TransitionsAccessor::PrintOneTransition(std::ostream& os, Name* key,
     os << ")";
   }
   os << " -> " << Brief(target);
-  if (!raw_target->IsMap() && !raw_target->IsWeakCell()) {
-    os << " (handler: " << Brief(raw_target) << ")";
+  if (!raw_target->IsWeakHeapObject() || !raw_target->ToWeakHeapObject()->IsMap()) {
+    os << " (handler: " << MaybeObjectBrief(raw_target) << ")";
   }
 }
 
@@ -2071,7 +2071,7 @@ void TransitionArray::Print(std::ostream& os) {
   for (int i = 0; i < num_transitions; i++) {
     Name* key = GetKey(i);
     Map* target = GetTarget(i);
-    Object* raw_target = GetRawTarget(i);
+    MaybeObject* raw_target = GetRawTarget(i);
     TransitionsAccessor::PrintOneTransition(os, key, target, raw_target);
   }
   os << "\n" << std::flush;
@@ -2096,7 +2096,7 @@ void TransitionsAccessor::PrintTransitions(std::ostream& os) {  // NOLINT
       return transitions()->Print(os);
   }
   Name* key = GetSimpleTransitionKey(target);
-  PrintOneTransition(os, key, target, raw_transitions_->GetHeapObject());
+  PrintOneTransition(os, key, target, raw_transitions_);
 }
 
 void TransitionsAccessor::PrintTransitionTree() {

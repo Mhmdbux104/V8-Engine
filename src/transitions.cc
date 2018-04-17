@@ -99,7 +99,6 @@ void TransitionsAccessor::Insert(Handle<Name> name, Handle<Map> target,
     }
     // Otherwise allocate a full TransitionArray with slack for a new entry.
     Handle<Map> map(simple_transition);
-    Handle<WeakCell> weak_cell = Map::WeakCellForMap(map);
     Handle<TransitionArray> result = TransitionArray::Allocate(isolate, 1, 1);
     // Reload state; allocations might have caused it to be cleared.
     Reload();
@@ -107,10 +106,10 @@ void TransitionsAccessor::Insert(Handle<Name> name, Handle<Map> target,
     if (simple_transition != nullptr) {
       DCHECK_EQ(*map, simple_transition);
       if (encoding_ == kWeakRef) {
-        result->Set(0, GetSimpleTransitionKey(simple_transition), *weak_cell);
+        result->Set(0, GetSimpleTransitionKey(simple_transition), HeapObjectReference::Weak(simple_transition));
       } else if (encoding_ == kHandler) {
         result->Set(0, GetSimpleTransitionKey(simple_transition),
-                    raw_transitions_->ToStrongHeapObject());
+                    raw_transitions_);
       } else {
         UNREACHABLE();
       }
@@ -123,9 +122,6 @@ void TransitionsAccessor::Insert(Handle<Name> name, Handle<Map> target,
 
   // At this point, we know that the map has a full TransitionArray.
   DCHECK_EQ(kFullTransitionArray, encoding());
-
-  Handle<WeakCell> weak_cell_with_target = Map::WeakCellForMap(target);
-  Reload();
 
   int number_of_transitions = 0;
   int new_nof = 0;
@@ -148,7 +144,7 @@ void TransitionsAccessor::Insert(Handle<Name> name, Handle<Map> target,
                             &insertion_index);
     // If an existing entry was found, overwrite it and return.
     if (index != kNotFound) {
-      array->SetTarget(index, *weak_cell_with_target);
+      array->SetTarget(index, HeapObjectReference::Weak(*target));
       return;
     }
 
@@ -164,7 +160,7 @@ void TransitionsAccessor::Insert(Handle<Name> name, Handle<Map> target,
         array->SetTarget(index, array->GetRawTarget(index - 1));
       }
       array->SetKey(index, *name);
-      array->SetTarget(index, *weak_cell_with_target);
+      array->SetTarget(index, HeapObjectReference::Weak(*target));
       SLOW_DCHECK(array->IsSortedNoDuplicates());
       return;
     }
@@ -212,7 +208,7 @@ void TransitionsAccessor::Insert(Handle<Name> name, Handle<Map> target,
   for (int i = 0; i < insertion_index; ++i) {
     result->Set(i, array->GetKey(i), array->GetRawTarget(i));
   }
-  result->Set(insertion_index, *name, *weak_cell_with_target);
+  result->Set(insertion_index, *name, HeapObjectReference::Weak(*target));
   for (int i = insertion_index; i < number_of_transitions; ++i) {
     result->Set(i + 1, array->GetKey(i), array->GetRawTarget(i));
   }
@@ -464,16 +460,16 @@ int TransitionsAccessor::NumberOfTransitions() {
 Handle<TransitionArray> TransitionArray::Allocate(Isolate* isolate,
                                                   int number_of_transitions,
                                                   int slack) {
-  Handle<FixedArray> array = isolate->factory()->NewTransitionArray(
+  Handle<WeakFixedArray> array = isolate->factory()->NewTransitionArray(
       LengthFor(number_of_transitions + slack));
-  array->set(kPrototypeTransitionsIndex, Smi::kZero);
-  array->set(kTransitionLengthIndex, Smi::FromInt(number_of_transitions));
+  array->Set(kPrototypeTransitionsIndex, MaybeObject::FromObject(Smi::kZero));
+  array->Set(kTransitionLengthIndex, MaybeObject::FromObject(Smi::FromInt(number_of_transitions)));
   return Handle<TransitionArray>::cast(array);
 }
 
 void TransitionArray::Zap() {
   MemsetPointer(data_start() + kPrototypeTransitionsIndex,
-                GetHeap()->the_hole_value(),
+                MaybeObject::FromObject(GetHeap()->the_hole_value()),
                 length() - kPrototypeTransitionsIndex);
   SetNumberOfTransitions(0);
 }
@@ -516,10 +512,8 @@ void TransitionsAccessor::EnsureHasFullTransitionArray() {
     } else {
       // Otherwise populate the new array.
       Handle<Map> target(GetSimpleTransition());
-      Handle<WeakCell> weak_cell_with_target = Map::WeakCellForMap(target);
-      Reload();  // Reload after possible GC.
       Name* key = GetSimpleTransitionKey(*target);
-      result->Set(0, key, *weak_cell_with_target);
+      result->Set(0, key, HeapObjectReference::Weak(*target));
     }
   }
   ReplaceTransitions(MaybeObject::FromObject(*result));
@@ -631,7 +625,7 @@ void TransitionArray::Sort() {
   int length = number_of_transitions();
   for (int i = 1; i < length; i++) {
     Name* key = GetKey(i);
-    Object* target = GetRawTarget(i);
+    MaybeObject* target = GetRawTarget(i);
     PropertyKind kind = kData;
     PropertyAttributes attributes = NONE;
     if (!TransitionsAccessor::IsSpecialTransition(key)) {
@@ -644,7 +638,7 @@ void TransitionArray::Sort() {
     int j;
     for (j = i - 1; j >= 0; j--) {
       Name* temp_key = GetKey(j);
-      Object* temp_target = GetRawTarget(j);
+      MaybeObject* temp_target = GetRawTarget(j);
       PropertyKind temp_kind = kData;
       PropertyAttributes temp_attributes = NONE;
       if (!TransitionsAccessor::IsSpecialTransition(temp_key)) {

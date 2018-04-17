@@ -93,6 +93,12 @@ class V8_EXPORT_PRIVATE Factory final {
   Handle<T> NewFixedArrayWithMap(Heap::RootListIndex map_root_index, int length,
                                  PretenureFlag pretenure = NOT_TENURED);
 
+  // Allocates a weak fixed array-like object with given map and initialized with
+  // undefined values.
+  template <typename T = WeakFixedArray>
+  Handle<T> NewWeakFixedArrayWithMap(Heap::RootListIndex map_root_index, int length,
+                                     PretenureFlag pretenure = NOT_TENURED);
+
   // Allocates a fixed array initialized with undefined values.
   Handle<FixedArray> NewFixedArray(int length,
                                    PretenureFlag pretenure = NOT_TENURED);
