@@ -67,33 +67,31 @@ UNINITIALIZED_TEST(VerifyBuiltinsIsolateIndependence) {
          RelocInfo::ModeMask(RelocInfo::RUNTIME_ENTRY) |
          RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE)));
 
-    constexpr bool kVerbose = false;
+    constexpr bool kVerbose = true;
     bool found_mismatch = false;
     for (int i = 0; i < Builtins::builtin_count; i++) {
       Code* code = isolate->builtins()->builtin(i);
 
-      if (kVerbose) {
-        printf("%s %s\n", Builtins::KindNameOf(i),
-               isolate->builtins()->name(i));
-      }
-
       bool is_isolate_independent = true;
       for (RelocIterator it(code, mode_mask); !it.done(); it.next()) {
-        is_isolate_independent = false;
-
-#ifdef ENABLE_DISASSEMBLER
         if (kVerbose) {
+          if (is_isolate_independent) {
+            printf("%s %s\n", Builtins::KindNameOf(i),
+                   isolate->builtins()->name(i));
+          }
+#ifdef ENABLE_DISASSEMBLER
           RelocInfo::Mode mode = it.rinfo()->rmode();
           printf("  %s\n", RelocInfo::RelocModeName(mode));
-        }
 #endif
+        }
+        is_isolate_independent = false;
       }
 
       // Relaxed condition only checks whether the isolate-independent list is
       // valid, not whether it is complete. This is to avoid constant work
       // updating the list.
       bool should_be_isolate_independent = Builtins::IsIsolateIndependent(i);
-      if (should_be_isolate_independent && !is_isolate_independent) {
+      if (should_be_isolate_independent != is_isolate_independent) {
         found_mismatch = true;
         printf("%s %s expected: %d, is: %d\n", Builtins::KindNameOf(i),
                isolate->builtins()->name(i), should_be_isolate_independent,
