@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fd65e3b3_4751cfd7",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3129,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-04-17T01:38:17Z",
+      "side": 1,
+      "message": "cmov can mov from a register to dst but not an imm to the dst register. So it should be something like:\n\n    push eax       // back eax\n    mov eax, 0x0\n    mov dst, 0x1   // or any \u0027true\u0027 value\n    ptest src, src\n    cmovz dst, eax\n    pop eax        // restore eax\n\nI guess it won\u0027t be faster than current \"mov+jmp\" solution?\n\nAs to \"canonicalize the input operand\", could you please further explain the reason of this alternative? Are we trying to avoid ptest here?",
+      "parentUuid": "ffca80ad_1452620d",
+      "range": {
+        "startLine": 3129,
+        "startChar": 0,
+        "endLine": 3129,
+        "endChar": 29
+      },
+      "revId": "db84250ce2ff595509d2bcc4c6f2153eb96a6c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f9ef7ea_60c77f3a",
         "filename": "src/compiler/ia32/code-generator-ia32.cc",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "side": 1,
       "message": "We decided on the looser semantics (0 \u003d\u003d false, everything else is true) to simplify the design and avoid having boolean vector types. So it would be better to implement that.\n\n  pxor scratch, scratch\n  mov dst, 0x0\n  pcmpeqb scratch, src\n  ptest scratch, scratch\n  cmov dst, 0x1   // or any \u0027true\u0027 value",
       "parentUuid": "7f9ef7ea_60c77f3a",
+      "revId": "db84250ce2ff595509d2bcc4c6f2153eb96a6c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58d29a73_aa753764",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3148,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-04-17T01:38:17Z",
+      "side": 1,
+      "message": "Same thoughts on cmov as above.",
+      "parentUuid": "42d1bc40_fac7ff20",
       "revId": "db84250ce2ff595509d2bcc4c6f2153eb96a6c97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
