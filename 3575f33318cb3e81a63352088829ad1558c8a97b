@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18de6ab7_0ddc191a",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-17T11:23:16Z",
+      "side": 1,
+      "message": "Please either add a comment here, explaining why we expand to int32_t, or (preferred) add a {Writer::Align(size_t)} method, and call it after writing the tier. That would make the purpose obvious without requiring explaining comments and without static casts.\nWDYT?",
+      "revId": "3575f33318cb3e81a63352088829ad1558c8a97b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
