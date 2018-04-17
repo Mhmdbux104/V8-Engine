@@ -323,9 +323,7 @@ class TurboAssembler : public Assembler {
     movp(dst, constant);
   }
 
-  void Move(Register dst, ExternalReference ext) {
-    movp(dst, ext.address(), RelocInfo::EXTERNAL_REFERENCE);
-  }
+  void Move(Register dst, ExternalReference ext);
 
   void Move(XMMRegister dst, uint32_t src);
   void Move(XMMRegister dst, uint64_t src);
@@ -356,6 +354,12 @@ class TurboAssembler : public Assembler {
   // Loads the address of the external reference into the destination
   // register.
   void LoadAddress(Register destination, ExternalReference source);
+
+#ifdef V8_EMBEDDED_BUILTINS
+  void LookupConstant(Register destination, Handle<Object> object);
+  void LookupExternalReference(Register destination,
+                               ExternalReference reference);
+#endif  // V8_EMBEDDED_BUILTINS
 
   // Operand pointing to an external reference.
   // May emit code to set up the scratch register. The operand is
