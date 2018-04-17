@@ -64,6 +64,11 @@ const kEmptyFixedArray: FixedArrayBase =
 
 const kInvalidArrayLengthMessage: MessageTemplate =
     'MessageTemplate::kInvalidArrayLength';
+const kCalledNonCallable: MessageTemplate =
+    'MessageTemplate::kCalledNonCallable';
+const kCalledOnNullOrUndefined: MessageTemplate =
+    'MessageTemplate::kCalledOnNullOrUndefined';
+
 
 const kHasProperty: HasPropertyFlag = 'kHasProperty';
 
@@ -93,10 +98,13 @@ extern macro ToString_Inline(Context, Object): String;
 extern macro GetProperty(Context, Object, Object): Object;
 extern macro HasProperty(HeapObject, Object, Context, HasPropertyFlag): Oddball;
 extern macro ThrowRangeError(Context, MessageTemplate): never;
+extern macro ThrowTypeError(Context, MessageTemplate): never;
+extern macro ThrowTypeError(Context, MessageTemplate, Object): never;
 extern macro ArraySpeciesCreate(Context, Object, Number): Object;
 extern macro EnsureArrayPushable(Map): int32 labels Bailout;
 
 extern builtin ToObject(Context, Object): Object;
+extern macro IsNullOrUndefined(Object): bit;
 
 extern runtime CreateDataProperty(Context, Object, Object, Object);
 extern runtime SetProperty(Context, Object, Object, Object, LanguageMode);
@@ -220,6 +228,7 @@ extern operator
 extern macro IsFastElementsKind(int32): bit;
 extern macro IsFastSmiOrTaggedElementsKind(int32): bit;
 extern macro IsFastSmiElementsKind(int32): bit;
+extern macro IsHoleyFastElementsKind(int32): bit;
 
 extern macro AllocateFixedArray(ElementsKind, Smi): FixedArray;
 extern macro AllocateFixedArray(ElementsKind, Smi, Map): FixedArray;

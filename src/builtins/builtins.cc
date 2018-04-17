@@ -329,6 +329,7 @@ bool Builtins::IsIsolateIndependent(int index) {
     case kArrayFindLoopContinuation:
     case kArrayFindLoopEagerDeoptContinuation:
     case kArrayFindLoopLazyDeoptContinuation:
+    case kArrayForEachTorque:
     case kArrayForEach:
     case kArrayForEachLoopContinuation:
     case kArrayForEachLoopEagerDeoptContinuation:
