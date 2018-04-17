@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0c514247_3a0fe447",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2245,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-17T10:31:58Z",
+      "side": 1,
+      "message": "I think it\u0027s definitely safer after PostInstantiation. It probably doesn\u0027t matter though in practice.",
+      "parentUuid": "ddbd9e39_ee61251d",
+      "range": {
+        "startLine": 2245,
+        "startChar": 24,
+        "endLine": 2245,
+        "endChar": 38
+      },
+      "revId": "5e25187fdc3c180f2189d34908ca92ba88919ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "452ae168_ecd4331b",
         "filename": "src/heap/factory.cc",
         "patchSetId": 1
