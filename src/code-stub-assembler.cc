@@ -1442,6 +1442,11 @@ TNode<IntPtrT> CodeStubAssembler::LoadAndUntagFixedArrayBaseLength(
   return LoadAndUntagObjectField(array, FixedArrayBase::kLengthOffset);
 }
 
+TNode<IntPtrT> CodeStubAssembler::LoadAndUntagWeakFixedArrayLength(
+    SloppyTNode<WeakFixedArray> array) {
+  return LoadAndUntagObjectField(array, WeakFixedArray::kLengthOffset);
+}
+
 TNode<Int32T> CodeStubAssembler::LoadMapBitField(SloppyTNode<Map> map) {
   CSA_SLOW_ASSERT(this, IsMap(map));
   return UncheckedCast<Int32T>(
@@ -1706,12 +1711,20 @@ void CodeStubAssembler::DispatchMaybeObject(Node* maybe_object, Label* if_smi,
   Goto(if_strong);
 }
 
+Node* CodeStubAssembler::MakeStrong(Node* value) {
+  return BitcastWordToTagged(WordAnd(BitcastTaggedToWord(value),
+                                     IntPtrConstant(~kWeakHeapObjectMask)));
+}
+
+// FIXME: this is also used for loading from WeakFixedArrays. Figure out
+// something.
 TNode<Object> CodeStubAssembler::LoadFixedArrayElement(
     SloppyTNode<Object> object, Node* index_node, int additional_offset,
     ParameterMode parameter_mode, LoadSensitivity needs_poisoning) {
   CSA_SLOW_ASSERT(this, IntPtrGreaterThanOrEqual(
                             ParameterToIntPtr(index_node, parameter_mode),
                             IntPtrConstant(0)));
+  STATIC_ASSERT(FixedArray::kHeaderSize == WeakFixedArray::kHeaderSize);
   int32_t header_size =
       FixedArray::kHeaderSize + additional_offset - kHeapObjectTag;
   TNode<IntPtrT> offset = ElementOffsetFromIndex(index_node, HOLEY_ELEMENTS,
@@ -1944,8 +1957,9 @@ TNode<Object> CodeStubAssembler::LoadFeedbackVectorSlot(
 TNode<Int32T> CodeStubAssembler::LoadAndUntagToWord32FixedArrayElement(
     SloppyTNode<Object> object, Node* index_node, int additional_offset,
     ParameterMode parameter_mode) {
-  CSA_SLOW_ASSERT(this, IsFixedArraySubclass(object));
+  CSA_SLOW_ASSERT(this, IsFixedArrayOrWeakFixedArraySubclass(object));
   CSA_SLOW_ASSERT(this, MatchesParameterMode(index_node, parameter_mode));
+  STATIC_ASSERT(FixedArray::kHeaderSize == WeakFixedArray::kHeaderSize);
   int32_t header_size =
       FixedArray::kHeaderSize + additional_offset - kHeapObjectTag;
 #if V8_TARGET_LITTLE_ENDIAN
@@ -4676,6 +4690,19 @@ Node* CodeStubAssembler::IsFixedArraySubclass(Node* object) {
                                         Int32Constant(LAST_FIXED_ARRAY_TYPE)));
 }
 
+Node* CodeStubAssembler::IsFixedArrayOrWeakFixedArraySubclass(Node* object) {
+  Node* instance_type = LoadInstanceType(object);
+  return Word32Or(
+      Word32And(Int32GreaterThanOrEqual(instance_type,
+                                        Int32Constant(FIRST_FIXED_ARRAY_TYPE)),
+                Int32LessThanOrEqual(instance_type,
+                                     Int32Constant(LAST_FIXED_ARRAY_TYPE))),
+      Word32And(Int32GreaterThanOrEqual(
+                    instance_type, Int32Constant(FIRST_WEAK_FIXED_ARRAY_TYPE)),
+                Int32LessThanOrEqual(
+                    instance_type, Int32Constant(LAST_WEAK_FIXED_ARRAY_TYPE))));
+}
+
 Node* CodeStubAssembler::IsPromiseCapability(Node* object) {
   return HasInstanceType(object, PROMISE_CAPABILITY_TYPE);
 }
@@ -6877,7 +6904,7 @@ TNode<Uint32T> CodeStubAssembler::NumberOfEntries<DescriptorArray>(
 template <>
 TNode<Uint32T> CodeStubAssembler::NumberOfEntries<TransitionArray>(
     TNode<TransitionArray> transitions) {
-  TNode<IntPtrT> length = LoadAndUntagFixedArrayBaseLength(transitions);
+  TNode<IntPtrT> length = LoadAndUntagWeakFixedArrayLength(transitions);
   return Select<Uint32T>(
       UintPtrLessThan(length, IntPtrConstant(TransitionArray::kFirstIndex)),
       [=] { return Unsigned(Int32Constant(0)); },
