@@ -907,6 +907,10 @@ class Isolate : private HiddenFactory {
   void set_deoptimizer_lazy_throw(bool value) {
     deoptimizer_lazy_throw_ = value;
   }
+  bool sab_accessor() const { return sab_accessor_; }
+  void set_sab_accessor(bool value) { sab_accessor_ = value; }
+  bool has_sab_access() const { return has_sab_access_; }
+  void set_has_sab_access(bool value) { has_sab_access_ = value; }
   ThreadLocalTop* thread_local_top() { return &thread_local_top_; }
   MaterializedObjectStore* materialized_object_store() {
     return materialized_object_store_;
@@ -1527,6 +1531,8 @@ class Isolate : private HiddenFactory {
   StubCache* store_stub_cache_;
   DeoptimizerData* deoptimizer_data_;
   bool deoptimizer_lazy_throw_;
+  bool sab_accessor_;
+  bool has_sab_access_;
   MaterializedObjectStore* materialized_object_store_;
   ThreadLocalTop thread_local_top_;
   bool capture_stack_trace_for_uncaught_exceptions_;
