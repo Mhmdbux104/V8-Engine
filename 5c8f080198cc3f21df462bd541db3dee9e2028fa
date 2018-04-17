@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4884bb58_7d6a9b69",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-04-17T13:33:58Z",
+      "side": 1,
+      "message": "OtherObject",
+      "revId": "5c8f080198cc3f21df462bd541db3dee9e2028fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11927db6_fba7452d",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-04-17T13:33:58Z",
+      "side": 1,
+      "message": "Type should be OtherObject.",
+      "revId": "5c8f080198cc3f21df462bd541db3dee9e2028fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
