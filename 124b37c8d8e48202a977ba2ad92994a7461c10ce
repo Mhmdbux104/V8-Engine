@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3844a238_dfc61557",
+        "filename": "src/assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-17T11:00:50Z",
+      "side": 1,
+      "message": "nit: could you also copy the comment from line 459 that the reloc info is read backwards?",
+      "revId": "124b37c8d8e48202a977ba2ad92994a7461c10ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02095b1d_a6581199",
+        "filename": "src/code-reference.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-17T11:00:50Z",
+      "side": 1,
+      "message": "Just for symmetry we could also provide a reloc_end, similar to instruction_end. It would be used to create the reloc iterator above.",
+      "revId": "124b37c8d8e48202a977ba2ad92994a7461c10ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
