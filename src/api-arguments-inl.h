@@ -288,9 +288,15 @@ Handle<Object> PropertyCallbackArguments::CallAccessorSetter(
                               RuntimeCallCounterId::kAccessorSetterCallback);
   AccessorNameSetterCallback f =
       ToCData<AccessorNameSetterCallback>(accessor_info->setter());
-  Handle<Object> side_effect_check_not_supported;
+  // Only support setter side effect checks when reconfiguring
+  // (e.g. LazyDataAccessor).
+  Handle<Object> side_effect_check_on_reconfigure;
+  Handle<AccessorInfo> reconfigure_info =
+      isolate->factory()->reconfigure_to_data_property_accessor();
+  if (accessor_info.equals(reconfigure_info))
+    side_effect_check_on_reconfigure = reconfigure_info;
   PREPARE_CALLBACK_INFO(isolate, f, Handle<Object>, void,
-                        side_effect_check_not_supported);
+                        side_effect_check_on_reconfigure);
   LOG(isolate, ApiNamedPropertyAccess("accessor-setter", holder(), *name));
   f(v8::Utils::ToLocal(name), v8::Utils::ToLocal(value), callback_info);
   return GetReturnValue<Object>(isolate);
