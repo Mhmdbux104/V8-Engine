@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92ec4899_1a918661",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3171,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-17T16:40:55Z",
+      "side": 1,
+      "message": "Could you please add the \"code \u003d __ Word32Or(\" line into both then and else of the #if? (So that we have only entire statements conditionally compiled.)",
+      "range": {
+        "startLine": 3171,
+        "startChar": 0,
+        "endLine": 3171,
+        "endChar": 24
+      },
+      "revId": "e4b4c8a87be3fa32bc24fc66fa62a5c11226abad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
