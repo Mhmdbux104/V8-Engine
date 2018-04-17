@@ -609,12 +609,18 @@ void Serializer<AllocatorT>::ObjectSerializer::Serialize() {
   if (object_->IsExternalString()) {
     SerializeExternalString();
     return;
-  } else if (object_->IsSeqOneByteString()) {
-    // Clear padding bytes at the end. Done here to avoid having to do this
-    // at allocation sites in generated code.
-    SeqOneByteString::cast(object_)->clear_padding();
-  } else if (object_->IsSeqTwoByteString()) {
-    SeqTwoByteString::cast(object_)->clear_padding();
+  } else {
+    // Don't clear padding in RO_SPACE strings outside of the Startup serializer
+    if (!serializer_->isolate()->heap()->deserialization_complete() &&
+        !serializer_->isolate()->heap()->read_only_space()->Contains(object_)) {
+      if (object_->IsSeqOneByteString()) {
+        // Clear padding bytes at the end. Done here to avoid having to do this
+        // at allocation sites in generated code.
+        SeqOneByteString::cast(object_)->clear_padding();
+      } else if (object_->IsSeqTwoByteString()) {
+        SeqTwoByteString::cast(object_)->clear_padding();
+      }
+    }
   }
   if (object_->IsJSTypedArray()) {
     SerializeJSTypedArray();
