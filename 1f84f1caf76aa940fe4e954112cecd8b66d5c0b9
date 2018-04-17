@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6202ca83_faf469cc",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-04-17T07:45:51Z",
+      "side": 1,
+      "message": "t8 may be used when generating trampolines. Block trampolines in the scope of this function",
+      "revId": "1f84f1caf76aa940fe4e954112cecd8b66d5c0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20ab2402_206a9b0c",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-04-17T07:45:51Z",
+      "side": 1,
+      "message": "ibid",
+      "revId": "1f84f1caf76aa940fe4e954112cecd8b66d5c0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e80b872_1d601fb5",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-04-17T07:45:51Z",
+      "side": 1,
+      "message": "ibid",
+      "revId": "1f84f1caf76aa940fe4e954112cecd8b66d5c0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
