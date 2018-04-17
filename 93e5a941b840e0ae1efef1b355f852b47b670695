@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "965ecd5a_3de95f05",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-17T16:25:12Z",
+      "side": 1,
+      "message": "We only need the scratch register for one of the operations (f32 -\u003e u32), so I would like to avoid unconditionally getting one, since this might cause spilling.",
+      "parentUuid": "15bfb005_4fcd07b6",
+      "range": {
+        "startLine": 927,
+        "startChar": 45,
+        "endLine": 927,
+        "endChar": 51
+      },
+      "revId": "93e5a941b840e0ae1efef1b355f852b47b670695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0e5746d_03de4529",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2018-04-17T12:19:05Z",
       "side": 1,
       "message": "Could you make two constants for {true} and {false} here, maybe {trap} and {no_trap}. Or an enum?",
+      "range": {
+        "startLine": 752,
+        "startChar": 61,
+        "endLine": 752,
+        "endChar": 66
+      },
+      "revId": "93e5a941b840e0ae1efef1b355f852b47b670695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55d9c71d_44a1d661",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-17T16:25:12Z",
+      "side": 1,
+      "message": "Done (introduced an enum).",
+      "parentUuid": "d0e5746d_03de4529",
       "range": {
         "startLine": 752,
         "startChar": 61,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "67d5c91c_b03f4063",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-17T16:25:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b344276_421943b7",
+      "revId": "93e5a941b840e0ae1efef1b355f852b47b670695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf870f5a_6f4b1f44",
         "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
         "patchSetId": 6
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "6910b09a_3242ab36",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-17T16:25:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf870f5a_6f4b1f44",
+      "range": {
+        "startLine": 822,
+        "startChar": 12,
+        "endLine": 822,
+        "endChar": 36
+      },
+      "revId": "93e5a941b840e0ae1efef1b355f852b47b670695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87855677_20e1df76",
         "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
         "patchSetId": 6
@@ -108,6 +198,30 @@
       "revId": "93e5a941b840e0ae1efef1b355f852b47b670695",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d272c0b_e38281d2",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-17T16:25:12Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "87855677_20e1df76",
+      "range": {
+        "startLine": 864,
+        "startChar": 47,
+        "endLine": 864,
+        "endChar": 52
+      },
+      "revId": "93e5a941b840e0ae1efef1b355f852b47b670695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
