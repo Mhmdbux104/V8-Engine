@@ -232,7 +232,7 @@ Handle<JSArrayBuffer> SetupArrayBuffer(Isolate* isolate, void* backing_store,
 }
 
 MaybeHandle<JSArrayBuffer> NewArrayBuffer(Isolate* isolate, size_t size,
-                                          bool require_guard_regions,
+                                          bool try_enable_full_guard_regions,
                                           SharedFlag shared) {
   // Check against kMaxInt, since the byte length is stored as int in the
   // JSArrayBuffer. Note that wasm_max_mem_pages can be raised from the command
@@ -248,13 +248,23 @@ MaybeHandle<JSArrayBuffer> NewArrayBuffer(Isolate* isolate, size_t size,
   void* allocation_base = nullptr;
   size_t allocation_length = 0;
 
-  void* memory =
-      (size == 0)
-          ? memory_tracker->GetEmptyBackingStore(
-                &allocation_base, &allocation_length, isolate->heap())
-          : TryAllocateBackingStore(memory_tracker, isolate->heap(), size,
-                                    require_guard_regions, &allocation_base,
-                                    &allocation_length);
+  void* memory;
+
+  if (size == 0) {
+    memory = memory_tracker->GetEmptyBackingStore(
+        &allocation_base, &allocation_length, isolate->heap());
+  } else {
+    memory = TryAllocateBackingStore(memory_tracker, isolate->heap(), size,
+                                     try_enable_full_guard_regions,
+                                     &allocation_base, &allocation_length);
+    if (memory == nullptr && try_enable_full_guard_regions) {
+      // If we failed to allocate with full guard regions, fall back on
+      // mini-guards.
+      memory =
+          TryAllocateBackingStore(memory_tracker, isolate->heap(), size, false,
+                                  &allocation_base, &allocation_length);
+    }
+  }
 
   if (size > 0 && memory == nullptr) return {};
 
