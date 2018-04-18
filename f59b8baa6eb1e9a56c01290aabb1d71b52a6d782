@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fe2b111_96eb50f4",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6895,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-18T13:21:49Z",
+      "side": 1,
+      "message": "Please add the static assert from GetKey here too.",
+      "range": {
+        "startLine": 6895,
+        "startChar": 1,
+        "endLine": 6895,
+        "endChar": 26
+      },
+      "revId": "f59b8baa6eb1e9a56c01290aabb1d71b52a6d782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d144bf97_314f943e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1719,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-18T13:21:49Z",
+      "side": 1,
+      "message": "Should be \"WeakReferences\" now.",
+      "range": {
+        "startLine": 1719,
+        "startChar": 53,
+        "endLine": 1719,
+        "endChar": 62
+      },
+      "revId": "f59b8baa6eb1e9a56c01290aabb1d71b52a6d782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
