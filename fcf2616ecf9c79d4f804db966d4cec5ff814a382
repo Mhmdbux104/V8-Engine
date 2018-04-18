@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a5a2c87_7fccdf33",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1719,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-18T08:37:33Z",
+      "side": 1,
+      "message": "Maybe make a helper LoadArrayElement that take the header size?\nThen define LoadFixedArrayElement and LoadWeakFixedArrayElement that call LoadArrayElement.",
+      "range": {
+        "startLine": 1719,
+        "startChar": 1,
+        "endLine": 1719,
+        "endChar": 8
+      },
+      "revId": "fcf2616ecf9c79d4f804db966d4cec5ff814a382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be7249e8_fb7ce613",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-18T08:37:33Z",
+      "side": 1,
+      "message": "Let\u0027s just inline NewWeakFixedArray here to avoid setting the map twice.",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 60
+      },
+      "revId": "fcf2616ecf9c79d4f804db966d4cec5ff814a382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
