@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18327833_2d097cd1",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-04-18T00:52:51Z",
+      "side": 1,
+      "message": "I am wondering if we can migrate it to nice ObjectTemplate and FunctionTemplate API instead hacky home grown bindings :)",
+      "revId": "bec7529d6cc7b7900001422abc42fae0456cc347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "964da42e_5f1207d6",
+        "filename": "test/inspector/runtime/command-line-api-without-side-effects-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-04-18T00:52:51Z",
+      "side": 1,
+      "message": "can be side effect free.",
+      "revId": "bec7529d6cc7b7900001422abc42fae0456cc347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f5430f8_105f1bc0",
+        "filename": "test/inspector/runtime/command-line-api-without-side-effects-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-04-18T00:52:51Z",
+      "side": 1,
+      "message": "why side effect?",
+      "revId": "bec7529d6cc7b7900001422abc42fae0456cc347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d85f661b_f17dea5b",
+        "filename": "test/inspector/runtime/command-line-api-without-side-effects-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-04-18T00:52:51Z",
+      "side": 1,
+      "message": "why this one?",
+      "revId": "bec7529d6cc7b7900001422abc42fae0456cc347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2890e34a_cfbe19f3",
+        "filename": "test/inspector/runtime/command-line-api-without-side-effects.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-04-18T00:52:51Z",
+      "side": 1,
+      "message": "git cl format --js .",
+      "revId": "bec7529d6cc7b7900001422abc42fae0456cc347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
