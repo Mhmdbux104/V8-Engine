@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4dfa7860_777ecd6c",
+        "filename": "src/assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-04-18T07:53:33Z",
+      "side": 1,
+      "message": "Sure thing. Done.",
+      "parentUuid": "3844a238_dfc61557",
+      "revId": "124b37c8d8e48202a977ba2ad92994a7461c10ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02095b1d_a6581199",
         "filename": "src/code-reference.h",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "124b37c8d8e48202a977ba2ad92994a7461c10ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cdbf4df_1d952665",
+        "filename": "src/code-reference.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-04-18T07:53:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02095b1d_a6581199",
+      "revId": "124b37c8d8e48202a977ba2ad92994a7461c10ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
