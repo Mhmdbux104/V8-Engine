@@ -16,6 +16,24 @@
       "revId": "6b717c9842e29806be00dbe6ae2e02d9813a79e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "264d3d8b_aa4e6005",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-04-18T07:11:55Z",
+      "side": 1,
+      "message": "Why, that\u0027s perfect, thanks! Updating.",
+      "parentUuid": "24a28abd_2fb0d4bd",
+      "revId": "6b717c9842e29806be00dbe6ae2e02d9813a79e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
