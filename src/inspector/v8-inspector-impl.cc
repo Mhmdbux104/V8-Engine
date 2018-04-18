@@ -43,6 +43,7 @@
 #include "src/inspector/v8-profiler-agent-impl.h"
 #include "src/inspector/v8-runtime-agent-impl.h"
 #include "src/inspector/v8-stack-trace-impl.h"
+#include "src/tracing/trace-event.h"
 
 namespace v8_inspector {
 
@@ -376,6 +377,35 @@ void V8InspectorImpl::forEachSession(
   }
 }
 
+namespace {
+
+class TerminateTask : public v8::Task {
+ public:
+  TerminateTask(V8InspectorImpl* inspector, intptr_t evaluateId)
+      : m_inspector(inspector), m_evaluateId(evaluateId) {}
+
+  void Run() {
+    if (!m_inspector->evaluateStillRunning(m_evaluateId)) return;
+    // We should call terminateExecution on the main thread.
+    m_inspector->isolate()->RequestInterrupt(
+        InterruptCallback, reinterpret_cast<void*>(m_evaluateId));
+  }
+
+  static void InterruptCallback(v8::Isolate* isolate, void* rawEvaluateId) {
+    intptr_t evaluateId = reinterpret_cast<intptr_t>(rawEvaluateId);
+    V8InspectorImpl* inspector =
+        static_cast<V8InspectorImpl*>(v8::debug::GetInspector(isolate));
+    if (!inspector->evaluateStillRunning(evaluateId)) return;
+    inspector->debugger()->terminateExecution(nullptr);
+  }
+
+ private:
+  V8InspectorImpl* m_inspector;
+  intptr_t m_evaluateId;
+};
+
+}  // namespace
+
 intptr_t V8InspectorImpl::evaluateStarted() {
   intptr_t id = ++m_lastEvaluateId;
   m_runningEvaluates.insert(id);
@@ -388,6 +418,17 @@ void V8InspectorImpl::evaluateFinished(intptr_t id) {
 
 bool V8InspectorImpl::evaluateStillRunning(intptr_t id) {
   return m_runningEvaluates.find(id) != m_runningEvaluates.end();
+}
+
+bool V8InspectorImpl::delayedTerminate(double timeout, intptr_t evaluateId) {
+  std::shared_ptr<v8::TaskRunner> taskRunner =
+      v8::debug::GetCurrentPlatform()->GetWorkerThreadsTaskRunner(m_isolate);
+  if (!taskRunner) {
+    return false;
+  }
+  taskRunner->PostDelayedTask(
+      v8::base::make_unique<TerminateTask>(this, evaluateId), timeout);
+  return true;
 }
 
 }  // namespace v8_inspector

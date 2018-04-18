@@ -1847,7 +1847,9 @@ void Debug::OnDebugBreak(Handle<FixedArray> break_points_hit) {
 
   if (!debug_delegate_) return;
   HandleScope scope(isolate_);
-  PostponeInterruptsScope no_interrupts(isolate_);
+  PostponeInterruptsScope only_termination_interrupts(
+      isolate_, StackGuard::ALL_INTERRUPTS & ~StackGuard::TERMINATE_EXECUTION &
+                    ~StackGuard::API_INTERRUPT);
   DisableBreak no_recursive_break(this);
 
   // Create the execution state.
@@ -2269,11 +2271,7 @@ void Debug::PrintBreakLocation() {
 #endif  // DEBUG
 
 DebugScope::DebugScope(Debug* debug)
-    : debug_(debug),
-      prev_(debug->debugger_entry()),
-      save_(debug_->isolate_),
-      no_termination_exceptons_(debug_->isolate_,
-                                StackGuard::TERMINATE_EXECUTION) {
+    : debug_(debug), prev_(debug->debugger_entry()), save_(debug_->isolate_) {
   // Link recursive debugger entry.
   base::Relaxed_Store(&debug_->thread_local_.current_debug_scope_,
                       reinterpret_cast<base::AtomicWord>(this));
