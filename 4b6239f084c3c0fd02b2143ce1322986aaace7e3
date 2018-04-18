@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bee45f24_5e68c32f",
+        "filename": "src/code-reference.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-18T08:19:51Z",
+      "side": 1,
+      "message": "I guess we should use {length()} here as well.",
+      "range": {
+        "startLine": 49,
+        "startChar": 63,
+        "endLine": 49,
+        "endChar": 67
+      },
+      "revId": "4b6239f084c3c0fd02b2143ce1322986aaace7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
