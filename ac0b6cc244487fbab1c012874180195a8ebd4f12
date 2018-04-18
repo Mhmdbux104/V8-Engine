@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8378754d_dcd51063",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-18T13:44:10Z",
+      "side": 1,
+      "message": "tears",
+      "range": {
+        "startLine": 14,
+        "startChar": 50,
+        "endLine": 14,
+        "endChar": 54
+      },
+      "revId": "ac0b6cc244487fbab1c012874180195a8ebd4f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6e680c3_a8e295ca",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-18T13:44:10Z",
+      "side": 1,
+      "message": "Could you encapsulate these lines in a {SwitchMode} method, to ensure that mode switching happens consistent everywhere? This method would take the mode as a parameter, set {mode_}, set {xxx_unit_}, and reset the other {xxx_unit_}. This method would also be called in the constructor.",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 76,
+        "endChar": 76
+      },
+      "revId": "ac0b6cc244487fbab1c012874180195a8ebd4f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb040c11_6e33c606",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-18T13:44:10Z",
+      "side": 1,
+      "message": "shouldn\u0027t it be \"set if mode_ ...\"?",
+      "range": {
+        "startLine": 100,
+        "startChar": 29,
+        "endLine": 100,
+        "endChar": 34
+      },
+      "revId": "ac0b6cc244487fbab1c012874180195a8ebd4f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "765db2c8_8487a15e",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-18T13:44:10Z",
+      "side": 1,
+      "message": "Could you not just add a forward declaration?",
+      "revId": "ac0b6cc244487fbab1c012874180195a8ebd4f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
