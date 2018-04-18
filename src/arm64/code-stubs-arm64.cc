@@ -304,6 +304,8 @@ void CEntryStub::Generate(MacroAssembler* masm) {
 void JSEntryStub::Generate(MacroAssembler* masm) {
   Register code_entry = x0;
 
+  __ set_root_array_available(false);
+
   // Enable instruction instrumentation. This only works on the simulator, and
   // will have no effect on the model or real hardware.
   __ EnableInstrumentation();

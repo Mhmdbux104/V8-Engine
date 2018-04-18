@@ -224,6 +224,8 @@ void JSEntryStub::Generate(MacroAssembler* masm) {
   // r3: argc
   // [sp+0]: argv
 
+  masm->set_root_array_available(false);
+
   Label invoke, handler_entry, exit;
 
   ProfileEntryHookStub::MaybeCallEntryHook(masm);
