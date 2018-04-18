@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0bb92fde_c34e8eb8",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-04-18T02:34:20Z",
+      "side": 1,
+      "message": "Sure, let\u0027s do that in a followup!",
+      "parentUuid": "18327833_2d097cd1",
+      "revId": "bec7529d6cc7b7900001422abc42fae0456cc347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "964da42e_5f1207d6",
         "filename": "test/inspector/runtime/command-line-api-without-side-effects-expected.txt",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2018-04-18T00:52:51Z",
       "side": 1,
       "message": "can be side effect free.",
+      "revId": "bec7529d6cc7b7900001422abc42fae0456cc347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fe778f5_a6c49414",
+        "filename": "test/inspector/runtime/command-line-api-without-side-effects-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-04-18T02:34:20Z",
+      "side": 1,
+      "message": "If the page is continuously evaluates a function `foo`, then evaluating `debug(foo)` produces the side-effect of forcing DevTools to pause + switch to the Sources panel.  I guess this isn\u0027t a JS-observable effect, but it\u0027s definitely a UI-side effect.",
+      "parentUuid": "964da42e_5f1207d6",
       "revId": "bec7529d6cc7b7900001422abc42fae0456cc347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1621a721_87729f08",
+        "filename": "test/inspector/runtime/command-line-api-without-side-effects-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-04-18T02:34:20Z",
+      "side": 1,
+      "message": "If whitelisted, this will throw on injected-script\u0027s side effects.  However, I suspect that if we notify InspectRequested with an element as argument, it forces DevTools to switch to Elements panel.",
+      "parentUuid": "4f5430f8_105f1bc0",
+      "revId": "bec7529d6cc7b7900001422abc42fae0456cc347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d85f661b_f17dea5b",
         "filename": "test/inspector/runtime/command-line-api-without-side-effects-expected.txt",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2018-04-18T00:52:51Z",
       "side": 1,
       "message": "why this one?",
+      "revId": "bec7529d6cc7b7900001422abc42fae0456cc347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f60c08f_5d7135ab",
+        "filename": "test/inspector/runtime/command-line-api-without-side-effects-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-04-18T02:34:20Z",
+      "side": 1,
+      "message": "If we notify InspectRequested with an element as argument, it forces DevTools to modify clipboard contents.  This isn\u0027t JS-observable, but it\u0027s not expected by the user.",
+      "parentUuid": "d85f661b_f17dea5b",
       "revId": "bec7529d6cc7b7900001422abc42fae0456cc347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -84,6 +156,24 @@
       "revId": "bec7529d6cc7b7900001422abc42fae0456cc347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b9b31b0_f1bd96f5",
+        "filename": "test/inspector/runtime/command-line-api-without-side-effects.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-04-18T02:34:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2890e34a_cfbe19f3",
+      "revId": "bec7529d6cc7b7900001422abc42fae0456cc347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
