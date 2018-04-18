@@ -1669,7 +1669,13 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     SimpleInstallFunction(proto, factory->iterator_symbol(), "values",
                           Builtins::kArrayPrototypeValues, 0, true, DONT_ENUM,
                           kArrayValues);
-    SimpleInstallFunction(proto, "forEach", Builtins::kArrayForEach, 1, false);
+    if (FLAG_enable_experimental_foreach) {
+      SimpleInstallFunction(proto, "forEach", Builtins::kArrayForEachTorque, 1,
+                            false);
+    } else {
+      SimpleInstallFunction(proto, "forEach", Builtins::kArrayForEach, 1,
+                            false);
+    }
     SimpleInstallFunction(proto, "filter", Builtins::kArrayFilter, 1, false);
     SimpleInstallFunction(proto, "map", Builtins::kArrayMap, 1, false);
     SimpleInstallFunction(proto, "every", Builtins::kArrayEvery, 1, false);
