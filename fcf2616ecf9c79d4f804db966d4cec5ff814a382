@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "df9669b3_208564ac",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1719,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-18T12:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a5a2c87_7fccdf33",
+      "range": {
+        "startLine": 1719,
+        "startChar": 1,
+        "endLine": 1719,
+        "endChar": 8
+      },
+      "revId": "fcf2616ecf9c79d4f804db966d4cec5ff814a382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be7249e8_fb7ce613",
         "filename": "src/heap/factory.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "fcf2616ecf9c79d4f804db966d4cec5ff814a382",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2468ed4f_481b5c18",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-18T12:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be7249e8_fb7ce613",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 60
+      },
+      "revId": "fcf2616ecf9c79d4f804db966d4cec5ff814a382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ba420305_0b2c454d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2866,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-18T12:05:33Z",
+      "side": 1,
+      "message": "Done: DCHECK(object-\u003eIsFixedArrayBase() || object-\u003eIsByteArray() || object-\u003eIsWeakFixedArray());",
+      "parentUuid": "c7410a95_90d3934f",
+      "range": {
+        "startLine": 2866,
+        "startChar": 11,
+        "endLine": 2866,
+        "endChar": 31
+      },
+      "revId": "fcf2616ecf9c79d4f804db966d4cec5ff814a382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ca9beb4_3314a68f",
         "filename": "src/transitions-inl.h",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a575857c_8f6da2f7",
+        "filename": "src/transitions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-18T12:05:33Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "5ca9beb4_3314a68f",
+      "range": {
+        "startLine": 124,
+        "startChar": 22,
+        "endLine": 124,
+        "endChar": 31
+      },
+      "revId": "fcf2616ecf9c79d4f804db966d4cec5ff814a382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "432cd182_7ec0022d",
         "filename": "src/transitions.cc",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "fcf2616ecf9c79d4f804db966d4cec5ff814a382",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf0b7b30_7e1c52c9",
+        "filename": "src/transitions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-18T12:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "432cd182_7ec0022d",
+      "range": {
+        "startLine": 439,
+        "startChar": 9,
+        "endLine": 439,
+        "endChar": 23
+      },
+      "revId": "fcf2616ecf9c79d4f804db966d4cec5ff814a382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
