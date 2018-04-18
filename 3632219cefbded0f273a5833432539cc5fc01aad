@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "743796e7_6c3f161e",
+        "filename": "src/api-arguments-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-18T11:06:21Z",
+      "side": 1,
+      "message": "Why do we want to whitelist the ReconfigureToDataProperty accessor?",
+      "range": {
+        "startLine": 295,
+        "startChar": 26,
+        "endLine": 295,
+        "endChar": 63
+      },
+      "revId": "3632219cefbded0f273a5833432539cc5fc01aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e360344_5fc19f9a",
+        "filename": "src/api-arguments-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-18T11:06:21Z",
+      "side": 1,
+      "message": "Please add brackets for the if-body.",
+      "range": {
+        "startLine": 296,
+        "startChar": 44,
+        "endLine": 296,
+        "endChar": 45
+      },
+      "revId": "3632219cefbded0f273a5833432539cc5fc01aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
