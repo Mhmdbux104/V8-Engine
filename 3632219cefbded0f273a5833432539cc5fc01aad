@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8b0dc020_d7902134",
+        "filename": "src/api-arguments-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-18T16:24:43Z",
+      "side": 1,
+      "message": "But this way it seems that setting Function.name [0] would also be considered side-effect free, or other accessors where the setter is implemented with ReconfigureToDataProperty. Can we have some test cases here?\n\nThe only code path you are interested in here is when called from Object::GetPropertyWithAccessor. How about we call ReconfigureToDataProperty from there directly, like we do for ErrorStackGetter?\n\nThat way, I don\u0027t think we even need the reconfigure_to_data_property_accessor field on the heap root [3] anymore.\n\n[0] https://cs.chromium.org/chromium/src/v8/src/accessors.cc?sq\u003dpackage:chromium\u0026l\u003d735\n[1] https://cs.chromium.org/chromium/src/v8/src/objects.cc?type\u003dcs\u0026l\u003d1507\n[2] https://cs.chromium.org/chromium/src/v8/src/accessors.cc?sq\u003dpackage:chromium\u0026l\u003d82\n[3] https://cs.chromium.org/chromium/src/v8/src/accessors.h?type\u003dcs\u0026q\u003dreconfigure_to_data\u0026l\u003d36",
+      "parentUuid": "7e5954ae_91edb21c",
+      "range": {
+        "startLine": 295,
+        "startChar": 26,
+        "endLine": 295,
+        "endChar": 63
+      },
+      "revId": "3632219cefbded0f273a5833432539cc5fc01aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e360344_5fc19f9a",
         "filename": "src/api-arguments-inl.h",
         "patchSetId": 2
