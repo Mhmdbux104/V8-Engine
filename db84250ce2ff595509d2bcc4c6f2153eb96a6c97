@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "c15db05f_1ea50bdf",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3129,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-04-18T14:43:59Z",
+      "side": 1,
+      "message": "I think I prefer solution 3 - using cmovz and a temp, since it has better control of the result - 0 or 1. WASM doesn\u0027t have a boolean type and defines \u0027true\u0027 as non-zero too.",
+      "parentUuid": "a32f19d0_f4142f87",
+      "range": {
+        "startLine": 3129,
+        "startChar": 0,
+        "endLine": 3129,
+        "endChar": 29
+      },
+      "revId": "db84250ce2ff595509d2bcc4c6f2153eb96a6c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f9ef7ea_60c77f3a",
         "filename": "src/compiler/ia32/code-generator-ia32.cc",
         "patchSetId": 1
@@ -144,6 +168,24 @@
       "side": 1,
       "message": "Same thoughts on cmov as above.",
       "parentUuid": "42d1bc40_fac7ff20",
+      "revId": "db84250ce2ff595509d2bcc4c6f2153eb96a6c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a1b9fa6_3d05448d",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3148,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-04-18T14:43:59Z",
+      "side": 1,
+      "message": "I prefer the cmov solution here too.",
+      "parentUuid": "58d29a73_aa753764",
       "revId": "db84250ce2ff595509d2bcc4c6f2153eb96a6c97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
