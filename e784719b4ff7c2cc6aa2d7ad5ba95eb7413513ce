@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b479a87_00106fa4",
+        "filename": "src/transitions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-18T09:06:07Z",
+      "side": 0,
+      "message": "Nice!",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 58
+      },
+      "revId": "e784719b4ff7c2cc6aa2d7ad5ba95eb7413513ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

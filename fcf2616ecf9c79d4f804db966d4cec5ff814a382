@@ -45,6 +45,75 @@
       "revId": "fcf2616ecf9c79d4f804db966d4cec5ff814a382",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7410a95_90d3934f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2866,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-18T09:06:07Z",
+      "side": 1,
+      "message": "Let\u0027s static assert that T is either WeakFixedArray or FixedArrayBase descendant.",
+      "range": {
+        "startLine": 2866,
+        "startChar": 11,
+        "endLine": 2866,
+        "endChar": 31
+      },
+      "revId": "fcf2616ecf9c79d4f804db966d4cec5ff814a382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ca9beb4_3314a68f",
+        "filename": "src/transitions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-18T09:06:07Z",
+      "side": 1,
+      "message": "Not in your CL, but maybe rename this to SetRawTarget to avoid confusion with GetTarget/GetRawTarget?",
+      "range": {
+        "startLine": 124,
+        "startChar": 22,
+        "endLine": 124,
+        "endChar": 31
+      },
+      "revId": "fcf2616ecf9c79d4f804db966d4cec5ff814a382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "432cd182_7ec0022d",
+        "filename": "src/transitions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-18T09:06:07Z",
+      "side": 1,
+      "message": "Not in your CL: this downcasting is strange. Is it possible to move initialization of the two elements to NewTransitionArray?",
+      "range": {
+        "startLine": 439,
+        "startChar": 9,
+        "endLine": 439,
+        "endChar": 23
+      },
+      "revId": "fcf2616ecf9c79d4f804db966d4cec5ff814a382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
