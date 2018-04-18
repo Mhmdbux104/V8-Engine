@@ -1039,7 +1039,8 @@ void TurboAssembler::Uxtw(const Register& rd, const Register& rn) {
 void TurboAssembler::InitializeRootRegister() {
   ExternalReference roots_array_start =
       ExternalReference::roots_array_start(isolate());
-  Mov(root, Operand(roots_array_start));
+  Mov(kRootRegister, Operand(roots_array_start));
+  set_root_array_available(true);
 }
 
 
