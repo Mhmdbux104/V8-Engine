@@ -4343,8 +4343,8 @@ void MacroAssembler::PushStackHandler() {
   Push(Smi::kZero);  // Padding.
 
   // Link the current handler as the next handler.
-  li(a6,
-     Operand(ExternalReference(IsolateAddressId::kHandlerAddress, isolate())));
+  li(a6, Operand(ExternalReference::Create(IsolateAddressId::kHandlerAddress,
+                                           isolate())));
   Ld(a5, MemOperand(a6));
   push(a5);
 
@@ -4360,8 +4360,8 @@ void MacroAssembler::PopStackHandler() {
                                              kPointerSize)));
   UseScratchRegisterScope temps(this);
   Register scratch = temps.Acquire();
-  li(scratch,
-     Operand(ExternalReference(IsolateAddressId::kHandlerAddress, isolate())));
+  li(scratch, Operand(ExternalReference::Create(
+                  IsolateAddressId::kHandlerAddress, isolate())));
   Sd(a1, MemOperand(scratch));
 }
 
@@ -4838,7 +4838,7 @@ void TurboAssembler::CallRuntimeDelayed(Zone* zone, Runtime::FunctionId fid,
   // should remove this need and make the runtime routine entry code
   // smarter.
   PrepareCEntryArgs(f->nargs);
-  PrepareCEntryFunction(ExternalReference(f, isolate()));
+  PrepareCEntryFunction(ExternalReference::Create(f));
   CallStubDelayed(new (zone) CEntryStub(nullptr, 1, save_doubles));
 }
 
@@ -4857,7 +4857,7 @@ void MacroAssembler::CallRuntime(const Runtime::Function* f, int num_arguments,
   // should remove this need and make the runtime routine entry code
   // smarter.
   PrepareCEntryArgs(num_arguments);
-  PrepareCEntryFunction(ExternalReference(f, isolate()));
+  PrepareCEntryFunction(ExternalReference::Create(f));
   CEntryStub stub(isolate(), 1, save_doubles);
   CallStub(&stub, al, zero_reg, Operand(zero_reg), bd);
 }
@@ -4868,7 +4868,7 @@ void MacroAssembler::TailCallRuntime(Runtime::FunctionId fid) {
   if (function->nargs >= 0) {
     PrepareCEntryArgs(function->nargs);
   }
-  JumpToExternalReference(ExternalReference(fid, isolate()));
+  JumpToExternalReference(ExternalReference::Create(fid));
 }
 
 void MacroAssembler::JumpToExternalReference(const ExternalReference& builtin,
@@ -4901,7 +4901,7 @@ void MacroAssembler::IncrementCounter(StatsCounter* counter, int value,
                                       Register scratch1, Register scratch2) {
   DCHECK_GT(value, 0);
   if (FLAG_native_code_counters && counter->Enabled()) {
-    li(scratch2, Operand(ExternalReference(counter)));
+    li(scratch2, Operand(ExternalReference::Create(counter)));
     Lw(scratch1, MemOperand(scratch2));
     Addu(scratch1, scratch1, Operand(value));
     Sw(scratch1, MemOperand(scratch2));
@@ -4913,7 +4913,7 @@ void MacroAssembler::DecrementCounter(StatsCounter* counter, int value,
                                       Register scratch1, Register scratch2) {
   DCHECK_GT(value, 0);
   if (FLAG_native_code_counters && counter->Enabled()) {
-    li(scratch2, Operand(ExternalReference(counter)));
+    li(scratch2, Operand(ExternalReference::Create(counter)));
     Lw(scratch1, MemOperand(scratch2));
     Subu(scratch1, scratch1, Operand(value));
     Sw(scratch1, MemOperand(scratch2));
@@ -5086,11 +5086,11 @@ void MacroAssembler::EnterExitFrame(bool save_doubles, int stack_space,
   Sd(t8, MemOperand(fp, ExitFrameConstants::kCodeOffset));
 
   // Save the frame pointer and the context in top.
-  li(t8,
-     Operand(ExternalReference(IsolateAddressId::kCEntryFPAddress, isolate())));
+  li(t8, Operand(ExternalReference::Create(IsolateAddressId::kCEntryFPAddress,
+                                           isolate())));
   Sd(fp, MemOperand(t8));
-  li(t8,
-     Operand(ExternalReference(IsolateAddressId::kContextAddress, isolate())));
+  li(t8, Operand(ExternalReference::Create(IsolateAddressId::kContextAddress,
+                                           isolate())));
   Sd(cp, MemOperand(t8));
 
   const int frame_alignment = MacroAssembler::ActivationFrameAlignment();
@@ -5140,18 +5140,18 @@ void MacroAssembler::LeaveExitFrame(bool save_doubles, Register argument_count,
   }
 
   // Clear top frame.
-  li(t8,
-     Operand(ExternalReference(IsolateAddressId::kCEntryFPAddress, isolate())));
+  li(t8, Operand(ExternalReference::Create(IsolateAddressId::kCEntryFPAddress,
+                                           isolate())));
   Sd(zero_reg, MemOperand(t8));
 
   // Restore current context from top and clear it in debug mode.
-  li(t8,
-     Operand(ExternalReference(IsolateAddressId::kContextAddress, isolate())));
+  li(t8, Operand(ExternalReference::Create(IsolateAddressId::kContextAddress,
+                                           isolate())));
   Ld(cp, MemOperand(t8));
 
 #ifdef DEBUG
-  li(t8,
-     Operand(ExternalReference(IsolateAddressId::kContextAddress, isolate())));
+  li(t8, Operand(ExternalReference::Create(IsolateAddressId::kContextAddress,
+                                           isolate())));
   Sd(a3, MemOperand(t8));
 #endif
 
