@@ -16,6 +16,47 @@
       "revId": "98602251afc855386bcc2519528a9454c53d6d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5ed6bf5_4b73dd9c",
+        "filename": "src/identity-map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-04-19T09:12:47Z",
+      "side": 1,
+      "message": "Can you do this as a c++ style cast - the style guide says no to c-style casts: https://google.github.io/styleguide/cppguide.html#Casting",
+      "parentUuid": "19fb3e2a_5685e592",
+      "revId": "98602251afc855386bcc2519528a9454c53d6d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4cb1939_6bbbdf2a",
+        "filename": "test/cctest/test-identity-map.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-04-19T09:12:47Z",
+      "side": 1,
+      "message": "I suggest adding a test that passes a non-null ptr for a failed delete, i.e. check that the return value is false and that the pointer is not changed.",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 1
+      },
+      "revId": "98602251afc855386bcc2519528a9454c53d6d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
