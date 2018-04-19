@@ -57,19 +57,17 @@ void InstructionStream::CreateOffHeapInstructionStream(Isolate* isolate,
   EmbeddedData d = EmbeddedData::FromIsolate(isolate);
 
   const uint32_t page_size = static_cast<uint32_t>(AllocatePageSize());
-  const uint32_t allocated_size = RoundUp(d.size(), page_size);
+  CHECK(IsAligned(d.size(), AllocatePageSize()));
 
-  uint8_t* allocated_bytes = static_cast<uint8_t*>(
-      AllocatePages(GetRandomMmapAddr(), allocated_size, page_size,
-                    PageAllocator::kReadWrite));
+  uint8_t* allocated_bytes = static_cast<uint8_t*>(AllocatePages(
+      GetRandomMmapAddr(), d.size(), page_size, PageAllocator::kReadWrite));
   CHECK_NOT_NULL(allocated_bytes);
 
   std::memcpy(allocated_bytes, d.data(), d.size());
-  CHECK(SetPermissions(allocated_bytes, allocated_size,
-                       PageAllocator::kReadExecute));
+  CHECK(SetPermissions(allocated_bytes, d.size(), PageAllocator::kReadExecute));
 
   *data = allocated_bytes;
-  *size = allocated_size;
+  *size = d.size();
 
   d.Dispose();
 }
