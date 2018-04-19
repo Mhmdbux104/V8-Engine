@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "836e8a43_35813f23",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-19T13:12:15Z",
+      "side": 1,
+      "message": "Can\u0027t we just call {writer.Align(kPointerSize)}, and do the rest of the calculation inside the Align method? That would be way more readable.",
+      "revId": "5d133f04cd39a06e30473426ec9d44841438f268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
