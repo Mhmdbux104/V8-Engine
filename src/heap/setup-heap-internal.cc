@@ -824,6 +824,10 @@ void Heap::CreateInitialObjects() {
   // Initialize builtins constants table.
   set_builtins_constants_table(empty_fixed_array());
 
+  // Initialize the self-reference marker. Its shape does not matter as long as
+  // it's not referenced from anywhere else outside of code generation.
+  set_self_reference_marker(*factory->NewCell(handle(Smi::kZero, isolate())));
+
   // Initialize context slot cache.
   isolate_->context_slot_cache()->Clear();
 
