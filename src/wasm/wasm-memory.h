@@ -113,8 +113,12 @@ class WasmMemoryTracker {
   DISALLOW_COPY_AND_ASSIGN(WasmMemoryTracker);
 };
 
+// try_enable_full_guard_regions indicates whether NewArrayBuffer should attempt
+// to allocate guard regions suitable for trap handling. If address space is not
+// available, it will return a buffer with mini-guards that will require bounds
+// checks.
 MaybeHandle<JSArrayBuffer> NewArrayBuffer(
-    Isolate*, size_t size, bool require_guard_regions,
+    Isolate*, size_t size, bool try_enable_full_guard_regions,
     SharedFlag shared = SharedFlag::kNotShared);
 
 Handle<JSArrayBuffer> SetupArrayBuffer(

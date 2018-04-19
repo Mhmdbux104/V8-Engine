@@ -1023,5 +1023,22 @@ RUNTIME_FUNCTION(Runtime_FreezeWasmLazyCompilation) {
   return isolate->heap()->undefined_value();
 }
 
+RUNTIME_FUNCTION(Runtime_WasmInstanceUsesTrapHandler) {
+  DCHECK_EQ(1, args.length());
+  DisallowHeapAllocation no_gc;
+  CONVERT_ARG_CHECKED(WasmInstanceObject, instance, 0);
+
+  bool use_trap_handler = instance->compiled_module()->use_trap_handler();
+  return isolate->heap()->ToBoolean(use_trap_handler);
+}
+
+RUNTIME_FUNCTION(Runtime_WasmMemoryHasFullGuardRegion) {
+  DCHECK_EQ(1, args.length());
+  DisallowHeapAllocation no_gc;
+  CONVERT_ARG_CHECKED(WasmMemoryObject, memory, 0);
+
+  return isolate->heap()->ToBoolean(memory->has_full_guard_region(isolate));
+}
+
 }  // namespace internal
 }  // namespace v8

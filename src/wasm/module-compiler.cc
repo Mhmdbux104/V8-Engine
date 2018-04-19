@@ -1418,6 +1418,29 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   Factory* factory = isolate_->factory();
 
   //--------------------------------------------------------------------------
+  // Allocate the memory array buffer.
+  //--------------------------------------------------------------------------
+  // We allocate the memory buffer before cloning or reusing the compiled module
+  // so we will know whether we need to recompile with bounds checks.
+  uint32_t initial_pages = module_->initial_pages;
+  (module_->is_wasm() ? counters()->wasm_wasm_min_mem_pages_count()
+                      : counters()->wasm_asm_min_mem_pages_count())
+      ->AddSample(initial_pages);
+
+  if (!memory_.is_null()) {
+    // Set externally passed ArrayBuffer non neuterable.
+    Handle<JSArrayBuffer> memory = memory_.ToHandleChecked();
+    memory->set_is_neuterable(false);
+  } else if (initial_pages > 0 || trap_handler::IsTrapHandlerEnabled()) {
+    // We need to unconditionally create a guard region if using trap handlers,
+    // even when the size is zero to prevent null-derefence issues
+    // (e.g. https://crbug.com/769637).
+    // Allocate memory if the initial size is more than 0 pages.
+    memory_ = AllocateMemory(initial_pages);
+    if (memory_.is_null()) return {};  // failed to allocate memory
+  }
+
+  //--------------------------------------------------------------------------
   // Reuse the compiled module (if no owner), otherwise clone.
   //--------------------------------------------------------------------------
   Handle<FixedArray> export_wrappers;
@@ -1459,6 +1482,21 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     Handle<WeakCell> weak_native_context =
         isolate_->factory()->NewWeakCell(isolate_->native_context());
     compiled_module_->set_weak_native_context(*weak_native_context);
+  }
+  if (module_->is_wasm() && compiled_module_->use_trap_handler()) {
+    // Make sure the memory has suitable guard regions.
+    const WasmMemoryTracker::AllocationData* allocation =
+        isolate_->wasm_engine()->memory_tracker()->FindAllocationData(
+            memory_.ToHandleChecked()->backing_store());
+    CHECK_NOT_NULL(allocation);
+
+    Address allocation_base =
+        reinterpret_cast<Address>(allocation->allocation_base);
+    Address buffer_start = reinterpret_cast<Address>(allocation->buffer_start);
+
+    // TODO(eholk): if this fails, recompile with bounds checks.
+    CHECK_LT(buffer_start + kWasmMaxHeapOffset,
+             allocation_base + allocation->allocation_length);
   }
   base::Optional<wasm::NativeModuleModificationScope>
       native_module_modification_scope;
@@ -1521,31 +1559,6 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   //--------------------------------------------------------------------------
   if (function_table_count > 0) {
     InitializeTables(instance, &code_specialization);
-  }
-
-  //--------------------------------------------------------------------------
-  // Allocate the memory array buffer.
-  //--------------------------------------------------------------------------
-  uint32_t initial_pages = module_->initial_pages;
-  (module_->is_wasm() ? counters()->wasm_wasm_min_mem_pages_count()
-                      : counters()->wasm_asm_min_mem_pages_count())
-      ->AddSample(initial_pages);
-
-  if (!memory_.is_null()) {
-    // Set externally passed ArrayBuffer non neuterable.
-    Handle<JSArrayBuffer> memory = memory_.ToHandleChecked();
-    memory->set_is_neuterable(false);
-
-    DCHECK_IMPLIES(use_trap_handler(), module_->is_asm_js() ||
-                                           memory->is_wasm_memory() ||
-                                           memory->backing_store() == nullptr);
-  } else if (initial_pages > 0 || use_trap_handler()) {
-    // We need to unconditionally create a guard region if using trap handlers,
-    // even when the size is zero to prevent null-derefence issues
-    // (e.g. https://crbug.com/769637).
-    // Allocate memory if the initial size is more than 0 pages.
-    memory_ = AllocateMemory(initial_pages);
-    if (memory_.is_null()) return {};  // failed to allocate memory
   }
 
   //--------------------------------------------------------------------------
@@ -2155,7 +2168,8 @@ Handle<JSArrayBuffer> InstanceBuilder::AllocateMemory(uint32_t num_pages) {
     thrower_->RangeError("Out of memory: wasm memory too large");
     return Handle<JSArrayBuffer>::null();
   }
-  const bool enable_guard_regions = use_trap_handler();
+  // Always try to enable guard regions if the trap handler is enabled.
+  const bool enable_guard_regions = trap_handler::IsTrapHandlerEnabled();
   const bool is_shared_memory =
       module_->has_shared_memory && i::FLAG_experimental_wasm_threads;
   i::SharedFlag shared_flag =
