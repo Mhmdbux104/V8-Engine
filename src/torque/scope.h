@@ -16,6 +16,7 @@ namespace v8 {
 namespace internal {
 namespace torque {
 
+enum BuiltinKind;
 class Builtin;
 class Callable;
 class Declarable;
@@ -33,7 +34,7 @@ class Scope {
                       const Signature& signature);
 
   Builtin* DeclareBuiltin(SourcePosition pos, const std::string& name,
-                          bool java_script, Scope* scope,
+                          BuiltinKind kind, Scope* scope,
                           const Signature& signature);
 
   Runtime* DeclareRuntime(SourcePosition pos, const std::string& name,
