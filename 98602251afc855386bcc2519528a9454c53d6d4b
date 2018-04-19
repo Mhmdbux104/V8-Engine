@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19fb3e2a_5685e592",
+        "filename": "src/identity-map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-19T06:55:33Z",
+      "side": 1,
+      "message": "This cast is only valid if we first cast to a pointer-sized type before casting to the final type. I definitely would\u0027ve preferred `(V)(v)` :(",
+      "revId": "98602251afc855386bcc2519528a9454c53d6d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
