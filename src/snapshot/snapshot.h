@@ -100,16 +100,31 @@ class EmbeddedData final {
     return RoundUp<kCodeAlignment>(InstructionSizeOfBuiltin(i));
   }
 
+  // Verifies the embedded blob's contents and that it matches the current
+  // snapshot.
+  static bool IsValid(Isolate* isolate);
+
   // The layout of the blob is as follows:
   //
-  // [0] offset of instruction stream 0
-  // ... offsets
-  // [N] length of instruction stream 0
-  // ... lengths
-  // ... instruction streams
+  // [0]      hash of the remaining blob
+  // [1]      snapshot magic number
+  // [2]      offset of instruction stream 0
+  // ...      offsets
+  // [N + 2]  length of instruction stream 0
+  // ...      lengths
+  // [2N + 2] instruction streams
+  // ...
 
   static constexpr uint32_t kTableSize = Builtins::builtin_count;
-  static constexpr uint32_t OffsetsOffset() { return 0; }
+  static constexpr uint32_t HashOffset() { return 0; }
+  static constexpr uint32_t HashSize() { return kSizetSize; }
+  static constexpr uint32_t MagicNumberOffset() {
+    return HashOffset() + HashSize();
+  }
+  static constexpr uint32_t MagicNumberSize() { return kUInt32Size; }
+  static constexpr uint32_t OffsetsOffset() {
+    return MagicNumberOffset() + MagicNumberSize();
+  }
   static constexpr uint32_t OffsetsSize() { return kUInt32Size * kTableSize; }
   static constexpr uint32_t LengthsOffset() {
     return OffsetsOffset() + OffsetsSize();
@@ -121,6 +136,15 @@ class EmbeddedData final {
 
  private:
   EmbeddedData(const uint8_t* data, uint32_t size) : data_(data), size_(size) {}
+
+  size_t CreateHash() const;
+  size_t Hash() const {
+    return *reinterpret_cast<const size_t*>(data_ + HashOffset());
+  }
+
+  uint32_t MagicNumber() const {
+    return *reinterpret_cast<const uint32_t*>(data_ + MagicNumberOffset());
+  }
 
   const uint32_t* Offsets() const {
     return reinterpret_cast<const uint32_t*>(data_ + OffsetsOffset());
@@ -170,6 +194,9 @@ class Snapshot : public AllStatic {
 
   // To be implemented by the snapshot source.
   static const v8::StartupData* DefaultSnapshotBlob();
+
+  // Returns the magic number of the currently loaded isolate.
+  static uint32_t GetMagicNumber(Isolate* isolate);
 
   // ---------------- Serialization ----------------
 

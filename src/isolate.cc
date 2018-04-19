@@ -94,6 +94,7 @@ void Isolate::SetEmbeddedBlob(const uint8_t* blob, uint32_t blob_size) {
   embedded_blob_size_ = blob_size;
   current_embedded_blob_.store(blob, std::memory_order_relaxed);
   current_embedded_blob_size_.store(blob_size, std::memory_order_relaxed);
+  DCHECK(EmbeddedData::IsValid(this));
 }
 
 const uint8_t* Isolate::embedded_blob() const { return embedded_blob_; }
