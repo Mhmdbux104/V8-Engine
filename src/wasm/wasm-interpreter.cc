@@ -2316,7 +2316,9 @@ class ThreadImpl {
           maybe_retval.is_null() ? " with exception" : "");
 
     if (maybe_retval.is_null()) {
-      DCHECK(!trap_handler::IsThreadInWasm());
+      if (trap_handler::IsThreadInWasm()) {
+        trap_handler::ClearThreadInWasm();
+      }
       return TryHandleException(isolate);
     }
 
