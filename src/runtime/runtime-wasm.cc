@@ -293,6 +293,7 @@ RUNTIME_FUNCTION(Runtime_WasmStackGuard) {
 }
 
 RUNTIME_FUNCTION_RETURN_PAIR(Runtime_WasmCompileLazy) {
+  ClearThreadInWasmScope wasm_flag(true);
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance_on_stack, 0);
   // TODO(titzer): The location on the stack is not visited by the
