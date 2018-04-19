@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "4cf66322_7b0229cf",
+        "filename": "src/identity-map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-19T14:11:59Z",
+      "side": 1,
+      "message": "Done for the inner cast to intptr_t.\n\nFor the outer cast to V, this doesn\u0027t work. reinterpret_cast complains for intptr_t -\u003e uint32_t, static_cast complains for intptr_t -\u003e void*.",
+      "parentUuid": "c5ed6bf5_4b73dd9c",
+      "revId": "98602251afc855386bcc2519528a9454c53d6d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4cb1939_6bbbdf2a",
         "filename": "test/cctest/test-identity-map.cc",
         "patchSetId": 1
@@ -57,6 +75,30 @@
       "revId": "98602251afc855386bcc2519528a9454c53d6d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffc77e0e_a0809c76",
+        "filename": "test/cctest/test-identity-map.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-19T14:11:59Z",
+      "side": 1,
+      "message": "Done, and changed the implementation to guarantee this property (although we don\u0027t make claims about what happens to \u0027deleted_value\u0027 argument in case nothing is deleted).",
+      "parentUuid": "e4cb1939_6bbbdf2a",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 1
+      },
+      "revId": "98602251afc855386bcc2519528a9454c53d6d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
