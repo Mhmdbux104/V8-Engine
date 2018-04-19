@@ -22,6 +22,30 @@
       "revId": "16210a1f148c616dce7c58455e5c090613708135",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0144813_d40e5e4d",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-04-19T18:08:53Z",
+      "side": 1,
+      "message": "RETURN_ON_EXCEPTION: I see, Done.\n\nYes!  This path is already covered by \"cctest/test-accessors/ObjectSetLazyDataProperty\", I checked that it fails if we don\u0027t replace.",
+      "parentUuid": "19c46164_a72e4d40",
+      "range": {
+        "startLine": 1515,
+        "startChar": 5,
+        "endLine": 1518,
+        "endChar": 63
+      },
+      "revId": "16210a1f148c616dce7c58455e5c090613708135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
