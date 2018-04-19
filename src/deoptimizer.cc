@@ -1412,6 +1412,122 @@ Builtins::Name Deoptimizer::TrampolineForBuiltinContinuation(
   UNREACHABLE();
 }
 
+struct RegisterValue {
+  Object* raw_value_;
+  TranslatedFrame::iterator iterator_;
+};
+
+class FrameWriter {
+ public:
+  static const int NO_INPUT_INDEX = -1;
+  FrameWriter(Deoptimizer* deoptimizer, FrameDescription* frame,
+              CodeTracer::Scope* trace_scope)
+      : deoptimizer_(deoptimizer),
+        frame_(frame),
+        trace_scope_(trace_scope),
+        last_offset_(frame->GetFrameSize()) {}
+
+  void WriteNextValue(intptr_t value, const char* debug_hint_string,
+                      int input_index = NO_INPUT_INDEX) {
+    CHECK_GE(last_offset_, 0);
+    last_offset_ -= kPointerSize;
+    frame_->SetFrameSlot(last_offset_, value);
+
+    if (trace_scope_ != nullptr) {
+      DebugPrintOutputSlot(value, last_offset_, debug_hint_string);
+    }
+  }
+
+  void WriteNextRawObject(Object* obj, const char* debug_hint_string,
+                          int input_index = NO_INPUT_INDEX) {
+    intptr_t value = reinterpret_cast<intptr_t>(obj);
+    WriteNextValue(value, debug_hint_string);
+
+    if (trace_scope_ != nullptr) {
+      obj->ShortPrint(trace_scope_->file());
+      if (input_index != NO_INPUT_INDEX) {
+        PrintF(trace_scope_->file(), "  (input #%d)\n", input_index);
+      } else {
+        PrintF(trace_scope_->file(), "\n");
+      }
+    }
+  }
+
+  void WriteCallerPc(intptr_t pc) {
+    last_offset_ -= kPCOnStackSize;
+    frame_->SetCallerPc(last_offset_, pc);
+    DebugPrintOutputSlot(pc, last_offset_, "caller's pc\n");
+  }
+
+  void WriteCallerFp(intptr_t fp) {
+    last_offset_ -= kFPOnStackSize;
+    frame_->SetCallerFp(last_offset_, fp);
+    DebugPrintOutputSlot(fp, last_offset_, "caller's fp\n");
+  }
+
+  void WriteCallerConstantPool(intptr_t cp) {
+    last_offset_ -= kPointerSize;
+    frame_->SetCallerFp(last_offset_, cp);
+    DebugPrintOutputSlot(cp, last_offset_, "caller's constant_pool\n");
+  }
+
+  void WriteNextTranslatedValueAndAdvance(
+      TranslatedFrame::iterator* iterator, int* input_index,
+      const char* debug_hint_string = nullptr,
+      Address output_address_for_materialization = kNullAddress) {
+    Object* obj = (*iterator)->GetRawValue();
+
+    WriteNextRawObject(obj, debug_hint_string, *input_index);
+
+    Address output_address =
+        static_cast<Address>(frame_->GetTop()) + last_offset_;
+    if (output_address_for_materialization == kNullAddress) {
+      output_address_for_materialization = output_address;
+    }
+    deoptimizer_->QueueValueForTranslation(output_address_for_materialization,
+                                           obj, *iterator);
+
+    (*iterator)++;
+    (*input_index)++;
+  }
+
+  void WriteNextTranslatedRegisterValue(
+      const RegisterValue& reg_value, const char* debug_hint_string = nullptr,
+      Address output_address_for_materialization = kNullAddress) {
+    Object* obj = reg_value.raw_value_;
+
+    WriteNextRawObject(obj, debug_hint_string);
+
+    Address output_address =
+        static_cast<Address>(frame_->GetTop()) + last_offset_;
+    if (output_address_for_materialization == kNullAddress) {
+      output_address_for_materialization = output_address;
+    }
+    deoptimizer_->QueueValueForTranslation(output_address_for_materialization,
+                                           obj, reg_value.iterator_);
+  }
+
+  void DebugPrintOutputSlot(intptr_t value, unsigned output_offset,
+                            const char* debug_hint_string) {
+    if (trace_scope_ != nullptr) {
+      Address output_address =
+          static_cast<Address>(frame_->GetTop()) + output_offset;
+      PrintF(trace_scope_->file(),
+             "    0x%08" V8PRIxPTR ": [top + %d] <- 0x%08" V8PRIxPTR " ;  %s",
+             output_address, output_offset, value,
+             debug_hint_string == nullptr ? "" : debug_hint_string);
+    }
+  }
+
+  unsigned last_offset() const { return last_offset_; }
+
+ private:
+  Deoptimizer* deoptimizer_;
+  FrameDescription* frame_;
+  CodeTracer::Scope* trace_scope_;
+  unsigned last_offset_;
+};
+
 // BuiltinContinuationFrames capture the machine state that is expected as input
 // to a builtin, including both input register values and stack parameters. When
 // the frame is reactivated (i.e. the frame below it returns), a
@@ -1562,6 +1678,7 @@ void Deoptimizer::DoComputeBuiltinContinuation(
   FrameDescription* output_frame = new (output_frame_size)
       FrameDescription(output_frame_size, stack_param_count);
   output_[frame_index] = output_frame;
+  FrameWriter frame_writer(this, output_frame, trace_scope_);
 
   // The top address of the frame is computed from the previous frame's top and
   // this frame's size.
@@ -1576,32 +1693,23 @@ void Deoptimizer::DoComputeBuiltinContinuation(
   // Get the possible JSFunction for the case that this is a
   // JavaScriptBuiltinContinuationFrame, which needs the JSFunction pointer
   // like a normal JavaScriptFrame.
-  intptr_t maybe_function =
+  const intptr_t maybe_function =
       reinterpret_cast<intptr_t>(value_iterator->GetRawValue());
   ++input_index;
   ++value_iterator;
 
-  struct RegisterValue {
-    Object* raw_value_;
-    TranslatedFrame::iterator iterator_;
-  };
   std::vector<RegisterValue> register_values;
   int total_registers = config->num_general_registers();
   register_values.resize(total_registers, {Smi::kZero, value_iterator});
 
-  intptr_t value;
-
-  unsigned output_frame_offset = output_frame_size;
   if (ShouldPadArguments(stack_param_count)) {
-    output_frame_offset -= kPointerSize;
-    WriteValueToOutput(isolate()->heap()->the_hole_value(), 0, frame_index,
-                       output_frame_offset, "padding ");
+    frame_writer.WriteNextRawObject(isolate()->heap()->the_hole_value(),
+                                    "padding ");
   }
 
   for (int i = 0; i < translated_stack_parameters; ++i) {
-    output_frame_offset -= kPointerSize;
-    WriteTranslatedValueToOutput(&value_iterator, &input_index, frame_index,
-                                 output_frame_offset);
+    frame_writer.WriteNextTranslatedValueAndAdvance(&value_iterator,
+                                                    &input_index);
   }
 
   switch (mode) {
@@ -1610,29 +1718,27 @@ void Deoptimizer::DoComputeBuiltinContinuation(
     case BuiltinContinuationMode::JAVASCRIPT:
       break;
     case BuiltinContinuationMode::JAVASCRIPT_WITH_CATCH: {
-      output_frame_offset -= kPointerSize;
-      WriteValueToOutput(isolate()->heap()->the_hole_value(), input_index,
-                         frame_index, output_frame_offset,
-                         "placeholder for exception on lazy deopt ");
+      frame_writer.WriteNextRawObject(
+          isolate()->heap()->the_hole_value(),
+          "placeholder for exception on lazy deopt ");
     } break;
     case BuiltinContinuationMode::JAVASCRIPT_HANDLE_EXCEPTION: {
-      output_frame_offset -= kPointerSize;
       intptr_t accumulator_value =
           input_->GetRegister(kInterpreterAccumulatorRegister.code());
-      WriteValueToOutput(reinterpret_cast<Object*>(accumulator_value), 0,
-                         frame_index, output_frame_offset,
-                         "exception (from accumulator)");
+      frame_writer.WriteNextRawObject(
+          reinterpret_cast<Object*>(accumulator_value),
+          "exception (from accumulator)");
     } break;
   }
 
   if (must_handle_result) {
-    output_frame_offset -= kPointerSize;
-    WriteValueToOutput(isolate()->heap()->the_hole_value(), input_index,
-                       frame_index, output_frame_offset,
-                       "placeholder for return result on lazy deopt ");
+    frame_writer.WriteNextRawObject(
+        isolate()->heap()->the_hole_value(),
+        "placeholder for return result on lazy deopt ");
   }
 
-  DCHECK_EQ(output_frame_offset, output_frame->GetLastArgumentSlotOffset());
+  DCHECK_EQ(output_frame->GetLastArgumentSlotOffset(),
+            frame_writer.last_offset());
 
   for (int i = 0; i < register_parameter_count; ++i) {
     Object* object = value_iterator->GetRawValue();
@@ -1648,7 +1754,7 @@ void Deoptimizer::DoComputeBuiltinContinuation(
   // set (it was automatically added at the end of the FrameState by the
   // instruction selector).
   Object* context = value_iterator->GetRawValue();
-  value = reinterpret_cast<intptr_t>(context);
+  const intptr_t value = reinterpret_cast<intptr_t>(context);
   const RegisterValue context_register_value = {context, value_iterator};
   register_values[kContextRegister.code()] = context_register_value;
   output_frame->SetContext(value);
@@ -1657,98 +1763,57 @@ void Deoptimizer::DoComputeBuiltinContinuation(
   ++value_iterator;
 
   // Set caller's PC (JSFunction continuation).
-  output_frame_offset -= kPCOnStackSize;
-  if (is_bottommost) {
-    value = caller_pc_;
-  } else {
-    value = output_[frame_index - 1]->GetPc();
-  }
-  output_frame->SetCallerPc(output_frame_offset, value);
-  DebugPrintOutputSlot(value, frame_index, output_frame_offset,
-                       "caller's pc\n");
+  const intptr_t caller_pc =
+      is_bottommost ? caller_pc_ : output_[frame_index - 1]->GetPc();
+  frame_writer.WriteCallerPc(caller_pc);
 
   // Read caller's FP from the previous frame, and set this frame's FP.
-  output_frame_offset -= kFPOnStackSize;
-  if (is_bottommost) {
-    value = caller_fp_;
-  } else {
-    value = output_[frame_index - 1]->GetFp();
-  }
-  output_frame->SetCallerFp(output_frame_offset, value);
-  const intptr_t fp_value = top_address + output_frame_offset;
-  output_frame->SetFp(fp_value);
-  DebugPrintOutputSlot(value, frame_index, output_frame_offset,
-                       "caller's fp\n");
+  const intptr_t caller_fp =
+      is_bottommost ? caller_fp_ : output_[frame_index - 1]->GetFp();
+  frame_writer.WriteCallerFp(caller_fp);
 
-  DCHECK_EQ(output_frame_size_above_fp, output_frame_offset);
+  const intptr_t fp_value = top_address + frame_writer.last_offset();
+  output_frame->SetFp(fp_value);
+
+  DCHECK_EQ(output_frame_size_above_fp, frame_writer.last_offset());
 
   if (FLAG_enable_embedded_constant_pool) {
     // Read the caller's constant pool from the previous frame.
-    output_frame_offset -= kPointerSize;
-    if (is_bottommost) {
-      value = caller_constant_pool_;
-    } else {
-      value = output_[frame_index - 1]->GetConstantPool();
-    }
-    output_frame->SetCallerConstantPool(output_frame_offset, value);
-    DebugPrintOutputSlot(value, frame_index, output_frame_offset,
-                         "caller's constant_pool\n");
+    const intptr_t caller_cp =
+        is_bottommost ? caller_constant_pool_
+                      : output_[frame_index - 1]->GetConstantPool();
+    frame_writer.WriteCallerConstantPool(caller_cp);
   }
 
   // A marker value is used in place of the context.
-  output_frame_offset -= kPointerSize;
-  intptr_t marker =
+  const intptr_t marker =
       StackFrame::TypeToMarker(BuiltinContinuationModeToFrameType(mode));
+  frame_writer.WriteNextValue(marker,
+                              "context (builtin continuation sentinel)\n");
 
-  output_frame->SetFrameSlot(output_frame_offset, marker);
-  DebugPrintOutputSlot(marker, frame_index, output_frame_offset,
-                       "context (builtin continuation sentinel)\n");
-
-  output_frame_offset -= kPointerSize;
-  value = BuiltinContinuationModeIsJavaScript(mode) ? maybe_function : 0;
-  output_frame->SetFrameSlot(output_frame_offset, value);
-  DebugPrintOutputSlot(
-      value, frame_index, output_frame_offset,
-      BuiltinContinuationModeIsJavaScript(mode) ? "JSFunction\n" : "unused\n");
+  if (BuiltinContinuationModeIsJavaScript(mode)) {
+    frame_writer.WriteNextValue(maybe_function, "JSFunction\n");
+  } else {
+    frame_writer.WriteNextValue(0, "unused\n");
+  }
 
   // The delta from the SP to the FP; used to reconstruct SP in
   // Isolate::UnwindAndFindHandler.
-  output_frame_offset -= kPointerSize;
-  value = reinterpret_cast<intptr_t>(Smi::FromInt(output_frame_size_above_fp));
-  output_frame->SetFrameSlot(output_frame_offset, value);
-  DebugPrintOutputSlot(value, frame_index, output_frame_offset,
-                       "frame height at deoptimization\n");
+  frame_writer.WriteNextRawObject(Smi::FromInt(output_frame_size_above_fp),
+                                  "frame height at deoptimization\n");
 
   // The context even if this is a stub contininuation frame. We can't use the
   // usual context slot, because we must store the frame marker there.
-  output_frame_offset -= kPointerSize;
-  value = reinterpret_cast<intptr_t>(context);
-  output_frame->SetFrameSlot(output_frame_offset, value);
-  DebugPrintOutputSlot(value, frame_index, output_frame_offset,
-                       "builtin JavaScript context\n");
-  if (context == isolate_->heap()->arguments_marker()) {
-    Address output_address =
-        static_cast<Address>(output_[frame_index]->GetTop()) +
-        output_frame_offset;
-    values_to_materialize_.push_back(
-        {output_address, context_register_value.iterator_});
-  }
+  frame_writer.WriteNextTranslatedRegisterValue(context_register_value,
+                                                "builtin JavaScript context\n");
 
   // The builtin to continue to.
-  output_frame_offset -= kPointerSize;
-  value = reinterpret_cast<intptr_t>(builtin);
-  output_frame->SetFrameSlot(output_frame_offset, value);
-  DebugPrintOutputSlot(value, frame_index, output_frame_offset,
-                       "builtin address\n");
+  frame_writer.WriteNextRawObject(builtin, "builtin address\n");
 
   for (int i = 0; i < allocatable_register_count; ++i) {
-    output_frame_offset -= kPointerSize;
     int code = config->GetAllocatableGeneralCode(i);
-    Object* object = register_values[code].raw_value_;
-    value = reinterpret_cast<intptr_t>(object);
-    output_frame->SetFrameSlot(output_frame_offset, value);
+    ScopedVector<char> str(128);
     if (trace_scope_ != nullptr) {
-      ScopedVector<char> str(128);
       if (BuiltinContinuationModeIsJavaScript(mode) &&
           code == kJavaScriptCallArgCountRegister.code()) {
         SNPrintF(
@@ -1759,46 +1824,36 @@ void Deoptimizer::DoComputeBuiltinContinuation(
         SNPrintF(str, "builtin register argument %s\n",
                  config->GetGeneralRegisterName(code));
       }
-      DebugPrintOutputSlot(value, frame_index, output_frame_offset,
-                           str.start());
     }
-    if (object == isolate_->heap()->arguments_marker()) {
-      Address output_address =
-          static_cast<Address>(output_[frame_index]->GetTop()) +
-          output_frame_offset;
-      values_to_materialize_.push_back(
-          {output_address, register_values[code].iterator_});
-    }
+    frame_writer.WriteNextTranslatedRegisterValue(register_values[code],
+                                                  str.start());
   }
 
   // Some architectures must pad the stack frame with extra stack slots
   // to ensure the stack frame is aligned.
   for (int i = 0; i < padding_slot_count; ++i) {
-    output_frame_offset -= kPointerSize;
-    WriteValueToOutput(isolate()->heap()->the_hole_value(), 0, frame_index,
-                       output_frame_offset, "padding ");
+    frame_writer.WriteNextRawObject(isolate()->heap()->the_hole_value(),
+                                    "padding ");
   }
 
   if (is_topmost) {
     if (PadTopOfStackRegister()) {
-      output_frame_offset -= kPointerSize;
-      WriteValueToOutput(isolate()->heap()->the_hole_value(), 0, frame_index,
-                         output_frame_offset, "padding ");
+      frame_writer.WriteNextRawObject(isolate()->heap()->the_hole_value(),
+                                      "padding ");
     }
     // Ensure the result is restored back when we return to the stub.
-    output_frame_offset -= kPointerSize;
-    Register result_reg = kReturnRegister0;
+
     if (must_handle_result) {
-      value = input_->GetRegister(result_reg.code());
+      Register result_reg = kReturnRegister0;
+      frame_writer.WriteNextValue(input_->GetRegister(result_reg.code()),
+                                  "callback result\n");
     } else {
-      value = reinterpret_cast<intptr_t>(isolate()->heap()->undefined_value());
+      frame_writer.WriteNextRawObject(isolate()->heap()->undefined_value(),
+                                      "callback result\n");
     }
-    output_frame->SetFrameSlot(output_frame_offset, value);
-    DebugPrintOutputSlot(value, frame_index, output_frame_offset,
-                         "callback result\n");
   }
 
-  CHECK_EQ(0u, output_frame_offset);
+  CHECK_EQ(0u, frame_writer.last_offset());
 
   // Clear the context register. The context might be a de-materialized object
   // and will be materialized by {Runtime_NotifyDeoptimized}. For additional
@@ -1861,6 +1916,13 @@ void Deoptimizer::MaterializeHeapObjects() {
       static_cast<Address>(stack_fp_));
 }
 
+void Deoptimizer::QueueValueForTranslation(
+    Address output_address, Object* obj,
+    const TranslatedFrame::iterator& iterator) {
+  if (obj == isolate_->heap()->arguments_marker()) {
+    values_to_materialize_.push_back({output_address, iterator});
+  }
+}
 
 void Deoptimizer::WriteTranslatedValueToOutput(
     TranslatedFrame::iterator* iterator, int* input_index, int frame_index,
