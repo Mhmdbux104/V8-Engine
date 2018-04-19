@@ -178,6 +178,7 @@ class Callable : public Declarable {
   }
   void IncrementReturns() { ++returns_; }
   bool HasReturns() const { return returns_; }
+  // bool HasVarArgs() const { return signature_.parameter_types.var_args; }
 
  private:
   std::string name_;
@@ -216,17 +217,21 @@ class MacroList : public Declarable {
   std::vector<Macro*> list_;
 };
 
+enum BuiltinKind { kStub = 0, kFixedArgsJavaScript, kVarArgsJavaScript };
+
 class Builtin : public Callable {
  public:
-  Builtin(const std::string& name, bool java_script, Scope* scope,
+  Builtin(const std::string& name, BuiltinKind kind, Scope* scope,
           const Signature& signature)
-      : Callable(Declarable::kBuiltin, name, scope, signature),
-        java_script_(java_script) {}
+      : Callable(Declarable::kBuiltin, name, scope, signature), kind_(kind) {}
   DECLARE_DECLARABLE_BOILERPLATE(Builtin, builtin);
-  bool IsJavaScript() const { return java_script_; }
+  BuiltinKind kind() const { return kind_; }
+  bool IsStub() const { return kind_ == kStub; }
+  bool IsVarArgsJavaScript() const { return kind_ == kVarArgsJavaScript; }
+  bool IsFixedArgsJavaScript() const { return kind_ == kFixedArgsJavaScript; }
 
  private:
-  bool java_script_;
+  BuiltinKind kind_;
 };
 
 class Runtime : public Callable {
