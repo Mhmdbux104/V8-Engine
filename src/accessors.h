@@ -110,6 +110,10 @@ class Accessors : public AllStatic {
   static bool IsJSObjectFieldAccessor(Handle<Map> map, Handle<Name> name,
                                       FieldIndex* field_index);
 
+  static MaybeHandle<Object> ReplaceAccessorWithDataProperty(
+      Isolate* isolate, Handle<Object> receiver, Handle<JSObject> holder,
+      Handle<Name> name, Handle<Object> value);
+
   // Create an AccessorInfo. The setter is optional (can be nullptr).
   //
   // Note that the type of setter is AccessorNameBooleanSetterCallback instead

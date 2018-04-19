@@ -1509,9 +1509,12 @@ MaybeHandle<Object> Object::GetPropertyWithAccessor(LookupIterator* it) {
     if (result.is_null()) return isolate->factory()->undefined_value();
     Handle<Object> reboxed_result = handle(*result, isolate);
     if (info->replace_on_access() && receiver->IsJSReceiver()) {
-      args.CallAccessorSetter(
-          isolate->factory()->reconfigure_to_data_property_accessor(), name,
-          result);
+      MaybeHandle<Object> replace_result =
+          Accessors::ReplaceAccessorWithDataProperty(isolate, receiver, holder,
+                                                     name, result);
+      if (replace_result.is_null()) {
+        isolate->OptionalRescheduleException(false);
+      }
       RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate, Object);
     }
     return reboxed_result;
