@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "949c74ba_a745b57b",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-19T14:32:57Z",
+      "side": 1,
+      "message": "Added DCHECK_EQ(old_len, src-\u003elength());\n\nand DCHECK(!src-\u003eIsTransitionArray());  // Compacted by GC, this code doesn\u0027t work.",
+      "parentUuid": "f5812228_0983966b",
+      "range": {
+        "startLine": 1883,
+        "startChar": 2,
+        "endLine": 1883,
+        "endChar": 62
+      },
+      "revId": "714ca3652dad80e49898ed834276e1a011e38ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30d66c13_0d85ca99",
         "filename": "src/transitions.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "714ca3652dad80e49898ed834276e1a011e38ae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a65cad0b_540e0459",
+        "filename": "src/transitions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-19T14:32:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30d66c13_0d85ca99",
+      "range": {
+        "startLine": 322,
+        "startChar": 9,
+        "endLine": 322,
+        "endChar": 42
+      },
+      "revId": "714ca3652dad80e49898ed834276e1a011e38ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
