@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a8883de2_ba6fa5f9",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-19T13:46:07Z",
+      "side": 1,
+      "message": "Please remove this method, and do the {RoundUp} in {GetCodeHeaderSize} already.",
+      "revId": "5d133f04cd39a06e30473426ec9d44841438f268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "836e8a43_35813f23",
         "filename": "src/wasm/wasm-serialization.cc",
         "patchSetId": 3
