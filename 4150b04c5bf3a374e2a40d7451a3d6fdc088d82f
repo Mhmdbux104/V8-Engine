@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f202e5a3_7b576b1b",
+        "filename": "luci-milo-dev.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-04-19T08:36:20Z",
+      "side": 1,
+      "message": "This is copied from luci-milo.cfg. Eventually it will get out of sync with it, but that\u0027s okay, since it\u0027s only for dev version of Milo. We can update it as needed for development purposes.",
+      "revId": "4150b04c5bf3a374e2a40d7451a3d6fdc088d82f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
