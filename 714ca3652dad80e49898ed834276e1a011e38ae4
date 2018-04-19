@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5812228_0983966b",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-19T13:44:19Z",
+      "side": 1,
+      "message": "DCHECK(old_len, src-\u003elength()) after potential GC or reload the old_len. The current code does not work for TransitionArrays (which are WeakFixedArrays) because they are truncated during GC.",
+      "range": {
+        "startLine": 1883,
+        "startChar": 2,
+        "endLine": 1883,
+        "endChar": 62
+      },
+      "revId": "714ca3652dad80e49898ed834276e1a011e38ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30d66c13_0d85ca99",
+        "filename": "src/transitions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-19T13:44:19Z",
+      "side": 1,
+      "message": "This silently accepts undefined values in contrast to the old code which would crash.\nLet\u0027s add a DCHECK that the value is actually a map (or weak value).",
+      "range": {
+        "startLine": 322,
+        "startChar": 9,
+        "endLine": 322,
+        "endChar": 42
+      },
+      "revId": "714ca3652dad80e49898ed834276e1a011e38ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
