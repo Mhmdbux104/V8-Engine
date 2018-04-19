@@ -10,6 +10,7 @@
 #include "src/ast/ast.h"
 #include "src/base/bits.h"
 #include "src/bootstrapper.h"
+#include "src/builtins/constants-table-builder.h"
 #include "src/compiler.h"
 #include "src/conversions.h"
 #include "src/interpreter/interpreter.h"
@@ -2407,7 +2408,14 @@ Handle<Code> Factory::NewCode(
 
   // Allow self references to created code object by patching the handle to
   // point to the newly allocated Code object.
-  if (!self_ref.is_null()) *(self_ref.location()) = *code;
+  if (!self_ref.is_null()) {
+    DCHECK_EQ(isolate()->heap()->self_reference_marker(), *self_ref);
+#ifdef V8_EMBEDDED_BUILTINS
+    auto builder = isolate()->builtins_constants_table_builder();
+    if (builder != nullptr) builder->PatchSelfReference(self_ref, code);
+#endif  // V8_EMBEDDED_BUILTINS
+    *(self_ref.location()) = *code;
+  }
 
   // Migrate generated code.
   // The generated code can contain Object** values (typically from handles)
