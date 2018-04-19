@@ -54,6 +54,14 @@ class Writer {
   }
   Vector<byte> current_buffer() const { return buffer_; }
 
+  void Align(size_t value) {
+    if (FLAG_wasm_trace_serialization) {
+      OFStream os(stdout);
+      os << "wrote padding, sized: " << value << std::endl;
+    }
+    buffer_ = buffer_ + value;
+  }
+
  private:
   Vector<byte> buffer_;
 };
@@ -93,6 +101,14 @@ class Reader {
   }
 
   Vector<const byte> current_buffer() const { return buffer_; }
+
+  void Align(size_t value) {
+    if (FLAG_wasm_trace_serialization) {
+      OFStream os(stdout);
+      os << "read padding, sized: " << value << std::endl;
+    }
+    buffer_ = buffer_ + value;
+  }
 
  private:
   Vector<const byte> buffer_;
@@ -164,6 +180,7 @@ class V8_EXPORT_PRIVATE NativeModuleSerializer {
  private:
   size_t MeasureHeader() const;
   static size_t GetCodeHeaderSize();
+  static size_t GetRoundedCodeHeaderSize();
   size_t MeasureCode(const WasmCode*) const;
   size_t MeasureCopiedStubs() const;
 
@@ -197,6 +214,9 @@ class V8_EXPORT_PRIVATE NativeModuleDeserializer {
   bool Read(Vector<const byte>);
 
  private:
+  static size_t GetCodeHeaderSize();
+  static size_t GetRoundedCodeHeaderSize();
+
   void ExpectHeader();
   void Expect(size_t size);
   bool ReadHeader();
@@ -265,11 +285,15 @@ size_t NativeModuleSerializer::GetCodeHeaderSize() {
          sizeof(WasmCode::Tier);  // tier
 }
 
+size_t NativeModuleSerializer::GetRoundedCodeHeaderSize() {
+  return RoundUp(GetCodeHeaderSize(), sizeof(size_t));
+}
+
 size_t NativeModuleSerializer::MeasureCode(const WasmCode* code) const {
-  return GetCodeHeaderSize() + code->instructions().size() +  // code
-         code->reloc_info().size() +                          // reloc info
-         code->source_positions().size() +                    // source pos.
-         code->protected_instructions().size() *              // protected inst.
+  return GetRoundedCodeHeaderSize() + code->instructions().size() +  // code
+         code->reloc_info().size() +              // reloc info
+         code->source_positions().size() +        // source pos.
+         code->protected_instructions().size() *  // protected inst.
              sizeof(trap_handler::ProtectedInstructionData);
 }
 
@@ -358,6 +382,9 @@ void NativeModuleSerializer::BufferCodeInAllocatedScratch(
   writer.Write(code->source_positions().size());
   writer.Write(code->protected_instructions().size());
   writer.Write(code->tier());
+  if (GetRoundedCodeHeaderSize() - GetCodeHeaderSize()) {
+    writer.Align(GetRoundedCodeHeaderSize() - GetCodeHeaderSize());
+  }
   // next is the code, which we have to reloc.
   byte* serialized_code_start = writer.current_buffer().start();
   // write the code and everything else
@@ -496,6 +523,23 @@ NativeModuleDeserializer::NativeModuleDeserializer(Isolate* isolate,
                                                    NativeModule* native_module)
     : isolate_(isolate), native_module_(native_module) {}
 
+size_t NativeModuleDeserializer::GetCodeHeaderSize() {
+  return sizeof(size_t) +         // size of this section
+         sizeof(size_t) +         // offset of constant pool
+         sizeof(size_t) +         // offset of safepoint table
+         sizeof(size_t) +         // offset of handler table
+         sizeof(uint32_t) +       // stack slots
+         sizeof(size_t) +         // code size
+         sizeof(size_t) +         // reloc size
+         sizeof(size_t) +         // source positions size
+         sizeof(size_t) +         // protected instructions size
+         sizeof(WasmCode::Tier);  // tier
+}
+
+size_t NativeModuleDeserializer::GetRoundedCodeHeaderSize() {
+  return RoundUp(GetCodeHeaderSize(), sizeof(size_t));
+}
+
 void NativeModuleDeserializer::Expect(size_t size) {
   scratch_.resize(size);
   current_expectation_ = size;
@@ -555,6 +599,9 @@ bool NativeModuleDeserializer::ReadCode() {
   size_t source_position_size = reader.Read<size_t>();
   size_t protected_instructions_size = reader.Read<size_t>();
   WasmCode::Tier tier = reader.Read<WasmCode::Tier>();
+  if (GetRoundedCodeHeaderSize() - GetCodeHeaderSize()) {
+    reader.Align(GetRoundedCodeHeaderSize() - GetCodeHeaderSize());
+  }
 
   std::shared_ptr<ProtectedInstructions> protected_instructions(
       new ProtectedInstructions(protected_instructions_size));
