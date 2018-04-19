@@ -68,15 +68,16 @@ void HandleScope::CloseScope(Isolate* isolate,
 
   std::swap(current->next, prev_next);
   current->level--;
+  Object** limit = prev_next;
   if (current->limit != prev_limit) {
     current->limit = prev_limit;
+    limit = prev_limit;
     DeleteExtensions(isolate);
-#ifdef ENABLE_HANDLE_ZAPPING
-    ZapRange(current->next, prev_limit);
-  } else {
-    ZapRange(current->next, prev_next);
-#endif
   }
+#ifdef ENABLE_HANDLE_ZAPPING
+  ZapRange(current->next, limit);
+#endif
+  ASAN_POISON_MEMORY_REGION(current->next, limit);
 }
 
 

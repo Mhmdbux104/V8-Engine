@@ -157,6 +157,11 @@ V8_INLINE Dest bit_cast(Source const& source) {
 #endif
 #endif
 
+#if !V8_USE_ADDRESS_SANITIZER
+#define ASAN_POISON_MEMORY_REGION(start, size) USE(start, size)
+#define ASAN_UNPOISON_MEMORY_REGION(start, size) USE(start, size)
+#endif  // !V8_USE_ADDRESS_SANITIZER
+
 // Define DISABLE_ASAN macros.
 #ifdef V8_USE_ADDRESS_SANITIZER
 #define DISABLE_ASAN __attribute__((no_sanitize_address))
