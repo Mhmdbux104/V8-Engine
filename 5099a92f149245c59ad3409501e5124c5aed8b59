@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0efc35fa_cd897850",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-19T23:29:12Z",
+      "side": 1,
+      "message": "This seems really hacky. Please add a comment that we only do this here because this is only used in Array.sort.",
+      "range": {
+        "startLine": 352,
+        "startChar": 4,
+        "endLine": 352,
+        "endChar": 20
+      },
+      "revId": "5099a92f149245c59ad3409501e5124c5aed8b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
