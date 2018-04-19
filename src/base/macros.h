@@ -43,6 +43,12 @@ template <typename T, size_t N>
 char (&ArraySizeHelper(const T (&array)[N]))[N];
 #endif
 
+// implicit_cast<A>(x) triggers an implicit cast from {x} to type {A}. This is
+// useful in situations where static_cast<A>(x) would do too much.
+template <class A>
+V8_INLINE A implicit_cast(A&& x) {
+  return std::forward<A>(x);
+}
 
 // bit_cast<Dest,Source> is a template function that implements the
 // equivalent of "*reinterpret_cast<Dest*>(&source)".  We need this in
@@ -154,6 +160,13 @@ V8_INLINE Dest bit_cast(Source const& source) {
 #if defined(__has_feature)
 #if __has_feature(address_sanitizer)
 #define V8_USE_ADDRESS_SANITIZER 1
+#endif
+#endif
+
+// Define V8_USE_ADDRESS_SANITIZER macros.
+#if defined(__has_feature)
+#if __has_feature(memeory_sanitizer)
+#define V8_USE_MEMORY_SANITIZER 1
 #endif
 #endif
 
