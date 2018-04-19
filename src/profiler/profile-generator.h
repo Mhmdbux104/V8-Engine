@@ -85,7 +85,7 @@ class CodeEntry {
   }
 
   uint32_t GetHash() const;
-  bool IsSameFunctionAs(CodeEntry* entry) const;
+  bool IsSameFunctionAs(const CodeEntry* entry) const;
 
   int GetSourceLine(int pc_offset) const;
 
@@ -199,21 +199,27 @@ class ProfileNode {
 
   void Print(int indent);
 
+  struct CodeEntryComparator {
+    bool operator()(CodeEntry* entry1, CodeEntry* entry2) const {
+      if (entry1->IsSameFunctionAs(entry2)) {
+        return false;
+      } else {
+        return entry1 < entry2;
+      }
+    }
+  };
   static bool CodeEntriesMatch(void* entry1, void* entry2) {
     return reinterpret_cast<CodeEntry*>(entry1)
         ->IsSameFunctionAs(reinterpret_cast<CodeEntry*>(entry2));
   }
 
  private:
-  static uint32_t CodeEntryHash(CodeEntry* entry) { return entry->GetHash(); }
-
   static bool LineTickMatch(void* a, void* b) { return a == b; }
 
   ProfileTree* tree_;
   CodeEntry* entry_;
   unsigned self_ticks_;
-  // Mapping from CodeEntry* to ProfileNode*
-  base::CustomMatcherHashMap children_;
+  std::map<CodeEntry*, ProfileNode*, CodeEntryComparator> children_;
   std::vector<ProfileNode*> children_list_;
   ProfileNode* parent_;
   unsigned id_;
