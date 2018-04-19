@@ -370,9 +370,17 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
   }
   CHECK(!saw_unsafe_builtin);
 
-  const uint32_t blob_size = RawDataOffset() + raw_data_size;
+  const uint32_t page_size = static_cast<uint32_t>(AllocatePageSize());
+  const uint32_t blob_size =
+      RoundUp(RawDataOffset() + raw_data_size, page_size);
   uint8_t* blob = new uint8_t[blob_size];
   std::memset(blob, 0, blob_size);
+
+  // Store the magic number.
+  STATIC_ASSERT(MagicNumberSize() == kUInt32Size);
+  const uint32_t magic_number = SerializedData::ComputeMagicNumber(
+      isolate->heap()->external_reference_table());
+  std::memcpy(blob + MagicNumberOffset(), &magic_number, MagicNumberSize());
 
   // Write the offsets and length tables.
   DCHECK_EQ(OffsetsSize(), sizeof(offsets[0]) * offsets.size());
@@ -393,7 +401,18 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
                 code->raw_instruction_size());
   }
 
-  return {blob, blob_size};
+  EmbeddedData d(blob, blob_size);
+
+  // Hash the blob and store the result.
+  STATIC_ASSERT(HashOffset() == 0);
+  STATIC_ASSERT(HashSize() == kSizetSize);
+  const size_t hash = d.CreateHash();
+  std::memcpy(blob + HashOffset(), &hash, HashSize());
+
+  DCHECK_EQ(hash, d.CreateHash());
+  DCHECK_EQ(hash, d.Hash());
+
+  return d;
 }
 
 EmbeddedData EmbeddedData::FromBlob() {
@@ -401,6 +420,7 @@ EmbeddedData EmbeddedData::FromBlob() {
   uint32_t size = Isolate::CurrentEmbeddedBlobSize();
   DCHECK_NOT_NULL(data);
   DCHECK_LT(0, size);
+  DCHECK(IsAligned(size, AllocatePageSize()));
   return {data, size};
 }
 
@@ -417,6 +437,27 @@ uint32_t EmbeddedData::InstructionSizeOfBuiltin(int i) const {
   DCHECK(Builtins::IsBuiltinId(i));
   const uint32_t* lengths = Lengths();
   return lengths[i];
+}
+
+// static
+bool EmbeddedData::IsValid(Isolate* isolate) {
+  // Verify that the contents of the embedded blob are unchanged from
+  // serialization-time, just to ensure the compiler isn't messing with us.
+  EmbeddedData d = EmbeddedData::FromBlob();
+  if (d.Hash() != d.CreateHash()) return false;
+
+  if (isolate->snapshot_blob() != nullptr) {
+    // Likewise, check that we've loaded the expected snapshot blob.
+    if (d.MagicNumber() != Snapshot::GetMagicNumber(isolate)) return false;
+  }
+
+  return true;
+}
+
+size_t EmbeddedData::CreateHash() const {
+  STATIC_ASSERT(HashOffset() == 0);
+  STATIC_ASSERT(HashSize() == kSizetSize);
+  return base::hash_range(data_ + HashSize(), data_ + size_);
 }
 #endif
 
@@ -507,6 +548,15 @@ void Snapshot::CheckVersion(const v8::StartupData* data) {
         data->data + kVersionStringOffset, data->raw_size,
         ExtractNumContexts(data));
   }
+}
+
+// static
+uint32_t Snapshot::GetMagicNumber(Isolate* isolate) {
+  const v8::StartupData* data = isolate->snapshot_blob();
+  DCHECK_NOT_NULL(data);
+  Vector<const byte> startup_data = Snapshot::ExtractStartupData(data);
+  SnapshotData startup_snapshot_data(startup_data);
+  return startup_snapshot_data.GetMagicNumber();
 }
 
 template <class AllocatorT>
