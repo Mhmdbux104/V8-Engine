@@ -22,7 +22,9 @@ def EnsureDepotTools(v8_path, fetch_if_not_exist):
       pass
     if fetch_if_not_exist:
       print "Checking out depot_tools."
-      subprocess.check_call(["git", "clone", DEPOT_TOOLS_URL, depot_tools])
+      # shell=True needed on Windows to resolve git.bat.
+      subprocess.check_call(["git", "clone", DEPOT_TOOLS_URL, depot_tools],
+                            shell=True)
       return depot_tools
     return None
   depot_tools = _Get(v8_path)
