@@ -7501,6 +7501,8 @@ class V8_EXPORT Isolate {
    */
   void RequestInterrupt(InterruptCallback callback, void* data);
 
+  void RequestImmediateInterrupt(InterruptCallback callback, void* data);
+
   /**
    * Request garbage collection in this Isolate. It is only valid to call this
    * function if --expose_gc was specified.

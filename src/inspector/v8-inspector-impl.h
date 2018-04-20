@@ -124,6 +124,7 @@ class V8InspectorImpl : public V8Inspector {
   intptr_t evaluateStarted();
   void evaluateFinished(intptr_t);
   bool evaluateStillRunning(intptr_t);
+  bool delayedTerminate(double timeout, intptr_t);
 
  private:
   v8::Isolate* m_isolate;
