@@ -888,7 +888,9 @@ double MonotonicallyIncreasingTimeInMs() {
 ModuleEnv CreateDefaultModuleEnv(Isolate* isolate, WasmModule* module) {
   // TODO(kschimpf): Add module-specific policy handling here (see v8:7143)?
   UseTrapHandler use_trap_handler =
-      trap_handler::IsTrapHandlerEnabled() ? kUseTrapHandler : kNoTrapHandler;
+      trap_handler::IsTrapHandlerEnabled() && module->is_wasm()
+          ? kUseTrapHandler
+          : kNoTrapHandler;
   return ModuleEnv(module, use_trap_handler, kRuntimeExceptionSupport);
 }
 
