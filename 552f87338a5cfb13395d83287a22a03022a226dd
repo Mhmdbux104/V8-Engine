@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "be9f9348_3fd1e8f0",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T18:38:42Z",
+      "side": 1,
+      "message": "Sgtm!",
+      "parentUuid": "fc1b8d00_2f64b0f8",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a54bed35_96a757c4",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 2
@@ -346,6 +364,24 @@
     },
     {
       "key": {
+        "uuid": "c675493e_8571ce11",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T18:38:42Z",
+      "side": 1,
+      "message": "I know, I was commenting on that fact :)",
+      "parentUuid": "a4ebd3bb_dc88841a",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4042532_0b1bc2e5",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 2
@@ -540,6 +576,24 @@
     },
     {
       "key": {
+        "uuid": "93d9d808_3817fd6f",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T18:38:42Z",
+      "side": 1,
+      "message": "The reason I\u0027m suggesting a CSA builtin for this part is to avoid manually defining a separate builtin for each elements kind in .tq:\n\n javascript builtin TypedArraySortTorque_UINT8() {\n   .. body which assumes uint8 elements at runtime ..\n }\n javascript builtin TypedArraySortTorque_INT8() { } \n javascript builtin TypedArraySortTorque_UINT16() { } \n ...\n\nA separate builtin for each kind will allow us to omit the elements kind check + dispatch for each recursive call.\n\nIMHO, the perfect use case for the TYPED_ARRAYS macro list. But let\u0027s chat next week!",
+      "parentUuid": "c4580f9a_e5d37910",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39627ba5_8434f128",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 2
@@ -568,6 +622,30 @@
       "writtenOn": "2018-04-20T17:38:11Z",
       "side": 1,
       "message": "Do you actually implement the spec here? The way I would suggest managing the complexity of Array builtins (and others) is to literally implement the spec line-by-line if possible (see the splice implementation), including documenting it with quotes from the spec as such. \n\nThis slow, but fully correct (because it follows the spec as best as possible), would be the baseline, only using the fast case when all of the prerequisites are met.\n\nIf that isn\u0027t feasible/reasonable here, please document that fact extensively. It\u0027s definitely not clear that your implementation is guaranteed to have the exact semantics of 22.2.3.25",
+      "range": {
+        "startLine": 278,
+        "startChar": 21,
+        "endLine": 278,
+        "endChar": 41
+      },
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71f27827_abb2b2d5",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T18:38:42Z",
+      "side": 1,
+      "message": "The spec (https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.sort) is pretty short on details on TypedArray.p.sort. Which parts did you mean do not adhere to the spec?",
+      "parentUuid": "ae02ab12_a4d33b92",
       "range": {
         "startLine": 278,
         "startChar": 21,
