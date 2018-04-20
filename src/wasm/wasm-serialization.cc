@@ -29,7 +29,9 @@ namespace {
 
 class Writer {
  public:
-  explicit Writer(Vector<byte> buffer) : buffer_(buffer) {}
+  explicit Writer(Vector<byte> buffer) : buffer_(buffer) {
+    start_ = buffer_.start();
+  }
   template <typename T>
   void Write(const T& value) {
     if (FLAG_wasm_trace_serialization) {
@@ -54,13 +56,28 @@ class Writer {
   }
   Vector<byte> current_buffer() const { return buffer_; }
 
+  void Align(size_t alignment) {
+    size_t num_writen_bytes = static_cast<size_t>(buffer_.start() - start_);
+    if (num_writen_bytes % alignment) {
+      size_t padding = alignment - num_writen_bytes % alignment;
+      buffer_ = buffer_ + padding;
+      if (FLAG_wasm_trace_serialization) {
+        OFStream os(stdout);
+        os << "wrote padding, sized: " << padding << std::endl;
+      }
+    }
+  }
+
  private:
   Vector<byte> buffer_;
+  byte* start_;
 };
 
 class Reader {
  public:
-  explicit Reader(Vector<const byte> buffer) : buffer_(buffer) {}
+  explicit Reader(Vector<const byte> buffer) : buffer_(buffer) {
+    start_ = buffer_.start();
+  }
 
   template <typename T>
   T Read() {
@@ -94,8 +111,21 @@ class Reader {
 
   Vector<const byte> current_buffer() const { return buffer_; }
 
+  void Align(size_t alignment) {
+    size_t num_read_bytes = static_cast<size_t>(buffer_.start() - start_);
+    if (num_read_bytes % alignment) {
+      size_t padding = alignment - num_read_bytes % alignment;
+      buffer_ = buffer_ + padding;
+      if (FLAG_wasm_trace_serialization) {
+        OFStream os(stdout);
+        os << "read padding, sized: " << padding << std::endl;
+      }
+    }
+  }
+
  private:
   Vector<const byte> buffer_;
+  const byte* start_;
 };
 
 constexpr size_t kVersionSize = 4 * sizeof(uint32_t);
@@ -253,16 +283,17 @@ void NativeModuleSerializer::BufferHeader() {
 }
 
 size_t NativeModuleSerializer::GetCodeHeaderSize() {
-  return sizeof(size_t) +         // size of this section
-         sizeof(size_t) +         // offset of constant pool
-         sizeof(size_t) +         // offset of safepoint table
-         sizeof(size_t) +         // offset of handler table
-         sizeof(uint32_t) +       // stack slots
-         sizeof(size_t) +         // code size
-         sizeof(size_t) +         // reloc size
-         sizeof(size_t) +         // source positions size
-         sizeof(size_t) +         // protected instructions size
-         sizeof(WasmCode::Tier);  // tier
+  size_t size = sizeof(size_t) +         // size of this section
+                sizeof(size_t) +         // offset of constant pool
+                sizeof(size_t) +         // offset of safepoint table
+                sizeof(size_t) +         // offset of handler table
+                sizeof(uint32_t) +       // stack slots
+                sizeof(size_t) +         // code size
+                sizeof(size_t) +         // reloc size
+                sizeof(size_t) +         // source positions size
+                sizeof(size_t) +         // protected instructions size
+                sizeof(WasmCode::Tier);  // tier
+  return RoundUp(size, sizeof(size_t));
 }
 
 size_t NativeModuleSerializer::MeasureCode(const WasmCode* code) const {
@@ -358,6 +389,7 @@ void NativeModuleSerializer::BufferCodeInAllocatedScratch(
   writer.Write(code->source_positions().size());
   writer.Write(code->protected_instructions().size());
   writer.Write(code->tier());
+  writer.Align(sizeof(size_t));
   // next is the code, which we have to reloc.
   byte* serialized_code_start = writer.current_buffer().start();
   // write the code and everything else
@@ -555,6 +587,7 @@ bool NativeModuleDeserializer::ReadCode() {
   size_t source_position_size = reader.Read<size_t>();
   size_t protected_instructions_size = reader.Read<size_t>();
   WasmCode::Tier tier = reader.Read<WasmCode::Tier>();
+  reader.Align(sizeof(size_t));
 
   std::shared_ptr<ProtectedInstructions> protected_instructions(
       new ProtectedInstructions(protected_instructions_size));
