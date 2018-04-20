@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75b8a78d_84f4cf54",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1992,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T12:18:21Z",
+      "side": 1,
+      "message": "Just noticed: should this be a CAST() instead?",
+      "revId": "33b5f2325e13c8b71262bd6aaf5a0896a713c122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
