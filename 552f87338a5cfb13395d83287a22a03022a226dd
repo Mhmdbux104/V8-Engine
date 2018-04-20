@@ -1,0 +1,361 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b48539bf_070958b6",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2926,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "Nit: Please change the name to Builtins::kTypedArrayPrototypeSort.",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9d47747_11e8e96f",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "I wonder whether this shouldn\u0027t be WordSar (sign-extended right shift) instead.. Likewise above for SmiSar (which doesn\u0027t exist yet). Both Smi and IntPtrs are signed types.",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee94b19b_cd46bac6",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "Nit: kTypedArrayPrototypeSort",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "899d9795_bedcaf0e",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "This seems unused now",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7fa6bac_f6ddaa0f",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "What about a single \u0027type EnumLiteral;\u0027 or similar? Then we\u0027d only have to declare a single LoadObjectField macro. I guess we\u0027d need an unchecked cast for the return value though, is that the blocker?",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e67ba7e_b3f1c6a2",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "I think Micheal\u0027s CL had something better for this, is that landed already? If not, please take another name, e.g.: kCallCallable.",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d88ecd5_4378c834",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "General comment - I wish module wouldn\u0027t introduce an unconditional indent level for everything.",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4ac20ec_a5fd7a82",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "The spec operation is ToNumber, not ToInteger. I think in this case ToInteger is actually fine (step 2c also replaces NaN by +0), but it may do additional work (step 4 of https://tc39.github.io/ecma262/#sec-tointeger).\n\nIf we keep ToInteger, please leave a comment explaining this.",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae8895c3_536fe9b6",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "I wonder if it makes sense to fold LoadDataPtr into Load. This loop looks like a possible bug if the compare function moves the backing store, no?",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4678f004_427a3c1f",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "Funky formatting..",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4042532_0b1bc2e5",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "Nit: Please terminate with a \u0027.\u0027 and state what the TODO is (\u003d investigate insertion-sort removal) ;)",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e792f64f_95f587ad",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "Please add: TODO(szuend): Check if a more involved third_index calculation is worth it for very large arrays.",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5a3e7f9_f906bf3c",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "Yeah, this would be much improved with an operator[] that knows the kind.",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fa9164e_98621eb7",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "Please preserve explanatory comments from array.js, here and elsewhere.",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ad5371e_31540089",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "Perhaps inline this in the only use-site below or make this const",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2085d7c8_e8f4b425",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "Nit: Just i to match convention \u0026 the comment above :)",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "034673b1_077c810a",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "This should just be a bit set to \u0027no\u0027. You can do `if (break_for)` below then.",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8f58cb9_3704872e",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "Nit: Same here (const or inline).",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04882fa3_14cf59fa",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "I\u0027m ok with landing a first version like this, but ideally we should only perform the elements kind check once. \n\nAn idea would be to implement this builtin in CSA. We\u0027d generate it once for every relevant elements kind through macro magic, and then call the right builtin from TypedArray.p.sort.\n\nIn fact, I think it\u0027d be good to implement TypedArray.p.sort in CSA, dispatch by elements kind there, and then call into the relevant Torque-generated TypedArrayQuickSortImpl. That\u0027d be the best of both worlds - implementation of the sort algorithm is done in torque, dispatch logic etc. in CSA. Wdyt?",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39627ba5_8434f128",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "Nit: TypedArrayPrototypeSort",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6669f37a_2e258119",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T15:09:36Z",
+      "side": 1,
+      "message": "Going strictly by the spec, this check should happen before ValidateTypedArray (yes, the JS implementation also had this spec violation). Let\u0027s fix that :)",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
