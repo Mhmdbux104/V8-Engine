@@ -657,6 +657,8 @@ void CodeGenerator::BailoutIfDeoptimized() {
   __ movp(rbx, Operand(kJavaScriptCallCodeStartRegister, offset));
   __ testl(FieldOperand(rbx, CodeDataContainer::kKindSpecificFlagsOffset),
            Immediate(1 << Code::kMarkedForDeoptimizationBit));
+  DCHECK(
+      !Builtins::IsIsolateIndependent(Builtins::kCompileLazyDeoptimizedCode));
   Handle<Code> code = isolate()->builtins()->builtin_handle(
       Builtins::kCompileLazyDeoptimizedCode);
   __ j(not_zero, code, RelocInfo::CODE_TARGET);

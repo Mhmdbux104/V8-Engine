@@ -16,6 +16,8 @@ namespace internal {
 // This code tries to be close to ia32 code so that any changes can be
 // easily ported.
 void Deoptimizer::TableEntryGenerator::Generate() {
+  __ set_root_array_available(false);
+
   GeneratePrologue();
 
   // Unlike on ARM we don't save all the registers, just the useful ones.
