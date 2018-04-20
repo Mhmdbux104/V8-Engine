@@ -31,12 +31,12 @@ class ValueHelper {
 
   void CheckFloat64Constant(double expected, Node* node) {
     CHECK_EQ(IrOpcode::kFloat64Constant, node->opcode());
-    CHECK_EQ(expected, OpParameter<double>(node->op()));
+    CHECK_EQ(expected, Float64ConstantOf(node->op()));
   }
 
   void CheckNumberConstant(double expected, Node* node) {
     CHECK_EQ(IrOpcode::kNumberConstant, node->opcode());
-    CHECK_EQ(expected, OpParameter<double>(node->op()));
+    CHECK_EQ(expected, NumberConstantOf(node->op()));
   }
 
   void CheckInt32Constant(int32_t expected, Node* node) {

@@ -1173,6 +1173,21 @@ Handle<HeapObject> HeapConstantOf(const Operator* op) {
   return OpParameter<Handle<HeapObject>>(op);
 }
 
+float Float32ConstantOf(const Operator* op) {
+  DCHECK_EQ(IrOpcode::kFloat32Constant, op->opcode());
+  return OpParameter<float>(op);
+}
+
+double Float64ConstantOf(const Operator* op) {
+  DCHECK_EQ(IrOpcode::kFloat64Constant, op->opcode());
+  return OpParameter<double>(op);
+}
+
+double NumberConstantOf(const Operator* op) {
+  DCHECK_EQ(IrOpcode::kNumberConstant, op->opcode());
+  return OpParameter<double>(op);
+}
+
 const Operator* CommonOperatorBuilder::RelocatableInt32Constant(
     int32_t value, RelocInfo::Mode rmode) {
   return new (zone()) Operator1<RelocatablePtrConstantInfo>(  // --

@@ -734,7 +734,7 @@ Type* Typer::Visitor::TypeFloat64Constant(Node* node) {
 }
 
 Type* Typer::Visitor::TypeNumberConstant(Node* node) {
-  double number = OpParameter<double>(node->op());
+  double number = NumberConstantOf(node->op());
   return Type::NewConstant(number, zone());
 }
 
