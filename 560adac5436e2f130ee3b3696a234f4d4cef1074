@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "86a59078_fcaffd60",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1964,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-20T12:07:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15eb22dc_0221657f",
+      "revId": "560adac5436e2f130ee3b3696a234f4d4cef1074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf32bc4e_ace8afd3",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "560adac5436e2f130ee3b3696a234f4d4cef1074",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68ace460_91eb8818",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1976,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-20T12:07:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf32bc4e_ace8afd3",
+      "revId": "560adac5436e2f130ee3b3696a234f4d4cef1074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ba73ac82_9ba6ae5e",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1997,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-20T12:07:59Z",
+      "side": 1,
+      "message": "Since we are omitting a lot of the enum values at the moment (e.g. PACKED_SMI_ELEMENTS), I think this is Ok. Or is there a better way to signal that a wrong element kind was passed in?",
+      "parentUuid": "436c1410_0569b7e5",
+      "revId": "560adac5436e2f130ee3b3696a234f4d4cef1074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "efb74aab_d5e61cba",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "560adac5436e2f130ee3b3696a234f4d4cef1074",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9033563_aeab4ae0",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1994,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-20T12:07:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efb74aab_d5e61cba",
+      "revId": "560adac5436e2f130ee3b3696a234f4d4cef1074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
