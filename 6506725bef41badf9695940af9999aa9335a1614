@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "597fbd42_f2c25423",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-20T10:58:13Z",
+      "side": 1,
+      "message": "Please just initialize this in the initializer list, like {buffer_}.",
+      "revId": "6506725bef41badf9695940af9999aa9335a1614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "769b3311_8b39cdf3",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-20T10:58:13Z",
+      "side": 1,
+      "message": "This can be const: \"byte* const start_\".",
+      "revId": "6506725bef41badf9695940af9999aa9335a1614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeaed41b_a9b9497d",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-20T10:58:13Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "6506725bef41badf9695940af9999aa9335a1614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efc8b45f_61e5bc78",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-20T10:58:13Z",
+      "side": 1,
+      "message": "Same here: \"const byte* const start_\"",
+      "revId": "6506725bef41badf9695940af9999aa9335a1614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4079711_18ce188e",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-20T10:58:13Z",
+      "side": 1,
+      "message": "Please use kPointerSize instead of \"sizeof(size_t)\".",
+      "revId": "6506725bef41badf9695940af9999aa9335a1614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed24edb6_2d3be96f",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-20T10:58:13Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "6506725bef41badf9695940af9999aa9335a1614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
