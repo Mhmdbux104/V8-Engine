@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "4d2298f9_9b800db5",
+        "filename": "src/identity-map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T10:47:37Z",
+      "side": 1,
+      "message": "As discussed offline: that doesn\u0027t work for the new user of IdentityMap that I\u0027m introducing in a follow-up :)",
+      "parentUuid": "4b42e016_ea3a4766",
+      "revId": "98602251afc855386bcc2519528a9454c53d6d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4cb1939_6bbbdf2a",
         "filename": "test/cctest/test-identity-map.cc",
         "patchSetId": 1
