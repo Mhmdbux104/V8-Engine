@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04ec3770_59ca8b3e",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1614,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-04-20T10:29:19Z",
+      "side": 0,
+      "message": "We\u0027ve been passing input_index in a lot of places, but I think it was not meaningful, so I removed it.",
+      "range": {
+        "startLine": 1614,
+        "startChar": 62,
+        "endLine": 1614,
+        "endChar": 73
+      },
+      "revId": "8bf738300b8ac92de19ab2608d9d1d88e970e7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
