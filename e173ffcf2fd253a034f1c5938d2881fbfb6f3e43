@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b926eda6_04183031",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1746,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-04-20T13:15:04Z",
+      "side": 1,
+      "message": "I understand the concern. However, SetContext/SetFp/SetRegister manipulate data members of FrameDescription, not slots in the stack output. If we would move SetContext.SetFp/SetRegister to the FrameWriter, I fear that it would also feel a little bit out of place there.",
+      "parentUuid": "f17a2bdf_8b852d69",
+      "range": {
+        "startLine": 1745,
+        "startChar": 2,
+        "endLine": 1746,
+        "endChar": 60
+      },
+      "revId": "e173ffcf2fd253a034f1c5938d2881fbfb6f3e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1dcf8bf4_5d81bef9",
         "filename": "src/deoptimizer.h",
         "patchSetId": 14
@@ -45,6 +69,30 @@
       "revId": "e173ffcf2fd253a034f1c5938d2881fbfb6f3e43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff91c7fb_1ea7c3a0",
+        "filename": "src/deoptimizer.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-04-20T13:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dcf8bf4_5d81bef9",
+      "range": {
+        "startLine": 526,
+        "startChar": 7,
+        "endLine": 526,
+        "endChar": 31
+      },
+      "revId": "e173ffcf2fd253a034f1c5938d2881fbfb6f3e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
