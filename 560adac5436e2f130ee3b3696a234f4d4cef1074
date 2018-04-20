@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15eb22dc_0221657f",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1964,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T11:12:37Z",
+      "side": 1,
+      "message": "Nit: No need to explicitly mark these fall-throughs if they\u0027re this obvious.",
+      "revId": "560adac5436e2f130ee3b3696a234f4d4cef1074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf32bc4e_ace8afd3",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1976,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T11:12:37Z",
+      "side": 1,
+      "message": "Can we merge this case with the one above?",
+      "revId": "560adac5436e2f130ee3b3696a234f4d4cef1074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "436c1410_0569b7e5",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1997,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T11:12:37Z",
+      "side": 1,
+      "message": "Omit the default case instead to get a compiler warning if we\u0027re missing an enum value. Maybe also make the same change above :)",
+      "revId": "560adac5436e2f130ee3b3696a234f4d4cef1074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efb74aab_d5e61cba",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1994,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T11:12:37Z",
+      "side": 1,
+      "message": "Please use typed nodes for new methods, e.g.: TNode\u003cFixedTypedArrayBase\u003e elements (and \u0027elements\u0027 to stay consistent with the method above). Same above.",
+      "revId": "560adac5436e2f130ee3b3696a234f4d4cef1074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
