@@ -340,6 +340,7 @@ KNOWN_OBJECTS = {
   ("OLD_SPACE", 0x02801): "InfinityValue",
   ("OLD_SPACE", 0x02811): "MinusZeroValue",
   ("OLD_SPACE", 0x02821): "MinusInfinityValue",
+  ("OLD_SPACE", 0x101c1): "SelfReferenceMarker",
 }
 
 # List of known V8 Frame Markers.
