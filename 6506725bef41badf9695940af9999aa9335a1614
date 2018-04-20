@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "059f0e41_2299bcef",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-20T10:59:32Z",
+      "side": 1,
+      "message": "typo: num_written_bytes",
+      "range": {
+        "startLine": 60,
+        "startChar": 11,
+        "endLine": 60,
+        "endChar": 27
+      },
+      "revId": "6506725bef41badf9695940af9999aa9335a1614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "769b3311_8b39cdf3",
         "filename": "src/wasm/wasm-serialization.cc",
         "patchSetId": 4
@@ -30,6 +53,29 @@
       "writtenOn": "2018-04-20T10:58:13Z",
       "side": 1,
       "message": "This can be const: \"byte* const start_\".",
+      "revId": "6506725bef41badf9695940af9999aa9335a1614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f7eebaa_be8d1a7b",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-20T10:59:32Z",
+      "side": 1,
+      "message": "mini nit: you could change the type of {start_} to {byte* const}. Same for {Reader}.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 7
+      },
       "revId": "6506725bef41badf9695940af9999aa9335a1614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
