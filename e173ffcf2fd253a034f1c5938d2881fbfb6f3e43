@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f17a2bdf_8b852d69",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1746,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-20T13:02:09Z",
+      "side": 1,
+      "message": "I am not too happy that now we sometimes manipulate the output frame directly and sometimes through the framewriter. I think the framewrietr interface should be the only one for writing to output frame, i.e., once the framewriter gets instantiated, you should not touch output_frame directly.",
+      "range": {
+        "startLine": 1745,
+        "startChar": 2,
+        "endLine": 1746,
+        "endChar": 60
+      },
+      "revId": "e173ffcf2fd253a034f1c5938d2881fbfb6f3e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dcf8bf4_5d81bef9",
+        "filename": "src/deoptimizer.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-20T13:02:09Z",
+      "side": 1,
+      "message": "Translation -\u003e Materialization",
+      "range": {
+        "startLine": 526,
+        "startChar": 7,
+        "endLine": 526,
+        "endChar": 31
+      },
+      "revId": "e173ffcf2fd253a034f1c5938d2881fbfb6f3e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
