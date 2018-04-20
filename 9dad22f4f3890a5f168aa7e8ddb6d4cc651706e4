@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed971068_1a6c211a",
+        "filename": "test/mjsunit/es6/typedarray-sort.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-20T10:52:04Z",
+      "side": 1,
+      "message": "Nit: constructor.array.length instead of the magic number?",
+      "revId": "9dad22f4f3890a5f168aa7e8ddb6d4cc651706e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
