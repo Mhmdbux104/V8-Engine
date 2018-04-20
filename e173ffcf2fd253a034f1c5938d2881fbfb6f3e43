@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c90b85d6_4602a21e",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1746,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-20T13:44:19Z",
+      "side": 1,
+      "message": "I never liked that the registers are packaged with the output frame. It does not make any sense for the output frames, since only the top of the stack has registers. Have you considered separating the registers?",
+      "parentUuid": "b926eda6_04183031",
+      "range": {
+        "startLine": 1745,
+        "startChar": 2,
+        "endLine": 1746,
+        "endChar": 60
+      },
+      "revId": "e173ffcf2fd253a034f1c5938d2881fbfb6f3e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1dcf8bf4_5d81bef9",
         "filename": "src/deoptimizer.h",
         "patchSetId": 14
