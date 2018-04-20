@@ -36,6 +36,47 @@
     },
     {
       "key": {
+        "uuid": "fc1b8d00_2f64b0f8",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-04-20T17:38:11Z",
+      "side": 1,
+      "message": "I think we should have separate operators. Let\u0027s do the Java thing: \u003e\u003e should be arithmetic shift right, \u003e\u003e\u003e should be logical shift right.",
+      "parentUuid": "c9d47747_11e8e96f",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a54bed35_96a757c4",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-04-20T17:38:11Z",
+      "side": 1,
+      "message": "I know it\u0027s not clear form the current code, but you should move all non-module declarations into base.tq, because there is a 1:1 correspondence between the stuff in that file and the stuff in code-stub-assembler.h, and to make it obvious that it\u0027s available everywhere (not just in typed-array.tq",
+      "range": {
+        "startLine": 5,
+        "startChar": 5,
+        "endLine": 5,
+        "endChar": 15
+      },
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee94b19b_cd46bac6",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 2
@@ -81,6 +122,52 @@
       "writtenOn": "2018-04-20T15:09:36Z",
       "side": 1,
       "message": "What about a single \u0027type EnumLiteral;\u0027 or similar? Then we\u0027d only have to declare a single LoadObjectField macro. I guess we\u0027d need an unchecked cast for the return value though, is that the blocker?",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d349e69_2d2f7cbb",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-04-20T17:38:11Z",
+      "side": 1,
+      "message": "please turn this into a \".data_ptr\" operator.",
+      "range": {
+        "startLine": 21,
+        "startChar": 13,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3516f9dc_014051d2",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-04-20T17:38:11Z",
+      "side": 1,
+      "message": "Please turn this into a \".elements_kind\" operator",
+      "range": {
+        "startLine": 22,
+        "startChar": 44,
+        "endLine": 22,
+        "endChar": 45
+      },
       "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -138,6 +225,52 @@
     },
     {
       "key": {
+        "uuid": "0b5d745b_9781e9e4",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-04-20T17:38:11Z",
+      "side": 1,
+      "message": "use \".\" operator here.",
+      "range": {
+        "startLine": 72,
+        "startChar": 31,
+        "endLine": 72,
+        "endChar": 32
+      },
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e94ad7b_5aa02fa3",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-04-20T17:38:11Z",
+      "side": 1,
+      "message": "use \".\" operator here.",
+      "range": {
+        "startLine": 74,
+        "startChar": 31,
+        "endLine": 74,
+        "endChar": 59
+      },
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae8895c3_536fe9b6",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 2
@@ -155,6 +288,29 @@
     },
     {
       "key": {
+        "uuid": "eef93967_a40975d7",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-04-20T17:38:11Z",
+      "side": 1,
+      "message": "The elegant and type-safe way to do this would be to define a \"operator[]\" and \"operator[]\u003d\"s for the specialized type for kind.",
+      "range": {
+        "startLine": 81,
+        "startChar": 31,
+        "endLine": 81,
+        "endChar": 44
+      },
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4678f004_427a3c1f",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 2
@@ -166,6 +322,24 @@
       "writtenOn": "2018-04-20T15:09:36Z",
       "side": 1,
       "message": "Funky formatting..",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4ebd3bb_dc88841a",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-04-20T17:38:11Z",
+      "side": 1,
+      "message": "This is the output of clang-format, to prevent bike-shedding, I think we should accept as-is.",
+      "parentUuid": "4678f004_427a3c1f",
       "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -200,6 +374,29 @@
       "writtenOn": "2018-04-20T15:09:36Z",
       "side": 1,
       "message": "Please add: TODO(szuend): Check if a more involved third_index calculation is worth it for very large arrays.",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8363b474_11dcfa02",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-04-20T17:38:11Z",
+      "side": 1,
+      "message": "please for this and other LoadObjectFields, create a \".\u003cfield\u003e\" operator, look in base.tq for examples.",
+      "range": {
+        "startLine": 114,
+        "startChar": 10,
+        "endLine": 114,
+        "endChar": 25
+      },
       "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -325,6 +522,24 @@
     },
     {
       "key": {
+        "uuid": "c4580f9a_e5d37910",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-04-20T17:38:11Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s necessary, and I don\u0027t see the advantage of putting the dispatch in CSA. I believe a switch statement here would do the trick, since the dispatch needs to be done to be computed at runtime anyway, there is no advantage to moving the switch into CSA, in fact IMO it just makes it more complicated and difficult to understand.\n\nI think a good way to do this would be:\n\nswitch (element_kind) {\n  case UINT8_ELEMENTS:\n    TypedArrayQuickSortImpl\u003cINT8_ELEMENTS\u003e(context, array, from, to, comparefn);\n   break;\n  case UINT16_ELEMENTS:\n    TypedArrayQuickSortImpl\u003cINT16_ELEMENTS\u003e(context, array, from, to, comparefn);\n   break;\n  case UINT32_ELEMENTS:\n    TypedArrayQuickSortImpl\u003cINT16_ELEMENTS\u003e(context, array, from, to, comparefn);\n   break;\n};\n\nIn any case, before you go too far down this path, let\u0027s discuss (I\u0027ll be back next Monday)",
+      "parentUuid": "04882fa3_14cf59fa",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39627ba5_8434f128",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 2
@@ -342,6 +557,52 @@
     },
     {
       "key": {
+        "uuid": "ae02ab12_a4d33b92",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-04-20T17:38:11Z",
+      "side": 1,
+      "message": "Do you actually implement the spec here? The way I would suggest managing the complexity of Array builtins (and others) is to literally implement the spec line-by-line if possible (see the splice implementation), including documenting it with quotes from the spec as such. \n\nThis slow, but fully correct (because it follows the spec as best as possible), would be the baseline, only using the fast case when all of the prerequisites are met.\n\nIf that isn\u0027t feasible/reasonable here, please document that fact extensively. It\u0027s definitely not clear that your implementation is guaranteed to have the exact semantics of 22.2.3.25",
+      "range": {
+        "startLine": 278,
+        "startChar": 21,
+        "endLine": 278,
+        "endChar": 41
+      },
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92d63fa7_3e693a56",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-04-20T17:38:11Z",
+      "side": 1,
+      "message": "You don\u0027t know for sure that this is value (what if arguments is empty, I believe you will have a OOB in that case)?",
+      "range": {
+        "startLine": 282,
+        "startChar": 28,
+        "endLine": 282,
+        "endChar": 37
+      },
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6669f37a_2e258119",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 2
@@ -353,6 +614,29 @@
       "writtenOn": "2018-04-20T15:09:36Z",
       "side": 1,
       "message": "Going strictly by the spec, this check should happen before ValidateTypedArray (yes, the JS implementation also had this spec violation). Let\u0027s fix that :)",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43c6b5aa_7f63ca3e",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-04-20T17:38:11Z",
+      "side": 1,
+      "message": "use an \".\" operator",
+      "range": {
+        "startLine": 292,
+        "startChar": 19,
+        "endLine": 292,
+        "endChar": 34
+      },
       "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
