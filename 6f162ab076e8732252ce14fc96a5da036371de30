@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "38e7a0ab_5875748e",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-20T07:26:48Z",
+      "side": 1,
+      "message": "No, that happens inside of PrepareCallCFunction: https://cs.chromium.org/chromium/src/v8/src/ia32/macro-assembler-ia32.cc?q\u003dmacro-assembler-ia32.cc\u0026sq\u003dpackage:chromium\u0026dr\u0026l\u003d1564",
+      "parentUuid": "ab16d53d_54dc3cfe",
+      "revId": "6f162ab076e8732252ce14fc96a5da036371de30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8feec3bd_f079028e",
         "filename": "src/wasm/baseline/liftoff-assembler.h",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "6f162ab076e8732252ce14fc96a5da036371de30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33a501c5_6ef74ae2",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-20T07:26:48Z",
+      "side": 1,
+      "message": "Yes, but that\u0027s only a technical limitation which should be lifted once it\u0027s necessary.",
+      "parentUuid": "8feec3bd_f079028e",
+      "range": {
+        "startLine": 510,
+        "startChar": 70,
+        "endLine": 511,
+        "endChar": 12
+      },
+      "revId": "6f162ab076e8732252ce14fc96a5da036371de30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "38ad6bfa_a6fc91dd",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-20T07:26:48Z",
+      "side": 1,
+      "message": "I agree, this was weird and totally unnecessary. Removed it. Now the code is very similar to the x64 code.",
+      "parentUuid": "fbc4cd3c_fa71747b",
+      "range": {
+        "startLine": 1147,
+        "startChar": 6,
+        "endLine": 1147,
+        "endChar": 21
+      },
+      "revId": "6f162ab076e8732252ce14fc96a5da036371de30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b948483c_b7f81931",
         "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
         "patchSetId": 3
@@ -85,6 +151,30 @@
       "revId": "6f162ab076e8732252ce14fc96a5da036371de30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50f5fb5e_ffe10517",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-20T07:26:48Z",
+      "side": 1,
+      "message": "Thanks, fixed (in four locations :) ).",
+      "parentUuid": "b948483c_b7f81931",
+      "range": {
+        "startLine": 1140,
+        "startChar": 8,
+        "endLine": 1140,
+        "endChar": 12
+      },
+      "revId": "6f162ab076e8732252ce14fc96a5da036371de30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "de18e466_b33ebfca",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-20T07:26:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "752ce697_67af426a",
+      "range": {
+        "startLine": 71,
+        "startChar": 17,
+        "endLine": 71,
+        "endChar": 22
+      },
+      "revId": "6f162ab076e8732252ce14fc96a5da036371de30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b79b13a0_e97a21a4",
         "filename": "src/wasm/wasm-external-refs.cc",
         "patchSetId": 3
@@ -131,6 +245,30 @@
       "revId": "6f162ab076e8732252ce14fc96a5da036371de30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc26430e_909a063c",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-20T07:26:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b79b13a0_e97a21a4",
+      "range": {
+        "startLine": 105,
+        "startChar": 36,
+        "endLine": 105,
+        "endChar": 69
+      },
+      "revId": "6f162ab076e8732252ce14fc96a5da036371de30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "ecea29df_c7baa0ce",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-20T07:26:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cf74b3d_d11d7d11",
+      "range": {
+        "startLine": 110,
+        "startChar": 18,
+        "endLine": 110,
+        "endChar": 23
+      },
+      "revId": "6f162ab076e8732252ce14fc96a5da036371de30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96e8e196_882c8675",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 3
@@ -177,6 +339,30 @@
       "revId": "6f162ab076e8732252ce14fc96a5da036371de30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7891432_57d232a1",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-20T07:26:48Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "96e8e196_882c8675",
+      "range": {
+        "startLine": 470,
+        "startChar": 16,
+        "endLine": 470,
+        "endChar": 43
+      },
+      "revId": "6f162ab076e8732252ce14fc96a5da036371de30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
