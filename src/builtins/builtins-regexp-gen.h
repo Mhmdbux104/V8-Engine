@@ -62,9 +62,16 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
                            Node* const string, Node* const last_index,
                            Node* const match_info);
 
-  Node* ConstructNewResultFromMatchInfo(Node* const context, Node* const regexp,
-                                        Node* const match_info,
-                                        TNode<String> const string);
+  void If(TNode<BoolT> cond, const std::function<void()>& then);
+  void While(const std::function<TNode<BoolT>()>& cond,
+             const std::function<void()>& body, Vector<Variable*> merge_vars);
+  TNode<String> SSubString(TNode<String> string, TNode<Smi> start,
+                           TNode<Smi> end);
+
+  TNode<JSArray> ConstructNewResultFromMatchInfo(SloppyTNode<Context> context,
+                                                 SloppyTNode<JSRegExp> regexp,
+                                                 TNode<FixedArray> match_info,
+                                                 TNode<String> string);
 
   Node* RegExpPrototypeExecBodyWithoutResult(Node* const context,
                                              Node* const regexp,

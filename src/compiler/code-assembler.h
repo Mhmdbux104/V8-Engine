@@ -367,6 +367,9 @@ class TNode {
     return *this;
   }
 
+  TNode<Object> operator[](int index);
+  TNode<Object> operator[](TNode<IntPtrT> index);
+
   operator compiler::Node*() const { return node_; }
 
   static TNode UncheckedCast(compiler::Node* node) { return TNode(node); }

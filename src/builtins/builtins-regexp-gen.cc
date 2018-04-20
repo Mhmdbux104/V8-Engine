@@ -23,6 +23,8 @@ namespace internal {
 using compiler::Node;
 template <class T>
 using TNode = compiler::TNode<T>;
+template <class T>
+using SloppyTNode = compiler::SloppyTNode<T>;
 
 // -----------------------------------------------------------------------------
 // ES6 section 21.2 RegExp Objects
@@ -159,142 +161,191 @@ void RegExpBuiltinsAssembler::StoreLastIndex(Node* context, Node* regexp,
   }
 }
 
-Node* RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
-    Node* const context, Node* const regexp, Node* const match_info,
-    TNode<String> const string) {
-  CSA_ASSERT(this, IsFixedArrayMap(LoadMap(match_info)));
-  CSA_ASSERT(this, IsJSRegExp(regexp));
+RegExpBuiltinsAssembler* assembler_;
 
-  Label named_captures(this), out(this);
+TNode<BoolT> operator==(const TNode<Smi>& lhs, int rhs) {
+  return assembler_->SmiEqual(lhs, assembler_->SmiConstant(rhs));
+}
+TNode<BoolT> operator!=(const TNode<Smi>& lhs, int rhs) {
+  return assembler_->SmiNotEqual(lhs, assembler_->SmiConstant(rhs));
+}
+TNode<BoolT> operator==(const TNode<Smi>& lhs, const TNode<Smi>& rhs) {
+  return assembler_->SmiEqual(lhs, rhs);
+}
+TNode<IntPtrT> operator+(const TNode<IntPtrT>& lhs, int rhs) {
+  return assembler_->IntPtrAdd(lhs, assembler_->IntPtrConstant(rhs));
+}
+TNode<IntPtrT> operator>>(const TNode<IntPtrT>& lhs, int rhs) {
+  return assembler_->WordShr(lhs, rhs);
+}
+TNode<BoolT> operator<(const TNode<IntPtrT>& lhs, const TNode<IntPtrT>& rhs) {
+  return assembler_->IntPtrLessThan(lhs, rhs);
+}
+template <>
+TNode<Object> TNode<FixedArray>::operator[](int index) {
+  return assembler_->LoadFixedArrayElement(*this, index);
+}
+template <>
+TNode<Object> TNode<FixedArray>::operator[](TNode<IntPtrT> index) {
+  return assembler_->LoadFixedArrayElement(*this, index);
+}
+template <>
+TNode<Object> TNode<FixedArrayBase>::operator[](int index) {
+  return assembler_->LoadFixedArrayElement(*this, index);
+}
+template <>
+TNode<Object> TNode<FixedArrayBase>::operator[](TNode<IntPtrT> index) {
+  return assembler_->LoadFixedArrayElement(*this, index);
+}
 
-  TNode<IntPtrT> num_indices = SmiUntag(CAST(LoadFixedArrayElement(
-      match_info, RegExpMatchInfo::kNumberOfCapturesIndex)));
-  Node* const num_results = SmiTag(WordShr(num_indices, 1));
-  Node* const start =
-      LoadFixedArrayElement(match_info, RegExpMatchInfo::kFirstCaptureIndex);
-  Node* const end = LoadFixedArrayElement(
-      match_info, RegExpMatchInfo::kFirstCaptureIndex + 1);
+void RegExpBuiltinsAssembler::If(TNode<BoolT> cond,
+                                 const std::function<void()>& then) {
+  Label out(this);
+  GotoIfNot(cond, &out);
+  then();
+  Goto(&out);
+  BIND(&out);
+}
+
+void RegExpBuiltinsAssembler::While(const std::function<TNode<BoolT>()>& cond,
+                                    const std::function<void()>& body,
+                                    Vector<Variable*> merge_vars) {
+  Label loop(this, merge_vars.size(), merge_vars.start()), out(this);
+
+  Goto(&loop);
+  BIND(&loop);
+
+  GotoIfNot(cond(), &out);
+  body();
+  Goto(&loop);
+
+  BIND(&out);
+}
+
+TNode<String> RegExpBuiltinsAssembler::SSubString(TNode<String> string,
+                                                  TNode<Smi> start,
+                                                  TNode<Smi> end) {
+  return CodeStubAssembler::SubString(string, SmiUntag(start), SmiUntag(end));
+}
+
+template <class T>
+using TN = compiler::TNode<T>;
+
+TNode<JSArray> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
+    SloppyTNode<Context> context, SloppyTNode<JSRegExp> regexp,
+    TNode<FixedArray> match_info, TNode<String> string) {
+  assembler_ = this;
+
+  TN<IntPtrT> num_indices =
+      SmiUntag(CAST(match_info[RegExpMatchInfo::kNumberOfCapturesIndex]));
+  TN<Smi> num_results = SmiTag(num_indices >> 1);
+  TN<Smi> start = CAST(match_info[RegExpMatchInfo::kFirstCaptureIndex]);
+  TN<Smi> end = CAST(match_info[RegExpMatchInfo::kFirstCaptureIndex + 1]);
 
   // Calculate the substring of the first match before creating the result array
   // to avoid an unnecessary write barrier storing the first result.
 
-  TNode<String> const first = SubString(string, SmiUntag(start), SmiUntag(end));
+  TN<String> first = SSubString(string, start, end);
 
-  Node* const result =
-      AllocateRegExpResult(context, num_results, start, string);
-  Node* const result_elements = LoadElements(result);
+  TN<JSArray> result =
+      CAST(AllocateRegExpResult(context, num_results, start, string));
+  TN<FixedArrayBase> result_elements = LoadElements(result);
 
   StoreFixedArrayElement(result_elements, 0, first, SKIP_WRITE_BARRIER);
 
   // If no captures exist we can skip named capture handling as well.
-  GotoIf(SmiEqual(num_results, SmiConstant(1)), &out);
+  Label out(this);
+  GotoIf(num_results == 1, &out);
 
   // Store all remaining captures.
-  Node* const limit = IntPtrAdd(
-      IntPtrConstant(RegExpMatchInfo::kFirstCaptureIndex), num_indices);
 
-  VARIABLE(var_from_cursor, MachineType::PointerRepresentation(),
-           IntPtrConstant(RegExpMatchInfo::kFirstCaptureIndex + 2));
-  VARIABLE(var_to_cursor, MachineType::PointerRepresentation(),
-           IntPtrConstant(1));
+  TVARIABLE(IntPtrT, var_from_cursor,
+            IntPtrConstant(RegExpMatchInfo::kFirstCaptureIndex + 2));
+  TVARIABLE(IntPtrT, var_to_cursor, IntPtrConstant(1));
+  Variable* merge_vars[] = {&var_from_cursor, &var_to_cursor};
 
-  Variable* vars[] = {&var_from_cursor, &var_to_cursor};
-  Label loop(this, 2, vars);
+  TN<IntPtrT> limit = num_indices + RegExpMatchInfo::kFirstCaptureIndex;
+  While([&]() { return var_from_cursor.value() < limit; }, [&]() {
+    TN<IntPtrT> from_cursor = var_from_cursor.value();
+    TN<IntPtrT> to_cursor = var_to_cursor.value();
+    TN<Smi> start = CAST(match_info[from_cursor]);
+
+    If(start != -1, [&]() {
+      TN<Smi> end = CAST(match_info[from_cursor + 1]);
+      TN<String> capture = SSubString(string, start, end);
+      StoreFixedArrayElement(result_elements, to_cursor, capture);
+    });
+
+    var_from_cursor = from_cursor + 2;
+    var_to_cursor = to_cursor + 1;
+  },
+  Vector<Variable*>(merge_vars));
+
+  // We reach this point only if captures exist, implying that this is an
+  // IRREGEXP JSRegExp.
+
+  CSA_ASSERT(this, IsJSRegExp(regexp));
+  CSA_ASSERT(this, SmiGreaterThan(num_results, SmiConstant(1)));
+
+  // Preparations for named capture properties. Exit early if the result does
+  // not have any named captures to minimize performance impact.
+
+  Node* const data = LoadObjectField(regexp, JSRegExp::kDataOffset);
+  CSA_ASSERT(this, SmiEqual(LoadFixedArrayElement(data, JSRegExp::kTagIndex),
+                            SmiConstant(JSRegExp::IRREGEXP)));
+
+  // The names fixed array associates names at even indices with a capture
+  // index at odd indices.
+  Node* const names =
+      LoadFixedArrayElement(data, JSRegExp::kIrregexpCaptureNameMapIndex);
+  GotoIf(SmiEqual(names, SmiConstant(0)), &out);
+
+  // Allocate a new object to store the named capture properties.
+  // TODO(jgruber): Could be optimized by adding the object map to the heap
+  // root list.
+
+  Node* const native_context = LoadNativeContext(context);
+  Node* const map = LoadContextElement(
+      native_context, Context::SLOW_OBJECT_WITH_NULL_PROTOTYPE_MAP);
+  Node* const properties =
+      AllocateNameDictionary(NameDictionary::kInitialCapacity);
+
+  Node* const group_object = AllocateJSObjectFromMap(map, properties);
+  StoreObjectField(result, JSRegExpResult::kGroupsOffset, group_object);
+
+  // One or more named captures exist, add a property for each one.
+
+  CSA_ASSERT(this, HasInstanceType(names, FIXED_ARRAY_TYPE));
+  Node* const names_length = LoadAndUntagFixedArrayBaseLength(names);
+  CSA_ASSERT(this, IntPtrGreaterThan(names_length, IntPtrConstant(0)));
+
+  VARIABLE(var_i, MachineType::PointerRepresentation());
+  var_i.Bind(IntPtrConstant(0));
+
+  Variable* vars[] = {&var_i};
+  const int vars_count = sizeof(vars) / sizeof(vars[0]);
+  Label loop(this, vars_count, vars);
 
   Goto(&loop);
   BIND(&loop);
   {
-    Node* const from_cursor = var_from_cursor.value();
-    Node* const to_cursor = var_to_cursor.value();
-    Node* const start = LoadFixedArrayElement(match_info, from_cursor);
+    Node* const i = var_i.value();
+    Node* const i_plus_1 = IntPtrAdd(i, IntPtrConstant(1));
+    Node* const i_plus_2 = IntPtrAdd(i_plus_1, IntPtrConstant(1));
 
-    Label next_iter(this);
-    GotoIf(SmiEqual(start, SmiConstant(-1)), &next_iter);
+    Node* const name = LoadFixedArrayElement(names, i);
+    Node* const index = LoadFixedArrayElement(names, i_plus_1);
+    Node* const capture =
+        LoadFixedArrayElement(result_elements, SmiUntag(index));
 
-    Node* const from_cursor_plus1 = IntPtrAdd(from_cursor, IntPtrConstant(1));
-    Node* const end = LoadFixedArrayElement(match_info, from_cursor_plus1);
+    // TODO(jgruber): Calling into runtime to create each property is slow.
+    // Either we should create properties entirely in CSA (should be doable),
+    // or only call runtime once and loop there.
+    CallRuntime(Runtime::kCreateDataProperty, context, group_object, name,
+                capture);
 
-    TNode<String> const capture =
-        SubString(string, SmiUntag(start), SmiUntag(end));
-    StoreFixedArrayElement(result_elements, to_cursor, capture);
-    Goto(&next_iter);
-
-    BIND(&next_iter);
-    var_from_cursor.Bind(IntPtrAdd(from_cursor, IntPtrConstant(2)));
-    var_to_cursor.Bind(IntPtrAdd(to_cursor, IntPtrConstant(1)));
-    Branch(UintPtrLessThan(var_from_cursor.value(), limit), &loop,
-           &named_captures);
-  }
-
-  BIND(&named_captures);
-  {
-    // We reach this point only if captures exist, implying that this is an
-    // IRREGEXP JSRegExp.
-
-    CSA_ASSERT(this, IsJSRegExp(regexp));
-    CSA_ASSERT(this, SmiGreaterThan(num_results, SmiConstant(1)));
-
-    // Preparations for named capture properties. Exit early if the result does
-    // not have any named captures to minimize performance impact.
-
-    Node* const data = LoadObjectField(regexp, JSRegExp::kDataOffset);
-    CSA_ASSERT(this, SmiEqual(LoadFixedArrayElement(data, JSRegExp::kTagIndex),
-                              SmiConstant(JSRegExp::IRREGEXP)));
-
-    // The names fixed array associates names at even indices with a capture
-    // index at odd indices.
-    Node* const names =
-        LoadFixedArrayElement(data, JSRegExp::kIrregexpCaptureNameMapIndex);
-    GotoIf(SmiEqual(names, SmiConstant(0)), &out);
-
-    // Allocate a new object to store the named capture properties.
-    // TODO(jgruber): Could be optimized by adding the object map to the heap
-    // root list.
-
-    Node* const native_context = LoadNativeContext(context);
-    Node* const map = LoadContextElement(
-        native_context, Context::SLOW_OBJECT_WITH_NULL_PROTOTYPE_MAP);
-    Node* const properties =
-        AllocateNameDictionary(NameDictionary::kInitialCapacity);
-
-    Node* const group_object = AllocateJSObjectFromMap(map, properties);
-    StoreObjectField(result, JSRegExpResult::kGroupsOffset, group_object);
-
-    // One or more named captures exist, add a property for each one.
-
-    CSA_ASSERT(this, HasInstanceType(names, FIXED_ARRAY_TYPE));
-    Node* const names_length = LoadAndUntagFixedArrayBaseLength(names);
-    CSA_ASSERT(this, IntPtrGreaterThan(names_length, IntPtrConstant(0)));
-
-    VARIABLE(var_i, MachineType::PointerRepresentation());
-    var_i.Bind(IntPtrConstant(0));
-
-    Variable* vars[] = {&var_i};
-    const int vars_count = sizeof(vars) / sizeof(vars[0]);
-    Label loop(this, vars_count, vars);
-
-    Goto(&loop);
-    BIND(&loop);
-    {
-      Node* const i = var_i.value();
-      Node* const i_plus_1 = IntPtrAdd(i, IntPtrConstant(1));
-      Node* const i_plus_2 = IntPtrAdd(i_plus_1, IntPtrConstant(1));
-
-      Node* const name = LoadFixedArrayElement(names, i);
-      Node* const index = LoadFixedArrayElement(names, i_plus_1);
-      Node* const capture =
-          LoadFixedArrayElement(result_elements, SmiUntag(index));
-
-      // TODO(jgruber): Calling into runtime to create each property is slow.
-      // Either we should create properties entirely in CSA (should be doable),
-      // or only call runtime once and loop there.
-      CallRuntime(Runtime::kCreateDataProperty, context, group_object, name,
-                  capture);
-
-      var_i.Bind(i_plus_2);
-      Branch(IntPtrGreaterThanOrEqual(var_i.value(), names_length), &out,
-             &loop);
-    }
+    var_i.Bind(i_plus_2);
+    Branch(IntPtrGreaterThanOrEqual(var_i.value(), names_length), &out, &loop);
   }
 
   BIND(&out);
@@ -798,8 +849,8 @@ Node* RegExpBuiltinsAssembler::RegExpPrototypeExecBody(
   // Successful match.
   {
     Node* const match_indices = indices_or_null;
-    Node* const result =
-        ConstructNewResultFromMatchInfo(context, regexp, match_indices, string);
+    Node* const result = ConstructNewResultFromMatchInfo(
+        context, regexp, CAST(match_indices), string);
     var_result.Bind(result);
     Goto(&out);
   }
@@ -3098,8 +3149,8 @@ TF_BUILTIN(RegExpInternalMatch, RegExpBuiltinsAssembler) {
 
   BIND(&if_matched);
   {
-    Node* result =
-        ConstructNewResultFromMatchInfo(context, regexp, match_indices, string);
+    Node* result = ConstructNewResultFromMatchInfo(context, regexp,
+                                                   CAST(match_indices), string);
     Return(result);
   }
 }
@@ -3188,8 +3239,9 @@ TF_BUILTIN(RegExpStringIteratorPrototypeNext, RegExpStringIteratorAssembler) {
     {
       TNode<Object> indices_or_null = CAST(RegExpPrototypeExecBodyWithoutResult(
           context, iterating_regexp, iterating_string, &if_no_match, true));
-      var_match = CAST(ConstructNewResultFromMatchInfo(
-          context, iterating_regexp, indices_or_null, iterating_string));
+      var_match = ConstructNewResultFromMatchInfo(
+          context, CAST(iterating_regexp), CAST(indices_or_null),
+          iterating_string);
       var_is_fast_regexp = Int32TrueConstant();
       Goto(&if_match);
     }
