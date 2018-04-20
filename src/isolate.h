@@ -819,7 +819,8 @@ class Isolate : private HiddenFactory {
   void CancelTerminateExecution();
 
   void RequestInterrupt(InterruptCallback callback, void* data);
-  void InvokeApiInterruptCallbacks();
+  void RequestImmediateInterrupt(InterruptCallback callback, void* data);
+  void InvokeApiInterruptCallbacks(bool skip_postponed = false);
 
   // Administration
   void Iterate(RootVisitor* v);
@@ -1594,7 +1595,8 @@ class Isolate : private HiddenFactory {
 
   CompilerDispatcher* compiler_dispatcher_;
 
-  typedef std::pair<InterruptCallback, void*> InterruptEntry;
+  // InterruptEntry takes a callback, data, and whether it can be postponed.
+  typedef std::tuple<InterruptCallback, void*, bool> InterruptEntry;
   std::queue<InterruptEntry> api_interrupts_queue_;
 
 #define GLOBAL_BACKING_STORE(type, name, initialvalue)                         \
@@ -1823,7 +1825,7 @@ class StackLimitCheck BASE_EMBEDDED {
 class PostponeInterruptsScope BASE_EMBEDDED {
  public:
   PostponeInterruptsScope(Isolate* isolate,
-                          int intercept_mask = StackGuard::ALL_INTERRUPTS)
+                          int intercept_mask = StackGuard::POSTPONE_INTERRUPTS)
       : stack_guard_(isolate->stack_guard()),
         intercept_mask_(intercept_mask),
         intercepted_flags_(0) {

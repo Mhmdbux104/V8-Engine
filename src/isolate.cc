@@ -1061,12 +1061,20 @@ void Isolate::CancelTerminateExecution() {
 
 void Isolate::RequestInterrupt(InterruptCallback callback, void* data) {
   ExecutionAccess access(this);
-  api_interrupts_queue_.push(InterruptEntry(callback, data));
+  api_interrupts_queue_.push(
+      InterruptEntry(callback, data, true /* can postpone */));
   stack_guard()->RequestApiInterrupt();
 }
 
+void Isolate::RequestImmediateInterrupt(InterruptCallback callback,
+                                        void* data) {
+  ExecutionAccess access(this);
+  api_interrupts_queue_.push(
+      InterruptEntry(callback, data, false /* can postpone */));
+  stack_guard()->RequestImmediateInterrupt();
+}
 
-void Isolate::InvokeApiInterruptCallbacks() {
+void Isolate::InvokeApiInterruptCallbacks(bool skip_postponed) {
   RuntimeCallTimerScope runtimeTimer(
       this, RuntimeCallCounterId::kInvokeApiInterruptCallbacks);
   // Note: callback below should be called outside of execution access lock.
@@ -1076,11 +1084,13 @@ void Isolate::InvokeApiInterruptCallbacks() {
       ExecutionAccess access(this);
       if (api_interrupts_queue_.empty()) return;
       entry = api_interrupts_queue_.front();
+      if (skip_postponed && std::get<2>(entry)) continue;
       api_interrupts_queue_.pop();
     }
     VMState<EXTERNAL> state(this);
     HandleScope handle_scope(this);
-    entry.first(reinterpret_cast<v8::Isolate*>(this), entry.second);
+    std::get<0>(entry)(reinterpret_cast<v8::Isolate*>(this),
+                       std::get<1>(entry));
   }
 }
 
