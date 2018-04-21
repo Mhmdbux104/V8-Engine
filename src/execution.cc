@@ -565,6 +565,16 @@ Object* StackGuard::HandleInterrupts() {
     isolate_->InvokeApiInterruptCallbacks();
   }
 
+  if (CheckAndClearInterrupt(INSPECTOR_INTERRUPT)) {
+    if (FLAG_trace_interrupts) {
+      if (any_interrupt_handled) PrintF(", ");
+      PrintF("API_INTERRUPT");
+      any_interrupt_handled = true;
+    }
+    // Callbacks must be invoked outside of ExecusionAccess lock.
+    isolate_->InvokeInspectorInterruptCallbacks();
+  }
+
   if (FLAG_trace_interrupts) {
     if (!any_interrupt_handled) {
       PrintF("No interrupt flags set");

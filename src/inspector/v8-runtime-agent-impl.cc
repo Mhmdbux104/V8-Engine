@@ -222,8 +222,9 @@ class TerminateTask : public v8::Task {
   void Run() {
     if (!m_inspector->evaluateStillRunning(m_evaluateId)) return;
     // We should call terminateExecution on the main thread.
-    m_inspector->isolate()->RequestInterrupt(
-        InterruptCallback, reinterpret_cast<void*>(m_evaluateId));
+    v8::debug::RequestInspectorInterrupt(m_inspector->isolate(),
+                                         InterruptCallback,
+                                         reinterpret_cast<void*>(m_evaluateId));
   }
 
   static void InterruptCallback(v8::Isolate* isolate, void* rawEvaluateId) {
@@ -301,6 +302,10 @@ void V8RuntimeAgentImpl::evaluate(
   }
   v8::MaybeLocal<v8::Value> maybeResultValue;
   {
+    v8::debug::SafeForInterruptsScope safeForInterrupts(
+        m_inspector->isolate(),
+        v8::debug::SafeForInterruptsScope::kTerminateExecution |
+            v8::debug::SafeForInterruptsScope::kInspectorInterrupt);
     v8::MicrotasksScope microtasksScope(m_inspector->isolate(),
                                         v8::MicrotasksScope::kRunMicrotasks);
     maybeResultValue = v8::debug::EvaluateGlobal(
