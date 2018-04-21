@@ -113,7 +113,7 @@ void ImplementationVisitor::Visit(ModuleDeclaration* decl) {
   Module* saved_module = module_;
   module_ = module;
   Scope::Activator activator(module_->scope());
-  for (Declaration* child : decl->declarations) Visit(child);
+  for (auto& child : decl->declarations) Visit(child.get());
   module_ = saved_module;
 
   source << "}  // namepsace internal" << std::endl
@@ -160,7 +160,7 @@ void ImplementationVisitor::Visit(MacroDeclaration* decl) {
   Label* macro_end = TopScope()->DeclareLabel(decl->pos, "macro_end");
   GenerateLabelDefinition(macro_end, decl);
 
-  Type result = Visit(decl->body);
+  Type result = Visit(decl->body.get());
   if (result.IsNever()) {
     if (!macro->signature().return_type.IsNever() &&
         !global_context_.GetCurrentCallable()->HasReturns()) {
@@ -246,21 +246,21 @@ void ImplementationVisitor::Visit(BuiltinDeclaration* decl) {
   }
 
   GenerateParameterList(decl->pos, decl->parameters.names, first);
-  Visit(decl->body);
+  Visit(decl->body.get());
   source_out() << "}" << std::endl << std::endl;
 }
 
 Type ImplementationVisitor::Visit(VarDeclarationStatement* stmt) {
   base::Optional<VisitResult> init_result;
   if (stmt->initializer) {
-    init_result = Visit(*stmt->initializer);
+    init_result = Visit(stmt->initializer->get());
   }
   GenerateVariableDeclaration(stmt, stmt->name, {}, init_result);
   return GetTypeOracle().GetVoidType();
 }
 
 Type ImplementationVisitor::Visit(TailCallStatement* stmt) {
-  return Visit(stmt->call, true).type();
+  return Visit(stmt->call.get(), true).type();
 }
 
 VisitResult ImplementationVisitor::Visit(ConditionalExpression* expr) {
@@ -277,7 +277,7 @@ VisitResult ImplementationVisitor::Visit(ConditionalExpression* expr) {
   {
     ScopedIndent indent(this, false);
     source_out() << "" << std::endl;
-    left = Visit(expr->if_true);
+    left = Visit(expr->if_true.get());
     GenerateIndent();
     source_out() << "return " << left.variable() << ";" << std::endl;
   }
@@ -287,7 +287,7 @@ VisitResult ImplementationVisitor::Visit(ConditionalExpression* expr) {
   {
     ScopedIndent indent(this, false);
     source_out() << "" << std::endl;
-    right = Visit(expr->if_false);
+    right = Visit(expr->if_false.get());
     GenerateIndent();
     source_out() << "return " << right.variable() << ";" << std::endl;
   }
@@ -299,16 +299,17 @@ VisitResult ImplementationVisitor::Visit(ConditionalExpression* expr) {
 
   {
     ScopedIndent indent(this);
-    Scope::Activator s(global_context_, expr->condition);
+    Scope::Activator s(global_context_, expr->condition.get());
 
     Label* true_label = Label::cast(LookupValue(expr->pos, kTrueLabelName));
     GenerateLabelDefinition(true_label);
     Label* false_label = Label::cast(LookupValue(expr->pos, kFalseLabelName));
     GenerateLabelDefinition(false_label);
-    Label* done_label = new Label(kDoneLabelName);
+    Label* done_label =
+        TopScope()->DeclarePrivateLabel(expr->pos, kDoneLabelName);
     GenerateLabelDefinition(done_label, expr);
 
-    VisitResult condition_result = Visit(expr->condition);
+    VisitResult condition_result = Visit(expr->condition.get());
     if (!condition_result.type().IsNever()) {
       GenerateBranch(condition_result, true_label, false_label);
     }
@@ -332,10 +333,10 @@ VisitResult ImplementationVisitor::Visit(ConditionalExpression* expr) {
 
 VisitResult ImplementationVisitor::Visit(LogicalOrExpression* expr) {
   {
-    Scope::Activator s(global_context_, &*expr->left);
+    Scope::Activator s(global_context_, expr->left.get());
     Label* false_label = Label::cast(LookupValue(expr->pos, kFalseLabelName));
     GenerateLabelDefinition(false_label);
-    VisitResult left_result = Visit(expr->left);
+    VisitResult left_result = Visit(expr->left.get());
     if (left_result.type().IsBit()) {
       Label* true_label = Label::cast(LookupValue(expr->pos, kTrueLabelName));
       GenerateIndent();
@@ -345,15 +346,15 @@ VisitResult ImplementationVisitor::Visit(LogicalOrExpression* expr) {
       GenerateLabelBind(false_label);
     }
   }
-  return Visit(expr->right);
+  return Visit(expr->right.get());
 }
 
 VisitResult ImplementationVisitor::Visit(LogicalAndExpression* expr) {
   {
-    Scope::Activator s(global_context_, &*expr->left);
+    Scope::Activator s(global_context_, expr->left.get());
     Label* true_label = Label::cast(LookupValue(expr->pos, kTrueLabelName));
     GenerateLabelDefinition(true_label);
-    VisitResult left_result = Visit(expr->left);
+    VisitResult left_result = Visit(expr->left.get());
     if (left_result.type().IsBit()) {
       Label* false_label = Label::cast(LookupValue(expr->pos, kFalseLabelName));
       GenerateIndent();
@@ -363,14 +364,14 @@ VisitResult ImplementationVisitor::Visit(LogicalAndExpression* expr) {
       GenerateLabelBind(true_label);
     }
   }
-  return Visit(expr->right);
+  return Visit(expr->right.get());
 }
 
 VisitResult ImplementationVisitor::Visit(IncrementDecrementExpression* expr) {
   VisitResult value_copy;
-  auto location_ref = GetLocationReference(expr->location);
+  auto location_ref = GetLocationReference(expr->location.get());
   VisitResult current_value =
-      GenerateFetchFromLocation(expr->location, location_ref);
+      GenerateFetchFromLocation(expr->location.get(), location_ref);
   if (expr->postfix) {
     value_copy = GenerateCopy(current_value);
   }
@@ -380,24 +381,27 @@ VisitResult ImplementationVisitor::Visit(IncrementDecrementExpression* expr) {
   VisitResult assignment_value = GenerateOperation(
       expr->pos, expr->op == IncrementDecrementOperator::kIncrement ? "+" : "-",
       args);
-  GenerateAssignToLocation(expr->location, location_ref, assignment_value);
+  GenerateAssignToLocation(expr->location.get(), location_ref,
+                           assignment_value);
   return expr->postfix ? value_copy : assignment_value;
 }
 
 VisitResult ImplementationVisitor::Visit(AssignmentExpression* expr) {
-  LocationReference location_ref = GetLocationReference(expr->location);
+  LocationReference location_ref = GetLocationReference(expr->location.get());
   VisitResult assignment_value;
   if (expr->op) {
     VisitResult location_value =
-        GenerateFetchFromLocation(expr->location, location_ref);
-    assignment_value = Visit(expr->value);
+        GenerateFetchFromLocation(expr->location.get(), location_ref);
+    assignment_value = Visit(expr->value.get());
     Arguments args;
     args.parameters = {assignment_value, assignment_value};
     assignment_value = GenerateOperation(expr->pos, *expr->op, args);
-    GenerateAssignToLocation(expr->location, location_ref, assignment_value);
+    GenerateAssignToLocation(expr->location.get(), location_ref,
+                             assignment_value);
   } else {
-    assignment_value = Visit(expr->value);
-    GenerateAssignToLocation(expr->location, location_ref, assignment_value);
+    assignment_value = Visit(expr->value.get());
+    GenerateAssignToLocation(expr->location.get(), location_ref,
+                             assignment_value);
   }
   return assignment_value;
 }
@@ -432,14 +436,14 @@ VisitResult ImplementationVisitor::Visit(StringLiteralExpression* expr) {
 
 VisitResult ImplementationVisitor::Visit(CastExpression* expr) {
   Arguments args;
-  args.parameters = {Visit(expr->value)};
+  args.parameters = {Visit(expr->value.get())};
   args.labels = LabelsFromIdentifiers(expr->pos, {expr->otherwise});
   return GenerateOperation(expr->pos, "cast<>", args, GetType(expr->type));
 }
 
 VisitResult ImplementationVisitor::Visit(ConvertExpression* expr) {
   Arguments args;
-  args.parameters = {Visit(expr->value)};
+  args.parameters = {Visit(expr->value.get())};
   return GenerateOperation(expr->pos, "convert<>", args, GetType(expr->type));
 }
 
@@ -456,8 +460,8 @@ Type ImplementationVisitor::Visit(GotoStatement* stmt) {
   }
 
   size_t i = 0;
-  for (auto e : stmt->arguments) {
-    VisitResult result = Visit(e);
+  for (auto& e : stmt->arguments) {
+    VisitResult result = Visit(e.get());
     Variable* var = label->GetParameter(i++);
     GenerateAssignToVariable(e->pos, var, result);
   }
@@ -485,16 +489,17 @@ Type ImplementationVisitor::Visit(IfStatement* stmt) {
   Label* done_label = nullptr;
   bool live = false;
   if (has_else) {
-    done_label = new Label("if_done_label");
+    done_label = TopScope()->DeclarePrivateLabel(stmt->pos, "if_done_label");
     GenerateLabelDefinition(done_label, stmt);
   } else {
     done_label = false_label;
     live = true;
   }
-  std::vector<Statement*> blocks = {stmt->if_true};
+  std::vector<Statement*> blocks = {stmt->if_true.get()};
   std::vector<Label*> labels = {true_label, false_label};
-  if (has_else) blocks.push_back(*stmt->if_false);
-  if (GenerateExpressionBranch(stmt->condition, labels, blocks, done_label)) {
+  if (has_else) blocks.push_back(stmt->if_false->get());
+  if (GenerateExpressionBranch(stmt->condition.get(), labels, blocks,
+                               done_label)) {
     live = true;
   }
   if (live) {
@@ -509,23 +514,23 @@ Type ImplementationVisitor::Visit(WhileStatement* stmt) {
   Label* body_label = nullptr;
   Label* exit_label = nullptr;
   {
-    Scope::Activator s(global_context_, &*stmt->condition);
+    Scope::Activator s(global_context_, stmt->condition.get());
     body_label = Label::cast(LookupValue(stmt->pos, kTrueLabelName));
     GenerateLabelDefinition(body_label);
     exit_label = Label::cast(LookupValue(stmt->pos, kFalseLabelName));
     GenerateLabelDefinition(exit_label);
   }
 
-  Label* header_label = new Label("header");
+  Label* header_label = TopScope()->DeclarePrivateLabel(stmt->pos, "header");
   GenerateLabelDefinition(header_label, stmt);
   GenerateLabelGoto(header_label);
   GenerateLabelBind(header_label);
 
-  Scope::Activator s(global_context_, &*stmt->body);
-  TopScope()->DeclareLabel(stmt->pos, kBreakLabelName, exit_label);
-  TopScope()->DeclareLabel(stmt->pos, kContinueLabelName, header_label);
-  GenerateExpressionBranch(stmt->condition, {body_label, exit_label},
-                           {stmt->body}, header_label);
+  Scope::Activator s(global_context_, stmt->body.get());
+  BreakContinueActivator activator(global_context_, exit_label, header_label);
+
+  GenerateExpressionBranch(stmt->condition.get(), {body_label, exit_label},
+                           {stmt->body.get()}, header_label);
 
   GenerateLabelBind(exit_label);
   return GetTypeOracle().GetVoidType();
@@ -535,20 +540,20 @@ Type ImplementationVisitor::Visit(BlockStatement* block) {
   Scope::Activator s(global_context_, block);
   ScopedIndent indent(this);
   Type type = GetTypeOracle().GetVoidType();
-  for (Statement* s : block->statements) {
+  for (auto& s : block->statements) {
     if (type.IsNever()) {
       std::stringstream stream;
       stream << "statement after non-returning statement at "
              << PositionAsString(s->pos);
       ReportError(stream.str());
     }
-    type = Visit(s);
+    type = Visit(s.get());
   }
   return type;
 }
 
 Type ImplementationVisitor::Visit(ExpressionStatement* stmt) {
-  Type type = Visit(stmt->expression).type();
+  Type type = Visit(stmt->expression.get()).type();
   return type.IsNever() ? type : GetTypeOracle().GetVoidType();
 }
 
@@ -571,7 +576,7 @@ Type ImplementationVisitor::Visit(ReturnStatement* stmt) {
         << PositionAsString(stmt->pos);
       ReportError(s.str());
     }
-    VisitResult expression_result = Visit(*stmt->value);
+    VisitResult expression_result = Visit(stmt->value->get());
     VisitResult return_result = GenerateImplicitConvert(
         stmt->pos, current_callable->signature().return_type,
         expression_result);
@@ -610,20 +615,21 @@ Type ImplementationVisitor::Visit(ReturnStatement* stmt) {
 Type ImplementationVisitor::Visit(ForOfLoopStatement* stmt) {
   Scope::Activator s(global_context_, stmt);
 
-  VisitResult expression_result = Visit(stmt->iterable);
+  VisitResult expression_result = Visit(stmt->iterable.get());
   VisitResult begin =
-      stmt->begin ? Visit(*stmt->begin)
+      stmt->begin ? Visit(stmt->begin->get())
                   : VisitResult(GetTypeOracle().GetConstInt31Type(), "0");
 
-  VisitResult end = stmt->end ? Visit(*stmt->end)
+  VisitResult end = stmt->end ? Visit(stmt->end->get())
                               : GenerateOperation(stmt->pos, ".length",
                                                   {{expression_result}, {}});
 
-  Label* body_label = new Label("body");
+  Label* body_label = TopScope()->DeclarePrivateLabel(stmt->pos, "body");
   GenerateLabelDefinition(body_label);
-  Label* increment_label = new Label("increment");
+  Label* increment_label =
+      TopScope()->DeclarePrivateLabel(stmt->pos, "increment");
   GenerateLabelDefinition(increment_label);
-  Label* exit_label = new Label("exit");
+  Label* exit_label = TopScope()->DeclarePrivateLabel(stmt->pos, "exit");
   GenerateLabelDefinition(exit_label);
 
   Type common_type = GetCommonType(stmt->pos, begin.type(), end.type());
@@ -634,14 +640,15 @@ Type ImplementationVisitor::Visit(ForOfLoopStatement* stmt) {
   VisitResult index_for_read = {index_var->type(),
                                 index_var->GetValueForRead()};
 
-  Label* header_label = new Label("header");
+  Label* header_label = TopScope()->DeclarePrivateLabel(stmt->pos, "header");
   GenerateLabelDefinition(header_label, stmt);
 
   GenerateLabelGoto(header_label);
 
   GenerateLabelBind(header_label);
-  TopScope()->DeclareLabel(stmt->pos, kBreakLabelName, exit_label);
-  TopScope()->DeclareLabel(stmt->pos, kContinueLabelName, increment_label);
+
+  BreakContinueActivator activator(global_context_, exit_label,
+                                   increment_label);
 
   VisitResult result =
       GenerateOperation(stmt->pos, "<", {{index_for_read, end}, {}});
@@ -650,9 +657,9 @@ Type ImplementationVisitor::Visit(ForOfLoopStatement* stmt) {
   GenerateLabelBind(body_label);
   VisitResult element_result = GenerateOperation(
       stmt->pos, "[]", {{expression_result, index_for_read}, {}});
-  GenerateVariableDeclaration(stmt->var_declaration,
+  GenerateVariableDeclaration(stmt->var_declaration.get(),
                               stmt->var_declaration->name, {}, element_result);
-  Visit(stmt->body);
+  Visit(stmt->body.get());
   GenerateLabelGoto(increment_label);
 
   GenerateLabelBind(increment_label);
@@ -672,7 +679,7 @@ Type ImplementationVisitor::Visit(ForOfLoopStatement* stmt) {
 
 Type ImplementationVisitor::Visit(TryCatchStatement* stmt) {
   ScopedIndent indent(this);
-  Label* try_done = new Label("try_done");
+  Label* try_done = TopScope()->DeclarePrivateLabel(stmt->pos, "try_done");
   GenerateLabelDefinition(try_done);
   Type try_result = GetTypeOracle().GetNeverType();
   std::vector<Label*> labels;
@@ -681,7 +688,7 @@ Type ImplementationVisitor::Visit(TryCatchStatement* stmt) {
   {
     // Activate a new scope to see handler labels
     Scope::Activator s(global_context_, stmt);
-    for (LabelBlock* block : stmt->label_blocks) {
+    for (auto& block : stmt->label_blocks) {
       Label* label = Label::cast(LookupValue(block->pos, block->label));
       labels.push_back(label);
       GenerateLabelDefinition(label);
@@ -689,20 +696,21 @@ Type ImplementationVisitor::Visit(TryCatchStatement* stmt) {
 
     size_t i = 0;
     for (auto label : labels) {
-      Scope::Activator s(global_context_, stmt->label_blocks[i]->body);
-      for (auto v : label->GetParameters()) {
+      Scope::Activator s(global_context_, stmt->label_blocks[i]->body.get());
+      for (auto& v : label->GetParameters()) {
         GenerateVariableDeclaration(stmt, v->name(), v->type());
         v->Define();
       }
       ++i;
     }
 
-    Label* try_begin_label = new Label("try_begin");
+    Label* try_begin_label =
+        TopScope()->DeclarePrivateLabel(stmt->pos, "try_begin");
     GenerateLabelDefinition(try_begin_label);
     GenerateLabelGoto(try_begin_label);
 
     // Visit try
-    if (GenerateLabeledStatementBlocks({stmt->try_block},
+    if (GenerateLabeledStatementBlocks({stmt->try_block.get()},
                                        std::vector<Label*>({try_begin_label}),
                                        try_done)) {
       try_result = GetTypeOracle().GetVoidType();
@@ -727,7 +735,7 @@ Type ImplementationVisitor::Visit(TryCatchStatement* stmt) {
 
   // Visit and output the code for each catch block, one-by-one.
   std::vector<Statement*> bodies;
-  for (LabelBlock* block : stmt->label_blocks) bodies.push_back(block->body);
+  for (auto& block : stmt->label_blocks) bodies.push_back(block->body.get());
   if (GenerateLabeledStatementBlocks(bodies, labels, try_done)) {
     try_result = GetTypeOracle().GetVoidType();
   }
@@ -739,7 +747,7 @@ Type ImplementationVisitor::Visit(TryCatchStatement* stmt) {
 }
 
 Type ImplementationVisitor::Visit(BreakStatement* stmt) {
-  Label* break_label = Label::cast(LookupValue(stmt->pos, kBreakLabelName));
+  Label* break_label = global_context_.GetCurrentBreak();
   if (break_label == nullptr) {
     ReportError("break used outside of loop at " + PositionAsString(stmt->pos));
   }
@@ -748,8 +756,7 @@ Type ImplementationVisitor::Visit(BreakStatement* stmt) {
 }
 
 Type ImplementationVisitor::Visit(ContinueStatement* stmt) {
-  Label* continue_label =
-      Label::cast(LookupValue(stmt->pos, kContinueLabelName));
+  Label* continue_label = global_context_.GetCurrentContinue();
   if (continue_label == nullptr) {
     ReportError("continue used outside of loop at " +
                 PositionAsString(stmt->pos));
@@ -761,35 +768,36 @@ Type ImplementationVisitor::Visit(ContinueStatement* stmt) {
 Type ImplementationVisitor::Visit(ForLoopStatement* stmt) {
   Scope::Activator s(global_context_, stmt);
 
-  if (stmt->var_declaration) Visit(*stmt->var_declaration);
+  if (stmt->var_declaration) Visit(stmt->var_declaration->get());
 
   Label* body_label = nullptr;
   Label* exit_label = nullptr;
   {
-    Scope::Activator s(global_context_, stmt->test);
+    Scope::Activator s(global_context_, stmt->test.get());
     body_label = Label::cast(LookupValue(stmt->pos, kTrueLabelName));
     GenerateLabelDefinition(body_label);
     exit_label = Label::cast(LookupValue(stmt->pos, kFalseLabelName));
     GenerateLabelDefinition(exit_label);
   }
 
-  Label* header_label = new Label("header");
+  Label* header_label = TopScope()->DeclarePrivateLabel(stmt->pos, "header");
   GenerateLabelDefinition(header_label, stmt);
   GenerateLabelGoto(header_label);
   GenerateLabelBind(header_label);
 
-  Label* assignment_label = new Label("assignment");
+  Label* assignment_label =
+      TopScope()->DeclarePrivateLabel(stmt->pos, "assignment");
   GenerateLabelDefinition(assignment_label);
 
-  TopScope()->DeclareLabel(stmt->pos, kBreakLabelName, exit_label);
-  TopScope()->DeclareLabel(stmt->pos, kContinueLabelName, assignment_label);
+  BreakContinueActivator activator(global_context_, exit_label,
+                                   assignment_label);
 
   std::vector<Label*> labels = {body_label, exit_label};
-  if (GenerateExpressionBranch(stmt->test, labels, {stmt->body},
+  if (GenerateExpressionBranch(stmt->test.get(), labels, {stmt->body.get()},
                                assignment_label)) {
     ScopedIndent indent(this);
     GenerateLabelBind(assignment_label);
-    Visit(stmt->action);
+    Visit(stmt->action.get());
     GenerateLabelGoto(header_label);
   }
 
@@ -878,7 +886,8 @@ void ImplementationVisitor::GenerateMacroFunctionDeclaration(
     first = false;
   }
 
-  for (Label* label : macro->signature().labels) {
+  for (auto& label_info : macro->signature().labels) {
+    Label* label = GetLabel(pos, label_info.name);
     if (!first) {
       o << ", ";
     }
@@ -1159,7 +1168,7 @@ VisitResult ImplementationVisitor::GenerateCall(
     source_out() << variables[i];
   }
 
-  size_t label_count = callable->signature().label_defintions.size();
+  size_t label_count = callable->signature().labels.size();
   if (label_count != arguments.labels.size()) {
     std::stringstream s;
     s << "unexpected number of otherwise labels for " << callable->name()
@@ -1174,7 +1183,7 @@ VisitResult ImplementationVisitor::GenerateCall(
     }
     Label* label = arguments.labels[i];
     size_t callee_label_parameters =
-        callable->signature().label_defintions[i].types.size();
+        callable->signature().labels[i].types.size();
     if (label->GetParameterCount() != callee_label_parameters) {
       std::stringstream s;
       s << "label " << label->GetSourceName()
@@ -1186,7 +1195,7 @@ VisitResult ImplementationVisitor::GenerateCall(
     }
     source_out() << label->GetValueForRead();
     size_t j = 0;
-    for (auto t : callable->signature().label_defintions[i].types) {
+    for (auto t : callable->signature().labels[i].types) {
       source_out() << ", ";
       Variable* variable = label->GetParameter(j);
       if (!variable->type().Is(t)) {
@@ -1215,8 +1224,8 @@ VisitResult ImplementationVisitor::GenerateCall(
 VisitResult ImplementationVisitor::Visit(CallExpression* expr,
                                          bool is_tailcall) {
   Arguments arguments;
-  for (Expression* arg : expr->arguments)
-    arguments.parameters.push_back(Visit(arg));
+  for (auto& arg : expr->arguments)
+    arguments.parameters.push_back(Visit(arg.get()));
   arguments.labels = LabelsFromIdentifiers(expr->pos, expr->labels);
   if (expr->is_operator) {
     if (is_tailcall) {

@@ -74,6 +74,7 @@ struct SourcePosition {
 
 struct AstNode {
  public:
+  virtual ~AstNode() {}
   enum class Kind {
 #define ENUM_ITEM(name) k##name,
     AST_NODE_KIND_LIST(ENUM_ITEM)
@@ -130,41 +131,39 @@ struct Statement : AstNode {
 class Module;
 
 struct ModuleDeclaration : Declaration {
-  ModuleDeclaration(AstNode::Kind kind, SourcePosition p,
-                    std::vector<Declaration*> d)
-      : Declaration(kind, p), module(nullptr), declarations(std::move(d)) {}
+  ModuleDeclaration(AstNode::Kind kind, SourcePosition p)
+      : Declaration(kind, p), module(nullptr) {}
   virtual bool IsDefault() const = 0;
   //  virtual std::string GetName() const = 0;
   void SetModule(Module* m) { module = m; }
   Module* GetModule() const { return module; }
   Module* module;
-  std::vector<Declaration*> declarations;
+  std::vector<std::unique_ptr<Declaration>> declarations;
 };
 
 struct DefaultModuleDeclaration : ModuleDeclaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(DefaultModuleDeclaration)
-  DefaultModuleDeclaration(SourcePosition p, std::vector<Declaration*> d)
-      : ModuleDeclaration(kKind, p, d) {}
+  explicit DefaultModuleDeclaration(SourcePosition p)
+      : ModuleDeclaration(kKind, p) {}
   bool IsDefault() const override { return true; }
 };
 
 struct ExplicitModuleDeclaration : ModuleDeclaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ExplicitModuleDeclaration)
-  ExplicitModuleDeclaration(SourcePosition p, std::string n,
-                            std::vector<Declaration*> d)
-      : ModuleDeclaration(kKind, p, d), name(std::move(n)) {}
+  ExplicitModuleDeclaration(SourcePosition p, std::string n)
+      : ModuleDeclaration(kKind, p), name(std::move(n)) {}
   bool IsDefault() const override { return false; }
   std::string name;
 };
 
 class Ast {
  public:
-  Ast() : default_module_{SourcePosition(), {}} {}
+  Ast() : default_module_{SourcePosition()} {}
 
-  std::vector<Declaration*>& declarations() {
+  std::vector<std::unique_ptr<Declaration>>& declarations() {
     return default_module_.declarations;
   }
-  const std::vector<Declaration*>& declarations() const {
+  const std::vector<std::unique_ptr<Declaration>>& declarations() const {
     return default_module_.declarations;
   }
   SourceId AddSource(std::string path) {
@@ -188,15 +187,11 @@ class Ast {
 struct CallExpression : Expression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(CallExpression)
   CallExpression(SourcePosition p, std::string c, bool o,
-                 std::vector<Expression*> a, std::vector<std::string> l)
-      : Expression(kKind, p),
-        callee(std::move(c)),
-        is_operator(o),
-        arguments(std::move(a)),
-        labels(l) {}
+                 std::vector<std::string> l)
+      : Expression(kKind, p), callee(std::move(c)), is_operator(o), labels(l) {}
   std::string callee;
   bool is_operator;
-  std::vector<Expression*> arguments;
+  std::vector<std::unique_ptr<Expression>> arguments;
   std::vector<std::string> labels;
 };
 
@@ -204,16 +199,16 @@ struct LogicalOrExpression : Expression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(LogicalOrExpression)
   LogicalOrExpression(SourcePosition p, Expression* l, Expression* r)
       : Expression(kKind, p), left(l), right(r) {}
-  Expression* left;
-  Expression* right;
+  std::unique_ptr<Expression> left;
+  std::unique_ptr<Expression> right;
 };
 
 struct LogicalAndExpression : Expression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(LogicalAndExpression)
   LogicalAndExpression(SourcePosition p, Expression* l, Expression* r)
       : Expression(kKind, p), left(l), right(r) {}
-  Expression* left;
-  Expression* right;
+  std::unique_ptr<Expression> left;
+  std::unique_ptr<Expression> right;
 };
 
 struct ConditionalExpression : Expression {
@@ -221,9 +216,9 @@ struct ConditionalExpression : Expression {
   ConditionalExpression(SourcePosition p, Expression* c, Expression* t,
                         Expression* f)
       : Expression(kKind, p), condition(c), if_true(t), if_false(f) {}
-  Expression* condition;
-  Expression* if_true;
-  Expression* if_false;
+  std::unique_ptr<Expression> condition;
+  std::unique_ptr<Expression> if_true;
+  std::unique_ptr<Expression> if_false;
 };
 
 struct IdentifierExpression : LocationExpression {
@@ -253,7 +248,7 @@ struct CastExpression : Expression {
       : Expression(kKind, p), type(std::move(t)), otherwise(o), value(v) {}
   std::string type;
   std::string otherwise;
-  Expression* value;
+  std::unique_ptr<Expression> value;
 };
 
 struct ConvertExpression : Expression {
@@ -261,22 +256,22 @@ struct ConvertExpression : Expression {
   ConvertExpression(SourcePosition p, std::string t, Expression* v)
       : Expression(kKind, p), type(std::move(t)), value(v) {}
   std::string type;
-  Expression* value;
+  std::unique_ptr<Expression> value;
 };
 
 struct ElementAccessExpression : LocationExpression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ElementAccessExpression)
   ElementAccessExpression(SourcePosition p, Expression* a, Expression* i)
       : LocationExpression(kKind, p), array(a), index(i) {}
-  Expression* array;
-  Expression* index;
+  std::unique_ptr<Expression> array;
+  std::unique_ptr<Expression> index;
 };
 
 struct FieldAccessExpression : LocationExpression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(FieldAccessExpression)
   FieldAccessExpression(SourcePosition p, Expression* o, std::string f)
       : LocationExpression(kKind, p), object(o), field(std::move(f)) {}
-  Expression* object;
+  std::unique_ptr<Expression> object;
   std::string field;
 };
 
@@ -285,9 +280,9 @@ struct AssignmentExpression : Expression {
   AssignmentExpression(SourcePosition p, LocationExpression* l,
                        base::Optional<std::string> o, Expression* v)
       : Expression(kKind, p), location(l), op(std::move(o)), value(v) {}
-  LocationExpression* location;
+  std::unique_ptr<LocationExpression> location;
   base::Optional<std::string> op;
-  Expression* value;
+  std::unique_ptr<Expression> value;
 };
 
 enum class IncrementDecrementOperator { kIncrement, kDecrement };
@@ -297,7 +292,7 @@ struct IncrementDecrementExpression : Expression {
   IncrementDecrementExpression(SourcePosition p, LocationExpression* l,
                                IncrementDecrementOperator o, bool pf)
       : Expression(kKind, p), location(l), op(o), postfix(pf) {}
-  LocationExpression* location;
+  std::unique_ptr<LocationExpression> location;
   IncrementDecrementOperator op;
   bool postfix;
 };
@@ -306,52 +301,55 @@ struct ExpressionStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ExpressionStatement)
   ExpressionStatement(SourcePosition p, Expression* e)
       : Statement(kKind, p), expression(e) {}
-  Expression* expression;
+  std::unique_ptr<Expression> expression;
 };
 
 struct IfStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(IfStatement)
   IfStatement(SourcePosition p, Expression* c, Statement* t,
               base::Optional<Statement*> f)
-      : Statement(kKind, p), condition(c), if_true(t), if_false(f) {}
-  Expression* condition;
-  Statement* if_true;
-  base::Optional<Statement*> if_false;
+      : Statement(kKind, p), condition(c), if_true(t) {
+    if (f) if_false = std::unique_ptr<Statement>(*f);
+  }
+  std::unique_ptr<Expression> condition;
+  std::unique_ptr<Statement> if_true;
+  base::Optional<std::unique_ptr<Statement>> if_false;
 };
 
 struct WhileStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(WhileStatement)
   WhileStatement(SourcePosition p, Expression* c, Statement* b)
       : Statement(kKind, p), condition(c), body(b) {}
-  Expression* condition;
-  Statement* body;
+  std::unique_ptr<Expression> condition;
+  std::unique_ptr<Statement> body;
 };
 
 struct ReturnStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ReturnStatement)
   ReturnStatement(SourcePosition p, base::Optional<Expression*> v)
-      : Statement(kKind, p), value(v) {}
-  base::Optional<Expression*> value;
+      : Statement(kKind, p) {
+    if (v) value = std::unique_ptr<Expression>(*v);
+  }
+  base::Optional<std::unique_ptr<Expression>> value;
 };
 
 struct TailCallStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(TailCallStatement)
   TailCallStatement(SourcePosition p, CallExpression* c)
       : Statement(kKind, p), call(c) {}
-  CallExpression* call;
+  std::unique_ptr<CallExpression> call;
 };
 
 struct VarDeclarationStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(VarDeclarationStatement)
   VarDeclarationStatement(SourcePosition p, std::string n, std::string t,
                           base::Optional<Expression*> i)
-      : Statement(kKind, p),
-        name(std::move(n)),
-        type(std::move(t)),
-        initializer(std::move(i)) {}
+      : Statement(kKind, p), name(std::move(n)), type(std::move(t)) {
+    if (i) initializer = std::unique_ptr<Expression>(*i);
+  }
   std::string name;
   std::string type;
-  base::Optional<Expression*> initializer;
+  base::Optional<std::unique_ptr<Expression>> initializer;
 };
 
 struct BreakStatement : Statement {
@@ -366,26 +364,23 @@ struct ContinueStatement : Statement {
 
 struct GotoStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(GotoStatement)
-  GotoStatement(SourcePosition p, std::string l,
-                const std::vector<Expression*>& a)
-      : Statement(kKind, p), label(std::move(l)), arguments(std::move(a)) {}
+  GotoStatement(SourcePosition p, std::string l)
+      : Statement(kKind, p), label(std::move(l)) {}
   std::string label;
-  std::vector<Expression*> arguments;
+  std::vector<std::unique_ptr<Expression>> arguments;
 };
 
 struct ForLoopStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ForLoopStatement)
   ForLoopStatement(SourcePosition p, base::Optional<VarDeclarationStatement*> d,
                    Expression* t, Expression* a, Statement* b)
-      : Statement(kKind, p),
-        var_declaration(d),
-        test(std::move(t)),
-        action(std::move(a)),
-        body(std::move(b)) {}
-  base::Optional<VarDeclarationStatement*> var_declaration;
-  Expression* test;
-  Expression* action;
-  Statement* body;
+      : Statement(kKind, p), test(std::move(t)), action(std::move(a)), body(b) {
+    if (d) var_declaration = std::unique_ptr<VarDeclarationStatement>(*d);
+  }
+  base::Optional<std::unique_ptr<VarDeclarationStatement>> var_declaration;
+  std::unique_ptr<Expression> test;
+  std::unique_ptr<Expression> action;
+  std::unique_ptr<Statement> body;
 };
 
 struct ForOfLoopStatement : Statement {
@@ -396,14 +391,15 @@ struct ForOfLoopStatement : Statement {
       : Statement(kKind, p),
         var_declaration(d),
         iterable(std::move(i)),
-        begin(std::move(bg)),
-        end(std::move(e)),
-        body(std::move(bd)) {}
-  VarDeclarationStatement* var_declaration;
-  Expression* iterable;
-  base::Optional<Expression*> begin;
-  base::Optional<Expression*> end;
-  Statement* body;
+        body(std::move(bd)) {
+    if (bg) begin = std::unique_ptr<Expression>(*bg);
+    if (e) end = std::unique_ptr<Expression>(*e);
+  }
+  std::unique_ptr<VarDeclarationStatement> var_declaration;
+  std::unique_ptr<Expression> iterable;
+  base::Optional<std::unique_ptr<Expression>> begin;
+  base::Optional<std::unique_ptr<Expression>> end;
+  std::unique_ptr<Statement> body;
 };
 
 struct CatchBlock : AstNode {
@@ -411,7 +407,7 @@ struct CatchBlock : AstNode {
   CatchBlock(SourcePosition p, const std::string& c, Statement* b)
       : AstNode(kKind, p), caught(std::move(c)), body(std::move(b)) {}
   std::string caught;
-  Statement* body;
+  std::unique_ptr<Statement> body;
 };
 
 struct ParameterList {
@@ -431,24 +427,23 @@ struct LabelBlock : AstNode {
         body(std::move(b)) {}
   std::string label;
   ParameterList parameters;
-  Statement* body;
+  std::unique_ptr<Statement> body;
 };
 
 struct TryCatchStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(TryCatchStatement)
-  TryCatchStatement(SourcePosition p, Statement* t, std::vector<CatchBlock*> c)
-      : Statement(kKind, p), try_block(std::move(t)), catch_blocks(c) {}
-  Statement* try_block;
-  std::vector<CatchBlock*> catch_blocks;
-  std::vector<LabelBlock*> label_blocks;
+  TryCatchStatement(SourcePosition p, Statement* t)
+      : Statement(kKind, p), try_block(std::move(t)) {}
+  std::unique_ptr<Statement> try_block;
+  std::vector<std::unique_ptr<CatchBlock>> catch_blocks;
+  std::vector<std::unique_ptr<LabelBlock>> label_blocks;
 };
 
 struct BlockStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(BlockStatement)
-  BlockStatement(SourcePosition p, bool d, std::vector<Statement*> s)
-      : Statement(kKind, p), deferred(d), statements(std::move(s)) {}
+  BlockStatement(SourcePosition p, bool d) : Statement(kKind, p), deferred() {}
   bool deferred;
-  std::vector<Statement*> statements;
+  std::vector<std::unique_ptr<Statement>> statements;
 };
 
 struct TypeDeclaration : Declaration {
@@ -480,12 +475,12 @@ struct MacroDeclaration : Declaration {
         parameters(std::move(pl)),
         return_type(std::move(r)),
         labels(std::move(l)),
-        body(std::move(b)) {}
+        body(b) {}
   std::string name;
   ParameterList parameters;
   std::string return_type;
   LabelAndTypesVector labels;
-  Statement* body;
+  std::unique_ptr<Statement> body;
 };
 
 struct ExternalMacroDeclaration : Declaration {
@@ -517,12 +512,12 @@ struct BuiltinDeclaration : Declaration {
         name(std::move(n)),
         parameters(std::move(pl)),
         return_type(std::move(r)),
-        body(std::move(b)) {}
+        body(b) {}
   bool javascript_linkage;
   std::string name;
   ParameterList parameters;
   std::string return_type;
-  Statement* body;
+  std::unique_ptr<Statement> body;
 };
 
 struct ExternalBuiltinDeclaration : Declaration {

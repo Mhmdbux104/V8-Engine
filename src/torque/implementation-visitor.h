@@ -41,10 +41,11 @@ class ImplementationVisitor : public FileVisitor {
     return LocationReference(LookupValue(expr->pos, expr->name), {}, {});
   }
   LocationReference GetLocationReference(FieldAccessExpression* expr) {
-    return LocationReference({}, Visit(expr->object), {});
+    return LocationReference({}, Visit(expr->object.get()), {});
   }
   LocationReference GetLocationReference(ElementAccessExpression* expr) {
-    return LocationReference({}, Visit(expr->array), Visit(expr->index));
+    return LocationReference({}, Visit(expr->array.get()),
+                             Visit(expr->index.get()));
   }
 
   VisitResult GenerateFetchFromLocation(LocationExpression* location,
@@ -231,7 +232,6 @@ class ImplementationVisitor : public FileVisitor {
 
   size_t indent_;
   int32_t next_temp_;
-  std::ostream* current_source_out_;
 };
 
 }  // namespace torque

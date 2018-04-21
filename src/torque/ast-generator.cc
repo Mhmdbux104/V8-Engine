@@ -26,10 +26,11 @@ LabelAndTypesVector GetOptionalLabelAndTypeList(
     new_label.name = label->IDENTIFIER()->getSymbol()->getText();
     if (label->typeList() != nullptr) {
       for (auto& type : label->typeList()->type()) {
-        new_label.types.push_back(type->IDENTIFIER()->getSymbol()->getText());
+        new_label.types.emplace_back(
+            type->IDENTIFIER()->getSymbol()->getText());
       }
     }
-    labels.push_back(new_label);
+    labels.emplace_back(new_label);
   }
   return labels;
 }
@@ -75,8 +76,8 @@ antlrcpp::Any AstGenerator::visitParameterList(
   }
   for (auto* parameter : context->parameter()) {
     parameter->accept(this);
-    result.names.push_back(parameter->IDENTIFIER()->getSymbol()->getText());
-    result.types.push_back(
+    result.names.emplace_back(parameter->IDENTIFIER()->getSymbol()->getText());
+    result.types.emplace_back(
         parameter->type()->IDENTIFIER()->getSymbol()->getText());
   }
   return std::move(result);
@@ -87,7 +88,7 @@ antlrcpp::Any AstGenerator::visitTypeList(
   ParameterList result{{}, {}, false, {}};
   result.types.reserve(context->type().size());
   for (auto* type : context->type()) {
-    result.types.push_back(type->IDENTIFIER()->getSymbol()->getText());
+    result.types.emplace_back(type->IDENTIFIER()->getSymbol()->getText());
   }
   return std::move(result);
 }
@@ -97,7 +98,7 @@ antlrcpp::Any AstGenerator::visitTypeListMaybeVarArgs(
   ParameterList result{{}, {}, context->VARARGS(), {}};
   result.types.reserve(context->type().size());
   for (auto* type : context->type()) {
-    result.types.push_back(type->IDENTIFIER()->getSymbol()->getText());
+    result.types.emplace_back(type->IDENTIFIER()->getSymbol()->getText());
   }
   return std::move(result);
 }
@@ -105,9 +106,9 @@ antlrcpp::Any AstGenerator::visitTypeListMaybeVarArgs(
 antlrcpp::Any AstGenerator::visitModuleDeclaration(
     TorqueParser::ModuleDeclarationContext* context) {
   ModuleDeclaration* result = new ExplicitModuleDeclaration{
-      Pos(context), context->IDENTIFIER()->getSymbol()->getText(), {}};
+      Pos(context), context->IDENTIFIER()->getSymbol()->getText()};
   for (auto* declaration : context->declaration()) {
-    result->declarations.push_back(
+    result->declarations.emplace_back(
         declaration->accept(this).as<Declaration*>());
   }
   return base::implicit_cast<Declaration*>(result);
@@ -120,7 +121,7 @@ antlrcpp::Any AstGenerator::visitMacroDeclaration(
       std::move(context->parameterList()->accept(this).as<ParameterList>()),
       GetOptionalType(context->optionalType()),
       GetOptionalLabelAndTypeList(context->optionalLabelList()),
-      context->helperBody()->accept(this).as<Statement*>()});
+      context->helperBody()->accept(this)});
 }
 
 antlrcpp::Any AstGenerator::visitBuiltinDeclaration(
@@ -130,7 +131,7 @@ antlrcpp::Any AstGenerator::visitBuiltinDeclaration(
       context->IDENTIFIER()->getSymbol()->getText(),
       std::move(context->parameterList()->accept(this).as<ParameterList>()),
       GetOptionalType(context->optionalType()),
-      context->helperBody()->accept(this).as<Statement*>()});
+      context->helperBody()->accept(this)});
 }
 
 antlrcpp::Any AstGenerator::visitExternalMacro(
@@ -208,7 +209,7 @@ antlrcpp::Any AstGenerator::visitVariableDeclarationWithInitialization(
                                         .as<VarDeclarationStatement*>());
   result->pos = Pos(context);
   if (context->expression())
-    result->initializer = context->expression()->accept(this).as<Expression*>();
+    result->initializer = Accept<Expression>(context->expression());
   return base::implicit_cast<Statement*>(result);
 }
 
@@ -221,12 +222,12 @@ antlrcpp::Any AstGenerator::visitHelperCall(
   if (context->IDENTIFIER()) callee = context->IDENTIFIER();
   std::vector<std::string> labels;
   for (auto label : context->optionalOtherwise()->IDENTIFIER()) {
-    labels.push_back(label->getSymbol()->getText());
+    labels.emplace_back(label->getSymbol()->getText());
   }
   CallExpression* result = new CallExpression{
-      Pos(context), callee->getSymbol()->getText(), is_operator, {}, labels};
+      Pos(context), callee->getSymbol()->getText(), is_operator, labels};
   for (auto* arg : context->argumentList()->argument()) {
-    result->arguments.push_back(arg->accept(this).as<Expression*>());
+    result->arguments.emplace_back(Accept<Expression>(arg));
   }
   return base::implicit_cast<Expression*>(result);
 }
@@ -249,9 +250,9 @@ antlrcpp::Any AstGenerator::visitHelperCallStatement(
 antlrcpp::Any AstGenerator::visitStatementScope(
     TorqueParser::StatementScopeContext* context) {
   BlockStatement* result =
-      new BlockStatement{Pos(context), context->DEFERRED() != nullptr, {}};
+      new BlockStatement{Pos(context), context->DEFERRED() != nullptr};
   for (auto* child : context->statementList()->statement()) {
-    result->statements.push_back(child->accept(this).as<Statement*>());
+    result->statements.emplace_back(Accept<Statement>(child));
   }
   return base::implicit_cast<Statement*>(result);
 }
@@ -280,13 +281,13 @@ antlrcpp::Any AstGenerator::visitContinueStatement(
 
 antlrcpp::Any AstGenerator::visitGotoStatement(
     TorqueParser::GotoStatementContext* context) {
-  GotoStatement* result = new GotoStatement{Pos(context), {}, {}};
+  GotoStatement* result = new GotoStatement{Pos(context), {}};
   if (context->labelReference())
     result->label =
         context->labelReference()->IDENTIFIER()->getSymbol()->getText();
   if (context->argumentList() != nullptr) {
     for (auto a : context->argumentList()->argument()) {
-      result->arguments.push_back(a->accept(this).as<Expression*>());
+      result->arguments.emplace_back(Accept<Expression>(a));
     }
   }
   return base::implicit_cast<Statement*>(result);
@@ -300,8 +301,8 @@ antlrcpp::Any AstGenerator::visitIfStatement(
       std::move(context->statementBlock(0)->accept(this).as<Statement*>()),
       {}};
   if (context->statementBlock(1))
-    result->if_false =
-        std::move(context->statementBlock(1)->accept(this).as<Statement*>());
+    result->if_false = std::unique_ptr<Statement>(
+        context->statementBlock(1)->accept(this).as<Statement*>());
   return base::implicit_cast<Statement*>(result);
 }
 
@@ -322,8 +323,7 @@ antlrcpp::Any AstGenerator::visitForLoop(
       context->statementBlock()->accept(this).as<Statement*>()};
   if (auto* init = context->forInitialization()
                        ->variableDeclarationWithInitialization()) {
-    result->var_declaration =
-        VarDeclarationStatement::cast(init->accept(this).as<Statement*>());
+    result->var_declaration = Accept<VarDeclarationStatement>(init);
   }
   return base::implicit_cast<Statement*>(result);
 }
@@ -341,10 +341,10 @@ antlrcpp::Any AstGenerator::visitForOfLoop(
       context->statementBlock()->accept(this).as<Statement*>()};
   if (auto* range = context->forOfRange()->rangeSpecifier()) {
     if (auto* begin = range->begin) {
-      result->begin = begin->accept(this).as<Expression*>();
+      result->begin = Accept<Expression>(begin);
     }
     if (auto* end = range->end) {
-      result->end = end->accept(this).as<Expression*>();
+      result->end = Accept<Expression>(end);
     }
   }
   return base::implicit_cast<Statement*>(result);
@@ -353,9 +353,7 @@ antlrcpp::Any AstGenerator::visitForOfLoop(
 antlrcpp::Any AstGenerator::visitTryCatch(
     TorqueParser::TryCatchContext* context) {
   TryCatchStatement* result = new TryCatchStatement{
-      Pos(context),
-      context->statementBlock()->accept(this).as<Statement*>(),
-      {}};
+      Pos(context), context->statementBlock()->accept(this).as<Statement*>()};
   for (auto* handler : context->handlerWithStatement()) {
     if (handler->CATCH() != nullptr) {
       CatchBlock* catch_block = new CatchBlock{
@@ -363,7 +361,8 @@ antlrcpp::Any AstGenerator::visitTryCatch(
           {},
           handler->statementBlock()->accept(this).as<Statement*>()};
       catch_block->caught = handler->IDENTIFIER()->getSymbol()->getText();
-      result->catch_blocks.push_back(catch_block);
+      result->catch_blocks.emplace_back(
+          std::unique_ptr<CatchBlock>(catch_block));
     } else {
       handler->labelDeclaration()->accept(this);
       auto parameter_list = handler->labelDeclaration()->parameterList();
@@ -378,7 +377,8 @@ antlrcpp::Any AstGenerator::visitTryCatch(
           handler->labelDeclaration()->IDENTIFIER()->getSymbol()->getText(),
           label_parameters,
           handler->statementBlock()->accept(this).as<Statement*>()};
-      result->label_blocks.push_back(label_block);
+      result->label_blocks.emplace_back(
+          std::unique_ptr<LabelBlock>(label_block));
     }
   }
   return base::implicit_cast<Statement*>(result);
@@ -452,23 +452,22 @@ antlrcpp::Any AstGenerator::visitLocationExpression(
 antlrcpp::Any AstGenerator::visitUnaryExpression(
     TorqueParser::UnaryExpressionContext* context) {
   if (auto* e = context->assignmentExpression()) return e->accept(this);
-  std::vector<Expression*> args;
-  args.push_back(context->unaryExpression()->accept(this).as<Expression*>());
-  return base::implicit_cast<Expression*>(new CallExpression{
-      Pos(context), context->op->getText(), true, std::move(args), {}});
+  CallExpression* result =
+      new CallExpression{Pos(context), context->op->getText(), true, {}};
+  result->arguments.emplace_back(
+      Accept<Expression>(context->unaryExpression()));
+  return base::implicit_cast<Expression*>(result);
 }
 
 antlrcpp::Any AstGenerator::visitMultiplicativeExpression(
     TorqueParser::MultiplicativeExpressionContext* context) {
   auto* right = context->unaryExpression();
   if (auto* left = context->multiplicativeExpression()) {
-    return base::implicit_cast<Expression*>(
-        new CallExpression{Pos(context),
-                           context->op->getText(),
-                           true,
-                           {left->accept(this).as<Expression*>(),
-                            right->accept(this).as<Expression*>()},
-                           {}});
+    CallExpression* result =
+        new CallExpression{Pos(context), context->op->getText(), true, {}};
+    result->arguments.emplace_back(Accept<Expression>(left));
+    result->arguments.emplace_back(Accept<Expression>(right));
+    return base::implicit_cast<Expression*>(result);
   }
   return right->accept(this);
 }
@@ -477,13 +476,11 @@ antlrcpp::Any AstGenerator::visitAdditiveExpression(
     TorqueParser::AdditiveExpressionContext* context) {
   auto* right = context->multiplicativeExpression();
   if (auto* left = context->additiveExpression()) {
-    return base::implicit_cast<Expression*>(
-        new CallExpression{Pos(context),
-                           context->op->getText(),
-                           true,
-                           {left->accept(this).as<Expression*>(),
-                            right->accept(this).as<Expression*>()},
-                           {}});
+    CallExpression* result =
+        new CallExpression{Pos(context), context->op->getText(), true, {}};
+    result->arguments.emplace_back(Accept<Expression>(left));
+    result->arguments.emplace_back(Accept<Expression>(right));
+    return base::implicit_cast<Expression*>(result);
   }
   return right->accept(this);
 }
@@ -492,13 +489,11 @@ antlrcpp::Any AstGenerator::visitShiftExpression(
     TorqueParser::ShiftExpressionContext* context) {
   auto* right = context->additiveExpression();
   if (auto* left = context->shiftExpression()) {
-    return base::implicit_cast<Expression*>(
-        new CallExpression{Pos(context),
-                           context->op->getText(),
-                           true,
-                           {left->accept(this).as<Expression*>(),
-                            right->accept(this).as<Expression*>()},
-                           {}});
+    CallExpression* result =
+        new CallExpression{Pos(context), context->op->getText(), true, {}};
+    result->arguments.emplace_back(Accept<Expression>(left));
+    result->arguments.emplace_back(Accept<Expression>(right));
+    return base::implicit_cast<Expression*>(result);
   }
   return right->accept(this);
 }
@@ -507,13 +502,11 @@ antlrcpp::Any AstGenerator::visitRelationalExpression(
     TorqueParser::RelationalExpressionContext* context) {
   auto* right = context->shiftExpression();
   if (auto* left = context->relationalExpression()) {
-    return base::implicit_cast<Expression*>(
-        new CallExpression{Pos(context),
-                           context->op->getText(),
-                           true,
-                           {left->accept(this).as<Expression*>(),
-                            right->accept(this).as<Expression*>()},
-                           {}});
+    CallExpression* result =
+        new CallExpression{Pos(context), context->op->getText(), true, {}};
+    result->arguments.emplace_back(Accept<Expression>(left));
+    result->arguments.emplace_back(Accept<Expression>(right));
+    return base::implicit_cast<Expression*>(result);
   }
   return right->accept(this);
 }
@@ -522,13 +515,11 @@ antlrcpp::Any AstGenerator::visitEqualityExpression(
     TorqueParser::EqualityExpressionContext* context) {
   auto* right = context->relationalExpression();
   if (auto* left = context->equalityExpression()) {
-    return base::implicit_cast<Expression*>(
-        new CallExpression{Pos(context),
-                           context->op->getText(),
-                           true,
-                           {left->accept(this).as<Expression*>(),
-                            right->accept(this).as<Expression*>()},
-                           {}});
+    auto result =
+        new CallExpression{Pos(context), context->op->getText(), true, {}};
+    result->arguments.emplace_back(Accept<Expression>(left));
+    result->arguments.emplace_back(Accept<Expression>(right));
+    return base::implicit_cast<Expression*>(result);
   }
   return right->accept(this);
 }
@@ -537,13 +528,11 @@ antlrcpp::Any AstGenerator::visitBitwiseExpression(
     TorqueParser::BitwiseExpressionContext* context) {
   auto* right = context->equalityExpression();
   if (auto* left = context->bitwiseExpression()) {
-    return base::implicit_cast<Expression*>(
-        new CallExpression{Pos(context),
-                           context->op->getText(),
-                           true,
-                           {left->accept(this).as<Expression*>(),
-                            right->accept(this).as<Expression*>()},
-                           {}});
+    CallExpression* result =
+        new CallExpression{Pos(context), context->op->getText(), true, {}};
+    result->arguments.emplace_back(Accept<Expression>(left));
+    result->arguments.emplace_back(Accept<Expression>(right));
+    return base::implicit_cast<Expression*>(result);
   }
   return right->accept(this);
 }
@@ -553,8 +542,7 @@ antlrcpp::Any AstGenerator::visitLogicalANDExpression(
   auto* right = context->bitwiseExpression();
   if (auto* left = context->logicalANDExpression()) {
     return base::implicit_cast<Expression*>(new LogicalAndExpression{
-        Pos(context), left->accept(this).as<Expression*>(),
-        right->accept(this).as<Expression*>()});
+        Pos(context), left->accept(this), right->accept(this)});
   }
   return right->accept(this);
 }
@@ -564,8 +552,7 @@ antlrcpp::Any AstGenerator::visitLogicalORExpression(
   auto* right = context->logicalANDExpression();
   if (auto* left = context->logicalORExpression()) {
     return base::implicit_cast<Expression*>(new LogicalOrExpression{
-        Pos(context), left->accept(this).as<Expression*>(),
-        right->accept(this).as<Expression*>()});
+        Pos(context), left->accept(this), right->accept(this)});
   }
   return right->accept(this);
 }
@@ -574,11 +561,9 @@ antlrcpp::Any AstGenerator::visitConditionalExpression(
     TorqueParser::ConditionalExpressionContext* context) {
   if (auto* condition = context->conditionalExpression()) {
     return base::implicit_cast<Expression*>(new ConditionalExpression{
-        Pos(context), condition->accept(this).as<Expression*>(),
-
-        context->logicalORExpression(0)->accept(this).as<Expression*>(),
-
-        context->logicalORExpression(1)->accept(this).as<Expression*>()});
+        Pos(context), condition->accept(this),
+        context->logicalORExpression(0)->accept(this),
+        context->logicalORExpression(1)->accept(this)});
   }
   return context->logicalORExpression(0)->accept(this);
 }
@@ -587,7 +572,8 @@ void AstGenerator::visitSourceFile(SourceFileContext* context) {
   source_file_context_ = context;
   current_source_file_ = ast_.AddSource(context->name);
   for (auto* declaration : context->file->children) {
-    ast_.declarations().push_back(declaration->accept(this).as<Declaration*>());
+    ast_.declarations().emplace_back(
+        declaration->accept(this).as<Declaration*>());
   }
   source_file_context_ = nullptr;
 }

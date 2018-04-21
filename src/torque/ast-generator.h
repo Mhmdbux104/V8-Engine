@@ -142,6 +142,12 @@ class AstGenerator : public TorqueBaseVisitor {
     return {};
   }
 
+  template <class C>
+  std::unique_ptr<C> Accept(antlr4::ParserRuleContext* expr) {
+    C* result = expr->accept(this).as<C*>();
+    return std::unique_ptr<C>(result);
+  }
+
   void visitSourceFile(SourceFileContext* context);
 
   SourcePosition Pos(antlr4::ParserRuleContext* context);

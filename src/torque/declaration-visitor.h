@@ -35,7 +35,7 @@ class DeclarationVisitor : public FileVisitor {
     Module* saved_module = module_;
     module_ = decl->GetModule();
     Scope::Activator activator(module_->scope());
-    for (Declaration* child : decl->declarations) Visit(child);
+    for (auto& child : decl->declarations) Visit(child.get());
     module_ = saved_module;
   }
   void Visit(DefaultModuleDeclaration* decl) {
@@ -51,21 +51,21 @@ class DeclarationVisitor : public FileVisitor {
   void Visit(NumberLiteralExpression* expr) {}
   void Visit(StringLiteralExpression* expr) {}
   void Visit(CallExpression* expr) {
-    for (Expression* arg : expr->arguments) Visit(arg);
+    for (auto& arg : expr->arguments) Visit(arg.get());
   }
   void Visit(ElementAccessExpression* expr) {
-    Visit(expr->array);
-    Visit(expr->index);
+    Visit(expr->array.get());
+    Visit(expr->index.get());
   }
-  void Visit(FieldAccessExpression* expr) { Visit(expr->object); }
-  void Visit(CastExpression* expr) { Visit(expr->value); }
-  void Visit(ConvertExpression* expr) { Visit(expr->value); }
+  void Visit(FieldAccessExpression* expr) { Visit(expr->object.get()); }
+  void Visit(CastExpression* expr) { Visit(expr->value.get()); }
+  void Visit(ConvertExpression* expr) { Visit(expr->value.get()); }
   void Visit(BlockStatement* expr) {
     Scope::Activator s(global_context_, expr);
-    for (Statement* stmt : expr->statements) Visit(stmt);
+    for (auto& stmt : expr->statements) Visit(stmt.get());
   }
-  void Visit(ExpressionStatement* stmt) { Visit(stmt->expression); }
-  void Visit(TailCallStatement* stmt) { Visit(stmt->call); }
+  void Visit(ExpressionStatement* stmt) { Visit(stmt->expression.get()); }
+  void Visit(TailCallStatement* stmt) { Visit(stmt->call.get()); }
 
   void Visit(TypeDeclaration* decl) {
     std::string generates_class_name =
@@ -135,7 +135,6 @@ class DeclarationVisitor : public FileVisitor {
     Signature signature{{},
                         {parameter_types, decl->parameters.has_varargs},
                         return_type,
-                        {},
                         {}};
     TopScope()->DeclareRuntime(decl->pos, decl->name, nullptr,
                                std::move(signature));
@@ -196,7 +195,7 @@ class DeclarationVisitor : public FileVisitor {
                 << type << "\n";
     }
     if (stmt->initializer) {
-      Visit(*stmt->initializer);
+      Visit(stmt->initializer->get());
       if (global_context_.verbose()) {
         std::cout << "variable has initialization expression at "
                   << PositionAsString(stmt->pos) << "\n";
@@ -211,20 +210,20 @@ class DeclarationVisitor : public FileVisitor {
 
   void Visit(LogicalOrExpression* expr) {
     {
-      Scope::Activator s(global_context_, expr->left);
+      Scope::Activator s(global_context_, expr->left.get());
       TopScope()->DeclareLabel(expr->pos, kFalseLabelName);
-      Visit(expr->left);
+      Visit(expr->left.get());
     }
-    Visit(expr->right);
+    Visit(expr->right.get());
   }
 
   void Visit(LogicalAndExpression* expr) {
     {
-      Scope::Activator s(global_context_, expr->left);
+      Scope::Activator s(global_context_, expr->left.get());
       TopScope()->DeclareLabel(expr->pos, kTrueLabelName);
-      Visit(expr->left);
+      Visit(expr->left.get());
     }
-    Visit(expr->right);
+    Visit(expr->right.get());
   }
 
   void DeclareExpressionForBranch(Expression* node) {
@@ -241,28 +240,28 @@ class DeclarationVisitor : public FileVisitor {
   }
 
   void Visit(ConditionalExpression* expr) {
-    DeclareExpressionForBranch(expr->condition);
+    DeclareExpressionForBranch(expr->condition.get());
     PushControlSplit();
-    Visit(expr->if_true);
-    Visit(expr->if_false);
+    Visit(expr->if_true.get());
+    Visit(expr->if_false.get());
     auto changed_vars = PopControlSplit();
     global_context_.AddControlSplitChangedVariables(expr, changed_vars);
   }
 
   void Visit(IfStatement* stmt) {
     PushControlSplit();
-    DeclareExpressionForBranch(stmt->condition);
-    Visit(stmt->if_true);
-    if (stmt->if_false) Visit(*stmt->if_false);
+    DeclareExpressionForBranch(stmt->condition.get());
+    Visit(stmt->if_true.get());
+    if (stmt->if_false) Visit(stmt->if_false->get());
     auto changed_vars = PopControlSplit();
     global_context_.AddControlSplitChangedVariables(stmt, changed_vars);
   }
 
   void Visit(WhileStatement* stmt) {
     Scope::Activator s(global_context_, stmt);
-    DeclareExpressionForBranch(stmt->condition);
+    DeclareExpressionForBranch(stmt->condition.get());
     PushControlSplit();
-    Visit(stmt->body);
+    Visit(stmt->body.get());
     auto changed_vars = PopControlSplit();
     global_context_.AddControlSplitChangedVariables(stmt, changed_vars);
   }
@@ -270,9 +269,9 @@ class DeclarationVisitor : public FileVisitor {
   void Visit(ForOfLoopStatement* stmt);
 
   void Visit(AssignmentExpression* expr) {
-    MarkLocationModified(expr->location);
-    Visit(expr->location);
-    Visit(expr->value);
+    MarkLocationModified(expr->location.get());
+    Visit(expr->location.get());
+    Visit(expr->value.get());
   }
 
   void Visit(BreakStatement* stmt) {}
@@ -281,18 +280,18 @@ class DeclarationVisitor : public FileVisitor {
 
   void Visit(ForLoopStatement* stmt) {
     Scope::Activator s(global_context_, stmt);
-    if (stmt->var_declaration) Visit(*stmt->var_declaration);
+    if (stmt->var_declaration) Visit(stmt->var_declaration->get());
     PushControlSplit();
-    DeclareExpressionForBranch(stmt->test);
-    Visit(stmt->body);
-    Visit(stmt->action);
+    DeclareExpressionForBranch(stmt->test.get());
+    Visit(stmt->body.get());
+    Visit(stmt->action.get());
     auto changed_vars = PopControlSplit();
     global_context_.AddControlSplitChangedVariables(stmt, changed_vars);
   }
 
   void Visit(IncrementDecrementExpression* expr) {
-    MarkLocationModified(expr->location);
-    Visit(expr->location);
+    MarkLocationModified(expr->location.get());
+    Visit(expr->location.get());
   }
 
   void Visit(TryCatchStatement* stmt);
@@ -392,16 +391,25 @@ class DeclarationVisitor : public FileVisitor {
     return was_live_in_preceeding_split;
   }
 
-  void DeclareParameterList(SourcePosition pos, const Signature& signature) {
+  void DeclareParameterList(SourcePosition pos, const Signature& signature,
+                            base::Optional<LabelAndTypesVector> labels) {
     auto name_iterator = signature.parameter_names.begin();
     for (auto t : signature.types()) {
       const std::string& name(*name_iterator++);
       TopScope()->DeclareParameter(pos, name,
                                    GetParameterVariableFromName(name), t);
     }
-    size_t i = 0;
-    for (auto definition : signature.label_defintions) {
-      TopScope()->DeclareLabel(pos, definition.name, signature.labels[i++]);
+    if (labels) {
+      for (auto label : *labels) {
+        auto label_params = GetTypeVector(label.types);
+        Label* new_label = TopScope()->DeclareLabel(pos, label.name);
+        size_t i = 0;
+        for (auto var_type : label_params) {
+          std::string var_name = label.name + std::to_string(i++);
+          new_label->AddVariable(
+              TopScope()->DeclareVariable(pos, var_name, var_type));
+        }
+      }
     }
   }
 
