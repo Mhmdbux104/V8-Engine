@@ -821,6 +821,9 @@ class Isolate : private HiddenFactory {
   void RequestInterrupt(InterruptCallback callback, void* data);
   void InvokeApiInterruptCallbacks();
 
+  void RequestInspectorInterrupt(InterruptCallback callback, void* data);
+  void InvokeInspectorInterruptCallbacks();
+
   // Administration
   void Iterate(RootVisitor* v);
   void Iterate(RootVisitor* v, ThreadLocalTop* t);
@@ -1486,6 +1489,9 @@ class Isolate : private HiddenFactory {
 
   void SetTerminationOnExternalTryCatch();
 
+  typedef std::pair<InterruptCallback, void*> InterruptEntry;
+  void InvokeInterruptCallbacks(std::queue<InterruptEntry>& queue);
+
   const char* RAILModeName(RAILMode rail_mode) const {
     switch (rail_mode) {
       case PERFORMANCE_RESPONSE:
@@ -1594,8 +1600,8 @@ class Isolate : private HiddenFactory {
 
   CompilerDispatcher* compiler_dispatcher_;
 
-  typedef std::pair<InterruptCallback, void*> InterruptEntry;
   std::queue<InterruptEntry> api_interrupts_queue_;
+  std::queue<InterruptEntry> inspector_interrupts_queue_;
 
 #define GLOBAL_BACKING_STORE(type, name, initialvalue)                         \
   type name##_;

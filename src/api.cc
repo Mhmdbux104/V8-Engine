@@ -9313,6 +9313,27 @@ v8::Platform* debug::GetCurrentPlatform() {
   return i::V8::GetCurrentPlatform();
 }
 
+STATIC_ASSERT(static_cast<i::StackGuard::InterruptFlag>(
+                  debug::SafeForInterruptsScope::kTerminateExecution) ==
+              i::StackGuard::TERMINATE_EXECUTION);
+STATIC_ASSERT(static_cast<i::StackGuard::InterruptFlag>(
+                  debug::SafeForInterruptsScope::kInspectorInterrupt) ==
+              i::StackGuard::INSPECTOR_INTERRUPT);
+
+debug::SafeForInterruptsScope::SafeForInterruptsScope(v8::Isolate* v8_isolate,
+                                                      int mask)
+    : scope_(new i::SafeForInterruptsScope(
+          reinterpret_cast<i::Isolate*>(v8_isolate), mask)) {}
+
+debug::SafeForInterruptsScope::~SafeForInterruptsScope() = default;
+
+void debug::RequestInspectorInterrupt(v8::Isolate* v8_isolate,
+                                      v8::InterruptCallback callback,
+                                      void* data) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  isolate->RequestInspectorInterrupt(callback, data);
+}
+
 debug::WasmScript* debug::WasmScript::Cast(debug::Script* script) {
   CHECK(script->IsWasm());
   return static_cast<WasmScript*>(script);

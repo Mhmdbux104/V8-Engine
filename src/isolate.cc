@@ -1074,18 +1074,32 @@ void Isolate::RequestInterrupt(InterruptCallback callback, void* data) {
   stack_guard()->RequestApiInterrupt();
 }
 
+void Isolate::RequestInspectorInterrupt(InterruptCallback callback,
+                                        void* data) {
+  ExecutionAccess access(this);
+  inspector_interrupts_queue_.push(InterruptEntry(callback, data));
+  stack_guard()->RequestInspectorInterrupt();
+}
 
 void Isolate::InvokeApiInterruptCallbacks() {
   RuntimeCallTimerScope runtimeTimer(
       this, RuntimeCallCounterId::kInvokeApiInterruptCallbacks);
+  InvokeInterruptCallbacks(api_interrupts_queue_);
+}
+
+void Isolate::InvokeInspectorInterruptCallbacks() {
+  InvokeInterruptCallbacks(inspector_interrupts_queue_);
+}
+
+void Isolate::InvokeInterruptCallbacks(std::queue<InterruptEntry>& queue) {
   // Note: callback below should be called outside of execution access lock.
   while (true) {
     InterruptEntry entry;
     {
       ExecutionAccess access(this);
-      if (api_interrupts_queue_.empty()) return;
-      entry = api_interrupts_queue_.front();
-      api_interrupts_queue_.pop();
+      if (queue.empty()) return;
+      entry = queue.front();
+      queue.pop();
     }
     VMState<EXTERNAL> state(this);
     HandleScope handle_scope(this);
