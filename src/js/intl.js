@@ -754,9 +754,12 @@ function canonicalizeLanguageTag(localeID) {
   }
 
   // Optimize for the most common case; a language code alone in
-  // the canonical form/lowercase (e.g. "en", "fil").
+  // the canonical form/lowercase (e.g. "en", "fil") and is not
+  // any of old ISO 639 language code (iw => he, ji => yi,
+  // jw => jv, in => id).
   if (IS_STRING(localeID) &&
-      !IS_NULL(%regexp_internal_match(/^[a-z]{2,3}$/, localeID))) {
+      !IS_NULL(%regexp_internal_match(/^[a-z]{2,3}$/, localeID)) &&
+      IS_NULL(%regexp_internal_match(/^(iw|ji|jw|in)$/, localeID))) {
     return localeID;
   }
 
