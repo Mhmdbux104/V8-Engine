@@ -36,6 +36,7 @@
 #include <set>
 
 #include "src/base/macros.h"
+#include "src/debug/debug-interface.h"
 #include "src/inspector/protocol/Protocol.h"
 
 #include "include/v8-inspector.h"
@@ -121,11 +122,23 @@ class V8InspectorImpl : public V8Inspector {
   void forEachSession(int contextGroupId,
                       std::function<void(V8InspectorSessionImpl*)> callback);
 
-  intptr_t evaluateStarted();
-  void evaluateFinished(intptr_t);
+  class EvaluateScope {
+   public:
+    explicit EvaluateScope(V8InspectorImpl* inspector);
+    ~EvaluateScope();
+
+    bool setTimeout(double timeout);
+
+   private:
+    V8InspectorImpl* m_inspector;
+    v8::debug::SafeForInterruptsScope m_interruptsScope;
+    intptr_t m_evaluateId;
+  };
   bool evaluateStillRunning(intptr_t);
 
  private:
+  intptr_t evaluateStarted();
+
   v8::Isolate* m_isolate;
   V8InspectorClient* m_client;
   std::unique_ptr<V8Debugger> m_debugger;
