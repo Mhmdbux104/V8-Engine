@@ -21,6 +21,7 @@ struct CoverageScript;
 struct TypeProfileEntry;
 struct TypeProfileScript;
 class Coverage;
+class SafeForInterruptsScope;
 class Script;
 class TypeProfile;
 }  // namespace internal
@@ -515,6 +516,23 @@ bool SetFunctionBreakpoint(v8::Local<v8::Function> function,
                            v8::Local<v8::String> condition, BreakpointId* id);
 
 v8::Platform* GetCurrentPlatform();
+
+class SafeForInterruptsScope {
+ public:
+  enum InterruptType {
+    kTerminateExecution = 1 << 1,
+    kInspectorInterrupt = 1 << 6,
+  };
+
+  SafeForInterruptsScope(v8::Isolate* v8_isolate, int mask);
+  ~SafeForInterruptsScope();
+
+ private:
+  std::unique_ptr<internal::SafeForInterruptsScope> scope_;
+};
+
+void RequestInspectorInterrupt(v8::Isolate* v8_isolate,
+                               v8::InterruptCallback callback, void* data);
 
 }  // namespace debug
 }  // namespace v8
