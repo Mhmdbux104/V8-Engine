@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbee8c27_f2b1279c",
+        "filename": "src/execution.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-23T11:57:13Z",
+      "side": 1,
+      "message": "Let\u0027s rename this to \"restored_flags\"",
+      "range": {
+        "startLine": 328,
+        "startChar": 8,
+        "endLine": 328,
+        "endChar": 23
+      },
+      "revId": "51c761678cf454ebd4eb74f8f0dbf357db187105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67eaad0e_8ed91dea",
+        "filename": "src/execution.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-23T11:57:13Z",
+      "side": 1,
+      "message": "How about we iterate through interrupts like this:\n\nfor (int interrupt \u003d 1; interrupt \u003c ALL_INTERRUPTS; interrupt \u003d interrupt \u003c\u003c 1) {\n   InterruptFlag flag \u003d static_cast\u003cInterruptFlag\u003e(interrupt);\n   ...\n}",
+      "range": {
+        "startLine": 353,
+        "startChar": 15,
+        "endLine": 353,
+        "endChar": 23
+      },
+      "revId": "51c761678cf454ebd4eb74f8f0dbf357db187105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
