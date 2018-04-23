@@ -46,10 +46,10 @@ class OperationHandler {
 
 struct SourceFileContext {
   std::string name;
-  antlr4::ANTLRFileStream* stream;
-  TorqueLexer* lexer;
-  antlr4::CommonTokenStream* tokens;
-  TorqueParser* parser;
+  std::unique_ptr<antlr4::ANTLRFileStream> stream;
+  std::unique_ptr<TorqueLexer> lexer;
+  std::unique_ptr<antlr4::CommonTokenStream> tokens;
+  std::unique_ptr<TorqueParser> parser;
   TorqueParser::FileContext* file;
 
   std::string sourceFileAndLineNumber(antlr4::ParserRuleContext* context) {
@@ -73,22 +73,24 @@ class GlobalContext {
   Module* GetModule(const std::string& name) {
     auto i = modules_.find(name);
     if (i != modules_.end()) {
-      return i->second;
+      return i->second.get();
     }
     Module* module = new Module(name, *this);
-    modules_[name] = module;
+    modules_[name] = std::unique_ptr<Module>(module);
     return module;
   }
   int GetNextScopeNumber() { return next_scope_number_++; }
   int GetNextLabelNumber() { return next_label_number_++; }
 
-  const std::map<std::string, Module*>& GetModules() const { return modules_; }
+  const std::map<std::string, std::unique_ptr<Module>>& GetModules() const {
+    return modules_;
+  }
 
   Scope* GetParserRuleContextScope(const AstNode* context) {
     auto i = context_scopes_.find(context);
-    if (i != context_scopes_.end()) return i->second;
+    if (i != context_scopes_.end()) return i->second.get();
     Scope* new_scope = new Scope(*this);
-    context_scopes_[context] = new_scope;
+    context_scopes_[context] = std::unique_ptr<Scope>(new_scope);
     return new_scope;
   }
 
@@ -138,10 +140,15 @@ class GlobalContext {
   }
 
   friend class CurrentCallActivator;
+  friend class BreakContinueActivator;
 
   TypeOracle& GetTypeOracle() { return type_oracle_; }
 
   Callable* GetCurrentCallable() const { return current_callable_; }
+  Label* GetCurrentBreak() const { return break_continue_stack_.back().first; }
+  Label* GetCurrentContinue() const {
+    return break_continue_stack_.back().second;
+  }
 
   std::map<std::string, std::vector<OperationHandler>> op_handlers_;
 
@@ -161,14 +168,15 @@ class GlobalContext {
   bool verbose_;
   int next_scope_number_;
   int next_label_number_;
-  std::map<std::string, Module*> modules_;
+  std::map<std::string, std::unique_ptr<Module>> modules_;
   Module* default_module_;
   std::vector<Scope*> scopes_;
+  std::vector<std::pair<Label*, Label*>> break_continue_stack_;
   TypeOracle type_oracle_;
   Callable* current_callable_;
   std::map<const AstNode*, std::set<const Variable*>>
       control_split_changed_variables_;
-  std::map<const AstNode*, Scope*> context_scopes_;
+  std::map<const AstNode*, std::unique_ptr<Scope>> context_scopes_;
   Ast ast_;
 };
 
@@ -179,6 +187,19 @@ class CurrentCallActivator {
     context_.current_callable_ = callable;
   }
   ~CurrentCallActivator() { context_.current_callable_ = nullptr; }
+
+ private:
+  GlobalContext& context_;
+};
+
+class BreakContinueActivator {
+ public:
+  BreakContinueActivator(GlobalContext& context, Label* break_label,
+                         Label* continue_label)
+      : context_(context) {
+    context_.break_continue_stack_.push_back({break_label, continue_label});
+  }
+  ~BreakContinueActivator() { context_.break_continue_stack_.pop_back(); }
 
  private:
   GlobalContext& context_;
