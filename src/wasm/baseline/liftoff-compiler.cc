@@ -753,6 +753,39 @@ class LiftoffCompiler {
     __ PushRegister(result_type, dst);
   }
 
+  enum class DivOrRem : uint8_t { kDiv, kRem };
+
+  template <typename type, DivOrRem div_or_rem>
+  void EmitIntDivOrRem(WasmCodePosition position) {
+    LiftoffRegister rhs = __ PopToRegister();
+    LiftoffRegister lhs = __ PopToRegister(LiftoffRegList::ForRegs(rhs));
+    LiftoffRegister dst = __ GetUnusedRegister(kGpReg, {lhs, rhs});
+    if (div_or_rem == DivOrRem::kDiv) {
+      Label* div_by_zero =
+          AddOutOfLineTrap(position, Builtins::kThrowWasmTrapDivByZero);
+      if (std::is_signed<type>::value) {  // div_s
+        Label* div_unrepresentable = AddOutOfLineTrap(
+            position, Builtins::kThrowWasmTrapDivUnrepresentable);
+        // Adding the second trap might invalidate the {div_by_zero} pointer,
+        // thus get a fresh pointer now.
+        div_by_zero = out_of_line_code_.end()[-2].label.get();
+        __ emit_i32_divs(dst.gp(), lhs.gp(), rhs.gp(), div_by_zero,
+                         div_unrepresentable);
+      } else {  // div_u
+        __ emit_i32_divu(dst.gp(), lhs.gp(), rhs.gp(), div_by_zero);
+      }
+    } else {
+      Label* rem_by_zero =
+          AddOutOfLineTrap(position, Builtins::kThrowWasmTrapRemByZero);
+      if (std::is_signed<type>::value) {  // rem_s
+        __ emit_i32_rems(dst.gp(), lhs.gp(), rhs.gp(), rem_by_zero);
+      } else {  // rem_u
+        __ emit_i32_remu(dst.gp(), lhs.gp(), rhs.gp(), rem_by_zero);
+      }
+    }
+    __ PushRegister(kWasmI32, dst);
+  }
+
   void BinOp(Decoder* decoder, WasmOpcode opcode, FunctionSig*,
              const Value& lhs, const Value& rhs, Value* result) {
 #define CASE_I32_BINOP(opcode, fn)                                           \
@@ -882,33 +915,18 @@ class LiftoffCompiler {
       CASE_FLOAT_BINOP(F64Sub, F64, f64_sub)
       CASE_FLOAT_BINOP(F64Mul, F64, f64_mul)
       CASE_FLOAT_BINOP(F64Div, F64, f64_div)
-      case WasmOpcode::kExprI32DivS: {
-        LiftoffRegister rhs = __ PopToRegister();
-        LiftoffRegister lhs = __ PopToRegister(LiftoffRegList::ForRegs(rhs));
-        LiftoffRegister dst = __ GetUnusedRegister(kGpReg, {lhs, rhs});
-        WasmCodePosition position = decoder->position();
-        // Add two traps. Adding the second one might invalidate the pointer
-        // returned for the first one, thus get this pointer later.
-        AddOutOfLineTrap(position, Builtins::kThrowWasmTrapDivByZero);
-        Label* div_unrepresentable = AddOutOfLineTrap(
-            position, Builtins::kThrowWasmTrapDivUnrepresentable);
-        Label* div_by_zero = out_of_line_code_.end()[-2].label.get();
-        __ emit_i32_divs(dst.gp(), lhs.gp(), rhs.gp(), div_by_zero,
-                         div_unrepresentable);
-        __ PushRegister(kWasmI32, dst);
+      case WasmOpcode::kExprI32DivS:
+        EmitIntDivOrRem<int32_t, DivOrRem::kDiv>(decoder->position());
         break;
-      }
-      case WasmOpcode::kExprI32DivU: {
-        LiftoffRegister rhs = __ PopToRegister();
-        LiftoffRegister lhs = __ PopToRegister(LiftoffRegList::ForRegs(rhs));
-        LiftoffRegister dst = __ GetUnusedRegister(kGpReg, {lhs, rhs});
-        WasmCodePosition position = decoder->position();
-        Label* div_by_zero =
-            AddOutOfLineTrap(position, Builtins::kThrowWasmTrapDivByZero);
-        __ emit_i32_divu(dst.gp(), lhs.gp(), rhs.gp(), div_by_zero);
-        __ PushRegister(kWasmI32, dst);
+      case WasmOpcode::kExprI32DivU:
+        EmitIntDivOrRem<uint32_t, DivOrRem::kDiv>(decoder->position());
         break;
-      }
+      case WasmOpcode::kExprI32RemS:
+        EmitIntDivOrRem<int32_t, DivOrRem::kRem>(decoder->position());
+        break;
+      case WasmOpcode::kExprI32RemU:
+        EmitIntDivOrRem<uint32_t, DivOrRem::kRem>(decoder->position());
+        break;
       default:
         return unsupported(decoder, WasmOpcodes::OpcodeName(opcode));
     }
