@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bded676_6c3edb8a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-23T16:54:41Z",
+      "side": 1,
+      "message": "Is there a way in CSA to compare at compile time, if a TNode\u003cObject\u003e is equal to UndefinedConstant()? The way the callsite signals now, that it should use kNullOrUndefined as receiver mode, is by basically passing a nullptr...",
+      "revId": "549f99a977afc2220f17a269de5b02774269e936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
