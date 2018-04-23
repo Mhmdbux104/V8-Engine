@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52242d93_d47bbb0f",
+        "filename": "src/inspector/js_protocol.pdl",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-04-23T16:37:20Z",
+      "side": 1,
+      "message": "Sets JavaScript breakpoint before each call to the given function.\nIf another function was created from the same source as a given one,\ncalling it will also trigger the breakpoint.",
+      "revId": "5d70120f1c8715906cbc7dea1fe289e5324893d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
