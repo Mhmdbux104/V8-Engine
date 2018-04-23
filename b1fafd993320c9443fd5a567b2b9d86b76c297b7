@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "2a983bd6_4fabcdc0",
+        "filename": "test/mjsunit/regress/regress-7677.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-04-23T08:13:22Z",
+      "side": 1,
+      "message": "I think it\u0027s fine, I don\u0027t want to duplicate the code.",
+      "parentUuid": "91e0e0e5_50a12c2e",
+      "revId": "b1fafd993320c9443fd5a567b2b9d86b76c297b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b79db395_de00112c",
         "filename": "test/mjsunit/regress/regress-7677.js",
         "patchSetId": 3
@@ -50,6 +68,24 @@
       "revId": "b1fafd993320c9443fd5a567b2b9d86b76c297b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93b5f427_17e1709f",
+        "filename": "test/mjsunit/regress/regress-7677.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-04-23T08:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b79db395_de00112c",
+      "revId": "b1fafd993320c9443fd5a567b2b9d86b76c297b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
