@@ -71,6 +71,17 @@ class TypedArrayBuiltinsAssembler : public CodeStubAssembler {
   // Returns the byte size of an element for a TypedArray elements kind.
   TNode<IntPtrT> GetTypedArrayElementSize(TNode<Word32T> elements_kind);
 
+  // Returns the ArrayLength of TypedArray instance
+  TNode<Smi> LoadTypedArrayLength(TNode<JSTypedArray> typed_array) {
+    return LoadObjectField<Smi>(typed_array, JSTypedArray::kLengthOffset);
+  }
+
+  // Returns the ArrayBuffer of TypedArray instance
+  TNode<JSArrayBuffer> LoadTypedArrayBuffer(TNode<JSTypedArray> typed_array) {
+    return LoadObjectField<JSArrayBuffer>(typed_array,
+                                          JSTypedArray::kBufferOffset);
+  }
+
   TNode<Object> GetDefaultConstructor(TNode<Context> context,
                                       TNode<JSTypedArray> exemplar);
 
