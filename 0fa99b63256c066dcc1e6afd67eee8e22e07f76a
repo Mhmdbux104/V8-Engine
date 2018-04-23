@@ -22,6 +22,30 @@
       "revId": "0fa99b63256c066dcc1e6afd67eee8e22e07f76a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7063b6b0_baf6c836",
+        "filename": "src/inspector/v8-inspector-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-04-23T14:54:32Z",
+      "side": 1,
+      "message": "(copy from hangouts discussion): I thought that idea of scope is way for embedder to say V8 that on embedder side we are ready for termination during following V8 call. So to be aligned I think inspector should follow the same pattern and create scope on its side.",
+      "parentUuid": "d16daee5_747bd119",
+      "range": {
+        "startLine": 134,
+        "startChar": 15,
+        "endLine": 134,
+        "endChar": 37
+      },
+      "revId": "0fa99b63256c066dcc1e6afd67eee8e22e07f76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
