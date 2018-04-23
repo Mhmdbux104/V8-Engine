@@ -70,6 +70,30 @@
       "revId": "01d875a7d1a95524f7945820782f330a2c3f2695",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f26aafd2_47d96e08",
+        "filename": "src/execution.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-04-23T16:55:23Z",
+      "side": 1,
+      "message": "INSPECTOR_INTERRUPT is type of internal interrupt for inspector and internally v8_inspector uses only it and only for termination. It is required to go to main thread, check there that we are still running Runtime.evaluate and terminate iff it was not finished yet. Otherwise even if we can check that we are still running runtime.evaluate on another thread (it will require some kind of mutex), we may request termination from another thread but main thread at the same time finish running evaluation, as result we will terminate some future JavaScript execution.\n\nAPI_INTERRUPT is used by inspector part on blink side and should follow all regular postpone interrupt scopes to not confuse V8. I am not sure how embedder may decide is it safe to run task or not. It looks like any RequestInterrupt callsite on embbeder side, e.g. inspectortaskrunner or worker should be able to make IsRunningRuntimeEvaluate/IsRunningDebugEvaluateOnCallFrame check and I am not sure that we would like to expose this information.",
+      "parentUuid": "b7766686_d1400ff1",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 17
+      },
+      "revId": "01d875a7d1a95524f7945820782f330a2c3f2695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
