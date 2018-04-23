@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efe7f79b_0dfa9996",
+        "filename": "src/execution.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-23T12:14:14Z",
+      "side": 1,
+      "message": "Would it also work if we do not postpone API_INTERRUPT by default in the PostponeInterrupt scope?",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 17
+      },
+      "revId": "01d875a7d1a95524f7945820782f330a2c3f2695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
