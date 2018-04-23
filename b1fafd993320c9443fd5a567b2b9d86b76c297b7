@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57a14637_2496a4d6",
+        "filename": "test/mjsunit/messages.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-23T07:20:56Z",
+      "side": 1,
+      "message": "Nice :)",
+      "revId": "b1fafd993320c9443fd5a567b2b9d86b76c297b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91e0e0e5_50a12c2e",
+        "filename": "test/mjsunit/regress/regress-7677.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-23T07:20:56Z",
+      "side": 1,
+      "message": "Tiny nit: IMHO it\u0027d be easier to read if this were split into SealedArrayLike() and FrozenArrayLike() helpers.",
+      "revId": "b1fafd993320c9443fd5a567b2b9d86b76c297b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b79db395_de00112c",
+        "filename": "test/mjsunit/regress/regress-7677.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-23T07:20:56Z",
+      "side": 1,
+      "message": "Perhaps\n\n assertEquals(\"foo\", sealed[5]) \n\nhere and the same checks below for the frozen variant?",
+      "revId": "b1fafd993320c9443fd5a567b2b9d86b76c297b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
