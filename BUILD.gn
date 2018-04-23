@@ -783,6 +783,8 @@ if (v8_use_external_startup_data) {
       "$target_gen_dir/libraries_experimental_extras.bin",
     ]
 
+    public = []
+
     outputs = [
       "$root_out_dir/natives_blob.bin",
     ]
@@ -917,7 +919,7 @@ template("run_mksnapshot") {
     outputs = []
 
     data = []
-
+    public = []
     args = [
       "./" + rebase_path(get_label_info(":mksnapshot($v8_snapshot_toolchain)",
                                         "root_out_dir") + "/mksnapshot",
