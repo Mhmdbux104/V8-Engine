@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddfcf8a8_fa8f7e25",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-23T14:59:43Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 513,
+        "startChar": 43,
+        "endLine": 513,
+        "endChar": 80
+      },
+      "revId": "f1d2086f786b2bba6cbe80bfef6f59c91b7bdf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5af1bf2a_29ed064d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-23T14:59:43Z",
+      "side": 1,
+      "message": "I think the code would look nicer if also this Label would be acquired later from ...end()[-1].",
+      "range": {
+        "startLine": 893,
+        "startChar": 15,
+        "endLine": 893,
+        "endChar": 34
+      },
+      "revId": "f1d2086f786b2bba6cbe80bfef6f59c91b7bdf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
