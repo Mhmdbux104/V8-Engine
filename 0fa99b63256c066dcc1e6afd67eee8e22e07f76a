@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d16daee5_747bd119",
+        "filename": "src/inspector/v8-inspector-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-23T12:09:32Z",
+      "side": 1,
+      "message": "I think this should be in DebugEvaluate::Local.",
+      "range": {
+        "startLine": 134,
+        "startChar": 15,
+        "endLine": 134,
+        "endChar": 37
+      },
+      "revId": "0fa99b63256c066dcc1e6afd67eee8e22e07f76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
