@@ -22,6 +22,30 @@
       "revId": "01d875a7d1a95524f7945820782f330a2c3f2695",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abce4034_8ef904e3",
+        "filename": "src/execution.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-04-23T14:43:30Z",
+      "side": 1,
+      "message": "It will work for termination but as the same time it will allow processing some protocol commands on interruption, e.g. Debugger.setBreakpoint which by itself my trigger a lot of other actions, e.g. compilation of script.\nWe use API_INTERRUPT to schedule some protocol commands: [1],[2].\n\nI am afraid that V8 is not ready for dispatching these commands in the middle of PostponeInterruptsScope.\n\n[1] https://cs.chromium.org/chromium/src/third_party/blink/renderer/core/inspector/inspector_task_runner.cc?rcl\u003dff8ac07365b339290a799c776f877db74dcc1c47\u0026l\u003d55\n[2] https://cs.chromium.org/chromium/src/third_party/blink/renderer/core/exported/web_dev_tools_agent_impl.cc?rcl\u003dff8ac07365b339290a799c776f877db74dcc1c47\u0026l\u003d106",
+      "parentUuid": "efe7f79b_0dfa9996",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 17
+      },
+      "revId": "01d875a7d1a95524f7945820782f330a2c3f2695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
