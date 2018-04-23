@@ -9323,6 +9323,13 @@ v8::Platform* debug::GetCurrentPlatform() {
   return i::V8::GetCurrentPlatform();
 }
 
+debug::SafeForTerminationScope::SafeForTerminationScope(v8::Isolate* v8_isolate)
+    : scope_(new i::SafeForInterruptsScope(
+          reinterpret_cast<i::Isolate*>(v8_isolate),
+          i::StackGuard::TERMINATE_EXECUTION)) {}
+
+debug::SafeForTerminationScope::~SafeForTerminationScope() = default;
+
 debug::WasmScript* debug::WasmScript::Cast(debug::Script* script) {
   CHECK(script->IsWasm());
   return static_cast<WasmScript*>(script);
