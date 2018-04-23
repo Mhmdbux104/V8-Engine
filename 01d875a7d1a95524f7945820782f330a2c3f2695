@@ -46,6 +46,30 @@
       "revId": "01d875a7d1a95524f7945820782f330a2c3f2695",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7766686_d1400ff1",
+        "filename": "src/execution.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-23T16:33:08Z",
+      "side": 1,
+      "message": "I have concerns that there is no clear distinction between API_INTERRUPT and INSPECTOR_INTERRUPT, since the inspector uses both. It\u0027s not clear that the only difference is that it uses a second channel that could be used for filtering.\n\nI think what would be cleaner is to allow API_INTERRUPT in PostponeInterrupt scopes and have the embedder decide when it is safe to run the interrupt.\n\nIt seems that this is only needed for the timeout termination. Why again do we need the termination to come from the main thread? If it comes from off-thread, the termination exception will still be thrown on the main thread.",
+      "parentUuid": "abce4034_8ef904e3",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 17
+      },
+      "revId": "01d875a7d1a95524f7945820782f330a2c3f2695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
