@@ -16,6 +16,23 @@
       "revId": "549f99a977afc2220f17a269de5b02774269e936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c90b14ec_ac4d9c91",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-04-23T19:30:48Z",
+      "side": 1,
+      "message": "can we explicitly put the equivalent of an int3 here or is this somehow magically introduced?\nSame above.",
+      "revId": "549f99a977afc2220f17a269de5b02774269e936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
