@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ca6a7641_1c491548",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-23T15:08:57Z",
+      "side": 1,
+      "message": "I rewrote the comment to make this more clear.",
+      "parentUuid": "ddfcf8a8_fa8f7e25",
+      "range": {
+        "startLine": 513,
+        "startChar": 43,
+        "endLine": 513,
+        "endChar": 80
+      },
+      "revId": "f1d2086f786b2bba6cbe80bfef6f59c91b7bdf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5af1bf2a_29ed064d",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "f1d2086f786b2bba6cbe80bfef6f59c91b7bdf89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2113d35_d8ac7fca",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-23T15:08:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5af1bf2a_29ed064d",
+      "range": {
+        "startLine": 893,
+        "startChar": 15,
+        "endLine": 893,
+        "endChar": 34
+      },
+      "revId": "f1d2086f786b2bba6cbe80bfef6f59c91b7bdf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
