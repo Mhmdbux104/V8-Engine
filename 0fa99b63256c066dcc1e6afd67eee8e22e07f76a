@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "88f00be6_87c776f5",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-04-23T16:43:34Z",
+      "side": 1,
+      "message": "Return this error from setTimeout call above.",
+      "revId": "0fa99b63256c066dcc1e6afd67eee8e22e07f76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3cd1c9d_9ac3ff74",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-04-23T16:43:34Z",
+      "side": 1,
+      "message": "Maybe inline these to a call site?",
+      "revId": "0fa99b63256c066dcc1e6afd67eee8e22e07f76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d16daee5_747bd119",
         "filename": "src/inspector/v8-inspector-impl.h",
         "patchSetId": 3
