@@ -753,10 +753,15 @@ function canonicalizeLanguageTag(localeID) {
     throw %make_type_error(kLanguageID);
   }
 
-  // Optimize for the most common case; a language code alone in
-  // the canonical form/lowercase (e.g. "en", "fil").
+  // Optimize for the most common case; a 2-letter language code in
+  // the canonical form/lowercase that is not deprecated (iw, ji, yi, jw).
+  // Don't check for ~70 of 3-letter deprecated language codes and let them
+  // be handled by ICU in the slow path. Besides, fast-track 'fil' (3-letter
+  // canonical code).
   if (IS_STRING(localeID) &&
-      !IS_NULL(%regexp_internal_match(/^[a-z]{2,3}$/, localeID))) {
+      ((!IS_NULL(%regexp_internal_match(/^[a-z]{2}$/, localeID)) &&
+      IS_NULL(%regexp_internal_match(/^(iw|ji|jw|in)$/, localeID))) ||
+      localeID === "fil")) {
     return localeID;
   }
 
