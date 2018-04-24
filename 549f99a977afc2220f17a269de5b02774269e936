@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a0cf35d5_7057a86b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-24T14:46:36Z",
+      "side": 1,
+      "message": "As suggested, replaced by an check for the UndefinedConstant.",
+      "parentUuid": "4bded676_6c3edb8a",
+      "revId": "549f99a977afc2220f17a269de5b02774269e936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8a1515d_46380d17",
         "filename": "src/builtins/builtins-typed-array-gen.h",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "549f99a977afc2220f17a269de5b02774269e936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db12bd47_437de599",
+        "filename": "src/builtins/builtins-typed-array-gen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-24T14:46:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8a1515d_46380d17",
+      "revId": "549f99a977afc2220f17a269de5b02774269e936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "79268ad8_44a7af9e",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-24T14:46:36Z",
+      "side": 1,
+      "message": "As discussed, replaced by a CSA function that checks if a Number is NaN.",
+      "parentUuid": "04a8bd92_c07217ad",
+      "revId": "549f99a977afc2220f17a269de5b02774269e936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eac3e400_a54666d1",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 4
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "dae9f77d_ca152f4b",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-24T14:46:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eac3e400_a54666d1",
+      "revId": "549f99a977afc2220f17a269de5b02774269e936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15b4270c_42ffe2ca",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 4
@@ -84,6 +156,24 @@
       "revId": "549f99a977afc2220f17a269de5b02774269e936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a48e3b7_204885f7",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-24T14:46:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15b4270c_42ffe2ca",
+      "revId": "549f99a977afc2220f17a269de5b02774269e936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "c81f26ee_9a77ad87",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-24T14:46:36Z",
+      "side": 1,
+      "message": "\"Unreachable()\" wont work currently in Torque, because Torque does not realize that Unreachable will close the block its called in. Added a CSA_ASSERT(false) as suggested by jgruber.",
+      "parentUuid": "07bb7f9e_bc606718",
+      "revId": "549f99a977afc2220f17a269de5b02774269e936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24233479_778e21e7",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 4
@@ -136,6 +244,24 @@
       "revId": "549f99a977afc2220f17a269de5b02774269e936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37daa3c1_24814f3d",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-24T14:46:36Z",
+      "side": 1,
+      "message": "As discussed, replaced with a check for NullConstant or UndefinedConstant.",
+      "parentUuid": "24233479_778e21e7",
+      "revId": "549f99a977afc2220f17a269de5b02774269e936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

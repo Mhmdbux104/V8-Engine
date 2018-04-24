@@ -389,6 +389,24 @@
     },
     {
       "key": {
+        "uuid": "d20074c4_54df2c51",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-04-24T14:46:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92814888_8aa32210",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d88ecd5_4378c834",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 2
