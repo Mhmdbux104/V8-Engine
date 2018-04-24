@@ -438,7 +438,8 @@ typedef std::vector<HeapObject*> DebugObjectCache;
   V(debug::TypeProfile::Mode, type_profile_mode, debug::TypeProfile::kNone)   \
   V(int, last_stack_frame_info_id, 0)                                         \
   V(int, last_console_context_id, 0)                                          \
-  V(v8_inspector::V8Inspector*, inspector, nullptr)
+  V(v8_inspector::V8Inspector*, inspector, nullptr)                           \
+  V(bool, forbid_termination_without_safe_scope, false)
 
 #define THREAD_LOCAL_TOP_ACCESSOR(type, name)                        \
   inline void set_##name(type v) { thread_local_top_.name##_ = v; }  \
@@ -1827,7 +1828,11 @@ class StackLimitCheck BASE_EMBEDDED {
 // not affect other interrupts.
 class InterruptsScope {
  public:
-  enum Mode { kPostponeInterrupts, kRunInterrupts };
+  enum Mode {
+    kPostponeInterrupts,
+    kRunInterrupts,
+    kRunTerminationsIfInsideRun
+  };
 
   virtual ~InterruptsScope() { stack_guard_->PopInterruptsScope(); }
 
@@ -1878,6 +1883,17 @@ class SafeForInterruptsScope : public InterruptsScope {
       : InterruptsScope(isolate, intercept_mask,
                         InterruptsScope::kRunInterrupts) {}
   virtual ~SafeForInterruptsScope() = default;
+};
+
+// This scope is designed to allow termination during V8 call and disallow
+// terminations inside any recursive V8 call without explicit
+// SafeForInterruptsScope.
+class SafeForTerminationInsideSafeScope : public InterruptsScope {
+ public:
+  explicit SafeForTerminationInsideSafeScope(Isolate* isolate)
+      : InterruptsScope(isolate, StackGuard::TERMINATE_EXECUTION,
+                        InterruptsScope::kRunTerminationsIfInsideRun) {}
+  virtual ~SafeForTerminationInsideSafeScope() = default;
 };
 
 class CodeTracer final : public Malloced {

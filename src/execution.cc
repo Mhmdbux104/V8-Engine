@@ -317,13 +317,32 @@ void StackGuard::DisableInterrupts() {
 
 void StackGuard::PushInterruptsScope(InterruptsScope* scope) {
   ExecutionAccess access(isolate_);
+  if (scope->mode_ == InterruptsScope::kRunTerminationsIfInsideRun) {
+    DCHECK_EQ(scope->intercept_mask_,
+              static_cast<int>(StackGuard::TERMINATE_EXECUTION));
+    // If it is first kRunTerminationsIfInsideRun inside kRunInterrupts then we
+    // consider it as kRunInterrupts, otherwise we convert it to
+    // kPostponeInterrupts.
+    InterruptsScope* prev = nullptr;
+    for (prev = thread_local_.interrupt_scopes_; prev != nullptr;
+         prev = prev->prev_) {
+      if (prev->intercept_mask_ & TERMINATE_EXECUTION) break;
+    }
+    // In case when forbid_termination_without_safe_scope is false, we can just
+    // ignore current scope.
+    if (!prev && !isolate_->forbid_termination_without_safe_scope()) return;
+    if (!prev || (prev && prev->mode_ != InterruptsScope::kRunInterrupts)) {
+      scope->mode_ = InterruptsScope::kPostponeInterrupts;
+    }
+  }
   if (scope->mode_ == InterruptsScope::kPostponeInterrupts) {
     // Intercept already requested interrupts.
     int intercepted = thread_local_.interrupt_flags_ & scope->intercept_mask_;
     scope->intercepted_flags_ = intercepted;
     thread_local_.interrupt_flags_ &= ~intercepted;
   } else {
-    DCHECK_EQ(scope->mode_, InterruptsScope::kRunInterrupts);
+    DCHECK(scope->mode_ == InterruptsScope::kRunInterrupts ||
+           scope->mode_ == InterruptsScope::kRunTerminationsIfInsideRun);
     // Restore postponed interrupts.
     int restored_flags = 0;
     for (InterruptsScope* current = thread_local_.interrupt_scopes_;
@@ -342,12 +361,16 @@ void StackGuard::PushInterruptsScope(InterruptsScope* scope) {
 void StackGuard::PopInterruptsScope() {
   ExecutionAccess access(isolate_);
   InterruptsScope* top = thread_local_.interrupt_scopes_;
+  // It is possible if we ignored kRunTerminationsIfInsideRun scopes when
+  // forbid_termination_without_safe_scope is false and stack is empty.
+  if (!top) return;
   if (top->mode_ == InterruptsScope::kPostponeInterrupts) {
     // Make intercepted interrupts active.
     DCHECK_EQ(thread_local_.interrupt_flags_ & top->intercept_mask_, 0);
     thread_local_.interrupt_flags_ |= top->intercepted_flags_;
   } else {
-    DCHECK_EQ(top->mode_, InterruptsScope::kRunInterrupts);
+    DCHECK(top->mode_ == InterruptsScope::kRunInterrupts ||
+           top->mode_ == InterruptsScope::kRunTerminationsIfInsideRun);
     // Postpone existing interupts if needed.
     if (top->prev_) {
       for (int interrupt = 1; interrupt < ALL_INTERRUPTS;
