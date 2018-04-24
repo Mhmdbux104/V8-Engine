@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91661a48_385738b5",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6896,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-24T08:56:26Z",
+      "side": 1,
+      "message": "We are technically not forbidding termination. How about \"only_terminate_in_safe_scope\"?",
+      "range": {
+        "startLine": 6896,
+        "startChar": 10,
+        "endLine": 6896,
+        "endChar": 47
+      },
+      "revId": "b564715310d83b08b47d56ca4d908f518594d7f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb97832e_5d96cfee",
+        "filename": "src/execution.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-24T08:56:26Z",
+      "side": 1,
+      "message": "This logic is complicated because you want the first entry into V8 to be considered safe, and any nested entries to be considered unsafe.\n\nCan we instead create a PostponeInterruptScope when we leave V8? E.g. in ExternalCallbackScope.",
+      "range": {
+        "startLine": 323,
+        "startChar": 7,
+        "endLine": 325,
+        "endChar": 27
+      },
+      "revId": "b564715310d83b08b47d56ca4d908f518594d7f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
