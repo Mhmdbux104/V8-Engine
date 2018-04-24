@@ -3668,13 +3668,15 @@ class VerifyReadOnlyPointersVisitor : public VerifyPointersVisitor {
  protected:
   void VerifyPointers(HeapObject* host, MaybeObject** start,
                       MaybeObject** end) override {
+    if (host != nullptr) {
+      CHECK(host->GetIsolate()->heap()->InReadOnlySpace(host->map()));
+    }
     VerifyPointersVisitor::VerifyPointers(host, start, end);
 
     for (MaybeObject** current = start; current < end; current++) {
       HeapObject* object;
       if ((*current)->ToStrongOrWeakHeapObject(&object)) {
-        CHECK(
-            object->GetIsolate()->heap()->read_only_space()->Contains(object));
+        CHECK(object->GetIsolate()->heap()->InReadOnlySpace(object));
       }
     }
   }
