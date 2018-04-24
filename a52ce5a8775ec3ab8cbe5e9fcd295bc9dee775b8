@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbc2feda_072494c3",
+        "filename": "src/external-reference.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-24T16:49:49Z",
+      "side": 1,
+      "message": "nit: Empty newline between function definitions for readability.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 9
+      },
+      "revId": "a52ce5a8775ec3ab8cbe5e9fcd295bc9dee775b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
