@@ -4158,7 +4158,7 @@ bool InterruptsScope::Intercept(StackGuard::InterruptFlag flag) {
       last_postpone_scope = current;
     }
   }
-  // If there is no postpone scope for passed flag then we should not inrecept.
+  // If there is no postpone scope for passed flag then we should not intercept.
   if (!last_postpone_scope) return false;
   last_postpone_scope->intercepted_flags_ |= flag;
   return true;
