@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "961e49a0_5d75c8a8",
+        "filename": "src/arm/code-stubs-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-24T13:07:29Z",
+      "side": 1,
+      "message": "nit: s/masm-\u003e/__ / for consistency.",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 227,
+        "endChar": 8
+      },
+      "revId": "ceee5e2d6226cc7804aa7a245d62c3af02960dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfc0d624_50207c0b",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-24T13:07:29Z",
+      "side": 1,
+      "message": "suggestion: I know this isn\u0027t due to your CL, but the comment is outdated here (and on most other architectures). We could just drop it while you are around. :)",
+      "range": {
+        "startLine": 669,
+        "startChar": 2,
+        "endLine": 669,
+        "endChar": 45
+      },
+      "revId": "ceee5e2d6226cc7804aa7a245d62c3af02960dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61753d15_eda7b337",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-24T13:07:29Z",
+      "side": 1,
+      "message": "nit: Should we port this to all architectures for consistency?",
+      "range": {
+        "startLine": 678,
+        "startChar": 2,
+        "endLine": 678,
+        "endChar": 37
+      },
+      "revId": "ceee5e2d6226cc7804aa7a245d62c3af02960dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ea0adca_9149b403",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-24T13:07:29Z",
+      "side": 1,
+      "message": "nit: Lets port this DCHECK to all architectures.",
+      "range": {
+        "startLine": 660,
+        "startChar": 0,
+        "endLine": 661,
+        "endChar": 78
+      },
+      "revId": "ceee5e2d6226cc7804aa7a245d62c3af02960dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd83fbf5_2a34e935",
+        "filename": "src/mips/deoptimizer-mips.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-24T13:07:29Z",
+      "side": 1,
+      "message": "suggestion: Does this apply to all architectures? If so, I would vote to move this to {Deoptimizer::GenerateDeoptimizationEntries} and have it cover all architectures. WDYT?",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "ceee5e2d6226cc7804aa7a245d62c3af02960dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
