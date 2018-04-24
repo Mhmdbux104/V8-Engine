@@ -1,0 +1,285 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1db3cbdd_ae0947dc",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-04-24T05:34:40Z",
+      "side": 1,
+      "message": "This should be std::unique_ptr\u003cMacro\u003e.",
+      "range": {
+        "startLine": 219,
+        "startChar": 16,
+        "endLine": 219,
+        "endChar": 28
+      },
+      "revId": "e5915f2b977d5fe73a1caac61ba493737a873bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddea0a03_1318c83f",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-04-24T05:34:40Z",
+      "side": 1,
+      "message": "This change is not necessary anymore.",
+      "range": {
+        "startLine": 166,
+        "startChar": 9,
+        "endLine": 166,
+        "endChar": 14
+      },
+      "revId": "e5915f2b977d5fe73a1caac61ba493737a873bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8eb1593_a80389d3",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-04-24T05:34:40Z",
+      "side": 1,
+      "message": "This change is not necessary anymore.",
+      "range": {
+        "startLine": 196,
+        "startChar": 7,
+        "endLine": 196,
+        "endChar": 12
+      },
+      "revId": "e5915f2b977d5fe73a1caac61ba493737a873bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6b85c90_08fad84f",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-04-24T05:34:40Z",
+      "side": 1,
+      "message": "This change is not necessary anymore.",
+      "range": {
+        "startLine": 200,
+        "startChar": 7,
+        "endLine": 200,
+        "endChar": 12
+      },
+      "revId": "e5915f2b977d5fe73a1caac61ba493737a873bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee35f62b_12009212",
+        "filename": "src/torque/declaration-visitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-04-24T05:34:40Z",
+      "side": 1,
+      "message": "This change is not necessary anymore.",
+      "revId": "e5915f2b977d5fe73a1caac61ba493737a873bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa8bc7dd_9759b5fa",
+        "filename": "src/torque/declaration-visitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-04-24T05:34:40Z",
+      "side": 1,
+      "message": "see above",
+      "revId": "e5915f2b977d5fe73a1caac61ba493737a873bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dce7903_ab7dde21",
+        "filename": "src/torque/declaration-visitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-04-24T05:34:40Z",
+      "side": 1,
+      "message": "see above",
+      "revId": "e5915f2b977d5fe73a1caac61ba493737a873bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1be8d09c_5a03b1a6",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-04-24T05:34:40Z",
+      "side": 1,
+      "message": "This change is not necessary anymore.",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 12
+      },
+      "revId": "e5915f2b977d5fe73a1caac61ba493737a873bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e96398aa_bc3baa29",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-04-24T05:34:40Z",
+      "side": 1,
+      "message": "Expression*",
+      "range": {
+        "startLine": 460,
+        "startChar": 7,
+        "endLine": 460,
+        "endChar": 12
+      },
+      "revId": "e5915f2b977d5fe73a1caac61ba493737a873bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6228d77a_0b56c7a1",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-04-24T05:34:40Z",
+      "side": 1,
+      "message": "This change is not necessary anymore.",
+      "range": {
+        "startLine": 539,
+        "startChar": 7,
+        "endLine": 539,
+        "endChar": 12
+      },
+      "revId": "e5915f2b977d5fe73a1caac61ba493737a873bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a0147f8_afced8f8",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-04-24T05:34:40Z",
+      "side": 1,
+      "message": "This change is not necessary anymore.",
+      "range": {
+        "startLine": 687,
+        "startChar": 9,
+        "endLine": 687,
+        "endChar": 14
+      },
+      "revId": "e5915f2b977d5fe73a1caac61ba493737a873bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8ceaa02_378b964e",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-04-24T05:34:40Z",
+      "side": 1,
+      "message": "This change is not necessary anymore.",
+      "range": {
+        "startLine": 734,
+        "startChar": 7,
+        "endLine": 734,
+        "endChar": 12
+      },
+      "revId": "e5915f2b977d5fe73a1caac61ba493737a873bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9947e3f_067af949",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-04-24T05:34:40Z",
+      "side": 1,
+      "message": "This change is not necessary anymore.",
+      "range": {
+        "startLine": 1223,
+        "startChar": 7,
+        "endLine": 1223,
+        "endChar": 12
+      },
+      "revId": "e5915f2b977d5fe73a1caac61ba493737a873bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
