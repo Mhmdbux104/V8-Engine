@@ -61,7 +61,12 @@ VMState<Tag>::~VMState() {
 ExternalCallbackScope::ExternalCallbackScope(Isolate* isolate, Address callback)
     : isolate_(isolate),
       callback_(callback),
-      previous_scope_(isolate->external_callback_scope()) {
+      previous_scope_(isolate->external_callback_scope()),
+      postpone_termination_scope_(
+          isolate->only_terminate_in_safe_scope()
+              ? new PostponeInterruptsScope(isolate,
+                                            StackGuard::TERMINATE_EXECUTION)
+              : nullptr) {
 #ifdef USE_SIMULATOR
   scope_address_ = Simulator::current(isolate)->get_sp();
 #endif

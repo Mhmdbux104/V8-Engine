@@ -137,6 +137,10 @@ class V8_EXPORT_PRIVATE StackGuard final {
   Object* HandleInterrupts();
   void HandleGCInterrupt();
 
+  bool has_interrupt_scope() const {
+    return thread_local_.interrupt_scopes_ != nullptr;
+  }
+
  private:
   StackGuard();
 
