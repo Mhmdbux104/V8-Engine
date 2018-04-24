@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33aa2261_456060ad",
+        "filename": "src/counters.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-04-24T17:05:27Z",
+      "side": 1,
+      "message": "Nit: Could the Name, and caption both reflect that it is measured in MiB?",
+      "revId": "911ab93a59b4a8e803a216aeee748e10e79377a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
