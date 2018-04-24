@@ -344,6 +344,7 @@ LiftoffAssembler::~LiftoffAssembler() {
   if (num_locals_ > kInlineLocalTypes) {
     free(more_local_types_);
   }
+  FinishCode();
 }
 
 LiftoffRegister LiftoffAssembler::PopToRegister(LiftoffRegList pinned) {
