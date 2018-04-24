@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0efdd63_4ebd43d8",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-24T11:56:41Z",
+      "side": 1,
+      "message": "do_rem",
+      "range": {
+        "startLine": 519,
+        "startChar": 10,
+        "endLine": 519,
+        "endChar": 16
+      },
+      "revId": "a91581d77f89a0dbc39ecb011678f803b94f4883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28cfb3ba_bfa366d9",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-24T11:56:41Z",
+      "side": 1,
+      "message": "There is nearly no code sharing here between div and rem. Just make two functions out of this one.",
+      "revId": "a91581d77f89a0dbc39ecb011678f803b94f4883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21f9e306_96b395b4",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-24T11:56:41Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 474,
+        "startChar": 10,
+        "endLine": 474,
+        "endChar": 16
+      },
+      "revId": "a91581d77f89a0dbc39ecb011678f803b94f4883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
