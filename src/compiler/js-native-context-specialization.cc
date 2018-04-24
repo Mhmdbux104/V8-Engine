@@ -2056,7 +2056,7 @@ Reduction JSNativeContextSpecialization::ReduceJSStoreDataPropertyInLiteral(
   if (!Map::TryUpdate(receiver_map).ToHandle(&receiver_map)) return NoChange();
 
   Handle<Name> cached_name =
-      handle(Name::cast(nexus.GetFeedbackExtra()), isolate());
+      handle(Name::cast(nexus.GetFeedbackExtra()->ToObject()), isolate());
 
   PropertyAccessInfo access_info;
   AccessInfoFactory access_info_factory(dependencies(), native_context(),
