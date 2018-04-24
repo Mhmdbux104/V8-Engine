@@ -570,6 +570,13 @@ class V8_EXPORT_PRIVATE Factory {
       int number_of_slow_properties = NameDictionary::kInitialCapacity,
       PretenureFlag pretenure = NOT_TENURED);
 
+  // Creates a JSObject from a map which only has fast data properties, given
+  // the values for those properties in an order matching the descriptor array.
+  // Intended for JSON parsing and similar uses.
+  Handle<JSObject> NewJSObjectFromProperties(
+      Handle<Map> map, Vector<const Handle<Object>> properties,
+      PretenureFlag pretenture = NOT_TENURED);
+
   // JS arrays are pretenured when allocated by the parser.
 
   // Create a JSArray with a specified length and elements initialized

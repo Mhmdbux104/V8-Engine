@@ -4,6 +4,7 @@
 
 #include "src/heap/factory.h"
 
+#include <algorithm>
 #include "src/accessors.h"
 #include "src/allocation-site-scopes.h"
 #include "src/ast/ast-source-ranges.h"
@@ -18,6 +19,7 @@
 #include "src/objects/bigint.h"
 #include "src/objects/debug-objects-inl.h"
 #include "src/objects/frame-array-inl.h"
+#include "src/objects/map-inl.h"
 #include "src/objects/microtask-inl.h"
 #include "src/objects/module.h"
 #include "src/objects/promise-inl.h"
@@ -2746,6 +2748,126 @@ Handle<JSObject> Factory::NewSlowJSObjectFromMap(Handle<Map> map, int capacity,
       NameDictionary::New(isolate(), capacity);
   Handle<JSObject> js_object = NewJSObjectFromMap(map, pretenure);
   js_object->set_raw_properties_or_hash(*object_properties);
+  return js_object;
+}
+
+Handle<JSObject> Factory::NewJSObjectFromProperties(
+    Handle<Map> map, Vector<const Handle<Object>> properties,
+    PretenureFlag pretenure) {
+  DCHECK(map->IsJSObjectMap());
+  DCHECK(!map->is_dictionary_map());
+  DCHECK_EQ(map->NumberOfOwnDescriptors(), properties.length());
+#ifdef DEBUG
+  for (int i = 0; i < map->NumberOfOwnDescriptors(); i++) {
+    PropertyDetails details = map->instance_descriptors()->GetDetails(i);
+    DCHECK_EQ(details.location(), kField);
+    DCHECK_EQ(details.kind(), kData);
+  }
+#endif
+
+  // Compute an upper bound on the number of boxed doubles necessary.
+  // It is no more than the number of properties which are numbers.
+  DCHECK_LE(properties.length(), std::numeric_limits<int>::max());
+  int num_numbers = static_cast<int>(std::count_if(
+      properties.begin(), properties.end(),
+      [](const Handle<Object>& object) { return object->IsNumber(); }));
+
+  // Create the property array, if needed, before the object, so that we don't
+  // have a JSObject in a weird state if GC happens during NewPropertyArray.
+  int external = map->NumberOfOwnDescriptors() + map->UnusedPropertyFields() -
+                 map->GetInObjectProperties();
+  Handle<HeapObject> property_array;
+  if (external > 0) {
+    property_array = NewPropertyArray(external, pretenure);
+  } else {
+    property_array = empty_fixed_array();
+  }
+
+  int instance_size = map->instance_size();
+  int allocation_size = instance_size + num_numbers * HeapNumber::kSize;
+  HeapObject* new_object = isolate()->heap()->AllocateRawWithRetry(
+      allocation_size, Heap::SelectSpace(pretenure), kDoubleUnaligned);
+  Address next_available_space = new_object->address() + instance_size;
+  Address end_of_allocation = new_object->address() + allocation_size;
+
+  // Since the object was just allocated, we need a write barrier only if it
+  // would have been allocated in the old space. Such objects are allocated
+  // white.
+  DCHECK_EQ(pretenure == NOT_TENURED,
+            isolate()->heap()->InNewSpace(new_object));
+  WriteBarrierMode write_barrier_mode =
+      pretenure == TENURED ? UPDATE_WRITE_BARRIER : SKIP_WRITE_BARRIER;
+
+  // We should have all the heap memory we need.
+  DisallowHeapAllocation no_gc;
+
+  Map* map_raw = *map;
+  new_object->set_map_after_allocation(map_raw, write_barrier_mode);
+  JSObject* obj = JSObject::cast(new_object);
+  obj->set_raw_properties_or_hash(*property_array, write_barrier_mode);
+  obj->initialize_elements();
+
+  // In-object properties should start just after the JSObject header,
+  // since this object should not have any embedder fields (which we would need
+  // to initialize). See also JSFunction::CalculateInstanceSizeHelper.
+  int first_inobject_offset = JSObject::kHeaderSize;
+  DCHECK_EQ(first_inobject_offset, map_raw->GetInObjectPropertyOffset(0));
+
+  // Initialize the properties given, both in-object and not.
+  int inobject = map->GetInObjectProperties();
+  DescriptorArray* descriptors = map_raw->instance_descriptors();
+  for (int i = 0; i < properties.length(); i++) {
+    Object* value = *properties[i];
+    PropertyDetails details = descriptors->GetDetails(i);
+    DCHECK_EQ(i, details.field_index());
+
+    if (details.representation().IsDouble()) {
+      uint64_t bits;
+      if (value->IsSmi()) {
+        bits = bit_cast<uint64_t>(static_cast<double>(Smi::ToInt(value)));
+      } else {
+        bits = HeapNumber::cast(value)->value_as_bits();
+      }
+      FieldIndex index =
+          FieldIndex::ForPropertyIndex(map_raw, i, Representation::Double());
+      if (map_raw->IsUnboxedDoubleField(index)) {
+        obj->RawFastDoublePropertyAsBitsAtPut(index, bits);
+        continue;
+      } else {
+        // Make a boxed double here and substitute it. No write barrier is
+        // needed, since the map is immortal (see NewHeapNumber).
+        HeapObject* boxed_double =
+            HeapObject::FromAddress(next_available_space);
+        next_available_space += HeapNumber::kSize;
+        DCHECK_LE(next_available_space, end_of_allocation);
+        boxed_double->set_map_after_allocation(*mutable_heap_number_map(),
+                                               SKIP_WRITE_BARRIER);
+        HeapNumber::cast(boxed_double)->set_value_as_bits(bits);
+        value = boxed_double;
+      }
+    }
+
+    // This is an inlined version of RawFastPropertyAtPut, with the
+    // field index computation manually extracted.
+    if (i < inobject) {
+      obj->InObjectPropertyAtOffsetPut(first_inobject_offset + i * kPointerSize,
+                                       value, write_barrier_mode);
+    } else {
+      PropertyArray::cast(*property_array)->set(i - inobject, value);
+    }
+  }
+
+  // Initialize the rest of the object, and clear the unused allocation.
+  Handle<JSObject> js_object(obj, isolate());
+  InitializeJSObjectBody(
+      js_object, map,
+      first_inobject_offset +
+          std::min(inobject, properties.length()) * kPointerSize);
+  isolate()->heap()->CreateFillerObjectAt(
+      next_available_space,
+      static_cast<int>(end_of_allocation - next_available_space),
+      ClearRecordedSlots::kNo);
+
   return js_object;
 }
 
