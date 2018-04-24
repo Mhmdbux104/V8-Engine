@@ -16,6 +16,24 @@
       "revId": "911ab93a59b4a8e803a216aeee748e10e79377a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "561afd20_84d63d54",
+        "filename": "src/counters.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-04-24T17:32:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33aa2261_456060ad",
+      "revId": "911ab93a59b4a8e803a216aeee748e10e79377a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
