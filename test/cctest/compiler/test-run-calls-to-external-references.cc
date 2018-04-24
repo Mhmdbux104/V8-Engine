@@ -287,10 +287,9 @@ TEST(RunCallFloat32ToInt64) {
 
 TEST(RunCallFloat32ToUint64) {
   BufferedRawMachineAssemblerTester<int32_t> m;
-  ExternalReference ref =
-      ExternalReference::wasm_float32_to_uint64(m.isolate());
-  TestExternalReference_ConvertOpWithOutputAndReturn<float, uint64_t>(
-      &m, ref, wasm::float32_to_uint64_wrapper, ValueHelper::float32_vector());
+  ExternalReference ref = ExternalReference::wasm_float32_to_uint64();
+  TestExternalReference(&m, ref, wasm::float32_to_uint64_wrapper, 1.25f,
+                        uint64_t(2124));
 }
 
 TEST(RunCallFloat64ToInt64) {
