@@ -1520,6 +1520,11 @@ V8_INLINE static MaybeObject* AddWeakHeapObjectMask(MaybeObject* value) {
                                         kWeakHeapObjectMask);
 }
 
+V8_INLINE static MaybeObject* AddWeakHeapObjectMask(Object* value) {
+  return reinterpret_cast<MaybeObject*>(reinterpret_cast<intptr_t>(value) |
+                                        kWeakHeapObjectMask);
+}
+
 enum class HeapObjectReferenceType {
   WEAK,
   STRONG,

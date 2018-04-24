@@ -72,6 +72,10 @@ bool MaybeObject::IsWeakHeapObject() {
   return HasWeakHeapObjectTag(this) && !IsClearedWeakHeapObject();
 }
 
+bool MaybeObject::IsWeakOrClearedHeapObject() {
+  return HasWeakHeapObjectTag(this);
+}
+
 bool MaybeObject::ToWeakHeapObject(HeapObject** result) {
   if (HasWeakHeapObjectTag(this) && !IsClearedWeakHeapObject()) {
     *result = GetHeapObject();
@@ -91,8 +95,26 @@ HeapObject* MaybeObject::GetHeapObject() {
   return RemoveWeakHeapObjectMask(reinterpret_cast<HeapObjectReference*>(this));
 }
 
+Object* MaybeObject::GetHeapObjectOrSmi() {
+  if (IsSmi()) {
+    return reinterpret_cast<Object*>(this);
+  }
+  return GetHeapObject();
+}
+
+Object* MaybeObject::ToObject() {
+  DCHECK(!IsClearedWeakHeapObject());
+  DCHECK(!IsWeakHeapObject());
+  return reinterpret_cast<Object*>(this);
+}
+
 MaybeObject* MaybeObject::MakeWeak(MaybeObject* object) {
   DCHECK(object->IsStrongOrWeakHeapObject());
+  return AddWeakHeapObjectMask(object);
+}
+
+MaybeObject* MaybeObject::MakeWeak(Object* object) {
+  DCHECK(object->IsHeapObject());
   return AddWeakHeapObjectMask(object);
 }
 
