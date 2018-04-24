@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2d366d10_3fed8c80",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-24T14:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0efdd63_4ebd43d8",
+      "range": {
+        "startLine": 519,
+        "startChar": 10,
+        "endLine": 519,
+        "endChar": 16
+      },
+      "revId": "a91581d77f89a0dbc39ecb011678f803b94f4883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28cfb3ba_bfa366d9",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "a91581d77f89a0dbc39ecb011678f803b94f4883",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed94a477_155a5074",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-24T14:09:48Z",
+      "side": 1,
+      "message": "I made four function (or lambdas) out of this, and inlined it below, using EmitBinOp.",
+      "parentUuid": "28cfb3ba_bfa366d9",
+      "revId": "a91581d77f89a0dbc39ecb011678f803b94f4883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "a91581d77f89a0dbc39ecb011678f803b94f4883",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a46278af_8b206b81",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-24T14:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21f9e306_96b395b4",
+      "range": {
+        "startLine": 474,
+        "startChar": 10,
+        "endLine": 474,
+        "endChar": 16
+      },
+      "revId": "a91581d77f89a0dbc39ecb011678f803b94f4883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
