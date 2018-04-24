@@ -317,13 +317,31 @@ void StackGuard::DisableInterrupts() {
 
 void StackGuard::PushInterruptsScope(InterruptsScope* scope) {
   ExecutionAccess access(isolate_);
+  if (scope->mode_ == InterruptsScope::kRunTerminationsUntilReentry) {
+    DCHECK_EQ(scope->intercept_mask_,
+              static_cast<int>(StackGuard::TERMINATE_EXECUTION));
+    DCHECK(isolate_->only_terminate_in_safe_scope());
+    InterruptsScope* prev = nullptr;
+    for (prev = thread_local_.interrupt_scopes_; prev != nullptr;
+         prev = prev->prev_) {
+      if (prev->intercept_mask_ & TERMINATE_EXECUTION) break;
+    }
+    // We convert this scope into kPostponeInterrupts in all cases except one
+    // when innermost related to TERMINATE_EXECUTION scope is kRunInterrupts.
+    // It means that user explicitly created kRunInterrupts around current V8
+    // API call.
+    if (!prev || (prev && prev->mode_ != InterruptsScope::kRunInterrupts)) {
+      scope->mode_ = InterruptsScope::kPostponeInterrupts;
+    }
+  }
   if (scope->mode_ == InterruptsScope::kPostponeInterrupts) {
     // Intercept already requested interrupts.
     int intercepted = thread_local_.interrupt_flags_ & scope->intercept_mask_;
     scope->intercepted_flags_ = intercepted;
     thread_local_.interrupt_flags_ &= ~intercepted;
   } else {
-    DCHECK_EQ(scope->mode_, InterruptsScope::kRunInterrupts);
+    DCHECK(scope->mode_ == InterruptsScope::kRunInterrupts ||
+           scope->mode_ == InterruptsScope::kRunTerminationsUntilReentry);
     // Restore postponed interrupts.
     int restored_flags = 0;
     for (InterruptsScope* current = thread_local_.interrupt_scopes_;
@@ -347,7 +365,8 @@ void StackGuard::PopInterruptsScope() {
     DCHECK_EQ(thread_local_.interrupt_flags_ & top->intercept_mask_, 0);
     thread_local_.interrupt_flags_ |= top->intercepted_flags_;
   } else {
-    DCHECK_EQ(top->mode_, InterruptsScope::kRunInterrupts);
+    DCHECK(top->mode_ == InterruptsScope::kRunInterrupts ||
+           top->mode_ == InterruptsScope::kRunTerminationsUntilReentry);
     // Postpone existing interupts if needed.
     if (top->prev_) {
       for (int interrupt = 1; interrupt < ALL_INTERRUPTS;

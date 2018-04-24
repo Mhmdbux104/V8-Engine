@@ -237,6 +237,10 @@ class CallDepthScope {
     // TODO(dcarney): remove this when blink stops crashing.
     DCHECK(!isolate_->external_caught_exception());
     isolate_->handle_scope_implementer()->IncrementCallDepth();
+    if (isolate_->only_terminate_in_safe_scope()) {
+      safe_for_termination_.reset(
+          new i::SafeForTerminationUntilReentryScope(isolate_));
+    }
     if (!context.IsEmpty()) {
       i::Handle<i::Context> env = Utils::OpenHandle(*context);
       i::HandleScopeImplementer* impl = isolate->handle_scope_implementer();
@@ -277,6 +281,7 @@ class CallDepthScope {
   Local<Context> context_;
   bool escaped_;
   bool do_callback_;
+  std::unique_ptr<i::SafeForTerminationUntilReentryScope> safe_for_termination_;
 };
 
 }  // namespace
@@ -8224,6 +8229,8 @@ void Isolate::Initialize(Isolate* isolate,
       i::PrintF("[Initializing isolate from scratch took %0.3f ms]\n", ms);
     }
   }
+  i_isolate->set_only_terminate_in_safe_scope(
+      params.only_terminate_in_safe_scope);
 }
 
 Isolate* Isolate::New(const Isolate::CreateParams& params) {
@@ -8336,6 +8343,13 @@ Isolate::SuppressMicrotaskExecutionScope::~SuppressMicrotaskExecutionScope() {
   isolate_->handle_scope_implementer()->DecrementMicrotasksSuppressions();
   isolate_->handle_scope_implementer()->DecrementCallDepth();
 }
+
+Isolate::SafeForTerminationScope::SafeForTerminationScope(v8::Isolate* isolate)
+    : scope_(
+          new i::SafeForInterruptsScope(reinterpret_cast<i::Isolate*>(isolate),
+                                        i::StackGuard::TERMINATE_EXECUTION)) {}
+
+Isolate::SafeForTerminationScope::~SafeForTerminationScope() = default;
 
 i::Object** Isolate::GetDataFromSnapshotOnce(size_t index) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);

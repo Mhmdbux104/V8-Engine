@@ -440,7 +440,8 @@ typedef std::vector<HeapObject*> DebugObjectCache;
   V(debug::TypeProfile::Mode, type_profile_mode, debug::TypeProfile::kNone)   \
   V(int, last_stack_frame_info_id, 0)                                         \
   V(int, last_console_context_id, 0)                                          \
-  V(v8_inspector::V8Inspector*, inspector, nullptr)
+  V(v8_inspector::V8Inspector*, inspector, nullptr)                           \
+  V(bool, only_terminate_in_safe_scope, false)
 
 #define THREAD_LOCAL_TOP_ACCESSOR(type, name)                        \
   inline void set_##name(type v) { thread_local_top_.name##_ = v; }  \
@@ -1834,7 +1835,11 @@ class StackLimitCheck BASE_EMBEDDED {
 // not affect other interrupts.
 class InterruptsScope {
  public:
-  enum Mode { kPostponeInterrupts, kRunInterrupts };
+  enum Mode {
+    kPostponeInterrupts,
+    kRunInterrupts,
+    kRunTerminationsUntilReentry
+  };
 
   virtual ~InterruptsScope() { stack_guard_->PopInterruptsScope(); }
 
@@ -1881,10 +1886,27 @@ class PostponeInterruptsScope : public InterruptsScope {
 // PostponeInterruptsScopes.
 class SafeForInterruptsScope : public InterruptsScope {
  public:
+  virtual ~SafeForInterruptsScope() = default;
+
+ private:
+  // This class should be used only by embedder using
+  // v8::Isolate::SafeForTerminationScope.
   SafeForInterruptsScope(Isolate* isolate, int intercept_mask)
       : InterruptsScope(isolate, intercept_mask,
                         InterruptsScope::kRunInterrupts) {}
-  virtual ~SafeForInterruptsScope() = default;
+
+  friend class v8::Isolate::SafeForTerminationScope;
+};
+
+// This scope is designed to allow termination during V8 call and disallow
+// terminations inside any recursive V8 call without explicit
+// SafeForInterruptsScope.
+class SafeForTerminationUntilReentryScope : public InterruptsScope {
+ public:
+  explicit SafeForTerminationUntilReentryScope(Isolate* isolate)
+      : InterruptsScope(isolate, StackGuard::TERMINATE_EXECUTION,
+                        InterruptsScope::kRunTerminationsUntilReentry) {}
+  virtual ~SafeForTerminationUntilReentryScope() = default;
 };
 
 class CodeTracer final : public Malloced {
