@@ -1368,8 +1368,9 @@ class LiftoffCompiler {
                        protected_store_pc);
     }
     if (FLAG_wasm_trace_memory) {
-      TraceMemoryOperation(true, type.mem_rep(), index, operand.offset,
-                           decoder->position());
+      TraceMemoryOperation(true,
+                           ValueTypes::MachineRepresentationFor(value_type),
+                           index, operand.offset, decoder->position());
     }
   }
 
