@@ -19,6 +19,74 @@
     },
     {
       "key": {
+        "uuid": "e8a1515d_46380d17",
+        "filename": "src/builtins/builtins-typed-array-gen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-24T11:59:26Z",
+      "side": 1,
+      "message": "Nit: Period ;) Also the comments seem a bit unnecessary.",
+      "revId": "549f99a977afc2220f17a269de5b02774269e936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04a8bd92_c07217ad",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-24T11:59:26Z",
+      "side": 1,
+      "message": "A couple of comments about this section:\n1. It currently does useless work - in must cases, v will be a Smi (i.e. definitely not NaN, and we don\u0027t need the Float64 conversion).\n2. The CastError label should be unreachable, since ToNumber guarantees a Number return value.\n3. The if condition would be nicer as (vf !\u003d vf) ;)\n\nI\u0027d restructure as follows (in pseudo-code):\n\n if (v is a HeapNumber) {\n   vf \u003d LoadHeapNumberValue(v);\n   if (vf !\u003d vf) return 0;\n }\n return v;",
+      "revId": "549f99a977afc2220f17a269de5b02774269e936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eac3e400_a54666d1",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-24T11:59:26Z",
+      "side": 1,
+      "message": "Did you mean off-heap buffers? Also \u0027.\u0027 here and elsewhere.",
+      "revId": "549f99a977afc2220f17a269de5b02774269e936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15b4270c_42ffe2ca",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-24T11:59:26Z",
+      "side": 1,
+      "message": "Nit: \u0027swap\u0027",
+      "revId": "549f99a977afc2220f17a269de5b02774269e936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c90b14ec_ac4d9c91",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 4
@@ -30,6 +98,41 @@
       "writtenOn": "2018-04-23T19:30:48Z",
       "side": 1,
       "message": "can we explicitly put the equivalent of an int3 here or is this somehow magically introduced?\nSame above.",
+      "revId": "549f99a977afc2220f17a269de5b02774269e936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07bb7f9e_bc606718",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-24T11:59:26Z",
+      "side": 1,
+      "message": "Yes please.",
+      "parentUuid": "c90b14ec_ac4d9c91",
+      "revId": "549f99a977afc2220f17a269de5b02774269e936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24233479_778e21e7",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-24T11:59:26Z",
+      "side": 1,
+      "message": "Please add a new helper function instead.",
       "revId": "549f99a977afc2220f17a269de5b02774269e936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

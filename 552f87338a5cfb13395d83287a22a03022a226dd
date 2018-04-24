@@ -371,6 +371,24 @@
     },
     {
       "key": {
+        "uuid": "92814888_8aa32210",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-24T11:59:26Z",
+      "side": 1,
+      "message": "I think I\u0027d prefer dedicated new helper method in CSA, e.g. CallReceiverIsNullOrUndefined, instead of the magic conversion by passing nullptr as the receiver node.",
+      "parentUuid": "44553c33_6a002b8c",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d88ecd5_4378c834",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 2
@@ -889,6 +907,24 @@
       "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fb25083_b6344d48",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-24T11:59:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a111a1e0_d7f6d08c",
+      "revId": "552f87338a5cfb13395d83287a22a03022a226dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
