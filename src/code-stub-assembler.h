@@ -22,55 +22,56 @@ class StubCache;
 
 enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
 
-#define HEAP_CONSTANT_LIST(V)                                              \
-  V(AccessorInfoMap, accessor_info_map, AccessorInfoMap)                   \
-  V(AccessorPairMap, accessor_pair_map, AccessorPairMap)                   \
-  V(AllocationSiteMap, allocation_site_map, AllocationSiteMap)             \
-  V(BooleanMap, boolean_map, BooleanMap)                                   \
-  V(CodeMap, code_map, CodeMap)                                            \
-  V(EmptyPropertyDictionary, empty_property_dictionary,                    \
-    EmptyPropertyDictionary)                                               \
-  V(EmptyFixedArray, empty_fixed_array, EmptyFixedArray)                   \
-  V(EmptySlowElementDictionary, empty_slow_element_dictionary,             \
-    EmptySlowElementDictionary)                                            \
-  V(empty_string, empty_string, EmptyString)                               \
-  V(EmptyWeakCell, empty_weak_cell, EmptyWeakCell)                         \
-  V(FalseValue, false_value, False)                                        \
-  V(FeedbackVectorMap, feedback_vector_map, FeedbackVectorMap)             \
-  V(FixedArrayMap, fixed_array_map, FixedArrayMap)                         \
-  V(FixedCOWArrayMap, fixed_cow_array_map, FixedCOWArrayMap)               \
-  V(FixedDoubleArrayMap, fixed_double_array_map, FixedDoubleArrayMap)      \
-  V(FunctionTemplateInfoMap, function_template_info_map,                   \
-    FunctionTemplateInfoMap)                                               \
-  V(GlobalPropertyCellMap, global_property_cell_map, PropertyCellMap)      \
-  V(has_instance_symbol, has_instance_symbol, HasInstanceSymbol)           \
-  V(HeapNumberMap, heap_number_map, HeapNumberMap)                         \
-  V(iterator_symbol, iterator_symbol, IteratorSymbol)                      \
-  V(length_string, length_string, LengthString)                            \
-  V(ManyClosuresCellMap, many_closures_cell_map, ManyClosuresCellMap)      \
-  V(MetaMap, meta_map, MetaMap)                                            \
-  V(MinusZeroValue, minus_zero_value, MinusZero)                           \
-  V(MutableHeapNumberMap, mutable_heap_number_map, MutableHeapNumberMap)   \
-  V(NanValue, nan_value, Nan)                                              \
-  V(NoClosuresCellMap, no_closures_cell_map, NoClosuresCellMap)            \
-  V(NullValue, null_value, Null)                                           \
-  V(OneClosureCellMap, one_closure_cell_map, OneClosureCellMap)            \
-  V(prototype_string, prototype_string, PrototypeString)                   \
-  V(ArraySpeciesProtector, array_species_protector, ArraySpeciesProtector) \
-  V(TypedArraySpeciesProtector, typed_array_species_protector,             \
-    TypedArraySpeciesProtector)                                            \
-  V(PromiseSpeciesProtector, promise_species_protector,                    \
-    PromiseSpeciesProtector)                                               \
-  V(StoreHandler0Map, store_handler0_map, StoreHandler0Map)                \
-  V(SymbolMap, symbol_map, SymbolMap)                                      \
-  V(TheHoleValue, the_hole_value, TheHole)                                 \
-  V(TransitionArrayMap, transition_array_map, TransitionArrayMap)          \
-  V(TrueValue, true_value, True)                                           \
-  V(Tuple2Map, tuple2_map, Tuple2Map)                                      \
-  V(Tuple3Map, tuple3_map, Tuple3Map)                                      \
-  V(UndefinedValue, undefined_value, Undefined)                            \
-  V(WeakCellMap, weak_cell_map, WeakCellMap)                               \
-  V(SharedFunctionInfoMap, shared_function_info_map, SharedFunctionInfoMap)
+#define HEAP_CONSTANT_LIST(V)                                               \
+  V(AccessorInfoMap, accessor_info_map, AccessorInfoMap)                    \
+  V(AccessorPairMap, accessor_pair_map, AccessorPairMap)                    \
+  V(AllocationSiteMap, allocation_site_map, AllocationSiteMap)              \
+  V(BooleanMap, boolean_map, BooleanMap)                                    \
+  V(CodeMap, code_map, CodeMap)                                             \
+  V(EmptyPropertyDictionary, empty_property_dictionary,                     \
+    EmptyPropertyDictionary)                                                \
+  V(EmptyFixedArray, empty_fixed_array, EmptyFixedArray)                    \
+  V(EmptySlowElementDictionary, empty_slow_element_dictionary,              \
+    EmptySlowElementDictionary)                                             \
+  V(empty_string, empty_string, EmptyString)                                \
+  V(EmptyWeakCell, empty_weak_cell, EmptyWeakCell)                          \
+  V(FalseValue, false_value, False)                                         \
+  V(FeedbackVectorMap, feedback_vector_map, FeedbackVectorMap)              \
+  V(FixedArrayMap, fixed_array_map, FixedArrayMap)                          \
+  V(FixedCOWArrayMap, fixed_cow_array_map, FixedCOWArrayMap)                \
+  V(FixedDoubleArrayMap, fixed_double_array_map, FixedDoubleArrayMap)       \
+  V(FunctionTemplateInfoMap, function_template_info_map,                    \
+    FunctionTemplateInfoMap)                                                \
+  V(GlobalPropertyCellMap, global_property_cell_map, PropertyCellMap)       \
+  V(has_instance_symbol, has_instance_symbol, HasInstanceSymbol)            \
+  V(HeapNumberMap, heap_number_map, HeapNumberMap)                          \
+  V(iterator_symbol, iterator_symbol, IteratorSymbol)                       \
+  V(length_string, length_string, LengthString)                             \
+  V(ManyClosuresCellMap, many_closures_cell_map, ManyClosuresCellMap)       \
+  V(MetaMap, meta_map, MetaMap)                                             \
+  V(MinusZeroValue, minus_zero_value, MinusZero)                            \
+  V(MutableHeapNumberMap, mutable_heap_number_map, MutableHeapNumberMap)    \
+  V(NanValue, nan_value, Nan)                                               \
+  V(NoClosuresCellMap, no_closures_cell_map, NoClosuresCellMap)             \
+  V(NullValue, null_value, Null)                                            \
+  V(OneClosureCellMap, one_closure_cell_map, OneClosureCellMap)             \
+  V(prototype_string, prototype_string, PrototypeString)                    \
+  V(ArraySpeciesProtector, array_species_protector, ArraySpeciesProtector)  \
+  V(TypedArraySpeciesProtector, typed_array_species_protector,              \
+    TypedArraySpeciesProtector)                                             \
+  V(PromiseSpeciesProtector, promise_species_protector,                     \
+    PromiseSpeciesProtector)                                                \
+  V(SharedFunctionInfoMap, shared_function_info_map, SharedFunctionInfoMap) \
+  V(StoreHandler0Map, store_handler0_map, StoreHandler0Map)                 \
+  V(SymbolMap, symbol_map, SymbolMap)                                       \
+  V(TheHoleValue, the_hole_value, TheHole)                                  \
+  V(TransitionArrayMap, transition_array_map, TransitionArrayMap)           \
+  V(TrueValue, true_value, True)                                            \
+  V(Tuple2Map, tuple2_map, Tuple2Map)                                       \
+  V(Tuple3Map, tuple3_map, Tuple3Map)                                       \
+  V(UndefinedValue, undefined_value, Undefined)                             \
+  V(WeakCellMap, weak_cell_map, WeakCellMap)                                \
+  V(WeakFixedArrayMap, weak_fixed_array_map, WeakFixedArrayMap)
 
 // Returned from IteratorBuiltinsAssembler::GetIterator(). Struct is declared
 // here to simplify use in other generated builtins.
@@ -585,6 +586,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   TNode<IntPtrT> LoadAndUntagFixedArrayBaseLength(
       SloppyTNode<FixedArrayBase> array);
   // Load the length of a WeakFixedArray.
+  TNode<Smi> LoadWeakFixedArrayLength(SloppyTNode<WeakFixedArray> array);
+  // Load the length of a WeakFixedArray.
   TNode<IntPtrT> LoadAndUntagWeakFixedArrayLength(
       SloppyTNode<WeakFixedArray> array);
   // Load the bit field of a Map.
@@ -662,9 +665,20 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
                            Label* if_cleared, Label* if_weak, Label* if_strong,
                            TVariable<Object>* extracted);
   TNode<BoolT> IsStrongHeapObject(TNode<MaybeObject> value);
+  TNode<BoolT> IsWeakHeapObject(TNode<MaybeObject> value);
   TNode<HeapObject> GetHeapObject(TNode<MaybeObject> value);
   TNode<HeapObject> ToStrongHeapObject(TNode<MaybeObject> value);
   TNode<Object> ToStrongHeapObjectOrSmi(TNode<MaybeObject> value);
+
+  // Removes the weak bit + asserts it was set.
+  TNode<HeapObject> ToWeakHeapObject(TNode<MaybeObject> value);
+
+  // Removes the weak bit (if present)
+  TNode<Object> ToWeakHeapObjectUnchecked(TNode<MaybeObject> value);
+
+  TNode<BoolT> IsClearedWeakHeapObject(TNode<MaybeObject> value);
+
+  TNode<MaybeObject> MakeWeak(SloppyTNode<HeapObject> value);
 
   // Load an array element from a FixedArray / WeakFixedArray.
   TNode<MaybeObject> LoadArrayElement(
@@ -723,6 +737,20 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
         object, IntPtrConstant(index), additional_offset, INTPTR_PARAMETERS);
   }
 
+  // Load an array element from a WeakFixedArray.
+  TNode<MaybeObject> LoadWeakFixedArrayElement(
+      SloppyTNode<Object> object, Node* index, int additional_offset = 0,
+      ParameterMode parameter_mode = INTPTR_PARAMETERS,
+      LoadSensitivity needs_poisoning = LoadSensitivity::kSafe);
+
+  TNode<MaybeObject> LoadWeakFixedArrayElement(
+      SloppyTNode<Object> object, int index, int additional_offset = 0,
+      LoadSensitivity needs_poisoning = LoadSensitivity::kSafe) {
+    return LoadWeakFixedArrayElement(object, IntPtrConstant(index),
+                                     additional_offset, INTPTR_PARAMETERS,
+                                     needs_poisoning);
+  }
+
   // Load an array element from a FixedDoubleArray.
   Node* LoadFixedDoubleArrayElement(
       Node* object, Node* index, MachineType machine_type,
@@ -731,7 +759,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
       Label* if_hole = nullptr);
 
   // Load a feedback slot from a FeedbackVector.
-  TNode<Object> LoadFeedbackVectorSlot(
+  TNode<MaybeObject> LoadFeedbackVectorSlot(
       Node* object, Node* index, int additional_offset = 0,
       ParameterMode parameter_mode = INTPTR_PARAMETERS);
 
@@ -1377,6 +1405,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* IsSymbol(Node* object);
   Node* IsUndetectableMap(Node* map);
   Node* IsWeakCell(Node* object);
+  Node* IsWeakFixedArraySubclass(Node* object);
   Node* IsZeroOrContext(Node* object);
 
   Node* IsNotWeakFixedArraySubclass(Node* object);
@@ -2033,10 +2062,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
 
   Node* PageFromAddress(Node* address);
 
-  // Create a new weak cell with a specified value and install it into a
-  // feedback vector.
-  Node* CreateWeakCellInFeedbackVector(Node* feedback_vector, Node* slot,
-                                       Node* value);
+  // Store a weak in-place reference into the FeedbackVector.
+  Node* StoreWeakReferenceInFeedbackVector(Node* feedback_vector, Node* slot,
+                                           Node* value);
 
   // Create a new AllocationSite and install it into a feedback vector.
   Node* CreateAllocationSiteInFeedbackVector(Node* feedback_vector, Node* slot);
@@ -2308,6 +2336,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   void AssertIsStrongHeapObject(SloppyTNode<MaybeObject> object);
   void AssertIsStrongHeapObjectOrSmi(SloppyTNode<MaybeObject> object);
   void AssertIsStrongHeapObject(SloppyTNode<HeapObject> object);
+  void AssertIsWeakHeapObject(SloppyTNode<MaybeObject> object);
 
  private:
   friend class CodeStubArguments;
