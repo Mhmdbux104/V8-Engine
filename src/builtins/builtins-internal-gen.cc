@@ -530,33 +530,36 @@ class DeletePropertyBaseAssembler : public AccessorAssembler {
 };
 
 TF_BUILTIN(DeleteProperty, DeletePropertyBaseAssembler) {
-  Node* receiver = Parameter(Descriptor::kObject);
-  Node* key = Parameter(Descriptor::kKey);
-  Node* language_mode = Parameter(Descriptor::kLanguageMode);
-  Node* context = Parameter(Descriptor::kContext);
+  TNode<Object> receiver = CAST(Parameter(Descriptor::kObject));
+  TNode<Object> key = CAST(Parameter(Descriptor::kKey));
+  TNode<Smi> language_mode = CAST(Parameter(Descriptor::kLanguageMode));
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
-  VARIABLE(var_index, MachineType::PointerRepresentation());
-  VARIABLE(var_unique, MachineRepresentation::kTagged, key);
-  Label if_index(this), if_unique_name(this), if_notunique(this),
-      if_notfound(this), slow(this);
+  TLabel<IntPtrT> if_index(this);
+  TLabel<HeapObject> if_unique_name(this);
+  TLabel<String> if_internalized(this);
+  TLabel<String> if_notunique(this);
+  Label if_notfound(this), slow(this);
 
   GotoIf(TaggedIsSmi(receiver), &slow);
-  Node* receiver_map = LoadMap(receiver);
+  TNode<HeapObject> receiver_ho = CAST(receiver);
+  TNode<Map> receiver_map = LoadMap(receiver_ho);
   TNode<Int32T> instance_type = LoadMapInstanceType(receiver_map);
   GotoIf(IsCustomElementsReceiverInstanceType(instance_type), &slow);
-  TryToName(key, &if_index, &var_index, &if_unique_name, &var_unique, &slow,
-            &if_notunique);
+  TryToName(key, &if_index, &if_unique_name, &slow, &if_notunique);
 
-  BIND(&if_index);
   {
+    TNode<IntPtrT> index;
+    Bind(&if_index, &index);
     Comment("integer index");
     Goto(&slow);  // TODO(jkummerow): Implement more smarts here.
   }
 
-  BIND(&if_unique_name);
   {
+    TNode<HeapObject> unique;
+    BIND(&if_unique_name, &unique);
+
     Comment("key is unique name");
-    Node* unique = var_unique.value();
     CheckForAssociatedProtector(unique, &slow);
 
     Label dictionary(this), dont_delete(this);
@@ -568,9 +571,10 @@ TF_BUILTIN(DeleteProperty, DeletePropertyBaseAssembler) {
 
     BIND(&dictionary);
     {
+      TNode<JSObject> receiver_dict = CAST(receiver);
       InvalidateValidityCellIfPrototype(receiver_map);
 
-      Node* properties = LoadSlowProperties(receiver);
+      TNode<HeapObject> properties = LoadSlowProperties(receiver_dict);
       DeleteDictionaryProperty(receiver, properties, unique, context,
                                &dont_delete, &if_notfound);
     }
@@ -584,12 +588,18 @@ TF_BUILTIN(DeleteProperty, DeletePropertyBaseAssembler) {
     }
   }
 
-  BIND(&if_notunique);
   {
+    TNode<String> key;
+    BIND(&if_notunique, &key);
     // If the string was not found in the string table, then no object can
     // have a property with that name.
-    TryInternalizeString(key, &if_index, &var_index, &if_unique_name,
-                         &var_unique, &if_notfound, &slow);
+    TryInternalizeString(key, &if_index, &if_internalized, &if_notfound, &slow);
+  }
+
+  {
+    TNode<String> internalized;
+    BIND(&if_internalized, &internalized);
+    Goto(&if_unique_name, internalized);
   }
 
   BIND(&if_notfound);

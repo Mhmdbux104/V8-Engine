@@ -451,8 +451,17 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
 
 #if DEBUG
   void Bind(Label* label, AssemblerDebugInfo debug_info);
+  template <class... T>
+  void Bind(TLabel<T...>* label, TNode<T>*... parameters,
+            AssemblerDebugInfo debug_info) {
+    return CodeAssembler::Bind(label, parameters..., debug_info);
+  }
 #else
   void Bind(Label* label);
+  template <class... T>
+  void Bind(TLabel<T...>* label, TNode<T>*... parameters) {
+    return CodeAssembler::Bind(label, parameters...);
+  }
 #endif  // DEBUG
 
   void BranchIfSmiEqual(Node* a, Node* b, Label* if_true, Label* if_false) {
@@ -1647,6 +1656,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   void TryToName(Node* key, Label* if_keyisindex, Variable* var_index,
                  Label* if_keyisunique, Variable* var_unique, Label* if_bailout,
                  Label* if_notinternalized = nullptr);
+  void TryToName(TNode<Object> key, TLabel<IntPtrT>* if_keyisindex,
+                 TLabel<HeapObject>* if_keyisunique, Label* if_bailout,
+                 TLabel<String>* if_notinternalized = nullptr);
 
   // Performs a hash computation and string table lookup for the given string,
   // and jumps to:
@@ -1659,6 +1671,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   // - |if_bailout| for unsupported cases (e.g. uncachable array index).
   void TryInternalizeString(Node* string, Label* if_index, Variable* var_index,
                             Label* if_internalized, Variable* var_internalized,
+                            Label* if_not_internalized, Label* if_bailout);
+  void TryInternalizeString(TNode<String> string, TLabel<IntPtrT>* if_index,
+                            TLabel<String>* if_internalized,
                             Label* if_not_internalized, Label* if_bailout);
 
   // Calculates array index for given dictionary entry and entry field.
@@ -2571,7 +2586,7 @@ class ToDirectStringAssembler : public CodeStubAssembler {
 
 #define CSA_DEBUG_INFO(name) \
   { #name, __FILE__, __LINE__ }
-#define BIND(label) Bind(label, CSA_DEBUG_INFO(label))
+#define BIND(...) Bind(__VA_ARGS__, CSA_DEBUG_INFO(label))
 #define VARIABLE(name, ...) \
   Variable name(this, CSA_DEBUG_INFO(name), __VA_ARGS__)
 #define VARIABLE_CONSTRUCTOR(name, ...) \
@@ -2582,7 +2597,7 @@ class ToDirectStringAssembler : public CodeStubAssembler {
 #define CSA_ASSERT(csa, ...) ((void)0)
 #define CSA_ASSERT_BRANCH(csa, ...) ((void)0)
 #define CSA_ASSERT_JS_ARGC_EQ(csa, expected) ((void)0)
-#define BIND(label) Bind(label)
+#define BIND(...) Bind(__VA_ARGS__)
 #define VARIABLE(name, ...) Variable name(this, __VA_ARGS__)
 #define VARIABLE_CONSTRUCTOR(name, ...) name(this, __VA_ARGS__)
 #define TYPED_VARIABLE_DEF(type, name, ...) TVariable<type> name(__VA_ARGS__)

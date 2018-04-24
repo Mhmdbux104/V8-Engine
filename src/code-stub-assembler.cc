@@ -6527,6 +6527,32 @@ void CodeStubAssembler::Use(Label* label) {
   GotoIf(Word32Equal(Int32Constant(0), Int32Constant(1)), label);
 }
 
+void CodeStubAssembler::TryToName(TNode<Object> key,
+                                  TLabel<IntPtrT>* if_keyisindex,
+                                  TLabel<HeapObject>* if_keyisunique,
+                                  Label* if_bailout,
+                                  TLabel<String>* if_notinternalized) {
+  VARIABLE(var_index, MachineType::PointerRepresentation());
+  VARIABLE(var_unique, MachineRepresentation::kTagged);
+  Label if_keyisindex_inner(this), if_keyisunique_inner(this),
+      if_notinternalized_inner(this);
+  TryToName(key, &if_keyisindex_inner, &var_index, &if_keyisunique_inner,
+            &var_unique, if_bailout, &if_notinternalized_inner);
+
+  BIND(&if_keyisindex_inner);
+  Goto(if_keyisindex, UncheckedCast<IntPtrT>(var_index.value()));
+
+  BIND(&if_keyisunique_inner);
+  Goto(if_keyisunique, CAST(var_unique.value()));
+
+  BIND(&if_notinternalized_inner);
+  if (if_notinternalized) {
+    Goto(if_notinternalized, CAST(key));
+  } else {
+    Goto(if_bailout);
+  }
+}
+
 void CodeStubAssembler::TryToName(Node* key, Label* if_keyisindex,
                                   Variable* var_index, Label* if_keyisunique,
                                   Variable* var_unique, Label* if_bailout,
@@ -6581,6 +6607,29 @@ void CodeStubAssembler::TryToName(Node* key, Label* if_keyisindex,
   GotoIfNot(InstanceTypeEqual(key_instance_type, ODDBALL_TYPE), if_bailout);
   var_unique->Bind(LoadObjectField(key, Oddball::kToStringOffset));
   Goto(if_keyisunique);
+}
+
+void CodeStubAssembler::TryInternalizeString(TNode<String> string,
+                                             TLabel<IntPtrT>* if_index,
+                                             TLabel<String>* if_internalized,
+                                             Label* if_not_internalized,
+                                             Label* if_bailout) {
+  Node* function = ExternalConstant(
+      ExternalReference::try_internalize_string_function(isolate()));
+  TNode<Object> result = CAST(CallCFunction1(
+      MachineType::AnyTagged(), MachineType::AnyTagged(), function, string));
+  Label internalized(this);
+  GotoIf(TaggedIsNotSmi(result), &internalized);
+  TNode<IntPtrT> word_result = SmiUntag(CAST(result));
+  GotoIf(WordEqual(word_result, IntPtrConstant(ResultSentinel::kNotFound)),
+         if_not_internalized);
+  GotoIf(WordEqual(word_result, IntPtrConstant(ResultSentinel::kUnsupported)),
+         if_bailout);
+  Goto(if_index, word_result);
+
+  BIND(&internalized);
+  TNode<String> internalized_result = CAST(result);
+  Goto(if_internalized, internalized_result);
 }
 
 void CodeStubAssembler::TryInternalizeString(
