@@ -4123,7 +4123,8 @@ bool InterruptsScope::Intercept(StackGuard::InterruptFlag flag) {
   for (InterruptsScope* current = this; current; current = current->prev_) {
     // We only consider scopes related to passed flag.
     if (!(current->intercept_mask_ & flag)) continue;
-    if (current->mode_ == kRunInterrupts) {
+    if (current->mode_ == kRunInterrupts ||
+        current->mode_ == kRunTerminationsUntilReentry) {
       // If innermost scope is kRunInterrupts scope, prevent interrupt from
       // beeing prevented.
       if (!last_postpone_scope) return false;
@@ -4132,10 +4133,30 @@ bool InterruptsScope::Intercept(StackGuard::InterruptFlag flag) {
       last_postpone_scope = current;
     }
   }
-  // If there is no postpone scope for passed flag then we should not inrecept.
+  // If there is no postpone scope for passed flag then we should not intercept.
   if (!last_postpone_scope) return false;
   last_postpone_scope->intercepted_flags_ |= flag;
   return true;
 }
+
+InterruptsScope::Mode SafeForTerminationUntilReentryScope::CalculateMode(
+    Isolate* isolate) {
+  DCHECK(isolate->only_terminate_in_safe_scope());
+  InterruptsScope* prev = nullptr;
+  for (InterruptsScope* prev =
+           isolate->stack_guard()->thread_local_.interrupt_scopes_;
+       prev != nullptr; prev = prev->prev()) {
+    if (prev->intercept_mask() & StackGuard::TERMINATE_EXECUTION) break;
+  }
+  // We convert this scope into kPostponeInterrupts in all cases except one
+  // when innermost related to TERMINATE_EXECUTION scope is kRunInterrupts.
+  // It means that user explicitly created kRunInterrupts around current V8
+  // API call.
+  if (!prev || (prev && prev->mode() != InterruptsScope::kRunInterrupts)) {
+    return InterruptsScope::kPostponeInterrupts;
+  }
+  return InterruptsScope::kRunTerminationsUntilReentry;
+}
+
 }  // namespace internal
 }  // namespace v8

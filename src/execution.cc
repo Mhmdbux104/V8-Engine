@@ -323,7 +323,8 @@ void StackGuard::PushInterruptsScope(InterruptsScope* scope) {
     scope->intercepted_flags_ = intercepted;
     thread_local_.interrupt_flags_ &= ~intercepted;
   } else {
-    DCHECK_EQ(scope->mode_, InterruptsScope::kRunInterrupts);
+    DCHECK(scope->mode_ == InterruptsScope::kRunInterrupts ||
+           scope->mode_ == InterruptsScope::kRunTerminationsUntilReentry);
     // Restore postponed interrupts.
     int restored_flags = 0;
     for (InterruptsScope* current = thread_local_.interrupt_scopes_;
@@ -347,7 +348,8 @@ void StackGuard::PopInterruptsScope() {
     DCHECK_EQ(thread_local_.interrupt_flags_ & top->intercept_mask_, 0);
     thread_local_.interrupt_flags_ |= top->intercepted_flags_;
   } else {
-    DCHECK_EQ(top->mode_, InterruptsScope::kRunInterrupts);
+    DCHECK(top->mode_ == InterruptsScope::kRunInterrupts ||
+           top->mode_ == InterruptsScope::kRunTerminationsUntilReentry);
     // Postpone existing interupts if needed.
     if (top->prev_) {
       for (int interrupt = 1; interrupt < ALL_INTERRUPTS;
