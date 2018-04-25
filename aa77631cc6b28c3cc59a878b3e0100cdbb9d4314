@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "034e86a1_68e7cdee",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3119,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-25T12:59:37Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it make more sense to call RecordStats on the individual (TF) code objects when we create them?",
+      "revId": "aa77631cc6b28c3cc59a878b3e0100cdbb9d4314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
