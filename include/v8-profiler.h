@@ -992,6 +992,47 @@ struct HeapStatsUpdate {
   uint32_t size;  // New value of size field for the interval with this index.
 };
 
+class V8_EXPORT CodeEvent {
+ public:
+  uintptr_t GetCodeStartAddress();
+  size_t GetCodeSize();
+  Local<String> GetFunctionName();
+  Local<String> GetScriptName();
+  int GetScriptLine();
+  int GetScriptColumn();
+  // NOTE (mmarchini): We can't allocate objects in the heap when we collect
+  // existing code, and both the code type and the comment are not stored in the
+  // heap, so we return those as const char*.
+  const char* GetCodeType();
+  const char* GetComment();
+};
+
+class V8_EXPORT CodeEventHandler {
+ public:
+  virtual void Handler(CodeEvent* code_event);
+};
+
+class V8_EXPORT CodeEventListener {
+ public:
+  // Creates a new Code Event Listener for the |isolate|. The isolate must be
+  // initialized. The listener object must be disposed after use by calling
+  // |Dispose| method.
+  static CodeEventListener* New(Isolate* isolate);
+
+  void StartListening();
+  void StopListening();
+
+  void SetCodeEventHandler(CodeEventHandler* code_event_handler);
+
+  // Disposes the Code Event Listener object.
+  void Dispose();
+
+ private:
+  CodeEventListener();
+  ~CodeEventListener();
+  CodeEventListener(const CodeEventListener&);
+  CodeEventListener& operator=(const CodeEventListener&);
+};
 
 }  // namespace v8
 
