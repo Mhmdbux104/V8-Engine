@@ -3116,6 +3116,8 @@ class AsyncCompileJob::FinishModule : public CompileStep {
 class AsyncCompileJob::UpdateToTopTierCompiledCode : public CompileStep {
   void RunInForeground() override {
     TRACE_COMPILE("(7) Update native module to use optimized code...\n");
+    RecordStats(job_->compiled_module_->GetNativeModule(), job_->counters());
+
     UpdateAllCompiledModulesWithTopTierCode(job_->compiled_module_);
     job_->isolate_->wasm_engine()->compilation_manager()->RemoveJob(job_);
   }
