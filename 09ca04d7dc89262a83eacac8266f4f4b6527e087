@@ -22,6 +22,30 @@
       "revId": "09ca04d7dc89262a83eacac8266f4f4b6527e087",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab07f2c3_2037b69c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-25T12:39:10Z",
+      "side": 1,
+      "message": "Maybe. The current version of the style guide sais \"may be omitted if .. not used\". Later it explicitly sais \"Unused parameters that are obvious from context may be omitted: [example]\" and even shows an example where the name should not be omitted because then the meaning of the parameter is not clear.\nFor that reason (and for consistency with the rest of this file) I would like to keep it.",
+      "parentUuid": "7a84937a_1a3abfdc",
+      "range": {
+        "startLine": 1182,
+        "startChar": 64,
+        "endLine": 1182,
+        "endChar": 68
+      },
+      "revId": "09ca04d7dc89262a83eacac8266f4f4b6527e087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
