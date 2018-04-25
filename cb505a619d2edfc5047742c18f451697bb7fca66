@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcbea83e_bab028ac",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-04-25T09:51:00Z",
+      "side": 1,
+      "message": "object-\u003eIsHeapObject() here and below",
+      "range": {
+        "startLine": 318,
+        "startChar": 18,
+        "endLine": 318,
+        "endChar": 23
+      },
+      "revId": "cb505a619d2edfc5047742c18f451697bb7fca66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
