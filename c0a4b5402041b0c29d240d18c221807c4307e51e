@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a0031d7_da6d3d61",
+        "filename": "src/builtins/constants-table-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-25T18:22:15Z",
+      "side": 1,
+      "message": "I\u0027m a bit concerned with this. The BuiltinsConstantsTableBuilder is a global thing, but each code would reference to itself. So this would only work if we patch self reference immediately every time we finish with compiling a code object, right?\n\nMaybe it makes sense to have a temporary marker for every code object to avoid collision? I\u0027m thinking that we could create a new cell as placeholder for every code object, for self-referencing. We store this cell in the MacroAssembler for the duration of the compile. After we are done with compiling all builtins, we go through the builtin constants table and short-circuit these cells.",
+      "range": {
+        "startLine": 49,
+        "startChar": 36,
+        "endLine": 49,
+        "endChar": 54
+      },
+      "revId": "c0a4b5402041b0c29d240d18c221807c4307e51e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
