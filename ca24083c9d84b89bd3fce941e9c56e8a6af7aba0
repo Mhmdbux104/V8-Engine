@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11dd8d00_f41633e1",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-25T13:40:25Z",
+      "side": 1,
+      "message": "Wow, surprising this didn\u0027t fail any of our tests.",
+      "revId": "ca24083c9d84b89bd3fce941e9c56e8a6af7aba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
