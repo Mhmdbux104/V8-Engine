@@ -103,8 +103,8 @@ class AccessorAssembler : public CodeStubAssembler {
   enum class ICMode { kNonGlobalIC, kGlobalIC };
   enum ElementSupport { kOnlyProperties, kSupportElements };
   void HandleStoreICHandlerCase(
-      const StoreICParameters* p, Node* handler, Label* miss, ICMode ic_mode,
-      ElementSupport support_elements = kOnlyProperties);
+      const StoreICParameters* p, TNode<MaybeObject> handler, Label* miss,
+      ICMode ic_mode, ElementSupport support_elements = kOnlyProperties);
   void HandleStoreICTransitionMapHandlerCase(const StoreICParameters* p,
                                              Node* transition_map, Label* miss,
                                              bool validate_transition_handler);
@@ -153,10 +153,11 @@ class AccessorAssembler : public CodeStubAssembler {
 
   // Checks monomorphic case. Returns {feedback} entry of the vector.
   Node* TryMonomorphicCase(Node* slot, Node* vector, Node* receiver_map,
-                           Label* if_handler, Variable* var_handler,
-                           Label* if_miss);
+                           Label* if_handler,
+                           TVariable<MaybeObject>* var_handler, Label* if_miss);
   void HandlePolymorphicCase(Node* receiver_map, Node* feedback,
-                             Label* if_handler, Variable* var_handler,
+                             Label* if_handler,
+                             TVariable<MaybeObject>* var_handler,
                              Label* if_miss, int min_feedback_capacity);
 
   // LoadIC implementation.
