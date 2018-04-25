@@ -8,6 +8,7 @@
 #include "src/allocation.h"
 #include "src/objects.h"
 #include "src/tracing/trace-event.h"
+#include "src/trap-handler/trap-handler.h"
 
 namespace v8 {
 namespace internal {
