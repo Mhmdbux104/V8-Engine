@@ -1259,6 +1259,13 @@ class Isolate : private HiddenFactory {
   }
 
 #ifdef V8_EMBEDDED_BUILTINS
+  // Off-heap builtins cannot embed constants within the code object itself,
+  // and thus need to load them from the root list.
+  bool ShouldLoadConstantsFromRootList() const {
+    return (serializer_enabled() &&
+            builtins_constants_table_builder() != nullptr);
+  }
+
   // Called only prior to serialization.
   // This function copies off-heap-safe builtins off the heap, creates off-heap
   // trampolines, and sets up this isolate's embedded blob.
