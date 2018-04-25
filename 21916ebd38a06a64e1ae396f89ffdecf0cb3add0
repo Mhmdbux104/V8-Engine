@@ -16,6 +16,24 @@
       "revId": "21916ebd38a06a64e1ae396f89ffdecf0cb3add0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "194e9d37_292cea92",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1273292
+      },
+      "writtenOn": "2018-04-25T20:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b22c324_fca21afe",
+      "revId": "21916ebd38a06a64e1ae396f89ffdecf0cb3add0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
