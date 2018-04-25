@@ -107,6 +107,8 @@ function firstCodePointOfRange(i) {
   return Math.floor(i * (max_codepoint / number_of_tests));
 }
 
+var x = "4.0";
+
 function testCodePointRange(i) {
   assertTrue(i >= 0 && i < number_of_tests);
 
@@ -116,15 +118,18 @@ function testCodePointRange(i) {
 
   for (let i = from; i < to; i++) {
     c = String.fromCharCode(i);
-    test_regexp(c + onebyte);
+/*    test_regexp(c + onebyte);
     test_regexp(c + twobyte);
     test_trim(c, onebyte + "trim");
-    test_trim(c, twobyte + "trim");
+    test_trim(c, twobyte + "trim");*/
     test_parseInt(c, onebyte);
     test_parseInt(c, twobyte);
     test_eval(c, onebyte);
     test_eval(c, twobyte);
-    test_stringtonumber(c, onebytespace);
-    test_stringtonumber(c, twobytespace);
+  f = Number.parseFloat(x);
+/*    test_stringtonumber(c, onebytespace);
+    test_stringtonumber(c, twobytespace);*/
   }
+
+  return f;
 }
