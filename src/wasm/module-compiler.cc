@@ -860,7 +860,7 @@ Address CompileLazy(Isolate* isolate,
     }
     IndirectPatcher* patcher = Managed<IndirectPatcher>::cast(
                                    caller_instance->managed_indirect_patcher())
-                                   ->get();
+                                   ->raw();
     Address old_target = lazy_stub->instruction_start();
     patcher->Patch(*caller_instance, *target_instance, target_func_index,
                    old_target, result);
@@ -1377,7 +1377,7 @@ MaybeHandle<WasmModuleObject> CompileToModuleObjectInternal(
   // The {module_wrapper} will take ownership of the {WasmModule} object,
   // and it will be destroyed when the GC reclaims the wrapper object.
   Handle<WasmModuleWrapper> module_wrapper =
-      WasmModuleWrapper::From(isolate, module.release());
+      WasmModuleWrapper::FromUniquePtr(isolate, module);
 
   // Create the shared module data.
   // TODO(clemensh): For the same module (same bytes / same hash), we should
@@ -3041,7 +3041,7 @@ class AsyncCompileJob::FinishCompile : public CompileStep {
     // The {module_wrapper} will take ownership of the {WasmModule} object,
     // and it will be destroyed when the GC reclaims the wrapper object.
     Handle<WasmModuleWrapper> module_wrapper =
-        WasmModuleWrapper::From(job_->isolate_, job_->module_.release());
+        WasmModuleWrapper::FromUniquePtr(job_->isolate_, job_->module_);
 
     // Create the shared module data.
     // TODO(clemensh): For the same module (same bytes / same hash), we should
