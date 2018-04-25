@@ -125,11 +125,11 @@ class FixedArray : public FixedArrayBase {
   inline void set_the_hole(int index);
   inline void set_the_hole(Isolate* isolate, int index);
 
-  inline Object** GetFirstElementAddress();
+  inline Object** GetFirstElementAddress() const;
   inline bool ContainsOnlySmisOrHoles();
 
   // Gives access to raw memory which stores the array's data.
-  inline Object** data_start();
+  inline Object** data_start() const;
 
   inline void FillWithHoles(int from, int to);
 
@@ -148,7 +148,7 @@ class FixedArray : public FixedArrayBase {
   static constexpr int OffsetOfElementAt(int index) { return SizeFor(index); }
 
   // Garbage collection support.
-  inline Object** RawFieldOfElementAt(int index);
+  inline Object** RawFieldOfElementAt(int index) const;
 
   DECL_CAST(FixedArray)
 
