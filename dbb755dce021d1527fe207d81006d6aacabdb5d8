@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3da4d25_2d5317f6",
+        "filename": "src/execution.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-25T16:01:00Z",
+      "side": 1,
+      "message": "Yup. I would greatly appreciate if this logic was in the constructor for SafeForTerminationUntilReentryScope.",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 5
+      },
+      "revId": "dbb755dce021d1527fe207d81006d6aacabdb5d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
