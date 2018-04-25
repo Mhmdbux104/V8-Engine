@@ -16,6 +16,24 @@
       "revId": "aa77631cc6b28c3cc59a878b3e0100cdbb9d4314",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef5849f1_db2055a5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3119,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-04-25T14:35:05Z",
+      "side": 1,
+      "message": "Sure, we can do that. I added it to the part where we do the patching now, in FinishCompileTask.",
+      "parentUuid": "034e86a1_68e7cdee",
+      "revId": "aa77631cc6b28c3cc59a878b3e0100cdbb9d4314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
