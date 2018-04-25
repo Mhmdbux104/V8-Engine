@@ -1510,14 +1510,14 @@ V8_INLINE static HeapObject* RemoveWeakHeapObjectMask(
                                        ~kWeakHeapObjectMask);
 }
 
-V8_INLINE static HeapObjectReference* AddWeakHeapObjectMask(HeapObject* value) {
-  return reinterpret_cast<HeapObjectReference*>(
-      reinterpret_cast<intptr_t>(value) | kWeakHeapObjectMask);
-}
-
 V8_INLINE static MaybeObject* AddWeakHeapObjectMask(MaybeObject* value) {
   return reinterpret_cast<MaybeObject*>(reinterpret_cast<intptr_t>(value) |
                                         kWeakHeapObjectMask);
+}
+
+V8_INLINE static HeapObjectReference* AddWeakHeapObjectMask(Object* value) {
+  return reinterpret_cast<HeapObjectReference*>(
+      reinterpret_cast<intptr_t>(value) | kWeakHeapObjectMask);
 }
 
 enum class HeapObjectReferenceType {
