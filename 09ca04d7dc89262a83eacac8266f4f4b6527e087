@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a84937a_1a3abfdc",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-25T12:07:12Z",
+      "side": 1,
+      "message": "Is this an instance where we should keep the parameter unnamed?",
+      "range": {
+        "startLine": 1182,
+        "startChar": 64,
+        "endLine": 1182,
+        "endChar": 68
+      },
+      "revId": "09ca04d7dc89262a83eacac8266f4f4b6527e087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
