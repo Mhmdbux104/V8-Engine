@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b22c324_fca21afe",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-25T07:48:17Z",
+      "side": 1,
+      "message": "This is problematic, as FinishCode might still emit code, but at this point the code object has already been created. If this only happens because of bailout, can\u0027t you add it to this path only?",
+      "revId": "21916ebd38a06a64e1ae396f89ffdecf0cb3add0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
