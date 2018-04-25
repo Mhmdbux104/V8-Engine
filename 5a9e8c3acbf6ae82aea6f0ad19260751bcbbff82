@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2ab91ab_f16b8468",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-25T11:45:16Z",
+      "side": 1,
+      "message": "This is ignored if it\u0027s not in the footer. It must be without newline in the same paragraph like the Bug: below.\n\nI\u0027d keep presubmit, since it checks also status files.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 12
+      },
+      "revId": "5a9e8c3acbf6ae82aea6f0ad19260751bcbbff82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83b7d6c0_1f73fc1f",
+        "filename": "test/inspector/inspector.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-25T11:45:16Z",
+      "side": 1,
+      "message": "nit: Maybe new line.",
+      "revId": "5a9e8c3acbf6ae82aea6f0ad19260751bcbbff82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b12faed8_a58fee98",
+        "filename": "test/inspector/inspector.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-25T11:45:16Z",
+      "side": 1,
+      "message": "nit: Just \nno_snap\nwould be enough.",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "5a9e8c3acbf6ae82aea6f0ad19260751bcbbff82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
