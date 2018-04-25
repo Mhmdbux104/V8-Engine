@@ -68,6 +68,29 @@
       "revId": "94139bc6ac2a79d2bd384d39fd6e440e743b18a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9351c96e_6268bdae",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-04-25T21:06:11Z",
+      "side": 0,
+      "message": "I think this only aligns the code if the header itself is aligned. That is currently true, but might not always be. By making the Writer and Reader manage the buffer, this is easier to do.",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 29
+      },
+      "revId": "94139bc6ac2a79d2bd384d39fd6e440e743b18a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
