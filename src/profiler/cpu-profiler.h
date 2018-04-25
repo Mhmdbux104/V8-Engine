@@ -199,8 +199,10 @@ class CpuProfiler : public CodeEventObserver {
 
   void set_sampling_interval(base::TimeDelta value);
   void CollectSample();
-  void StartProfiling(const char* title, bool record_samples = false);
-  void StartProfiling(String* title, bool record_samples);
+  void StartProfiling(const char* title, bool record_samples = false,
+                      bool enhanced_mode = false);
+  void StartProfiling(String* title, bool record_samples,
+                      bool enhanced_mode = false);
   CpuProfile* StopProfiling(const char* title);
   CpuProfile* StopProfiling(String* title);
   int GetProfilesCount();
