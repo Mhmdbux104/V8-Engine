@@ -226,6 +226,7 @@ class V8_EXPORT_PRIVATE StackGuard final {
   friend class Isolate;
   friend class StackLimitCheck;
   friend class InterruptsScope;
+  friend class EnterV8InterruptsScope;
 
   DISALLOW_COPY_AND_ASSIGN(StackGuard);
 };

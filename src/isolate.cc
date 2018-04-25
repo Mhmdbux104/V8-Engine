@@ -4123,19 +4123,42 @@ bool InterruptsScope::Intercept(StackGuard::InterruptFlag flag) {
   for (InterruptsScope* current = this; current; current = current->prev_) {
     // We only consider scopes related to passed flag.
     if (!(current->intercept_mask_ & flag)) continue;
-    if (current->mode_ == kRunInterrupts) {
-      // If innermost scope is kRunInterrupts scope, prevent interrupt from
-      // beeing prevented.
+    if (current->mode_ == kSafeForTerminationUntilReentry ||
+        current->mode_ == kEnterV8) {
+      // If innermost scope is a scope that explicitly allows this interrupt,
+      // do not intercept.
       if (!last_postpone_scope) return false;
     } else {
       DCHECK_EQ(current->mode_, kPostponeInterrupts);
       last_postpone_scope = current;
     }
   }
-  // If there is no postpone scope for passed flag then we should not inrecept.
+  // If there is no postpone scope for passed flag then we should not intercept.
   if (!last_postpone_scope) return false;
   last_postpone_scope->intercepted_flags_ |= flag;
   return true;
 }
+
+InterruptsScope::Mode EnterV8InterruptsScope::GetEntryMode(Isolate* isolate) {
+  if (!isolate->only_terminate_in_safe_scope()) return kEnterV8;
+  for (InterruptsScope* scope =
+           isolate->stack_guard()->thread_local_.interrupt_scopes_;
+       scope != nullptr; scope = scope->prev()) {
+    switch (scope->mode()) {
+      case kSafeForTerminationUntilReentry:
+        // Entering V8 right after declaring the entry as safe for termination.
+        return kEnterV8;
+      case kEnterV8:
+      case kReenterV8:
+        // Re-entering V8. Terminations are no longer safe.
+        return kReenterV8;
+      case kPostponeInterrupts:
+        // Internal postpone scope. Uninteresting.
+        continue;
+    }
+  }
+  return kPostponeInterrupts;
+}
+
 }  // namespace internal
 }  // namespace v8

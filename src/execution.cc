@@ -317,13 +317,18 @@ void StackGuard::DisableInterrupts() {
 
 void StackGuard::PushInterruptsScope(InterruptsScope* scope) {
   ExecutionAccess access(isolate_);
-  if (scope->mode_ == InterruptsScope::kPostponeInterrupts) {
+  if (scope->mode_ == InterruptsScope::kPostponeInterrupts ||
+      scope->mode_ == InterruptsScope::kReenterV8) {
     // Intercept already requested interrupts.
+    DCHECK_IMPLIES(scope->mode_ == InterruptsScope::kReenterV8,
+                   scope->intercept_mask_ == StackGuard::TERMINATE_EXECUTION);
     int intercepted = thread_local_.interrupt_flags_ & scope->intercept_mask_;
     scope->intercepted_flags_ = intercepted;
     thread_local_.interrupt_flags_ &= ~intercepted;
   } else {
-    DCHECK_EQ(scope->mode_, InterruptsScope::kRunInterrupts);
+    DCHECK(scope->mode_ == InterruptsScope::kSafeForTerminationUntilReentry ||
+           scope->mode_ == InterruptsScope::kEnterV8);
+    DCHECK_EQ(StackGuard::TERMINATE_EXECUTION, scope->intercept_mask_);
     // Restore postponed interrupts.
     int restored_flags = 0;
     for (InterruptsScope* current = thread_local_.interrupt_scopes_;
@@ -342,12 +347,14 @@ void StackGuard::PushInterruptsScope(InterruptsScope* scope) {
 void StackGuard::PopInterruptsScope() {
   ExecutionAccess access(isolate_);
   InterruptsScope* top = thread_local_.interrupt_scopes_;
-  if (top->mode_ == InterruptsScope::kPostponeInterrupts) {
+  if (top->mode_ == InterruptsScope::kPostponeInterrupts ||
+      top->mode_ == InterruptsScope::kReenterV8) {
     // Make intercepted interrupts active.
     DCHECK_EQ(thread_local_.interrupt_flags_ & top->intercept_mask_, 0);
     thread_local_.interrupt_flags_ |= top->intercepted_flags_;
   } else {
-    DCHECK_EQ(top->mode_, InterruptsScope::kRunInterrupts);
+    DCHECK(top->mode_ == InterruptsScope::kSafeForTerminationUntilReentry ||
+           top->mode_ == InterruptsScope::kEnterV8);
     // Postpone existing interupts if needed.
     if (top->prev_) {
       for (int interrupt = 1; interrupt < ALL_INTERRUPTS;

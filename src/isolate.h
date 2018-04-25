@@ -440,7 +440,8 @@ typedef std::vector<HeapObject*> DebugObjectCache;
   V(debug::TypeProfile::Mode, type_profile_mode, debug::TypeProfile::kNone)   \
   V(int, last_stack_frame_info_id, 0)                                         \
   V(int, last_console_context_id, 0)                                          \
-  V(v8_inspector::V8Inspector*, inspector, nullptr)
+  V(v8_inspector::V8Inspector*, inspector, nullptr)                           \
+  V(bool, only_terminate_in_safe_scope, false)
 
 #define THREAD_LOCAL_TOP_ACCESSOR(type, name)                        \
   inline void set_##name(type v) { thread_local_top_.name##_ = v; }  \
@@ -1834,7 +1835,12 @@ class StackLimitCheck BASE_EMBEDDED {
 // not affect other interrupts.
 class InterruptsScope {
  public:
-  enum Mode { kPostponeInterrupts, kRunInterrupts };
+  enum Mode {
+    kPostponeInterrupts,
+    kSafeForTerminationUntilReentry,
+    kEnterV8,
+    kReenterV8
+  };
 
   virtual ~InterruptsScope() { stack_guard_->PopInterruptsScope(); }
 
@@ -1843,6 +1849,9 @@ class InterruptsScope {
   // SafeForInterruptsScope if any.
   // Return whether the interrupt has been intercepted.
   bool Intercept(StackGuard::InterruptFlag flag);
+
+  Mode mode() const { return mode_; }
+  InterruptsScope* prev() const { return prev_; }
 
  protected:
   InterruptsScope(Isolate* isolate, int intercept_mask, Mode mode)
@@ -1876,15 +1885,28 @@ class PostponeInterruptsScope : public InterruptsScope {
   virtual ~PostponeInterruptsScope() = default;
 };
 
-// Support for overriding PostponeInterruptsScope. Interrupt is not ignored if
-// innermost scope is SafeForInterruptsScope ignoring any outer
-// PostponeInterruptsScopes.
-class SafeForInterruptsScope : public InterruptsScope {
+class SafeForTerminationScope : public InterruptsScope {
  public:
-  SafeForInterruptsScope(Isolate* isolate, int intercept_mask)
-      : InterruptsScope(isolate, intercept_mask,
-                        InterruptsScope::kRunInterrupts) {}
-  virtual ~SafeForInterruptsScope() = default;
+  virtual ~SafeForTerminationScope() = default;
+
+ private:
+  // This class should be used only by embedder using
+  // v8::Isolate::SafeForTerminationScope.
+  explicit SafeForTerminationScope(Isolate* isolate)
+      : InterruptsScope(isolate, StackGuard::TERMINATE_EXECUTION,
+                        InterruptsScope::kSafeForTerminationUntilReentry) {}
+
+  friend class v8::Isolate::SafeForTerminationScope;
+};
+
+class EnterV8InterruptsScope : public InterruptsScope {
+ public:
+  explicit EnterV8InterruptsScope(Isolate* isolate)
+      : InterruptsScope(isolate, StackGuard::TERMINATE_EXECUTION,
+                        GetEntryMode(isolate)) {}
+  virtual ~EnterV8InterruptsScope() = default;
+
+  InterruptsScope::Mode GetEntryMode(Isolate* isolate);
 };
 
 class CodeTracer final : public Malloced {
