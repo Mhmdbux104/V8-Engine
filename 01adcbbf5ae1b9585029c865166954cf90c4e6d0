@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbae051b_4239478b",
+        "filename": "src/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4144,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-04-25T14:02:00Z",
+      "side": 1,
+      "message": "It looks very similar with my latest CL. Here we iterate only through special scopes, I mapped special scope to existing scope and introduce separate for first V8 entry. What if in my latest CL I move logic from push into constructor as well?",
+      "revId": "01adcbbf5ae1b9585029c865166954cf90c4e6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
