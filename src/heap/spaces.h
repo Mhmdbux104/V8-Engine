@@ -2260,12 +2260,13 @@ class V8_EXPORT_PRIVATE PagedSpace
     allocation_info_.Reset(top, limit);
   }
   void DecreaseLimit(Address new_limit);
-  void UpdateInlineAllocationLimit(size_t min_size) override;
   bool SupportsInlineAllocation() override {
     return identity() == OLD_SPACE && !is_local();
   }
 
  protected:
+  void UpdateInlineAllocationLimit(size_t min_size) override;
+
   // PagedSpaces that should be included in snapshots have different, i.e.,
   // smaller, initial pages.
   virtual bool snapshotable() { return true; }
@@ -2891,6 +2892,32 @@ class ReadOnlySpace : public PagedSpace {
  public:
   ReadOnlySpace(Heap* heap, AllocationSpace id, Executability executable)
       : PagedSpace(heap, id, executable) {}
+
+  ~ReadOnlySpace() {
+    // Mark as writable as tearing down the space writes to it.
+    MarkAsReadWrite();
+  }
+
+  void MarkAsReadOnly();
+
+  void UpdateInlineAllocationLimit(size_t min_size) override;
+
+  class WritableScope {
+   public:
+    explicit WritableScope(ReadOnlySpace* space) : space_(space) {
+      space_->MarkAsReadWrite();
+    }
+
+    ~WritableScope() { space_->MarkAsReadOnly(); }
+
+   private:
+    ReadOnlySpace* space_;
+  };
+
+ private:
+  void MarkAsReadWrite();
+
+  bool locked_ = false;
 };
 
 // -----------------------------------------------------------------------------

@@ -684,6 +684,9 @@ StartupData SnapshotCreator::CreateBlob(
   DCHECK(!data->created_);
   DCHECK(!data->default_context_.IsEmpty());
 
+  i::ReadOnlySpace::WritableScope writable_read_only_scope(
+      isolate->heap()->read_only_space());
+
   int num_additional_contexts = static_cast<int>(data->contexts_.Size());
 
   {
