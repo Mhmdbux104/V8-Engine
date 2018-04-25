@@ -283,6 +283,18 @@ class V8_EXPORT CpuProfile {
  */
 class V8_EXPORT CpuProfiler {
  public:
+  enum ProfilingMode {
+    // Uses less memory when profiling, but cannot provide deopt information via
+    // via CpuProfileNode::GetBailoutReason().
+    kNoDeoptInformation,
+    // In the resulting CpuProfile tree, intermediate nodes in a stack trace
+    // (from the root to a leaf) will have line numbers that point to the start
+    // line of the function, rather than the line of the callsite of the child.
+    kLeafNodeLineNumbers,
+    // In the resulting CpuProfile tree, nodes are separated based on the line
+    // number of their callsite in their parent.
+    kCallerLineNumbers,
+  };
   /**
    * Creates a new CPU profiler for the |isolate|. The isolate must be
    * initialized. The profiler object must be disposed after use by calling
@@ -321,6 +333,9 @@ class V8_EXPORT CpuProfiler {
    * be recorded in addition to the aggregated tree.
    */
   void StartProfiling(Local<String> title, bool record_samples = false);
+
+  void StartProfiling(Local<String> title, ProfilingMode mode,
+                      bool record_samples = false);
 
   /**
    * Stops collecting CPU profile with a given title and returns it.
