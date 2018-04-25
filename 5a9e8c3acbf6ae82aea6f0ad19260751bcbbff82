@@ -62,6 +62,29 @@
       "revId": "5a9e8c3acbf6ae82aea6f0ad19260751bcbbff82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58ef7137_b3eac700",
+        "filename": "test/inspector/inspector.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-25T11:46:15Z",
+      "side": 1,
+      "message": "nit: Maybe add a comment referencing the bug.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "5a9e8c3acbf6ae82aea6f0ad19260751bcbbff82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
