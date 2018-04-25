@@ -45,7 +45,7 @@ Object* FixedArrayBase::unchecked_synchronized_length() const {
 
 ACCESSORS(FixedTypedArrayBase, base_pointer, Object, kBasePointerOffset)
 
-Object** FixedArray::GetFirstElementAddress() {
+Object** FixedArray::GetFirstElementAddress() const {
   return reinterpret_cast<Object**>(FIELD_ADDR(this, OffsetOfElementAt(0)));
 }
 
@@ -150,11 +150,11 @@ void FixedArray::FillWithHoles(int from, int to) {
   }
 }
 
-Object** FixedArray::data_start() {
+Object** FixedArray::data_start() const {
   return HeapObject::RawField(this, OffsetOfElementAt(0));
 }
 
-Object** FixedArray::RawFieldOfElementAt(int index) {
+Object** FixedArray::RawFieldOfElementAt(int index) const {
   return HeapObject::RawField(this, OffsetOfElementAt(index));
 }
 
