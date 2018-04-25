@@ -1296,6 +1296,9 @@ class ThreadImpl {
     break;
         WASM_CTYPES(CASE_TYPE)
 #undef CASE_TYPE
+        case kWasmS128:
+          val = WasmValue(s128_zero);
+          break;
         default:
           UNREACHABLE();
           break;
@@ -1593,6 +1596,43 @@ class ThreadImpl {
         return false;
     }
     return true;
+  }
+
+  bool ExecuteSimdOp(WasmOpcode opcode, Decoder* decoder, InterpreterCode* code,
+                     pc_t pc, int& len) {
+    switch (opcode) {
+#define SPLAT_CASE(format, sType, cType, valType, num) \
+  case kExpr##format##Splat: {                         \
+    WasmValue val = Pop();                             \
+    valType v = val.to<valType>();                     \
+    sType s;                                           \
+    cType* arr = reinterpret_cast<cType*>(&s);         \
+    for (int i = 0; i < num; i++) arr[i] = v;          \
+    Push(WasmValue(s));                                \
+    return true;                                       \
+  }
+      SPLAT_CASE(I32x4, int4, int32_t, int32_t, 4)
+      SPLAT_CASE(F32x4, float4, float, float, 4)
+      SPLAT_CASE(I16x8, int8, int16_t, int32_t, 8)
+      SPLAT_CASE(I8x16, int16, int8_t, int32_t, 16)
+#undef SPLAT_CASE
+#define EXTRACT_LANE_CASE(format, param)                               \
+  case kExpr##format##ExtractLane: {                                   \
+    SimdLaneOperand<Decoder::kNoValidate> lane(decoder, code->at(pc)); \
+    ++len;                                                             \
+    WasmValue val = Pop();                                             \
+    Simd128 s = val.to_s128();                                         \
+    Push(WasmValue(s.param[lane.lane]));                               \
+    return true;                                                       \
+  }
+      EXTRACT_LANE_CASE(I32x4, i32x4)
+      EXTRACT_LANE_CASE(F32x4, f32x4)
+      EXTRACT_LANE_CASE(I16x8, i16x8)
+      EXTRACT_LANE_CASE(I8x16, i8x16)
+#undef EXTRACT_LANE_CASE
+      default:
+        return false;
+    }
   }
 
   // Check if our control stack (frames_) exceeds the limit. Trigger stack
@@ -1907,6 +1947,9 @@ class ThreadImpl {
     break;
             WASM_CTYPES(CASE_TYPE)
 #undef CASE_TYPE
+            case kWasmS128:
+              val = WasmValue(*reinterpret_cast<Simd128*>(ptr));
+              break;
             default:
               UNREACHABLE();
           }
@@ -1927,6 +1970,9 @@ class ThreadImpl {
     break;
             WASM_CTYPES(CASE_TYPE)
 #undef CASE_TYPE
+            case kWasmS128:
+              *reinterpret_cast<Simd128*>(ptr) = val.to<Simd128>();
+              break;
             default:
               UNREACHABLE();
           }
@@ -2062,6 +2108,11 @@ class ThreadImpl {
         }
         case kAtomicPrefix: {
           if (!ExecuteAtomicOp(opcode, &decoder, code, pc, len)) return;
+          break;
+        }
+        case kSimdPrefix: {
+          ++len;
+          if (!ExecuteSimdOp(opcode, &decoder, code, pc, len)) return;
           break;
         }
 

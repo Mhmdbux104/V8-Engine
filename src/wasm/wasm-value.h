@@ -12,6 +12,30 @@
 namespace v8 {
 namespace internal {
 namespace wasm {
+#define FOREACH_SIMD_TYPE(V) \
+  V(float, float4, f32x4)    \
+  V(int32_t, int4, i32x4)    \
+  V(uint32_t, uint4, ui32x4) \
+  V(int16_t, int8, i16x8)    \
+  V(uint16_t, uint8, ui16x8) \
+  V(int8_t, int16, i8x16)    \
+  V(uint8_t, uint16, ui8x16)
+
+#define DEFINE_SIMD_TYPE(cType, sType, name) \
+  typedef cType sType __attribute__((vector_size(16)));
+FOREACH_SIMD_TYPE(DEFINE_SIMD_TYPE)
+#undef SIMD_TYPE
+
+union Simd128 {
+#define DEFINE_TYPES(cType, sType, name) sType name;
+  FOREACH_SIMD_TYPE(DEFINE_TYPES)
+#define DEFINE_SIMD_TYPE_SPECIFIC_CONSTRUCTOR(cType, sType, name) \
+  Simd128(sType val) : name(val) {}
+  FOREACH_SIMD_TYPE(DEFINE_SIMD_TYPE_SPECIFIC_CONSTRUCTOR)
+#undef DEFINE_SIMD_TYPE_SPECIFIC_CONSTRUCTOR
+};
+
+const Simd128 s128_zero((int4){0, 0, 0, 0});
 
 // Macro for defining WasmValue methods for different types.
 // Elements:
@@ -35,10 +59,11 @@ namespace wasm {
 // A wasm value with type information.
 class WasmValue {
  public:
-  WasmValue() : type_(kWasmStmt) {}
+  WasmValue() : type_(kWasmStmt), s128_val_(s128_zero) {}
 
 #define DEFINE_TYPE_SPECIFIC_METHODS(name, localtype, ctype, v_to_p, p_to_v) \
-  explicit WasmValue(ctype v) : type_(localtype), bit_pattern_(v_to_p) {}    \
+  explicit WasmValue(ctype v)                                                \
+      : type_(localtype), bit_pattern_(v_to_p), s128_val_(s128_zero) {}      \
   ctype to_##name() const {                                                  \
     DCHECK_EQ(localtype, type_);                                             \
     return to_##name##_unchecked();                                          \
@@ -49,6 +74,13 @@ class WasmValue {
   }
   FOREACH_WASMVAL_TYPE(DEFINE_TYPE_SPECIFIC_METHODS)
 #undef DEFINE_TYPE_SPECIFIC_METHODS
+  explicit WasmValue(Simd128 v)
+      : type_(kWasmS128), bit_pattern_(0), s128_val_(v) {}
+  Simd128 to_s128() const {
+    DCHECK_EQ(kWasmS128, type_);
+    return s128_val_;
+  }
+  Simd128 to_s128_unchecked() const { return s128_val_; }
 
   ValueType type() const { return type_; }
 
@@ -66,6 +98,7 @@ class WasmValue {
  private:
   ValueType type_;
   uint64_t bit_pattern_;
+  Simd128 s128_val_;
 };
 
 #define DECLARE_CAST(name, localtype, ctype, ...) \
@@ -79,7 +112,14 @@ class WasmValue {
   }
 FOREACH_WASMVAL_TYPE(DECLARE_CAST)
 #undef DECLARE_CAST
-
+template <>
+inline Simd128 WasmValue::to_unchecked() const {
+  return to_s128_unchecked();
+}
+template <>
+inline Simd128 WasmValue::to() const {
+  return to_s128();
+}
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
