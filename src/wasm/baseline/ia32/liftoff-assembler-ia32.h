@@ -921,9 +921,10 @@ void LiftoffAssembler::emit_f32_div(DoubleRegister dst, DoubleRegister lhs,
 
 namespace liftoff {
 enum class MinOrMax : uint8_t { kMin, kMax };
-inline void EmitF32MinOrMax(LiftoffAssembler* assm, DoubleRegister dst,
-                            DoubleRegister lhs, DoubleRegister rhs,
-                            MinOrMax min_or_max) {
+template <typename type>
+inline void EmitFloatMinOrMax(LiftoffAssembler* assm, DoubleRegister dst,
+                              DoubleRegister lhs, DoubleRegister rhs,
+                              MinOrMax min_or_max) {
   Label lhs_above_rhs;
   Label lhs_below_rhs;
   Label is_nan;
@@ -933,8 +934,17 @@ inline void EmitF32MinOrMax(LiftoffAssembler* assm, DoubleRegister dst,
   // beginning, such that the spilling code is not accidentially jumped over.
   Register tmp = assm->GetUnusedRegister(kGpReg).gp();
 
+#define dop(name, ...)            \
+  do {                            \
+    if (sizeof(type) == 4) {      \
+      assm->name##s(__VA_ARGS__); \
+    } else {                      \
+      assm->name##d(__VA_ARGS__); \
+    }                             \
+  } while (false)
+
   // Check the easy cases first: nan, smaller and greater.
-  assm->ucomiss(lhs, rhs);
+  dop(ucomis, lhs, rhs);
   assm->j(parity_even, &is_nan, Label::kNear);
   assm->j(below, &lhs_below_rhs, Label::kNear);
   assm->j(above, &lhs_above_rhs, Label::kNear);
@@ -945,24 +955,24 @@ inline void EmitF32MinOrMax(LiftoffAssembler* assm, DoubleRegister dst,
   // c) {lhs == 0.0} and {rhs == -0.0}.
   // If {rhs} is positive, we are in a) or b), so assume {lhs < rhs}. Otherwise
   // we are in a) or c), so assume {lhs > rhs}.
-  assm->movmskps(tmp, rhs);
+  dop(movmskp, tmp, rhs);
   assm->test(tmp, Immediate(1));
   assm->j(zero, &lhs_below_rhs, Label::kNear);
   // Fall through to the {lhs > rhs} case.
 
   assm->bind(&lhs_above_rhs);
   DoubleRegister lhs_above_rhs_src = min_or_max == MinOrMax::kMin ? rhs : lhs;
-  if (dst != lhs_above_rhs_src) assm->movss(dst, lhs_above_rhs_src);
+  if (dst != lhs_above_rhs_src) dop(movs, dst, lhs_above_rhs_src);
   assm->jmp(&done, Label::kNear);
 
   assm->bind(&is_nan);
-  assm->xorps(dst, dst);
-  assm->divss(dst, dst);
+  dop(xorp, dst, dst);
+  dop(divs, dst, dst);
   assm->jmp(&done, Label::kNear);
 
   assm->bind(&lhs_below_rhs);
   DoubleRegister lhs_below_rhs_src = min_or_max == MinOrMax::kMin ? lhs : rhs;
-  if (dst != lhs_below_rhs_src) assm->movss(dst, lhs_below_rhs_src);
+  if (dst != lhs_below_rhs_src) dop(movs, dst, lhs_below_rhs_src);
 
   assm->bind(&done);
 }
@@ -970,12 +980,14 @@ inline void EmitF32MinOrMax(LiftoffAssembler* assm, DoubleRegister dst,
 
 void LiftoffAssembler::emit_f32_min(DoubleRegister dst, DoubleRegister lhs,
                                     DoubleRegister rhs) {
-  liftoff::EmitF32MinOrMax(this, dst, lhs, rhs, liftoff::MinOrMax::kMin);
+  liftoff::EmitFloatMinOrMax<float>(this, dst, lhs, rhs,
+                                    liftoff::MinOrMax::kMin);
 }
 
 void LiftoffAssembler::emit_f32_max(DoubleRegister dst, DoubleRegister lhs,
                                     DoubleRegister rhs) {
-  liftoff::EmitF32MinOrMax(this, dst, lhs, rhs, liftoff::MinOrMax::kMax);
+  liftoff::EmitFloatMinOrMax<float>(this, dst, lhs, rhs,
+                                    liftoff::MinOrMax::kMax);
 }
 
 void LiftoffAssembler::emit_f32_abs(DoubleRegister dst, DoubleRegister src) {
@@ -1079,6 +1091,18 @@ void LiftoffAssembler::emit_f64_div(DoubleRegister dst, DoubleRegister lhs,
     if (dst != lhs) movsd(dst, lhs);
     divsd(dst, rhs);
   }
+}
+
+void LiftoffAssembler::emit_f64_min(DoubleRegister dst, DoubleRegister lhs,
+                                    DoubleRegister rhs) {
+  liftoff::EmitFloatMinOrMax<double>(this, dst, lhs, rhs,
+                                     liftoff::MinOrMax::kMin);
+}
+
+void LiftoffAssembler::emit_f64_max(DoubleRegister dst, DoubleRegister lhs,
+                                    DoubleRegister rhs) {
+  liftoff::EmitFloatMinOrMax<double>(this, dst, lhs, rhs,
+                                     liftoff::MinOrMax::kMax);
 }
 
 void LiftoffAssembler::emit_f64_abs(DoubleRegister dst, DoubleRegister src) {
