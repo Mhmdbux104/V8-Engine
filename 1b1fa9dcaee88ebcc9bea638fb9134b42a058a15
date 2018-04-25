@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "d455605d_653e66d7",
+        "filename": "src/execution.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-04-25T13:48:27Z",
+      "side": 1,
+      "message": "I believe that adding SafeForTermination inside V8 is mistake by itself. If user passes flag to isolate, they expect that termination happens only inside SafeForTerminationScope, otherwise they may request Termination, V8 may add own SafeForTermination scope, termination will fire at the moment when user does not expect it.",
+      "parentUuid": "6da81224_4c4f59a0",
+      "range": {
+        "startLine": 329,
+        "startChar": 10,
+        "endLine": 329,
+        "endChar": 54
+      },
+      "revId": "1b1fa9dcaee88ebcc9bea638fb9134b42a058a15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "366c61f0_6b20d1da",
         "filename": "src/execution.cc",
         "patchSetId": 8
@@ -261,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "1cfd1084_2e940054",
+        "filename": "src/execution.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-04-25T13:48:27Z",
+      "side": 1,
+      "message": "Postpone works as usual, This CL is not changing its behavior. SafeForInterruptScope should not be used internally as far as I understand our public API, since API explicitly saying that interruption may happen iff user creates SafeForTerminationScope and it looks like important part of contract to me.\n\nI like your suggestion because it introduces separate scopes for API. But it still looks to me that current implementation introduces separate scope for API as well: kRunTerminationsUntilReentry (kRunInterrupt) and forbid using SafeForTermination scope internally, so we just reuse it as kApiIsSafeForTermination.",
+      "parentUuid": "a722fa54_c6542824",
+      "range": {
+        "startLine": 334,
+        "startChar": 41,
+        "endLine": 334,
+        "endChar": 74
+      },
+      "revId": "1b1fa9dcaee88ebcc9bea638fb9134b42a058a15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a963aa5_25ba454b",
         "filename": "src/execution.cc",
         "patchSetId": 8
@@ -272,6 +320,30 @@
       "writtenOn": "2018-04-25T13:08:56Z",
       "side": 1,
       "message": "We do not need this if we don\u0027t do the optimization above.",
+      "range": {
+        "startLine": 366,
+        "startChar": 12,
+        "endLine": 366,
+        "endChar": 18
+      },
+      "revId": "1b1fa9dcaee88ebcc9bea638fb9134b42a058a15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08ae7af8_12825f56",
+        "filename": "src/execution.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-04-25T13:48:27Z",
+      "side": 1,
+      "message": "I removed this code in latest CL which is cleaner.",
+      "parentUuid": "2a963aa5_25ba454b",
       "range": {
         "startLine": 366,
         "startChar": 12,
