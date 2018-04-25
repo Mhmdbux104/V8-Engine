@@ -1177,6 +1177,7 @@ namespace internal {
                                                                                \
   /* Wasm */                                                                   \
   ASM(WasmCompileLazy)                                                         \
+  TFS(WasmLoadInstanceFromExportedFunction, kExportedFunction)                 \
   TFC(WasmStackGuard, WasmRuntimeCall, 1)                                      \
   TFC(ThrowWasmTrapUnreachable, WasmRuntimeCall, 1)                            \
   TFC(ThrowWasmTrapMemOutOfBounds, WasmRuntimeCall, 1)                         \
