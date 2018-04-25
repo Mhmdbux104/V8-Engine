@@ -919,6 +919,65 @@ void LiftoffAssembler::emit_f32_div(DoubleRegister dst, DoubleRegister lhs,
   }
 }
 
+namespace liftoff {
+enum class MinOrMax : uint8_t { kMin, kMax };
+inline void EmitF32MinOrMax(LiftoffAssembler* assm, DoubleRegister dst,
+                            DoubleRegister lhs, DoubleRegister rhs,
+                            MinOrMax min_or_max) {
+  Label lhs_above_rhs;
+  Label lhs_below_rhs;
+  Label is_nan;
+  Label done;
+
+  // We need one tmp register to extract the sign bit. Get it right at the
+  // beginning, such that the spilling code is not accidentially jumped over.
+  Register tmp = assm->GetUnusedRegister(kGpReg).gp();
+
+  // Check the easy cases first: nan, smaller and greater.
+  assm->ucomiss(lhs, rhs);
+  assm->j(parity_even, &is_nan, Label::kNear);
+  assm->j(below, &lhs_below_rhs, Label::kNear);
+  assm->j(above, &lhs_above_rhs, Label::kNear);
+
+  // If we get here, then either
+  // a) {lhs == rhs},
+  // b) {lhs == -0.0} and {rhs == 0.0}, or
+  // c) {lhs == 0.0} and {rhs == -0.0}.
+  // If {rhs} is positive, we are in a) or b), so assume {lhs < rhs}. Otherwise
+  // we are in a) or c), so assume {lhs > rhs}.
+  assm->movmskps(tmp, rhs);
+  assm->test(tmp, Immediate(1));
+  assm->j(zero, &lhs_below_rhs, Label::kNear);
+  // Fall through to the {lhs > rhs} case.
+
+  assm->bind(&lhs_above_rhs);
+  DoubleRegister lhs_above_rhs_src = min_or_max == MinOrMax::kMin ? rhs : lhs;
+  if (dst != lhs_above_rhs_src) assm->movss(dst, lhs_above_rhs_src);
+  assm->jmp(&done, Label::kNear);
+
+  assm->bind(&is_nan);
+  assm->xorps(dst, dst);
+  assm->divss(dst, dst);
+  assm->jmp(&done, Label::kNear);
+
+  assm->bind(&lhs_below_rhs);
+  DoubleRegister lhs_below_rhs_src = min_or_max == MinOrMax::kMin ? lhs : rhs;
+  if (dst != lhs_below_rhs_src) assm->movss(dst, lhs_below_rhs_src);
+
+  assm->bind(&done);
+}
+}  // namespace liftoff
+
+void LiftoffAssembler::emit_f32_min(DoubleRegister dst, DoubleRegister lhs,
+                                    DoubleRegister rhs) {
+  liftoff::EmitF32MinOrMax(this, dst, lhs, rhs, liftoff::MinOrMax::kMin);
+}
+
+void LiftoffAssembler::emit_f32_max(DoubleRegister dst, DoubleRegister lhs,
+                                    DoubleRegister rhs) {
+  liftoff::EmitF32MinOrMax(this, dst, lhs, rhs, liftoff::MinOrMax::kMax);
+}
+
 void LiftoffAssembler::emit_f32_abs(DoubleRegister dst, DoubleRegister src) {
   static constexpr uint32_t kSignBit = uint32_t{1} << 31;
   if (dst == src) {
