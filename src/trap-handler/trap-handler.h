@@ -99,6 +99,18 @@ class ThreadInWasmScope {
   ~ThreadInWasmScope() { ClearThreadInWasm(); }
 };
 
+class ClearThreadInWasmScope {
+ public:
+  ClearThreadInWasmScope() {
+    // printf("ClearThreadInWasmScope()\n");
+    trap_handler::ClearThreadInWasm();
+  }
+  ~ClearThreadInWasmScope() {
+    // printf("~ClearThreadInWasmScope()\n");
+    trap_handler::SetThreadInWasm();
+  }
+};
+
 bool RegisterDefaultSignalHandler();
 V8_EXPORT_PRIVATE void RestoreOriginalSignalHandler();
 

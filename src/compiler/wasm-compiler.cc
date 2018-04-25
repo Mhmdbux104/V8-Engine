@@ -3374,9 +3374,13 @@ void WasmGraphBuilder::BuildCWasmEntry() {
   // Call the wasm code.
   auto call_descriptor = GetWasmCallDescriptor(jsgraph()->zone(), sig_);
 
+  BuildModifyThreadInWasmFlag(true);
+
   Node* call = graph()->NewNode(jsgraph()->common()->Call(call_descriptor),
                                 arg_count, args);
   *effect_ = call;
+
+  BuildModifyThreadInWasmFlag(false);
 
   // Store the return value.
   DCHECK_GE(1, sig_->return_count());
