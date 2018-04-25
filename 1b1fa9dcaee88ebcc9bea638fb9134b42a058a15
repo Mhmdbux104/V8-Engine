@@ -143,6 +143,53 @@
     },
     {
       "key": {
+        "uuid": "6da81224_4c4f59a0",
+        "filename": "src/execution.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-25T13:08:56Z",
+      "side": 1,
+      "message": "What I\u0027m saying is that this would implicitly forbid any other use of SafeForInterruptScope with TERMINATE_EXECUTION inside of V8. Whoever tries to use it in the future will run into unobvious issues.",
+      "parentUuid": "9a9c25ee_95efc5b2",
+      "range": {
+        "startLine": 329,
+        "startChar": 10,
+        "endLine": 329,
+        "endChar": 54
+      },
+      "revId": "1b1fa9dcaee88ebcc9bea638fb9134b42a058a15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "366c61f0_6b20d1da",
+        "filename": "src/execution.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-25T13:08:56Z",
+      "side": 1,
+      "message": "Let\u0027s not do this optimization. I don\u0027t think we buy much with this.",
+      "range": {
+        "startLine": 333,
+        "startChar": 28,
+        "endLine": 333,
+        "endChar": 56
+      },
+      "revId": "1b1fa9dcaee88ebcc9bea638fb9134b42a058a15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1138cd33_6dece026",
         "filename": "src/execution.cc",
         "patchSetId": 8
@@ -183,6 +230,53 @@
         "startChar": 41,
         "endLine": 334,
         "endChar": 74
+      },
+      "revId": "1b1fa9dcaee88ebcc9bea638fb9134b42a058a15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a722fa54_c6542824",
+        "filename": "src/execution.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-25T13:08:56Z",
+      "side": 1,
+      "message": "As above, this would implicitly forbid any uses of PostponeInterruptScope and SafeForInterruptScope with TERMINATE_EXECUTION. The issue here is that if someone in the future is going to use these scopes in V8 internally, it would just mysteriously lead to problems and it\u0027s not obvious why. It would also not be obvious why this use is forbidden.\n\nHow about we add two more InterruptScope modes: kEnterV8IsSafeForTermination, and kEnterV8.\n\nIf only_terminate_in_safe_scope() is false, both kEnterV8IsSafeForTermination and kEnterV8 become kRunInterrupt.\n\nIf only_terminate_in_safe_scope() is true, kApiIsSafeForTermination becomes kRunInterrupt. For kEnterV8, We iterate the scopes chain. If the next one we find is a kEnterV8, it becomes kPostponeInterrupt. If the next one we find is kApiIsSafeForTermination, it becomes kRunInterrupt. We skip other scope modes.\n\nThis way, we do not confuse the scopes introduced by the API with ones used inside of V8, and it\u0027s easier to understand what is going on.\n\nFor this to work, you must not overwrite scope-\u003emode_ like below. You would read it out first and only operate on that value.",
+      "parentUuid": "932ecfe1_636eeced",
+      "range": {
+        "startLine": 334,
+        "startChar": 41,
+        "endLine": 334,
+        "endChar": 74
+      },
+      "revId": "1b1fa9dcaee88ebcc9bea638fb9134b42a058a15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a963aa5_25ba454b",
+        "filename": "src/execution.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-25T13:08:56Z",
+      "side": 1,
+      "message": "We do not need this if we don\u0027t do the optimization above.",
+      "range": {
+        "startLine": 366,
+        "startChar": 12,
+        "endLine": 366,
+        "endChar": 18
       },
       "revId": "1b1fa9dcaee88ebcc9bea638fb9134b42a058a15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
