@@ -23,5 +23,8 @@
 ['variant == wasm_traps', {
   '*': [SKIP],
 }],  # variant == wasm_traps
-
+##############################################################################
+['no_snap == True', {
+  'debugger/pause-on-oom': [SKIP],
+}]
 ]
