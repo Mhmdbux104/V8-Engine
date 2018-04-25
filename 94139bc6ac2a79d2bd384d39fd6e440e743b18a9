@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efec13bf_d181c5a3",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-04-25T20:15:08Z",
+      "side": 0,
+      "message": "I refactored the Writer and Reader to handle almost all buffer management. This makes it easier to switch Writer and Reader to use different APIs, for example the WASM Bundle serialization in:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/707724 and\nhttps://chromium-review.googlesource.com/c/v8/v8/+/999260",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "94139bc6ac2a79d2bd384d39fd6e440e743b18a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "858580c7_2a7746e2",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-04-25T20:15:08Z",
+      "side": 0,
+      "message": "I don\u0027t think this state machine really was doing anything, and it seems likely we won\u0027t have complex chunking schemes that would require it.",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 71
+      },
+      "revId": "94139bc6ac2a79d2bd384d39fd6e440e743b18a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ba6a676_1cb33a44",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-04-25T20:15:08Z",
+      "side": 0,
+      "message": "I moved this class definition to be with its method definitions.",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 50
+      },
+      "revId": "94139bc6ac2a79d2bd384d39fd6e440e743b18a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
