@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6164badd_bf9eb8d5",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3670,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-26T15:01:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab851cf6_7de50a17",
+      "range": {
+        "startLine": 3670,
+        "startChar": 51,
+        "endLine": 3670,
+        "endChar": 0
+      },
+      "revId": "1cb254add245b897f9dda8610086407f9a7da5cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90beaa2b_6d8d5f65",
         "filename": "src/heap/setup-heap-internal.cc",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5b683c33_a8139f49",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-26T15:01:45Z",
+      "side": 1,
+      "message": "I\u0027ve factored out the conditional, but this is the only place we\u0027ll ever call this function so I\u0027m not sure it\u0027s worth factoring out.",
+      "parentUuid": "90beaa2b_6d8d5f65",
+      "range": {
+        "startLine": 94,
+        "startChar": 31,
+        "endLine": 94,
+        "endChar": 32
+      },
+      "revId": "1cb254add245b897f9dda8610086407f9a7da5cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c81acff2_82749de4",
         "filename": "src/heap/setup-heap-internal.cc",
         "patchSetId": 8
@@ -68,6 +116,30 @@
       "revId": "1cb254add245b897f9dda8610086407f9a7da5cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57efc14b_b732d9ea",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-26T15:01:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c81acff2_82749de4",
+      "range": {
+        "startLine": 102,
+        "startChar": 22,
+        "endLine": 102,
+        "endChar": 42
+      },
+      "revId": "1cb254add245b897f9dda8610086407f9a7da5cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
