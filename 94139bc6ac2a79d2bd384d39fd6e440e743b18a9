@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "62b5daca_4faf94ed",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-04-26T07:40:47Z",
+      "side": 0,
+      "message": "Thanks for jumping in and making this better integrated.\n\nI had a mental TODO to try to unify this with the decoders that we use deeper in the wasm engine (Decoder in src/wasm/decoder.h and ZoneBuffer in src/wasm/wasm-module-builder.h). WDYT? Could those also be made to work with the embedder API? If so, I think we have an opportunity to dedup a bit more.",
+      "parentUuid": "efec13bf_d181c5a3",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "94139bc6ac2a79d2bd384d39fd6e440e743b18a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "858580c7_2a7746e2",
         "filename": "src/wasm/wasm-serialization.cc",
         "patchSetId": 2
