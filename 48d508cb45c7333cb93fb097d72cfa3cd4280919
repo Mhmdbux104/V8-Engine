@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cde9b20_aab5fb55",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1615,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T12:13:40Z",
+      "side": 1,
+      "message": "Ah, just saw this after landing. Even better would have been something like {FATAL(\"unimplemented opcode: %x\", int{opcode})}. Especially if this happens in the wild, we would see from the crash report what is missing.",
+      "revId": "48d508cb45c7333cb93fb097d72cfa3cd4280919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
