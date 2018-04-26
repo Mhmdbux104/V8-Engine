@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f47bc8d_740885af",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T08:59:33Z",
+      "side": 1,
+      "message": "I wonder if it wouldn\u0027t be simpler to just store three pointers in this writer: {start_}, {pos_} and {end_}. This would make all accessors above straight-forward, we still only have to update one field ({pos_}) when writing bytes and the {current_location()} is directly accessible.",
+      "revId": "b4a83da37c1db9f9d5f44a96a802464384992d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dd0d783_f0420b30",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T08:59:33Z",
+      "side": 1,
+      "message": "While you are here, can you make this a full sentence, i.e. capitalized and ending with a period?",
+      "revId": "b4a83da37c1db9f9d5f44a96a802464384992d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35de7cf4_2f7e0091",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T08:59:33Z",
+      "side": 1,
+      "message": "Please fix punctiation.",
+      "revId": "b4a83da37c1db9f9d5f44a96a802464384992d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1524bf7_5af9781b",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T08:59:33Z",
+      "side": 1,
+      "message": "Again: Make a proper sentence, fix punctuation.",
+      "revId": "b4a83da37c1db9f9d5f44a96a802464384992d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9683ce1e_065fd776",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T08:59:33Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "b4a83da37c1db9f9d5f44a96a802464384992d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ca5361a_e67df4f2",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T08:59:33Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "b4a83da37c1db9f9d5f44a96a802464384992d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5272b11_50f5fd1b",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T08:59:33Z",
+      "side": 1,
+      "message": "Should we actually allow {Write} to be called multiple times? Is this needed?\nOtherwise I would prefer a DCHECK here.",
+      "revId": "b4a83da37c1db9f9d5f44a96a802464384992d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3c50f13_f4778133",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T08:59:33Z",
+      "side": 1,
+      "message": "Same here: DCHECK?",
+      "revId": "b4a83da37c1db9f9d5f44a96a802464384992d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba3de498_9ce71d54",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T08:59:33Z",
+      "side": 1,
+      "message": "I think this would read easier if we split it in several expressions, e.g. compute the size into a local variable, create the {Vector\u003cbyte\u003e}, then call {reader-\u003eReadVector}.",
+      "revId": "b4a83da37c1db9f9d5f44a96a802464384992d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
