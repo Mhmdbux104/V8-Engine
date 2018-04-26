@@ -42,6 +42,23 @@
     },
     {
       "key": {
+        "uuid": "9cc90c47_e8a5832a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-04-26T15:50:45Z",
+      "side": 1,
+      "message": "Considering that we are doing 1 \u003c\u003c ElementSizeLog2Of() often, we should probably add a helper to return the ElementSize in bytes.",
+      "revId": "bf342ba4c7b23c5f576fcf43b81ecb63d83a4859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94f6bfbb_28a41db9",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 5
@@ -59,6 +76,23 @@
     },
     {
       "key": {
+        "uuid": "7c60d367_87e50f22",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-04-26T15:50:45Z",
+      "side": 1,
+      "message": "Is it possible to make this function constexpr (might require an if-cascade)?",
+      "revId": "bf342ba4c7b23c5f576fcf43b81ecb63d83a4859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "79b8cb60_8b68a7c3",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 5
@@ -70,6 +104,41 @@
       "writtenOn": "2018-04-26T07:15:32Z",
       "side": 1,
       "message": "Why this const? We usually don\u0027t do this for integral types.\n(several more occurences below).",
+      "revId": "bf342ba4c7b23c5f576fcf43b81ecb63d83a4859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "483ce459_0554ba3e",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-04-26T15:50:45Z",
+      "side": 1,
+      "message": "+1, shouldn\u0027t be necessary for enums.",
+      "parentUuid": "79b8cb60_8b68a7c3",
+      "revId": "bf342ba4c7b23c5f576fcf43b81ecb63d83a4859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9a376f4_98b5d0c8",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-04-26T15:50:45Z",
+      "side": 1,
+      "message": "This function can/should be inlined when we add another helper.",
       "revId": "bf342ba4c7b23c5f576fcf43b81ecb63d83a4859",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -127,6 +196,23 @@
       "writtenOn": "2018-04-26T07:15:32Z",
       "side": 1,
       "message": "Namespace not needed.",
+      "revId": "bf342ba4c7b23c5f576fcf43b81ecb63d83a4859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c95f3ffd_23ddc0a0",
+        "filename": "test/unittests/compiler/int64-lowering-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-04-26T15:50:45Z",
+      "side": 1,
+      "message": "Can this be simply FunctionSig now?",
       "revId": "bf342ba4c7b23c5f576fcf43b81ecb63d83a4859",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
