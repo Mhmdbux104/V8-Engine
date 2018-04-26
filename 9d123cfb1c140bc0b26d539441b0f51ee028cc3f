@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21d5b918_af9ff33c",
+        "filename": "src/builtins/mips/builtins-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-04-26T14:09:16Z",
+      "side": 1,
+      "message": "You should create a constant named\nkLeastSignificantByteInInt32 and put it in constant-mips.h. This constant should have different value depending on the architecture (0 or 3). Than you can use it here.",
+      "revId": "9d123cfb1c140bc0b26d539441b0f51ee028cc3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "265b7e98_8c40e295",
+        "filename": "src/builtins/mips64/builtins-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-04-26T14:09:16Z",
+      "side": 1,
+      "message": "ibid",
+      "revId": "9d123cfb1c140bc0b26d539441b0f51ee028cc3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
