@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f93d1d03_49dca0cd",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3377,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T17:35:30Z",
+      "side": 1,
+      "message": "I think when we discussed this the last time, we went the other way around and tried to put this in the caller/called code where possible, to reduce generated code size. I would prefer that here to. Since this is always being called from C, adding a call there is way cheaper than generating a C call in generated code.",
+      "revId": "16944731d6311bfe096e19da28a7affdff8d9050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6da2bead_7289cdde",
+        "filename": "src/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T17:35:30Z",
+      "side": 1,
+      "message": "Also here, it\u0027s more conservative to only to this when we are actually unwinding a frame which (potentially) set this flag. This forces us more to keep that flag correct at all times.",
+      "revId": "16944731d6311bfe096e19da28a7affdff8d9050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
