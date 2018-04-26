@@ -289,6 +289,9 @@ def _CheckNoProductionCodeUsingTestOnlyFunctions(input_api, output_api):
 def _CommonChecks(input_api, output_api):
   """Checks common to both upload and commit."""
   results = []
+  results.extend(input_api.canned_checks.PanProjectChecks(
+      input_api, output_api, project_name='V8',
+      excluded_paths=_EXCLUDED_PATHS))
   results.extend(_CheckCommitMessageBugEntry(input_api, output_api))
   results.extend(input_api.canned_checks.CheckPatchFormatted(
       input_api, output_api))
