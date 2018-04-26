@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "8abf92b1_e2bc61ff",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3203,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-04-26T07:05:19Z",
+      "side": 1,
+      "message": "Just destroy the allocation_info using SetTopAndLimit(nullptr, nullptr). This is the bottleneck for destroying the area and maintaining the high water mark.",
+      "range": {
+        "startLine": 3203,
+        "startChar": 15,
+        "endLine": 3203,
+        "endChar": 34
+      },
+      "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ccb45e89_2ead4683",
         "filename": "src/heap/spaces.h",
         "patchSetId": 4
@@ -48,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "932bab25_905d63d4",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2905,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-04-26T07:05:19Z",
+      "side": 1,
+      "message": "nit: move to top of class decl.",
+      "range": {
+        "startLine": 2905,
+        "startChar": 8,
+        "endLine": 2905,
+        "endChar": 21
+      },
+      "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47df9994_6a22b3a0",
         "filename": "src/heap/spaces.h",
         "patchSetId": 4
@@ -64,6 +110,29 @@
         "startChar": 7,
         "endLine": 2920,
         "endChar": 14
+      },
+      "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c875b6_b7d077a2",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-04-26T07:05:19Z",
+      "side": 1,
+      "message": "Why is this needed? RightTrimFixedArray has a bailout for 0 bytes trimming. I am wondering why you need to manually bailout here.",
+      "range": {
+        "startLine": 390,
+        "startChar": 25,
+        "endLine": 390,
+        "endChar": 44
       },
       "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
