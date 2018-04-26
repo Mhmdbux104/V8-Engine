@@ -22,6 +22,30 @@
       "revId": "c0a4b5402041b0c29d240d18c221807c4307e51e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c38aa61_fc12f854",
+        "filename": "src/builtins/constants-table-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-26T12:11:12Z",
+      "side": 1,
+      "message": "Hmm.. The BuiltinsConstantsTableBuilder is not at all thread-safe, and the base assumption is that all concerned code (i.e. stubs and builtins) are generated sequentially on the main thread.\n\nBut, after some thought, I think that codegen can be nested in the following case: while generating code for object A, we call stub.GetCode() on not-yet-generated stub B. This would be problematic if both A and B contain self-references :( Nice catch.",
+      "parentUuid": "0a0031d7_da6d3d61",
+      "range": {
+        "startLine": 49,
+        "startChar": 36,
+        "endLine": 49,
+        "endChar": 54
+      },
+      "revId": "c0a4b5402041b0c29d240d18c221807c4307e51e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
