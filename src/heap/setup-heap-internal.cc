@@ -828,6 +828,17 @@ void Heap::CreateInitialObjects() {
   set_deserialize_lazy_handler_wide(Smi::kZero);
   set_deserialize_lazy_handler_extra_wide(Smi::kZero);
 
+  {
+    Handle<String> index_string = isolate()->factory()->zero_string();
+    uint32_t field =
+        StringHasher::MakeArrayIndexHash(0, index_string->length());
+    index_string->set_hash_field(field);
+
+    index_string = isolate()->factory()->one_string();
+    field = StringHasher::MakeArrayIndexHash(1, index_string->length());
+    index_string->set_hash_field(field);
+  }
+
   // Initialize builtins constants table.
   set_builtins_constants_table(empty_fixed_array());
 
