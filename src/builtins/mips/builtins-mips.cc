@@ -1035,7 +1035,13 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   ExternalReference debug_execution_mode =
       ExternalReference::debug_execution_mode_address(masm->isolate());
   __ li(t0, Operand(debug_execution_mode));
+#if defined(V8_TARGET_LITTLE_ENDIAN)
   __ lb(t0, MemOperand(t0));
+#elif defined(V8_TARGET_BIG_ENDIAN)
+  __ lb(t0, MemOperand(t0, 3));
+#else
+#error Unknown endianness
+#endif
   STATIC_ASSERT(static_cast<int>(DebugInfo::kDebugExecutionMode) ==
                 static_cast<int>(DebugInfo::kSideEffects));
   __ Branch(&bytecode_array_loaded, eq, t0, Operand(t1));
