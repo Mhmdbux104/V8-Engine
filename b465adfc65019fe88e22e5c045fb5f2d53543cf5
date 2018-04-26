@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "f432a1b7_04a45493",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3203,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-04-26T13:32:06Z",
+      "side": 1,
+      "message": "Sorry, PagedSpace::FreeLinearAllocationArea should be the bottleneck you need.",
+      "parentUuid": "155e0df0_1a770281",
+      "range": {
+        "startLine": 3203,
+        "startChar": 15,
+        "endLine": 3203,
+        "endChar": 34
+      },
+      "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ccb45e89_2ead4683",
         "filename": "src/heap/spaces.h",
         "patchSetId": 4
@@ -272,6 +296,30 @@
       "side": 1,
       "message": "Looks like Marja has changed this since I write this:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/1014090/14/src/heap/heap.cc\n\nI\u0027ve removed my change.",
       "parentUuid": "a9c875b6_b7d077a2",
+      "range": {
+        "startLine": 390,
+        "startChar": 25,
+        "endLine": 390,
+        "endChar": 44
+      },
+      "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d87319a1_2e62cb7e",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-04-26T13:32:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e4964c9c_889e9f70",
       "range": {
         "startLine": 390,
         "startChar": 25,
