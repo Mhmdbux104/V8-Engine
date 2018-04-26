@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "92323673_1f82745b",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-04-26T20:43:57Z",
+      "side": 1,
+      "message": "Cool. Done.",
+      "parentUuid": "39546a84_b03c4048",
+      "revId": "da66168f9b5d070798123a80e7ec395c534192fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0a3b5a1_7fa0e209",
         "filename": "src/wasm/wasm-serialization.cc",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2018-04-26T17:48:04Z",
       "side": 1,
       "message": "This assumes that the buffer was appropriately aligned in the beginning. Can we DCHECK this in the constructor?\nAlternatively, just use \"bytes_written() % alignment\", which captures the semantic a bit better anyway.",
+      "revId": "da66168f9b5d070798123a80e7ec395c534192fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "543358fe_f031ec53",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-04-26T20:43:57Z",
+      "side": 1,
+      "message": "I forgot to ask, why do we need pointer-alignment? AddOwnedCode does a memcpy of the code buffer. Is this to make patching the code faster?\n\nI tried a DCHECK and it fails. It is difficult to guarantee alignment on deserialization since the buffer is created by the caller. The ValueDeserializer may give us an unaligned buffer when WASM is serialized inline. Further, as we move to streaming APIs, we can\u0027t guarantee even a contiguous buffer so this will become even harder.\n\nI propose introducing a copy of the code to an aligned buffer in the Deserializer here. This should be much more robust. If this regresses performance, we can add a NativeModule method to generate an executable buffer that we can fill and then transfer.",
+      "parentUuid": "b0a3b5a1_7fa0e209",
       "revId": "da66168f9b5d070798123a80e7ec395c534192fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "27050638_c3e12941",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-04-26T20:43:57Z",
+      "side": 1,
+      "message": "That\u0027s better. Done.",
+      "parentUuid": "cade45ef_8c92a850",
+      "revId": "da66168f9b5d070798123a80e7ec395c534192fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68d82b1f_e962b772",
         "filename": "src/wasm/wasm-serialization.cc",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "da66168f9b5d070798123a80e7ec395c534192fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaccfede_1e6b85a7",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-04-26T20:43:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68d82b1f_e962b772",
+      "revId": "da66168f9b5d070798123a80e7ec395c534192fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
