@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "df1233a2_1ab64fd9",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2898,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-04-26T13:40:50Z",
+      "side": 1,
+      "message": "Oh, funky. Why don\u0027t we switch the page header? If we only change the protection flags for the allocatable area this would work. We are doing this for code pages...",
+      "parentUuid": "fabaa2a8_4ecca0b2",
+      "range": {
+        "startLine": 2898,
+        "startChar": 4,
+        "endLine": 2898,
+        "endChar": 19
+      },
+      "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "932bab25_905d63d4",
         "filename": "src/heap/spaces.h",
         "patchSetId": 4
