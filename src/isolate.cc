@@ -1321,10 +1321,6 @@ Object* Isolate::UnwindAndFindHandler() {
       }
 
       case StackFrame::WASM_COMPILED: {
-        if (trap_handler::IsThreadInWasm()) {
-          trap_handler::ClearThreadInWasm();
-        }
-
         if (!FLAG_experimental_wasm_eh || !is_catchable_by_wasm(exception)) {
           break;
         }
@@ -1448,9 +1444,6 @@ Object* Isolate::UnwindAndFindHandler() {
         break;
 
       case StackFrame::WASM_INTERPRETER_ENTRY: {
-        if (trap_handler::IsThreadInWasm()) {
-          trap_handler::ClearThreadInWasm();
-        }
         WasmInterpreterEntryFrame* interpreter_frame =
             WasmInterpreterEntryFrame::cast(frame);
         // TODO(wasm): Implement try-catch in the interpreter.
