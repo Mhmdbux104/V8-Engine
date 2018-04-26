@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "76b7dc9d_eb56b45f",
+        "filename": "src/objects/managed.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-26T12:04:17Z",
+      "side": 1,
+      "message": "+Clemens: Thoughts?",
+      "parentUuid": "73eac304_599a5a04",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 3
+      },
+      "revId": "f2a468d7239bfe2b4e23b9e83c881913f889af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "31074c1a_b460408a",
         "filename": "test/cctest/test-managed.cc",
         "patchSetId": 3
