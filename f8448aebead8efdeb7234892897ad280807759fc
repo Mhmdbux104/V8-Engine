@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce991827_d54896ff",
+        "filename": "src/objects/managed.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T14:26:47Z",
+      "side": 1,
+      "message": "You should actually be able to really just write {return FromSharedPtr(isolate, std::move(unique_ptr);}. That way, you never have to take out the raw pointer.\n\nstd::shared_ptr has a constructor which gets an std::unique_ptr, just for this case.",
+      "revId": "f8448aebead8efdeb7234892897ad280807759fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
