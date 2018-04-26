@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55d904b0_c4767680",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-04-26T17:54:58Z",
+      "side": 1,
+      "message": "extra space!",
+      "range": {
+        "startLine": 272,
+        "startChar": 38,
+        "endLine": 272,
+        "endChar": 39
+      },
+      "revId": "2e6924713fe62a0ef149b05f1f0dba1d6c961361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4f50038_410857bc",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-04-26T17:54:58Z",
+      "side": 1,
+      "message": "Just Load\u003cInt32T\u003e(...)",
+      "range": {
+        "startLine": 1319,
+        "startChar": 8,
+        "endLine": 1319,
+        "endChar": 13
+      },
+      "revId": "2e6924713fe62a0ef149b05f1f0dba1d6c961361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23c0a141_2f76863c",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2621,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-04-26T17:54:58Z",
+      "side": 1,
+      "message": "This is an \"else\" branch and \"then\" branch should return Int32TrueConstant()",
+      "revId": "2e6924713fe62a0ef149b05f1f0dba1d6c961361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a51e946e_aa8e9514",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-04-26T17:54:58Z",
+      "side": 1,
+      "message": "Nice catch!",
+      "revId": "2e6924713fe62a0ef149b05f1f0dba1d6c961361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "843da93d_cebae0b8",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-04-26T17:54:58Z",
+      "side": 1,
+      "message": "I think we may rely on C++ overloading rules and provide two implementations of IsCallable(): for TNode\u003cObject\u003e and for TNode\u003cHeapObject\u003e.",
+      "range": {
+        "startLine": 1322,
+        "startChar": 15,
+        "endLine": 1322,
+        "endChar": 21
+      },
+      "revId": "2e6924713fe62a0ef149b05f1f0dba1d6c961361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
