@@ -211,6 +211,30 @@
       "revId": "f2a468d7239bfe2b4e23b9e83c881913f889af5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5f33e26_368ebe26",
+        "filename": "test/cctest/test-managed.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-26T12:05:26Z",
+      "side": 1,
+      "message": "Ack. Ah, sorry, missed that one.",
+      "parentUuid": "2fd7b42b_2638a36e",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 3
+      },
+      "revId": "f2a468d7239bfe2b4e23b9e83c881913f889af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
