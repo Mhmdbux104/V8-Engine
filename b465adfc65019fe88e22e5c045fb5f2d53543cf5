@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf569af9_536b884f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4795,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-04-26T07:00:06Z",
+      "side": 1,
+      "message": "Is it possible to use the scope to makr it read only?",
+      "range": {
+        "startLine": 4795,
+        "startChar": 21,
+        "endLine": 4795,
+        "endChar": 35
+      },
+      "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccb45e89_2ead4683",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2898,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-04-26T07:00:06Z",
+      "side": 1,
+      "message": "What is writing at tear down? We may want to change that and avoid the readwrite transition.",
+      "range": {
+        "startLine": 2898,
+        "startChar": 4,
+        "endLine": 2898,
+        "endChar": 19
+      },
+      "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47df9994_6a22b3a0",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2920,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-04-26T07:00:06Z",
+      "side": 1,
+      "message": "Can you call it is_read_only_ or something like that to be more descriptive?\n\nCan we also assert that we do not do the transition from one state to the other multiple times?",
+      "range": {
+        "startLine": 2920,
+        "startChar": 7,
+        "endLine": 2920,
+        "endChar": 14
+      },
+      "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
