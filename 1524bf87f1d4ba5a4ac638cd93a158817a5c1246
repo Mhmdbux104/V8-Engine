@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "118536fc_ef0ab6c0",
+        "filename": "infra/testing/PRESUBMIT.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-26T13:54:57Z",
+      "side": 1,
+      "message": "no",
+      "parentUuid": "5fff3ed1_a245adb1",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "1524bf87f1d4ba5a4ac638cd93a158817a5c1246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a4131846_2efb17ec",
         "filename": "infra/testing/PRESUBMIT.py",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-04-20T22:42:47Z",
       "side": 1,
       "message": "This will throw an exception if value is not convertible to an int. Perhaps catch ValueError and add human readable error to `errors` instead? Same for other swarming task attributes below.",
+      "range": {
+        "startLine": 65,
+        "startChar": 13,
+        "endLine": 65,
+        "endChar": 48
+      },
+      "revId": "1524bf87f1d4ba5a4ac638cd93a158817a5c1246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b3f32b0_b11a64b2",
+        "filename": "infra/testing/PRESUBMIT.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-26T13:54:57Z",
+      "side": 1,
+      "message": "Extracted the whole int range checking.",
+      "parentUuid": "a4131846_2efb17ec",
       "range": {
         "startLine": 65,
         "startChar": 13,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "d56a8044_7dcea9c3",
+        "filename": "infra/testing/PRESUBMIT.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-26T13:54:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d8380d_4346b3d9",
+      "revId": "1524bf87f1d4ba5a4ac638cd93a158817a5c1246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd60e548_c9fa4ddd",
         "filename": "infra/testing/PRESUBMIT.py",
         "patchSetId": 5
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "2ff19580_140248b8",
+        "filename": "infra/testing/PRESUBMIT.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-26T13:54:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd60e548_c9fa4ddd",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 9
+      },
+      "revId": "1524bf87f1d4ba5a4ac638cd93a158817a5c1246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd21a567_f096b8aa",
         "filename": "infra/testing/PRESUBMIT.py",
         "patchSetId": 5
@@ -99,6 +189,30 @@
       "writtenOn": "2018-04-20T22:42:47Z",
       "side": 1,
       "message": "This should only check modified files, not all files. There is function in presubmit_support.py that allows to get list of changed files.",
+      "range": {
+        "startLine": 145,
+        "startChar": 19,
+        "endLine": 145,
+        "endChar": 62
+      },
+      "revId": "1524bf87f1d4ba5a4ac638cd93a158817a5c1246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aed7ec2a_e6b142e4",
+        "filename": "infra/testing/PRESUBMIT.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-26T13:54:57Z",
+      "side": 1,
+      "message": "See comment in line 8. Running on all files is negligible extra effort. It allows to run the tests on changes to the presubmit script itself (e.g. this CL). The checks are only run on changes to this folder anyways and are very fast.",
+      "parentUuid": "cd21a567_f096b8aa",
       "range": {
         "startLine": 145,
         "startChar": 19,
