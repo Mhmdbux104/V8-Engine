@@ -16,6 +16,24 @@
       "revId": "2e18a22eb3bd021aeb2149fca223581b78ab83d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c15b444_c0ed079c",
+        "filename": "src/trap-handler/handler-outside-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-04-26T23:09:28Z",
+      "side": 1,
+      "message": "I think it\u0027d be better to hold those off for later CLs. Now that we\u0027ve managed to split the common code out from the Linux-only code, adding the remaining platforms should be straightforward.",
+      "parentUuid": "3ef19a12_d8723870",
+      "revId": "2e18a22eb3bd021aeb2149fca223581b78ab83d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
