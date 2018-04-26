@@ -700,6 +700,9 @@ StartupData SnapshotCreator::CreateBlob(
   DCHECK(!data->created_);
   DCHECK(!data->default_context_.IsEmpty());
 
+  i::ReadOnlySpace::WritableScope writable_read_only_scope(
+      isolate->heap()->read_only_space());
+
   int num_additional_contexts = static_cast<int>(data->contexts_.Size());
 
   {
@@ -6717,8 +6720,9 @@ bool v8::String::CanMakeExternal() {
   if (obj->IsExternalString()) return false;
 
   // Old space strings should be externalized.
-  i::Isolate* isolate = obj->GetIsolate();
-  return !isolate->heap()->new_space()->Contains(*obj);
+  i::Heap* heap = obj->GetIsolate()->heap();
+  return !heap->new_space()->Contains(*obj) &&
+         !heap->read_only_space()->Contains(*obj);
 }
 
 
