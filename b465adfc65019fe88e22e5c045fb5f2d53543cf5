@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "415dcc88_4bbbda0e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4795,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-26T11:53:27Z",
+      "side": 1,
+      "message": "I can\u0027t see how without it being quite contrived.\n\nPerhaps we could create a large block in Isolate::Init, with the scope at the beginning and the block ending where we currently call NotifyDeserializationComplete. The problem here is that the PagedSpace isn\u0027t created directly in that function, so the initial MarkAsReadWrite would either be a no-op.\n\nOr the ReadOnlySpace would have to be marked read-only on construction.\nThen you\u0027re flipping the permission bits 2 more times than we\u0027re currently doing.\n\nDo you know what the cost of doing that is?\n\n(In the longer term, the space will be in the RODATA section of the binary and will never be writable outside of mksnapshot/nosnap builds).",
+      "parentUuid": "cf569af9_536b884f",
+      "range": {
+        "startLine": 4795,
+        "startChar": 21,
+        "endLine": 4795,
+        "endChar": 35
+      },
+      "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8abf92b1_e2bc61ff",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-04-26T07:05:19Z",
       "side": 1,
       "message": "Just destroy the allocation_info using SetTopAndLimit(nullptr, nullptr). This is the bottleneck for destroying the area and maintaining the high water mark.",
+      "range": {
+        "startLine": 3203,
+        "startChar": 15,
+        "endLine": 3203,
+        "endChar": 34
+      },
+      "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "155e0df0_1a770281",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3203,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-26T11:53:27Z",
+      "side": 1,
+      "message": "If I do that here, then all iterations over the space fail.",
+      "parentUuid": "8abf92b1_e2bc61ff",
       "range": {
         "startLine": 3203,
         "startChar": 15,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fabaa2a8_4ecca0b2",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2898,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-26T11:53:27Z",
+      "side": 1,
+      "message": "It\u0027s marking the chunk as pre-freed.\n\n#0 MemoryChunk::SetFlag\u003c(v8::internal::AccessMode)1\u003e (flag\u003dMemoryChunk::PRE_FREED) at spaces.h:544\n#1 MemoryAllocator::PreFreeMemory at spaces.cc:1083\n#2 MemoryAllocator::Free\u003c(MemoryAllocator::FreeMode)0\u003e at spaces.cc:1109\n#3 PagedSpace::TearDown at spaces.cc:1497",
+      "parentUuid": "ccb45e89_2ead4683",
+      "range": {
+        "startLine": 2898,
+        "startChar": 4,
+        "endLine": 2898,
+        "endChar": 19
+      },
+      "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "932bab25_905d63d4",
         "filename": "src/heap/spaces.h",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12269be2_50494b3e",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2905,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-26T11:53:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "932bab25_905d63d4",
+      "range": {
+        "startLine": 2905,
+        "startChar": 8,
+        "endLine": 2905,
+        "endChar": 21
+      },
+      "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "1c6e7d97_97c9f51d",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2920,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-26T11:53:27Z",
+      "side": 1,
+      "message": "Done\n\nNot sure if this is what you\u0027re asking for but, I\u0027ve added DCHECKs to MarkAsReadOnly and MarkAsReadWrite:\n\nvoid ReadOnlySpace::MarkAsReadOnly() {\n  DCHECK(!is_marked_read_only_);\n...\n}\n\nvoid ReadOnlySpace::MarkAsReadWrite() {\n  DCHECK(is_marked_read_only_);\n...\n}",
+      "parentUuid": "47df9994_6a22b3a0",
+      "range": {
+        "startLine": 2920,
+        "startChar": 7,
+        "endLine": 2920,
+        "endChar": 14
+      },
+      "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9c875b6_b7d077a2",
         "filename": "src/objects/literal-objects.cc",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4964c9c_889e9f70",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-26T11:53:27Z",
+      "side": 1,
+      "message": "Looks like Marja has changed this since I write this:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/1014090/14/src/heap/heap.cc\n\nI\u0027ve removed my change.",
+      "parentUuid": "a9c875b6_b7d077a2",
+      "range": {
+        "startLine": 390,
+        "startChar": 25,
+        "endLine": 390,
+        "endChar": 44
+      },
+      "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
