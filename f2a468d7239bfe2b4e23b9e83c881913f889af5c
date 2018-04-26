@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "509608ec_16fae770",
+        "filename": "src/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-26T09:31:25Z",
+      "side": 1,
+      "message": "suggestion: Should we set both {destructor-\u003enext_} and {destructor-\u003eprev_} to nullptr at the end of unregistering? Just to play it safe and avoid stale pointers in the released destructor.",
+      "range": {
+        "startLine": 2336,
+        "startChar": 69,
+        "endLine": 2337,
+        "endChar": 1
+      },
+      "revId": "f2a468d7239bfe2b4e23b9e83c881913f889af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53e55001_9fd7d69a",
+        "filename": "src/objects/managed.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-26T09:31:25Z",
+      "side": 1,
+      "message": "nit: s/./,/",
+      "range": {
+        "startLine": 33,
+        "startChar": 75,
+        "endLine": 33,
+        "endChar": 76
+      },
+      "revId": "f2a468d7239bfe2b4e23b9e83c881913f889af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af9a91f5_5fe6cbe9",
+        "filename": "src/objects/managed.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-26T09:31:25Z",
+      "side": 1,
+      "message": "suggestion: Talking to Clemens I learned that the canonical C++ way for this interface would be to pass the std::unique_ptr by value and explicitly use std::move at all call-site. This makes the fact that the call-site give up ownership explicit. Also, it seems that every std::unique_ptr can implicitly be used as a std::shared_ptr. To sum it up, I would vote to changing this interface to look as follows ...\n\n  static Handle\u003cManaged\u003cCppType\u003e\u003e FromUniquePtr(\n      Isolate* isolate, std::unique_ptr\u003cCppType\u003e unique_ptr) {\n    return FromSharedPtr(isolate, unique_ptr);\n  }\n\nAll call-site should be annotated with {std::move} then. WDYT?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 3
+      },
+      "revId": "f2a468d7239bfe2b4e23b9e83c881913f889af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31074c1a_b460408a",
+        "filename": "test/cctest/test-managed.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-26T09:31:25Z",
+      "side": 1,
+      "message": "nit: The {DeleteCounter::Deleter} method seems to be unused.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 3
+      },
+      "revId": "f2a468d7239bfe2b4e23b9e83c881913f889af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
