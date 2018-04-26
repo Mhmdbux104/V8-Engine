@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39546a84_b03c4048",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T17:48:04Z",
+      "side": 1,
+      "message": "There is actually {buffer.end()}.",
+      "revId": "da66168f9b5d070798123a80e7ec395c534192fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a3b5a1_7fa0e209",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T17:48:04Z",
+      "side": 1,
+      "message": "This assumes that the buffer was appropriately aligned in the beginning. Can we DCHECK this in the constructor?\nAlternatively, just use \"bytes_written() % alignment\", which captures the semantic a bit better anyway.",
+      "revId": "da66168f9b5d070798123a80e7ec395c534192fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cade45ef_8c92a850",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T17:48:04Z",
+      "side": 1,
+      "message": "If you like, you can make {start_} and {end_} {byte* const} to document that they are not supposed to change.",
+      "revId": "da66168f9b5d070798123a80e7ec395c534192fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68d82b1f_e962b772",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T17:48:04Z",
+      "side": 1,
+      "message": "Here, it would be {const byte* const} then (also for {end_}).",
+      "revId": "da66168f9b5d070798123a80e7ec395c534192fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
