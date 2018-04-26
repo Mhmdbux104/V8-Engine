@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ab26d93_ee9658d5",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T07:15:32Z",
+      "side": 1,
+      "message": "This should not be necessary.",
+      "range": {
+        "startLine": 93,
+        "startChar": 19,
+        "endLine": 93,
+        "endChar": 30
+      },
+      "revId": "bf342ba4c7b23c5f576fcf43b81ecb63d83a4859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "501739c9_22e5d5c9",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T07:15:32Z",
+      "side": 1,
+      "message": "While you change all these location, can you please introduce an \"ElementSize\" method, which does the \"1 \u003c\u003c x\" internally?",
+      "revId": "bf342ba4c7b23c5f576fcf43b81ecb63d83a4859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94f6bfbb_28a41db9",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2117,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T07:15:32Z",
+      "side": 1,
+      "message": "We are in the wasm namespace, all these \"wasm::\" prefixes should not be needed.",
+      "revId": "bf342ba4c7b23c5f576fcf43b81ecb63d83a4859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79b8cb60_8b68a7c3",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T07:15:32Z",
+      "side": 1,
+      "message": "Why this const? We usually don\u0027t do this for integral types.\n(several more occurences below).",
+      "revId": "bf342ba4c7b23c5f576fcf43b81ecb63d83a4859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a90d78c4_12dc7f0d",
+        "filename": "test/cctest/wasm/test-wasm-breakpoints.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T07:15:32Z",
+      "side": 1,
+      "message": "Namespace not needed.",
+      "range": {
+        "startLine": 324,
+        "startChar": 19,
+        "endLine": 324,
+        "endChar": 25
+      },
+      "revId": "bf342ba4c7b23c5f576fcf43b81ecb63d83a4859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f004a2e_62379219",
+        "filename": "test/cctest/wasm/test-wasm-breakpoints.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T07:15:32Z",
+      "side": 1,
+      "message": "Namespace not needed.",
+      "revId": "bf342ba4c7b23c5f576fcf43b81ecb63d83a4859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb792595_b5820702",
+        "filename": "test/common/wasm/wasm-module-runner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T07:15:32Z",
+      "side": 1,
+      "message": "Namespace not needed.",
+      "revId": "bf342ba4c7b23c5f576fcf43b81ecb63d83a4859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3611286_82a6e1c5",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T07:15:32Z",
+      "side": 1,
+      "message": "Namespace not needed.",
+      "revId": "bf342ba4c7b23c5f576fcf43b81ecb63d83a4859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d5c5aa8_fdf6dfcd",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T07:15:32Z",
+      "side": 1,
+      "message": "Namespace not needed.",
+      "revId": "bf342ba4c7b23c5f576fcf43b81ecb63d83a4859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
