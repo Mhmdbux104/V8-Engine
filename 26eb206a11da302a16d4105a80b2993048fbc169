@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "26b22d36_f1120bc1",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T08:48:36Z",
+      "side": 1,
+      "message": "Done, even though this creates one more jump now.",
+      "parentUuid": "170230db_cb673e87",
+      "revId": "26eb206a11da302a16d4105a80b2993048fbc169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dd58f5e_0ee0081b",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "81887b36_4e4c3e74",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T08:48:36Z",
+      "side": 1,
+      "message": "I rewrote this comment a bit. I want to express that we can assume {lhs \u003c rhs} (hence jump to {lhs_below_rhs}), because if they are equal, it does not matter whether we return {lhs} or {rhs}.",
+      "parentUuid": "0dd58f5e_0ee0081b",
+      "range": {
+        "startLine": 946,
+        "startChar": 62,
+        "endLine": 946,
+        "endChar": 64
+      },
+      "revId": "26eb206a11da302a16d4105a80b2993048fbc169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecc20373_46255319",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 1
@@ -56,6 +98,24 @@
       "revId": "26eb206a11da302a16d4105a80b2993048fbc169",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd866a5c_9cba6ba7",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T08:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecc20373_46255319",
+      "revId": "26eb206a11da302a16d4105a80b2993048fbc169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -79,6 +139,30 @@
       "revId": "26eb206a11da302a16d4105a80b2993048fbc169",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5e80892_b1684ae7",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-26T08:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "994c2975_3d03c033",
+      "range": {
+        "startLine": 839,
+        "startChar": 62,
+        "endLine": 839,
+        "endChar": 63
+      },
+      "revId": "26eb206a11da302a16d4105a80b2993048fbc169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
