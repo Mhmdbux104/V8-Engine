@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ef19a12_d8723870",
+        "filename": "src/trap-handler/handler-outside-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2018-04-26T21:01:44Z",
+      "side": 1,
+      "message": "Any reason not to also do Android + OSX?",
+      "revId": "2e18a22eb3bd021aeb2149fca223581b78ab83d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
