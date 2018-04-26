@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5efb6d82_a5a26999",
+        "filename": "infra/testing/PRESUBMIT.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-04-26T15:23:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "118536fc_ef0ab6c0",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "1524bf87f1d4ba5a4ac638cd93a158817a5c1246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4131846_2efb17ec",
         "filename": "infra/testing/PRESUBMIT.py",
         "patchSetId": 5
@@ -93,6 +117,30 @@
       "revId": "1524bf87f1d4ba5a4ac638cd93a158817a5c1246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9af7c608_97f06eb0",
+        "filename": "infra/testing/PRESUBMIT.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-04-26T15:23:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b3f32b0_b11a64b2",
+      "range": {
+        "startLine": 65,
+        "startChar": 13,
+        "endLine": 65,
+        "endChar": 48
+      },
+      "revId": "1524bf87f1d4ba5a4ac638cd93a158817a5c1246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -213,6 +261,30 @@
       "side": 1,
       "message": "See comment in line 8. Running on all files is negligible extra effort. It allows to run the tests on changes to the presubmit script itself (e.g. this CL). The checks are only run on changes to this folder anyways and are very fast.",
       "parentUuid": "cd21a567_f096b8aa",
+      "range": {
+        "startLine": 145,
+        "startChar": 19,
+        "endLine": 145,
+        "endChar": 62
+      },
+      "revId": "1524bf87f1d4ba5a4ac638cd93a158817a5c1246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1acde739_91e866c6",
+        "filename": "infra/testing/PRESUBMIT.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-04-26T15:23:21Z",
+      "side": 1,
+      "message": "In ideal world, this should never happen because every change goes through CQ, but in practice I\u0027ve been blocked by presubmit script barking at me for errors in files that I\u0027ve never changed. This happens either because someone bypasses presubmit or because some checks are flaky and developer was \"lucky\" that it didn\u0027t fail when they were uploading/committing their CL.\n\nThis is super annoying and affects every developer working on the repo until the original error is fixed. Since most users do not feel that is their responsibility (they didn\u0027t break it after all), they just learn to ignore a given error altogether. This leads to loss of trust to the check and to presubmit script overall.\n\nYou can use the function that I\u0027ve mentioned [1] and check if \u0027PRESUBMIT.py\u0027 is in the returned list. If it is, you can indeed scan all files for errors, but otherwise, please only alert on modified files.\n\n[1]: https://cs.chromium.org/chromium/tools/depot_tools/presubmit_support.py?l\u003d1111\u0026rcl\u003d3cb0767ac14e06a63a6e90d34c1c139b128dd87b",
+      "parentUuid": "aed7ec2a_e6b142e4",
       "range": {
         "startLine": 145,
         "startChar": 19,
