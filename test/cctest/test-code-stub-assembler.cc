@@ -27,6 +27,8 @@ namespace {
 
 typedef CodeAssemblerLabel Label;
 typedef CodeAssemblerVariable Variable;
+template <class... Types>
+using PLabel = ParameterizedCodeAssemblerLabel<Types...>;
 
 Handle<String> MakeString(const char* str) {
   Isolate* isolate = CcTest::i_isolate();
@@ -3256,6 +3258,50 @@ TEST(SingleInputPhiElimination) {
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
   // Generating code without an assert is enough to make sure that the
   // single-input phi is properly eliminated.
+}
+
+TEST(ParameterizedCodeAssemblerLabel) {
+  Isolate* isolate(CcTest::InitIsolateOnce());
+  const int kNumParams = 2;
+  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  {
+    CodeStubAssembler m(asm_tester.state());
+    TNode<Smi> a1 = TNode<Smi>::UncheckedCast(m.Parameter(0));
+    TNode<Smi> a2 = TNode<Smi>::UncheckedCast(m.Parameter(1));
+    PLabel<IntPtrT, Smi> label1(&m);
+    PLabel<Smi> label2(&m);
+    PLabel<IntPtrT> end_label(&m);
+    m.GotoIf(m.WordEqual(a1, a2), &label2, a1);
+    m.Goto(&label1, m.SmiUntag(a1), a2);
+
+    {
+      TNode<IntPtrT> x;
+      TNode<Smi> y;
+      m.Bind(&label1, &x, &y);
+      m.Goto(&end_label, m.IntPtrAdd(x, m.SmiUntag(y)));
+    }
+
+    {
+      TNode<Smi> x;
+      m.Bind(&label2, &x);
+      m.Goto(&label1, m.SmiUntag(x), x);
+    }
+
+    {
+      TNode<IntPtrT> result;
+      m.Bind(&end_label, &result);
+      m.Return(m.SmiTag(result));
+    }
+  }
+  FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
+  Handle<Object> result1 = ft.Call(handle(Smi::FromInt(20), isolate),
+                                   handle(Smi::FromInt(7), isolate))
+                               .ToHandleChecked();
+  CHECK_EQ(27, Handle<Smi>::cast(result1)->value());
+  Handle<Object> result2 = ft.Call(handle(Smi::FromInt(11), isolate),
+                                   handle(Smi::FromInt(11), isolate))
+                               .ToHandleChecked();
+  CHECK_EQ(22, Handle<Smi>::cast(result2)->value());
 }
 
 }  // namespace compiler

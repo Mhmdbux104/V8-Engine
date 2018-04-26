@@ -454,6 +454,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
 #else
   void Bind(Label* label);
 #endif  // DEBUG
+  template <class... T>
+  void Bind(PLabel<T...>* label, TNode<T>*... parameters) {
+    return CodeAssembler::Bind(label, parameters...);
+  }
 
   void BranchIfSmiEqual(Node* a, Node* b, Label* if_true, Label* if_false) {
     Branch(SmiEqual(a, b), if_true, if_false);

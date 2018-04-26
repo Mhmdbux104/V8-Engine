@@ -266,6 +266,8 @@ class CodeAssemblerLabel;
 class CodeAssemblerVariable;
 template <class T>
 class TypedCodeAssemblerVariable;
+template <class... Types>
+class ParameterizedCodeAssemblerLabel;
 class CodeAssemblerState;
 class Node;
 class RawMachineAssembler;
@@ -554,6 +556,8 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   template <class T>
   using TVariable = TypedCodeAssemblerVariable<T>;
   using VariableList = CodeAssemblerVariableList;
+  template <class... Types>
+  using PLabel = ParameterizedCodeAssemblerLabel<Types...>;
 
   // ===========================================================================
   // Base Assembler
@@ -721,12 +725,31 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   void Comment(const char* format, ...);
 
   void Bind(Label* label);
+  template <class... T>
+  void Bind(PLabel<T...>* label, TNode<T>*... parameters) {
+    return label->Bind(parameters...);
+  }
 #if DEBUG
   void Bind(Label* label, AssemblerDebugInfo debug_info);
 #endif  // DEBUG
   void Goto(Label* label);
+  template <class... T, class... Args>
+  void Goto(PLabel<T...>* label, Args... args) {
+    label->AddInputs(args...);
+    Goto(label->plain_label());
+  }
   void GotoIf(SloppyTNode<IntegralT> condition, Label* true_label);
+  template <class... T, class... Args>
+  void GotoIf(TNode<BoolT> condition, PLabel<T...>* label, Args... args) {
+    label->AddInputs(args...);
+    GotoIf(condition, label->plain_label());
+  }
   void GotoIfNot(SloppyTNode<IntegralT> condition, Label* false_label);
+  template <class... T, class... Args>
+  void GotoIfNot(TNode<BoolT> condition, PLabel<T...>* label, Args... args) {
+    label->AddInputs(args...);
+    GotoIfNot(condition, label->plain_label());
+  }
   void Branch(SloppyTNode<IntegralT> condition, Label* true_label,
               Label* false_label);
 
@@ -1231,6 +1254,8 @@ class CodeAssemblerLabel {
 
  private:
   friend class CodeAssembler;
+  template <class... T>
+  friend class ParameterizedCodeAssemblerLabel;
 
   void Bind();
 #if DEBUG
@@ -1238,6 +1263,7 @@ class CodeAssemblerLabel {
 #endif  // DEBUG
   void UpdateVariablesAfterBind();
   void MergeVariables();
+  CodeAssemblerState* state() { return state_; }
 
   bool bound_;
   size_t merge_count_;
@@ -1283,6 +1309,7 @@ class V8_EXPORT_PRIVATE CodeAssemblerState {
  private:
   friend class CodeAssembler;
   friend class CodeAssemblerLabel;
+  friend class ParameterizedCodeAssemblerLabelBase;
   friend class CodeAssemblerVariable;
   friend class CodeAssemblerTester;
 
@@ -1303,6 +1330,55 @@ class V8_EXPORT_PRIVATE CodeAssemblerState {
   CodeAssemblerCallback call_epilogue_;
 
   DISALLOW_COPY_AND_ASSIGN(CodeAssemblerState);
+};
+
+template <class... Types>
+class ParameterizedCodeAssemblerLabel {};
+
+template <>
+class ParameterizedCodeAssemblerLabel<> : public CodeAssemblerLabel {
+ public:
+  using CodeAssemblerLabel::CodeAssemblerLabel;
+  CodeAssemblerLabel* plain_label() { return this; }
+  void AddInputs() {}
+};
+
+class ParameterizedCodeAssemblerLabelBase {
+ protected:
+  static Node* NewPhiNode(CodeAssemblerState* state, MachineRepresentation rep,
+                          const std::vector<Node*>& inputs);
+  static void AppendPhiInput(CodeAssemblerState* state, Node* phi, Node* input);
+};
+
+template <class First, class... Rest>
+class ParameterizedCodeAssemblerLabel<First, Rest...>
+    : public ParameterizedCodeAssemblerLabelBase {
+ public:
+  template <class... Args>
+  explicit ParameterizedCodeAssemblerLabel(Args&&... args)
+      : first_phi_(nullptr), rest_(std::forward<Args>(args)...) {}
+  void Bind(TNode<First>* first, TNode<Rest>*... rest) {
+    rest_.Bind(rest...);
+    DCHECK_NULL(first_phi_);
+    first_phi_ = NewPhiNode(state(), MachineRepresentationOf<First>::value,
+                            first_phi_inputs_);
+    *first = TNode<First>::UncheckedCast(first_phi_);
+  }
+  void AddInputs(TNode<First> first_phi_input, TNode<Rest>... rest_inputs) {
+    if (first_phi_) {
+      AppendPhiInput(state(), first_phi_, first_phi_input);
+    } else {
+      first_phi_inputs_.push_back(first_phi_input);
+    }
+    rest_.AddInputs(rest_inputs...);
+  }
+  CodeAssemblerState* state() { return rest_.state(); }
+  CodeAssemblerLabel* plain_label() { return rest_.plain_label(); }
+
+ private:
+  std::vector<Node*> first_phi_inputs_;
+  Node* first_phi_;
+  ParameterizedCodeAssemblerLabel<Rest...> rest_;
 };
 
 }  // namespace compiler
