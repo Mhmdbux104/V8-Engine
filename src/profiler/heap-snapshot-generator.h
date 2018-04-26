@@ -442,6 +442,8 @@ class V8HeapExplorer : public HeapEntriesAllocator {
                         int index,
                         Object* child_obj,
                         int field_offset);
+  void SetWeakHiddenReference(HeapObject* parent_obj, int parent_entry,
+                              int index, Object* child_obj, int field_offset);
   void SetPropertyReference(HeapObject* parent_obj, int parent,
                             Name* reference_name, Object* child,
                             const char* name_format_string = nullptr,
