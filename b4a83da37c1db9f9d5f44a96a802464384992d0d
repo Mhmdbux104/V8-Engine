@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9f41bb80_f38c8efd",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-04-26T17:21:07Z",
+      "side": 1,
+      "message": "I like that. Done here and in Reader.",
+      "parentUuid": "0f47bc8d_740885af",
+      "revId": "b4a83da37c1db9f9d5f44a96a802464384992d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9dd0d783_f0420b30",
         "filename": "src/wasm/wasm-serialization.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "b4a83da37c1db9f9d5f44a96a802464384992d0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b34e2494_16da5edc",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-04-26T17:21:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dd0d783_f0420b30",
+      "revId": "b4a83da37c1db9f9d5f44a96a802464384992d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -115,6 +151,24 @@
       "writtenOn": "2018-04-26T08:59:33Z",
       "side": 1,
       "message": "Should we actually allow {Write} to be called multiple times? Is this needed?\nOtherwise I would prefer a DCHECK here.",
+      "revId": "b4a83da37c1db9f9d5f44a96a802464384992d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e15575b_1745306d",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-04-26T17:21:07Z",
+      "side": 1,
+      "message": "I went back and forth on this. I think it\u0027s better that this is one-shot, like ValueSerializer. Making it reusable (by clearing STL containers) creates a hazard in the future if someone adds state without resetting.\n\nI\u0027ll replace this with DCHECK as you suggest. Ditto for Deserializer.",
+      "parentUuid": "b5272b11_50f5fd1b",
       "revId": "b4a83da37c1db9f9d5f44a96a802464384992d0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

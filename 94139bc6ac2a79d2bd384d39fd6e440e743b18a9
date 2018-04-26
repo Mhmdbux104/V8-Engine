@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3208c52c_cf839605",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-04-26T17:21:07Z",
+      "side": 0,
+      "message": "Thanks for the pointers. I had no idea. They do look similar.\n\nI\u0027ll try to tackle this in follow on CLs. Perhaps generalizing or factoring the embedder API will give us an API we can use internally to create some useful helper objects.",
+      "parentUuid": "62b5daca_4faf94ed",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "94139bc6ac2a79d2bd384d39fd6e440e743b18a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "858580c7_2a7746e2",
         "filename": "src/wasm/wasm-serialization.cc",
         "patchSetId": 2
