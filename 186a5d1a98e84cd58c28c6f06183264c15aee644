@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "38d2f833_f56b7d09",
+        "filename": "src/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-26T15:16:33Z",
+      "side": 1,
+      "message": "It\u0027s not all that intuitive why we need to make RO space writable to produce a snapshot. Can we add a comment?",
+      "range": {
+        "startLine": 703,
+        "startChar": 34,
+        "endLine": 703,
+        "endChar": 58
+      },
+      "revId": "186a5d1a98e84cd58c28c6f06183264c15aee644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7629d59a_647a9cf3",
+        "filename": "src/heap/factory-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-26T15:16:33Z",
+      "side": 1,
+      "message": "How come this is not String::kEmptyHashField? (Which is what we initialize to in NewRaw*String)",
+      "range": {
+        "startLine": 147,
+        "startChar": 30,
+        "endLine": 147,
+        "endChar": 31
+      },
+      "revId": "186a5d1a98e84cd58c28c6f06183264c15aee644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd7c9c16_3210bc56",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-26T15:16:33Z",
+      "side": 1,
+      "message": "Can we simply call String::ComputeAndSetHash here? Optionally add a test to assert that we get the correct array index hashes.",
+      "range": {
+        "startLine": 834,
+        "startChar": 22,
+        "endLine": 834,
+        "endChar": 40
+      },
+      "revId": "186a5d1a98e84cd58c28c6f06183264c15aee644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "caa7b703_88e02fac",
         "filename": "src/objects.cc",
         "patchSetId": 6
@@ -16,6 +85,47 @@
       "revId": "186a5d1a98e84cd58c28c6f06183264c15aee644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6952f94_0c981b6f",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2676,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-26T15:16:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "caa7b703_88e02fac",
+      "revId": "186a5d1a98e84cd58c28c6f06183264c15aee644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c13b37fc_3818fe2c",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-04-26T15:16:33Z",
+      "side": 1,
+      "message": "If this is the sole reason we are putting the serializer into a writable scope, can we simply clear padding in a heap iteration before serializing, and limit the writable scope to that part? We already iterate the heap for other reasons in CreateBlob.",
+      "range": {
+        "startLine": 619,
+        "startChar": 41,
+        "endLine": 619,
+        "endChar": 54
+      },
+      "revId": "186a5d1a98e84cd58c28c6f06183264c15aee644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
