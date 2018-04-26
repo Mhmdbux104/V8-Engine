@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "373def7f_e74f6814",
+        "filename": "src/arm/code-stubs-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-26T08:59:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "961e49a0_5d75c8a8",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 227,
+        "endChar": 8
+      },
+      "revId": "ceee5e2d6226cc7804aa7a245d62c3af02960dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfc0d624_50207c0b",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 15
@@ -45,6 +69,30 @@
       "revId": "ceee5e2d6226cc7804aa7a245d62c3af02960dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "734d314d_019c55b0",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-26T08:59:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfc0d624_50207c0b",
+      "range": {
+        "startLine": 669,
+        "startChar": 2,
+        "endLine": 669,
+        "endChar": 45
+      },
+      "revId": "ceee5e2d6226cc7804aa7a245d62c3af02960dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0b706905_661d358f",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-26T08:59:15Z",
+      "side": 1,
+      "message": "Sounds good. I standardized on NoRootArrayScope (which we already had for x64).",
+      "parentUuid": "61753d15_eda7b337",
+      "range": {
+        "startLine": 678,
+        "startChar": 2,
+        "endLine": 678,
+        "endChar": 37
+      },
+      "revId": "ceee5e2d6226cc7804aa7a245d62c3af02960dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ea0adca_9149b403",
         "filename": "src/compiler/x64/code-generator-x64.cc",
         "patchSetId": 15
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "e728fcf9_a4442b98",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-26T08:59:15Z",
+      "side": 1,
+      "message": "Done and changed to DCHECK(!ShouldLoadConstantsFromRootList()). At non-mksnapshot-time, we jump to the trampoline as usual.",
+      "parentUuid": "8ea0adca_9149b403",
+      "range": {
+        "startLine": 660,
+        "startChar": 0,
+        "endLine": 661,
+        "endChar": 78
+      },
+      "revId": "ceee5e2d6226cc7804aa7a245d62c3af02960dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd83fbf5_2a34e935",
         "filename": "src/mips/deoptimizer-mips.cc",
         "patchSetId": 15
@@ -114,6 +210,30 @@
       "revId": "ceee5e2d6226cc7804aa7a245d62c3af02960dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d32bed6f_b0dc4fa7",
+        "filename": "src/mips/deoptimizer-mips.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-26T08:59:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd83fbf5_2a34e935",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "ceee5e2d6226cc7804aa7a245d62c3af02960dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
