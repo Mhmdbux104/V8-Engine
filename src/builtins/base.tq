@@ -24,8 +24,7 @@ type Oddball extends HeapObject generates 'TNode<Oddball>';
 type HeapNumber extends HeapObject generates 'TNode<HeapNumber>';
 type Boolean extends Oddball generates 'TNode<Oddball>';
 type JSArray extends HeapObject generates 'TNode<JSArray>';
-type Callable extends JSReceiver generates 'TNode<JSReceiver>';
-type JSFunction extends Callable;
+type JSFunction extends JSReceiver generates 'TNode<JSFunction>';
 type Map extends HeapObject generates 'TNode<Map>';
 type FixedArrayBase extends HeapObject generates 'TNode<FixedArrayBase>';
 type FixedArray extends FixedArrayBase generates 'TNode<FixedArray>';
@@ -210,7 +209,7 @@ extern operator 'cast<>' macro TaggedToSmi(Object): Smi labels CastError;
 extern operator
 'cast<>' macro TaggedToJSArray(Object): JSArray labels CastError;
 extern operator
-'cast<>' macro TaggedToCallable(Object): Callable labels CastError;
+'cast<>' macro TaggedToCallable(Object): JSReceiver labels CastError;
 extern operator 'cast<>' macro ConvertFixedArrayBaseToFixedArray(
     FixedArrayBase): FixedArray labels CastError;
 extern operator 'cast<>' macro ConvertFixedArrayBaseToFixedDoubleArray(
@@ -287,7 +286,7 @@ extern macro IsElementsKindGreaterThan(int32, ElementsKind): bit;
 extern macro LoadDoubleWithHoleCheck(FixedDoubleArray, Smi): float64
 labels IfHole;
 
-extern macro Call(Context, Callable, Object, ...): Object;
+extern macro Call(Context, JSReceiver, Object, ...): Object;
 
 extern macro ExtractFixedArray(
     FixedArray, Smi, Smi, Smi, ExtractFixedArrayFlags): FixedArray;
