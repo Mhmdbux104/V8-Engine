@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "73b05d5a_0740b916",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-27T09:12:26Z",
+      "side": 1,
+      "message": "Nit: The style guide recommends against a period in the title.",
+      "revId": "da66168f9b5d070798123a80e7ec395c534192fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39546a84_b03c4048",
         "filename": "src/wasm/wasm-serialization.cc",
         "patchSetId": 3
@@ -66,6 +83,24 @@
       "side": 1,
       "message": "I forgot to ask, why do we need pointer-alignment? AddOwnedCode does a memcpy of the code buffer. Is this to make patching the code faster?\n\nI tried a DCHECK and it fails. It is difficult to guarantee alignment on deserialization since the buffer is created by the caller. The ValueDeserializer may give us an unaligned buffer when WASM is serialized inline. Further, as we move to streaming APIs, we can\u0027t guarantee even a contiguous buffer so this will become even harder.\n\nI propose introducing a copy of the code to an aligned buffer in the Deserializer here. This should be much more robust. If this regresses performance, we can add a NativeModule method to generate an executable buffer that we can fill and then transfer.",
       "parentUuid": "b0a3b5a1_7fa0e209",
+      "revId": "da66168f9b5d070798123a80e7ec395c534192fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b3320e4_08d7baca",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-27T09:12:26Z",
+      "side": 1,
+      "message": "I don\u0027t know the whole background on this. There were two CLs introducing this aligning, without pointing to some bug: https://crrev.com/c/975547 and https://crrev.com/c/1013929\nI understood that the alignment is needed on mips in order to use aligned load/store operations. But if the whole buffer is not guaranteed to be aligned, then in fact I don\u0027t see the point of aligning. Also, we already use ReadUnalignedValue/WriteUnalignedValue. Adding Ivo for comments.",
+      "parentUuid": "543358fe_f031ec53",
       "revId": "da66168f9b5d070798123a80e7ec395c534192fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
