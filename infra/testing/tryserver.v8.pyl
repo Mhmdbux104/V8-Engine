@@ -10,6 +10,21 @@
   #   ],
   # },
 
+  'v8_linux_rel_ng_triggered': {
+    'tests': [
+      {'name': 'v8testing'},
+      {'name': 'optimize_for_size'},
+      {'name': 'test262_variants', 'shards': 4},
+      {'name': 'mozilla'},
+      {'name': 'benchmarks'},
+      {'name': 'mjsunit_sp_frame_access'},
+      {'name': 'gcmole'},
+      {'name': 'v8testing', 'variant': 'extra'},
+      {'name': 'test262_variants', 'variant': 'extra', 'shards': 2},
+      {'name': 'mozilla', 'variant': 'extra'},
+      {'name': 'benchmarks', 'variant': 'extra'},
+    ],
+  },
   'v8_linux64_fyi_rel_ng_triggered': {
     'tests': [
       {'name': 'v8testing', 'variant': 'infra_staging', 'shards': 2},
