@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "77a3a0ca_ddc6c880",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-27T15:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd5ad25a_071e2305",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 5
+      },
+      "revId": "9e1c5344d01e047c09ca6cdd6a5ccc44a963b6fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02a4ed4d_80ffc594",
         "filename": "test/mjsunit/regress/wasm/regress-837417.js",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "9e1c5344d01e047c09ca6cdd6a5ccc44a963b6fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b1ec2ec_9802733c",
+        "filename": "test/mjsunit/regress/wasm/regress-837417.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-27T15:56:27Z",
+      "side": 1,
+      "message": "actually I had to uses assertPromiseResult.",
+      "parentUuid": "02a4ed4d_80ffc594",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "9e1c5344d01e047c09ca6cdd6a5ccc44a963b6fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
