@@ -46,6 +46,30 @@
       "revId": "c0a4b5402041b0c29d240d18c221807c4307e51e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "183bb433_c074f7f5",
+        "filename": "src/builtins/constants-table-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-27T12:46:15Z",
+      "side": 1,
+      "message": "Fixed now by allocating a dedicated self-reference marker for each assembler.",
+      "parentUuid": "0c38aa61_fc12f854",
+      "range": {
+        "startLine": 49,
+        "startChar": 36,
+        "endLine": 49,
+        "endChar": 54
+      },
+      "revId": "c0a4b5402041b0c29d240d18c221807c4307e51e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
