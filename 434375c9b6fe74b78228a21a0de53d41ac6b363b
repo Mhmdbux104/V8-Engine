@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0d7a5a38_ed6f59a6",
+        "filename": "src/compiler/types.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-27T11:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93bbdbc4_9d244577",
+      "range": {
+        "startLine": 1092,
+        "startChar": 24,
+        "endLine": 1092,
+        "endChar": 38
+      },
+      "revId": "434375c9b6fe74b78228a21a0de53d41ac6b363b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d725a84_82d44035",
         "filename": "src/compiler/types.h",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-04-27T10:54:42Z",
       "side": 1,
       "message": "Are we morally losing a const qualifier here? Is this uses to alter the underlying TypeBase object?",
+      "range": {
+        "startLine": 477,
+        "startChar": 25,
+        "endLine": 477,
+        "endChar": 30
+      },
+      "revId": "434375c9b6fe74b78228a21a0de53d41ac6b363b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80b51057_38483b71",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-27T11:25:37Z",
+      "side": 1,
+      "message": "I was hoping to sneak this by you. Fixed now.",
+      "parentUuid": "9d725a84_82d44035",
       "range": {
         "startLine": 477,
         "startChar": 25,
@@ -62,6 +110,24 @@
       "revId": "434375c9b6fe74b78228a21a0de53d41ac6b363b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92b57f8d_b906f94c",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-04-27T11:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f30a9c3a_6628fd66",
+      "revId": "434375c9b6fe74b78228a21a0de53d41ac6b363b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
