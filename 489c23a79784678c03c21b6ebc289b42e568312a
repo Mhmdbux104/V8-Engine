@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb8d1c68_1dd0712b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3501,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-27T13:30:12Z",
+      "side": 1,
+      "message": "Can you add a TODO to the {callbacks_} field to turn this into a simple pointer (i.e. allow max one callback)?",
+      "revId": "489c23a79784678c03c21b6ebc289b42e568312a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
