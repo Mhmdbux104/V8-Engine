@@ -11,7 +11,23 @@ namespace internal {
 // Record code statisitcs.
 void CodeStatistics::RecordCodeAndMetadataStatistics(HeapObject* object,
                                                      Isolate* isolate) {
-  if (!object->IsAbstractCode()) {
+  if (!object->IsScript() && !object->IsAbstractCode()) {
+    return;
+  }
+
+  if (object->IsScript()) {
+    Script* script = Script::cast(object);
+    // Log the size of external source code.
+    Object* source = script->source();
+    if (source->IsExternalString()) {
+      ExternalString* external_source_string = ExternalString::cast(source);
+      int length_multiplier = external_source_string->IsTwoByteRepresentation()
+                                  ? kShortSize
+                                  : kCharSize;
+      int size = external_source_string->length() * length_multiplier;
+      size += isolate->external_script_source_size();
+      isolate->set_external_script_source_size(size);
+    }
     return;
   }
 
@@ -37,6 +53,7 @@ void CodeStatistics::RecordCodeAndMetadataStatistics(HeapObject* object,
 void CodeStatistics::ResetCodeAndMetadataStatistics(Isolate* isolate) {
   isolate->set_code_and_metadata_size(0);
   isolate->set_bytecode_and_metadata_size(0);
+  isolate->set_external_script_source_size(0);
 #ifdef DEBUG
   ResetCodeStatistics(isolate);
 #endif
