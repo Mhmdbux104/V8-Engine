@@ -99,9 +99,11 @@ function assertErrorMessage(f, ctor, test) {
   assert_true(false, "expected exception " + ctor.name + ", no exception thrown");
 };
 
-load("test/wasm-js/test/harness/wasm-constants.js");
-load("test/wasm-js/test/harness/wasm-module-builder.js");
-load("test/wasm-js/test/js-api/jsapi.js");
+// let base = 'test/wasm-js/test/';
+let base = '/usr/local/google/home/binji/dev/wasm/mutable-global/test/';
+load(base + "harness/wasm-constants.js");
+load(base + "harness/wasm-module-builder.js");
+load(base + "js-api/jsapi.js");
 
 assertPromiseResult(last_promise, _ => {
   if (failures.length > 0) {
