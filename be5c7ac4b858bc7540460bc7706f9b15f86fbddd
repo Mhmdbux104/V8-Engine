@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "904587ae_84a08efa",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18576,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-04-27T18:53:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34bc38b4_0b9174e1",
+      "revId": "be5c7ac4b858bc7540460bc7706f9b15f86fbddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92539f04_382d2584",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "4675d571_8ba3e47d",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-04-27T18:53:00Z",
+      "side": 1,
+      "message": "Done. Added a typedef to make the distinction between offset and index clearer",
+      "parentUuid": "92539f04_382d2584",
+      "revId": "be5c7ac4b858bc7540460bc7706f9b15f86fbddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10f1e53b_820ae8f7",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "be5c7ac4b858bc7540460bc7706f9b15f86fbddd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a263ca9_2620eb5b",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-04-27T18:53:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10f1e53b_820ae8f7",
+      "revId": "be5c7ac4b858bc7540460bc7706f9b15f86fbddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
