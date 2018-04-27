@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ded336f6_940a2383",
+        "filename": "infra/testing/tryserver.v8.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-27T15:10:50Z",
+      "side": 1,
+      "message": "This migrates https://cs.chromium.org/chromium/build/scripts/slave/recipe_modules/v8/builders.py?q\u003dbuilders.py\u0026sq\u003dpackage:chromium\u0026l\u003d2062\n\nI wonder if I should attempt some sorting, or rather keep the old order?\n\nAlso when migrating, the builders.py configs and those are added up. I thought about introducing a flag that makes them override...",
+      "revId": "39e09f355c30082062638efb7eb609ca1dcdba3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
