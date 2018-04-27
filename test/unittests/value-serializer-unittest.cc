@@ -2312,6 +2312,8 @@ TEST_F(ValueSerializerTestWithHostArrayBufferView, RoundTripUint8ArrayInput) {
   ExpectScriptTrue("result.a === result.b");
 }
 
+namespace {
+
 // It's expected that WebAssembly has more exhaustive tests elsewhere; this
 // mostly checks that the logic to embed it in structured clone serialization
 // works correctly.
@@ -2324,13 +2326,21 @@ const unsigned char kIncrementerWasm[] = {
     116, 0,  0,   10,  9, 1,  7, 0, 32,  0,   65, 1,   106, 11,
 };
 
+const uint32_t kWasmVersionSizeInBytes =
+    v8::ValueSerializer::kWasmVersionSizeInBytes;
+const uint32_t kWasmBundleType = v8::ValueSerializer::kWasmBundleType;
+
+}  // namespace
+
 class ValueSerializerTestWithWasm : public ValueSerializerTest {
  public:
   static const char* kUnsupportedSerialization;
 
   ValueSerializerTestWithWasm()
       : serialize_delegate_(&transfer_modules_),
-        deserialize_delegate_(&transfer_modules_) {}
+        deserialize_delegate_(&transfer_modules_),
+        bundle_serializer_(isolate()),
+        bundle_deserializer_(isolate(), bundle_serializer_) {}
 
   void Reset() {
     current_serializer_delegate_ = nullptr;
@@ -2352,6 +2362,14 @@ class ValueSerializerTestWithWasm : public ValueSerializerTest {
 
   void EnableDefaultDeserializer() {
     current_deserializer_delegate_ = &default_deserializer_;
+  }
+
+  void EnableBundleSerialization() {
+    current_serializer_delegate_ = &bundle_serializer_;
+  }
+
+  void EnableBundleDeserialization() {
+    current_deserializer_delegate_ = &bundle_deserializer_;
   }
 
  protected:
@@ -2414,6 +2432,161 @@ class ValueSerializerTestWithWasm : public ValueSerializerTest {
 
    private:
     std::vector<WasmCompiledModule::TransferrableModule>* modules_;
+  };
+
+  // Delegate that serializes as a bundle.
+  class BundleSerializer : public ValueSerializer::Delegate {
+   public:
+    explicit BundleSerializer(Isolate* isolate)
+        : isolate_(isolate), buffer_(nullptr), produced_(0) {}
+
+    Maybe<uint32_t> GetWasmModuleTransferId(
+        Isolate* isolate, Local<WasmCompiledModule> module) override {
+      return Nothing<uint32_t>();
+    }
+
+    void ThrowDataCloneError(Local<String> message) override { UNREACHABLE(); }
+
+    bool StartBundle(uint32_t bundle_type,
+                     MemorySpan<const uint8_t> version) override {
+      EXPECT_EQ(kWasmBundleType, bundle_type);
+      EXPECT_EQ(version.size(), kWasmVersionSizeInBytes);
+      // Make sure version is the current version.
+      uint8_t current_version[kWasmVersionSizeInBytes];
+      v8::ValueSerializer::BundleVersion(isolate_, kWasmBundleType,
+                                         current_version);
+      EXPECT_EQ(
+          0, memcmp(version.data(), current_version, kWasmVersionSizeInBytes));
+      EXPECT_EQ(nullptr, buffer_);
+      serialized_bytes_.clear();
+      produced_ = 0;
+      return true;
+    }
+
+    bool StartItem(uint64_t item_id, size_t item_size,
+                   v8::ValueSerializer::VersionPredicate predicate) override {
+      EXPECT_LT(0U, item_size);
+      EXPECT_EQ(nullptr, buffer_);
+      WriteBytes(reinterpret_cast<uint8_t*>(&item_size), sizeof(item_size));
+      serialized_bytes_.resize(produced_ + item_size);
+      return true;
+    }
+
+    MemorySpan<uint8_t> NextItemBuffer(size_t min_size) override {
+      EXPECT_LT(0U, min_size);
+      EXPECT_EQ(nullptr, buffer_);
+      EXPECT_GE(serialized_bytes_.size(), produced_ + min_size);
+      // Return a min_size buffer.
+      buffer_ = serialized_bytes_.data() + produced_;
+      produced_ += min_size;
+      return MemorySpan<uint8_t>(buffer_, min_size);
+    }
+
+    void ReleaseItemBuffer() override {
+      EXPECT_NE(buffer_, nullptr);
+      buffer_ = nullptr;
+    }
+
+    void EndItem() override { EXPECT_EQ(nullptr, buffer_); }
+
+    bool EndBundle() override {
+      EXPECT_EQ(nullptr, buffer_);
+      EXPECT_EQ(produced_, serialized_bytes_.size());
+      return true;
+    }
+
+    const std::vector<uint8_t>& serialized_bytes() const {
+      return serialized_bytes_;
+    }
+
+   private:
+    void WriteBytes(const uint8_t* data, size_t size) {
+      serialized_bytes_.resize(produced_ + size);
+      memcpy(serialized_bytes_.data() + produced_, data, size);
+      produced_ += size;
+    }
+
+    Isolate* isolate_;
+    std::vector<uint8_t> serialized_bytes_;
+    uint8_t* buffer_;
+    size_t produced_;
+  };
+
+  // Delegate that serializes as a bundle.
+  class BundleDeserializer : public ValueDeserializer::Delegate {
+   public:
+    BundleDeserializer(Isolate* isolate, const BundleSerializer& serializer)
+        : isolate_(isolate),
+          serializer_(serializer),
+          buffer_(nullptr),
+          buffer_size_(0),
+          consumed_(0) {}
+
+    MaybeLocal<WasmCompiledModule> GetWasmModuleFromId(Isolate* isolate,
+                                                       uint32_t id) override {
+      return MaybeLocal<WasmCompiledModule>();
+    }
+
+    MemorySpan<const uint8_t> OpenBundle(uint32_t bundle_type) override {
+      EXPECT_EQ(kWasmBundleType, bundle_type);
+      // Copy serialized bytes.
+      serialized_bytes_ = serializer_.serialized_bytes();
+      consumed_ = 0;
+      EXPECT_EQ(nullptr, buffer_);
+      // Static so we can return it as a span.
+      static uint8_t current_version[kWasmVersionSizeInBytes];
+      v8::ValueSerializer::BundleVersion(isolate_, kWasmBundleType,
+                                         current_version);
+      return {current_version, kWasmVersionSizeInBytes};
+    }
+
+    Maybe<size_t> OpenItem(uint64_t item_id) override {
+      // Code must be versioned.
+      // EXPECT_EQ(v8::ValueSerializer::VersionPredicate::kIfVersionEquals,
+      // predicate); EXPECT_LT(0U, item_size);
+      EXPECT_EQ(nullptr, buffer_);
+      ReadBytes(reinterpret_cast<uint8_t*>(&buffer_size_),
+                sizeof(buffer_size_));
+      EXPECT_LE(consumed_ + buffer_size_, serialized_bytes_.size());
+      return Just(buffer_size_);
+    }
+
+    MemorySpan<const uint8_t> NextItemBuffer() override {
+      EXPECT_EQ(nullptr, buffer_);
+      // Return the entire item.
+      buffer_ = serialized_bytes_.data() + consumed_;
+      consumed_ += buffer_size_;
+      return MemorySpan<const uint8_t>(buffer_, buffer_size_);
+    }
+
+    void ReleaseItemBuffer() override {
+      EXPECT_NE(buffer_, nullptr);
+      buffer_ = nullptr;
+      buffer_size_ = 0;
+    }
+
+    void CloseItem() override {
+      EXPECT_EQ(nullptr, buffer_);
+      EXPECT_EQ(0UL, buffer_size_);
+    }
+
+    void CloseBundle() override {
+      EXPECT_EQ(nullptr, buffer_);
+      EXPECT_EQ(consumed_, serialized_bytes_.size());
+    }
+
+   private:
+    void ReadBytes(uint8_t* data, size_t size) {
+      memcpy(data, serialized_bytes_.data() + consumed_, size);
+      consumed_ += size;
+    }
+
+    Isolate* isolate_;
+    const BundleSerializer& serializer_;
+    std::vector<uint8_t> serialized_bytes_;
+    uint8_t* buffer_;
+    size_t buffer_size_;
+    size_t consumed_;
   };
 
   ValueSerializer::Delegate* GetSerializerDelegate() override {
@@ -2500,6 +2673,8 @@ class ValueSerializerTestWithWasm : public ValueSerializerTest {
   ValueDeserializer::Delegate* current_deserializer_delegate_ = nullptr;
   ThrowingSerializer throwing_serializer_;
   ValueDeserializer::Delegate default_deserializer_;
+  BundleSerializer bundle_serializer_;
+  BundleDeserializer bundle_deserializer_;
 };
 
 bool ValueSerializerTestWithWasm::g_saved_flag = false;
@@ -2583,6 +2758,15 @@ TEST_F(ValueSerializerTestWithWasm, ComplexObjectWithManyTransfer) {
 
 TEST_F(ValueSerializerTestWithWasm, ComplexObjectWithManyInline) {
   SetExpectInlineWasm(true);
+  Local<Value> value = RoundTripTest(GetComplexObjectWithMany());
+  VerifyComplexObject(value);
+  ExpectScriptTrue("result.mod1 != result.mod2");
+}
+
+TEST_F(ValueSerializerTestWithWasm, ComplexObjectWithManyBundle) {
+  SetExpectInlineWasm(true);
+  EnableBundleSerialization();
+  EnableBundleDeserialization();
   Local<Value> value = RoundTripTest(GetComplexObjectWithMany());
   VerifyComplexObject(value);
   ExpectScriptTrue("result.mod1 != result.mod2");

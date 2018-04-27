@@ -144,6 +144,7 @@ enum class SerializationTag : uint8_t {
   // If encodingType == 'y' (raw bytes):
   //  wasmWireByteLength:uint32_t, then raw data
   //  compiledDataLength:uint32_t, then raw data
+  // If encodingType == 'z' then serialzation is handle externally.
   kWasmModule = 'W',
   // A wasm module object transfer. next value is its index.
   kWasmModuleTransfer = 'w',
@@ -174,6 +175,7 @@ enum class ArrayBufferViewTag : uint8_t {
 
 enum class WasmEncodingTag : uint8_t {
   kRawBytes = 'y',
+  kBundle = 'z',
 };
 
 }  // namespace
@@ -872,11 +874,26 @@ Maybe<bool> ValueSerializer::WriteWasmModule(Handle<WasmModuleObject> object) {
     }
   }
 
-  Handle<WasmCompiledModule> compiled_part(object->compiled_module(), isolate_);
-  WasmEncodingTag encoding_tag = WasmEncodingTag::kRawBytes;
   WriteTag(SerializationTag::kWasmModule);
+  Handle<WasmCompiledModule> compiled_part(object->compiled_module(), isolate_);
+
+  if (delegate_) {
+    // First try to use the delegate to serialize the WASM module as a bundle.
+    if (wasm::SerializeNativeModule(isolate_, compiled_part, delegate_)) {
+      // Don't write encoding tag unless external serialization succeeds. The
+      // embedder will have already serialized the bundle externally.
+      WasmEncodingTag encoding_tag = WasmEncodingTag::kBundle;
+      WriteRawBytes(&encoding_tag, sizeof(encoding_tag));
+      return ThrowIfOutOfMemory();
+    }
+    // Fall through and serialize in-line.
+  }
+
+  // No delegate, or it can't handle bundles.
+  WasmEncodingTag encoding_tag = WasmEncodingTag::kRawBytes;
   WriteRawBytes(&encoding_tag, sizeof(encoding_tag));
 
+  // Write wire bytes.
   Handle<String> wire_bytes(compiled_part->shared()->module_bytes(), isolate_);
   int wire_bytes_length = wire_bytes->length();
   WriteVarint<uint32_t>(wire_bytes_length);
@@ -1760,42 +1777,57 @@ MaybeHandle<JSObject> ValueDeserializer::ReadWasmModule() {
     return MaybeHandle<JSObject>();
   }
 
-  Vector<const uint8_t> encoding_tag;
-  if (!ReadRawBytes(sizeof(WasmEncodingTag)).To(&encoding_tag) ||
-      encoding_tag[0] != static_cast<uint8_t>(WasmEncodingTag::kRawBytes)) {
-    return MaybeHandle<JSObject>();
-  }
-
-  // Extract the data from the buffer: wasm wire bytes, followed by V8 compiled
-  // script data.
-  static_assert(sizeof(int) <= sizeof(uint32_t),
-                "max int must fit in uint32_t");
-  const uint32_t max_valid_size = std::numeric_limits<int>::max();
-  uint32_t wire_bytes_length = 0;
-  Vector<const uint8_t> wire_bytes;
-  uint32_t compiled_bytes_length = 0;
-  Vector<const uint8_t> compiled_bytes;
-  if (!ReadVarint<uint32_t>().To(&wire_bytes_length) ||
-      wire_bytes_length > max_valid_size ||
-      !ReadRawBytes(wire_bytes_length).To(&wire_bytes) ||
-      !ReadVarint<uint32_t>().To(&compiled_bytes_length) ||
-      compiled_bytes_length > max_valid_size ||
-      !ReadRawBytes(compiled_bytes_length).To(&compiled_bytes)) {
-    return MaybeHandle<JSObject>();
-  }
-
-  // Try to deserialize the compiled module first.
   Handle<WasmCompiledModule> compiled_module;
   MaybeHandle<JSObject> result;
-  if (wasm::DeserializeNativeModule(isolate_, compiled_bytes, wire_bytes)
-          .ToHandle(&compiled_module)) {
-    result = WasmModuleObject::New(isolate_, compiled_module);
+
+  Vector<const uint8_t> raw_encoding_tag;
+  if (!ReadRawBytes(sizeof(WasmEncodingTag)).To(&raw_encoding_tag)) {
+    return result;
   }
-  if (result.is_null()) {
-    wasm::ErrorThrower thrower(isolate_, "ValueDeserializer::ReadWasmModule");
-    result = isolate_->wasm_engine()->SyncCompile(
-        isolate_, &thrower, wasm::ModuleWireBytes(wire_bytes));
+
+  WasmEncodingTag encoding_tag =
+      static_cast<WasmEncodingTag>(raw_encoding_tag[0]);
+  if (encoding_tag == WasmEncodingTag::kBundle) {
+    if (delegate_) {
+      if (wasm::DeserializeNativeModule(isolate_, delegate_)
+              .ToHandle(&compiled_module)) {
+        result = WasmModuleObject::New(isolate_, compiled_module);
+      }
+    }
+  } else if (encoding_tag == WasmEncodingTag::kRawBytes) {
+    // Extract the data from the buffer: wasm wire bytes, followed by V8
+    // compiled bytes.
+    static_assert(sizeof(int) <= sizeof(uint32_t),
+                  "max int must fit in uint32_t");
+    const uint32_t max_valid_size = std::numeric_limits<int>::max();
+    uint32_t wire_bytes_length = 0;
+    Vector<const uint8_t> wire_bytes;
+    if (!ReadVarint<uint32_t>().To(&wire_bytes_length) ||
+        wire_bytes_length > max_valid_size ||
+        !ReadRawBytes(wire_bytes_length).To(&wire_bytes)) {
+      return MaybeHandle<JSObject>();
+    }
+
+    uint32_t compiled_bytes_length = 0;
+    Vector<const uint8_t> compiled_bytes;
+    if (!ReadVarint<uint32_t>().To(&compiled_bytes_length) ||
+        compiled_bytes_length > max_valid_size ||
+        !ReadRawBytes(compiled_bytes_length).To(&compiled_bytes)) {
+      return MaybeHandle<JSObject>();
+    }
+
+    if (wasm::DeserializeNativeModule(isolate_, compiled_bytes, wire_bytes)
+            .ToHandle(&compiled_module)) {
+      result = WasmModuleObject::New(isolate_, compiled_module);
+    }
+
+    if (result.is_null()) {
+      wasm::ErrorThrower thrower(isolate_, "ValueDeserializer::ReadWasmModule");
+      result = isolate_->wasm_engine()->SyncCompile(
+          isolate_, &thrower, wasm::ModuleWireBytes(wire_bytes));
+    }
   }
+
   uint32_t id = next_id_++;
   if (!result.is_null()) {
     AddObjectWithID(id, result.ToHandleChecked());
