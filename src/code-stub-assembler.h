@@ -70,6 +70,7 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(Tuple3Map, tuple3_map, Tuple3Map)                                      \
   V(UndefinedValue, undefined_value, Undefined)                            \
   V(WeakCellMap, weak_cell_map, WeakCellMap)                               \
+  V(WeakFixedArrayMap, weak_fixed_array_map, WeakFixedArrayMap)            \
   V(SharedFunctionInfoMap, shared_function_info_map, SharedFunctionInfoMap)
 
 // Returned from IteratorBuiltinsAssembler::GetIterator(). Struct is declared
@@ -585,6 +586,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   TNode<IntPtrT> LoadAndUntagFixedArrayBaseLength(
       SloppyTNode<FixedArrayBase> array);
   // Load the length of a WeakFixedArray.
+  TNode<Smi> LoadWeakFixedArrayLength(SloppyTNode<WeakFixedArray> array);
+  // Load the length of a WeakFixedArray.
   TNode<IntPtrT> LoadAndUntagWeakFixedArrayLength(
       SloppyTNode<WeakFixedArray> array);
   // Load the bit field of a Map.
@@ -661,10 +664,28 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   void DispatchMaybeObject(TNode<MaybeObject> maybe_object, Label* if_smi,
                            Label* if_cleared, Label* if_weak, Label* if_strong,
                            TVariable<Object>* extracted);
-  TNode<BoolT> IsStrongHeapObject(TNode<MaybeObject> value);
-  TNode<HeapObject> GetHeapObject(TNode<MaybeObject> value);
-  TNode<HeapObject> ToStrongHeapObject(TNode<MaybeObject> value);
-  TNode<Object> ToStrongHeapObjectOrSmi(TNode<MaybeObject> value);
+  // See MaybeObject for semantics of these functions.
+  TNode<BoolT> IsStrongHeapObject(SloppyTNode<MaybeObject> value);
+  // This variant is for overzealous checking.
+  TNode<BoolT> IsStrongHeapObject(TNode<Object> value);
+  TNode<BoolT> IsWeakOrClearedHeapObject(SloppyTNode<MaybeObject> value);
+  // IsObject == true when the MaybeObject is a strong HeapObject or a smi.
+  TNode<BoolT> IsObject(SloppyTNode<MaybeObject> value);
+
+  TNode<HeapObject> GetHeapObject(SloppyTNode<MaybeObject> value);
+  TNode<HeapObject> ToStrongHeapObject(SloppyTNode<MaybeObject> value);
+  TNode<Object> ToObject(SloppyTNode<MaybeObject> value);
+
+  // Removes the weak bit + asserts it was set.
+  TNode<HeapObject> ToWeakHeapObject(SloppyTNode<MaybeObject> value);
+
+  // Removes the weak bit (if present)
+  TNode<Object> ToWeakHeapObjectUnchecked(SloppyTNode<MaybeObject> value);
+
+  TNode<BoolT> IsClearedWeakHeapObject(SloppyTNode<MaybeObject> value);
+  TNode<BoolT> IsNotClearedWeakHeapObject(SloppyTNode<MaybeObject> value);
+
+  TNode<MaybeObject> MakeWeak(SloppyTNode<HeapObject> value);
 
   // Load an array element from a FixedArray / WeakFixedArray.
   TNode<MaybeObject> LoadArrayElement(
@@ -723,6 +744,20 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
         object, IntPtrConstant(index), additional_offset, INTPTR_PARAMETERS);
   }
 
+  // Load an array element from a WeakFixedArray.
+  TNode<MaybeObject> LoadWeakFixedArrayElement(
+      SloppyTNode<Object> object, Node* index, int additional_offset = 0,
+      ParameterMode parameter_mode = INTPTR_PARAMETERS,
+      LoadSensitivity needs_poisoning = LoadSensitivity::kSafe);
+
+  TNode<MaybeObject> LoadWeakFixedArrayElement(
+      SloppyTNode<Object> object, int index, int additional_offset = 0,
+      LoadSensitivity needs_poisoning = LoadSensitivity::kSafe) {
+    return LoadWeakFixedArrayElement(object, IntPtrConstant(index),
+                                     additional_offset, INTPTR_PARAMETERS,
+                                     needs_poisoning);
+  }
+
   // Load an array element from a FixedDoubleArray.
   Node* LoadFixedDoubleArrayElement(
       Node* object, Node* index, MachineType machine_type,
@@ -731,7 +766,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
       Label* if_hole = nullptr);
 
   // Load a feedback slot from a FeedbackVector.
-  TNode<Object> LoadFeedbackVectorSlot(
+  TNode<MaybeObject> LoadFeedbackVectorSlot(
       Node* object, Node* index, int additional_offset = 0,
       ParameterMode parameter_mode = INTPTR_PARAMETERS);
 
@@ -1377,6 +1412,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* IsSymbol(Node* object);
   Node* IsUndetectableMap(Node* map);
   Node* IsWeakCell(Node* object);
+  Node* IsWeakFixedArraySubclass(Node* object);
   Node* IsZeroOrContext(Node* object);
 
   Node* IsNotWeakFixedArraySubclass(Node* object);
@@ -2216,6 +2252,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   inline void Print(SloppyTNode<Object> tagged_value) {
     return Print(nullptr, tagged_value);
   }
+  inline void Print(TNode<MaybeObject> tagged_value) {
+    return Print(nullptr, tagged_value);
+  }
 
   template <class... TArgs>
   Node* MakeTypeError(MessageTemplate::Template message, Node* context,
@@ -2304,10 +2343,6 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
 
   void InitializeFunctionContext(Node* native_context, Node* context,
                                  int slots);
-
-  void AssertIsStrongHeapObject(SloppyTNode<MaybeObject> object);
-  void AssertIsStrongHeapObjectOrSmi(SloppyTNode<MaybeObject> object);
-  void AssertIsStrongHeapObject(SloppyTNode<HeapObject> object);
 
  private:
   friend class CodeStubArguments;
