@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a543431_7fa194ba",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-27T07:34:53Z",
+      "side": 1,
+      "message": "Since fail and crash are the same in cctest, I\u0027d rather skip. This will not give any signal otherwise.\n\nPlease limit this to native arm, e.g.:\nhttps://cs.chromium.org/chromium/src/v8/test/mjsunit/mjsunit.status?q\u003dmjsunit.stat\u0026sq\u003dpackage:chromium\u0026l\u003d765",
+      "revId": "dc068bffcf9e268bd232cc1b9a28296294e228d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
