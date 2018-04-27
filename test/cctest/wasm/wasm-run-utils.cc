@@ -53,7 +53,7 @@ TestingModuleBuilder::TestingModuleBuilder(
     auto wasm_to_js_wrapper = native_module_->AddCodeCopy(
         code, wasm::WasmCode::kWasmToJsWrapper, maybe_import_index);
 
-    ImportedFunctionEntry(*instance_object_, maybe_import_index)
+    ImportedFunctionEntry(instance_object_, maybe_import_index)
         .set(*maybe_import->js_function, wasm_to_js_wrapper);
   }
 
@@ -171,8 +171,7 @@ void TestingModuleBuilder::PopulateIndirectFunctionTable() {
       WasmFunction& function = test_module_->functions[table.values[j]];
       int sig_id = test_module_->signature_map.Find(function.sig);
       auto wasm_code = native_module_->GetCode(function.func_index);
-      IndirectFunctionTableEntry(*instance, j)
-          .set(sig_id, *instance, wasm_code);
+      IndirectFunctionTableEntry(instance, j).set(sig_id, *instance, wasm_code);
     }
   }
 }
