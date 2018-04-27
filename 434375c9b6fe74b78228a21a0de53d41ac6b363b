@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93bbdbc4_9d244577",
+        "filename": "src/compiler/types.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-04-27T10:54:42Z",
+      "side": 1,
+      "message": "Same as above for this and the next few functions. Do we have to change a lot of call-sites of these functions if we made the return type const? If so I\u0027m OK with it as is.",
+      "range": {
+        "startLine": 1092,
+        "startChar": 24,
+        "endLine": 1092,
+        "endChar": 38
+      },
+      "revId": "434375c9b6fe74b78228a21a0de53d41ac6b363b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d725a84_82d44035",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-04-27T10:54:42Z",
+      "side": 1,
+      "message": "Are we morally losing a const qualifier here? Is this uses to alter the underlying TypeBase object?",
+      "range": {
+        "startLine": 477,
+        "startChar": 25,
+        "endLine": 477,
+        "endChar": 30
+      },
+      "revId": "434375c9b6fe74b78228a21a0de53d41ac6b363b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f30a9c3a_6628fd66",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-04-27T10:54:42Z",
+      "side": 1,
+      "message": "Could we have a comment what this encodes?",
+      "revId": "434375c9b6fe74b78228a21a0de53d41ac6b363b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
