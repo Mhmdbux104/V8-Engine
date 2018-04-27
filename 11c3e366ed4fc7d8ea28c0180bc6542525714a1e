@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30f58c9a_273cdc85",
+        "filename": "test/message/mjsunit/fail/assert-promise-result-rejects-empty.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-27T16:06:54Z",
+      "side": 1,
+      "message": "Wouldn\u0027t you want to store the reject function, then call assertPromiseResult, then call reject?",
+      "revId": "11c3e366ed4fc7d8ea28c0180bc6542525714a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d62ff56_24e4ba57",
+        "filename": "test/message/mjsunit/success/assert-promise-result-resolves-empty.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-27T16:06:54Z",
+      "side": 1,
+      "message": "Same here: store the resolve function, then call assertPromiseResult, then resolve it?",
+      "revId": "11c3e366ed4fc7d8ea28c0180bc6542525714a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c69ea30c_469bf1fb",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-27T16:06:54Z",
+      "side": 1,
+      "message": "you could actually just store \"String(new Error().stack)\".",
+      "revId": "11c3e366ed4fc7d8ea28c0180bc6542525714a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "230a25e9_01ebaff2",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-27T16:06:54Z",
+      "side": 1,
+      "message": "Missing indentation (2 spaces) here.",
+      "revId": "11c3e366ed4fc7d8ea28c0180bc6542525714a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "899a4642_0ce11568",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-27T16:06:54Z",
+      "side": 1,
+      "message": "Why not like before: \"if (!fail) fail \u003d e \u003d\u003e {throw e;};\", somewhere near the beginning of this function?",
+      "revId": "11c3e366ed4fc7d8ea28c0180bc6542525714a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
