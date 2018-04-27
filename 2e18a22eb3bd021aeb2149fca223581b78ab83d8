@@ -34,6 +34,24 @@
       "revId": "2e18a22eb3bd021aeb2149fca223581b78ab83d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07ffb02e_29635832",
+        "filename": "src/trap-handler/handler-outside-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2018-04-27T21:58:28Z",
+      "side": 1,
+      "message": "Ok, sgtm",
+      "parentUuid": "4c15b444_c0ed079c",
+      "revId": "2e18a22eb3bd021aeb2149fca223581b78ab83d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
