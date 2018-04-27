@@ -52,6 +52,24 @@
       "revId": "00627321b627cff8fb03c7b02fcbad37fa03a482",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6531245_2d742f59",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-04-27T17:12:11Z",
+      "side": 1,
+      "message": "You\u0027re right. I\u0027ll take out the copying for now, and try to avoid this extra copy when we switch to the streaming API.",
+      "parentUuid": "ca1043ca_fa2b2233",
+      "revId": "00627321b627cff8fb03c7b02fcbad37fa03a482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
