@@ -34,6 +34,24 @@
       "revId": "00627321b627cff8fb03c7b02fcbad37fa03a482",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca1043ca_fa2b2233",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-27T14:01:16Z",
+      "side": 1,
+      "message": "That what I also thought, but then I don\u0027t see any RelocIterator being created on the original byte buffer. We are always using the copy we are creating inside the NativeModule anyway.",
+      "parentUuid": "850b72e9_3f2a90fb",
+      "revId": "00627321b627cff8fb03c7b02fcbad37fa03a482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
