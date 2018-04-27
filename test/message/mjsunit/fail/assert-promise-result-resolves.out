@@ -1,0 +1,13 @@
+test/mjsunit/mjsunit.js:{NUMBER}: Error
+              throw concatenateErrors(error_for_stack, e);
+              ^
+Error
+    at assertPromiseResult (test/mjsunit/mjsunit.js:{NUMBER}:{NUMBER})
+    at *%(basename)s:9:1
+
+Error
+    at _ *%(basename)s:10:39)
+    at promise.then.result (test/mjsunit/mjsunit.js:{NUMBER}:{NUMBER})
+
+
+
