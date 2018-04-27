@@ -340,7 +340,7 @@ KNOWN_OBJECTS = {
   ("OLD_SPACE", 0x027a1): "ArrayIteratorProtector",
   ("OLD_SPACE", 0x027c9): "ArrayBufferNeuteringProtector",
   ("OLD_SPACE", 0x02851): "InfinityValue",
-  ("OLD_SPACE", 0x02861): "MinusZeroValue",
+  ("OLD_SPACE", 0x101c1): "SelfReferenceMarker",
   ("OLD_SPACE", 0x02871): "MinusInfinityValue",
 }
 
