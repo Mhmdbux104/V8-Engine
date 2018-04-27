@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34bc38b4_0b9174e1",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18576,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-04-27T13:31:43Z",
+      "side": 1,
+      "message": "nit: byte* \u003d\u003e Address",
+      "revId": "be5c7ac4b858bc7540460bc7706f9b15f86fbddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92539f04_382d2584",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-04-27T13:31:43Z",
+      "side": 1,
+      "message": "nit: *Offset methods should probably return ints",
+      "revId": "be5c7ac4b858bc7540460bc7706f9b15f86fbddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10f1e53b_820ae8f7",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-04-27T13:31:43Z",
+      "side": 1,
+      "message": "I think this should not return an Address, see GetInObjectPropertyOffset",
+      "revId": "be5c7ac4b858bc7540460bc7706f9b15f86fbddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
