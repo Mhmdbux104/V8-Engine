@@ -34,6 +34,8 @@ using ValueType = MachineRepresentation;
 using FunctionSig = Signature<ValueType>;
 }  // namespace wasm
 
+namespace debug {}
+
 class WasmCompiledModule;
 class WasmDebugInfo;
 class WasmInstanceObject;
