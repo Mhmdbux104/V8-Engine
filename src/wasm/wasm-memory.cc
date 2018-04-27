@@ -104,7 +104,9 @@ bool WasmMemoryTracker::ReserveAddressSpace(size_t num_bytes) {
 // regions, which is currently only supported on 64-bit systems. On other
 // platforms, we always fall back on bounds checks.
 #if V8_TARGET_ARCH_64_BIT
-  constexpr size_t kAddressSpaceLimit = 0x10000000000L;  // 1 TiB
+  // We set the limit to 1 TiB + 4 GiB so that there is room for mini-guards
+  // once we fill eveything up with full-sized guard regions.
+  constexpr size_t kAddressSpaceLimit = 0x10100000000L;  // 1 TiB + 4 GiB
 #else
   constexpr size_t kAddressSpaceLimit = 0x80000000;  // 2 GiB
 #endif
@@ -189,6 +191,21 @@ bool WasmMemoryTracker::IsWasmMemory(const void* buffer_start) {
   return allocations_.find(buffer_start) != allocations_.end();
 }
 
+bool WasmMemoryTracker::HasFullGuardRegions(const void* buffer_start) {
+  base::LockGuard<base::Mutex> scope_lock(&mutex_);
+  const auto allocation = allocations_.find(buffer_start);
+
+  if (allocation == allocations_.end()) {
+    return false;
+  }
+
+  Address start = reinterpret_cast<Address>(buffer_start);
+  Address limit =
+      reinterpret_cast<Address>(allocation->second.allocation_base) +
+      allocation->second.allocation_length;
+  return start + kWasmMaxHeapOffset < limit;
+}
+
 void* WasmMemoryTracker::GetEmptyBackingStore(void** allocation_base,
                                               size_t* allocation_length,
                                               Heap* heap) {
@@ -260,7 +277,7 @@ Handle<JSArrayBuffer> SetupArrayBuffer(Isolate* isolate, void* backing_store,
 }
 
 MaybeHandle<JSArrayBuffer> NewArrayBuffer(Isolate* isolate, size_t size,
-                                          bool require_guard_regions,
+                                          bool try_enable_full_guard_regions,
                                           SharedFlag shared) {
   // Check against kMaxInt, since the byte length is stored as int in the
   // JSArrayBuffer. Note that wasm_max_mem_pages can be raised from the command
@@ -276,13 +293,23 @@ MaybeHandle<JSArrayBuffer> NewArrayBuffer(Isolate* isolate, size_t size,
   void* allocation_base = nullptr;
   size_t allocation_length = 0;
 
-  void* memory =
-      (size == 0)
-          ? memory_tracker->GetEmptyBackingStore(
-                &allocation_base, &allocation_length, isolate->heap())
-          : TryAllocateBackingStore(memory_tracker, isolate->heap(), size,
-                                    require_guard_regions, &allocation_base,
-                                    &allocation_length);
+  void* memory;
+
+  if (size == 0) {
+    memory = memory_tracker->GetEmptyBackingStore(
+        &allocation_base, &allocation_length, isolate->heap());
+  } else {
+    memory = TryAllocateBackingStore(memory_tracker, isolate->heap(), size,
+                                     try_enable_full_guard_regions,
+                                     &allocation_base, &allocation_length);
+    if (memory == nullptr && try_enable_full_guard_regions) {
+      // If we failed to allocate with full guard regions, fall back on
+      // mini-guards.
+      memory =
+          TryAllocateBackingStore(memory_tracker, isolate->heap(), size, false,
+                                  &allocation_base, &allocation_length);
+    }
+  }
 
   if (size > 0 && memory == nullptr) return {};
 
