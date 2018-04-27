@@ -16,6 +16,24 @@
       "revId": "39e09f355c30082062638efb7eb609ca1dcdba3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe1c7512_4bcc136d",
+        "filename": "infra/testing/tryserver.v8.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-04-27T15:25:38Z",
+      "side": 1,
+      "message": "I\u0027d prefer sorting everywhere, i.e. a) at the level of builder names, b) at the level of test names, c) at the level of  params, i.e. {\u0027name\u0027: \u0027v8testing\u0027} comes before {\u0027name\u0027: \u0027v8testing\u0027, \u0027varient\u0027: \u0027extra\u0027}. The latter also requires consistent order in which these parameters are specified, e.g. name always comes first, variant second and shards last.\n\nYou mentioned offline that adding-up is not possible because swarming refuses to schedule an identical task, so I guess you\u0027ll have to make changes to recipe to ignore matching configs from builders.py before landing this.",
+      "parentUuid": "ded336f6_940a2383",
+      "revId": "39e09f355c30082062638efb7eb609ca1dcdba3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
