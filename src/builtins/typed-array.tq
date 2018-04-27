@@ -13,7 +13,7 @@ module typed_array {
   extern macro NumberIsNaN(Number): bit;
 
   macro CallCompareWithDetachedCheck(
-      context: Context, array: JSTypedArray, comparefn: Callable, a: Object,
+      context: Context, array: JSTypedArray, comparefn: JSReceiver, a: Object,
       b: Object): Number labels Detached {
     // a. Let v be ? ToNumber(? Call(comparefn, undefined, x, y)).
     let v: Number =
@@ -47,7 +47,7 @@ module typed_array {
   // InsertionSort is used for smaller arrays.
   macro TypedArrayInsertionSort(
       context: Context, array: JSTypedArray, kind: ElementsKind, from_arg: Smi,
-      to_arg: Smi, comparefn: Callable)
+      to_arg: Smi, comparefn: JSReceiver)
   labels Detached {
     let from: Smi = from_arg;
     let to: Smi = to_arg;
@@ -75,7 +75,7 @@ module typed_array {
 
   macro TypedArrayQuickSortImpl(
       context: Context, array: JSTypedArray, kind: ElementsKind, from_arg: Smi,
-      to_arg: Smi, comparefn: Callable)
+      to_arg: Smi, comparefn: JSReceiver)
   labels Detached {
     let from: Smi = from_arg;
     let to: Smi = to_arg;
@@ -206,7 +206,7 @@ module typed_array {
 
   builtin TypedArrayQuickSort(
       context: Context, array: JSTypedArray, from: Smi, to: Smi,
-      comparefn: Callable): JSTypedArray {
+      comparefn: JSReceiver): JSTypedArray {
     let element_kind: int32 = array.elements_kind;
 
     try {
@@ -291,8 +291,8 @@ module typed_array {
     let len: Smi = array.length;
 
     try {
-      let comparefn: Callable =
-          cast<Callable>(comparefn_obj) otherwise CastError;
+      let comparefn: JSReceiver =
+          cast<JSReceiver>(comparefn_obj) otherwise CastError;
       TypedArrayQuickSort(context, array, 0, len, comparefn);
     }
     label CastError {
