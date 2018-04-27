@@ -4216,11 +4216,9 @@ void TurboAssembler::Jump(Handle<Code> code, RelocInfo::Mode rmode,
   DCHECK(RelocInfo::IsCodeTarget(rmode));
 #ifdef V8_EMBEDDED_BUILTINS
   if (root_array_available_ && isolate()->ShouldLoadConstantsFromRootList()) {
-    UseScratchRegisterScope temps(this);
-    Register scratch = temps.Acquire();
-    LookupConstant(scratch, code);
-    Daddu(scratch, scratch, Operand(Code::kHeaderSize - kHeapObjectTag));
-    Jump(scratch, cond, rs, rt, bd);
+    LookupConstant(t9, code);
+    Daddu(t9, t9, Operand(Code::kHeaderSize - kHeapObjectTag));
+    Jump(t9, cond, rs, rt, bd);
     return;
   }
 #endif  // V8_EMBEDDED_BUILTINS
@@ -4309,11 +4307,9 @@ void TurboAssembler::Call(Handle<Code> code, RelocInfo::Mode rmode,
   BlockTrampolinePoolScope block_trampoline_pool(this);
 #ifdef V8_EMBEDDED_BUILTINS
   if (root_array_available_ && isolate()->ShouldLoadConstantsFromRootList()) {
-    UseScratchRegisterScope temps(this);
-    Register scratch = temps.Acquire();
-    LookupConstant(scratch, code);
-    Daddu(scratch, scratch, Operand(Code::kHeaderSize - kHeapObjectTag));
-    Call(scratch, cond, rs, rt, bd);
+    LookupConstant(t9, code);
+    Daddu(t9, t9, Operand(Code::kHeaderSize - kHeapObjectTag));
+    Call(t9, cond, rs, rt, bd);
     return;
   }
 #endif  // V8_EMBEDDED_BUILTINS
@@ -5131,7 +5127,7 @@ void TurboAssembler::EnterFrame(StackFrame::Type type) {
   Sd(t9, MemOperand(sp, stack_offset));
   if (type == StackFrame::INTERNAL) {
     DCHECK_EQ(stack_offset, kPointerSize);
-    li(t9, Operand(CodeObject()));
+    li(t9, CodeObject());
     Sd(t9, MemOperand(sp, 0));
   } else {
     DCHECK_EQ(stack_offset, 0);
