@@ -2749,6 +2749,18 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
           static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
     }
 
+    {  // --- N u m b e r F o r m a t F o r m a t T o P a r t s
+      Handle<JSObject> number_format_prototype(JSObject::cast(
+          native_context()->intl_number_format_function()->prototype()));
+      Handle<String> name = factory->InternalizeUtf8String("formatToParts");
+      InstallFunction(
+          number_format_prototype,
+          SimpleCreateFunction(isolate, name,
+                               Builtins::kNumberFormatPrototypeFormatToParts, 1,
+                               false),
+          name);
+    }
+
     {
       Handle<JSFunction> collator_constructor =
           InstallFunction(intl, "Collator", JS_OBJECT_TYPE, Collator::kSize, 0,
@@ -4090,6 +4102,16 @@ void Bootstrapper::ExportFromRuntime(Isolate* isolate,
     JSObject::AddProperty(plural_rules_prototype, factory->constructor_string(),
                           plural_rules_constructor, DONT_ENUM);
     native_context->set_intl_plural_rules_function(*plural_rules_constructor);
+
+    Handle<JSFunction> plural_rules(
+        native_context->intl_plural_rules_function());
+    Handle<JSObject> intl = Handle<JSObject>::cast(
+        JSReceiver::GetProperty(
+            Handle<JSReceiver>(native_context->global_object()),
+            factory->InternalizeUtf8String("Intl"))
+            .ToHandleChecked());
+    JSObject::AddProperty(intl, factory->InternalizeUtf8String("PluralRules"),
+                          plural_rules, DONT_ENUM);
   }
 #endif  // V8_INTL_SUPPORT
 }
@@ -4385,36 +4407,6 @@ void Genesis::InitializeGlobal_harmony_bigint() {
   SimpleInstallFunction(dataview_prototype, "setBigUint64",
                         Builtins::kDataViewPrototypeSetBigUint64, 2, false);
 }
-
-#ifdef V8_INTL_SUPPORT
-
-void Genesis::InitializeGlobal_harmony_number_format_to_parts() {
-  if (!FLAG_harmony_number_format_to_parts) return;
-  Handle<JSObject> number_format_prototype(JSObject::cast(
-      native_context()->intl_number_format_function()->prototype()));
-  Handle<String> name = factory()->InternalizeUtf8String("formatToParts");
-  InstallFunction(number_format_prototype,
-                  SimpleCreateFunction(
-                      isolate(), name,
-                      Builtins::kNumberFormatPrototypeFormatToParts, 1, false),
-                  name);
-}
-
-void Genesis::InitializeGlobal_harmony_plural_rules() {
-  if (!FLAG_harmony_plural_rules) return;
-
-  Handle<JSFunction> plural_rules(
-      native_context()->intl_plural_rules_function());
-  Handle<JSObject> intl = Handle<JSObject>::cast(
-      JSReceiver::GetProperty(
-          Handle<JSReceiver>(native_context()->global_object()),
-          factory()->InternalizeUtf8String("Intl"))
-          .ToHandleChecked());
-  JSObject::AddProperty(intl, factory()->InternalizeUtf8String("PluralRules"),
-                        plural_rules, DONT_ENUM);
-}
-
-#endif  // V8_INTL_SUPPORT
 
 Handle<JSFunction> Genesis::CreateArrayBuffer(
     Handle<String> name, ArrayBufferKind array_buffer_kind) {
