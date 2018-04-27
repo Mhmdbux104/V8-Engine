@@ -193,12 +193,7 @@ var prettyPrinted;
   var ArrayPrototypeJoin = Array.prototype.join;
   var ArrayPrototypeMap = Array.prototype.map;
   var ArrayPrototypePush = Array.prototype.push;
-
-  var BigIntPrototypeValueOf;
-  // TODO(neis): Remove try-catch once BigInts are enabled by default.
-  try {
-    BigIntPrototypeValueOf = BigInt.prototype.valueOf;
-  } catch(e) {}
+  var BigIntPrototypeValueOf = BigInt.prototype.valueOf;
 
   function classOf(object) {
     // Argument must not be null or undefined.
