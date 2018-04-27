@@ -2,47 +2,25 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-var SelectionBroker = function() {
-  this.brokers = [];
-  this.dispatching = false;
-  this.lastDispatchingHandler = null;
-  this.nodePositionMap = [];
-  this.sortedPositionList = [];
-  this.positionNodeMap = [];
-};
+class SelectionBroker {
+  constructor(sourceResolver) {
+    this.brokers = [];
+    this.dispatching = false;
+    this.sourceResolver = sourceResolver;
+  };
 
-SelectionBroker.prototype.addSelectionHandler = function(handler) {
-  this.brokers.push(handler);
-}
-
-SelectionBroker.prototype.setNodePositionMap = function(map) {
-  let broker = this;
-  if (!map) return;
-  broker.nodePositionMap = map;
-  broker.positionNodeMap = [];
-  broker.sortedPositionList = [];
-  let next = 0;
-  for (let i in broker.nodePositionMap) {
-    broker.sortedPositionList[next] = Number(broker.nodePositionMap[i]);
-    broker.positionNodeMap[next++] = i;
+  addSelectionHandler(handler) {
+    this.brokers.push(handler);
   }
-  broker.sortedPositionList = sortUnique(broker.sortedPositionList,
-                                       function(a,b) { return a - b; });
-  this.positionNodeMap.sort(function(a,b) {
-    let result = broker.nodePositionMap[a] - broker.nodePositionMap[b];
-    if (result != 0) return result;
-    return a - b;
-  });
-}
 
-SelectionBroker.prototype.select = function(from, locations, selected) {
-  let broker = this;
-  if (!broker.dispatching) {
-    broker.lastDispatchingHandler = from;
+  broadcastSelect(from, locations, selected) {
+    let broker = this;
+    if (broker.dispatching) return;
+    console.log("broadcastSelect", from, locations, selected)
     try {
       broker.dispatching = true;
-      let enrichLocations = function(locations) {
-        result = [];
+      let enrichLocations = function (locations) {
+        let result = [];
         for (let location of locations) {
           let newLocation = {};
           if (location.pos_start != undefined) {
@@ -57,15 +35,26 @@ SelectionBroker.prototype.select = function(from, locations, selected) {
           if (location.block_id != undefined) {
             newLocation.block_id = location.block_id;
           }
-          if (newLocation.pos_start == undefined &&
-              newLocation.pos_end == undefined &&
-              newLocation.node_id != undefined) {
-            if (broker.nodePositionMap && broker.nodePositionMap[location.node_id]) {
-              newLocation.pos_start = broker.nodePositionMap[location.node_id];
-              newLocation.pos_end = location.pos_start + 1;
-            }
+          if (location.inliningId != undefined) {
+            newLocation.inliningId = location.inliningId;
           }
-          result.push(newLocation);
+          if (location.scriptOffset != undefined) {
+            newLocation.scriptOffset = location.scriptOffset;
+          }
+          if (newLocation.pos_start == undefined &&
+            newLocation.pos_end == undefined &&
+            newLocation.node_id != undefined) {
+            broker.sourceResolver.addRangeFromNodeId(newLocation);
+          }
+          if (!result.find((o) => {
+            return o.pos_start == newLocation.pos_start &&
+              o.pos_end == newLocation.pos_end &&
+              o.block_id == newLocation.block_id &&
+              o.inliningId == newLocation.inliningId &&
+              o.scriptOffset == newLocation.scriptOffset;
+          })) {
+            result.push(newLocation);
+          }
         }
         return result;
       }
@@ -80,14 +69,12 @@ SelectionBroker.prototype.select = function(from, locations, selected) {
       broker.dispatching = false;
     }
   }
-}
 
-SelectionBroker.prototype.clear = function(from) {
-  this.lastDispatchingHandler = null;
-  if (!this.dispatching) {
+  broadcastClear(from) {
+    if (this.dispatching) return;
     try {
       this.dispatching = true;
-      this.brokers.forEach(function(b) {
+      this.brokers.forEach(function (b) {
         if (b != from) {
           b.brokeredClear();
         }

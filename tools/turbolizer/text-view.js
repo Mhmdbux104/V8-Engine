@@ -16,7 +16,7 @@ class TextView extends View {
     view.nodeToLineMap = [];
     var selectionHandler = {
       clear: function() {
-        broker.clear(selectionHandler);
+        broker.broadcastClear(selectionHandler);
       },
       select: function(items, selected) {
         for (let i of items) {
@@ -26,11 +26,8 @@ class TextView extends View {
             i.classList.remove("selected");
           }
         }
-        broker.clear(selectionHandler);
-        broker.select(selectionHandler, view.getLocations(items), selected);
-      },
-      selectionDifference: function(span1, inclusive1, span2, inclusive2) {
-        return null;
+        broker.broadcastClear(selectionHandler);
+        broker.broadcastSelect(selectionHandler, view.getLocations(items), selected);
       },
       brokeredSelect: function(locations, selected) {
         view.selectLocations(locations, selected, true);
@@ -39,7 +36,7 @@ class TextView extends View {
         view.selection.clear();
       }
     };
-    view.selection = new Selection(selectionHandler);
+    view.selection = new Selection(sourcePositionToStringKey);
     broker.addSelectionHandler(selectionHandler);
   }
 
@@ -278,10 +275,6 @@ class TextView extends View {
 
   isScrollable() {
     return true;
-  }
-
-  detachSelection() {
-    return null;
   }
 
   lineLocation(li) {

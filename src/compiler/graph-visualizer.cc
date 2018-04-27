@@ -22,12 +22,127 @@
 #include "src/compiler/scheduler.h"
 #include "src/interpreter/bytecodes.h"
 #include "src/objects/script-inl.h"
+#include "src/objects/shared-function-info.h"
 #include "src/optimized-compilation-info.h"
 #include "src/ostreams.h"
 
 namespace v8 {
 namespace internal {
 namespace compiler {
+
+void PrintFunctionSource(std::ostream& os, int source_id,
+                         std::unique_ptr<char[]> function_name,
+                         Handle<Script> script, Isolate* isolate,
+                         Handle<SharedFunctionInfo> shared, bool with_key) {
+  if (with_key) os << "\"" << source_id << "\" : ";
+
+  os << "{ ";
+  os << "\"sourceId\": " << source_id;
+
+  if (!script.is_null() && !script->IsUndefined(isolate)) {
+    os << ", \"functionName\": \"" << function_name.get() << "\" ";
+    Object* source_name = script->name();
+    os << ", \"sourceName\": \"";
+    if (source_name->IsString()) {
+      os << String::cast(source_name)->ToCString().get();
+    }
+    os << "\"";
+    {
+      DisallowHeapAllocation no_allocation;
+      int start = shared->StartPosition();
+      int len = shared->EndPosition() - start;
+      os << ", \"startPosition\": " << start;
+      os << ", \"endPosition\": " << shared->EndPosition();
+      os << ", \"sourceText\": \"";
+      String::SubStringRange source(String::cast(script->source()), start, len);
+      for (const auto& c : source) {
+        os << AsEscapedUC16ForJSON(c);
+      }
+      os << "\"";
+    }
+  }
+  os << "}";
+}
+
+namespace {
+
+// Print function's source if it was not printed before.
+// Return a sequential id under which this function was printed.
+int PrintAndRecordFunctionSource(
+    std::ostream& os, Isolate* isolate,
+    std::vector<Handle<SharedFunctionInfo>>* printed,
+    Handle<SharedFunctionInfo> shared, bool use_minus_one = false) {
+  int source_id = -1;
+  if (!use_minus_one) {
+    for (unsigned i = 0; i < printed->size(); i++) {
+      if (printed->at(i).is_identical_to(shared)) {
+        return i;
+      }
+    }
+    source_id = static_cast<int>(printed->size());
+  }
+  printed->push_back(shared);
+
+  PrintFunctionSource(os, source_id, shared->DebugName()->ToCString(),
+                      handle(Script::cast(shared->script())), isolate, shared,
+                      true);
+
+  return source_id;
+}
+
+void PrintInlinedFunctionInfo(
+    std::ostream& os, OptimizedCompilationInfo* info, Isolate* isolate,
+    int source_id, int inlining_id,
+    const OptimizedCompilationInfo::InlinedFunctionHolder& h) {
+  os << "\"" << inlining_id << "\" : ";
+  os << "{ \"inliningId\" : " << inlining_id;
+  os << ", \"sourceId\" : " << source_id;
+  const SourcePosition position = h.position.position;
+  if (position.IsKnown()) {
+    os << ", \"inliningPosition\" : ";
+    os << "{ \"inliningId\" : " << position.InliningId();
+    os << ", \"scriptOffset\" : " << position.ScriptOffset() << "}";
+  }
+  os << "}";
+}
+
+// Print the source of all functions that participated in this optimizing
+// compilation. For inlined functions print source position of their inlining.
+
+}  // namespace
+
+void PrintAllSourceWithPositions(std::ostream& os,
+                                 OptimizedCompilationInfo* info,
+                                 Isolate* isolate) {
+  AllowDeferredHandleDereference allow_deference_for_print_code;
+
+  std::vector<Handle<SharedFunctionInfo>> printed;
+  printed.reserve(info->inlined_functions().size());
+  std::vector<int> source_ids;
+  source_ids.reserve(info->inlined_functions().size());
+
+  os << "\"sources\" : {";
+  PrintAndRecordFunctionSource(os, isolate, &printed, info->shared_info(),
+                               true);
+  const auto& inlined = info->inlined_functions();
+
+  for (unsigned id = 0; id < inlined.size(); id++) {
+    os << ", ";
+    const int source_id = PrintAndRecordFunctionSource(os, isolate, &printed,
+                                                       inlined[id].shared_info);
+    source_ids.push_back(source_id);
+  }
+  os << "}, ";
+  os << "\"inlinings\" : {";
+  bool need_comma = false;
+  for (unsigned id = 0; id < inlined.size(); id++) {
+    if (need_comma) os << ", ";
+    PrintInlinedFunctionInfo(os, info, isolate, source_ids[id], id,
+                             inlined[id]);
+    need_comma = true;
+  }
+  os << "}";
+}
 
 std::unique_ptr<char[]> GetVisualizerLogFileName(OptimizedCompilationInfo* info,
                                                  const char* phase,
@@ -157,7 +272,9 @@ class JSONGraphNodeWriter {
     }
     SourcePosition position = positions_->GetSourcePosition(node);
     if (position.IsKnown()) {
-      os_ << ",\"pos\":" << position.ScriptOffset();
+      os_ << ", \"sourcePosition\" : ";
+      os_ << "{ \"inliningId\" : " << position.InliningId();
+      os_ << ", \"scriptOffset\" : " << position.ScriptOffset() << "}";
     }
     os_ << ",\"opcode\":\"" << IrOpcode::Mnemonic(node->opcode()) << "\"";
     os_ << ",\"control\":" << (NodeProperties::IsControl(node) ? "true"
