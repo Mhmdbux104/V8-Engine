@@ -116,13 +116,6 @@ class ScheduleView extends TextView {
   }
 
   detachSelection() {
-    var selection = this.selection.detachSelection();
-    var s = new Set();
-    for (var i of selection) {
-      if (i.location.node_id != undefined && i.location.node_id > 0) {
-        s.add(i.location.node_id);
-      }
-    };
-    return s;
+    return this.selection.detachSelection();
   }
 }

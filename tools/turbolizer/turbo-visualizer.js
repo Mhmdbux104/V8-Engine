@@ -12,22 +12,22 @@ class Snapper {
     snapper.disassemblyExpand = d3.select("#" + DISASSEMBLY_EXPAND_ID);
     snapper.disassemblyCollapse = d3.select("#" + DISASSEMBLY_COLLAPSE_ID);
 
-    d3.select("#source-collapse").on("click", function(){
+    d3.select("#source-collapse").on("click", function () {
       resizer.snapper.toggleSourceExpanded();
     });
-    d3.select("#disassembly-collapse").on("click", function(){
+    d3.select("#disassembly-collapse").on("click", function () {
       resizer.snapper.toggleDisassemblyExpanded();
     });
   }
 
   getLastExpandedState(type, default_state) {
-    var state = window.sessionStorage.getItem("expandedState-"+type);
+    var state = window.sessionStorage.getItem("expandedState-" + type);
     if (state === null) return default_state;
     return state === 'true';
   }
 
   setLastExpandedState(type, state) {
-    window.sessionStorage.setItem("expandedState-"+type, state);
+    window.sessionStorage.setItem("expandedState-" + type, state);
   }
 
   toggleSourceExpanded() {
@@ -97,49 +97,49 @@ class Resizer {
     resizer.right = d3.select("#" + GENERATED_PANE_ID);
     resizer.resizer_left = d3.select('.resizer-left');
     resizer.resizer_right = d3.select('.resizer-right');
-    resizer.sep_left = resizer.client_width/3;
-    resizer.sep_right = resizer.client_width/3*2;
+    resizer.sep_left = resizer.client_width / 3;
+    resizer.sep_right = resizer.client_width / 3 * 2;
     resizer.sep_left_snap = 0;
     resizer.sep_right_snap = 0;
     // Offset to prevent resizers from sliding slightly over one another.
     resizer.sep_width_offset = 7;
 
     let dragResizeLeft = d3.behavior.drag()
-      .on('drag', function() {
+      .on('drag', function () {
         let x = d3.mouse(this.parentElement)[0];
-        resizer.sep_left = Math.min(Math.max(0,x), resizer.sep_right-resizer.sep_width_offset);
+        resizer.sep_left = Math.min(Math.max(0, x), resizer.sep_right - resizer.sep_width_offset);
         resizer.updatePanes();
       })
-      .on('dragstart', function() {
+      .on('dragstart', function () {
         resizer.resizer_left.classed("dragged", true);
         let x = d3.mouse(this.parentElement)[0];
         if (x > dead_width) {
           resizer.sep_left_snap = resizer.sep_left;
         }
       })
-      .on('dragend', function() {
+      .on('dragend', function () {
         resizer.resizer_left.classed("dragged", false);
       });
     resizer.resizer_left.call(dragResizeLeft);
 
     let dragResizeRight = d3.behavior.drag()
-      .on('drag', function() {
+      .on('drag', function () {
         let x = d3.mouse(this.parentElement)[0];
-        resizer.sep_right = Math.max(resizer.sep_left+resizer.sep_width_offset, Math.min(x, resizer.client_width));
+        resizer.sep_right = Math.max(resizer.sep_left + resizer.sep_width_offset, Math.min(x, resizer.client_width));
         resizer.updatePanes();
       })
-      .on('dragstart', function() {
+      .on('dragstart', function () {
         resizer.resizer_right.classed("dragged", true);
         let x = d3.mouse(this.parentElement)[0];
-        if (x < (resizer.client_width-dead_width)) {
+        if (x < (resizer.client_width - dead_width)) {
           resizer.sep_right_snap = resizer.sep_right;
         }
       })
-      .on('dragend', function() {
+      .on('dragend', function () {
         resizer.resizer_right.classed("dragged", false);
       });;
     resizer.resizer_right.call(dragResizeRight);
-    window.onresize = function(){
+    window.onresize = function () {
       resizer.updateWidths();
       /*fitPanesToParents();*/
       resizer.updatePanes();
@@ -152,7 +152,7 @@ class Resizer {
     this.resizer_left.classed("snapped", left_snapped);
     this.resizer_right.classed("snapped", right_snapped);
     this.left.style('width', this.sep_left + 'px');
-    this.middle.style('width', (this.sep_right-this.sep_left) + 'px');
+    this.middle.style('width', (this.sep_right - this.sep_left) + 'px');
     this.right.style('width', (this.client_width - this.sep_right) + 'px');
     this.resizer_left.style('left', this.sep_left + 'px');
     this.resizer_right.style('right', (this.client_width - this.sep_right - 1) + 'px');
@@ -168,17 +168,18 @@ class Resizer {
   }
 }
 
-document.onload = (function(d3){
+document.onload = (function (d3) {
   "use strict";
   var jsonObj;
-  var svg  = null;
+  var svg = null;
   var graph = null;
   var schedule = null;
   var empty = null;
   var currentPhaseView = null;
   var disassemblyView = null;
-  var sourceView = null;
+  var sourceViews = [];
   var selectionBroker = null;
+  var sourceResolver = null;
   let resizer = new Resizer(panesUpdatedCallback, 100);
 
   function panesUpdatedCallback() {
@@ -222,30 +223,44 @@ document.onload = (function(d3){
     d3.select("#right").classed("scrollable", true);
   }
 
-  selectionBroker = new SelectionBroker();
+  sourceResolver = new SourceResolver();
+  selectionBroker = new SelectionBroker(sourceResolver);
+
 
   function initializeHandlers(g) {
-    d3.select("#hidden-file-upload").on("change", function() {
+    d3.select("#hidden-file-upload").on("change", function () {
       if (window.File && window.FileReader && window.FileList) {
         var uploadFile = this.files[0];
         var filereader = new window.FileReader();
         var consts = Node.consts;
-        filereader.onload = function(){
+        filereader.onload = function () {
           var txtRes = filereader.result;
           // If the JSON isn't properly terminated, assume compiler crashed and
           // add best-guess empty termination
-          if (txtRes[txtRes.length-2] == ',') {
+          if (txtRes[txtRes.length - 2] == ',') {
             txtRes += '{"name":"disassembly","type":"disassembly","data":""}]}';
           }
-          try{
+          try {
             jsonObj = JSON.parse(txtRes);
 
             hideCurrentPhase();
 
-            selectionBroker.setNodePositionMap(jsonObj.nodePositions);
+            sourceResolver.setInlinings(jsonObj.inlinings);
+            sourceResolver.setSources(jsonObj.sources)
+            sourceResolver.setNodePositionMap(jsonObj.nodePositions);
 
-            sourceView.initializeCode(jsonObj.source, jsonObj.sourcePosition);
-            disassemblyView.initializeCode(jsonObj.source);
+            let sourceView = new CodeView(SOURCE_PANE_ID, PR, selectionBroker, sourceResolver);
+            sourceView.initializeCode(jsonObj.function, CodeView.MAIN_SOURCE);
+            sourceViews.push(sourceView);
+
+            sourceResolver.forEachSource((source) => {
+              let sourceView = new CodeView(SOURCE_PANE_ID, PR, selectionBroker, sourceResolver);
+              sourceView.initializeCode(source, CodeView.INLINED_SOURCE);
+              sourceViews.push(sourceView);
+            });
+
+
+            disassemblyView.initializeCode(jsonObj.function.sourceText);
 
             var selectMenu = document.getElementById('display-selector');
             var disassemblyPhase = null;
@@ -276,7 +291,7 @@ document.onload = (function(d3){
             displayPhase(jsonObj.phases[initialPhaseIndex]);
             selectMenu.selectedIndex = initialPhaseIndex;
 
-            selectMenu.onchange = function(item) {
+            selectMenu.onchange = function (item) {
               window.sessionStorage.setItem("lastSelectedPhase", selectMenu.selectedIndex);
               displayPhase(jsonObj.phases[selectMenu.selectedIndex]);
             }
@@ -286,12 +301,12 @@ document.onload = (function(d3){
             d3.select("#search-input").attr("value", window.sessionStorage.getItem("lastSearch") || "");
 
           }
-          catch(err) {
+          catch (err) {
             window.console.log("caught exception, clearing session storage just in case");
             window.sessionStorage.clear(); // just in case
             window.console.log("showing error");
             window.alert("Invalid TurboFan JSON file\n" +
-                         "error: " + err.message);
+              "error: " + err.message);
             return;
           }
         };
@@ -302,7 +317,6 @@ document.onload = (function(d3){
     });
   }
 
-  sourceView = new CodeView(SOURCE_PANE_ID, PR, "", 0, selectionBroker);
   disassemblyView = new DisassemblyView(DISASSEMBLY_PANE_ID, selectionBroker);
   graph = new GraphView(d3, GRAPH_PANE_ID, [], [], selectionBroker);
   schedule = new ScheduleView(SCHEDULE_PANE_ID, selectionBroker);

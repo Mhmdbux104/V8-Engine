@@ -59,11 +59,11 @@ function upperBound(a, value, compare, lookup) {
 }
 
 
-function sortUnique(arr, f) {
+function sortUnique(arr, f, equal) {
   arr = arr.sort(f);
   let ret = [arr[0]];
   for (var i = 1; i < arr.length; i++) {
-    if (arr[i-1] !== arr[i]) {
+    if (!equal(arr[i-1], arr[i])) {
       ret.push(arr[i]);
     }
   }
@@ -77,4 +77,12 @@ function partial(f) {
     var arguments2 = Array.from(arguments);
     f.apply(this, arguments1.concat(arguments2));
   }
+}
+
+function isIterable(obj) {
+  // checks for null and undefined
+  if (obj == null) {
+    return false;
+  }
+  return typeof obj[Symbol.iterator] === 'function';
 }
