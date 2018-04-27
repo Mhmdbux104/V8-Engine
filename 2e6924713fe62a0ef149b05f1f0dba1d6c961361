@@ -82,6 +82,29 @@
     },
     {
       "key": {
+        "uuid": "f99a2cce_0ff4cf4f",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-27T08:47:50Z",
+      "side": 1,
+      "message": "why unchecked?",
+      "range": {
+        "startLine": 171,
+        "startChar": 36,
+        "endLine": 171,
+        "endChar": 49
+      },
+      "revId": "2e6924713fe62a0ef149b05f1f0dba1d6c961361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "843da93d_cebae0b8",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 3
@@ -93,6 +116,30 @@
       "writtenOn": "2018-04-26T17:54:58Z",
       "side": 1,
       "message": "I think we may rely on C++ overloading rules and provide two implementations of IsCallable(): for TNode\u003cObject\u003e and for TNode\u003cHeapObject\u003e.",
+      "range": {
+        "startLine": 1322,
+        "startChar": 15,
+        "endLine": 1322,
+        "endChar": 21
+      },
+      "revId": "2e6924713fe62a0ef149b05f1f0dba1d6c961361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb1174bb_f350708f",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-04-27T08:47:50Z",
+      "side": 1,
+      "message": "I think in this case it\u0027ll be an ambiguous conversion for TNode\u003cHeapObject\u003e, since the other one is SloppyTNode\u003cHeapObject\u003e",
+      "parentUuid": "843da93d_cebae0b8",
       "range": {
         "startLine": 1322,
         "startChar": 15,
