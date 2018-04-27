@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1f94c47_53a4d0b4",
+        "filename": "infra/testing/PRESUBMIT.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-27T07:30:13Z",
+      "side": 1,
+      "message": "Note that this is not checked by CQ in this change, since we take the path above. But I tested locally, by modifying the code.",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 178,
+        "endChar": 5
+      },
+      "revId": "9b2fef4145245645bdf3774f26dd0245aee4a61b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
