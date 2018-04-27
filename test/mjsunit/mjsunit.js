@@ -555,35 +555,48 @@ var prettyPrinted;
     }
   };
 
-  assertPromiseResult = function(promise, success, fail) {
-    // Use --allow-natives-syntax to use this function. Note that this function
-    // overwrites {failWithMessage} permanently with %AbortJS.
+  function concatenateErrors(error_for_stack, exception) {
+    // If the exception already provides a special stack trace, we do not modify
+    // it.
+    if (typeof exception.stack !== 'string') {
+      return exception;
+    }
+    exception.stack = error_for_stack.stack + '\n\n' + exception.stack;
+    return exception;
+  }
 
-    // We have to patch mjsunit because normal assertion failures just throw
-    // exceptions which are swallowed in a then clause.
-    // We use eval here to avoid parsing issues with the natives syntax.
+  assertPromiseResult = function(promise, success, fail) {
+    const error_for_stack = new Error();
     if (!success) success = () => {};
 
-    failWithMessage = (msg) => eval("%AbortJS(msg)");
-    if (!fail) {
-      fail = result => failWithMessage("assertPromiseResult failed: " + result);
-    }
-
-    var test_promise =
-        promise.then(
-          result => {
-            try {
-              success(result);
-            } catch (e) {
-              failWithMessage(String(e));
-            }
-          },
-          result => {
-            fail(result);
+    var test_promise = promise.then(
+        result => {
+          try {
+            if (--promiseTestCount == 0) testRunner.notifyDone();
+            success(result);
+          } catch (e) {
+            // Use setTimeout to throw the error again to get out of the promise
+            // chain.
+            setTimeout(_ => {
+              throw concatenateErrors(error_for_stack, e);
+            }, 0);
           }
-        )
-        .then((x)=> {
+        },
+        result => {
+          try {
           if (--promiseTestCount == 0) testRunner.notifyDone();
+          if (fail) {
+            fail(result);
+          } else {
+            throw result;
+          }
+          } catch (e) {
+            // Use setTimeout to throw the error again to get out of the promise
+            // chain.
+            setTimeout(_ => {
+              throw concatenateErrors(error_for_stack, e);
+            }, 0);
+          }
         });
 
     if (!promiseTestChain) promiseTestChain = Promise.resolve();
