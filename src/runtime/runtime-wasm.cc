@@ -51,19 +51,8 @@ Context* GetNativeContextFromWasmInstanceOnStackTop(Isolate* isolate) {
 
 class ClearThreadInWasmScope {
  public:
-  explicit ClearThreadInWasmScope(bool coming_from_wasm)
-      : coming_from_wasm_(coming_from_wasm) {
-    DCHECK_EQ(trap_handler::IsTrapHandlerEnabled() && coming_from_wasm,
-              trap_handler::IsThreadInWasm());
-    if (coming_from_wasm) trap_handler::ClearThreadInWasm();
-  }
-  ~ClearThreadInWasmScope() {
-    DCHECK(!trap_handler::IsThreadInWasm());
-    if (coming_from_wasm_) trap_handler::SetThreadInWasm();
-  }
-
- private:
-  const bool coming_from_wasm_;
+  ClearThreadInWasmScope() { trap_handler::ClearThreadInWasm(); }
+  ~ClearThreadInWasmScope() { trap_handler::SetThreadInWasm(); }
 };
 
 }  // namespace
@@ -74,9 +63,8 @@ RUNTIME_FUNCTION(Runtime_WasmGrowMemory) {
   CONVERT_UINT32_ARG_CHECKED(delta_pages, 0);
   Handle<WasmInstanceObject> instance(GetWasmInstanceOnStackTop(isolate),
                                       isolate);
-
   // This runtime function is always being called from wasm code.
-  ClearThreadInWasmScope flag_scope(true);
+  ClearThreadInWasmScope flag_scope;
 
   // Set the current isolate's context.
   DCHECK_NULL(isolate->context());
@@ -89,8 +77,6 @@ RUNTIME_FUNCTION(Runtime_WasmGrowMemory) {
 RUNTIME_FUNCTION(Runtime_ThrowWasmError) {
   DCHECK_EQ(1, args.length());
   CONVERT_SMI_ARG_CHECKED(message_id, 0);
-  ClearThreadInWasmScope clear_wasm_flag(isolate->context() == nullptr);
-
   HandleScope scope(isolate);
   DCHECK_NULL(isolate->context());
   isolate->set_context(GetNativeContextFromWasmInstanceOnStackTop(isolate));
@@ -245,8 +231,6 @@ RUNTIME_FUNCTION(Runtime_WasmRunInterpreter) {
   CHECK(arg_buffer_obj->IsSmi());
   Address arg_buffer = reinterpret_cast<Address>(*arg_buffer_obj);
 
-  ClearThreadInWasmScope wasm_flag(true);
-
   // Set the current isolate's context.
   DCHECK_NULL(isolate->context());
   isolate->set_context(instance->compiled_module()->native_context());
@@ -276,10 +260,6 @@ RUNTIME_FUNCTION(Runtime_WasmRunInterpreter) {
 RUNTIME_FUNCTION(Runtime_WasmStackGuard) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(0, args.length());
-  DCHECK(!trap_handler::IsTrapHandlerEnabled() ||
-         trap_handler::IsThreadInWasm());
-
-  ClearThreadInWasmScope wasm_flag(true);
 
   // Set the current isolate's context.
   DCHECK_NULL(isolate->context());
@@ -301,7 +281,7 @@ RUNTIME_FUNCTION_RETURN_PAIR(Runtime_WasmCompileLazy) {
   HandleScope scope(isolate);
   Handle<WasmInstanceObject> instance(*instance_on_stack, isolate);
 
-  ClearThreadInWasmScope wasm_flag(true);
+  ClearThreadInWasmScope wasm_flag;
 
   Address entrypoint = wasm::CompileLazy(isolate, instance);
   return MakePair(reinterpret_cast<Object*>(entrypoint), *instance);
