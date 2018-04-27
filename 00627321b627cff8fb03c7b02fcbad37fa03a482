@@ -16,6 +16,24 @@
       "revId": "00627321b627cff8fb03c7b02fcbad37fa03a482",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "850b72e9_3f2a90fb",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-04-27T13:19:25Z",
+      "side": 1,
+      "message": "The idea is that this buffer is aligned, so relocation loads/stores are aligned. Though I\u0027m guessing here.\n\nAs we migrate to a more streaming oriented API, we have to copy from buffers before relocating anyways, so this will be needed. See:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/999260",
+      "parentUuid": "43fdb45f_aa053107",
+      "revId": "00627321b627cff8fb03c7b02fcbad37fa03a482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
