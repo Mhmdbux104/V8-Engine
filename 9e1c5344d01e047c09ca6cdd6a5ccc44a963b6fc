@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd5ad25a_071e2305",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-27T10:34:44Z",
+      "side": 1,
+      "message": "The check for {IsWasmModuleObject} below implies that it is a {JSObject}, we should be able to drop the first check.",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 5
+      },
+      "revId": "9e1c5344d01e047c09ca6cdd6a5ccc44a963b6fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02a4ed4d_80ffc594",
+        "filename": "test/mjsunit/regress/wasm/regress-837417.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-27T10:34:44Z",
+      "side": 1,
+      "message": "Could we use \"assertThrows(() \u003d\u003e WebAssembly.instantiate(builder.toBuffer()))\" here instead of the try-catch block?",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "9e1c5344d01e047c09ca6cdd6a5ccc44a963b6fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
