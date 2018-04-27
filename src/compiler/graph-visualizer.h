@@ -15,6 +15,7 @@ namespace v8 {
 namespace internal {
 
 class OptimizedCompilationInfo;
+class SharedFunctionInfo;
 
 namespace compiler {
 
@@ -24,6 +25,15 @@ class RegisterAllocationData;
 class Schedule;
 class SourcePositionTable;
 
+void PrintAllSourceWithPositions(std::ostream& os,
+                                 OptimizedCompilationInfo* info,
+                                 Isolate* isolate);
+
+void PrintFunctionSource(std::ostream& os, int source_id,
+                         std::unique_ptr<char[]> function_name,
+                         Handle<Script> script, Isolate* isolate,
+                         Handle<SharedFunctionInfo> shared,
+                         bool with_key = false);
 std::unique_ptr<char[]> GetVisualizerLogFileName(OptimizedCompilationInfo* info,
                                                  const char* phase,
                                                  const char* suffix);

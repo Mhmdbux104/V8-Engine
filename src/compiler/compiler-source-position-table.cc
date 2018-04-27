@@ -61,7 +61,8 @@ void SourcePositionTable::Print(std::ostream& os) const {
         os << ",";
       }
       os << "\"" << i.first << "\""
-         << ":" << pos.ScriptOffset();
+         << ": { \"scriptOffset\" : " << pos.ScriptOffset() << ", "
+         << "    \"inliningId\" : " << pos.InliningId() << "}";
       needs_comma = true;
     }
   }

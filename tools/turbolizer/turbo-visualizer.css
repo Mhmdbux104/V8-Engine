@@ -55,6 +55,30 @@
     !important
 }
 
+.code-header {
+    background-color: #deefff;
+    padding-left: 2em;
+    padding-right: 2em;
+    padding-top: 1ex;
+    font-family: monospace;
+    border-top: 1px solid gray;
+}
+
+.main-source .code-header {
+    background-color: #a7c4ff;
+    padding-left: 2em;
+    padding-right: 2em;
+}
+
+.code-header .code-file-function {
+    font-family: monospace;
+    float: left;
+}
+
+.code-header .code-mode {
+    float: right;
+    font-family: sans-serif;
+}
 
 body {
     margin: 0;
