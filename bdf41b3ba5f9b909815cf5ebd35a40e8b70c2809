@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "128d346a_381910da",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2448,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-27T14:21:30Z",
+      "side": 1,
+      "message": "Running out of temps, defer Acquire.",
+      "revId": "bdf41b3ba5f9b909815cf5ebd35a40e8b70c2809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5e17bab_4cf50e87",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2650,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-27T14:21:30Z",
+      "side": 1,
+      "message": "There\u0027s a brief time during mksnapshot where we have two CompileLazy builtins: the old on-heap generated code object, and the new trampoline.",
+      "revId": "bdf41b3ba5f9b909815cf5ebd35a40e8b70c2809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

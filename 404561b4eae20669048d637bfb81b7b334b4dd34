@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1fd6632_58d279f0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-04-27T14:21:30Z",
+      "side": 0,
+      "message": "This has moved with a longer comment to Builtins::IsIsolateIndependent.",
+      "revId": "404561b4eae20669048d637bfb81b7b334b4dd34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
