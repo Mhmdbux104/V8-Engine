@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97e5c64a_1d49542d",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-04-27T16:25:49Z",
+      "side": 1,
+      "message": "Can you make this an #else, so that we don\u0027t accidentally lose this check if the defines are later renamed?",
+      "range": {
+        "startLine": 619,
+        "startChar": 1,
+        "endLine": 619,
+        "endChar": 5
+      },
+      "revId": "fa6d982e4530181c26d9ee0df32b380e9c1ff017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
