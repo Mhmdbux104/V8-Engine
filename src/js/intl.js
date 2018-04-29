@@ -1840,6 +1840,7 @@ function formatDate(formatter, dateValue) {
   return %InternalDateFormat(formatter, dateMs);
 }
 
+/*
 DEFINE_METHOD(
   GlobalIntlDateTimeFormat.prototype,
   formatToParts(dateValue) {
@@ -1862,6 +1863,7 @@ DEFINE_METHOD(
     return %InternalDateFormatToParts(this, dateMs);
   }
 );
+*/
 
 
 // Length is 1 as specified in ECMA 402 v2+
