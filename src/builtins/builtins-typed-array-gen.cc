@@ -858,6 +858,49 @@ TNode<IntPtrT> TypedArrayBuiltinsAssembler::GetTypedArrayElementSize(
   return element_size.value();
 }
 
+TF_BUILTIN(TypedArrayLoadElementAsTagged, TypedArrayBuiltinsAssembler) {
+  TVARIABLE(Object, result);
+  TNode<JSTypedArray> array =
+      CAST(Parameter(TypedArrayLoadElementAsTaggedDescriptor::kArray));
+  TNode<Smi> kind =
+      CAST(Parameter(TypedArrayLoadElementAsTaggedDescriptor::kKind));
+  TNode<Smi> index_node =
+      CAST(Parameter(TypedArrayLoadElementAsTaggedDescriptor::kIndex));
+
+  TNode<RawPtrT> data_pointer = UncheckedCast<RawPtrT>(LoadDataPtr(array));
+  TNode<Int32T> elements_kind = SmiToInt32(kind);
+
+  DispatchTypedArrayByElementsKind(
+      elements_kind, [&](ElementsKind el_kind, int, int) {
+        result = CAST(LoadFixedTypedArrayElementAsTagged(
+            data_pointer, index_node, el_kind, SMI_PARAMETERS));
+      });
+
+  Return(result.value());
+}
+
+TF_BUILTIN(TypedArrayStoreElementFromTagged, TypedArrayBuiltinsAssembler) {
+  TNode<Context> context = CAST(Parameter(BuiltinDescriptor::kContext));
+  TNode<JSTypedArray> array =
+      CAST(Parameter(TypedArrayStoreElementFromTaggedDescriptor::kArray));
+  TNode<Smi> kind =
+      CAST(Parameter(TypedArrayStoreElementFromTaggedDescriptor::kKind));
+  TNode<Smi> index_node =
+      CAST(Parameter(TypedArrayStoreElementFromTaggedDescriptor::kIndex));
+  TNode<Object> value =
+      CAST(Parameter(TypedArrayStoreElementFromTaggedDescriptor::kValue));
+
+  TNode<RawPtrT> data_pointer = UncheckedCast<RawPtrT>(LoadDataPtr(array));
+  TNode<Int32T> elements_kind = SmiToInt32(kind);
+
+  DispatchTypedArrayByElementsKind(
+      elements_kind, [&](ElementsKind el_kind, int, int) {
+        StoreFixedTypedArrayElementFromTagged(context, data_pointer, index_node,
+                                              value, el_kind, SMI_PARAMETERS);
+      });
+  Return(UndefinedConstant());
+}
+
 TNode<Object> TypedArrayBuiltinsAssembler::GetDefaultConstructor(
     TNode<Context> context, TNode<JSTypedArray> exemplar) {
   TVARIABLE(IntPtrT, context_slot);
