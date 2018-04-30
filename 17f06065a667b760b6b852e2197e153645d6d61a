@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d710066_8ae04650",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-30T13:50:37Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s necessary to initialize this fields twice. Just initialize them correctly in the header file.",
+      "revId": "17f06065a667b760b6b852e2197e153645d6d61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1025eac5_bbd3679b",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-30T13:50:37Z",
+      "side": 1,
+      "message": "Is it worth to do this kind of initialization? I had to Google now what the \u0027:\u0027 actually means ... I would also prefer the use of \u0027true\u0027 and \u0027false\u0027.",
+      "range": {
+        "startLine": 346,
+        "startChar": 32,
+        "endLine": 346,
+        "endChar": 35
+      },
+      "revId": "17f06065a667b760b6b852e2197e153645d6d61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
