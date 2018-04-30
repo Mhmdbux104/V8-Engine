@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "371b5417_c2b83790",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-30T10:01:41Z",
+      "side": 1,
+      "message": "Note that I still have a TODO for allowing this to be {nullptr} and will address it next.",
+      "range": {
+        "startLine": 772,
+        "startChar": 0,
+        "endLine": 774,
+        "endChar": 36
+      },
+      "revId": "852a3835e4c2cbb25e8c7f3a14c83b75b61385d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
