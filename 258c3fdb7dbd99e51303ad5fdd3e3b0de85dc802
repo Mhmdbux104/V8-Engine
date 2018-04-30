@@ -22,6 +22,30 @@
       "revId": "258c3fdb7dbd99e51303ad5fdd3e3b0de85dc802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2217dd65_d9ca0c62",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-30T08:48:13Z",
+      "side": 1,
+      "message": "Ack. Sorry, already landed, but will address in a follow-up. Thanks!",
+      "parentUuid": "526c0357_cbcbdf3f",
+      "range": {
+        "startLine": 1108,
+        "startChar": 37,
+        "endLine": 1108,
+        "endChar": 51
+      },
+      "revId": "258c3fdb7dbd99e51303ad5fdd3e3b0de85dc802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
