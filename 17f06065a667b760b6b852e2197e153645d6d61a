@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "42b622cc_88878a05",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-30T14:49:36Z",
+      "side": 1,
+      "message": "Done. Likewise.",
+      "parentUuid": "5d710066_8ae04650",
+      "revId": "17f06065a667b760b6b852e2197e153645d6d61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1025eac5_bbd3679b",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "17f06065a667b760b6b852e2197e153645d6d61a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61459c84_15fb4c29",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-30T14:49:36Z",
+      "side": 1,
+      "message": "Done. Note that it is not an initialization, but a field-width modifier though.",
+      "parentUuid": "1025eac5_bbd3679b",
+      "range": {
+        "startLine": 346,
+        "startChar": 32,
+        "endLine": 346,
+        "endChar": 35
+      },
+      "revId": "17f06065a667b760b6b852e2197e153645d6d61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
