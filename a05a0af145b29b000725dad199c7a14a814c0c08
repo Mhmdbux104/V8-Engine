@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ebeb76b_59488621",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-04-30T18:54:48Z",
+      "side": 1,
+      "message": "Can you add `Bug: v8:7705` to the commit message? Thanks",
+      "revId": "a05a0af145b29b000725dad199c7a14a814c0c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
