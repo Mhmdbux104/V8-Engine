@@ -2795,7 +2795,7 @@ void AccessorAssembler::KeyedLoadICPolymorphicName(const LoadICParameters* p) {
 
 void AccessorAssembler::StoreIC(const StoreICParameters* p) {
   TVARIABLE(MaybeObject, var_handler);
-  Label if_handler(this, &var_handler), try_polymorphic(this, Label::kDeferred),
+  Label if_handler(this, &var_handler), if_handler_from_stub_cache(this, &var_handler), try_polymorphic(this, Label::kDeferred),
       try_megamorphic(this, Label::kDeferred),
       try_uninitialized(this, Label::kDeferred), miss(this, Label::kDeferred);
 
@@ -2826,6 +2826,28 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
                           &miss, 2);
   }
 
+  BIND(&if_handler_from_stub_cache);
+  {
+    // // If the stub cache contains a WeakCell, convert it to an in-place weak
+    // // reference.
+    // Label call_without_conversion(this, &var_handler);
+    // Comment("StoreIC_if_handler_from_stub_cache");
+    // GotoIf(TaggedIsSmi(var_handler.value()), &call_without_conversion);
+    // // GotoIf(TaggedIsSmi(var_handler.value()), &if_handler);
+
+    // Node* handler_map = LoadMap(ToStrongHeapObject(var_handler.value()));
+    // GotoIfNot(IsWeakCellMap(handler_map), &call_without_conversion);
+    // // GotoIfNot(IsWeakCellMap(handler_map), &if_handler);
+
+    TNode<MaybeObject> weak_handler = MakeWeak(CAST(LoadWeakCellValue(CAST(ToStrongHeapObject(var_handler.value())), &miss)));
+    HandleStoreICHandlerCase(p, weak_handler, &miss, ICMode::kNonGlobalIC);
+
+    // BIND(&call_without_conversion);
+    // {
+    //   HandleStoreICHandlerCase(p, var_handler.value(), &miss,
+    //                            ICMode::kNonGlobalIC);
+    // }
+  }
   BIND(&try_megamorphic);
   {
     // Check megamorphic case.
@@ -2833,7 +2855,7 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
               &try_uninitialized);
 
     TryProbeStubCache(isolate()->store_stub_cache(), p->receiver, p->name,
-                      &if_handler, &var_handler, &miss);
+                      &if_handler_from_stub_cache, &var_handler, &miss);
   }
   BIND(&try_uninitialized);
   {
