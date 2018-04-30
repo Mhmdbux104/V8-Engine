@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "128667e4_12154057",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3124,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-30T16:15:41Z",
+      "side": 1,
+      "message": "I wonder whether {job-\u003econtext_} should be the native context in the first place. It seems like we currently don\u0027t ensure this, but we could. WDYT?",
+      "revId": "28c1e8ecd2fb9cc27399d247e42b5e7db980a536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
