@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22eec819_e00f810d",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-30T15:04:50Z",
+      "side": 1,
+      "message": "All tasks within V8 are supposed to inherit from CancelableTask. The reason is that with CancelableTasks we can guarantee that even if a Task is executed after the isolate shuts down, it will not do any damage.",
+      "revId": "436faae044d5faee12e14cfb29c15c1bb28e46e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b740df4c_b28da8df",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-30T15:04:50Z",
+      "side": 1,
+      "message": "This call is problematic because a task which runs on a worker thread must not access the isolate. It\u0027s a strong assumption within V8 that the isolate is only accessed on the main thread. It is not guaranteed that the isolate even exists when the task is executed.",
+      "revId": "436faae044d5faee12e14cfb29c15c1bb28e46e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
