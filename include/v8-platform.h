@@ -396,6 +396,20 @@ class Platform {
   }
 
   /**
+   * Schedules a task to be invoked on a worker thread after |delay_in_seconds|
+   * expires.
+   * TODO(gab): This method only needs an Isolate* parameter for the transition
+   * away from the old worker threads APIs. Remove the Isolate* parameter as
+   * soon as the GetBackgroundTaskRunner() API is phased out.
+   */
+  virtual void CallDelayedOnWorkerThread(Isolate* isolate,
+                                         std::unique_ptr<Task> task,
+                                         double delay_in_seconds) {
+    GetBackgroundTaskRunner(isolate)->PostDelayedTask(std::move(task),
+                                                      delay_in_seconds);
+  }
+
+  /**
    * Schedules a task to be invoked on a foreground thread wrt a specific
    * |isolate|. Tasks posted for the same isolate should be execute in order of
    * scheduling. The definition of "foreground" is opaque to V8.
