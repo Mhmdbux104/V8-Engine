@@ -63,7 +63,7 @@ TNode<Object> AccessorAssembler::LoadHandlerDataField(
 Node* AccessorAssembler::TryMonomorphicCase(Node* slot, Node* vector,
                                             Node* receiver_map,
                                             Label* if_handler,
-                                            Variable* var_handler,
+                                            TVariable<MaybeObject>* var_handler,
                                             Label* if_miss) {
   Comment("TryMonomorphicCase");
   DCHECK_EQ(MachineRepresentation::kTagged, var_handler->rep());
@@ -76,8 +76,9 @@ Node* AccessorAssembler::TryMonomorphicCase(Node* slot, Node* vector,
   // into ElementOffsetFromIndex() allows it to be folded into a single
   // [base, index, offset] indirect memory access on x64.
   Node* offset = ElementOffsetFromIndex(slot, HOLEY_ELEMENTS, SMI_PARAMETERS);
-  Node* feedback = Load(MachineType::AnyTagged(), vector,
-                        IntPtrAdd(offset, IntPtrConstant(header_size)));
+  Node* feedback =
+      ToObject(Load(MachineType::AnyTagged(), vector,
+                    IntPtrAdd(offset, IntPtrConstant(header_size))));
 
   // Try to quickly handle the monomorphic case without knowing for sure
   // if we have a weak cell in feedback. We do know it's safe to look
@@ -85,20 +86,19 @@ Node* AccessorAssembler::TryMonomorphicCase(Node* slot, Node* vector,
   GotoIf(WordNotEqual(receiver_map, LoadWeakCellValueUnchecked(feedback)),
          if_miss);
 
-  Node* handler =
+  TNode<MaybeObject> handler = UncheckedCast<MaybeObject>(
       Load(MachineType::AnyTagged(), vector,
-           IntPtrAdd(offset, IntPtrConstant(header_size + kPointerSize)));
+           IntPtrAdd(offset, IntPtrConstant(header_size + kPointerSize))));
 
-  var_handler->Bind(handler);
+  *var_handler = handler;
   Goto(if_handler);
   return feedback;
 }
 
-void AccessorAssembler::HandlePolymorphicCase(Node* receiver_map,
-                                              Node* feedback, Label* if_handler,
-                                              Variable* var_handler,
-                                              Label* if_miss,
-                                              int min_feedback_capacity) {
+void AccessorAssembler::HandlePolymorphicCase(
+    Node* receiver_map, Node* feedback, Label* if_handler,
+    TVariable<MaybeObject>* var_handler, Label* if_miss,
+    int min_feedback_capacity) {
   Comment("HandlePolymorphicCase");
   DCHECK_EQ(MachineRepresentation::kTagged, var_handler->rep());
 
@@ -113,7 +113,7 @@ void AccessorAssembler::HandlePolymorphicCase(Node* receiver_map,
   // the first {min_feedback_capacity} (map, handler) pairs.
   Node* length = nullptr;
   CSA_ASSERT(this, SmiGreaterThanOrEqual(
-                       LoadFixedArrayBaseLength(feedback),
+                       LoadWeakFixedArrayLength(feedback),
                        SmiConstant(min_feedback_capacity * kEntrySize)));
 
   const int kUnrolledIterations = IC::kMaxPolymorphicMapCount;
@@ -122,19 +122,20 @@ void AccessorAssembler::HandlePolymorphicCase(Node* receiver_map,
     int handler_index = i * kEntrySize + 1;
 
     if (i >= min_feedback_capacity) {
-      if (length == nullptr) length = LoadFixedArrayBaseLength(feedback);
+      if (length == nullptr) length = LoadWeakFixedArrayLength(feedback);
       GotoIf(SmiGreaterThanOrEqual(SmiConstant(handler_index), length),
              if_miss);
     }
 
     Label next_entry(this);
-    Node* cached_map =
-        LoadWeakCellValue(CAST(LoadFixedArrayElement(feedback, map_index)));
+    Node* cached_map = LoadWeakCellValue(CAST(
+        ToStrongHeapObject(LoadWeakFixedArrayElement(feedback, map_index))));
     GotoIf(WordNotEqual(receiver_map, cached_map), &next_entry);
 
     // Found, now call handler.
-    Node* handler = LoadFixedArrayElement(feedback, handler_index);
-    var_handler->Bind(handler);
+    TNode<MaybeObject> handler =
+        LoadWeakFixedArrayElement(feedback, handler_index);
+    *var_handler = handler;
     Goto(if_handler);
 
     BIND(&next_entry);
@@ -144,19 +145,20 @@ void AccessorAssembler::HandlePolymorphicCase(Node* receiver_map,
   // Loop from {kUnrolledIterations}*kEntrySize to {length}.
   BIND(&loop);
   Node* start_index = IntPtrConstant(kUnrolledIterations * kEntrySize);
-  Node* end_index = LoadAndUntagFixedArrayBaseLength(feedback);
+  Node* end_index = LoadAndUntagWeakFixedArrayLength(feedback);
   BuildFastLoop(
       start_index, end_index,
       [this, receiver_map, feedback, if_handler, var_handler](Node* index) {
-        Node* cached_map =
-            LoadWeakCellValue(CAST(LoadFixedArrayElement(feedback, index)));
+        Node* cached_map = LoadWeakCellValue(CAST(
+            ToStrongHeapObject(LoadWeakFixedArrayElement(feedback, index))));
 
         Label next_entry(this);
         GotoIf(WordNotEqual(receiver_map, cached_map), &next_entry);
 
         // Found, now call handler.
-        Node* handler = LoadFixedArrayElement(feedback, index, kPointerSize);
-        var_handler->Bind(handler);
+        TNode<MaybeObject> handler =
+            LoadWeakFixedArrayElement(feedback, index, kPointerSize);
+        *var_handler = handler;
         Goto(if_handler);
 
         BIND(&next_entry);
@@ -171,6 +173,7 @@ void AccessorAssembler::HandleLoadICHandlerCase(
     ExitPoint* exit_point, ICMode ic_mode, OnNonExistent on_nonexistent,
     ElementSupport support_elements) {
   Comment("have_handler");
+  CSA_ASSERT(this, IsObject(handler));
 
   VARIABLE(var_holder, MachineRepresentation::kTagged, p->holder);
   VARIABLE(var_smi_handler, MachineRepresentation::kTagged, handler);
@@ -784,11 +787,11 @@ void AccessorAssembler::HandleStoreICNativeDataProperty(
 }
 
 void AccessorAssembler::HandleStoreICHandlerCase(
-    const StoreICParameters* p, Node* handler, Label* miss, ICMode ic_mode,
-    ElementSupport support_elements) {
+    const StoreICParameters* p, TNode<MaybeObject> handler, Label* miss,
+    ICMode ic_mode, ElementSupport support_elements) {
   Label if_smi_handler(this), if_nonsmi_handler(this);
   Label if_proto_handler(this), if_element_handler(this), call_handler(this),
-      store_transition_or_global(this);
+      store_transition(this), store_global(this);
 
   Branch(TaggedIsSmi(handler), &if_smi_handler, &if_nonsmi_handler);
 
@@ -797,7 +800,7 @@ void AccessorAssembler::HandleStoreICHandlerCase(
   BIND(&if_smi_handler);
   {
     Node* holder = p->receiver;
-    Node* handler_word = SmiUntag(handler);
+    Node* handler_word = SmiUntag(CAST(ToObject(handler)));
 
     Label if_fast_smi(this), if_proxy(this);
 
@@ -862,8 +865,10 @@ void AccessorAssembler::HandleStoreICHandlerCase(
 
   BIND(&if_nonsmi_handler);
   {
-    Node* handler_map = LoadMap(handler);
-    GotoIf(IsWeakCellMap(handler_map), &store_transition_or_global);
+    GotoIf(IsClearedWeakHeapObject(handler), miss);
+    GotoIf(IsWeakOrClearedHeapObject(handler), &store_transition);
+    Node* handler_map = LoadMap(ToStrongHeapObject(handler));
+    GotoIf(IsWeakCellMap(handler_map), &store_global);
     Branch(IsCodeMap(handler_map), &call_handler, &if_proto_handler);
   }
 
@@ -878,29 +883,29 @@ void AccessorAssembler::HandleStoreICHandlerCase(
                  p->value, p->slot, p->vector);
   }
 
-  BIND(&store_transition_or_global);
+  BIND(&store_transition);
+  {
+    Node* map = ToWeakHeapObject(handler);
+    CSA_ASSERT(this, IsMap(map));
+    HandleStoreICTransitionMapHandlerCase(p, map, miss, false);
+    Return(p->value);
+  }
+
+  BIND(&store_global);
   {
     // Load value or miss if the {handler} weak cell is cleared.
-    Node* map_or_property_cell = LoadWeakCellValue(handler, miss);
-
-    Label store_global(this), store_transition(this);
-    Branch(IsMap(map_or_property_cell), &store_transition, &store_global);
-
-    BIND(&store_global);
-    {
-      ExitPoint direct_exit(this);
-      StoreGlobalIC_PropertyCellCase(map_or_property_cell, p->value,
-                                     &direct_exit, miss);
-    }
-    BIND(&store_transition);
-    HandleStoreICTransitionMapHandlerCase(p, map_or_property_cell, miss, false);
-    Return(p->value);
+    Node* property_cell =
+        LoadWeakCellValue(CAST(ToStrongHeapObject(handler)), miss);
+    CSA_ASSERT(this, IsPropertyCell(property_cell));
+    ExitPoint direct_exit(this);
+    StoreGlobalIC_PropertyCellCase(property_cell, p->value, &direct_exit, miss);
   }
 }
 
 void AccessorAssembler::HandleStoreICTransitionMapHandlerCase(
     const StoreICParameters* p, Node* transition_map, Label* miss,
     bool validate_transition_handler) {
+  CSA_ASSERT(this, IsStrongHeapObject(transition_map));
   Node* maybe_validity_cell =
       LoadObjectField(transition_map, Map::kPrototypeValidityCellOffset);
   CheckPrototypeValidityCell(maybe_validity_cell, miss);
@@ -2325,19 +2330,22 @@ void AccessorAssembler::LoadIC_BytecodeHandler(const LoadICParameters* p,
     Node* recv_map = LoadReceiverMap(p->receiver);
     GotoIf(IsDeprecatedMap(recv_map), &miss);
 
-    VARIABLE(var_handler, MachineRepresentation::kTagged);
+    TVARIABLE(MaybeObject, var_handler);
     Label try_polymorphic(this), if_handler(this, &var_handler);
 
     Node* feedback =
         TryMonomorphicCase(p->slot, p->vector, recv_map, &if_handler,
                            &var_handler, &try_polymorphic);
+    // CSA_ASSERT(this, IsStrongHeapObjectOrSmi(var_handler.value()));
 
     BIND(&if_handler);
     HandleLoadICHandlerCase(p, var_handler.value(), &miss, exit_point);
 
     BIND(&try_polymorphic);
     {
-      GotoIfNot(WordEqual(LoadMap(feedback), FixedArrayMapConstant()),
+      CSA_ASSERT(this,
+                 WordNotEqual(LoadMap(feedback), FixedArrayMapConstant()));
+      GotoIfNot(WordEqual(LoadMap(feedback), WeakFixedArrayMapConstant()),
                 &stub_call);
       HandlePolymorphicCase(recv_map, feedback, &if_handler, &var_handler,
                             &miss, 2);
@@ -2370,7 +2378,7 @@ void AccessorAssembler::LoadIC(const LoadICParameters* p) {
 
   ExitPoint direct_exit(this);
 
-  VARIABLE(var_handler, MachineRepresentation::kTagged);
+  TVARIABLE(MaybeObject, var_handler);
   Label if_handler(this, &var_handler), non_inlined(this, Label::kDeferred),
       try_polymorphic(this), miss(this, Label::kDeferred);
 
@@ -2388,7 +2396,8 @@ void AccessorAssembler::LoadIC(const LoadICParameters* p) {
   {
     // Check polymorphic case.
     Comment("LoadIC_try_polymorphic");
-    GotoIfNot(WordEqual(LoadMap(feedback), FixedArrayMapConstant()),
+    CSA_ASSERT(this, WordNotEqual(LoadMap(feedback), FixedArrayMapConstant()));
+    GotoIfNot(WordEqual(LoadMap(feedback), WeakFixedArrayMapConstant()),
               &non_inlined);
     HandlePolymorphicCase(receiver_map, feedback, &if_handler, &var_handler,
                           &miss, 2);
@@ -2415,7 +2424,8 @@ void AccessorAssembler::LoadIC_Noninlined(const LoadICParameters* p,
   CSA_ASSERT(this, Word32BinaryNot(IsDeprecatedMap(receiver_map)));
   CSA_ASSERT(this,
              WordNotEqual(receiver_map, LoadWeakCellValueUnchecked(feedback)));
-  CSA_ASSERT(this, WordNotEqual(LoadMap(feedback), FixedArrayMapConstant()));
+  CSA_ASSERT(this,
+             WordNotEqual(LoadMap(feedback), WeakFixedArrayMapConstant()));
   DCHECK_EQ(MachineRepresentation::kTagged, var_handler->rep());
 
   {
@@ -2447,6 +2457,7 @@ void AccessorAssembler::LoadIC_Uninitialized(const LoadICParameters* p) {
   Node* instance_type = LoadMapInstanceType(receiver_map);
 
   // Optimistically write the state transition to the vector.
+  // FIXME: this might need to change
   StoreFeedbackVectorSlot(p->vector, p->slot,
                           LoadRoot(Heap::kpremonomorphic_symbolRootIndex),
                           SKIP_WRITE_BARRIER, 0, SMI_PARAMETERS);
@@ -2518,12 +2529,13 @@ void AccessorAssembler::LoadGlobalIC_TryPropertyCellCase(
   Comment("LoadGlobalIC_TryPropertyCellCase");
 
   Label if_lexical_var(this), if_property_cell(this);
-  TNode<Object> maybe_weak_cell =
-      LoadFeedbackVectorSlot(vector, slot, 0, slot_mode);
+  Node* maybe_weak_cell =
+      ToStrongHeapObject(LoadFeedbackVectorSlot(vector, slot, 0, slot_mode));
   Branch(TaggedIsSmi(maybe_weak_cell), &if_lexical_var, &if_property_cell);
 
   BIND(&if_property_cell);
   {
+    CSA_ASSERT(this, IsWeakCell(maybe_weak_cell));
     TNode<WeakCell> weak_cell = CAST(maybe_weak_cell);
 
     // Load value or try handler case if the {weak_cell} is cleared.
@@ -2583,7 +2595,7 @@ void AccessorAssembler::LoadGlobalIC_TryHandlerCase(
 void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p) {
   ExitPoint direct_exit(this);
 
-  VARIABLE(var_handler, MachineRepresentation::kTagged);
+  TVARIABLE(MaybeObject, var_handler);
   Label if_handler(this, &var_handler), try_polymorphic(this, Label::kDeferred),
       try_megamorphic(this, Label::kDeferred),
       try_polymorphic_name(this, Label::kDeferred),
@@ -2607,7 +2619,8 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p) {
   {
     // Check polymorphic case.
     Comment("KeyedLoadIC_try_polymorphic");
-    GotoIfNot(WordEqual(LoadMap(feedback), FixedArrayMapConstant()),
+    CSA_ASSERT(this, WordNotEqual(LoadMap(feedback), FixedArrayMapConstant()));
+    GotoIfNot(WordEqual(LoadMap(feedback), WeakFixedArrayMapConstant()),
               &try_megamorphic);
     HandlePolymorphicCase(receiver_map, feedback, &if_handler, &var_handler,
                           &miss, 2);
@@ -2625,7 +2638,8 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p) {
   }
   BIND(&try_polymorphic_name);
   {
-    // We might have a name in feedback, and a fixed array in the next slot.
+    // We might have a name in feedback, and a weak fixed array in the next
+    // slot.
     Node* name = p->name;
     Comment("KeyedLoadIC_try_polymorphic_name");
     VARIABLE(var_name, MachineRepresentation::kTagged, name);
@@ -2659,8 +2673,8 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p) {
 
     BIND(&if_polymorphic_name);
     {
-      // If the name comparison succeeded, we know we have a fixed array with
-      // at least one map/handler pair.
+      // If the name comparison succeeded, we know we have a weak fixed array
+      // with at least one map/handler pair.
       Node* name = var_name.value();
       TailCallBuiltin(Builtins::kKeyedLoadIC_PolymorphicName, p->context,
                       p->receiver, name, p->slot, p->vector);
@@ -2741,7 +2755,7 @@ void AccessorAssembler::KeyedLoadICGeneric(const LoadICParameters* p) {
 }
 
 void AccessorAssembler::KeyedLoadICPolymorphicName(const LoadICParameters* p) {
-  VARIABLE(var_handler, MachineRepresentation::kTagged);
+  TVARIABLE(MaybeObject, var_handler);
   Label if_handler(this, &var_handler), miss(this, Label::kDeferred);
 
   Node* receiver = p->receiver;
@@ -2756,8 +2770,8 @@ void AccessorAssembler::KeyedLoadICPolymorphicName(const LoadICParameters* p) {
   // LoadIC handler logic below.
   CSA_ASSERT(this, IsName(name));
   CSA_ASSERT(this, Word32BinaryNot(IsDeprecatedMap(receiver_map)));
-  CSA_ASSERT(this, WordEqual(name, LoadFeedbackVectorSlot(vector, slot, 0,
-                                                          SMI_PARAMETERS)));
+  CSA_ASSERT(this, WordEqual(name, ToStrongHeapObject(LoadFeedbackVectorSlot(
+                                       vector, slot, 0, SMI_PARAMETERS))));
 
   // Check if we have a matching handler for the {receiver_map}.
   Node* array =
@@ -2782,7 +2796,7 @@ void AccessorAssembler::KeyedLoadICPolymorphicName(const LoadICParameters* p) {
 }
 
 void AccessorAssembler::StoreIC(const StoreICParameters* p) {
-  VARIABLE(var_handler, MachineRepresentation::kTagged);
+  TVARIABLE(MaybeObject, var_handler);
   Label if_handler(this, &var_handler), try_polymorphic(this, Label::kDeferred),
       try_megamorphic(this, Label::kDeferred),
       try_uninitialized(this, Label::kDeferred), miss(this, Label::kDeferred);
@@ -2805,9 +2819,11 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
   {
     // Check polymorphic case.
     Comment("StoreIC_try_polymorphic");
-    GotoIfNot(
-        WordEqual(LoadMap(feedback), LoadRoot(Heap::kFixedArrayMapRootIndex)),
-        &try_megamorphic);
+    CSA_ASSERT(this, WordNotEqual(LoadMap(feedback),
+                                  LoadRoot(Heap::kFixedArrayMapRootIndex)));
+    GotoIfNot(WordEqual(LoadMap(feedback),
+                        LoadRoot(Heap::kWeakFixedArrayMapRootIndex)),
+              &try_megamorphic);
     HandlePolymorphicCase(receiver_map, feedback, &if_handler, &var_handler,
                           &miss, 2);
   }
@@ -2839,14 +2855,16 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
 
 void AccessorAssembler::StoreGlobalIC(const StoreICParameters* pp) {
   Label if_lexical_var(this), if_property_cell(this);
-  Node* maybe_weak_cell =
-      LoadFeedbackVectorSlot(pp->vector, pp->slot, 0, SMI_PARAMETERS);
+  TNode<Object> maybe_weak_cell =
+      ToObject(LoadFeedbackVectorSlot(pp->vector, pp->slot, 0, SMI_PARAMETERS));
   Branch(TaggedIsSmi(maybe_weak_cell), &if_lexical_var, &if_property_cell);
 
   BIND(&if_property_cell);
   {
     Label try_handler(this), miss(this, Label::kDeferred);
-    Node* property_cell = LoadWeakCellValue(maybe_weak_cell, &try_handler);
+    Node* property_cell =
+        LoadWeakCellValue(CAST(maybe_weak_cell), &try_handler);
+    CSA_ASSERT(this, IsPropertyCell(property_cell));
 
     ExitPoint direct_exit(this);
     StoreGlobalIC_PropertyCellCase(property_cell, pp->value, &direct_exit,
@@ -2855,8 +2873,8 @@ void AccessorAssembler::StoreGlobalIC(const StoreICParameters* pp) {
     BIND(&try_handler);
     {
       Comment("StoreGlobalIC_try_handler");
-      Node* handler = LoadFeedbackVectorSlot(pp->vector, pp->slot, kPointerSize,
-                                             SMI_PARAMETERS);
+      TNode<MaybeObject> handler = LoadFeedbackVectorSlot(
+          pp->vector, pp->slot, kPointerSize, SMI_PARAMETERS);
 
       GotoIf(WordEqual(handler, LoadRoot(Heap::kuninitialized_symbolRootIndex)),
              &miss);
@@ -2880,7 +2898,7 @@ void AccessorAssembler::StoreGlobalIC(const StoreICParameters* pp) {
   BIND(&if_lexical_var);
   {
     Comment("Store lexical variable");
-    TNode<IntPtrT> lexical_handler = SmiUntag(maybe_weak_cell);
+    TNode<IntPtrT> lexical_handler = SmiUntag(CAST(maybe_weak_cell));
     TNode<IntPtrT> context_index =
         Signed(DecodeWord<FeedbackNexus::ContextIndexBits>(lexical_handler));
     TNode<IntPtrT> slot_index =
@@ -2959,7 +2977,7 @@ void AccessorAssembler::StoreGlobalIC_PropertyCellCase(Node* property_cell,
 void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
   Label miss(this, Label::kDeferred);
   {
-    VARIABLE(var_handler, MachineRepresentation::kTagged);
+    TVARIABLE(MaybeObject, var_handler);
 
     Label if_handler(this, &var_handler),
         try_polymorphic(this, Label::kDeferred),
@@ -2984,9 +3002,9 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
     {
       // CheckPolymorphic case.
       Comment("KeyedStoreIC_try_polymorphic");
-      GotoIfNot(
-          WordEqual(LoadMap(feedback), LoadRoot(Heap::kFixedArrayMapRootIndex)),
-          &try_megamorphic);
+      GotoIfNot(WordEqual(LoadMap(feedback),
+                          LoadRoot(Heap::kWeakFixedArrayMapRootIndex)),
+                &try_megamorphic);
       HandlePolymorphicCase(receiver_map, feedback, &if_handler, &var_handler,
                             &miss, 2);
     }
@@ -3026,7 +3044,7 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
 void AccessorAssembler::StoreInArrayLiteralIC(const StoreICParameters* p) {
   Label miss(this, Label::kDeferred);
   {
-    VARIABLE(var_handler, MachineRepresentation::kTagged);
+    TVARIABLE(MaybeObject, var_handler);
 
     Label if_handler(this, &var_handler),
         try_polymorphic(this, Label::kDeferred),
@@ -3044,6 +3062,7 @@ void AccessorAssembler::StoreInArrayLiteralIC(const StoreICParameters* p) {
       // This is a stripped-down version of HandleStoreICHandlerCase.
 
       Node* handler = var_handler.value();
+      CSA_ASSERT(this, IsObject(handler));
       Label if_transitioning_element_store(this);
       GotoIfNot(IsCode(handler), &if_transitioning_element_store);
       StoreWithVectorDescriptor descriptor(isolate());
@@ -3053,6 +3072,7 @@ void AccessorAssembler::StoreInArrayLiteralIC(const StoreICParameters* p) {
       BIND(&if_transitioning_element_store);
       {
         Node* transition_map_cell = LoadHandlerDataField(handler, 1);
+        // FIXME: does this need to change?
         Node* transition_map = LoadWeakCellValue(transition_map_cell, &miss);
         CSA_ASSERT(this, IsMap(transition_map));
         GotoIf(IsDeprecatedMap(transition_map), &miss);
@@ -3067,9 +3087,9 @@ void AccessorAssembler::StoreInArrayLiteralIC(const StoreICParameters* p) {
     BIND(&try_polymorphic);
     {
       Comment("StoreInArrayLiteralIC_try_polymorphic");
-      GotoIfNot(
-          WordEqual(LoadMap(feedback), LoadRoot(Heap::kFixedArrayMapRootIndex)),
-          &try_megamorphic);
+      GotoIfNot(WordEqual(LoadMap(feedback),
+                          LoadRoot(Heap::kWeakFixedArrayMapRootIndex)),
+                &try_megamorphic);
       HandlePolymorphicCase(array_map, feedback, &if_handler, &var_handler,
                             &miss, 2);
     }
@@ -3077,15 +3097,15 @@ void AccessorAssembler::StoreInArrayLiteralIC(const StoreICParameters* p) {
     BIND(&try_megamorphic);
     {
       Comment("StoreInArrayLiteralIC_try_megamorphic");
-      CSA_ASSERT(
-          this,
-          Word32Or(
-              Word32Or(
-                  IsWeakCellMap(LoadMap(feedback)),
-                  WordEqual(feedback,
-                            LoadRoot(Heap::kuninitialized_symbolRootIndex))),
-              WordEqual(feedback,
-                        LoadRoot(Heap::kmegamorphic_symbolRootIndex))));
+      // CSA_ASSERT(
+      //     this,
+      //     Word32Or(
+      //         Word32Or(
+      //             IsWeakReference(feedback),
+      //             WordEqual(feedback,
+      //                       LoadRoot(Heap::kuninitialized_symbolRootIndex))),
+      //         WordEqual(feedback,
+      //                   LoadRoot(Heap::kmegamorphic_symbolRootIndex))));
       GotoIfNot(
           WordEqual(feedback, LoadRoot(Heap::kmegamorphic_symbolRootIndex)),
           &miss);

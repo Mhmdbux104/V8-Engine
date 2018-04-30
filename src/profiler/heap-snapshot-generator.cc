@@ -818,9 +818,10 @@ class IndexedReferencesExtractor : public ObjectVisitor {
         continue;
       }
       HeapObject* heap_object;
-      // Weak references have been handled explicitly.
-      DCHECK(!(*p)->ToWeakHeapObject(&heap_object));
-      if ((*p)->ToStrongHeapObject(&heap_object)) {
+      if ((*p)->ToWeakHeapObject(&heap_object)) {
+        generator_->SetWeakHiddenReference(parent_obj_, parent_, next_index,
+                                           heap_object, index * kPointerSize);
+      } else if ((*p)->ToStrongHeapObject(&heap_object)) {
         generator_->SetHiddenReference(parent_obj_, parent_, next_index,
                                        heap_object, index * kPointerSize);
       }
@@ -1803,6 +1804,18 @@ void V8HeapExplorer::SetWeakReference(HeapObject* parent_obj,
   MarkVisitedField(field_offset);
 }
 
+void V8HeapExplorer::SetWeakHiddenReference(HeapObject* parent_obj,
+                                            int parent_entry, int index,
+                                            Object* child_obj,
+                                            int field_offset) {
+  DCHECK(parent_entry == GetEntry(parent_obj)->index());
+  HeapEntry* child_entry = GetEntry(child_obj);
+  if (child_entry != nullptr && IsEssentialObject(child_obj) &&
+      IsEssentialHiddenReference(parent_obj, field_offset)) {
+    filler_->SetIndexedReference(HeapGraphEdge::kHidden, parent_entry, index,
+                                 child_entry);
+  }
+}
 
 void V8HeapExplorer::SetDataOrAccessorPropertyReference(
     PropertyKind kind, JSObject* parent_obj, int parent_entry,
