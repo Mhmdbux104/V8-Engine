@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1442cf3e_0753007a",
+        "filename": "src/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-30T14:45:22Z",
+      "side": 1,
+      "message": "I\u0027ve moved the WritableScope into a block with just (the newly created) Heap::ClearAllStringPadding().",
+      "parentUuid": "38d2f833_f56b7d09",
+      "range": {
+        "startLine": 703,
+        "startChar": 34,
+        "endLine": 703,
+        "endChar": 58
+      },
+      "revId": "186a5d1a98e84cd58c28c6f06183264c15aee644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7629d59a_647a9cf3",
         "filename": "src/heap/factory-inl.h",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7979ed78_a39b505b",
+        "filename": "src/heap/factory-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-30T14:45:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7629d59a_647a9cf3",
+      "range": {
+        "startLine": 147,
+        "startChar": 30,
+        "endLine": 147,
+        "endChar": 31
+      },
+      "revId": "186a5d1a98e84cd58c28c6f06183264c15aee644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd7c9c16_3210bc56",
         "filename": "src/heap/setup-heap-internal.cc",
         "patchSetId": 6
@@ -59,6 +107,30 @@
       "writtenOn": "2018-04-26T15:16:33Z",
       "side": 1,
       "message": "Can we simply call String::ComputeAndSetHash here? Optionally add a test to assert that we get the correct array index hashes.",
+      "range": {
+        "startLine": 834,
+        "startChar": 22,
+        "endLine": 834,
+        "endChar": 40
+      },
+      "revId": "186a5d1a98e84cd58c28c6f06183264c15aee644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56abed3b_a140c211",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-30T14:45:22Z",
+      "side": 1,
+      "message": "That function is private, so I\u0027ve changed it to Name::Hash() which isn\u0027t. \n\nNot sure what a test for this looks like. Something like this:\n\n\"0\".Hash() \u003d\u003d MakeArrayIndexHash(0, 1)\n\"1\".Hash() \u003d\u003d MakeArrayIndexHash(1, 1)\n\nI guess it could in test/cctest/test-strings.cc?\n\nOr did you have something else in mind?",
+      "parentUuid": "dd7c9c16_3210bc56",
       "range": {
         "startLine": 834,
         "startChar": 22,
@@ -126,6 +198,30 @@
       "revId": "186a5d1a98e84cd58c28c6f06183264c15aee644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27019256_a7c72e7b",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-04-30T14:45:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c13b37fc_3818fe2c",
+      "range": {
+        "startLine": 619,
+        "startChar": 41,
+        "endLine": 619,
+        "endChar": 54
+      },
+      "revId": "186a5d1a98e84cd58c28c6f06183264c15aee644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
