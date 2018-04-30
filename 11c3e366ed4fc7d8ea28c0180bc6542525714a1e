@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "12b3259e_4c39e9b7",
+        "filename": "test/message/mjsunit/fail/assert-promise-result-rejects-empty.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-30T10:45:37Z",
+      "side": 1,
+      "message": "I added a special test for this now.",
+      "parentUuid": "30f58c9a_273cdc85",
+      "revId": "11c3e366ed4fc7d8ea28c0180bc6542525714a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d62ff56_24e4ba57",
         "filename": "test/message/mjsunit/success/assert-promise-result-resolves-empty.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "11c3e366ed4fc7d8ea28c0180bc6542525714a1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16632b6d_f2bc8b4f",
+        "filename": "test/message/mjsunit/success/assert-promise-result-resolves-empty.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-30T10:45:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d62ff56_24e4ba57",
+      "revId": "11c3e366ed4fc7d8ea28c0180bc6542525714a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ff334133_544a511c",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-30T10:45:37Z",
+      "side": 1,
+      "message": "Done. I added the comment at the declaration of {assertPromiseResult}, as it is done with the other asserts.",
+      "parentUuid": "64ba6327_48389ab5",
+      "revId": "11c3e366ed4fc7d8ea28c0180bc6542525714a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c69ea30c_469bf1fb",
         "filename": "test/mjsunit/mjsunit.js",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "11c3e366ed4fc7d8ea28c0180bc6542525714a1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c77fa67_c5bef2aa",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-30T10:45:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c69ea30c_469bf1fb",
+      "revId": "11c3e366ed4fc7d8ea28c0180bc6542525714a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "1088a98e_dd8be756",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-30T10:45:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "230a25e9_01ebaff2",
+      "revId": "11c3e366ed4fc7d8ea28c0180bc6542525714a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "899a4642_0ce11568",
         "filename": "test/mjsunit/mjsunit.js",
         "patchSetId": 2
@@ -101,6 +191,24 @@
       "revId": "11c3e366ed4fc7d8ea28c0180bc6542525714a1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9924702e_2957e668",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-30T10:45:37Z",
+      "side": 1,
+      "message": "What would we gain? We use {fail} exactly once. I think the code here is easier to parse than reassigning {fail} with a lambda function if it does not exist.",
+      "parentUuid": "899a4642_0ce11568",
+      "revId": "11c3e366ed4fc7d8ea28c0180bc6542525714a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
