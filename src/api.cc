@@ -786,7 +786,12 @@ StartupData SnapshotCreator::CreateBlob(
   }
 
   i::StartupSerializer startup_serializer(isolate);
-  startup_serializer.SerializeStrongReferences();
+  {
+    i::ReadOnlySpace::WritableScope writable_read_only_scope(
+        isolate->heap()->read_only_space());
+
+    startup_serializer.SerializeStrongReferences();
+  }
 
   // Serialize each context with a new partial serializer.
   std::vector<i::SnapshotData*> context_snapshots;
@@ -6718,8 +6723,9 @@ bool v8::String::CanMakeExternal() {
   if (obj->IsExternalString()) return false;
 
   // Old space strings should be externalized.
-  i::Isolate* isolate = obj->GetIsolate();
-  return !isolate->heap()->new_space()->Contains(*obj);
+  i::Heap* heap = obj->GetIsolate()->heap();
+  return !heap->new_space()->Contains(*obj) &&
+         !heap->read_only_space()->Contains(*obj);
 }
 
 
