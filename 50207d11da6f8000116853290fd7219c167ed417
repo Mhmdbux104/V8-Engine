@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea2eadc2_d68c6474",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-30T10:52:53Z",
+      "side": 1,
+      "message": "Since this is optional, you might want to mention what the default behaviour is (failing, i.e. throwing an error with the rejection cause).",
+      "revId": "50207d11da6f8000116853290fd7219c167ed417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

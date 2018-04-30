@@ -209,6 +209,24 @@
       "revId": "11c3e366ed4fc7d8ea28c0180bc6542525714a1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "201e8d4d_8ad6c63b",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-04-30T10:52:53Z",
+      "side": 1,
+      "message": "Ack, the new version of this code reads really nice!",
+      "parentUuid": "9924702e_2957e668",
+      "revId": "11c3e366ed4fc7d8ea28c0180bc6542525714a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
