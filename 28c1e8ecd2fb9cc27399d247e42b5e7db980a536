@@ -16,6 +16,24 @@
       "revId": "28c1e8ecd2fb9cc27399d247e42b5e7db980a536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97ca480d_9cb0cac5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3124,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-04-30T16:27:33Z",
+      "side": 1,
+      "message": "Ack. Good point, I agree, left a TODO in that regard.",
+      "parentUuid": "128667e4_12154057",
+      "revId": "28c1e8ecd2fb9cc27399d247e42b5e7db980a536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
