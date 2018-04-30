@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "62370c6f_96146323",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-04-30T15:21:07Z",
+      "side": 1,
+      "message": "I definitely can inherit this task from CancelableTask. Is it possible to CancelableTask task from main thread (it will simplify code here)?",
+      "parentUuid": "22eec819_e00f810d",
+      "revId": "436faae044d5faee12e14cfb29c15c1bb28e46e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b740df4c_b28da8df",
         "filename": "src/inspector/v8-inspector-impl.cc",
         "patchSetId": 9
@@ -30,6 +48,24 @@
       "writtenOn": "2018-04-30T15:04:50Z",
       "side": 1,
       "message": "This call is problematic because a task which runs on a worker thread must not access the isolate. It\u0027s a strong assumption within V8 that the isolate is only accessed on the main thread. It is not guaranteed that the isolate even exists when the task is executed.",
+      "revId": "436faae044d5faee12e14cfb29c15c1bb28e46e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a275b0c_85510934",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-04-30T15:21:07Z",
+      "side": 1,
+      "message": "Isolate is passed here to call TerminateExecution later, comment to TerminateExecution explicitly allows calling this method from any thread:\n\"This method can be used by any thread even if that thread has not acquired the V8 lock with a Locker object.\" [1]\n\nWe use this task to terminate single execution, and we do not call TerminateExecution if execution was finished before task triggered, so we call it only when main thread is still running execution, I believe that we can assume that isolate is still alive in this case.\n\n[1] https://cs.chromium.org/chromium/src/v8/include/v8.h?rcl\u003db77ccdf1ab26182be3a88e0ced1991bce755c5c5\u0026l\u003d7508",
+      "parentUuid": "b740df4c_b28da8df",
       "revId": "436faae044d5faee12e14cfb29c15c1bb28e46e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
