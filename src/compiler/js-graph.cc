@@ -82,6 +82,11 @@ Node* JSGraph::FixedArrayMapConstant() {
                 HeapConstant(factory()->fixed_array_map()));
 }
 
+Node* JSGraph::WeakFixedArrayMapConstant() {
+  return CACHED(kFixedArrayMapConstant,
+                HeapConstant(factory()->weak_fixed_array_map()));
+}
+
 Node* JSGraph::PropertyArrayMapConstant() {
   return CACHED(kPropertyArrayMapConstant,
                 HeapConstant(factory()->property_array_map()));
