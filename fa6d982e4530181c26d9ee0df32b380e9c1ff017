@@ -22,6 +22,30 @@
       "revId": "fa6d982e4530181c26d9ee0df32b380e9c1ff017",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d966e24d_531f933a",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1192025
+      },
+      "writtenOn": "2018-04-30T07:12:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97e5c64a_1d49542d",
+      "range": {
+        "startLine": 619,
+        "startChar": 1,
+        "endLine": 619,
+        "endChar": 5
+      },
+      "revId": "fa6d982e4530181c26d9ee0df32b380e9c1ff017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
