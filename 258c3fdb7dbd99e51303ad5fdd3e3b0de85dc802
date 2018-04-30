@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "526c0357_cbcbdf3f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-04-30T08:43:45Z",
+      "side": 1,
+      "message": "Nit: I guess this parameter should be called differently now.",
+      "range": {
+        "startLine": 1108,
+        "startChar": 37,
+        "endLine": 1108,
+        "endChar": 51
+      },
+      "revId": "258c3fdb7dbd99e51303ad5fdd3e3b0de85dc802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
