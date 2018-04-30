@@ -4796,6 +4796,7 @@ void Heap::NotifyDeserializationComplete() {
 #endif  // DEBUG
   }
 
+  read_only_space()->MarkAsReadOnly();
   deserialization_complete_ = true;
 }
 
@@ -5054,6 +5055,17 @@ void Heap::CompactFixedArraysOfWeakCells() {
   CompactFixedArrayOfWeakCells(noscript_shared_function_infos());
   CompactFixedArrayOfWeakCells(script_list());
   CompactFixedArrayOfWeakCells(weak_stack_trace_list());
+}
+
+void Heap::ClearAllStringPadding() {
+  HeapIterator iterator(this);
+  for (HeapObject* o = iterator.next(); o != nullptr; o = iterator.next()) {
+    if (o->IsSeqOneByteString()) {
+      SeqOneByteString::cast(o)->clear_padding();
+    } else if (o->IsSeqTwoByteString()) {
+      SeqTwoByteString::cast(o)->clear_padding();
+    }
+  }
 }
 
 void Heap::AddRetainedMap(Handle<Map> map) {
