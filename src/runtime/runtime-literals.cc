@@ -26,7 +26,7 @@ bool HasBoilerplate(Isolate* isolate, Handle<Object> literal_site) {
 
 void PreInitializeLiteralSite(Handle<FeedbackVector> vector,
                               FeedbackSlot slot) {
-  vector->Set(slot, Smi::FromInt(1));
+  vector->Set(slot, MaybeObject::FromSmi(Smi::FromInt(1)));
 }
 
 Handle<Object> InnerCreateBoilerplate(Isolate* isolate,
@@ -456,7 +456,8 @@ MaybeHandle<JSObject> CreateLiteral(Isolate* isolate,
                                     Handle<HeapObject> description, int flags) {
   FeedbackSlot literals_slot(FeedbackVector::ToSlot(literals_index));
   CHECK(literals_slot.ToInt() < vector->length());
-  Handle<Object> literal_site(vector->Get(literals_slot), isolate);
+  // FIXME: no idea.
+  Handle<Object> literal_site(vector->Get(literals_slot)->ToObject(), isolate);
   DeepCopyHints copy_hints =
       (flags & AggregateLiteral::kIsShallow) ? kObjectIsShallow : kNoHints;
   if (FLAG_track_double_fields && !FLAG_unbox_double_fields) {
@@ -500,7 +501,7 @@ MaybeHandle<JSObject> CreateLiteral(Isolate* isolate,
                         JSObject);
     creation_context.ExitScope(site, boilerplate);
 
-    vector->Set(literals_slot, *site);
+    vector->Set(literals_slot, MaybeObject::FromObject(*site));
   }
 
   STATIC_ASSERT(static_cast<int>(ObjectLiteral::kDisableMementos) ==
@@ -552,7 +553,8 @@ RUNTIME_FUNCTION(Runtime_CreateRegExpLiteral) {
   FeedbackSlot literal_slot(FeedbackVector::ToSlot(index));
 
   // Check if boilerplate exists. If not, create it first.
-  Handle<Object> literal_site(vector->Get(literal_slot), isolate);
+  // FIXME: is this correct?
+  Handle<Object> literal_site(vector->Get(literal_slot)->ToObject(), isolate);
   Handle<Object> boilerplate;
   if (!HasBoilerplate(isolate, literal_site)) {
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
@@ -561,7 +563,7 @@ RUNTIME_FUNCTION(Runtime_CreateRegExpLiteral) {
       PreInitializeLiteralSite(vector, literal_slot);
       return *boilerplate;
     }
-    vector->Set(literal_slot, *boilerplate);
+    vector->Set(literal_slot, MaybeObject::FromObject(*boilerplate));
   }
   return *JSRegExp::Copy(Handle<JSRegExp>::cast(boilerplate));
 }

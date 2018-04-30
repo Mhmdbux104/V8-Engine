@@ -720,7 +720,16 @@ StubCache* IC::stub_cache() {
 }
 
 void IC::UpdateMegamorphicCache(Map* map, Name* name, Object* handler) {
-  stub_cache()->Set(name, map, handler);
+  if (handler->IsMap()) {
+    // FIXME: implement proper handling
+    // Handle<Map> map_handle(map);
+    // Handle<Name> name_handle(name);
+    // Handle<Map> handler_handle(Map::cast(handler));
+    // Handle<Object> new_handler = Map::WeakCellForMap(handler_handle);
+    // stub_cache()->Set(*name_handle, *map_handle, *new_handler);
+  } else {
+    stub_cache()->Set(name, map, handler);
+  }
 }
 
 void IC::TraceHandlerCacheHitStats(LookupIterator* lookup) {
