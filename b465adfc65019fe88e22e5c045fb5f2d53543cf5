@@ -263,6 +263,30 @@
     },
     {
       "key": {
+        "uuid": "2e31a818_9151d69c",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2898,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-01T15:01:44Z",
+      "side": 1,
+      "message": "I found the MemoryChunk layout for executable vs non-executable pages:\nhttps://cs.chromium.org/chromium/src/v8/src/heap/spaces.cc?l\u003d827\u0026rcl\u003d24ba22b724ca3c35bc746162448e1cb886d3ed2c\n\nSo if I understand correctly, to do something similar I would have to insert padding so that the allocatable area started at an OS page boundary. Can I\u0027m assume here that we don\u0027t need guard pages like CodeSpace?\n\nAs an aside the final RO_SPACE should be completely read-only including its header. It wouldn\u0027t need tearing down. Its pages would just be de-allocated when the V8/Chrome process terminated).\n\nSo this divide between RW header/RO area would only exist in nosnapshot builds and during mksnapshot.",
+      "parentUuid": "cbde80ec_0f42c9e0",
+      "range": {
+        "startLine": 2898,
+        "startChar": 4,
+        "endLine": 2898,
+        "endChar": 19
+      },
+      "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "932bab25_905d63d4",
         "filename": "src/heap/spaces.h",
         "patchSetId": 4
