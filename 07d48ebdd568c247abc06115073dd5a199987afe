@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b819269_2ba744f4",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-05-01T07:20:11Z",
+      "side": 1,
+      "message": "I would write \"remove build dependency\" instead. \"Deserialize\" has a different meaning in the context of snapshots, so this might become confusing.",
+      "range": {
+        "startLine": 1120,
+        "startChar": 37,
+        "endLine": 1120,
+        "endChar": 48
+      },
+      "revId": "07d48ebdd568c247abc06115073dd5a199987afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd680f9f_8da2a129",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-05-01T07:20:11Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 1173,
+        "startChar": 37,
+        "endLine": 1173,
+        "endChar": 48
+      },
+      "revId": "07d48ebdd568c247abc06115073dd5a199987afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
