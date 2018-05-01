@@ -2250,7 +2250,6 @@ void Assembler::emit_test(Register dst, Register src, int size) {
   }
   bool byte_operand = size == sizeof(int8_t);
   if (byte_operand) {
-    size = sizeof(int32_t);
     if (!src.is_byte_register() || !dst.is_byte_register()) {
       emit_rex_32(dst, src);
     }
@@ -2276,7 +2275,6 @@ void Assembler::emit_test(Register reg, Immediate mask, int size) {
   }
   bool byte_operand = size == sizeof(int8_t);
   if (byte_operand) {
-    size = sizeof(int32_t);
     if (!reg.is_byte_register()) emit_rex_32(reg);
   } else {
     emit_rex(reg, size);
@@ -2332,7 +2330,6 @@ void Assembler::emit_test(Operand op, Register reg, int size) {
   }
   bool byte_operand = size == sizeof(int8_t);
   if (byte_operand) {
-    size = sizeof(int32_t);
     if (!reg.is_byte_register()) {
       // Register is not one of al, bl, cl, dl.  Its encoding needs REX.
       emit_rex_32(reg, op);
