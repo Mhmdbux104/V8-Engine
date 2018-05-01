@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a735cd5_cb656262",
+        "filename": "src/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1684,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-05-01T07:30:37Z",
+      "side": 1,
+      "message": "Just noticed... now that the thread_data_table_ is no longer static, we don\u0027t need to key each item on the isolate anymore. Do we still need to store the isolate on the PerIsolateThreadData?",
+      "range": {
+        "startLine": 1684,
+        "startChar": 18,
+        "endLine": 1684,
+        "endChar": 36
+      },
+      "revId": "f7782008af67070c15123633743ff18bfa69d65d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
