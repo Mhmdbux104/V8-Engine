@@ -153,6 +153,10 @@ struct MachineRepresentationOf<
   static const MachineRepresentation value =
       MachineTypeOf<T>::value.representation();
 };
+template <>
+struct MachineRepresentationOf<ExternalReference> {
+  static const MachineRepresentation value = RawPtrT::kMachineRepresentation;
+};
 
 template <class T>
 struct is_valid_type_tag {
@@ -707,6 +711,11 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   }
 
   Node* Parameter(int value);
+  template <typename T>
+  TNode<T> Parameter(int value) {
+    // TODO(leszeks): Do a checked cast if possible.
+    return UncheckedCast<T>(Parameter(value));
+  }
 
   TNode<Context> GetJSContextParameter();
   void Return(SloppyTNode<Object> value);
@@ -736,31 +745,82 @@ class V8_EXPORT_PRIVATE CodeAssembler {
               Label** case_labels, size_t case_count);
 
   // Access to the frame pointer
-  Node* LoadFramePointer();
-  Node* LoadParentFramePointer();
+  TNode<RawPtrT> LoadFramePointer();
+  TNode<RawPtrT> LoadParentFramePointer();
 
   // Access to the roots pointer.
   TNode<IntPtrT> LoadRootsPointer();
 
   // Access to the stack pointer
-  Node* LoadStackPointer();
+  TNode<RawPtrT> LoadStackPointer();
 
   // Poison |value| on speculative paths.
   TNode<Object> PoisonOnSpeculationTagged(SloppyTNode<Object> value);
   TNode<WordT> PoisonOnSpeculationWord(SloppyTNode<WordT> value);
+  template <class T>
+  typename std::enable_if<std::is_base_of<Object, T>::value, TNode<T>>::type
+  PoisonOnSpeculation(TNode<T> value) {
+    return CAST(PoisonOnSpeculationTagged(value));
+  }
+  template <class T>
+  typename std::enable_if<std::is_base_of<WordT, T>::value, TNode<T>>::type
+  PoisonOnSpeculation(TNode<T> value) {
+    return UncheckedCast<T>(PoisonOnSpeculationWord(value));
+  }
 
   // Load raw memory location.
   Node* Load(MachineType rep, Node* base,
              LoadSensitivity needs_poisoning = LoadSensitivity::kSafe);
-  template <class Type>
-  TNode<Type> Load(MachineType rep, TNode<RawPtr<Type>> base) {
-    DCHECK(
-        IsSubtype(rep.representation(), MachineRepresentationOf<Type>::value));
-    return UncheckedCast<Type>(Load(rep, static_cast<Node*>(base)));
-  }
   Node* Load(MachineType rep, Node* base, Node* offset,
              LoadSensitivity needs_poisoning = LoadSensitivity::kSafe);
   Node* AtomicLoad(MachineType rep, Node* base, Node* offset);
+
+  // Load type from raw memory location.
+  template <class Type>
+  TNode<Type> Load(TNode<RawPtr<Type>> base,
+                   LoadSensitivity needs_poisoning = LoadSensitivity::kSafe) {
+    return UncheckedCast<Type>(Load(MachineTypeOf<Type>::value,
+                                    static_cast<Node*>(base), needs_poisoning));
+  }
+  template <class Type>
+  TNode<Type> Load(TNode<RawPtrT> base, TNode<IntPtrT> offset,
+                   LoadSensitivity needs_poisoning = LoadSensitivity::kSafe) {
+    return UncheckedCast<Type>(
+        Load(MachineTypeOf<Type>::value, static_cast<Node*>(base),
+             static_cast<Node*>(offset), needs_poisoning));
+  }
+  template <class Type>
+  TNode<Type> AtomicLoad(TNode<RawPtrT> base, TNode<IntPtrT> offset) {
+    return UncheckedCast<Type>(AtomicLoad(MachineTypeOf<Type>::value,
+                                          static_cast<Node*>(base),
+                                          static_cast<Node*>(offset)));
+  }
+
+// Typed integer value loading overloads. (U)Int[8,16,32] machine types are
+// loaded into a (U)Int32T node. Note that the name of the semantic of the
+// machine type matches the type of the TNode.
+#define INTEGER_LOADER(NAME, REPRESENTATION, SEMANTIC)                         \
+  TNode<SEMANTIC##T> Load##NAME(                                               \
+      TNode<RawPtr<SEMANTIC##T>> base,                                         \
+      LoadSensitivity needs_poisoning = LoadSensitivity::kSafe) {              \
+    return UncheckedCast<SEMANTIC##T>(                                         \
+        Load(MachineType::NAME(), static_cast<Node*>(base), needs_poisoning)); \
+  }                                                                            \
+  TNode<SEMANTIC##T> Load##NAME(                                               \
+      TNode<RawPtrT> base, TNode<IntPtrT> offset,                              \
+      LoadSensitivity needs_poisoning = LoadSensitivity::kSafe) {              \
+    return UncheckedCast<SEMANTIC##T>(                                         \
+        Load(MachineType::NAME(), static_cast<Node*>(base),                    \
+             static_cast<Node*>(offset), needs_poisoning));                    \
+  }                                                                            \
+  TNode<SEMANTIC##T> AtomicLoad##NAME(TNode<RawPtrT> base,                     \
+                                      TNode<IntPtrT> offset) {                 \
+    return UncheckedCast<SEMANTIC##T>(AtomicLoad(MachineType::NAME(),          \
+                                                 static_cast<Node*>(base),     \
+                                                 static_cast<Node*>(offset))); \
+  }
+  INTEGER_MACHINE_TYPES(INTEGER_LOADER)
+#undef INTEGER_LOADER
 
   // Load a value from the root array.
   TNode<Object> LoadRoot(Heap::RootListIndex root_index);
@@ -847,6 +907,14 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   TNode<Int32T> Int32Add(TNode<Int32T> left, TNode<Int32T> right) {
     return Signed(
         Int32Add(static_cast<Node*>(left), static_cast<Node*>(right)));
+  }
+  TNode<Int32T> Int32Sub(TNode<Int32T> left, TNode<Int32T> right) {
+    return Signed(
+        Int32Sub(static_cast<Node*>(left), static_cast<Node*>(right)));
+  }
+  TNode<Int32T> Int32Mul(TNode<Int32T> left, TNode<Int32T> right) {
+    return Signed(
+        Int32Mul(static_cast<Node*>(left), static_cast<Node*>(right)));
   }
 
   TNode<WordT> IntPtrAdd(SloppyTNode<WordT> left, SloppyTNode<WordT> right);
@@ -973,13 +1041,19 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   template <class... TArgs>
   Node* CallStub(const CallInterfaceDescriptor& descriptor, Node* target,
                  Node* context, TArgs... args) {
-    return CallStubR(descriptor, 1, target, context,
-                     base::implicit_cast<Node*>(args)...);
+    return CallStubRImpl(descriptor, 1, target, context,
+                         base::implicit_cast<Node*>(args)...);
   }
-
   template <class... TArgs>
   Node* CallStubR(const CallInterfaceDescriptor& descriptor, size_t result_size,
-                  Node* target, Node* context, TArgs... args);
+                  Node* target, Node* context, TArgs... args) {
+    return CallStubRImpl(descriptor, result_size, target, context,
+                         base::implicit_cast<Node*>(args)...);
+  }
+  template <class... TArgs>
+  Node* CallStubRImpl(const CallInterfaceDescriptor& descriptor,
+                      size_t result_size, Node* target, Node* context,
+                      TArgs... args);
 
   Node* CallStubN(const CallInterfaceDescriptor& descriptor, size_t result_size,
                   int input_count, Node* const* inputs,
@@ -1003,10 +1077,23 @@ class V8_EXPORT_PRIVATE CodeAssembler {
 
   template <class... TArgs>
   Node* TailCallBytecodeDispatch(const CallInterfaceDescriptor& descriptor,
-                                 Node* target, TArgs... args);
+                                 Node* target, TArgs... args) {
+    return TailCallBytecodeDispatchImpl(descriptor, target,
+                                        base::implicit_cast<Node*>(args)...);
+  }
+  template <class... TArgs>
+  Node* TailCallBytecodeDispatchImpl(const CallInterfaceDescriptor& descriptor,
+                                     Node* target, TArgs... args);
 
   template <class... TArgs>
   Node* TailCallStubThenBytecodeDispatch(
+      const CallInterfaceDescriptor& descriptor, Node* context, Node* target,
+      TArgs... args) {
+    return TailCallStubThenBytecodeDispatchImpl(
+        descriptor, context, target, base::implicit_cast<Node*>(args)...);
+  }
+  template <class... TArgs>
+  Node* TailCallStubThenBytecodeDispatchImpl(
       const CallInterfaceDescriptor& descriptor, Node* context, Node* target,
       TArgs... args);
 
