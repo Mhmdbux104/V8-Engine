@@ -65,8 +65,9 @@ function listener(event, exec_state, event_data, data) {
     success([], `new Array()`);
     success([undefined, undefined], `new Array(2)`);
     success([1, 2], `new Array(1, 2)`);
-    fail(`Array.from([1, 2, 3])`);
-    fail(`Array.of(1, 2, 3)`);
+    success([1, 2, 3], `Array.from([1, 2, 3])`);
+    fail(`Array.from([1, 2, 3], () => { array[0] = 1; })`);
+    success([1, 2, 3], `Array.of(1, 2, 3)`);
     var function_param = [
       "forEach", "every", "some", "reduce", "reduceRight", "find", "filter",
       "map", "findIndex"
@@ -88,9 +89,6 @@ function listener(event, exec_state, event_data, data) {
         }
       }
     }
-
-    success([1,1,1], '[1,2,3].fill(1)');
-    fail(`array.fill(1)`);
 
     // Test ArrayBuffer functions.
     success(3, `array_buffer.byteLength`);
@@ -119,7 +117,9 @@ function listener(event, exec_state, event_data, data) {
     success(true, `!!typed_array.buffer`);
     success(0, `typed_array.byteOffset`);
     success(3, `typed_array.byteLength`);
-    fail(`Uint8Array.of(1, 2)`);
+    success({0: 1, 1: 2}, `Uint8Array.from([1, 2])`);
+    fail(`Uint8Array.from([1, 2], () => { array[0] = 1; })`);
+    success({0: 1, 1: 2}, `Uint8Array.of(1, 2)`);
     function_param = [
       "forEach", "every", "some", "reduce", "reduceRight", "find", "filter",
       "map", "findIndex"
