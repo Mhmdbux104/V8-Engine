@@ -54,6 +54,17 @@ enum class MachineSemantic : uint8_t {
 
 V8_EXPORT_PRIVATE inline int ElementSizeLog2Of(MachineRepresentation rep);
 
+// [Name, Representation, Semantic]
+#define INTEGER_MACHINE_TYPES(V) \
+  V(Int8, Word8, Int32)          \
+  V(Int16, Word16, Int32)        \
+  V(Int32, Word32, Int32)        \
+  V(Int64, Word64, Int64)        \
+  V(Uint8, Word8, Uint32)        \
+  V(Uint16, Word16, Uint32)      \
+  V(Uint32, Word32, Uint32)      \
+  V(Uint64, Word64, Uint64)
+
 class MachineType {
  public:
   constexpr MachineType()
@@ -104,33 +115,14 @@ class MachineType {
   constexpr static MachineType IntPtr() {
     return (kPointerSize == 4) ? Int32() : Int64();
   }
-  constexpr static MachineType Int8() {
-    return MachineType(MachineRepresentation::kWord8, MachineSemantic::kInt32);
+#define INTEGER_MACHINE_TYPE_GETTER(NAME, REPRESENTATION, SEMANTIC) \
+  constexpr static MachineType NAME() {                             \
+    return MachineType(MachineRepresentation::k##REPRESENTATION,    \
+                       MachineSemantic::k##SEMANTIC);               \
   }
-  constexpr static MachineType Uint8() {
-    return MachineType(MachineRepresentation::kWord8, MachineSemantic::kUint32);
-  }
-  constexpr static MachineType Int16() {
-    return MachineType(MachineRepresentation::kWord16, MachineSemantic::kInt32);
-  }
-  constexpr static MachineType Uint16() {
-    return MachineType(MachineRepresentation::kWord16,
-                       MachineSemantic::kUint32);
-  }
-  constexpr static MachineType Int32() {
-    return MachineType(MachineRepresentation::kWord32, MachineSemantic::kInt32);
-  }
-  constexpr static MachineType Uint32() {
-    return MachineType(MachineRepresentation::kWord32,
-                       MachineSemantic::kUint32);
-  }
-  constexpr static MachineType Int64() {
-    return MachineType(MachineRepresentation::kWord64, MachineSemantic::kInt64);
-  }
-  constexpr static MachineType Uint64() {
-    return MachineType(MachineRepresentation::kWord64,
-                       MachineSemantic::kUint64);
-  }
+  INTEGER_MACHINE_TYPES(INTEGER_MACHINE_TYPE_GETTER)
+#undef INTEGER_MACHINE_TYPE_GETTER
+
   constexpr static MachineType Float32() {
     return MachineType(MachineRepresentation::kFloat32,
                        MachineSemantic::kNumber);

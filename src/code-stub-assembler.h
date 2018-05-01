@@ -535,6 +535,19 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
     return UncheckedCast<Object>(
         LoadObjectField(object, offset, MachineType::AnyTagged()));
   }
+
+// Typed integer value loading overloads. (U)Int[8,16,32] machine types are
+// loaded into a (U)Int32T node. Note that the name of the semantic of the
+// machine type matches the type of the TNode.
+#define INTEGER_LOADER(NAME, REPRESENTATION, SEMANTIC)                 \
+  TNode<SEMANTIC##T> LoadObject##NAME##Field(TNode<HeapObject> object, \
+                                             int offset) {             \
+    return UncheckedCast<SEMANTIC##T>(LoadObjectField(                 \
+        static_cast<Node*>(object), offset, MachineType::NAME()));     \
+  }
+  INTEGER_MACHINE_TYPES(INTEGER_LOADER)
+#undef INTEGER_LOADER
+
   // Load a SMI field and untag it.
   TNode<IntPtrT> LoadAndUntagObjectField(SloppyTNode<HeapObject> object,
                                          int offset);
@@ -807,6 +820,21 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* StoreObjectFieldNoWriteBarrier(
       Node* object, Node* offset, Node* value,
       MachineRepresentation rep = MachineRepresentation::kTagged);
+
+// Typed integer value storing overloads. (U)Int[8,16,32] machine types are
+// loaded into a (U)Int32T node. Note that the name of the semantic of the
+// machine type matches the type of the TNode. These methods never use a write
+// barrier.
+#define INTEGER_LOADER(NAME, REPRESENTATION, SEMANTIC)                 \
+  Node* StoreObject##NAME##Field(TNode<HeapObject> object, int offset, \
+                                 TNode<SEMANTIC##T> value) {           \
+    return StoreObjectFieldNoWriteBarrier(                             \
+        static_cast<Node*>(object), offset, static_cast<Node*>(value), \
+        MachineRepresentation::k##REPRESENTATION);                     \
+  }
+  INTEGER_MACHINE_TYPES(INTEGER_LOADER)
+#undef INTEGER_LOADER
+
   // Store the Map of an HeapObject.
   Node* StoreMap(Node* object, Node* map);
   Node* StoreMapNoWriteBarrier(Node* object,
@@ -1273,7 +1301,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
                                    Variable* var_numeric,
                                    Variable* var_feedback);
 
-  Node* TimesPointerSize(Node* value);
+  TNode<WordT> TimesPointerSize(SloppyTNode<WordT> value);
 
   // Type conversions.
   // Throws a TypeError for {method_name} if {value} is not coercible to Object,
@@ -1975,10 +2003,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* OrdinaryHasInstance(Node* context, Node* callable, Node* object);
 
   // Load type feedback vector from the stub caller's frame.
-  Node* LoadFeedbackVectorForStub();
+  TNode<FeedbackVector> LoadFeedbackVectorForStub();
 
   // Load type feedback vector for the given closure.
-  Node* LoadFeedbackVector(Node* closure);
+  TNode<FeedbackVector> LoadFeedbackVector(TNode<JSFunction> closure);
 
   // Update the type feedback vector.
   void UpdateFeedback(Node* feedback, Node* feedback_vector, Node* slot_id);
@@ -2186,12 +2214,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
 
   enum HasPropertyLookupMode { kHasProperty, kForInHasProperty };
 
-  TNode<Oddball> HasProperty(SloppyTNode<HeapObject> object,
+  TNode<Oddball> HasProperty(SloppyTNode<Object> object,
                              SloppyTNode<Object> key,
                              SloppyTNode<Context> context,
                              HasPropertyLookupMode mode);
 
-  Node* Typeof(Node* value);
+  TNode<String> Typeof(SloppyTNode<Object> value);
 
   TNode<Object> GetSuperConstructor(SloppyTNode<Context> context,
                                     SloppyTNode<JSFunction> active_function);
@@ -2618,6 +2646,8 @@ class ToDirectStringAssembler : public CodeStubAssembler {
   name(this, CSA_DEBUG_INFO(name), __VA_ARGS__)
 #define TYPED_VARIABLE_DEF(type, name, ...) \
   TVariable<type> name(CSA_DEBUG_INFO(name), __VA_ARGS__)
+#define TYPED_VARIABLE_CONSTRUCTOR(name, ...) \
+  name(CSA_DEBUG_INFO(name), __VA_ARGS__)
 #else  // DEBUG
 #define CSA_ASSERT(csa, ...) ((void)0)
 #define CSA_ASSERT_BRANCH(csa, ...) ((void)0)
@@ -2626,9 +2656,12 @@ class ToDirectStringAssembler : public CodeStubAssembler {
 #define VARIABLE(name, ...) Variable name(this, __VA_ARGS__)
 #define VARIABLE_CONSTRUCTOR(name, ...) name(this, __VA_ARGS__)
 #define TYPED_VARIABLE_DEF(type, name, ...) TVariable<type> name(__VA_ARGS__)
+#define TYPED_VARIABLE_CONSTRUCTOR(type, name, ...) name(__VA_ARGS__)
 #endif  // DEBUG
 
 #define TVARIABLE(...) EXPAND(TYPED_VARIABLE_DEF(__VA_ARGS__, this))
+#define TVARIABLE_CONSTRUCTOR(...) \
+  EXPAND(TYPED_VARIABLE_CONSTRUCTOR(__VA_ARGS__, this))
 
 #ifdef ENABLE_SLOW_DCHECKS
 #define CSA_SLOW_ASSERT(csa, ...) \
