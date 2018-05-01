@@ -1877,6 +1877,16 @@ THREADED_TEST(ToNumber) {
 }
 
 
+THREADED_TEST(BigInt) {
+  LocalContext env;
+  v8::Isolate* isolate = CcTest::isolate();
+  v8::HandleScope scope(isolate);
+  int64_t val = 42;
+  Local<v8::BigInt> big = v8::BigInt::New(isolate, val);
+  CHECK_EQ(val, big->Int64Value().FromJust());
+}
+
+
 THREADED_TEST(Date) {
   LocalContext env;
   v8::HandleScope scope(env->GetIsolate());
