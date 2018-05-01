@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "440dd916_6c1ca389",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7978,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-05-01T19:50:49Z",
+      "side": 1,
+      "message": "You already know that {this} is a BigInt, no FromObject conversion is necessary.",
+      "range": {
+        "startLine": 7978,
+        "startChar": 9,
+        "endLine": 7978,
+        "endChar": 27
+      },
+      "revId": "288eeb59c161f77420857cd3d8e7e837539f5092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdb155b5_c195dc85",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7979,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-05-01T19:50:49Z",
+      "side": 1,
+      "message": "Are you sure you want to silently truncate to int64 range?",
+      "range": {
+        "startLine": 7979,
+        "startChar": 30,
+        "endLine": 7979,
+        "endChar": 39
+      },
+      "revId": "288eeb59c161f77420857cd3d8e7e837539f5092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a6b78d2_46ae9e4d",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7981,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-05-01T19:50:49Z",
+      "side": 1,
+      "message": "This is never reached. You can return a plain \"int64_t\", no Maybe\u003c\u003e is necessary.",
+      "range": {
+        "startLine": 7981,
+        "startChar": 2,
+        "endLine": 7981,
+        "endChar": 28
+      },
+      "revId": "288eeb59c161f77420857cd3d8e7e837539f5092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
