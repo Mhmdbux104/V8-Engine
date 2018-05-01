@@ -7972,6 +7972,24 @@ Local<BigInt> v8::BigInt::New(Isolate* isolate, int64_t value) {
   return Utils::ToLocal(result);
 }
 
+Maybe<int64_t> v8::BigInt::Int64Value() {
+  i::Handle<i::Object> obj = Utils::OpenHandle(this);
+  i::Handle<i::BigInt> big;
+  if (i::BigInt::FromObject(i::Isolate::Current(), obj).ToHandle(&big)) {
+    return Just<int64_t>(big->AsInt64());
+  }
+  return Nothing<int64_t>();
+}
+
+Maybe<uint64_t> v8::BigInt::Uint64Value() {
+  i::Handle<i::Object> obj = Utils::OpenHandle(this);
+  i::Handle<i::BigInt> big;
+  if (i::BigInt::FromObject(i::Isolate::Current(), obj).ToHandle(&big)) {
+    return Just<uint64_t>(big->AsUint64());
+  }
+  return Nothing<uint64_t>();
+}
+
 void Isolate::ReportExternalAllocationLimitReached() {
   i::Heap* heap = reinterpret_cast<i::Isolate*>(this)->heap();
   if (heap->gc_state() != i::Heap::NOT_IN_GC) return;

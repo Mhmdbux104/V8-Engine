@@ -3050,6 +3050,9 @@ class V8_EXPORT BigInt : public Primitive {
   static Local<BigInt> New(Isolate* isolate, int64_t value);
   V8_INLINE static BigInt* Cast(v8::Value* obj);
 
+  Maybe<int64_t> Int64Value();
+  Maybe<uint64_t> Uint64Value();
+
  private:
   BigInt();
   static void CheckCast(v8::Value* obj);
