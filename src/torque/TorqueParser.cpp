@@ -972,7 +972,6 @@ TorqueParser::ConditionalExpressionContext* TorqueParser::conditionalExpression(
   size_t parentState = getState();
   TorqueParser::ConditionalExpressionContext* _localctx =
       _tracker.createInstance<ConditionalExpressionContext>(_ctx, parentState);
-  TorqueParser::ConditionalExpressionContext* previousContext = _localctx;
   size_t startState = 22;
   enterRecursionRule(_localctx, 22, TorqueParser::RuleConditionalExpression,
                      precedence);
@@ -991,7 +990,6 @@ TorqueParser::ConditionalExpressionContext* TorqueParser::conditionalExpression(
     while (alt != 2 && alt != atn::ATN::INVALID_ALT_NUMBER) {
       if (alt == 1) {
         if (!_parseListeners.empty()) triggerExitRuleEvent();
-        previousContext = _localctx;
         _localctx = _tracker.createInstance<ConditionalExpressionContext>(
             parentContext, parentState);
         pushNewRecursionContext(_localctx, startState,
@@ -1073,7 +1071,6 @@ TorqueParser::LogicalORExpressionContext* TorqueParser::logicalORExpression(
   size_t parentState = getState();
   TorqueParser::LogicalORExpressionContext* _localctx =
       _tracker.createInstance<LogicalORExpressionContext>(_ctx, parentState);
-  TorqueParser::LogicalORExpressionContext* previousContext = _localctx;
   size_t startState = 24;
   enterRecursionRule(_localctx, 24, TorqueParser::RuleLogicalORExpression,
                      precedence);
@@ -1092,7 +1089,6 @@ TorqueParser::LogicalORExpressionContext* TorqueParser::logicalORExpression(
     while (alt != 2 && alt != atn::ATN::INVALID_ALT_NUMBER) {
       if (alt == 1) {
         if (!_parseListeners.empty()) triggerExitRuleEvent();
-        previousContext = _localctx;
         _localctx = _tracker.createInstance<LogicalORExpressionContext>(
             parentContext, parentState);
         pushNewRecursionContext(_localctx, startState, RuleLogicalORExpression);
@@ -1171,7 +1167,6 @@ TorqueParser::LogicalANDExpressionContext* TorqueParser::logicalANDExpression(
   size_t parentState = getState();
   TorqueParser::LogicalANDExpressionContext* _localctx =
       _tracker.createInstance<LogicalANDExpressionContext>(_ctx, parentState);
-  TorqueParser::LogicalANDExpressionContext* previousContext = _localctx;
   size_t startState = 26;
   enterRecursionRule(_localctx, 26, TorqueParser::RuleLogicalANDExpression,
                      precedence);
@@ -1190,7 +1185,6 @@ TorqueParser::LogicalANDExpressionContext* TorqueParser::logicalANDExpression(
     while (alt != 2 && alt != atn::ATN::INVALID_ALT_NUMBER) {
       if (alt == 1) {
         if (!_parseListeners.empty()) triggerExitRuleEvent();
-        previousContext = _localctx;
         _localctx = _tracker.createInstance<LogicalANDExpressionContext>(
             parentContext, parentState);
         pushNewRecursionContext(_localctx, startState,
@@ -1276,7 +1270,6 @@ TorqueParser::BitwiseExpressionContext* TorqueParser::bitwiseExpression(
   size_t parentState = getState();
   TorqueParser::BitwiseExpressionContext* _localctx =
       _tracker.createInstance<BitwiseExpressionContext>(_ctx, parentState);
-  TorqueParser::BitwiseExpressionContext* previousContext = _localctx;
   size_t startState = 28;
   enterRecursionRule(_localctx, 28, TorqueParser::RuleBitwiseExpression,
                      precedence);
@@ -1297,7 +1290,6 @@ TorqueParser::BitwiseExpressionContext* TorqueParser::bitwiseExpression(
     while (alt != 2 && alt != atn::ATN::INVALID_ALT_NUMBER) {
       if (alt == 1) {
         if (!_parseListeners.empty()) triggerExitRuleEvent();
-        previousContext = _localctx;
         _localctx = _tracker.createInstance<BitwiseExpressionContext>(
             parentContext, parentState);
         pushNewRecursionContext(_localctx, startState, RuleBitwiseExpression);
@@ -1392,7 +1384,6 @@ TorqueParser::EqualityExpressionContext* TorqueParser::equalityExpression(
   size_t parentState = getState();
   TorqueParser::EqualityExpressionContext* _localctx =
       _tracker.createInstance<EqualityExpressionContext>(_ctx, parentState);
-  TorqueParser::EqualityExpressionContext* previousContext = _localctx;
   size_t startState = 30;
   enterRecursionRule(_localctx, 30, TorqueParser::RuleEqualityExpression,
                      precedence);
@@ -1413,7 +1404,6 @@ TorqueParser::EqualityExpressionContext* TorqueParser::equalityExpression(
     while (alt != 2 && alt != atn::ATN::INVALID_ALT_NUMBER) {
       if (alt == 1) {
         if (!_parseListeners.empty()) triggerExitRuleEvent();
-        previousContext = _localctx;
         _localctx = _tracker.createInstance<EqualityExpressionContext>(
             parentContext, parentState);
         pushNewRecursionContext(_localctx, startState, RuleEqualityExpression);
@@ -1520,7 +1510,6 @@ TorqueParser::RelationalExpressionContext* TorqueParser::relationalExpression(
   size_t parentState = getState();
   TorqueParser::RelationalExpressionContext* _localctx =
       _tracker.createInstance<RelationalExpressionContext>(_ctx, parentState);
-  TorqueParser::RelationalExpressionContext* previousContext = _localctx;
   size_t startState = 32;
   enterRecursionRule(_localctx, 32, TorqueParser::RuleRelationalExpression,
                      precedence);
@@ -1541,7 +1530,6 @@ TorqueParser::RelationalExpressionContext* TorqueParser::relationalExpression(
     while (alt != 2 && alt != atn::ATN::INVALID_ALT_NUMBER) {
       if (alt == 1) {
         if (!_parseListeners.empty()) triggerExitRuleEvent();
-        previousContext = _localctx;
         _localctx = _tracker.createInstance<RelationalExpressionContext>(
             parentContext, parentState);
         pushNewRecursionContext(_localctx, startState,
@@ -1646,7 +1634,6 @@ TorqueParser::ShiftExpressionContext* TorqueParser::shiftExpression(
   size_t parentState = getState();
   TorqueParser::ShiftExpressionContext* _localctx =
       _tracker.createInstance<ShiftExpressionContext>(_ctx, parentState);
-  TorqueParser::ShiftExpressionContext* previousContext = _localctx;
   size_t startState = 34;
   enterRecursionRule(_localctx, 34, TorqueParser::RuleShiftExpression,
                      precedence);
@@ -1667,7 +1654,6 @@ TorqueParser::ShiftExpressionContext* TorqueParser::shiftExpression(
     while (alt != 2 && alt != atn::ATN::INVALID_ALT_NUMBER) {
       if (alt == 1) {
         if (!_parseListeners.empty()) triggerExitRuleEvent();
-        previousContext = _localctx;
         _localctx = _tracker.createInstance<ShiftExpressionContext>(
             parentContext, parentState);
         pushNewRecursionContext(_localctx, startState, RuleShiftExpression);
@@ -1765,7 +1751,6 @@ TorqueParser::AdditiveExpressionContext* TorqueParser::additiveExpression(
   size_t parentState = getState();
   TorqueParser::AdditiveExpressionContext* _localctx =
       _tracker.createInstance<AdditiveExpressionContext>(_ctx, parentState);
-  TorqueParser::AdditiveExpressionContext* previousContext = _localctx;
   size_t startState = 36;
   enterRecursionRule(_localctx, 36, TorqueParser::RuleAdditiveExpression,
                      precedence);
@@ -1786,7 +1771,6 @@ TorqueParser::AdditiveExpressionContext* TorqueParser::additiveExpression(
     while (alt != 2 && alt != atn::ATN::INVALID_ALT_NUMBER) {
       if (alt == 1) {
         if (!_parseListeners.empty()) triggerExitRuleEvent();
-        previousContext = _localctx;
         _localctx = _tracker.createInstance<AdditiveExpressionContext>(
             parentContext, parentState);
         pushNewRecursionContext(_localctx, startState, RuleAdditiveExpression);
@@ -1889,7 +1873,6 @@ TorqueParser::multiplicativeExpression(int precedence) {
   TorqueParser::MultiplicativeExpressionContext* _localctx =
       _tracker.createInstance<MultiplicativeExpressionContext>(_ctx,
                                                                parentState);
-  TorqueParser::MultiplicativeExpressionContext* previousContext = _localctx;
   size_t startState = 38;
   enterRecursionRule(_localctx, 38, TorqueParser::RuleMultiplicativeExpression,
                      precedence);
@@ -1910,7 +1893,6 @@ TorqueParser::multiplicativeExpression(int precedence) {
     while (alt != 2 && alt != atn::ATN::INVALID_ALT_NUMBER) {
       if (alt == 1) {
         if (!_parseListeners.empty()) triggerExitRuleEvent();
-        previousContext = _localctx;
         _localctx = _tracker.createInstance<MultiplicativeExpressionContext>(
             parentContext, parentState);
         pushNewRecursionContext(_localctx, startState,
@@ -2126,7 +2108,6 @@ TorqueParser::LocationExpressionContext* TorqueParser::locationExpression(
   size_t parentState = getState();
   TorqueParser::LocationExpressionContext* _localctx =
       _tracker.createInstance<LocationExpressionContext>(_ctx, parentState);
-  TorqueParser::LocationExpressionContext* previousContext = _localctx;
   size_t startState = 42;
   enterRecursionRule(_localctx, 42, TorqueParser::RuleLocationExpression,
                      precedence);
@@ -2145,7 +2126,6 @@ TorqueParser::LocationExpressionContext* TorqueParser::locationExpression(
     while (alt != 2 && alt != atn::ATN::INVALID_ALT_NUMBER) {
       if (alt == 1) {
         if (!_parseListeners.empty()) triggerExitRuleEvent();
-        previousContext = _localctx;
         setState(346);
         _errHandler->sync(this);
         switch (getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(
