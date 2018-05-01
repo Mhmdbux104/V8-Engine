@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ec7e153_41100eea",
+        "filename": "src/heap/code-stats.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-05-01T09:25:04Z",
+      "side": 1,
+      "message": "nit: not a big fan of \"process and early return\", can you refactor this into an if(Script) {} else if (AbstractCode) {} and get rid of the guard at the start?",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 11
+      },
+      "revId": "1e0b805eca36bdf94199e11291218ee510b0d65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
