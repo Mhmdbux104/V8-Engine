@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c98e1f99_b7cafcc9",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-02T11:28:44Z",
+      "side": 1,
+      "message": "Also noticed: if elements is holey and has a hole at index 0, then this creates a heap number with a signalling NaN. In that case, the element should be \u0027undefined\u0027.\n\nMaybe we should remove the argument from the kIteratorValueNotAnObject message template..",
+      "revId": "fe6c25809d3a3bab9a72de1dd73a08ded4e290cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
