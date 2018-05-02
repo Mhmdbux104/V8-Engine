@@ -335,6 +335,30 @@
     },
     {
       "key": {
+        "uuid": "8c1047e5_28d2758a",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2898,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-02T18:19:02Z",
+      "side": 1,
+      "message": "I was wondering if this is possible or if LSAN would complain about that. Anyhow, just leave your code for now.",
+      "parentUuid": "47fb4727_be084b02",
+      "range": {
+        "startLine": 2898,
+        "startChar": 4,
+        "endLine": 2898,
+        "endChar": 19
+      },
+      "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "932bab25_905d63d4",
         "filename": "src/heap/spaces.h",
         "patchSetId": 4
@@ -417,6 +441,30 @@
       "side": 1,
       "message": "Done\n\nNot sure if this is what you\u0027re asking for but, I\u0027ve added DCHECKs to MarkAsReadOnly and MarkAsReadWrite:\n\nvoid ReadOnlySpace::MarkAsReadOnly() {\n  DCHECK(!is_marked_read_only_);\n...\n}\n\nvoid ReadOnlySpace::MarkAsReadWrite() {\n  DCHECK(is_marked_read_only_);\n...\n}",
       "parentUuid": "47df9994_6a22b3a0",
+      "range": {
+        "startLine": 2920,
+        "startChar": 7,
+        "endLine": 2920,
+        "endChar": 14
+      },
+      "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75a25370_ac30452d",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2920,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-02T18:19:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1c6e7d97_97c9f51d",
       "range": {
         "startLine": 2920,
         "startChar": 7,
