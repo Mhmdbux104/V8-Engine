@@ -16,6 +16,24 @@
       "revId": "404561b4eae20669048d637bfb81b7b334b4dd34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1d6315d_cc95d564",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-02T17:04:04Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "a1fd6632_58d279f0",
+      "revId": "404561b4eae20669048d637bfb81b7b334b4dd34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

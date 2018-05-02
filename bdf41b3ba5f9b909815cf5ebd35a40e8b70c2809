@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "89202cb5_28d8bf35",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2444,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-02T17:04:04Z",
+      "side": 1,
+      "message": "nit: This one seems to be only used in the {StackFrame::INTERNAL} case, can we move it into the corresponding if-block below?",
+      "range": {
+        "startLine": 2444,
+        "startChar": 2,
+        "endLine": 2444,
+        "endChar": 38
+      },
+      "revId": "bdf41b3ba5f9b909815cf5ebd35a40e8b70c2809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "128d346a_381910da",
         "filename": "src/arm64/macro-assembler-arm64.cc",
         "patchSetId": 6
