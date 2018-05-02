@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3787702_906b7ed0",
+        "filename": "test/mjsunit/es6/regress/regress-crbug-837939.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-02T09:58:47Z",
+      "side": 1,
+      "message": "Please simplify \u0026 double-check the produced elements kind, e.g.:\n\n const iterable \u003d [123.123];\n assertTrue(%HasDoubleElements(iterable))\n\n iterable.length \u003d 0;\n assertTrue(%HasDoubleElements(iterable))",
+      "revId": "b68c997fa7a78bc9bba5bd6184d1f17b7f07d22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0260a18_87470cc4",
+        "filename": "test/mjsunit/es6/regress/regress-crbug-837939.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-02T09:58:47Z",
+      "side": 1,
+      "message": "Maybe also:\n\n assertEquals(0, map.size);\n\nLet\u0027s repeat the same check for WeakMap.",
+      "revId": "b68c997fa7a78bc9bba5bd6184d1f17b7f07d22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
