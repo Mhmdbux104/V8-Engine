@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2d386565_e5d98f93",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-02T12:59:04Z",
+      "side": 1,
+      "message": "This is actually correct because there\u0027s a SMI check above. However, rewriting this in a separate CL https://chromium-review.googlesource.com/c/v8/v8/+/1039525 so that it\u0027s easier to see it\u0027s correct.",
+      "parentUuid": "45594e0e_2badcf9d",
+      "range": {
+        "startLine": 1700,
+        "startChar": 42,
+        "endLine": 1700,
+        "endChar": 61
+      },
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ee98aee_b6c4bc7d",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "4456b414fd75b84c3170043498c3783d728997d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "851cafb5_25ef5b46",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-02T12:59:04Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "4ee98aee_b6c4bc7d",
+      "range": {
+        "startLine": 1701,
+        "startChar": 34,
+        "endLine": 1701,
+        "endChar": 35
+      },
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0f07ac31_b2ed65cc",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-02T12:59:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66e875fc_f62bf961",
+      "range": {
+        "startLine": 1721,
+        "startChar": 42,
+        "endLine": 1721,
+        "endChar": 61
+      },
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f1e009f_690681e6",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 12
@@ -91,6 +163,30 @@
       "revId": "4456b414fd75b84c3170043498c3783d728997d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "008d6b4b_61aabdbe",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1722,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-02T12:59:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f1e009f_690681e6",
+      "range": {
+        "startLine": 1722,
+        "startChar": 34,
+        "endLine": 1722,
+        "endChar": 35
+      },
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "0dad8d1a_ce0adb89",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-02T12:59:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdb0e459_825991d3",
+      "range": {
+        "startLine": 1727,
+        "startChar": 57,
+        "endLine": 1727,
+        "endChar": 76
+      },
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71428b00_8a43e54d",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 12
@@ -137,6 +257,30 @@
       "revId": "4456b414fd75b84c3170043498c3783d728997d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "476daec1_ffe8db3c",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-02T12:59:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71428b00_8a43e54d",
+      "range": {
+        "startLine": 1728,
+        "startChar": 21,
+        "endLine": 1728,
+        "endChar": 22
+      },
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "416fa340_1805a0d5",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-02T12:59:04Z",
+      "side": 1,
+      "message": "... that\u0027s kWeakHeapObjectTag, because kWeakHeapObjectTag is 11 and kHeapObjectTag is 1 -\u003e not changing this.",
+      "parentUuid": "3204a419_89bfcffe",
+      "range": {
+        "startLine": 1741,
+        "startChar": 34,
+        "endLine": 1741,
+        "endChar": 52
+      },
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a68f441_1190c8d8",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 12
@@ -177,6 +345,24 @@
       "revId": "4456b414fd75b84c3170043498c3783d728997d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8126d61_4197f58a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1764,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-02T12:59:04Z",
+      "side": 1,
+      "message": "This was intended to be like MaybeObject::GetHeapObject, i.e., gets the strongly or weakly pointed heap object.\n\nHowever, it\u0027s dead code, and confusing, so removing it altogether :P In the current use cases we always know whether it\u0027s a strong or weak ref, and can use the appropriate func which contains the appropriate checks.",
+      "parentUuid": "0a68f441_1190c8d8",
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +383,24 @@
     },
     {
       "key": {
+        "uuid": "659a9073_ddc7bc67",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-02T12:59:04Z",
+      "side": 1,
+      "message": "Offline discussion -\u003e no it won\u0027t :)",
+      "parentUuid": "a526dbe0_a57475dc",
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28b48b20_f750f2fd",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 12
@@ -211,6 +415,24 @@
       "revId": "4456b414fd75b84c3170043498c3783d728997d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc00f47d_614ffba4",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2104,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-02T12:59:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28b48b20_f750f2fd",
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -231,6 +453,24 @@
     },
     {
       "key": {
+        "uuid": "35a6e409_ad4d33d5",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4989,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-02T12:59:04Z",
+      "side": 1,
+      "message": "This was only used for asserts, and that\u0027s now gone because of the comment above.",
+      "parentUuid": "4bda27d1_4fa15ca3",
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cbf5332_4fbceb51",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 12
@@ -242,6 +482,24 @@
       "writtenOn": "2018-05-02T11:18:34Z",
       "side": 1,
       "message": "I\u0027d rather move this code to Runtime::kDebugPrint() implementation to let our gdb macros also benefit from support of weak references.",
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11331e2c_13e2c2d3",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 11670,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-02T12:59:04Z",
+      "side": 1,
+      "message": "Not sure if we wan to do that... either we lose the property that runtime func params are Object** (not MaybeObject**), or I hack it (have Object* which is actually weak).\n\nwdyt?",
+      "parentUuid": "0cbf5332_4fbceb51",
       "revId": "4456b414fd75b84c3170043498c3783d728997d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
