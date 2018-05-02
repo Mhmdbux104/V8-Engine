@@ -44,6 +44,9 @@ var Node = {
     return !(this.isControl() || this.isInput() ||
              this.isJavaScript() || this.isSimplified());
   },
+  isSelected: function() {
+    return this.selected;
+  },
   getTotalNodeWidth: function() {
     var inputWidth = this.inputs.length * NODE_INPUT_WIDTH;
     return Math.max(inputWidth, this.width);
