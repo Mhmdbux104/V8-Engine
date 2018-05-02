@@ -1,0 +1,250 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45594e0e_2badcf9d",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-02T11:18:34Z",
+      "side": 1,
+      "message": "kHeapObjectTagMask",
+      "range": {
+        "startLine": 1700,
+        "startChar": 42,
+        "endLine": 1700,
+        "endChar": 61
+      },
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ee98aee_b6c4bc7d",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-02T11:18:34Z",
+      "side": 1,
+      "message": "kHeapObjectTag",
+      "range": {
+        "startLine": 1701,
+        "startChar": 34,
+        "endLine": 1701,
+        "endChar": 35
+      },
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66e875fc_f62bf961",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-02T11:18:34Z",
+      "side": 1,
+      "message": "The predicate will return true for a Smi zero, we should check the value of the kHeapObjectTagMask here.",
+      "range": {
+        "startLine": 1721,
+        "startChar": 42,
+        "endLine": 1721,
+        "endChar": 61
+      },
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f1e009f_690681e6",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1722,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-02T11:18:34Z",
+      "side": 1,
+      "message": "kHeapObjectTag",
+      "range": {
+        "startLine": 1722,
+        "startChar": 34,
+        "endLine": 1722,
+        "endChar": 35
+      },
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdb0e459_825991d3",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-02T11:18:34Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 1727,
+        "startChar": 57,
+        "endLine": 1727,
+        "endChar": 76
+      },
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71428b00_8a43e54d",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-02T11:18:34Z",
+      "side": 1,
+      "message": "kHeapObjectTag",
+      "range": {
+        "startLine": 1728,
+        "startChar": 21,
+        "endLine": 1728,
+        "endChar": 22
+      },
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3204a419_89bfcffe",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-02T11:18:34Z",
+      "side": 1,
+      "message": "kWeakHeapObjectTag | kHeapObjectTag",
+      "range": {
+        "startLine": 1741,
+        "startChar": 34,
+        "endLine": 1741,
+        "endChar": 52
+      },
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a68f441_1190c8d8",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1764,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-02T11:18:34Z",
+      "side": 1,
+      "message": "What\u0027s the difference between this method and ToWeakHeapObject()? This one should also have assertions because it will do wrong thing for Smi values.",
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a526dbe0_a57475dc",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-02T11:18:34Z",
+      "side": 1,
+      "message": "It will return false for Smi 1 on 32-bit platforms.",
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28b48b20_f750f2fd",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2104,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-02T11:18:34Z",
+      "side": 1,
+      "message": "Given that this is a new code, I\u0027d suggest to remove this assert in favor of changing the argument type to TNode\u003cWeakFixedArray\u003e object and letting the CAST outside check the correctness of the type.",
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bda27d1_4fa15ca3",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4989,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-02T11:18:34Z",
+      "side": 1,
+      "message": "I think we will not need this predicate in CSA code, because we do know what kind of array we are dealing with in each particular place.",
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cbf5332_4fbceb51",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 11670,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-02T11:18:34Z",
+      "side": 1,
+      "message": "I\u0027d rather move this code to Runtime::kDebugPrint() implementation to let our gdb macros also benefit from support of weak references.",
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
