@@ -219,10 +219,10 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
                                            const Scope* scope);
 
   // Create a new context with size |slots|.
-  BytecodeArrayBuilder& CreateFunctionContext(int slots);
+  BytecodeArrayBuilder& CreateFunctionContext(int slots, const Scope* scope);
 
   // Create a new eval context with size |slots|.
-  BytecodeArrayBuilder& CreateEvalContext(int slots);
+  BytecodeArrayBuilder& CreateEvalContext(int slots, const Scope* scope);
 
   // Creates a new context with the given |scope| for a with-statement
   // with the |object| in a register and the closure in the accumulator.
