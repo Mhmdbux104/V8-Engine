@@ -45,6 +45,54 @@
       "revId": "02ed7cf5250aef9caa9896cec1743304085a887a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89eb3ab1_aede19c2",
+        "filename": "test/memory/Memory.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-02T13:31:04Z",
+      "side": 1,
+      "message": "It\u0027s not a group but escaped \u0027(\u0027 and \u0027)\u0027 chars ;)\n\nYeah, regexp patterns as strings are horrible to read. I did check locally that these capture the right values.",
+      "parentUuid": "6e27532b_517318a4",
+      "range": {
+        "startLine": 31,
+        "startChar": 50,
+        "endLine": 31,
+        "endChar": 57
+      },
+      "revId": "02ed7cf5250aef9caa9896cec1743304085a887a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd4a0f4e_02fac86f",
+        "filename": "test/memory/Memory.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-02T13:31:04Z",
+      "side": 1,
+      "message": "Nope, within the character class, the dot already counts as a \u0027.\u0027 literal.",
+      "parentUuid": "dd73b489_7f8db061",
+      "range": {
+        "startLine": 31,
+        "startChar": 72,
+        "endLine": 31,
+        "endChar": 81
+      },
+      "revId": "02ed7cf5250aef9caa9896cec1743304085a887a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
