@@ -123,7 +123,8 @@ class LiftoffCompiler {
   };
 
   LiftoffCompiler(LiftoffAssembler* liftoff_asm,
-                  compiler::CallDescriptor* call_descriptor, ModuleEnv* env,
+                  compiler::CallDescriptor* call_descriptor,
+                  const ModuleEnv* env,
                   SourcePositionTableBuilder* source_position_table_builder,
                   std::vector<trap_handler::ProtectedInstructionData>*
                       protected_instructions,
@@ -1735,7 +1736,7 @@ class LiftoffCompiler {
  private:
   LiftoffAssembler* const asm_;
   compiler::CallDescriptor* const descriptor_;
-  ModuleEnv* const env_;
+  const ModuleEnv* const env_;
   // {min_size_} and {max_size_} are cached values computed from the ModuleEnv.
   const uint64_t min_size_;
   const uint64_t max_size_;

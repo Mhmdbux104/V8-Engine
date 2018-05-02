@@ -99,7 +99,7 @@ bool ContainsSimd(wasm::FunctionSig* sig) {
 }  // namespace
 
 WasmGraphBuilder::WasmGraphBuilder(
-    wasm::ModuleEnv* env, Zone* zone, JSGraph* jsgraph,
+    const wasm::ModuleEnv* env, Zone* zone, JSGraph* jsgraph,
     Handle<Code> centry_stub, Handle<Oddball> anyref_null,
     wasm::FunctionSig* sig,
     compiler::SourcePositionTable* source_position_table)
