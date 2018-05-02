@@ -61,6 +61,7 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
   view_2[0] = 50;
 
   var outval_2;
+  console.log(module);
   var i2 = new WebAssembly.Instance(module, {"":
                                              {some_value: () => 1,
                                               writer: (x) => outval_2 = x ,
