@@ -359,6 +359,30 @@
     },
     {
       "key": {
+        "uuid": "fd9abd56_126aaa9f",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2898,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-02T19:31:41Z",
+      "side": 1,
+      "message": "So ultimately I see RO_SPACE having no allocation for memory at all. The Page*s would just point into rodata part of the executable. Since they were never allocated by malloc/new I can\u0027t see that LSAN would care, although I\u0027ve not used it directly.\n\nI\u0027m still going to look into the header/area separation for nosnap/mksnapshot since it would be useful there. Will do that in a follow-up.",
+      "parentUuid": "8c1047e5_28d2758a",
+      "range": {
+        "startLine": 2898,
+        "startChar": 4,
+        "endLine": 2898,
+        "endChar": 19
+      },
+      "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "932bab25_905d63d4",
         "filename": "src/heap/spaces.h",
         "patchSetId": 4
