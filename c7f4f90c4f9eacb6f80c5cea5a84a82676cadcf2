@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be42aa8d_cca7e0c1",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-02T11:03:12Z",
+      "side": 1,
+      "message": "nit: Change macro parameters to UpperCamelCase (and others in the change)",
+      "range": {
+        "startLine": 542,
+        "startChar": 23,
+        "endLine": 542,
+        "endChar": 53
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18ee1f9d_2fd617ac",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-02T11:03:12Z",
+      "side": 1,
+      "message": "stored",
+      "range": {
+        "startLine": 825,
+        "startChar": 3,
+        "endLine": 825,
+        "endChar": 9
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc6688a1_ae339797",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-02T11:03:12Z",
+      "side": 1,
+      "message": "INTEGER_STORER?",
+      "range": {
+        "startLine": 828,
+        "startChar": 8,
+        "endLine": 828,
+        "endChar": 22
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3991b523_eebf761b",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-02T11:03:12Z",
+      "side": 1,
+      "message": "is there a conflict with the return type?",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dce0d356_0270daad",
+        "filename": "src/machine-type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-02T11:03:12Z",
+      "side": 1,
+      "message": "nit: UpperCamelCase",
+      "range": {
+        "startLine": 118,
+        "startChar": 36,
+        "endLine": 118,
+        "endChar": 66
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
