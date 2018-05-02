@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "d994fed4_b7230815",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-05-02T05:29:34Z",
+      "side": 1,
+      "message": "Adding a test to test-strings sgtm.",
+      "parentUuid": "56abed3b_a140c211",
+      "range": {
+        "startLine": 834,
+        "startChar": 22,
+        "endLine": 834,
+        "endChar": 40
+      },
+      "revId": "186a5d1a98e84cd58c28c6f06183264c15aee644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "caa7b703_88e02fac",
         "filename": "src/objects.cc",
         "patchSetId": 6
