@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1de88c59_816c8916",
+        "filename": "src/compiler/x64/instruction-selector-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-05-02T18:42:23Z",
+      "side": 1,
+      "message": "Thanks for pointing that out, fixed here, and below.",
+      "parentUuid": "6aad1554_dd4e1fa8",
+      "range": {
+        "startLine": 1750,
+        "startChar": 2,
+        "endLine": 1751,
+        "endChar": 61
+      },
+      "revId": "f4660b948668ef39e3a8ef284fd8244441a8648e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b7ee5650_08c74f07",
         "filename": "src/compiler/x64/instruction-selector-x64.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "232d8913_d7d9f74c",
+        "filename": "src/compiler/x64/instruction-selector-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1759,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-05-02T18:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7ee5650_08c74f07",
+      "range": {
+        "startLine": 1759,
+        "startChar": 29,
+        "endLine": 1759,
+        "endChar": 30
+      },
+      "revId": "f4660b948668ef39e3a8ef284fd8244441a8648e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37c4b87a_e724a370",
         "filename": "src/compiler/x64/instruction-selector-x64.cc",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2018-05-02T07:39:13Z",
       "side": 1,
       "message": "This looks weird, why do we have to assign to outputs[0] here?",
+      "range": {
+        "startLine": 1785,
+        "startChar": 34,
+        "endLine": 1785,
+        "endChar": 73
+      },
+      "revId": "f4660b948668ef39e3a8ef284fd8244441a8648e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5669bf89_93784def",
+        "filename": "src/compiler/x64/instruction-selector-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1785,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-05-02T18:42:23Z",
+      "side": 1,
+      "message": "Sorry, this was a copy paste error fixed now.",
+      "parentUuid": "37c4b87a_e724a370",
       "range": {
         "startLine": 1785,
         "startChar": 34,
