@@ -868,15 +868,18 @@ RUNTIME_FUNCTION(Runtime_SerializeWasmModule) {
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_HANDLE_CHECKED(WasmModuleObject, module_obj, 0);
 
-  Handle<WasmCompiledModule> orig(module_obj->compiled_module());
-  std::pair<std::unique_ptr<const byte[]>, size_t> serialized_module =
-      wasm::SerializeNativeModule(isolate, orig);
-  int data_size = static_cast<int>(serialized_module.second);
-  void* buff = isolate->array_buffer_allocator()->Allocate(data_size);
-  Handle<JSArrayBuffer> ret = isolate->factory()->NewJSArrayBuffer();
-  JSArrayBuffer::Setup(ret, isolate, false, buff, data_size);
-  memcpy(buff, serialized_module.first.get(), data_size);
-  return *ret;
+  Handle<WasmCompiledModule> compiled_module(module_obj->compiled_module());
+  size_t compiled_size = wasm::MeasureNativeModule(isolate, compiled_module);
+  int array_size = static_cast<int>(compiled_size);
+  void* array_data = isolate->array_buffer_allocator()->Allocate(compiled_size);
+  Handle<JSArrayBuffer> array_buffer = isolate->factory()->NewJSArrayBuffer();
+  if (array_data) {
+    DCHECK(wasm::SerializeNativeModule(
+        isolate, compiled_module,
+        {reinterpret_cast<uint8_t*>(array_data), array_size}));
+  }
+  JSArrayBuffer::Setup(array_buffer, isolate, false, array_data, array_size);
+  return *array_buffer;
 }
 
 // Take an array buffer and attempt to reconstruct a compiled wasm module.
