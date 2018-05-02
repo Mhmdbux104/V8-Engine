@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e9e68b0_48837810",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2737,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-05-02T23:24:47Z",
+      "side": 1,
+      "message": "Can this use SimpleInstallFunction?",
+      "revId": "ae4efe5174721e79b7aad4503c7e0113ed4484d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
