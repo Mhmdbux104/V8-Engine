@@ -7068,6 +7068,25 @@ class V8_EXPORT Isolate {
   };
 
   /**
+   * This scope introduces an exception to the side effect checker. This allows
+   * normal execution of code that would normally throw under the side effect
+   * free debug execution mode.
+   */
+  class V8_EXPORT AllowSideEffectsScope {
+   public:
+    explicit AllowSideEffectsScope(v8::Isolate* isolate);
+    ~AllowSideEffectsScope();
+
+    // Prevent copying of Scope objects.
+    AllowSideEffectsScope(const AllowSideEffectsScope&) = delete;
+    AllowSideEffectsScope& operator=(const AllowSideEffectsScope&) = delete;
+
+   private:
+    internal::Isolate* isolate_;
+    bool prev_value_;
+  };
+
+  /**
    * Types of garbage collections that can be requested via
    * RequestGarbageCollectionForTesting.
    */
