@@ -23,6 +23,7 @@
 #include "src/wasm/wasm-code-specialization.h"
 #include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-js.h"
+#include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-memory.h"
 #include "src/wasm/wasm-objects-inl.h"
 #include "src/wasm/wasm-result.h"
@@ -332,6 +333,10 @@ class InstanceBuilder {
   void WriteGlobalValue(WasmGlobal& global, Handle<WasmGlobalObject> value);
 
   void SanitizeImports();
+
+  // Find the imported memory buffer if there is one. This is used to see if we
+  // need to recompile with bounds checks before creating the instance.
+  MaybeHandle<JSArrayBuffer> FindImportedMemoryBuffer() const;
 
   // Process the imports, including functions, tables, globals, and memory, in
   // order, loading them from the {ffi_} object. Returns the number of imported
@@ -938,10 +943,12 @@ double MonotonicallyIncreasingTimeInMs() {
          base::Time::kMillisecondsPerSecond;
 }
 
-ModuleEnv CreateDefaultModuleEnv(WasmModule* module) {
-  // TODO(kschimpf): Add module-specific policy handling here (see v8:7143)?
+ModuleEnv CreateDefaultModuleEnv(WasmModule* module,
+                                 bool allow_trap_handler = true) {
   UseTrapHandler use_trap_handler =
-      trap_handler::IsTrapHandlerEnabled() ? kUseTrapHandler : kNoTrapHandler;
+      trap_handler::IsTrapHandlerEnabled() && allow_trap_handler
+          ? kUseTrapHandler
+          : kNoTrapHandler;
   return ModuleEnv(module, use_trap_handler, kRuntimeExceptionSupport);
 }
 
@@ -1616,6 +1623,66 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   Factory* factory = isolate_->factory();
 
   //--------------------------------------------------------------------------
+  // Allocate the memory array buffer.
+  //--------------------------------------------------------------------------
+  // We allocate the memory buffer before cloning or reusing the compiled module
+  // so we will know whether we need to recompile with bounds checks.
+  {
+    uint32_t initial_pages = module_->initial_pages;
+    (module_->is_wasm() ? counters()->wasm_wasm_min_mem_pages_count()
+                        : counters()->wasm_asm_min_mem_pages_count())
+        ->AddSample(initial_pages);
+    // Asm.js has memory_ already set at this point, so we don't want to
+    // overwrite it.
+    if (memory_.is_null()) {
+      memory_ = FindImportedMemoryBuffer();
+    }
+    if (!memory_.is_null()) {
+      // Set externally passed ArrayBuffer non neuterable.
+      Handle<JSArrayBuffer> memory = memory_.ToHandleChecked();
+      memory->set_is_neuterable(false);
+    } else if (initial_pages > 0 || trap_handler::IsTrapHandlerEnabled()) {
+      // We need to unconditionally create a guard region if using trap
+      // handlers, even when the size is zero to prevent null-dereference issues
+      // (e.g. https://crbug.com/769637).
+      // Allocate memory if the initial size is more than 0 pages.
+      memory_ = AllocateMemory(initial_pages);
+      if (memory_.is_null()) return {};  // failed to allocate memory
+    }
+  }
+  //--------------------------------------------------------------------------
+  // Recompile module if using trap handlers but could not get guarded memory
+  //--------------------------------------------------------------------------
+  if (module_->is_wasm() && module_object_->compiled_module()
+                                ->GetNativeModule()
+                                ->use_trap_handler()) {
+    // Make sure the memory has suitable guard regions.
+    WasmMemoryTracker* const memory_tracker =
+        isolate_->wasm_engine()->memory_tracker();
+
+    if (!memory_tracker->HasFullGuardRegions(
+            memory_.ToHandleChecked()->backing_store())) {
+      if (!FLAG_wasm_trap_handler_fallback) {
+        return {};
+      }
+
+      TRACE("Recompiling module without bounds checks\n");
+      ErrorThrower thrower(isolate_, "recompile");
+      auto* byte_string =
+          module_object_->compiled_module()->shared()->module_bytes();
+      const ModuleWireBytes bytes(
+          byte_string->GetChars(),
+          byte_string->GetChars() + byte_string->length());
+      // TODO(eholk): Use Liftoff once it's ready.
+      constexpr bool allow_trap_handler = false;
+      ModuleEnv env = CreateDefaultModuleEnv(module_, allow_trap_handler);
+      CompileSequentially(isolate_,
+                          module_object_->compiled_module()->GetNativeModule(),
+                          bytes, &env, &thrower);
+    }
+  }
+
+  //--------------------------------------------------------------------------
   // Reuse the compiled module (if no owner), otherwise clone.
   //--------------------------------------------------------------------------
   Handle<FixedArray> export_wrappers;
@@ -1739,34 +1806,6 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   //--------------------------------------------------------------------------
   if (function_table_count > 0) {
     InitializeTables(instance, &code_specialization);
-  }
-
-  //--------------------------------------------------------------------------
-  // Allocate the memory array buffer.
-  //--------------------------------------------------------------------------
-  uint32_t initial_pages = module_->initial_pages;
-  (module_->is_wasm() ? counters()->wasm_wasm_min_mem_pages_count()
-                      : counters()->wasm_asm_min_mem_pages_count())
-      ->AddSample(initial_pages);
-
-  if (!memory_.is_null()) {
-    // Set externally passed ArrayBuffer non neuterable.
-    Handle<JSArrayBuffer> memory = memory_.ToHandleChecked();
-    memory->set_is_neuterable(false);
-
-    DCHECK_IMPLIES(use_trap_handler(),
-                   module_->is_asm_js() || memory->is_wasm_memory() ||
-                       memory->backing_store() == nullptr ||
-                       // TODO(836800) Remove once is_wasm_memory transfers over
-                       // post-message.
-                       (FLAG_experimental_wasm_threads && memory->is_shared()));
-  } else if (initial_pages > 0 || use_trap_handler()) {
-    // We need to unconditionally create a guard region if using trap handlers,
-    // even when the size is zero to prevent null-dereference issues
-    // (e.g. https://crbug.com/769637).
-    // Allocate memory if the initial size is more than 0 pages.
-    memory_ = AllocateMemory(initial_pages);
-    if (memory_.is_null()) return {};  // failed to allocate memory
   }
 
   //--------------------------------------------------------------------------
@@ -2128,6 +2167,24 @@ void InstanceBuilder::SanitizeImports() {
   }
 }
 
+MaybeHandle<JSArrayBuffer> InstanceBuilder::FindImportedMemoryBuffer() const {
+  DCHECK_EQ(module_->import_table.size(), sanitized_imports_.size());
+  for (size_t index = 0; index < module_->import_table.size(); index++) {
+    const WasmImport& import = module_->import_table[index];
+
+    if (import.kind == kExternalMemory) {
+      const auto& value = sanitized_imports_[index].value;
+      if (!value->IsWasmMemoryObject()) {
+        return {};
+      }
+      auto memory = Handle<WasmMemoryObject>::cast(value);
+      Handle<JSArrayBuffer> buffer(memory->array_buffer(), isolate_);
+      return buffer;
+    }
+  }
+  return {};
+}
+
 // Process the imports, including functions, tables, globals, and memory, in
 // order, loading them from the {ffi_} object. Returns the number of imported
 // functions.
@@ -2284,7 +2341,8 @@ int InstanceBuilder::ProcessImports(Handle<WasmInstanceObject> instance) {
         auto memory = Handle<WasmMemoryObject>::cast(value);
         instance->set_memory_object(*memory);
         Handle<JSArrayBuffer> buffer(memory->array_buffer(), isolate_);
-        memory_ = buffer;
+        // memory_ should have already been assigned in Build()
+        DCHECK_EQ(*memory_.ToHandleChecked(), *buffer);
         uint32_t imported_cur_pages = static_cast<uint32_t>(
             buffer->byte_length()->Number() / kWasmPageSize);
         if (imported_cur_pages < module_->initial_pages) {
