@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4aacc7da_2a48c648",
+        "filename": "BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 3009,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-05-02T09:04:48Z",
+      "side": 1,
+      "message": "Is this still necessary?",
+      "range": {
+        "startLine": 3009,
+        "startChar": 4,
+        "endLine": 3009,
+        "endChar": 36
+      },
+      "revId": "0a177d57f03339c43e1724fb0927da7cbafe3f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56fe551a_f4c71169",
+        "filename": "BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 3012,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-05-02T09:04:48Z",
+      "side": 1,
+      "message": "Is there a way to move this over as well?",
+      "range": {
+        "startLine": 3012,
+        "startChar": 7,
+        "endLine": 3012,
+        "endChar": 51
+      },
+      "revId": "0a177d57f03339c43e1724fb0927da7cbafe3f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
