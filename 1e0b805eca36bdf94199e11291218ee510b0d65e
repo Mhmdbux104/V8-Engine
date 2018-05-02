@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "45fc6bf2_08041bfc",
+        "filename": "src/heap/code-stats.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2018-05-02T09:39:59Z",
+      "side": 1,
+      "message": "Done, I\u0027ve only put it into ExternalString as the meaning is a bit muddled for the other types of strings.",
+      "parentUuid": "f04014d2_ee899a18",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "1e0b805eca36bdf94199e11291218ee510b0d65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ec7e153_41100eea",
         "filename": "src/heap/code-stats.cc",
         "patchSetId": 4
@@ -69,6 +93,30 @@
       "revId": "1e0b805eca36bdf94199e11291218ee510b0d65e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24117ce0_f358a3ed",
+        "filename": "src/heap/code-stats.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2018-05-02T09:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26bef530_51f21eb4",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 11
+      },
+      "revId": "1e0b805eca36bdf94199e11291218ee510b0d65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
