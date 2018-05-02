@@ -311,6 +311,30 @@
     },
     {
       "key": {
+        "uuid": "47fb4727_be084b02",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2898,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-02T09:08:31Z",
+      "side": 1,
+      "message": "Assuming you\u0027re referring to \"Its pages would just be de-allocated when the V8/Chrome process terminated\", I wasn\u0027t planning to do any de-allocation. The process would terminate and so any memory it mapped as part of the binary would be returned to the OS.",
+      "parentUuid": "4a7fd28f_6a2991d3",
+      "range": {
+        "startLine": 2898,
+        "startChar": 4,
+        "endLine": 2898,
+        "endChar": 19
+      },
+      "revId": "b465adfc65019fe88e22e5c045fb5f2d53543cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "932bab25_905d63d4",
         "filename": "src/heap/spaces.h",
         "patchSetId": 4
