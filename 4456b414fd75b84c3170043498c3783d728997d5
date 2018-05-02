@@ -401,6 +401,23 @@
     },
     {
       "key": {
+        "uuid": "e521f16b_8215b0e1",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1777,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-02T16:18:40Z",
+      "side": 1,
+      "message": "It\u0027s not useful to put assertions into small and popular helper methods.\n\nIt would be nice if the TNode type system was able to distinguish MaybeObjects value from Object values instead. Maybe add a TODO here.",
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28b48b20_f750f2fd",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 12
