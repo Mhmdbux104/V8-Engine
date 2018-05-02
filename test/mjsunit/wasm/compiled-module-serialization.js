@@ -51,6 +51,11 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
 
   assertEquals(42, outval_1);
   var buff = %SerializeWasmModule(module);
+  console.log(buff.byteLength);
+  var view = new DataView(buff);
+  for (var ii = 0; ii < 32; ii++) {
+    console.log(view.getInt8(ii));
+  }
   module = null;
   gc();
   module = %DeserializeWasmModule(buff, wire_bytes);

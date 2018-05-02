@@ -391,21 +391,23 @@ bool NativeModuleSerializer::Write(Writer* writer) {
   return true;
 }
 
-// static
-std::pair<std::unique_ptr<const byte[]>, size_t> SerializeNativeModule(
-    Isolate* isolate, Handle<WasmCompiledModule> compiled_module) {
+size_t MeasureNativeModule(Isolate* isolate,
+                           Handle<WasmCompiledModule> compiled_module) {
   NativeModule* native_module = compiled_module->GetNativeModule();
   NativeModuleSerializer serializer(isolate, native_module);
-  size_t buffer_size = kVersionSize + serializer.Measure();
-  std::unique_ptr<byte[]> buffer(new byte[buffer_size]);
+  return kVersionSize + serializer.Measure();
+}
 
-  Writer writer({buffer.get(), buffer_size});
+bool SerializeNativeModule(Isolate* isolate,
+                           Handle<WasmCompiledModule> compiled_module,
+                           Vector<byte> buffer) {
+  Writer writer(buffer);
   WriteVersion(isolate, &writer);
 
-  if (!serializer.Write(&writer)) return {};
-  if (writer.bytes_written() != buffer_size) return {};
-
-  return {std::move(buffer), buffer_size};
+  NativeModule* native_module = compiled_module->GetNativeModule();
+  NativeModuleSerializer serializer(isolate, native_module);
+  if (!serializer.Write(&writer)) return false;
+  return writer.bytes_written() == buffer.size();
 }
 
 class V8_EXPORT_PRIVATE NativeModuleDeserializer {
