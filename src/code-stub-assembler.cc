@@ -1247,14 +1247,14 @@ Node* CodeStubAssembler::LoadBufferObject(Node* buffer, int offset,
 
 Node* CodeStubAssembler::LoadObjectField(SloppyTNode<HeapObject> object,
                                          int offset, MachineType rep) {
-  AssertIsStrongHeapObject(object);
+  CSA_ASSERT(this, IsStrongHeapObject(object));
   return Load(rep, object, IntPtrConstant(offset - kHeapObjectTag));
 }
 
 Node* CodeStubAssembler::LoadObjectField(SloppyTNode<HeapObject> object,
                                          SloppyTNode<IntPtrT> offset,
                                          MachineType rep) {
-  AssertIsStrongHeapObject(object);
+  CSA_ASSERT(this, IsStrongHeapObject(object));
   return Load(rep, object, IntPtrSub(offset, IntPtrConstant(kHeapObjectTag)));
 }
 
@@ -1437,6 +1437,11 @@ TNode<Smi> CodeStubAssembler::LoadFixedArrayBaseLength(
 TNode<IntPtrT> CodeStubAssembler::LoadAndUntagFixedArrayBaseLength(
     SloppyTNode<FixedArrayBase> array) {
   return LoadAndUntagObjectField(array, FixedArrayBase::kLengthOffset);
+}
+
+TNode<Smi> CodeStubAssembler::LoadWeakFixedArrayLength(
+    SloppyTNode<WeakFixedArray> array) {
+  return CAST(LoadObjectField(array, WeakFixedArray::kLengthOffset));
 }
 
 TNode<IntPtrT> CodeStubAssembler::LoadAndUntagWeakFixedArrayLength(
@@ -1663,6 +1668,7 @@ Node* CodeStubAssembler::LoadJSValueValue(Node* object) {
 }
 
 TNode<Object> CodeStubAssembler::LoadWeakCellValueUnchecked(Node* weak_cell) {
+  CSA_ASSERT(this, IsStrongHeapObject(weak_cell));
   // TODO(ishell): fix callers.
   return LoadObjectField(weak_cell, WeakCell::kValueOffset);
 }
@@ -1701,35 +1707,74 @@ void CodeStubAssembler::DispatchMaybeObject(TNode<MaybeObject> maybe_object,
   Goto(if_weak);
 
   BIND(&inner_if_smi);
-  *extracted = ToStrongHeapObjectOrSmi(maybe_object);
+  *extracted = ToObject(maybe_object);
   Goto(if_smi);
 
   BIND(&inner_if_strong);
-  *extracted = ToStrongHeapObject(maybe_object);
+  *extracted = ToObject(maybe_object);
   Goto(if_strong);
 }
 
-TNode<BoolT> CodeStubAssembler::IsStrongHeapObject(TNode<MaybeObject> value) {
+TNode<BoolT> CodeStubAssembler::IsStrongHeapObject(
+    SloppyTNode<MaybeObject> value) {
   return WordEqual(WordAnd(BitcastMaybeObjectToWord(value),
-                           IntPtrConstant(kWeakHeapObjectMask)),
-                   IntPtrConstant(0));
+                           IntPtrConstant(kHeapObjectTagMask)),
+                   IntPtrConstant(kHeapObjectTag));
 }
 
-TNode<HeapObject> CodeStubAssembler::GetHeapObject(TNode<MaybeObject> value) {
+TNode<BoolT> CodeStubAssembler::IsStrongHeapObject(TNode<Object> value) {
+  return WordEqual(
+      WordAnd(BitcastTaggedToWord(value), IntPtrConstant(kHeapObjectTagMask)),
+      IntPtrConstant(kHeapObjectTag));
+}
+
+TNode<HeapObject> CodeStubAssembler::ToStrongHeapObject(
+    SloppyTNode<MaybeObject> value) {
+  CSA_ASSERT(this, IsStrongHeapObject(value));
+  return ReinterpretCast<HeapObject>(value);
+}
+
+TNode<BoolT> CodeStubAssembler::IsWeakOrClearedHeapObject(
+    SloppyTNode<MaybeObject> value) {
+  return WordEqual(WordAnd(BitcastMaybeObjectToWord(value),
+                           IntPtrConstant(kHeapObjectTagMask)),
+                   IntPtrConstant(kWeakHeapObjectTag));
+}
+
+TNode<BoolT> CodeStubAssembler::IsClearedWeakHeapObject(
+    SloppyTNode<MaybeObject> value) {
+  return WordEqual(BitcastMaybeObjectToWord(value),
+                   IntPtrConstant(kClearedWeakHeapObject));
+}
+
+TNode<BoolT> CodeStubAssembler::IsNotClearedWeakHeapObject(
+    SloppyTNode<MaybeObject> value) {
+  return WordNotEqual(BitcastMaybeObjectToWord(value),
+                      IntPtrConstant(kClearedWeakHeapObject));
+}
+
+TNode<HeapObject> CodeStubAssembler::ToWeakHeapObject(
+    SloppyTNode<MaybeObject> value) {
+  CSA_ASSERT(this, IsWeakOrClearedHeapObject(value));
+  CSA_ASSERT(this, IsNotClearedWeakHeapObject(value));
   return UncheckedCast<HeapObject>(BitcastWordToTagged(WordAnd(
       BitcastMaybeObjectToWord(value), IntPtrConstant(~kWeakHeapObjectMask))));
 }
 
-TNode<HeapObject> CodeStubAssembler::ToStrongHeapObject(
-    TNode<MaybeObject> value) {
-  AssertIsStrongHeapObject(value);
-  return ReinterpretCast<HeapObject>(value);
+TNode<BoolT> CodeStubAssembler::IsObject(SloppyTNode<MaybeObject> value) {
+  return WordNotEqual(WordAnd(BitcastMaybeObjectToWord(value),
+                              IntPtrConstant(kHeapObjectTagMask)),
+                      IntPtrConstant(kWeakHeapObjectTag));
 }
 
-TNode<Object> CodeStubAssembler::ToStrongHeapObjectOrSmi(
-    TNode<MaybeObject> value) {
-  AssertIsStrongHeapObjectOrSmi(value);
+TNode<Object> CodeStubAssembler::ToObject(SloppyTNode<MaybeObject> value) {
+  CSA_ASSERT(this, IsObject(value));
   return ReinterpretCast<Object>(value);
+}
+
+TNode<MaybeObject> CodeStubAssembler::MakeWeak(SloppyTNode<HeapObject> value) {
+  return ReinterpretCast<MaybeObject>(BitcastWordToTagged(
+      WordOr(BitcastTaggedToWord(value), IntPtrConstant(kWeakHeapObjectTag))));
 }
 
 TNode<MaybeObject> CodeStubAssembler::LoadArrayElement(
@@ -1752,10 +1797,10 @@ TNode<Object> CodeStubAssembler::LoadFixedArrayElement(
   // This function is currently used for non-FixedArrays (e.g., PropertyArrays)
   // and thus the reasonable assert IsFixedArraySubclass(object) is
   // untrue. TODO(marja): Fix.
-  CSA_SLOW_ASSERT(this, IsNotWeakFixedArraySubclass(object));
-  return ToStrongHeapObjectOrSmi(
-      LoadArrayElement(object, FixedArray::kHeaderSize, index_node,
-                       additional_offset, parameter_mode, needs_poisoning));
+  CSA_ASSERT(this, IsNotWeakFixedArraySubclass(object));
+  return ToObject(LoadArrayElement(object, FixedArray::kHeaderSize, index_node,
+                                   additional_offset, parameter_mode,
+                                   needs_poisoning));
 }
 
 TNode<RawPtrT> CodeStubAssembler::LoadFixedTypedArrayBackingStore(
@@ -2006,7 +2051,7 @@ void CodeStubAssembler::StoreFixedTypedArrayElementFromTagged(
   }
 }
 
-TNode<Object> CodeStubAssembler::LoadFeedbackVectorSlot(
+TNode<MaybeObject> CodeStubAssembler::LoadFeedbackVectorSlot(
     Node* object, Node* slot_index_node, int additional_offset,
     ParameterMode parameter_mode) {
   CSA_SLOW_ASSERT(this, IsFeedbackVector(object));
@@ -2015,7 +2060,8 @@ TNode<Object> CodeStubAssembler::LoadFeedbackVectorSlot(
       FeedbackVector::kFeedbackSlotsOffset + additional_offset - kHeapObjectTag;
   Node* offset = ElementOffsetFromIndex(slot_index_node, HOLEY_ELEMENTS,
                                         parameter_mode, header_size);
-  return UncheckedCast<Object>(Load(MachineType::AnyTagged(), object, offset));
+  return UncheckedCast<MaybeObject>(
+      Load(MachineType::AnyTagged(), object, offset));
 }
 
 TNode<Int32T> CodeStubAssembler::LoadAndUntagToWord32ArrayElement(
@@ -2044,6 +2090,13 @@ TNode<Int32T> CodeStubAssembler::LoadAndUntagToWord32FixedArrayElement(
   return LoadAndUntagToWord32ArrayElement(object, FixedArray::kHeaderSize,
                                           index_node, additional_offset,
                                           parameter_mode);
+}
+
+TNode<MaybeObject> CodeStubAssembler::LoadWeakFixedArrayElement(
+    TNode<WeakFixedArray> object, Node* index, int additional_offset,
+    ParameterMode parameter_mode, LoadSensitivity needs_poisoning) {
+  return LoadArrayElement(object, WeakFixedArray::kHeaderSize, index,
+                          additional_offset, parameter_mode, needs_poisoning);
 }
 
 Node* CodeStubAssembler::LoadFixedDoubleArrayElement(
@@ -4982,6 +5035,7 @@ TNode<BoolT> CodeStubAssembler::IsFixedArrayWithKind(
 }
 
 TNode<BoolT> CodeStubAssembler::IsWeakCell(SloppyTNode<HeapObject> object) {
+  CSA_ASSERT(this, IsStrongHeapObject(object));
   return IsWeakCellMap(LoadMap(object));
 }
 
@@ -11593,6 +11647,12 @@ void CodeStubAssembler::Print(const char* s) {
 }
 
 void CodeStubAssembler::Print(const char* prefix, Node* tagged_value) {
+  Handle<String> weak_string =
+      isolate()->factory()->NewStringFromAsciiChecked("[weak] ", TENURED);
+  Handle<String> cleared_string =
+      isolate()->factory()->NewStringFromAsciiChecked("[weak] cleared\n",
+                                                      TENURED);
+  Label cleared(this), weak(this), end(this);
   if (prefix != nullptr) {
     std::string formatted(prefix);
     formatted += ": ";
@@ -11601,7 +11661,26 @@ void CodeStubAssembler::Print(const char* prefix, Node* tagged_value) {
     CallRuntime(Runtime::kGlobalPrint, NoContextConstant(),
                 HeapConstant(string));
   }
+  GotoIf(IsClearedWeakHeapObject(tagged_value), &cleared);
+  GotoIf(IsWeakOrClearedHeapObject(tagged_value), &weak);
   CallRuntime(Runtime::kDebugPrint, NoContextConstant(), tagged_value);
+  Goto(&end);
+
+  BIND(&cleared);
+  {
+    CallRuntime(Runtime::kGlobalPrint, NoContextConstant(),
+                HeapConstant(cleared_string));
+    Goto(&end);
+  }
+  BIND(&weak);
+  {
+    CallRuntime(Runtime::kGlobalPrint, NoContextConstant(),
+                HeapConstant(weak_string));
+    CallRuntime(Runtime::kDebugPrint, NoContextConstant(),
+                ToWeakHeapObject(tagged_value));
+    Goto(&end);
+  }
+  BIND(&end);
 }
 
 void CodeStubAssembler::PerformStackCheck(Node* context) {
@@ -11640,28 +11719,6 @@ void CodeStubAssembler::InitializeFunctionContext(Node* native_context,
                                     TheHoleConstant());
   StoreContextElementNoWriteBarrier(context, Context::NATIVE_CONTEXT_INDEX,
                                     native_context);
-}
-
-void CodeStubAssembler::AssertIsStrongHeapObject(
-    SloppyTNode<MaybeObject> object) {
-  CSA_SLOW_ASSERT(this, WordEqual(WordAnd(BitcastMaybeObjectToWord(object),
-                                          IntPtrConstant(kHeapObjectTagMask)),
-                                  IntPtrConstant(kHeapObjectTag)));
-}
-
-void CodeStubAssembler::AssertIsStrongHeapObjectOrSmi(
-    SloppyTNode<MaybeObject> object) {
-  CSA_SLOW_ASSERT(this,
-                  WordNotEqual(WordAnd(BitcastMaybeObjectToWord(object),
-                                       IntPtrConstant(kHeapObjectTagMask)),
-                               IntPtrConstant(kWeakHeapObjectTag)));
-}
-
-void CodeStubAssembler::AssertIsStrongHeapObject(
-    SloppyTNode<HeapObject> object) {
-  CSA_SLOW_ASSERT(this, WordEqual(WordAnd(BitcastTaggedToWord(object),
-                                          IntPtrConstant(kHeapObjectTagMask)),
-                                  IntPtrConstant(kHeapObjectTag)));
 }
 
 }  // namespace internal
