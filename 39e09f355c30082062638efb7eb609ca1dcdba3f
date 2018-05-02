@@ -34,6 +34,24 @@
       "revId": "39e09f355c30082062638efb7eb609ca1dcdba3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb80df8d_60afe218",
+        "filename": "infra/testing/tryserver.v8.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-02T11:41:21Z",
+      "side": 1,
+      "message": "Done. Added sorting on all levels now.\n\nOn test level I allow sorting in blocks of categories if they are separated with a comment. It\u0027s easier readable if some test types stick together.\n\nIdeally we\u0027d also express that in the structure... I\u0027ll think about that. E.g. a nesting of tests with different types and maybe later a nesting of steps in the UI as well.",
+      "parentUuid": "fe1c7512_4bcc136d",
+      "revId": "39e09f355c30082062638efb7eb609ca1dcdba3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
