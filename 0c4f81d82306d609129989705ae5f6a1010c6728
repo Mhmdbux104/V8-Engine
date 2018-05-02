@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0f060d73_426f0234",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-05-02T23:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1114affb_b242424d",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ce1875f_6f27982e",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "06377823_b2e93c0f",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-05-02T23:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ce1875f_6f27982e",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2998ea0_606ff3a7",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2018-05-02T07:37:39Z",
       "side": 1,
       "message": "weirdly enough there is no mentioning of \"capacity\" in the detailed overview above...",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c17e2b06_acbe991f",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-05-02T23:50:34Z",
+      "side": 1,
+      "message": "can you rephrase this to be better? I can\u0027t think of anything",
+      "parentUuid": "e2998ea0_606ff3a7",
       "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "3df64f5b_6e0934c6",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-05-02T23:50:34Z",
+      "side": 1,
+      "message": "im going to assume you meant DCHECK",
+      "parentUuid": "8610574c_b1257be1",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a7df01a_c2631e54",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 3
@@ -84,6 +156,24 @@
       "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8eed8ae_5c601651",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-05-02T23:50:34Z",
+      "side": 1,
+      "message": "Yeah, we could constexpr a table and just look that up I guess. Added TODO",
+      "parentUuid": "1a7df01a_c2631e54",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "ac59a433_bc380f4d",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-05-02T23:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "868fbb6e_51f31a74",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56937968_b4fa0632",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 3
@@ -118,6 +226,24 @@
       "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58ae396d_b542c1f4",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-05-02T23:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56937968_b4fa0632",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "ca34f105_5aed4ede",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-05-02T23:50:34Z",
+      "side": 1,
+      "message": "Yeah I contemplated this but I don\u0027t think it\u0027s as readable as the current one",
+      "parentUuid": "7e101bd5_fba4f9d3",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "895273c5_6bc5ebb2",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 3
@@ -152,6 +296,24 @@
       "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c17d3c6b_f28782ea",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-05-02T23:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "895273c5_6bc5ebb2",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "85d549b5_bee84d40",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-05-02T23:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b1928c6_e6d18974",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdde9f6b_47ea2b6a",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 3
@@ -186,6 +366,24 @@
       "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2139c23e_808aef46",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-05-02T23:50:34Z",
+      "side": 1,
+      "message": "Nice! Changed to ByteIndex",
+      "parentUuid": "cdde9f6b_47ea2b6a",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -206,6 +404,24 @@
     },
     {
       "key": {
+        "uuid": "be18abc8_e2e04764",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-05-02T23:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e54cf342_7c280fcf",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "147e6e46_90147dc2",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 3
@@ -220,6 +436,24 @@
       "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d93bbe7_b059f7f7",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-05-02T23:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "147e6e46_90147dc2",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
