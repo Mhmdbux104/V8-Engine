@@ -71,7 +71,7 @@ enum class CompileMode : uint8_t { kRegular, kTiering };
 // compilation of functions.
 class CompilationState {
  public:
-  CompilationState(internal::Isolate* isolate, ModuleEnv& env);
+  CompilationState(internal::Isolate* isolate, const ModuleEnv& env);
   ~CompilationState();
 
   // Needs to be set before {AddCompilationUnits} is run, which triggers
@@ -119,7 +119,7 @@ class CompilationState {
 
   CompileMode compile_mode() const { return compile_mode_; }
 
-  ModuleEnv* module_env() { return &module_env_; }
+  const ModuleEnv* module_env() { return &module_env_; }
 
   const ModuleWireBytes& wire_bytes() const { return wire_bytes_; }
 
@@ -1148,7 +1148,8 @@ void UpdateAllCompiledModulesWithTopTierCode(
 }
 
 void CompileInParallel(Isolate* isolate, NativeModule* native_module,
-                       const ModuleWireBytes& wire_bytes, ModuleEnv* module_env,
+                       const ModuleWireBytes& wire_bytes,
+                       const ModuleEnv* module_env,
                        Handle<WasmCompiledModule> compiled_module,
                        Handle<Code> centry_stub, ErrorThrower* thrower) {
   const WasmModule* module = module_env->module;
@@ -1283,7 +1284,7 @@ void CompileInParallel(Isolate* isolate, NativeModule* native_module,
 
 void CompileSequentially(Isolate* isolate, NativeModule* native_module,
                          const ModuleWireBytes& wire_bytes,
-                         ModuleEnv* module_env, ErrorThrower* thrower) {
+                         const ModuleEnv* module_env, ErrorThrower* thrower) {
   DCHECK(!thrower->error());
 
   const WasmModule* module = module_env->module;
@@ -1305,7 +1306,7 @@ void CompileSequentially(Isolate* isolate, NativeModule* native_module,
 }
 
 void ValidateSequentially(Isolate* isolate, const ModuleWireBytes& wire_bytes,
-                          ModuleEnv* module_env, ErrorThrower* thrower) {
+                          const ModuleEnv* module_env, ErrorThrower* thrower) {
   DCHECK(!thrower->error());
 
   const WasmModule* module = module_env->module;
@@ -3457,16 +3458,13 @@ void CompilationStateDeleter::operator()(
 }
 
 std::unique_ptr<CompilationState, CompilationStateDeleter> NewCompilationState(
-    Isolate* isolate, ModuleEnv& env) {
+    Isolate* isolate, const ModuleEnv& env) {
   return std::unique_ptr<CompilationState, CompilationStateDeleter>(
       new CompilationState(isolate, env));
 }
 
-ModuleEnv* GetModuleEnv(CompilationState* compilation_state) {
-  return compilation_state->module_env();
-}
-
-CompilationState::CompilationState(internal::Isolate* isolate, ModuleEnv& env)
+CompilationState::CompilationState(internal::Isolate* isolate,
+                                   const ModuleEnv& env)
     : isolate_(isolate),
       module_env_(env),
       max_memory_(GetMaxUsableMemorySize(isolate) / 2),

@@ -61,7 +61,7 @@ class WasmCompilationUnit final {
   // typically means to hold a std::shared_ptr<Counters>).
   // If no such pointer is passed, Isolate::counters() will be called. This is
   // only allowed to happen on the foreground thread.
-  WasmCompilationUnit(Isolate*, ModuleEnv*, wasm::NativeModule*,
+  WasmCompilationUnit(Isolate*, const ModuleEnv*, wasm::NativeModule*,
                       wasm::FunctionBody, wasm::WasmName, int index,
                       Handle<Code> centry_stub,
                       CompilationMode = GetDefaultCompilationMode(),
@@ -74,8 +74,8 @@ class WasmCompilationUnit final {
 
   static wasm::WasmCode* CompileWasmFunction(
       wasm::NativeModule* native_module, wasm::ErrorThrower* thrower,
-      Isolate* isolate, const wasm::ModuleWireBytes& wire_bytes, ModuleEnv* env,
-      const wasm::WasmFunction* function,
+      Isolate* isolate, const wasm::ModuleWireBytes& wire_bytes,
+      const ModuleEnv* env, const wasm::WasmFunction* function,
       CompilationMode = GetDefaultCompilationMode());
 
   size_t memory_cost() const { return memory_cost_; }
@@ -87,7 +87,7 @@ class WasmCompilationUnit final {
   friend class compiler::TurbofanWasmCompilationUnit;
 
   Isolate* isolate_;
-  ModuleEnv* env_;
+  const ModuleEnv* env_;
   wasm::FunctionBody func_body_;
   wasm::WasmName func_name_;
   Counters* counters_;
