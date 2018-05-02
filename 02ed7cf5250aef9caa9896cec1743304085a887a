@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e27532b_517318a4",
+        "filename": "test/memory/Memory.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-05-02T13:25:59Z",
+      "side": 1,
+      "message": "Do we want to make this a non capturing group?",
+      "range": {
+        "startLine": 31,
+        "startChar": 50,
+        "endLine": 31,
+        "endChar": 57
+      },
+      "revId": "02ed7cf5250aef9caa9896cec1743304085a887a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd73b489_7f8db061",
+        "filename": "test/memory/Memory.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-05-02T13:25:59Z",
+      "side": 1,
+      "message": "Do we have to escape the dot here?",
+      "range": {
+        "startLine": 31,
+        "startChar": 72,
+        "endLine": 31,
+        "endChar": 81
+      },
+      "revId": "02ed7cf5250aef9caa9896cec1743304085a887a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
