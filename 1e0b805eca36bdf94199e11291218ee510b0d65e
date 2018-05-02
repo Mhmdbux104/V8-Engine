@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4446644c_8212973b",
+        "filename": "src/heap/code-stats.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-05-02T10:16:08Z",
+      "side": 1,
+      "message": "SGTM, I wouldn\u0027t know how we\u0027d want to specify e.g. the payload size of a ConsString.",
+      "parentUuid": "45fc6bf2_08041bfc",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "1e0b805eca36bdf94199e11291218ee510b0d65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ec7e153_41100eea",
         "filename": "src/heap/code-stats.cc",
         "patchSetId": 4
