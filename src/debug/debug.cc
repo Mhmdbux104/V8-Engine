@@ -82,6 +82,7 @@ Debug::Debug(Isolate* isolate)
       is_active_(false),
       hook_on_function_call_(false),
       is_suppressed_(false),
+      allow_side_effects_(false),
       live_edit_enabled_(false),
       break_disabled_(false),
       break_points_active_(true),
@@ -2384,6 +2385,7 @@ void Debug::ClearSideEffectChecks(Handle<DebugInfo> debug_info) {
 bool Debug::PerformSideEffectCheck(Handle<JSFunction> function,
                                    Handle<Object> receiver) {
   DCHECK_EQ(isolate_->debug_execution_mode(), DebugInfo::kSideEffects);
+  if (allow_side_effects_) return true;
   DisallowJavascriptExecution no_js(isolate_);
   if (!function->is_compiled() &&
       !Compiler::Compile(function, Compiler::KEEP_EXCEPTION)) {
@@ -2429,6 +2431,7 @@ bool Debug::PerformSideEffectCheck(Handle<JSFunction> function,
 
 bool Debug::PerformSideEffectCheckForCallback(Handle<Object> callback_info) {
   DCHECK_EQ(isolate_->debug_execution_mode(), DebugInfo::kSideEffects);
+  if (allow_side_effects_) return true;
   // TODO(7515): always pass a valid callback info object.
   if (!callback_info.is_null() &&
       DebugEvaluate::CallbackHasNoSideEffect(*callback_info)) {
@@ -2445,6 +2448,7 @@ bool Debug::PerformSideEffectCheckAtBytecode(InterpretedFrame* frame) {
   using interpreter::Bytecode;
 
   DCHECK_EQ(isolate_->debug_execution_mode(), DebugInfo::kSideEffects);
+  if (allow_side_effects_) return true;
   SharedFunctionInfo* shared = frame->function()->shared();
   BytecodeArray* bytecode_array = shared->GetBytecodeArray();
   int offset = frame->GetBytecodeOffset();
@@ -2468,6 +2472,7 @@ bool Debug::PerformSideEffectCheckAtBytecode(InterpretedFrame* frame) {
 
 bool Debug::PerformSideEffectCheckForObject(Handle<Object> object) {
   DCHECK_EQ(isolate_->debug_execution_mode(), DebugInfo::kSideEffects);
+  if (allow_side_effects_) return true;
 
   if (object->IsHeapObject()) {
     if (temporary_objects_->HasObject(Handle<HeapObject>::cast(object))) {

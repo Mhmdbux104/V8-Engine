@@ -358,6 +358,9 @@ class Debug {
   }
   inline Handle<Context> debug_context() { return debug_context_; }
 
+  void set_allow_side_effects(bool v) { allow_side_effects_ = v; }
+  bool allow_side_effects() const { return allow_side_effects_; }
+
   void set_live_edit_enabled(bool v) { live_edit_enabled_ = v; }
   bool live_edit_enabled() const {
     return FLAG_enable_liveedit && live_edit_enabled_;
@@ -517,6 +520,8 @@ class Debug {
   bool hook_on_function_call_;
   // Suppress debug events.
   bool is_suppressed_;
+  // Do not fail when finding side effects.
+  bool allow_side_effects_;
   // LiveEdit is enabled.
   bool live_edit_enabled_;
   // Do not trigger debug break events.

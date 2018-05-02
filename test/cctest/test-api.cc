@@ -13096,6 +13096,79 @@ TEST(CallHandlerAsFunctionHasNoSideEffectNotSupported) {
   CHECK(v8::debug::EvaluateGlobal(isolate, v8_str("obj()"), true).IsEmpty());
 }
 
+static void RunAllowedSideEffectHandler(
+    const v8::FunctionCallbackInfo<v8::Value>& args) {
+  v8::Isolate::AllowSideEffectsScope allow_side_effects(args.GetIsolate());
+  v8::Local<Value> value = CompileRun("var x");
+  args.GetReturnValue().Set(value);
+}
+
+TEST(IsolateAllowSideEffectScopeInHandler) {
+  v8::Isolate* isolate = CcTest::isolate();
+  v8::HandleScope scope(isolate);
+  LocalContext context;
+
+  // Function template with a call handler that allows side effects.
+  Local<v8::FunctionTemplate> templ = v8::FunctionTemplate::New(isolate);
+  templ->SetCallHandler(RunAllowedSideEffectHandler, v8::Local<Value>(),
+                        v8::SideEffectType::kHasNoSideEffect);
+  CHECK(context->Global()
+            ->Set(context.local(), v8_str("f"),
+                  templ->GetFunction(context.local()).ToLocalChecked())
+            .FromJust());
+
+  v8::debug::EvaluateGlobal(isolate, v8_str("f()"), true).ToLocalChecked();
+}
+
+TEST(IsolateAllowSideEffectScope) {
+  v8::Isolate* isolate = CcTest::isolate();
+  v8::HandleScope scope(isolate);
+  LocalContext context;
+
+  // Function template with call handler.
+  Local<v8::FunctionTemplate> templ = v8::FunctionTemplate::New(isolate);
+  templ->SetCallHandler(EmptyHandler);
+  CHECK(context->Global()
+            ->Set(context.local(), v8_str("f"),
+                  templ->GetFunction(context.local()).ToLocalChecked())
+            .FromJust());
+
+  CHECK(v8::debug::EvaluateGlobal(isolate, v8_str("f()"), true).IsEmpty());
+  {
+    v8::Isolate::AllowSideEffectsScope allow_side_effects(isolate);
+    v8::debug::EvaluateGlobal(isolate, v8_str("f()"), true).ToLocalChecked();
+  }
+  CHECK(v8::debug::EvaluateGlobal(isolate, v8_str("f()"), true).IsEmpty());
+
+  // Nested scopes.
+  {
+    v8::Isolate::AllowSideEffectsScope allow_side_effects(isolate);
+    {
+      v8::Isolate::AllowSideEffectsScope allow_side_effects(isolate);
+      v8::debug::EvaluateGlobal(isolate, v8_str("f()"), true).ToLocalChecked();
+    }
+    v8::debug::EvaluateGlobal(isolate, v8_str("f()"), true).ToLocalChecked();
+  }
+  CHECK(v8::debug::EvaluateGlobal(isolate, v8_str("f()"), true).IsEmpty());
+
+  // Function template with a call handler that allows side effects.
+  Local<v8::FunctionTemplate> templ2 = v8::FunctionTemplate::New(isolate);
+  templ2->SetCallHandler(RunAllowedSideEffectHandler, v8::Local<Value>(),
+                         v8::SideEffectType::kHasNoSideEffect);
+  CHECK(context->Global()
+            ->Set(context.local(), v8_str("f2"),
+                  templ2->GetFunction(context.local()).ToLocalChecked())
+            .FromJust());
+
+  // Scopes nested via API callback.
+  {
+    v8::Isolate::AllowSideEffectsScope allow_side_effects(isolate);
+    v8::debug::EvaluateGlobal(isolate, v8_str("f2()"), true).ToLocalChecked();
+    v8::debug::EvaluateGlobal(isolate, v8_str("f()"), true).ToLocalChecked();
+  }
+  CHECK(v8::debug::EvaluateGlobal(isolate, v8_str("f()"), true).IsEmpty());
+}
+
 static void IsConstructHandler(
     const v8::FunctionCallbackInfo<v8::Value>& args) {
   ApiTestFuzzer::Fuzz();
