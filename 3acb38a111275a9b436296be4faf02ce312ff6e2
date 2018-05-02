@@ -22,6 +22,30 @@
       "revId": "3acb38a111275a9b436296be4faf02ce312ff6e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "853fa676_82022dfa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-02T13:47:35Z",
+      "side": 1,
+      "message": "Well, they are a pair... at least in my mind.",
+      "parentUuid": "358552ab_dee06191",
+      "range": {
+        "startLine": 7,
+        "startChar": 26,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "3acb38a111275a9b436296be4faf02ce312ff6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
