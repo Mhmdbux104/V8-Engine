@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e14049b0_e5a2f66e",
+        "filename": "src/heap/code-stats.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2018-05-02T12:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64ef06d3_0074ad0c",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "3421d10cf3f105434946c9be7e107ceddce8764a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe92978e_4b006e6d",
         "filename": "src/objects/string.h",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-02T10:16:08Z",
       "side": 1,
       "message": "nit: for a short external string, internalized external strings are actually fine.\n\nWhy 0 for a short string anyway? The only difference afair is that short strings don\u0027t hold a cached pointer to the string data.",
+      "range": {
+        "startLine": 721,
+        "startChar": 53,
+        "endLine": 721,
+        "endChar": 65
+      },
+      "revId": "3421d10cf3f105434946c9be7e107ceddce8764a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "974d3aef_d49f3dc2",
+        "filename": "src/objects/string.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2018-05-02T12:49:27Z",
+      "side": 1,
+      "message": "Thanks for the clarification, was confused.\nDone.",
+      "parentUuid": "fe92978e_4b006e6d",
       "range": {
         "startLine": 721,
         "startChar": 53,
