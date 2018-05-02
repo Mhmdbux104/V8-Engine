@@ -503,6 +503,24 @@
       "revId": "4456b414fd75b84c3170043498c3783d728997d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f319f7fe_24ce2cc2",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 11670,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-02T14:42:28Z",
+      "side": 1,
+      "message": "offline discussion -\u003e hacking it.\n\nImplemented in the latest patch set.",
+      "parentUuid": "11331e2c_13e2c2d3",
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
