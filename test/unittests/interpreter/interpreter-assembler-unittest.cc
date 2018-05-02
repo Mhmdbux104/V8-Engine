@@ -13,7 +13,10 @@
 #include "test/unittests/compiler/node-test-utils.h"
 
 using ::testing::_;
+using ::testing::Eq;
 using v8::internal::compiler::Node;
+template <typename T>
+using TNode = v8::internal::compiler::TNode<T>;
 
 namespace c = v8::internal::compiler;
 
@@ -46,7 +49,7 @@ InterpreterAssemblerTest::InterpreterAssemblerForTest::
     GetAccumulator();
   }
   if (Bytecodes::WritesAccumulator(bytecode())) {
-    SetAccumulator(nullptr);
+    SetAccumulator(UndefinedConstant());
   }
 }
 
@@ -431,10 +434,10 @@ TARGET_TEST_F(InterpreterAssemblerTest, LoadConstantPoolEntry) {
     InterpreterAssemblerTestState state(this, bytecode);
     InterpreterAssemblerForTest m(&state, bytecode);
     {
-      Node* index = m.IntPtrConstant(2);
+      TNode<IntPtrT> index = m.IntPtrConstant(2);
       Node* load_constant = m.LoadConstantPoolEntry(index);
       Matcher<Node*> constant_pool_matcher = m.IsLoad(
-          MachineType::AnyTagged(),
+          MachineType::TaggedPointer(),
           c::IsParameter(InterpreterDispatchDescriptor::kBytecodeArray),
           c::IsIntPtrConstant(BytecodeArray::kConstantPoolOffset -
                               kHeapObjectTag));
@@ -446,10 +449,10 @@ TARGET_TEST_F(InterpreterAssemblerTest, LoadConstantPoolEntry) {
                    LoadSensitivity::kCritical));
     }
     {
-      Node* index = m.Parameter(2);
+      TNode<IntPtrT> index = m.Parameter<IntPtrT>(2);
       Node* load_constant = m.LoadConstantPoolEntry(index);
       Matcher<Node*> constant_pool_matcher = m.IsLoad(
-          MachineType::AnyTagged(),
+          MachineType::TaggedPointer(),
           c::IsParameter(InterpreterDispatchDescriptor::kBytecodeArray),
           c::IsIntPtrConstant(BytecodeArray::kConstantPoolOffset -
                               kHeapObjectTag));
@@ -459,7 +462,8 @@ TARGET_TEST_F(InterpreterAssemblerTest, LoadConstantPoolEntry) {
               MachineType::AnyTagged(), constant_pool_matcher,
               c::IsIntPtrAdd(
                   c::IsIntPtrConstant(FixedArray::kHeaderSize - kHeapObjectTag),
-                  c::IsWordShl(index, c::IsIntPtrConstant(kPointerSizeLog2))),
+                  c::IsWordShl(Eq(index),
+                               c::IsIntPtrConstant(kPointerSizeLog2))),
               LoadSensitivity::kCritical));
     }
   }
@@ -501,29 +505,32 @@ TARGET_TEST_F(InterpreterAssemblerTest, CallRuntime) {
         Callable builtin =
             CodeFactory::InterpreterCEntry(isolate(), result_size);
 
-        Node* function_id = m.Int32Constant(0);
-        InterpreterAssembler::RegListNodePair registers(m.IntPtrConstant(1),
-                                                        m.Int32Constant(2));
-        Node* context = m.IntPtrConstant(4);
+        TNode<Uint32T> function_id = m.Unsigned(m.Int32Constant(0));
+        InterpreterAssembler::RegListNodePair registers(
+            m.ReinterpretCast<RawPtr<Object>>(m.IntPtrConstant(1)),
+            m.Unsigned(m.Int32Constant(2)));
+        TNode<Context> context =
+            m.ReinterpretCast<Context>(m.IntPtrConstant(4));
 
         Matcher<Node*> function_table = c::IsExternalConstant(
             ExternalReference::runtime_function_table_address_for_unittests(
                 isolate()));
-        Matcher<Node*> function = c::IsIntPtrAdd(
-            function_table,
-            c::IsChangeUint32ToWord(c::IsInt32Mul(
-                function_id, c::IsInt32Constant(sizeof(Runtime::Function)))));
+        Matcher<Node*> function =
+            c::IsIntPtrAdd(function_table,
+                           c::IsChangeUint32ToWord(c::IsInt32Mul(
+                               Eq(function_id),
+                               c::IsInt32Constant(sizeof(Runtime::Function)))));
         Matcher<Node*> function_entry =
             m.IsLoad(MachineType::Pointer(), function,
                      c::IsIntPtrConstant(offsetof(Runtime::Function, entry)));
 
         Node* call_runtime =
             m.CallRuntimeN(function_id, context, registers, result_size);
-        EXPECT_THAT(
-            call_runtime,
-            c::IsCall(_, c::IsHeapConstant(builtin.code()),
-                      registers.reg_count(), registers.base_reg_location(),
-                      function_entry, context, _, _));
+        EXPECT_THAT(call_runtime,
+                    c::IsCall(_, c::IsHeapConstant(builtin.code()),
+                              Eq(registers.reg_count()),
+                              Eq(registers.base_reg_location()), function_entry,
+                              Eq(context), _, _));
       }
     }
   }
@@ -540,11 +547,11 @@ TARGET_TEST_F(InterpreterAssemblerTest, LoadFeedbackVector) {
                  c::IsIntPtrConstant(Register::function_closure().ToOperand()
                                      << kPointerSizeLog2));
     Matcher<Node*> load_vector_cell_matcher = m.IsLoad(
-        MachineType::AnyTagged(), load_function_matcher,
+        MachineType::TaggedPointer(), load_function_matcher,
         c::IsIntPtrConstant(JSFunction::kFeedbackCellOffset - kHeapObjectTag));
     EXPECT_THAT(
         feedback_vector,
-        m.IsLoad(MachineType::AnyTagged(), load_vector_cell_matcher,
+        m.IsLoad(MachineType::TaggedPointer(), load_vector_cell_matcher,
                  c::IsIntPtrConstant(Cell::kValueOffset - kHeapObjectTag)));
   }
 }

@@ -10,15 +10,12 @@
 namespace v8 {
 namespace internal {
 
-namespace compiler {
-class Node;
-}  // namespace compiler
-
 namespace interpreter {
 
-extern compiler::Node* GenerateInvokeIntrinsic(
-    InterpreterAssembler* assembler, compiler::Node* function_id,
-    compiler::Node* context, const InterpreterAssembler::RegListNodePair& args);
+extern compiler::TNode<Object> GenerateInvokeIntrinsic(
+    InterpreterAssembler* assembler, compiler::TNode<Uint32T> function_id,
+    compiler::TNode<Context> context,
+    const InterpreterAssembler::RegListNodePair& args);
 
 }  // namespace interpreter
 }  // namespace internal
