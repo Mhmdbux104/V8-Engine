@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aab4fe4b_e579ff4d",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7978,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2018-05-02T01:06:14Z",
+      "side": 1,
+      "message": "if thats the case, there\u0027s a way to unwrap this i\u0027m not aware of, could you explain a bit more?",
+      "parentUuid": "440dd916_6c1ca389",
+      "range": {
+        "startLine": 7978,
+        "startChar": 9,
+        "endLine": 7978,
+        "endChar": 27
+      },
+      "revId": "288eeb59c161f77420857cd3d8e7e837539f5092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bdb155b5_c195dc85",
         "filename": "src/api.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-01T19:50:49Z",
       "side": 1,
       "message": "Are you sure you want to silently truncate to int64 range?",
+      "range": {
+        "startLine": 7979,
+        "startChar": 30,
+        "endLine": 7979,
+        "endChar": 39
+      },
+      "revId": "288eeb59c161f77420857cd3d8e7e837539f5092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d4540a0_b21dc757",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7979,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2018-05-02T01:06:14Z",
+      "side": 1,
+      "message": "i could expose the param of AsInt64 to Int64Value",
+      "parentUuid": "bdb155b5_c195dc85",
       "range": {
         "startLine": 7979,
         "startChar": 30,
