@@ -896,6 +896,362 @@ static inline int AssembleUnaryOp(Instruction* instr, _R _r, _M _m, _I _i) {
     __ asm_instr(value, operand);                        \
   } while (0)
 
+#define ATOMIC_COMP_EXCHANGE(start, end, shift_amount, offset)              \
+  {                                                                         \
+    __ LoadlW(temp0, MemOperand(addr, offset));                             \
+    __ llgfr(temp1, temp0);                                                 \
+    __ risbg(temp0, old_val, Operand(start), Operand(end),                  \
+             Operand(shift_amount), false);                                 \
+    __ risbg(temp1, new_val, Operand(start), Operand(end),                  \
+             Operand(shift_amount), false);                                 \
+    __ CmpAndSwap(temp0, temp1, MemOperand(addr, offset));                  \
+    __ risbg(output, temp0, Operand(start+shift_amount),                    \
+             Operand(end+shift_amount), Operand(64-shift_amount), true);    \
+  }
+
+#ifdef V8_TARGET_BIG_ENDIAN
+#define ATOMIC_COMP_EXCHANGE_BYTE(i)                                        \
+  {                                                                         \
+    constexpr int idx = (i);                                                \
+    static_assert(idx <= 3 && idx >= 0, "idx is out of range!");            \
+    constexpr int start = 32 + 8 * idx;                                     \
+    constexpr int end = start + 7;                                          \
+    constexpr int shift_amount = (3 - idx) * 8;                             \
+    ATOMIC_COMP_EXCHANGE(start, end, shift_amount, -idx);                   \
+  }
+#define ATOMIC_COMP_EXCHANGE_HALFWORD(i)                                    \
+  {                                                                         \
+    constexpr int idx = (i);                                                \
+    static_assert(idx <= 1 && idx >= 0, "idx is out of range!");            \
+    constexpr int start = 32 + 16 * idx;                                    \
+    constexpr int end = start + 15;                                         \
+    constexpr int shift_amount = (1 - idx) * 16;                            \
+    ATOMIC_COMP_EXCHANGE(start, end, shift_amount, -idx * 2);               \
+  }
+#else
+#define ATOMIC_COMP_EXCHANGE_BYTE(i)                                        \
+  {                                                                         \
+    constexpr int idx = (i);                                                \
+    static_assert(idx <= 3 && idx >= 0, "idx is out of range!");            \
+    constexpr int start = 32 + 8 * (3 - idx);                               \
+    constexpr int end = start + 7;                                          \
+    constexpr int shift_amount = idx * 8;                                   \
+    ATOMIC_COMP_EXCHANGE(start, end, shift_amount, -idx);                   \
+  }
+#define ATOMIC_COMP_EXCHANGE_HALFWORD(i)                                    \
+  {                                                                         \
+    constexpr int idx = (i);                                                \
+    static_assert(idx <= 1 && idx >= 0, "idx is out of range!");            \
+    constexpr int start = 32 + 16 * (1 - idx);                              \
+    constexpr int end = start + 15;                                         \
+    constexpr int shift_amount = idx * 16;                                  \
+    ATOMIC_COMP_EXCHANGE(start, end, shift_amount, -idx * 2);               \
+  }
+#endif
+
+#define ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_BYTE(load_and_ext)            \
+  do {                                                                 \
+    Register old_val = i.InputRegister(2);                             \
+    Register new_val = i.InputRegister(3);                             \
+    Register output = i.OutputRegister();                              \
+    Register addr = kScratchReg;                                       \
+    Register temp0 = r0;                                               \
+    Register temp1 = r1;                                               \
+    AddressingMode mode = kMode_None;                                  \
+    MemOperand op = i.MemoryOperand(&mode);                            \
+    Label three, two, one, done;                                       \
+    __ lay(addr, op);                                                  \
+    __ tmll(addr, Operand(3));                                         \
+    __ b(Condition(1), &three);                                        \
+    __ b(Condition(2), &two);                                          \
+    __ b(Condition(4), &one);                                          \
+    /* ending with 0b00 */                                             \
+    ATOMIC_COMP_EXCHANGE_BYTE(0);                                      \
+    __ b(&done);                                                       \
+    /* ending with 0b01 */                                             \
+    __ bind(&one);                                                     \
+    ATOMIC_COMP_EXCHANGE_BYTE(1);                                      \
+    __ b(&done);                                                       \
+    /* ending with 0b10 */                                             \
+    __ bind(&two);                                                     \
+    ATOMIC_COMP_EXCHANGE_BYTE(2);                                      \
+    __ b(&done);                                                       \
+    /* ending with 0b11 */                                             \
+    __ bind(&three);                                                   \
+    ATOMIC_COMP_EXCHANGE_BYTE(3);                                      \
+    __ bind(&done);                                                    \
+    __ load_and_ext(output, output);                                   \
+  } while (false)
+
+#define ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_HALFWORD(load_and_ext)          \
+  do {                                                                   \
+    Register old_val = i.InputRegister(2);                               \
+    Register new_val = i.InputRegister(3);                               \
+    Register output = i.OutputRegister();                                \
+    Register addr = kScratchReg;                                         \
+    Register temp0 = r0;                                                 \
+    Register temp1 = r1;                                                 \
+    AddressingMode mode = kMode_None;                                    \
+    MemOperand op = i.MemoryOperand(&mode);                              \
+    Label two, done;                                                     \
+    __ lay(addr, op);                                                    \
+    __ tmll(addr, Operand(3));                                           \
+    __ b(Condition(2), &two);                                            \
+    ATOMIC_COMP_EXCHANGE_HALFWORD(0);                                    \
+    __ b(&done);                                                         \
+    __ bind(&two);                                                       \
+    ATOMIC_COMP_EXCHANGE_HALFWORD(1);                                    \
+    __ bind(&done);                                                      \
+    __ load_and_ext(output, output);                                     \
+  } while (false)
+
+#define ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_WORD()                          \
+  do {                                                                   \
+    Register old_val = i.InputRegister(2);                               \
+    Register new_val = i.InputRegister(3);                               \
+    Register output = i.OutputRegister();                                \
+    Register addr = kScratchReg;                                         \
+    AddressingMode mode = kMode_None;                                    \
+    MemOperand op = i.MemoryOperand(&mode);                              \
+    __ lay(addr, op);                                                    \
+    __ lgfr(output, old_val);                                            \
+    __ CmpAndSwap(output, new_val, MemOperand(addr));                    \
+  } while (false)
+
+#define ASSEMBLE_ATOMIC_BINOP_WORD(load_from_mem, bin_inst)               \
+  do {                                                                    \
+    Register value = i.InputRegister(2);                                  \
+    Register result = i.OutputRegister(0);                                \
+    Register addr = i.TempRegister(0);                                    \
+    Register prev = i.TempRegister(1);                                    \
+    Register next = kScratchReg;                                          \
+    AddressingMode mode = kMode_None;                                     \
+    MemOperand op = i.MemoryOperand(&mode);                               \
+    __ lay(addr, op);                                                     \
+    Label do_cs;                                                          \
+    __ load_from_mem(result, op);                                         \
+    __ lr(prev, result);                                                  \
+    __ bind(&do_cs);                                                      \
+    __ lr(next, prev);                                                    \
+    __ bin_inst(next, value);                                             \
+    __ CmpAndSwap(prev, next, MemOperand(addr));                          \
+    __ bne(&do_cs, Label::kNear);                                         \
+  } while (false)
+
+#ifdef V8_TARGET_BIG_ENDIAN
+
+#define ASSEMBLE_ATOMIC_BINOP_HALFWORD(load_from_mem, bin_inst)           \
+  do {                                                                    \
+    Register value = i.InputRegister(2);                                  \
+    Register result = i.OutputRegister(0);                                \
+    Register prev = i.TempRegister(0);                                    \
+    Register new_val = i.TempRegister(1);                                 \
+    Register addr = i.TempRegister(2);                                    \
+    Register temp = kScratchReg;                                          \
+    AddressingMode mode = kMode_None;                                     \
+    MemOperand op = i.MemoryOperand(&mode);                               \
+    Label do_cs, two, done;                                               \
+    __ load_from_mem(result, op);                                         \
+    __ l(prev, op);                                                       \
+    __ bind(&do_cs);                                                      \
+    __ lay(addr, op);                                                     \
+    __ tmll(addr, Operand(3));                                            \
+    __ b(Condition(2), &two);                                             \
+    __ risbg(temp, value, Operand(32), Operand(47),                       \
+             Operand(16), true);                                          \
+    __ lr(new_val, prev);                                                 \
+    __ bin_inst(new_val, temp);                                           \
+    __ lr(temp, prev);                                                    \
+    __ risbg(temp, new_val, Operand(32), Operand(47),                     \
+             Operand(64), false);                                         \
+    __ b(&done);                                                          \
+    __ bind(&two);                                                        \
+    __ Sub32(addr, Operand(2));                                           \
+    __ lr(new_val, prev);                                                 \
+    __ bin_inst(new_val, value);                                          \
+    __ lr(temp, prev);                                                    \
+    __ risbg(temp, new_val, Operand(48), Operand(63),                     \
+             Operand(64), false);                                         \
+    __ bind(&done);                                                       \
+    __ CmpAndSwap(prev, temp, MemOperand(addr));                          \
+    __ bne(&do_cs, Label::kNear);                                         \
+  } while (false)
+
+#define ASSEMBLE_ATOMIC_BINOP_BYTE(load_from_mem, bin_inst)               \
+  do {                                                                    \
+    Register value = i.InputRegister(2);                                  \
+    Register result = i.OutputRegister(0);                                \
+    Register addr = i.TempRegister(0);                                    \
+    Register prev = i.TempRegister(1);                                    \
+    Register new_val = i.TempRegister(2);                                 \
+    Register temp = kScratchReg;                                          \
+    AddressingMode mode = kMode_None;                                     \
+    MemOperand op = i.MemoryOperand(&mode);                               \
+    Label do_cs, done, one, two, three;                                   \
+    __ load_from_mem(result, op);                                         \
+    __ l(prev, op);                                                       \
+    /* cs loop */                                                         \
+    __ bind(&do_cs);                                                      \
+    __ lay(addr, op);                                                     \
+    __ tmll(addr, Operand(3));                                            \
+    __ b(Condition(1), &three);                                           \
+    __ b(Condition(2), &two);                                             \
+    __ b(Condition(4), &one);                                             \
+    /* ending with 0b00 (word boundary) */                                \
+    __ risbg(temp, value, Operand(1), Operand(63),                        \
+             Operand(24), true);                                          \
+    __ lr(new_val, prev);                                                 \
+    __ bin_inst(new_val, temp);                                           \
+    __ lr(temp, prev);                                                    \
+    __ risbg(temp, new_val, Operand(32), Operand(39),                     \
+             Operand(64), false);                                         \
+    __ b(&done);                                                          \
+    /* ending with 0b01 */                                                \
+    __ bind(&one);                                                        \
+    __ Sub32(addr, Operand(1));                                           \
+    __ risbg(temp, value, Operand(1), Operand(63),                        \
+             Operand(16), true);                                          \
+    __ lr(new_val, prev);                                                 \
+    __ bin_inst(new_val, temp);                                           \
+    __ lr(temp, prev);                                                    \
+    __ risbg(temp, new_val, Operand(40), Operand(47),                     \
+             Operand(64), false);                                         \
+    __ b(&done);                                                          \
+    /* ending with 0b10 (hw boundary) */                                  \
+    __ bind(&two);                                                        \
+    __ Sub32(addr, Operand(2));                                           \
+    __ risbg(temp, value, Operand(1), Operand(63),                        \
+             Operand(8), true);                                           \
+    __ lr(new_val, prev);                                                 \
+    __ bin_inst(new_val, temp);                                           \
+    __ lr(temp, prev);                                                    \
+    __ risbg(temp, new_val, Operand(48), Operand(55),                     \
+             Operand(64), false);                                         \
+    __ b(&done);                                                          \
+    /* ending with 0b11 */                                                \
+    __ bind(&three);                                                      \
+    __ Sub32(addr, Operand(3));                                           \
+    __ risbg(temp, value, Operand(1), Operand(63),                        \
+             Operand(64), true);                                          \
+    __ lr(new_val, prev);                                                 \
+    __ bin_inst(new_val, temp);                                           \
+    __ lr(temp, prev);                                                    \
+    __ risbg(temp, new_val, Operand(56), Operand(63),                     \
+             Operand(64), false);                                         \
+    /* common */                                                          \
+    __ bind(&done);                                                       \
+    __ CmpAndSwap(prev, temp, MemOperand(addr));                          \
+    __ bne(&do_cs, Label::kNear);                                         \
+  } while (false)
+
+#else
+
+#define ASSEMBLE_ATOMIC_BINOP_HALFWORD(load_from_mem, bin_inst)           \
+  do {                                                                    \
+    Register value = i.InputRegister(2);                                  \
+    Register result = i.OutputRegister(0);                                \
+    Register prev = i.TempRegister(0);                                    \
+    Register new_val = i.TempRegister(1);                                 \
+    Register addr = i.TempRegister(2);                                    \
+    Register temp = kScratchReg;                                          \
+    AddressingMode mode = kMode_None;                                     \
+    MemOperand op = i.MemoryOperand(&mode);                               \
+    Label do_cs, two, done;                                               \
+    __ load_from_mem(result, op);                                         \
+    __ l(prev, op);                                                       \
+    __ bind(&do_cs);                                                      \
+    __ lay(addr, op);                                                     \
+    __ tmll(addr, Operand(3));                                            \
+    __ b(Condition(2), &two);                                             \
+    __ lr(new_val, prev);                                                 \
+    __ bin_inst(new_val, value);                                          \
+    __ lr(temp, prev);                                                    \
+    __ risbg(temp, new_val, Operand(48), Operand(63),                     \
+             Operand(64), false);                                         \
+    __ b(&done);                                                          \
+    __ bind(&two);                                                        \
+    __ Sub32(addr, Operand(2));                                           \
+    __ risbg(temp, value, Operand(32), Operand(47),                       \
+             Operand(16), true);                                          \
+    __ lr(new_val, prev);                                                 \
+    __ bin_inst(new_val, temp);                                           \
+    __ lr(temp, prev);                                                    \
+    __ risbg(temp, new_val, Operand(32), Operand(47),                     \
+             Operand(64), false);                                         \
+    __ bind(&done);                                                       \
+    __ CmpAndSwap(prev, temp, MemOperand(addr));                          \
+    __ bne(&do_cs, Label::kNear);                                         \
+  } while (false)
+
+#define ASSEMBLE_ATOMIC_BINOP_BYTE(load_from_mem, bin_inst)               \
+  do {                                                                    \
+    Register value = i.InputRegister(2);                                  \
+    Register result = i.OutputRegister(0);                                \
+    Register addr = i.TempRegister(0);                                    \
+    Register prev = i.TempRegister(1);                                    \
+    Register new_val = i.TempRegister(2);                                 \
+    Register temp = kScratchReg;                                          \
+    AddressingMode mode = kMode_None;                                     \
+    MemOperand op = i.MemoryOperand(&mode);                               \
+    Label do_cs, done, one, two, three;                                   \
+    __ load_from_mem(result, op);                                         \
+    __ l(prev, op);                                                       \
+    /* cs loop */                                                         \
+    __ bind(&do_cs);                                                      \
+    __ lay(addr, op);                                                     \
+    __ tmll(addr, Operand(3));                                            \
+    __ b(Condition(1), &three);                                           \
+    __ b(Condition(2), &two);                                             \
+    __ b(Condition(4), &one);                                             \
+    /* ending with 0b00 (word boundary) */                                \
+    __ risbg(temp, value, Operand(1), Operand(63),                        \
+             Operand(64), true);                                          \
+    __ lr(new_val, prev);                                                 \
+    __ bin_inst(new_val, temp);                                           \
+    __ lr(temp, prev);                                                    \
+    __ risbg(temp, new_val, Operand(56), Operand(63),                     \
+             Operand(64), false);                                         \
+    __ b(&done);                                                          \
+    /* ending with 0b01 */                                                \
+    __ bind(&one);                                                        \
+    __ Sub32(addr, Operand(1));                                           \
+    __ risbg(temp, value, Operand(1), Operand(63),                        \
+             Operand(8), true);                                           \
+    __ lr(new_val, prev);                                                 \
+    __ bin_inst(new_val, temp);                                           \
+    __ lr(temp, prev);                                                    \
+    __ risbg(temp, new_val, Operand(48), Operand(55),                     \
+             Operand(64), false);                                         \
+    __ b(&done);                                                          \
+    /* ending with 0b10 (hw boundary) */                                  \
+    __ bind(&two);                                                        \
+    __ Sub32(addr, Operand(2));                                           \
+    __ risbg(temp, value, Operand(1), Operand(63),                        \
+             Operand(16), true);                                          \
+    __ lr(new_val, prev);                                                 \
+    __ bin_inst(new_val, temp);                                           \
+    __ lr(temp, prev);                                                    \
+    __ risbg(temp, new_val, Operand(40), Operand(47),                     \
+             Operand(64), false);                                         \
+    __ b(&done);                                                          \
+    /* ending with 0b11 */                                                \
+    __ bind(&three);                                                      \
+    __ Sub32(addr, Operand(3));                                           \
+    __ risbg(temp, value, Operand(1), Operand(63),                        \
+             Operand(24), true);                                          \
+    __ lr(new_val, prev);                                                 \
+    __ bin_inst(new_val, temp);                                           \
+    __ lr(temp, prev);                                                    \
+    __ risbg(temp, new_val, Operand(32), Operand(39),                     \
+             Operand(64), false);                                         \
+    /* common */                                                          \
+    __ bind(&done);                                                       \
+    __ CmpAndSwap(prev, temp, MemOperand(addr));                          \
+    __ bne(&do_cs, Label::kNear);                                         \
+  } while (false)
+
+#endif  // V8_TARGET_BIG_ENDIAN
+
 void CodeGenerator::AssembleDeconstructFrame() {
   __ LeaveFrame(StackFrame::MANUAL);
 }
@@ -2425,6 +2781,83 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ bne(&do_cs, Label::kNear);
       break;
     }
+
+#if V8_TARGET_ARCH_S390X
+    case kWord32AtomicCompareExchangeInt8:
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_BYTE(LoadB);
+      break;
+    case kWord32AtomicCompareExchangeUint8:
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_BYTE(LoadlB);
+      break;
+    case kWord32AtomicCompareExchangeInt16:
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_HALFWORD(lghr);
+      break;
+    case kWord32AtomicCompareExchangeUint16:
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_HALFWORD(llghr);
+      break;
+    case kWord32AtomicCompareExchangeWord32:
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_WORD();
+      break;
+#define ATOMIC_BINOP_CASE(op, inst)                        \
+  case kWord32Atomic##op##Int8:                            \
+    ASSEMBLE_ATOMIC_BINOP_BYTE(lgb, inst);                 \
+    break;                                                 \
+  case kWord32Atomic##op##Uint8:                           \
+    ASSEMBLE_ATOMIC_BINOP_BYTE(llgc, inst);                \
+    break;                                                 \
+  case kWord32Atomic##op##Int16:                           \
+    ASSEMBLE_ATOMIC_BINOP_HALFWORD(lgh, inst);             \
+    break;                                                 \
+  case kWord32Atomic##op##Uint16:                          \
+    ASSEMBLE_ATOMIC_BINOP_HALFWORD(llgh, inst);            \
+    break;                                                 \
+  case kWord32Atomic##op##Word32:                          \
+    ASSEMBLE_ATOMIC_BINOP_WORD(LoadW, inst);               \
+    break;
+      ATOMIC_BINOP_CASE(Add, agfr)
+      ATOMIC_BINOP_CASE(Sub, sgfr)
+      ATOMIC_BINOP_CASE(And, And)
+      ATOMIC_BINOP_CASE(Or, Or)
+      ATOMIC_BINOP_CASE(Xor, Xor)
+#else
+    case kWord32AtomicCompareExchangeInt8:
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_BYTE(LoadB);
+      break;
+    case kWord32AtomicCompareExchangeUint8:
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_BYTE(LoadlB);
+      break;
+    case kWord32AtomicCompareExchangeInt16:
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_HALFWORD(lhr);
+      break;
+    case kWord32AtomicCompareExchangeUint16:
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_HALFWORD(llhr);
+      break;
+    case kWord32AtomicCompareExchangeWord32:
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_WORD();
+      break;
+#define ATOMIC_BINOP_CASE(op, inst)                        \
+  case kWord32Atomic##op##Int8:                            \
+    ASSEMBLE_ATOMIC_BINOP_BYTE(lb, inst);                  \
+    break;                                                 \
+  case kWord32Atomic##op##Uint8:                           \
+    ASSEMBLE_ATOMIC_BINOP_BYTE(llc, inst);                 \
+    break;                                                 \
+  case kWord32Atomic##op##Int16:                           \
+    ASSEMBLE_ATOMIC_BINOP_HALFWORD(lh, inst);              \
+    break;                                                 \
+  case kWord32Atomic##op##Uint16:                          \
+    ASSEMBLE_ATOMIC_BINOP_HALFWORD(llh, inst);             \
+    break;                                                 \
+  case kWord32Atomic##op##Word32:                          \
+    ASSEMBLE_ATOMIC_BINOP_WORD(LoadW, inst);               \
+    break;
+      ATOMIC_BINOP_CASE(Add, Add32)
+      ATOMIC_BINOP_CASE(Sub, Sub32)
+      ATOMIC_BINOP_CASE(And, And)
+      ATOMIC_BINOP_CASE(Or, Or)
+      ATOMIC_BINOP_CASE(Xor, Xor)
+#endif  // #if V8_TARGET_ARCH_S390X
+#undef ATOMIC_BINOP_CASE
     default:
       UNREACHABLE();
       break;
