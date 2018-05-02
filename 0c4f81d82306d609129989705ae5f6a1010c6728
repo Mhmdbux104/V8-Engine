@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1114affb_b242424d",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-02T07:37:39Z",
+      "side": 1,
+      "message": "why no single-line return? :P",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ce1875f_6f27982e",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-02T07:37:39Z",
+      "side": 1,
+      "message": "über-nit: would you mind expressing this in bytes? I\u0027m terrible with math :P",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2998ea0_606ff3a7",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-02T07:37:39Z",
+      "side": 1,
+      "message": "weirdly enough there is no mentioning of \"capacity\" in the detailed overview above...",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8610574c_b1257be1",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-02T07:37:39Z",
+      "side": 1,
+      "message": "bucket should be \u003e\u003d 0, hence you could do (here and below): \n\n CHECK_LE(static_cast\u003cunsigned\u003e(bucket), NumberOfBuckets());",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a7df01a_c2631e54",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-02T07:37:39Z",
+      "side": 1,
+      "message": "Might be fun to measure the performance of this vs a simple version where we take into account that there are only 4 or so different possible sizes for a SmallOrderedHashTable.",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "868fbb6e_51f31a74",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-02T07:37:39Z",
+      "side": 1,
+      "message": "DCHECK_LE(static_cast\u003cunsigned\u003e(next_entry), Capacity());",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56937968_b4fa0632",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-02T07:37:39Z",
+      "side": 1,
+      "message": "DCHECK_LE(static_cast\u003cunsigned\u003e(relative_index), Derived::kEntrySize);",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e101bd5_fba4f9d3",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-02T07:37:39Z",
+      "side": 1,
+      "message": "not sure my suggestion is more readable:\n  DCHECK_IMPLIES(entry \u003e\u003d Capacity(), entry \u003d\u003d kNotFound);",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "895273c5_6bc5ebb2",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-02T07:37:39Z",
+      "side": 1,
+      "message": "DCHECK_LE(static_cast\u003cunsigned\u003e(num), Capacity());",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b1928c6_e6d18974",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-02T07:37:39Z",
+      "side": 1,
+      "message": "DCHECK_LE(static_cast\u003cunsigned\u003e(num), Capacity());",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdde9f6b_47ea2b6a",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-02T07:37:39Z",
+      "side": 1,
+      "message": "nit: maybe rename *Index to *ByteIndex or *Offset",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e54cf342_7c280fcf",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-02T07:37:39Z",
+      "side": 1,
+      "message": "nit: get \u003d\u003e getByte to distinguish this from our normal get methods (e.g. FixedArray::get)",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "147e6e46_90147dc2",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-02T07:37:39Z",
+      "side": 1,
+      "message": "nit: set \u003d\u003e setByte",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
