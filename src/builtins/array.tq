@@ -94,7 +94,7 @@ module array {
   }
 
   // https://tc39.github.io/ecma262/#sec-array.prototype.splice
-  javascript builtin ArraySpliceTorque(
+  javascript builtin ArraySplice(
       context: Context, receiver: Object, ...arguments): Object {
     // 1. Let O be ? ToObject(this value).
     let o: Object = ToObject(context, receiver);
@@ -142,7 +142,7 @@ module array {
     // 8. If len + insertCount - actualDeleteCount > 2^53-1, throw a
     //    Bailout exception.
     if (len + insertCount - actualDeleteCount > kMaxSafeInteger) {
-      ThrowRangeError(context, kInvalidArrayLengthMessage);
+      ThrowTypeError(context, kInvalidArrayLengthMessage);
     }
 
     try {
