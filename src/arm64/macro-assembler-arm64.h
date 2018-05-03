@@ -1269,7 +1269,6 @@ class TurboAssembler : public Assembler {
   bool allow_macro_instructions_;
 #endif
 
-
   // Scratch registers available for use by the MacroAssembler.
   CPURegList tmp_list_;
   CPURegList fptmp_list_;

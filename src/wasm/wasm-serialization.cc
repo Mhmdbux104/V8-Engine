@@ -4,6 +4,9 @@
 
 #include "src/wasm/wasm-serialization.h"
 
+#include <map>
+#include <vector>
+
 #include "src/assembler-inl.h"
 #include "src/code-stubs.h"
 #include "src/external-reference-table.h"
@@ -28,67 +31,203 @@ namespace wasm {
 
 namespace {
 
-// TODO(bbudge) Try to unify the various implementations of readers and writers
-// in WASM, e.g. StreamProcessor and ZoneBuffer, with these.
-class Writer {
+// A WASM bundle contains two items; wire bytes, and compiled bytes.
+enum ItemIds { kWasmWireBytesItemId, kWasmNativeModuleItemId };
+
+constexpr uint32_t kWasmBundleType = v8::ValueSerializer::kWasmBundleType;
+constexpr uint32_t kWasmVersionSizeInBytes =
+    v8::ValueSerializer::kWasmVersionSizeInBytes;
+
+// A ValueSerializer::Delegate implementation over a full-size buffer.
+class SerializerDelegate : public v8::ValueSerializer::Delegate {
  public:
-  explicit Writer(Vector<byte> buffer)
-      : start_(buffer.start()), end_(buffer.end()), pos_(buffer.start()) {}
+  SerializerDelegate(uint8_t* data, size_t size)
+      : data_(data), size_(size), buffer_(nullptr), buffer_size_(0) {}
 
-  size_t bytes_written() const { return pos_ - start_; }
-  byte* current_location() const { return pos_; }
-  size_t current_size() const { return end_ - pos_; }
-  Vector<byte> current_buffer() const {
-    return {current_location(), current_size()};
+  // ValueSerializer::Delegate implementation.
+
+  void ThrowDataCloneError(v8::Local<v8::String> message) override {
+    UNREACHABLE();
   }
 
-  template <typename T>
-  void Write(const T& value) {
-    DCHECK_GE(current_size(), sizeof(T));
-    WriteUnalignedValue(reinterpret_cast<Address>(current_location()), value);
-    pos_ += sizeof(T);
-    if (FLAG_wasm_trace_serialization) {
-      OFStream os(stdout);
-      os << "wrote: " << (size_t)value << " sized: " << sizeof(T) << std::endl;
-    }
+  bool StartBundle(uint32_t bundle_type, const uint8_t* version) override {
+    DCHECK_NULL(buffer_);
+    DCHECK_EQ(kWasmBundleType, bundle_type);
+    return WriteBytes(version, kWasmVersionSizeInBytes);
   }
 
-  void WriteVector(const Vector<const byte> v) {
-    DCHECK_GE(current_size(), v.size());
-    if (v.size() > 0) {
-      memcpy(current_location(), v.start(), v.size());
-      pos_ += v.size();
-    }
-    if (FLAG_wasm_trace_serialization) {
-      OFStream os(stdout);
-      os << "wrote vector of " << v.size() << " elements" << std::endl;
-    }
+  bool StartItem(uint64_t item_id, size_t item_size,
+                 v8::ValueSerializer::VersionPredicate predicate) override {
+    DCHECK_NULL(buffer_);
+    DCHECK_NE(0UL, item_size);
+    DCHECK_IMPLIES(item_id == kWasmWireBytesItemId,
+                   predicate == v8::ValueSerializer::VersionPredicate::kAlways);
+    DCHECK_IMPLIES(
+        item_id == kWasmNativeModuleItemId,
+        predicate == v8::ValueSerializer::VersionPredicate::kIfVersionEquals);
+    return WriteBytes(&item_size, sizeof(item_size));
+  }
+
+  uint8_t* NextItemBuffer(size_t size) override {
+    DCHECK_NULL(buffer_);
+    DCHECK_GE(size_, size);
+    if (size_ < size) return nullptr;
+    buffer_ = data_;
+    buffer_size_ = size;
+    return buffer_;
+  }
+
+  void ReleaseItemBuffer() override {
+    DCHECK_NOT_NULL(buffer_);
+    data_ = buffer_ + buffer_size_;
+    size_ -= buffer_size_;
+    buffer_ = nullptr;
+    buffer_size_ = 0;
+  }
+
+  void EndItem() override { DCHECK_NULL(buffer_); }
+
+  bool EndBundle() override {
+    DCHECK_NULL(buffer_);
+    return size_ == 0;  // data entirely written
   }
 
  private:
-  byte* const start_;
-  byte* const end_;
-  byte* pos_;
+  bool WriteBytes(const void* data, size_t size) {
+    if (size > size_) return false;
+    memcpy(data_, data, size);
+    data_ += size;
+    size_ -= size;
+    return true;
+  }
+
+  uint8_t* data_;
+  size_t size_;
+  uint8_t* buffer_;
+  size_t buffer_size_;
 };
 
+// TODO(bbudge) Try to unify the various implementations of readers and writers
+// in WASM, e.g. StreamProcessor and ZoneBuffer, with these.
+
+// Writer class to handle details of writing data using a serializer delegate.
+class Writer {
+ public:
+  explicit Writer(v8::ValueSerializer::Delegate* delegate)
+      : delegate_(delegate) {}
+
+  template <typename T>
+  void Write(const T& value) {
+    uint8_t* buffer = delegate_->NextItemBuffer(sizeof(T));
+    if (buffer) {
+      WriteUnalignedValue(reinterpret_cast<Address>(buffer), value);
+      delegate_->ReleaseItemBuffer();
+      if (FLAG_wasm_trace_serialization) {
+        OFStream os(stdout);
+        os << "wrote: " << (size_t)value << " sized: " << sizeof(T)
+           << std::endl;
+      }
+    }
+  }
+
+  void WriteVector(const Vector<const uint8_t> v) {
+    uint8_t* buffer = delegate_->NextItemBuffer(v.size());
+    if (buffer) {
+      memcpy(buffer, v.start(), v.size());
+      delegate_->ReleaseItemBuffer();
+      if (FLAG_wasm_trace_serialization) {
+        OFStream os(stdout);
+        os << "wrote vector of " << v.size() << " elements" << std::endl;
+      }
+    }
+  }
+
+  // Use the delegate to get buffered data without copying.
+  uint8_t* NextItemBuffer(size_t size) {
+    return delegate_->NextItemBuffer(size);
+  }
+  void ReleaseItemBuffer() { delegate_->ReleaseItemBuffer(); }
+
+ private:
+  v8::ValueSerializer::Delegate* delegate_;
+};
+
+// A ValueDeserializer::Delegate implementation over a full-size buffer.
+class DeserializerDelegate : public v8::ValueDeserializer::Delegate {
+ public:
+  DeserializerDelegate(const uint8_t* data, size_t size)
+      : data_(data), size_(size), buffer_(nullptr), buffer_size_(0) {}
+
+  // ValueDeserializer::Delegate implementation.
+
+  const uint8_t* OpenBundle(uint32_t bundle_type) override {
+    DCHECK_NULL(buffer_);
+    DCHECK_EQ(kWasmBundleType, bundle_type);
+
+    if (size_ < kWasmVersionSizeInBytes) return nullptr;
+    const uint8_t* version = data_;
+    data_ += kWasmVersionSizeInBytes;
+    size_ -= kWasmVersionSizeInBytes;
+    return version;
+  }
+
+  v8::Maybe<size_t> OpenItem(uint64_t item_id) override {
+    DCHECK_NULL(buffer_);
+    size_t item_size;
+    if (ReadBytes(&item_size, sizeof(item_size))) return Just(item_size);
+    return v8::Nothing<size_t>();
+  }
+
+  const uint8_t* NextItemBuffer(size_t size) override {
+    DCHECK_NULL(buffer_);
+    DCHECK_GE(size_, size);
+    if (size_ < size) return nullptr;
+    buffer_ = data_;
+    buffer_size_ = size;
+    return buffer_;
+  }
+
+  void ReleaseItemBuffer() override {
+    DCHECK_NOT_NULL(buffer_);
+    data_ = buffer_ + buffer_size_;
+    size_ -= buffer_size_;
+    buffer_ = nullptr;
+    buffer_size_ = 0;
+  }
+
+  void CloseItem() override { DCHECK_NULL(buffer_); }
+
+  void CloseBundle() override {
+    DCHECK_EQ(0, size_);  // data entirely read
+  }
+
+ private:
+  bool ReadBytes(void* data, size_t size) {
+    if (size > size_) return false;
+    memcpy(data, data_, size);
+    data_ += size;
+    size_ -= size;
+    return true;
+  }
+
+  const uint8_t* data_;
+  size_t size_;
+  const uint8_t* buffer_;
+  size_t buffer_size_;
+};
+
+// Reader class to handle details of reading data using a deserializer delegate.
 class Reader {
  public:
-  explicit Reader(Vector<const byte> buffer)
-      : start_(buffer.start()), end_(buffer.end()), pos_(buffer.start()) {}
-
-  size_t bytes_read() const { return pos_ - start_; }
-  const byte* current_location() const { return pos_; }
-  size_t current_size() const { return end_ - pos_; }
-  Vector<const byte> current_buffer() const {
-    return {current_location(), current_size()};
-  }
+  explicit Reader(v8::ValueDeserializer::Delegate* delegate)
+      : delegate_(delegate) {}
 
   template <typename T>
   T Read() {
-    DCHECK_GE(current_size(), sizeof(T));
-    T value =
-        ReadUnalignedValue<T>(reinterpret_cast<Address>(current_location()));
-    pos_ += sizeof(T);
+    const uint8_t* buffer = delegate_->NextItemBuffer(sizeof(T));
+    if (!buffer) return {};
+    T value = ReadUnalignedValue<T>(reinterpret_cast<Address>(buffer));
+    delegate_->ReleaseItemBuffer();
     if (FLAG_wasm_trace_serialization) {
       OFStream os(stdout);
       os << "read: " << (size_t)value << " sized: " << sizeof(T) << std::endl;
@@ -96,45 +235,41 @@ class Reader {
     return value;
   }
 
-  void ReadVector(Vector<byte> v) {
-    if (v.size() > 0) {
-      DCHECK_GE(current_size(), v.size());
-      memcpy(v.start(), current_location(), v.size());
-      pos_ += v.size();
-    }
-    if (FLAG_wasm_trace_serialization) {
-      OFStream os(stdout);
-      os << "read vector of " << v.size() << " elements" << std::endl;
+  void ReadVector(Vector<uint8_t> v) {
+    const uint8_t* buffer = delegate_->NextItemBuffer(v.size());
+    if (buffer) {
+      memcpy(v.start(), buffer, v.size());
+      delegate_->ReleaseItemBuffer();
+      if (FLAG_wasm_trace_serialization) {
+        OFStream os(stdout);
+        os << "read vector of " << v.size() << " elements" << std::endl;
+      }
     }
   }
 
-  void Skip(size_t size) { pos_ += size; }
+  // Use the delegate to get buffered data without copying.
+  const uint8_t* NextItemBuffer(size_t size) {
+    return delegate_->NextItemBuffer(size);
+  }
+  void ReleaseItemBuffer() { delegate_->ReleaseItemBuffer(); }
 
  private:
-  const byte* const start_;
-  const byte* const end_;
-  const byte* pos_;
+  v8::ValueDeserializer::Delegate* delegate_;
+  Vector<const uint8_t> item_buffer_;
 };
-
-constexpr size_t kVersionSize = 4 * sizeof(uint32_t);
 
 // Start from 1 so an encoded stub id is not confused with an encoded builtin.
 constexpr int kFirstStubId = 1;
 
-void WriteVersion(Isolate* isolate, Writer* writer) {
-  writer->Write(SerializedData::ComputeMagicNumber(
-      isolate->heap()->external_reference_table()));
-  writer->Write(Version::Hash());
-  writer->Write(static_cast<uint32_t>(CpuFeatures::SupportedFeatures()));
-  writer->Write(FlagList::Hash());
+void GetVersion(Isolate* isolate, uint8_t* version) {
+  v8::ValueSerializer::BundleVersion(reinterpret_cast<v8::Isolate*>(isolate),
+                                     kWasmBundleType, version);
 }
 
-bool IsSupportedVersion(Isolate* isolate, const Vector<const byte> version) {
-  if (version.size() < kVersionSize) return false;
-  byte current_version[kVersionSize];
-  Writer writer({current_version, kVersionSize});
-  WriteVersion(isolate, &writer);
-  return memcmp(version.start(), current_version, kVersionSize) == 0;
+bool IsSupportedVersion(Isolate* isolate, const uint8_t* version) {
+  uint8_t current_version[kWasmVersionSizeInBytes];
+  GetVersion(isolate, current_version);
+  return memcmp(version, current_version, kWasmVersionSizeInBytes) == 0;
 }
 
 // On Intel, call sites are encoded as a displacement. For linking and for
@@ -189,7 +324,7 @@ class V8_EXPORT_PRIVATE NativeModuleSerializer {
   NativeModuleSerializer(Isolate*, const NativeModule*);
 
   size_t Measure() const;
-  bool Write(Writer* writer);
+  bool Write(v8::ValueSerializer::Delegate* delegate);
 
  private:
   size_t MeasureCopiedStubs() const;
@@ -303,59 +438,67 @@ void NativeModuleSerializer::WriteCode(const WasmCode* code, Writer* writer) {
   writer->Write(code->source_positions().size());
   writer->Write(code->protected_instructions().size());
   writer->Write(code->tier());
-  // Get a pointer to the code buffer, which we have to relocate.
-  byte* serialized_code_start = writer->current_buffer().start();
-  // Now write the code, reloc info, source positions, and protected code.
-  writer->WriteVector(code->instructions());
+
   writer->WriteVector(code->reloc_info());
   writer->WriteVector(code->source_positions());
+
+  size_t code_size = code->instructions().size();
+  uint8_t* code_buffer = writer->NextItemBuffer(code_size);
+  if (code_buffer) {
+    // Copy the code into the buffer and relocate it.
+    memcpy(code_buffer, code->instructions().start(), code_size);
+
+    int mask = RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
+               RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
+               RelocInfo::ModeMask(RelocInfo::RUNTIME_ENTRY) |
+               RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE);
+    RelocIterator orig_iter(code->instructions(), code->reloc_info(),
+                            code->constant_pool(), mask);
+    for (RelocIterator iter({code_buffer, code_size}, code->reloc_info(),
+                            reinterpret_cast<Address>(code_buffer) +
+                                code->constant_pool_offset(),
+                            mask);
+         !iter.done(); iter.next(), orig_iter.next()) {
+      RelocInfo::Mode mode = orig_iter.rinfo()->rmode();
+      switch (mode) {
+        case RelocInfo::CODE_TARGET: {
+          Address orig_target = orig_iter.rinfo()->target_address();
+          uint32_t tag = EncodeBuiltinOrStub(orig_target);
+          SetWasmCalleeTag(iter.rinfo(), tag);
+        } break;
+        case RelocInfo::WASM_CALL: {
+          Address orig_target = orig_iter.rinfo()->wasm_call_address();
+          uint32_t tag = wasm_targets_lookup_[orig_target];
+          SetWasmCalleeTag(iter.rinfo(), tag);
+        } break;
+        case RelocInfo::RUNTIME_ENTRY: {
+          Address orig_target = orig_iter.rinfo()->target_address();
+          auto ref_iter = reference_table_lookup_.find(orig_target);
+          DCHECK(ref_iter != reference_table_lookup_.end());
+          uint32_t tag = ref_iter->second;
+          SetWasmCalleeTag(iter.rinfo(), tag);
+        } break;
+        case RelocInfo::EXTERNAL_REFERENCE: {
+          Address orig_target = orig_iter.rinfo()->target_external_reference();
+          auto ref_iter = reference_table_lookup_.find(orig_target);
+          DCHECK(ref_iter != reference_table_lookup_.end());
+          uint32_t tag = ref_iter->second;
+          SetWasmCalleeTag(iter.rinfo(), tag);
+        } break;
+        default:
+          UNREACHABLE();
+      }
+    }
+  }
+
+  if (code_buffer) {
+    writer->ReleaseItemBuffer();
+  }
+
   writer->WriteVector(
       {reinterpret_cast<const byte*>(code->protected_instructions().data()),
        sizeof(trap_handler::ProtectedInstructionData) *
            code->protected_instructions().size()});
-  // Relocate the code.
-  int mask = RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
-             RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
-             RelocInfo::ModeMask(RelocInfo::RUNTIME_ENTRY) |
-             RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE);
-  RelocIterator orig_iter(code->instructions(), code->reloc_info(),
-                          code->constant_pool(), mask);
-  for (RelocIterator iter({serialized_code_start, code->instructions().size()},
-                          code->reloc_info(),
-                          reinterpret_cast<Address>(serialized_code_start) +
-                              code->constant_pool_offset(),
-                          mask);
-       !iter.done(); iter.next(), orig_iter.next()) {
-    RelocInfo::Mode mode = orig_iter.rinfo()->rmode();
-    switch (mode) {
-      case RelocInfo::CODE_TARGET: {
-        Address orig_target = orig_iter.rinfo()->target_address();
-        uint32_t tag = EncodeBuiltinOrStub(orig_target);
-        SetWasmCalleeTag(iter.rinfo(), tag);
-      } break;
-      case RelocInfo::WASM_CALL: {
-        Address orig_target = orig_iter.rinfo()->wasm_call_address();
-        uint32_t tag = wasm_targets_lookup_[orig_target];
-        SetWasmCalleeTag(iter.rinfo(), tag);
-      } break;
-      case RelocInfo::RUNTIME_ENTRY: {
-        Address orig_target = orig_iter.rinfo()->target_address();
-        auto ref_iter = reference_table_lookup_.find(orig_target);
-        DCHECK(ref_iter != reference_table_lookup_.end());
-        uint32_t tag = ref_iter->second;
-        SetWasmCalleeTag(iter.rinfo(), tag);
-      } break;
-      case RelocInfo::EXTERNAL_REFERENCE: {
-        Address orig_target = orig_iter.rinfo()->target_external_reference();
-        auto ref_iter = reference_table_lookup_.find(orig_target);
-        DCHECK(ref_iter != reference_table_lookup_.end());
-        uint32_t tag = ref_iter->second;
-        SetWasmCalleeTag(iter.rinfo(), tag);
-      } break;
-      default:
-        UNREACHABLE();
-    }
-  }
 }
 
 uint32_t NativeModuleSerializer::EncodeBuiltinOrStub(Address address) {
@@ -375,37 +518,110 @@ uint32_t NativeModuleSerializer::EncodeBuiltinOrStub(Address address) {
   return tag;
 }
 
-bool NativeModuleSerializer::Write(Writer* writer) {
+bool NativeModuleSerializer::Write(v8::ValueSerializer::Delegate* delegate) {
   DCHECK(!write_called_);
   write_called_ = true;
 
-  WriteHeader(writer);
-  WriteCopiedStubs(writer);
+  Writer writer(delegate);
+  WriteHeader(&writer);
+  WriteCopiedStubs(&writer);
 
   uint32_t total_fns = native_module_->FunctionCount();
   uint32_t first_wasm_fn = native_module_->num_imported_functions();
   for (uint32_t i = first_wasm_fn; i < total_fns; ++i) {
     const WasmCode* code = native_module_->GetCode(i);
-    WriteCode(code, writer);
+    WriteCode(code, &writer);
   }
+
   return true;
 }
 
-// static
-std::pair<std::unique_ptr<const byte[]>, size_t> SerializeNativeModule(
-    Isolate* isolate, Handle<WasmCompiledModule> compiled_module) {
+size_t MeasureNativeModule(Isolate* isolate,
+                           Handle<WasmCompiledModule> compiled_module) {
   NativeModule* native_module = compiled_module->GetNativeModule();
   NativeModuleSerializer serializer(isolate, native_module);
-  size_t buffer_size = kVersionSize + serializer.Measure();
-  std::unique_ptr<byte[]> buffer(new byte[buffer_size]);
+  // buffer must allow room for version and the native module size.
+  return kWasmVersionSizeInBytes + sizeof(size_t) + serializer.Measure();
+}
 
-  Writer writer({buffer.get(), buffer_size});
-  WriteVersion(isolate, &writer);
+// This legacy function only writes the compiled module bytes. Wire bytes are
+// serialized separately.
+bool SerializeNativeModule(Isolate* isolate,
+                           Handle<WasmCompiledModule> compiled_module,
+                           Vector<byte> buffer) {
+  NativeModule* native_module = compiled_module->GetNativeModule();
+  NativeModuleSerializer serializer(isolate, native_module);
+  size_t measured_size = serializer.Measure();
+  DCHECK_LE(measured_size, buffer.size());
+  SerializerDelegate delegate(buffer.start(), buffer.size());
 
-  if (!serializer.Write(&writer)) return {};
-  if (writer.bytes_written() != buffer_size) return {};
+  uint8_t current_version[kWasmVersionSizeInBytes];
+  GetVersion(isolate, current_version);
+  if (!delegate.StartBundle(kWasmBundleType, current_version)) {
+    return false;
+  }
 
-  return {std::move(buffer), buffer_size};
+  if (!delegate.StartItem(
+          kWasmNativeModuleItemId, measured_size,
+          v8::ValueSerializer::VersionPredicate::kIfVersionEquals))
+    return false;
+
+  if (!serializer.Write(&delegate)) return false;
+
+  delegate.EndItem();
+  if (!delegate.EndBundle()) return false;
+
+  return true;
+}
+
+// This function delegates to the embedder and serializes wire bytes and
+// compiled bytes as a single bundle.
+bool SerializeNativeModule(Isolate* isolate,
+                           Handle<WasmCompiledModule> compiled_module,
+                           v8::ValueSerializer::Delegate* delegate) {
+  uint8_t current_version[kWasmVersionSizeInBytes];
+  GetVersion(isolate, current_version);
+  if (!delegate->StartBundle(kWasmBundleType, current_version)) {
+    return false;
+  }
+
+  // Write wire bytes.
+  {
+    Handle<String> module_bytes(compiled_module->shared()->module_bytes());
+    int wire_size = module_bytes->length();
+    std::vector<uint8_t> wire_bytes(wire_size, 0);
+    String::WriteToFlat(*module_bytes, wire_bytes.data(), 0, wire_size);
+
+    if (!delegate->StartItem(kWasmWireBytesItemId, wire_size,
+                             v8::ValueSerializer::VersionPredicate::kAlways)) {
+      return false;
+    }
+
+    Writer writer(delegate);
+    writer.WriteVector({wire_bytes.data(), wire_bytes.size()});
+
+    delegate->EndItem();
+  }
+  // Write compiled bytes.
+  {
+    NativeModule* native_module = compiled_module->GetNativeModule();
+    NativeModuleSerializer serializer(isolate, native_module);
+    size_t measured_size = serializer.Measure();
+
+    if (!delegate->StartItem(
+            kWasmNativeModuleItemId, measured_size,
+            v8::ValueSerializer::VersionPredicate::kIfVersionEquals)) {
+      return false;
+    }
+
+    if (!serializer.Write(delegate)) return false;
+
+    delegate->EndItem();
+  }
+
+  if (!delegate->EndBundle()) return false;
+
+  return true;
 }
 
 class V8_EXPORT_PRIVATE NativeModuleDeserializer {
@@ -413,7 +629,7 @@ class V8_EXPORT_PRIVATE NativeModuleDeserializer {
   NativeModuleDeserializer() = delete;
   NativeModuleDeserializer(Isolate*, NativeModule*);
 
-  bool Read(Reader* reader);
+  bool Read(v8::ValueDeserializer::Delegate* delegate);
 
  private:
   bool ReadHeader(Reader* reader);
@@ -434,18 +650,19 @@ NativeModuleDeserializer::NativeModuleDeserializer(Isolate* isolate,
                                                    NativeModule* native_module)
     : isolate_(isolate), native_module_(native_module), read_called_(false) {}
 
-bool NativeModuleDeserializer::Read(Reader* reader) {
+bool NativeModuleDeserializer::Read(v8::ValueDeserializer::Delegate* delegate) {
   DCHECK(!read_called_);
   read_called_ = true;
 
-  if (!ReadHeader(reader)) return false;
-  if (!ReadStubs(reader)) return false;
+  Reader reader(delegate);
+  if (!ReadHeader(&reader)) return false;
+  if (!ReadStubs(&reader)) return false;
   uint32_t total_fns = native_module_->FunctionCount();
   uint32_t first_wasm_fn = native_module_->num_imported_functions();
   for (uint32_t i = first_wasm_fn; i < total_fns; ++i) {
-    if (!ReadCode(i, reader)) return false;
+    if (!ReadCode(i, &reader)) return false;
   }
-  return reader->current_size() == 0;
+  return true;
 }
 
 bool NativeModuleDeserializer::ReadHeader(Reader* reader) {
@@ -480,9 +697,6 @@ bool NativeModuleDeserializer::ReadCode(uint32_t fn_index, Reader* reader) {
   size_t protected_instructions_size = reader->Read<size_t>();
   WasmCode::Tier tier = reader->Read<WasmCode::Tier>();
 
-  Vector<const byte> code_buffer = {reader->current_location(), code_size};
-  reader->Skip(code_size);
-
   std::unique_ptr<byte[]> reloc_info;
   if (reloc_size > 0) {
     reloc_info.reset(new byte[reloc_size]);
@@ -502,15 +716,28 @@ bool NativeModuleDeserializer::ReadCode(uint32_t fn_index, Reader* reader) {
                       size);
     reader->ReadVector(data);
   }
+
+  // Transfer code directly from the buffer so we don't have to copy it.
+  const uint8_t* code_buffer = nullptr;
+  if (code_size > 0) {
+    code_buffer = reader->NextItemBuffer(code_size);
+    if (!code_buffer) return false;
+  }
+
   WasmCode* ret = native_module_->AddOwnedCode(
-      code_buffer, std::move(reloc_info), reloc_size, std::move(source_pos),
-      source_position_size, Just(fn_index), WasmCode::kFunction,
-      constant_pool_offset, stack_slot_count, safepoint_table_offset,
-      handler_table_offset, std::move(protected_instructions), tier,
-      WasmCode::kNoFlushICache);
+      {code_buffer, code_size}, std::move(reloc_info), reloc_size,
+      std::move(source_pos), source_position_size, Just(fn_index),
+      WasmCode::kFunction, constant_pool_offset, stack_slot_count,
+      safepoint_table_offset, handler_table_offset,
+      std::move(protected_instructions), tier, WasmCode::kNoFlushICache);
+
+  if (code_buffer) {
+    reader->ReleaseItemBuffer();
+  }
+
   native_module_->code_table_[fn_index] = ret;
 
-  // now relocate the code
+  // now relocate the copy of the code in |ret|.
   int mask = RelocInfo::ModeMask(RelocInfo::EMBEDDED_OBJECT) |
              RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
              RelocInfo::ModeMask(RelocInfo::RUNTIME_ENTRY) |
@@ -571,14 +798,13 @@ Address NativeModuleDeserializer::GetTrampolineOrStubFromTag(uint32_t tag) {
   }
 }
 
-MaybeHandle<WasmCompiledModule> DeserializeNativeModule(
-    Isolate* isolate, Vector<const byte> data, Vector<const byte> wire_bytes) {
-  if (!IsWasmCodegenAllowed(isolate, isolate->native_context())) {
-    return {};
-  }
-  if (!IsSupportedVersion(isolate, data)) {
-    return {};
-  }
+namespace {
+
+// Helper function that uses wire bytes to reconstitute the module, and a
+// deserializer delegate to read the compiled bytes.
+MaybeHandle<WasmCompiledModule> DeserialzeCompiledBytes(
+    Isolate* isolate, v8::ValueDeserializer::Delegate* delegate,
+    Vector<const byte> wire_bytes) {
   ModuleResult decode_result =
       SyncDecodeWasmModule(isolate, wire_bytes.start(), wire_bytes.end(), false,
                            i::wasm::kWasmOrigin);
@@ -618,8 +844,12 @@ MaybeHandle<WasmCompiledModule> DeserializeNativeModule(
   NativeModuleDeserializer deserializer(isolate,
                                         compiled_module->GetNativeModule());
 
-  Reader reader(data + kVersionSize);
-  if (!deserializer.Read(&reader)) return {};
+  // Use the delegate to deserialize the compiled bytes.
+  v8::Maybe<size_t> item_size = delegate->OpenItem(kWasmNativeModuleItemId);
+  if (item_size.IsNothing()) return {};
+
+  if (!deserializer.Read(delegate)) return {};
+  delegate->CloseItem();
 
   // TODO(6792): Wrappers below might be cloned using {Factory::CopyCode}. This
   // requires unlocking the code space here. This should eventually be moved
@@ -629,6 +859,51 @@ MaybeHandle<WasmCompiledModule> DeserializeNativeModule(
   WasmCompiledModule::ReinitializeAfterDeserialization(isolate,
                                                        compiled_module);
   return compiled_module;
+}
+
+}  // namespace
+
+MaybeHandle<WasmCompiledModule> DeserializeNativeModule(
+    Isolate* isolate, v8::ValueDeserializer::Delegate* delegate) {
+  if (!IsWasmCodegenAllowed(isolate, isolate->native_context())) {
+    return {};
+  }
+  const uint8_t* version = delegate->OpenBundle(kWasmBundleType);
+  if (!version || !IsSupportedVersion(isolate, version)) {
+    return {};
+  }
+  v8::Maybe<size_t> wire_bytes_size = delegate->OpenItem(kWasmWireBytesItemId);
+  if (wire_bytes_size.IsNothing()) return {};
+
+  std::vector<uint8_t> wire_bytes(wire_bytes_size.FromJust(), 0);
+  Reader reader(delegate);
+  reader.ReadVector({wire_bytes.data(), wire_bytes_size.FromJust()});
+  delegate->CloseItem();
+
+  MaybeHandle<WasmCompiledModule> result = DeserialzeCompiledBytes(
+      isolate, delegate, {wire_bytes.data(), wire_bytes_size.FromJust()});
+
+  delegate->CloseBundle();
+  return result;
+}
+
+MaybeHandle<WasmCompiledModule> DeserializeNativeModule(
+    Isolate* isolate, Vector<const uint8_t> data,
+    Vector<const uint8_t> wire_bytes) {
+  if (!IsWasmCodegenAllowed(isolate, isolate->native_context())) {
+    return {};
+  }
+  DeserializerDelegate delegate(data.start(), data.size());
+  const uint8_t* version = delegate.OpenBundle(kWasmBundleType);
+  if (!version || !IsSupportedVersion(isolate, version)) {
+    return {};
+  }
+
+  MaybeHandle<WasmCompiledModule> result =
+      DeserialzeCompiledBytes(isolate, &delegate, wire_bytes);
+
+  delegate.CloseBundle();
+  return result;
 }
 
 }  // namespace wasm
