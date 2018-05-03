@@ -29,87 +29,101 @@ RUNTIME_FUNCTION(Runtime_TransitionElementsKind) {
 }
 
 namespace {
-// As PrepareElementsForSort, but only on objects where elements is
-// a dictionary, and it will stay a dictionary.  Collates undefined and
-// unexisting elements below limit from position zero of the elements.
-Object* PrepareSlowElementsForSort(Handle<JSObject> object, uint32_t limit) {
-  DCHECK(object->HasDictionaryElements());
+// As PrepareElementsForSort, but can also handle Dictionary elements,
+// proxies and objects that might have accessors.
+Object* PrepareElementsForSortGeneric(Handle<JSObject> object, uint32_t limit) {
   Isolate* isolate = object->GetIsolate();
-  // Must stay in dictionary mode, either because of requires_slow_elements,
-  // or because we are not going to sort (and therefore compact) all of the
-  // elements.
-  Handle<NumberDictionary> dict(object->element_dictionary(), isolate);
-  Handle<NumberDictionary> new_dict =
-      NumberDictionary::New(isolate, dict->NumberOfElements());
+  HandleScope scope(isolate);
 
-  uint32_t pos = 0;
-  uint32_t undefs = 0;
-  uint32_t max_key = 0;
-  int capacity = dict->Capacity();
-  Smi* bailout = Smi::FromInt(-1);
-  // Entry to the new dictionary does not cause it to grow, as we have
-  // allocated one that is large enough for all entries.
-  for (int i = 0; i < capacity; i++) {
-    Object* k;
-    if (!dict->ToKey(isolate, i, &k)) continue;
+  Handle<JSReceiver> receiver = Handle<JSReceiver>::cast(object);
 
-    DCHECK_LE(0, k->Number());
-    DCHECK_LE(k->Number(), kMaxUInt32);
+  KeyAccumulator accumulator(isolate, KeyCollectionMode::kOwnOnly,
+                             ALL_PROPERTIES);
+  Handle<FixedArray> keys;
 
-    HandleScope scope(isolate);
-    Handle<Object> value(dict->ValueAt(i), isolate);
-    PropertyDetails details = dict->DetailsAt(i);
-    if (details.kind() == kAccessor || details.IsReadOnly()) {
-      // Bail out and do the sorting of undefineds and array holes in JS.
-      // Also bail out if the element is not supposed to be moved.
-      return bailout;
+  // For proxies, we do not collect the keys, instead we use all indices in
+  // the full range of [0, limit).
+  if (object->IsJSProxy()) {
+    keys = isolate->factory()->NewFixedArray(limit);
+    for (uint32_t i = 0; i < limit; ++i) {
+      keys->set(i, Smi::FromInt(i));
+    }
+  } else {
+    accumulator.CollectOwnElementIndices(receiver, object);
+    keys = accumulator.GetKeys(GetKeysConversion::kKeepNumbers);
+  }
+
+  uint32_t num_undefined = 0;
+  uint32_t current_pos = 0;
+  int num_indices = keys->length();
+
+  for (int i = 0; i < num_indices; ++i) {
+    uint32_t key = NumberToUint32(keys->get(i));
+
+    // We only care about array indices that are smaller than the limit.
+    // The keys are sorted, so we can break as soon as we encounter the first.
+    if (key >= limit) break;
+
+    if (!JSReceiver::HasElement(receiver, key).FromJust()) {
+      continue;
     }
 
-    uint32_t key = NumberToUint32(k);
-    if (key < limit) {
-      if (value->IsUndefined(isolate)) {
-        undefs++;
-      } else {
-        Handle<Object> result =
-            NumberDictionary::Add(new_dict, pos, value, details);
-        // Add should not grow the dictionary since we allocated the right size.
-        DCHECK(result.is_identical_to(new_dict));
-        USE(result);
-        pos++;
-      }
+    Handle<Object> element =
+        JSReceiver::GetElement(isolate, object, key).ToHandleChecked();
+
+    if (element->IsUndefined(isolate)) {
+      ++num_undefined;
     } else {
-      Handle<Object> result =
-          NumberDictionary::Add(new_dict, key, value, details);
-      // Add should not grow the dictionary since we allocated the right size.
-      DCHECK(result.is_identical_to(new_dict));
-      USE(result);
-      max_key = Max(max_key, key);
+      // Find next free position to move elements to.
+      // Undefineds are considered free positions.
+      while (JSReceiver::HasElement(object, current_pos).FromJust()) {
+        Handle<Object> elem_at_current_pos =
+            JSReceiver::GetElement(isolate, object, current_pos)
+                .ToHandleChecked();
+        if (elem_at_current_pos->IsUndefined(isolate)) break;
+        ++current_pos;
+      }
+
+      // Do not move elements that are already in the "packed" area.
+      if (key < current_pos) continue;
+
+      // array[current_pos] = array[key].
+      // Deleting array[key] is done later. This is to preserve the same
+      // semantics as the JS implementation when working with non-extensible
+      // objects.
+      Handle<Object> result;
+      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+          isolate, result,
+          JSReceiver::SetElement(isolate, object, current_pos, element,
+                                 LanguageMode::kStrict));
+      ++current_pos;
     }
   }
 
-  uint32_t result = pos;
-  PropertyDetails no_details = PropertyDetails::Empty();
-  while (undefs > 0) {
-    if (pos > static_cast<uint32_t>(Smi::kMaxValue)) {
-      // Adding an entry with the key beyond smi-range requires
-      // allocation. Bailout.
-      return bailout;
-    }
-    HandleScope scope(isolate);
-    Handle<Object> result = NumberDictionary::Add(
-        new_dict, pos, isolate->factory()->undefined_value(), no_details);
-    // Add should not grow the dictionary since we allocated the right size.
-    DCHECK(result.is_identical_to(new_dict));
-    USE(result);
-    pos++;
-    undefs--;
+  // Set [current_pos, current_pos + num_undefined) to undefined
+  uint32_t result = current_pos;
+  while (num_undefined > 0) {
+    Handle<Object> set_result;
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, set_result,
+        JSReceiver::SetElement(isolate, object, current_pos++,
+                               isolate->factory()->undefined_value(),
+                               LanguageMode::kStrict));
+    --num_undefined;
   }
-  max_key = Max(max_key, pos - 1);
 
-  object->set_elements(*new_dict);
-  new_dict->UpdateMaxNumberKey(max_key, object);
+  // Deleting everyting after the undefineds up unto the limit
+  for (int i = num_indices - 1; i >= 0; --i) {
+    uint32_t key = NumberToUint32(keys->get(i));
+    if (key < current_pos) break;
+    if (key >= limit) continue;
+
+    Maybe<bool> delete_result =
+        JSReceiver::DeleteElement(Handle<JSReceiver>::cast(object), key);
+    MAYBE_RETURN(delete_result, isolate->heap()->exception());
+  }
+
   JSObject::ValidateElements(*object);
-
   return *isolate->factory()->NewNumberFromUint(result);
 }
 
@@ -119,12 +133,14 @@ Object* PrepareSlowElementsForSort(Handle<JSObject> object, uint32_t limit) {
 // non-undefined values.  Returns the number of non-undefined values.
 Object* PrepareElementsForSort(Handle<JSObject> object, uint32_t limit) {
   Isolate* isolate = object->GetIsolate();
-  if (object->HasSloppyArgumentsElements() || !object->map()->is_extensible()) {
-    return Smi::FromInt(-1);
-  }
   if (object->HasStringWrapperElements()) {
     int len = String::cast(Handle<JSValue>::cast(object)->value())->length();
     return Smi::FromInt(len);
+  }
+
+  if (object->HasSloppyArgumentsElements() || !object->map()->is_extensible() ||
+      object->IsJSProxy()) {
+    return PrepareElementsForSortGeneric(object, limit);
   }
 
   JSObject::ValidateElements(*object);
@@ -134,7 +150,7 @@ Object* PrepareElementsForSort(Handle<JSObject> object, uint32_t limit) {
     Handle<NumberDictionary> dict(object->element_dictionary());
     if (object->IsJSArray() || dict->requires_slow_elements() ||
         dict->max_number_key() >= limit) {
-      return PrepareSlowElementsForSort(object, limit);
+      return PrepareElementsForSortGeneric(object, limit);
     }
     // Convert to fast elements.
     Handle<Map> new_map =
@@ -264,7 +280,7 @@ RUNTIME_FUNCTION(Runtime_RemoveArrayHoles) {
       return isolate->heap()->exception();
     }
   }
-  if (object->IsJSProxy()) return Smi::FromInt(-1);
+
   return PrepareElementsForSort(Handle<JSObject>::cast(object), limit);
 }
 
