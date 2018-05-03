@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c77184d_073eeee8",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-05-03T20:34:14Z",
+      "side": 1,
+      "message": "Needed for Array.p.splice()",
+      "range": {
+        "startLine": 350,
+        "startChar": 4,
+        "endLine": 350,
+        "endChar": 25
+      },
+      "revId": "7d3acfb0438d19be1af6024be2dcd21d1ffdc427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

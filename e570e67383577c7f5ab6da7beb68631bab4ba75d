@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60e2f719_94260b86",
+        "filename": "test/debugger/debug/side-effect/debug-evaluate-no-side-effect-builtins.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-05-03T20:34:14Z",
+      "side": 0,
+      "message": "Just a move to the other file that has temp object tests:\n`side-effect/debug-evaluate-no-side-effect-runtime-check.js`",
+      "range": {
+        "startLine": 93,
+        "startChar": 16,
+        "endLine": 93,
+        "endChar": 20
+      },
+      "revId": "e570e67383577c7f5ab6da7beb68631bab4ba75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
