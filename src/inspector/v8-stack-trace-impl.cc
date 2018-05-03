@@ -221,6 +221,14 @@ StringView V8StackTraceImpl::topSourceURL() const {
   return toStringView(m_frames[0]->sourceURL());
 }
 
+StringView V8StackTraceImpl::topSourceURLNonEmpty() const {
+  for (size_t i = 0; i < m_frames.size(); ++i) {
+    if (m_frames[i]->sourceURL().length())
+      return toStringView(m_frames[i]->sourceURL());
+  }
+  return StringView();
+}
+
 int V8StackTraceImpl::topLineNumber() const {
   return m_frames[0]->lineNumber() + 1;
 }
