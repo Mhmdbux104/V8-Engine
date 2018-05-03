@@ -22,6 +22,30 @@
       "revId": "d1a74800e27f6e11961c1a66eefc02d33b46ca95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0d23fe5_bc9e3532",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-05-03T15:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a964189_150accc3",
+      "range": {
+        "startLine": 1360,
+        "startChar": 2,
+        "endLine": 1360,
+        "endChar": 68
+      },
+      "revId": "d1a74800e27f6e11961c1a66eefc02d33b46ca95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
