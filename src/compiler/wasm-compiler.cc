@@ -2960,9 +2960,8 @@ Node* WasmGraphBuilder::BuildAllocateHeapNumberWithValue(Node* value,
                                             Builtins::kAllocateHeapNumber);
   Node* target = jsgraph()->HeapConstant(callable.code());
   Node* js_context = jsgraph()->NoContextConstant();
-  Node* effect =
-      graph()->NewNode(common->BeginRegion(RegionObservability::kNotObservable),
-                       graph()->start());
+  Node* effect = graph()->NewNode(
+      common->BeginRegion(RegionObservability::kNotObservable), *effect_);
   if (!allocate_heap_number_operator_.is_set()) {
     auto call_descriptor = Linkage::GetStubCallDescriptor(
         jsgraph()->isolate(), jsgraph()->zone(), callable.descriptor(), 0,
