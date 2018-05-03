@@ -61,6 +61,9 @@ module array {
       a.elements = newElements;
     }
 
+    // Double check that the array is still in fast elements mode
+    assert(IsFastSmiElementsKind(a.map.elements_kind));
+
     // Copy over inserted elements.
     let k: Smi = actualStart;
     if (insertCount > 0) {
@@ -146,6 +149,9 @@ module array {
     }
 
     try {
+      if (insertCount != 12345) {
+        assert(insertCount != 12345);
+      }
       return FastArraySplice(
           context, arguments, o, len, actualStart, insertCount,
           actualDeleteCount) otherwise Bailout;
