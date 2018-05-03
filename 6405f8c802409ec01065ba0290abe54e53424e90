@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68af7564_e895afb7",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-03T07:18:51Z",
+      "side": 1,
+      "message": "Please document (in a TODO) somewhere that the current solution (with Load/Store builtins) results in a roughly 20% performance hit over the inlined Load/Store implementation. We should probably also mentioned that we picked this path due to excessive code size.",
+      "revId": "6405f8c802409ec01065ba0290abe54e53424e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
