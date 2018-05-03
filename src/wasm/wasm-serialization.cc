@@ -391,21 +391,23 @@ bool NativeModuleSerializer::Write(Writer* writer) {
   return true;
 }
 
-// static
-std::pair<std::unique_ptr<const byte[]>, size_t> SerializeNativeModule(
-    Isolate* isolate, Handle<WasmCompiledModule> compiled_module) {
+size_t MeasureNativeModule(Isolate* isolate,
+                           Handle<WasmCompiledModule> compiled_module) {
   NativeModule* native_module = compiled_module->GetNativeModule();
   NativeModuleSerializer serializer(isolate, native_module);
-  size_t buffer_size = kVersionSize + serializer.Measure();
-  std::unique_ptr<byte[]> buffer(new byte[buffer_size]);
+  return kVersionSize + serializer.Measure();
+}
 
-  Writer writer({buffer.get(), buffer_size});
+bool SerializeNativeModule(Isolate* isolate,
+                           Handle<WasmCompiledModule> compiled_module,
+                           Vector<byte> buffer) {
+  Writer writer(buffer);
   WriteVersion(isolate, &writer);
 
-  if (!serializer.Write(&writer)) return {};
-  if (writer.bytes_written() != buffer_size) return {};
-
-  return {std::move(buffer), buffer_size};
+  NativeModule* native_module = compiled_module->GetNativeModule();
+  NativeModuleSerializer serializer(isolate, native_module);
+  if (!serializer.Write(&writer)) return false;
+  return writer.bytes_written() == buffer.size();
 }
 
 class V8_EXPORT_PRIVATE NativeModuleDeserializer {
@@ -480,6 +482,9 @@ bool NativeModuleDeserializer::ReadCode(uint32_t fn_index, Reader* reader) {
   size_t protected_instructions_size = reader->Read<size_t>();
   WasmCode::Tier tier = reader->Read<WasmCode::Tier>();
 
+  std::unique_ptr<ProtectedInstructions> protected_instructions(
+      new ProtectedInstructions(protected_instructions_size));
+
   Vector<const byte> code_buffer = {reader->current_location(), code_size};
   reader->Skip(code_size);
 
@@ -493,8 +498,6 @@ bool NativeModuleDeserializer::ReadCode(uint32_t fn_index, Reader* reader) {
     source_pos.reset(new byte[source_position_size]);
     reader->ReadVector({source_pos.get(), source_position_size});
   }
-  std::unique_ptr<ProtectedInstructions> protected_instructions(
-      new ProtectedInstructions(protected_instructions_size));
   if (protected_instructions_size > 0) {
     size_t size = sizeof(trap_handler::ProtectedInstructionData) *
                   protected_instructions->size();
