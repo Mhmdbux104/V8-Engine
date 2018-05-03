@@ -16,6 +16,24 @@
       "revId": "ae4efe5174721e79b7aad4503c7e0113ed4484d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5babe8c1_33e92b5e",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2737,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-05-03T00:05:19Z",
+      "side": 1,
+      "message": "Thanks. Indeed, we can. I also fixed one for NumberFormat..toParts.",
+      "parentUuid": "3e9e68b0_48837810",
+      "revId": "ae4efe5174721e79b7aad4503c7e0113ed4484d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
