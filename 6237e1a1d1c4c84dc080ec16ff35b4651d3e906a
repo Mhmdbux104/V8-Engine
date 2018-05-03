@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0b49540_7a4a984d",
+        "filename": "infra/testing/tryserver.v8.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-05-03T08:30:26Z",
+      "side": 1,
+      "message": "typo: swarming_dimensions\nalso your presubmit check works - nice!",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 23
+      },
+      "revId": "6237e1a1d1c4c84dc080ec16ff35b4651d3e906a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
