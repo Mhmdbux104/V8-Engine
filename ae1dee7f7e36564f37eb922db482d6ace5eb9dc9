@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c978b6e5_0a5acc0c",
+        "filename": "src/compiler/s390/code-generator-s390.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-05-03T20:08:32Z",
+      "side": 1,
+      "message": "In InstructionSelector: Use DefineSameAsFirst to make output equal to old_val",
+      "range": {
+        "startLine": 1017,
+        "startChar": 4,
+        "endLine": 1017,
+        "endChar": 29
+      },
+      "revId": "ae1dee7f7e36564f37eb922db482d6ace5eb9dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16edd0af_6283634c",
+        "filename": "src/compiler/s390/code-generator-s390.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-05-03T20:08:32Z",
+      "side": 1,
+      "message": "Please use bin_inst(next, prev, value)",
+      "range": {
+        "startLine": 1034,
+        "startChar": 4,
+        "endLine": 1035,
+        "endChar": 30
+      },
+      "revId": "ae1dee7f7e36564f37eb922db482d6ace5eb9dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b29ca90e_2ff07a6c",
+        "filename": "src/compiler/s390/code-generator-s390.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-05-03T20:08:32Z",
+      "side": 1,
+      "message": "You can save this and use MemOperand(addr, addr_shift) in the following sequence.",
+      "range": {
+        "startLine": 1044,
+        "startChar": 6,
+        "endLine": 1044,
+        "endChar": 49
+      },
+      "revId": "ae1dee7f7e36564f37eb922db482d6ace5eb9dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b994c26b_c053a9c7",
+        "filename": "src/compiler/s390/code-generator-s390.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-05-03T20:08:32Z",
+      "side": 1,
+      "message": "Can you save this as well?",
+      "range": {
+        "startLine": 1048,
+        "startChar": 6,
+        "endLine": 1049,
+        "endChar": 42
+      },
+      "revId": "ae1dee7f7e36564f37eb922db482d6ace5eb9dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22bb9b27_0b6814fb",
+        "filename": "src/compiler/s390/code-generator-s390.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-05-03T20:08:32Z",
+      "side": 1,
+      "message": "Same here. Please use bin_inst(new_val, prev, temp)",
+      "range": {
+        "startLine": 1050,
+        "startChar": 6,
+        "endLine": 1051,
+        "endChar": 34
+      },
+      "revId": "ae1dee7f7e36564f37eb922db482d6ace5eb9dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
