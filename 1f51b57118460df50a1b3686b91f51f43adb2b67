@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "eb5d9899_ed339a06",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-03T12:50:57Z",
+      "side": 1,
+      "message": "Done, except UncheckedCast doesn\u0027t work, since types_have_common_values is false (for now). Used ReinterpretCast instead.",
+      "parentUuid": "22202a21_756af1fa",
+      "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5defc6ac_d851eb1d",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 17
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "43a1277f_f35f854a",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-03T12:50:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5defc6ac_d851eb1d",
+      "range": {
+        "startLine": 592,
+        "startChar": 38,
+        "endLine": 592,
+        "endChar": 49
+      },
+      "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3fb456f_698f8603",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 17
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "b33ff80b_4ea9c11d",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-03T12:50:57Z",
+      "side": 1,
+      "message": "Done (also discovered a couple of missing ToStrongHeapObject calls while doing that).",
+      "parentUuid": "d3fb456f_698f8603",
+      "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "405f924b_396d353e",
         "filename": "src/feedback-vector.cc",
         "patchSetId": 17
@@ -73,6 +133,24 @@
       "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dc13b74_d4cfd7f7",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-03T12:50:57Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "405f924b_396d353e",
+      "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "026217e3_e8090f40",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-03T12:50:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "111d306b_d0e112c8",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 7
+      },
+      "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b4764b4_a34a9db8",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 17
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "26ed3f80_0f59026b",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-03T12:50:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b4764b4_a34a9db8",
+      "range": {
+        "startLine": 99,
+        "startChar": 24,
+        "endLine": 99,
+        "endChar": 38
+      },
+      "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6b855bc_d54d8d4f",
         "filename": "src/ic/ic.cc",
         "patchSetId": 17
@@ -136,6 +262,24 @@
       "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a53096a_65ab4cff",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-03T12:50:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6b855bc_d54d8d4f",
+      "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -156,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "8b8309f2_265f0419",
+        "filename": "src/objects/maybe-object-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-03T12:50:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "970b0cb2_c8c55c75",
+      "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afd4645b_1b47904d",
         "filename": "src/profiler/heap-snapshot-generator.cc",
         "patchSetId": 17
@@ -170,6 +332,24 @@
       "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "704216ba_90dfa884",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1807,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-03T12:50:57Z",
+      "side": 1,
+      "message": "Oops, not. I was debating between HeapGraphEdge::kWeak and HeapGraphEdge::kHidden here, and since I went with HeapGraphEdge::kHidden, this is the same as SetHiddenRefenence.",
+      "parentUuid": "afd4645b_1b47904d",
+      "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
