@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f2216ed_66714885",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-03T07:26:47Z",
+      "side": 0,
+      "message": "FYI: I will introduce clearing where we do zapping on ToT and use the Heap::ShouldZapGarbage() predicate to decide if we write zap values or clearing values.",
+      "range": {
+        "startLine": 924,
+        "startChar": 12,
+        "endLine": 924,
+        "endChar": 28
+      },
+      "revId": "996fe2d24c5cf67e68a1a575e76026039597de70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
