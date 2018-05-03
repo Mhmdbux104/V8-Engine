@@ -1391,7 +1391,11 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
 
   // Zaps a contiguous block of memory [start..(start+size)[ thus
   // filling it up with a recognizable non-nullptr bit pattern.
-  void ZapBlock(Address start, size_t size);
+#ifdef V8_HOST_ARCH_64_BIT
+  void ZapBlock(Address start, size_t size, uint64_t zap_value);
+#else
+  void ZapBlock(Address start, size_t size, uint32_t zap_value);
+#endif
 
   V8_WARN_UNUSED_RESULT bool CommitExecutableMemory(VirtualMemory* vm,
                                                     Address start,
