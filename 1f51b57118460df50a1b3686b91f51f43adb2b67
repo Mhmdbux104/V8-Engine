@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22202a21_756af1fa",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-03T11:44:07Z",
+      "side": 1,
+      "message": "I\u0027d suggest to move the implementation to the header and \n  return IsStrongHeapObject(UncheckedCast\u003cMaybeObject\u003e(value));",
+      "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5defc6ac_d851eb1d",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-03T11:44:07Z",
+      "side": 1,
+      "message": "Please make it TNode",
+      "range": {
+        "startLine": 592,
+        "startChar": 38,
+        "endLine": 592,
+        "endChar": 49
+      },
+      "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3fb456f_698f8603",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-03T11:44:07Z",
+      "side": 1,
+      "message": "Please use TNodes instead of SloppyTNodes for the new functions above.",
+      "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "405f924b_396d353e",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-03T11:44:07Z",
+      "side": 1,
+      "message": "Why is it necessary?",
+      "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "111d306b_d0e112c8",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-03T11:44:07Z",
+      "side": 1,
+      "message": "TNode\u003cObject\u003e",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 7
+      },
+      "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b4764b4_a34a9db8",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-03T11:44:07Z",
+      "side": 1,
+      "message": "Please make it TNode\u003cWeakFixedArray\u003e and a lot of casts below will go away.",
+      "range": {
+        "startLine": 99,
+        "startChar": 24,
+        "endLine": 99,
+        "endChar": 38
+      },
+      "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6b855bc_d54d8d4f",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-03T11:44:07Z",
+      "side": 1,
+      "message": "TODO(marja): remove this conversion once megamorphic stub cache supports weak handlers.",
+      "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "970b0cb2_c8c55c75",
+        "filename": "src/objects/maybe-object-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-03T11:44:07Z",
+      "side": 1,
+      "message": "Just DCHECK(!HasWeakHeapObjectTag(this));",
+      "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afd4645b_1b47904d",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1807,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-03T11:44:07Z",
+      "side": 1,
+      "message": "It looks the same as SetHiddenReference(). Do we really need it?",
+      "revId": "1f51b57118460df50a1b3686b91f51f43adb2b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
