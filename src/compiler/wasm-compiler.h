@@ -151,7 +151,7 @@ class WasmGraphBuilder {
  public:
   enum EnforceBoundsCheck : bool { kNeedsBoundsCheck, kCanOmitBoundsCheck };
 
-  WasmGraphBuilder(wasm::ModuleEnv* env, Zone* zone, JSGraph* graph,
+  WasmGraphBuilder(const wasm::ModuleEnv* env, Zone* zone, JSGraph* graph,
                    Handle<Code> centry_stub, Handle<Oddball> anyref_null,
                    wasm::FunctionSig* sig,
                    compiler::SourcePositionTable* spt = nullptr);
@@ -345,7 +345,7 @@ class WasmGraphBuilder {
   Node* const anyref_null_node_;
   // env_ == nullptr means we're not compiling Wasm functions, such as for
   // wrappers or interpreter stubs.
-  wasm::ModuleEnv* const env_ = nullptr;
+  const wasm::ModuleEnv* const env_ = nullptr;
   SetOncePointer<Node> instance_node_;
   struct FunctionTableNodes {
     Node* table_addr;
