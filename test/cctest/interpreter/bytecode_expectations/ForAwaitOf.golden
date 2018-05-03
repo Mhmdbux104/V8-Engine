@@ -16,7 +16,7 @@ snippet: "
 "
 frame size: 23
 parameter count: 1
-bytecode array length: 510
+bytecode array length: 516
 bytecodes: [
                 B(SwitchOnGeneratorState), R(2), U8(0), U8(3),
                 B(Mov), R(closure), R(12),
@@ -219,7 +219,9 @@ bytecodes: [
                 B(LdaTheHole),
                 B(SetPendingMessage),
                 B(Star), R(14),
-                B(CallJSRuntime), U8(%async_function_promise_release), R(11), U8(1),
+                B(Mov), R(11), R(15),
+                B(Mov), R(2), R(16),
+                B(CallJSRuntime), U8(%async_function_promise_release), R(15), U8(2),
                 B(Ldar), R(14),
                 B(SetPendingMessage),
                 B(Ldar), R(12),
@@ -267,7 +269,7 @@ snippet: "
 "
 frame size: 23
 parameter count: 1
-bytecode array length: 539
+bytecode array length: 545
 bytecodes: [
                 B(SwitchOnGeneratorState), R(2), U8(0), U8(3),
                 B(Mov), R(closure), R(12),
@@ -475,7 +477,9 @@ bytecodes: [
                 B(LdaTheHole),
                 B(SetPendingMessage),
                 B(Star), R(14),
-                B(CallJSRuntime), U8(%async_function_promise_release), R(11), U8(1),
+                B(Mov), R(11), R(15),
+                B(Mov), R(2), R(16),
+                B(CallJSRuntime), U8(%async_function_promise_release), R(15), U8(2),
                 B(Ldar), R(14),
                 B(SetPendingMessage),
                 B(Ldar), R(12),
@@ -534,7 +538,7 @@ snippet: "
 "
 frame size: 23
 parameter count: 1
-bytecode array length: 528
+bytecode array length: 534
 bytecodes: [
                 B(SwitchOnGeneratorState), R(2), U8(0), U8(3),
                 B(Mov), R(closure), R(12),
@@ -745,7 +749,9 @@ bytecodes: [
                 B(LdaTheHole),
                 B(SetPendingMessage),
                 B(Star), R(14),
-                B(CallJSRuntime), U8(%async_function_promise_release), R(11), U8(1),
+                B(Mov), R(11), R(15),
+                B(Mov), R(2), R(16),
+                B(CallJSRuntime), U8(%async_function_promise_release), R(15), U8(2),
                 B(Ldar), R(14),
                 B(SetPendingMessage),
                 B(Ldar), R(12),
@@ -794,7 +800,7 @@ snippet: "
 "
 frame size: 20
 parameter count: 1
-bytecode array length: 399
+bytecode array length: 405
 bytecodes: [
   /*   16 E> */ B(StackCheck),
                 B(CallJSRuntime), U8(%async_function_promise_create), R(0), U8(0),
@@ -950,7 +956,9 @@ bytecodes: [
                 B(LdaTheHole),
                 B(SetPendingMessage),
                 B(Star), R(12),
-                B(CallJSRuntime), U8(%async_function_promise_release), R(9), U8(1),
+                B(Mov), R(9), R(13),
+                B(Mov), R(0), R(14),
+                B(CallJSRuntime), U8(%async_function_promise_release), R(13), U8(2),
                 B(Ldar), R(12),
                 B(SetPendingMessage),
                 B(Ldar), R(10),
