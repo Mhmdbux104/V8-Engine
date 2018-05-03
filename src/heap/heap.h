@@ -928,6 +928,7 @@ class Heap {
   // For post mortem debugging.
   void RememberUnmappedPage(Address page, bool compacted);
 
+  // Tracking of externally-allocated memory used via objects on the V8 heap.
   int64_t external_memory_hard_limit() { return MaxOldGenerationSize() / 2; }
 
   int64_t external_memory() { return external_memory_; }
@@ -936,10 +937,23 @@ class Heap {
   void update_external_memory_concurrently_freed(intptr_t freed) {
     external_memory_concurrently_freed_.Increment(freed);
   }
-
   void account_external_memory_concurrently_freed() {
     external_memory_ -= external_memory_concurrently_freed_.Value();
     external_memory_concurrently_freed_.SetValue(0);
+  }
+
+  // Tracking of off-Heap memory used as backing store for V8 objects.
+  int64_t backing_store_bytes() { return backing_store_bytes_; }
+  void update_backing_store_bytes(int64_t delta) {
+    backing_store_bytes_ += delta;
+  }
+
+  void update_backing_store_bytes_concurrently_freed(intptr_t freed) {
+    backing_store_bytes_concurrently_freed_.Increment(freed);
+  }
+  void account_backing_store_bytes_concurrently_freed() {
+    backing_store_bytes_ -= backing_store_bytes_concurrently_freed_.Value();
+    backing_store_bytes_concurrently_freed_.SetValue(0);
   }
 
   void CompactFixedArraysOfWeakCells();
@@ -2192,6 +2206,12 @@ class Heap {
 
   // The amount of memory that has been freed concurrently.
   base::AtomicNumber<intptr_t> external_memory_concurrently_freed_;
+
+  // The amount of off-Heap backing-store memory managed by V8 objects.
+  // TODO(wez): At present such memory is also accounted as "external_memory_"
+  // (see above). The double-accounting should be resolved.
+  int64_t backing_store_bytes_;
+  base::AtomicNumber<intptr_t> backing_store_bytes_concurrently_freed_;
 
   // This can be calculated directly from a pointer to the heap; however, it is
   // more expedient to get at the isolate directly from within Heap methods.

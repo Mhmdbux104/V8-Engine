@@ -28,6 +28,11 @@ void ArrayBufferTracker::RegisterNew(Heap* heap, JSArrayBuffer* buffer) {
     DCHECK_NOT_NULL(tracker);
     tracker->Add(buffer, length);
   }
+
+  // Track the external backing store usage of |buffer| against |heap|.
+  // Eventually this will replace AdjustAmountOfExternalAllocatedMemory().
+  heap->update_backing_store_bytes(static_cast<intptr_t>(length));
+
   // We may go over the limit of externally allocated memory here. We call the
   // api function to trigger a GC in this case.
   reinterpret_cast<v8::Isolate*>(heap->isolate())
@@ -45,6 +50,10 @@ void ArrayBufferTracker::Unregister(Heap* heap, JSArrayBuffer* buffer) {
     DCHECK_NOT_NULL(tracker);
     tracker->Remove(buffer, length);
   }
+
+  heap->update_backing_store_bytes(-static_cast<intptr_t>(length));
+
+  // Match the legacy AdjustAmountOfExternalAllocatedMemory tracking above.
   heap->update_external_memory(-static_cast<intptr_t>(length));
 }
 
@@ -69,6 +78,8 @@ void LocalArrayBufferTracker::Free(Callback should_free) {
   const size_t freed_memory = retained_size_ - new_retained_size;
   if (freed_memory > 0) {
     heap_->update_external_memory_concurrently_freed(
+        static_cast<intptr_t>(freed_memory));
+    heap_->update_backing_store_bytes_concurrently_freed(
         static_cast<intptr_t>(freed_memory));
   }
   retained_size_ = new_retained_size;
