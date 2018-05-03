@@ -16,6 +16,47 @@
       "revId": "06a1ac82a0856e787231cf845ddbeaa50d8ed154",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5a4fac4_20e6f9cd",
+        "filename": "src/ia32/assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-05-03T12:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01859977_9d362c72",
+      "revId": "06a1ac82a0856e787231cf845ddbeaa50d8ed154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93ad9f15_e2c5b2cc",
+        "filename": "src/ia32/assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-05-03T12:29:11Z",
+      "side": 1,
+      "message": "I also changed this back to intptr_t (not sure why I changed it in the first place.)",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 50
+      },
+      "revId": "06a1ac82a0856e787231cf845ddbeaa50d8ed154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
