@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9953ec5_1b32c2fb",
+        "filename": "src/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-05-03T08:25:59Z",
+      "side": 1,
+      "message": "Should we maybe fold the heap iteration for clearing string padding into here?",
+      "range": {
+        "startLine": 772,
+        "startChar": 24,
+        "endLine": 772,
+        "endChar": 35
+      },
+      "revId": "063e779005843963636dfd9872d766bc1e3068bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
