@@ -418,6 +418,24 @@
     },
     {
       "key": {
+        "uuid": "79de6b73_0033f0c1",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1777,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-03T09:42:48Z",
+      "side": 1,
+      "message": "This is the conversion method, where we have a MaybeObject and we have already checked that it\u0027s an Object, and we want to get the Object out. So I don\u0027t think the type system can help us here...\n\nThe corresponding MaybeObject function also just does reinterpret_cast.\n\nWhy no assertions in small and popular helper methods?",
+      "parentUuid": "e521f16b_8215b0e1",
+      "revId": "4456b414fd75b84c3170043498c3783d728997d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28b48b20_f750f2fd",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 12
