@@ -5,6 +5,7 @@
 #ifndef V8_WASM_WASM_SERIALIZATION_H_
 #define V8_WASM_WASM_SERIALIZATION_H_
 
+#include "include/v8.h"
 #include "src/wasm/wasm-objects.h"
 
 namespace v8 {
@@ -20,6 +21,13 @@ bool SerializeNativeModule(Isolate* isolate,
 
 MaybeHandle<WasmCompiledModule> DeserializeNativeModule(
     Isolate* isolate, Vector<const byte> data, Vector<const byte> wire_bytes);
+
+bool SerializeNativeModule(Isolate* isolate,
+                           Handle<WasmCompiledModule> compiled_module,
+                           v8::ValueSerializer::Delegate* delegate);
+
+MaybeHandle<WasmCompiledModule> DeserializeNativeModule(
+    Isolate* isolate, v8::ValueDeserializer::Delegate* delegate);
 
 }  // namespace wasm
 }  // namespace internal
