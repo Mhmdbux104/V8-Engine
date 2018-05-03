@@ -3187,6 +3187,26 @@ void ValueSerializer::Delegate::FreeBufferMemory(void* buffer) {
   return free(buffer);
 }
 
+bool ValueSerializer::Delegate::StartBundle(uint32_t bundle_type,
+                                            const uint8_t* version) {
+  return false;
+}
+
+bool ValueSerializer::Delegate::StartItem(uint64_t item_id, size_t item_size,
+                                          VersionPredicate predicate) {
+  return false;
+}
+
+uint8_t* ValueSerializer::Delegate::NextItemBuffer(size_t size) {
+  return nullptr;
+}
+
+void ValueSerializer::Delegate::ReleaseItemBuffer() {}
+
+void ValueSerializer::Delegate::EndItem() {}
+
+bool ValueSerializer::Delegate::EndBundle() { return false; }
+
 struct ValueSerializer::PrivateData {
   explicit PrivateData(i::Isolate* i, ValueSerializer::Delegate* delegate)
       : isolate(i), serializer(i, delegate) {}
@@ -3257,6 +3277,38 @@ void ValueSerializer::WriteRawBytes(const void* source, size_t length) {
   private_->serializer.WriteRawBytes(source, length);
 }
 
+// static
+constexpr uint32_t ValueSerializer::kWasmBundleType;
+
+// static
+constexpr uint32_t ValueSerializer::kWasmVersionSizeInBytes;
+
+// static
+void ValueSerializer::BundleVersion(Isolate* v8_isolate, uint32_t bundle_type,
+                                    uint8_t* version) {
+  // TODO(crbug.com/775243): Make sure this value is appropriate after WASM
+  //                         module serialization is implemented.
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  switch (bundle_type) {
+    case kWasmBundleType: {
+      uint32_t version_words[4] = {
+          i::SerializedData::ComputeMagicNumber(
+              isolate->heap()->external_reference_table()),
+          i::Version::Hash(),
+          static_cast<uint32_t>(i::CpuFeatures::SupportedFeatures()),
+          i::FlagList::Hash()};
+      static_assert(kWasmVersionSizeInBytes == sizeof(version_words),
+                    "Version size mismatch");
+      memcpy(version, reinterpret_cast<uint8_t*>(version_words),
+             kWasmVersionSizeInBytes);
+      break;
+    }
+    default:
+      UNREACHABLE();
+      break;
+  }
+}
+
 MaybeLocal<Object> ValueDeserializer::Delegate::ReadHostObject(
     Isolate* v8_isolate) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
@@ -3284,6 +3336,24 @@ ValueDeserializer::Delegate::GetSharedArrayBufferFromId(Isolate* v8_isolate,
       i::MessageTemplate::kDataCloneDeserializationError));
   return MaybeLocal<SharedArrayBuffer>();
 }
+
+const uint8_t* ValueDeserializer::Delegate::OpenBundle(uint32_t bundle_type) {
+  return nullptr;
+}
+
+Maybe<size_t> ValueDeserializer::Delegate::OpenItem(uint64_t item_id) {
+  return Nothing<size_t>();
+}
+
+const uint8_t* ValueDeserializer::Delegate::NextItemBuffer(size_t size) {
+  return nullptr;
+}
+
+void ValueDeserializer::Delegate::ReleaseItemBuffer() {}
+
+void ValueDeserializer::Delegate::CloseItem() {}
+
+void ValueDeserializer::Delegate::CloseBundle() {}
 
 struct ValueDeserializer::PrivateData {
   PrivateData(i::Isolate* i, i::Vector<const uint8_t> data, Delegate* delegate)
@@ -7372,10 +7442,9 @@ Local<String> WasmCompiledModule::GetWasmWireBytes() {
   return Local<String>::Cast(Utils::ToLocal(wire_bytes));
 }
 
-// Currently, wasm modules are bound, both to Isolate and to
-// the Context they were created in. The currently-supported means to
-// decontextualize and then re-contextualize a module is via
-// serialization/deserialization.
+// Currently, wasm modules are bound, both to the Isolate and the Context they
+// were created in. The currently-supported means to decontextualize and then
+// re-contextualize a module is via serialization/deserialization.
 WasmCompiledModule::TransferrableModule
 WasmCompiledModule::GetTransferrableModule() {
   i::DisallowHeapAllocation no_gc;
@@ -7383,14 +7452,11 @@ WasmCompiledModule::GetTransferrableModule() {
 
   Local<String> wire_bytes = GetWasmWireBytes();
   size_t wire_size = static_cast<size_t>(wire_bytes->Length());
-  uint8_t* bytes = new uint8_t[wire_size];
-  wire_bytes->WriteOneByte(bytes, 0, wire_bytes->Length());
+  std::unique_ptr<uint8_t[]> bytes(new uint8_t[wire_size]);
+  wire_bytes->WriteOneByte(bytes.get(), 0, wire_bytes->Length());
 
-  return TransferrableModule(
-      std::move(compiled_part),
-      std::make_pair(
-          std::unique_ptr<const uint8_t[]>(const_cast<const uint8_t*>(bytes)),
-          wire_size));
+  return TransferrableModule(std::move(compiled_part),
+                             std::make_pair(std::move(bytes), wire_size));
 }
 
 MaybeLocal<WasmCompiledModule> WasmCompiledModule::FromTransferrableModule(
