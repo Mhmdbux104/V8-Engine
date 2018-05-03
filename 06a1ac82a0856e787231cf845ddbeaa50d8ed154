@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01859977_9d362c72",
+        "filename": "src/ia32/assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-03T12:03:51Z",
+      "side": 1,
+      "message": "Can you add a comment that this is the constructor which is now being used for {Address}? It is quite non-obvious IMO. But I don\u0027t know of a nicer solution.",
+      "revId": "06a1ac82a0856e787231cf845ddbeaa50d8ed154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
