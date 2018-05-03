@@ -71,6 +71,144 @@
     },
     {
       "key": {
+        "uuid": "8e20a328_11af12c3",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-03T10:54:24Z",
+      "side": 1,
+      "message": "Even with a checked cast, this is inferior to CAST(Parameter(i)), because the runtime error would be missing a useful source position. This is why I decided not to introduce it back then.\n\nArguably, LoadObjectField suffers from the same problem. I\u0027m somewhat less decided in that case though, because the template also infers the MachineType, which is kind of handy.",
+      "range": {
+        "startLine": 718,
+        "startChar": 2,
+        "endLine": 722,
+        "endChar": 3
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf5f77ca_75f54a92",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-03T10:54:24Z",
+      "side": 1,
+      "message": "ReinterpretCast from tagged to untagged looks like a dangerous pattern, it\u0027s even disallowed in general by the MachineGraphVerifier.\nIn this case, I guess we could also use LoadObjectField or a variant thereof.",
+      "range": {
+        "startLine": 366,
+        "startChar": 19,
+        "endLine": 366,
+        "endChar": 43
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1a8a9e7_976a48a4",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-03T10:54:24Z",
+      "side": 1,
+      "message": "Signed(operand)",
+      "range": {
+        "startLine": 582,
+        "startChar": 22,
+        "endLine": 582,
+        "endChar": 52
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8468bb18_d305865f",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-03T10:54:24Z",
+      "side": 1,
+      "message": "Signed(",
+      "range": {
+        "startLine": 612,
+        "startChar": 9,
+        "endLine": 612,
+        "endChar": 31
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c364bb3_b044ff31",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-03T10:54:24Z",
+      "side": 1,
+      "message": "Is this necessary?",
+      "range": {
+        "startLine": 617,
+        "startChar": 16,
+        "endLine": 617,
+        "endChar": 38
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce6b693d_25503475",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-03T10:54:24Z",
+      "side": 1,
+      "message": "Signed(",
+      "range": {
+        "startLine": 626,
+        "startChar": 9,
+        "endLine": 626,
+        "endChar": 31
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3991b523_eebf761b",
         "filename": "src/interpreter/interpreter-assembler.h",
         "patchSetId": 5
@@ -87,6 +225,75 @@
         "startChar": 22,
         "endLine": 35,
         "endChar": 35
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16bde710_1541d6a0",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-03T10:54:24Z",
+      "side": 1,
+      "message": "base::implicit_cast\u003cNode*\u003e(base::implicit_cast\u003cSloppyTNode\u003cObject\u003e(args))\nwould also check that the arguments are tagged. We could do the same for corresponding functions in code-assembler.h",
+      "range": {
+        "startLine": 179,
+        "startChar": 60,
+        "endLine": 179,
+        "endChar": 64
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9acaa8bf_cf45d119",
+        "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-03T10:54:24Z",
+      "side": 1,
+      "message": "How about changing the return type to void?",
+      "range": {
+        "startLine": 310,
+        "startChar": 9,
+        "endLine": 310,
+        "endChar": 24
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d082ad1c_75c9b79a",
+        "filename": "src/machine-type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-03T10:54:24Z",
+      "side": 1,
+      "message": "I guess we could introduce subtypes of for smaller integers, like Int8T. The MachineRepresentation of this type would be Word32 though. Is this confusing? At least on little-endian architectures, this would even give precise pointer types. Not necessarily in this CL though.",
+      "range": {
+        "startLine": 59,
+        "startChar": 17,
+        "endLine": 59,
+        "endChar": 22
       },
       "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
