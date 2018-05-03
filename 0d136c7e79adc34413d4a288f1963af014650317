@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69ac428f_d35ffd33",
+        "filename": "src/ia32/assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-03T12:32:24Z",
+      "side": 1,
+      "message": "Address in fact is an {uintptr_t}, which makes this even more confusing :/",
+      "revId": "0d136c7e79adc34413d4a288f1963af014650317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
