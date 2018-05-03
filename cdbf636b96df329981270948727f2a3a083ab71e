@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "226fa037_bb40e65f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2963,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-03T15:14:13Z",
+      "side": 1,
+      "message": "I think this should just be \"*effect_ \u003d ...NewNode(..., *effect_)\". In this case it\u0027s not really needed, but this is the general pattern. Of course, use \"*effect_\" below then instead of \"effect\".",
+      "revId": "cdbf636b96df329981270948727f2a3a083ab71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
