@@ -565,6 +565,69 @@ Type ImplementationVisitor::Visit(BlockStatement* block) {
   return type;
 }
 
+Type ImplementationVisitor::Visit(HaltStatement* stmt) {
+#if defined(DEBUG)
+  GenerateIndent();
+  source_out() << "Print(\""
+               << "halting because of '" << stmt->reason << "' at "
+               << PositionAsString(stmt->pos) << "\");" << std::endl;
+#endif
+  GenerateIndent();
+  source_out() << "DebugBreak();" << std::endl;
+  GenerateIndent();
+  source_out() << "Unreachable();" << std::endl;
+  return GetTypeOracle().GetNeverType();
+}
+
+Type ImplementationVisitor::Visit(AssertStatement* stmt) {
+#if defined(DEBUG)
+  Label* true_label = nullptr;
+  Label* false_label = nullptr;
+  {
+    Declarations::NodeScopeActivator scope(declarations(), stmt->expression);
+    true_label =
+        Label::cast(declarations()->LookupValue(stmt->pos, kTrueLabelName));
+    GenerateLabelDefinition(true_label);
+    false_label =
+        Label::cast(declarations()->LookupValue(stmt->pos, kFalseLabelName));
+    GenerateLabelDefinition(false_label);
+
+    Label* assert_true =
+        declarations()->DeclarePrivateLabel(stmt->pos, "assert_true");
+    GenerateLabelDefinition(assert_true);
+    Label* assert_false =
+        declarations()->DeclarePrivateLabel(stmt->pos, "assert_false");
+    GenerateLabelDefinition(assert_false);
+
+    Expression* expression = stmt->expression;
+    VisitResult expression_result = Visit(stmt->expression);
+    if (expression_result.type() == GetTypeOracle().GetBitType()) {
+      GenerateBranch(expression_result, assert_true, assert_false);
+    } else {
+      if (expression_result.type() != GetTypeOracle().GetNeverType()) {
+        std::stringstream s;
+        s << "unexpected return type " << expression_result.type()
+          << " for branch expression at " << PositionAsString(expression->pos);
+        ReportError(s.str());
+      }
+    }
+
+    GenerateLabelBind(assert_false);
+    GenerateIndent();
+    source_out() << "Print(\""
+                 << "assert '" << stmt->source << "' failed at "
+                 << PositionAsString(stmt->pos) << "\");" << std::endl;
+    GenerateIndent();
+    source_out() << "DebugBreak();" << std::endl;
+    GenerateIndent();
+    source_out() << "Unreachable();" << std::endl;
+
+    GenerateLabelBind(assert_true);
+  }
+#endif
+  return GetTypeOracle().GetVoidType();
+}
+
 Type ImplementationVisitor::Visit(ExpressionStatement* stmt) {
   Type type = Visit(stmt->expression).type();
   return type.IsNever() ? type : GetTypeOracle().GetVoidType();
