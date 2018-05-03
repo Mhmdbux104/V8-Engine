@@ -31,7 +31,11 @@ class TypeOracle {
 
   Type GetBranchType() { return GetBuiltinType(BRANCH_TYPE_STRING); }
 
-  Type GetBitType() { return GetBuiltinType(BIT_TYPE_STRING); }
+  Type GetBoolType() { return GetBuiltinType(BOOL_TYPE_STRING); }
+
+  Type GetConstexprBoolType() {
+    return GetBuiltinType(CONSTEXPR_BOOL_TYPE_STRING);
+  }
 
   Type GetVoidType() { return GetBuiltinType(VOID_TYPE_STRING); }
 
@@ -48,7 +52,8 @@ class TypeOracle {
   bool IsException(Type from) { return GetExceptionType().IsSubclass(from); }
 
   bool IsAssignableFrom(Type to, Type from) {
-    if (to.IsSubclass(from)) return true;
+    if (to == from) return true;
+    if (to.IsSubclass(from) && !from.IsConstexpr()) return true;
     return IsImplicitlyConverableFrom(to, from);
   }
 
