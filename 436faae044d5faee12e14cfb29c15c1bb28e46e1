@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "4d9ff62f_1fd2e99b",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-05-03T14:26:12Z",
+      "side": 1,
+      "message": "I don\u0027t really know what you mean. The difference between a CancelableTask and a normal v8::Task is that when the isolate is tearing down, then the isolate tear-down waits for the CancelableTask to finish if it already started it\u0027s execution, or it sets a flag to stop the CancelableTask from executing at all.\n\nIn the constructor, just use the constructor of  CancelableTask which takes the isolate as parameter. This one then uses the right CancelableTaskManager.",
+      "parentUuid": "62370c6f_96146323",
+      "revId": "436faae044d5faee12e14cfb29c15c1bb28e46e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b740df4c_b28da8df",
         "filename": "src/inspector/v8-inspector-impl.cc",
         "patchSetId": 9
