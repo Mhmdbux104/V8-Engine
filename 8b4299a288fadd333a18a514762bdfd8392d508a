@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c555f1c_9e0c9d0e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3847,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-05-03T08:03:45Z",
+      "side": 1,
+      "message": "memset doesn\u0027t like non-int values",
+      "range": {
+        "startLine": 3847,
+        "startChar": 32,
+        "endLine": 3847,
+        "endChar": 50
+      },
+      "revId": "8b4299a288fadd333a18a514762bdfd8392d508a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
