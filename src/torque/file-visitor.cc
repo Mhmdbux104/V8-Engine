@@ -33,15 +33,29 @@ Callable* FileVisitor::LookupCall(SourcePosition pos, const std::string& name,
   Declarable* declarable = declarations()->Lookup(pos, name);
   if (declarable->IsBuiltin()) {
     result = Builtin::cast(declarable);
-  } else if (declarable->IsRuntime()) {
-    result = Runtime::cast(declarable);
+  } else if (declarable->IsRuntimeFunction()) {
+    result = RuntimeFunction::cast(declarable);
   } else if (declarable->IsMacroList()) {
     for (auto& m : MacroList::cast(declarable)->list()) {
       if (GetTypeOracle().IsCompatibleSignature(m->signature().parameter_types,
                                                 parameter_types)) {
+        if (result != nullptr) {
+          std::stringstream stream;
+          stream << "multiple matching matching parameter list for macro "
+                 << name << ": (" << parameter_types << ") and ("
+                 << result->signature().parameter_types << ") at "
+                 << PositionAsString(pos);
+          ReportError(stream.str());
+        }
         result = m;
-        break;
       }
+    }
+    if (result == nullptr) {
+      std::stringstream stream;
+      stream << "no matching matching parameter list for macro " << name
+             << ": call parameters were (" << parameter_types << ") at "
+             << PositionAsString(pos);
+      ReportError(stream.str());
     }
   }
 

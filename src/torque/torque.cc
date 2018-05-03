@@ -109,9 +109,5 @@ int WrappedMain(int argc, const char** argv) {
 }  // namespace v8
 
 int main(int argc, const char** argv) {
-  try {
-    return v8::internal::torque::WrappedMain(argc, argv);
-  } catch (...) {
-    return -1;
-  }
+  return v8::internal::torque::WrappedMain(argc, argv);
 }

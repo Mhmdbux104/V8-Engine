@@ -140,7 +140,8 @@ class DeclarationVisitor : public FileVisitor {
                         {parameter_types, decl->parameters.has_varargs},
                         return_type,
                         {}};
-    declarations()->DeclareRuntime(decl->pos, decl->name, std::move(signature));
+    declarations()->DeclareRuntimeFunction(decl->pos, decl->name,
+                                           std::move(signature));
   }
 
   void Visit(ExternalMacroDeclaration* decl) {
@@ -357,7 +358,7 @@ class DeclarationVisitor : public FileVisitor {
 
   void PushControlSplit() {
     LiveAndChanged live_and_changed;
-    live_and_changed.live = declarations()->GetLiveTypeVariables();
+    live_and_changed.live = declarations()->GetLiveVariables();
     live_and_changed_variables_.push_back(live_and_changed);
   }
 

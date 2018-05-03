@@ -1166,7 +1166,7 @@ VisitResult ImplementationVisitor::GenerateCall(
       ReportError(stream.str());
     }
     source_out() << callable->name() << "(";
-  } else if (callable->IsRuntime()) {
+  } else if (callable->IsRuntimeFunction()) {
     if (is_tailcall) {
       source_out() << "TailCallRuntime(Runtime::k" << callable->name() << ", ";
     } else {

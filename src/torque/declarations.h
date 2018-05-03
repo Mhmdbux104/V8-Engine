@@ -52,8 +52,9 @@ class Declarations {
   Builtin* DeclareBuiltin(SourcePosition pos, const std::string& name,
                           Builtin::Kind kind, const Signature& signature);
 
-  Runtime* DeclareRuntime(SourcePosition pos, const std::string& name,
-                          const Signature& signature);
+  RuntimeFunction* DeclareRuntimeFunction(SourcePosition pos,
+                                          const std::string& name,
+                                          const Signature& signature);
 
   Variable* DeclareVariable(SourcePosition pos, const std::string& var,
                             Type type);
@@ -66,8 +67,8 @@ class Declarations {
   void DeclareConstant(SourcePosition pos, const std::string& name, Type type,
                        const std::string& value);
 
-  std::set<const Variable*> GetLiveTypeVariables() {
-    return chain_.GetLiveTypeVariables();
+  std::set<const Variable*> GetLiveVariables() {
+    return chain_.GetLiveVariables();
   }
 
   std::string PositionAsString(SourcePosition pos) {

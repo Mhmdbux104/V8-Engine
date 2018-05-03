@@ -22,13 +22,13 @@ class Declarable {
  public:
   virtual ~Declarable() {}
   enum Kind {
-    kTypeImpl = 0,
+    kTypeImpl,
     kVariable,
     kParameter,
     kMacro,
     kMacroList,
     kBuiltin,
-    kRuntime,
+    kRuntimeFunction,
     kLabel,
     kConstant
   };
@@ -37,7 +37,7 @@ class Declarable {
   bool IsTypeImpl() const { return kind() == kTypeImpl; }
   bool IsMacro() const { return kind() == kMacro; }
   bool IsBuiltin() const { return kind() == kBuiltin; }
-  bool IsRuntime() const { return kind() == kRuntime; }
+  bool IsRuntimeFunction() const { return kind() == kRuntimeFunction; }
   bool IsParameter() const { return kind() == kParameter; }
   bool IsLabel() const { return kind() == kLabel; }
   bool IsVariable() const { return kind() == kVariable; }
@@ -184,12 +184,12 @@ class Callable : public Declarable {
  public:
   static Callable* cast(Declarable* declarable) {
     assert(declarable->IsMacro() || declarable->IsBuiltin() ||
-           declarable->IsRuntime());
+           declarable->IsRuntimeFunction());
     return static_cast<Callable*>(declarable);
   }
   static const Callable* cast(const Declarable* declarable) {
     assert(declarable->IsMacro() || declarable->IsBuiltin() ||
-           declarable->IsRuntime());
+           declarable->IsRuntimeFunction());
     return static_cast<const Callable*>(declarable);
   }
   const std::string& name() const { return name_; }
@@ -263,14 +263,14 @@ class Builtin : public Callable {
   Kind kind_;
 };
 
-class Runtime : public Callable {
+class RuntimeFunction : public Callable {
  public:
-  DECLARE_DECLARABLE_BOILERPLATE(Runtime, runtime);
+  DECLARE_DECLARABLE_BOILERPLATE(RuntimeFunction, runtime);
 
  private:
   friend class Declarations;
-  Runtime(const std::string& name, const Signature& signature)
-      : Callable(Declarable::kRuntime, name, signature) {}
+  RuntimeFunction(const std::string& name, const Signature& signature)
+      : Callable(Declarable::kRuntimeFunction, name, signature) {}
 };
 
 inline std::ostream& operator<<(std::ostream& os, const Callable& m) {
@@ -290,8 +290,8 @@ inline std::ostream& operator<<(std::ostream& os, const Builtin& b) {
   return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const Runtime& b) {
-  os << "runtime " << b.signature().return_type << " " << b.name()
+inline std::ostream& operator<<(std::ostream& os, const RuntimeFunction& b) {
+  os << "runtime function " << b.signature().return_type << " " << b.name()
      << b.signature().parameter_types;
   return os;
 }

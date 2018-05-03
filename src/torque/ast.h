@@ -202,7 +202,7 @@ class Ast {
 
  private:
   DefaultModuleDeclaration default_module_;
-  std::shared_ptr<SourceFileMap> source_file_map_;
+  std::unique_ptr<SourceFileMap> source_file_map_;
   std::vector<std::unique_ptr<AstNode>> nodes_;
 };
 

@@ -16,14 +16,7 @@ namespace v8 {
 namespace internal {
 namespace torque {
 
-class Builtin;
-class Callable;
-class Declarable;
 class ScopeChain;
-class Macro;
-class Parameter;
-class Runtime;
-class Variable;
 
 class Scope {
  public:
@@ -91,7 +84,7 @@ class ScopeChain {
   void PushScope(Scope* scope) { current_scopes_.push_back(scope); }
   void PopScope() { current_scopes_.pop_back(); }
 
-  std::set<const Variable*> GetLiveTypeVariables() {
+  std::set<const Variable*> GetLiveVariables() {
     std::set<const Variable*> result;
     for (auto scope : current_scopes_) {
       scope->AddLiveVariables(result);

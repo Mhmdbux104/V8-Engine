@@ -32,6 +32,7 @@ const std::string& Type::GetGeneratedTypeName() const {
 
 std::string Type::GetGeneratedTNodeTypeName() const {
   std::string result = type_impl()->generated_type();
+  DCHECK_EQ(result.substr(0, 6), "TNode<");
   result = result.substr(6, result.length() - 7);
   return result;
 }

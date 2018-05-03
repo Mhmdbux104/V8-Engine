@@ -129,7 +129,7 @@ Macro* Declarations::DeclareMacro(SourcePosition pos, const std::string& name,
     Declare(name, std::unique_ptr<Declarable>(macro_list));
   } else if (!previous->IsMacroList()) {
     std::stringstream s;
-    s << "cannot redeclare " << name << " as a non-macro at "
+    s << "cannot redeclare non-macro " << name << " as a macro at "
       << PositionAsString(pos);
     ReportError(s.str());
   } else {
@@ -160,11 +160,10 @@ Builtin* Declarations::DeclareBuiltin(SourcePosition pos,
   return result;
 }
 
-Runtime* Declarations::DeclareRuntime(SourcePosition pos,
-                                      const std::string& name,
-                                      const Signature& signature) {
-  CheckAlreadyDeclared(pos, name, "runtime");
-  Runtime* result = new Runtime(name, signature);
+RuntimeFunction* Declarations::DeclareRuntimeFunction(
+    SourcePosition pos, const std::string& name, const Signature& signature) {
+  CheckAlreadyDeclared(pos, name, "runtime function");
+  RuntimeFunction* result = new RuntimeFunction(name, signature);
   Declare(name, std::unique_ptr<Declarable>(result));
   return result;
 }
