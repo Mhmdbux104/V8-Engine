@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a964189_150accc3",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-03T15:08:14Z",
+      "side": 1,
+      "message": "nit: Just use \"Handle\u003cString\u003e extension \u003d parameters.catch_name()\", there is an appropriate overload for wrapping it into a \"HeapConstant\" of the \"AllocationBuilder::Store\" method already.",
+      "range": {
+        "startLine": 1360,
+        "startChar": 2,
+        "endLine": 1360,
+        "endChar": 68
+      },
+      "revId": "d1a74800e27f6e11961c1a66eefc02d33b46ca95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
