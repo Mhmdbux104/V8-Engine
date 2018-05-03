@@ -43,6 +43,12 @@ Callable* FileVisitor::LookupCall(SourcePosition pos, const std::string& name,
         break;
       }
     }
+    if (result == nullptr) {
+      std::stringstream stream;
+      stream << "no matching matching parameter list for macro " << name
+             << ": call parameters were (" << parameter_types << ")";
+      ReportError(stream.str());
+    }
   }
 
   size_t caller_size = parameter_types.size();
