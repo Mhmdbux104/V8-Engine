@@ -101,6 +101,7 @@ class V8_EXPORT V8StackTrace {
  public:
   virtual bool isEmpty() const = 0;
   virtual StringView topSourceURL() const = 0;
+  virtual StringView topSourceURLNonEmpty() const = 0;
   virtual int topLineNumber() const = 0;
   virtual int topColumnNumber() const = 0;
   virtual StringView topScriptId() const = 0;

@@ -66,6 +66,7 @@ class V8StackTraceImpl : public V8StackTrace {
   std::unique_ptr<V8StackTrace> clone() override;
   bool isEmpty() const override;
   StringView topSourceURL() const override;
+  StringView topSourceURLNonEmpty() const override;
   int topLineNumber() const override;    // 1-based.
   int topColumnNumber() const override;  // 1-based.
   StringView topScriptId() const override;
