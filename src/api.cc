@@ -738,6 +738,16 @@ StartupData SnapshotCreator::CreateBlob(
       i::GarbageCollectionReason::kSnapshotCreator);
   isolate->heap()->CompactFixedArraysOfWeakCells();
 
+  {
+    // Make RO_SPACE writable temporarily so the padding on all of its strings
+    // can be cleared.
+    i::ReadOnlySpace::WritableScope writable_read_only_scope(
+        isolate->heap()->read_only_space());
+
+    isolate->heap()->read_only_space()->ClearStringPadding();
+  }
+  isolate->heap()->old_space()->ClearStringPadding();
+
   i::DisallowHeapAllocation no_gc_from_here_on;
 
   int num_contexts = num_additional_contexts + 1;
@@ -6719,8 +6729,9 @@ bool v8::String::CanMakeExternal() {
   if (obj->IsExternalString()) return false;
 
   // Old space strings should be externalized.
-  i::Isolate* isolate = obj->GetIsolate();
-  return !isolate->heap()->new_space()->Contains(*obj);
+  i::Heap* heap = obj->GetIsolate()->heap();
+  return !heap->new_space()->Contains(*obj) &&
+         !heap->read_only_space()->Contains(*obj);
 }
 
 
