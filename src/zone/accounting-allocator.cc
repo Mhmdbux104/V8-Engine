@@ -11,6 +11,7 @@
 #endif
 
 #include "src/allocation.h"
+#include "src/base/sanitizer-interface.h"
 
 namespace v8 {
 namespace internal {
@@ -79,6 +80,8 @@ Segment* AccountingAllocator::GetSegment(size_t bytes) {
       result->Initialize(bytes);
     }
   }
+
+  MSAN_SET_UNINITIALIZED(result, bytes);
 
   return result;
 }
