@@ -4,6 +4,10 @@
 
 "use strict";
 
+function anyToString(x) {
+  return "" + x;
+}
+
 class TextView extends View {
   constructor(id, broker, patterns, allowSpanSelection) {
     super(id, broker);
@@ -13,34 +17,110 @@ class TextView extends View {
     view.fillerSvgElement = view.divElement.append("svg").attr('version','1.1').attr("width", "0");
     view.patterns = patterns;
     view.allowSpanSelection = allowSpanSelection;
-    view.nodeToLineMap = [];
-    var selectionHandler = {
+    view.nodeIdToHtmlElementsMap = new Map();
+    view.blockIdToHtmlElementsMap = new Map();
+    view.blockIdtoNodeIds = new Map();
+    view.selection = new Selection(anyToString);
+    view.blockSelection = new Selection(anyToString);
+    const selectionHandler = {
       clear: function() {
-        broker.clear(selectionHandler);
+        view.selection.clear();
+        view.updateSelection();
+        broker.broadcastClear(selectionHandler);
       },
-      select: function(items, selected) {
-        for (let i of items) {
-          if (selected) {
-            i.classList.add("selected");
-          } else {
-            i.classList.remove("selected");
-          }
-        }
-        broker.clear(selectionHandler);
-        broker.select(selectionHandler, view.getLocations(items), selected);
+      select: function(nodeIds, selected) {
+        view.selection.select(nodeIds, selected);
+        view.updateSelection();
+        broker.broadcastNodeSelect(selectionHandler, view.selection.selectedKeys(), selected);
       },
-      selectionDifference: function(span1, inclusive1, span2, inclusive2) {
-        return null;
-      },
-      brokeredSelect: function(locations, selected) {
-        view.selectLocations(locations, selected, true);
+      brokeredNodeSelect: function(nodeIds, selected) {
+        view.selection.select(nodeIds, selected);
+        view.updateSelection();
       },
       brokeredClear: function() {
         view.selection.clear();
+        view.updateSelection();
       }
     };
-    view.selection = new Selection(selectionHandler);
-    broker.addSelectionHandler(selectionHandler);
+    this.selectionHandler = selectionHandler;
+    broker.addNodeHandler(selectionHandler);
+    view.divNode.onmouseup = function(e) {
+      if (!e.shiftKey) {
+        view.selectionHandler.clear();
+      }
+    }
+    const blockSelectionHandler = {
+      clear: function() {
+        view.blockSelection.clear();
+        view.updateSelection();
+        broker.broadcastClear(blockSelectionHandler);
+      },
+      select: function(blockIds, selected) {
+        view.blockSelection.select(blockIds, selected);
+        view.updateSelection();
+        broker.broadcastBlockSelect(blockSelectionHandler, blockIds, selected);
+      },
+      brokeredBlockSelect: function(blockIds, selected) {
+        view.blockSelection.select(blockIds, selected);
+        view.updateSelection();
+      },
+      brokeredClear: function() {
+        view.blockSelection.clear();
+        view.updateSelection();
+      }
+    };
+    this.blockSelectionHandler = blockSelectionHandler;
+    broker.addBlockHandler(blockSelectionHandler);
+  }
+
+  addHtmlElementForNodeId(anyNodeId, htmlElement) {
+    const nodeId = anyToString(anyNodeId);
+    if (!this.nodeIdToHtmlElementsMap.has(nodeId)) {
+      this.nodeIdToHtmlElementsMap.set(nodeId, []);
+    }
+    this.nodeIdToHtmlElementsMap.get(nodeId).push(htmlElement);
+  }
+
+  addHtmlElementForBlockId(anyBlockId, htmlElement) {
+    const blockId = anyToString(anyBlockId);
+    if (!this.blockIdToHtmlElementsMap.has(blockId)) {
+      this.blockIdToHtmlElementsMap.set(blockId, []);
+    }
+    this.blockIdToHtmlElementsMap.get(blockId).push(htmlElement);
+  }
+
+  addNodeIdToBlockId(anyNodeId, anyBlockId) {
+    const blockId = anyToString(anyBlockId);
+    if (!this.blockIdtoNodeIds.has(blockId)) {
+      this.blockIdtoNodeIds.set(blockId, []);
+    }
+    this.blockIdtoNodeIds.get(blockId).push(anyToString(anyNodeId));
+  }
+
+  updateSelection() {
+    const view = this;
+    for (const [nodeId, elements] of this.nodeIdToHtmlElementsMap.entries()) {
+      if (view.selection.isSelected(nodeId)) {
+        for (const element of elements) {
+          element.classList.add("selected");
+        }
+      } else {
+        for (const element of elements) {
+          element.classList.remove("selected");
+        }
+      }
+    }
+    for (const [nodeId, elements] of this.blockIdToHtmlElementsMap.entries()) {
+      if (view.blockSelection.isSelected(nodeId)) {
+        for (const element of elements) {
+          element.classList.add("selected");
+        }
+      } else {
+        for (const element of elements) {
+          element.classList.remove("selected");
+        }
+      }
+    }
   }
 
   setPatterns(patterns) {
@@ -55,77 +135,52 @@ class TextView extends View {
     }
   }
 
-  sameLocation(l1, l2) {
-    let view = this;
-    if (l1.block_id != undefined && l2.block_id != undefined &&
-      l1.block_id == l2.block_id && l1.node_id === undefined) {
-      return true;
-    }
-
-    if (l1.address != undefined && l1.address == l2.address) {
-      return true;
-    }
-
-    let node1 = l1.node_id;
-    let node2 = l2.node_id;
-
-    if (node1 === undefined || node2 == undefined) {
-      if (l1.pos_start === undefined || l2.pos_start == undefined) {
-        return false;
-      }
-      if (l1.pos_start == -1 || l2.pos_start == -1) {
-        return false;
-      }
-      if (l1.pos_start < l2.pos_start) {
-        return l1.pos_end > l2.pos_start;
-      } {
-        return l1.pos_start < l2.pos_end;
-      }
-    }
-
-    return l1.node_id == l2.node_id;
-  }
-
-  selectLocations(locations, selected, makeVisible) {
-    let view = this;
-    let s = new Set();
-    for (let l of locations) {
-      for (let i = 0; i < view.textListNode.children.length; ++i) {
-        let child = view.textListNode.children[i];
-        if (child.location != undefined && view.sameLocation(l, child.location)) {
-          s.add(child);
-        }
-      }
-    }
-    view.selectCommon(s, selected, makeVisible);
-  }
-
-  getLocations(items) {
-    let result = [];
-    let lastObject = null;
-    for (let i of items) {
-      if (i.location) {
-        result.push(i.location);
-      }
-    }
-    return result;
-  }
-
   createFragment(text, style) {
     let view = this;
-    let span = document.createElement("SPAN");
-    span.onmousedown = function(e) {
-      view.mouseDownSpan(span, e);
-    }
-    if (style != undefined) {
-      span.classList.add(style);
-    }
-    span.innerHTML = text;
-    return span;
-  }
+    let fragment = document.createElement("SPAN");
 
-  appendFragment(li, fragment) {
-    li.appendChild(fragment);
+    if (style.blockId != undefined) {
+      const blockId = style.blockId(text);
+      if (blockId != undefined) {
+        fragment.blockId = blockId;
+        this.addHtmlElementForBlockId(blockId, fragment);
+      }
+    }
+
+    if (typeof style.link == 'function') {
+      fragment.classList.add('linkable-text');
+      fragment.onmouseup = function (e) {
+        e.stopPropagation();
+        style.link(text)
+      };
+    }
+
+    if (typeof style.linkHandler == 'function') {
+      fragment.classList.add('linkable-text');
+      fragment.onmouseup = style.linkHandler(text);
+    }
+
+    if (typeof style.nodeId == 'function') {
+      const nodeId = style.nodeId(text);
+      if (nodeId != undefined) {
+        fragment.nodeId = nodeId;
+        this.addHtmlElementForNodeId(nodeId, fragment);
+      }
+    }
+
+    if (style.assignBlockId != undefined) {
+      fragment.blockId = style.assignBlockId();
+      this.addNodeIdToBlockId(fragment.nodeId, fragment.blockId);
+    }
+
+    if (style.css != undefined) {
+      const css = isIterable(style.css) ? style.css : [style.css];
+      for (const cls of css) {
+        fragment.classList.add(cls);
+      }
+    }
+    fragment.innerHTML = text;
+    return fragment;
   }
 
   processLine(line) {
@@ -141,18 +196,8 @@ class TextView extends View {
             let style = pattern[1] != null ? pattern[1] : {};
             let text = matches[0];
             if (text != '') {
-              let fragment = view.createFragment(matches[0], style.css);
-              if (style.link) {
-                fragment.classList.add('linkable-text');
-                fragment.link = style.link;
-              }
+              let fragment = view.createFragment(matches[0], style);
               result.push(fragment);
-              if (style.location != undefined) {
-                let location = style.location(text);
-                if (location != undefined) {
-                  fragment.location = location;
-                }
-              }
             }
             line = line.substr(matches[0].length);
           }
@@ -178,8 +223,8 @@ class TextView extends View {
 
   select(s, selected, makeVisible) {
     let view = this;
-    view.selection.clear();
-    view.selectCommon(s, selected, makeVisible);
+    //view.selection.clear();
+    //view.selectCommon(s, selected, makeVisible);
   }
 
   selectCommon(s, selected, makeVisible) {
@@ -212,45 +257,17 @@ class TextView extends View {
     }
   }
 
-  mouseDownLine(li, e) {
-    let view = this;
-    e.stopPropagation();
-    if (!e.shiftKey) {
-      view.selection.clear();
-    }
-    if (li.location != undefined) {
-      view.selectLocations([li.location], true, false);
-    }
-  }
-
-  mouseDownSpan(span, e) {
-    let view = this;
-    if (view.allowSpanSelection) {
-      e.stopPropagation();
-      if (!e.shiftKey) {
-        view.selection.clear();
-      }
-      select(li, true);
-    } else if (span.link) {
-      span.link(span.textContent);
-      e.stopPropagation();
-    }
-  }
-
   processText(text) {
     let view = this;
     let textLines = text.split(/[\n]/);
     let lineNo = 0;
     for (let line of textLines) {
       let li = document.createElement("LI");
-      li.onmousedown = function(e) {
-        view.mouseDownLine(li, e);
-      }
       li.className = "nolinenums";
       li.lineNo = lineNo++;
       let fragments = view.processLine(line);
       for (let fragment of fragments) {
-        view.appendFragment(li, fragment);
+        li.appendChild(fragment);
       }
       let lineLocation = view.lineLocation(li);
       if (lineLocation != undefined) {
@@ -262,7 +279,7 @@ class TextView extends View {
 
   initializeContent(data, rememberedSelection) {
     let view = this;
-    view.selection.clear();
+    //view.selection.clear();
     view.clearText();
     view.processText(data);
     var fillerSize = document.documentElement.clientHeight -
@@ -278,10 +295,6 @@ class TextView extends View {
 
   isScrollable() {
     return true;
-  }
-
-  detachSelection() {
-    return null;
   }
 
   lineLocation(li) {

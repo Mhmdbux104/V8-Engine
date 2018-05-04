@@ -48,6 +48,7 @@ class SourcePosition final {
       OptimizedCompilationInfo* cinfo) const;
 
   void Print(std::ostream& out, Code* code) const;
+  void PrintJson(std::ostream& out) const;
 
   int ScriptOffset() const { return ScriptOffsetField::decode(value_) - 1; }
   int InliningId() const { return InliningIdField::decode(value_) - 1; }
@@ -111,7 +112,6 @@ struct SourcePositionInfo {
 };
 
 std::ostream& operator<<(std::ostream& out, const SourcePosition& pos);
-
 std::ostream& operator<<(std::ostream& out, const SourcePositionInfo& pos);
 std::ostream& operator<<(std::ostream& out,
                          const std::vector<SourcePositionInfo>& stack);
