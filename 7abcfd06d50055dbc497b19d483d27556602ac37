@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "31636402_3b8db5c0",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-04T22:47:12Z",
+      "side": 1,
+      "message": "I\u0027m not sure if it can ever be -1.\nAlso 0 seems to be a bad error indicator as it\u0027s a valid value for the position.",
+      "parentUuid": "a96738a7_4143fa93",
+      "revId": "7abcfd06d50055dbc497b19d483d27556602ac37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68dfe927_3ffd6260",
         "filename": "src/profiler/profile-generator.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-05-04T01:40:20Z",
       "side": 1,
       "message": "This can be \"const CpuProfileDeoptInfo\u0026\"?",
+      "revId": "7abcfd06d50055dbc497b19d483d27556602ac37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecde7f23_9bbe802d",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-04T22:47:12Z",
+      "side": 1,
+      "message": "Sure, it can. Though V8 does not really make use of const inside the code.",
+      "parentUuid": "68dfe927_3ffd6260",
       "revId": "7abcfd06d50055dbc497b19d483d27556602ac37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
