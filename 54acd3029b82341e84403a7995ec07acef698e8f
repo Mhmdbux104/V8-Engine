@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c66629d_a4fb1325",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2988,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-04T07:24:57Z",
+      "side": 1,
+      "message": "At first I thought the assignment to {*effect_} is missing in this method. Can you please move this to a separate line?",
+      "revId": "54acd3029b82341e84403a7995ec07acef698e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
