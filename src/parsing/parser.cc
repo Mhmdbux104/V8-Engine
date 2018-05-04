@@ -2976,6 +2976,11 @@ Block* Parser::BuildRejectPromiseOnException(Block* inner_block) {
   {
     ZoneList<Expression*>* args = new (zone()) ZoneList<Expression*>(1, zone());
     args->Add(factory()->NewVariableProxy(PromiseVariable()), zone());
+    if (function_state_->scope()->generator_object_var()) {
+      args->Add(factory()->NewBooleanLiteral(true, kNoSourcePosition), zone());
+    } else {
+      args->Add(factory()->NewBooleanLiteral(false, kNoSourcePosition), zone());
+    }
     Expression* call_promise_release = factory()->NewCallRuntime(
         Context::ASYNC_FUNCTION_PROMISE_RELEASE_INDEX, args, kNoSourcePosition);
     Statement* promise_release = factory()->NewExpressionStatement(
