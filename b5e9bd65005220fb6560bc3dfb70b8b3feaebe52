@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "841db9ab_374631a0",
+        "filename": "src/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2332,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-05-04T09:43:35Z",
+      "side": 1,
+      "message": "The previous text was fine, unevaluated implies unerrored.",
+      "revId": "b5e9bd65005220fb6560bc3dfb70b8b3feaebe52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
