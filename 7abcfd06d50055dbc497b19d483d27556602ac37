@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "483953d6_d5ec5ed6",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1144939
+      },
+      "writtenOn": "2018-05-04T22:52:37Z",
+      "side": 1,
+      "message": "Previously position was filled as \"static_cast\u003csize_t\u003e(std::max(0, position())\" and now it just fills it directly, so looks like previously it could never be negative but now it can be, so it would be good to document whether it can be negative and, if so, when.",
+      "parentUuid": "31636402_3b8db5c0",
+      "revId": "7abcfd06d50055dbc497b19d483d27556602ac37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68dfe927_3ffd6260",
         "filename": "src/profiler/profile-generator.cc",
         "patchSetId": 2
