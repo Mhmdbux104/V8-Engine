@@ -284,6 +284,54 @@ void StringBuiltinsAssembler::StringEqual_Loop(
   }
 }
 
+void StringBuiltinsAssembler::Generate_StringAdd(StringAddFlags flags,
+                                                 PretenureFlag pretenure_flag) {
+  typedef StringAddDescriptor Descriptor;
+  Node* left = Parameter(Descriptor::kLeft);
+  Node* right = Parameter(Descriptor::kRight);
+  Node* context = Parameter(Descriptor::kContext);
+
+  if ((flags & STRING_ADD_CHECK_LEFT) != 0) {
+    DCHECK_NE(flags & STRING_ADD_CONVERT, 0);
+    // TODO(danno): The ToString and JSReceiverToPrimitive below could be
+    // combined to avoid duplicate smi and instance type checks.
+    left = ToString(context, JSReceiverToPrimitive(context, left));
+  }
+  if ((flags & STRING_ADD_CHECK_RIGHT) != 0) {
+    DCHECK_NE(flags & STRING_ADD_CONVERT, 0);
+    // TODO(danno): The ToString and JSReceiverToPrimitive below could be
+    // combined to avoid duplicate smi and instance type checks.
+    right = ToString(context, JSReceiverToPrimitive(context, right));
+  }
+
+  if ((flags & STRING_ADD_CHECK_BOTH) == 0) {
+    CodeStubAssembler::AllocationFlag allocation_flags =
+        (pretenure_flag == TENURED) ? CodeStubAssembler::kPretenured
+                                    : CodeStubAssembler::kNone;
+    Return(StringAdd(context, CAST(left), CAST(right), allocation_flags));
+  } else {
+    Callable callable = CodeFactory::StringAdd(isolate(), STRING_ADD_CHECK_NONE,
+                                               pretenure_flag);
+    TailCallStub(callable, context, left, right);
+  }
+}
+
+TF_BUILTIN(StringAdd_CheckNone_NotTenured, StringBuiltinsAssembler) {
+  Generate_StringAdd(STRING_ADD_CHECK_NONE, NOT_TENURED);
+}
+
+TF_BUILTIN(StringAdd_CheckNone_Tenured, StringBuiltinsAssembler) {
+  Generate_StringAdd(STRING_ADD_CHECK_NONE, TENURED);
+}
+
+TF_BUILTIN(StringAdd_ConvertLeft_NotTenured, StringBuiltinsAssembler) {
+  Generate_StringAdd(STRING_ADD_CONVERT_LEFT, NOT_TENURED);
+}
+
+TF_BUILTIN(StringAdd_ConvertRight_NotTenured, StringBuiltinsAssembler) {
+  Generate_StringAdd(STRING_ADD_CONVERT_RIGHT, NOT_TENURED);
+}
+
 void StringBuiltinsAssembler::GenerateStringAt(char const* method_name,
                                                TNode<Context> context,
                                                Node* receiver,

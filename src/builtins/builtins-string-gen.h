@@ -102,6 +102,9 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
                                  Handle<Symbol> symbol,
                                  const NodeFunction0& regexp_call,
                                  const NodeFunction1& generic_call);
+
+ protected:
+  void Generate_StringAdd(StringAddFlags flags, PretenureFlag pretenure_flag);
 };
 
 class StringIncludesIndexOfAssembler : public StringBuiltinsAssembler {
