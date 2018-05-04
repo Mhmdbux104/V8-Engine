@@ -113,7 +113,10 @@ DECIMAL_LITERAL
         ;
 
 type : IDENTIFIER;
-typeList : '(' type? (',' type)* ')';
+typeList : '(' IDENTIFIER? (',' IDENTIFIER)* ')';
+optionalGenericInstantiationTypeList: ('<' IDENTIFIER (',' IDENTIFIER)* '>')?;
+
+optionalGenericTypeList: ('<' IDENTIFIER (',' IDENTIFIER)* '>')?;
 
 typeListMaybeVarArgs: '(' type? (',' type)* (',' VARARGS)? ')'
                     | '(' VARARGS ')';
@@ -215,7 +218,7 @@ forOfLoop: FOR '(' variableDeclaration 'of' expression forOfRange ')' statementB
 argument: expression;
 argumentList: '(' argument? (',' argument)* ')';
 
-helperCall: (MIN | MAX | IDENTIFIER) argumentList optionalOtherwise;
+helperCall: (MIN | MAX | IDENTIFIER) optionalGenericInstantiationTypeList argumentList optionalOtherwise;
 
 labelReference: IDENTIFIER;
 variableDeclaration: LET IDENTIFIER ':' type;
@@ -260,8 +263,8 @@ typeDeclaration : 'type' IDENTIFIER extendsDeclaration? generatesDeclaration? ';
 externalBuiltin : 'extern' JAVASCRIPT? BUILTIN IDENTIFIER typeList optionalType ';';
 externalMacro : 'extern' (IMPLICIT? 'operator' STRING_LITERAL)? MACRO IDENTIFIER typeListMaybeVarArgs optionalType optionalLabelList ';';
 externalRuntime : 'extern' RUNTIME IDENTIFIER typeListMaybeVarArgs optionalType ';';
-builtinDeclaration : JAVASCRIPT? BUILTIN IDENTIFIER parameterList optionalType helperBody;
-macroDeclaration : MACRO IDENTIFIER parameterList optionalType optionalLabelList helperBody;
+builtinDeclaration : JAVASCRIPT? BUILTIN IDENTIFIER optionalGenericTypeList parameterList optionalType helperBody;
+macroDeclaration : MACRO IDENTIFIER (optionalGenericTypeList parameterList optionalType optionalLabelList helperBody);
 constDeclaration : 'const' IDENTIFIER ':' type '=' STRING_LITERAL ';';
 
 declaration

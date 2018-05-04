@@ -102,6 +102,7 @@ class ImplementationVisitor : public FileVisitor {
   void Visit(ExternalMacroDeclaration* decl) {}
   void Visit(ExternalBuiltinDeclaration* decl) {}
   void Visit(ExternalRuntimeDeclaration* decl) {}
+  void Visit(GenericDeclaration* decl) {}
 
   VisitResult Visit(CallExpression* expr, bool is_tail = false);
   Type Visit(TailCallStatement* stmt);

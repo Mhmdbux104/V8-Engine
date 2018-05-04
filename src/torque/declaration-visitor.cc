@@ -45,10 +45,6 @@ void DeclarationVisitor::Visit(Declaration* decl) {
 }
 
 void DeclarationVisitor::Visit(BuiltinDeclaration* decl) {
-  if (global_context_.verbose()) {
-    std::cout << "found declaration of builtin " << decl->name;
-  }
-
   const bool javascript = decl->javascript_linkage;
   const bool varargs = decl->parameters.has_varargs;
   Builtin::Kind kind = !javascript ? Builtin::kStub
@@ -123,6 +119,10 @@ void DeclarationVisitor::Visit(MacroDeclaration* decl) {
   global_context_.AddControlSplitChangedVariables(decl, changed_vars);
 }
 
+void DeclarationVisitor::Visit(GenericDeclaration* decl) {
+  declarations()->DeclareGeneric(decl->pos, decl->name, decl);
+}
+
 void DeclarationVisitor::Visit(ReturnStatement* stmt) {
   const Callable* callable = global_context_.GetCurrentCallable();
   if (callable->IsMacro() && callable->HasReturnValue()) {
@@ -190,6 +190,27 @@ void DeclarationVisitor::Visit(TryCatchStatement* stmt) {
   for (LabelBlock* block : stmt->label_blocks) {
     Visit(block->body);
   }
+}
+
+void DeclarationVisitor::Visit(CallExpression* expr) {
+  if (expr->generic_arguments.size() != 0) {
+    Declarations::NodeScopeActivator scope(declarations(), expr);
+    Generic* generic = declarations()->LookupGeneric(expr->pos, expr->callee);
+    size_t generic_parameter_count =
+        generic->generic()->generic_parameters.size();
+    if (generic_parameter_count != expr->generic_arguments.size()) {
+      std::stringstream stream;
+      stream << "number of template parameters ("
+             << std::to_string(expr->generic_arguments.size())
+             << ") to intantiation of generic " << expr->callee
+             << " doesnt match the generic's declaration ("
+             << std::to_string(generic_parameter_count) << ") at "
+             << PositionAsString(expr->pos);
+      ReportError(stream.str());
+    }
+    Visit(generic->generic()->declaration);
+  }
+  for (Expression* arg : expr->arguments) Visit(arg);
 }
 
 }  // namespace torque

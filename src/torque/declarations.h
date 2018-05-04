@@ -40,6 +40,8 @@ class Declarations {
 
   Builtin* LookupBuiltin(const SourcePosition& pos, const std::string& name);
 
+  Generic* LookupGeneric(const SourcePosition& pos, const std::string& name);
+
   Type DeclareType(SourcePosition pos, const std::string& name,
                    const std::string& generated,
                    const std::string* parent = nullptr);
@@ -66,6 +68,9 @@ class Declarations {
 
   void DeclareConstant(SourcePosition pos, const std::string& name, Type type,
                        const std::string& value);
+
+  Generic* DeclareGeneric(SourcePosition pos, const std::string& name,
+                          GenericDeclaration* generic);
 
   std::set<const Variable*> GetLiveVariables() {
     return chain_.GetLiveVariables();

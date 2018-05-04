@@ -86,6 +86,21 @@ Builtin* Declarations::LookupBuiltin(const SourcePosition& pos,
   return nullptr;
 }
 
+Generic* Declarations::LookupGeneric(const SourcePosition& pos,
+                                     const std::string& name) {
+  Declarable* declarable = Lookup(name);
+  if (declarable != nullptr) {
+    if (declarable->IsGeneric()) {
+      return Generic::cast(declarable);
+    }
+    ReportError(name + " referenced at " + PositionAsString(pos) +
+                " is not a generic");
+  }
+  ReportError(std::string("generic ") + name + " referenced at " +
+              PositionAsString(pos) + " is not defined");
+  return nullptr;
+}
+
 Type Declarations::DeclareType(SourcePosition pos, const std::string& name,
                                const std::string& generated,
                                const std::string* parent) {
@@ -202,6 +217,15 @@ void Declarations::DeclareConstant(SourcePosition pos, const std::string& name,
   CheckAlreadyDeclared(pos, name, "constant, parameter or arguments");
   Constant* result = new Constant(name, type, value);
   Declare(name, std::unique_ptr<Declarable>(result));
+}
+
+Generic* Declarations::DeclareGeneric(SourcePosition pos,
+                                      const std::string& name,
+                                      GenericDeclaration* generic) {
+  CheckAlreadyDeclared(pos, name, "generic");
+  Generic* result = new Generic(name, generic);
+  Declare(name, std::unique_ptr<Generic>(result));
+  return result;
 }
 
 }  // namespace torque

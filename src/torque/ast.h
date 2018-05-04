@@ -61,6 +61,7 @@ struct SourcePosition {
   V(BuiltinDeclaration)                   \
   V(ExternalBuiltinDeclaration)           \
   V(ExternalRuntimeDeclaration)           \
+  V(GenericDeclaration)                   \
   V(ConstDeclaration)                     \
   V(DefaultModuleDeclaration)             \
   V(ExplicitModuleDeclaration)
@@ -209,14 +210,17 @@ class Ast {
 struct CallExpression : Expression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(CallExpression)
   CallExpression(SourcePosition p, std::string c, bool o,
-                 std::vector<Expression*> a, std::vector<std::string> l)
+                 std::vector<std::string> ga, std::vector<Expression*> a,
+                 std::vector<std::string> l)
       : Expression(kKind, p),
         callee(std::move(c)),
         is_operator(o),
+        generic_arguments(ga),
         arguments(std::move(a)),
         labels(l) {}
   std::string callee;
   bool is_operator;
+  std::vector<std::string> generic_arguments;
   std::vector<Expression*> arguments;
   std::vector<std::string> labels;
 };
@@ -544,6 +548,19 @@ struct BuiltinDeclaration : Declaration {
   ParameterList parameters;
   std::string return_type;
   Statement* body;
+};
+
+struct GenericDeclaration : Declaration {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(GenericDeclaration)
+  GenericDeclaration(SourcePosition p, std::string n,
+                     std::vector<std::string> gp, Declaration* d)
+      : Declaration(kKind, p),
+        name(n),
+        generic_parameters(std::move(gp)),
+        declaration(d) {}
+  std::string name;
+  std::vector<std::string> generic_parameters;
+  Declaration* declaration;
 };
 
 struct ExternalBuiltinDeclaration : Declaration {

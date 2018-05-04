@@ -9,6 +9,7 @@
 #include <string>
 
 #include "src/base/logging.h"
+#include "src/torque/ast.h"
 #include "src/torque/types.h"
 #include "src/torque/utils.h"
 
@@ -30,6 +31,7 @@ class Declarable {
     kMacroList,
     kBuiltin,
     kRuntimeFunction,
+    kGeneric,
     kLabel,
     kConstant
   };
@@ -39,6 +41,7 @@ class Declarable {
   bool IsMacro() const { return kind() == kMacro; }
   bool IsBuiltin() const { return kind() == kBuiltin; }
   bool IsRuntimeFunction() const { return kind() == kRuntimeFunction; }
+  bool IsGeneric() const { return kind() == kGeneric; }
   bool IsParameter() const { return kind() == kParameter; }
   bool IsLabel() const { return kind() == kLabel; }
   bool IsVariable() const { return kind() == kVariable; }
@@ -272,6 +275,20 @@ class RuntimeFunction : public Callable {
   friend class Declarations;
   RuntimeFunction(const std::string& name, const Signature& signature)
       : Callable(Declarable::kRuntimeFunction, name, signature) {}
+};
+
+class Generic : public Declarable {
+ public:
+  DECLARE_DECLARABLE_BOILERPLATE(Generic, generic);
+
+  GenericDeclaration* generic() const { return generic_; }
+
+ private:
+  friend class Declarations;
+  Generic(const std::string& name, GenericDeclaration* generic)
+      : Declarable(Declarable::kGeneric), generic_(generic) {}
+
+  GenericDeclaration* generic_;
 };
 
 inline std::ostream& operator<<(std::ostream& os, const Callable& m) {

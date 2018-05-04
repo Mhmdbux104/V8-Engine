@@ -19,6 +19,15 @@ std::string GetOptionalType(TorqueParser::OptionalTypeContext* context) {
   return context->type()->IDENTIFIER()->getSymbol()->getText();
 }
 
+std::vector<std::string> GetIdentifierVector(
+    std::vector<antlr4::tree::TerminalNode*> source) {
+  std::vector<std::string> result;
+  for (auto s : source) {
+    result.push_back(s->getSymbol()->getText());
+  }
+  return result;
+}
+
 LabelAndTypesVector GetOptionalLabelAndTypeList(
     TorqueParser::OptionalLabelListContext* context) {
   LabelAndTypesVector labels;
@@ -27,10 +36,7 @@ LabelAndTypesVector GetOptionalLabelAndTypeList(
       LabelAndTypes new_label;
       new_label.name = label->IDENTIFIER()->getSymbol()->getText();
       if (label->typeList() != nullptr) {
-        for (auto& type : label->typeList()->type()) {
-          new_label.types.emplace_back(
-              type->IDENTIFIER()->getSymbol()->getText());
-        }
+        new_label.types = GetIdentifierVector(label->typeList()->IDENTIFIER());
       }
       labels.emplace_back(new_label);
     }
@@ -104,10 +110,7 @@ antlrcpp::Any AstGenerator::visitParameterList(
 antlrcpp::Any AstGenerator::visitTypeList(
     TorqueParser::TypeListContext* context) {
   ParameterList result{{}, {}, false, {}};
-  result.types.reserve(context->type().size());
-  for (auto* type : context->type()) {
-    result.types.push_back(type->IDENTIFIER()->getSymbol()->getText());
-  }
+  result.types = GetIdentifierVector(context->IDENTIFIER());
   return std::move(result);
 }
 
@@ -144,12 +147,24 @@ antlrcpp::Any AstGenerator::visitMacroDeclaration(
 
 antlrcpp::Any AstGenerator::visitBuiltinDeclaration(
     TorqueParser::BuiltinDeclarationContext* context) {
-  return base::implicit_cast<Declaration*>(RegisterNode(new BuiltinDeclaration{
-      Pos(context), context->JAVASCRIPT() != nullptr,
-      context->IDENTIFIER()->getSymbol()->getText(),
-      std::move(context->parameterList()->accept(this).as<ParameterList>()),
-      GetOptionalType(context->optionalType()),
-      context->helperBody()->accept(this).as<Statement*>()}));
+  Declaration* result =
+      base::implicit_cast<Declaration*>(RegisterNode(new BuiltinDeclaration{
+          Pos(context), context->JAVASCRIPT() != nullptr,
+          context->IDENTIFIER()->getSymbol()->getText(),
+          std::move(context->parameterList()->accept(this).as<ParameterList>()),
+          GetOptionalType(context->optionalType()),
+          context->helperBody()->accept(this).as<Statement*>()}));
+
+  auto generic_parameters =
+      GetIdentifierVector(context->optionalGenericTypeList()->IDENTIFIER());
+  if (generic_parameters.size() != 0) {
+    result =
+        base::implicit_cast<Declaration*>(RegisterNode(new GenericDeclaration{
+            Pos(context), context->IDENTIFIER()->getSymbol()->getText(),
+            generic_parameters, result}));
+  }
+
+  return result;
 }
 
 antlrcpp::Any AstGenerator::visitExternalMacro(
@@ -247,7 +262,13 @@ antlrcpp::Any AstGenerator::visitHelperCall(
     labels.push_back(label->getSymbol()->getText());
   }
   CallExpression* result = RegisterNode(new CallExpression{
-      Pos(context), callee->getSymbol()->getText(), is_operator, {}, labels});
+      Pos(context),
+      callee->getSymbol()->getText(),
+      is_operator,
+      GetIdentifierVector(
+          context->optionalGenericInstantiationTypeList()->IDENTIFIER()),
+      {},
+      labels});
   for (auto* arg : context->argumentList()->argument()) {
     result->arguments.push_back(arg->accept(this).as<Expression*>());
   }
@@ -484,7 +505,7 @@ antlrcpp::Any AstGenerator::visitUnaryExpression(
   std::vector<Expression*> args;
   args.push_back(context->unaryExpression()->accept(this).as<Expression*>());
   return base::implicit_cast<Expression*>(RegisterNode(new CallExpression{
-      Pos(context), context->op->getText(), true, std::move(args), {}}));
+      Pos(context), context->op->getText(), true, {}, std::move(args), {}}));
 }
 
 antlrcpp::Any AstGenerator::visitMultiplicativeExpression(
@@ -495,6 +516,7 @@ antlrcpp::Any AstGenerator::visitMultiplicativeExpression(
         RegisterNode(new CallExpression{Pos(context),
                                         context->op->getText(),
                                         true,
+                                        {},
                                         {left->accept(this).as<Expression*>(),
                                          right->accept(this).as<Expression*>()},
                                         {}}));
@@ -510,6 +532,7 @@ antlrcpp::Any AstGenerator::visitAdditiveExpression(
         RegisterNode(new CallExpression{Pos(context),
                                         context->op->getText(),
                                         true,
+                                        {},
                                         {left->accept(this).as<Expression*>(),
                                          right->accept(this).as<Expression*>()},
                                         {}}));
@@ -525,6 +548,7 @@ antlrcpp::Any AstGenerator::visitShiftExpression(
         RegisterNode(new CallExpression{Pos(context),
                                         context->op->getText(),
                                         true,
+                                        {},
                                         {left->accept(this).as<Expression*>(),
                                          right->accept(this).as<Expression*>()},
                                         {}}));
@@ -540,6 +564,7 @@ antlrcpp::Any AstGenerator::visitRelationalExpression(
         RegisterNode(new CallExpression{Pos(context),
                                         context->op->getText(),
                                         true,
+                                        {},
                                         {left->accept(this).as<Expression*>(),
                                          right->accept(this).as<Expression*>()},
                                         {}}));
@@ -555,6 +580,7 @@ antlrcpp::Any AstGenerator::visitEqualityExpression(
         RegisterNode(new CallExpression{Pos(context),
                                         context->op->getText(),
                                         true,
+                                        {},
                                         {left->accept(this).as<Expression*>(),
                                          right->accept(this).as<Expression*>()},
                                         {}}));
@@ -570,6 +596,7 @@ antlrcpp::Any AstGenerator::visitBitwiseExpression(
         RegisterNode(new CallExpression{Pos(context),
                                         context->op->getText(),
                                         true,
+                                        {},
                                         {left->accept(this).as<Expression*>(),
                                          right->accept(this).as<Expression*>()},
                                         {}}));

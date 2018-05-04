@@ -2,12 +2,16 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+builtin GetTypedArrayElement<T>(a: T, i: intptr): Object {
+}
+
 module array {
   macro FastArraySplice(
       context: Context, args: Arguments, o: Object,
       originalLengthNumber: Number, actualStartNumber: Number, insertCount: Smi,
       actualDeleteCountNumber: Number): Object
   labels Bailout {
+    GetTypedArrayElement<Smi, Smi>(insertCount, 1);
     let originalLength: Smi = cast<Smi>(originalLengthNumber) otherwise Bailout;
     let actualStart: Smi = cast<Smi>(actualStartNumber) otherwise Bailout;
     let actualDeleteCount: Smi =

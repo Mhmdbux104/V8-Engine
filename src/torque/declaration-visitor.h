@@ -53,9 +53,7 @@ class DeclarationVisitor : public FileVisitor {
   void Visit(IdentifierExpression* expr) {}
   void Visit(NumberLiteralExpression* expr) {}
   void Visit(StringLiteralExpression* expr) {}
-  void Visit(CallExpression* expr) {
-    for (Expression* arg : expr->arguments) Visit(arg);
-  }
+  void Visit(CallExpression* expr);
   void Visit(ElementAccessExpression* expr) {
     Visit(expr->array);
     Visit(expr->index);
@@ -188,6 +186,7 @@ class DeclarationVisitor : public FileVisitor {
 
   void Visit(BuiltinDeclaration* decl);
   void Visit(MacroDeclaration* decl);
+  void Visit(GenericDeclaration* decl);
   void Visit(ReturnStatement* stmt);
 
   void Visit(VarDeclarationStatement* stmt) {
