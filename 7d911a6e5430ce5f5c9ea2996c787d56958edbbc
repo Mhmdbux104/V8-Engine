@@ -22,6 +22,30 @@
       "revId": "7d911a6e5430ce5f5c9ea2996c787d56958edbbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd0fbce8_7d0c9ba0",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-04T12:04:40Z",
+      "side": 1,
+      "message": "Both is OK for me. Do what you prefer :)",
+      "parentUuid": "e2c21823_2814f510",
+      "range": {
+        "startLine": 1572,
+        "startChar": 5,
+        "endLine": 1572,
+        "endChar": 36
+      },
+      "revId": "7d911a6e5430ce5f5c9ea2996c787d56958edbbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
