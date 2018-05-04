@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "74bb3297_eea0e6b0",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-05-04T07:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f7c6175_55742c9d",
+      "revId": "e60a3487669039dce0ac7a37b284fb0a4113a93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c160544a_8558d7e6",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "e60a3487669039dce0ac7a37b284fb0a4113a93f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c18b1ea5_11e1040c",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-05-04T07:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c160544a_8558d7e6",
+      "revId": "e60a3487669039dce0ac7a37b284fb0a4113a93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a9555ba0_30203f0e",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-05-04T07:02:30Z",
+      "side": 1,
+      "message": "Yeah, this is a bit annoying... Torque supports a \"if\" protocol that accepts both bool expressions results as well as Macros that take two arguments, return \"never\" and have a True and False label. This is super useful to map predicates like \"BranchIfNumberGreaterThan\" to the shorthand notation \"n1 \u003e n2\". However, since CSA_ASSERT doesn\u0027t support this protocol, it needs to be specially handled here.\n\nAlso, I thought it would be useful to have the expression text from the .tq file show up in the assert Print when it fails, which would not be possible with CSA_ASSERT, which could only contain.",
+      "parentUuid": "dbb8ac58_3154646a",
+      "revId": "e60a3487669039dce0ac7a37b284fb0a4113a93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "77ff7981_0c291e94",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "e60a3487669039dce0ac7a37b284fb0a4113a93f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb73331c_b4a85338",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-05-04T07:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77ff7981_0c291e94",
+      "revId": "e60a3487669039dce0ac7a37b284fb0a4113a93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
