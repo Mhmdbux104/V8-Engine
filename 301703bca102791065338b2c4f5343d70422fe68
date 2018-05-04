@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9151f594_3c8f988b",
+        "filename": "infra/testing/tryserver.v8.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-04T09:03:27Z",
+      "side": 1,
+      "message": "Lots of copying from here:\nhttps://cs.chromium.org/chromium/build/scripts/slave/recipe_modules/v8/builders.py?q\u003dv8/builders.p\u0026sq\u003dpackage:chromium\u0026l\u003d1923\n\nAlso sorted the tests and builders.",
+      "revId": "301703bca102791065338b2c4f5343d70422fe68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
