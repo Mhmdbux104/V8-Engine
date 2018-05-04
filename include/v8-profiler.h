@@ -19,10 +19,9 @@ struct HeapStatsUpdate;
 
 typedef uint32_t SnapshotObjectId;
 
-
 struct CpuProfileDeoptFrame {
   int script_id;
-  size_t position;
+  int position;
 };
 
 }  // namespace v8
