@@ -279,8 +279,8 @@ void ProfilerListener::RecordDeoptInlinedFrames(CodeEntry* entry,
         if (pos_info.position.ScriptOffset() == kNoSourcePosition) continue;
         if (!pos_info.function->script()->IsScript()) continue;
         int script_id = Script::cast(pos_info.function->script())->id();
-        size_t offset = static_cast<size_t>(pos_info.position.ScriptOffset());
-        inlined_frames.push_back(CpuProfileDeoptFrame({script_id, offset}));
+        int offset = pos_info.position.ScriptOffset();
+        inlined_frames.push_back(CpuProfileDeoptFrame{script_id, offset});
       }
       if (!inlined_frames.empty() &&
           !entry->HasDeoptInlinedFramesFor(deopt_id)) {
