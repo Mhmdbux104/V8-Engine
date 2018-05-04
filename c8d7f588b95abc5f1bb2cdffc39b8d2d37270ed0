@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca39a1bd_432138dc",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2530,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-04T08:12:08Z",
+      "side": 1,
+      "message": "nit: Comment is outdated.",
+      "range": {
+        "startLine": 2530,
+        "startChar": 34,
+        "endLine": 2530,
+        "endChar": 44
+      },
+      "revId": "c8d7f588b95abc5f1bb2cdffc39b8d2d37270ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6702843_2d1cb67d",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2533,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-04T08:12:08Z",
+      "side": 1,
+      "message": "nit: Comment is outdated.",
+      "range": {
+        "startLine": 2533,
+        "startChar": 3,
+        "endLine": 2533,
+        "endChar": 34
+      },
+      "revId": "c8d7f588b95abc5f1bb2cdffc39b8d2d37270ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
