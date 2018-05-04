@@ -3469,6 +3469,7 @@ CompilationState::CompilationState(internal::Isolate* isolate, ModuleEnv& env)
       max_background_tasks_(std::max(
           1, std::min(FLAG_wasm_num_compilation_tasks,
                       V8::GetCurrentPlatform()->NumberOfWorkerThreads()))) {
+  printf("tier up: %d\n", FLAG_wasm_tier_up);
   DCHECK_LT(0, max_memory_);
   v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
   v8::Platform* platform = V8::GetCurrentPlatform();

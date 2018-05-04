@@ -179,7 +179,7 @@ constexpr int kElidedFrameSlots = 0;
 #endif
 
 constexpr int kDoubleSizeLog2 = 3;
-constexpr size_t kMaxWasmCodeMemory = 256 * MB;
+constexpr size_t kMaxWasmCodeMemory = 512 * MB;
 
 #if V8_HOST_ARCH_64_BIT
 constexpr int kPointerSizeLog2 = 3;

@@ -339,6 +339,9 @@ NativeModule::NativeModule(uint32_t num_functions, uint32_t num_imports,
       wasm_code_manager_(code_manager),
       can_request_more_memory_(can_request_more),
       use_trap_handler_(env.use_trap_handler) {
+  reinterpret_cast<Isolate*>(wasm_code_manager_->isolate_)
+      ->PrintWithTimestamp("Creating native module: %p\n",
+                           reinterpret_cast<void*>(this));
   VirtualMemory my_mem;
   owned_memory_.push_back(my_mem);
   owned_memory_.back().TakeControl(mem);
@@ -390,6 +393,18 @@ WasmCode* NativeModule::AddOwnedCode(
     size_t handler_table_offset,
     std::unique_ptr<ProtectedInstructions> protected_instructions,
     WasmCode::Tier tier, WasmCode::FlushICache flush_icache) {
+  static size_t total_code = 0;
+  static size_t total_liftoff = 0;
+  static size_t total_turbofan = 0;
+  if (tier == WasmCode::Tier::kLiftoff)
+    ++total_liftoff;
+  else
+    ++total_turbofan;
+  total_code += orig_instructions.size();
+  printf("AddOwnedCode. liftoff: %d; size: %zu; totals: %zu / %zu / %zu\n",
+         tier == WasmCode::Tier::kLiftoff, orig_instructions.size(),
+         total_liftoff, total_turbofan, total_code);
+  fflush(stdout);
   // both allocation and insertion in owned_code_ happen in the same critical
   // section, thus ensuring owned_code_'s elements are rarely if ever moved.
   base::LockGuard<base::Mutex> lock(&allocation_mutex_);
@@ -809,6 +824,17 @@ void NativeModule::ReleaseProtectedInstructions() {
 
 NativeModule::~NativeModule() {
   TRACE_HEAP("Deleting native module: %p\n", reinterpret_cast<void*>(this));
+  reinterpret_cast<Isolate*>(wasm_code_manager_->isolate_)
+      ->PrintWithTimestamp("Deleting native module: %p\n",
+                           reinterpret_cast<void*>(this));
+  size_t s = 0;
+  for (const AddressRange& range : allocated_memory_.ranges()) {
+    reinterpret_cast<Isolate*>(wasm_code_manager_->isolate_)
+        ->PrintWithTimestamp("range: %lu - %lu\n", range.first, range.second);
+    s += range.second - range.first;
+  }
+  reinterpret_cast<Isolate*>(wasm_code_manager_->isolate_)
+      ->PrintWithTimestamp("total: %zu\n", s);
   // Clear the handle at the beginning of destructor to make it robust against
   // potential GCs in the rest of the desctructor.
   if (shared_module_data_ != nullptr) {
