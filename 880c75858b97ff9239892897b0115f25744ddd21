@@ -22,6 +22,30 @@
       "revId": "880c75858b97ff9239892897b0115f25744ddd21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d92bd68e_0eee5503",
+        "filename": "src/base/macros.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-04T15:56:35Z",
+      "side": 1,
+      "message": "Oh. Thanks, fixed :)",
+      "parentUuid": "ae2e7c58_07b26236",
+      "range": {
+        "startLine": 161,
+        "startChar": 18,
+        "endLine": 161,
+        "endChar": 35
+      },
+      "revId": "880c75858b97ff9239892897b0115f25744ddd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
