@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "322cf5cc_e7a706e3",
+        "filename": "src/trap-handler/handler-inside.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-05-04T22:02:23Z",
+      "side": 1,
+      "message": "So I ran into compile problems, but these were all on 32-bit. It\u0027s probably better just not to compile this on 32-bit at all, so I put the #ifdefs back in.",
+      "parentUuid": "5f4b4150_05389392",
+      "revId": "2e18a22eb3bd021aeb2149fca223581b78ab83d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ef19a12_d8723870",
         "filename": "src/trap-handler/handler-outside-win.cc",
         "patchSetId": 6
