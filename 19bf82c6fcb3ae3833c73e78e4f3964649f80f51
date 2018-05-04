@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a4c5bf0_931c70eb",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-04T14:11:44Z",
+      "side": 1,
+      "message": "nit: I would vote to move the {ArgvMode} and {SaveFPRegsMode} into the globals.h file instead of requiring this include here.",
+      "range": {
+        "startLine": 8,
+        "startChar": 9,
+        "endLine": 8,
+        "endChar": 26
+      },
+      "revId": "19bf82c6fcb3ae3833c73e78e4f3964649f80f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34ffbe71_1a763cb3",
+        "filename": "src/code-factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-04T14:11:44Z",
+      "side": 1,
+      "message": "question: Doesn\u0027t that mean that these four versions are completely dead? Can we remove them from the {StringAddFlags} enum?",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 30
+      },
+      "revId": "19bf82c6fcb3ae3833c73e78e4f3964649f80f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0037edf6_96dffae5",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-04T14:11:44Z",
+      "side": 1,
+      "message": "question: I assume this applies to this method as a whole, correct? Lets move the comment up two lines then.",
+      "range": {
+        "startLine": 543,
+        "startChar": 2,
+        "endLine": 543,
+        "endChar": 72
+      },
+      "revId": "19bf82c6fcb3ae3833c73e78e4f3964649f80f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
