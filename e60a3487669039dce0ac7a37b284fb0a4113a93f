@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f7c6175_55742c9d",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-04T05:24:54Z",
+      "side": 1,
+      "message": "Since this is the only use-site of this CSA macro, I also propose removing it on the C++ side (found around builtins-typed-array-gen.h:147)",
+      "revId": "e60a3487669039dce0ac7a37b284fb0a4113a93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
