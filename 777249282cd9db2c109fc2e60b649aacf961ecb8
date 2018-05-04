@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e687325_0134c3b4",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-05-04T13:22:48Z",
+      "side": 1,
+      "message": "This is fine, but you don\u0027t actually need everything that\u0027s supported by TryGetOwnProperty. You know it\u0027s either fast or dictionary (not a special receiver, no interceptor), and the resulting property can\u0027t be an accessor. If / once performance matters this can be made faster by doing exactly what\u0027s required, although more wordy.\n\nAs discussed offline there\u0027s also the alternative of introducing an instance type similar to JS_BOUND_FUNCTION.",
+      "revId": "777249282cd9db2c109fc2e60b649aacf961ecb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
