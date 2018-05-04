@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "1d36506b_c2a466f9",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-04T07:10:35Z",
+      "side": 1,
+      "message": "I see. For the first, someone added CSA_ASSERT_BRANCH recently, but I guess it\u0027s easier to handle in Torque then.\n\n\u003e Also, I thought it would be useful to have the expression text from the .tq file show up in the assert Print when it fails, which would not be possible with CSA_ASSERT, which could only contain.\n\nMakes sense, thanks.",
+      "parentUuid": "a9555ba0_30203f0e",
+      "revId": "e60a3487669039dce0ac7a37b284fb0a4113a93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77ff7981_0c291e94",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 4
