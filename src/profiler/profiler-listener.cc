@@ -16,7 +16,8 @@ namespace v8 {
 namespace internal {
 
 ProfilerListener::ProfilerListener(Isolate* isolate)
-    : isolate_(isolate), function_and_resource_names_(isolate->heap()) {}
+    : isolate_(isolate),
+      function_and_resource_names_(isolate->heap()->HashSeed()) {}
 
 ProfilerListener::~ProfilerListener() = default;
 
