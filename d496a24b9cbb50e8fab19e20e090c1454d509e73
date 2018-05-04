@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9a0dd87_f2c2179f",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-05-04T09:29:54Z",
+      "side": 1,
+      "message": "Nor must it be kErrored.",
+      "revId": "d496a24b9cbb50e8fab19e20e090c1454d509e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9432f90d_3d8699d4",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-05-04T09:29:54Z",
+      "side": 1,
+      "message": "In the kErrored case, code() is the ModuleInfo, not SFI. Anyways, this case should be moved down to the UNREACHABLE.",
+      "range": {
+        "startLine": 286,
+        "startChar": 9,
+        "endLine": 286,
+        "endChar": 17
+      },
+      "revId": "d496a24b9cbb50e8fab19e20e090c1454d509e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "604cee54_8ad9e0a4",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-05-04T09:29:54Z",
+      "side": 1,
+      "message": "Nit: Does the compiler complain without this truly unreachable UNREACHABLE?",
+      "revId": "d496a24b9cbb50e8fab19e20e090c1454d509e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbe92136_dbbaaa36",
+        "filename": "src/objects/module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-05-04T09:29:54Z",
+      "side": 1,
+      "message": "Dito.",
+      "revId": "d496a24b9cbb50e8fab19e20e090c1454d509e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
