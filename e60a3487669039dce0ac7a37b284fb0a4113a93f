@@ -16,6 +16,57 @@
       "revId": "e60a3487669039dce0ac7a37b284fb0a4113a93f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c160544a_8558d7e6",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-04T06:32:46Z",
+      "side": 1,
+      "message": "Nit: DebugBreak is already part of Unreachable: https://cs.chromium.org/chromium/src/v8/src/compiler/code-assembler.cc?l\u003d485\u0026rcl\u003d60da1b2e754e53a2134d56222d95f9c057ec65e0",
+      "revId": "e60a3487669039dce0ac7a37b284fb0a4113a93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbb8ac58_3154646a",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-04T06:32:46Z",
+      "side": 1,
+      "message": "Out of curiosity, why doesn\u0027t this generate a CSA_ASSERT or the underlying CSA::Assert?",
+      "revId": "e60a3487669039dce0ac7a37b284fb0a4113a93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77ff7981_0c291e94",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-04T06:32:46Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "e60a3487669039dce0ac7a37b284fb0a4113a93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
