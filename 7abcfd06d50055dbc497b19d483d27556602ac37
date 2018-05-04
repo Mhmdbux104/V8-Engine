@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a96738a7_4143fa93",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1144939
+      },
+      "writtenOn": "2018-05-04T01:40:20Z",
+      "side": 1,
+      "message": "For this field and for script_id it would be good to add a comment on what value is used for invalid values. Looks like previously it was 0, but now a negative value (-1?) is used?",
+      "revId": "7abcfd06d50055dbc497b19d483d27556602ac37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68dfe927_3ffd6260",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1144939
+      },
+      "writtenOn": "2018-05-04T01:40:20Z",
+      "side": 1,
+      "message": "This can be \"const CpuProfileDeoptInfo\u0026\"?",
+      "revId": "7abcfd06d50055dbc497b19d483d27556602ac37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
