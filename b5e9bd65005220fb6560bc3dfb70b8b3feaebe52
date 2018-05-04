@@ -16,6 +16,24 @@
       "revId": "b5e9bd65005220fb6560bc3dfb70b8b3feaebe52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26c67b4b_9f8cc62d",
+        "filename": "src/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2332,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-04T13:19:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "841db9ab_374631a0",
+      "revId": "b5e9bd65005220fb6560bc3dfb70b8b3feaebe52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
