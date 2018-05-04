@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e26ea2c_f3079339",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-05-04T01:22:28Z",
+      "side": 1,
+      "message": "let\u0027s call it firstNonEmptySourceURL.",
+      "revId": "003f82b94626f590d025b0eca31cd6fd18d7e632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c706eb01_6f27632b",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-05-04T01:22:28Z",
+      "side": 1,
+      "message": "wrap it with {} to be aligned with V8 code style convention.",
+      "revId": "003f82b94626f590d025b0eca31cd6fd18d7e632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
