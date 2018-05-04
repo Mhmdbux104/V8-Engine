@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f62c3364_5f34e1d1",
+        "filename": "src/js/array.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-04T08:49:14Z",
+      "side": 0,
+      "message": "Is this still missing in the new implementation? Let\u0027s also add a test case for this if it doesn\u0027t exist yet.",
+      "revId": "d14bca61b35b5ff3855b1991d37eea3ff6adf9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

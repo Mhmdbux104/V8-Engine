@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1994b3c0_9982c8db",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-04T08:49:14Z",
+      "side": 1,
+      "message": "Nit: Maybe a bit misleading since PrepareElementsForSort also handles dictionary elems in some cases. Is the important distinction that this does not convert to holey?",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56a5241c_9252b24f",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-04T08:49:14Z",
+      "side": 1,
+      "message": "Please give a brief overview of the algorithm somewhere here in a comment.",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ba12d72_6294b012",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-04T08:49:14Z",
+      "side": 1,
+      "message": "Let\u0027s DCHECK that they\u0027re actually sorted just to be safe.",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76bff0bc_a4d827ee",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-04T08:49:14Z",
+      "side": 1,
+      "message": "I\u0027d like to understand fully how HasElement behaves for all sorts of different cases, including accessors and proxies. Does \u0027accessor exists at i\u0027 -\u003e HasElement(receiver, i)? Does HasElement work as expected for proxies?\n\nFrom https://cs.chromium.org/chromium/src/v8/src/objects.cc?l\u003d948\u0026rcl\u003d60da1b2e754e53a2134d56222d95f9c057ec65e0, it looks like yes to both questions.",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "195dc5ff_534a016e",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-04T08:49:14Z",
+      "side": 1,
+      "message": "Please explain the distinction between holes and undefined somewhere.",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "379dee95_612ee282",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-04T08:49:14Z",
+      "side": 1,
+      "message": "Could be \u003c\u003d (no moves to itself)",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b38e6e6_e799d43e",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-04T08:49:14Z",
+      "side": 1,
+      "message": "Do we know why we have that behavior \u0026 what it is?",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cc91164_490d267e",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-04T08:49:14Z",
+      "side": 1,
+      "message": "Nit: maybe a for loop is more natural :)",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "059f5088_310a3da0",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-04T08:49:14Z",
+      "side": 1,
+      "message": "\u0027everything\u0027 and a trailing period here and elsewhere.",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa575790_902256a3",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-04T08:49:14Z",
+      "side": 1,
+      "message": "Camillo, do you know why we don\u0027t convert dict JSArrays to packed? Is it because the elem transition would be illegal? \n\nI tried tracing this back through history but came up blank.. The CL that first introduces that line in git doesn\u0027t have the IsJSArray() condition in the reviewed version: https://crrev.com/92123",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
