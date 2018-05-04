@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c53a5edb_650d96f3",
+        "filename": "src/trap-handler/handler-inside.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2018-05-04T18:47:26Z",
+      "side": 1,
+      "message": "I just noticed that this comment is added, and the type below is changed.  Can you do that in a separate change?",
+      "revId": "2e18a22eb3bd021aeb2149fca223581b78ab83d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ef19a12_d8723870",
         "filename": "src/trap-handler/handler-outside-win.cc",
         "patchSetId": 6
