@@ -22,6 +22,30 @@
       "revId": "ec3345eeb0021c65d04ed2bcca04d16a14d16184",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbb0fdc3_c4cf7e07",
+        "filename": "src/profiler/profiler-listener.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-04T20:56:55Z",
+      "side": 1,
+      "message": "Hmm, interesting. I interpret it differently. Namely the doc says:\n\"Unused parameters that are obvious from context may be omitted:\" followed by an example, e.g.:\nFoo(const Foo\u0026);\n\nActually, in blink land (which follows the same style guide) there\u0027s a code style presubmit check that explicitly wants parameter name for type like Isolate* be omitted. While parameters of integral types still be explicitly specified.\n\nIf you don\u0027t object, I\u0027ll keep it this way as it\u0027s clear what do parameters mean here.",
+      "parentUuid": "e77af03a_739820a8",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 49
+      },
+      "revId": "ec3345eeb0021c65d04ed2bcca04d16a14d16184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
