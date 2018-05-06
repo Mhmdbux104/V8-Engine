@@ -74,6 +74,11 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
   void StringIndexOf(Node* const subject_string, Node* const search_string,
                      Node* const position, std::function<void(Node*)> f_return);
 
+  TNode<JSArray> StringToArray(SloppyTNode<Context> context,
+                               SloppyTNode<String> subject_string,
+                               SloppyTNode<Number> limit_number,
+                               Label* bailout);
+
   Node* IndexOfDollarChar(Node* const context, Node* const string);
 
   void RequireObjectCoercible(Node* const context, Node* const value,

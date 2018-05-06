@@ -1735,6 +1735,75 @@ TF_BUILTIN(StringPrototypeSlice, StringBuiltinsAssembler) {
   args.PopAndReturn(EmptyStringConstant());
 }
 
+TNode<JSArray> StringBuiltinsAssembler::StringToArray(
+    SloppyTNode<Context> context, SloppyTNode<String> subject_string,
+    SloppyTNode<Number> limit_number, Label* bailout) {
+  Label copy_cached_onebyte_chars(this), slow_path(this),
+      allocate_js_array(this);
+
+  TNode<Smi> subject_length = LoadStringLengthAsSmi(subject_string);
+  CSA_ASSERT(this, SmiAbove(subject_length, SmiConstant(0)));
+  TNode<Number> length_number = CAST(NumberMin(subject_length, limit_number));
+  TNode<IntPtrT> length =
+      Signed(ChangeNonnegativeNumberToUintPtr(length_number));
+
+  TVARIABLE(IntPtrT, var_start, IntPtrConstant(0));
+  TNode<FixedArray> elements = AllocateFixedArray(PACKED_ELEMENTS, length);
+  TNode<Int32T> instance_type = LoadInstanceType(subject_string);
+  Branch(IsOneByteStringInstanceType(instance_type), &copy_cached_onebyte_chars,
+         &slow_path);
+
+  // Try to use cached one byte characters.
+  BIND(&copy_cached_onebyte_chars);
+  {
+    GotoIfForceSlowPath(&slow_path);
+
+    ToDirectStringAssembler to_direct(state(), subject_string);
+    to_direct.TryToDirect(bailout);
+    Node* const string_data = to_direct.PointerToData(bailout);
+    Node* const cache = LoadRoot(Heap::kSingleCharacterStringCacheRootIndex);
+
+    VariableList vars({&var_start}, zone());
+    BuildFastLoop(vars, IntPtrConstant(0), length,
+                  [&](Node* index) {
+                    TNode<Int32T> char_code = UncheckedCast<Int32T>(
+                        Load(MachineType::Uint8(), string_data, index));
+                    Node* code_index = ChangeUint32ToWord(char_code);
+                    TNode<Object> entry =
+                        LoadFixedArrayElement(cache, code_index);
+
+                    // If we cannot find a char in the cache, go to the slow
+                    // path and start the loop from the current index.
+                    var_start = UncheckedCast<IntPtrT>(index);
+                    GotoIf(IsUndefined(entry), &slow_path);
+
+                    StoreFixedArrayElement(elements, index, entry);
+                  },
+                  1, ParameterMode::INTPTR_PARAMETERS, IndexAdvanceMode::kPost);
+    Goto(&allocate_js_array);
+  }
+
+  BIND(&slow_path);
+  BuildFastLoop(var_start.value(), length,
+                [&](Node* index) {
+                  TNode<Int32T> char_code =
+                      StringCharCodeAt(subject_string, index);
+                  TNode<String> result = StringFromSingleCharCode(char_code);
+                  StoreFixedArrayElement(elements, index, result);
+                },
+                1, ParameterMode::INTPTR_PARAMETERS, IndexAdvanceMode::kPost);
+  Goto(&allocate_js_array);
+
+  BIND(&allocate_js_array);
+  TNode<Map> const array_map = LoadJSArrayElementsMap(PACKED_ELEMENTS, context);
+  TNode<JSArray> result_array =
+      CAST(AllocateUninitializedJSArrayWithoutElements(
+          array_map, SmiTag(length), nullptr));
+  StoreObjectField(result_array, JSObject::kElementsOffset, elements);
+
+  return result_array;
+}
+
 // ES6 section 21.1.3.19 String.prototype.split ( separator, limit )
 TF_BUILTIN(StringPrototypeSplit, StringBuiltinsAssembler) {
   const int kSeparatorArg = 0;
@@ -1817,13 +1886,36 @@ TF_BUILTIN(StringPrototypeSplit, StringBuiltinsAssembler) {
 
   // If the separator string is empty then return the elements in the subject.
   {
-    Label next(this);
+    Label next(this), call_runtime(this, Label::kDeferred),
+        return_empty_array(this);
     GotoIfNot(SmiEqual(LoadStringLengthAsSmi(separator_string), SmiConstant(0)),
               &next);
 
-    Node* const result = CallRuntime(Runtime::kStringToArray, context,
-                                     subject_string, limit_number);
-    args.PopAndReturn(result);
+    TNode<Smi> subject_length = LoadStringLengthAsSmi(subject_string);
+    GotoIf(SmiEqual(subject_length, SmiConstant(0)), &return_empty_array);
+
+    TNode<Int32T> const subject_instance_type =
+        LoadInstanceType(subject_string);
+    GotoIf(IsConsStringInstanceType(subject_instance_type), &call_runtime);
+    args.PopAndReturn(
+        StringToArray(context, subject_string, limit_number, &call_runtime));
+
+    BIND(&call_runtime);
+    {
+      TNode<JSArray> result = CAST(CallRuntime(Runtime::kStringToArray, context,
+                                               subject_string, limit_number));
+      args.PopAndReturn(result);
+    }
+
+    BIND(&return_empty_array);
+    {
+      TNode<Map> const array_map =
+          LoadJSArrayElementsMap(PACKED_ELEMENTS, context);
+      TNode<JSArray> result =
+          CAST(AllocateJSArray(GetInitialFastElementsKind(), array_map,
+                               SmiConstant(0), SmiConstant(0)));
+      args.PopAndReturn(result);
+    }
 
     BIND(&next);
   }
