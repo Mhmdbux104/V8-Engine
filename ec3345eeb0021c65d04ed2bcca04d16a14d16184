@@ -46,6 +46,30 @@
       "revId": "ec3345eeb0021c65d04ed2bcca04d16a14d16184",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84bbee02_e5e66233",
+        "filename": "src/profiler/profiler-listener.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-07T07:31:35Z",
+      "side": 1,
+      "message": "OK, fine by me",
+      "parentUuid": "dbb0fdc3_c4cf7e07",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 49
+      },
+      "revId": "ec3345eeb0021c65d04ed2bcca04d16a14d16184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
