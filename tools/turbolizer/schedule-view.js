@@ -11,51 +11,95 @@ class ScheduleView extends TextView {
     let BLOCK_STYLE = {
       css: 'tag'
     };
+    const BLOCK_HEADER_COMMENT_STYLE = {
+      css: ['com', 'block']
+    };
     const BLOCK_HEADER_STYLE = {
-      css: 'com',
-      block_id: -1,
-      location: function(text) {
+      css: ['com', 'block'],
+      blockId: function (text) {
         let matches = /\d+/.exec(text);
         if (!matches) return undefined;
         BLOCK_HEADER_STYLE.block_id = Number(matches[0]);
-        return {
-          block_id: BLOCK_HEADER_STYLE.block_id
-        };
+        return BLOCK_HEADER_STYLE.block_id;
       },
+      linkHandler: function (text) {
+        let matches = /\d+/.exec(text);
+        if (!matches) return undefined;
+        const blockId = matches[0];
+        return function (e) {
+          e.stopPropagation();
+          if (!e.shiftKey) {
+            view.blockSelectionHandler.clear();
+          }
+          view.blockSelectionHandler.select([blockId], true);
+        };
+      }
     };
     const BLOCK_LINK_STYLE = {
-      css: 'tag',
-      link: function(text) {
-        let id = Number(text.substr(1));
-        view.select(function(location) { return location.block_id == id; }, true, true);
+      css: ['com', 'block'],
+      blockId: function (text) {
+        let matches = /\d+/.exec(text);
+        if (!matches) return undefined;
+        return Number(matches[0]);
+      },
+      linkHandler: function (text) {
+        const blockId = text.substr(1);
+        return function (e) {
+          e.stopPropagation();
+          if (!e.shiftKey) {
+            view.blockSelectionHandler.clear();
+          }
+          view.blockSelectionHandler.select([blockId], true);
+        };
       }
     };
     const ID_STYLE = {
       css: 'tag',
-      location: function(text) {
-        let matches = /\d+/.exec(text);
-        return {
-          node_id: Number(matches[0]),
-          block_id: BLOCK_HEADER_STYLE.block_id
+      linkHandler: function (text) {
+        const matches = /\d+/.exec(text);
+        if (!matches) return undefined;
+        const id = matches[0];
+        return function (e) {
+          e.stopPropagation();
+          if (!e.shiftKey) {
+            view.selectionHandler.clear();
+          }
+          view.selectionHandler.select([id], true);
         };
       },
+      nodeId: function (text) {
+        const matches = /\d+/.exec(text);
+        if (!matches) return undefined;
+        return matches[0];
+      },
+      assignBlockId: function () {
+        return BLOCK_HEADER_STYLE.block_id;
+      }
     };
     const ID_LINK_STYLE = {
       css: 'tag',
-      link: function(text) {
-        let id = Number(text);
-        view.select(function(location) { return location.node_id == id; }, true, true);
+      linkHandler: function (text) {
+        const matches = /\d+/.exec(text);
+        if (!matches) return undefined;
+        const id = matches[0];
+        return function (e) {
+          e.stopPropagation();
+          if (!e.shiftKey) {
+            view.selectionHandler.clear();
+          }
+          view.selectionHandler.select([id], true);
+        };
+      },
+      nodeId: function (text) {
+        const matches = /\d+/.exec(text);
+        if (!matches) return undefined;
+        return matches[0];
       }
     };
-    const NODE_STYLE = { css: 'kwd' };
-    const GOTO_STYLE = { css: 'kwd',
+    const NODE_STYLE = { css: 'pln' };
+    const GOTO_STYLE = {
+      css: 'kwd',
       goto_id: -2,
-      location: function(text) {
-        return {
-          node_id: GOTO_STYLE.goto_id--,
-          block_id: BLOCK_HEADER_STYLE.block_id
-        };
-      }
     }
     const ARROW_STYLE = { css: 'kwd' };
     let patterns = [
@@ -67,12 +111,12 @@ class ScheduleView extends TextView {
       ],
       [
         [/^ +/, null],
-        [/^\(deferred\)/, BLOCK_HEADER_STYLE],
+        [/^\(deferred\)/, BLOCK_HEADER_COMMENT_STYLE],
         [/^B\d+/, BLOCK_LINK_STYLE],
         [/^<-/, ARROW_STYLE],
         [/^->/, ARROW_STYLE],
         [/^,/, null],
-        [/^---/, BLOCK_HEADER_STYLE, -1]
+        [/^---/, BLOCK_HEADER_COMMENT_STYLE, -1]
       ],
       // Parse opcode including []
       [
@@ -108,21 +152,12 @@ class ScheduleView extends TextView {
   initializeContent(data, rememberedSelection) {
     super.initializeContent(data, rememberedSelection);
     var graph = this;
-    var locations = [];
-    for (var id of rememberedSelection) {
-      locations.push({ node_id : id });
+    if (rememberedSelection) {
+      this.selectionHandler.select(rememberedSelection, true);
     }
-    this.selectLocations(locations, true, true);
   }
 
   detachSelection() {
-    var selection = this.selection.detachSelection();
-    var s = new Set();
-    for (var i of selection) {
-      if (i.location.node_id != undefined && i.location.node_id > 0) {
-        s.add(i.location.node_id);
-      }
-    };
-    return s;
+    return this.selection.detachSelection();
   }
 }

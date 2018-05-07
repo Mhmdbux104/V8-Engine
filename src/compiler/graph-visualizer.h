@@ -6,6 +6,7 @@
 #define V8_COMPILER_GRAPH_VISUALIZER_H_
 
 #include <stdio.h>
+#include <fstream>  // NOLINT(readability/streams)
 #include <iosfwd>
 #include <memory>
 
@@ -15,7 +16,8 @@ namespace v8 {
 namespace internal {
 
 class OptimizedCompilationInfo;
-
+class SharedFunctionInfo;
+class SourcePosition;
 namespace compiler {
 
 class Graph;
@@ -24,6 +26,51 @@ class RegisterAllocationData;
 class Schedule;
 class SourcePositionTable;
 
+// A wrapper for an ostream to indicate that the output format
+// should be turbofan graph JSON.
+class TurboJsonStream {
+ public:
+  explicit TurboJsonStream(std::ostream& out) : out_(&out) {}
+
+  template <class T>
+  TurboJsonStream& operator<<(T&& x) {
+    *out_ << std::forward<T>(x);
+    return *this;
+  }
+
+  TurboJsonStream& operator<<(std::ostream& (*manip)(std::ostream&)) {
+    *out_ << manip;
+    return *this;
+  }
+
+  std::ostream& out() { return *out_; }
+
+ protected:
+  TurboJsonStream() : out_(nullptr) {}
+  void set_out(std::ostream* out) { out_ = out; }
+
+ private:
+  std::ostream* out_;
+};
+
+struct TurboJsonFile : public TurboJsonStream {
+  TurboJsonFile(OptimizedCompilationInfo* info, std::ios_base::openmode mode);
+
+ private:
+  std::ofstream file_;
+};
+
+TurboJsonStream& operator<<(TurboJsonStream& out, const SourcePosition& pos);
+
+void PrintAllSourceWithPositions(TurboJsonStream& os,
+                                 OptimizedCompilationInfo* info,
+                                 Isolate* isolate);
+
+void PrintFunctionSource(TurboJsonStream& os, int source_id,
+                         std::unique_ptr<char[]> function_name,
+                         Handle<Script> script, Isolate* isolate,
+                         Handle<SharedFunctionInfo> shared,
+                         bool with_key = false);
 std::unique_ptr<char[]> GetVisualizerLogFileName(OptimizedCompilationInfo* info,
                                                  const char* phase,
                                                  const char* suffix);
