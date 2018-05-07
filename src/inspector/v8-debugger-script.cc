@@ -137,10 +137,6 @@ class ActualScript : public V8DebuggerScript {
 
     USE(script->ContextId().To(&m_executionContextId));
 
-    if (script->Source().ToLocal(&tmp)) {
-      m_source = toProtocolString(tmp);
-    }
-
     m_isModule = script->IsModule();
 
     m_script.Reset(m_isolate, script);
@@ -150,7 +146,12 @@ class ActualScript : public V8DebuggerScript {
   bool isLiveEdit() const override { return m_isLiveEdit; }
   bool isModule() const override { return m_isModule; }
 
-  const String16& source() const override { return m_source; }
+  String16 source() const override {
+    v8::HandleScope scope(m_isolate);
+    v8::Local<v8::String> v8Source;
+    if (!script()->Source().ToLocal(&v8Source)) return String16();
+    return toProtocolString(v8Source);
+  }
   int startLine() const override { return m_startLine; }
   int startColumn() const override { return m_startColumn; }
   int endLine() const override { return m_endLine; }
@@ -175,7 +176,6 @@ class ActualScript : public V8DebuggerScript {
       return;
     }
     if (preview) return;
-    m_source = newSource;
     m_hash = String16();
   }
 
@@ -262,7 +262,6 @@ class ActualScript : public V8DebuggerScript {
   String16 m_sourceMappingURL;
   bool m_isLiveEdit = false;
   bool m_isModule = false;
-  String16 m_source;
   mutable String16 m_hash;
   int m_startLine = 0;
   int m_startColumn = 0;
@@ -292,7 +291,7 @@ class WasmVirtualScript : public V8DebuggerScript {
   void setSourceMappingURL(const String16&) override {}
   void setSource(const String16&, bool, bool*) override { UNREACHABLE(); }
   bool isSourceLoadedLazily() const override { return true; }
-  const String16& source() const override {
+  String16 source() const override {
     return m_wasmTranslation->GetSource(m_id, m_functionIndex);
   }
   int startLine() const override {
