@@ -16,6 +16,24 @@
       "revId": "96186c4f1a9a05bc4f2b4fde7739f20b9ee6d10c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8d99597_912dc0b3",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-07T14:26:38Z",
+      "side": 0,
+      "message": "Yeah 15% is probably too much, I\u0027ll leave it there.",
+      "parentUuid": "40889385_e06abc21",
+      "revId": "96186c4f1a9a05bc4f2b4fde7739f20b9ee6d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
