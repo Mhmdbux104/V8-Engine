@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1e2ee7f2_ed70566a",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-07T15:42:09Z",
+      "side": 1,
+      "message": "Done. Went with \"exported_function_data\" instead.",
+      "parentUuid": "20dd86b5_b169cb25",
+      "revId": "481bc1232b3b5cabd7bc1140f28fc97ecb86bfe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4eba8c24_e40e5857",
         "filename": "src/objects/shared-function-info.h",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "481bc1232b3b5cabd7bc1140f28fc97ecb86bfe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b235cc11_3b9a333a",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-07T15:42:09Z",
+      "side": 1,
+      "message": "Done. Same for the accessors below.",
+      "parentUuid": "4eba8c24_e40e5857",
+      "revId": "481bc1232b3b5cabd7bc1140f28fc97ecb86bfe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
