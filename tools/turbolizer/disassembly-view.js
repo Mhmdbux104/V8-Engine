@@ -17,10 +17,7 @@ class DisassemblyView extends TextView {
       }
     };
     let ADDRESS_LINK_STYLE = {
-      css: 'tag',
-      link: function(text) {
-        view.select(function(location) { return location.address == text; }, true, true);
-      }
+      css: 'tag'
     };
     let UNCLASSIFIED_STYLE = {
       css: 'com'
@@ -39,30 +36,27 @@ class DisassemblyView extends TextView {
     };
     let OPCODE_STYLE = {
       css: 'kwd',
-      location: function(text) {
-        if (BLOCK_HEADER_STYLE.block_id != undefined) {
-          return {
-            address: ADDRESS_STYLE.last_address,
-            block_id: BLOCK_HEADER_STYLE.block_id
-          };
-        } else {
-          return {
-            address: ADDRESS_STYLE.last_address
-          };
-        }
-      }
     };
     const BLOCK_HEADER_STYLE = {
-      css: 'com',
-      block_id: -1,
-      location: function(text) {
+      css: ['com', 'block'],
+      blockId: function(text) {
         let matches = /\d+/.exec(text);
         if (!matches) return undefined;
         BLOCK_HEADER_STYLE.block_id = Number(matches[0]);
-        return {
-          block_id: BLOCK_HEADER_STYLE.block_id
-        };
+        return BLOCK_HEADER_STYLE.block_id;
       },
+      linkHandler: function (text) {
+        let matches = /\d+/.exec(text);
+        if (!matches) return undefined;
+        const blockId = matches[0];
+        return function (e) {
+          e.stopPropagation();
+          if (!e.shiftKey) {
+            view.selectionHandler.clear();
+          }
+          view.blockSelectionHandler.select(blockId, true);
+        };
+      }
     };
     const SOURCE_POSITION_HEADER_STYLE = {
       css: 'com',
@@ -119,36 +113,6 @@ class DisassemblyView extends TextView {
     view.setPatterns(patterns);
   }
 
-  lineLocation(li) {
-    let view = this;
-    let result = undefined;
-    for (let i = 0; i < li.children.length; ++i) {
-      let fragment = li.children[i];
-      let location = fragment.location;
-      if (location != null) {
-        if (location.block_id != undefined) {
-          if (result === undefined) result = {};
-          result.block_id = location.block_id;
-        }
-        if (location.address != undefined) {
-          if (result === undefined) result = {};
-          result.address = location.address;
-        }
-        if (location.pos_start != undefined && location.pos_end != undefined) {
-          if (result === undefined) result = {};
-          result.pos_start = location.pos_start;
-          result.pos_end = location.pos_end;
-        }
-        else if (view.pos_start != -1) {
-          if (result === undefined) result = {};
-          result.pos_start = view.pos_start;
-          result.pos_end = result.pos_start + 1;
-        }
-      }
-    }
-    return result;
-  }
-
   initializeContent(data, rememberedSelection) {
     this.data = data;
     super.initializeContent(data, rememberedSelection);
@@ -164,7 +128,7 @@ class DisassemblyView extends TextView {
     // Comment lines for line 0 include sourcePosition already, only need to
     // add sourcePosition for lines > 0.
     view.pos_lines[0] = sourcePosition;
-    if (sourceText != "") {
+    if (sourceText && sourceText != "") {
       let base = sourcePosition;
       let current = 0;
       let source_lines = sourceText.split("\n");
