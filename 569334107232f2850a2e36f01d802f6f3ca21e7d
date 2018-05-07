@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cc71a5d_9847be34",
+        "filename": "src/profiler/strings-storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-07T07:06:07Z",
+      "side": 1,
+      "message": "Can\u0027t we just drop these? (in any case, separate CL)",
+      "revId": "569334107232f2850a2e36f01d802f6f3ca21e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba7c7d74_e4dc4060",
+        "filename": "src/profiler/strings-storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-07T07:06:07Z",
+      "side": 1,
+      "message": "I guess we still agree that this is a terrible API :P",
+      "revId": "569334107232f2850a2e36f01d802f6f3ca21e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "246d2943_847dfdd1",
+        "filename": "test/unittests/strings-storage-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-07T07:06:07Z",
+      "side": 1,
+      "message": "We should add this helper on TestWithIsolate at some point.",
+      "revId": "569334107232f2850a2e36f01d802f6f3ca21e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad2f0140_dd092a18",
+        "filename": "test/unittests/strings-storage-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-07T07:06:07Z",
+      "side": 1,
+      "message": "I know you just stopped adding more tests here just because there is no qrize in english.",
+      "revId": "569334107232f2850a2e36f01d802f6f3ca21e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
