@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ae0515f_e2b2e122",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-07T09:57:47Z",
+      "side": 0,
+      "message": "I dropped the examples, now that we have so many real configs that serve as examples.",
+      "revId": "9fb02b526f1cd3b859a530a01adb08bc0d089f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
