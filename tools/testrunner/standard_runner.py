@@ -33,7 +33,7 @@ MORE_VARIANTS = [
   "stress",
   "stress_background_compile",
   "stress_incremental_marking",
-  "wasm_traps",
+  "no_wasm_traps",
 ]
 
 VARIANT_ALIASES = {
