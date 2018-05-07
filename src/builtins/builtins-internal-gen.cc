@@ -949,7 +949,7 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
             LoadObjectField(microtask, CallbackTask::kDataOffset);
 
         // If this turns out to become a bottleneck because of the calls
-        // to C++ via CEntryStub, we can choose to speed them up using a
+        // to C++ via CEntry, we can choose to speed them up using a
         // similar mechanism that we use for the CallApiFunction stub,
         // except that calling the MicrotaskCallback is even easier, since
         // it doesn't accept any tagged parameters, doesn't return a value
@@ -1080,6 +1080,58 @@ TF_BUILTIN(AbortJS, CodeStubAssembler) {
   Node* message = Parameter(Descriptor::kObject);
   Node* reason = SmiConstant(0);
   TailCallRuntime(Runtime::kAbortJS, reason, message);
+}
+
+void Builtins::Generate_CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit(
+    MacroAssembler* masm) {
+  Generate_CEntry(masm, 1, kDontSaveFPRegs, kArgvOnStack, false);
+}
+
+void Builtins::Generate_CEntry_Return1_DontSaveFPRegs_ArgvOnStack_BuiltinExit(
+    MacroAssembler* masm) {
+  Generate_CEntry(masm, 1, kDontSaveFPRegs, kArgvOnStack, true);
+}
+
+void Builtins::
+    Generate_CEntry_Return1_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit(
+        MacroAssembler* masm) {
+  Generate_CEntry(masm, 1, kDontSaveFPRegs, kArgvInRegister, false);
+}
+
+void Builtins::Generate_CEntry_Return1_SaveFPRegs_ArgvOnStack_NoBuiltinExit(
+    MacroAssembler* masm) {
+  Generate_CEntry(masm, 1, kSaveFPRegs, kArgvOnStack, false);
+}
+
+void Builtins::Generate_CEntry_Return1_SaveFPRegs_ArgvOnStack_BuiltinExit(
+    MacroAssembler* masm) {
+  Generate_CEntry(masm, 1, kSaveFPRegs, kArgvOnStack, true);
+}
+
+void Builtins::Generate_CEntry_Return2_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit(
+    MacroAssembler* masm) {
+  Generate_CEntry(masm, 2, kDontSaveFPRegs, kArgvOnStack, false);
+}
+
+void Builtins::Generate_CEntry_Return2_DontSaveFPRegs_ArgvOnStack_BuiltinExit(
+    MacroAssembler* masm) {
+  Generate_CEntry(masm, 2, kDontSaveFPRegs, kArgvOnStack, true);
+}
+
+void Builtins::
+    Generate_CEntry_Return2_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit(
+        MacroAssembler* masm) {
+  Generate_CEntry(masm, 2, kDontSaveFPRegs, kArgvInRegister, false);
+}
+
+void Builtins::Generate_CEntry_Return2_SaveFPRegs_ArgvOnStack_NoBuiltinExit(
+    MacroAssembler* masm) {
+  Generate_CEntry(masm, 2, kSaveFPRegs, kArgvOnStack, false);
+}
+
+void Builtins::Generate_CEntry_Return2_SaveFPRegs_ArgvOnStack_BuiltinExit(
+    MacroAssembler* masm) {
+  Generate_CEntry(masm, 2, kSaveFPRegs, kArgvOnStack, true);
 }
 
 }  // namespace internal

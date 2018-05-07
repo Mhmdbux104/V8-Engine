@@ -2604,7 +2604,7 @@ void Heap::CreateFixedStubs() {
   CodeStub::GenerateStubsAheadOfTime(isolate());
 
   // MacroAssembler::Abort calls (usually enabled with --debug-code) depend on
-  // CEntryStub, so we need to call GenerateStubsAheadOfTime before JSEntryStub
+  // CEntry, so we need to call GenerateStubsAheadOfTime before JSEntryStub
   // is created.
 
   // gcc-4.4 has problem generating correct code of following snippet:
