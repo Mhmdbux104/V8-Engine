@@ -16,6 +16,24 @@
       "revId": "d14bca61b35b5ff3855b1991d37eea3ff6adf9e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc485adb_dd88defc",
+        "filename": "src/js/array.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-07T11:55:25Z",
+      "side": 0,
+      "message": "As discussed offline: Other browsers no longer do this, so we stop masking prototype indices. Added a test case that checks this for this CL as well as the code path that converts dictionary to holey elements.",
+      "parentUuid": "f62c3364_5f34e1d1",
+      "revId": "d14bca61b35b5ff3855b1991d37eea3ff6adf9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

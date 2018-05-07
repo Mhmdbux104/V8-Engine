@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cde4e37d_0816b098",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-07T11:55:25Z",
+      "side": 1,
+      "message": "Clarified it a bit.",
+      "parentUuid": "1994b3c0_9982c8db",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56a5241c_9252b24f",
         "filename": "src/runtime/runtime-array.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8efb8677_168c5666",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-07T11:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56a5241c_9252b24f",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7fc8d33f_c735378f",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-07T11:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "724f4c68_7b3699b8",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ba12d72_6294b012",
         "filename": "src/runtime/runtime-array.cc",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7766f98b_4795d825",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-07T11:55:25Z",
+      "side": 1,
+      "message": "Done where keys are collected, since keys is sorted for Proxies by construction.",
+      "parentUuid": "2ba12d72_6294b012",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "9aa7ebc3_c9390650",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-07T11:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "195dc5ff_534a016e",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "379dee95_612ee282",
         "filename": "src/runtime/runtime-array.cc",
         "patchSetId": 3
@@ -118,6 +208,24 @@
       "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63eb57be_959d2605",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-07T11:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "379dee95_612ee282",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "802d47bf_fd0b10c7",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-07T11:55:25Z",
+      "side": 1,
+      "message": "The JS fallback only \u0027swaps\u0027 elements. If an non-extensible object contains undefined\u0027s but is still \"packed\" regarding array indices, sort will still work.\n\nIf array[key] gets deleted here, but is later set to \"undefined\", that set operation would throw a \"non-extensible exception\". Added a comment explaining this.",
+      "parentUuid": "6b38e6e6_e799d43e",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cc91164_490d267e",
         "filename": "src/runtime/runtime-array.cc",
         "patchSetId": 3
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "8acb7a5e_f9a4af17",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-07T11:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cc91164_490d267e",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "059f5088_310a3da0",
         "filename": "src/runtime/runtime-array.cc",
         "patchSetId": 3
@@ -169,6 +313,24 @@
       "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4fe5c85_328eb9b6",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-07T11:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "059f5088_310a3da0",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -204,6 +366,24 @@
       "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee527de3_d78506e5",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-07T11:55:25Z",
+      "side": 1,
+      "message": "As discussed offline: Will remove this check in a separate small CL and see what happens on all the bots independently from this CL.",
+      "parentUuid": "831569aa_78b6405b",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
