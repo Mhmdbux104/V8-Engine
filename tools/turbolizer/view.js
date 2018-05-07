@@ -7,7 +7,7 @@
 class View {
   constructor(id, broker) {
     this.divElement = d3.select("#" + id);
-    this.divNode = this.divElement[0][0];
+    this.divNode = this.divElement.node();
     this.parentNode = this.divNode.parentNode;
   }
 
@@ -16,7 +16,7 @@ class View {
   }
 
   show(data, rememberedSelection) {
-    this.parentNode.appendChild(this.divElement[0][0]);
+    this.parentNode.appendChild(this.divElement.node());
     this.initializeContent(data, rememberedSelection);
     this.divElement.attr(VISIBILITY, 'visible');
   }
