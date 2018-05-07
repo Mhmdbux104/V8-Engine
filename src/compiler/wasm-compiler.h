@@ -150,6 +150,7 @@ typedef ZoneVector<Node*> NodeVector;
 class WasmGraphBuilder {
  public:
   enum EnforceBoundsCheck : bool { kNeedsBoundsCheck, kCanOmitBoundsCheck };
+  enum UseRetpoline : bool { kRetpoline, kNoRetpoline };
 
   WasmGraphBuilder(wasm::ModuleEnv* env, Zone* zone, JSGraph* graph,
                    Handle<Code> centry_stub, Handle<Oddball> anyref_null,
@@ -387,9 +388,8 @@ class WasmGraphBuilder {
   template <typename... Args>
   Node* BuildCCall(MachineSignature* sig, Node* function, Args... args);
   Node* BuildWasmCall(wasm::FunctionSig* sig, Node** args, Node*** rets,
-                      wasm::WasmCodePosition position,
-                      Node* instance_node = nullptr,
-                      bool use_retpoline = false);
+                      wasm::WasmCodePosition position, Node* instance_node,
+                      UseRetpoline use_retpoline);
 
   Node* BuildF32CopySign(Node* left, Node* right);
   Node* BuildF64CopySign(Node* left, Node* right);
