@@ -47,6 +47,11 @@ class ArrayBufferCollector::FreeingTask final : public CancelableTask {
 };
 
 void ArrayBufferCollector::FreeAllocationsOnBackgroundThread() {
+  // ArrayBuffers can only be found in the New and Old Spaces.
+  heap_->new_space()->AccountBackingStoreBytesConcurrentlyFreed();
+  heap_->old_space()->AccountBackingStoreBytesConcurrentlyFreed();
+
+  // TODO(wez): Remove backing-store from external memory accounting.
   heap_->account_external_memory_concurrently_freed();
   if (!heap_->IsTearingDown() && FLAG_concurrent_array_buffer_freeing) {
     V8::GetCurrentPlatform()->CallOnWorkerThread(
