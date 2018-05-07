@@ -80,7 +80,7 @@ class MetaBuildWrapper(object):
       subp.add_argument('-b', '--builder',
                         help='builder name to look up config from')
       subp.add_argument('-m', '--master',
-                        help='master name to look up config from')
+                        help='Deprecated. All builders are flattened.')
       subp.add_argument('-c', '--config',
                         help='configuration to analyze')
       subp.add_argument('--phase',
@@ -232,6 +232,7 @@ class MetaBuildWrapper(object):
     subp.set_defaults(func=self.CmdHelp)
 
     self.args = parser.parse_args(argv)
+    self.args.master = 'dummy_master'
 
   def DumpInputFiles(self):
 
@@ -557,7 +558,9 @@ class MetaBuildWrapper(object):
 
     self.configs = contents['configs']
     self.luci_tryservers = contents.get('luci_tryservers', {})
-    self.masters = contents['masters']
+    # TODO(machenbach): Nesting with masters is deprecated. Wrap with a dummy to
+    # support existing code paths.
+    self.masters = {'dummy_master': contents['builders']}
     self.mixins = contents['mixins']
 
   def ReadIsolateMap(self):
