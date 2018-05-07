@@ -489,13 +489,7 @@ Type Typer::Visitor::ToPrimitive(Type type, Typer* t) {
 }
 
 Type Typer::Visitor::ToBoolean(Type type, Typer* t) {
-  if (type.Is(Type::Boolean())) return type;
-  if (type.Is(t->falsish_)) return t->singleton_false_;
-  if (type.Is(t->truish_)) return t->singleton_true_;
-  if (type.Is(Type::Number())) {
-    return t->operation_typer()->NumberToBoolean(type);
-  }
-  return Type::Boolean();
+  return t->operation_typer()->ToBoolean(type);
 }
 
 
