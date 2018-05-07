@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01577f4b_5d1ecd78",
+        "filename": "src/heap/array-buffer-tracker-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-07T15:47:36Z",
+      "side": 1,
+      "message": "Can we add a basic DCHECK which compares against the space number right away? Same below.",
+      "revId": "9b38e64a39a086437d28e47ff938c55a2b4a7b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d39d2c0f_38f5c036",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-07T15:47:36Z",
+      "side": 1,
+      "message": "How about calling this external_backing_store_bytes_ to make it clear that these are off-heap backing stores. We have many on-heap backing stores for other object types.",
+      "range": {
+        "startLine": 1020,
+        "startChar": 11,
+        "endLine": 1020,
+        "endChar": 31
+      },
+      "revId": "9b38e64a39a086437d28e47ff938c55a2b4a7b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45e93142_51c0b384",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-07T15:47:36Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 1021,
+        "startChar": 31,
+        "endLine": 1021,
+        "endChar": 70
+      },
+      "revId": "9b38e64a39a086437d28e47ff938c55a2b4a7b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
