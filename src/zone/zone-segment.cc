@@ -4,10 +4,14 @@
 
 #include "src/zone/zone-segment.h"
 
+#include "src/msan.h"
+
 namespace v8 {
 namespace internal {
 
 void Segment::ZapContents() {
+  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(reinterpret_cast<void*>(start()),
+                                      capacity());
 #ifdef DEBUG
   memset(reinterpret_cast<void*>(start()), kZapDeadByte, capacity());
 #endif
