@@ -46,6 +46,30 @@
       "revId": "0548120d671438b67b62df5df636dc2571281f54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d48a2fd_08b14e3b",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-07T13:34:23Z",
+      "side": 1,
+      "message": "My reason is that this follows the typical \"min \u003c x \u003c max\" mathematical notation for a bounds check. Reading the expanded version of \"!(min \u003e x \u003e max)\" causes a seg-fault in my brain. :D",
+      "parentUuid": "9959f5d3_3eec0add",
+      "range": {
+        "startLine": 1018,
+        "startChar": 0,
+        "endLine": 1019,
+        "endChar": 31
+      },
+      "revId": "0548120d671438b67b62df5df636dc2571281f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
