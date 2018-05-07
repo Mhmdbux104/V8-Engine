@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6dfe0eab_026cceba",
+        "filename": "src/heap/array-buffer-tracker-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-05-07T15:55:45Z",
+      "side": 1,
+      "message": "This one would need to go in LocalArrayBufferTracker::Add to be correct. Otherwise, we miss out on buffers that are moved from one page to another (through LocalArrayBufferTracker::Process).\n\nHopefully that is not too slow.",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 40
+      },
+      "revId": "9b38e64a39a086437d28e47ff938c55a2b4a7b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01577f4b_5d1ecd78",
         "filename": "src/heap/array-buffer-tracker-inl.h",
         "patchSetId": 1
@@ -13,6 +36,29 @@
       "writtenOn": "2018-05-07T15:47:36Z",
       "side": 1,
       "message": "Can we add a basic DCHECK which compares against the space number right away? Same below.",
+      "revId": "9b38e64a39a086437d28e47ff938c55a2b4a7b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f2513d6_1888f8ce",
+        "filename": "src/heap/array-buffer-tracker-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-05-07T15:55:45Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 105,
+        "startChar": 10,
+        "endLine": 105,
+        "endChar": 13
+      },
       "revId": "9b38e64a39a086437d28e47ff938c55a2b4a7b62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -58,6 +104,29 @@
         "startChar": 31,
         "endLine": 1021,
         "endChar": 70
+      },
+      "revId": "9b38e64a39a086437d28e47ff938c55a2b4a7b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a077a527_9482d4e1",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-05-07T15:55:45Z",
+      "side": 1,
+      "message": "from_space_.BackingStoreBytes() should always be 0 when we call this one.\n\nDuring GC this is not the case but during GC we are anyways in an intermediate state (because ::Process only updates a page after fully processing it).",
+      "range": {
+        "startLine": 2645,
+        "startChar": 11,
+        "endLine": 2645,
+        "endChar": 28
       },
       "revId": "9b38e64a39a086437d28e47ff938c55a2b4a7b62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
