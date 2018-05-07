@@ -22,6 +22,30 @@
       "revId": "baed7a77e4cb9e0ff3fd8aa618fccfde58cce903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48a85331_e426bd6f",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3477,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-07T09:11:57Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "ac863d52_c0bc5a25",
+      "range": {
+        "startLine": 3477,
+        "startChar": 70,
+        "endLine": 3477,
+        "endChar": 75
+      },
+      "revId": "baed7a77e4cb9e0ff3fd8aa618fccfde58cce903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
