@@ -41,6 +41,11 @@ namespace liftoff {
 //  -----+--------------------+  <-- stack ptr (sp)
 //
 
+// Register which holds the instance pointer entering a Wasm function.
+// The Liftoff prologue saves this register into the stack. Then it is
+// reused for caching values.
+constexpr Register kInstanceRegister = x7;
+
 constexpr int32_t kInstanceOffset = 2 * kPointerSize;
 constexpr int32_t kFirstStackSlotOffset = kInstanceOffset + kPointerSize;
 constexpr int32_t kConstantStackSpace = 0;
@@ -686,21 +691,61 @@ void LiftoffAssembler::CallC(wasm::FunctionSig* sig,
                              const LiftoffRegister* rets,
                              ValueType out_argument_type, int stack_bytes,
                              ExternalReference ext_ref) {
-  BAILOUT("CallC");
+  // The stack pointer is required to be quadword aligned.
+  int total_size = RoundUp(stack_bytes, kQuadWordSizeInBytes);
+  // Reserve space in the stack.
+  Claim(total_size, 1);
+
+  int arg_bytes = 0;
+  for (ValueType param_type : sig->parameters()) {
+    Poke(liftoff::GetRegFromType(*args++, param_type), arg_bytes);
+    arg_bytes += ValueTypes::MemSize(param_type);
+  }
+  DCHECK_LE(arg_bytes, stack_bytes);
+
+  // Pass a pointer to the buffer with the arguments to the C function.
+  Mov(x0, sp);
+
+  // Now call the C function.
+  constexpr int kNumCCallArgs = 1;
+  CallCFunction(ext_ref, kNumCCallArgs);
+
+  // Move return value to the right register.
+  const LiftoffRegister* next_result_reg = rets;
+  if (sig->return_count() > 0) {
+    DCHECK_EQ(1, sig->return_count());
+    constexpr Register kReturnReg = x0;
+    if (kReturnReg != next_result_reg->gp()) {
+      Move(*next_result_reg, LiftoffRegister(kReturnReg), sig->GetReturn(0));
+    }
+    ++next_result_reg;
+  }
+
+  // Load potential output value from the buffer on the stack.
+  if (out_argument_type != kWasmStmt) {
+    Peek(liftoff::GetRegFromType(*next_result_reg, out_argument_type), 0);
+  }
+
+  Drop(total_size, 1);
 }
 
 void LiftoffAssembler::CallNativeWasmCode(Address addr) {
-  BAILOUT("CallNativeWasmCode");
+  Call(addr, RelocInfo::WASM_CALL);
 }
 
 void LiftoffAssembler::CallRuntime(Zone* zone, Runtime::FunctionId fid) {
-  BAILOUT("CallRuntime");
+  // Set instance to zero.
+  Mov(liftoff::kInstanceRegister, xzr);
+  CallRuntimeDelayed(zone, fid);
 }
 
 void LiftoffAssembler::CallIndirect(wasm::FunctionSig* sig,
                                     compiler::CallDescriptor* call_descriptor,
                                     Register target) {
-  BAILOUT("CallIndirect");
+  // For Arm64, we have more cache registers than wasm parameters. That means
+  // that target will always be in a register.
+  DCHECK(target.IsValid());
+  Call(target);
 }
 
 void LiftoffAssembler::AllocateStackSlot(Register addr, uint32_t size) {
