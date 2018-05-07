@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f96f2ac_0d557f51",
+        "filename": "src/builtins/builtins-handler-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-07T13:53:24Z",
+      "side": 1,
+      "message": "nit: I think the \"builtins-internal-gen.cc\" file would be a better place for this, given where the builtin appears in the builtins list macro.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 42
+      },
+      "revId": "a9b54864bb89af5c600dcb9f99a45a17bd1e0f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30e7c319_202ca68a",
+        "filename": "src/builtins/builtins-string-gen.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-07T13:53:24Z",
+      "side": 1,
+      "message": "nit: This already is the \"protected\" section, no need to repeat it (unless we can actually make it \"private\" instead).",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 10
+      },
+      "revId": "a9b54864bb89af5c600dcb9f99a45a17bd1e0f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9faf7587_c54d97e5",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-07T13:53:24Z",
+      "side": 1,
+      "message": "nit: s/allocs/allocates/, full words are best words. :)",
+      "range": {
+        "startLine": 257,
+        "startChar": 71,
+        "endLine": 257,
+        "endChar": 77
+      },
+      "revId": "a9b54864bb89af5c600dcb9f99a45a17bd1e0f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95368616_08007c5c",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-07T13:53:24Z",
+      "side": 1,
+      "message": "nit: Lets add a \"masm.Move(kJavaScriptCallCodeStartRegister, Smi::kZero)\" just to be safe and make this hard crash if it ever would be reached.",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 48
+      },
+      "revId": "a9b54864bb89af5c600dcb9f99a45a17bd1e0f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06b0f608_fb6b9cec",
+        "filename": "src/compiler/js-graph.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-07T13:53:24Z",
+      "side": 1,
+      "message": "question: Is this include still needed?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 27
+      },
+      "revId": "a9b54864bb89af5c600dcb9f99a45a17bd1e0f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48dd3490_fadc48dd",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2608,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-07T13:53:24Z",
+      "side": 1,
+      "message": "nit: This is no longer true (i.e. GenerateStubsAheadOfTime no longer generates anything related to CEntry). Lets remove the whole comment to not confuse people.",
+      "range": {
+        "startLine": 2606,
+        "startChar": 0,
+        "endLine": 2608,
+        "endChar": 16
+      },
+      "revId": "a9b54864bb89af5c600dcb9f99a45a17bd1e0f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
