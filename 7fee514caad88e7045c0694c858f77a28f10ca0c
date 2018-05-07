@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "724f4c68_7b3699b8",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-07T08:55:29Z",
+      "side": 1,
+      "message": "Please add a comment:\n\n  // Compact keys with undefined values.",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ba12d72_6294b012",
         "filename": "src/runtime/runtime-array.cc",
         "patchSetId": 3
@@ -166,6 +183,24 @@
       "writtenOn": "2018-05-04T08:49:14Z",
       "side": 1,
       "message": "Camillo, do you know why we don\u0027t convert dict JSArrays to packed? Is it because the elem transition would be illegal? \n\nI tried tracing this back through history but came up blank.. The CL that first introduces that line in git doesn\u0027t have the IsJSArray() condition in the reviewed version: https://crrev.com/92123",
+      "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "831569aa_78b6405b",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-07T08:55:29Z",
+      "side": 1,
+      "message": "According to our offline discussion DICT_ELEMENTS to HOLEY_ELEMENTS should always be fine, we should just never migrate back to PACKED.",
+      "parentUuid": "aa575790_902256a3",
       "revId": "7fee514caad88e7045c0694c858f77a28f10ca0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
