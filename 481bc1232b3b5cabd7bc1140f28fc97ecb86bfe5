@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20dd86b5_b169cb25",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-05-07T14:47:36Z",
+      "side": 1,
+      "message": "What about expfunc_data?",
+      "revId": "481bc1232b3b5cabd7bc1140f28fc97ecb86bfe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eba8c24_e40e5857",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-05-07T14:47:36Z",
+      "side": 1,
+      "message": "Any objection to calling this HasWasmExportedFunctionData? That\u0027s more consistent with the other names, though longer.",
+      "revId": "481bc1232b3b5cabd7bc1140f28fc97ecb86bfe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
