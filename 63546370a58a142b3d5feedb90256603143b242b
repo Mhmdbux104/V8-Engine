@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ff3ab3c_0c657dac",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-07T13:48:29Z",
+      "side": 1,
+      "message": "Add an explicit release check (even though we would run OOM):\n\n CHECK(Smi::IsValid(limit));",
+      "revId": "63546370a58a142b3d5feedb90256603143b242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f2ed332_a3889c52",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-07T13:48:29Z",
+      "side": 1,
+      "message": "I think you\u0027re swallowing a potential exception here (JSProxy and friends...).",
+      "revId": "63546370a58a142b3d5feedb90256603143b242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1183a7a_9f4c9116",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-07T13:48:29Z",
+      "side": 1,
+      "message": "Same here... I think you should throw if we encounter an exception.",
+      "revId": "63546370a58a142b3d5feedb90256603143b242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1dfc150_cb9be4bb",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-07T13:48:29Z",
+      "side": 1,
+      "message": "nit: You can use RETURN_FAILURE_ON_EXCEPTION here.",
+      "revId": "63546370a58a142b3d5feedb90256603143b242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19e5f637_1c56353a",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-07T13:48:29Z",
+      "side": 1,
+      "message": "DCHECK_LT(current_pos, num_indices);",
+      "revId": "63546370a58a142b3d5feedb90256603143b242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe68e16c_ec1ab261",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-07T13:48:29Z",
+      "side": 1,
+      "message": "keys is sorted, can\u0027t you start directly at {current_pos} and break on the first key \u003e\u003d limit ?",
+      "revId": "63546370a58a142b3d5feedb90256603143b242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f22a05db_c698e8a8",
+        "filename": "test/mjsunit/array-sort.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-07T13:48:29Z",
+      "side": 1,
+      "message": "__defineGetter__ and friends are technically deprecated :P, please use Object.definedProperty(...)",
+      "revId": "63546370a58a142b3d5feedb90256603143b242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
