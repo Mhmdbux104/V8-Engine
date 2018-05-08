@@ -6463,7 +6463,8 @@ TEST(DebugStepOverFunctionWithCaughtException) {
 }
 
 bool near_heap_limit_callback_called = false;
-size_t NearHeapLimitCallback(void* data, size_t current_heap_limit,
+size_t NearHeapLimitCallback(v8::Isolate* isolate, void* data,
+                             size_t current_heap_limit,
                              size_t initial_heap_limit) {
   near_heap_limit_callback_called = true;
   return initial_heap_limit + 10u * i::MB;
