@@ -3352,67 +3352,106 @@ Handle<SharedFunctionInfo> Factory::NewSharedFunctionInfo(
   return share;
 }
 
-static inline int NumberCacheHash(Handle<FixedArray> cache,
-                                  Handle<Object> number) {
+int Factory::NumberCacheHash(Handle<FixedArray> cache, Object* number) const {
+  DisallowHeapAllocation no_gc;
   int mask = (cache->length() >> 1) - 1;
   if (number->IsSmi()) {
-    return Handle<Smi>::cast(number)->value() & mask;
+    return Smi::cast(number)->value() & mask;
   } else {
     int64_t bits = bit_cast<int64_t>(number->Number());
     return (static_cast<int>(bits) ^ static_cast<int>(bits >> 32)) & mask;
   }
 }
 
-Handle<Object> Factory::GetNumberStringCache(Handle<Object> number) {
+// Attempt to find the number in a small cache.  If we finds it, return
+// the string representation of the number.  Otherwise return undefined.
+Handle<Object> Factory::GetNumberStringCache(int hash, Object* number) const {
+  DCHECK(number->IsNumber());
   DisallowHeapAllocation no_gc;
-  int hash = NumberCacheHash(number_string_cache(), number);
   Object* key = number_string_cache()->get(hash * 2);
-  if (key == *number || (key->IsHeapNumber() && number->IsHeapNumber() &&
-                         key->Number() == number->Number())) {
+  if (key == number || (key->IsHeapNumber() && number->IsHeapNumber() &&
+                        key->Number() == number->Number())) {
     return Handle<String>(
         String::cast(number_string_cache()->get(hash * 2 + 1)), isolate());
   }
   return undefined_value();
 }
 
-void Factory::SetNumberStringCache(Handle<Object> number,
-                                   Handle<String> string) {
-  int hash = NumberCacheHash(number_string_cache(), number);
-  if (number_string_cache()->get(hash * 2) != *undefined_value()) {
-    int full_size = isolate()->heap()->FullSizeNumberStringCacheLength();
-    if (number_string_cache()->length() != full_size) {
-      Handle<FixedArray> new_cache = NewFixedArray(full_size, TENURED);
-      isolate()->heap()->set_number_string_cache(*new_cache);
-      return;
-    }
+Handle<Object> Factory::GetNumberStringCache(int hash, Smi* number) const {
+  DisallowHeapAllocation no_gc;
+  Object* key = number_string_cache()->get(hash * 2);
+  if (key == number) {
+    return Handle<String>(
+        String::cast(number_string_cache()->get(hash * 2 + 1)), isolate());
   }
-  number_string_cache()->set(hash * 2, *number);
-  number_string_cache()->set(hash * 2 + 1, *string);
+  return undefined_value();
 }
 
-Handle<String> Factory::NumberToString(Handle<Object> number,
+void Factory::PrepareNumberStringCache() {
+  // There is a string and a number per entry so the length is twice the
+  // number of entries.
+  int full_size = isolate()->heap()->FullSizeNumberStringCacheSize() * 2;
+  if (number_string_cache()->length() != full_size) {
+    Handle<FixedArray> new_cache = NewFixedArray(full_size, TENURED);
+    isolate()->heap()->set_number_string_cache(*new_cache);
+    return;
+  }
+}
+void Factory::SetNumberStringCache(int hash, Object* number,
+                                   Handle<String> string) {
+  DCHECK(number->IsNumber());
+  DisallowHeapAllocation no_gc;
+  const int kEntrySize = 2;
+  number_string_cache()->set(hash * kEntrySize, number);
+  number_string_cache()->set(hash * kEntrySize + 1, *string);
+}
+
+Handle<String> Factory::NumberToString(Smi* number,
                                        bool check_number_string_cache) {
-  isolate()->counters()->number_to_string_runtime()->Increment();
+  int hash;
   if (check_number_string_cache) {
-    Handle<Object> cached = GetNumberStringCache(number);
+    hash = NumberCacheHash(number_string_cache(), number);
+    PrepareNumberStringCache();
+    Handle<Object> cached = GetNumberStringCache(hash, number);
     if (!cached->IsUndefined(isolate())) return Handle<String>::cast(cached);
   }
 
   char arr[100];
   Vector<char> buffer(arr, arraysize(arr));
-  const char* str;
-  if (number->IsSmi()) {
-    int num = Handle<Smi>::cast(number)->value();
-    str = IntToCString(num, buffer);
-  } else {
-    double num = Handle<HeapNumber>::cast(number)->value();
-    str = DoubleToCString(num, buffer);
-  }
+  int num = number->value();
+  const char* str = IntToCString(num, buffer);
 
   // We tenure the allocated string since it is referenced from the
   // number-string cache which lives in the old space.
-  Handle<String> js_string = NewStringFromAsciiChecked(str, TENURED);
-  SetNumberStringCache(number, js_string);
+  Handle<String> js_string = NewStringFromAsciiChecked(
+      str, check_number_string_cache ? TENURED : NOT_TENURED);
+  if (check_number_string_cache) SetNumberStringCache(hash, number, js_string);
+  return js_string;
+}
+
+Handle<String> Factory::NumberToString(Handle<Object> number,
+                                       bool check_number_string_cache) {
+  if (number->IsSmi()) {
+    return NumberToString(Smi::cast(*number), check_number_string_cache);
+  }
+  int hash;
+  if (check_number_string_cache) {
+    hash = NumberCacheHash(number_string_cache(), *number);
+    PrepareNumberStringCache();
+    Handle<Object> cached = GetNumberStringCache(hash, *number);
+    if (!cached->IsUndefined(isolate())) return Handle<String>::cast(cached);
+  }
+
+  char arr[100];
+  Vector<char> buffer(arr, arraysize(arr));
+  double num = HeapNumber::cast(*number)->value();
+  const char* str = DoubleToCString(num, buffer);
+
+  // We tenure the allocated string since it is referenced from the
+  // number-string cache which lives in the old space.
+  Handle<String> js_string = NewStringFromAsciiChecked(
+      str, check_number_string_cache ? TENURED : NOT_TENURED);
+  if (check_number_string_cache) SetNumberStringCache(hash, *number, js_string);
   return js_string;
 }
 
