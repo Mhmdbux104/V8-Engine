@@ -6022,7 +6022,8 @@ struct OutOfMemoryState {
   size_t new_space_capacity_at_oom;
 };
 
-size_t NearHeapLimitCallback(void* raw_state, size_t current_heap_limit,
+size_t NearHeapLimitCallback(v8::Isolate* isolate, void* raw_state,
+                             size_t current_heap_limit,
                              size_t initial_heap_limit) {
   OutOfMemoryState* state = static_cast<OutOfMemoryState*>(raw_state);
   Heap* heap = state->heap;
