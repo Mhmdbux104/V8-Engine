@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac91dfee_bb8b48e3",
+        "filename": "src/zone/zone-segment.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-05-08T13:22:20Z",
+      "side": 1,
+      "message": "Could you move this call after the memset below? Otherwise we reinitialize the value immediately again.",
+      "revId": "eb2cd31c66a6c6a9ca4d65ad2daceafa476a377d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
