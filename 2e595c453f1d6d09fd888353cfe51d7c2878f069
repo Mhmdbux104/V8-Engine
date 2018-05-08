@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a5eaaed_3fb2aabf",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-08T08:03:52Z",
+      "side": 1,
+      "message": "DisallowHeapAllocation no_gc;",
+      "revId": "2e595c453f1d6d09fd888353cfe51d7c2878f069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "628967a0_08ca9b94",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-08T08:03:52Z",
+      "side": 1,
+      "message": "In the real world having 2 bucket is probably not that beneficial :P",
+      "revId": "2e595c453f1d6d09fd888353cfe51d7c2878f069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d965ddd9_5bbeaa24",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-08T08:03:52Z",
+      "side": 1,
+      "message": "nit: check the lookup here and below yields the correct value",
+      "revId": "2e595c453f1d6d09fd888353cfe51d7c2878f069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c161275_0bb1eafa",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-08T08:03:52Z",
+      "side": 1,
+      "message": "Check lookup yields the proper value.",
+      "revId": "2e595c453f1d6d09fd888353cfe51d7c2878f069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
