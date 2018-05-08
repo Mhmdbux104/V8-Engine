@@ -3467,8 +3467,9 @@ bool Heap::InvokeNearHeapLimitCallback() {
     v8::NearHeapLimitCallback callback =
         near_heap_limit_callbacks_.back().first;
     void* data = near_heap_limit_callbacks_.back().second;
-    size_t heap_limit = callback(data, max_old_generation_size_,
-                                 initial_max_old_generation_size_);
+    size_t heap_limit =
+        callback(reinterpret_cast<v8::Isolate*>(isolate()), data,
+                 max_old_generation_size_, initial_max_old_generation_size_);
     if (heap_limit > max_old_generation_size_) {
       max_old_generation_size_ = heap_limit;
       return true;
