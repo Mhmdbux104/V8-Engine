@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "19abf211_35f71ed9",
+        "filename": "src/heap/array-buffer-tracker-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2018-05-08T12:44:07Z",
+      "side": 1,
+      "message": "Should just be the extra overhead of the when-moved calculations, and these are non-atomic/barrier-protected so should be fast increment/decrements.\n\nI take it from this that we do move ArrayBuffers between different Spaces, then?  e.g. from from_space_ t to_space_?",
+      "parentUuid": "6dfe0eab_026cceba",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 40
+      },
+      "revId": "9b38e64a39a086437d28e47ff938c55a2b4a7b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01577f4b_5d1ecd78",
         "filename": "src/heap/array-buffer-tracker-inl.h",
         "patchSetId": 1
@@ -65,6 +89,48 @@
     },
     {
       "key": {
+        "uuid": "92fd0948_ad39f705",
+        "filename": "src/heap/array-buffer-tracker-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2018-05-08T12:44:07Z",
+      "side": 1,
+      "message": "Replaced UpdateBackingStoreBytes() with Increment/DecrementBackingStoreBytes(), and put the DCHECKs there, since it is closer to the relevant arithmetic.",
+      "parentUuid": "01577f4b_5d1ecd78",
+      "revId": "9b38e64a39a086437d28e47ff938c55a2b4a7b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2654b52_609f363b",
+        "filename": "src/heap/array-buffer-tracker-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2018-05-08T12:44:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f2513d6_1888f8ce",
+      "range": {
+        "startLine": 105,
+        "startChar": 10,
+        "endLine": 105,
+        "endChar": 13
+      },
+      "revId": "9b38e64a39a086437d28e47ff938c55a2b4a7b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d39d2c0f_38f5c036",
         "filename": "src/heap/spaces.h",
         "patchSetId": 1
@@ -76,6 +142,53 @@
       "writtenOn": "2018-05-07T15:47:36Z",
       "side": 1,
       "message": "How about calling this external_backing_store_bytes_ to make it clear that these are off-heap backing stores. We have many on-heap backing stores for other object types.",
+      "range": {
+        "startLine": 1020,
+        "startChar": 11,
+        "endLine": 1020,
+        "endChar": 31
+      },
+      "revId": "9b38e64a39a086437d28e47ff938c55a2b4a7b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b43e8527_0b20d275",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2018-05-08T12:44:07Z",
+      "side": 1,
+      "message": "As noted below, IIUC this has to be a size_t - shouldn\u0027t the \"concurrently_freed\" bytes below and for external_memory also be size_t, so that we can cope with the (unlikely) event of concurrently freeing \u003e2GB..?",
+      "range": {
+        "startLine": 1020,
+        "startChar": 2,
+        "endLine": 1020,
+        "endChar": 10
+      },
+      "revId": "9b38e64a39a086437d28e47ff938c55a2b4a7b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bf90473_5701571c",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2018-05-08T12:44:07Z",
+      "side": 1,
+      "message": "Firstly, that makes the name very long, especially when you propagate it into the function names.\n\nSecondly, it is confusing because \"external\" means two different, and opposite, things: \"external memory\" is off-heap memory, but an \"external\" ArrayBuffer is one which someone else manages, so we don\u0027t actually track as \"external memory\".\n\nI\u0027ll go ahead and add the \"external\" prefix, but I think this should be something more explicit like \"off_heap_\"...",
+      "parentUuid": "d39d2c0f_38f5c036",
       "range": {
         "startLine": 1020,
         "startChar": 11,
@@ -122,6 +235,53 @@
       "writtenOn": "2018-05-07T15:55:45Z",
       "side": 1,
       "message": "from_space_.BackingStoreBytes() should always be 0 when we call this one.\n\nDuring GC this is not the case but during GC we are anyways in an intermediate state (because ::Process only updates a page after fully processing it).",
+      "range": {
+        "startLine": 2645,
+        "startChar": 11,
+        "endLine": 2645,
+        "endChar": 28
+      },
+      "revId": "9b38e64a39a086437d28e47ff938c55a2b4a7b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d2f5977_882c9106",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2018-05-08T12:44:07Z",
+      "side": 1,
+      "message": "Based on discussion w/ ulan@ it sounds like this needs to return a size_t, to allow \u003e2GB heaps on 32-bit builds?",
+      "range": {
+        "startLine": 2645,
+        "startChar": 2,
+        "endLine": 2645,
+        "endChar": 10
+      },
+      "revId": "9b38e64a39a086437d28e47ff938c55a2b4a7b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6cd5dea_a7baaddb",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2018-05-08T12:44:07Z",
+      "side": 1,
+      "message": "Fair point; I\u0027ll add a DCHECK_EQ(from_space_.BackingStoreBytes(), 0) here instead of including it in the total.",
+      "parentUuid": "a077a527_9482d4e1",
       "range": {
         "startLine": 2645,
         "startChar": 11,
