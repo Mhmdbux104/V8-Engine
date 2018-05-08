@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "d23bbac7_c7b0d512",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-08T12:02:23Z",
+      "side": 1,
+      "message": "I see, I guess it\u0027s OK for now then.",
+      "parentUuid": "00a5e06e_ce86f295",
+      "range": {
+        "startLine": 366,
+        "startChar": 19,
+        "endLine": 366,
+        "endChar": 43
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d1a8a9e7_976a48a4",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 5
@@ -601,6 +625,30 @@
       "side": 1,
       "message": "The inheritance is also not obvious (I guess int8T is a subtype of int32T?), so I\u0027d rather have that separate indeed.",
       "parentUuid": "d082ad1c_75c9b79a",
+      "range": {
+        "startLine": 59,
+        "startChar": 17,
+        "endLine": 59,
+        "endChar": 22
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb1c1485_05718ac7",
+        "filename": "src/machine-type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-08T12:02:23Z",
+      "side": 1,
+      "message": "Yes, It can be a subtype because the MachineRepresentation is identical. But I\u0027m not sure anymore if it\u0027s worth it to add this non-obvious complexity, when we could do much better in Torque.",
+      "parentUuid": "ec22cfe1_eca56d22",
       "range": {
         "startLine": 59,
         "startChar": 17,
