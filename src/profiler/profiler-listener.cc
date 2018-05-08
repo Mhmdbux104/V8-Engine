@@ -105,7 +105,6 @@ void ProfilerListener::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
                    GetName(InferScriptName(script_name, shared)), line, column,
                    std::move(line_table), abstract_code->InstructionStart());
   RecordInliningInfo(rec->entry, abstract_code);
-  RecordDeoptInlinedFrames(rec->entry, abstract_code);
   rec->entry->FillFunctionInfo(shared);
   rec->size = abstract_code->ExecutableSize();
   DispatchCodeEvent(evt_rec);
@@ -156,6 +155,26 @@ void ProfilerListener::CodeDeoptEvent(Code* code, DeoptKind kind, Address pc,
   rec->deopt_id = info.deopt_id;
   rec->pc = pc;
   rec->fp_to_sp_delta = fp_to_sp_delta;
+
+  // Create an entry that will match with the original CodeEntry created in the
+  // corresponding CodeCreateEvent call.
+  std::unique_ptr<CodeEntry> entry_with_deopt =
+      base::make_unique<CodeEntry>(CodeEventListener::CODE_CREATION_EVENT, "");
+  SharedFunctionInfo* shared = SharedFunctionInfo::cast(
+      DeoptimizationData::cast(code->deoptimization_data())
+          ->SharedFunctionInfo());
+  entry_with_deopt->FillFunctionInfo(shared);
+
+  // Find the matching entry.
+  auto it = std::find_if(code_entries_.begin(), code_entries_.end(),
+                         [&](const std::unique_ptr<CodeEntry>& e) {
+                           return entry_with_deopt->IsSameFunctionAs(e.get());
+                         });
+  CHECK_NE(it, code_entries_.end());
+
+  // Record the deopt inlined frames information on the original CodeEntry.
+  RecordDeoptInlinedFrames((*it).get(), AbstractCode::cast(code));
+
   DispatchCodeEvent(evt_rec);
 }
 
