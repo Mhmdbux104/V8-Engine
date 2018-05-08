@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbab24a8_695a8bfe",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1739,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-08T12:21:10Z",
+      "side": 1,
+      "message": "Let\u0027s use TNode\u003cT\u003e instead for new methods. SloppyTNode\u003cT\u003e is only for legacy use.",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad187347_537533ff",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-08T12:21:10Z",
+      "side": 1,
+      "message": "Should we pass in subject length instead of reloading it?",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3079dff_7d6fd75c",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1745,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-08T12:21:10Z",
+      "side": 1,
+      "message": "SmiGreaterThan (SmiAbove is unsigned)",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab61a06d_2e40ca78",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1746,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-08T12:21:10Z",
+      "side": 1,
+      "message": "SmiMin",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2367fdab_297b5874",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-08T12:21:10Z",
+      "side": 1,
+      "message": "Let\u0027s inline the smi path of ChangeNonnegativeNumberToUintPtr.",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8ba44c5_b8a08bd3",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1761,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-08T12:21:10Z",
+      "side": 1,
+      "message": "ToDirectStringAssembler is a bit tricky to use.. We\u0027ll either have to disallow sliced-string unpacking (see kDontUnpackSlicedStrings) or properly use to_direct.offset(). Please add a test that checks this case (e.g. with a sliced one-byte subject string that has a non-0 offset).",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8942eab_07089d8c",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1763,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-08T12:21:10Z",
+      "side": 1,
+      "message": "Please don\u0027t mix Node* and TNode\u003cT\u003e. New code should use only TNode\u003cT\u003e.",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e259023b_2a102397",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1772,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-08T12:21:10Z",
+      "side": 1,
+      "message": "This feels a bit over-complicated. How much do we lose if we merge both one- and two-byte cases and use the generic StringCharCodeAt and StringFromSingleCharCode?",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3597730c_3db474fa",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-08T12:21:10Z",
+      "side": 1,
+      "message": "Style nit: no const for TNode. Also in other similar spots.",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d084f98_0de205dd",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1901,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-08T12:21:10Z",
+      "side": 1,
+      "message": "This fast path should probably only be called if the subject can be converted to a direct string.",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
