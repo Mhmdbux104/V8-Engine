@@ -45,6 +45,30 @@
       "revId": "85dbaaf8e06aba3163cffe85f571b1ab8ff5f4c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3492bcc7_717a9884",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-08T15:52:49Z",
+      "side": 1,
+      "message": "Ah, just realized that this is used for unit-tests. Please disregard my comment here. Sorry for the noise.",
+      "parentUuid": "5786f9e6_56aef367",
+      "range": {
+        "startLine": 383,
+        "startChar": 2,
+        "endLine": 383,
+        "endChar": 39
+      },
+      "revId": "85dbaaf8e06aba3163cffe85f571b1ab8ff5f4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
