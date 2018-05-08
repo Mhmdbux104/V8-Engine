@@ -34,6 +34,24 @@
       "revId": "e90df00b747635e7dbeff1d68bdb2ca572fb5077",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03482649_63b2493e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-05-08T10:46:15Z",
+      "side": 1,
+      "message": "Yep, please do.",
+      "parentUuid": "f83af942_370a0f42",
+      "revId": "e90df00b747635e7dbeff1d68bdb2ca572fb5077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
