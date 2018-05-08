@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6962bd51_8b43a894",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-05-08T10:00:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be42aa8d_cca7e0c1",
+      "range": {
+        "startLine": 542,
+        "startChar": 23,
+        "endLine": 542,
+        "endChar": 53
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18ee1f9d_2fd617ac",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01c02710_4f40ee57",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-05-08T10:00:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18ee1f9d_2fd617ac",
+      "range": {
+        "startLine": 825,
+        "startChar": 3,
+        "endLine": 825,
+        "endChar": 9
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b5ae0b52_0f10770e",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-05-08T10:00:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc6688a1_ae339797",
+      "range": {
+        "startLine": 828,
+        "startChar": 8,
+        "endLine": 828,
+        "endChar": 22
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e20a328_11af12c3",
         "filename": "src/compiler/code-assembler.h",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "d24cc4b7_e76cda4b",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-05-08T10:00:48Z",
+      "side": 1,
+      "message": "Undone, thanks, I didn\u0027t think of that.",
+      "parentUuid": "8e20a328_11af12c3",
+      "range": {
+        "startLine": 718,
+        "startChar": 2,
+        "endLine": 722,
+        "endChar": 3
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf5f77ca_75f54a92",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 5
@@ -105,6 +201,30 @@
       "writtenOn": "2018-05-03T10:54:24Z",
       "side": 1,
       "message": "ReinterpretCast from tagged to untagged looks like a dangerous pattern, it\u0027s even disallowed in general by the MachineGraphVerifier.\nIn this case, I guess we could also use LoadObjectField or a variant thereof.",
+      "range": {
+        "startLine": 366,
+        "startChar": 19,
+        "endLine": 366,
+        "endChar": 43
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00a5e06e_ce86f295",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-05-08T10:00:48Z",
+      "side": 1,
+      "message": "This is a pretty special case of indexing into the bytecode array, the bytecode offset already has the array header baked in (see the InterpreterEntryTrampoline) so I\u0027d have to do something messy like subtracting kHeapObjectTag from the offset and hoping that gets merged with the addition inside LoadObjectField. I\u0027d rather not change that as part of a cleanup.",
+      "parentUuid": "cf5f77ca_75f54a92",
       "range": {
         "startLine": 366,
         "startChar": 19,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "1137c8ce_d7e720b4",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-05-08T10:00:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1a8a9e7_976a48a4",
+      "range": {
+        "startLine": 582,
+        "startChar": 22,
+        "endLine": 582,
+        "endChar": 52
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8468bb18_d305865f",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 5
@@ -160,6 +304,30 @@
       "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e12bb08b_3d304be0",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-05-08T10:00:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8468bb18_d305865f",
+      "range": {
+        "startLine": 612,
+        "startChar": 9,
+        "endLine": 612,
+        "endChar": 31
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "74cfa105_1bee9c68",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-05-08T10:00:48Z",
+      "side": 1,
+      "message": "Not anymore, thanks -- it used to be a UintPtrT.",
+      "parentUuid": "8c364bb3_b044ff31",
+      "range": {
+        "startLine": 617,
+        "startChar": 16,
+        "endLine": 617,
+        "endChar": 38
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce6b693d_25503475",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 5
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "45614d20_0004ba9f",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-05-08T10:00:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce6b693d_25503475",
+      "range": {
+        "startLine": 626,
+        "startChar": 9,
+        "endLine": 626,
+        "endChar": 31
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3991b523_eebf761b",
         "filename": "src/interpreter/interpreter-assembler.h",
         "patchSetId": 5
@@ -220,6 +436,30 @@
       "writtenOn": "2018-05-02T11:03:12Z",
       "side": 1,
       "message": "is there a conflict with the return type?",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a84b79a1_47dcedff",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-05-08T10:00:48Z",
+      "side": 1,
+      "message": "Kind of, kind of not. We basically only ever use it as an IntPtrT, so changing it to WordT or UintPtrT would just need a bunch of casts everywhere. Getting our signed/unsigned story straight is a whole other cleanup task I think.",
+      "parentUuid": "3991b523_eebf761b",
       "range": {
         "startLine": 35,
         "startChar": 22,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "b81b56c1_7c465dcf",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-05-08T10:00:48Z",
+      "side": 1,
+      "message": "Can I punt that to a separate cleanup?",
+      "parentUuid": "16bde710_1541d6a0",
+      "range": {
+        "startLine": 179,
+        "startChar": 60,
+        "endLine": 179,
+        "endChar": 64
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9acaa8bf_cf45d119",
         "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
         "patchSetId": 5
@@ -275,6 +539,30 @@
       "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "880c2939_97c3fb84",
+        "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-05-08T10:00:48Z",
+      "side": 1,
+      "message": "I can\u0027t, all the intrinsics have to have the same return type for INTRINSICS_LIST(HANDLE_CASE)",
+      "parentUuid": "9acaa8bf_cf45d119",
+      "range": {
+        "startLine": 310,
+        "startChar": 9,
+        "endLine": 310,
+        "endChar": 24
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "ec22cfe1_eca56d22",
+        "filename": "src/machine-type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-05-08T10:00:48Z",
+      "side": 1,
+      "message": "The inheritance is also not obvious (I guess int8T is a subtype of int32T?), so I\u0027d rather have that separate indeed.",
+      "parentUuid": "d082ad1c_75c9b79a",
+      "range": {
+        "startLine": 59,
+        "startChar": 17,
+        "endLine": 59,
+        "endChar": 22
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dce0d356_0270daad",
         "filename": "src/machine-type.h",
         "patchSetId": 5
@@ -321,6 +633,30 @@
       "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89c4fa79_8717ef65",
+        "filename": "src/machine-type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-05-08T10:00:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dce0d356_0270daad",
+      "range": {
+        "startLine": 118,
+        "startChar": 36,
+        "endLine": 118,
+        "endChar": 66
+      },
+      "revId": "c7f4f90c4f9eacb6f80c5cea5a84a82676cadcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
