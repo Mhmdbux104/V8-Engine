@@ -5142,16 +5142,19 @@ wasm::WasmCode* TurbofanWasmCompilationUnit::FinishCompilation(
   // TODO(mtrofin): when we crystalize a design in lieu of WasmCodeDesc, that
   // works for both wasm and non-wasm, we can simplify AddCode to just take
   // that as a parameter.
-  const CodeDesc& desc = job_->compilation_info()->wasm_code_desc()->code_desc;
+  auto* wasm_desc = job_->compilation_info()->wasm_code_desc();
   wasm::WasmCode* code = wasm_unit_->native_module_->AddCode(
-      desc, job_->compilation_info()->wasm_code_desc()->frame_slot_count,
+      wasm_desc->code_desc,
+      job_->compilation_info()->wasm_code_desc()->frame_slot_count,
       wasm_unit_->func_index_,
       job_->compilation_info()->wasm_code_desc()->safepoint_table_offset,
       job_->compilation_info()->wasm_code_desc()->handler_table_offset,
       wasm_compilation_data_.ReleaseProtectedInstructions(),
       job_->compilation_info()->wasm_code_desc()->source_positions_table,
       wasm::WasmCode::kTurbofan);
-  if (!code) return code;
+  if (!code) return nullptr;
+  wasm_unit_->native_module_->RegisterCodeComments(
+      std::move(wasm_desc->code_comments));
   if (FLAG_trace_wasm_decode_time) {
     double codegen_ms = codegen_timer.Elapsed().InMillisecondsF();
     PrintF("wasm-code-generation ok: %u bytes, %0.3f ms code generation\n",

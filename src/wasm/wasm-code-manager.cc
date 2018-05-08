@@ -790,6 +790,19 @@ void NativeModule::ReleaseProtectedInstructions() {
   }
 }
 
+void NativeModule::RegisterCodeComments(
+    std::unique_ptr<std::vector<std::unique_ptr<char[]>>> new_code_comments) {
+  // If we don't have a vector of code comments yet, just take the one we got
+  // passed. Otherwise, merge to the existing vector.
+  if (code_comments_ == nullptr) {
+    code_comments_ = std::move(new_code_comments);
+  } else {
+    code_comments_->insert(code_comments_->end(),
+                           std::make_move_iterator(new_code_comments->begin()),
+                           std::make_move_iterator(new_code_comments->end()));
+  }
+}
+
 NativeModule::~NativeModule() {
   TRACE_HEAP("Deleting native module: %p\n", reinterpret_cast<void*>(this));
   // Clear the handle at the beginning of destructor to make it robust against

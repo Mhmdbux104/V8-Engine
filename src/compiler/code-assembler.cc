@@ -209,6 +209,11 @@ Handle<Code> CodeAssembler::GenerateCode(CodeAssemblerState* state) {
   }
 
   state->code_generated_ = true;
+  if (state->code_comments_) {
+    Managed<std::vector<std::unique_ptr<char[]>>>::BindLifetimeToObject(
+        rasm->isolate(), std::move(state->code_comments_), code);
+  }
+
   return code;
 }
 
@@ -499,7 +504,12 @@ void CodeAssembler::Comment(const char* format, ...) {
   // issues when the stack allocated buffer goes out of scope.
   const int prefix_len = 2;
   int length = builder.position() + 1;
-  char* copy = reinterpret_cast<char*>(malloc(length + prefix_len));
+  char* copy = NewArray<char>(length + prefix_len);
+  if (!state_->code_comments_) {
+    state_->code_comments_ =
+        base::make_unique<std::vector<std::unique_ptr<char[]>>>();
+  }
+  state_->code_comments_->emplace_back(copy);
   MemCopy(copy + prefix_len, builder.Finalize(), length);
   copy[0] = ';';
   copy[1] = ' ';

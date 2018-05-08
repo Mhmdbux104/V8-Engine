@@ -289,6 +289,9 @@ class V8_EXPORT_PRIVATE NativeModule final {
   void set_lazy_compile_frozen(bool frozen) { lazy_compile_frozen_ = frozen; }
   bool lazy_compile_frozen() const { return lazy_compile_frozen_; }
 
+  void RegisterCodeComments(
+      std::unique_ptr<std::vector<std::unique_ptr<char[]>>>);
+
   const size_t instance_id = 0;
   ~NativeModule();
 
@@ -355,6 +358,9 @@ class V8_EXPORT_PRIVATE NativeModule final {
   bool use_trap_handler_;
   bool is_executable_ = false;
   bool lazy_compile_frozen_ = false;
+  // Code comments that need to stay alive together with this code. Usually
+  // disabled, so store in a unique_ptr which is allocated on demand.
+  std::unique_ptr<std::vector<std::unique_ptr<char[]>>> code_comments_;
 
   DISALLOW_COPY_AND_ASSIGN(NativeModule);
 };

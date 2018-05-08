@@ -989,6 +989,7 @@ PipelineWasmCompilationJob::Status PipelineWasmCompilationJob::FinalizeJobImpl(
       code_generator->frame()->GetTotalFrameSlotCount();
   wasm_code_desc->source_positions_table =
       code_generator->GetSourcePositionTable();
+  wasm_code_desc->code_comments = code_generator->ReleaseCodeComments();
   return SUCCEEDED;
 }
 

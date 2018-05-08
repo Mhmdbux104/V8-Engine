@@ -32,5 +32,13 @@ void ManagedObjectFinalizer(const v8::WeakCallbackInfo<void>& data) {
   data.SetSecondPassCallback(&ManagedObjectFinalizerSecondPass);
 }
 
+// Called by the GC when a HeapObject is garbage-collected which has a C++
+// object bound to it via BindLifetimeToObject.
+void ReleaseManagedBoundToObject(const v8::WeakCallbackInfo<void>& data) {
+  Object** global_location = reinterpret_cast<Object**>(data.GetParameter());
+  // delete (*global_location)->raw();
+  GlobalHandles::Destroy(reinterpret_cast<Object**>(global_location));
+}
+
 }  // namespace internal
 }  // namespace v8

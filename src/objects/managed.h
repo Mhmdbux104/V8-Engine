@@ -30,6 +30,9 @@ struct ManagedPtrDestructor {
 // the template parameter.
 void ManagedObjectFinalizer(const v8::WeakCallbackInfo<void>& data);
 
+// The GC finalizer of a managed object created in {BindLifetimeToObject}.
+void ReleaseManagedBoundToObject(const v8::WeakCallbackInfo<void>& data);
+
 // {Managed<T>} is essentially a {std::shared_ptr<T>} allocated on the heap
 // that can be used to manage the lifetime of C++ objects that are shared
 // across multiple isolates.
@@ -86,6 +89,17 @@ class Managed : public Foreign {
                             v8::WeakCallbackType::kParameter);
     isolate->RegisterManagedPtrDestructor(destructor);
     return handle;
+  }
+
+  static void BindLifetimeToObject(Isolate* isolate,
+                                   std::unique_ptr<CppType> ptr,
+                                   Handle<HeapObject> obj) {
+    auto managed = Managed<CppType>::FromUniquePtr(isolate, std::move(ptr));
+    Handle<Object> global_managed = isolate->global_handles()->Create(*managed);
+    Handle<Object> global_handle = isolate->global_handles()->Create(*obj);
+    GlobalHandles::MakeWeak(global_handle.location(), global_managed.location(),
+                            &ReleaseManagedBoundToObject,
+                            v8::WeakCallbackType::kParameter);
   }
 
  private:

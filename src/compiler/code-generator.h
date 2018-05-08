@@ -94,6 +94,10 @@ class CodeGenerator final : public GapResolver::Assembler {
 
   Handle<ByteArray> GetSourcePositionTable();
 
+  std::unique_ptr<std::vector<std::unique_ptr<char[]>>> ReleaseCodeComments() {
+    return std::move(code_comments_);
+  }
+
   InstructionSequence* code() const { return code_; }
   FrameAccessState* frame_access_state() const { return frame_access_state_; }
   const Frame* frame() const { return frame_access_state_->frame(); }
@@ -416,6 +420,7 @@ class CodeGenerator final : public GapResolver::Assembler {
   WasmCompilationData* wasm_compilation_data_;
   CodeGenResult result_;
   PoisoningMitigationLevel poisoning_level_;
+  std::unique_ptr<std::vector<std::unique_ptr<char[]>>> code_comments_;
 };
 
 }  // namespace compiler

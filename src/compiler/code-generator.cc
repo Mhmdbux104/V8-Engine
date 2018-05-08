@@ -210,9 +210,12 @@ void CodeGenerator::AssembleCode() {
       current_block_ = block->rpo_number();
       unwinding_info_writer_.BeginInstructionBlock(tasm()->pc_offset(), block);
       if (FLAG_code_comments) {
-        // TODO(titzer): these code comments are a giant memory leak.
         Vector<char> buffer = Vector<char>::New(200);
-        char* buffer_start = buffer.start();
+        if (!code_comments_) {
+          code_comments_ =
+              base::make_unique<std::vector<std::unique_ptr<char[]>>>();
+        }
+        code_comments_->emplace_back(buffer.start());
 
         int next = SNPrintF(
             buffer, "-- B%d start%s%s%s%s", block->rpo_number().ToInt(),
@@ -234,7 +237,7 @@ void CodeGenerator::AssembleCode() {
           buffer = buffer.SubVector(next, buffer.length());
         }
         SNPrintF(buffer, " --");
-        tasm()->RecordComment(buffer_start);
+        tasm()->RecordComment(buffer.start());
       }
 
       frame_access_state()->MarkHasFrame(block->needs_frame());
@@ -389,6 +392,11 @@ Handle<Code> CodeGenerator::FinalizeCode() {
       handler_table_offset_);
   isolate()->counters()->total_compiled_code_size()->Increment(
       result->raw_instruction_size());
+
+  if (code_comments_) {
+    Managed<std::vector<std::unique_ptr<char[]>>>::BindLifetimeToObject(
+        isolate(), std::move(code_comments_), result);
+  }
 
   LOG_CODE_EVENT(isolate(),
                  CodeLinePosInfoRecordEvent(result->raw_instruction_start(),
@@ -712,7 +720,9 @@ void CodeGenerator::AssembleSourcePosition(SourcePosition source_position) {
       buffer << source_position.InliningStack(info);
     }
     buffer << " --";
-    tasm()->RecordComment(StrDup(buffer.str().c_str()));
+    char* str = StrDup(buffer.str().c_str());
+    code_comments_->emplace_back(str);
+    tasm()->RecordComment(str);
   }
 }
 

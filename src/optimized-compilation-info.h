@@ -64,6 +64,7 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
     size_t handler_table_offset = 0;
     uint32_t frame_slot_count = 0;
     Handle<ByteArray> source_positions_table;
+    std::unique_ptr<std::vector<std::unique_ptr<char[]>>> code_comments;
   };
 
   // Construct a compilation info for optimized compilation.

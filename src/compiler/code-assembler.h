@@ -1315,6 +1315,7 @@ class V8_EXPORT_PRIVATE CodeAssemblerState {
   ZoneSet<CodeAssemblerVariable::Impl*> variables_;
   CodeAssemblerCallback call_prologue_;
   CodeAssemblerCallback call_epilogue_;
+  std::unique_ptr<std::vector<std::unique_ptr<char[]>>> code_comments_;
 
   DISALLOW_COPY_AND_ASSIGN(CodeAssemblerState);
 };
