@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5ecefa7_71499b4a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-08T07:33:06Z",
+      "side": 1,
+      "message": "Yikes :P ah well, we stick with it. Probably something like LoadLength\u003cPropertyArray\u003e(...) would be nicer in the future,",
+      "revId": "f3ac2d17f65f07cfe2c8f41718979abc906286ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8968c617_03c19616",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1794,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-08T07:33:06Z",
+      "side": 1,
+      "message": "this should be SMI_PARAMETERS no?\n\nCan you add a MatchesParameterMode chck to ElementOffsetFromIndex?",
+      "revId": "f3ac2d17f65f07cfe2c8f41718979abc906286ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
