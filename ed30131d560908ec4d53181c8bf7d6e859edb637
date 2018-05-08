@@ -246,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "793bb8df_76786088",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1772,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-08T13:18:39Z",
+      "side": 1,
+      "message": "I think that depending on how the string length is chosen in the js-perf-test, we can always construct a case that is faster on the master branch since that uses cached results. See also the associated bug.\n\nWhich is why I\u0027m not sure what the best way to go is. We could do this fast path just for \u0027short\u0027 strings, but then we\u0027d have to pick some - more or less arbitrary - maximal subject length.",
+      "parentUuid": "0a9c27ec_6a99cbee",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3597730c_3db474fa",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 1
