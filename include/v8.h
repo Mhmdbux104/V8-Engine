@@ -6521,7 +6521,9 @@ typedef void (*InterruptCallback)(Isolate* isolate, void* data);
  * than the current_heap_limit. The initial heap limit is the limit that was
  * set after heap setup.
  */
-typedef size_t (*NearHeapLimitCallback)(void* data, size_t current_heap_limit,
+typedef size_t (*NearHeapLimitCallback)(v8::Isolate* isolate,
+                                        void* embedder_data,
+                                        size_t current_heap_limit,
                                         size_t initial_heap_limit);
 
 /**
@@ -7828,7 +7830,8 @@ class V8_EXPORT Isolate {
    * If multiple callbacks are added, only the most recently added callback is
    * invoked.
    */
-  void AddNearHeapLimitCallback(NearHeapLimitCallback callback, void* data);
+  void AddNearHeapLimitCallback(NearHeapLimitCallback callback,
+                                void* embedder_data);
 
   /**
    * Remove the given callback and restore the heap limit to the

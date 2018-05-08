@@ -135,7 +135,8 @@ class V8Debugger : public v8::debug::DebugDelegate {
   void clearContinueToLocation();
   bool shouldContinueToCurrentLocation();
 
-  static size_t nearHeapLimitCallback(void* data, size_t current_heap_limit,
+  static size_t nearHeapLimitCallback(v8::Isolate* isolate, void* data,
+                                      size_t current_heap_limit,
                                       size_t initial_heap_limit);
   static void terminateExecutionCompletedCallback(v8::Isolate* isolate);
 

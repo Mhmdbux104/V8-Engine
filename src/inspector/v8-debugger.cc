@@ -513,7 +513,8 @@ size_t HeapLimitForDebugging(size_t initial_heap_limit) {
 
 }  // anonymous namespace
 
-size_t V8Debugger::nearHeapLimitCallback(void* data, size_t current_heap_limit,
+size_t V8Debugger::nearHeapLimitCallback(v8::Isolate* isolate, void* data,
+                                         size_t current_heap_limit,
                                          size_t initial_heap_limit) {
   V8Debugger* thisPtr = static_cast<V8Debugger*>(data);
   thisPtr->m_originalHeapLimit = current_heap_limit;
