@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51dd8942_69f316c8",
+        "filename": "src/base/atomic-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-08T15:45:01Z",
+      "side": 1,
+      "message": "+Hannes, +Ulan: Please confirm that this is OK by now.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 47
+      },
+      "revId": "85dbaaf8e06aba3163cffe85f571b1ab8ff5f4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5786f9e6_56aef367",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-08T15:45:01Z",
+      "side": 1,
+      "message": "nit: Getter is dead AFAICT, lets remove it.",
+      "range": {
+        "startLine": 383,
+        "startChar": 2,
+        "endLine": 383,
+        "endChar": 39
+      },
+      "revId": "85dbaaf8e06aba3163cffe85f571b1ab8ff5f4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
