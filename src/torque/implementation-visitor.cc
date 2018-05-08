@@ -1228,9 +1228,11 @@ VisitResult ImplementationVisitor::GenerateCall(
     GenerateIndent();
   } else {
     result_variable_name = GenerateNewTempVariable(result_type);
-    source_out() << "UncheckedCast<";
-    source_out() << result_type->GetGeneratedTNodeTypeName();
-    source_out() << ">(";
+    if (!result_type->IsConstexpr()) {
+      source_out() << "UncheckedCast<";
+      source_out() << result_type->GetGeneratedTNodeTypeName();
+      source_out() << ">(";
+    }
   }
   if (callable->IsBuiltin()) {
     if (is_tailcall) {
@@ -1313,7 +1315,8 @@ VisitResult ImplementationVisitor::GenerateCall(
     std::cout << "finished generating code for call to " << callable_name
               << " at " << PositionAsString(pos) << "" << std::endl;
   }
-  if (!result_type->IsVoidOrNever() && !is_tailcall) {
+  if (!result_type->IsVoidOrNever() && !is_tailcall &&
+      !result_type->IsConstexpr()) {
     source_out() << ")";
   }
   source_out() << ");" << std::endl;
