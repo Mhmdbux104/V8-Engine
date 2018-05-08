@@ -100,70 +100,72 @@ class TorqueParser : public antlr4::Parser {
   enum {
     RuleType = 0,
     RuleTypeList = 1,
-    RuleTypeListMaybeVarArgs = 2,
-    RuleLabelParameter = 3,
-    RuleOptionalType = 4,
-    RuleOptionalLabelList = 5,
-    RuleOptionalOtherwise = 6,
-    RuleParameter = 7,
-    RuleParameterList = 8,
-    RuleLabelDeclaration = 9,
-    RuleExpression = 10,
-    RuleConditionalExpression = 11,
-    RuleLogicalORExpression = 12,
-    RuleLogicalANDExpression = 13,
-    RuleBitwiseExpression = 14,
-    RuleEqualityExpression = 15,
-    RuleRelationalExpression = 16,
-    RuleShiftExpression = 17,
-    RuleAdditiveExpression = 18,
-    RuleMultiplicativeExpression = 19,
-    RuleUnaryExpression = 20,
-    RuleLocationExpression = 21,
-    RuleIncrementDecrement = 22,
-    RuleAssignment = 23,
-    RuleAssignmentExpression = 24,
-    RulePrimaryExpression = 25,
-    RuleForInitialization = 26,
-    RuleForLoop = 27,
-    RuleRangeSpecifier = 28,
-    RuleForOfRange = 29,
-    RuleForOfLoop = 30,
-    RuleArgument = 31,
-    RuleArgumentList = 32,
-    RuleHelperCall = 33,
-    RuleLabelReference = 34,
-    RuleVariableDeclaration = 35,
-    RuleVariableDeclarationWithInitialization = 36,
-    RuleHelperCallStatement = 37,
-    RuleExpressionStatement = 38,
-    RuleIfStatement = 39,
-    RuleWhileLoop = 40,
-    RuleReturnStatement = 41,
-    RuleBreakStatement = 42,
-    RuleContinueStatement = 43,
-    RuleGotoStatement = 44,
-    RuleHandlerWithStatement = 45,
-    RuleTryCatch = 46,
-    RuleDiagnosticStatement = 47,
-    RuleStatement = 48,
-    RuleStatementList = 49,
-    RuleStatementScope = 50,
-    RuleStatementBlock = 51,
-    RuleHelperBody = 52,
-    RuleExtendsDeclaration = 53,
-    RuleGeneratesDeclaration = 54,
-    RuleConstexprDeclaration = 55,
-    RuleTypeDeclaration = 56,
-    RuleExternalBuiltin = 57,
-    RuleExternalMacro = 58,
-    RuleExternalRuntime = 59,
-    RuleBuiltinDeclaration = 60,
-    RuleMacroDeclaration = 61,
-    RuleConstDeclaration = 62,
-    RuleDeclaration = 63,
-    RuleModuleDeclaration = 64,
-    RuleFile = 65
+    RuleOptionalGenericSpecializationTypeList = 2,
+    RuleOptionalGenericTypeList = 3,
+    RuleTypeListMaybeVarArgs = 4,
+    RuleLabelParameter = 5,
+    RuleOptionalType = 6,
+    RuleOptionalLabelList = 7,
+    RuleOptionalOtherwise = 8,
+    RuleParameter = 9,
+    RuleParameterList = 10,
+    RuleLabelDeclaration = 11,
+    RuleExpression = 12,
+    RuleConditionalExpression = 13,
+    RuleLogicalORExpression = 14,
+    RuleLogicalANDExpression = 15,
+    RuleBitwiseExpression = 16,
+    RuleEqualityExpression = 17,
+    RuleRelationalExpression = 18,
+    RuleShiftExpression = 19,
+    RuleAdditiveExpression = 20,
+    RuleMultiplicativeExpression = 21,
+    RuleUnaryExpression = 22,
+    RuleLocationExpression = 23,
+    RuleIncrementDecrement = 24,
+    RuleAssignment = 25,
+    RuleAssignmentExpression = 26,
+    RulePrimaryExpression = 27,
+    RuleForInitialization = 28,
+    RuleForLoop = 29,
+    RuleRangeSpecifier = 30,
+    RuleForOfRange = 31,
+    RuleForOfLoop = 32,
+    RuleArgument = 33,
+    RuleArgumentList = 34,
+    RuleHelperCall = 35,
+    RuleLabelReference = 36,
+    RuleVariableDeclaration = 37,
+    RuleVariableDeclarationWithInitialization = 38,
+    RuleHelperCallStatement = 39,
+    RuleExpressionStatement = 40,
+    RuleIfStatement = 41,
+    RuleWhileLoop = 42,
+    RuleReturnStatement = 43,
+    RuleBreakStatement = 44,
+    RuleContinueStatement = 45,
+    RuleGotoStatement = 46,
+    RuleHandlerWithStatement = 47,
+    RuleTryCatch = 48,
+    RuleDiagnosticStatement = 49,
+    RuleStatement = 50,
+    RuleStatementList = 51,
+    RuleStatementScope = 52,
+    RuleStatementBlock = 53,
+    RuleHelperBody = 54,
+    RuleExtendsDeclaration = 55,
+    RuleGeneratesDeclaration = 56,
+    RuleConstexprDeclaration = 57,
+    RuleTypeDeclaration = 58,
+    RuleExternalBuiltin = 59,
+    RuleExternalMacro = 60,
+    RuleExternalRuntime = 61,
+    RuleBuiltinDeclaration = 62,
+    RuleMacroDeclaration = 63,
+    RuleConstDeclaration = 64,
+    RuleDeclaration = 65,
+    RuleModuleDeclaration = 66,
+    RuleFile = 67
   };
 
   explicit TorqueParser(antlr4::TokenStream* input);
@@ -179,6 +181,8 @@ class TorqueParser : public antlr4::Parser {
 
   class TypeContext;
   class TypeListContext;
+  class OptionalGenericSpecializationTypeListContext;
+  class OptionalGenericTypeListContext;
   class TypeListMaybeVarArgsContext;
   class LabelParameterContext;
   class OptionalTypeContext;
@@ -273,6 +277,40 @@ class TorqueParser : public antlr4::Parser {
   };
 
   TypeListContext* typeList();
+
+  class OptionalGenericSpecializationTypeListContext
+      : public antlr4::ParserRuleContext {
+   public:
+    OptionalGenericSpecializationTypeListContext(
+        antlr4::ParserRuleContext* parent, size_t invokingState);
+    size_t getRuleIndex() const override;
+    std::vector<antlr4::tree::TerminalNode*> IDENTIFIER();
+    antlr4::tree::TerminalNode* IDENTIFIER(size_t i);
+
+    void enterRule(antlr4::tree::ParseTreeListener* listener) override;
+    void exitRule(antlr4::tree::ParseTreeListener* listener) override;
+
+    antlrcpp::Any accept(antlr4::tree::ParseTreeVisitor* visitor) override;
+  };
+
+  OptionalGenericSpecializationTypeListContext*
+  optionalGenericSpecializationTypeList();
+
+  class OptionalGenericTypeListContext : public antlr4::ParserRuleContext {
+   public:
+    OptionalGenericTypeListContext(antlr4::ParserRuleContext* parent,
+                                   size_t invokingState);
+    size_t getRuleIndex() const override;
+    std::vector<antlr4::tree::TerminalNode*> IDENTIFIER();
+    antlr4::tree::TerminalNode* IDENTIFIER(size_t i);
+
+    void enterRule(antlr4::tree::ParseTreeListener* listener) override;
+    void exitRule(antlr4::tree::ParseTreeListener* listener) override;
+
+    antlrcpp::Any accept(antlr4::tree::ParseTreeVisitor* visitor) override;
+  };
+
+  OptionalGenericTypeListContext* optionalGenericTypeList();
 
   class TypeListMaybeVarArgsContext : public antlr4::ParserRuleContext {
    public:
@@ -817,6 +855,8 @@ class TorqueParser : public antlr4::Parser {
    public:
     HelperCallContext(antlr4::ParserRuleContext* parent, size_t invokingState);
     size_t getRuleIndex() const override;
+    OptionalGenericSpecializationTypeListContext*
+    optionalGenericSpecializationTypeList();
     ArgumentListContext* argumentList();
     OptionalOtherwiseContext* optionalOtherwise();
     antlr4::tree::TerminalNode* MIN();
@@ -1280,6 +1320,7 @@ class TorqueParser : public antlr4::Parser {
     size_t getRuleIndex() const override;
     antlr4::tree::TerminalNode* BUILTIN();
     antlr4::tree::TerminalNode* IDENTIFIER();
+    OptionalGenericTypeListContext* optionalGenericTypeList();
     ParameterListContext* parameterList();
     OptionalTypeContext* optionalType();
     HelperBodyContext* helperBody();
@@ -1300,6 +1341,7 @@ class TorqueParser : public antlr4::Parser {
     size_t getRuleIndex() const override;
     antlr4::tree::TerminalNode* MACRO();
     antlr4::tree::TerminalNode* IDENTIFIER();
+    OptionalGenericTypeListContext* optionalGenericTypeList();
     ParameterListContext* parameterList();
     OptionalTypeContext* optionalType();
     OptionalLabelListContext* optionalLabelList();

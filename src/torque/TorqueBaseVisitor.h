@@ -26,6 +26,17 @@ class TorqueBaseVisitor : public TorqueVisitor {
     return visitChildren(ctx);
   }
 
+  antlrcpp::Any visitOptionalGenericSpecializationTypeList(
+      TorqueParser::OptionalGenericSpecializationTypeListContext* ctx)
+      override {
+    return visitChildren(ctx);
+  }
+
+  antlrcpp::Any visitOptionalGenericTypeList(
+      TorqueParser::OptionalGenericTypeListContext* ctx) override {
+    return visitChildren(ctx);
+  }
+
   antlrcpp::Any visitTypeListMaybeVarArgs(
       TorqueParser::TypeListMaybeVarArgsContext* ctx) override {
     return visitChildren(ctx);
