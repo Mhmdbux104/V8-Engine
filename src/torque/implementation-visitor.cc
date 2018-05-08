@@ -118,6 +118,8 @@ void ImplementationVisitor::Visit(ModuleDeclaration* decl) {
   for (auto& child : decl->declarations) Visit(child);
   module_ = saved_module;
 
+  ProcessSpecializations();
+
   source << "}  // namepsace internal" << std::endl
          << "}  // namespace v8" << std::endl
          << "" << std::endl;
@@ -130,8 +132,7 @@ void ImplementationVisitor::Visit(ModuleDeclaration* decl) {
 }
 
 void ImplementationVisitor::Visit(MacroDeclaration* decl) {
-  Signature signature = MakeSignature(decl->pos, decl->parameters,
-                                      decl->return_type, decl->labels);
+  Signature signature = MakeSignature(decl, decl->labels);
   const TypeVector& list = signature.types();
   Macro* macro = declarations()->LookupMacro(decl->pos, decl->name, list);
 
@@ -200,10 +201,17 @@ void ImplementationVisitor::Visit(MacroDeclaration* decl) {
   source_out() << "}" << std::endl << std::endl;
 }
 
-void ImplementationVisitor::Visit(BuiltinDeclaration* decl) {
-  source_out() << "TF_BUILTIN(" << decl->name << ", "
+void ImplementationVisitor::Visit(TorqueBuiltinDeclaration* decl) {
+  std::string mangled_name(decl->name);
+  if (decl->generic) {
+    GenericDeclaration* generic = *decl->generic;
+    for (auto t : generic->generic_parameters) {
+      mangled_name += declarations()->LookupType(decl->pos, t).name();
+    }
+  }
+  source_out() << "TF_BUILTIN(" << mangled_name << ", "
                << GetDSLAssemblerName(CurrentModule()) << ") {" << std::endl;
-  Builtin* builtin = declarations()->LookupBuiltin(decl->pos, decl->name);
+  Builtin* builtin = declarations()->LookupBuiltin(decl->pos, mangled_name);
   CurrentCallableActivator activator(global_context_, builtin, decl);
 
   // Context
@@ -1341,6 +1349,16 @@ VisitResult ImplementationVisitor::GenerateCall(
 VisitResult ImplementationVisitor::Visit(CallExpression* expr,
                                          bool is_tailcall) {
   Arguments arguments;
+  std::string name = expr->callee;
+  if (expr->generic_arguments.size() != 0) {
+    Generic* generic = declarations()->LookupGeneric(expr->pos, expr->callee);
+    TypeVector specialization_types;
+    for (auto t : expr->generic_arguments) {
+      specialization_types.push_back(declarations()->LookupType(expr->pos, t));
+      name += declarations()->LookupType(expr->pos, t).name();
+    }
+    SpecializeGeneric(generic, specialization_types);
+  }
   for (Expression* arg : expr->arguments)
     arguments.parameters.push_back(Visit(arg));
   arguments.labels = LabelsFromIdentifiers(expr->pos, expr->labels);
@@ -1350,10 +1368,9 @@ VisitResult ImplementationVisitor::Visit(CallExpression* expr,
       s << "can't tail call an operator" << PositionAsString(expr->pos);
       ReportError(s.str());
     }
-    return GenerateOperation(expr->pos, expr->callee, arguments);
+    return GenerateOperation(expr->pos, name, arguments);
   }
-  VisitResult result =
-      GenerateCall(expr->pos, expr->callee, arguments, is_tailcall);
+  VisitResult result = GenerateCall(expr->pos, name, arguments, is_tailcall);
   if (!result.type().IsVoidOrNever()) {
     GenerateIndent();
     source_out() << "USE(" << result.variable() << ");" << std::endl;

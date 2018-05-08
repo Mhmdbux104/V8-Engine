@@ -24,6 +24,18 @@ class TorqueBaseListener : public TorqueListener {
   void enterTypeList(TorqueParser::TypeListContext* /*ctx*/) override {}
   void exitTypeList(TorqueParser::TypeListContext* /*ctx*/) override {}
 
+  void enterOptionalGenericInstantiationTypeList(
+      TorqueParser::OptionalGenericInstantiationTypeListContext* /*ctx*/)
+      override {}
+  void exitOptionalGenericInstantiationTypeList(
+      TorqueParser::OptionalGenericInstantiationTypeListContext* /*ctx*/)
+      override {}
+
+  void enterOptionalGenericTypeList(
+      TorqueParser::OptionalGenericTypeListContext* /*ctx*/) override {}
+  void exitOptionalGenericTypeList(
+      TorqueParser::OptionalGenericTypeListContext* /*ctx*/) override {}
+
   void enterTypeListMaybeVarArgs(
       TorqueParser::TypeListMaybeVarArgsContext* /*ctx*/) override {}
   void exitTypeListMaybeVarArgs(

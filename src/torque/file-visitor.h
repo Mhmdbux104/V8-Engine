@@ -37,6 +37,21 @@ class FileVisitor {
   Ast* ast() { return global_context_.ast(); }
   Declarations* declarations() { return global_context_.declarations(); }
 
+  void ProcessSpecializations();
+
+  class ScopedModuleActivator {
+   public:
+    ScopedModuleActivator(FileVisitor* visitor, Module* module)
+        : visitor_(visitor), saved_module_(visitor->CurrentModule()) {
+      visitor->module_ = module;
+    }
+    ~ScopedModuleActivator() { visitor_->module_ = saved_module_; }
+
+   private:
+    FileVisitor* visitor_;
+    Module* saved_module_;
+  };
+
  protected:
   static constexpr const char* kTrueLabelName = "True";
   static constexpr const char* kFalseLabelName = "False";
@@ -47,6 +62,7 @@ class FileVisitor {
 
   Module* CurrentModule() const { return module_; }
 
+  friend class ScopedModuleActivator;
   TypeOracle& GetTypeOracle() { return global_context_.GetTypeOracle(); }
 
   std::string GetParameterVariableFromName(const std::string& name) {
@@ -60,12 +76,24 @@ class FileVisitor {
   Callable* LookupCall(SourcePosition pos, const std::string& name,
                        const TypeVector& parameter_types);
 
-  Signature MakeSignature(SourcePosition pos, const ParameterList& parameters,
-                          const std::string& return_type,
+  Signature MakeSignature(CallableDeclaration* decl,
                           const LabelAndTypesVector& labels);
+
+  std::string GetGeneratedCallableName(CallableDeclaration* decl);
+
+  struct PendingSpecialization {
+    SpecializationKey key;
+    ScopeChain::Snapshot snapshot;
+  };
+
+  void SpecializeGeneric(Generic* generic, const TypeVector& types);
+
+  virtual void Specialize(const SpecializationKey&) = 0;
 
   GlobalContext& global_context_;
   Declarations* declarations_;
+  std::vector<PendingSpecialization> pending_specializations_;
+  std::set<SpecializationKey> completed_specializations_;
   Callable* current_callable_;
   Module* module_;
 };

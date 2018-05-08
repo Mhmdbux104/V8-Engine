@@ -91,6 +91,7 @@ int WrappedMain(int argc, const char** argv) {
 
       std::string output_header_path = output_directory;
       output_header_path += "/builtin-definitions-from-dsl.h";
+      visitor.ProcessSpecializations();
       visitor.GenerateHeader(output_header_path);
     }
 
