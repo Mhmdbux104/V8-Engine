@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c8b1148a_56f76bae",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1739,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-05-08T13:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbab24a8_695a8bfe",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad187347_537533ff",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68115d38_d013fd10",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-05-08T13:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad187347_537533ff",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "957bd208_1aeb7c88",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1745,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-05-08T13:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3079dff_7d6fd75c",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab61a06d_2e40ca78",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2018-05-08T12:21:10Z",
       "side": 1,
       "message": "SmiMin",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27d3c1be_fa667a99",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1746,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-05-08T13:09:23Z",
+      "side": 1,
+      "message": "I think we cannot use SmiMin here because limit_number could be bigger than SmiMax.",
+      "parentUuid": "ab61a06d_2e40ca78",
       "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -84,6 +156,24 @@
       "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6176a33c_b458bf92",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-05-08T13:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2367fdab_297b5874",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +228,24 @@
     },
     {
       "key": {
+        "uuid": "0a9c27ec_6a99cbee",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1772,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-05-08T13:09:23Z",
+      "side": 1,
+      "message": "I tried. But, then it becomes slower than the existing cpp implementation for long one-byte subject string cases.\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\nStringCharCodeAt + StringFromSingleCharCode:\nShortSubjectEmptySeparator-Strings(Score): 8062\nLongSubjectEmptySeparator-Strings(Score): 7000\nShortTwoBytesSubjectEmptySeparator-Strings(Score): 5406\nLongTwoBytesSubjectEmptySeparator-Strings(Score): 2777\n\nThis CL:\nShortSubjectEmptySeparator-Strings(Score): 11696\nLongSubjectEmptySeparator-Strings(Score): 11220\nShortTwoBytesSubjectEmptySeparator-Strings(Score): 5865\nLongTwoBytesSubjectEmptySeparator-Strings(Score): 2790\n\nmaster branch:\nShortSubjectEmptySeparator-Strings(Score): 5217\nLongSubjectEmptySeparator-Strings(Score): 10810\nShortTwoBytesSubjectEmptySeparator-Strings(Score): 1988\nLongTwoBytesSubjectEmptySeparator-Strings(Score): 1255\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\nHow about jumping into the slow path (StringCharCodeAt + StringFromSingleCharCode) instead of bailout, and handling sliced-string cases by using to_direct.offset()?",
+      "parentUuid": "e259023b_2a102397",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3597730c_3db474fa",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 1
@@ -152,6 +260,24 @@
       "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4464efcc_725e0614",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-05-08T13:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3597730c_3db474fa",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
