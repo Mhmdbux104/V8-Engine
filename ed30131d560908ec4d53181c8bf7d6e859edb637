@@ -194,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "8ba0e054_037f2b00",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1761,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-05-08T14:31:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8ba44c5_b8a08bd3",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8942eab_07089d8c",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 1
@@ -208,6 +226,24 @@
       "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8980a1e_cbf9377d",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1763,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-05-08T14:31:47Z",
+      "side": 1,
+      "message": "I just wanted to avoid CAST things. anyway I replaced them.",
+      "parentUuid": "b8942eab_07089d8c",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -258,6 +294,24 @@
       "side": 1,
       "message": "I think that depending on how the string length is chosen in the js-perf-test, we can always construct a case that is faster on the master branch since that uses cached results. See also the associated bug.\n\nWhich is why I\u0027m not sure what the best way to go is. We could do this fast path just for \u0027short\u0027 strings, but then we\u0027d have to pick some - more or less arbitrary - maximal subject length.",
       "parentUuid": "0a9c27ec_6a99cbee",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "022fc789_eedabc90",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1772,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-05-08T14:31:47Z",
+      "side": 1,
+      "message": "Hm.. since this loop is only for cached one-byte subject strings, I agree with you that this part could be somewhat over-complicated. It may depend on how often String.split is used for long one-byte strings in practice. and, if you still want to remove this part in CSA impl, we should also allow any length of two-byte strings since the loop in runtime (https://github.com/v8/v8/blob/8aee014194a42c358946836fbeb355802f6e7852/src/runtime/runtime-strings.cc#L627-L631) is too slow because of handle allocations for long strings.",
+      "parentUuid": "793bb8df_76786088",
       "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
