@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4f4a3ee_17a9229b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-05-08T09:20:07Z",
+      "side": 1,
+      "message": "Looks like this argument is actually unused, so you can probably delete it and move this even farther down.",
+      "revId": "3fec9d4066eb638953fbf736d0ceba0a84f04da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
