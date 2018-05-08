@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2eccbf2_a9a9a307",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-08T07:17:07Z",
+      "side": 1,
+      "message": "This part is not required, since you kept the variant \"slimmed down\", i.e. there are still lots of things skipped in status files. With that it could continue running on all bots, though since it\u0027s only needed for linux x64, the \"extra\" set of bots is probably good enough for now.\n\nThere might be a few interesting bots that don\u0027t run the extra set, like nosnap, internal snapshot, some sanitizers like tsan and msan. If you want to add just the no_wasm_traps variant to those bots, you could do so here:\nhttps://cs.chromium.org/chromium/src/v8/infra/testing/builders.pyl?q\u003dbuilders.pyl\u0026sq\u003dpackage:chromium\u0026l\u003d1",
+      "range": {
+        "startLine": 46,
+        "startChar": 33,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "a14096772fe40b1e3d347f1da0dd9253b8d3a74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
