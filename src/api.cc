@@ -8811,9 +8811,9 @@ CALLBACK_SETTER(WasmCompileStreamingCallback, ApiImplementationCallback,
                 wasm_compile_streaming_callback)
 
 void Isolate::AddNearHeapLimitCallback(v8::NearHeapLimitCallback callback,
-                                       void* data) {
+                                       void* embedder_data) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
-  isolate->heap()->AddNearHeapLimitCallback(callback, data);
+  isolate->heap()->AddNearHeapLimitCallback(callback, embedder_data);
 }
 
 void Isolate::RemoveNearHeapLimitCallback(v8::NearHeapLimitCallback callback,
