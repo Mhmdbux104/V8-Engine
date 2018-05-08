@@ -16,6 +16,24 @@
       "revId": "3fec9d4066eb638953fbf736d0ceba0a84f04da3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6abaca5_909ef69b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-08T09:22:02Z",
+      "side": 1,
+      "message": "Ack. Already have a follow-up CL that does that (and more). I hope you are fine with punting on that for ten more minutes. :)",
+      "parentUuid": "d4f4a3ee_17a9229b",
+      "revId": "3fec9d4066eb638953fbf736d0ceba0a84f04da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
