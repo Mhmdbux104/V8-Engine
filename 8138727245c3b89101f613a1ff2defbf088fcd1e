@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57f67068_6d58a112",
+        "filename": "src/perf-jit.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-05-08T16:31:37Z",
+      "side": 1,
+      "message": "It seems slightly bizarre that this returns a std::unique_ptr\u003cchar[]\u003e to the caller, which just uses it to print to the log and then immediate deallocates it as the unique pointer goes out of scope.\n\nIt\u0027s probably fine to do this to fix the bug, but can you drop in a TODO to fix this?",
+      "revId": "8138727245c3b89101f613a1ff2defbf088fcd1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
