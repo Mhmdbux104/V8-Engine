@@ -125,13 +125,16 @@ Handle<FixedArray> OrderedHashSet::ConvertToKeysArray(
   Handle<FixedArray> result = Handle<FixedArray>::cast(table);
   // From this point on table is no longer a valid OrderedHashSet.
   result->set_map(isolate->heap()->fixed_array_map());
+  uint32_t const kMaxStringTableEntries =
+      isolate->heap()->FullSizeNumberStringCacheSize();
   for (int i = 0; i < length; i++) {
     int index = kHashTableStartIndex + nof_buckets + (i * kEntrySize);
     Object* key = table->get(index);
     if (convert == GetKeysConversion::kConvertToString) {
       uint32_t index_value;
       if (key->ToArrayIndex(&index_value)) {
-        key = *isolate->factory()->Uint32ToString(index_value);
+        bool use_cache = i < kMaxStringTableEntries;
+        key = *isolate->factory()->Uint32ToString(index_value, use_cache);
       } else {
         CHECK(key->IsName());
       }

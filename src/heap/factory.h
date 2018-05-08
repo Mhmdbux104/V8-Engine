@@ -779,37 +779,41 @@ class V8_EXPORT_PRIVATE Factory {
 
   Handle<String> NumberToString(Handle<Object> number,
                                 bool check_number_string_cache = true);
+  Handle<String> NumberToString(Smi* number,
+                                bool check_number_string_cache = true);
 
-  inline Handle<String> Uint32ToString(uint32_t value);
+  inline Handle<String> Uint32ToString(uint32_t value,
+                                       bool check_number_string_cache = true);
 
-#define ROOT_ACCESSOR(type, name, camel_name) inline Handle<type> name();
+#define ROOT_ACCESSOR(type, name, camel_name) inline Handle<type> name() const;
   ROOT_LIST(ROOT_ACCESSOR)
 #undef ROOT_ACCESSOR
 
-#define STRUCT_MAP_ACCESSOR(NAME, Name, name) inline Handle<Map> name##_map();
+#define STRUCT_MAP_ACCESSOR(NAME, Name, name) \
+  inline Handle<Map> name##_map() const;
   STRUCT_LIST(STRUCT_MAP_ACCESSOR)
 #undef STRUCT_MAP_ACCESSOR
 
 #define DATA_HANDLER_MAP_ACCESSOR(NAME, Name, Size, name) \
-  inline Handle<Map> name##_map();
+  inline Handle<Map> name##_map() const;
   DATA_HANDLER_LIST(DATA_HANDLER_MAP_ACCESSOR)
 #undef DATA_HANDLER_MAP_ACCESSOR
 
-#define STRING_ACCESSOR(name, str) inline Handle<String> name();
+#define STRING_ACCESSOR(name, str) inline Handle<String> name() const;
   INTERNALIZED_STRING_LIST(STRING_ACCESSOR)
 #undef STRING_ACCESSOR
 
-#define SYMBOL_ACCESSOR(name) inline Handle<Symbol> name();
+#define SYMBOL_ACCESSOR(name) inline Handle<Symbol> name() const;
   PRIVATE_SYMBOL_LIST(SYMBOL_ACCESSOR)
 #undef SYMBOL_ACCESSOR
 
-#define SYMBOL_ACCESSOR(name, description) inline Handle<Symbol> name();
+#define SYMBOL_ACCESSOR(name, description) inline Handle<Symbol> name() const;
   PUBLIC_SYMBOL_LIST(SYMBOL_ACCESSOR)
   WELL_KNOWN_SYMBOL_LIST(SYMBOL_ACCESSOR)
 #undef SYMBOL_ACCESSOR
 
 #define ACCESSOR_INFO_ACCESSOR(accessor_name, AccessorName) \
-  inline Handle<AccessorInfo> accessor_name##_accessor();
+  inline Handle<AccessorInfo> accessor_name##_accessor() const;
   ACCESSOR_INFO_LIST(ACCESSOR_INFO_ACCESSOR)
 #undef ACCESSOR_INFO_ACCESSOR
 
@@ -903,7 +907,7 @@ class V8_EXPORT_PRIVATE Factory {
   }
 
  private:
-  Isolate* isolate() {
+  Isolate* isolate() const {
     // Downcast to the privately inherited sub-class using c-style casts to
     // avoid undefined behavior (as static_cast cannot cast across private
     // bases).
@@ -948,13 +952,6 @@ class V8_EXPORT_PRIVATE Factory {
   MaybeHandle<String> NewStringFromTwoByte(const uc16* string, int length,
                                            PretenureFlag pretenure);
 
-  // Attempt to find the number in a small cache.  If we finds it, return
-  // the string representation of the number.  Otherwise return undefined.
-  Handle<Object> GetNumberStringCache(Handle<Object> number);
-
-  // Update the cache with a new number-string pair.
-  void SetNumberStringCache(Handle<Object> number, Handle<String> string);
-
   // Create a JSArray with no elements and no length.
   Handle<JSArray> NewJSArray(ElementsKind elements_kind,
                              PretenureFlag pretenure = NOT_TENURED);
@@ -975,6 +972,16 @@ class V8_EXPORT_PRIVATE Factory {
   // Initializes JSObject body starting at given offset.
   void InitializeJSObjectBody(Handle<JSObject> obj, Handle<Map> map,
                               int start_offset);
+
+  // Grows the number string cache to the proper size.
+  void PrepareNumberStringCache();
+  // Set a value int the number string cache.
+  void SetNumberStringCache(int hash, Object* number, Handle<String> string);
+  // Returns a cached string for the given number or returns undefined.
+  Handle<Object> GetNumberStringCache(int hash, Object* number) const;
+  Handle<Object> GetNumberStringCache(int hash, Smi* number) const;
+  // Compute the hash for inserting values into the number string cache.
+  int NumberCacheHash(Handle<FixedArray> cache, Object* number) const;
 };
 
 // Utility class to simplify argument handling around JSFunction creation.
