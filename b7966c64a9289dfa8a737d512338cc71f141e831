@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8769e81b_3a611b82",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1762,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-05-08T06:04:48Z",
+      "side": 1,
+      "message": "A better fix would be put all this logic in the IsOffsetInBounds but that change is more extensive. I\u0027ll leave that to you ;)",
+      "revId": "b7966c64a9289dfa8a737d512338cc71f141e831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
