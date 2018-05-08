@@ -10,10 +10,25 @@ namespace internal {
 namespace torque {
 
 Scope* Declarations::GetNodeScope(const AstNode* node) {
-  auto i = node_scopes_.find(node);
-  if (i != node_scopes_.end()) return i->second;
+  std::pair<const AstNode*, TypeVector> key(
+      node, current_generic_specialization_ == nullptr
+                ? TypeVector()
+                : current_generic_specialization_->second);
+  auto i = scopes_.find(key);
+  if (i != scopes_.end()) return i->second;
   Scope* result = chain_.NewScope();
-  node_scopes_[node] = result;
+  scopes_[key] = result;
+  return result;
+}
+
+Scope* Declarations::GetGenericScope(Generic* generic,
+                                     const TypeVector& types) {
+  std::pair<const AstNode*, TypeVector> key(generic->declaration()->callable,
+                                            types);
+  auto i = scopes_.find(key);
+  if (i != scopes_.end()) return i->second;
+  Scope* result = chain_.NewScope();
+  scopes_[key] = result;
   return result;
 }
 
@@ -31,13 +46,16 @@ void Declarations::CheckAlreadyDeclared(SourcePosition pos,
 
 Type Declarations::LookupType(SourcePosition pos, const std::string& name) {
   Declarable* raw = Lookup(pos, name);
-  if (!raw->IsTypeImpl()) {
-    std::stringstream s;
-    s << "declaration \"" << name << "\" is not a Type at "
-      << PositionAsString(pos);
-    ReportError(s.str());
+  if (raw->IsTypeImpl()) {
+    return Type(TypeImpl::cast(raw));
+  } else if (raw->IsTypeAlias()) {
+    return TypeAlias::cast(raw)->type();
   }
-  return Type(TypeImpl::cast(raw));
+  std::stringstream s;
+  s << "declaration \"" << name << "\" is not a Type at "
+    << PositionAsString(pos);
+  ReportError(s.str());
+  return Type();
 }
 
 Value* Declarations::LookupValue(SourcePosition pos, const std::string& name) {
@@ -86,6 +104,21 @@ Builtin* Declarations::LookupBuiltin(const SourcePosition& pos,
   return nullptr;
 }
 
+Generic* Declarations::LookupGeneric(const SourcePosition& pos,
+                                     const std::string& name) {
+  Declarable* declarable = Lookup(name);
+  if (declarable != nullptr) {
+    if (declarable->IsGeneric()) {
+      return Generic::cast(declarable);
+    }
+    ReportError(name + " referenced at " + PositionAsString(pos) +
+                " is not a generic");
+  }
+  ReportError(std::string("generic ") + name + " referenced at " +
+              PositionAsString(pos) + " is not defined");
+  return nullptr;
+}
+
 Type Declarations::DeclareType(SourcePosition pos, const std::string& name,
                                const std::string& generated,
                                const std::string* parent) {
@@ -111,6 +144,13 @@ Type Declarations::DeclareType(SourcePosition pos, const std::string& name,
   TypeImpl* result = new TypeImpl(parent_type, name, generated);
   Declare(name, std::unique_ptr<Declarable>(result));
   return Type(result);
+}
+
+void Declarations::DeclareTypeAlias(SourcePosition pos, const std::string& name,
+                                    Type aliased_type) {
+  CheckAlreadyDeclared(pos, name, "aliased type");
+  TypeAlias* result = new TypeAlias(name, aliased_type);
+  Declare(name, std::unique_ptr<TypeAlias>(result));
 }
 
 Label* Declarations::DeclareLabel(SourcePosition pos, const std::string& name) {
@@ -203,6 +243,18 @@ void Declarations::DeclareConstant(SourcePosition pos, const std::string& name,
   Constant* result = new Constant(name, type, value);
   Declare(name, std::unique_ptr<Declarable>(result));
 }
+
+Generic* Declarations::DeclareGeneric(SourcePosition pos,
+                                      const std::string& name, Module* module,
+                                      GenericDeclaration* generic) {
+  CheckAlreadyDeclared(pos, name, "generic");
+  Generic* result = new Generic(name, module, generic);
+  Declare(name, std::unique_ptr<Generic>(result));
+  generic_declaration_scopes_[result] = GetScopeChainSnapshot();
+  return result;
+}
+
+void Declarations::PrintScopeChain() { chain_.Print(); }
 
 }  // namespace torque
 }  // namespace internal

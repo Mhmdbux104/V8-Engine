@@ -70,6 +70,8 @@ typedef struct Type {
   TypeImpl* impl_;
 } Type;
 
+inline bool operator<(Type t1, Type t2) { return t1.name() < t2.name(); }
+
 inline std::ostream& operator<<(std::ostream& os, Type t) {
   os << t.name().c_str();
   return os;
