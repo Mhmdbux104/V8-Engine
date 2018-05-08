@@ -10,21 +10,30 @@ namespace v8 {
 namespace internal {
 namespace torque {
 
-Signature FileVisitor::MakeSignature(SourcePosition pos,
-                                     const ParameterList& parameters,
-                                     const std::string& return_type,
+Signature FileVisitor::MakeSignature(CallableDeclaration* decl,
                                      const LabelAndTypesVector& labels) {
+  Declarations::NodeScopeActivator scope(declarations(), decl);
   LabelDeclarationVector definition_vector;
   for (auto label : labels) {
-    LabelDeclaration def = {label.name, GetTypeVector(pos, label.types)};
+    LabelDeclaration def = {label.name, GetTypeVector(decl->pos, label.types)};
     definition_vector.push_back(def);
   }
-  Signature result{
-      parameters.names,
-      {GetTypeVector(pos, parameters.types), parameters.has_varargs},
-      declarations()->LookupType(pos, return_type),
-      definition_vector};
+  Signature result{decl->parameters.names,
+                   {GetTypeVector(decl->pos, decl->parameters.types),
+                    decl->parameters.has_varargs},
+                   declarations()->LookupType(decl->pos, decl->return_type),
+                   definition_vector};
   return result;
+}
+
+std::string FileVisitor::GetGeneratedCallableName(CallableDeclaration* decl) {
+  std::string name = decl->name;
+  if (!decl->generic) return name;
+  Declarations::NodeScopeActivator scope(declarations(), decl);
+  for (auto type_name : (*decl->generic)->generic_parameters) {
+    name += declarations()->LookupType(decl->pos, type_name)->name();
+  }
+  return name;
 }
 
 Callable* FileVisitor::LookupCall(SourcePosition pos, const std::string& name,
@@ -57,6 +66,12 @@ Callable* FileVisitor::LookupCall(SourcePosition pos, const std::string& name,
              << PositionAsString(pos);
       ReportError(stream.str());
     }
+  } else {
+    std::stringstream stream;
+    stream << "can't call " << name << " because it's not callable"
+           << ": call parameters were (" << parameter_types << ") at "
+           << PositionAsString(pos);
+    ReportError(stream.str());
   }
 
   size_t caller_size = parameter_types.size();
@@ -71,6 +86,28 @@ Callable* FileVisitor::LookupCall(SourcePosition pos, const std::string& name,
   }
 
   return result;
+}
+
+void FileVisitor::QueueGenericSpecialization(SpecializationKey key) {
+  pending_specializations_.push_back(
+      {key, declarations()->GetScopeChainSnapshot()});
+}
+
+void FileVisitor::DrainSpecializationQueue() {
+  while (pending_specializations_.size() != 0) {
+    PendingSpecialization specialization(pending_specializations_.back());
+    pending_specializations_.pop_back();
+    if (completed_specializations_.find(specialization.key) ==
+        completed_specializations_.end()) {
+      Declarations::ScopedGenericInstantiation instantiation(
+          declarations(), specialization.key);
+      FileVisitor::ScopedModuleActivator activator(
+          this, specialization.key.first->module());
+      ScopeChain::ScopedSnapshotRestorer restorer(specialization.snapshot);
+      Specialize(specialization.key);
+      completed_specializations_.insert(specialization.key);
+    }
+  }
 }
 
 }  // namespace torque

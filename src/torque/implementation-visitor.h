@@ -97,12 +97,13 @@ class ImplementationVisitor : public FileVisitor {
     Visit(implicit_cast<ModuleDeclaration*>(decl));
   }
   void Visit(MacroDeclaration* decl);
-  void Visit(BuiltinDeclaration* decl);
+  void Visit(TorqueBuiltinDeclaration* decl);
   void Visit(TypeDeclaration* decl) {}
   void Visit(ConstDeclaration* decl) {}
   void Visit(ExternalMacroDeclaration* decl) {}
   void Visit(ExternalBuiltinDeclaration* decl) {}
   void Visit(ExternalRuntimeDeclaration* decl) {}
+  void Visit(GenericDeclaration* decl) {}
 
   VisitResult Visit(CallExpression* expr, bool is_tail = false);
   const Type* Visit(TailCallStatement* stmt);
@@ -216,6 +217,11 @@ class ImplementationVisitor : public FileVisitor {
   VisitResult GenerateImplicitConvert(SourcePosition pos,
                                       const Type* destination_type,
                                       VisitResult source);
+
+  void Specialize(const SpecializationKey& key) override {
+    Declarations::GenericScopeActivator scope(declarations(), key);
+    Visit(key.first->declaration()->callable);
+  }
 
   std::string NewTempVariable();
 
