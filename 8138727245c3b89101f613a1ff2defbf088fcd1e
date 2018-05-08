@@ -16,6 +16,24 @@
       "revId": "8138727245c3b89101f613a1ff2defbf088fcd1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fcb7d2a_799a2a58",
+        "filename": "src/perf-jit.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-08T17:44:50Z",
+      "side": 1,
+      "message": "Yeah, but this was also the state before.\nIn one case, we even just generate this heap-allocated string to compute its size :/\n\nWill drop a TODO.",
+      "parentUuid": "57f67068_6d58a112",
+      "revId": "8138727245c3b89101f613a1ff2defbf088fcd1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
