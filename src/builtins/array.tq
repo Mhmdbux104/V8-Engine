@@ -2,6 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+builtin GetArrayElement<T, R>(c: Context, a: T, i: Smi): R {
+  return a[i];
+}
+
 module array {
   macro FastArraySplice(
       context: Context, args: Arguments, o: Object,
@@ -50,6 +54,9 @@ module array {
 
     let elements: FixedArray = cast<FixedArray>(a.elements) otherwise Bailout;
     let elementsMap: Map = elements.map;
+
+    GetArrayElement<FixedArray, Object>(context, elements, 0);
+    GetArrayElement<FixedArray, Object>(context, elements, 0);
 
     // If the source is a COW array or the spliced array is larger then the
     // source array, then allocate a new FixedArray to hold the result.
