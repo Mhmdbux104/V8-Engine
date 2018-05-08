@@ -335,42 +335,73 @@ VisitResult ImplementationVisitor::Visit(ConditionalExpression* expr) {
 }
 
 VisitResult ImplementationVisitor::Visit(LogicalOrExpression* expr) {
+  VisitResult left_result;
   {
     Declarations::NodeScopeActivator scope(declarations(), expr->left);
     Label* false_label =
         declarations()->LookupLabel(expr->pos, kFalseLabelName);
     GenerateLabelDefinition(false_label);
-    VisitResult left_result = Visit(expr->left);
+    left_result = Visit(expr->left);
     if (left_result.type()->IsBool()) {
       Label* true_label =
           declarations()->LookupLabel(expr->pos, kTrueLabelName);
       GenerateIndent();
       source_out() << "GotoIf(" << left_result.variable() << ", "
                    << true_label->generated() << ");" << std::endl;
-    } else {
+    } else if (!left_result.type()->IsConstexprBool()) {
       GenerateLabelBind(false_label);
     }
   }
-  return Visit(expr->right);
+  VisitResult right_result = Visit(expr->right);
+  if (right_result.type() != left_result.type()) {
+    std::stringstream stream;
+    stream << "types of left and right expression of logical OR don't match (\""
+           << left_result.type() << "\" vs. \"" << right_result.type()
+           << "\") at " << PositionAsString(expr->pos);
+    ReportError(stream.str());
+  }
+  if (left_result.type()->IsConstexprBool()) {
+    return VisitResult(left_result.type(), std::string("(") +
+                                               left_result.variable() + " || " +
+                                               right_result.variable() + ")");
+  } else {
+    return right_result;
+  }
 }
 
 VisitResult ImplementationVisitor::Visit(LogicalAndExpression* expr) {
+  VisitResult left_result;
   {
     Declarations::NodeScopeActivator scope(declarations(), expr->left);
     Label* true_label = declarations()->LookupLabel(expr->pos, kTrueLabelName);
     GenerateLabelDefinition(true_label);
-    VisitResult left_result = Visit(expr->left);
+    left_result = Visit(expr->left);
     if (left_result.type()->IsBool()) {
       Label* false_label =
           declarations()->LookupLabel(expr->pos, kFalseLabelName);
       GenerateIndent();
       source_out() << "GotoIfNot(" << left_result.variable() << ", "
                    << false_label->generated() << ");" << std::endl;
-    } else {
+    } else if (!left_result.type()->IsConstexprBool()) {
       GenerateLabelBind(true_label);
     }
   }
-  return Visit(expr->right);
+  VisitResult right_result = Visit(expr->right);
+  if (right_result.type() != left_result.type()) {
+    std::stringstream stream;
+    stream
+        << "types of left and right expression of logical AND don't match (\""
+        << left_result.type() << "\" vs. \"" << right_result.type() << "\") at "
+        << PositionAsString(expr->pos);
+    ReportError(stream.str());
+  }
+  if (left_result.type()->IsConstexprBool()) {
+    return VisitResult(left_result.type(), std::string("(") +
+                                               left_result.variable() + " && " +
+                                               right_result.variable() + ")");
+  } else {
+    return right_result;
+  }
 }
 
 VisitResult ImplementationVisitor::Visit(IncrementDecrementExpression* expr) {
@@ -1228,9 +1259,11 @@ VisitResult ImplementationVisitor::GenerateCall(
     GenerateIndent();
   } else {
     result_variable_name = GenerateNewTempVariable(result_type);
-    source_out() << "UncheckedCast<";
-    source_out() << result_type->GetGeneratedTNodeTypeName();
-    source_out() << ">(";
+    if (!result_type->IsConstexpr()) {
+      source_out() << "UncheckedCast<";
+      source_out() << result_type->GetGeneratedTNodeTypeName();
+      source_out() << ">(";
+    }
   }
   if (callable->IsBuiltin()) {
     if (is_tailcall) {
@@ -1313,7 +1346,8 @@ VisitResult ImplementationVisitor::GenerateCall(
     std::cout << "finished generating code for call to " << callable_name
               << " at " << PositionAsString(pos) << "" << std::endl;
   }
-  if (!result_type->IsVoidOrNever() && !is_tailcall) {
+  if (!result_type->IsVoidOrNever() && !is_tailcall &&
+      !result_type->IsConstexpr()) {
     source_out() << ")";
   }
   source_out() << ");" << std::endl;
