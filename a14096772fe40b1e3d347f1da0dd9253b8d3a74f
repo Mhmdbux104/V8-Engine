@@ -22,6 +22,30 @@
       "revId": "a14096772fe40b1e3d347f1da0dd9253b8d3a74f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf5ed531_dfa3511f",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-05-08T17:47:46Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. I think I\u0027ll leave this as is for now, but I like the idea of adding some of the sanitizer bots. I\u0027m about to leave on vacation, but I\u0027ll revisit that when I get back.",
+      "parentUuid": "e2eccbf2_a9a9a307",
+      "range": {
+        "startLine": 46,
+        "startChar": 33,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "a14096772fe40b1e3d347f1da0dd9253b8d3a74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
