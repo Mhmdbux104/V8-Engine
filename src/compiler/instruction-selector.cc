@@ -1149,6 +1149,11 @@ void InstructionSelector::VisitControl(BasicBlock* block) {
       BasicBlock* tbranch = block->SuccessorAt(0);
       BasicBlock* fbranch = block->SuccessorAt(1);
       if (tbranch == fbranch) return VisitGoto(tbranch);
+      // Checking for conditional constant propagation
+      Int32Matcher m(input->InputAt(0));
+      if (m.HasValue()) {
+        return VisitGoto(m.Value() ? tbranch : fbranch);
+      }
       return VisitBranch(input, tbranch, fbranch);
     }
     case BasicBlock::kSwitch: {
