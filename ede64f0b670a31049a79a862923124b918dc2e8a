@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11cb1f0f_f6753edf",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-09T02:04:26Z",
+      "side": 1,
+      "message": "You can make it stack allocated.",
+      "revId": "ede64f0b670a31049a79a862923124b918dc2e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ec9f896_a6f4601f",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-09T02:04:26Z",
+      "side": 1,
+      "message": "I\u0027m a bit concerned about performance of this. Are we sure there are not going to be lots of deopts?",
+      "revId": "ede64f0b670a31049a79a862923124b918dc2e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "080333d4_34e302c5",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-09T02:04:26Z",
+      "side": 1,
+      "message": "it-\u003eget() should work.\nYou can change RecordDeoptInlinedFrames to accept Code* instead of AbstractCode.",
+      "revId": "ede64f0b670a31049a79a862923124b918dc2e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
