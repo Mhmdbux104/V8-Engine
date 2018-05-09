@@ -8926,6 +8926,14 @@ MaybeHandle<FixedArray> JSReceiver::GetOwnEntries(Handle<JSReceiver> object,
                                try_fast_path, true);
 }
 
+Handle<FixedArray> JSReceiver::GetOwnElementIndices(Handle<JSReceiver> receiver,
+                                                    Handle<JSObject> object) {
+  KeyAccumulator accumulator(receiver->GetIsolate(),
+                             KeyCollectionMode::kOwnOnly, ALL_PROPERTIES);
+  accumulator.CollectOwnElementIndices(receiver, object);
+  return accumulator.GetKeys(GetKeysConversion::kKeepNumbers);
+}
+
 bool Map::DictionaryElementsInPrototypeChainOnly() {
   if (IsDictionaryElementsKind(elements_kind())) {
     return false;
