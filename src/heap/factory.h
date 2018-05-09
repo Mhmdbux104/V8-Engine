@@ -730,6 +730,20 @@ class V8_EXPORT_PRIVATE Factory {
                        int safepoint_table_offset = 0,
                        int handler_table_offset = 0);
 
+  // Like NewCode, this function allocates a new code object (fully
+  // initialized). It may return an empty handle if the allocation does not
+  // succeed.
+  V8_WARN_UNUSED_RESULT MaybeHandle<Code> TryNewCode(
+      const CodeDesc& desc, Code::Kind kind, Handle<Object> self_reference,
+      int32_t builtin_index = Builtins::kNoBuiltinId,
+      MaybeHandle<ByteArray> maybe_source_position_table =
+          MaybeHandle<ByteArray>(),
+      MaybeHandle<DeoptimizationData> maybe_deopt_data =
+          MaybeHandle<DeoptimizationData>(),
+      Movability movability = kMovable, uint32_t stub_key = 0,
+      bool is_turbofanned = false, int stack_slots = 0,
+      int safepoint_table_offset = 0, int handler_table_offset = 0);
+
   // Allocates a new, empty code object for use by builtin deserialization. The
   // given {size} argument specifies the size of the entire code object.
   // Can only be used when code space is unprotected and requires manual
@@ -903,6 +917,19 @@ class V8_EXPORT_PRIVATE Factory {
   }
 
  private:
+  static int ComputeCodeObjectSize(const CodeDesc& desc);
+
+  static void InitializeCode(Handle<Code> code, const CodeDesc& desc,
+                             Code::Kind kind, Handle<Object> self_ref,
+                             int32_t builtin_index,
+                             Handle<ByteArray> maybe_source_position_table,
+                             Handle<DeoptimizationData> maybe_deopt_data,
+                             Handle<ByteArray> reloc_info,
+                             Handle<CodeDataContainer> data_container,
+                             uint32_t stub_key, bool is_turbofanned,
+                             int stack_slots, int safepoint_table_offset,
+                             int handler_table_offset);
+
   Isolate* isolate() {
     // Downcast to the privately inherited sub-class using c-style casts to
     // avoid undefined behavior (as static_cast cannot cast across private
