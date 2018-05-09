@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "49b49379_0df75d3e",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-09T09:22:49Z",
+      "side": 1,
+      "message": "Exactly. Added a comment. What races do you mean? I don\u0027t see anything special to mention about races. The CAS loop just ensures atomicity while preserving correctness (avoid underflow).",
+      "parentUuid": "94131aa5_b08fabfb",
+      "range": {
+        "startLine": 819,
+        "startChar": 36,
+        "endLine": 819,
+        "endChar": 37
+      },
+      "revId": "85dbaaf8e06aba3163cffe85f571b1ab8ff5f4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5786f9e6_56aef367",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 1
