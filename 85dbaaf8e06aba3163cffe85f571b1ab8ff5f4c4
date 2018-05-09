@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e100c1a4_32f4bd44",
+        "filename": "src/base/atomic-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-09T09:18:46Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "b86aff4d_3acf276f",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 47
+      },
+      "revId": "85dbaaf8e06aba3163cffe85f571b1ab8ff5f4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51aec5cb_0d418b4d",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2018-05-08T15:58:44Z",
       "side": 1,
       "message": "Can you leave a comment here why you need to use a CAS here? Why does fetch_sub not work? I guess it would make sense to explain the potential races here.",
+      "range": {
+        "startLine": 819,
+        "startChar": 36,
+        "endLine": 819,
+        "endChar": 37
+      },
+      "revId": "85dbaaf8e06aba3163cffe85f571b1ab8ff5f4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94131aa5_b08fabfb",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-09T09:18:46Z",
+      "side": 1,
+      "message": "I guess fetch_sub can underflow.",
+      "parentUuid": "51aec5cb_0d418b4d",
       "range": {
         "startLine": 819,
         "startChar": 36,
