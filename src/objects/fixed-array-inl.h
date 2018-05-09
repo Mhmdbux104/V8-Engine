@@ -59,6 +59,16 @@ bool FixedArray::ContainsOnlySmisOrHoles() {
   return true;
 }
 
+bool FixedArray::ContainsSortedNumbers() {
+  for (int i = 1; i < length(); ++i) {
+    uint32_t a = NumberToUint32(get(i - 1));
+    uint32_t b = NumberToUint32(get(i));
+
+    if (a > b) return false;
+  }
+  return true;
+}
+
 Object* FixedArray::get(int index) const {
   SLOW_DCHECK(index >= 0 && index < this->length());
   return RELAXED_READ_FIELD(this, kHeaderSize + index * kPointerSize);
