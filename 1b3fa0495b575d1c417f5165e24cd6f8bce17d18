@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "071d8d11_830b73aa",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2402,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-05-09T08:04:31Z",
+      "side": 1,
+      "message": "Ensuring",
+      "range": {
+        "startLine": 2402,
+        "startChar": 5,
+        "endLine": 2402,
+        "endChar": 13
+      },
+      "revId": "1b3fa0495b575d1c417f5165e24cd6f8bce17d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ac43f00_f8a5d1f4",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2402,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-05-09T08:04:31Z",
+      "side": 1,
+      "message": "Return",
+      "range": {
+        "startLine": 2402,
+        "startChar": 65,
+        "endLine": 2402,
+        "endChar": 71
+      },
+      "revId": "1b3fa0495b575d1c417f5165e24cd6f8bce17d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7cfb5bf_e2ec56eb",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2404,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-05-09T08:04:31Z",
+      "side": 1,
+      "message": "Maybe move this into the branch above, in which case you can even drop the comment.",
+      "revId": "1b3fa0495b575d1c417f5165e24cd6f8bce17d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af09ac75_dc9e6e19",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2454,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-05-09T08:04:31Z",
+      "side": 1,
+      "message": "From here on the code is identical in both functions I believe. Could you avoid the duplication? Maybe just move it into InitializeCode.",
+      "revId": "1b3fa0495b575d1c417f5165e24cd6f8bce17d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ef0bd00_3b943ae4",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-05-09T08:04:31Z",
+      "side": 1,
+      "message": "Can you make this static and maybe also move the code into the .cc file?",
+      "revId": "1b3fa0495b575d1c417f5165e24cd6f8bce17d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c272ba17_db85d810",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-05-09T08:04:31Z",
+      "side": 1,
+      "message": "This can be static too if you get the isolate from {code}.",
+      "revId": "1b3fa0495b575d1c417f5165e24cd6f8bce17d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
