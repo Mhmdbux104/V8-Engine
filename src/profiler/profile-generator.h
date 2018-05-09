@@ -11,6 +11,7 @@
 
 #include "include/v8-profiler.h"
 #include "src/allocation.h"
+#include "src/base/containers/linked-list.h"
 #include "src/log.h"
 #include "src/profiler/strings-storage.h"
 #include "src/source-position.h"
@@ -18,6 +19,56 @@
 namespace v8 {
 namespace internal {
 
+#if 0
+template<typename T>
+class LinkedListNode {
+ public:
+  LinkedListNode() = default;
+
+  T* next() { return static_cast<T*>(next_); }
+  T* prev() { return static_cast<T*>(prev_); }
+
+  void detach() {
+    prev_->next_ = next_;
+    prev_ = nullptr;
+    next_ = nullptr;
+  }
+
+ private:
+  LinkedListNode<T>* next_ = nullptr;
+  LinkedListNode<T>* prev_ = nullptr;
+
+  DISALLOW_COPY_AND_ASSIGN(LinkedListNode<T>);
+};
+
+template<typename T>
+class LinkedList {
+ private:
+  LinkedList() {
+    pivot_.next = &pivot_;
+    pivot_.prev = &pivot_;
+  }
+
+  ~LinkedList() {
+  }
+
+  T* begin() { return pivot_.next_; }
+  T* end() { return &pivot_; }
+
+  void push_back(T* node) {
+    node->next_ = &pivot_;
+    node->prev_ = pivot_.prev_;
+    pivot_.prev_->next_ = node;
+    pivot_.prev_ = node;
+  }
+
+ private:
+  LinkedListNode<T> pivot_;
+
+  DISALLOW_COPY_AND_ASSIGN(LinkedList<T>);
+};
+
+#endif
 struct TickSample;
 
 // Provides a mapping from the offsets within generated code or a bytecode array
@@ -37,7 +88,7 @@ class SourcePositionTable : public Malloced {
   DISALLOW_COPY_AND_ASSIGN(SourcePositionTable);
 };
 
-class CodeEntry {
+class CodeEntry : public base::LinkNode<CodeEntry> {
  public:
   // CodeEntry doesn't own name strings, just references them.
   inline CodeEntry(CodeEventListener::LogEventsAndTags tag, const char* name,
@@ -77,6 +128,8 @@ class CodeEntry {
     rare_data_->deopt_reason_ = kNoDeoptReason;
     rare_data_->deopt_id_ = kNoDeoptimizationId;
   }
+  void mark_used() { bit_field_ = UsedField::update(bit_field_, true); }
+  bool used() const { return UsedField::decode(bit_field_); }
 
   void FillFunctionInfo(SharedFunctionInfo* shared);
 
@@ -156,8 +209,9 @@ class CodeEntry {
   static base::LazyDynamicInstance<CodeEntry, UnresolvedEntryCreateTrait>::type
       kUnresolvedEntry;
 
-  class TagField : public BitField<Logger::LogEventsAndTags, 0, 8> {};
-  class BuiltinIdField : public BitField<Builtins::Name, 8, 24> {};
+  using TagField = BitField<Logger::LogEventsAndTags, 0, 8>;
+  using BuiltinIdField = BitField<Builtins::Name, 8, 23>;
+  using UsedField = BitField<bool, 31, 1>;
 
   uint32_t bit_field_;
   const char* name_;
@@ -329,13 +383,11 @@ class CodeMap {
 
  private:
   struct CodeEntryInfo {
-    CodeEntryInfo(CodeEntry* an_entry, unsigned a_size)
-        : entry(an_entry), size(a_size) {}
     CodeEntry* entry;
     unsigned size;
   };
 
-  void DeleteAllCoveredCode(Address start, Address end);
+  void ClearCodesInRange(Address start, Address end);
 
   std::map<Address, CodeEntryInfo> code_map_;
 

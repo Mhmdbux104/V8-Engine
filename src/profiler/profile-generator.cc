@@ -479,11 +479,11 @@ void CpuProfile::Print() {
 CodeMap::CodeMap() = default;
 
 void CodeMap::AddCode(Address addr, CodeEntry* entry, unsigned size) {
-  DeleteAllCoveredCode(addr, addr + size);
-  code_map_.insert({addr, CodeEntryInfo(entry, size)});
+  ClearCodesInRange(addr, addr + size);
+  code_map_.emplace(addr, CodeEntryInfo{entry, size});
 }
 
-void CodeMap::DeleteAllCoveredCode(Address start, Address end) {
+void CodeMap::ClearCodesInRange(Address start, Address end) {
   auto left = code_map_.upper_bound(start);
   if (left != code_map_.begin()) {
     --left;
@@ -491,6 +491,12 @@ void CodeMap::DeleteAllCoveredCode(Address start, Address end) {
   }
   auto right = left;
   while (right != code_map_.end() && right->first < end) ++right;
+  for (auto it = left; it != right; ++it) {
+    CodeEntry* entry = it->second.entry;
+    if (entry->used()) continue;
+    entry->RemoveFromList();
+    delete entry;
+  }
   code_map_.erase(left, right);
 }
 
@@ -499,7 +505,10 @@ CodeEntry* CodeMap::FindEntry(Address addr) {
   if (it == code_map_.begin()) return nullptr;
   --it;
   Address end_address = it->first + it->second.size;
-  return addr < end_address ? it->second.entry : nullptr;
+  if (addr >= end_address) return nullptr;
+  CodeEntry* entry = it->second.entry;
+  entry->mark_used();
+  return entry;
 }
 
 void CodeMap::MoveCode(Address from, Address to) {

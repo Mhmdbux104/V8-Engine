@@ -21,7 +21,13 @@ ProfilerListener::ProfilerListener(Isolate* isolate,
       observer_(observer),
       function_and_resource_names_(isolate->heap()->HashSeed()) {}
 
-ProfilerListener::~ProfilerListener() = default;
+ProfilerListener::~ProfilerListener() {
+  while (!code_entries_.empty()) {
+    CodeEntry* entry = code_entries_.tail()->value();
+    entry->RemoveFromList();
+    delete entry;
+  }
+}
 
 void ProfilerListener::CallbackEvent(Name* name, Address entry_point) {
   CodeEventsContainer evt_rec(CodeEventRecord::CODE_CREATION);
@@ -301,12 +307,11 @@ CodeEntry* ProfilerListener::NewCodeEntry(
     CodeEventListener::LogEventsAndTags tag, const char* name,
     const char* resource_name, int line_number, int column_number,
     std::unique_ptr<SourcePositionTable> line_info, Address instruction_start) {
-  std::unique_ptr<CodeEntry> code_entry = base::make_unique<CodeEntry>(
-      tag, name, resource_name, line_number, column_number,
-      std::move(line_info), instruction_start);
-  CodeEntry* raw_code_entry = code_entry.get();
-  code_entries_.push_back(std::move(code_entry));
-  return raw_code_entry;
+  CodeEntry* code_entry =
+      new CodeEntry(tag, name, resource_name, line_number, column_number,
+                    std::move(line_info), instruction_start);
+  code_entries_.Append(code_entry);
+  return code_entry;
 }
 
 }  // namespace internal
