@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55ff6d8c_fd1fb8c1",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-09T10:16:58Z",
+      "side": 1,
+      "message": "\u003cHeapObject\u003e\nand some of the casts below may be removed.",
+      "range": {
+        "startLine": 724,
+        "startChar": 8,
+        "endLine": 724,
+        "endChar": 14
+      },
+      "revId": "7b2bbfd10a73e8d214a6bda811d3c9ddf8d706d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
