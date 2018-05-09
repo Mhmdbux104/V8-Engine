@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3081880b_12d00411",
+        "filename": "src/compiler/s390/code-generator-s390.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-05-09T18:26:09Z",
+      "side": 1,
+      "message": "Move this to ahead of bind().",
+      "range": {
+        "startLine": 1034,
+        "startChar": 7,
+        "endLine": 1034,
+        "endChar": 34
+      },
+      "revId": "97da3ad54b377e954f259cf7584f5e3ec2fd2469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f4865bb_c1742247",
+        "filename": "src/compiler/s390/code-generator-s390.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-05-09T18:26:09Z",
+      "side": 1,
+      "message": "Please rename this to \"shift_amount\"",
+      "range": {
+        "startLine": 1041,
+        "startChar": 44,
+        "endLine": 1041,
+        "endChar": 51
+      },
+      "revId": "97da3ad54b377e954f259cf7584f5e3ec2fd2469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a94103de_ac5031cd",
+        "filename": "src/compiler/s390/code-generator-s390.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-05-09T18:26:09Z",
+      "side": 1,
+      "message": "Can you please rename this to \"offset\"? I don\u0027t see any \"shift operation\" in the code, which is confusing.",
+      "range": {
+        "startLine": 1041,
+        "startChar": 32,
+        "endLine": 1041,
+        "endChar": 42
+      },
+      "revId": "97da3ad54b377e954f259cf7584f5e3ec2fd2469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8445d784_b161b18c",
+        "filename": "src/compiler/s390/code-generator-s390.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-05-09T18:26:09Z",
+      "side": 1,
+      "message": "- Please don\u0027t copy-pasted this code twice because of endianess difference.\n\nIt\u0027s better to parameterize based on endianess.\n\nFor example:\n\n#ifdef V8_TARGET_BIG_ENDIAN\n#define ATOMIC_BINOP_HALFWORD(bin_inst, index, extract_result) \\\n  {\n    // based on index, compute offset, shift_amount, start and end\n    constexpr int offset \u003d ???;\n    constexpr int shift_amount \u003d ???;\n    constexpr int start \u003d ???;\n    constexpr int end \u003d ???;\n    ATOMIC_BIN_OP(bin_inst, offset, shift_amount, start, end)\n    extract_result(index)\n  }\n#else \n#define ATOMIC_BINOP_HALFWORD(bin_inst, index, extract_result) \\\n   {\n    // based on index, compute offset, shift_amount, start and end\n    constexpr int offset \u003d ???;\n    constexpr int shift_amount \u003d ???;\n    constexpr int start \u003d ???;\n    constexpr int end \u003d ???;\n    ATOMIC_BIN_OP(bin_inst, offset, shift_amount, start, end)\n    extract_result(index)\n  }\n#endif\n\n#define ASSEMBLE_ATOMIC_BINOP_HALFWORD(bin_inst, extract_result) \\\n  do {                                                                    \\\n    Register value \u003d i.InputRegister(2);                                  \\\n    Register result \u003d i.OutputRegister(0);                                \\\n    Register prev \u003d i.TempRegister(0);                                    \\\n    Register new_val \u003d r0;                                                \\\n    Register addr \u003d r1;                                                   \\\n    Register temp \u003d kScratchReg;                                          \\\n    AddressingMode mode \u003d kMode_None;                                     \\\n    MemOperand op \u003d i.MemoryOperand(\u0026mode);                               \\\n    Label two, done;                                                      \\\n    __ lay(addr, op);                                                     \\\n    __ tmll(addr, Operand(3));                                            \\\n    __ b(Condition(2), \u0026two);                                             \\\n    /* word boundary */                                                   \\\n    ATOMIC_BINOP_HALFWORD(bin_inst, 0, extract_result);               \\\n    __ b(\u0026done);                                                          \\\n    __ bind(\u0026two);                                                        \\\n    /* halfword boundary */                                               \\\n    ATOMIC_BINOP_HALFWORD(bin_inst, 1, extract_result);              \\\n    __ bind(\u0026done);                                                       \\\n  } while (false)\n\nCOMPARE_EXCHANGE is also an good example.\n\nPlease also do the same for ASSEMBLE_ATOMIC_BINOP_BYTE",
+      "range": {
+        "startLine": 1062,
+        "startChar": 0,
+        "endLine": 1082,
+        "endChar": 17
+      },
+      "revId": "97da3ad54b377e954f259cf7584f5e3ec2fd2469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43c961ae_f7996184",
+        "filename": "src/compiler/s390/code-generator-s390.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2706,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-05-09T18:26:09Z",
+      "side": 1,
+      "message": "You can removed this #if by using LoadHalfWordP/LoadLogicalHalfWordP in ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_HALFWORD.\n\nPlease add LoadLogicalHalfWordP to MacroAssembler.\n\nFor example:\n\n    case kWord32AtomicCompareExchangeInt8:\n      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_BYTE(LoadB);\n      break;\n    case kWord32AtomicCompareExchangeUint8:\n      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_BYTE(LoadlB);\n      break;\n    case kWord32AtomicCompareExchangeInt16:\n      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_HALFWORD(LoadHalfWordP);\n      break;\n    case kWord32AtomicCompareExchangeUint16:\n      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_HALFWORD(LoadLogicalHalfWordP);\n      break;\n    case kWord32AtomicCompareExchangeWord32:\n      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_WORD();\n      break;",
+      "range": {
+        "startLine": 2706,
+        "startChar": 0,
+        "endLine": 2706,
+        "endChar": 24
+      },
+      "revId": "97da3ad54b377e954f259cf7584f5e3ec2fd2469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d16602b_5d54b427",
+        "filename": "src/s390/macro-assembler-s390.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-05-09T18:26:09Z",
+      "side": 1,
+      "message": "It\u0027s better to rename this to CmpAndSwap32 because in the furture, we need to add CmpAndSwap64/CmpAndSwapP.",
+      "range": {
+        "startLine": 402,
+        "startChar": 7,
+        "endLine": 402,
+        "endChar": 17
+      },
+      "revId": "97da3ad54b377e954f259cf7584f5e3ec2fd2469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
