@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "99e9bb35_cb1c5ef0",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2402,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-09T12:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ac43f00_f8a5d1f4",
+      "range": {
+        "startLine": 2402,
+        "startChar": 65,
+        "endLine": 2402,
+        "endChar": 71
+      },
+      "revId": "1b3fa0495b575d1c417f5165e24cd6f8bce17d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab3361b1_4cafeecb",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2402,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-09T12:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "071d8d11_830b73aa",
+      "range": {
+        "startLine": 2402,
+        "startChar": 5,
+        "endLine": 2402,
+        "endChar": 13
+      },
+      "revId": "1b3fa0495b575d1c417f5165e24cd6f8bce17d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7cfb5bf_e2ec56eb",
         "filename": "src/heap/factory.cc",
         "patchSetId": 2
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "cec50d00_6e80de63",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2404,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-09T12:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7cfb5bf_e2ec56eb",
+      "revId": "1b3fa0495b575d1c417f5165e24cd6f8bce17d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af09ac75_dc9e6e19",
         "filename": "src/heap/factory.cc",
         "patchSetId": 2
@@ -76,6 +142,24 @@
       "writtenOn": "2018-05-09T08:04:31Z",
       "side": 1,
       "message": "From here on the code is identical in both functions I believe. Could you avoid the duplication? Maybe just move it into InitializeCode.",
+      "revId": "1b3fa0495b575d1c417f5165e24cd6f8bce17d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7879cc11_90466d65",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2454,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-09T12:53:31Z",
+      "side": 1,
+      "message": "Yes, this is possible. I duplicated the code on purpose to have the DisallowHEapAllocation scope right after the allocation to avoid breakage (and to also pass a handle of code to InitializeCode). Happy to unify if you prefer that.",
+      "parentUuid": "af09ac75_dc9e6e19",
       "revId": "1b3fa0495b575d1c417f5165e24cd6f8bce17d18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "4220084f_71e8b707",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-09T12:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ef0bd00_3b943ae4",
+      "revId": "1b3fa0495b575d1c417f5165e24cd6f8bce17d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c272ba17_db85d810",
         "filename": "src/heap/factory.h",
         "patchSetId": 2
@@ -113,6 +215,24 @@
       "revId": "1b3fa0495b575d1c417f5165e24cd6f8bce17d18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "444c6776_302a88cc",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-09T12:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c272ba17_db85d810",
+      "revId": "1b3fa0495b575d1c417f5165e24cd6f8bce17d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
