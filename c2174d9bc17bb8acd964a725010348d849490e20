@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f06cde7_d191e87c",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8932,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-09T14:29:28Z",
+      "side": 1,
+      "message": "Could we pass in the isolate? It\u0027s a bit cheaper than GetIsolate.",
+      "revId": "c2174d9bc17bb8acd964a725010348d849490e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc9b9304_e642f7b5",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-09T14:29:28Z",
+      "side": 1,
+      "message": "Should this return false for non-numbers?",
+      "revId": "c2174d9bc17bb8acd964a725010348d849490e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c88ea3d_a183f117",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-09T14:29:28Z",
+      "side": 1,
+      "message": "Nit: static not needed, and all of these helpers should be marked MUST_USE_RESULT",
+      "revId": "c2174d9bc17bb8acd964a725010348d849490e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "484c0a7a_8c6c1c43",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-09T14:29:28Z",
+      "side": 1,
+      "message": "Would it make sense to add the check to GetOwnElementIndices?",
+      "revId": "c2174d9bc17bb8acd964a725010348d849490e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
