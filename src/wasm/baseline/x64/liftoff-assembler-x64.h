@@ -1022,22 +1022,22 @@ void LiftoffAssembler::emit_f64_neg(DoubleRegister dst, DoubleRegister src) {
   }
 }
 
-void LiftoffAssembler::emit_f64_ceil(DoubleRegister dst, DoubleRegister src) {
+bool LiftoffAssembler::emit_f64_ceil(DoubleRegister dst, DoubleRegister src) {
   REQUIRE_CPU_FEATURE(SSE4_1);
   Roundsd(dst, src, kRoundUp);
 }
 
-void LiftoffAssembler::emit_f64_floor(DoubleRegister dst, DoubleRegister src) {
+bool LiftoffAssembler::emit_f64_floor(DoubleRegister dst, DoubleRegister src) {
   REQUIRE_CPU_FEATURE(SSE4_1);
   Roundsd(dst, src, kRoundDown);
 }
 
-void LiftoffAssembler::emit_f64_trunc(DoubleRegister dst, DoubleRegister src) {
+bool LiftoffAssembler::emit_f64_trunc(DoubleRegister dst, DoubleRegister src) {
   REQUIRE_CPU_FEATURE(SSE4_1);
   Roundsd(dst, src, kRoundToZero);
 }
 
-void LiftoffAssembler::emit_f64_nearest_int(DoubleRegister dst,
+bool LiftoffAssembler::emit_f64_nearest_int(DoubleRegister dst,
                                             DoubleRegister src) {
   REQUIRE_CPU_FEATURE(SSE4_1);
   Roundsd(dst, src, kRoundToNearest);
