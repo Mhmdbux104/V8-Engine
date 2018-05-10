@@ -16,6 +16,24 @@
       "revId": "a32131a4aac58338f991918dcce7ff9a933fb1d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f626574_ba89aa80",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-05-10T13:23:31Z",
+      "side": 1,
+      "message": "We cannot apply RoundUp to kCodeHeaderSize because this doesn\u0027t guarantee that the code will be aligned. After the code there is a reallocation section that is not necessary aligned, in that case the second function code will not be aligned properly.",
+      "parentUuid": "698d3381_74f90268",
+      "revId": "a32131a4aac58338f991918dcce7ff9a933fb1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
