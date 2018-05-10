@@ -766,6 +766,7 @@ class MacroAssembler : public TurboAssembler {
   void Jump(ExternalReference ext);
   void Jump(Operand op);
   void Jump(Handle<Code> code_object, RelocInfo::Mode rmode);
+  void Jump(Condition cc, Handle<Code> code_object, RelocInfo::Mode rmode);
 
   // Generates a trampoline to jump to the off-heap instruction stream.
   void JumpToInstructionStream(Address entry);
