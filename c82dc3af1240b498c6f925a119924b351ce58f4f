@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47e237dc_facccfb9",
+        "filename": "src/compiler/s390/code-generator-s390.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2018-05-10T19:11:29Z",
+      "side": 1,
+      "message": "Some of the SI-formatted instructions (i.e. ASI/AGSI for add) would update the operand atomically with proper alignment.  That would be better than a CS loop.  \n\n\"When the interlocked-access facility 1 is installed and the first operand of ADD IMMEDIATE (ASI, AGSI) is aligned on an integral boundary corresponding to its size, then the fetch and store of the first operand are performed as an interlocked update as observed by other CPUs, and a specific-operand-serialization operation is performed. When the interlocked-access facility 1 is not installed, or when the first operand of ADD IMMEDIATE (ASI, AGSI) is not aligned on an integral boundary corresponding to its size, then the fetch and store of the operand are not performed as an interlocked update.\"",
+      "revId": "c82dc3af1240b498c6f925a119924b351ce58f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
