@@ -1562,6 +1562,23 @@ void MacroAssembler::Jump(Handle<Code> code_object, RelocInfo::Mode rmode) {
   jmp(code_object, rmode);
 }
 
+void MacroAssembler::Jump(Condition cc, Handle<Code> code_object,
+                          RelocInfo::Mode rmode) {
+// TODO(X64): Inline this
+#ifdef V8_EMBEDDED_BUILTINS
+  if (root_array_available_ && isolate()->ShouldLoadConstantsFromRootList()) {
+    Label skip;
+    if (cc != always) {
+      j(NegateCondition(cc), &skip, Label::kNear);
+    }
+    Jump(code_object, rmode);
+    bind(&skip);
+    return;
+  }
+#endif  // V8_EMBEDDED_BUILTINS
+  j(cc, code_object, rmode);
+}
+
 void MacroAssembler::JumpToInstructionStream(Address entry) {
   Move(kOffHeapTrampolineRegister, entry, RelocInfo::OFF_HEAP_TARGET);
   jmp(kOffHeapTrampolineRegister);
