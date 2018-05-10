@@ -170,11 +170,21 @@ std::ostream& operator<<(std::ostream& out, const WasmValWrapper& wrapper) {
 }
 #endif
 
+template <class T, size_t N = 16>
+struct AlignedAllocator {
+  typedef T value_type;
+  inline T* allocate(size_t size) {
+    return static_cast<T*>(AlignedAlloc(size * sizeof(T), N));
+  }
+
+  inline void deallocate(T* p, size_t) { AlignedFree(p); }
+};
+
 class CollectValuesBreakHandler : public debug::DebugDelegate {
  public:
   struct BreakpointValues {
-    std::vector<WasmValue> locals;
-    std::vector<WasmValue> stack;
+    std::vector<WasmValue, AlignedAllocator<WasmValue>> locals;
+    std::vector<WasmValue, AlignedAllocator<WasmValue>> stack;
   };
 
   explicit CollectValuesBreakHandler(
@@ -208,13 +218,15 @@ class CollectValuesBreakHandler : public debug::DebugDelegate {
 
     auto frame =
         instance->debug_info()->GetInterpretedFrame(frame_it.frame()->fp(), 0);
-    CHECK_EQ(expected.locals.size(), frame->GetLocalCount());
+    CHECK_EQ(expected.locals.size(),
+             static_cast<size_t>(frame->GetLocalCount()));
     for (int i = 0; i < frame->GetLocalCount(); ++i) {
       CHECK_EQ(WasmValWrapper{expected.locals[i]},
                WasmValWrapper{frame->GetLocalValue(i)});
     }
 
-    CHECK_EQ(expected.stack.size(), frame->GetStackHeight());
+    CHECK_EQ(expected.stack.size(),
+             static_cast<size_t>(frame->GetStackHeight()));
     for (int i = 0; i < frame->GetStackHeight(); ++i) {
       CHECK_EQ(WasmValWrapper{expected.stack[i]},
                WasmValWrapper{frame->GetStackValue(i)});
@@ -236,9 +248,10 @@ WasmValue MakeWasmVal(long arg) {  // NOLINT: allow long parameter
 }
 
 template <typename... Args>
-std::vector<WasmValue> wasmVec(Args... args) {
+std::vector<WasmValue, AlignedAllocator<WasmValue>> wasmVec(Args... args) {
   std::array<WasmValue, sizeof...(args)> arr{{MakeWasmVal(args)...}};
-  return std::vector<WasmValue>{arr.begin(), arr.end()};
+  return std::vector<WasmValue, AlignedAllocator<WasmValue>>{arr.begin(),
+                                                             arr.end()};
 }
 
 }  // namespace
