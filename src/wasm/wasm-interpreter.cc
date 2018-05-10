@@ -1292,6 +1292,9 @@ class ThreadImpl {
     break;
         WASM_CTYPES(CASE_TYPE)
 #undef CASE_TYPE
+        case kWasmS128:
+          val = WasmValue(Simd128());
+          break;
         default:
           UNREACHABLE();
           break;
@@ -1622,6 +1625,57 @@ class ThreadImpl {
     }
   }
 
+  bool ExecuteSimdOp(WasmOpcode opcode, Decoder* decoder, InterpreterCode* code,
+                     pc_t pc, int& len) {
+    switch (opcode) {
+#define SPLAT_CASE(format, sType, valType, SPLAT_FUNC) \
+  case kExpr##format##Splat: {                         \
+    WasmValue val = Pop();                             \
+    valType v = val.to<valType>();                     \
+    sType s;                                           \
+    SPLAT_FUNC                                         \
+    Push(WasmValue(Simd128(s)));                       \
+    return true;                                       \
+  }
+#if !V8_CC_MSVC
+#define SPLAT_FUNC(cType, num)               \
+  cType* arr = reinterpret_cast<cType*>(&s); \
+  for (int i = 0; i < num; i++) arr[i] = v;
+#else
+#define SPLAT_FUNC(cType, num) \
+  for (int i = 0; i < num; i++) s.val[i] = v;
+#endif  // !V8_CC_MSVC
+      SPLAT_CASE(I32x4, int4, int32_t, SPLAT_FUNC(int32_t, 4))
+      SPLAT_CASE(F32x4, float4, float, SPLAT_FUNC(float, 4))
+      SPLAT_CASE(I16x8, int8, int32_t, SPLAT_FUNC(int16_t, 8))
+      SPLAT_CASE(I8x16, int16, int32_t, SPLAT_FUNC(int8_t, 16))
+#undef SPLAT_FUNC
+#undef SPLAT_CASE
+#define EXTRACT_LANE_CASE(format, EXTRACT_FUNC)                          \
+  case kExpr##format##ExtractLane: {                                     \
+    SimdLaneImmediate<Decoder::kNoValidate> lane(decoder, code->at(pc)); \
+    ++len;                                                               \
+    WasmValue val = Pop();                                               \
+    Simd128 s = val.to_s128();                                           \
+    Push(WasmValue(EXTRACT_FUNC));                                       \
+    return true;                                                         \
+  }
+#if !V8_CC_MSVC
+#define EXTRACT_FUNC(name) s.to_##name()[lane.lane]
+#else
+#define EXTRACT_FUNC(name) s.to_##name().val[lane.lane]
+#endif  // !V8_CC_MSVC
+      EXTRACT_LANE_CASE(I32x4, EXTRACT_FUNC(i32x4))
+      EXTRACT_LANE_CASE(F32x4, EXTRACT_FUNC(f32x4))
+      EXTRACT_LANE_CASE(I16x8, EXTRACT_FUNC(i16x8))
+      EXTRACT_LANE_CASE(I8x16, EXTRACT_FUNC(i8x16))
+#undef EXTRACT_FUNC
+#undef EXTRACT_LANE_CASE
+      default:
+        return false;
+    }
+  }
+
   // Check if our control stack (frames_) exceeds the limit. Trigger stack
   // overflow if it does, and unwinding the current frame.
   // Returns true if execution can continue, false if the current activation was
@@ -1926,6 +1980,9 @@ class ThreadImpl {
     break;
             WASM_CTYPES(CASE_TYPE)
 #undef CASE_TYPE
+            case kWasmS128:
+              val = WasmValue(*reinterpret_cast<Simd128*>(ptr));
+              break;
             default:
               UNREACHABLE();
           }
@@ -1946,6 +2003,9 @@ class ThreadImpl {
     break;
             WASM_CTYPES(CASE_TYPE)
 #undef CASE_TYPE
+            case kWasmS128:
+              val = WasmValue(*reinterpret_cast<Simd128*>(ptr));
+              break;
             default:
               UNREACHABLE();
           }
@@ -2083,6 +2143,11 @@ class ThreadImpl {
           if (!ExecuteAtomicOp(opcode, &decoder, code, pc, len)) return;
           break;
         }
+        case kSimdPrefix: {
+          ++len;
+          if (!ExecuteSimdOp(opcode, &decoder, code, pc, len)) return;
+          break;
+        }
 
 #define EXECUTE_SIMPLE_BINOP(name, ctype, op)               \
   case kExpr##name: {                                       \
@@ -2195,13 +2260,26 @@ class ThreadImpl {
     sp_ += arity;
   }
 
+  WasmValue* AllocateAlignedArray(size_t size, size_t alignment) {
+#if !V8_CC_MSVC
+    ++size;
+    Address addr = reinterpret_cast<Address>(zone_->NewArray<WasmValue>(size));
+    if (addr % alignment != 0) {
+      addr += alignment - (addr % alignment);
+    }
+    return reinterpret_cast<WasmValue*>(addr);
+#else
+    return zone_->NewArray<WasmValue>(size);
+#endif  // !V8_CC_MSVC
+  }
+
   void EnsureStackSpace(size_t size) {
     if (V8_LIKELY(static_cast<size_t>(stack_limit_ - sp_) >= size)) return;
     size_t old_size = stack_limit_ - stack_start_;
     size_t requested_size =
         base::bits::RoundUpToPowerOfTwo64((sp_ - stack_start_) + size);
     size_t new_size = Max(size_t{8}, Max(2 * old_size, requested_size));
-    WasmValue* new_stack = zone_->NewArray<WasmValue>(new_size);
+    WasmValue* new_stack = AllocateAlignedArray(new_size, kSimd128Size);
     memcpy(new_stack, stack_start_, old_size * sizeof(*sp_));
     sp_ = new_stack + (sp_ - stack_start_);
     stack_start_ = new_stack;
