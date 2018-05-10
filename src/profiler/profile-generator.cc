@@ -478,19 +478,33 @@ void CpuProfile::Print() {
 
 CodeMap::CodeMap() = default;
 
-void CodeMap::AddCode(Address addr, CodeEntry* entry, unsigned size) {
-  DeleteAllCoveredCode(addr, addr + size);
-  code_map_.insert({addr, CodeEntryInfo(entry, size)});
+CodeMap::~CodeMap() {
+  while (!code_entries_.empty()) {
+    CodeEntry* entry = code_entries_.tail()->value();
+    entry->RemoveFromList();
+    delete entry;
+  }
 }
 
-void CodeMap::DeleteAllCoveredCode(Address start, Address end) {
+void CodeMap::AddCode(Address addr, CodeEntry* entry, unsigned size) {
+  ClearCodesInRange(addr, addr + size);
+  code_map_.emplace(addr, CodeEntryInfo{entry, size});
+  code_entries_.Append(entry);
+}
+
+void CodeMap::ClearCodesInRange(Address start, Address end) {
   auto left = code_map_.upper_bound(start);
   if (left != code_map_.begin()) {
     --left;
     if (left->first + left->second.size <= start) ++left;
   }
   auto right = left;
-  while (right != code_map_.end() && right->first < end) ++right;
+  for (; right != code_map_.end() && right->first < end; ++right) {
+    CodeEntry* entry = right->second.entry;
+    if (entry->used()) continue;
+    entry->RemoveFromList();
+    delete entry;
+  }
   code_map_.erase(left, right);
 }
 
@@ -508,7 +522,9 @@ void CodeMap::MoveCode(Address from, Address to) {
   if (it == code_map_.end()) return;
   CodeEntryInfo info = it->second;
   code_map_.erase(it);
-  AddCode(to, info.entry, info.size);
+  DCHECK(from + info.size <= to || to + info.size <= from);
+  ClearCodesInRange(to, to + info.size);
+  code_map_.emplace(to, info);
 }
 
 void CodeMap::Print() {
@@ -708,6 +724,12 @@ void ProfileGenerator::RecordTickSample(const TickSample& sample) {
 
   profiles_->AddPathToCurrentProfiles(sample.timestamp, entries, src_line,
                                       sample.update_stats);
+}
+
+CodeEntry* ProfileGenerator::FindEntry(Address address) {
+  CodeEntry* entry = code_map_.FindEntry(address);
+  if (entry) entry->mark_used();
+  return entry;
 }
 
 CodeEntry* ProfileGenerator::EntryForVMState(StateTag tag) {
