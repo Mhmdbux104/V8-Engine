@@ -131,7 +131,7 @@ RUNTIME_FUNCTION(Runtime_HandleDebuggerStatement) {
 RUNTIME_FUNCTION(Runtime_ScheduleBreak) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(0, args.length());
-  isolate->stack_guard()->RequestDebugBreak();
+  isolate->debug()->SetBreakOnFunctionCall();
   return isolate->heap()->undefined_value();
 }
 
