@@ -28,6 +28,7 @@
 
 import argparse
 import datetime
+import contextlib
 import httplib
 import glob
 import imp
@@ -229,6 +230,20 @@ def NormalizeVersionTags(version_tags):
       normalized_version_tags.append(version_tag)
 
   return normalized_version_tags
+
+
+@contextlib.contextmanager
+def DepotToolsInPath():
+  path_to_depot_tools = os.path.abspath(os.path.join(
+      os.path.dirname(__file__), os.path.pardir, os.path.pardir,
+      'third_party', 'depot_tools'))
+  old_path = os.environ.get('PATH')
+  new_path = path_to_depot_tools + (os.pathsep if old_path else '') + old_path
+  os.environ['PATH'] = new_path
+  try:
+    yield
+  finally:
+    os.environ['PATH'] = old_path
 
 
 # Wrapper for side effects.
@@ -753,7 +768,8 @@ class BootstrapStep(Step):
     if not os.path.exists(self._options.work_dir):
       os.makedirs(self._options.work_dir)
     if not os.path.exists(self.default_cwd):
-      self.Command("fetch", "v8", cwd=self._options.work_dir)
+      with DepotToolsInPath():
+        self.Command("fetch", "v8", cwd=self._options.work_dir)
 
 
 class UploadStep(Step):
