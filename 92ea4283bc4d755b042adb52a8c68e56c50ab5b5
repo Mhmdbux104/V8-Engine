@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2c622ad_7a72a70f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-11T18:34:47Z",
+      "side": 1,
+      "message": "Please clarify what relocatable means. We already have relocatable objects and relocatable pages (pages that move from the young to the old generation).",
+      "range": {
+        "startLine": 7,
+        "startChar": 40,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "92ea4283bc4d755b042adb52a8c68e56c50ab5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8fb65d8_b9a8031c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-11T18:34:47Z",
+      "side": 1,
+      "message": "locatl_tracker_ -\u003e local_tracker_",
+      "range": {
+        "startLine": 10,
+        "startChar": 43,
+        "endLine": 10,
+        "endChar": 58
+      },
+      "revId": "92ea4283bc4d755b042adb52a8c68e56c50ab5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c19dfb7e_27714dfa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-11T18:34:47Z",
+      "side": 1,
+      "message": "thte -\u003e the",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "92ea4283bc4d755b042adb52a8c68e56c50ab5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0f31843_32f43894",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3807,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-11T18:34:47Z",
+      "side": 1,
+      "message": "A mutex for RO space should not be required since we will not sweep the space anyway (which should be the only race I can think of). Can you try doing verification and only grab the mutex when you are not in RO space?",
+      "range": {
+        "startLine": 3807,
+        "startChar": 6,
+        "endLine": 3807,
+        "endChar": 21
+      },
+      "revId": "92ea4283bc4d755b042adb52a8c68e56c50ab5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdaa8c98_ffb2d5da",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3192,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-11T18:34:47Z",
+      "side": 1,
+      "message": "How about creating a new ReadOnlyPage derived from Page which gets the special functionality?",
+      "range": {
+        "startLine": 3192,
+        "startChar": 5,
+        "endLine": 3192,
+        "endChar": 9
+      },
+      "revId": "92ea4283bc4d755b042adb52a8c68e56c50ab5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
