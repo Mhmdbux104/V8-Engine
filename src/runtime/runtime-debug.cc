@@ -127,11 +127,16 @@ RUNTIME_FUNCTION(Runtime_HandleDebuggerStatement) {
   return isolate->stack_guard()->HandleInterrupts();
 }
 
+namespace {
+void BreakRightNow(v8::Isolate* isolate, void*) {
+  v8::debug::BreakRightNow(isolate);
+}
+}  // anonymous namespace
 
 RUNTIME_FUNCTION(Runtime_ScheduleBreak) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(0, args.length());
-  isolate->stack_guard()->RequestDebugBreak();
+  isolate->RequestInterrupt(BreakRightNow, nullptr);
   return isolate->heap()->undefined_value();
 }
 
