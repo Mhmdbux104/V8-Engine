@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "22ad1928_1ebc51ed",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8932,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-11T06:09:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f06cde7_d191e87c",
+      "revId": "c2174d9bc17bb8acd964a725010348d849490e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc9b9304_e642f7b5",
         "filename": "src/objects/fixed-array-inl.h",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-05-09T14:29:28Z",
       "side": 1,
       "message": "Should this return false for non-numbers?",
+      "revId": "c2174d9bc17bb8acd964a725010348d849490e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4bd1d28_d11cdf0d",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-11T06:09:03Z",
+      "side": 1,
+      "message": "Yes, added a check that will return false if either one returns false for IsNumber().",
+      "parentUuid": "bc9b9304_e642f7b5",
       "revId": "c2174d9bc17bb8acd964a725010348d849490e20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "320cf1f2_234328ae",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-11T06:09:03Z",
+      "side": 1,
+      "message": "Do you mean V8_WARN_UNUSED_RESULT? If so, done.",
+      "parentUuid": "9c88ea3d_a183f117",
+      "revId": "c2174d9bc17bb8acd964a725010348d849490e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "484c0a7a_8c6c1c43",
         "filename": "src/runtime/runtime-array.cc",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2018-05-09T14:29:28Z",
       "side": 1,
       "message": "Would it make sense to add the check to GetOwnElementIndices?",
+      "revId": "c2174d9bc17bb8acd964a725010348d849490e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "692e5932_4338cb54",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-11T06:09:03Z",
+      "side": 1,
+      "message": "Two reasons why I didn\u0027t add it to the function itself: 1) GetOwnElementIndices does not necessarily care about \"sortedness\" of the keys. 2) Both current call sites rely on the fact that the keys are sorted and I like that its explicit now in the code. No strong opinion on either though.",
+      "parentUuid": "484c0a7a_8c6c1c43",
       "revId": "c2174d9bc17bb8acd964a725010348d849490e20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
