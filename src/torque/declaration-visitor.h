@@ -75,13 +75,13 @@ class DeclarationVisitor : public FileVisitor {
 
     std::string generates =
         decl->generates ? *decl->generates : std::string("");
-    declarations()->DeclareType(decl->pos, decl->name, generates, extends_ptr);
+    declarations()->DeclareType(decl->name, generates, extends_ptr);
 
     if (decl->constexpr_generates) {
       std::string constexpr_name =
           std::string(CONSTEXPR_TYPE_PREFIX) + decl->name;
-      declarations()->DeclareType(decl->pos, constexpr_name,
-                                  *decl->constexpr_generates, &(decl->name));
+      declarations()->DeclareType(constexpr_name, *decl->constexpr_generates,
+                                  &(decl->name));
     }
   }
 
@@ -92,14 +92,13 @@ class DeclarationVisitor : public FileVisitor {
     }
 
     Signature signature =
-        MakeSignature(decl->pos, decl->parameters, decl->return_type, {});
+        MakeSignature(decl->parameters, decl->return_type, {});
 
     if (signature.parameter_types.types.size() == 0 ||
         !(signature.parameter_types.types[0]->name() == CONTEXT_TYPE_STRING)) {
       std::stringstream stream;
       stream << "first parameter to builtin " << decl->name
-             << " is not a context but should be at "
-             << PositionAsString(decl->pos);
+             << " is not a context but should be";
       ReportError(stream.str());
     }
     const bool javascript = decl->javascript_linkage;
@@ -107,8 +106,7 @@ class DeclarationVisitor : public FileVisitor {
     if (varargs && !javascript) {
       std::stringstream stream;
       stream << "builtin " << decl->name
-             << " with rest parameters must be a JavaScript builtin at "
-             << PositionAsString(decl->pos);
+             << " with rest parameters must be a JavaScript builtin";
       ReportError(stream.str());
     }
     if (javascript) {
@@ -116,15 +114,14 @@ class DeclarationVisitor : public FileVisitor {
           !(signature.types()[1]->name() == OBJECT_TYPE_STRING)) {
         std::stringstream stream;
         stream << "second parameter to javascript builtin " << decl->name
-               << " is not a receiver type but should be at "
-               << PositionAsString(decl->pos);
+               << " is not a receiver type but should be";
         ReportError(stream.str());
       }
     }
     Builtin::Kind kind = !javascript ? Builtin::kStub
                                      : varargs ? Builtin::kVarArgsJavaScript
                                                : Builtin::kFixedArgsJavaScript;
-    declarations()->DeclareBuiltin(decl->pos, decl->name, kind, signature);
+    declarations()->DeclareBuiltin(decl->name, kind, signature);
   }
 
   void Visit(ExternalRuntimeDeclaration* decl) {
@@ -133,16 +130,13 @@ class DeclarationVisitor : public FileVisitor {
                 << " with signature ";
     }
 
-    const Type* return_type =
-        declarations()->LookupType(decl->pos, decl->return_type);
-    TypeVector parameter_types =
-        GetTypeVector(decl->pos, decl->parameters.types);
+    const Type* return_type = declarations()->LookupType(decl->return_type);
+    TypeVector parameter_types = GetTypeVector(decl->parameters.types);
     if (parameter_types.size() == 0 ||
         !(parameter_types[0]->name() == CONTEXT_TYPE_STRING)) {
       std::stringstream stream;
       stream << "first parameter to runtime " << decl->name
-             << " is not a context but should be at "
-             << PositionAsString(decl->pos);
+             << " is not a context but should be";
       ReportError(stream.str());
     }
 
@@ -150,8 +144,7 @@ class DeclarationVisitor : public FileVisitor {
                         {parameter_types, decl->parameters.has_varargs},
                         return_type,
                         {}};
-    declarations()->DeclareRuntimeFunction(decl->pos, decl->name,
-                                           std::move(signature));
+    declarations()->DeclareRuntimeFunction(decl->name, std::move(signature));
   }
 
   void Visit(ExternalMacroDeclaration* decl) {
@@ -160,10 +153,10 @@ class DeclarationVisitor : public FileVisitor {
                 << " with signature ";
     }
 
-    Signature signature = MakeSignature(decl->pos, decl->parameters,
-                                        decl->return_type, decl->labels);
+    Signature signature =
+        MakeSignature(decl->parameters, decl->return_type, decl->labels);
 
-    declarations()->DeclareMacro(decl->pos, decl->name, signature);
+    declarations()->DeclareMacro(decl->name, signature);
     if (decl->op) {
       OperationHandler handler(
           {decl->name, signature.parameter_types, signature.return_type});
@@ -179,16 +172,14 @@ class DeclarationVisitor : public FileVisitor {
     if (decl->implicit) {
       if (!decl->op || *decl->op != "convert<>") {
         std::stringstream s;
-        s << "implicit can only be used with cast<> operator at "
-          << PositionAsString(decl->pos) << "\n";
+        s << "implicit can only be used with cast<> operator";
         ReportError(s.str());
       }
 
       const TypeVector& parameter_types = signature.parameter_types.types;
       if (parameter_types.size() != 1 || signature.parameter_types.var_args) {
         std::stringstream s;
-        s << "implicit cast operators doesn't only have a single parameter at "
-          << PositionAsString(decl->pos) << "\n";
+        s << "implicit cast operators doesn't only have a single parameter";
         ReportError(s.str());
       }
       GetTypeOracle().RegisterImplicitConversion(signature.return_type,
@@ -207,8 +198,8 @@ class DeclarationVisitor : public FileVisitor {
 
   void Visit(VarDeclarationStatement* stmt) {
     std::string variable_name = stmt->name;
-    const Type* type = declarations()->LookupType(stmt->pos, stmt->type);
-    declarations()->DeclareVariable(stmt->pos, variable_name, type);
+    const Type* type = declarations()->LookupType(stmt->type);
+    declarations()->DeclareVariable(variable_name, type);
     if (global_context_.verbose()) {
       std::cout << "declared variable " << variable_name << " with type "
                 << type << "\n";
@@ -217,21 +208,20 @@ class DeclarationVisitor : public FileVisitor {
       Visit(*stmt->initializer);
       if (global_context_.verbose()) {
         std::cout << "variable has initialization expression at "
-                  << PositionAsString(stmt->pos) << "\n";
+                  << CurrentPositionAsString() << "\n";
       }
     }
   }
 
   void Visit(ConstDeclaration* decl) {
     declarations()->DeclareConstant(
-        decl->pos, decl->name,
-        declarations()->LookupType(decl->pos, decl->type), decl->literal);
+        decl->name, declarations()->LookupType(decl->type), decl->literal);
   }
 
   void Visit(LogicalOrExpression* expr) {
     {
       Declarations::NodeScopeActivator scope(declarations(), expr->left);
-      declarations()->DeclareLabel(expr->pos, kFalseLabelName);
+      declarations()->DeclareLabel(kFalseLabelName);
       Visit(expr->left);
     }
     Visit(expr->right);
@@ -240,7 +230,7 @@ class DeclarationVisitor : public FileVisitor {
   void Visit(LogicalAndExpression* expr) {
     {
       Declarations::NodeScopeActivator scope(declarations(), expr->left);
-      declarations()->DeclareLabel(expr->pos, kTrueLabelName);
+      declarations()->DeclareLabel(kTrueLabelName);
       Visit(expr->left);
     }
     Visit(expr->right);
@@ -254,8 +244,8 @@ class DeclarationVisitor : public FileVisitor {
     // visiting the conditional expression, those label-based
     // macro conditionals will be able to find them through normal
     // label lookups.
-    declarations()->DeclareLabel(node->pos, kTrueLabelName);
-    declarations()->DeclareLabel(node->pos, kFalseLabelName);
+    declarations()->DeclareLabel(kTrueLabelName);
+    declarations()->DeclareLabel(kFalseLabelName);
     Visit(node);
   }
 
@@ -389,7 +379,7 @@ class DeclarationVisitor : public FileVisitor {
 
   void MarkLocationModified(Expression* location) {
     if (IdentifierExpression* id = IdentifierExpression::cast(location)) {
-      const Value* value = declarations()->LookupValue(id->pos, id->name);
+      const Value* value = declarations()->LookupValue(id->name);
       if (value->IsVariable()) {
         const Variable* variable = Variable::cast(value);
         bool was_live = MarkVariableModified(variable);
@@ -415,23 +405,23 @@ class DeclarationVisitor : public FileVisitor {
     return was_live_in_preceeding_split;
   }
 
-  void DeclareParameterList(SourcePosition pos, const Signature& signature,
+  void DeclareParameterList(const Signature& signature,
                             base::Optional<LabelAndTypesVector> labels) {
     auto name_iterator = signature.parameter_names.begin();
     for (auto t : signature.types()) {
       const std::string& name(*name_iterator++);
-      declarations()->DeclareParameter(pos, name,
-                                       GetParameterVariableFromName(name), t);
+      declarations()->DeclareParameter(name, GetParameterVariableFromName(name),
+                                       t);
     }
     if (labels) {
       for (auto label : *labels) {
-        auto label_params = GetTypeVector(pos, label.types);
-        Label* new_label = declarations()->DeclareLabel(pos, label.name);
+        auto label_params = GetTypeVector(label.types);
+        Label* new_label = declarations()->DeclareLabel(label.name);
         size_t i = 0;
         for (auto var_type : label_params) {
           std::string var_name = label.name + std::to_string(i++);
           new_label->AddVariable(
-              declarations()->DeclareVariable(pos, var_name, var_type));
+              declarations()->DeclareVariable(var_name, var_type));
         }
       }
     }

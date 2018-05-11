@@ -9,6 +9,7 @@ namespace internal {
 namespace torque {
 
 void DeclarationVisitor::Visit(Expression* expr) {
+  CurrentSourcePosition::Scope scope(expr->pos);
   switch (expr->kind) {
 #define ENUM_ITEM(name)        \
   case AstNode::Kind::k##name: \
@@ -21,6 +22,7 @@ void DeclarationVisitor::Visit(Expression* expr) {
 }
 
 void DeclarationVisitor::Visit(Statement* stmt) {
+  CurrentSourcePosition::Scope scope(stmt->pos);
   switch (stmt->kind) {
 #define ENUM_ITEM(name)        \
   case AstNode::Kind::k##name: \
@@ -33,6 +35,7 @@ void DeclarationVisitor::Visit(Statement* stmt) {
 }
 
 void DeclarationVisitor::Visit(Declaration* decl) {
+  CurrentSourcePosition::Scope scope(decl->pos);
   switch (decl->kind) {
 #define ENUM_ITEM(name)        \
   case AstNode::Kind::k##name: \
@@ -55,20 +58,18 @@ void DeclarationVisitor::Visit(BuiltinDeclaration* decl) {
                                    : varargs ? Builtin::kVarArgsJavaScript
                                              : Builtin::kFixedArgsJavaScript;
 
-  Signature signature =
-      MakeSignature(decl->pos, decl->parameters, decl->return_type, {});
+  Signature signature = MakeSignature(decl->parameters, decl->return_type, {});
   Builtin* builtin =
-      declarations()->DeclareBuiltin(decl->pos, decl->name, kind, signature);
+      declarations()->DeclareBuiltin(decl->name, kind, signature);
   CurrentCallableActivator activator(global_context_, builtin, decl);
 
-  DeclareParameterList(decl->pos, signature, {});
+  DeclareParameterList(signature, {});
 
   if (signature.types().size() == 0 ||
       !(signature.types()[0]->name() == CONTEXT_TYPE_STRING)) {
     std::stringstream stream;
     stream << "first parameter to builtin " << decl->name
-           << " is not a context but should be at "
-           << PositionAsString(decl->pos);
+           << " is not a context but should be";
     ReportError(stream.str());
   }
   if (global_context_.verbose()) {
@@ -78,8 +79,7 @@ void DeclarationVisitor::Visit(BuiltinDeclaration* decl) {
   if (varargs && !javascript) {
     std::stringstream stream;
     stream << "builtin " << decl->name
-           << " with rest parameters must be a JavaScript builtin at "
-           << PositionAsString(decl->pos);
+           << " with rest parameters must be a JavaScript builtin";
     ReportError(stream.str());
   }
   if (javascript) {
@@ -87,16 +87,15 @@ void DeclarationVisitor::Visit(BuiltinDeclaration* decl) {
         !(signature.types()[1]->name() == OBJECT_TYPE_STRING)) {
       std::stringstream stream;
       stream << "second parameter to javascript builtin " << decl->name
-             << " is not a receiver type but should be at "
-             << PositionAsString(decl->pos);
+             << " is not a receiver type but should be";
       ReportError(stream.str());
     }
   }
 
   if (varargs) {
-    declarations()->DeclareConstant(
-        decl->pos, decl->parameters.arguments_variable,
-        GetTypeOracle().GetArgumentsType(), "arguments");
+    declarations()->DeclareConstant(decl->parameters.arguments_variable,
+                                    GetTypeOracle().GetArgumentsType(),
+                                    "arguments");
   }
 
   defined_builtins_.push_back(builtin);
@@ -104,16 +103,16 @@ void DeclarationVisitor::Visit(BuiltinDeclaration* decl) {
 }
 
 void DeclarationVisitor::Visit(MacroDeclaration* decl) {
-  Signature signature = MakeSignature(decl->pos, decl->parameters,
-                                      decl->return_type, decl->labels);
+  Signature signature =
+      MakeSignature(decl->parameters, decl->return_type, decl->labels);
 
-  Macro* macro = declarations()->DeclareMacro(decl->pos, decl->name, signature);
+  Macro* macro = declarations()->DeclareMacro(decl->name, signature);
   CurrentCallableActivator activator(global_context_, macro, decl);
 
-  DeclareParameterList(decl->pos, signature, decl->labels);
+  DeclareParameterList(signature, decl->labels);
 
   if (!signature.return_type->IsVoidOrNever()) {
-    declarations()->DeclareVariable(decl->pos, kReturnValueVariable,
+    declarations()->DeclareVariable(kReturnValueVariable,
                                     signature.return_type);
   }
 
@@ -126,8 +125,8 @@ void DeclarationVisitor::Visit(MacroDeclaration* decl) {
 void DeclarationVisitor::Visit(ReturnStatement* stmt) {
   const Callable* callable = global_context_.GetCurrentCallable();
   if (callable->IsMacro() && callable->HasReturnValue()) {
-    MarkVariableModified(Variable::cast(
-        declarations()->LookupValue(stmt->pos, kReturnValueVariable)));
+    MarkVariableModified(
+        Variable::cast(declarations()->LookupValue(kReturnValueVariable)));
   }
 }
 
@@ -152,23 +151,20 @@ void DeclarationVisitor::Visit(TryCatchStatement* stmt) {
 
     // Declare catch labels
     for (LabelBlock* block : stmt->label_blocks) {
-      Label* shared_label =
-          declarations()->DeclareLabel(stmt->pos, block->label);
+      CurrentSourcePosition::Scope scope(block->pos);
+      Label* shared_label = declarations()->DeclareLabel(block->label);
       {
         Declarations::NodeScopeActivator scope(declarations(), block->body);
         if (block->parameters.has_varargs) {
           std::stringstream stream;
-          stream << "cannot use ... for label parameters  at "
-                 << PositionAsString(stmt->pos);
+          stream << "cannot use ... for label parameters";
           ReportError(stream.str());
         }
 
         size_t i = 0;
         for (auto p : block->parameters.names) {
           shared_label->AddVariable(declarations()->DeclareVariable(
-              stmt->pos, p,
-              declarations()->LookupType(stmt->pos,
-                                         block->parameters.types[i])));
+              p, declarations()->LookupType(block->parameters.types[i])));
           ++i;
         }
       }
