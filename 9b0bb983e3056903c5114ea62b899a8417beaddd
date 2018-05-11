@@ -22,6 +22,30 @@
       "revId": "9b0bb983e3056903c5114ea62b899a8417beaddd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c728739_75f01a60",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-11T18:26:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bdda282_0d26fcd9",
+      "range": {
+        "startLine": 268,
+        "startChar": 4,
+        "endLine": 268,
+        "endChar": 18
+      },
+      "revId": "9b0bb983e3056903c5114ea62b899a8417beaddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
