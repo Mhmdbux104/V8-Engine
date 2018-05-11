@@ -235,6 +235,40 @@ class MaybeHandle final {
   friend class MaybeHandle;
 };
 
+// A handle which contains a potentially weak pointer. Keeps it alive (strongly)
+// while the MaybeObjectHandle is alive.
+class MaybeObjectHandle {
+ public:
+  MaybeObjectHandle();
+  MaybeObjectHandle(MaybeObject* object, Isolate* isolate);
+  MaybeObjectHandle(Object* object, Isolate* isolate);
+  MaybeObjectHandle(Handle<Object> object);
+
+  static MaybeObjectHandle Weak(Object* object, Isolate* isolate);
+  static MaybeObjectHandle Weak(Handle<Object> object);
+
+  MaybeObject* operator*() const;
+  Handle<Object> object() const;
+
+  bool is_identical_to(const MaybeObjectHandle& other) const {
+    return reference_type_ == other.reference_type_ && handle_.is_identical_to(other.handle_);
+  }
+
+  bool is_null() const {
+    return handle_.is_null();
+  }
+
+ private:
+  MaybeObjectHandle(Object* object, HeapObjectReferenceType reference_type, Isolate* isolate);
+  MaybeObjectHandle(Handle<Object> object, HeapObjectReferenceType reference_type);
+
+  HeapObjectReferenceType reference_type_;
+  Handle<Object> handle_;
+};
+
+V8_INLINE MaybeObjectHandle handle(MaybeObject* object, Isolate* isolate) {
+  return MaybeObjectHandle(object, isolate);
+}
 
 // ----------------------------------------------------------------------------
 // A stack-allocated class that governs a number of local handles.
