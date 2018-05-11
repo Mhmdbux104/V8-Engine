@@ -166,6 +166,24 @@
     },
     {
       "key": {
+        "uuid": "abbd8eee_22aee2ff",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2454,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-11T08:45:44Z",
+      "side": 1,
+      "message": "As discussed offline, I moved the DCHECKs but kept the DisallowHeapAllocation and the Handle creation for safety.",
+      "parentUuid": "7879cc11_90466d65",
+      "revId": "1b3fa0495b575d1c417f5165e24cd6f8bce17d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1ef0bd00_3b943ae4",
         "filename": "src/heap/factory.h",
         "patchSetId": 2
