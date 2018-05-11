@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8a03e0b8_b91b28af",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2472,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-11T09:51:21Z",
+      "side": 1,
+      "message": "This is correct. If the allocation fails the program crashes.",
+      "parentUuid": "bee315a5_d4774980",
+      "range": {
+        "startLine": 2472,
+        "startChar": 4,
+        "endLine": 2472,
+        "endChar": 44
+      },
+      "revId": "3a7e7d0906601319d00cca4f888bfee2147f7370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8aefe38_a7eb5a48",
         "filename": "src/heap/factory.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "3a7e7d0906601319d00cca4f888bfee2147f7370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90de8cb1_545e6a67",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-11T09:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8aefe38_a7eb5a48",
+      "range": {
+        "startLine": 920,
+        "startChar": 0,
+        "endLine": 931,
+        "endChar": 55
+      },
+      "revId": "3a7e7d0906601319d00cca4f888bfee2147f7370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "31ec2b61_388b0db0",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2164,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-11T09:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cec103d5_00a7f9bd",
+      "range": {
+        "startLine": 2160,
+        "startChar": 0,
+        "endLine": 2164,
+        "endChar": 41
+      },
+      "revId": "3a7e7d0906601319d00cca4f888bfee2147f7370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50a20674_73ee6ddc",
         "filename": "src/heap/heap.h",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "3a7e7d0906601319d00cca4f888bfee2147f7370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "816ab933_574d4e0b",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2175,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-11T09:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50a20674_73ee6ddc",
+      "range": {
+        "startLine": 2173,
+        "startChar": 0,
+        "endLine": 2175,
+        "endChar": 61
+      },
+      "revId": "3a7e7d0906601319d00cca4f888bfee2147f7370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
