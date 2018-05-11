@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bee315a5_d4774980",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2472,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-11T09:07:58Z",
+      "side": 1,
+      "message": "nit: Can This actually happen? I don\u0027t see a path how {EnsureImmovable} returns nullptr. Also, no matter how this is changed, please keep this call-site in sync with the one below (which doesn\u0027t do the nullptr check)",
+      "range": {
+        "startLine": 2472,
+        "startChar": 4,
+        "endLine": 2472,
+        "endChar": 44
+      },
+      "revId": "3a7e7d0906601319d00cca4f888bfee2147f7370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8aefe38_a7eb5a48",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-11T09:07:58Z",
+      "side": 1,
+      "message": "nit: Is there a particular reason these need to be static members of {Factory}? Could we instead just move the implementation into an anonymous namespace and drop the declarations from the header entirely?",
+      "range": {
+        "startLine": 920,
+        "startChar": 0,
+        "endLine": 931,
+        "endChar": 55
+      },
+      "revId": "3a7e7d0906601319d00cca4f888bfee2147f7370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cec103d5_00a7f9bd",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2164,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-11T09:07:58Z",
+      "side": 1,
+      "message": "nit: Could we add a short comment to these two methods to briefly explain what the difference is and what a \"light retry\" is?",
+      "range": {
+        "startLine": 2160,
+        "startChar": 0,
+        "endLine": 2164,
+        "endChar": 41
+      },
+      "revId": "3a7e7d0906601319d00cca4f888bfee2147f7370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50a20674_73ee6ddc",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2175,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-11T09:07:58Z",
+      "side": 1,
+      "message": "nit: The comment makes it sound like this method works on all object when it fact it is highly specific to {Code} object. Can we make this clear in the comment?",
+      "range": {
+        "startLine": 2173,
+        "startChar": 0,
+        "endLine": 2175,
+        "endChar": 61
+      },
+      "revId": "3a7e7d0906601319d00cca4f888bfee2147f7370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
