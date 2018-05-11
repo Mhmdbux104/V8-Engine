@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33017aad_3cc8e231",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-05-11T13:54:33Z",
+      "side": 1,
+      "message": "There should be no other case, so make that an \"} else {\" branch and put a DCHECK(is_suspended()) into it.",
+      "revId": "f203191babdef1540e674a568fcb3938e885b15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f248fa9e_a2e8919f",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-05-11T13:54:33Z",
+      "side": 1,
+      "message": "Please use \"(invalid)\" or something like that. Ideally this shouldn\u0027t happen, we\u0027re missing an initialization somewhere.",
+      "revId": "f203191babdef1540e674a568fcb3938e885b15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2001bee5_db954b62",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-05-11T13:54:33Z",
+      "side": 1,
+      "message": "Nit: I\u0027d prever simply \"kNext\" here (and similarly below).",
+      "revId": "f203191babdef1540e674a568fcb3938e885b15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57e21c44_fe00f28b",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-05-11T13:54:33Z",
+      "side": 1,
+      "message": "When using raw pointers (instead of Handles), it\u0027s good practice to add a DisallowHeapAllocation scope to the function.",
+      "revId": "f203191babdef1540e674a568fcb3938e885b15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28e27591_23c09c21",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-05-11T13:54:33Z",
+      "side": 1,
+      "message": "Please print the actually stored number as well, and then put the extra information in parentheses.",
+      "revId": "f203191babdef1540e674a568fcb3938e885b15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24a8007d_540830f4",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-05-11T13:54:33Z",
+      "side": 1,
+      "message": "We typically add 1 to these values so that they don\u0027t start at 0 (editors start at counting at 1). See LogFunctionCompilation in compiler.cc, for example.\n\nIn that example you also see how to get the name of the script (think: filename), which you may want to print as well.",
+      "revId": "f203191babdef1540e674a568fcb3938e885b15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
