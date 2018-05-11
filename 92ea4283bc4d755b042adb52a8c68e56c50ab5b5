@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "49ebca43_fa2ef452",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-11T20:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2c622ad_7a72a70f",
+      "range": {
+        "startLine": 7,
+        "startChar": 40,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "92ea4283bc4d755b042adb52a8c68e56c50ab5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8fb65d8_b9a8031c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "21a648ee_862d40fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-11T20:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8fb65d8_b9a8031c",
+      "range": {
+        "startLine": 10,
+        "startChar": 43,
+        "endLine": 10,
+        "endChar": 58
+      },
+      "revId": "92ea4283bc4d755b042adb52a8c68e56c50ab5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fa430d3_1956f699",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-11T20:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c19dfb7e_27714dfa",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "92ea4283bc4d755b042adb52a8c68e56c50ab5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0f31843_32f43894",
         "filename": "src/heap/heap.cc",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "92ea4283bc4d755b042adb52a8c68e56c50ab5b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93fcc02b_0ca82349",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3807,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-11T20:56:48Z",
+      "side": 1,
+      "message": "I did it like this because of the RAII pattern for LockGuard. However with a small change to LockGuard I think I can get the behavior you want without affecting performance of LockGuard itself in other cases.",
+      "parentUuid": "d0f31843_32f43894",
+      "range": {
+        "startLine": 3807,
+        "startChar": 6,
+        "endLine": 3807,
+        "endChar": 21
+      },
+      "revId": "92ea4283bc4d755b042adb52a8c68e56c50ab5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
