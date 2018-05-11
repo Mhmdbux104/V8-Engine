@@ -753,7 +753,15 @@ class BootstrapStep(Step):
     if not os.path.exists(self._options.work_dir):
       os.makedirs(self._options.work_dir)
     if not os.path.exists(self.default_cwd):
-      self.Command("fetch", "v8", cwd=self._options.work_dir)
+      path_to_depot_tools = os.path.abspath(os.path.join(
+        os.path.dirname(__file__), os.path.pardir, os.path.pardir,
+        'third_party', 'depot_tools'))
+      old_path_value = os.environ['PATH']
+      os.environ['PATH'] = path_to_depot_tools + os.pathsep + os.environ['PATH']
+      try:
+        self.Command("fetch", "v8", cwd=self._options.work_dir)
+      finally:
+        os.environ['PATH'] = old_path_value
 
 
 class UploadStep(Step):
