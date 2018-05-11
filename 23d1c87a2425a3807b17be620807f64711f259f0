@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da10a878_b36918eb",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-11T18:15:03Z",
+      "side": 1,
+      "message": "Let\u0027s use std:atomic. +\u003d amount",
+      "range": {
+        "startLine": 986,
+        "startChar": 52,
+        "endLine": 986,
+        "endChar": 0
+      },
+      "revId": "23d1c87a2425a3807b17be620807f64711f259f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36e1fbb5_b61b25db",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-11T18:15:03Z",
+      "side": 1,
+      "message": "We can now use std::atomic :)",
+      "range": {
+        "startLine": 1017,
+        "startChar": 8,
+        "endLine": 1017,
+        "endChar": 20
+      },
+      "revId": "23d1c87a2425a3807b17be620807f64711f259f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
