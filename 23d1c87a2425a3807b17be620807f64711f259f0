@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d69dd836_3239a830",
+        "filename": "src/heap/array-buffer-tracker-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-05-11T18:34:27Z",
+      "side": 1,
+      "message": "This is the only perf critical delta but I would assume that the extra indirection + atomic is not noticable.",
+      "range": {
+        "startLine": 100,
+        "startChar": 10,
+        "endLine": 100,
+        "endChar": 44
+      },
+      "revId": "23d1c87a2425a3807b17be620807f64711f259f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da10a878_b36918eb",
         "filename": "src/heap/spaces.h",
         "patchSetId": 2
@@ -41,6 +64,29 @@
         "startChar": 8,
         "endLine": 1017,
         "endChar": 20
+      },
+      "revId": "23d1c87a2425a3807b17be620807f64711f259f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d771834b_e71937d1",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2642,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-05-11T18:34:27Z",
+      "side": 1,
+      "message": "nit: left hand should be expected value",
+      "range": {
+        "startLine": 2642,
+        "startChar": 4,
+        "endLine": 2642,
+        "endChar": 13
       },
       "revId": "23d1c87a2425a3807b17be620807f64711f259f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
