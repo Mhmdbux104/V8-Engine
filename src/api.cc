@@ -1463,6 +1463,14 @@ Local<FunctionTemplate> FunctionTemplate::New(
     Isolate* isolate, FunctionCallback callback, v8::Local<Value> data,
     v8::Local<Signature> signature, int length, ConstructorBehavior behavior,
     SideEffectType side_effect_type) {
+  return NewWithSideEffectType(isolate, callback, data, signature, length,
+                               behavior, side_effect_type);
+}
+
+Local<FunctionTemplate> FunctionTemplate::NewWithSideEffectType(
+    Isolate* isolate, FunctionCallback callback, v8::Local<Value> data,
+    v8::Local<Signature> signature, int length, ConstructorBehavior behavior,
+    SideEffectType side_effect_type) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   // Changes to the environment cannot be captured in the snapshot. Expect no
   // function templates when the isolate is created for serialization.
@@ -1493,6 +1501,14 @@ Local<FunctionTemplate> FunctionTemplate::NewWithCache(
     Isolate* isolate, FunctionCallback callback, Local<Private> cache_property,
     Local<Value> data, Local<Signature> signature, int length,
     SideEffectType side_effect_type) {
+  return NewWithCacheWithSideEffectType(isolate, callback, cache_property, data,
+                                        signature, length, side_effect_type);
+}
+
+Local<FunctionTemplate> FunctionTemplate::NewWithCacheWithSideEffectType(
+    Isolate* isolate, FunctionCallback callback, Local<Private> cache_property,
+    Local<Value> data, Local<Signature> signature, int length,
+    SideEffectType side_effect_type) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   LOG_API(i_isolate, FunctionTemplate, NewWithCache);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
@@ -1520,6 +1536,12 @@ Local<AccessorSignature> AccessorSignature::New(
 void FunctionTemplate::SetCallHandler(FunctionCallback callback,
                                       v8::Local<Value> data,
                                       SideEffectType side_effect_type) {
+  SetCallHandlerWithSideEffectType(callback, data, side_effect_type);
+}
+
+void FunctionTemplate::SetCallHandlerWithSideEffectType(
+    FunctionCallback callback, v8::Local<Value> data,
+    SideEffectType side_effect_type) {
   auto info = Utils::OpenHandle(this);
   EnsureNotInstantiated(info, "v8::FunctionTemplate::SetCallHandler");
   i::Isolate* isolate = info->GetIsolate();
@@ -1747,11 +1769,31 @@ void Template::SetNativeDataProperty(
     AccessorSetterCallback setter, v8::Local<Value> data,
     PropertyAttribute attribute, v8::Local<AccessorSignature> signature,
     AccessControl settings, SideEffectType getter_side_effect_type) {
+  SetNativeDataPropertyWithSideEffectType(name, getter, setter, data, attribute,
+                                          signature, settings,
+                                          getter_side_effect_type);
+}
+
+void Template::SetNativeDataProperty(
+    v8::Local<Name> name, AccessorNameGetterCallback getter,
+    AccessorNameSetterCallback setter, v8::Local<Value> data,
+    PropertyAttribute attribute, v8::Local<AccessorSignature> signature,
+    AccessControl settings, SideEffectType getter_side_effect_type) {
+  SetNativeDataPropertyWithSideEffectType(name, getter, setter, data, attribute,
+                                          signature, settings,
+                                          getter_side_effect_type);
+}
+
+void Template::SetNativeDataPropertyWithSideEffectType(
+    v8::Local<String> name, AccessorGetterCallback getter,
+    AccessorSetterCallback setter, v8::Local<Value> data,
+    PropertyAttribute attribute, v8::Local<AccessorSignature> signature,
+    AccessControl settings, SideEffectType getter_side_effect_type) {
   TemplateSetAccessor(this, name, getter, setter, data, settings, attribute,
                       signature, true, false, getter_side_effect_type);
 }
 
-void Template::SetNativeDataProperty(
+void Template::SetNativeDataPropertyWithSideEffectType(
     v8::Local<Name> name, AccessorNameGetterCallback getter,
     AccessorNameSetterCallback setter, v8::Local<Value> data,
     PropertyAttribute attribute, v8::Local<AccessorSignature> signature,
@@ -1765,6 +1807,14 @@ void Template::SetLazyDataProperty(v8::Local<Name> name,
                                    v8::Local<Value> data,
                                    PropertyAttribute attribute,
                                    SideEffectType getter_side_effect_type) {
+  SetLazyDataPropertyWithSideEffectType(name, getter, data, attribute,
+                                        getter_side_effect_type);
+}
+
+void Template::SetLazyDataPropertyWithSideEffectType(
+    v8::Local<Name> name, AccessorNameGetterCallback getter,
+    v8::Local<Value> data, PropertyAttribute attribute,
+    SideEffectType getter_side_effect_type) {
   TemplateSetAccessor(this, name, getter,
                       static_cast<AccessorNameSetterCallback>(nullptr), data,
                       DEFAULT, attribute, Local<AccessorSignature>(), true,
@@ -1789,9 +1839,8 @@ void ObjectTemplate::SetAccessor(v8::Local<String> name,
                                  PropertyAttribute attribute,
                                  v8::Local<AccessorSignature> signature,
                                  SideEffectType getter_side_effect_type) {
-  TemplateSetAccessor(this, name, getter, setter, data, settings, attribute,
-                      signature, i::FLAG_disable_old_api_accessors, false,
-                      getter_side_effect_type);
+  SetAccessorWithSideEffectType(name, getter, setter, data, settings, attribute,
+                                signature, getter_side_effect_type);
 }
 
 void ObjectTemplate::SetAccessor(v8::Local<Name> name,
@@ -1801,6 +1850,27 @@ void ObjectTemplate::SetAccessor(v8::Local<Name> name,
                                  PropertyAttribute attribute,
                                  v8::Local<AccessorSignature> signature,
                                  SideEffectType getter_side_effect_type) {
+  SetAccessorWithSideEffectType(name, getter, setter, data, settings, attribute,
+                                signature, getter_side_effect_type);
+}
+
+void ObjectTemplate::SetAccessorWithSideEffectType(
+    v8::Local<String> name, AccessorGetterCallback getter,
+    AccessorSetterCallback setter, v8::Local<Value> data,
+    AccessControl settings, PropertyAttribute attribute,
+    v8::Local<AccessorSignature> signature,
+    SideEffectType getter_side_effect_type) {
+  TemplateSetAccessor(this, name, getter, setter, data, settings, attribute,
+                      signature, i::FLAG_disable_old_api_accessors, false,
+                      getter_side_effect_type);
+}
+
+void ObjectTemplate::SetAccessorWithSideEffectType(
+    v8::Local<Name> name, AccessorNameGetterCallback getter,
+    AccessorNameSetterCallback setter, v8::Local<Value> data,
+    AccessControl settings, PropertyAttribute attribute,
+    v8::Local<AccessorSignature> signature,
+    SideEffectType getter_side_effect_type) {
   TemplateSetAccessor(this, name, getter, setter, data, settings, attribute,
                       signature, i::FLAG_disable_old_api_accessors, false,
                       getter_side_effect_type);
@@ -4789,6 +4859,16 @@ Maybe<bool> Object::SetAccessor(Local<Context> context, Local<Name> name,
                                 MaybeLocal<Value> data, AccessControl settings,
                                 PropertyAttribute attribute,
                                 SideEffectType getter_side_effect_type) {
+  return SetAccessorWithSideEffectType(context, name, getter, setter, data,
+                                       settings, attribute,
+                                       getter_side_effect_type);
+}
+
+Maybe<bool> Object::SetAccessorWithSideEffectType(
+    Local<Context> context, Local<Name> name, AccessorNameGetterCallback getter,
+    AccessorNameSetterCallback setter, MaybeLocal<Value> data,
+    AccessControl settings, PropertyAttribute attribute,
+    SideEffectType getter_side_effect_type) {
   return ObjectSetAccessor(context, this, name, getter, setter,
                            data.FromMaybe(Local<Value>()), settings, attribute,
                            i::FLAG_disable_old_api_accessors, false,
@@ -4820,11 +4900,28 @@ Maybe<bool> Object::SetNativeDataProperty(
     AccessorNameGetterCallback getter, AccessorNameSetterCallback setter,
     v8::Local<Value> data, PropertyAttribute attributes,
     SideEffectType getter_side_effect_type) {
+  return SetNativeDataPropertyWithSideEffectType(
+      context, name, getter, setter, data, attributes, getter_side_effect_type);
+}
+
+Maybe<bool> Object::SetNativeDataPropertyWithSideEffectType(
+    v8::Local<v8::Context> context, v8::Local<Name> name,
+    AccessorNameGetterCallback getter, AccessorNameSetterCallback setter,
+    v8::Local<Value> data, PropertyAttribute attributes,
+    SideEffectType getter_side_effect_type) {
   return ObjectSetAccessor(context, this, name, getter, setter, data, DEFAULT,
                            attributes, true, false, getter_side_effect_type);
 }
 
 Maybe<bool> Object::SetLazyDataProperty(
+    v8::Local<v8::Context> context, v8::Local<Name> name,
+    AccessorNameGetterCallback getter, v8::Local<Value> data,
+    PropertyAttribute attributes, SideEffectType getter_side_effect_type) {
+  return SetLazyDataPropertyWithSideEffectType(
+      context, name, getter, data, attributes, getter_side_effect_type);
+}
+
+Maybe<bool> Object::SetLazyDataPropertyWithSideEffectType(
     v8::Local<v8::Context> context, v8::Local<Name> name,
     AccessorNameGetterCallback getter, v8::Local<Value> data,
     PropertyAttribute attributes, SideEffectType getter_side_effect_type) {
@@ -5098,6 +5195,13 @@ MaybeLocal<Function> Function::New(Local<Context> context,
                                    FunctionCallback callback, Local<Value> data,
                                    int length, ConstructorBehavior behavior,
                                    SideEffectType side_effect_type) {
+  return NewWithSideEffectType(context, callback, data, length, behavior,
+                               side_effect_type);
+}
+
+MaybeLocal<Function> Function::NewWithSideEffectType(
+    Local<Context> context, FunctionCallback callback, Local<Value> data,
+    int length, ConstructorBehavior behavior, SideEffectType side_effect_type) {
   i::Isolate* isolate = Utils::OpenHandle(*context)->GetIsolate();
   LOG_API(isolate, Function, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
