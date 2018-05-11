@@ -85,6 +85,23 @@
       "revId": "f088aea9a4c1234a6ecda76ba3bdf3858bc9b412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4310e19_19e592a2",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-05-11T19:51:41Z",
+      "side": 1,
+      "message": "Nit: \"eitheir\" -\u003e \"either\"",
+      "revId": "f088aea9a4c1234a6ecda76ba3bdf3858bc9b412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
