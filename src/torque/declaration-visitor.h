@@ -27,18 +27,19 @@ class DeclarationVisitor : public FileVisitor {
         scope_(declarations(), global_context.ast()->default_module()) {
   }
 
-  void Visit(Ast* ast) { Visit(ast->default_module()); }
+  void Visit(Ast* ast) {
+    Visit(ast->default_module());
+    DrainSpecializationQueue();
+  }
 
   void Visit(Expression* expr);
   void Visit(Statement* stmt);
   void Visit(Declaration* decl);
 
   void Visit(ModuleDeclaration* decl) {
-    Module* saved_module = module_;
-    module_ = decl->GetModule();
+    ScopedModuleActivator activator(this, decl->GetModule());
     Declarations::NodeScopeActivator scope(declarations(), decl);
     for (Declaration* child : decl->declarations) Visit(child);
-    module_ = saved_module;
   }
   void Visit(DefaultModuleDeclaration* decl) {
     decl->SetModule(global_context_.GetDefaultModule());
@@ -52,9 +53,7 @@ class DeclarationVisitor : public FileVisitor {
   void Visit(IdentifierExpression* expr) {}
   void Visit(NumberLiteralExpression* expr) {}
   void Visit(StringLiteralExpression* expr) {}
-  void Visit(CallExpression* expr) {
-    for (Expression* arg : expr->arguments) Visit(arg);
-  }
+  void Visit(CallExpression* expr);
   void Visit(ElementAccessExpression* expr) {
     Visit(expr->array);
     Visit(expr->index);
@@ -85,46 +84,10 @@ class DeclarationVisitor : public FileVisitor {
     }
   }
 
+  Builtin* BuiltinDeclarationCommon(BuiltinDeclaration* decl);
+
   void Visit(ExternalBuiltinDeclaration* decl) {
-    if (global_context_.verbose()) {
-      std::cout << "found declaration of external builtin " << decl->name
-                << " with signature ";
-    }
-
-    Signature signature =
-        MakeSignature(decl->pos, decl->parameters, decl->return_type, {});
-
-    if (signature.parameter_types.types.size() == 0 ||
-        !(signature.parameter_types.types[0]->name() == CONTEXT_TYPE_STRING)) {
-      std::stringstream stream;
-      stream << "first parameter to builtin " << decl->name
-             << " is not a context but should be at "
-             << PositionAsString(decl->pos);
-      ReportError(stream.str());
-    }
-    const bool javascript = decl->javascript_linkage;
-    const bool varargs = decl->parameters.has_varargs;
-    if (varargs && !javascript) {
-      std::stringstream stream;
-      stream << "builtin " << decl->name
-             << " with rest parameters must be a JavaScript builtin at "
-             << PositionAsString(decl->pos);
-      ReportError(stream.str());
-    }
-    if (javascript) {
-      if (signature.types().size() < 2 ||
-          !(signature.types()[1]->name() == OBJECT_TYPE_STRING)) {
-        std::stringstream stream;
-        stream << "second parameter to javascript builtin " << decl->name
-               << " is not a receiver type but should be at "
-               << PositionAsString(decl->pos);
-        ReportError(stream.str());
-      }
-    }
-    Builtin::Kind kind = !javascript ? Builtin::kStub
-                                     : varargs ? Builtin::kVarArgsJavaScript
-                                               : Builtin::kFixedArgsJavaScript;
-    declarations()->DeclareBuiltin(decl->pos, decl->name, kind, signature);
+    BuiltinDeclarationCommon(decl);
   }
 
   void Visit(ExternalRuntimeDeclaration* decl) {
@@ -160,8 +123,7 @@ class DeclarationVisitor : public FileVisitor {
                 << " with signature ";
     }
 
-    Signature signature = MakeSignature(decl->pos, decl->parameters,
-                                        decl->return_type, decl->labels);
+    Signature signature = MakeSignature(decl, decl->labels);
 
     declarations()->DeclareMacro(decl->pos, decl->name, signature);
     if (decl->op) {
@@ -196,8 +158,9 @@ class DeclarationVisitor : public FileVisitor {
     }
   }
 
-  void Visit(BuiltinDeclaration* decl);
+  void Visit(TorqueBuiltinDeclaration* decl);
   void Visit(MacroDeclaration* decl);
+  void Visit(GenericDeclaration* decl);
   void Visit(ReturnStatement* stmt);
 
   void Visit(DebugStatement* stmt) {}
@@ -328,7 +291,7 @@ class DeclarationVisitor : public FileVisitor {
            "\n"
            "#define BUILTIN_LIST_FROM_DSL(CPP, API, TFJ, TFC, TFS, TFH, ASM) "
            "\\\n";
-    for (auto builtin : defined_builtins_) {
+    for (auto builtin : torque_builtins_) {
       int firstParameterIndex = 1;
       bool declareParameters = true;
       if (builtin->IsStub()) {
@@ -437,8 +400,10 @@ class DeclarationVisitor : public FileVisitor {
     }
   }
 
+  void Specialize(const SpecializationKey& key) override;
+
   Declarations::NodeScopeActivator scope_;
-  std::vector<Builtin*> defined_builtins_;
+  std::vector<Builtin*> torque_builtins_;
   std::vector<LiveAndChanged> live_and_changed_variables_;
 };
 
