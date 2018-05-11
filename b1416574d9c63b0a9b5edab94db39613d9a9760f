@@ -22,6 +22,30 @@
       "revId": "b1416574d9c63b0a9b5edab94db39613d9a9760f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3271946_e47c788d",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-11T09:19:56Z",
+      "side": 1,
+      "message": "I think we should use the basic operators, the code looks way slimmer. It is safe to do that because they provide sequential consistency.",
+      "parentUuid": "31991522_b6eae6ac",
+      "range": {
+        "startLine": 580,
+        "startChar": 24,
+        "endLine": 580,
+        "endChar": 26
+      },
+      "revId": "b1416574d9c63b0a9b5edab94db39613d9a9760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
