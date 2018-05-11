@@ -86,6 +86,7 @@ class DebugWrapper {
   stepOver() { this.sendMessageForMethodChecked("Debugger.stepOver"); }
   stepInto() { this.sendMessageForMethodChecked("Debugger.stepInto"); }
   stepOut() { this.sendMessageForMethodChecked("Debugger.stepOut"); }
+  pause() { this.sendMessageForMethodChecked("Debugger.pause"); }
 
   setBreakOnException()  {
     this.sendMessageForMethodChecked(
