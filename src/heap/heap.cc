@@ -3803,6 +3803,9 @@ void CollectSlots(MemoryChunk* chunk, Address start, Address end,
 }
 
 void Heap::VerifyRememberedSetFor(HeapObject* object) {
+  // Abort early if in RO_SPACE since there may not be a mutex to lock on.
+  if (InReadOnlySpace(object)) return;
+
   MemoryChunk* chunk = MemoryChunk::FromAddress(object->address());
   base::LockGuard<base::Mutex> lock_guard(chunk->mutex());
   Address start = object->address();
