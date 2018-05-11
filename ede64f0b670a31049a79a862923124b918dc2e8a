@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e1961e5b_1a7e1bbd",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-11T11:29:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11cb1f0f_f6753edf",
+      "revId": "ede64f0b670a31049a79a862923124b918dc2e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ec9f896_a6f4601f",
         "filename": "src/profiler/profiler-listener.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-05-09T02:04:26Z",
       "side": 1,
       "message": "I\u0027m a bit concerned about performance of this. Are we sure there are not going to be lots of deopts?",
+      "revId": "ede64f0b670a31049a79a862923124b918dc2e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2a0a0e2_44cca368",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-11T11:29:49Z",
+      "side": 1,
+      "message": "This is potentially a problem. I thought about using an unordered_set instead, but realized that the code entries are not unique (using IsSameFunctionAs and GetHash). This means this implementation is potentially wrong, because we only update the first code entry that we find with the deopt information. We would always need to iterate the whole list, but that seems like a bad idea. Need to think about this more.\n\nI added a CHECK here to show that this is currently wrong.",
+      "parentUuid": "1ec9f896_a6f4601f",
       "revId": "ede64f0b670a31049a79a862923124b918dc2e8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "ede64f0b670a31049a79a862923124b918dc2e8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9472230_cf1c7cad",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-11T11:29:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "080333d4_34e302c5",
+      "revId": "ede64f0b670a31049a79a862923124b918dc2e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
