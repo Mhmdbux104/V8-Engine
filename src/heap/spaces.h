@@ -860,6 +860,10 @@ class Page : public MemoryChunk {
   void Print();
 #endif  // DEBUG
 
+  // Clears any pointers in the header that point out of the page that would
+  // otherwise make the header non-relocatable.
+  void MakeHeaderRelocatable();
+
  private:
   enum InitializationMode { kFreeMemory, kDoNotFreeMemory };
 
@@ -2913,11 +2917,6 @@ class ReadOnlySpace : public PagedSpace {
   };
 
   ReadOnlySpace(Heap* heap, AllocationSpace id, Executability executable);
-
-  ~ReadOnlySpace() {
-    // Mark as writable as tearing down the space writes to it.
-    // MarkAsReadWrite();
-  }
 
   void ClearStringPaddingIfNeeded();
   void MarkAsReadOnly();
