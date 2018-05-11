@@ -266,6 +266,9 @@ class Debug {
   void ClearStepping();
   void ClearStepOut();
 
+  void SetBreakOnFunctionCall();
+  void ClearBreakOnFunctionCall();
+
   void DeoptimizeFunction(Handle<SharedFunctionInfo> shared);
   void PrepareFunctionForDebugExecution(Handle<SharedFunctionInfo> shared);
   void InstallDebugBreakTrampoline();
@@ -589,6 +592,8 @@ class Debug {
 
     // Last used inspector breakpoint id.
     int last_breakpoint_id_;
+
+    bool break_on_function_call_requested_;
   };
 
   // Storage location for registers when handling debug break calls
