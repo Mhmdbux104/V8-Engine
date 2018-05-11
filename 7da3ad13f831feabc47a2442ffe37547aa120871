@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cb00ca7_430812ed",
+        "filename": "src/elements.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-11T11:16:56Z",
+      "side": 1,
+      "message": "I find it difficult to parse this name.\nIs it a fully-sized number that is the size of the string cache?\nIs it size of the full string cache (with an extra \u0027size\u0027 and \u0027number\u0027 thrown in)?\nIs it the size of the full NumberToString cache? (in which case, include the \u0027To\u0027) \n\n... After reading the rest of the code I figured out that this is the size of the fully-sized NumberToString cache. So I\u0027d suggest renaming to MaxNumberToStringCacheSize. WDYT?",
+      "range": {
+        "startLine": 1175,
+        "startChar": 25,
+        "endLine": 1175,
+        "endChar": 54
+      },
+      "revId": "7da3ad13f831feabc47a2442ffe37547aa120871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01357b31_fc064ef4",
+        "filename": "src/elements.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-11T11:16:56Z",
+      "side": 1,
+      "message": "Could you push this check into Uint32ToString instead? Is there ever a case where you want to call it with i \u003e\u003d kMaxStringTableEntries and have it use the cache?",
+      "range": {
+        "startLine": 1180,
+        "startChar": 11,
+        "endLine": 1181,
+        "endChar": 54
+      },
+      "revId": "7da3ad13f831feabc47a2442ffe37547aa120871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "331d6ea7_36729b5d",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3366,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-11T11:16:56Z",
+      "side": 1,
+      "message": "delete s",
+      "range": {
+        "startLine": 3366,
+        "startChar": 59,
+        "endLine": 3366,
+        "endChar": 60
+      },
+      "revId": "7da3ad13f831feabc47a2442ffe37547aa120871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "547d9103_261c20cd",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3366,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-11T11:16:56Z",
+      "side": 1,
+      "message": "No spaces after full stops",
+      "range": {
+        "startLine": 3366,
+        "startChar": 48,
+        "endLine": 3366,
+        "endChar": 49
+      },
+      "revId": "7da3ad13f831feabc47a2442ffe37547aa120871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d076eb58_00186516",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3369,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-11T11:16:56Z",
+      "side": 1,
+      "message": "Just accept a Number*  as the parameter instead?",
+      "range": {
+        "startLine": 3369,
+        "startChar": 2,
+        "endLine": 3369,
+        "endChar": 29
+      },
+      "revId": "7da3ad13f831feabc47a2442ffe37547aa120871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "471e64e0_5c69321e",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3382,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-11T11:16:56Z",
+      "side": 1,
+      "message": "What\u0027s up with magic *2? Can you document that here?\n\nOh I get it now that\u0027s how you look up the index, because it is an array of alternating keys and values. I guess it\u0027s fine then.",
+      "range": {
+        "startLine": 3382,
+        "startChar": 48,
+        "endLine": 3382,
+        "endChar": 51
+      },
+      "revId": "7da3ad13f831feabc47a2442ffe37547aa120871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "beca834b_f12a10df",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3390,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-11T11:16:56Z",
+      "side": 1,
+      "message": "I don\u0027t really get what this does. It always expands the NumberToString cache to the maximum size, if it isn\u0027t already max size? And it always needs to be called before calling GetNumberStringCache - then just call it from GetNumberStringCache directly?\n\nCan the cache ever be anything except full sized? If not, I\u0027d suggest making it clear that we are lazily initializing the memory by calling this \u0027LazilyInitializeNumberToStringCache\u0027 or something.",
+      "range": {
+        "startLine": 3390,
+        "startChar": 14,
+        "endLine": 3390,
+        "endChar": 38
+      },
+      "revId": "7da3ad13f831feabc47a2442ffe37547aa120871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "733ffe84_63789f97",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3392,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-11T11:16:56Z",
+      "side": 1,
+      "message": "Yay for comments",
+      "range": {
+        "startLine": 3391,
+        "startChar": 2,
+        "endLine": 3392,
+        "endChar": 23
+      },
+      "revId": "7da3ad13f831feabc47a2442ffe37547aa120871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21875694_91776ca2",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3397,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-11T11:16:56Z",
+      "side": 1,
+      "message": "Not really needed?",
+      "range": {
+        "startLine": 3397,
+        "startChar": 4,
+        "endLine": 3397,
+        "endChar": 11
+      },
+      "revId": "7da3ad13f831feabc47a2442ffe37547aa120871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c74c374_0b525b91",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-11T11:16:56Z",
+      "side": 1,
+      "message": "Can you refer to this as \u0027number to string cache\u0027 everywhere, as it is much clearer than \u0027number string cache\u0027 which just sounds like a bunch of numbers and strings hanging out",
+      "range": {
+        "startLine": 976,
+        "startChar": 15,
+        "endLine": 976,
+        "endChar": 34
+      },
+      "revId": "7da3ad13f831feabc47a2442ffe37547aa120871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
