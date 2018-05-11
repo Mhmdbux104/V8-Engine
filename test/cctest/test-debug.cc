@@ -724,7 +724,7 @@ static void DebugEventBreakMax(
       break_point_hit_count++;
 
       // Set the break flag again to come back here as soon as possible.
-      v8::debug::DebugBreak(v8_isolate);
+      PrepareStep(StepIn);
 
     } else if (terminate_after_max_break_point_hit) {
       // Terminate execution after the last break if requested.

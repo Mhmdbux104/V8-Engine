@@ -117,19 +117,6 @@ void BreakRightNow(Isolate* isolate);
 bool AllFramesOnStackAreBlackboxed(Isolate* isolate);
 
 /**
- * Out-of-memory callback function.
- * The function is invoked when the heap size is close to the hard limit.
- *
- * \param data the parameter provided during callback installation.
- */
-typedef void (*OutOfMemoryCallback)(void* data);
-
-V8_DEPRECATED("Use v8::Isolate::AddNearHeapLimitCallback",
-              void SetOutOfMemoryCallback(Isolate* isolate,
-                                          OutOfMemoryCallback callback,
-                                          void* data));
-
-/**
  * Native wrapper around v8::internal::Script object.
  */
 class V8_EXPORT_PRIVATE Script {

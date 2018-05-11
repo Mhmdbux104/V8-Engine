@@ -8,6 +8,7 @@ let {session, contextGroup, Protocol} = InspectorTest.start('Check pause on OOM'
 
 contextGroup.addScript(`
 var arr = [];
+var arr2 = [];
 var stop = false;
 function generateGarbage() {
   while(!stop) {
