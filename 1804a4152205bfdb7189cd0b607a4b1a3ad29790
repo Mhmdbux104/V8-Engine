@@ -1,0 +1,198 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf90a88e_9297593a",
+        "filename": "src/handles-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-11T16:08:41Z",
+      "side": 1,
+      "message": "CHECK(!handle_.is_null());",
+      "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e205738f_cc8d9ea9",
+        "filename": "src/handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-11T16:08:41Z",
+      "side": 1,
+      "message": "I\u0027d also suggest to define \"MaybeObject* operator-\u003e()\" to beautify constructs like\n  (*handler)-\u003eFoo()\nwhich will become\n  handler-\u003eFoo()",
+      "range": {
+        "startLine": 250,
+        "startChar": 22,
+        "endLine": 250,
+        "endChar": 33
+      },
+      "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c6a6e9a_0e661fd5",
+        "filename": "src/handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-11T16:08:41Z",
+      "side": 1,
+      "message": "Please consider changing this to MaybeHandle\u003cObject\u003e",
+      "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f91808b_b6ff1a76",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-11T16:08:41Z",
+      "side": 1,
+      "message": "I\u0027d suggest to update this method too to receive MaybeObject*.",
+      "range": {
+        "startLine": 1015,
+        "startChar": 9,
+        "endLine": 1015,
+        "endChar": 45
+      },
+      "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2343a62_1d344115",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-11T16:08:41Z",
+      "side": 1,
+      "message": "Maybe it\u0027s already the time to change signature of slow_stub() to return MaybeObjectHandle (this will also require similar changes in LoadIC). Follow-up CL is also fine.",
+      "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9f499b9_fcd7e2b1",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-11T16:08:41Z",
+      "side": 1,
+      "message": "Please add { }",
+      "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5fe3df7_8da97790",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1625,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-11T16:08:41Z",
+      "side": 1,
+      "message": "{}",
+      "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c058c742_8830f4b6",
+        "filename": "src/ic/ic.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-11T16:08:41Z",
+      "side": 1,
+      "message": "Given that the object is bigger than one word, I\u0027d suggest to consider passing MaybeObjectHandle objects around by const reference.",
+      "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "911017b8_c4a81e19",
+        "filename": "src/ic/ic.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-11T16:08:41Z",
+      "side": 1,
+      "message": "While you are here, please s/code/handler/ here and below.",
+      "range": {
+        "startLine": 122,
+        "startChar": 64,
+        "endLine": 122,
+        "endChar": 68
+      },
+      "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "461a840f_4636c81b",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-11T16:08:41Z",
+      "side": 1,
+      "message": "Just MaybeObjectHandle()",
+      "range": {
+        "startLine": 806,
+        "startChar": 33,
+        "endLine": 806,
+        "endChar": 72
+      },
+      "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
