@@ -266,6 +266,9 @@ class Debug {
   void ClearStepping();
   void ClearStepOut();
 
+  void DebugBreak();
+  void CancelDebugBreak();
+
   void DeoptimizeFunction(Handle<SharedFunctionInfo> shared);
   void PrepareFunctionForDebugExecution(Handle<SharedFunctionInfo> shared);
   void InstallDebugBreakTrampoline();
