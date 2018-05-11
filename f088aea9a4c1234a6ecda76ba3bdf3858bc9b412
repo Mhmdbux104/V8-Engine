@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe909238_230768d1",
+        "filename": "src/builtins/builtins-test-gen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-11T18:58:54Z",
+      "side": 1,
+      "message": "nit: 2018",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "f088aea9a4c1234a6ecda76ba3bdf3858bc9b412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8af41ff_508819d7",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-11T18:58:54Z",
+      "side": 1,
+      "message": "I don\u0027t think we should allow variables of constexpr type. Or at least they should not be assignable. I actually think we should introduce const bindings before allowing this.",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 32
+      },
+      "revId": "f088aea9a4c1234a6ecda76ba3bdf3858bc9b412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17280667_963697c1",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-11T18:58:54Z",
+      "side": 1,
+      "message": "Not in this CL: I think we should add C++ include directives to Torque files.",
+      "revId": "f088aea9a4c1234a6ecda76ba3bdf3858bc9b412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "639b00bf_0795a344",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-11T18:58:54Z",
+      "side": 1,
+      "message": "nit: std::endl has no portability advantage and worse performance than \"\\n\", unless one needs its buffer-flush semantics.",
+      "range": {
+        "startLine": 156,
+        "startChar": 63,
+        "endLine": 156,
+        "endChar": 77
+      },
+      "revId": "f088aea9a4c1234a6ecda76ba3bdf3858bc9b412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
