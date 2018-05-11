@@ -16,8 +16,8 @@ function listener(event, exec_state, event_data, data) {
   }
 }
 
-function f() {     // BREAK
-  return 1;
+function f() {
+  return 1;     // BREAK
 }
 
 Debug.setListener(listener);
