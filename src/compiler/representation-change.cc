@@ -638,7 +638,22 @@ Node* RepresentationChanger::GetWord32RepresentationFor(
     return jsgraph()->graph()->NewNode(
         jsgraph()->common()->DeadValue(MachineRepresentation::kWord32), node);
   } else if (output_rep == MachineRepresentation::kBit) {
-    return node;  // Sloppy comparison -> word32
+    CHECK(output_type.Is(Type::Boolean()));
+    if (use_info.truncation().IsUsedAsWord32()) {
+      return node;
+    } else {
+      CHECK(Truncation::Any(kIdentifyZeros)
+                .IsLessGeneralThan(use_info.truncation()));
+      CHECK_NE(use_info.type_check(), TypeCheckKind::kNone);
+      Node* effect = NodeProperties::GetEffectInput(use_node);
+      Node* control = NodeProperties::GetControlInput(use_node);
+      Node* deopt = jsgraph()->graph()->NewNode(
+          simplified()->CheckIf(DeoptimizeReason::kNotASmi),
+          jsgraph()->Int32Constant(0), effect, control);
+      NodeProperties::ReplaceEffectInput(use_node, deopt);
+      return jsgraph()->graph()->NewNode(
+          jsgraph()->common()->DeadValue(MachineRepresentation::kWord32), node);
+    }
   } else if (output_rep == MachineRepresentation::kFloat64) {
     if (output_type.Is(Type::Signed32())) {
       op = machine()->ChangeFloat64ToInt32();
