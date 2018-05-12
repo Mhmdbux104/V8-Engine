@@ -519,6 +519,18 @@ bool SetFunctionBreakpoint(v8::Local<v8::Function> function,
 
 v8::Platform* GetCurrentPlatform();
 
+v8::MaybeLocal<v8::Value> RunScript(v8::Isolate* v8_isolate,
+                                    v8::Local<v8::Script> script,
+                                    Local<Context> context,
+                                    bool throw_on_side_effect);
+
+v8::MaybeLocal<v8::Value> CallFunction(v8::Isolate* v8_isolate,
+                                       v8::Local<v8::Function> function,
+                                       Local<Context> context,
+                                       v8::Local<v8::Value> recv, int argc,
+                                       v8::Local<v8::Value> argv[],
+                                       bool throw_on_side_effect);
+
 }  // namespace debug
 }  // namespace v8
 
