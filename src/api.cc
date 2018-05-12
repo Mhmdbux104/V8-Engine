@@ -9922,6 +9922,29 @@ debug::TypeProfile::ScriptData debug::TypeProfile::GetScriptData(
   return ScriptData(i, type_profile_);
 }
 
+v8::MaybeLocal<v8::Value> debug::RunScript(v8::Isolate* v8_isolate,
+                                           v8::Local<v8::Script> script,
+                                           Local<Context> context,
+                                           bool throw_on_side_effect) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  if (throw_on_side_effect) isolate->debug()->StartSideEffectCheckMode();
+  v8::MaybeLocal<v8::Value> maybeResultValue = script->Run(context);
+  if (throw_on_side_effect) isolate->debug()->StopSideEffectCheckMode();
+  return maybeResultValue;
+}
+
+v8::MaybeLocal<v8::Value> debug::CallFunction(
+    v8::Isolate* v8_isolate, v8::Local<v8::Function> function,
+    Local<Context> context, v8::Local<v8::Value> recv, int argc,
+    v8::Local<v8::Value> argv[], bool throw_on_side_effect) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  if (throw_on_side_effect) isolate->debug()->StartSideEffectCheckMode();
+  v8::MaybeLocal<v8::Value> maybeResultValue =
+      function->Call(context, recv, argc, argv);
+  if (throw_on_side_effect) isolate->debug()->StopSideEffectCheckMode();
+  return maybeResultValue;
+}
+
 const char* CpuProfileNode::GetFunctionNameStr() const {
   const i::ProfileNode* node = reinterpret_cast<const i::ProfileNode*>(this);
   return node->entry()->name();
