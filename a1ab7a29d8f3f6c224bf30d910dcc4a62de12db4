@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31b5cb16_979617b5",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-05-12T00:58:55Z",
+      "side": 1,
+      "message": "interruptAndBreak",
+      "range": {
+        "startLine": 1026,
+        "startChar": 16,
+        "endLine": 1026,
+        "endChar": 36
+      },
+      "revId": "a1ab7a29d8f3f6c224bf30d910dcc4a62de12db4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61029ee9_2d7fcbef",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-05-12T00:58:55Z",
+      "side": 1,
+      "message": "nit: use lambda?",
+      "revId": "a1ab7a29d8f3f6c224bf30d910dcc4a62de12db4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
