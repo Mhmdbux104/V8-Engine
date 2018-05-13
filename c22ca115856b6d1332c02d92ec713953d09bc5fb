@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8c2732d_adb1f431",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-13T15:47:11Z",
+      "side": 1,
+      "message": "It is also naturally last. t is after s from swarming.",
+      "range": {
+        "startLine": 7,
+        "startChar": 60,
+        "endLine": 8,
+        "endChar": 12
+      },
+      "revId": "c22ca115856b6d1332c02d92ec713953d09bc5fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6f6c47b_21caeef3",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-13T15:47:11Z",
+      "side": 1,
+      "message": "Why not just keep them also alphabetic? Most important is the name first (which fits luckily). The rest doesn\u0027t really matter IMO.",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "c22ca115856b6d1332c02d92ec713953d09bc5fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60f09495_03f43d01",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-13T15:47:11Z",
+      "side": 1,
+      "message": "After which logic does the base version (i.e. default variant) come after the specialized version? I\u0027d feel it more natural if the default (with no args) comes first and all others afterwards...",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "c22ca115856b6d1332c02d92ec713953d09bc5fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
