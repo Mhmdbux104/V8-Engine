@@ -120,11 +120,11 @@ class GlobalContext {
   bool verbose_;
   int next_label_number_;
   Declarations declarations_;
+  Callable* current_callable_;
+  std::vector<std::pair<Label*, Label*>> break_continue_stack_;
   TypeOracle type_oracle_;
   std::map<std::string, std::unique_ptr<Module>> modules_;
   Module* default_module_;
-  std::vector<std::pair<Label*, Label*>> break_continue_stack_;
-  Callable* current_callable_;
   std::map<const AstNode*, std::set<const Variable*>>
       control_split_changed_variables_;
   Ast ast_;
@@ -135,12 +135,16 @@ class CurrentCallableActivator {
   CurrentCallableActivator(GlobalContext& context, Callable* callable,
                            Declaration* decl)
       : context_(context), scope_activator_(context.declarations(), decl) {
+    remembered_callable_ = context_.current_callable_;
     context_.current_callable_ = callable;
   }
-  ~CurrentCallableActivator() { context_.current_callable_ = nullptr; }
+  ~CurrentCallableActivator() {
+    context_.current_callable_ = remembered_callable_;
+  }
 
  private:
   GlobalContext& context_;
+  Callable* remembered_callable_;
   Declarations::NodeScopeActivator scope_activator_;
 };
 
