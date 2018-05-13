@@ -60,9 +60,11 @@ struct SourcePosition {
   V(TypeDeclaration)                      \
   V(MacroDeclaration)                     \
   V(ExternalMacroDeclaration)             \
-  V(BuiltinDeclaration)                   \
+  V(TorqueBuiltinDeclaration)             \
   V(ExternalBuiltinDeclaration)           \
   V(ExternalRuntimeDeclaration)           \
+  V(GenericDeclaration)                   \
+  V(SpecializationDeclaration)            \
   V(ConstDeclaration)                     \
   V(DefaultModuleDeclaration)             \
   V(ExplicitModuleDeclaration)
@@ -211,14 +213,17 @@ class Ast {
 struct CallExpression : Expression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(CallExpression)
   CallExpression(SourcePosition p, std::string c, bool o,
-                 std::vector<Expression*> a, std::vector<std::string> l)
+                 std::vector<std::string> ga, std::vector<Expression*> a,
+                 std::vector<std::string> l)
       : Expression(kKind, p),
         callee(std::move(c)),
         is_operator(o),
+        generic_arguments(ga),
         arguments(std::move(a)),
         labels(l) {}
   std::string callee;
   bool is_operator;
+  std::vector<std::string> generic_arguments;
   std::vector<Expression*> arguments;
   std::vector<std::string> labels;
 };
@@ -516,86 +521,91 @@ struct LabelAndTypes {
 
 typedef std::vector<LabelAndTypes> LabelAndTypesVector;
 
-struct MacroDeclaration : Declaration {
+struct CallableDeclaration : Declaration {
+  CallableDeclaration(AstNode::Kind kind, SourcePosition p, std::string n,
+                      std::vector<std::string> gp, ParameterList pl,
+                      std::string r)
+      : Declaration(kind, p),
+        name(std::move(n)),
+        generic_parameters(std::move(gp)),
+        parameters(std::move(pl)),
+        return_type(std::move(r)) {}
+  DEFINE_AST_NODE_INNER_BOILERPLATE(CallableDeclaration)
+  std::string name;
+  std::vector<std::string> generic_parameters;
+  ParameterList parameters;
+  std::string return_type;
+};
+
+struct MacroDeclaration : CallableDeclaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(MacroDeclaration)
   MacroDeclaration(SourcePosition p, std::string n, ParameterList pl,
                    std::string r, const LabelAndTypesVector& l, Statement* b)
-      : Declaration(kKind, p),
-        name(std::move(n)),
-        parameters(std::move(pl)),
-        return_type(std::move(r)),
+      : CallableDeclaration(kKind, p, n, {}, pl, r),
         labels(std::move(l)),
         body(std::move(b)) {}
-  std::string name;
-  ParameterList parameters;
-  std::string return_type;
   LabelAndTypesVector labels;
   Statement* body;
 };
 
-struct ExternalMacroDeclaration : Declaration {
+struct ExternalMacroDeclaration : CallableDeclaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ExternalMacroDeclaration)
   ExternalMacroDeclaration(SourcePosition p, std::string n, bool i,
                            base::Optional<std::string> o, ParameterList pl,
                            std::string r, const LabelAndTypesVector& l)
-      : Declaration(kKind, p),
-        name(std::move(n)),
+      : CallableDeclaration(kKind, p, n, {}, pl, r),
         implicit(i),
         op(std::move(o)),
-        parameters(std::move(pl)),
-        return_type(std::move(r)),
         labels(std::move(l)) {}
-  std::string name;
   bool implicit;
   base::Optional<std::string> op;
-  ParameterList parameters;
-  std::string return_type;
   LabelAndTypesVector labels;
 };
 
-struct BuiltinDeclaration : Declaration {
-  DEFINE_AST_NODE_LEAF_BOILERPLATE(BuiltinDeclaration)
-  BuiltinDeclaration(SourcePosition p, bool j, std::string n, ParameterList pl,
-                     std::string r, Statement* b)
-      : Declaration(kKind, p),
-        javascript_linkage(j),
-        name(std::move(n)),
-        parameters(std::move(pl)),
-        return_type(std::move(r)),
-        body(std::move(b)) {}
+struct BuiltinDeclaration : CallableDeclaration {
+  BuiltinDeclaration(AstNode::Kind kind, SourcePosition p, bool j,
+                     std::string n, std::vector<std::string> gp,
+                     ParameterList pl, std::string r)
+      : CallableDeclaration(kind, p, n, gp, pl, r), javascript_linkage(j) {}
   bool javascript_linkage;
-  std::string name;
-  ParameterList parameters;
-  std::string return_type;
+};
+
+struct ExternalBuiltinDeclaration : BuiltinDeclaration {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(ExternalBuiltinDeclaration)
+  ExternalBuiltinDeclaration(SourcePosition p, bool j, std::string n,
+                             std::vector<std::string> gp, ParameterList pl,
+                             std::string r)
+      : BuiltinDeclaration(kKind, p, j, n, gp, pl, r) {}
+};
+
+struct TorqueBuiltinDeclaration : BuiltinDeclaration {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(TorqueBuiltinDeclaration)
+  TorqueBuiltinDeclaration(SourcePosition p, bool j, std::string n,
+                           std::vector<std::string> gp, ParameterList pl,
+                           std::string r, Statement* b)
+      : BuiltinDeclaration(kKind, p, j, n, gp, pl, r), body(std::move(b)) {}
   Statement* body;
 };
 
-struct ExternalBuiltinDeclaration : Declaration {
-  DEFINE_AST_NODE_LEAF_BOILERPLATE(ExternalBuiltinDeclaration)
-  ExternalBuiltinDeclaration(SourcePosition p, bool j, std::string n,
-                             ParameterList pl, std::string r)
-      : Declaration(kKind, p),
-        javascript_linkage(j),
-        name(std::move(n)),
-        parameters(std::move(pl)),
-        return_type(std::move(r)) {}
-  bool javascript_linkage;
-  std::string name;
-  ParameterList parameters;
-  std::string return_type;
-};
-
-struct ExternalRuntimeDeclaration : Declaration {
+struct ExternalRuntimeDeclaration : CallableDeclaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ExternalRuntimeDeclaration)
   ExternalRuntimeDeclaration(SourcePosition p, std::string n, ParameterList pl,
                              std::string r)
-      : Declaration(kKind, p),
-        name(std::move(n)),
-        parameters(std::move(pl)),
-        return_type(std::move(r)) {}
-  std::string name;
-  ParameterList parameters;
-  std::string return_type;
+      : CallableDeclaration(kKind, p, n, {}, pl, r) {}
+};
+
+struct GenericDeclaration : Declaration {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(GenericDeclaration)
+  GenericDeclaration(SourcePosition p, CallableDeclaration* c)
+      : Declaration(kKind, p), callable(c) {}
+  CallableDeclaration* callable;
+};
+
+struct SpecializationDeclaration : Declaration {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(SpecializationDeclaration)
+  SpecializationDeclaration(SourcePosition p, CallableDeclaration* c)
+      : Declaration(kKind, p), callable(c) {}
+  CallableDeclaration* callable;
 };
 
 struct ConstDeclaration : Declaration {
