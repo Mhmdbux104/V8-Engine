@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b5280797_1993b172",
+        "filename": "src/handles-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-14T11:40:01Z",
+      "side": 1,
+      "message": "handle_ is now a MaybeHandle, so using ToHandleChecked here, and that CHECK would be a duplicate.",
+      "parentUuid": "bf90a88e_9297593a",
+      "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e205738f_cc8d9ea9",
         "filename": "src/handles.h",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "dd5fb5b8_d547b341",
+        "filename": "src/handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-14T11:40:01Z",
+      "side": 1,
+      "message": "Done (but note that *(maybe_code_handler.object()) didn\u0027t change since the * is dereferencing the Handle.",
+      "parentUuid": "e205738f_cc8d9ea9",
+      "range": {
+        "startLine": 250,
+        "startChar": 22,
+        "endLine": 250,
+        "endChar": 33
+      },
+      "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c6a6e9a_0e661fd5",
         "filename": "src/handles.h",
         "patchSetId": 4
@@ -56,6 +98,24 @@
       "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0723a038_c58df8de",
+        "filename": "src/handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-14T11:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c6a6e9a_0e661fd5",
+      "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "90ae080a_3f880a5b",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-14T11:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f91808b_b6ff1a76",
+      "range": {
+        "startLine": 1015,
+        "startChar": 9,
+        "endLine": 1015,
+        "endChar": 45
+      },
+      "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2343a62_1d344115",
         "filename": "src/ic/ic.cc",
         "patchSetId": 4
@@ -96,6 +180,24 @@
       "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "367f763f_c740d102",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-14T11:40:01Z",
+      "side": 1,
+      "message": "Yeah I went that way when working on this, but the changes caused by it were massive... I\u0027ll look into it as a follow up. Added a TODO here.",
+      "parentUuid": "b2343a62_1d344115",
+      "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "5c3e589d_c3fb24a8",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-14T11:40:01Z",
+      "side": 1,
+      "message": "Done (hmm, we used to have a presubmit warning about this!)",
+      "parentUuid": "f9f499b9_fcd7e2b1",
+      "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5fe3df7_8da97790",
         "filename": "src/ic/ic.cc",
         "patchSetId": 4
@@ -133,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "a871e98b_78eff9af",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1625,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-14T11:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5fe3df7_8da97790",
+      "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c058c742_8830f4b6",
         "filename": "src/ic/ic.h",
         "patchSetId": 4
@@ -147,6 +285,24 @@
       "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a0293e4_bf82da5e",
+        "filename": "src/ic/ic.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-14T11:40:01Z",
+      "side": 1,
+      "message": "Passing params as const \u0026, for return values did this:\n\nconst MaybeObjectHandle\u0026 handler \u003d nexus()-\u003eFindHandlerForMap(receiver_map);\n\nwhenever possible",
+      "parentUuid": "c058c742_8830f4b6",
+      "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -173,6 +329,30 @@
     },
     {
       "key": {
+        "uuid": "0dec6f62_b5c7a15e",
+        "filename": "src/ic/ic.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-14T11:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "911017b8_c4a81e19",
+      "range": {
+        "startLine": 122,
+        "startChar": 64,
+        "endLine": 122,
+        "endChar": 68
+      },
+      "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "461a840f_4636c81b",
         "filename": "src/runtime/runtime-object.cc",
         "patchSetId": 4
@@ -193,6 +373,30 @@
       "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dcdedcd_27007c04",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-14T11:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "461a840f_4636c81b",
+      "range": {
+        "startLine": 806,
+        "startChar": 33,
+        "endLine": 806,
+        "endChar": 72
+      },
+      "revId": "1804a4152205bfdb7189cd0b607a4b1a3ad29790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
