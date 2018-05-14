@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "816385ce_dfb5bb41",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-14T09:33:08Z",
+      "side": 1,
+      "message": "Out of curiosity: I recall reading that cmov is slower than j/mov. See e.g. here: https://reviews.llvm.org/D36858. Is that not the case here?",
+      "revId": "41b3e4ef484084be9b94ed5218dc599f4ef6944f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83dff08f_ccf00ab4",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-14T09:33:08Z",
+      "side": 1,
+      "message": "Should this be leap since it replaces addp (and likewise decp below)?",
+      "revId": "41b3e4ef484084be9b94ed5218dc599f4ef6944f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df01e682_cba18af3",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-14T09:33:08Z",
+      "side": 1,
+      "message": "Please keep the signature consistent with conditional jumps to Code targets on other platforms:\n\n void Jump(Handle\u003cCode\u003e code, RelocInfo::Mode rmode, Condition cond \u003d al);\n\nNo strong opinion on whether we should extend the existing Jump(code, rmode) method or add an overload.",
+      "revId": "41b3e4ef484084be9b94ed5218dc599f4ef6944f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
