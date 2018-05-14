@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b92455e_6f9124a0",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-05-14T05:25:31Z",
+      "side": 1,
+      "message": "Perhaps it would be best to extract this to a separate function.\n\n(I am imagining something like InsertUnconditionalDeoptimization(DeoptimizeReason::kNotASmi, use_node)).",
+      "range": {
+        "startLine": 648,
+        "startChar": 0,
+        "endLine": 653,
+        "endChar": 58
+      },
+      "revId": "70b053e6bdba1683a403c4f5c63c71b6426187b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
