@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae7190ab_f41e084b",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-05-14T11:14:28Z",
+      "side": 1,
+      "message": "No mutable references.",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 8
+      },
+      "revId": "680fedc251c185ac6d2aff25eb218d40535ef3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40c13829_52be257b",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-05-14T11:14:28Z",
+      "side": 1,
+      "message": "Use something like \n  enum CollectFieldStats { kNo, kYes};\nfor this one.",
+      "range": {
+        "startLine": 689,
+        "startChar": 10,
+        "endLine": 689,
+        "endChar": 17
+      },
+      "revId": "680fedc251c185ac6d2aff25eb218d40535ef3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73025699_cbe4621f",
+        "filename": "tools/heap-stats/global-timeline.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-05-14T11:14:28Z",
+      "side": 1,
+      "message": "I would also vote for just having \u0027Tagged fields\u0027 here and either use an overlay or just think of the benefit being ~50%.",
+      "range": {
+        "startLine": 61,
+        "startChar": 69,
+        "endLine": 61,
+        "endChar": 80
+      },
+      "revId": "680fedc251c185ac6d2aff25eb218d40535ef3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
