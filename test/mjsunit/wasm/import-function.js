@@ -297,5 +297,33 @@ function testImportName(name) {
 testImportName("bla");
 testImportName("0");
 testImportName("  a @#$2 324 ");
-// TODO(bradnelson): This should succeed.
-// testImportName("");
+testImportName("");
+
+(function testExportedImportsOnDifferentInstances() {
+  print(arguments.callee.name);
+  const exp = (function() {
+    const builder = new WasmModuleBuilder();
+    builder.addFunction('f11', kSig_i_v)
+        .addBody([kExprI32Const, 11])
+        .exportFunc();
+    builder.addFunction('f17', kSig_i_v)
+        .addBody([kExprI32Const, 17])
+        .exportFunc();
+    return builder.instantiate().exports;
+  })();
+
+  const builder = new WasmModuleBuilder();
+  const imp_index = builder.addImport('q', 'imp', kSig_i_v);
+  builder.addExport('exp', imp_index);
+
+  const module = builder.toModule();
+  const instance0 = new WebAssembly.Instance(module, {q: {imp: exp.f11}});
+  const instance1 = new WebAssembly.Instance(module, {q: {imp: exp.f17}});
+  const instance2 = new WebAssembly.Instance(module, {q: {imp: _ => 21}});
+  const instance3 = new WebAssembly.Instance(module, {q: {imp: _ => 27}});
+
+  assertEquals(11, instance0.exports.exp());
+  assertEquals(17, instance1.exports.exp());
+  assertEquals(21, instance2.exports.exp());
+  assertEquals(27, instance3.exports.exp());
+})();

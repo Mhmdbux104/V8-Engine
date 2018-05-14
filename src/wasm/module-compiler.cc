@@ -2114,7 +2114,6 @@ int InstanceBuilder::ProcessImports(Handle<WasmInstanceObject> instance) {
           auto wasm_code = imported_function->GetWasmCode();
           ImportedFunctionEntry(instance, func_index)
               .set(*imported_instance, wasm_code);
-          native_module->set_code(func_index, wasm_code);
         } else {
           // The imported function is a callable.
           Handle<JSReceiver> js_receiver(JSReceiver::cast(*value), isolate_);

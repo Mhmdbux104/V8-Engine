@@ -254,9 +254,12 @@ class V8_EXPORT_PRIVATE NativeModule final {
     return code_table_[index];
   }
 
-  void set_code(uint32_t index, WasmCode* wasm_code) {
+  // TODO(clemensh): Remove this method once we have the jump table
+  // (crbug.com/v8/7758).
+  void SetCodeForTesting(uint32_t index, WasmCode* code) {
     DCHECK_LT(index, function_count());
-    code_table_[index] = wasm_code;
+    DCHECK_LT(num_imported_functions(), index);
+    code_table_[index] = code;
   }
 
   // Register/release the protected instructions in all code objects with the
