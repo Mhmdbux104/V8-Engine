@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cc5899b_6a83e870",
+        "filename": "src/perf-jit.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-05-14T11:50:50Z",
+      "side": 1,
+      "message": "We should probably have a DisallowHeapAllocationScope here, because afaict we are now getting an interior pointer to a JSObject.",
+      "revId": "5fd3b3e4d5b4c29132b016b7080a8921ec53bf69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
