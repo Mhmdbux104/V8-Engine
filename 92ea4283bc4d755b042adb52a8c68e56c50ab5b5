@@ -234,6 +234,30 @@
       "revId": "92ea4283bc4d755b042adb52a8c68e56c50ab5b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd1abee9_71bde39d",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3192,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-14T16:28:05Z",
+      "side": 1,
+      "message": "Maybe... I\u0027m wondering what your motive is:\n\na) Removing the code from Page but otherwise leaving it alone?\nb) Making ReadOnlyPage be a structure with a different layout? The layout seems to be dictated by MemoryChunk, but perhaps we could create a common-subclass with the common elements left in MemoryChunk and the other parts moved into GCedMemoryChunk (or something like that)?\nc) Something else...?",
+      "parentUuid": "bdaa8c98_ffb2d5da",
+      "range": {
+        "startLine": 3192,
+        "startChar": 5,
+        "endLine": 3192,
+        "endChar": 9
+      },
+      "revId": "92ea4283bc4d755b042adb52a8c68e56c50ab5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
