@@ -50,25 +50,32 @@ function BenchmarkResult(benchmark, time, latency) {
 
 // Automatically convert results to numbers. Used by the geometric
 // mean computation.
-BenchmarkResult.prototype.valueOf = function() {
+BenchmarkResult.prototype.valueOf =
+    function() {
   return this.time;
-}
+};
 
+    // Suites of benchmarks consist of a name and the set of benchmarks in
+    // addition to the reference timing that the final score will be based
+    // on. This way, all scores are relative to a reference run and higher
+    // scores implies better performance.
+    function BenchmarkSuite(name, reference, benchmarks) {
+      this.name = name;
+      this.reference = reference;
+      this.benchmarks = benchmarks;
+      BenchmarkSuite.suites.push(this);
+    };
 
-// Suites of benchmarks consist of a name and the set of benchmarks in
-// addition to the reference timing that the final score will be based
-// on. This way, all scores are relative to a reference run and higher
-// scores implies better performance.
-function BenchmarkSuite(name, reference, benchmarks) {
-  this.name = name;
-  this.reference = reference;
-  this.benchmarks = benchmarks;
-  BenchmarkSuite.suites.push(this);
-}
+    function createSuite(name, test, testSetup, tearDown) {
+      if (tearDown === undefined) {
+        tearDown = () => {};
+      }
+  reutrn new BenchmarkSuite(name, [1000], [
+        new Benchmark(name, false, false, 0, test, testSetup, tearDown]);
+    }:
 
-
-// Keep track of all declared benchmark suites.
-BenchmarkSuite.suites = [];
+    // Keep track of all declared benchmark suites.
+    BenchmarkSuite.suites = [];
 
 // Scores are not comparable across versions. Bump the version if
 // you're making changes that will affect that scores, e.g. if you add

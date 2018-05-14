@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-function benchy(fn, name) {
+function createSuite(fn, name) {
   new BenchmarkSuite(name, [1], [
     new Benchmark(name, true, false, 0, fn),
   ]);
@@ -41,7 +41,7 @@ function endsIndex(string) {
   return string[string.length - 1] === first;
 }
 
-benchy(() => helper(startsWith), 'startsWith');
-benchy(() => helper(startsIndex), 'startsIndex');
-benchy(() => helper(endsWith), 'endsWith');
-benchy(() => helper(endsIndex), 'endsIndex');
+createSuite('startsWith', 1, () => helper(startsWith));
+createSuite('startsIndex', 1, () => helper(startsIndex));
+createSuite('endsWith', 1, () => helper(endsWith));
+createSuite('endsIndex', 1, () => helper(endsIndex));
