@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64f02e11_fb537ffa",
+        "filename": "src/compiler/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-14T09:33:30Z",
+      "side": 1,
+      "message": "We probably don\u0027t want this optimization here, for the following reasons:\n- This circumvents the RawMachineLabel check that labels are used.\n- This is shared with the Turbofan JS pipeline.\n\nCould you move this code to the CodeAssembler? It might trigger errors then when code becomes unreachable, but we might want this as additional static verification.",
+      "range": {
+        "startLine": 1152,
+        "startChar": 6,
+        "endLine": 1156,
+        "endChar": 7
+      },
+      "revId": "a0aa20015c792e9503a0729f33aefbc8c0c9951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
