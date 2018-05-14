@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d240d156_7177ac1f",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-05-14T09:38:10Z",
+      "side": 1,
+      "message": "I\u0027ve tried to make these instructions future-proof even after we add other keys that start with letters that come after \u0027t\u0027 in alphabet. IMHO, it\u0027s better to have all general configs before the list of tests as they apply to all of them.",
+      "parentUuid": "b8c2732d_adb1f431",
+      "range": {
+        "startLine": 7,
+        "startChar": 60,
+        "endLine": 8,
+        "endChar": 12
+      },
+      "revId": "c22ca115856b6d1332c02d92ec713953d09bc5fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6f6c47b_21caeef3",
         "filename": "infra/testing/builders.pyl",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0dc8ef8a_e62090b7",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-05-14T09:38:10Z",
+      "side": 1,
+      "message": "IMHO the most important ones are test_name, variant and test_args as they define what is actually being tested. Having these 3 fields appear first makes it easier to scan visually.",
+      "parentUuid": "f6f6c47b_21caeef3",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "c22ca115856b6d1332c02d92ec713953d09bc5fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60f09495_03f43d01",
         "filename": "infra/testing/builders.pyl",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2018-05-13T15:47:11Z",
       "side": 1,
       "message": "After which logic does the base version (i.e. default variant) come after the specialized version? I\u0027d feel it more natural if the default (with no args) comes first and all others afterwards...",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "c22ca115856b6d1332c02d92ec713953d09bc5fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "278ee8a5_1c12d015",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-05-14T09:38:10Z",
+      "side": 1,
+      "message": "Yeah, I don\u0027t like this either. Let\u0027s add another rule that says that no-variant, no-test-args should come first?",
+      "parentUuid": "60f09495_03f43d01",
       "range": {
         "startLine": 40,
         "startChar": 6,
