@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "575e1147_cc82bdf1",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2412,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-05-14T14:39:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e64f2c10_e32abf6d",
+      "range": {
+        "startLine": 2412,
+        "startChar": 2,
+        "endLine": 2412,
+        "endChar": 63
+      },
+      "revId": "41c850671226e29bfd65da21df42213a490b2212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6a65544_4ffd4e88",
         "filename": "src/compiler/register-allocator.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-14T14:20:11Z",
       "side": 1,
       "message": "This does not use the iterator, so it is fine to change the size here, no?",
+      "range": {
+        "startLine": 2580,
+        "startChar": 4,
+        "endLine": 2580,
+        "endChar": 64
+      },
+      "revId": "41c850671226e29bfd65da21df42213a490b2212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02edd680_7dc8711c",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2580,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-05-14T14:39:24Z",
+      "side": 1,
+      "message": "As discussed this should probably not happen so let\u0027s leave it in.",
+      "parentUuid": "e6a65544_4ffd4e88",
       "range": {
         "startLine": 2580,
         "startChar": 4,
