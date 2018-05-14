@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "95187b0b_b5ed4988",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-05-14T17:55:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a5eaaed_3fb2aabf",
+      "revId": "2e595c453f1d6d09fd888353cfe51d7c2878f069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "628967a0_08ca9b94",
         "filename": "test/cctest/test-orderedhashtable.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-05-08T08:03:52Z",
       "side": 1,
       "message": "In the real world having 2 bucket is probably not that beneficial :P",
+      "revId": "2e595c453f1d6d09fd888353cfe51d7c2878f069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c0b6e27_336b5e10",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-05-14T17:55:34Z",
+      "side": 1,
+      "message": "Should we change the kLoadFactor?",
+      "parentUuid": "628967a0_08ca9b94",
       "revId": "2e595c453f1d6d09fd888353cfe51d7c2878f069",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c4e86ad3_a673536e",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-05-14T17:55:34Z",
+      "side": 1,
+      "message": "I don\u0027t have a lookup function yet :P",
+      "parentUuid": "d965ddd9_5bbeaa24",
+      "revId": "2e595c453f1d6d09fd888353cfe51d7c2878f069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c161275_0bb1eafa",
         "filename": "test/cctest/test-orderedhashtable.cc",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2018-05-08T08:03:52Z",
       "side": 1,
       "message": "Check lookup yields the proper value.",
+      "revId": "2e595c453f1d6d09fd888353cfe51d7c2878f069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bca4e94_1144533a",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-05-14T17:55:34Z",
+      "side": 1,
+      "message": "Same as above",
+      "parentUuid": "6c161275_0bb1eafa",
       "revId": "2e595c453f1d6d09fd888353cfe51d7c2878f069",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
