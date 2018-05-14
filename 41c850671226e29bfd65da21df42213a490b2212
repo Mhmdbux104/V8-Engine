@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e64f2c10_e32abf6d",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2412,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-05-14T14:20:11Z",
+      "side": 1,
+      "message": "Add a TODO with a reference to the bug, please.",
+      "range": {
+        "startLine": 2412,
+        "startChar": 2,
+        "endLine": 2412,
+        "endChar": 63
+      },
+      "revId": "41c850671226e29bfd65da21df42213a490b2212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6a65544_4ffd4e88",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2580,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-05-14T14:20:11Z",
+      "side": 1,
+      "message": "This does not use the iterator, so it is fine to change the size here, no?",
+      "range": {
+        "startLine": 2580,
+        "startChar": 4,
+        "endLine": 2580,
+        "endChar": 64
+      },
+      "revId": "41c850671226e29bfd65da21df42213a490b2212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
