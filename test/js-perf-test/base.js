@@ -52,8 +52,7 @@ function BenchmarkResult(benchmark, time, latency) {
 // mean computation.
 BenchmarkResult.prototype.valueOf = function() {
   return this.time;
-}
-
+};
 
 // Suites of benchmarks consist of a name and the set of benchmarks in
 // addition to the reference timing that the final score will be based
@@ -64,8 +63,15 @@ function BenchmarkSuite(name, reference, benchmarks) {
   this.reference = reference;
   this.benchmarks = benchmarks;
   BenchmarkSuite.suites.push(this);
-}
+};
 
+function createSuite(name, test, count, testSetup, tearDown) {
+  if (tearDown === undefined) {
+    tearDown = () => {};
+  }
+  return new BenchmarkSuite(name, [count], [
+        new Benchmark(name, false, false, 0, test, testSetup, tearDown]);
+};
 
 // Keep track of all declared benchmark suites.
 BenchmarkSuite.suites = [];
