@@ -16,6 +16,24 @@
       "revId": "619701f8e92458b4852c11e1d3ffced7abfca943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e15cbd3_0b5b99ea",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-14T11:52:03Z",
+      "side": 1,
+      "message": "If you mean in Torque, then yes. Torque still requires to \"catch\" all labels that are defined, or emits an error if a label is never used.\n\nExample code:\ntry {\n  SomeMacro(constexprvar) otherwise Label;\n}\nlabel Label {\n  // some code\n}\n\nThis CL skips emitting the whole \"Label\" block if its not used due to an if constexpr inside \"SomeMacro\".",
+      "parentUuid": "c6e3ee01_13234356",
+      "revId": "619701f8e92458b4852c11e1d3ffced7abfca943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
