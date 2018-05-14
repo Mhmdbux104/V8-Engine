@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd176423_86b682ca",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1983,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-14T11:17:44Z",
+      "side": 1,
+      "message": "Looks like this can be merged with the WASM_CTYPES list.",
+      "revId": "63da31bfbe727bd828e536f41cc47a10ebccdaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f197b76a_d15f1983",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-14T11:17:44Z",
+      "side": 1,
+      "message": "Looks like this can be merged with the WASM_CTYPES list (at least if you refactor the WasmValue as proposed).",
+      "revId": "63da31bfbe727bd828e536f41cc47a10ebccdaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e7bf2eb_2f19608e",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2265,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-14T11:17:44Z",
+      "side": 1,
+      "message": "This looks fragile. It allocates {sizeof(WasmValue)} more bytes, but it\u0027s unclear how this relates to {alignment}. Can we remove the {alignment} parameter, and always use {sizeof(WasmValue)} instead?",
+      "revId": "63da31bfbe727bd828e536f41cc47a10ebccdaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "966e5dc7_46e7ffbb",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-14T11:17:44Z",
+      "side": 1,
+      "message": "Please comment why we don\u0027t need to align on MSVC.",
+      "revId": "63da31bfbe727bd828e536f41cc47a10ebccdaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfa6d591_6e041922",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-14T11:17:44Z",
+      "side": 1,
+      "message": "If you wrap this definition inside a \"struct sType\", you can always access it via \"val_.val\", which would remove some of the ifdefs below.",
+      "revId": "63da31bfbe727bd828e536f41cc47a10ebccdaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6acf296a_28e80273",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-14T11:17:44Z",
+      "side": 1,
+      "message": "Please merge the Simd128 case with the FOREACH_WASMVAL_TYPE list above.",
+      "revId": "63da31bfbe727bd828e536f41cc47a10ebccdaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e959620_7fa31f71",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-14T11:17:44Z",
+      "side": 1,
+      "message": "This is a weird mix now. The {bit_pattern_} is kind of a union over the stored types, but {Simd128} is handles via a separate union. Can you refactor this to either also store the {Simd128} in the {bit_pattern_} (i.e. fix size and alignment to allow it to hold a Simd128), or replace {bit_pattern_} by a proper union for the different types?",
+      "revId": "63da31bfbe727bd828e536f41cc47a10ebccdaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6213badc_d6624d9d",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-14T11:17:44Z",
+      "side": 1,
+      "message": "Is there a plan to eventually reduce the number of macros again, once everything is implemented?",
+      "revId": "63da31bfbe727bd828e536f41cc47a10ebccdaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
