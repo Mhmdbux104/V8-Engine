@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6e3ee01_13234356",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-14T11:41:38Z",
+      "side": 1,
+      "message": "Double-checking: we still emit an error when encountering completely unused labels, right?",
+      "revId": "619701f8e92458b4852c11e1d3ffced7abfca943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
