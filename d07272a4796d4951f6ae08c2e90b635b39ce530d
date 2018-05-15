@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a274f7e6_5de57ef3",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-15T14:35:01Z",
+      "side": 1,
+      "message": "No need to be inlined I think.",
+      "revId": "d07272a4796d4951f6ae08c2e90b635b39ce530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
