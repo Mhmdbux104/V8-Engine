@@ -170,11 +170,28 @@ std::ostream& operator<<(std::ostream& out, const WasmValWrapper& wrapper) {
 }
 #endif
 
+#if !V8_CC_MSVC
+template <class T, size_t N = 16>
+struct AlignedAllocator {
+  typedef T value_type;
+  inline T* allocate(size_t size) {
+    return static_cast<T*>(AlignedAlloc(size * sizeof(T), N));
+  }
+
+  inline void deallocate(T* p, size_t) { AlignedFree(p); }
+};
+#endif  // !V8_CC_MSVC
+
 class CollectValuesBreakHandler : public debug::DebugDelegate {
  public:
   struct BreakpointValues {
+#if !V8_CC_MSVC
+    std::vector<WasmValue, AlignedAllocator<WasmValue>> locals;
+    std::vector<WasmValue, AlignedAllocator<WasmValue>> stack;
+#else
     std::vector<WasmValue> locals;
     std::vector<WasmValue> stack;
+#endif  // !V8_CC_MSVC
   };
 
   explicit CollectValuesBreakHandler(
@@ -235,11 +252,20 @@ WasmValue MakeWasmVal(long arg) {  // NOLINT: allow long parameter
   return WasmValue(static_cast<int64_t>(arg));
 }
 
+#if !V8_CC_MSVC
+template <typename... Args>
+std::vector<WasmValue, AlignedAllocator<WasmValue>> wasmVec(Args... args) {
+  std::array<WasmValue, sizeof...(args)> arr{{MakeWasmVal(args)...}};
+  return std::vector<WasmValue, AlignedAllocator<WasmValue>>{arr.begin(),
+                                                             arr.end()};
+}
+#else
 template <typename... Args>
 std::vector<WasmValue> wasmVec(Args... args) {
   std::array<WasmValue, sizeof...(args)> arr{{MakeWasmVal(args)...}};
   return std::vector<WasmValue>{arr.begin(), arr.end()};
 }
+#endif  // !V8_CC_MSVC
 
 }  // namespace
 

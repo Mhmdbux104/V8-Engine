@@ -40,7 +40,7 @@ namespace wasm {
 #define FOREACH_INTERNAL_OPCODE(V) V(Breakpoint, 0xFF)
 
 #define WASM_CTYPES(V) \
-  V(I32, int32_t) V(I64, int64_t) V(F32, float) V(F64, double)
+  V(I32, int32_t) V(I64, int64_t) V(F32, float) V(F64, double) V(S128, Simd128)
 
 #define FOREACH_SIMPLE_BINOP(V) \
   V(I32Add, uint32_t, +)        \
@@ -1286,12 +1286,21 @@ class ThreadImpl {
     for (auto p : code->locals.type_list) {
       WasmValue val;
       switch (p) {
-#define CASE_TYPE(wasm, ctype)              \
-  case kWasm##wasm:                         \
-    val = WasmValue(static_cast<ctype>(0)); \
-    break;
-        WASM_CTYPES(CASE_TYPE)
-#undef CASE_TYPE
+        case kWasmI32:
+          val = WasmValue(static_cast<int32_t>(0));
+          break;
+        case kWasmI64:
+          val = WasmValue(static_cast<int64_t>(0));
+          break;
+        case kWasmF32:
+          val = WasmValue(static_cast<float>(0));
+          break;
+        case kWasmF64:
+          val = WasmValue(static_cast<double>(0));
+          break;
+        case kWasmS128:
+          val = WasmValue(Simd128());
+          break;
         default:
           UNREACHABLE();
           break;
@@ -1619,6 +1628,42 @@ class ThreadImpl {
           instance_object_->imported_mutable_globals()[global->index]);
     } else {
       return instance_object_->globals_start() + global->offset;
+    }
+  }
+
+  bool ExecuteSimdOp(WasmOpcode opcode, Decoder* decoder, InterpreterCode* code,
+                     pc_t pc, int& len) {
+    switch (opcode) {
+#define SPLAT_CASE(format, sType, valType, num) \
+  case kExpr##format##Splat: {                  \
+    WasmValue val = Pop();                      \
+    valType v = val.to<valType>();              \
+    sType s;                                    \
+    for (int i = 0; i < num; i++) s.val[i] = v; \
+    Push(WasmValue(Simd128(s)));                \
+    return true;                                \
+  }
+      SPLAT_CASE(I32x4, int4, int32_t, 4)
+      SPLAT_CASE(F32x4, float4, float, 4)
+      SPLAT_CASE(I16x8, int8, int32_t, 8)
+      SPLAT_CASE(I8x16, int16, int32_t, 16)
+#undef SPLAT_CASE
+#define EXTRACT_LANE_CASE(format, name)                                  \
+  case kExpr##format##ExtractLane: {                                     \
+    SimdLaneImmediate<Decoder::kNoValidate> lane(decoder, code->at(pc)); \
+    ++len;                                                               \
+    WasmValue val = Pop();                                               \
+    Simd128 s = val.to_s128();                                           \
+    Push(WasmValue(s.to_##name().val[lane.lane]));                       \
+    return true;                                                         \
+  }
+      EXTRACT_LANE_CASE(I32x4, i32x4)
+      EXTRACT_LANE_CASE(F32x4, f32x4)
+      EXTRACT_LANE_CASE(I16x8, i16x8)
+      EXTRACT_LANE_CASE(I8x16, i8x16)
+#undef EXTRACT_LANE_CASE
+      default:
+        return false;
     }
   }
 
@@ -2083,6 +2128,11 @@ class ThreadImpl {
           if (!ExecuteAtomicOp(opcode, &decoder, code, pc, len)) return;
           break;
         }
+        case kSimdPrefix: {
+          ++len;
+          if (!ExecuteSimdOp(opcode, &decoder, code, pc, len)) return;
+          break;
+        }
 
 #define EXECUTE_SIMPLE_BINOP(name, ctype, op)               \
   case kExpr##name: {                                       \
@@ -2195,13 +2245,27 @@ class ThreadImpl {
     sp_ += arity;
   }
 
+  WasmValue* AllocateAlignedArray(size_t size) {
+#if !V8_CC_MSVC
+    ++size;
+    Address addr = reinterpret_cast<Address>(zone_->NewArray<WasmValue>(size));
+    size_t alignment = sizeof(WasmValue);
+    if (addr % alignment != 0) {
+      addr += alignment - (addr % alignment);
+    }
+    return reinterpret_cast<WasmValue*>(addr);
+#else
+    return zone_->NewArray<WasmValue>(size);
+#endif  // !V8_CC_MSVC
+  }
+
   void EnsureStackSpace(size_t size) {
     if (V8_LIKELY(static_cast<size_t>(stack_limit_ - sp_) >= size)) return;
     size_t old_size = stack_limit_ - stack_start_;
     size_t requested_size =
         base::bits::RoundUpToPowerOfTwo64((sp_ - stack_start_) + size);
     size_t new_size = Max(size_t{8}, Max(2 * old_size, requested_size));
-    WasmValue* new_stack = zone_->NewArray<WasmValue>(new_size);
+    WasmValue* new_stack = AllocateAlignedArray(new_size, kSimd128Size);
     memcpy(new_stack, stack_start_, old_size * sizeof(*sp_));
     sp_ = new_stack + (sp_ - stack_start_);
     stack_start_ = new_stack;
