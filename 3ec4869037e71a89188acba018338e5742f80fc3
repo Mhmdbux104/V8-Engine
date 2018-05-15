@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4189051f_59ef5606",
+        "filename": "src/turbo-tracing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-05-15T14:09:53Z",
+      "side": 1,
+      "message": "I would prefer the name to reflect the boolness of this (e.g., json_enabled()).\n\nTo be honest, it feels a bit over-engineered, an enum could easily suffice here.",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 11
+      },
+      "revId": "3ec4869037e71a89188acba018338e5742f80fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8717f1db_aca59da3",
+        "filename": "src/utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-05-15T14:09:53Z",
+      "side": 1,
+      "message": "Can\u0027t we reuse SharedFunctionInfo::PassesFilter? It would be sad to have two diverging implementations of this.",
+      "range": {
+        "startLine": 445,
+        "startChar": 0,
+        "endLine": 489,
+        "endChar": 1
+      },
+      "revId": "3ec4869037e71a89188acba018338e5742f80fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
