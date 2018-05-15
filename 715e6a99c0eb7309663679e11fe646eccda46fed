@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "456dc369_8ff0d112",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-15T06:28:30Z",
+      "side": 1,
+      "message": "official, also below",
+      "range": {
+        "startLine": 1274,
+        "startChar": 30,
+        "endLine": 1274,
+        "endChar": 41
+      },
+      "revId": "715e6a99c0eb7309663679e11fe646eccda46fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
