@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b9514e05_948fea93",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1983,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-05-15T20:01:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd176423_86b682ca",
+      "revId": "63da31bfbe727bd828e536f41cc47a10ebccdaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f197b76a_d15f1983",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "63da31bfbe727bd828e536f41cc47a10ebccdaf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "135644b5_86047204",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-05-15T20:01:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f197b76a_d15f1983",
+      "revId": "63da31bfbe727bd828e536f41cc47a10ebccdaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5757f1f8_98ee1d04",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2265,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-05-15T20:01:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e7bf2eb_2f19608e",
+      "revId": "63da31bfbe727bd828e536f41cc47a10ebccdaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "966e5dc7_46e7ffbb",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 10
@@ -67,6 +121,24 @@
       "revId": "63da31bfbe727bd828e536f41cc47a10ebccdaf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d4d820_b5fc2806",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-05-15T20:01:01Z",
+      "side": 1,
+      "message": "MSVC doesn\u0027t use SIMD and hence doesn\u0027t need to be 16 byte aligned. Zone memory is always 8 byte aligned which is sufficient for all types that MSVC uses.\nAlthough we can get rid of this #if for now, it will come back in next patch or so anyways as we\u0027ll have to do operations on MSVC element wise vs we\u0027d be able to do them directly on Clang and GCC.",
+      "parentUuid": "966e5dc7_46e7ffbb",
+      "revId": "63da31bfbe727bd828e536f41cc47a10ebccdaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "5c905132_68992845",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-05-15T20:01:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfa6d591_6e041922",
+      "revId": "63da31bfbe727bd828e536f41cc47a10ebccdaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6acf296a_28e80273",
         "filename": "src/wasm/wasm-value.h",
         "patchSetId": 10
@@ -101,6 +191,24 @@
       "revId": "63da31bfbe727bd828e536f41cc47a10ebccdaf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df4f1461_5feb8f62",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-05-15T20:01:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6acf296a_28e80273",
+      "revId": "63da31bfbe727bd828e536f41cc47a10ebccdaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "69b8100c_5eaa2659",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-05-15T20:01:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e959620_7fa31f71",
+      "revId": "63da31bfbe727bd828e536f41cc47a10ebccdaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6213badc_d6624d9d",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 10
@@ -135,6 +261,24 @@
       "revId": "63da31bfbe727bd828e536f41cc47a10ebccdaf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c0d311c_9b31a4ad",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-05-15T20:01:01Z",
+      "side": 1,
+      "message": "Yes eventually. I\u0027ll cover the cases covered by lowering before others and after that we\u0027d have 3 for a while - compiledOnly, compiled_and_interpreted, all. But eventually we should be able to get to compiled_and_interpreted and all. I don\u0027t think we\u0027ll go to just one since we\u0027ve stopped adding to lowering and ops are added there only when outside folks add them.",
+      "parentUuid": "6213badc_d6624d9d",
+      "revId": "63da31bfbe727bd828e536f41cc47a10ebccdaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
