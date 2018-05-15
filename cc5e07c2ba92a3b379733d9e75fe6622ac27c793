@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da7fa961_af522f94",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1144939
+      },
+      "writtenOn": "2018-05-15T16:12:27Z",
+      "side": 1,
+      "message": "This could try fill unused entries in code_entries_, if any, but that would require some kind of freelist machinery so perhaps not worth it for now.",
+      "revId": "cc5e07c2ba92a3b379733d9e75fe6622ac27c793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
