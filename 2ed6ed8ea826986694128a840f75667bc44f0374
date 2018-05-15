@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4066a477_54d15812",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-05-15T00:15:18Z",
+      "side": 1,
+      "message": "just: \"Despite its size, this needs to be inlined for performance reasons.\"",
+      "range": {
+        "startLine": 1548,
+        "startChar": 5,
+        "endLine": 1550,
+        "endChar": 64
+      },
+      "revId": "2ed6ed8ea826986694128a840f75667bc44f0374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
