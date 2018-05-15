@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d1c3dfdd_72e7b3fc",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1235369
+      },
+      "writtenOn": "2018-05-15T05:38:44Z",
+      "side": 1,
+      "message": "You are right, thanks! I change this for readability and code size reduction, let\u0027s undo it.",
+      "parentUuid": "816385ce_dfb5bb41",
+      "revId": "41b3e4ef484084be9b94ed5218dc599f4ef6944f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83dff08f_ccf00ab4",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2018-05-14T09:33:08Z",
       "side": 1,
       "message": "Should this be leap since it replaces addp (and likewise decp below)?",
+      "revId": "41b3e4ef484084be9b94ed5218dc599f4ef6944f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b34ef679_9aed2f1f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1235369
+      },
+      "writtenOn": "2018-05-15T05:38:44Z",
+      "side": 1,
+      "message": "32-bit is enough to represent the number of arguments, right?\nI referred the usage of Generate_PushoundArguments.",
+      "parentUuid": "83dff08f_ccf00ab4",
       "revId": "41b3e4ef484084be9b94ed5218dc599f4ef6944f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "41b3e4ef484084be9b94ed5218dc599f4ef6944f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "974d232e_b57b6739",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1235369
+      },
+      "writtenOn": "2018-05-15T05:38:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "df01e682_cba18af3",
+      "revId": "41b3e4ef484084be9b94ed5218dc599f4ef6944f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
