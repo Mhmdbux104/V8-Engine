@@ -65,18 +65,6 @@ class Writer {
     }
   }
 
-  void Align(size_t alignment) {
-    size_t num_written_bytes = bytes_written();
-    if (num_written_bytes % alignment) {
-      size_t padding = alignment - num_written_bytes % alignment;
-      pos_ = pos_ + padding;
-      if (FLAG_wasm_trace_serialization) {
-        OFStream os(stdout);
-        os << "wrote padding, sized: " << padding << std::endl;
-      }
-    }
-  }
-
  private:
   byte* const start_;
   byte* const end_;
@@ -117,18 +105,6 @@ class Reader {
     if (FLAG_wasm_trace_serialization) {
       OFStream os(stdout);
       os << "read vector of " << v.size() << " elements" << std::endl;
-    }
-  }
-
-  void Align(size_t alignment) {
-    size_t num_read_bytes = bytes_read();
-    if (num_read_bytes % alignment) {
-      size_t padding = alignment - num_read_bytes % alignment;
-      pos_ = pos_ + padding;
-      if (FLAG_wasm_trace_serialization) {
-        OFStream os(stdout);
-        os << "read padding, sized: " << padding << std::endl;
-      }
     }
   }
 
@@ -285,9 +261,6 @@ size_t NativeModuleSerializer::Measure() const {
   uint32_t total_fns = native_module_->function_count();
   for (uint32_t i = first_wasm_fn; i < total_fns; ++i) {
     size += kCodeHeaderSize;
-    // Code start needs to be kPointerSize aligned
-    // TODO(all) Remove padding after code reallocation is removed
-    size = RoundUp(size, kPointerSize);
     size += MeasureCode(native_module_->code(i));
   }
   return size;
@@ -330,14 +303,20 @@ void NativeModuleSerializer::WriteCode(const WasmCode* code, Writer* writer) {
   writer->Write(code->source_positions().size());
   writer->Write(code->protected_instructions().size());
   writer->Write(code->tier());
-  // Code start needs to be kPointerSize aligned, because
-  // code is reallocated after loaded into the read buffer,
-  // and code reallocation needs to be done on properly
-  // aligned code.
-  // TODO(all) Remove padding after code reallocation is removed
-  writer->Align(kPointerSize);
+
   // Get a pointer to the code buffer, which we have to relocate.
   byte* serialized_code_start = writer->current_buffer().start();
+  byte* code_buffer = serialized_code_start;
+  size_t code_size = code->instructions().size();
+  // If buffer is misaligned, copy it into an aligned buffer so we can relocate
+  // the code.
+  std::vector<byte> aligned_buffer;
+  if (!IsAligned(reinterpret_cast<Address>(serialized_code_start),
+                 kPointerSize)) {
+    std::copy(code_buffer, serialized_code_start + code_size,
+              std::back_inserter(aligned_buffer));
+    code_buffer = aligned_buffer.data();
+  }
   // Now write the code, reloc info, source positions, and protected code.
   writer->WriteVector(code->instructions());
   writer->WriteVector(code->reloc_info());
@@ -353,11 +332,11 @@ void NativeModuleSerializer::WriteCode(const WasmCode* code, Writer* writer) {
              RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE);
   RelocIterator orig_iter(code->instructions(), code->reloc_info(),
                           code->constant_pool(), mask);
-  for (RelocIterator iter({serialized_code_start, code->instructions().size()},
-                          code->reloc_info(),
-                          reinterpret_cast<Address>(serialized_code_start) +
-                              code->constant_pool_offset(),
-                          mask);
+  for (RelocIterator
+           iter({code_buffer, code->instructions().size()}, code->reloc_info(),
+                reinterpret_cast<Address>(code_buffer) +
+                    code->constant_pool_offset(),
+                mask);
        !iter.done(); iter.next(), orig_iter.next()) {
     RelocInfo::Mode mode = orig_iter.rinfo()->rmode();
     switch (mode) {
@@ -388,6 +367,9 @@ void NativeModuleSerializer::WriteCode(const WasmCode* code, Writer* writer) {
       default:
         UNREACHABLE();
     }
+  }
+  if (code_buffer != serialized_code_start) {
+    memcpy(serialized_code_start, code_buffer, code_size);
   }
 }
 
@@ -516,12 +498,6 @@ bool NativeModuleDeserializer::ReadCode(uint32_t fn_index, Reader* reader) {
   size_t source_position_size = reader->Read<size_t>();
   size_t protected_instructions_size = reader->Read<size_t>();
   WasmCode::Tier tier = reader->Read<WasmCode::Tier>();
-  // Code start needs to be kPointerSize aligned, because
-  // code is reallocated after loaded into the read buffer,
-  // and code reallocation needs to be done on properly
-  // aligned code.
-  // TODO(all) Remove padding after code reallocation is removed
-  reader->Align(kPointerSize);
 
   Vector<const byte> code_buffer = {reader->current_location(), code_size};
   reader->Skip(code_size);
