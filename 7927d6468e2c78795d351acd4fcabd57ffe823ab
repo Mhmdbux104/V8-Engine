@@ -22,6 +22,30 @@
       "revId": "7927d6468e2c78795d351acd4fcabd57ffe823ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40125ac3_a0014351",
+        "filename": "test/mjsunit/tools/compiler-trace-flags.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2018-05-15T09:25:49Z",
+      "side": 1,
+      "message": "Hi Michael,\n\nWe already have \"turbo*.json\" and \"turbo*.cfg\" in the top-level .gitignore so `git status` does not report the generated files already. Adding the same entries to .gitignore in test/mjsunit/tools doesn\u0027t hurt though, I can them if you like.\n\nDid you have any comment on my concerns about how `--trace-turbo-path` and `--trace-cfg-file` interact?\n\nThanks,\nPierre",
+      "parentUuid": "ea1fc108_879be667",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "7927d6468e2c78795d351acd4fcabd57ffe823ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
