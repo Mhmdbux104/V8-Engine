@@ -14,6 +14,7 @@
 #include "src/handles.h"
 #include "src/objects.h"
 #include "src/source-position-table.h"
+#include "src/turbo-tracing.h"
 #include "src/utils.h"
 #include "src/vector.h"
 
@@ -93,6 +94,8 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   void set_builtin_index(int32_t index) { builtin_index_ = index; }
   BailoutId osr_offset() const { return osr_offset_; }
   JavaScriptFrame* osr_frame() const { return osr_frame_; }
+
+  const TurboTracing* trace_turbo() const { return &trace_turbo_; }
 
   // Flags used by optimized compilation.
 
@@ -306,6 +309,8 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   JavaScriptFrame* osr_frame_ = nullptr;
 
   Vector<const char> debug_name_;
+
+  TurboTracing trace_turbo_;
 
   DISALLOW_COPY_AND_ASSIGN(OptimizedCompilationInfo);
 };
