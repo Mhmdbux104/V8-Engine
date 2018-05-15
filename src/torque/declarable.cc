@@ -20,11 +20,31 @@ bool Type::IsSubtypeOf(const Type* supertype) const {
   return false;
 }
 
-std::string Type::GetGeneratedTNodeTypeName() const {
+bool Type::IsAbstractName(const std::string& name) const {
+  if (!IsAbstractType()) return false;
+  return AbstractType::cast(this)->name() == name;
+}
+
+std::string AbstractType::GetGeneratedTNodeTypeName() const {
   std::string result = GetGeneratedTypeName();
   DCHECK_EQ(result.substr(0, 6), "TNode<");
   result = result.substr(6, result.length() - 7);
   return result;
+}
+
+std::string FunctionPointerType::ToString() const {
+  std::stringstream result;
+  result << "builtin (";
+  bool first = true;
+  for (const Type* t : parameter_types_) {
+    if (!first) {
+      result << ", ";
+      first = false;
+    }
+    result << t;
+  }
+  result << ") => " << return_type_;
+  return result.str();
 }
 
 }  // namespace torque

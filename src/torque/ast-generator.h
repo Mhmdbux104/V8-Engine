@@ -151,6 +151,11 @@ class AstGenerator : public TorqueBaseVisitor {
     return node;
   }
 
+  LabelAndTypesVector GetOptionalLabelAndTypeList(
+      TorqueParser::OptionalLabelListContext* context);
+  TypeExpression* GetType(TorqueParser::TypeContext* context);
+  TypeExpression* GetOptionalType(TorqueParser::OptionalTypeContext* context);
+
   ParameterList GetOptionalParameterList(
       TorqueParser::ParameterListContext* context);
 
