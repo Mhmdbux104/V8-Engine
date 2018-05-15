@@ -12,7 +12,7 @@ namespace torque {
 
 Signature FileVisitor::MakeSignature(SourcePosition pos,
                                      const ParameterList& parameters,
-                                     const std::string& return_type,
+                                     TypeExpression* return_type,
                                      const LabelAndTypesVector& labels) {
   LabelDeclarationVector definition_vector;
   for (auto label : labels) {
@@ -22,7 +22,7 @@ Signature FileVisitor::MakeSignature(SourcePosition pos,
   Signature result{
       parameters.names,
       {GetTypeVector(pos, parameters.types), parameters.has_varargs},
-      declarations()->LookupType(pos, return_type),
+      declarations()->GetType(pos, return_type),
       definition_vector};
   return result;
 }

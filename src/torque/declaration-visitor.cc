@@ -57,14 +57,15 @@ void DeclarationVisitor::Visit(BuiltinDeclaration* decl) {
 
   Signature signature =
       MakeSignature(decl->pos, decl->parameters, decl->return_type, {});
-  Builtin* builtin =
-      declarations()->DeclareBuiltin(decl->pos, decl->name, kind, signature);
+  Builtin* builtin = declarations()->DeclareBuiltin(decl->pos, decl->name, kind,
+                                                    false, signature);
   CurrentCallableActivator activator(global_context_, builtin, decl);
 
   DeclareParameterList(decl->pos, signature, {});
 
   if (signature.types().size() == 0 ||
-      !(signature.types()[0]->name() == CONTEXT_TYPE_STRING)) {
+      !(signature.types()[0] ==
+        declarations()->LookupGlobalType(decl->pos, CONTEXT_TYPE_STRING))) {
     std::stringstream stream;
     stream << "first parameter to builtin " << decl->name
            << " is not a context but should be at "
@@ -84,7 +85,8 @@ void DeclarationVisitor::Visit(BuiltinDeclaration* decl) {
   }
   if (javascript) {
     if (signature.types().size() < 2 ||
-        !(signature.types()[1]->name() == OBJECT_TYPE_STRING)) {
+        !(signature.types()[1] ==
+          declarations()->LookupGlobalType(decl->pos, OBJECT_TYPE_STRING))) {
       std::stringstream stream;
       stream << "second parameter to javascript builtin " << decl->name
              << " is not a receiver type but should be at "
@@ -170,8 +172,7 @@ void DeclarationVisitor::Visit(TryCatchStatement* stmt) {
         for (auto p : block->parameters.names) {
           shared_label->AddVariable(declarations()->DeclareVariable(
               stmt->pos, p,
-              declarations()->LookupType(stmt->pos,
-                                         block->parameters.types[i])));
+              declarations()->GetType(stmt->pos, block->parameters.types[i])));
           ++i;
         }
       }

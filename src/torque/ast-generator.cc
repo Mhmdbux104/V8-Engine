@@ -13,37 +13,6 @@ namespace torque {
 
 namespace {
 
-std::string GetType(TorqueParser::TypeContext* context) {
-  if (!context) return "void";
-  std::string result(context->CONSTEXPR() == nullptr ? ""
-                                                     : CONSTEXPR_TYPE_PREFIX);
-  result += context->IDENTIFIER()->getSymbol()->getText();
-  return result;
-}
-
-std::string GetOptionalType(TorqueParser::OptionalTypeContext* context) {
-  if (!context) return "";
-  return GetType(context->type());
-}
-
-LabelAndTypesVector GetOptionalLabelAndTypeList(
-    TorqueParser::OptionalLabelListContext* context) {
-  LabelAndTypesVector labels;
-  if (context) {
-    for (auto label : context->labelParameter()) {
-      LabelAndTypes new_label;
-      new_label.name = label->IDENTIFIER()->getSymbol()->getText();
-      if (label->typeList() != nullptr) {
-        for (auto& type : label->typeList()->type()) {
-          new_label.types.emplace_back(GetType(type));
-        }
-      }
-      labels.emplace_back(new_label);
-    }
-  }
-  return labels;
-}
-
 std::string StringLiteralUnquote(const std::string& s) {
   assert('"' == s.front() || '\'' == s.front());
   assert('"' == s.back() || '\'' == s.back());
@@ -76,6 +45,45 @@ std::string StringLiteralUnquote(const std::string& s) {
 }
 
 }  // namespace
+
+LabelAndTypesVector AstGenerator::GetOptionalLabelAndTypeList(
+    TorqueParser::OptionalLabelListContext* context) {
+  LabelAndTypesVector labels;
+  if (context) {
+    for (auto* label : context->labelParameter()) {
+      LabelAndTypes new_label;
+      new_label.name = label->IDENTIFIER()->getSymbol()->getText();
+      if (label->typeList() != nullptr) {
+        for (auto* type : label->typeList()->type()) {
+          new_label.types.emplace_back(GetType(type));
+        }
+      }
+      labels.emplace_back(new_label);
+    }
+  }
+  return labels;
+}
+
+TypeExpression* AstGenerator::GetType(TorqueParser::TypeContext* context) {
+  if (context->BUILTIN()) {
+    ParameterList parameters = context->typeList()->accept(this);
+    TypeExpression* return_type = GetType(context->type());
+    return RegisterNode(
+        new FunctionTypeExpression(Pos(context), parameters, return_type));
+  } else {
+    bool is_constexpr = context->CONSTEXPR() != nullptr;
+    std::string name = context->IDENTIFIER()->getSymbol()->getText();
+    return RegisterNode(
+        new BasicTypeExpression(Pos(context), is_constexpr, std::move(name)));
+  }
+}
+
+TypeExpression* AstGenerator::GetOptionalType(
+    TorqueParser::OptionalTypeContext* context) {
+  if (!context->type())
+    return RegisterNode(new BasicTypeExpression(Pos(context), false, "void"));
+  return GetType(context->type());
+}
 
 ParameterList AstGenerator::GetOptionalParameterList(
     TorqueParser::ParameterListContext* context) {

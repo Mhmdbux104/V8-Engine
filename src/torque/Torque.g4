@@ -116,7 +116,9 @@ DECIMAL_LITERAL
         | MINUS? DECIMAL_INTEGER_LITERAL EXPONENT_PART?
         ;
 
-type : CONSTEXPR? IDENTIFIER;
+type : CONSTEXPR? IDENTIFIER
+     | BUILTIN typeList '=>' type
+     ;
 typeList : '(' type? (',' type)* ')';
 
 typeListMaybeVarArgs: '(' type? (',' type)* (',' VARARGS)? ')'

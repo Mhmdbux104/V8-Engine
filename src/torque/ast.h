@@ -39,6 +39,10 @@ struct SourcePosition {
   V(CastExpression)                      \
   V(ConvertExpression)
 
+#define AST_TYPE_EXPRESSION_NODE_KIND_LIST(V) \
+  V(BasicTypeExpression)                      \
+  V(FunctionTypeExpression)
+
 #define AST_STATEMENT_NODE_KIND_LIST(V) \
   V(BlockStatement)                     \
   V(ExpressionStatement)                \
@@ -67,11 +71,12 @@ struct SourcePosition {
   V(DefaultModuleDeclaration)             \
   V(ExplicitModuleDeclaration)
 
-#define AST_NODE_KIND_LIST(V)       \
-  AST_EXPRESSION_NODE_KIND_LIST(V)  \
-  AST_STATEMENT_NODE_KIND_LIST(V)   \
-  AST_DECLARATION_NODE_KIND_LIST(V) \
-  V(CatchBlock)                     \
+#define AST_NODE_KIND_LIST(V)           \
+  AST_EXPRESSION_NODE_KIND_LIST(V)      \
+  AST_TYPE_EXPRESSION_NODE_KIND_LIST(V) \
+  AST_STATEMENT_NODE_KIND_LIST(V)       \
+  AST_DECLARATION_NODE_KIND_LIST(V)     \
+  V(CatchBlock)                         \
   V(LabelBlock)
 
 struct AstNode {
@@ -95,19 +100,28 @@ struct AstNodeClassCheck {
 };
 
 // Boilerplate for most derived classes.
-#define DEFINE_AST_NODE_LEAF_BOILERPLATE(T)  \
-  static const Kind kKind = Kind::k##T;      \
-  static T* cast(AstNode* node) {            \
-    if (node->kind != kKind) return nullptr; \
-    return static_cast<T*>(node);            \
+#define DEFINE_AST_NODE_LEAF_BOILERPLATE(T)                        \
+  static const Kind kKind = Kind::k##T;                            \
+  static T* cast(AstNode* node) {                                  \
+    if (node->kind != kKind) return nullptr;                       \
+    return static_cast<T*>(node);                                  \
+  }                                                                \
+  static T* DynamicCast(AstNode* node) {                           \
+    if (!node) return nullptr;                                     \
+    if (!AstNodeClassCheck::IsInstanceOf<T>(node)) return nullptr; \
+    return static_cast<T*>(node);                                  \
   }
 
 // Boilerplate for classes with subclasses.
-#define DEFINE_AST_NODE_INNER_BOILERPLATE(T)          \
-  template <class F>                                  \
-  static T* cast(F* node) {                           \
-    DCHECK(AstNodeClassCheck::IsInstanceOf<T>(node)); \
-    return static_cast<T*>(node);                     \
+#define DEFINE_AST_NODE_INNER_BOILERPLATE(T)                       \
+  static T* cast(AstNode* node) {                                  \
+    DCHECK(AstNodeClassCheck::IsInstanceOf<T>(node));              \
+    return static_cast<T*>(node);                                  \
+  }                                                                \
+  static T* DynamicCast(AstNode* node) {                           \
+    if (!node) return nullptr;                                     \
+    if (!AstNodeClassCheck::IsInstanceOf<T>(node)) return nullptr; \
+    return static_cast<T*>(node);                                  \
   }
 
 struct Expression : AstNode {
@@ -118,6 +132,11 @@ struct Expression : AstNode {
 struct LocationExpression : Expression {
   LocationExpression(Kind k, SourcePosition p) : Expression(k, p) {}
   DEFINE_AST_NODE_INNER_BOILERPLATE(LocationExpression)
+};
+
+struct TypeExpression : AstNode {
+  TypeExpression(Kind k, SourcePosition p) : AstNode(k, p) {}
+  DEFINE_AST_NODE_INNER_BOILERPLATE(TypeExpression)
 };
 
 struct Declaration : AstNode {
@@ -208,16 +227,23 @@ class Ast {
   std::vector<std::unique_ptr<AstNode>> nodes_;
 };
 
+struct IdentifierExpression : LocationExpression {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(IdentifierExpression)
+  IdentifierExpression(SourcePosition p, std::string n)
+      : LocationExpression(kKind, p), name(std::move(n)) {}
+  std::string name;
+};
+
 struct CallExpression : Expression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(CallExpression)
   CallExpression(SourcePosition p, std::string c, bool o,
                  std::vector<Expression*> a, std::vector<std::string> l)
       : Expression(kKind, p),
-        callee(std::move(c)),
+        callee(p, std::move(c)),
         is_operator(o),
         arguments(std::move(a)),
         labels(l) {}
-  std::string callee;
+  IdentifierExpression callee;
   bool is_operator;
   std::vector<Expression*> arguments;
   std::vector<std::string> labels;
@@ -249,13 +275,6 @@ struct ConditionalExpression : Expression {
   Expression* if_false;
 };
 
-struct IdentifierExpression : LocationExpression {
-  DEFINE_AST_NODE_LEAF_BOILERPLATE(IdentifierExpression)
-  IdentifierExpression(SourcePosition p, std::string n)
-      : LocationExpression(kKind, p), name(std::move(n)) {}
-  std::string name;
-};
-
 struct StringLiteralExpression : Expression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(StringLiteralExpression)
   StringLiteralExpression(SourcePosition p, std::string l)
@@ -272,18 +291,19 @@ struct NumberLiteralExpression : Expression {
 
 struct CastExpression : Expression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(CastExpression)
-  CastExpression(SourcePosition p, std::string t, std::string o, Expression* v)
-      : Expression(kKind, p), type(std::move(t)), otherwise(o), value(v) {}
-  std::string type;
+  CastExpression(SourcePosition p, TypeExpression* t, std::string o,
+                 Expression* v)
+      : Expression(kKind, p), type(t), otherwise(o), value(v) {}
+  TypeExpression* type;
   std::string otherwise;
   Expression* value;
 };
 
 struct ConvertExpression : Expression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ConvertExpression)
-  ConvertExpression(SourcePosition p, std::string t, Expression* v)
-      : Expression(kKind, p), type(std::move(t)), value(v) {}
-  std::string type;
+  ConvertExpression(SourcePosition p, TypeExpression* t, Expression* v)
+      : Expression(kKind, p), type(t), value(v) {}
+  TypeExpression* type;
   Expression* value;
 };
 
@@ -323,6 +343,29 @@ struct IncrementDecrementExpression : Expression {
   LocationExpression* location;
   IncrementDecrementOperator op;
   bool postfix;
+};
+
+struct ParameterList {
+  std::vector<std::string> names;
+  std::vector<TypeExpression*> types;
+  bool has_varargs;
+  std::string arguments_variable;
+};
+
+struct BasicTypeExpression : TypeExpression {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(BasicTypeExpression)
+  BasicTypeExpression(SourcePosition p, bool c, std::string n)
+      : TypeExpression(kKind, p), is_constexpr(c), name(n) {}
+  bool is_constexpr;
+  std::string name;
+};
+
+struct FunctionTypeExpression : TypeExpression {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(FunctionTypeExpression)
+  FunctionTypeExpression(SourcePosition p, ParameterList pl, TypeExpression* r)
+      : TypeExpression(kKind, p), parameters(pl), return_type(r) {}
+  ParameterList parameters;
+  TypeExpression* return_type;
 };
 
 struct ExpressionStatement : Statement {
@@ -387,14 +430,11 @@ struct TailCallStatement : Statement {
 
 struct VarDeclarationStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(VarDeclarationStatement)
-  VarDeclarationStatement(SourcePosition p, std::string n, std::string t,
+  VarDeclarationStatement(SourcePosition p, std::string n, TypeExpression* t,
                           base::Optional<Expression*> i)
-      : Statement(kKind, p),
-        name(std::move(n)),
-        type(std::move(t)),
-        initializer(std::move(i)) {}
+      : Statement(kKind, p), name(std::move(n)), type(t), initializer(i) {}
   std::string name;
-  std::string type;
+  TypeExpression* type;
   base::Optional<Expression*> initializer;
 };
 
@@ -458,13 +498,6 @@ struct CatchBlock : AstNode {
   Statement* body;
 };
 
-struct ParameterList {
-  std::vector<std::string> names;
-  std::vector<std::string> types;
-  bool has_varargs;
-  std::string arguments_variable;
-};
-
 struct LabelBlock : AstNode {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(LabelBlock)
   LabelBlock(SourcePosition p, const std::string& l,
@@ -511,7 +544,7 @@ struct TypeDeclaration : Declaration {
 
 struct LabelAndTypes {
   std::string name;
-  std::vector<std::string> types;
+  std::vector<TypeExpression*> types;
 };
 
 typedef std::vector<LabelAndTypes> LabelAndTypesVector;
@@ -519,16 +552,16 @@ typedef std::vector<LabelAndTypes> LabelAndTypesVector;
 struct MacroDeclaration : Declaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(MacroDeclaration)
   MacroDeclaration(SourcePosition p, std::string n, ParameterList pl,
-                   std::string r, const LabelAndTypesVector& l, Statement* b)
+                   TypeExpression* r, LabelAndTypesVector l, Statement* b)
       : Declaration(kKind, p),
         name(std::move(n)),
         parameters(std::move(pl)),
-        return_type(std::move(r)),
+        return_type(r),
         labels(std::move(l)),
-        body(std::move(b)) {}
+        body(b) {}
   std::string name;
   ParameterList parameters;
-  std::string return_type;
+  TypeExpression* return_type;
   LabelAndTypesVector labels;
   Statement* body;
 };
@@ -537,77 +570,77 @@ struct ExternalMacroDeclaration : Declaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ExternalMacroDeclaration)
   ExternalMacroDeclaration(SourcePosition p, std::string n, bool i,
                            base::Optional<std::string> o, ParameterList pl,
-                           std::string r, const LabelAndTypesVector& l)
+                           TypeExpression* r, LabelAndTypesVector l)
       : Declaration(kKind, p),
         name(std::move(n)),
         implicit(i),
         op(std::move(o)),
         parameters(std::move(pl)),
-        return_type(std::move(r)),
+        return_type(r),
         labels(std::move(l)) {}
   std::string name;
   bool implicit;
   base::Optional<std::string> op;
   ParameterList parameters;
-  std::string return_type;
+  TypeExpression* return_type;
   LabelAndTypesVector labels;
 };
 
 struct BuiltinDeclaration : Declaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(BuiltinDeclaration)
   BuiltinDeclaration(SourcePosition p, bool j, std::string n, ParameterList pl,
-                     std::string r, Statement* b)
+                     TypeExpression* r, Statement* b)
       : Declaration(kKind, p),
         javascript_linkage(j),
         name(std::move(n)),
         parameters(std::move(pl)),
-        return_type(std::move(r)),
-        body(std::move(b)) {}
+        return_type(r),
+        body(b) {}
   bool javascript_linkage;
   std::string name;
   ParameterList parameters;
-  std::string return_type;
+  TypeExpression* return_type;
   Statement* body;
 };
 
 struct ExternalBuiltinDeclaration : Declaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ExternalBuiltinDeclaration)
   ExternalBuiltinDeclaration(SourcePosition p, bool j, std::string n,
-                             ParameterList pl, std::string r)
+                             ParameterList pl, TypeExpression* r)
       : Declaration(kKind, p),
         javascript_linkage(j),
         name(std::move(n)),
         parameters(std::move(pl)),
-        return_type(std::move(r)) {}
+        return_type(r) {}
   bool javascript_linkage;
   std::string name;
   ParameterList parameters;
-  std::string return_type;
+  TypeExpression* return_type;
 };
 
 struct ExternalRuntimeDeclaration : Declaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ExternalRuntimeDeclaration)
   ExternalRuntimeDeclaration(SourcePosition p, std::string n, ParameterList pl,
-                             std::string r)
+                             TypeExpression* r)
       : Declaration(kKind, p),
         name(std::move(n)),
         parameters(std::move(pl)),
-        return_type(std::move(r)) {}
+        return_type(r) {}
   std::string name;
   ParameterList parameters;
-  std::string return_type;
+  TypeExpression* return_type;
 };
 
 struct ConstDeclaration : Declaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ConstDeclaration)
-  ConstDeclaration(SourcePosition p, std::string n, std::string t,
+  ConstDeclaration(SourcePosition p, std::string n, TypeExpression* t,
                    std::string l)
       : Declaration(kKind, p),
         name(std::move(n)),
-        type(std::move(t)),
+        type(t),
         literal(std::move(l)) {}
   std::string name;
-  std::string type;
+  TypeExpression* type;
   std::string literal;
 };
 
