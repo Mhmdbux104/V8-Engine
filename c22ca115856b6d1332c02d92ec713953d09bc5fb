@@ -212,6 +212,30 @@
       "revId": "c22ca115856b6d1332c02d92ec713953d09bc5fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28a75154_9670dd5b",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-05-15T08:32:51Z",
+      "side": 1,
+      "message": "Done. Also simplified the sorting rule to just sort by test name. For all variants of the tests, the order is up to you as long as no-variant, no-test-arg comes first.",
+      "parentUuid": "e61b7412_9f6f1ffb",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "c22ca115856b6d1332c02d92ec713953d09bc5fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
