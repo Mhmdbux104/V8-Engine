@@ -16,6 +16,24 @@
       "revId": "aab1ef8f3b027b6a3854ea97ca1a147dc19451e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1f86e82_4128711d",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-15T15:03:12Z",
+      "side": 1,
+      "message": "As discussed offline: Leaving it as-is for now, to fit into the code around it. We will discuss in the team whether we want to use this style, and then potentially refactor accordingly.",
+      "parentUuid": "d8ae5e7c_66d0d036",
+      "revId": "aab1ef8f3b027b6a3854ea97ca1a147dc19451e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
