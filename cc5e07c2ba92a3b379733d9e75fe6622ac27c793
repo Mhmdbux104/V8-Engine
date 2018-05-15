@@ -16,6 +16,24 @@
       "revId": "cc5e07c2ba92a3b379733d9e75fe6622ac27c793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "232aef91_09778255",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-15T16:33:46Z",
+      "side": 1,
+      "message": "Good call. I actually have a followup patch that manages a free list, but its net effect on memory usage is not that obvious, so I\u0027d like to review/land it separately.",
+      "parentUuid": "da7fa961_af522f94",
+      "revId": "cc5e07c2ba92a3b379733d9e75fe6622ac27c793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
