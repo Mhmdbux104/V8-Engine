@@ -44,24 +44,27 @@ void DeclarationVisitor::Visit(Declaration* decl) {
   }
 }
 
-void DeclarationVisitor::Visit(BuiltinDeclaration* decl) {
-  if (global_context_.verbose()) {
-    std::cout << "found declaration of builtin " << decl->name;
+void DeclarationVisitor::Visit(CallableNode* decl, Statement* body) {
+  switch (decl->kind) {
+#define ENUM_ITEM(name)        \
+  case AstNode::Kind::k##name: \
+    return Visit(name::cast(decl), body);
+    AST_CALLABLE_NODE_KIND_LIST(ENUM_ITEM)
+#undef ENUM_ITEM
+    default:
+      UNIMPLEMENTED();
   }
+}
 
+Builtin* DeclarationVisitor::BuiltinDeclarationCommon(
+    BuiltinDeclaration* decl) {
   const bool javascript = decl->javascript_linkage;
   const bool varargs = decl->parameters.has_varargs;
   Builtin::Kind kind = !javascript ? Builtin::kStub
                                    : varargs ? Builtin::kVarArgsJavaScript
                                              : Builtin::kFixedArgsJavaScript;
 
-  Signature signature =
-      MakeSignature(decl->pos, decl->parameters, decl->return_type, {});
-  Builtin* builtin =
-      declarations()->DeclareBuiltin(decl->pos, decl->name, kind, signature);
-  CurrentCallableActivator activator(global_context_, builtin, decl);
-
-  DeclareParameterList(decl->pos, signature, {});
+  Signature signature = MakeSignature(decl, {});
 
   if (signature.types().size() == 0 ||
       !(signature.types()[0]->name() == CONTEXT_TYPE_STRING)) {
@@ -71,9 +74,6 @@ void DeclarationVisitor::Visit(BuiltinDeclaration* decl) {
            << PositionAsString(decl->pos);
     ReportError(stream.str());
   }
-  if (global_context_.verbose()) {
-    std::cout << decl->name << " with signature " << signature << std::endl;
-  }
 
   if (varargs && !javascript) {
     std::stringstream stream;
@@ -82,6 +82,7 @@ void DeclarationVisitor::Visit(BuiltinDeclaration* decl) {
            << PositionAsString(decl->pos);
     ReportError(stream.str());
   }
+
   if (javascript) {
     if (signature.types().size() < 2 ||
         !(signature.types()[1]->name() == OBJECT_TYPE_STRING)) {
@@ -93,21 +94,33 @@ void DeclarationVisitor::Visit(BuiltinDeclaration* decl) {
     }
   }
 
-  if (varargs) {
+  std::string generated_name = GetGeneratedCallableName(
+      decl->name, declarations()->GetCurrentSpecializationTypeNamesVector());
+  return declarations()->DeclareBuiltin(decl->pos, generated_name, kind,
+                                        signature);
+}
+
+void DeclarationVisitor::Visit(TorqueBuiltinDeclaration* decl,
+                               Statement* body) {
+  Builtin* builtin = BuiltinDeclarationCommon(decl);
+  CurrentCallableActivator activator(global_context_, builtin, decl);
+  DeclareParameterList(decl->pos, builtin->signature(), {});
+  if (builtin->signature().parameter_types.var_args) {
     declarations()->DeclareConstant(
         decl->pos, decl->parameters.arguments_variable,
         GetTypeOracle().GetArgumentsType(), "arguments");
   }
-
-  defined_builtins_.push_back(builtin);
-  Visit(decl->body);
+  torque_builtins_.push_back(builtin);
+  Visit(body);
 }
 
-void DeclarationVisitor::Visit(MacroDeclaration* decl) {
-  Signature signature = MakeSignature(decl->pos, decl->parameters,
-                                      decl->return_type, decl->labels);
+void DeclarationVisitor::Visit(TorqueMacroDeclaration* decl, Statement* body) {
+  Signature signature = MakeSignature(decl, decl->labels);
 
-  Macro* macro = declarations()->DeclareMacro(decl->pos, decl->name, signature);
+  std::string generated_name = GetGeneratedCallableName(
+      decl->name, declarations()->GetCurrentSpecializationTypeNamesVector());
+  Macro* macro =
+      declarations()->DeclareMacro(decl->pos, generated_name, signature);
   CurrentCallableActivator activator(global_context_, macro, decl);
 
   DeclareParameterList(decl->pos, signature, decl->labels);
@@ -118,9 +131,27 @@ void DeclarationVisitor::Visit(MacroDeclaration* decl) {
   }
 
   PushControlSplit();
-  Visit(decl->body);
+  Visit(body);
   auto changed_vars = PopControlSplit();
-  global_context_.AddControlSplitChangedVariables(decl, changed_vars);
+  global_context_.AddControlSplitChangedVariables(
+      decl, declarations()->GetCurrentSpecializationTypeNamesVector(),
+      changed_vars);
+}
+
+void DeclarationVisitor::Visit(StandardDeclaration* decl) {
+  Visit(decl->callable, decl->body);
+}
+
+void DeclarationVisitor::Visit(GenericDeclaration* decl) {
+  declarations()->DeclareGeneric(decl->pos, decl->callable->name,
+                                 CurrentModule(), decl);
+}
+
+void DeclarationVisitor::Visit(SpecializationDeclaration* decl) {
+  Generic* generic = declarations()->LookupGeneric(decl->pos, decl->name);
+  SpecializationKey key = {generic,
+                           GetTypeVector(decl->pos, decl->generic_parameters)};
+  QueueGenericSpecialization(key, generic->declaration()->callable, decl->body);
 }
 
 void DeclarationVisitor::Visit(ReturnStatement* stmt) {
@@ -144,7 +175,9 @@ void DeclarationVisitor::Visit(ForOfLoopStatement* stmt) {
   PushControlSplit();
   Visit(stmt->body);
   auto changed_vars = PopControlSplit();
-  global_context_.AddControlSplitChangedVariables(stmt, changed_vars);
+  global_context_.AddControlSplitChangedVariables(
+      stmt, declarations()->GetCurrentSpecializationTypeNamesVector(),
+      changed_vars);
 }
 
 void DeclarationVisitor::Visit(TryCatchStatement* stmt) {
@@ -193,6 +226,53 @@ void DeclarationVisitor::Visit(TryCatchStatement* stmt) {
   for (LabelBlock* block : stmt->label_blocks) {
     Visit(block->body);
   }
+}
+
+void DeclarationVisitor::Visit(CallExpression* expr) {
+  if (expr->generic_arguments.size() != 0) {
+    Generic* generic = declarations()->LookupGeneric(expr->pos, expr->callee);
+    TypeVector specialization_types;
+    for (auto t : expr->generic_arguments) {
+      specialization_types.push_back(declarations()->LookupType(expr->pos, t));
+    }
+    QueueGenericSpecialization({generic, specialization_types},
+                               generic->declaration()->callable,
+                               generic->declaration()->body);
+  }
+
+  for (Expression* arg : expr->arguments) Visit(arg);
+}
+
+void DeclarationVisitor::Specialize(const SpecializationKey& key,
+                                    CallableNode* callable, Statement* body) {
+  Generic* generic = key.first;
+
+  SourcePosition pos = generic->declaration()->pos;
+  size_t generic_parameter_count =
+      generic->declaration()->generic_parameters.size();
+  if (generic_parameter_count != key.second.size()) {
+    std::stringstream stream;
+    stream << "number of template parameters ("
+           << std::to_string(key.second.size())
+           << ") to intantiation of generic " << callable->name
+           << " doesnt match the generic's declaration ("
+           << std::to_string(generic_parameter_count) << ") at "
+           << PositionAsString(pos);
+    ReportError(stream.str());
+  }
+
+  {
+    // Manually activate the specialized generic's scope when defining the
+    // generic parameter specializations.
+    Declarations::GenericScopeActivator scope(declarations(), key);
+    size_t i = 0;
+    for (auto type : key.second) {
+      std::string generic_type_name =
+          generic->declaration()->generic_parameters[i++];
+      declarations()->DeclareTypeAlias(pos, generic_type_name, type);
+    }
+  }
+  Visit(callable, body);
 }
 
 }  // namespace torque
