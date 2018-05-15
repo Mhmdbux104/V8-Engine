@@ -12,6 +12,7 @@
 #include "src/objects-inl.h"
 #include "src/parsing/parse-info.h"
 #include "src/source-position.h"
+#include "src/turbo-tracing.h"
 
 namespace v8 {
 namespace internal {
@@ -24,6 +25,7 @@ OptimizedCompilationInfo::OptimizedCompilationInfo(
   closure_ = closure;
   optimization_id_ = isolate->NextOptimizationId();
   dependencies_.reset(new CompilationDependencies(isolate, zone));
+  trace_turbo_ = TurboTracing(shared);
 
   SetFlag(kCalledWithCodeStartRegister);
   if (FLAG_function_context_specialization) MarkAsFunctionContextSpecializing();
@@ -58,6 +60,7 @@ OptimizedCompilationInfo::OptimizedCompilationInfo(
   }
 #endif
 #endif
+  trace_turbo_ = TurboTracing(debug_name);
 }
 
 OptimizedCompilationInfo::OptimizedCompilationInfo(
