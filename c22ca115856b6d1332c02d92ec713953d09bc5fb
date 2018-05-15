@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "67420d89_2b7f1b87",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-15T06:33:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d240d156_7177ac1f",
+      "range": {
+        "startLine": 7,
+        "startChar": 60,
+        "endLine": 8,
+        "endChar": 12
+      },
+      "revId": "c22ca115856b6d1332c02d92ec713953d09bc5fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6f6c47b_21caeef3",
         "filename": "infra/testing/builders.pyl",
         "patchSetId": 1
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "55726224_2c7a945a",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-15T06:33:44Z",
+      "side": 1,
+      "message": "ok fine",
+      "parentUuid": "0dc8ef8a_e62090b7",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "c22ca115856b6d1332c02d92ec713953d09bc5fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60f09495_03f43d01",
         "filename": "infra/testing/builders.pyl",
         "patchSetId": 1
@@ -131,6 +179,30 @@
       "side": 1,
       "message": "Yeah, I don\u0027t like this either. Let\u0027s add another rule that says that no-variant, no-test-args should come first?",
       "parentUuid": "60f09495_03f43d01",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "c22ca115856b6d1332c02d92ec713953d09bc5fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e61b7412_9f6f1ffb",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-15T06:33:44Z",
+      "side": 1,
+      "message": "yes please, sg",
+      "parentUuid": "278ee8a5_1c12d015",
       "range": {
         "startLine": 40,
         "startChar": 6,
