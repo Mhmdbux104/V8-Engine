@@ -46,6 +46,30 @@
       "revId": "7927d6468e2c78795d351acd4fcabd57ffe823ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83987636_fc7e32d8",
+        "filename": "test/mjsunit/tools/compiler-trace-flags.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-15T10:18:10Z",
+      "side": 1,
+      "message": "Ack. Not really. I only look at it from infra p-o-v as a black box. As long as it doesn\u0027t break the infrastructure it\u0027s fine with me. And it seems to work now...",
+      "parentUuid": "40125ac3_a0014351",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "7927d6468e2c78795d351acd4fcabd57ffe823ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
