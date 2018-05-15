@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea1fc108_879be667",
+        "filename": "test/mjsunit/tools/compiler-trace-flags.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-15T07:30:21Z",
+      "side": 1,
+      "message": "Wherever the file shows up, shouldn\u0027t it be added to .gitignore? Could you run tests locally and check if the file is there after running tests? `git status` shouldn\u0027t show the file...",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "7927d6468e2c78795d351acd4fcabd57ffe823ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
