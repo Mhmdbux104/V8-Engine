@@ -2396,86 +2396,92 @@ Handle<Code> Factory::NewCode(
     body_size = RoundUp(body_size, kInt64Size) + desc.unwinding_info_size +
                 unwinding_info_size_field_size;
   }
-  int object_size = Code::SizeFor(RoundUp(body_size, kObjectAlignment));
-  DCHECK(IsAligned(static_cast<intptr_t>(object_size), kCodeAlignment));
+  Handle<Code> code;
+  {
+    int object_size = Code::SizeFor(RoundUp(body_size, kObjectAlignment));
+    DCHECK(IsAligned(static_cast<intptr_t>(object_size), kCodeAlignment));
+    Heap* heap = isolate()->heap();
+    CodePageCollectionMemoryModificationScope code_allocation(heap);
+    HeapObject* result = heap->AllocateRawWithRetry(object_size, CODE_SPACE);
 
-  Heap* heap = isolate()->heap();
-  CodePageCollectionMemoryModificationScope code_allocation(heap);
-  HeapObject* result = heap->AllocateRawWithRetry(object_size, CODE_SPACE);
-
-  if (movability == kImmovable) {
-    MemoryChunk* chunk = MemoryChunk::FromAddress(result->address());
-    // Code objects which should stay at a fixed address are allocated either
-    // in the first page of code space, in large object space, or (during
-    // snapshot creation) the containing page is marked as immovable.
-    if (!Heap::IsImmovable(result)) {
-      if (isolate()->serializer_enabled() ||
-          heap->code_space_->FirstPage()->Contains(result->address())) {
-        chunk->MarkNeverEvacuate();
-      } else {
-        // Discard the first code allocation, which was on a page where it could
-        // be moved.
-        heap->CreateFillerObjectAt(result->address(), object_size,
-                                   ClearRecordedSlots::kNo);
-        result = heap->AllocateRawCodeInLargeObjectSpace(object_size);
-        heap->UnprotectAndRegisterMemoryChunk(result);
-        heap->ZapCodeObject(result->address(), object_size);
-        heap->OnAllocationEvent(result, object_size);
+    if (movability == kImmovable) {
+      MemoryChunk* chunk = MemoryChunk::FromAddress(result->address());
+      // Code objects which should stay at a fixed address are allocated either
+      // in the first page of code space, in large object space, or (during
+      // snapshot creation) the containing page is marked as immovable.
+      if (!Heap::IsImmovable(result)) {
+        if (isolate()->serializer_enabled() ||
+            heap->code_space_->FirstPage()->Contains(result->address())) {
+          chunk->MarkNeverEvacuate();
+        } else {
+          // Discard the first code allocation, which was on a page where it
+          // could be moved.
+          heap->CreateFillerObjectAt(result->address(), object_size,
+                                     ClearRecordedSlots::kNo);
+          result = heap->AllocateRawCodeInLargeObjectSpace(object_size);
+          heap->UnprotectAndRegisterMemoryChunk(result);
+          heap->ZapCodeObject(result->address(), object_size);
+          heap->OnAllocationEvent(result, object_size);
+        }
       }
     }
-  }
 
-  result->set_map_after_allocation(*code_map(), SKIP_WRITE_BARRIER);
-  Handle<Code> code(Code::cast(result), isolate());
-  DCHECK(IsAligned(code->address(), kCodeAlignment));
-  DCHECK(!heap->memory_allocator()->code_range()->valid() ||
-         heap->memory_allocator()->code_range()->contains(code->address()) ||
-         object_size <= heap->code_space()->AreaSize());
+    result->set_map_after_allocation(*code_map(), SKIP_WRITE_BARRIER);
+    code = handle(Code::cast(result), isolate());
+    DCHECK(IsAligned(code->address(), kCodeAlignment));
+    DCHECK(!heap->memory_allocator()->code_range()->valid() ||
+           heap->memory_allocator()->code_range()->contains(code->address()) ||
+           object_size <= heap->code_space()->AreaSize());
 
-  // The code object has not been fully initialized yet.  We rely on the
-  // fact that no allocation will happen from this point on.
-  DisallowHeapAllocation no_gc;
-  code->set_raw_instruction_size(desc.instr_size);
-  code->set_relocation_info(*reloc_info);
-  code->initialize_flags(kind, has_unwinding_info, is_turbofanned, stack_slots);
-  code->set_safepoint_table_offset(safepoint_table_offset);
-  code->set_handler_table_offset(handler_table_offset);
-  code->set_code_data_container(*data_container);
-  code->set_deoptimization_data(*deopt_data);
-  code->set_stub_key(stub_key);
-  code->set_source_position_table(*source_position_table);
-  code->set_constant_pool_offset(desc.instr_size - desc.constant_pool_size);
-  code->set_builtin_index(builtin_index);
+    // The code object has not been fully initialized yet.  We rely on the
+    // fact that no allocation will happen from this point on.
+    DisallowHeapAllocation no_gc;
+    code->set_raw_instruction_size(desc.instr_size);
+    code->set_relocation_info(*reloc_info);
+    code->initialize_flags(kind, has_unwinding_info, is_turbofanned,
+                           stack_slots);
+    code->set_safepoint_table_offset(safepoint_table_offset);
+    code->set_handler_table_offset(handler_table_offset);
+    code->set_code_data_container(*data_container);
+    code->set_deoptimization_data(*deopt_data);
+    code->set_stub_key(stub_key);
+    code->set_source_position_table(*source_position_table);
+    code->set_constant_pool_offset(desc.instr_size - desc.constant_pool_size);
+    code->set_builtin_index(builtin_index);
 
-  // Allow self references to created code object by patching the handle to
-  // point to the newly allocated Code object.
-  if (!self_ref.is_null()) {
-    DCHECK(self_ref->IsOddball());
-    DCHECK(Oddball::cast(*self_ref)->kind() == Oddball::kSelfReferenceMarker);
+    // Allow self references to created code object by patching the handle to
+    // point to the newly allocated Code object.
+    if (!self_ref.is_null()) {
+      DCHECK(self_ref->IsOddball());
+      DCHECK(Oddball::cast(*self_ref)->kind() == Oddball::kSelfReferenceMarker);
 #ifdef V8_EMBEDDED_BUILTINS
-    auto builder = isolate()->builtins_constants_table_builder();
-    if (builder != nullptr) builder->PatchSelfReference(self_ref, code);
+      auto builder = isolate()->builtins_constants_table_builder();
+      if (builder != nullptr) builder->PatchSelfReference(self_ref, code);
 #endif  // V8_EMBEDDED_BUILTINS
-    *(self_ref.location()) = *code;
-  }
+      *(self_ref.location()) = *code;
+    }
 
-  // Migrate generated code.
-  // The generated code can contain Object** values (typically from handles)
-  // that are dereferenced during the copy to point directly to the actual heap
-  // objects. These pointers can include references to the code object itself,
-  // through the self_reference parameter.
-  code->CopyFrom(desc);
+    // Migrate generated code.
+    // The generated code can contain Object** values (typically from handles)
+    // that are dereferenced during the copy to point directly to the actual
+    // heap objects. These pointers can include references to the code object
+    // itself, through the self_reference parameter.
+    code->CopyFromNoFlush(desc);
 
-  code->clear_padding();
+    code->clear_padding();
 
 #ifdef VERIFY_HEAP
-  if (FLAG_verify_heap) code->ObjectVerify();
+    if (FLAG_verify_heap) code->ObjectVerify();
 #endif
-  DCHECK(IsAligned(code->address(), kCodeAlignment));
-  DCHECK(!isolate()->heap()->memory_allocator()->code_range()->valid() ||
-         isolate()->heap()->memory_allocator()->code_range()->contains(
-             code->address()) ||
-         object_size <= isolate()->heap()->code_space()->AreaSize());
+    DCHECK(IsAligned(code->address(), kCodeAlignment));
+    DCHECK(!isolate()->heap()->memory_allocator()->code_range()->valid() ||
+           isolate()->heap()->memory_allocator()->code_range()->contains(
+               code->address()) ||
+           object_size <= isolate()->heap()->code_space()->AreaSize());
+  }
+  // Flush the instruction cache after changing the permissions.
+  code->FlushICache();
+
   return code;
 }
 
