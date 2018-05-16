@@ -228,6 +228,8 @@ class OrderedHashSet : public OrderedHashTable<OrderedHashSet, 1> {
                                                GetKeysConversion convert);
   static HeapObject* GetEmpty(Isolate* isolate);
   static inline int GetMapRootIndex();
+
+  static bool Is(Handle<Object> table) { return table->OrderedHashMap(); }
 };
 
 class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
@@ -246,6 +248,8 @@ class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
   static inline int GetMapRootIndex();
 
   static const int kValueOffset = 1;
+
+  static bool Is(Handle<Object> table) { return table->OrderedHashMap(); }
 };
 
 // This is similar to the OrderedHashTable, except for the memory
@@ -537,8 +541,11 @@ class SmallOrderedHashSet : public SmallOrderedHashTable<SmallOrderedHashSet> {
   // Adds |value| to |table|, if the capacity isn't enough, a new
   // table is created. The original |table| is returned if there is
   // capacity to store |value| otherwise the new table is returned.
-  static Handle<SmallOrderedHashSet> Add(Handle<SmallOrderedHashSet> table,
-                                         Handle<Object> key);
+  static MaybeHandle<SmallOrderedHashSet> Add(Handle<SmallOrderedHashSet> table,
+                                              Handle<Object> key);
+  static bool Is(Handle<Object> table) {
+    return table->IsSmallOrderedHashSet();
+  }
 };
 
 class SmallOrderedHashMap : public SmallOrderedHashTable<SmallOrderedHashMap> {
@@ -554,10 +561,40 @@ class SmallOrderedHashMap : public SmallOrderedHashTable<SmallOrderedHashMap> {
   // Adds |value| to |table|, if the capacity isn't enough, a new
   // table is created. The original |table| is returned if there is
   // capacity to store |value| otherwise the new table is returned.
-  static Handle<SmallOrderedHashMap> Add(Handle<SmallOrderedHashMap> table,
-                                         Handle<Object> key,
-                                         Handle<Object> value);
+  static MaybeHandle<SmallOrderedHashMap> Add(Handle<SmallOrderedHashMap> table,
+                                              Handle<Object> key,
+                                              Handle<Object> value);
+  static bool Is(Handle<Object> table) {
+    return table->IsSmallOrderedHashMap();
+  }
 };
+
+// TODO(gsathya): Rename this to OrderedHashTable, after we rename
+// OrderedHashTable to BigOrderedHashTable.
+template <class SmallTable, class BigTable>
+class OrderedHashTableHandler {
+ public:
+  typedef int Entry;
+
+  static Handle<Object> Allocate(capacity);
+  static bool Delete(Handle<Object> table, Handle<Object> key);
+  static bool HasKey(Handle<Object> table, Handle<Object> key);
+  static void Clear(Handle<Object> table);
+  static Handle<BigTable> Migrate(Handle<SmallTable> table);
+};
+
+class OrderedHashMapHandler
+    : public OrderedHashTableHandle<SmallOrderedHashMap, OrderedHashMap> {
+ public:
+  static Handle<Object> Add(Handle<Object> table, Handle<Object> key,
+                            Handle<Object> value);
+}
+
+class OrderedHashSetHandler
+    : public OrderedHashTableHandle<SmallOrderedHashSet, OrderedHashSet> {
+ public:
+  static Handle<Object> Add(Handle<Object> table, Handle<Object> key);
+}
 
 class JSCollectionIterator : public JSObject {
  public:
