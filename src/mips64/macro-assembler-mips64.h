@@ -6,6 +6,7 @@
 #define V8_MIPS64_MACRO_ASSEMBLER_MIPS64_H_
 
 #include "src/assembler.h"
+#include "src/bailout-reason.h"
 #include "src/globals.h"
 #include "src/mips64/assembler-mips64.h"
 

@@ -7,6 +7,7 @@
 
 #include <iosfwd>
 
+#include "src/bailout-reason.h"
 #include "src/base/compiler-specific.h"
 #include "src/compiler/operator.h"
 #include "src/compiler/types.h"
