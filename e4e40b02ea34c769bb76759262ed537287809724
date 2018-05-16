@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "672f7b06_e4076bd3",
+        "filename": "src/torque/contextual.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-16T09:44:48Z",
+      "side": 1,
+      "message": "This is to handle even cases like\nDECLARE_CONTEXTUAL_VARIABLE(MyVar, MyTemplate\u003cA,B\u003e)\nwhich are seen as several arguments by the preprocessor.",
+      "parentUuid": "86f95379_95cfbf87",
+      "range": {
+        "startLine": 60,
+        "startChar": 47,
+        "endLine": 60,
+        "endChar": 48
+      },
+      "revId": "e4e40b02ea34c769bb76759262ed537287809724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62caa02d_00fd4c3e",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 7
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "ad80e187_88428566",
+        "filename": "src/torque/torque.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-16T09:44:48Z",
+      "side": 1,
+      "message": "No, contextual variables are uninitialized by default, construction and destruction always has to happen in some local scope.\nThis prevents non-trivial constructors and destructors in global variables as forbidden by the style-guide. Also, this makes the thread_local storage in contextual.h a lot more harmless.",
+      "parentUuid": "c9c21215_5f2c0a4b",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 23
+      },
+      "revId": "e4e40b02ea34c769bb76759262ed537287809724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb4225e4_3d754444",
         "filename": "src/torque/utils.cc",
         "patchSetId": 7
@@ -91,6 +139,30 @@
       "revId": "e4e40b02ea34c769bb76759262ed537287809724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00750f8e_a40d657e",
+        "filename": "src/torque/utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-16T09:44:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eb4225e4_3d754444",
+      "range": {
+        "startLine": 22,
+        "startChar": 34,
+        "endLine": 22,
+        "endChar": 57
+      },
+      "revId": "e4e40b02ea34c769bb76759262ed537287809724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
