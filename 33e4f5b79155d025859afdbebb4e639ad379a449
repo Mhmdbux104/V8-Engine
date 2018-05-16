@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ec68d98_912976de",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-16T11:51:04Z",
+      "side": 1,
+      "message": "What if GC happens during the scope\u0027s lifetime?",
+      "revId": "33e4f5b79155d025859afdbebb4e639ad379a449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
