@@ -16,6 +16,24 @@
       "revId": "d07272a4796d4951f6ae08c2e90b635b39ce530d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efd20e82_6954ce1a",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-16T07:02:07Z",
+      "side": 1,
+      "message": "Done, moved definition from fixed-array-inl.h to objects.cc.",
+      "parentUuid": "a274f7e6_5de57ef3",
+      "revId": "d07272a4796d4951f6ae08c2e90b635b39ce530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
