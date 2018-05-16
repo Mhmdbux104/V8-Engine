@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4c02a6d_86e19a55",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-16T19:16:21Z",
+      "side": 1,
+      "message": "Hm... probably this CAST can fail. WDYT?",
+      "revId": "8532b0cecedbfea6279a92ddcbe663ed01024895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
