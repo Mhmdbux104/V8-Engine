@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "dfc570bb_04a6b801",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-05-16T10:53:37Z",
+      "side": 1,
+      "message": "Probably can turn this into an base::Optional\u003c\u003e (separate CL)",
+      "revId": "aec1e95be4675150ed07268247af67e3bbe16fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97b85186_a112d757",
+        "filename": "src/torque/declarations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-05-16T10:53:37Z",
+      "side": 1,
+      "message": "Probably belongs in utils.h, since we could use this elsewhere already.",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "aec1e95be4675150ed07268247af67e3bbe16fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e372a31b_960a0946",
         "filename": "test/torque/test-torque.tq",
         "patchSetId": 2
@@ -13,6 +53,30 @@
       "writtenOn": "2018-05-15T21:14:45Z",
       "side": 1,
       "message": "These are unfortunately added to the snapshot. Right now, I don\u0027t see how to avoid this.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 1
+      },
+      "revId": "aec1e95be4675150ed07268247af67e3bbe16fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d1d1455_91b5d405",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-05-16T10:53:37Z",
+      "side": 1,
+      "message": "Yeah, I had this problem for generics too. As long as they\u0027re small, I think it\u0027s OK for now.",
+      "parentUuid": "e372a31b_960a0946",
       "range": {
         "startLine": 109,
         "startChar": 0,
