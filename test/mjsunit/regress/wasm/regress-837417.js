@@ -11,13 +11,10 @@ builder.addFunction("test", kSig_i_v).addBody([
   kExprI32Const, 12,         // i32.const 0
 ]);
 
-WebAssembly.Module.prototype.then = resolve => resolve(
-    String.fromCharCode(null, 0x41, 0x41, 0x41, 0x41, 0x41, 0x41, 0x41, 0x41));
+WebAssembly.Module.prototype.then = resolve => {
+  assertUnreachable();
+};
 
 // WebAssembly.instantiate should not actually throw a TypeError in this case.
 // However, this is a workaround for
-assertPromiseResult(
-    WebAssembly.instantiate(builder.toBuffer()), assertUnreachable,
-    exception => {
-      assertInstanceof(exception, TypeError);
-    });
+    WebAssembly.instantiate(builder.toBuffer());
