@@ -34,7 +34,7 @@ HeapObjectIterator::HeapObjectIterator(PagedSpace* space)
     : cur_addr_(kNullAddress),
       cur_end_(kNullAddress),
       space_(space),
-      page_range_(space->anchor()->next_page(), space->anchor()),
+      page_range_(space->first_page(), nullptr),
       current_page_(page_range_.begin()) {}
 
 HeapObjectIterator::HeapObjectIterator(Page* page)
@@ -531,14 +531,6 @@ Address MemoryAllocator::AllocateAlignedMemory(
   return base;
 }
 
-void Page::InitializeAsAnchor(Space* space) {
-  set_owner(space);
-  set_next_chunk(this);
-  set_prev_chunk(this);
-  SetFlags(0, static_cast<uintptr_t>(~0));
-  SetFlag(ANCHOR);
-}
-
 Heap* MemoryChunk::synchronized_heap() {
   return reinterpret_cast<Heap*>(
       base::Acquire_Load(reinterpret_cast<base::AtomicWord*>(&heap_)));
@@ -753,7 +745,7 @@ void Page::ReleaseFreeListCategories() {
 }
 
 Page* Page::ConvertNewToOld(Page* old_page) {
-  DCHECK(!old_page->is_anchor());
+  DCHECK(old_page);
   DCHECK(old_page->InNewSpace());
   OldSpace* old_space = old_page->heap()->old_space();
   old_page->set_owner(old_space);
@@ -773,23 +765,22 @@ bool MemoryChunk::IsPagedSpace() const {
   return owner()->identity() != LO_SPACE;
 }
 
+void MemoryChunk::Unlink() {
+  MemoryChunk* next_element = next_chunk();
+  MemoryChunk* prev_element = prev_chunk();
+  if (next_element) next_element->set_prev_chunk(prev_element);
+  if (prev_element) prev_element->set_next_chunk(next_element);
+  set_prev_chunk(nullptr);
+  set_next_chunk(nullptr);
+}
+
 void MemoryChunk::InsertAfter(MemoryChunk* other) {
   MemoryChunk* other_next = other->next_chunk();
 
   set_next_chunk(other_next);
   set_prev_chunk(other);
-  other_next->set_prev_chunk(this);
+  if (other_next) other_next->set_prev_chunk(this);
   other->set_next_chunk(this);
-}
-
-
-void MemoryChunk::Unlink() {
-  MemoryChunk* next_element = next_chunk();
-  MemoryChunk* prev_element = prev_chunk();
-  next_element->set_prev_chunk(prev_element);
-  prev_element->set_next_chunk(next_element);
-  set_prev_chunk(nullptr);
-  set_next_chunk(nullptr);
 }
 
 MemoryChunk* MemoryAllocator::AllocateChunk(size_t reserve_area_size,
@@ -1464,7 +1455,9 @@ intptr_t Space::GetNextInlineAllocationStepSize() {
 
 PagedSpace::PagedSpace(Heap* heap, AllocationSpace space,
                        Executability executable)
-    : SpaceWithLinearArea(heap, space, executable), anchor_(this) {
+    : SpaceWithLinearArea(heap, space, executable),
+      first_page_(nullptr),
+      last_page_(nullptr) {
   area_size_ = MemoryAllocator::PageAreaSize(space);
   accounting_stats_.Clear();
 }
@@ -1481,8 +1474,8 @@ void PagedSpace::TearDown() {
     Page* page = *(it++);  // Will be erased.
     heap()->memory_allocator()->Free<MemoryAllocator::kFull>(page);
   }
-  anchor_.set_next_page(&anchor_);
-  anchor_.set_prev_page(&anchor_);
+  first_page_ = nullptr;
+  last_page_ = nullptr;
   accounting_stats_.Clear();
 }
 
@@ -1526,7 +1519,6 @@ void PagedSpace::MergeCompactionSpace(CompactionSpace* other) {
   DCHECK(identity() == other->identity());
   // Unmerged fields:
   //   area_size_
-  //   anchor_
 
   other->FreeLinearAllocationArea();
 
@@ -1610,7 +1602,7 @@ Page* PagedSpace::RemovePageSafe(int size_in_bytes) {
 size_t PagedSpace::AddPage(Page* page) {
   CHECK(page->SweepingDone());
   page->set_owner(this);
-  page->InsertAfter(anchor()->prev_page());
+  InsertAtTail(page);
   AccountCommitted(page->size());
   IncreaseCapacity(page->area_size());
   IncreaseAllocatedBytes(page->allocated_bytes(), page);
@@ -1619,11 +1611,35 @@ size_t PagedSpace::AddPage(Page* page) {
 
 void PagedSpace::RemovePage(Page* page) {
   CHECK(page->SweepingDone());
-  page->Unlink();
+  RemovePageFromList(page);
   UnlinkFreeListCategories(page);
   DecreaseAllocatedBytes(page->allocated_bytes(), page);
   DecreaseCapacity(page->area_size());
   AccountUncommitted(page->size());
+}
+
+void PagedSpace::InsertAtTail(Page* page) {
+  if (last_page_) {
+    page->InsertAfter(last_page_);
+    last_page_ = page;
+  } else {
+    DCHECK(!first_page_);
+    page->set_prev_page(nullptr);
+    page->set_next_page(nullptr);
+    first_page_ = page;
+    last_page_ = page;
+  }
+}
+
+void PagedSpace::RemovePageFromList(Page* page) {
+  DCHECK_EQ(page->owner(), this);
+  if (last_page_ == page) {
+    last_page_ = page->prev_page();
+  }
+  if (first_page_ == page) {
+    first_page_ = page->next_page();
+  }
+  page->Unlink();
 }
 
 size_t PagedSpace::ShrinkPageToHighWaterMark(Page* page) {
@@ -2102,21 +2118,22 @@ bool SemiSpace::EnsureCurrentCapacity() {
     const int expected_pages =
         static_cast<int>(current_capacity_ / Page::kPageSize);
     int actual_pages = 0;
-    Page* current_page = anchor()->next_page();
-    while (current_page != anchor()) {
+    Page* current_page = first_page_;
+    Page* tmp_next = nullptr;
+    while (current_page != nullptr) {
       actual_pages++;
-      current_page = current_page->next_page();
+      // We may unlink current_page. Hence, we need to read the next_page
+      // field as long as we have a consistent state.
+      tmp_next = current_page->next_page();
       if (actual_pages > expected_pages) {
-        Page* to_remove = current_page->prev_page();
-        // Make sure we don't overtake the actual top pointer.
-        CHECK_NE(to_remove, current_page_);
-        to_remove->Unlink();
+        RemovePageFromList(current_page);
         // Clear new space flags to avoid this page being treated as a new
         // space page that is potentially being swept.
-        to_remove->SetFlags(0, Page::kIsInNewSpaceMask);
+        current_page->SetFlags(0, Page::kIsInNewSpaceMask);
         heap()->memory_allocator()->Free<MemoryAllocator::kPooledAndQueue>(
-            to_remove);
+            current_page);
       }
+      current_page = tmp_next;
     }
     IncrementalMarking::NonAtomicMarkingState* marking_state =
         heap()->incremental_marking()->non_atomic_marking_state();
@@ -2127,9 +2144,9 @@ bool SemiSpace::EnsureCurrentCapacity() {
               Page::kAllocatableMemory, this, executable());
       if (current_page == nullptr) return false;
       DCHECK_NOT_NULL(current_page);
-      current_page->InsertAfter(anchor());
+      InsertAtTail(current_page);
       marking_state->ClearLiveness(current_page);
-      current_page->SetFlags(anchor()->prev_page()->GetFlags(),
+      current_page->SetFlags(first_page_->GetFlags(),
                              static_cast<uintptr_t>(Page::kCopyAllFlags));
       heap()->CreateFillerObjectAt(current_page->area_start(),
                                    static_cast<int>(current_page->area_size()),
@@ -2137,6 +2154,19 @@ bool SemiSpace::EnsureCurrentCapacity() {
     }
   }
   return true;
+}
+
+void SemiSpace::InsertAtTail(Page* page) {
+  if (last_page_) {
+    page->InsertAfter(last_page_);
+    last_page_ = page;
+  } else {
+    DCHECK(!first_page_);
+    page->set_prev_page(nullptr);
+    page->set_next_page(nullptr);
+    first_page_ = page;
+    last_page_ = page;
+  }
 }
 
 LinearAllocationArea LocalAllocationBuffer::Close() {
@@ -2399,7 +2429,7 @@ void NewSpace::Verify() {
       // At end of page, switch to next page.
       Page* page = Page::FromAllocationAreaAddress(current)->next_page();
       // Next page should be valid.
-      CHECK(!page->is_anchor());
+      CHECK(page);
       current = page->area_start();
     }
   }
@@ -2435,7 +2465,7 @@ void SemiSpace::TearDown() {
 
 bool SemiSpace::Commit() {
   DCHECK(!is_committed());
-  Page* current = anchor();
+  Page* current = nullptr;
   const int num_pages = static_cast<int>(current_capacity_ / Page::kPageSize);
   for (int pages_added = 0; pages_added < num_pages; pages_added++) {
     Page* new_page =
@@ -2445,7 +2475,7 @@ bool SemiSpace::Commit() {
       RewindPages(current, pages_added);
       return false;
     }
-    new_page->InsertAfter(current);
+    InsertAtTail(new_page);
     current = new_page;
   }
   Reset();
@@ -2464,8 +2494,9 @@ bool SemiSpace::Uncommit() {
     Page* p = *(it++);
     heap()->memory_allocator()->Free<MemoryAllocator::kPooledAndQueue>(p);
   }
-  anchor()->set_next_page(anchor());
-  anchor()->set_prev_page(anchor());
+  first_page_ = nullptr;
+  last_page_ = nullptr;
+  current_page_ = nullptr;
   AccountUncommitted(current_capacity_);
   committed_ = false;
   heap()->memory_allocator()->unmapper()->FreeQueuedChunks();
@@ -2492,8 +2523,8 @@ bool SemiSpace::GrowTo(size_t new_capacity) {
   const size_t delta = new_capacity - current_capacity_;
   DCHECK(IsAligned(delta, AllocatePageSize()));
   const int delta_pages = static_cast<int>(delta / Page::kPageSize);
-  Page* last_page = anchor()->prev_page();
-  DCHECK_NE(last_page, anchor());
+  Page* last_page = last_page_;
+  DCHECK_NE(last_page, nullptr);
   IncrementalMarking::NonAtomicMarkingState* marking_state =
       heap()->incremental_marking()->non_atomic_marking_state();
   for (int pages_added = 0; pages_added < delta_pages; pages_added++) {
@@ -2504,7 +2535,7 @@ bool SemiSpace::GrowTo(size_t new_capacity) {
       RewindPages(last_page, pages_added);
       return false;
     }
-    new_page->InsertAfter(last_page);
+    InsertAtTail(new_page);
     marking_state->ClearLiveness(new_page);
     // Duplicate the flags that was set on the old page.
     new_page->SetFlags(last_page->GetFlags(), Page::kCopyOnFlipFlagsMask);
@@ -2516,13 +2547,15 @@ bool SemiSpace::GrowTo(size_t new_capacity) {
 }
 
 void SemiSpace::RewindPages(Page* start, int num_pages) {
+  DCHECK_GT(num_pages, 0);
+  DCHECK(last_page_);
   Page* new_last_page = nullptr;
-  Page* last_page = start;
+  Page* last_page = last_page_;
   while (num_pages > 0) {
-    DCHECK_NE(last_page, anchor());
     new_last_page = last_page->prev_page();
-    last_page->prev_page()->set_next_page(last_page->next_page());
-    last_page->next_page()->set_prev_page(last_page->prev_page());
+    RemovePageFromList(last_page);
+    heap()->memory_allocator()->Free<MemoryAllocator::kPooledAndQueue>(
+        last_page);
     last_page = new_last_page;
     num_pages--;
   }
@@ -2536,13 +2569,11 @@ bool SemiSpace::ShrinkTo(size_t new_capacity) {
     const size_t delta = current_capacity_ - new_capacity;
     DCHECK(IsAligned(delta, AllocatePageSize()));
     int delta_pages = static_cast<int>(delta / Page::kPageSize);
-    Page* new_last_page;
-    Page* last_page;
+    Page* new_last_page = nullptr;
+    Page* last_page = last_page_;
     while (delta_pages > 0) {
-      last_page = anchor()->prev_page();
       new_last_page = last_page->prev_page();
-      new_last_page->set_next_page(anchor());
-      anchor()->set_prev_page(new_last_page);
+      RemovePageFromList(last_page);
       heap()->memory_allocator()->Free<MemoryAllocator::kPooledAndQueue>(
           last_page);
       delta_pages--;
@@ -2555,10 +2586,6 @@ bool SemiSpace::ShrinkTo(size_t new_capacity) {
 }
 
 void SemiSpace::FixPagesFlags(intptr_t flags, intptr_t mask) {
-  anchor_.set_owner(this);
-  anchor_.prev_page()->set_next_page(&anchor_);
-  anchor_.next_page()->set_prev_page(&anchor_);
-
   for (Page* page : *this) {
     page->set_owner(this);
     page->SetFlags(flags, mask);
@@ -2579,14 +2606,30 @@ void SemiSpace::FixPagesFlags(intptr_t flags, intptr_t mask) {
 
 
 void SemiSpace::Reset() {
-  DCHECK_NE(anchor_.next_page(), &anchor_);
-  current_page_ = anchor_.next_page();
+  DCHECK_NE(first_page_, nullptr);
+  DCHECK_NE(last_page_, nullptr);
+  current_page_ = first_page_;
   pages_used_ = 0;
 }
 
 void SemiSpace::RemovePage(Page* page) {
   if (current_page_ == page) {
-    current_page_ = page->prev_page();
+    if (page->prev_page()) {
+      current_page_ = page->prev_page();
+    } else {
+      current_page_ = page->next_page();
+    }
+  }
+  RemovePageFromList(page);
+}
+
+void SemiSpace::RemovePageFromList(Page* page) {
+  DCHECK_EQ(page->owner(), this);
+  if (last_page_ == page) {
+    last_page_ = page->prev_page();
+  }
+  if (first_page_ == page) {
+    first_page_ = page->next_page();
   }
   page->Unlink();
 }
@@ -2595,14 +2638,14 @@ void SemiSpace::PrependPage(Page* page) {
   page->SetFlags(current_page()->GetFlags(),
                  static_cast<uintptr_t>(Page::kCopyAllFlags));
   page->set_owner(this);
-  page->InsertAfter(anchor());
+  InsertAtTail(page);
   pages_used_++;
 }
 
 void SemiSpace::Swap(SemiSpace* from, SemiSpace* to) {
   // We won't be swapping semispaces without data in them.
-  DCHECK_NE(from->anchor_.next_page(), &from->anchor_);
-  DCHECK_NE(to->anchor_.next_page(), &to->anchor_);
+  DCHECK_NE(from->first_page_, nullptr);
+  DCHECK_NE(to->first_page_, nullptr);
 
   intptr_t saved_to_space_flags = to->current_page()->GetFlags();
 
@@ -2612,8 +2655,9 @@ void SemiSpace::Swap(SemiSpace* from, SemiSpace* to) {
   std::swap(from->minimum_capacity_, to->minimum_capacity_);
   std::swap(from->age_mark_, to->age_mark_);
   std::swap(from->committed_, to->committed_);
-  std::swap(from->anchor_, to->anchor_);
   std::swap(from->current_page_, to->current_page_);
+  std::swap(from->first_page_, to->first_page_);
+  std::swap(from->last_page_, to->last_page_);
 
   to->FixPagesFlags(saved_to_space_flags, Page::kCopyOnFlipFlagsMask);
   from->FixPagesFlags(0, 0);
@@ -2640,9 +2684,7 @@ void SemiSpace::Print() {}
 #ifdef VERIFY_HEAP
 void SemiSpace::Verify() {
   bool is_from_space = (id_ == kFromSpace);
-  Page* page = anchor_.next_page();
-  CHECK(anchor_.owner() == this);
-  while (page != &anchor_) {
+  for (Page* page : *this) {
     CHECK_EQ(page->owner(), this);
     CHECK(page->InNewSpace());
     CHECK(page->IsFlagSet(is_from_space ? MemoryChunk::IN_FROM_SPACE
@@ -2660,8 +2702,6 @@ void SemiSpace::Verify() {
             !page->IsFlagSet(MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING));
       }
     }
-    CHECK_EQ(page->prev_page()->next_page(), page);
-    page = page->next_page();
   }
 }
 #endif
@@ -2681,8 +2721,8 @@ void SemiSpace::AssertValidRange(Address start, Address end) {
   } else {
     while (page != end_page) {
       page = page->next_page();
-      DCHECK_NE(page, space->anchor());
     }
+    DCHECK(page);
   }
 }
 #endif
