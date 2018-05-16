@@ -598,6 +598,13 @@ CodeSpaceMemoryModificationScope::~CodeSpaceMemoryModificationScope() {
       page = page->next_page();
     }
   }
+  if (!code_ranges_.empty()) FlushICache();
+}
+
+void CodeSpaceMemoryModificationScope::Record(Code* code) {
+  CodeRange code_range = {code->raw_instruction_start(),
+                          code->raw_instruction_size()};
+  code_ranges_.push_back(code_range);
 }
 
 CodePageCollectionMemoryModificationScope::

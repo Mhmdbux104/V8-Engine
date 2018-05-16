@@ -5661,6 +5661,12 @@ const char* AllocationSpaceName(AllocationSpace space) {
   return nullptr;
 }
 
+void CodeSpaceMemoryModificationScope::FlushICache() const {
+  for (CodeRange const& range : code_ranges_) {
+    Assembler::FlushICache(range.start, range.size);
+  }
+}
+
 void VerifyPointersVisitor::VisitPointers(HeapObject* host, Object** start,
                                           Object** end) {
   VerifyPointers(host, reinterpret_cast<MaybeObject**>(start),

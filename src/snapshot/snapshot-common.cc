@@ -106,6 +106,7 @@ Code* Snapshot::DeserializeBuiltin(Isolate* isolate, int builtin_id) {
   BuiltinDeserializer builtin_deserializer(isolate, &builtin_snapshot_data);
   Code* code = builtin_deserializer.DeserializeBuiltin(builtin_id);
   DCHECK_EQ(code, isolate->builtins()->builtin(builtin_id));
+  code_allocation.Record(code);
 
   if (FLAG_profile_deserialization) {
     double ms = timer.Elapsed().InMillisecondsF();
@@ -186,6 +187,7 @@ Code* Snapshot::DeserializeHandler(Isolate* isolate,
   CodeSpaceMemoryModificationScope code_allocation(isolate->heap());
   BuiltinDeserializer builtin_deserializer(isolate, &builtin_snapshot_data);
   Code* code = builtin_deserializer.DeserializeHandler(bytecode, operand_scale);
+  code_allocation.Record(code);
 
   if (FLAG_profile_deserialization) {
     double ms = timer.Elapsed().InMillisecondsF();
