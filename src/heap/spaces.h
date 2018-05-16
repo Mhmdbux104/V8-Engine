@@ -303,12 +303,9 @@ class MemoryChunk {
     // triggering on the same page.
     COMPACTION_WAS_ABORTED_FOR_TESTING = 1u << 16,
 
-    // |ANCHOR|: Flag is set if page is an anchor.
-    ANCHOR = 1u << 17,
-
     // |SWEEP_TO_ITERATE|: The page requires sweeping using external markbits
     // to iterate the page.
-    SWEEP_TO_ITERATE = 1u << 18
+    SWEEP_TO_ITERATE = 1u << 17
   };
 
   using Flags = uintptr_t;
@@ -621,6 +618,7 @@ class MemoryChunk {
   bool IsPagedSpace() const;
 
   void InsertAfter(MemoryChunk* other);
+  void InsertBefore(MemoryChunk* other);
   void Unlink();
 
   // Emits a memory barrier. For TSAN builds the other thread needs to perform
@@ -779,10 +777,6 @@ class Page : public MemoryChunk {
 
   static Page* ConvertNewToOld(Page* old_page);
 
-  // Create a Page object that is only used as anchor for the doubly-linked
-  // list of real pages.
-  explicit Page(Space* owner) { InitializeAsAnchor(owner); }
-
   inline void MarkNeverAllocateForTesting();
   inline void MarkEvacuationCandidate();
   inline void ClearEvacuationCandidate();
@@ -830,8 +824,6 @@ class Page : public MemoryChunk {
     return categories_[type];
   }
 
-  bool is_anchor() { return IsFlagSet(Page::ANCHOR); }
-
   size_t wasted_memory() { return wasted_memory_; }
   void add_wasted_memory(size_t waste) { wasted_memory_ += waste; }
   size_t allocated_bytes() { return allocated_bytes_; }
@@ -862,8 +854,6 @@ class Page : public MemoryChunk {
 
  private:
   enum InitializationMode { kFreeMemory, kDoNotFreeMemory };
-
-  void InitializeAsAnchor(Space* owner);
 
   friend class MemoryAllocator;
 };
@@ -2196,9 +2186,6 @@ class V8_EXPORT_PRIVATE PagedSpace
 
   void RefineAllocatedBytesAfterSweeping(Page* page);
 
-  // The dummy page that anchors the linked list of pages.
-  Page* anchor() { return &anchor_; }
-
   Page* InitializePage(MemoryChunk* chunk, Executability executable);
   void ReleasePage(Page* page);
   // Adds the page to this space and returns the number of bytes added to the
@@ -2208,6 +2195,9 @@ class V8_EXPORT_PRIVATE PagedSpace
   // Remove a page if it has at least |size_in_bytes| bytes available that can
   // be used for allocation.
   Page* RemovePageSafe(int size_in_bytes);
+
+  void InsertPageAtTailOfList(Page* page);
+  void RemovePageFromList(Page* page);
 
   void SetReadAndExecutable();
   void SetReadAndWritable();
@@ -2234,8 +2224,8 @@ class V8_EXPORT_PRIVATE PagedSpace
   static void ResetCodeStatistics(Isolate* isolate);
 #endif
 
-  Page* FirstPage() { return anchor_.next_page(); }
-  Page* LastPage() { return anchor_.prev_page(); }
+  Page* first_page() { return first_page_; }
+  Page* last_page() { return last_page_; }
 
   bool CanExpand(size_t size);
 
@@ -2262,8 +2252,8 @@ class V8_EXPORT_PRIVATE PagedSpace
   inline void UnlinkFreeListCategories(Page* page);
   inline size_t RelinkFreeListCategories(Page* page);
 
-  iterator begin() { return iterator(anchor_.next_page()); }
-  iterator end() { return iterator(&anchor_); }
+  iterator begin() { return iterator(first_page_); }
+  iterator end() { return iterator(nullptr); }
 
   // Shrink immortal immovable pages of the space to be exactly the size needed
   // using the high water mark.
@@ -2294,7 +2284,7 @@ class V8_EXPORT_PRIVATE PagedSpace
   // smaller, initial pages.
   virtual bool snapshotable() { return true; }
 
-  bool HasPages() { return anchor_.next_page() != &anchor_; }
+  bool HasPages() { return first_page_ != nullptr; }
 
   // Cleans up the space, frees all pages in this space except those belonging
   // to the initial chunk, uncommits addresses in the initial chunk.
@@ -2346,8 +2336,8 @@ class V8_EXPORT_PRIVATE PagedSpace
   // Accounting information for this space.
   AllocationStats accounting_stats_;
 
-  // The dummy page that anchors the double linked list of pages.
-  Page anchor_;
+  Page* first_page_;
+  Page* last_page_;
 
   // The space's free list.
   FreeList free_list_;
@@ -2384,7 +2374,8 @@ class SemiSpace : public Space {
         age_mark_(kNullAddress),
         committed_(false),
         id_(semispace),
-        anchor_(this),
+        first_page_(nullptr),
+        last_page_(nullptr),
         current_page_(nullptr),
         pages_used_(0) {}
 
@@ -2411,18 +2402,23 @@ class SemiSpace : public Space {
 
   bool EnsureCurrentCapacity();
 
+  void InsertPageAtTailOfList(Page* new_page);
+  void InsertPageAtHeadOfList(Page* new_page);
+  void RemovePageFromList(Page* page);
+
   // Returns the start address of the first page of the space.
   Address space_start() {
-    DCHECK_NE(anchor_.next_page(), anchor());
-    return anchor_.next_page()->area_start();
+    DCHECK_NE(first_page_, nullptr);
+    return first_page_->area_start();
   }
 
-  Page* first_page() { return anchor_.next_page(); }
+  Page* first_page() { return first_page_; }
+  Page* last_page() { return last_page_; }
   Page* current_page() { return current_page_; }
   int pages_used() { return pages_used_; }
 
   // Returns one past the end address of the space.
-  Address space_end() { return anchor_.prev_page()->area_end(); }
+  Address space_end() { return last_page_->area_end(); }
 
   // Returns the start address of the current page of the space.
   Address page_low() { return current_page_->area_start(); }
@@ -2436,7 +2432,7 @@ class SemiSpace : public Space {
     // that we need to account for the next page already for this check as we
     // could potentially fill the whole page after advancing.
     const bool reached_max_pages = (pages_used_ + 1) == max_pages();
-    if (next_page == anchor() || reached_max_pages) {
+    if (next_page == nullptr || reached_max_pages) {
       return false;
     }
     current_page_ = next_page;
@@ -2447,8 +2443,8 @@ class SemiSpace : public Space {
   // Resets the space to using the first page.
   void Reset();
 
-  void RemovePage(Page* page);
   void PrependPage(Page* page);
+  void RemovePage(Page* page);
   Page* InitializePage(MemoryChunk* chunk, Executability executable);
 
   // Age mark accessors.
@@ -2482,8 +2478,8 @@ class SemiSpace : public Space {
     UNREACHABLE();
   }
 
-  iterator begin() { return iterator(anchor_.next_page()); }
-  iterator end() { return iterator(anchor()); }
+  iterator begin() { return iterator(first_page_); }
+  iterator end() { return iterator(nullptr); }
 
   std::unique_ptr<ObjectIterator> GetObjectIterator() override;
 
@@ -2503,9 +2499,8 @@ class SemiSpace : public Space {
 #endif
 
  private:
-  void RewindPages(Page* start, int num_pages);
+  void RewindPages(int num_pages);
 
-  inline Page* anchor() { return &anchor_; }
   inline int max_pages() {
     return static_cast<int>(current_capacity_ / Page::kPageSize);
   }
@@ -2529,8 +2524,14 @@ class SemiSpace : public Space {
   bool committed_;
   SemiSpaceId id_;
 
-  Page anchor_;
+  // first_page_ points to the first page in this space.
+  // last_page_ points to the last page in this space.
+  // The pages of a space are linked together in a doubly-linked list.
+  Page* first_page_;
+  Page* last_page_;
+
   Page* current_page_;
+
   int pages_used_;
 
   friend class NewSpace;
