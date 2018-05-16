@@ -111,6 +111,7 @@ var Node = {
   },
   setInputVisibility: function(i, v) {
     var edge = this.inputs[i];
+    console.log("setInputVisibility", edge, v);
     edge.visible = v;
     if (v) {
       if (!edge.source.visible) {
