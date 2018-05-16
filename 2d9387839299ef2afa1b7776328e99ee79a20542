@@ -59,6 +59,23 @@
     },
     {
       "key": {
+        "uuid": "a609973b_d198d02c",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-05-16T11:22:35Z",
+      "side": 1,
+      "message": "We should be able to simply always use this definition, if we don\u0027t want to rely on compiler vectors, right?",
+      "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a92a09ff_b26e85cf",
         "filename": "src/wasm/wasm-value.h",
         "patchSetId": 12
@@ -121,6 +138,24 @@
       "writtenOn": "2018-05-16T11:17:06Z",
       "side": 1,
       "message": "This looks confusing. I think we should again use \"uint8_t[16]\" here, and add a static_assert in the constructor that \"sizeof(bit_pattern_) \u003e\u003d sizeof(ctype)\".",
+      "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfb7e480_efcd71db",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-05-16T11:22:35Z",
+      "side": 1,
+      "message": "+1 to using uint8_t[16].",
+      "parentUuid": "5379d381_509bc1dd",
       "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
