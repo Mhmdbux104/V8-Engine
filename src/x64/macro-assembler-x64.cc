@@ -1103,6 +1103,12 @@ void MacroAssembler::Integer32ToSmi(Register dst, Register src) {
     movl(dst, src);
   }
   shlp(dst, Immediate(kSmiShift));
+  if (!SmiValuesAre32Bits()) {
+    DCHECK(SmiValuesAre31Bits());
+    DCHECK_EQ(kSmiShiftSize, 0);
+    // Sign extend to 64-bit.
+    movsxlq(dst, dst);
+  }
 }
 
 void TurboAssembler::SmiToInteger32(Register dst, Register src) {
@@ -1115,6 +1121,7 @@ void TurboAssembler::SmiToInteger32(Register dst, Register src) {
     shrp(dst, Immediate(kSmiShift));
   } else {
     DCHECK(SmiValuesAre31Bits());
+    DCHECK_EQ(kSmiShiftSize, 0);
     sarl(dst, Immediate(kSmiShift));
   }
 }
@@ -1124,6 +1131,7 @@ void TurboAssembler::SmiToInteger32(Register dst, Operand src) {
     movl(dst, Operand(src, kSmiShift / kBitsPerByte));
   } else {
     DCHECK(SmiValuesAre31Bits());
+    DCHECK_EQ(kSmiShiftSize, 0);
     movl(dst, src);
     sarl(dst, Immediate(kSmiShift));
   }
@@ -1183,6 +1191,7 @@ void MacroAssembler::SmiCompare(Operand dst, Smi* src) {
     cmpl(Operand(dst, kSmiShift / kBitsPerByte), Immediate(src->value()));
   } else {
     DCHECK(SmiValuesAre31Bits());
+    DCHECK_EQ(kSmiShiftSize, 0);
     cmpl(dst, Immediate(src));
   }
 }
@@ -1234,7 +1243,17 @@ void MacroAssembler::SmiAddConstant(Operand dst, Smi* constant) {
            Immediate(constant->value()));
     } else {
       DCHECK(SmiValuesAre31Bits());
-      addp(dst, Immediate(constant));
+      if (kPointerSize == kInt64Size) {
+        DCHECK_EQ(kSmiShiftSize, 0);
+        // Sign-extend value after addition
+        movl(kScratchRegister, dst);
+        addl(kScratchRegister, Immediate(constant));
+        movsxlq(kScratchRegister, kScratchRegister);
+        movq(dst, kScratchRegister);
+      } else {
+        DCHECK_EQ(kSmiShiftSize, 32);
+        addp(dst, Immediate(constant));
+      }
     }
   }
 }
@@ -1257,18 +1276,22 @@ SmiIndex MacroAssembler::SmiToIndex(Register dst,
     return SmiIndex(dst, times_1);
   } else {
     DCHECK(SmiValuesAre31Bits());
-    DCHECK(shift >= times_1 && shift <= (static_cast<int>(times_8) + 1));
     if (dst != src) {
       movp(dst, src);
     }
+    DCHECK_EQ(kSmiShiftSize, 0);
     // We have to sign extend the index register to 64-bit as the SMI might
     // be negative.
     movsxlq(dst, dst);
-    if (shift == times_1) {
-      sarq(dst, Immediate(kSmiShift));
-      return SmiIndex(dst, times_1);
+    if (shift < kSmiShift) {
+      sarq(dst, Immediate(kSmiShift - shift));
+    } else if (shift != kSmiShift) {
+      if (shift - kSmiShift <= static_cast<int>(times_8)) {
+        return SmiIndex(dst, static_cast<ScaleFactor>(shift - kSmiShift));
+      }
+      shlq(dst, Immediate(shift - kSmiShift));
     }
-    return SmiIndex(dst, static_cast<ScaleFactor>(shift - 1));
+    return SmiIndex(dst, times_1);
   }
 }
 

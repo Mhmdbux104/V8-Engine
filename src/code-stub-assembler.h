@@ -274,15 +274,20 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   TNode<Int32T> SmiToInt32(SloppyTNode<Smi> value);
 
   // Smi operations.
-#define SMI_ARITHMETIC_BINOP(SmiOpName, IntPtrOpName)                  \
-  TNode<Smi> SmiOpName(SloppyTNode<Smi> a, SloppyTNode<Smi> b) {       \
-    return BitcastWordToTaggedSigned(                                  \
-        IntPtrOpName(BitcastTaggedToWord(a), BitcastTaggedToWord(b))); \
+#define SMI_ARITHMETIC_BINOP(SmiOpName, IntPtrOpName, Int32OpName)      \
+  TNode<Smi> SmiOpName(SloppyTNode<Smi> a, SloppyTNode<Smi> b) {        \
+    if (Is64() && kIsSmiValueInLowerHalfWord) {                         \
+      return BitcastWordToTaggedSigned(ChangeInt32ToIntPtr(             \
+          Int32OpName(TruncateIntPtrToInt32(BitcastTaggedToWord(a)),    \
+                      TruncateIntPtrToInt32(BitcastTaggedToWord(b))))); \
+    }                                                                   \
+    return BitcastWordToTaggedSigned(                                   \
+        IntPtrOpName(BitcastTaggedToWord(a), BitcastTaggedToWord(b)));  \
   }
-  SMI_ARITHMETIC_BINOP(SmiAdd, IntPtrAdd)
-  SMI_ARITHMETIC_BINOP(SmiSub, IntPtrSub)
-  SMI_ARITHMETIC_BINOP(SmiAnd, WordAnd)
-  SMI_ARITHMETIC_BINOP(SmiOr, WordOr)
+  SMI_ARITHMETIC_BINOP(SmiAdd, IntPtrAdd, Int32Add)
+  SMI_ARITHMETIC_BINOP(SmiSub, IntPtrSub, Int32Sub)
+  SMI_ARITHMETIC_BINOP(SmiAnd, WordAnd, Word32And)
+  SMI_ARITHMETIC_BINOP(SmiOr, WordOr, Word32Or)
 #undef SMI_ARITHMETIC_BINOP
 
   TNode<Smi> TrySmiAdd(TNode<Smi> a, TNode<Smi> b, Label* if_overflow);
@@ -316,19 +321,26 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
     }
   }
 
-#define SMI_COMPARISON_OP(SmiOpName, IntPtrOpName)                       \
+#define SMI_COMPARISON_OP(SmiOpName, IntPtrOpName, Int32OpName)          \
   TNode<BoolT> SmiOpName(Node* a, Node* b) {                             \
+    if (Is64() && kIsSmiValueInLowerHalfWord) {                          \
+      return Int32OpName(TruncateIntPtrToInt32(BitcastTaggedToWord(a)),  \
+                         TruncateIntPtrToInt32(BitcastTaggedToWord(b))); \
+    }                                                                    \
     return IntPtrOpName(BitcastTaggedToWord(a), BitcastTaggedToWord(b)); \
   }
-  SMI_COMPARISON_OP(SmiEqual, WordEqual)
-  SMI_COMPARISON_OP(SmiNotEqual, WordNotEqual)
-  SMI_COMPARISON_OP(SmiAbove, UintPtrGreaterThan)
-  SMI_COMPARISON_OP(SmiAboveOrEqual, UintPtrGreaterThanOrEqual)
-  SMI_COMPARISON_OP(SmiBelow, UintPtrLessThan)
-  SMI_COMPARISON_OP(SmiLessThan, IntPtrLessThan)
-  SMI_COMPARISON_OP(SmiLessThanOrEqual, IntPtrLessThanOrEqual)
-  SMI_COMPARISON_OP(SmiGreaterThan, IntPtrGreaterThan)
-  SMI_COMPARISON_OP(SmiGreaterThanOrEqual, IntPtrGreaterThanOrEqual)
+  SMI_COMPARISON_OP(SmiEqual, WordEqual, Word32Equal)
+  SMI_COMPARISON_OP(SmiNotEqual, WordNotEqual, Word32NotEqual)
+  SMI_COMPARISON_OP(SmiAbove, UintPtrGreaterThan, Uint32GreaterThan)
+  SMI_COMPARISON_OP(SmiAboveOrEqual, UintPtrGreaterThanOrEqual,
+                    Uint32GreaterThanOrEqual)
+  SMI_COMPARISON_OP(SmiBelow, UintPtrLessThan, Uint32LessThan)
+  SMI_COMPARISON_OP(SmiLessThan, IntPtrLessThan, Int32LessThan)
+  SMI_COMPARISON_OP(SmiLessThanOrEqual, IntPtrLessThanOrEqual,
+                    Int32LessThanOrEqual)
+  SMI_COMPARISON_OP(SmiGreaterThan, IntPtrGreaterThan, Int32GreaterThan)
+  SMI_COMPARISON_OP(SmiGreaterThanOrEqual, IntPtrGreaterThanOrEqual,
+                    Int32GreaterThanOrEqual)
 #undef SMI_COMPARISON_OP
   TNode<Smi> SmiMax(SloppyTNode<Smi> a, SloppyTNode<Smi> b);
   TNode<Smi> SmiMin(SloppyTNode<Smi> a, SloppyTNode<Smi> b);

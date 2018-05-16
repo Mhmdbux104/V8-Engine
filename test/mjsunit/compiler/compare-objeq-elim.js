@@ -69,8 +69,10 @@ function test(f, a, b) {
   f(b, b);
   f(c, c);
 
-  %OptimizeFunctionOnNextCall(f)
+  %OptimizeFunctionOnNextCall(f);
 
+  f(a, a);
+  f(b, b);
   assertEquals(a.x, f(a, a));
   assertEquals(b.x, f(b, b));
 }

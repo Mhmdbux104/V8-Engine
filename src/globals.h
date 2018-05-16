@@ -400,8 +400,20 @@ inline std::ostream& operator<<(std::ostream& os,
   UNREACHABLE();
 }
 
+static_assert(kSmiValueSize <= 32, "Unsupported Smi tagging scheme");
+// Smi sign bit must be at least half-word aligned so we can use sign
+// extension instructions without additional shifts.
+static_assert((kSmiValueSize + kSmiShiftSize + kSmiTagSize) %
+                      (kBitsPerPointer / 2) ==
+                  0,
+              "Unsupported Smi tagging scheme");
+
+constexpr bool kIsSmiValueInLowerHalfWord =
+    (kSmiValueSize + kSmiShiftSize + kSmiTagSize) == kBitsPerPointer / 2;
+
 // Mask for the sign bit in a smi.
-constexpr intptr_t kSmiSignMask = kIntptrSignBit;
+constexpr intptr_t kSmiSignMask = static_cast<intptr_t>(
+    uintptr_t{1} << (kSmiValueSize + kSmiShiftSize + kSmiTagSize - 1));
 
 constexpr int kObjectAlignmentBits = kPointerSizeLog2;
 constexpr intptr_t kObjectAlignment = 1 << kObjectAlignmentBits;
