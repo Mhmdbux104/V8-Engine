@@ -19,6 +19,12 @@ function PrintError(name, error) {
 }
 
 
+function createSuiteWithWarmup( name, count, fn) {
+  new BenchmarkSuite(name, [count], [
+    new Benchmark(name, true, false, 0, fn),
+  ]);
+}
+
 BenchmarkSuite.config.doWarmup = undefined;
 BenchmarkSuite.config.doDeterministic = undefined;
 
