@@ -2585,8 +2585,18 @@ class CodeSpaceMemoryModificationScope {
   explicit inline CodeSpaceMemoryModificationScope(Heap* heap);
   inline ~CodeSpaceMemoryModificationScope();
 
+  // Record a modified Code object to properly flush the instruction cache once
+  // we mark the related memory region as executable again.
+  inline void Record(Code* code);
+
  private:
+  void FlushICache() const;
+  struct CodeRange {
+    Address start;
+    int size;
+  };
   Heap* heap_;
+  std::vector<CodeRange> code_ranges_;
 };
 
 // The CodePageCollectionMemoryModificationScope can only be used by the main

@@ -197,7 +197,7 @@ HEAP_TEST(TestNewSpaceRefsInCopiedCode) {
 
   Handle<Code> copy;
   {
-    CodeSpaceMemoryModificationScope modification_scope(isolate->heap());
+    CodeSpaceMemoryModificationScope modification_scope(isolate->heap(), code);
     copy = factory->CopyCode(code);
   }
 

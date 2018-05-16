@@ -2881,6 +2881,7 @@ void CreateOffHeapTrampolines(Isolate* isolate) {
     Address instruction_start = d.InstructionStartOfBuiltin(i);
     Handle<Code> trampoline = isolate->factory()->NewOffHeapTrampolineFor(
         builtins->builtin_handle(i), instruction_start);
+    code_allocation.Record(*trampoline);
 
     // Note that references to the old, on-heap code objects may still exist on
     // the heap. This is fine for the sake of serialization, as serialization
@@ -3082,6 +3083,11 @@ bool Isolate::Init(StartupDeserializer* des) {
 
     heap_.NotifyDeserializationComplete();
   }
+
+  // Flush the instruction cache for the entire code-space. Must happen after
+  // builtins deserialization and marking code pages executable again.
+  if (!create_heap_objects) des->FlushICacheForNewIsolate();
+
   delete setup_delegate_;
   setup_delegate_ = nullptr;
 
