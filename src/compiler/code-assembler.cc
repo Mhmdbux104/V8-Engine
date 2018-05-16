@@ -516,20 +516,20 @@ void CodeAssembler::Bind(Label* label, AssemblerDebugInfo debug_info) {
 }
 #endif  // DEBUG
 
-Node* CodeAssembler::LoadFramePointer() {
-  return raw_assembler()->LoadFramePointer();
+TNode<RawPtrT> CodeAssembler::LoadFramePointer() {
+  return UncheckedCast<RawPtrT>(raw_assembler()->LoadFramePointer());
 }
 
-Node* CodeAssembler::LoadParentFramePointer() {
-  return raw_assembler()->LoadParentFramePointer();
+TNode<RawPtrT> CodeAssembler::LoadParentFramePointer() {
+  return UncheckedCast<RawPtrT>(raw_assembler()->LoadParentFramePointer());
 }
 
 TNode<IntPtrT> CodeAssembler::LoadRootsPointer() {
   return UncheckedCast<IntPtrT>(raw_assembler()->LoadRootsPointer());
 }
 
-Node* CodeAssembler::LoadStackPointer() {
-  return raw_assembler()->LoadStackPointer();
+TNode<RawPtrT> CodeAssembler::LoadStackPointer() {
+  return UncheckedCast<RawPtrT>(raw_assembler()->LoadStackPointer());
 }
 
 TNode<Object> CodeAssembler::TaggedPoisonOnSpeculation(
@@ -1160,9 +1160,9 @@ REPEAT_1_TO_7(INSTANTIATE, SloppyTNode<Object>)
 #undef INSTANTIATE
 
 template <class... TArgs>
-Node* CodeAssembler::CallStubR(const CallInterfaceDescriptor& descriptor,
-                               size_t result_size, Node* target, Node* context,
-                               TArgs... args) {
+Node* CodeAssembler::CallStubRImpl(const CallInterfaceDescriptor& descriptor,
+                                   size_t result_size, Node* target,
+                                   Node* context, TArgs... args) {
   Node* nodes[] = {target, args..., context};
   int input_count = arraysize(nodes);
   if (context == nullptr) --input_count;
@@ -1170,9 +1170,9 @@ Node* CodeAssembler::CallStubR(const CallInterfaceDescriptor& descriptor,
                    context != nullptr);
 }
 
-// Instantiate CallStubR() for argument counts used by CSA-generated code.
-#define INSTANTIATE(...)                                     \
-  template V8_EXPORT_PRIVATE Node* CodeAssembler::CallStubR( \
+// Instantiate CallStubRImpl() for argument counts used by CSA-generated code.
+#define INSTANTIATE(...)                                         \
+  template V8_EXPORT_PRIVATE Node* CodeAssembler::CallStubRImpl( \
       const CallInterfaceDescriptor& descriptor, size_t, Node*, __VA_ARGS__);
 REPEAT_1_TO_11(INSTANTIATE, Node*)
 #undef INSTANTIATE
@@ -1225,7 +1225,7 @@ REPEAT_1_TO_12(INSTANTIATE, Node*)
 #undef INSTANTIATE
 
 template <class... TArgs>
-Node* CodeAssembler::TailCallStubThenBytecodeDispatch(
+Node* CodeAssembler::TailCallStubThenBytecodeDispatchImpl(
     const CallInterfaceDescriptor& descriptor, Node* target, Node* context,
     TArgs... args) {
   DCHECK_LE(descriptor.GetParameterCount(), sizeof...(args));
@@ -1242,17 +1242,17 @@ Node* CodeAssembler::TailCallStubThenBytecodeDispatch(
   return raw_assembler()->TailCallN(call_descriptor, arraysize(nodes), nodes);
 }
 
-// Instantiate TailCallJSAndBytecodeDispatch() for argument counts used by
-// CSA-generated code
-#define INSTANTIATE(...)                           \
-  template V8_EXPORT_PRIVATE Node*                 \
-  CodeAssembler::TailCallStubThenBytecodeDispatch( \
+// Instantiate TailCallStubThenBytecodeDispatchImpl() for argument counts used
+// by CSA-generated code
+#define INSTANTIATE(...)                               \
+  template V8_EXPORT_PRIVATE Node*                     \
+  CodeAssembler::TailCallStubThenBytecodeDispatchImpl( \
       const CallInterfaceDescriptor&, Node*, Node*, Node*, __VA_ARGS__);
 REPEAT_1_TO_7(INSTANTIATE, Node*)
 #undef INSTANTIATE
 
 template <class... TArgs>
-Node* CodeAssembler::TailCallBytecodeDispatch(
+Node* CodeAssembler::TailCallBytecodeDispatchImpl(
     const CallInterfaceDescriptor& descriptor, Node* target, TArgs... args) {
   DCHECK_EQ(descriptor.GetParameterCount(), sizeof...(args));
   auto call_descriptor = Linkage::GetBytecodeDispatchCallDescriptor(
@@ -1263,9 +1263,9 @@ Node* CodeAssembler::TailCallBytecodeDispatch(
   return raw_assembler()->TailCallN(call_descriptor, arraysize(nodes), nodes);
 }
 
-// Instantiate TailCallBytecodeDispatch() for argument counts used by
+// Instantiate TailCallBytecodeDispatchImpl() for argument counts used by
 // CSA-generated code
-template V8_EXPORT_PRIVATE Node* CodeAssembler::TailCallBytecodeDispatch(
+template V8_EXPORT_PRIVATE Node* CodeAssembler::TailCallBytecodeDispatchImpl(
     const CallInterfaceDescriptor& descriptor, Node* target, Node*, Node*,
     Node*, Node*);
 
@@ -1571,12 +1571,12 @@ void CodeAssemblerLabel::MergeVariables() {
       } else {
         auto i = variable_merges_.find(var);
         if (i != variable_merges_.end()) {
-          // If the following assert fires, then you've declared a variable that
-          // has the same bound value along all paths up until the point you
-          // bound this label, but then later merged a path with a new value for
-          // the variable after the label bind (it's not possible to add phis to
-          // the bound label after the fact, just make sure to list the variable
-          // in the label's constructor's list of merged variables).
+// If the following assert fires, then you've declared a variable that
+// has the same bound value along all paths up until the point you
+// bound this label, but then later merged a path with a new value for
+// the variable after the label bind (it's not possible to add phis to
+// the bound label after the fact, just make sure to list the variable
+// in the label's constructor's list of merged variables).
 #if DEBUG
           if (find_if(i->second.begin(), i->second.end(),
                       [node](Node* e) -> bool { return node != e; }) !=
@@ -1690,15 +1690,15 @@ Smi* CheckObjectType(Object* value, Smi* type, String* location) {
 #ifdef DEBUG
   const char* expected;
   switch (static_cast<ObjectType>(type->value())) {
-#define TYPE_CASE(Name)                            \
-  case ObjectType::k##Name:                        \
-    if (value->Is##Name()) return Smi::FromInt(0); \
-    expected = #Name;                              \
+#define TYPE_CASE(Name)                       \
+  case ObjectType::k##Name:                   \
+    if (value->Is##Name()) return Smi::kZero; \
+    expected = #Name;                         \
     break;
-#define TYPE_STRUCT_CASE(NAME, Name, name)         \
-  case ObjectType::k##Name:                        \
-    if (value->Is##Name()) return Smi::FromInt(0); \
-    expected = #Name;                              \
+#define TYPE_STRUCT_CASE(NAME, Name, name)    \
+  case ObjectType::k##Name:                   \
+    if (value->Is##Name()) return Smi::kZero; \
+    expected = #Name;                         \
     break;
 
     TYPE_CASE(Object)
