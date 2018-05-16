@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91c8d374_1dd0689d",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-16T10:48:07Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 322,
+        "startChar": 43,
+        "endLine": 322,
+        "endChar": 52
+      },
+      "revId": "a22aff2b866af5c5eda04f8a53141c3baca41931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bbdfab9_915274f0",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-16T10:48:07Z",
+      "side": 1,
+      "message": "The \"minimal\" type needed here would be a std::unique_ptr\u003cbyte[]\u003e.",
+      "revId": "a22aff2b866af5c5eda04f8a53141c3baca41931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cb5abee_e6be4a4f",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-16T10:48:07Z",
+      "side": 1,
+      "message": "Can we only do this for platforms which require alignment?",
+      "revId": "a22aff2b866af5c5eda04f8a53141c3baca41931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
