@@ -22,6 +22,8 @@ std::string DashifyString(const std::string& underscore_string);
 void ReplaceFileContentsIfDifferent(const std::string& file_path,
                                     const std::string& contents);
 
+std::string CurrentPositionAsString();
+
 }  // namespace torque
 }  // namespace internal
 }  // namespace v8

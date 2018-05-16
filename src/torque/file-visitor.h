@@ -25,11 +25,10 @@ class FileVisitor {
         declarations_(global_context.declarations()),
         module_(global_context.GetDefaultModule()) {}
 
-  TypeVector GetTypeVector(SourcePosition pos,
-                           const std::vector<std::string>& v) {
+  TypeVector GetTypeVector(const std::vector<std::string>& v) {
     TypeVector result;
     for (const std::string& s : v) {
-      result.push_back(declarations()->LookupType(pos, s));
+      result.push_back(declarations()->LookupType(s));
     }
     return result;
   }
@@ -53,14 +52,10 @@ class FileVisitor {
     return std::string("p_") + name;
   }
 
-  std::string PositionAsString(SourcePosition pos) {
-    return global_context_.ast()->source_file_map()->PositionAsString(pos);
-  }
-
-  Callable* LookupCall(SourcePosition pos, const std::string& name,
+  Callable* LookupCall(const std::string& name,
                        const TypeVector& parameter_types);
 
-  Signature MakeSignature(SourcePosition pos, const ParameterList& parameters,
+  Signature MakeSignature(const ParameterList& parameters,
                           const std::string& return_type,
                           const LabelAndTypesVector& labels);
 

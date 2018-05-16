@@ -10,27 +10,25 @@ namespace v8 {
 namespace internal {
 namespace torque {
 
-Signature FileVisitor::MakeSignature(SourcePosition pos,
-                                     const ParameterList& parameters,
+Signature FileVisitor::MakeSignature(const ParameterList& parameters,
                                      const std::string& return_type,
                                      const LabelAndTypesVector& labels) {
   LabelDeclarationVector definition_vector;
   for (auto label : labels) {
-    LabelDeclaration def = {label.name, GetTypeVector(pos, label.types)};
+    LabelDeclaration def = {label.name, GetTypeVector(label.types)};
     definition_vector.push_back(def);
   }
-  Signature result{
-      parameters.names,
-      {GetTypeVector(pos, parameters.types), parameters.has_varargs},
-      declarations()->LookupType(pos, return_type),
-      definition_vector};
+  Signature result{parameters.names,
+                   {GetTypeVector(parameters.types), parameters.has_varargs},
+                   declarations()->LookupType(return_type),
+                   definition_vector};
   return result;
 }
 
-Callable* FileVisitor::LookupCall(SourcePosition pos, const std::string& name,
+Callable* FileVisitor::LookupCall(const std::string& name,
                                   const TypeVector& parameter_types) {
   Callable* result = nullptr;
-  Declarable* declarable = declarations()->Lookup(pos, name);
+  Declarable* declarable = declarations()->Lookup(name);
   if (declarable->IsBuiltin()) {
     result = Builtin::cast(declarable);
   } else if (declarable->IsRuntimeFunction()) {
@@ -43,8 +41,7 @@ Callable* FileVisitor::LookupCall(SourcePosition pos, const std::string& name,
           std::stringstream stream;
           stream << "multiple matching matching parameter list for macro "
                  << name << ": (" << parameter_types << ") and ("
-                 << result->signature().parameter_types << ") at "
-                 << PositionAsString(pos);
+                 << result->signature().parameter_types << ")";
           ReportError(stream.str());
         }
         result = m;
@@ -53,8 +50,7 @@ Callable* FileVisitor::LookupCall(SourcePosition pos, const std::string& name,
     if (result == nullptr) {
       std::stringstream stream;
       stream << "no matching matching parameter list for macro " << name
-             << ": call parameters were (" << parameter_types << ") at "
-             << PositionAsString(pos);
+             << ": call parameters were (" << parameter_types << ")";
       ReportError(stream.str());
     }
   }
