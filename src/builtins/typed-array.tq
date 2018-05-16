@@ -14,8 +14,6 @@ module typed_array {
   extern builtin TypedArrayStoreElementFromTagged(
       Context, JSTypedArray, Smi, Smi, Object);
 
-  extern macro NumberIsNaN(Number): bool;
-
   macro CallCompareWithDetachedCheck(
       context: Context, array: JSTypedArray, comparefn: Callable, a: Object,
       b: Object): Number labels Detached {

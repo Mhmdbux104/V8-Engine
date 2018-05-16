@@ -500,4 +500,314 @@ module array {
           context, kCalledOnNullOrUndefined, 'Array.prototype.forEach');
     }
   }
+
+  macro Load<T: type>(context: Context, obj: Object, index: Smi): Object labels Bailout {
+    return GetProperty(context, obj, index);
+  }
+
+  Load<FixedArray>(context: Context, obj: Object, index: Smi): Object labels Bailout {
+    let a: JSArray = cast<JSArray>(obj) otherwise Bailout;
+    let elements: FixedArray = cast<FixedArray>(a.elements) otherwise Bailout;
+    let result: Object = elements[index];
+    if (IsTheHole(result)) goto Bailout;
+    return result;
+  }
+
+  Load<FixedDoubleArray>(context: Context, obj: Object, index: Smi): Object labels Bailout {
+    let a: JSArray = cast<JSArray>(obj) otherwise Bailout;
+    let elements: FixedDoubleArray = cast<FixedDoubleArray>(a.elements) otherwise Bailout;
+    let value: float64 = LoadDoubleWithHoleCheck(elements, index) otherwise Bailout;
+    return AllocateHeapNumberWithValue(value);
+  }
+
+  macro Store<T: type>(context: Context, obj: Object, index: Smi, value: Object) labels Bailout {
+    SetProperty(context, obj, index, value, strict);
+  }
+
+  Store<FixedArray>(context: Context, obj: Object, index: Smi, value: Object) labels Bailout {
+    let a: JSArray = cast<JSArray>(obj) otherwise Bailout;
+    let elements: FixedArray = cast<FixedArray>(a.elements) otherwise Bailout;
+    elements[index] = value;
+  }
+
+  Store<FixedDoubleArray>(context: Context, obj: Object, index: Smi, value: Object) labels Bailout {
+    let a: JSArray = cast<JSArray>(obj) otherwise Bailout;
+    let elements: FixedDoubleArray = cast<FixedDoubleArray>(a.elements) otherwise Bailout;
+    let val: float64 = Float64SilenceNaN(convert<float64>(value));
+    StoreFixedDoubleArrayElementSmi(elements, index, val);
+  }
+
+  macro SortCompareDefault<T: type>(context: Context, obj: Object, orig_map: Object, orig_length: Number, x: Object, y: Object): Number labels Bailout {
+    if (TaggedIsSmi(x) && TaggedIsSmi(y)) {
+      return SmiLexicographicCompare(context, x, y);
+    }
+
+    // 5. Let xString be ? ToString(x).
+    let xString: String = ToString_Inline(context, x);
+    EnsureFastPath<T>(context, obj, orig_map, orig_length) otherwise Bailout;
+
+    // 6. Let yString be ? ToString(y).
+    let yString: String = ToString_Inline(context, y);
+    EnsureFastPath<T>(context, obj, orig_map, orig_length) otherwise Bailout;
+
+    // 7. Let xSmaller be the result of performing
+    //    Abstract Relational Comparison xString < yString.
+    // 8. If xSmaller is true, return -1.
+    if (StringLessThan(context, xString, yString) == True) return -1;
+
+    // 9. Let ySmaller be the result of performing
+    //    Abstract Relational Comparison yString < xString.
+    // 10. If ySmaller is true, return 1.
+    if (StringLessThan(context, yString, xString) == True) return 1;
+
+    // 11. Return +0.
+    return 0;
+  }
+
+  macro SortCompare<T: type>(
+      context: Context, obj: Object, orig_map: Object, orig_length: Number, comparefn: Object, x: Object, y: Object): Number labels Bailout{
+    // 4. If comparefn is not undefined, then.
+    if (comparefn != Undefined) {
+      try {
+        let cmpfn: Callable = cast<Callable>(comparefn) otherwise CastError;
+        EnsureFastPath<T>(context, obj, orig_map, orig_length) otherwise Bailout;
+
+        // a. Let v be ? ToNumber(? Call(comparefn, undefined, x, y)).
+        let v: Number =
+            ToNumber_Inline(context, Call(context, cmpfn, Undefined, x, y));
+        EnsureFastPath<T>(context, obj, orig_map, orig_length) otherwise Bailout;
+
+        // b. If v is NaN, return +0.
+        if (NumberIsNaN(v)) return 0;
+
+        // c. return v.
+        return v;
+      }
+      label CastError {
+        unreachable;
+      }
+    }
+
+    return SortCompareDefault<T>(context, obj, orig_map, orig_length, x, y) otherwise Bailout;
+  }
+
+  macro EnsureFastPath<T: type>(context: Context, obj: Object, orig_map: Object, orig_length: Number): void labels Bailout {
+    // Do nothing.
+  }
+
+  macro EnsureFastPathNonGeneric(context: Context, obj: Object, orig_map: Object, orig_length: Number): void labels Bailout {
+    let a: JSArray = cast<JSArray>(obj) otherwise Bailout;
+    let map: Map = a.map;
+    if (map != orig_map) goto Bailout;
+
+    let l1: float64 = convert<float64>(a.length);
+    let l2: float64 = convert<float64>(orig_length);
+
+    if (!(l1 == l2)) goto Bailout;
+  }
+
+  EnsureFastPath<FixedArray>(context: Context, obj: Object, orig_map: Object, orig_length: Number): void labels Bailout {
+    EnsureFastPathNonGeneric(context, obj, orig_map, orig_length) otherwise Bailout;
+  }
+
+  EnsureFastPath<FixedDoubleArray>(context: Context, obj: Object, orig_map: Object, orig_length: Number): void labels Bailout {
+    EnsureFastPathNonGeneric(context, obj, orig_map, orig_length) otherwise Bailout;
+  }
+
+  macro CallSortCompare<T: type>(context: Context, obj: Object, orig_map: Object, orig_length: Number, comparefn: Object, x: Object, y: Object): Number labels Bailout {
+    return SortCompare<T>(context, obj, orig_map, orig_length, comparefn, x, y) otherwise Bailout;
+  }
+
+  // InsertionSort is used for smaller arrays.
+  macro ArrayInsertionSort<T: type>(
+      context: Context, obj: Object, orig_map: Object, orig_length: Number, from_arg: Smi, to_arg: Smi,
+      comparefn: Object) labels Bailout {
+    let from: Smi = from_arg;
+    let to: Smi = to_arg;
+
+    for (let i: Smi = from + 1; i < to; ++i) {
+      let element: Object = Load<T>(context, obj, i) otherwise Bailout;
+      let j: Smi = i - 1;
+      for (; j >= from; --j) {
+        let tmp: Object = Load<T>(context, obj, j) otherwise Bailout;
+        let order: Number = CallSortCompare<T>(context, obj, orig_map, orig_length, comparefn, tmp, element) otherwise Bailout;
+        if (order > 0) {
+          Store<T>(context, obj, j + 1, tmp) otherwise Bailout;
+        } else {
+          break;
+        }
+      }
+      Store<T>(context, obj, j + 1, element) otherwise Bailout;
+    }
+  }
+
+  macro ArrayQuickSortImpl<T: type>(
+      context: Context, obj: Object, orig_map: Object, orig_length: Number, from_arg: Smi, to_arg: Smi,
+      comparefn: Object) labels Bailout {
+    let from: Smi = from_arg;
+    let to: Smi = to_arg;
+
+    while (to - from > 1) {
+      if (to - from <= 10) {
+        // TODO(szuend): Investigate InsertionSort removal.
+        //               Currently it does not make any difference when the
+        //               benchmarks are run locally.
+        ArrayInsertionSort<T>(context, obj, orig_map, orig_length, from, to, comparefn) otherwise Bailout;
+        break;
+      }
+
+      // TODO(szuend): Check if a more involved third_index calculation is
+      //               worth it for very large arrays.
+      let third_index: Smi = from + ((to - from) >>> 1);
+
+      // Find a pivot as the median of first, last and middle element.
+      let v0: Object = Load<T>(context, obj, from) otherwise Bailout;
+      let v1: Object = Load<T>(context, obj, to - 1) otherwise Bailout;
+      let v2: Object = Load<T>(context, obj, third_index) otherwise Bailout;
+
+      let c01: Number = CallSortCompare<T>(context, obj, orig_map, orig_length, comparefn, v0, v1) otherwise Bailout;
+      if (c01 > 0) {
+        // v1 < v0, so swap them.
+        let tmp: Object = v0;
+        v0 = v1;
+        v1 = tmp;
+      }
+      // v0 <= v1.
+      let c02: Number = CallSortCompare<T>(context, obj, orig_map, orig_length, comparefn, v0, v2) otherwise Bailout;
+      if (c02 >= 0) {
+        // v2 <= v0 <= v1.
+        let tmp: Object = v0;
+        v0 = v2;
+        v2 = v1;
+        v1 = tmp;
+      } else {
+        // v0 <= v1 && v0 < v2.
+        let c12: Number = CallSortCompare<T>(context, obj, orig_map, orig_length, comparefn, v1, v2) otherwise Bailout;
+        if (c12 > 0) {
+          // v0 <= v2 < v1.
+          let tmp: Object = v1;
+          v1 = v2;
+          v2 = tmp;
+        }
+      }
+
+      // v0 <= v1 <= v2.
+      Store<T>(context, obj, from, v0) otherwise Bailout;
+      Store<T>(context, obj, to - 1, v2) otherwise Bailout;
+
+      let pivot: Object = v1;
+      let low_end: Smi = from + 1;   // Upper bound of elems lower than pivot.
+      let high_start: Smi = to - 1;  // Lower bound of elems greater than pivot.
+
+      let low_end_value: Object = Load<T>(context, obj, low_end) otherwise Bailout;
+      Store<T>(context, obj, third_index, low_end_value) otherwise Bailout;
+      Store<T>(context, obj, low_end, pivot) otherwise Bailout;
+
+      // From low_end to idx are elements equal to pivot.
+      // From idx to high_start are elements that haven"t been compared yet.
+      for (let idx: Smi = low_end + 1; idx < high_start; idx++) {
+        let element: Object = Load<T>(context, obj, idx) otherwise Bailout;
+        let order: Number = CallSortCompare<T>(context, obj, orig_map, orig_length, comparefn, element, pivot) otherwise Bailout;
+
+        if (order < 0) {
+          low_end_value = Load<T>(context, obj, low_end) otherwise Bailout;
+          Store<T>(context, obj, idx, low_end_value) otherwise Bailout;
+          Store<T>(context, obj, low_end, element) otherwise Bailout;
+          low_end++;
+        } else if (order > 0) {
+          let break_for: bool = false;
+
+          while (order > 0) {
+            high_start--;
+            if (high_start == idx) {
+              break_for = true;
+              break;
+            }
+
+            let top_elem: Object = Load<T>(context, obj, high_start) otherwise Bailout;
+            order = CallSortCompare<T>(context, obj, orig_map, orig_length, comparefn, top_elem, pivot) otherwise Bailout;
+          }
+
+          if (break_for) {
+            break;
+          }
+
+          let high_start_value: Object = Load<T>(context, obj, high_start) otherwise Bailout;
+          Store<T>(context, obj, idx, high_start_value) otherwise Bailout;
+          Store<T>(context, obj, high_start, element) otherwise Bailout;
+
+          if (order < 0) {
+            element = Load<T>(context, obj, idx) otherwise Bailout;
+
+            low_end_value = Load<T>(context, obj, low_end) otherwise Bailout;
+            Store<T>(context, obj, idx, low_end_value) otherwise Bailout;
+            Store<T>(context, obj, low_end, element) otherwise Bailout;
+            low_end++;
+          }
+        }
+      }
+
+      if ((to - high_start) < (low_end - from)) {
+        ArrayQuickSort<T>(context, obj, orig_map, orig_length, high_start, to, comparefn);
+        to = low_end;
+      } else {
+        ArrayQuickSort<T>(context, obj, orig_map, orig_length, from, low_end, comparefn);
+        from = high_start;
+      }
+    }
+  }
+
+  // TODO(szuend): Should the call to <Object> jumpt to the label, we end up in
+  //               an endless loop. Fix that.
+  builtin ArrayQuickSort<T: type>(
+      context: Context, obj: Object, orig_map: Object, orig_length: Number, from: Smi, to: Smi, comparefn: Object): Object {
+    try {
+      ArrayQuickSortImpl<T>(context, obj, orig_map, orig_length, from, to, comparefn) otherwise slow;
+    }
+    label slow {
+      ArrayQuickSort<Object>(context, obj, orig_map, orig_length, from, to, comparefn);
+    }
+    return obj;
+  }
+
+  extern runtime PrepareElementsForSort(Context, Object, Number): Smi;
+
+  // https://tc39.github.io/ecma262/#sec-array.prototype.sort
+  javascript builtin ArrayPrototypeSort(
+      context: Context, receiver: Object, ...arguments): Object {
+    // 1. If comparefn is not undefined and IsCallable(comparefn) is false,
+    //    throw a TypeError exception.
+    let comparefn_obj: Object = arguments.length > 0 ? arguments[0] : Undefined;
+    if (comparefn_obj != Undefined && !TaggedIsCallable(comparefn_obj)) {
+      ThrowTypeError(context, kBadSortComparisonFunction, comparefn_obj);
+    }
+
+    // 2. Let obj be ? ToObject(this value).
+    let obj: Object = ToObject(context, receiver);
+
+    // 3. Let len be ? ToLength(? Get(obj, "length")).
+    let len: Number =
+        ToLength_Inline(context, GetProperty(context, obj, 'length'));
+
+    let numNonUndefined: Smi = PrepareElementsForSort(context, obj, len);
+
+    try {
+      let a: JSArray = cast<JSArray>(obj) otherwise slow;
+      let map: Map = a.map;
+
+      let elementsKind: ElementsKind = map.elements_kind;
+      if (!IsFastElementsKind(elementsKind)) goto slow;
+
+      if (IsElementsKindGreaterThan(elementsKind, HOLEY_ELEMENTS)) {
+        ArrayQuickSort<FixedDoubleArray>(context, obj, map, len, 0, numNonUndefined, comparefn_obj);
+      } else {
+        ArrayQuickSort<FixedArray>(context, obj, map, len, 0, numNonUndefined, comparefn_obj);
+      }
+    }
+    label slow {
+      ArrayQuickSort<Object>(context, obj, Undefined, len, 0, numNonUndefined, comparefn_obj);
+    }
+
+    return receiver;
+  }
 }
