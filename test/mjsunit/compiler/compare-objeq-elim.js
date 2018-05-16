@@ -59,7 +59,7 @@ function F4(a, b) {
   else return b.x;
 }
 
-%NeverOptimizeFunction(test);
+//%NeverOptimizeFunction(test);
 
 function test(f, a, b) {
   f(a, a);
@@ -69,17 +69,19 @@ function test(f, a, b) {
   f(b, b);
   f(c, c);
 
-  %OptimizeFunctionOnNextCall(f)
+//  %OptimizeFunctionOnNextCall(f);
 
-  assertEquals(a.x, f(a, a));
-  assertEquals(b.x, f(b, b));
+  f(a, a);
+  f(b, b);
+//  assertEquals(a.x, f(a, a));
+//  assertEquals(b.x, f(b, b));
 }
 
-var a = new A(3, 5);
-var b = new B(2, 6);
-var c = new A(1, 7);
+//var a = new A(3, 5);
+//var b = new B(2, 6);
+//var c = new A(1, 7);
 
-test(F1, a, c);
-test(F2, a, b);
-test(F3, a, b);
-test(F4, a, b);
+//test(F1, a, c);
+//test(F2, a, b);
+//test(F3, a, b);
+//test(F4, a, b);

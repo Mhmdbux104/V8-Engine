@@ -164,6 +164,7 @@ const int kApiPointerSize = sizeof(void*);  // NOLINT
 const int kApiDoubleSize = sizeof(double);  // NOLINT
 const int kApiIntSize = sizeof(int);        // NOLINT
 const int kApiInt64Size = sizeof(int64_t);  // NOLINT
+const int kApiTaggedSize = kApiPointerSize;  // NOLINT
 
 // Tag information for HeapObject.
 const int kHeapObjectTag = 1;
@@ -176,20 +177,20 @@ const int kSmiTag = 0;
 const int kSmiTagSize = 1;
 const intptr_t kSmiTagMask = (1 << kSmiTagSize) - 1;
 
-template <size_t ptr_size>
+template <size_t ptr_size, size_t tagged_size>
 struct SmiTagging;
 
 template <int kSmiShiftSize>
 V8_INLINE internal::Object* IntToSmi(int value) {
   int smi_shift_bits = kSmiTagSize + kSmiShiftSize;
-  uintptr_t tagged_value =
-      (static_cast<uintptr_t>(value) << smi_shift_bits) | kSmiTag;
+  intptr_t tagged_value =
+      (static_cast<intptr_t>(value) << smi_shift_bits) | kSmiTag;
   return reinterpret_cast<internal::Object*>(tagged_value);
 }
 
 // Smi constants for 32-bit systems.
 template <>
-struct SmiTagging<4> {
+struct SmiTagging<4, 4> {
   enum { kSmiShiftSize = 0, kSmiValueSize = 31 };
   static int SmiShiftSize() { return kSmiShiftSize; }
   static int SmiValueSize() { return kSmiValueSize; }
@@ -217,9 +218,29 @@ struct SmiTagging<4> {
   }
 };
 
-// Smi constants for 64-bit systems.
+// Smi constants for 64-bit systems, where tagged pointer is a 32-bit value.
 template <>
-struct SmiTagging<8> {
+struct SmiTagging<8, 4> {
+  enum { kSmiShiftSize = 0, kSmiValueSize = 31 };
+  static int SmiShiftSize() { return kSmiShiftSize; }
+  static int SmiValueSize() { return kSmiValueSize; }
+  V8_INLINE static int SmiToInt(const internal::Object* value) {
+    int shift_bits = kSmiTagSize + kSmiShiftSize;
+    // Shift down and throw away top 32 bits.
+    return static_cast<int>(reinterpret_cast<intptr_t>(value) >> shift_bits);
+  }
+  V8_INLINE static internal::Object* IntToSmi(int value) {
+    return internal::IntToSmi<kSmiShiftSize>(value);
+  }
+  V8_INLINE static bool IsValidSmi(intptr_t value) {
+    // To be representable as a long smi, the value must be a 32-bit integer.
+    return static_cast<uintptr_t>(value) + 0x40000000U < 0x80000000U;
+  }
+};
+
+// Smi constants for 64-bit systems, where tagged pointer is a 64-bit value.
+template <>
+struct SmiTagging<8, 8> {
   enum { kSmiShiftSize = 31, kSmiValueSize = 32 };
   static int SmiShiftSize() { return kSmiShiftSize; }
   static int SmiValueSize() { return kSmiValueSize; }
@@ -237,7 +258,15 @@ struct SmiTagging<8> {
   }
 };
 
-typedef SmiTagging<kApiPointerSize> PlatformSmiTagging;
+#if V8_COMPRESS_POINTERS
+static_assert(
+    kApiPointerSize == 8,
+    "Pointer compression can be enabled only for 64-bit architectures");
+typedef SmiTagging<kApiPointerSize, 4> PlatformSmiTagging;
+#else
+typedef SmiTagging<kApiPointerSize, kApiTaggedSize> PlatformSmiTagging;
+#endif
+
 const int kSmiShiftSize = PlatformSmiTagging::kSmiShiftSize;
 const int kSmiValueSize = PlatformSmiTagging::kSmiValueSize;
 const int kSmiMinValue = (static_cast<unsigned int>(-1)) << (kSmiValueSize - 1);
@@ -9129,14 +9158,14 @@ class Internals {
   // These values match non-compiler-dependent values defined within
   // the implementation of v8.
   static const int kHeapObjectMapOffset = 0;
-  static const int kMapInstanceTypeOffset = 1 * kApiPointerSize + kApiIntSize;
-  static const int kStringResourceOffset = 3 * kApiPointerSize;
+  static const int kMapInstanceTypeOffset = 1 * kApiTaggedSize + kApiIntSize;
+  static const int kStringResourceOffset = 3 * kApiTaggedSize;
 
-  static const int kOddballKindOffset = 4 * kApiPointerSize + kApiDoubleSize;
-  static const int kForeignAddressOffset = kApiPointerSize;
-  static const int kJSObjectHeaderSize = 3 * kApiPointerSize;
-  static const int kFixedArrayHeaderSize = 2 * kApiPointerSize;
-  static const int kContextHeaderSize = 2 * kApiPointerSize;
+  static const int kOddballKindOffset = 4 * kApiTaggedSize + kApiDoubleSize;
+  static const int kForeignAddressOffset = kApiTaggedSize;
+  static const int kJSObjectHeaderSize = 3 * kApiTaggedSize;
+  static const int kFixedArrayHeaderSize = 2 * kApiTaggedSize;
+  static const int kContextHeaderSize = 2 * kApiTaggedSize;
   static const int kContextEmbedderDataIndex = 5;
   static const int kFullStringRepresentationMask = 0x0f;
   static const int kStringEncodingMask = 0x8;
@@ -9260,7 +9289,7 @@ class Internals {
   V8_INLINE static internal::Object** GetRoot(v8::Isolate* isolate,
                                               int index) {
     uint8_t* addr = reinterpret_cast<uint8_t*>(isolate) + kIsolateRootsOffset;
-    return reinterpret_cast<internal::Object**>(addr + index * kApiPointerSize);
+    return reinterpret_cast<internal::Object**>(addr + index * kApiTaggedSize);
   }
 
   template <typename T>
@@ -9275,11 +9304,10 @@ class Internals {
     typedef internal::Object O;
     typedef internal::Internals I;
     O* ctx = *reinterpret_cast<O* const*>(context);
-    int embedder_data_offset = I::kContextHeaderSize +
-        (internal::kApiPointerSize * I::kContextEmbedderDataIndex);
+    int embedder_data_offset =
+        I::kContextHeaderSize + (kApiTaggedSize * I::kContextEmbedderDataIndex);
     O* embedder_data = I::ReadField<O*>(ctx, embedder_data_offset);
-    int value_offset =
-        I::kFixedArrayHeaderSize + (internal::kApiPointerSize * index);
+    int value_offset = I::kFixedArrayHeaderSize + (kApiPointerSize * index);
     return I::ReadField<T>(embedder_data, value_offset);
   }
 };
