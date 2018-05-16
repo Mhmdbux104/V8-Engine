@@ -391,14 +391,17 @@ Handle<SmallOrderedHashSet> SmallOrderedHashSet::Add(
   return table;
 }
 
-Handle<SmallOrderedHashMap> SmallOrderedHashMap::Add(
+MaybeHandle<SmallOrderedHashMap> SmallOrderedHashMap::Add(
     Handle<SmallOrderedHashMap> table, Handle<Object> key,
     Handle<Object> value) {
   Isolate* isolate = table->GetIsolate();
   if (table->HasKey(isolate, key)) return table;
 
   if (table->UsedCapacity() >= table->Capacity()) {
-    table = SmallOrderedHashMap::Grow(table);
+    MaybeHandle<SmallOrderedHashMap> new_table =
+        SmallOrderedHashMap::Grow(table);
+    MAYBE_RETURN(new_table, MaybeHandle<SmallOrderedHashMap>());
+    table = new_table.ToHandleChecked();
   }
 
   int hash = key->GetOrCreateHash(table->GetIsolate())->value();
@@ -490,7 +493,8 @@ Handle<Derived> SmallOrderedHashTable<Derived>::Rehash(Handle<Derived> table,
 }
 
 template <class Derived>
-Handle<Derived> SmallOrderedHashTable<Derived>::Grow(Handle<Derived> table) {
+MaybeHandle<Derived> SmallOrderedHashTable<Derived>::Grow(
+    Handle<Derived> table) {
   int capacity = table->Capacity();
   int new_capacity = capacity;
 
@@ -506,7 +510,9 @@ Handle<Derived> SmallOrderedHashTable<Derived>::Grow(Handle<Derived> table) {
       new_capacity = kMaxCapacity;
     }
 
-    // TODO(gsathya): Transition to OrderedHashTable for size > kMaxCapacity.
+    // We need to migrate to a bigger hash table.
+    DCHECK(new_capacity > kMaxCapacity);
+    return MaybeHandle<Derived>();
   }
 
   return Rehash(table, new_capacity);
@@ -536,6 +542,81 @@ template bool SmallOrderedHashTable<SmallOrderedHashMap>::Delete(
     Isolate* isolate, SmallOrderedHashMap* table, Object* key);
 template bool SmallOrderedHashTable<SmallOrderedHashSet>::Delete(
     Isolate* isolate, SmallOrderedHashSet* table, Object* key);
+
+template <class SmallTable, class BigTable>
+Handle<Object> OrderedHashTableHandler::Allocate(capacity) {
+  if (capacity < SmallTable::kMaxCapacity) {
+    return SmallTable::Allocate(capacity);
+  }
+
+  return BigTable::Allocate(capacity);
+}
+
+template <class SmallTable, class BigTable>
+bool OrderedHashTableHandler::Delete(Handle<Object> table, Handle<Object> key) {
+  if (SmallTable::Is(table)) {
+    return SmallTable::Delete(Handle<SmallTable>::cast(table), key);
+  }
+
+  DCHECK(BigTable::Is(table));
+  // Note: Once we migrate to the a big hash table, we never migrate
+  // down to a smaller hash table.
+  return BigTable::Delete(Handle<BigTable>::cast(table), key);
+}
+
+template <class SmallTable, class BigTable>
+Handle<BigTable> OrderedHashTableHandler::Migrate(Handle<SmallTable> table) {
+  // TODO(gsathya): Implement this.
+}
+
+template <class SmallTable, class BigTable>
+bool OrderedHashTableHandler::HasKey(Handle<Object> table, Handle<Object> key) {
+  if (SmallTable::Is(table)) {
+    return SmallTable::HasKey(Handle<SmallTable>::cast(table), key);
+  }
+
+  DCHECK(BigTable::Is(table));
+  return BigTable::HasKey(Handle<BigTable>::cast(table), key);
+}
+
+template <class SmallMap, class BigMap>
+Handle<Object> OrderedHashMapHandler::Add(Handle<Object> table,
+                                          Handle<Object> key,
+                                          Handle<Object> value) {
+  Isolate* isolate = table->GetIsolate();
+
+  if (SmallMap::Is(table)) {
+    Handle<SmallMap> small_map = Handle<SmallMap>::cast(table);
+    MaybeHandle<Object> new_map = SmallMap::Add(small_map, key, value);
+    if (!new_map.is_null()) return new_map;
+
+    // We couldn't add to the small table, let's migrate to the
+    // big table.
+    table = OrderedHashTableHandler::Migrate(small_map);
+  }
+
+  DCHECK(BigMap::Is(table));
+  return BigMap::Add(Handle<BigMap>::cast(table), key, value);
+}
+
+template <class SmallSet, class BigSet>
+Handle<Object> OrderedHashMapHandler::Add(Handle<Object> table,
+                                          Handle<Object> key) {
+  Isolate* isolate = table->GetIsolate();
+
+  if (SmallSet::Is(table)) {
+    Handle<SmallSet> small_set = Handle<SmallSet>::cast(table);
+    MaybeHandle<Object> new_set = SmallSet::Add(small_set, key, value);
+    if (!new_set.is_null()) return new_set;
+
+    // We couldn't add to the small table, let's migrate to the
+    // big table.
+    table = OrderedHashTableHandler::Migrate(small_set);
+  }
+
+  DCHECK(BigMap::Is(table));
+  return BigMap::Add(Handle<BigMap>::cast(table), key, value);
+}
 
 template <class Derived, class TableType>
 void OrderedHashTableIterator<Derived, TableType>::Transition() {
