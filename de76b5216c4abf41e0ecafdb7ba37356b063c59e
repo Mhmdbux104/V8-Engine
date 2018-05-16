@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad353f09_19c3c43a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3327,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-05-16T13:48:44Z",
+      "side": 1,
+      "message": "nit: indentation.",
+      "range": {
+        "startLine": 3321,
+        "startChar": 0,
+        "endLine": 3327,
+        "endChar": 66
+      },
+      "revId": "de76b5216c4abf41e0ecafdb7ba37356b063c59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
