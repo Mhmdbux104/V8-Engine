@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e494d535_b471ea23",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-16T10:36:56Z",
+      "side": 1,
+      "message": "question: Would a forward declaration of \"enum class AbortReason\" suffice?",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "9c2a79a2dcbce8f2083f5b042e95a7f5545f446a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5acdc1c0_e2359602",
+        "filename": "src/mips/macro-assembler-mips.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-16T10:36:56Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "9c2a79a2dcbce8f2083f5b042e95a7f5545f446a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26f14fcc_34c09f5f",
+        "filename": "src/mips64/macro-assembler-mips64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-16T10:36:56Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "9c2a79a2dcbce8f2083f5b042e95a7f5545f446a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
