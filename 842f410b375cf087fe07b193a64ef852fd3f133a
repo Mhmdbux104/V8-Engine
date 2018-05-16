@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43c380b8_53a7d4fc",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-16T13:24:34Z",
+      "side": 1,
+      "message": "Nit: Is the old comment no longer relevant? If so, please describe at what function we break. I guess it\u0027s the first function call?\n\nMore generally, do we need to change the function name at all? I think DebugBreak is more descriptive than \u0027SetBreakOnFunctionCall\u0027, which to me implies breaking at a specific function. Maybe \u0027SetBreakOnNextFunctionCall\u0027?",
+      "revId": "842f410b375cf087fe07b193a64ef852fd3f133a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ed781cd_e7cddf62",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-16T13:24:34Z",
+      "side": 1,
+      "message": "Please add a brief description. If we rename the API function, then also s/.../break_on_next_function_call_/ here and all related places please.",
+      "revId": "842f410b375cf087fe07b193a64ef852fd3f133a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
