@@ -9,6 +9,7 @@
 
 #include "src/torque/declarable.h"
 #include "src/torque/scope.h"
+#include "src/torque/utils.h"
 
 namespace v8 {
 namespace internal {
@@ -16,69 +17,80 @@ namespace torque {
 
 class Declarations {
  public:
-  explicit Declarations(SourceFileMap* source_file_map)
-      : source_file_map_(source_file_map),
-        unique_declaration_number_(0),
+  Declarations()
+      : unique_declaration_number_(0),
         current_generic_specialization_(nullptr) {}
 
-  Declarable* Lookup(const std::string& name) { return chain_.Lookup(name); }
+  Declarable* TryLookup(const std::string& name) { return chain_.Lookup(name); }
 
-  Declarable* Lookup(SourcePosition pos, const std::string& name) {
-    Declarable* d = Lookup(name);
+  Declarable* Lookup(const std::string& name) {
+    Declarable* d = TryLookup(name);
     if (d == nullptr) {
       std::stringstream s;
-      s << "cannot find \"" << name << "\" at " << PositionAsString(pos);
+      s << "cannot find \"" << name << "\"";
       ReportError(s.str());
     }
     return d;
   }
 
-  const Type* LookupType(SourcePosition pos, const std::string& name);
+  Declarable* LookupGlobalScope(const std::string& name) {
+    Declarable* d = chain_.LookupGlobalScope(name);
+    if (d == nullptr) {
+      std::stringstream s;
+      s << "cannot find \"" << name << "\" in global scope";
+      ReportError(s.str());
+    }
+    return d;
+  }
 
-  Value* LookupValue(SourcePosition pos, const std::string& name);
+  const Type* LookupType(const std::string& name);
+  const Type* LookupGlobalType(const std::string& name);
+  const Type* GetType(TypeExpression* type_expression);
 
-  Macro* LookupMacro(SourcePosition pos, const std::string& name,
-                     const TypeVector& types);
+  const Type* GetFunctionPointerType(TypeVector argument_types,
+                                     const Type* return_type);
 
-  Builtin* LookupBuiltin(SourcePosition pos, const std::string& name);
+  Builtin* FindSomeInternalBuiltinWithType(const FunctionPointerType* type);
 
-  Label* LookupLabel(SourcePosition pos, const std::string& name);
+  Value* LookupValue(const std::string& name);
 
-  Generic* LookupGeneric(const SourcePosition& pos, const std::string& name);
+  Macro* LookupMacro(const std::string& name, const TypeVector& types);
 
-  const Type* DeclareType(SourcePosition pos, const std::string& name,
-                          const std::string& generated,
-                          const std::string* parent = nullptr);
+  Builtin* LookupBuiltin(const std::string& name);
 
-  void DeclareTypeAlias(SourcePosition pos, const std::string& name,
-                        const Type* aliased_type);
+  Label* LookupLabel(const std::string& name);
 
-  Label* DeclareLabel(SourcePosition pos, const std::string& name);
+  Generic* LookupGeneric(const std::string& name);
 
-  Macro* DeclareMacro(SourcePosition pos, const std::string& name,
-                      const Signature& signature);
+  const AbstractType* DeclareAbstractType(const std::string& name,
+                                          const std::string& generated,
+                                          const std::string* parent = nullptr);
 
-  Builtin* DeclareBuiltin(SourcePosition pos, const std::string& name,
-                          const Builtin::Kind kind, const Signature& signature);
+  void DeclareTypeAlias(const std::string& name, const Type* aliased_type);
 
-  RuntimeFunction* DeclareRuntimeFunction(SourcePosition pos,
-                                          const std::string& name,
+  Label* DeclareLabel(const std::string& name);
+
+  Macro* DeclareMacro(const std::string& name, const Signature& signature);
+
+  Builtin* DeclareBuiltin(const std::string& name, Builtin::Kind kind,
+                          bool external, const Signature& signature);
+
+  RuntimeFunction* DeclareRuntimeFunction(const std::string& name,
                                           const Signature& signature);
 
-  Variable* DeclareVariable(SourcePosition pos, const std::string& var,
-                            const Type* type);
+  Variable* DeclareVariable(const std::string& var, const Type* type);
 
-  Parameter* DeclareParameter(SourcePosition pos, const std::string& name,
+  Parameter* DeclareParameter(const std::string& name,
                               const std::string& mangled_name,
                               const Type* type);
 
-  Label* DeclarePrivateLabel(SourcePosition pos, const std::string& name);
+  Label* DeclarePrivateLabel(const std::string& name);
 
-  void DeclareConstant(SourcePosition pos, const std::string& name,
-                       const Type* type, const std::string& value);
+  void DeclareConstant(const std::string& name, const Type* type,
+                       const std::string& value);
 
-  Generic* DeclareGeneric(SourcePosition pos, const std::string& name,
-                          Module* module, GenericDeclaration* generic);
+  Generic* DeclareGeneric(const std::string& name, Module* module,
+                          GenericDeclaration* generic);
 
   TypeVector GetCurrentSpecializationTypeNamesVector();
 
@@ -86,10 +98,6 @@ class Declarations {
 
   std::set<const Variable*> GetLiveVariables() {
     return chain_.GetLiveVariables();
-  }
-
-  std::string PositionAsString(SourcePosition pos) {
-    return source_file_map_->PositionAsString(pos);
   }
 
   Statement* next_body() const { return next_body_; }
@@ -104,23 +112,27 @@ class Declarations {
   Scope* GetNodeScope(const AstNode* node);
   Scope* GetGenericScope(Generic* generic, const TypeVector& types);
 
+  template <class T>
+  T* RegisterDeclarable(std::unique_ptr<T> d) {
+    T* ptr = d.get();
+    declarables_.push_back(std::move(d));
+    return ptr;
+  }
+
   void Declare(const std::string& name, std::unique_ptr<Declarable> d) {
-    Declarable* ptr = d.get();
-    declarables_.emplace_back(std::move(d));
-    chain_.Declare(name, ptr);
+    chain_.Declare(name, RegisterDeclarable(std::move(d)));
   }
 
   int GetNextUniqueDeclarationNumber() { return unique_declaration_number_++; }
 
-  void CheckAlreadyDeclared(SourcePosition pos, const std::string& name,
-                            const char* new_type);
+  void CheckAlreadyDeclared(const std::string& name, const char* new_type);
 
-  SourceFileMap* source_file_map_;
   int unique_declaration_number_;
   ScopeChain chain_;
   const SpecializationKey* current_generic_specialization_;
   Statement* next_body_;
   std::vector<std::unique_ptr<Declarable>> declarables_;
+  Deduplicator<FunctionPointerType> function_pointer_types_;
   std::map<std::pair<const AstNode*, TypeVector>, Scope*> scopes_;
   std::map<Generic*, ScopeChain::Snapshot> generic_declaration_scopes_;
 };
