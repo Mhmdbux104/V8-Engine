@@ -120,6 +120,15 @@ class CodeEntry {
     return kUnresolvedEntry.Pointer();
   }
 
+  struct Equal {
+    bool operator()(CodeEntry* entry1, CodeEntry* entry2) const {
+      return entry1->IsSameFunctionAs(entry2);
+    }
+  };
+  struct Hash {
+    std::size_t operator()(CodeEntry* entry) const { return entry->GetHash(); }
+  };
+
  private:
   struct RareData {
     const char* deopt_reason_ = kNoDeoptReason;
@@ -205,19 +214,11 @@ class ProfileNode {
   void Print(int indent);
 
  private:
-  struct CodeEntryEqual {
-    bool operator()(CodeEntry* entry1, CodeEntry* entry2) const {
-      return entry1 == entry2 || entry1->IsSameFunctionAs(entry2);
-    }
-  };
-  struct CodeEntryHash {
-    std::size_t operator()(CodeEntry* entry) const { return entry->GetHash(); }
-  };
-
   ProfileTree* tree_;
   CodeEntry* entry_;
   unsigned self_ticks_;
-  std::unordered_map<CodeEntry*, ProfileNode*, CodeEntryHash, CodeEntryEqual>
+  std::unordered_map<CodeEntry*, ProfileNode*, CodeEntry::Hash,
+                     CodeEntry::Equal>
       children_;
   std::vector<ProfileNode*> children_list_;
   ProfileNode* parent_;
