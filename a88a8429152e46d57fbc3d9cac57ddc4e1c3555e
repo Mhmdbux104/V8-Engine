@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db587e84_a2a8c4f3",
+        "filename": "test/js-perf-test/ArraySort/sort-cmpfn-kindchange.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-16T10:48:22Z",
+      "side": 1,
+      "message": "No space here and below",
+      "range": {
+        "startLine": 36,
+        "startChar": 61,
+        "endLine": 36,
+        "endChar": 63
+      },
+      "revId": "a88a8429152e46d57fbc3d9cac57ddc4e1c3555e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48d808c9_2498fd59",
+        "filename": "test/js-perf-test/Strings/string-startsendswith-comp.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-16T10:48:22Z",
+      "side": 1,
+      "message": "Rename here too please",
+      "range": {
+        "startLine": 5,
+        "startChar": 9,
+        "endLine": 5,
+        "endChar": 20
+      },
+      "revId": "a88a8429152e46d57fbc3d9cac57ddc4e1c3555e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f453bf1_b3c78751",
+        "filename": "test/js-perf-test/Strings/string-stringat-comp.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-16T10:48:22Z",
+      "side": 1,
+      "message": "Rename here too please",
+      "range": {
+        "startLine": 5,
+        "startChar": 9,
+        "endLine": 5,
+        "endChar": 20
+      },
+      "revId": "a88a8429152e46d57fbc3d9cac57ddc4e1c3555e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96148a97_6ff1b5c0",
+        "filename": "test/js-perf-test/Strings/string-substring.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-16T10:48:22Z",
+      "side": 1,
+      "message": "Can you rename this? It\u0027s hard to tell which function is being called, this or the createSuite in base.js. Maybe createSuiteWithWarmup?",
+      "range": {
+        "startLine": 5,
+        "startChar": 9,
+        "endLine": 5,
+        "endChar": 20
+      },
+      "revId": "a88a8429152e46d57fbc3d9cac57ddc4e1c3555e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
