@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ff85745_4de9f11c",
+        "filename": "tools/turbolizer/graph-view.js",
+        "patchSetId": 28
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-05-16T11:57:30Z",
+      "side": 1,
+      "message": "what is selectedXX?",
+      "revId": "cad664bd6e1a3c83d8c08712d4537e33f7666308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28d98699_ab7b8eba",
+        "filename": "tools/turbolizer/node.js",
+        "patchSetId": 28
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-05-16T11:57:30Z",
+      "side": 1,
+      "message": "is this a stray debugging leftover?",
+      "range": {
+        "startLine": 114,
+        "startChar": 38,
+        "endLine": 114,
+        "endChar": 42
+      },
+      "revId": "cad664bd6e1a3c83d8c08712d4537e33f7666308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
