@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10d90d3d_5ff091a0",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-16T11:17:06Z",
+      "side": 1,
+      "message": "Nah, the purpose of the WASM_CTYPES list is to autogenerate such switches ;)\nJust use \"WasmValue(ctype{})\". This default-initializes the value of type \"ctype\". That should do it for all cases.",
+      "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e62f4c7_29770416",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-16T11:17:06Z",
+      "side": 1,
+      "message": "Can we rename this to \"imm\" or \"lane_imm\"? Otherwise \"lane.lane\" reads weird.",
+      "range": {
+        "startLine": 1653,
+        "startChar": 44,
+        "endLine": 1653,
+        "endChar": 48
+      },
+      "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba4445d3_991e4b2c",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2252,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-16T11:17:06Z",
+      "side": 1,
+      "message": "This is a constant, so it should be \"constexpr size_t kAlignment\".",
+      "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a92a09ff_b26e85cf",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-16T11:17:06Z",
+      "side": 1,
+      "message": "This is not UB-safe. I think we should use ReadUnalignedValue here, and WriteUnalignedValue in the constructor.",
+      "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06055ffe_2d7ca912",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-16T11:17:06Z",
+      "side": 1,
+      "message": "Since Simd128 type is independent of the specific type stored in it, should be make this \"uint8_t[16]\" and operate on it using memcpy/memcmp?",
+      "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00e41377_33d4f1a9",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-16T11:17:06Z",
+      "side": 1,
+      "message": "I like the idea to use a general mechanism for all types here. But again, for UB-safety we should use WriteUnalignedValue.",
+      "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5379d381_509bc1dd",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-16T11:17:06Z",
+      "side": 1,
+      "message": "This looks confusing. I think we should again use \"uint8_t[16]\" here, and add a static_assert in the constructor that \"sizeof(bit_pattern_) \u003e\u003d sizeof(ctype)\".",
+      "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
