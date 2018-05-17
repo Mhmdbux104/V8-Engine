@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "51e450e2_e8e677fd",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-05-17T09:53:20Z",
+      "side": 1,
+      "message": "As I mentioned, limit_number could be bigger than SmiMax.",
+      "parentUuid": "306795fb_be5f764a",
+      "revId": "d45b27baa16912d9fb18b8107c9b3d37e622ea4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19e5cc2f_3d804645",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "d45b27baa16912d9fb18b8107c9b3d37e622ea4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8473869_abb5f315",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-05-17T09:53:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19e5cc2f_3d804645",
+      "revId": "d45b27baa16912d9fb18b8107c9b3d37e622ea4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "238c1c09_79c66a4c",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1853,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-05-17T09:53:20Z",
+      "side": 1,
+      "message": "If you\u0027re talking about the fast-path using caches in line 1831, it\u0027s okay for me to use the runtime call instead of this csa implementation if you feel so. But, if we do so, this CL may not be helpful for one-bye string cases. anyway, I removed the fast-path.\nAnd, maybe we can use this csa implementation later for short strings.",
+      "parentUuid": "464b7f31_7b5b64d2",
+      "revId": "d45b27baa16912d9fb18b8107c9b3d37e622ea4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c1ea732_1a5cfc9a",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "d45b27baa16912d9fb18b8107c9b3d37e622ea4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4839cbf_d5218f92",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1867,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-05-17T09:53:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c1ea732_1a5cfc9a",
+      "revId": "d45b27baa16912d9fb18b8107c9b3d37e622ea4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "258a5e33_9c6f1a59",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1961,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-05-17T09:53:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07a387ed_f77b4be3",
+      "revId": "d45b27baa16912d9fb18b8107c9b3d37e622ea4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3688329d_0c8ce71a",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 2
@@ -101,6 +191,24 @@
       "revId": "d45b27baa16912d9fb18b8107c9b3d37e622ea4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10df5ae2_273fbac4",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1964,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-05-17T09:53:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3688329d_0c8ce71a",
+      "revId": "d45b27baa16912d9fb18b8107c9b3d37e622ea4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "09a49dbe_e18862c1",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1975,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-05-17T09:53:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36da700f_b87a398e",
+      "revId": "d45b27baa16912d9fb18b8107c9b3d37e622ea4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bcaf4d0_3ae77232",
         "filename": "test/mjsunit/string-split.js",
         "patchSetId": 2
@@ -135,6 +261,24 @@
       "revId": "d45b27baa16912d9fb18b8107c9b3d37e622ea4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08c897e7_52554311",
+        "filename": "test/mjsunit/string-split.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-05-17T09:53:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bcaf4d0_3ae77232",
+      "revId": "d45b27baa16912d9fb18b8107c9b3d37e622ea4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

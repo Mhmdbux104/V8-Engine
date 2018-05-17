@@ -367,6 +367,24 @@
       "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43e12afe_b46e2b19",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1901,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-05-17T09:53:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d084f98_0de205dd",
+      "revId": "ed30131d560908ec4d53181c8bf7d6e859edb637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
