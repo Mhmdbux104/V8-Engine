@@ -93,14 +93,17 @@ function assertTableIsValid(table, length) {
   table = new WebAssembly.Table({element: "anyfunc", initial: 0, maximum: undefined});
   assertTableIsValid(table, 0);
 
-  table = new WebAssembly.Table({element: "anyfunc", maximum: kMaxUint31});
+  table = new WebAssembly.Table({element: "anyfunc", maximum: kV8MaxWasmTableSize});
   assertTableIsValid(table, 0);
 
-  table = new WebAssembly.Table({element: "anyfunc", maximum: kMaxUint32});
-  assertTableIsValid(table, 0);
+  assertThrows(() => new WebAssembly.Table({element: "anyfunc",
+                                            maximum: kV8MaxWasmTableSize + 1}),
+               RangeError);
 
-  table = new WebAssembly.Table({element: "anyfunc", maximum: kV8MaxWasmTableSize + 1});
-  assertTableIsValid(table, 0);
+  assertThrows(() => new WebAssembly.Table({element: "anyfunc",
+                                            maximum: kMaxUint32}),
+               RangeError);
+
 })();
 
 (function TestMaximumIsReadOnce() {

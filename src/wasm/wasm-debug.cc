@@ -234,9 +234,9 @@ class InterpreterHandle {
     }
 
     // Copy back the return value
-    DCHECK_GE(kV8MaxWasmFunctionReturns, sig->return_count());
+    DCHECK_GE(kJSWasmMaxFunctionReturns, sig->return_count());
     // TODO(wasm): Handle multi-value returns.
-    DCHECK_EQ(1, kV8MaxWasmFunctionReturns);
+    DCHECK_EQ(1, kJSWasmMaxFunctionReturns);
     if (sig->return_count()) {
       WasmValue ret_val = thread->GetReturnValue(0);
 #define CASE_RET_TYPE(type, ctype)                               \

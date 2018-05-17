@@ -14,6 +14,11 @@ namespace wasm {
 
 namespace {
 
+constexpr uint64_t kWasmMaxHeapOffset =
+    static_cast<uint64_t>(
+        std::numeric_limits<uint32_t>::max())  // maximum base value
+    + std::numeric_limits<uint32_t>::max();    // maximum index value
+
 void* TryAllocateBackingStore(WasmMemoryTracker* memory_tracker, Heap* heap,
                               size_t size, bool require_full_guard_regions,
                               void** allocation_base,
@@ -246,9 +251,14 @@ void WasmMemoryTracker::AddAddressSpaceSample() {
 Handle<JSArrayBuffer> SetupArrayBuffer(Isolate* isolate, void* backing_store,
                                        size_t size, bool is_external,
                                        SharedFlag shared) {
+  // We should never get this far in setting up a memory larger than the
+  // spec-enforced memory size.
+  const uint64_t kWasmSpecMaxMemoryBytes =
+      static_cast<uint64_t>(FLAG_wasm_max_mem_pages) * kWasmPageSize;
+  CHECK_GE(kWasmSpecMaxMemoryBytes, size);
+
   Handle<JSArrayBuffer> buffer =
       isolate->factory()->NewJSArrayBuffer(shared, TENURED);
-  DCHECK_GE(kMaxInt, size);
   if (shared == SharedFlag::kShared) DCHECK(FLAG_experimental_wasm_threads);
   constexpr bool is_wasm_memory = true;
   JSArrayBuffer::Setup(buffer, isolate, is_external, backing_store,
@@ -260,11 +270,13 @@ Handle<JSArrayBuffer> SetupArrayBuffer(Isolate* isolate, void* backing_store,
 
 MaybeHandle<JSArrayBuffer> NewArrayBuffer(Isolate* isolate, size_t size,
                                           SharedFlag shared) {
-  // Check against kMaxInt, since the byte length is stored as int in the
-  // JSArrayBuffer. Note that wasm_max_mem_pages can be raised from the command
-  // line, and we don't want to fail a CHECK then.
-  if (size > FLAG_wasm_max_mem_pages * kWasmPageSize || size > kMaxInt) {
-    // TODO(titzer): lift restriction on maximum memory allocated here.
+  // We should never get this far in allocating a memory larger than the
+  // spec-enforced memory size.
+  const uint64_t kWasmSpecMaxMemoryBytes =
+      static_cast<uint64_t>(FLAG_wasm_max_mem_pages) * kWasmPageSize;
+  CHECK_GE(kWasmSpecMaxMemoryBytes, size);
+
+  if (size > kV8WasmMaxMemoryBytes) {  // Enforce V8 limitation of memory sizes.
     return {};
   }
 

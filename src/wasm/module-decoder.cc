@@ -421,7 +421,7 @@ class ModuleDecoderImpl : public Decoder {
   }
 
   void DecodeTypeSection() {
-    uint32_t signatures_count = consume_count("types count", kV8MaxWasmTypes);
+    uint32_t signatures_count = consume_count("types count", kJSWasmMaxTypes);
     module_->signatures.reserve(signatures_count);
     for (uint32_t i = 0; ok() && i < signatures_count; ++i) {
       TRACE("DecodeSignature[%d] module+%d\n", i,
@@ -436,7 +436,7 @@ class ModuleDecoderImpl : public Decoder {
 
   void DecodeImportSection() {
     uint32_t import_table_count =
-        consume_count("imports count", kV8MaxWasmImports);
+        consume_count("imports count", kJSWasmMaxImports);
     module_->import_table.reserve(import_table_count);
     for (uint32_t i = 0; ok() && i < import_table_count; ++i) {
       TRACE("DecodeImportTable[%d] module+%d\n", i,
@@ -491,7 +491,7 @@ class ModuleDecoderImpl : public Decoder {
           consume_resizable_limits(
               "memory", "pages", FLAG_wasm_max_mem_pages,
               &module_->initial_pages, &module_->has_maximum_pages,
-              kSpecMaxWasmMemoryPages, &module_->maximum_pages,
+              FLAG_wasm_max_mem_pages, &module_->maximum_pages,
               &module_->has_shared_memory);
           break;
         }
@@ -517,7 +517,7 @@ class ModuleDecoderImpl : public Decoder {
 
   void DecodeFunctionSection() {
     uint32_t functions_count =
-        consume_count("functions count", kV8MaxWasmFunctions);
+        consume_count("functions count", kJSWasmMaxFunctions);
     (IsWasm() ? GetCounters()->wasm_functions_per_wasm_module()
               : GetCounters()->wasm_functions_per_asm_module())
         ->AddSample(static_cast<int>(functions_count));
@@ -537,7 +537,7 @@ class ModuleDecoderImpl : public Decoder {
   }
 
   void DecodeTableSection() {
-    uint32_t table_count = consume_count("table count", kV8MaxWasmTables);
+    uint32_t table_count = consume_count("table count", kJSWasmMaxTables);
 
     for (uint32_t i = 0; ok() && i < table_count; i++) {
       if (!AddTable(module_.get())) break;
@@ -552,19 +552,19 @@ class ModuleDecoderImpl : public Decoder {
   }
 
   void DecodeMemorySection() {
-    uint32_t memory_count = consume_count("memory count", kV8MaxWasmMemories);
+    uint32_t memory_count = consume_count("memory count", kJSWasmMaxMemories);
 
     for (uint32_t i = 0; ok() && i < memory_count; i++) {
       if (!AddMemory(module_.get())) break;
       consume_resizable_limits(
           "memory", "pages", FLAG_wasm_max_mem_pages, &module_->initial_pages,
-          &module_->has_maximum_pages, kSpecMaxWasmMemoryPages,
+          &module_->has_maximum_pages, FLAG_wasm_max_mem_pages,
           &module_->maximum_pages, &module_->has_shared_memory);
     }
   }
 
   void DecodeGlobalSection() {
-    uint32_t globals_count = consume_count("globals count", kV8MaxWasmGlobals);
+    uint32_t globals_count = consume_count("globals count", kJSWasmMaxGlobals);
     uint32_t imported_globals = static_cast<uint32_t>(module_->globals.size());
     module_->globals.reserve(imported_globals + globals_count);
     for (uint32_t i = 0; ok() && i < globals_count; ++i) {
@@ -580,7 +580,7 @@ class ModuleDecoderImpl : public Decoder {
 
   void DecodeExportSection() {
     uint32_t export_table_count =
-        consume_count("exports count", kV8MaxWasmExports);
+        consume_count("exports count", kJSWasmMaxExports);
     module_->export_table.reserve(export_table_count);
     for (uint32_t i = 0; ok() && i < export_table_count; ++i) {
       TRACE("DecodeExportTable[%d] module+%d\n", i,
@@ -697,7 +697,7 @@ class ModuleDecoderImpl : public Decoder {
       }
       WasmInitExpr offset = consume_init_expr(module_.get(), kWasmI32);
       uint32_t num_elem =
-          consume_count("number of elements", kV8MaxWasmTableEntries);
+          consume_count("number of elements", kJSWasmMaxTableEntries);
       module_->table_inits.emplace_back(table_index, offset);
       WasmTableInit* init = &module_->table_inits.back();
       for (uint32_t j = 0; j < num_elem; j++) {
@@ -718,9 +718,9 @@ class ModuleDecoderImpl : public Decoder {
     for (uint32_t i = 0; ok() && i < functions_count; ++i) {
       const byte* pos = pc();
       uint32_t size = consume_u32v("body size");
-      if (size > kV8MaxWasmFunctionSize) {
+      if (size > kJSWasmMaxFunctionSize) {
         errorf(pos, "size %u > maximum function size %zu", size,
-               kV8MaxWasmFunctionSize);
+               kJSWasmMaxFunctionSize);
         return;
       }
       uint32_t offset = pc_offset();
@@ -755,7 +755,7 @@ class ModuleDecoderImpl : public Decoder {
 
   void DecodeDataSection() {
     uint32_t data_segments_count =
-        consume_count("data segments count", kV8MaxWasmDataSegments);
+        consume_count("data segments count", kJSWasmMaxDataSegments);
     module_->data_segments.reserve(data_segments_count);
     for (uint32_t i = 0; ok() && i < data_segments_count; ++i) {
       if (!module_->has_memory) {
@@ -801,7 +801,7 @@ class ModuleDecoderImpl : public Decoder {
 
   void DecodeExceptionSection() {
     uint32_t exception_count =
-        consume_count("exception count", kV8MaxWasmExceptions);
+        consume_count("exception count", kJSWasmMaxExceptions);
     for (uint32_t i = 0; ok() && i < exception_count; ++i) {
       TRACE("DecodeExceptionSignature[%d] module+%d\n", i,
             static_cast<int>(pc_ - start_));
@@ -1288,7 +1288,7 @@ class ModuleDecoderImpl : public Decoder {
       return nullptr;
     // parse parameter types
     uint32_t param_count =
-        consume_count("param count", kV8MaxWasmFunctionParams);
+        consume_count("param count", kJSWasmMaxFunctionParams);
     if (failed()) return nullptr;
     std::vector<ValueType> params;
     for (uint32_t i = 0; ok() && i < param_count; ++i) {
@@ -1300,8 +1300,8 @@ class ModuleDecoderImpl : public Decoder {
     if (has_return_values) {
       // parse return types
       const size_t max_return_count = FLAG_experimental_wasm_mv
-                                          ? kV8MaxWasmFunctionMultiReturns
-                                          : kV8MaxWasmFunctionReturns;
+                                          ? kJSWasmMaxFunctionMultiReturns
+                                          : kJSWasmMaxFunctionReturns;
       return_count = consume_count("return count", max_return_count);
       if (failed()) return nullptr;
       for (uint32_t i = 0; ok() && i < return_count; ++i) {
@@ -1331,7 +1331,7 @@ ModuleResult DecodeWasmModule(Isolate* isolate, const byte* module_start,
   TimedHistogramScope wasm_decode_module_time_scope(counter);
   size_t size = module_end - module_start;
   if (module_start > module_end) return ModuleResult::Error("start > end");
-  if (size >= kV8MaxWasmModuleSize)
+  if (size >= kJSWasmMaxModuleSize)
     return ModuleResult::Error("size > maximum module size: %zu", size);
   // TODO(bradnelson): Improve histogram handling of size_t.
   auto size_counter = origin == kWasmOrigin
@@ -1459,7 +1459,7 @@ FunctionResult DecodeWasmFunction(Isolate* isolate, Zone* zone,
                             : counters->wasm_asm_function_size_bytes();
   // TODO(bradnelson): Improve histogram handling of ptrdiff_t.
   size_histogram->AddSample(static_cast<int>(size));
-  if (size > kV8MaxWasmFunctionSize)
+  if (size > kJSWasmMaxFunctionSize)
     return FunctionResult::Error("size > maximum function size: %zu", size);
   ModuleDecoderImpl decoder(function_start, function_end, kWasmOrigin);
   decoder.SetCounters(counters);
