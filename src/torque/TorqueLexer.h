@@ -58,7 +58,7 @@ class TorqueLexer : public antlr4::Lexer {
     TAIL = 43,
     ISNT = 44,
     IS = 45,
-    LET = 46,
+    kLet = 46,
     EXTERN = 47,
     ASSERT = 48,
     UNREACHABLE_TOKEN = 49,
