@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dccf0d59_937cd214",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2566,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-17T20:12:56Z",
+      "side": 1,
+      "message": "Note: this fixes a memory leak.",
+      "range": {
+        "startLine": 2566,
+        "startChar": 37,
+        "endLine": 2566,
+        "endChar": 52
+      },
+      "revId": "5f7946e5063bf1c69ea66164bdc665b36ef66389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5ed4c4a_4fc338bd",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-17T20:12:56Z",
+      "side": 1,
+      "message": "LargePage will use the double linked list in a follow-up CL.",
+      "range": {
+        "startLine": 260,
+        "startChar": 15,
+        "endLine": 260,
+        "endChar": 24
+      },
+      "revId": "5f7946e5063bf1c69ea66164bdc665b36ef66389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
