@@ -110,14 +110,14 @@ TARGET_TEST_F(CodeAssemblerTest, IntPtrMul) {
     Node* c = m.IntPtrMul(a, b);
     EXPECT_THAT(c, IsIntPtrConstant(500));
   }
-  // x * 2^CONST  => x << CONST
+  // x * 2^kConst  => x << kConst
   {
     Node* a = m.Parameter(0);
     Node* b = m.IntPtrConstant(1 << 3);
     Node* c = m.IntPtrMul(a, b);
     EXPECT_THAT(c, IsWordShl(a, IsIntPtrConstant(3)));
   }
-  // 2^CONST * x  => x << CONST
+  // 2^kConst * x  => x << kConst
   {
     Node* a = m.IntPtrConstant(1 << 3);
     Node* b = m.Parameter(0);

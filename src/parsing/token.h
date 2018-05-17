@@ -203,7 +203,7 @@ namespace internal {
 
 class Token {
  public:
-  // All token values.
+// All token values.
 #define T(name, string, precedence) name,
   enum Value { TOKEN_LIST(T, T, T) NUM_TOKENS };
 #undef T
@@ -216,9 +216,7 @@ class Token {
   }
 
   // Predicates
-  static bool IsKeyword(Value tok) {
-    return token_type[tok] == 'K';
-  }
+  static bool IsKeyword(Value tok) { return token_type[tok] == 'K'; }
   static bool IsContextualKeyword(Value tok) { return token_type[tok] == 'C'; }
 
   static bool IsIdentifier(Value tok, LanguageMode language_mode,
@@ -229,7 +227,7 @@ class Token {
         return true;
       case ESCAPED_STRICT_RESERVED_WORD:
       case FUTURE_STRICT_RESERVED_WORD:
-      case LET:
+      case kLet:
       case STATIC:
         return is_sloppy(language_mode);
       case YIELD:
@@ -248,17 +246,13 @@ class Token {
 
   static bool IsBinaryOp(Value op) { return COMMA <= op && op <= EXP; }
 
-  static bool IsCompareOp(Value op) {
-    return EQ <= op && op <= IN;
-  }
+  static bool IsCompareOp(Value op) { return EQ <= op && op <= IN; }
 
   static bool IsOrderedRelationalCompareOp(Value op) {
     return op == LT || op == LTE || op == GT || op == GTE;
   }
 
-  static bool IsEqualityOp(Value op) {
-    return op == EQ || op == EQ_STRICT;
-  }
+  static bool IsEqualityOp(Value op) { return op == EQ || op == EQ_STRICT; }
 
   static Value BinaryOpForAssignment(Value op) {
     DCHECK(IsAssignmentOp(op));
@@ -300,13 +294,9 @@ class Token {
     return (NOT <= op && op <= VOID) || op == ADD || op == SUB;
   }
 
-  static bool IsCountOp(Value op) {
-    return op == INC || op == DEC;
-  }
+  static bool IsCountOp(Value op) { return op == INC || op == DEC; }
 
-  static bool IsShiftOp(Value op) {
-    return (SHL <= op) && (op <= SHR);
-  }
+  static bool IsShiftOp(Value op) { return (SHL <= op) && (op <= SHR); }
 
   // Returns a string corresponding to the JS token string
   // (.e., "<" for the token LT) or nullptr if the token doesn't
