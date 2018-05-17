@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4ceef37a_99feae88",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-05-17T00:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10d90d3d_5ff091a0",
+      "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e62f4c7_29770416",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 12
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "32add2b4_d74413e4",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-05-17T00:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e62f4c7_29770416",
+      "range": {
+        "startLine": 1653,
+        "startChar": 44,
+        "endLine": 1653,
+        "endChar": 48
+      },
+      "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba4445d3_991e4b2c",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 12
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "bf0d76e6_83b7c5a6",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2252,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-05-17T00:55:39Z",
+      "side": 1,
+      "message": "Got rid of this function now.",
+      "parentUuid": "ba4445d3_991e4b2c",
+      "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a609973b_d198d02c",
         "filename": "src/wasm/wasm-value.h",
         "patchSetId": 12
@@ -70,6 +130,24 @@
       "writtenOn": "2018-05-16T11:22:35Z",
       "side": 1,
       "message": "We should be able to simply always use this definition, if we don\u0027t want to rely on compiler vectors, right?",
+      "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bc85c97_84c38ba0",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-05-17T00:55:39Z",
+      "side": 1,
+      "message": "Yes. But Brad felt it would be better to stick with vectors in GCC since it will more closely match the actual SIMD ops and will be compiled appropriately on all archs. Though now I am thinking with all the structs around it, there might not be much use even trying to get same instructions. What do you think?",
+      "parentUuid": "a609973b_d198d02c",
       "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "06cbec31_9a792df8",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-05-17T00:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a92a09ff_b26e85cf",
+      "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06055ffe_2d7ca912",
         "filename": "src/wasm/wasm-value.h",
         "patchSetId": 12
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "db963f2a_2cdfe13f",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-05-17T00:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06055ffe_2d7ca912",
+      "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00e41377_33d4f1a9",
         "filename": "src/wasm/wasm-value.h",
         "patchSetId": 12
@@ -124,6 +238,24 @@
       "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cda91ed_fa7513d2",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-05-17T00:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00e41377_33d4f1a9",
+      "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -159,6 +291,24 @@
       "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d6ba922_eb863478",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-05-17T00:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfb7e480_efcd71db",
+      "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
