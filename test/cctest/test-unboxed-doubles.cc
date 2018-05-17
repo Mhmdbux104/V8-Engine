@@ -974,13 +974,13 @@ TEST(DescriptorArrayTrimming) {
   Handle<FieldType> any_type = FieldType::Any(isolate);
   Handle<Map> map = Map::Create(isolate, kFieldCount);
   for (int i = 0; i < kSplitFieldIndex; i++) {
-    map = Map::CopyWithField(map, MakeName("prop", i), any_type, NONE, kMutable,
+    map = Map::CopyWithField(map, MakeName("prop", i), any_type, NONE, PropertyConstness::kMutable,
                              Representation::Smi(), INSERT_TRANSITION)
               .ToHandleChecked();
   }
   map =
       Map::CopyWithField(map, MakeName("dbl", kSplitFieldIndex), any_type, NONE,
-                         kMutable, Representation::Double(), INSERT_TRANSITION)
+                         PropertyConstness::kMutable, Representation::Double(), INSERT_TRANSITION)
           .ToHandleChecked();
   CHECK(map->layout_descriptor()->IsConsistentWithMap(*map, true));
   CHECK(map->layout_descriptor()->IsSlowLayout());
@@ -994,7 +994,7 @@ TEST(DescriptorArrayTrimming) {
     Handle<Map> tmp_map = map;
     for (int i = kSplitFieldIndex + 1; i < kFieldCount; i++) {
       tmp_map = Map::CopyWithField(tmp_map, MakeName("dbl", i), any_type, NONE,
-                                   kMutable, Representation::Double(),
+                                   PropertyConstness::kMutable, Representation::Double(),
                                    INSERT_TRANSITION)
                     .ToHandleChecked();
       CHECK(tmp_map->layout_descriptor()->IsConsistentWithMap(*tmp_map, true));
@@ -1034,13 +1034,13 @@ TEST(DescriptorArrayTrimming) {
     Handle<Map> tmp_map = map;
     for (int i = kSplitFieldIndex + 1; i < kFieldCount - 1; i++) {
       tmp_map = Map::CopyWithField(tmp_map, MakeName("tagged", i), any_type,
-                                   NONE, kMutable, Representation::Tagged(),
+                                   NONE, PropertyConstness::kMutable, Representation::Tagged(),
                                    INSERT_TRANSITION)
                     .ToHandleChecked();
       CHECK(tmp_map->layout_descriptor()->IsConsistentWithMap(*tmp_map, true));
     }
     tmp_map =
-        Map::CopyWithField(tmp_map, MakeString("dbl"), any_type, NONE, kMutable,
+        Map::CopyWithField(tmp_map, MakeString("dbl"), any_type, NONE, PropertyConstness::kMutable,
                            Representation::Double(), INSERT_TRANSITION)
             .ToHandleChecked();
     CHECK(tmp_map->layout_descriptor()->IsConsistentWithMap(*tmp_map, true));
@@ -1065,7 +1065,7 @@ TEST(DoScavenge) {
 
   Handle<FieldType> any_type = FieldType::Any(isolate);
   Handle<Map> map = Map::Create(isolate, 10);
-  map = Map::CopyWithField(map, MakeName("prop", 0), any_type, NONE, kMutable,
+  map = Map::CopyWithField(map, MakeName("prop", 0), any_type, NONE, PropertyConstness::kMutable,
                            Representation::Double(), INSERT_TRANSITION)
             .ToHandleChecked();
 
@@ -1128,10 +1128,10 @@ TEST(DoScavengeWithIncrementalWriteBarrier) {
 
   Handle<FieldType> any_type = FieldType::Any(isolate);
   Handle<Map> map = Map::Create(isolate, 10);
-  map = Map::CopyWithField(map, MakeName("prop", 0), any_type, NONE, kMutable,
+  map = Map::CopyWithField(map, MakeName("prop", 0), any_type, NONE, PropertyConstness::kMutable,
                            Representation::Double(), INSERT_TRANSITION)
             .ToHandleChecked();
-  map = Map::CopyWithField(map, MakeName("prop", 1), any_type, NONE, kMutable,
+  map = Map::CopyWithField(map, MakeName("prop", 1), any_type, NONE, PropertyConstness::kMutable,
                            Representation::Tagged(), INSERT_TRANSITION)
             .ToHandleChecked();
 
@@ -1358,12 +1358,12 @@ TEST(LayoutDescriptorSharing) {
     Handle<Map> map = Map::Create(isolate, 64);
     for (int i = 0; i < 32; i++) {
       Handle<String> name = MakeName("prop", i);
-      map = Map::CopyWithField(map, name, any_type, NONE, kMutable,
+      map = Map::CopyWithField(map, name, any_type, NONE, PropertyConstness::kMutable,
                                Representation::Smi(), INSERT_TRANSITION)
                 .ToHandleChecked();
     }
     split_map =
-        Map::CopyWithField(map, MakeString("dbl"), any_type, NONE, kMutable,
+        Map::CopyWithField(map, MakeString("dbl"), any_type, NONE, PropertyConstness::kMutable,
                            Representation::Double(), INSERT_TRANSITION)
             .ToHandleChecked();
   }
@@ -1374,7 +1374,7 @@ TEST(LayoutDescriptorSharing) {
   CHECK(split_map->owns_descriptors());
 
   Handle<Map> map1 =
-      Map::CopyWithField(split_map, MakeString("foo"), any_type, NONE, kMutable,
+      Map::CopyWithField(split_map, MakeString("foo"), any_type, NONE, PropertyConstness::kMutable,
                          Representation::Double(), INSERT_TRANSITION)
           .ToHandleChecked();
   CHECK(!split_map->owns_descriptors());
@@ -1386,7 +1386,7 @@ TEST(LayoutDescriptorSharing) {
   CHECK(map1->layout_descriptor()->IsConsistentWithMap(*map1, true));
 
   Handle<Map> map2 =
-      Map::CopyWithField(split_map, MakeString("bar"), any_type, NONE, kMutable,
+      Map::CopyWithField(split_map, MakeString("bar"), any_type, NONE, PropertyConstness::kMutable,
                          Representation::Tagged(), INSERT_TRANSITION)
           .ToHandleChecked();
 
@@ -1561,10 +1561,10 @@ static void TestWriteBarrierObjectShiftFieldsRight(
   Handle<Map> map = Map::Create(isolate, 10);
   map = Map::CopyWithConstant(map, MakeName("prop", 0), func, NONE,
                               INSERT_TRANSITION).ToHandleChecked();
-  map = Map::CopyWithField(map, MakeName("prop", 1), any_type, NONE, kMutable,
+  map = Map::CopyWithField(map, MakeName("prop", 1), any_type, NONE, PropertyConstness::kMutable,
                            Representation::Double(), INSERT_TRANSITION)
             .ToHandleChecked();
-  map = Map::CopyWithField(map, MakeName("prop", 2), any_type, NONE, kMutable,
+  map = Map::CopyWithField(map, MakeName("prop", 2), any_type, NONE, PropertyConstness::kMutable,
                            Representation::Tagged(), INSERT_TRANSITION)
             .ToHandleChecked();
 
