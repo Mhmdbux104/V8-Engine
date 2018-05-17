@@ -106,8 +106,9 @@ void ProfilerListener::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
                    GetName(InferScriptName(script_name, shared)), line, column,
                    std::move(line_table), abstract_code->InstructionStart());
   RecordInliningInfo(rec->entry, abstract_code);
-  RecordDeoptInlinedFrames(rec->entry, abstract_code);
   rec->entry->FillFunctionInfo(shared);
+  // This insert must be after FillFunctionInfo because the hash relies on it.
+  code_entry_buckets_.insert(rec->entry);
   rec->size = abstract_code->ExecutableSize();
   DispatchCodeEvent(evt_rec);
 }
@@ -157,6 +158,24 @@ void ProfilerListener::CodeDeoptEvent(Code* code, DeoptKind kind, Address pc,
   rec->deopt_id = info.deopt_id;
   rec->pc = pc;
   rec->fp_to_sp_delta = fp_to_sp_delta;
+
+  // When a function is deoptimized, we store the deoptimized frame information
+  // for the use of GetDeoptInfos().
+
+  // Create an entry that will match with the original CodeEntry created in the
+  // corresponding CodeCreateEvent call.
+  CodeEntry entry_with_deopt(CodeEventListener::CODE_CREATION_EVENT, "");
+  SharedFunctionInfo* shared = SharedFunctionInfo::cast(
+      DeoptimizationData::cast(code->deoptimization_data())
+          ->SharedFunctionInfo());
+  entry_with_deopt.FillFunctionInfo(shared);
+
+  DCHECK_NE(0, code_entry_buckets_.count(&entry_with_deopt));
+  auto iterators = code_entry_buckets_.equal_range(&entry_with_deopt);
+  for (auto it = iterators.first; it != iterators.second; ++it) {
+    // Record the deopt inlined frames information on the original CodeEntry.
+    RecordDeoptInlinedFrames(*it, code);
+  }
   DispatchCodeEvent(evt_rec);
 }
 
@@ -254,16 +273,12 @@ void ProfilerListener::RecordInliningInfo(CodeEntry* entry,
   }
 }
 
-void ProfilerListener::RecordDeoptInlinedFrames(CodeEntry* entry,
-                                                AbstractCode* abstract_code) {
-  if (abstract_code->kind() != AbstractCode::OPTIMIZED_FUNCTION) return;
-  Handle<Code> code(abstract_code->GetCode());
-
+void ProfilerListener::RecordDeoptInlinedFrames(CodeEntry* entry, Code* code) {
   SourcePosition last_position = SourcePosition::Unknown();
   int mask = RelocInfo::ModeMask(RelocInfo::DEOPT_ID) |
              RelocInfo::ModeMask(RelocInfo::DEOPT_SCRIPT_OFFSET) |
              RelocInfo::ModeMask(RelocInfo::DEOPT_INLINING_ID);
-  for (RelocIterator it(*code, mask); !it.done(); it.next()) {
+  for (RelocIterator it(code, mask); !it.done(); it.next()) {
     RelocInfo* info = it.rinfo();
     if (info->rmode() == RelocInfo::DEOPT_SCRIPT_OFFSET) {
       int script_offset = static_cast<int>(info->data());
@@ -282,7 +297,8 @@ void ProfilerListener::RecordDeoptInlinedFrames(CodeEntry* entry,
       // frame. These don't escape this function, but quickly add up. This
       // scope limits their lifetime.
       HandleScope scope(isolate_);
-      for (SourcePositionInfo& pos_info : last_position.InliningStack(code)) {
+      for (SourcePositionInfo& pos_info :
+           last_position.InliningStack(handle(code))) {
         if (pos_info.position.ScriptOffset() == kNoSourcePosition) continue;
         if (pos_info.script.is_null()) continue;
         int script_id = pos_info.script->id();
