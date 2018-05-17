@@ -154,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "66b2b377_20b5467d",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-17T07:37:46Z",
+      "side": 1,
+      "message": "Yeah, we definitely don\u0027t gain performance from using SIMD ops. You might argue that we want to use them to ensure that the semantics matches the GCC intrinsics. But for simplicity, I would also prefer to just implement them manually (i.e. without real SIMD).",
+      "parentUuid": "6bc85c97_84c38ba0",
+      "revId": "2d9387839299ef2afa1b7776328e99ee79a20542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a92a09ff_b26e85cf",
         "filename": "src/wasm/wasm-value.h",
         "patchSetId": 12

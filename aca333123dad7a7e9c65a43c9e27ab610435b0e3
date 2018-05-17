@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afd59041_e3655738",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-17T07:37:46Z",
+      "side": 0,
+      "message": "nit: I would like to keep this newline.",
+      "revId": "aca333123dad7a7e9c65a43c9e27ab610435b0e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
