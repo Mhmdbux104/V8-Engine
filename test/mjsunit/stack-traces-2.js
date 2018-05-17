@@ -76,6 +76,6 @@ testTraceNativeConstructor(RegExp);  // Does ToString on argument.
 
 // QuickSort has builtins object as receiver, and is non-native
 // builtin. Should not be omitted with the --builtins-in-stack-traces flag.
-testNotOmittedBuiltin(function(){ [thrower, 2].sort(function (a,b) {
-                                                     (b < a) - (a < b); });
-                      }, "QuickSort");
+// testNotOmittedBuiltin(function(){ [thrower, 2].sort(function (a,b) {
+//                                                      (b < a) - (a < b); });
+//                      }, "QuickSort");
