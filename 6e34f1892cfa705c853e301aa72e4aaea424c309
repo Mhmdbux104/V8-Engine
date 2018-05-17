@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0518b964_163de030",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-17T18:51:26Z",
+      "side": 1,
+      "message": "It shouldn\u0027t increase the lookup time. Map lookup is the same as binary search O(log(n)).",
+      "revId": "6e34f1892cfa705c853e301aa72e4aaea424c309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0744d408_1b817a5d",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-17T18:51:26Z",
+      "side": 1,
+      "message": "I\u0027d move the check into a DCHECK as well as you don\u0027t need it in production code. I.e.:\nDCHECK(pc_offsets_to_lines_.empty() || pc_offsets_to_lines_.back().pc_offset \u003c pc_offset);",
+      "revId": "6e34f1892cfa705c853e301aa72e4aaea424c309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "910d064a_b0fc17fb",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-17T18:51:26Z",
+      "side": 1,
+      "message": "Provided pc_offsets are coming in increasing order this call always returns the last entry.\nJust check that the incoming line is different from the last line added (no need for a binary search).",
+      "revId": "6e34f1892cfa705c853e301aa72e4aaea424c309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80724686_8898463f",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-17T18:51:26Z",
+      "side": 1,
+      "message": "You don\u0027t need to capture anything here.",
+      "revId": "6e34f1892cfa705c853e301aa72e4aaea424c309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cc051b9_10139973",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-17T18:51:26Z",
+      "side": 1,
+      "message": "No need for a constructor. You can construct a struct with PCOffsetAndLineNumber{1, 2}",
+      "revId": "6e34f1892cfa705c853e301aa72e4aaea424c309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bef293f_0c39b6ed",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-17T18:51:26Z",
+      "side": 1,
+      "message": "consider using std::pair\u003cint, int\u003e\nThis way you wouldn\u0027t need to write a comparator.",
+      "revId": "6e34f1892cfa705c853e301aa72e4aaea424c309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
