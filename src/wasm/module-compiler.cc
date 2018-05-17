@@ -203,8 +203,9 @@ class JSToWasmWrapperCache {
       Handle<Code> code = isolate->factory()->CopyCode(code_cache_[cached_idx]);
       // Now patch the call to wasm code.
       RelocIterator it(*code, RelocInfo::ModeMask(RelocInfo::JS_TO_WASM_CALL));
-      DCHECK(!it.done());
-      it.rinfo()->set_js_to_wasm_address(call_target);
+      // If there is no reloc info, then it's an incompatible signature or calls
+      // an import.
+      if (!it.done()) it.rinfo()->set_js_to_wasm_address(call_target);
       return code;
     }
 
