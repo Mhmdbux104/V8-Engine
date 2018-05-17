@@ -16,6 +16,24 @@
       "revId": "790381c42af3c9950d57d70d7a995f82caac774f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5765f985_3c7a4697",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-17T01:16:54Z",
+      "side": 1,
+      "message": "Yeah, my first implementation was using a separate std::stack to maintain a list of free nodes in code_entries_.\nBut if the entries happen to be released but not reused the free list can grow almost as large as the code_entries_.\n\nThe union-based implementation is not as beautiful stylewise, but it is more efficient from the memory consumption standpoint.",
+      "parentUuid": "74fc2fb9_5048a14b",
+      "revId": "790381c42af3c9950d57d70d7a995f82caac774f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
