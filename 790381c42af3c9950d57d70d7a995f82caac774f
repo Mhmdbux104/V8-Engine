@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74fc2fb9_5048a14b",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1144939
+      },
+      "writtenOn": "2018-05-17T00:01:18Z",
+      "side": 1,
+      "message": "The union usage requires only using POD types - a bit sad to see the unique_ptr go. I wonder if a separate container could be used for the freelist, but that would only be efficient if the freelist is small and I don\u0027t know if it\u0027s the case.",
+      "revId": "790381c42af3c9950d57d70d7a995f82caac774f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
