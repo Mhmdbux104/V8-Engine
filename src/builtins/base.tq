@@ -121,6 +121,7 @@ extern macro EnsureArrayPushable(Map): int32 labels Bailout;
 
 extern builtin ToObject(Context, Object): Object;
 
+extern runtime TransitionElementsKindWithKind(Context, Object, Smi);
 extern runtime CreateDataProperty(Context, Object, Object, Object);
 extern runtime SetProperty(Context, Object, Object, Object, LanguageMode);
 extern runtime DeleteProperty(Context, Object, Object, LanguageMode);
@@ -277,6 +278,9 @@ extern macro ExtractFixedArray(
 
 extern builtin ExtractFastJSArray(Context, JSArray, Smi, Smi): JSArray;
 
+extern macro TransitionElementsKind(HeapObject, Map, ElementsKind, ElementsKind)
+    : void labels Bailout;
+
 macro HasPropertyObject(
     o: Object, p: Object, c: Context, f: HasPropertyFlag): Oddball {
   try {
@@ -285,6 +289,20 @@ macro HasPropertyObject(
   label CastError {
     return false;
   }
+}
+
+macro ToDoubleElementsKind(kind: ElementsKind): ElementsKind {
+  if (kind == PACKED_SMI_ELEMENTS) return PACKED_DOUBLE_ELEMENTS;
+  if (kind == HOLEY_SMI_ELEMENTS) return HOLEY_DOUBLE_ELEMENTS;
+  // TODO(mvstanton): unreachable here.
+  return HOLEY_DOUBLE_ELEMENTS;
+}
+
+macro ToFastElementsKind(kind: ElementsKind): ElementsKind {
+  if (kind == PACKED_SMI_ELEMENTS || kind == PACKED_DOUBLE_ELEMENTS)
+    return PACKED_ELEMENTS;
+  if (kind == HOLEY_SMI_ELEMENTS || kind == HOLEY_DOUBLE_ELEMENTS)
+    return HOLEY_ELEMENTS;
 }
 
 extern macro IsCallable(HeapObject): bit;

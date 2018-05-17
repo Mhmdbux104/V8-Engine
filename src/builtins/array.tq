@@ -3,6 +3,54 @@
 // found in the LICENSE file.
 
 module array {
+  macro FastDoubleSplice(
+      context: Context, args: Arguments, a: JSArray, length: Smi,
+      newLength: Smi, actualStart: Smi, insertCount: Smi,
+      actualDeleteCount: Smi): void labels Bailout {
+    let elements: FixedDoubleArray =
+        cast<FixedDoubleArray>(a.elements) otherwise Bailout;
+    let elementsMap: Map = elements.map;
+
+    // If the spliced array is larger then the
+    // source array, then allocate a new FixedDoubleArray to hold the result.
+    let newElements: FixedDoubleArray = elements;
+    if (lengthDelta > 0) {
+      newElements = ExtractFixedArray(
+          elements, 0, actualStart, newLength, kAllFixedArrays);
+      newElements.map = elementsMap;
+      a.elements = newElements;
+    }
+
+    // Copy over inserted elements.
+    let k: Smi = actualStart;
+    if (insertCount > 0) {
+      for (let e: Object of args [2: ]) {
+        newElements[k++] = e;
+      }
+    }
+
+    // Copy over elements after deleted elements.
+    let count: Smi = length - actualStart - actualDeleteCount;
+    while (count > 0) {
+      let e: Object = elements[k - lengthDelta];
+      newElements[k++] = e;
+      count--;
+    }
+
+    // Fill rest of spliced FixedArray with the hole, but only if the
+    // destination FixedArray is the original array's, since otherwise the array
+    // is pre-filled with holes.
+    if (elements == newElements) {
+      let limit: Smi = elements.length;
+      while (k < limit) {
+        newElements[k++] = hole;
+      }
+    }
+
+    // Update the array's length after all the FixedArray shuffling is done.
+    a.length = newLength;
+  }
+
   macro FastArraySplice(
       context: Context, args: Arguments, o: Object,
       originalLengthNumber: Number, actualStartNumber: Number, insertCount: Smi,
@@ -27,11 +75,17 @@ module array {
     if (!IsFastElementsKind(elementsKind)) goto Bailout;
 
     // For now, only support non-double fast elements
-    if (!IsFastSmiOrTaggedElementsKind(elementsKind)) goto Bailout;
+    // if (!IsFastSmiOrTaggedElementsKind(elementsKind)) goto Bailout;
 
-    if (IsFastSmiElementsKind(elementsKind)) {
-      for (let e: Object of args [2: ]) {
-        if (TaggedIsNotSmi(e)) goto Bailout;
+    let oldElementsKind: int32 = elementsKind;
+    for (let e: Object of args [2: ]) {
+      if (IsFastSmiElementsKind(elementsKind) && TaggedIsNotSmi(e)) {
+        elementsKind = IsAnyHeapNumber(e) ? ToDoubleElementsKind(elementsKind) :
+                                            ToFastElementsKind(elementsKind);
+      } else if (
+          !IsFastSmiOrTaggedElementsKind(elementsKind) && !IsAnyHeapNumber(e) &&
+          TaggedIsNotSmi(e)) {
+        elementsKind = ToFastElementsKind(elementsKind);
       }
     }
 
@@ -45,6 +99,19 @@ module array {
     if (newLength == 0) {
       a.elements = kEmptyFixedArray;
       a.length = 0;
+      return deletedResult;
+    }
+
+    if (elementsKind != oldElementsKind) {
+      Print('I am going to transition the array');
+      TransitionElementsKindWithKind(context, a, elementsKind);
+    }
+
+    if (!IsFastSmiOrTaggedElementsKind(elementsKind)) {
+      // Handle double case elsewhere.
+      FastDoubleSplice(
+          context, args, a, length, newLength, actualStart, insertCount,
+          actualDeleteCount) otherwise Bailout;
       return deletedResult;
     }
 
@@ -94,7 +161,7 @@ module array {
   }
 
   // https://tc39.github.io/ecma262/#sec-array.prototype.splice
-  javascript builtin ArraySpliceTorque(
+  javascript builtin ArraySplice(
       context: Context, receiver: Object, ...arguments): Object {
     // 1. Let O be ? ToObject(this value).
     let o: Object = ToObject(context, receiver);
@@ -142,7 +209,7 @@ module array {
     // 8. If len + insertCount - actualDeleteCount > 2^53-1, throw a
     //    Bailout exception.
     if (len + insertCount - actualDeleteCount > kMaxSafeInteger) {
-      ThrowRangeError(context, kInvalidArrayLengthMessage);
+      ThrowTypeError(context, kInvalidArrayLengthMessage);
     }
 
     try {

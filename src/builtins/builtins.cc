@@ -372,7 +372,6 @@ bool Builtins::IsIsolateIndependent(int index) {
     case kArraySomeLoopEagerDeoptContinuation:
     case kArraySomeLoopLazyDeoptContinuation:
     case kArraySplice:
-    case kArraySpliceTorque:
     case kArrayUnshift:
     case kAsyncFromSyncIteratorPrototypeNext:
     case kAsyncFromSyncIteratorPrototypeReturn:
