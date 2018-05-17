@@ -73,7 +73,6 @@ static void CheckMap(Map* map, int type, int instance_size) {
   CHECK_EQ(instance_size, map->instance_size());
 }
 
-
 TEST(HeapMaps) {
   CcTest::InitializeVM();
   Heap* heap = CcTest::heap();
@@ -145,13 +144,11 @@ static void CheckOddball(Isolate* isolate, Object* obj, const char* string) {
   CHECK(String::cast(print_string)->IsUtf8EqualTo(CStrVector(string)));
 }
 
-
 static void CheckSmi(Isolate* isolate, int value, const char* string) {
   Handle<Object> handle(Smi::FromInt(value), isolate);
   Object* print_string = *Object::ToString(isolate, handle).ToHandleChecked();
   CHECK(String::cast(print_string)->IsUtf8EqualTo(CStrVector(string)));
 }
-
 
 static void CheckNumber(Isolate* isolate, double value, const char* string) {
   Handle<Object> number = isolate->factory()->NewNumber(value);
@@ -207,7 +204,7 @@ HEAP_TEST(TestNewSpaceRefsInCopiedCode) {
 }
 
 static void CheckFindCodeObject(Isolate* isolate) {
-  // Test FindCodeObject
+// Test FindCodeObject
 #define __ assm.
 
   Assembler assm(isolate, nullptr, 0);
@@ -231,11 +228,10 @@ static void CheckFindCodeObject(Isolate* isolate) {
   Handle<Code> copy =
       isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
   HeapObject* obj_copy = HeapObject::cast(*copy);
-  Object* not_right = isolate->FindCodeObject(obj_copy->address() +
-                                              obj_copy->Size() / 2);
+  Object* not_right =
+      isolate->FindCodeObject(obj_copy->address() + obj_copy->Size() / 2);
   CHECK(not_right != *code);
 }
-
 
 TEST(HandleNull) {
   CcTest::InitializeVM();
@@ -245,7 +241,6 @@ TEST(HandleNull) {
   Handle<Object> n(static_cast<Object*>(nullptr), isolate);
   CHECK(!n.is_null());
 }
-
 
 TEST(HeapObjects) {
   CcTest::InitializeVM();
@@ -338,7 +333,6 @@ TEST(Tagging) {
   CHECK(Smi::FromInt(Smi::kMaxValue)->IsSmi());
 }
 
-
 TEST(GarbageCollection) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
@@ -400,24 +394,22 @@ TEST(GarbageCollection) {
   CcTest::CollectGarbage(NEW_SPACE);
 
   CHECK(Just(true) == JSReceiver::HasOwnProperty(global, obj_name));
-  Handle<Object> obj =
-      Object::GetProperty(global, obj_name).ToHandleChecked();
+  Handle<Object> obj = Object::GetProperty(global, obj_name).ToHandleChecked();
   CHECK(obj->IsJSObject());
   CHECK_EQ(Smi::FromInt(23),
            *Object::GetProperty(obj, prop_name).ToHandleChecked());
 }
 
-
 static void VerifyStringAllocation(Isolate* isolate, const char* string) {
   HandleScope scope(isolate);
-  Handle<String> s = isolate->factory()->NewStringFromUtf8(
-      CStrVector(string)).ToHandleChecked();
+  Handle<String> s = isolate->factory()
+                         ->NewStringFromUtf8(CStrVector(string))
+                         .ToHandleChecked();
   CHECK_EQ(StrLength(string), s->length());
   for (int index = 0; index < s->length(); index++) {
     CHECK_EQ(static_cast<uint16_t>(string[index]), s->Get(index));
   }
 }
-
 
 TEST(String) {
   CcTest::InitializeVM();
@@ -430,7 +422,6 @@ TEST(String) {
   VerifyStringAllocation(isolate, "fiskerdrengen er paa havet");
 }
 
-
 TEST(LocalHandles) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
@@ -441,7 +432,6 @@ TEST(LocalHandles) {
   Handle<String> string = factory->NewStringFromAsciiChecked(name);
   CHECK_EQ(StrLength(name), string->length());
 }
-
 
 TEST(GlobalHandles) {
   CcTest::InitializeVM();
@@ -483,7 +473,6 @@ TEST(GlobalHandles) {
   GlobalHandles::Destroy(h4.location());
 }
 
-
 static bool WeakPointerCleared = false;
 
 static void TestWeakGlobalHandleCallback(
@@ -494,7 +483,6 @@ static void TestWeakGlobalHandleCallback(
   if (p->second == 1234) WeakPointerCleared = true;
   p->first->Reset();
 }
-
 
 TEST(WeakGlobalHandlesScavenge) {
   FLAG_stress_compaction = false;
@@ -708,7 +696,6 @@ TEST(WeakGlobalHandlesMark) {
   GlobalHandles::Destroy(h1.location());
 }
 
-
 TEST(DeleteWeakGlobalHandle) {
   FLAG_stress_compaction = false;
   FLAG_stress_incremental_marking = false;
@@ -829,68 +816,18 @@ TEST(BytecodeArrayAging) {
 }
 
 static const char* not_so_random_string_table[] = {
-  "abstract",
-  "boolean",
-  "break",
-  "byte",
-  "case",
-  "catch",
-  "char",
-  "class",
-  "const",
-  "continue",
-  "debugger",
-  "default",
-  "delete",
-  "do",
-  "double",
-  "else",
-  "enum",
-  "export",
-  "extends",
-  "false",
-  "final",
-  "finally",
-  "float",
-  "for",
-  "function",
-  "goto",
-  "if",
-  "implements",
-  "import",
-  "in",
-  "instanceof",
-  "int",
-  "interface",
-  "long",
-  "native",
-  "new",
-  "null",
-  "package",
-  "private",
-  "protected",
-  "public",
-  "return",
-  "short",
-  "static",
-  "super",
-  "switch",
-  "synchronized",
-  "this",
-  "throw",
-  "throws",
-  "transient",
-  "true",
-  "try",
-  "typeof",
-  "var",
-  "void",
-  "volatile",
-  "while",
-  "with",
-  0
-};
-
+    "abstract",   "boolean",      "break",      "byte",    "case",
+    "catch",      "char",         "class",      "const",   "continue",
+    "debugger",   "default",      "delete",     "do",      "double",
+    "else",       "enum",         "export",     "extends", "false",
+    "final",      "finally",      "float",      "for",     "function",
+    "goto",       "if",           "implements", "import",  "in",
+    "instanceof", "int",          "interface",  "long",    "native",
+    "new",        "null",         "package",    "private", "protected",
+    "public",     "return",       "short",      "static",  "super",
+    "switch",     "synchronized", "this",       "throw",   "throws",
+    "transient",  "true",         "try",        "typeof",  "var",
+    "void",       "volatile",     "while",      "with",    0};
 
 static void CheckInternalizedStrings(const char** strings) {
   Isolate* isolate = CcTest::i_isolate();
@@ -910,7 +847,6 @@ static void CheckInternalizedStrings(const char** strings) {
   }
 }
 
-
 TEST(StringTable) {
   CcTest::InitializeVM();
 
@@ -918,7 +854,6 @@ TEST(StringTable) {
   CheckInternalizedStrings(not_so_random_string_table);
   CheckInternalizedStrings(not_so_random_string_table);
 }
-
 
 TEST(FunctionAllocation) {
   CcTest::InitializeVM();
@@ -946,7 +881,6 @@ TEST(FunctionAllocation) {
            *Object::GetProperty(function, prop_name).ToHandleChecked());
 }
 
-
 TEST(ObjectProperties) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
@@ -954,8 +888,9 @@ TEST(ObjectProperties) {
 
   v8::HandleScope sc(CcTest::isolate());
   Handle<String> object_string(String::cast(CcTest::heap()->Object_string()));
-  Handle<Object> object = Object::GetProperty(
-      CcTest::i_isolate()->global_object(), object_string).ToHandleChecked();
+  Handle<Object> object =
+      Object::GetProperty(CcTest::i_isolate()->global_object(), object_string)
+          .ToHandleChecked();
   Handle<JSFunction> constructor = Handle<JSFunction>::cast(object);
   Handle<JSObject> obj = factory->NewJSObject(constructor);
   Handle<String> first = factory->InternalizeUtf8String("first");
@@ -1021,7 +956,6 @@ TEST(ObjectProperties) {
   CHECK(Just(true) == JSReceiver::HasOwnProperty(obj, s2));
 }
 
-
 TEST(JSObjectMaps) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
@@ -1046,7 +980,6 @@ TEST(JSObjectMaps) {
   CHECK(*initial_map != obj->map());
 }
 
-
 TEST(JSArray) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
@@ -1054,8 +987,9 @@ TEST(JSArray) {
 
   v8::HandleScope sc(CcTest::isolate());
   Handle<String> name = factory->InternalizeUtf8String("Array");
-  Handle<Object> fun_obj = Object::GetProperty(
-      CcTest::i_isolate()->global_object(), name).ToHandleChecked();
+  Handle<Object> fun_obj =
+      Object::GetProperty(CcTest::i_isolate()->global_object(), name)
+          .ToHandleChecked();
   Handle<JSFunction> function = Handle<JSFunction>::cast(fun_obj);
 
   // Allocate the object.
@@ -1099,7 +1033,6 @@ TEST(JSArray) {
   CHECK_EQ(*element, *name);
 }
 
-
 TEST(JSObjectCopy) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
@@ -1107,8 +1040,9 @@ TEST(JSObjectCopy) {
 
   v8::HandleScope sc(CcTest::isolate());
   Handle<String> object_string(String::cast(CcTest::heap()->Object_string()));
-  Handle<Object> object = Object::GetProperty(
-      CcTest::i_isolate()->global_object(), object_string).ToHandleChecked();
+  Handle<Object> object =
+      Object::GetProperty(CcTest::i_isolate()->global_object(), object_string)
+          .ToHandleChecked();
   Handle<JSFunction> constructor = Handle<JSFunction>::cast(object);
   Handle<JSObject> obj = factory->NewJSObject(constructor);
   Handle<String> first = factory->InternalizeUtf8String("first");
@@ -1167,7 +1101,6 @@ TEST(JSObjectCopy) {
   CHECK_EQ(*value1, *value2);
 }
 
-
 TEST(StringAllocation) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
@@ -1207,7 +1140,6 @@ TEST(StringAllocation) {
   }
 }
 
-
 static int ObjectsFoundInHeap(Heap* heap, Handle<Object> objs[], int size) {
   // Count the number of objects found in the heap.
   int found_count = 0;
@@ -1222,7 +1154,6 @@ static int ObjectsFoundInHeap(Heap* heap, Handle<Object> objs[], int size) {
   }
   return found_count;
 }
-
 
 TEST(Iteration) {
   CcTest::InitializeVM();
@@ -1371,7 +1302,6 @@ TEST(CompilationCacheCachingBehavior) {
   }
 }
 
-
 static void OptimizeEmptyFunction(const char* name) {
   HandleScope scope(CcTest::i_isolate());
   EmbeddedVector<char, 256> source;
@@ -1383,7 +1313,6 @@ static void OptimizeEmptyFunction(const char* name) {
            name, name, name, name, name);
   CompileRun(source.start());
 }
-
 
 // Count the number of native contexts in the weak list of native contexts.
 int CountNativeContexts() {
@@ -1491,7 +1420,6 @@ TEST(TestInternalWeakLists) {
   CHECK_EQ(0, CountNativeContexts());
 }
 
-
 TEST(TestSizeOfRegExpCode) {
   if (!FLAG_regexp_optimization) return;
 
@@ -1549,7 +1477,6 @@ TEST(TestSizeOfRegExpCode) {
            size_with_regexp + size_of_regexp_code * 2);
 }
 
-
 HEAP_TEST(TestSizeOfObjects) {
   v8::V8::Initialize();
   Isolate* isolate = CcTest::i_isolate();
@@ -1590,7 +1517,6 @@ HEAP_TEST(TestSizeOfObjects) {
   CHECK_EQ(initial_size, static_cast<int>(heap->SizeOfObjects()));
 }
 
-
 TEST(TestAlignmentCalculations) {
   // Maximum fill amounts are consistent.
   int maximum_double_misalignment = kDoubleSize - kPointerSize;
@@ -1623,7 +1549,6 @@ TEST(TestAlignmentCalculations) {
   CHECK_EQ(0, fill);
 }
 
-
 static HeapObject* NewSpaceAllocateAligned(int size,
                                            AllocationAlignment alignment) {
   Heap* heap = CcTest::heap();
@@ -1635,7 +1560,6 @@ static HeapObject* NewSpaceAllocateAligned(int size,
   return obj;
 }
 
-
 // Get new space allocation into the desired alignment.
 static Address AlignNewSpace(AllocationAlignment alignment, int offset) {
   Address* top_addr = CcTest::heap()->new_space()->allocation_top_address();
@@ -1645,7 +1569,6 @@ static Address AlignNewSpace(AllocationAlignment alignment, int offset) {
   }
   return *top_addr;
 }
-
 
 TEST(TestAlignedAllocation) {
   // Double misalignment is 4 on 32-bit platforms, 0 on 64-bit ones.
@@ -1690,7 +1613,6 @@ TEST(TestAlignedAllocation) {
   }
 }
 
-
 static HeapObject* OldSpaceAllocateAligned(int size,
                                            AllocationAlignment alignment) {
   Heap* heap = CcTest::heap();
@@ -1701,7 +1623,6 @@ static HeapObject* OldSpaceAllocateAligned(int size,
   heap->CreateFillerObjectAt(obj->address(), size, ClearRecordedSlots::kNo);
   return obj;
 }
-
 
 // Get old space allocation into the desired alignment.
 static Address AlignOldSpace(AllocationAlignment alignment, int offset) {
@@ -1716,7 +1637,6 @@ static Address AlignOldSpace(AllocationAlignment alignment, int offset) {
   CcTest::heap()->old_space()->FreeLinearAllocationArea();
   return top;
 }
-
 
 // Test the case where allocation must be done from the free list, so filler
 // may precede or follow the object.
@@ -1767,7 +1687,6 @@ TEST(TestAlignedOverAllocation) {
           filler->Size() == kPointerSize);
   }
 }
-
 
 TEST(TestSizeOfObjectsVsHeapIteratorPrecision) {
   CcTest::InitializeVM();
@@ -1894,7 +1813,6 @@ static int NumberOfGlobalObjects() {
   return count;
 }
 
-
 // Test that we don't embed maps from foreign contexts into
 // optimized code.
 TEST(LeakNativeContextViaMap) {
@@ -1942,7 +1860,6 @@ TEST(LeakNativeContextViaMap) {
   CcTest::CollectAllAvailableGarbage();
   CHECK_EQ(0, NumberOfGlobalObjects());
 }
-
 
 // Test that we don't embed functions from foreign contexts into
 // optimized code.
@@ -1992,7 +1909,6 @@ TEST(LeakNativeContextViaFunction) {
   CHECK_EQ(0, NumberOfGlobalObjects());
 }
 
-
 TEST(LeakNativeContextViaMapKeyed) {
   FLAG_allow_natives_syntax = true;
   v8::Isolate* isolate = CcTest::isolate();
@@ -2038,7 +1954,6 @@ TEST(LeakNativeContextViaMapKeyed) {
   CcTest::CollectAllAvailableGarbage();
   CHECK_EQ(0, NumberOfGlobalObjects());
 }
-
 
 TEST(LeakNativeContextViaMapProto) {
   FLAG_allow_natives_syntax = true;
@@ -2089,7 +2004,6 @@ TEST(LeakNativeContextViaMapProto) {
   CcTest::CollectAllAvailableGarbage();
   CHECK_EQ(0, NumberOfGlobalObjects());
 }
-
 
 TEST(InstanceOfStubWriteBarrier) {
   if (!FLAG_incremental_marking) return;
@@ -2183,7 +2097,6 @@ HEAP_TEST(GCFlags) {
   CHECK_EQ(Heap::kNoGCFlags, heap->current_gc_flags_);
 }
 
-
 TEST(IdleNotificationFinishMarking) {
   if (!FLAG_incremental_marking) return;
   ManualGCScope manual_gc_scope;
@@ -2214,7 +2127,6 @@ TEST(IdleNotificationFinishMarking) {
       kLongIdleTime);
   CHECK_EQ(CcTest::heap()->gc_count(), initial_gc_count + 1);
 }
-
 
 // Test that HAllocateObject will always return an object in new-space.
 TEST(OptimizedAllocationAlwaysInNewSpace) {
@@ -2251,7 +2163,6 @@ TEST(OptimizedAllocationAlwaysInNewSpace) {
 
   CHECK(CcTest::heap()->InNewSpace(*o));
 }
-
 
 TEST(OptimizedPretenuringAllocationFolding) {
   FLAG_allow_natives_syntax = true;
@@ -2304,7 +2215,6 @@ TEST(OptimizedPretenuringAllocationFolding) {
   CHECK(CcTest::heap()->InOldSpace(double_array_handle->elements()));
 }
 
-
 TEST(OptimizedPretenuringObjectArrayLiterals) {
   FLAG_allow_natives_syntax = true;
   FLAG_expose_gc = true;
@@ -2346,7 +2256,6 @@ TEST(OptimizedPretenuringObjectArrayLiterals) {
   CHECK(CcTest::heap()->InOldSpace(*o));
 }
 
-
 TEST(OptimizedPretenuringMixedInObjectProperties) {
   FLAG_allow_natives_syntax = true;
   FLAG_expose_gc = true;
@@ -2361,7 +2270,6 @@ TEST(OptimizedPretenuringMixedInObjectProperties) {
   while (!CcTest::heap()->new_space()->IsAtMaximumCapacity()) {
     CcTest::heap()->new_space()->Grow();
   }
-
 
   i::ScopedVector<char> source(1024);
   i::SNPrintF(source,
@@ -2405,7 +2313,6 @@ TEST(OptimizedPretenuringMixedInObjectProperties) {
   CHECK(CcTest::heap()->InOldSpace(inner_object->RawFastPropertyAt(idx2)));
 }
 
-
 TEST(OptimizedPretenuringDoubleArrayProperties) {
   FLAG_allow_natives_syntax = true;
   FLAG_expose_gc = true;
@@ -2446,7 +2353,6 @@ TEST(OptimizedPretenuringDoubleArrayProperties) {
   CHECK_EQ(o->property_array(), CcTest::heap()->empty_property_array());
 }
 
-
 TEST(OptimizedPretenuringdoubleArrayLiterals) {
   FLAG_allow_natives_syntax = true;
   FLAG_expose_gc = true;
@@ -2486,7 +2392,6 @@ TEST(OptimizedPretenuringdoubleArrayLiterals) {
   CHECK(CcTest::heap()->InOldSpace(o->elements()));
   CHECK(CcTest::heap()->InOldSpace(*o));
 }
-
 
 TEST(OptimizedPretenuringNestedMixedArrayLiterals) {
   FLAG_allow_natives_syntax = true;
@@ -2539,7 +2444,6 @@ TEST(OptimizedPretenuringNestedMixedArrayLiterals) {
   CHECK(CcTest::heap()->InOldSpace(double_array_handle->elements()));
 }
 
-
 TEST(OptimizedPretenuringNestedObjectLiterals) {
   FLAG_allow_natives_syntax = true;
   FLAG_expose_gc = true;
@@ -2590,7 +2494,6 @@ TEST(OptimizedPretenuringNestedObjectLiterals) {
   CHECK(CcTest::heap()->InOldSpace(*int_array_handle_2));
   CHECK(CcTest::heap()->InOldSpace(int_array_handle_2->elements()));
 }
-
 
 TEST(OptimizedPretenuringNestedDoubleLiterals) {
   FLAG_allow_natives_syntax = true;
@@ -2643,7 +2546,6 @@ TEST(OptimizedPretenuringNestedDoubleLiterals) {
   CHECK(CcTest::heap()->InOldSpace(double_array_handle_2->elements()));
 }
 
-
 // Test regular array literals allocation.
 TEST(OptimizedAllocationArrayLiterals) {
   FLAG_allow_natives_syntax = true;
@@ -2675,12 +2577,10 @@ TEST(OptimizedAllocationArrayLiterals) {
   CHECK(CcTest::heap()->InNewSpace(o->elements()));
 }
 
-
 static int CountMapTransitions(Map* map) {
   DisallowHeapAllocation no_gc;
   return TransitionsAccessor(map, &no_gc).NumberOfTransitions();
 }
-
 
 // Test that map transitions are cleared and maps are collected with
 // incremental marking as well.
@@ -2726,7 +2626,6 @@ TEST(Regress1465) {
   CHECK_EQ(1, transitions_after);
 }
 
-
 #ifdef DEBUG
 static void AddTransitions(int transitions_count) {
   AlwaysAllocateScope always_allocate(CcTest::i_isolate());
@@ -2737,7 +2636,6 @@ static void AddTransitions(int transitions_count) {
   }
 }
 
-
 static i::Handle<JSObject> GetByName(const char* name) {
   return i::Handle<JSObject>::cast(
       v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(
@@ -2746,9 +2644,8 @@ static i::Handle<JSObject> GetByName(const char* name) {
               .ToLocalChecked())));
 }
 
-
-static void AddPropertyTo(
-    int gc_count, Handle<JSObject> object, const char* property_name) {
+static void AddPropertyTo(int gc_count, Handle<JSObject> object,
+                          const char* property_name) {
   Isolate* isolate = CcTest::i_isolate();
   Factory* factory = isolate->factory();
   Handle<String> prop_name = factory->InternalizeUtf8String(property_name);
@@ -2761,7 +2658,6 @@ static void AddPropertyTo(
                           LanguageMode::kSloppy)
       .Check();
 }
-
 
 TEST(TransitionArrayShrinksDuringAllocToZero) {
   FLAG_stress_compaction = false;
@@ -2780,19 +2676,19 @@ TEST(TransitionArrayShrinksDuringAllocToZero) {
   CHECK_EQ(transitions_count, transitions_before);
 
   // Get rid of o
-  CompileRun("o = new F;"
-             "root = new F");
+  CompileRun(
+      "o = new F;"
+      "root = new F");
   root = GetByName("root");
   AddPropertyTo(2, root, "funny");
   CcTest::CollectGarbage(NEW_SPACE);
 
   // Count number of live transitions after marking.  Note that one transition
   // is left, because 'o' still holds an instance of one transition target.
-  int transitions_after = CountMapTransitions(
-      Map::cast(root->map()->GetBackPointer()));
+  int transitions_after =
+      CountMapTransitions(Map::cast(root->map()->GetBackPointer()));
   CHECK_EQ(1, transitions_after);
 }
-
 
 TEST(TransitionArrayShrinksDuringAllocToOne) {
   FLAG_stress_compaction = false;
@@ -2816,11 +2712,10 @@ TEST(TransitionArrayShrinksDuringAllocToOne) {
 
   // Count number of live transitions after marking.  Note that one transition
   // is left, because 'o' still holds an instance of one transition target.
-  int transitions_after = CountMapTransitions(
-      Map::cast(root->map()->GetBackPointer()));
+  int transitions_after =
+      CountMapTransitions(Map::cast(root->map()->GetBackPointer()));
   CHECK_EQ(2, transitions_after);
 }
-
 
 TEST(TransitionArrayShrinksDuringAllocToOnePropertyFound) {
   FLAG_stress_compaction = false;
@@ -2844,12 +2739,11 @@ TEST(TransitionArrayShrinksDuringAllocToOnePropertyFound) {
 
   // Count number of live transitions after marking.  Note that one transition
   // is left, because 'o' still holds an instance of one transition target.
-  int transitions_after = CountMapTransitions(
-      Map::cast(root->map()->GetBackPointer()));
+  int transitions_after =
+      CountMapTransitions(Map::cast(root->map()->GetBackPointer()));
   CHECK_EQ(1, transitions_after);
 }
 #endif  // DEBUG
-
 
 TEST(ReleaseOverReservedPages) {
   if (FLAG_never_compact) return;
@@ -2921,7 +2815,6 @@ void MockUseCounterCallback(v8::Isolate* isolate,
   }
 }
 
-
 TEST(CountForcedGC) {
   FLAG_expose_gc = true;
   CcTest::InitializeVM();
@@ -2936,14 +2829,14 @@ TEST(CountForcedGC) {
   CHECK_GT(forced_gc_counter, 0);
 }
 
-
 #ifdef OBJECT_PRINT
 TEST(PrintSharedFunctionInfo) {
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());
   v8::Local<v8::Context> ctx = CcTest::isolate()->GetCurrentContext();
-  const char* source = "f = function() { return 987654321; }\n"
-                       "g = function() { return 123456789; }\n";
+  const char* source =
+      "f = function() { return 987654321; }\n"
+      "g = function() { return 123456789; }\n";
   CompileRun(source);
   i::Handle<JSFunction> g = i::Handle<JSFunction>::cast(
       v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
@@ -2954,7 +2847,6 @@ TEST(PrintSharedFunctionInfo) {
   os << std::endl;
 }
 #endif  // OBJECT_PRINT
-
 
 TEST(IncrementalMarkingPreservesMonomorphicCallIC) {
   if (!FLAG_incremental_marking) return;
@@ -2999,7 +2891,6 @@ TEST(IncrementalMarkingPreservesMonomorphicCallIC) {
   feedback_vector->Get(feedback_helper.slot(slot2))->IsWeakHeapObject();
 }
 
-
 static void CheckVectorIC(Handle<JSFunction> f, int slot_index,
                           InlineCacheState desired_state) {
   Handle<FeedbackVector> vector = Handle<FeedbackVector>(f->feedback_vector());
@@ -3041,8 +2932,9 @@ TEST(IncrementalMarkingPreservesMonomorphicIC) {
   v8::Local<v8::Context> ctx = CcTest::isolate()->GetCurrentContext();
   // Prepare function f that contains a monomorphic IC for object
   // originating from the same native context.
-  CompileRun("function fun() { this.x = 1; }; var obj = new fun();"
-             "function f(o) { return o.x; } f(obj); f(obj);");
+  CompileRun(
+      "function fun() { this.x = 1; }; var obj = new fun();"
+      "function f(o) { return o.x; } f(obj); f(obj);");
   Handle<JSFunction> f = Handle<JSFunction>::cast(
       v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
           CcTest::global()->Get(ctx, v8_str("f")).ToLocalChecked())));
@@ -3132,11 +3024,10 @@ TEST(ContextDisposeDoesntClearPolymorphicIC) {
   CheckVectorIC(f, 0, POLYMORPHIC);
 }
 
-
 class SourceResource : public v8::String::ExternalOneByteStringResource {
  public:
   explicit SourceResource(const char* data)
-    : data_(data), length_(strlen(data)) { }
+      : data_(data), length_(strlen(data)) {}
 
   virtual void Dispose() {
     i::DeleteArray(data_);
@@ -3153,7 +3044,6 @@ class SourceResource : public v8::String::ExternalOneByteStringResource {
   const char* data_;
   size_t length_;
 };
-
 
 void ReleaseStackTraceDataTest(v8::Isolate* isolate, const char* source,
                                const char* accessor) {
@@ -3189,7 +3079,6 @@ void ReleaseStackTraceDataTest(v8::Isolate* isolate, const char* source,
   delete resource;
 }
 
-
 UNINITIALIZED_TEST(ReleaseStackTraceData) {
   if (FLAG_always_opt) {
     // TODO(ulan): Remove this once the memory leak via code_next_link is fixed.
@@ -3205,32 +3094,42 @@ UNINITIALIZED_TEST(ReleaseStackTraceData) {
     v8::Isolate::Scope isolate_scope(isolate);
     v8::HandleScope handle_scope(isolate);
     v8::Context::New(isolate)->Enter();
-    static const char* source1 = "var error = null;            "
-    /* Normal Error */           "try {                        "
-                                 "  throw new Error();         "
-                                 "} catch (e) {                "
-                                 "  error = e;                 "
-                                 "}                            ";
-    static const char* source2 = "var error = null;            "
-    /* Stack overflow */         "try {                        "
-                                 "  (function f() { f(); })(); "
-                                 "} catch (e) {                "
-                                 "  error = e;                 "
-                                 "}                            ";
-    static const char* source3 = "var error = null;            "
-    /* Normal Error */           "try {                        "
-    /* as prototype */           "  throw new Error();         "
-                                 "} catch (e) {                "
-                                 "  error = {};                "
-                                 "  error.__proto__ = e;       "
-                                 "}                            ";
-    static const char* source4 = "var error = null;            "
-    /* Stack overflow */         "try {                        "
-    /* as prototype   */         "  (function f() { f(); })(); "
-                                 "} catch (e) {                "
-                                 "  error = {};                "
-                                 "  error.__proto__ = e;       "
-                                 "}                            ";
+    static const char* source1 =
+        "var error = null;            "
+        /* Normal Error */
+        "try {                        "
+        "  throw new Error();         "
+        "} catch (e) {                "
+        "  error = e;                 "
+        "}                            ";
+    static const char* source2 =
+        "var error = null;            "
+        /* Stack overflow */
+        "try {                        "
+        "  (function f() { f(); })(); "
+        "} catch (e) {                "
+        "  error = e;                 "
+        "}                            ";
+    static const char* source3 =
+        "var error = null;            "
+        /* Normal Error */
+        "try {                        "
+        /* as prototype */
+        "  throw new Error();         "
+        "} catch (e) {                "
+        "  error = {};                "
+        "  error.__proto__ = e;       "
+        "}                            ";
+    static const char* source4 =
+        "var error = null;            "
+        /* Stack overflow */
+        "try {                        "
+        /* as prototype   */
+        "  (function f() { f(); })(); "
+        "} catch (e) {                "
+        "  error = {};                "
+        "  error.__proto__ = e;       "
+        "}                            ";
     static const char* getter = "error.stack";
     static const char* setter = "error.stack = 0";
 
@@ -3264,17 +3163,18 @@ TEST(Regress169928) {
     return;
 
   // Prepare the environment
-  CompileRun("function fastliteralcase(literal, value) {"
-             "    literal[0] = value;"
-             "    return literal;"
-             "}"
-             "function get_standard_literal() {"
-             "    var literal = [1, 2, 3];"
-             "    return literal;"
-             "}"
-             "obj = fastliteralcase(get_standard_literal(), 1);"
-             "obj = fastliteralcase(get_standard_literal(), 1.5);"
-             "obj = fastliteralcase(get_standard_literal(), 2);");
+  CompileRun(
+      "function fastliteralcase(literal, value) {"
+      "    literal[0] = value;"
+      "    return literal;"
+      "}"
+      "function get_standard_literal() {"
+      "    var literal = [1, 2, 3];"
+      "    return literal;"
+      "}"
+      "obj = fastliteralcase(get_standard_literal(), 1);"
+      "obj = fastliteralcase(get_standard_literal(), 1.5);"
+      "obj = fastliteralcase(get_standard_literal(), 2);");
 
   // prepare the heap
   v8::Local<v8::String> mote_code_string =
@@ -3380,7 +3280,6 @@ class DummyVisitor : public RootVisitor {
                          Object** end) override {}
 };
 
-
 TEST(DeferredHandles) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
@@ -3401,17 +3300,17 @@ TEST(DeferredHandles) {
   delete deferred.Detach();
 }
 
-
 TEST(IncrementalMarkingStepMakesBigProgressWithLargeObjects) {
   if (!FLAG_incremental_marking) return;
   ManualGCScope manual_gc_scope;
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());
-  CompileRun("function f(n) {"
-             "    var a = new Array(n);"
-             "    for (var i = 0; i < n; i += 100) a[i] = i;"
-             "};"
-             "f(10 * 1024 * 1024);");
+  CompileRun(
+      "function f(n) {"
+      "    var a = new Array(n);"
+      "    for (var i = 0; i < n; i += 100) a[i] = i;"
+      "};"
+      "f(10 * 1024 * 1024);");
   IncrementalMarking* marking = CcTest::heap()->incremental_marking();
   if (marking->IsStopped()) {
     CcTest::heap()->StartIncrementalMarking(
@@ -3424,22 +3323,22 @@ TEST(IncrementalMarkingStepMakesBigProgressWithLargeObjects) {
         marking->IsReadyToOverApproximateWeakClosure());
 }
 
-
 TEST(DisableInlineAllocation) {
   FLAG_allow_natives_syntax = true;
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());
-  CompileRun("function test() {"
-             "  var x = [];"
-             "  for (var i = 0; i < 10; i++) {"
-             "    x[i] = [ {}, [1,2,3], [1,x,3] ];"
-             "  }"
-             "}"
-             "function run() {"
-             "  %OptimizeFunctionOnNextCall(test);"
-             "  test();"
-             "  %DeoptimizeFunction(test);"
-             "}");
+  CompileRun(
+      "function test() {"
+      "  var x = [];"
+      "  for (var i = 0; i < 10; i++) {"
+      "    x[i] = [ {}, [1,2,3], [1,x,3] ];"
+      "  }"
+      "}"
+      "function run() {"
+      "  %OptimizeFunctionOnNextCall(test);"
+      "  test();"
+      "  %DeoptimizeFunction(test);"
+      "}");
 
   // Warm-up with inline allocation enabled.
   CompileRun("test(); test(); run();");
@@ -3453,7 +3352,6 @@ TEST(DisableInlineAllocation) {
   CompileRun("run()");
 }
 
-
 static int AllocationSitesCount(Heap* heap) {
   int count = 0;
   for (Object* site = heap->allocation_sites_list();
@@ -3463,7 +3361,6 @@ static int AllocationSitesCount(Heap* heap) {
   }
   return count;
 }
-
 
 TEST(EnsureAllocationSiteDependentCodesProcessed) {
   if (FLAG_always_opt || !FLAG_opt) return;
@@ -3482,17 +3379,17 @@ TEST(EnsureAllocationSiteDependentCodesProcessed) {
     v8::HandleScope scope(context->GetIsolate());
 
     int count = AllocationSitesCount(heap);
-    CompileRun("var bar = function() { return (new Array()); };"
-               "var a = bar();"
-               "bar();"
-               "bar();");
+    CompileRun(
+        "var bar = function() { return (new Array()); };"
+        "var a = bar();"
+        "bar();"
+        "bar();");
 
     // One allocation site should have been created.
     int new_count = AllocationSitesCount(heap);
     CHECK_EQ(new_count, (count + 1));
-    site = Handle<AllocationSite>::cast(
-        global_handles->Create(
-            AllocationSite::cast(heap->allocation_sites_list())));
+    site = Handle<AllocationSite>::cast(global_handles->Create(
+        AllocationSite::cast(heap->allocation_sites_list())));
 
     CompileRun("%OptimizeFunctionOnNextCall(bar); bar();");
 
@@ -3669,7 +3566,6 @@ TEST(CellsInOptimizedCodeAreWeak) {
   CHECK(code->marked_for_deoptimization());
 }
 
-
 TEST(ObjectsInOptimizedCodeAreWeak) {
   if (FLAG_always_opt || !FLAG_opt) return;
   FLAG_allow_natives_syntax = true;
@@ -3776,10 +3672,11 @@ static Handle<JSFunction> OptimizeDummyFunction(v8::Isolate* isolate,
                                                 const char* name) {
   EmbeddedVector<char, 256> source;
   SNPrintF(source,
-          "function %s() { return 0; }"
-          "%s(); %s();"
-          "%%OptimizeFunctionOnNextCall(%s);"
-          "%s();", name, name, name, name, name);
+           "function %s() { return 0; }"
+           "%s(); %s();"
+           "%%OptimizeFunctionOnNextCall(%s);"
+           "%s();",
+           name, name, name, name, name);
   CompileRun(source.start());
   i::Handle<JSFunction> fun = Handle<JSFunction>::cast(
       v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
@@ -3789,7 +3686,6 @@ static Handle<JSFunction> OptimizeDummyFunction(v8::Isolate* isolate,
   return fun;
 }
 
-
 static int GetCodeChainLength(Code* code) {
   int result = 0;
   while (code->next_code_link()->IsCode()) {
@@ -3798,7 +3694,6 @@ static int GetCodeChainLength(Code* code) {
   }
   return result;
 }
-
 
 TEST(NextCodeLinkIsWeak) {
   FLAG_always_opt = false;
@@ -3870,7 +3765,6 @@ static Handle<Code> DummyOptimizedCode(Isolate* isolate) {
   return code;
 }
 
-
 TEST(NextCodeLinkIsWeak2) {
   FLAG_allow_natives_syntax = true;
   CcTest::InitializeVM();
@@ -3897,7 +3791,6 @@ TEST(NextCodeLinkIsWeak2) {
   CHECK_EQ(*old_head, new_head->next_code_link());
 }
 
-
 static bool weak_ic_cleared = false;
 
 static void ClearWeakIC(
@@ -3906,7 +3799,6 @@ static void ClearWeakIC(
   weak_ic_cleared = true;
   data.GetParameter()->Reset();
 }
-
 
 TEST(WeakFunctionInConstructor) {
   if (FLAG_always_opt) return;
@@ -3967,7 +3859,6 @@ TEST(WeakFunctionInConstructor) {
   CHECK(slot_value->IsWeakHeapObject());
 }
 
-
 // Checks that the value returned by execution of the source is weak.
 void CheckWeakness(const char* source) {
   FLAG_stress_compaction = false;
@@ -3990,23 +3881,22 @@ void CheckWeakness(const char* source) {
   CHECK(weak_ic_cleared);
 }
 
-
 // Each of the following "weak IC" tests creates an IC that embeds a map with
 // the prototype pointing to _proto_ and checks that the _proto_ dies on GC.
 TEST(WeakMapInMonomorphicLoadIC) {
-  CheckWeakness("function loadIC(obj) {"
-                "  return obj.name;"
-                "}"
-                " (function() {"
-                "   var proto = {'name' : 'weak'};"
-                "   var obj = Object.create(proto);"
-                "   loadIC(obj);"
-                "   loadIC(obj);"
-                "   loadIC(obj);"
-                "   return proto;"
-                " })();");
+  CheckWeakness(
+      "function loadIC(obj) {"
+      "  return obj.name;"
+      "}"
+      " (function() {"
+      "   var proto = {'name' : 'weak'};"
+      "   var obj = Object.create(proto);"
+      "   loadIC(obj);"
+      "   loadIC(obj);"
+      "   loadIC(obj);"
+      "   return proto;"
+      " })();");
 }
-
 
 TEST(WeakMapInPolymorphicLoadIC) {
   CheckWeakness(
@@ -4026,21 +3916,20 @@ TEST(WeakMapInPolymorphicLoadIC) {
       " })();");
 }
 
-
 TEST(WeakMapInMonomorphicKeyedLoadIC) {
-  CheckWeakness("function keyedLoadIC(obj, field) {"
-                "  return obj[field];"
-                "}"
-                " (function() {"
-                "   var proto = {'name' : 'weak'};"
-                "   var obj = Object.create(proto);"
-                "   keyedLoadIC(obj, 'name');"
-                "   keyedLoadIC(obj, 'name');"
-                "   keyedLoadIC(obj, 'name');"
-                "   return proto;"
-                " })();");
+  CheckWeakness(
+      "function keyedLoadIC(obj, field) {"
+      "  return obj[field];"
+      "}"
+      " (function() {"
+      "   var proto = {'name' : 'weak'};"
+      "   var obj = Object.create(proto);"
+      "   keyedLoadIC(obj, 'name');"
+      "   keyedLoadIC(obj, 'name');"
+      "   keyedLoadIC(obj, 'name');"
+      "   return proto;"
+      " })();");
 }
-
 
 TEST(WeakMapInPolymorphicKeyedLoadIC) {
   CheckWeakness(
@@ -4060,21 +3949,20 @@ TEST(WeakMapInPolymorphicKeyedLoadIC) {
       " })();");
 }
 
-
 TEST(WeakMapInMonomorphicStoreIC) {
-  CheckWeakness("function storeIC(obj, value) {"
-                "  obj.name = value;"
-                "}"
-                " (function() {"
-                "   var proto = {'name' : 'weak'};"
-                "   var obj = Object.create(proto);"
-                "   storeIC(obj, 'x');"
-                "   storeIC(obj, 'x');"
-                "   storeIC(obj, 'x');"
-                "   return proto;"
-                " })();");
+  CheckWeakness(
+      "function storeIC(obj, value) {"
+      "  obj.name = value;"
+      "}"
+      " (function() {"
+      "   var proto = {'name' : 'weak'};"
+      "   var obj = Object.create(proto);"
+      "   storeIC(obj, 'x');"
+      "   storeIC(obj, 'x');"
+      "   storeIC(obj, 'x');"
+      "   return proto;"
+      " })();");
 }
-
 
 TEST(WeakMapInPolymorphicStoreIC) {
   CheckWeakness(
@@ -4094,21 +3982,20 @@ TEST(WeakMapInPolymorphicStoreIC) {
       " })();");
 }
 
-
 TEST(WeakMapInMonomorphicKeyedStoreIC) {
-  CheckWeakness("function keyedStoreIC(obj, field, value) {"
-                "  obj[field] = value;"
-                "}"
-                " (function() {"
-                "   var proto = {'name' : 'weak'};"
-                "   var obj = Object.create(proto);"
-                "   keyedStoreIC(obj, 'x');"
-                "   keyedStoreIC(obj, 'x');"
-                "   keyedStoreIC(obj, 'x');"
-                "   return proto;"
-                " })();");
+  CheckWeakness(
+      "function keyedStoreIC(obj, field, value) {"
+      "  obj[field] = value;"
+      "}"
+      " (function() {"
+      "   var proto = {'name' : 'weak'};"
+      "   var obj = Object.create(proto);"
+      "   keyedStoreIC(obj, 'x');"
+      "   keyedStoreIC(obj, 'x');"
+      "   keyedStoreIC(obj, 'x');"
+      "   return proto;"
+      " })();");
 }
-
 
 TEST(WeakMapInPolymorphicKeyedStoreIC) {
   CheckWeakness(
@@ -4128,21 +4015,20 @@ TEST(WeakMapInPolymorphicKeyedStoreIC) {
       " })();");
 }
 
-
 TEST(WeakMapInMonomorphicCompareNilIC) {
-  CheckWeakness("function compareNilIC(obj) {"
-                "  return obj == null;"
-                "}"
-                " (function() {"
-                "   var proto = {'name' : 'weak'};"
-                "   var obj = Object.create(proto);"
-                "   compareNilIC(obj);"
-                "   compareNilIC(obj);"
-                "   compareNilIC(obj);"
-                "   return proto;"
-                " })();");
+  CheckWeakness(
+      "function compareNilIC(obj) {"
+      "  return obj == null;"
+      "}"
+      " (function() {"
+      "   var proto = {'name' : 'weak'};"
+      "   var obj = Object.create(proto);"
+      "   compareNilIC(obj);"
+      "   compareNilIC(obj);"
+      "   compareNilIC(obj);"
+      "   return proto;"
+      " })();");
 }
-
 
 Handle<JSFunction> GetFunctionByName(Isolate* isolate, const char* name) {
   Handle<String> str = isolate->factory()->InternalizeUtf8String(name);
@@ -4191,7 +4077,6 @@ TEST(MonomorphicStaysMonomorphicAfterGC) {
   CheckIC(loadIC, 0, MONOMORPHIC);
 }
 
-
 TEST(PolymorphicStaysPolymorphicAfterGC) {
   if (FLAG_always_opt) return;
   ManualGCScope manual_gc_scope;
@@ -4227,7 +4112,6 @@ TEST(PolymorphicStaysPolymorphicAfterGC) {
   CheckIC(loadIC, 0, POLYMORPHIC);
 }
 
-
 TEST(WeakCell) {
   ManualGCScope manual_gc_scope;
   CcTest::InitializeVM();
@@ -4260,7 +4144,6 @@ TEST(WeakCell) {
   CHECK(weak_cell1->cleared());
   CHECK_EQ(*survivor, weak_cell2->value());
 }
-
 
 TEST(WeakCellsWithIncrementalMarking) {
   if (!FLAG_incremental_marking) return;
@@ -4301,7 +4184,6 @@ TEST(WeakCellsWithIncrementalMarking) {
     CHECK(weak_cells[i]->cleared());
   }
 }
-
 
 #ifdef DEBUG
 TEST(AddInstructionChangesNewSpacePromotion) {
@@ -4345,12 +4227,10 @@ TEST(AddInstructionChangesNewSpacePromotion) {
   CcTest::CollectAllGarbage();
 }
 
-
 void OnFatalErrorExpectOOM(const char* location, const char* message) {
   // Exit with 0 if the location matches our expectation.
   exit(strcmp(location, "CALL_AND_RETRY_LAST"));
 }
-
 
 TEST(CEntryStubOOM) {
   FLAG_allow_natives_syntax = true;
@@ -4369,9 +4249,7 @@ TEST(CEntryStubOOM) {
 
 #endif  // DEBUG
 
-
-static void InterruptCallback357137(v8::Isolate* isolate, void* data) { }
-
+static void InterruptCallback357137(v8::Isolate* isolate, void* data) {}
 
 static void RequestInterrupt(const v8::FunctionCallbackInfo<v8::Value>& args) {
   CcTest::isolate()->RequestInterrupt(&InterruptCallback357137, nullptr);
@@ -4415,7 +4293,6 @@ HEAP_TEST(Regress538257) {
   isolate->Dispose();
 }
 
-
 TEST(Regress357137) {
   CcTest::InitializeVM();
   v8::Isolate* isolate = CcTest::isolate();
@@ -4437,7 +4314,6 @@ TEST(Regress357137) {
       "f()()");
   CHECK_EQ(42.0, result->ToNumber(context).ToLocalChecked()->Value());
 }
-
 
 TEST(Regress507979) {
   const int kFixedArrayLen = 10;
@@ -4477,8 +4353,9 @@ TEST(Regress388880) {
   Handle<String> name = factory->NewStringFromStaticChars("foo");
   name = factory->InternalizeString(name);
   Handle<Map> map2 =
-      Map::CopyWithField(map1, name, FieldType::Any(isolate), NONE, kMutable,
-                         Representation::Tagged(), OMIT_TRANSITION)
+      Map::CopyWithField(map1, name, FieldType::Any(isolate), NONE,
+                         PropertyConstness::kMutable, Representation::Tagged(),
+                         OMIT_TRANSITION)
           .ToHandleChecked();
 
   size_t desired_offset = Page::kPageSize - map1->instance_size();
@@ -4510,7 +4387,6 @@ TEST(Regress388880) {
   // when it calls heap->AdjustLiveBytes(...).
   JSObject::MigrateToMap(o, map2);
 }
-
 
 TEST(Regress3631) {
   if (!FLAG_incremental_marking) return;
@@ -4554,7 +4430,6 @@ TEST(Regress3631) {
   CcTest::CollectGarbage(OLD_SPACE);
 }
 
-
 TEST(Regress442710) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
@@ -4571,7 +4446,6 @@ TEST(Regress442710) {
   CcTest::CollectGarbage(OLD_SPACE);
 }
 
-
 HEAP_TEST(NumberStringCacheSize) {
   // Test that the number-string cache has not been resized in the snapshot.
   CcTest::InitializeVM();
@@ -4581,7 +4455,6 @@ HEAP_TEST(NumberStringCacheSize) {
   CHECK_EQ(Heap::kInitialNumberStringCacheSize * 2,
            heap->number_string_cache()->length());
 }
-
 
 TEST(Regress3877) {
   CcTest::InitializeVM();
@@ -4629,7 +4502,6 @@ Handle<WeakFixedArray> AddRetainedMap(Isolate* isolate, Heap* heap) {
   return inner_scope.CloseAndEscape(array);
 }
 
-
 void CheckMapRetainingFor(int n) {
   FLAG_retain_maps_for_n_gc = n;
   Isolate* isolate = CcTest::i_isolate();
@@ -4645,7 +4517,6 @@ void CheckMapRetainingFor(int n) {
   CcTest::CollectGarbage(OLD_SPACE);
   CHECK(array_with_map->Get(0)->IsClearedWeakHeapObject());
 }
-
 
 TEST(MapRetaining) {
   if (!FLAG_incremental_marking) return;
@@ -4680,7 +4551,6 @@ TEST(FixedArrayOfWeakCells) {
   FixedArrayOfWeakCells::Add(array, number);
 }
 
-
 TEST(PreprocessStackTrace) {
   // Do not automatically trigger early GC.
   FLAG_gc_interval = -1;
@@ -4713,7 +4583,6 @@ TEST(PreprocessStackTrace) {
   }
 }
 
-
 static bool utils_has_been_collected = false;
 
 static void UtilsHasBeenCollected(
@@ -4721,7 +4590,6 @@ static void UtilsHasBeenCollected(
   utils_has_been_collected = true;
   data.GetParameter()->Reset();
 }
-
 
 TEST(BootstrappingExports) {
   // Expose utils object and delete it to observe that it is indeed
@@ -4756,7 +4624,6 @@ TEST(BootstrappingExports) {
   CHECK(utils_has_been_collected);
 }
 
-
 TEST(Regress1878) {
   FLAG_allow_natives_syntax = true;
   CcTest::InitializeVM();
@@ -4787,7 +4654,6 @@ TEST(Regress1878) {
   CHECK(!try_catch.HasCaught());
 }
 
-
 void AllocateInSpace(Isolate* isolate, size_t bytes, AllocationSpace space) {
   CHECK_LE(FixedArray::kHeaderSize, bytes);
   CHECK_EQ(0, bytes % kPointerSize);
@@ -4801,7 +4667,6 @@ void AllocateInSpace(Isolate* isolate, size_t bytes, AllocationSpace space) {
   CHECK((space == NEW_SPACE) == isolate->heap()->InNewSpace(*array));
   CHECK_EQ(bytes, static_cast<size_t>(array->Size()));
 }
-
 
 TEST(NewSpaceAllocationCounter) {
   CcTest::InitializeVM();
@@ -4829,7 +4694,6 @@ TEST(NewSpaceAllocationCounter) {
     start = counter;
   }
 }
-
 
 TEST(OldSpaceAllocationCounter) {
   CcTest::InitializeVM();
@@ -4864,14 +4728,12 @@ TEST(OldSpaceAllocationCounter) {
   }
 }
 
-
 static void CheckLeak(const v8::FunctionCallbackInfo<v8::Value>& args) {
   Isolate* isolate = CcTest::i_isolate();
   Object* message =
       *reinterpret_cast<Object**>(isolate->pending_message_obj_address());
   CHECK(message->IsTheHole(isolate));
 }
-
 
 TEST(MessageObjectLeak) {
   CcTest::InitializeVM();
@@ -4906,7 +4768,6 @@ TEST(MessageObjectLeak) {
   CompileRun(test);
 }
 
-
 static void CheckEqualSharedFunctionInfos(
     const v8::FunctionCallbackInfo<v8::Value>& args) {
   Handle<Object> obj1 = v8::Utils::OpenHandle(*args[0]);
@@ -4915,7 +4776,6 @@ static void CheckEqualSharedFunctionInfos(
   Handle<JSFunction> fun2 = Handle<JSFunction>::cast(obj2);
   CHECK(fun1->shared() == fun2->shared());
 }
-
 
 static void RemoveCodeAndGC(const v8::FunctionCallbackInfo<v8::Value>& args) {
   Isolate* isolate = CcTest::i_isolate();
@@ -4926,14 +4786,14 @@ static void RemoveCodeAndGC(const v8::FunctionCallbackInfo<v8::Value>& args) {
   CcTest::CollectAllAvailableGarbage();
 }
 
-
 TEST(CanonicalSharedFunctionInfo) {
   CcTest::InitializeVM();
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
   v8::Local<v8::ObjectTemplate> global = v8::ObjectTemplate::New(isolate);
-  global->Set(isolate, "check", v8::FunctionTemplate::New(
-                                    isolate, CheckEqualSharedFunctionInfos));
+  global->Set(
+      isolate, "check",
+      v8::FunctionTemplate::New(isolate, CheckEqualSharedFunctionInfos));
   global->Set(isolate, "remove",
               v8::FunctionTemplate::New(isolate, RemoveCodeAndGC));
   v8::Local<v8::Context> context = v8::Context::New(isolate, nullptr, global);
@@ -4952,7 +4812,6 @@ TEST(CanonicalSharedFunctionInfo) {
       "var g2 = f();"
       "check(g1, g2);");
 }
-
 
 TEST(ScriptIterator) {
   CcTest::InitializeVM();
@@ -4978,7 +4837,6 @@ TEST(ScriptIterator) {
 
   CHECK_EQ(0, script_count);
 }
-
 
 TEST(SharedFunctionInfoIterator) {
   CcTest::InitializeVM();
@@ -5627,8 +5485,8 @@ TEST(RememberedSetRemoveRange) {
   Heap* heap = CcTest::heap();
   Isolate* isolate = heap->isolate();
 
-  Handle<FixedArray> array = isolate->factory()->NewFixedArray(Page::kPageSize /
-                                                              kPointerSize);
+  Handle<FixedArray> array =
+      isolate->factory()->NewFixedArray(Page::kPageSize / kPointerSize);
   MemoryChunk* chunk = MemoryChunk::FromAddress(array->address());
   CHECK(chunk->owner()->identity() == LO_SPACE);
   Address start = array->address();

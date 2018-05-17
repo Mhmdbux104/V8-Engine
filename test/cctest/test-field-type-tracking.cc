@@ -31,15 +31,12 @@ namespace test_field_type_tracking {
 // and observed transitions caused generalization of all fields).
 const bool IS_PROTO_TRANS_ISSUE_FIXED = false;
 
-
 // TODO(ishell): fix this once TransitionToAccessorProperty is able to always
 // keep map in fast mode.
 const bool IS_ACCESSOR_FIELD_SUPPORTED = false;
 
-
 // Number of properties used in the tests.
 const int kPropCount = 7;
-
 
 //
 // Helper functions.
@@ -51,13 +48,11 @@ static Handle<String> MakeString(const char* str) {
   return factory->InternalizeUtf8String(str);
 }
 
-
 static Handle<String> MakeName(const char* str, int suffix) {
   EmbeddedVector<char, 128> buffer;
   SNPrintF(buffer, "%s%d", str, suffix);
   return MakeString(buffer.start());
 }
-
 
 static Handle<AccessorPair> CreateAccessorPair(bool with_getter,
                                                bool with_setter) {
@@ -75,7 +70,6 @@ static Handle<AccessorPair> CreateAccessorPair(bool with_getter,
   }
   return pair;
 }
-
 
 class Expectations {
   static const int MAX_PROPERTIES = 10;
@@ -117,8 +111,8 @@ class Expectations {
       // Maps with transitionable elements kinds must have non in-place
       // generalizable fields.
       if (FLAG_track_constant_fields && FLAG_modify_map_inplace &&
-          constness == kConst) {
-        constness = kMutable;
+          constness == PropertyConstness::kConst) {
+        constness = PropertyConstness::kMutable;
       }
       if (representation.IsHeapObject() && !FieldType::cast(*value)->IsAny()) {
         value = FieldType::Any(isolate_);
@@ -146,7 +140,7 @@ class Expectations {
       }
 
       os << " (";
-      if (constnesses_[i] == kConst) os << "const ";
+      if (constnesses_[i] == PropertyConstness::kConst) os << "const ";
       os << (kinds_[i] == kData ? "data " : "accessor ");
       if (locations_[i] == kField) {
         os << "field"
@@ -183,8 +177,8 @@ class Expectations {
   }
 
   void SetAccessorField(int index, PropertyAttributes attrs) {
-    Init(index, kAccessor, attrs, kConst, kDescriptor, Representation::Tagged(),
-         FieldType::Any(isolate_));
+    Init(index, kAccessor, attrs, PropertyConstness::kConst, kDescriptor,
+         Representation::Tagged(), FieldType::Any(isolate_));
   }
 
   void SetAccessorField(int index) {
@@ -195,11 +189,11 @@ class Expectations {
                        Handle<JSFunction> value) {
     if (FLAG_track_constant_fields) {
       Handle<FieldType> field_type(FieldType::Class(value->map()), isolate_);
-      Init(index, kData, attrs, kConst, kField, Representation::HeapObject(),
-           field_type);
+      Init(index, kData, attrs, PropertyConstness::kConst, kField,
+           Representation::HeapObject(), field_type);
 
     } else {
-      Init(index, kData, attrs, kConst, kDescriptor,
+      Init(index, kData, attrs, PropertyConstness::kConst, kDescriptor,
            Representation::HeapObject(), value);
     }
   }
@@ -210,8 +204,8 @@ class Expectations {
 
   void SetAccessorConstant(int index, PropertyAttributes attrs,
                            Handle<Object> getter, Handle<Object> setter) {
-    Init(index, kAccessor, attrs, kConst, kDescriptor, Representation::Tagged(),
-         getter);
+    Init(index, kAccessor, attrs, PropertyConstness::kConst, kDescriptor,
+         Representation::Tagged(), getter);
     setter_values_[index] = setter;
   }
 
@@ -316,7 +310,6 @@ class Expectations {
 
   bool Check(Map* map) const { return Check(map, number_of_properties_); }
 
-
   //
   // Helper methods for initializing expectations and adding properties to
   // given |map|.
@@ -382,7 +375,7 @@ class Expectations {
 
     Handle<String> name = MakeName("prop", property_index);
     return Map::TransitionToDataProperty(
-        map, name, value, attributes, kConst,
+        map, name, value, attributes, PropertyConstness::kConst,
         Object::CERTAINLY_NOT_STORE_FROM_KEYED);
   }
 
@@ -467,7 +460,6 @@ class Expectations {
   }
 };
 
-
 ////////////////////////////////////////////////////////////////////////////////
 // A set of tests for property reconfiguration that makes new transition tree
 // branch.
@@ -500,8 +492,8 @@ TEST(ReconfigureAccessorToNonExistingDataField) {
   CHECK(expectations.Check(*map));
 
   // Property kind reconfiguration always makes the field mutable.
-  expectations.SetDataField(0, NONE, kMutable, Representation::None(),
-                            none_type);
+  expectations.SetDataField(0, NONE, PropertyConstness::kMutable,
+                            Representation::None(), none_type);
 
   CHECK(!new_map->is_deprecated());
   CHECK(new_map->is_stable());
@@ -513,11 +505,12 @@ TEST(ReconfigureAccessorToNonExistingDataField) {
 
   Handle<Object> value(Smi::kZero, isolate);
   Handle<Map> prepared_map =
-      Map::PrepareForDataProperty(new_map, 0, kConst, value);
+      Map::PrepareForDataProperty(new_map, 0, PropertyConstness::kConst, value);
   // None to Smi generalization is trivial, map does not change.
   CHECK_EQ(*new_map, *prepared_map);
 
-  expectations.SetDataField(0, NONE, kMutable, Representation::Smi(), any_type);
+  expectations.SetDataField(0, NONE, PropertyConstness::kMutable,
+                            Representation::Smi(), any_type);
   CHECK(prepared_map->is_stable());
   CHECK(expectations.Check(*prepared_map));
 
@@ -532,7 +525,6 @@ TEST(ReconfigureAccessorToNonExistingDataField) {
   obj->ObjectVerify();
 #endif
 }
-
 
 // This test checks that the LookupIterator machinery involved in
 // JSObject::SetOwnPropertyIgnoreAttributes() does not try to migrate object
@@ -572,7 +564,6 @@ TEST(ReconfigureAccessorToNonExistingDataFieldHeavy) {
   CHECK(the_value->IsSmi());
   CHECK_EQ(42, Smi::ToInt(the_value));
 }
-
 
 ////////////////////////////////////////////////////////////////////////////////
 // A set of tests for field generalization case.
@@ -756,9 +747,10 @@ TEST(GeneralizeSmiFieldToDouble) {
   Isolate* isolate = CcTest::i_isolate();
   Handle<FieldType> any_type = FieldType::Any(isolate);
 
-  TestGeneralizeField({kMutable, Representation::Smi(), any_type},
-                      {kMutable, Representation::Double(), any_type},
-                      {kMutable, Representation::Double(), any_type});
+  TestGeneralizeField(
+      {PropertyConstness::kMutable, Representation::Smi(), any_type},
+      {PropertyConstness::kMutable, Representation::Double(), any_type},
+      {PropertyConstness::kMutable, Representation::Double(), any_type});
 }
 
 TEST(GeneralizeSmiFieldToTagged) {
@@ -769,9 +761,10 @@ TEST(GeneralizeSmiFieldToTagged) {
   Handle<FieldType> value_type =
       FieldType::Class(Map::Create(isolate, 0), isolate);
 
-  TestGeneralizeField({kMutable, Representation::Smi(), any_type},
-                      {kMutable, Representation::HeapObject(), value_type},
-                      {kMutable, Representation::Tagged(), any_type});
+  TestGeneralizeField(
+      {PropertyConstness::kMutable, Representation::Smi(), any_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+      {PropertyConstness::kMutable, Representation::Tagged(), any_type});
 }
 
 TEST(GeneralizeDoubleFieldToTagged) {
@@ -782,9 +775,10 @@ TEST(GeneralizeDoubleFieldToTagged) {
   Handle<FieldType> value_type =
       FieldType::Class(Map::Create(isolate, 0), isolate);
 
-  TestGeneralizeField({kMutable, Representation::Double(), any_type},
-                      {kMutable, Representation::HeapObject(), value_type},
-                      {kMutable, Representation::Tagged(), any_type});
+  TestGeneralizeField(
+      {PropertyConstness::kMutable, Representation::Double(), any_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+      {PropertyConstness::kMutable, Representation::Tagged(), any_type});
 }
 
 TEST(GeneralizeHeapObjectFieldToTagged) {
@@ -795,9 +789,10 @@ TEST(GeneralizeHeapObjectFieldToTagged) {
   Handle<FieldType> value_type =
       FieldType::Class(Map::Create(isolate, 0), isolate);
 
-  TestGeneralizeField({kMutable, Representation::HeapObject(), value_type},
-                      {kMutable, Representation::Smi(), any_type},
-                      {kMutable, Representation::Tagged(), any_type});
+  TestGeneralizeField(
+      {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+      {PropertyConstness::kMutable, Representation::Smi(), any_type},
+      {PropertyConstness::kMutable, Representation::Tagged(), any_type});
 }
 
 TEST(GeneralizeHeapObjectFieldToHeapObject) {
@@ -815,17 +810,19 @@ TEST(GeneralizeHeapObjectFieldToHeapObject) {
   Handle<FieldType> expected_type = any_type;
 
   TestGeneralizeFieldTrivial(
-      {kMutable, Representation::HeapObject(), current_type},
-      {kMutable, Representation::HeapObject(), new_type},
-      {kMutable, Representation::HeapObject(), expected_type});
+      {PropertyConstness::kMutable, Representation::HeapObject(), current_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), new_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(),
+       expected_type});
   current_type = expected_type;
 
   new_type = FieldType::Class(Map::Create(isolate, 0), isolate);
 
-  TestGeneralizeFieldTrivial({kMutable, Representation::HeapObject(), any_type},
-                             {kMutable, Representation::HeapObject(), new_type},
-                             {kMutable, Representation::HeapObject(), any_type},
-                             false);
+  TestGeneralizeFieldTrivial(
+      {PropertyConstness::kMutable, Representation::HeapObject(), any_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), new_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), any_type},
+      false);
 }
 
 TEST(GeneralizeNoneFieldToSmi) {
@@ -836,9 +833,10 @@ TEST(GeneralizeNoneFieldToSmi) {
   Handle<FieldType> any_type = FieldType::Any(isolate);
 
   // None -> Smi representation change is trivial.
-  TestGeneralizeFieldTrivial({kMutable, Representation::None(), none_type},
-                             {kMutable, Representation::Smi(), any_type},
-                             {kMutable, Representation::Smi(), any_type});
+  TestGeneralizeFieldTrivial(
+      {PropertyConstness::kMutable, Representation::None(), none_type},
+      {PropertyConstness::kMutable, Representation::Smi(), any_type},
+      {PropertyConstness::kMutable, Representation::Smi(), any_type});
 }
 
 TEST(GeneralizeNoneFieldToDouble) {
@@ -849,9 +847,10 @@ TEST(GeneralizeNoneFieldToDouble) {
   Handle<FieldType> any_type = FieldType::Any(isolate);
 
   // None -> Double representation change is NOT trivial.
-  TestGeneralizeField({kMutable, Representation::None(), none_type},
-                      {kMutable, Representation::Double(), any_type},
-                      {kMutable, Representation::Double(), any_type});
+  TestGeneralizeField(
+      {PropertyConstness::kMutable, Representation::None(), none_type},
+      {PropertyConstness::kMutable, Representation::Double(), any_type},
+      {PropertyConstness::kMutable, Representation::Double(), any_type});
 }
 
 TEST(GeneralizeNoneFieldToHeapObject) {
@@ -864,9 +863,9 @@ TEST(GeneralizeNoneFieldToHeapObject) {
 
   // None -> HeapObject representation change is trivial.
   TestGeneralizeFieldTrivial(
-      {kMutable, Representation::None(), none_type},
-      {kMutable, Representation::HeapObject(), value_type},
-      {kMutable, Representation::HeapObject(), value_type});
+      {PropertyConstness::kMutable, Representation::None(), none_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), value_type});
 }
 
 TEST(GeneralizeNoneFieldToTagged) {
@@ -877,11 +876,11 @@ TEST(GeneralizeNoneFieldToTagged) {
   Handle<FieldType> any_type = FieldType::Any(isolate);
 
   // None -> HeapObject representation change is trivial.
-  TestGeneralizeFieldTrivial({kMutable, Representation::None(), none_type},
-                             {kMutable, Representation::Tagged(), any_type},
-                             {kMutable, Representation::Tagged(), any_type});
+  TestGeneralizeFieldTrivial(
+      {PropertyConstness::kMutable, Representation::None(), none_type},
+      {PropertyConstness::kMutable, Representation::Tagged(), any_type},
+      {PropertyConstness::kMutable, Representation::Tagged(), any_type});
 }
-
 
 ////////////////////////////////////////////////////////////////////////////////
 // A set of tests for field generalization case with kAccessor properties.
@@ -904,7 +903,7 @@ TEST(GeneralizeFieldWithAccessorProperties) {
     if (i == kAccessorProp) {
       map = expectations.AddAccessorConstant(map, NONE, pair);
     } else {
-      map = expectations.AddDataField(map, NONE, kMutable,
+      map = expectations.AddDataField(map, NONE, PropertyConstness::kMutable,
                                       Representation::Smi(), any_type);
     }
   }
@@ -924,7 +923,8 @@ TEST(GeneralizeFieldWithAccessorProperties) {
         map, i, kData, NONE, Representation::Double(), any_type);
     maps[i] = new_map;
 
-    expectations.SetDataField(i, kMutable, Representation::Double(), any_type);
+    expectations.SetDataField(i, PropertyConstness::kMutable,
+                              Representation::Double(), any_type);
 
     CHECK(!map->is_stable());
     CHECK(map->is_deprecated());
@@ -946,7 +946,6 @@ TEST(GeneralizeFieldWithAccessorProperties) {
     CHECK_EQ(*active_map, *updated_map);
   }
 }
-
 
 ////////////////////////////////////////////////////////////////////////////////
 // A set of tests for attribute reconfiguration case.
@@ -977,7 +976,6 @@ static void TestReconfigureDataFieldAttribute_GeneralizeField(
   CHECK(!map->is_deprecated());
   CHECK(map->is_stable());
   CHECK(expectations.Check(*map));
-
 
   // Create another branch in transition tree (property at index |kSplitProp|
   // has different attributes), initialize expectations.
@@ -1063,7 +1061,6 @@ static void TestReconfigureDataFieldAttribute_GeneralizeFieldTrivial(
   CHECK(map->is_stable());
   CHECK(expectations.Check(*map));
 
-
   // Create another branch in transition tree (property at index |kSplitProp|
   // has different attributes), initialize expectations.
   const int kSplitProp = kPropCount / 2;
@@ -1130,25 +1127,25 @@ TEST(ReconfigureDataFieldAttribute_GeneralizeSmiFieldToDouble) {
 
   if (FLAG_track_constant_fields) {
     TestReconfigureDataFieldAttribute_GeneralizeField(
-        {kConst, Representation::Smi(), any_type},
-        {kConst, Representation::Double(), any_type},
-        {kConst, Representation::Double(), any_type});
+        {PropertyConstness::kConst, Representation::Smi(), any_type},
+        {PropertyConstness::kConst, Representation::Double(), any_type},
+        {PropertyConstness::kConst, Representation::Double(), any_type});
 
     TestReconfigureDataFieldAttribute_GeneralizeField(
-        {kConst, Representation::Smi(), any_type},
-        {kMutable, Representation::Double(), any_type},
-        {kMutable, Representation::Double(), any_type});
+        {PropertyConstness::kConst, Representation::Smi(), any_type},
+        {PropertyConstness::kMutable, Representation::Double(), any_type},
+        {PropertyConstness::kMutable, Representation::Double(), any_type});
 
     TestReconfigureDataFieldAttribute_GeneralizeField(
-        {kMutable, Representation::Smi(), any_type},
-        {kConst, Representation::Double(), any_type},
-        {kMutable, Representation::Double(), any_type});
+        {PropertyConstness::kMutable, Representation::Smi(), any_type},
+        {PropertyConstness::kConst, Representation::Double(), any_type},
+        {PropertyConstness::kMutable, Representation::Double(), any_type});
   }
 
   TestReconfigureDataFieldAttribute_GeneralizeField(
-      {kMutable, Representation::Smi(), any_type},
-      {kMutable, Representation::Double(), any_type},
-      {kMutable, Representation::Double(), any_type});
+      {PropertyConstness::kMutable, Representation::Smi(), any_type},
+      {PropertyConstness::kMutable, Representation::Double(), any_type},
+      {PropertyConstness::kMutable, Representation::Double(), any_type});
 }
 
 TEST(ReconfigureDataFieldAttribute_GeneralizeSmiFieldToTagged) {
@@ -1161,25 +1158,25 @@ TEST(ReconfigureDataFieldAttribute_GeneralizeSmiFieldToTagged) {
 
   if (FLAG_track_constant_fields) {
     TestReconfigureDataFieldAttribute_GeneralizeField(
-        {kConst, Representation::Smi(), any_type},
-        {kConst, Representation::HeapObject(), value_type},
-        {kConst, Representation::Tagged(), any_type});
+        {PropertyConstness::kConst, Representation::Smi(), any_type},
+        {PropertyConstness::kConst, Representation::HeapObject(), value_type},
+        {PropertyConstness::kConst, Representation::Tagged(), any_type});
 
     TestReconfigureDataFieldAttribute_GeneralizeField(
-        {kConst, Representation::Smi(), any_type},
-        {kMutable, Representation::HeapObject(), value_type},
-        {kMutable, Representation::Tagged(), any_type});
+        {PropertyConstness::kConst, Representation::Smi(), any_type},
+        {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+        {PropertyConstness::kMutable, Representation::Tagged(), any_type});
 
     TestReconfigureDataFieldAttribute_GeneralizeField(
-        {kMutable, Representation::Smi(), any_type},
-        {kConst, Representation::HeapObject(), value_type},
-        {kMutable, Representation::Tagged(), any_type});
+        {PropertyConstness::kMutable, Representation::Smi(), any_type},
+        {PropertyConstness::kConst, Representation::HeapObject(), value_type},
+        {PropertyConstness::kMutable, Representation::Tagged(), any_type});
   }
 
   TestReconfigureDataFieldAttribute_GeneralizeField(
-      {kMutable, Representation::Smi(), any_type},
-      {kMutable, Representation::HeapObject(), value_type},
-      {kMutable, Representation::Tagged(), any_type});
+      {PropertyConstness::kMutable, Representation::Smi(), any_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+      {PropertyConstness::kMutable, Representation::Tagged(), any_type});
 }
 
 TEST(ReconfigureDataFieldAttribute_GeneralizeDoubleFieldToTagged) {
@@ -1192,25 +1189,25 @@ TEST(ReconfigureDataFieldAttribute_GeneralizeDoubleFieldToTagged) {
 
   if (FLAG_track_constant_fields) {
     TestReconfigureDataFieldAttribute_GeneralizeField(
-        {kConst, Representation::Double(), any_type},
-        {kConst, Representation::HeapObject(), value_type},
-        {kConst, Representation::Tagged(), any_type});
+        {PropertyConstness::kConst, Representation::Double(), any_type},
+        {PropertyConstness::kConst, Representation::HeapObject(), value_type},
+        {PropertyConstness::kConst, Representation::Tagged(), any_type});
 
     TestReconfigureDataFieldAttribute_GeneralizeField(
-        {kConst, Representation::Double(), any_type},
-        {kMutable, Representation::HeapObject(), value_type},
-        {kMutable, Representation::Tagged(), any_type});
+        {PropertyConstness::kConst, Representation::Double(), any_type},
+        {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+        {PropertyConstness::kMutable, Representation::Tagged(), any_type});
 
     TestReconfigureDataFieldAttribute_GeneralizeField(
-        {kMutable, Representation::Double(), any_type},
-        {kConst, Representation::HeapObject(), value_type},
-        {kMutable, Representation::Tagged(), any_type});
+        {PropertyConstness::kMutable, Representation::Double(), any_type},
+        {PropertyConstness::kConst, Representation::HeapObject(), value_type},
+        {PropertyConstness::kMutable, Representation::Tagged(), any_type});
   }
 
   TestReconfigureDataFieldAttribute_GeneralizeField(
-      {kMutable, Representation::Double(), any_type},
-      {kMutable, Representation::HeapObject(), value_type},
-      {kMutable, Representation::Tagged(), any_type});
+      {PropertyConstness::kMutable, Representation::Double(), any_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+      {PropertyConstness::kMutable, Representation::Tagged(), any_type});
 }
 
 TEST(ReconfigureDataFieldAttribute_GeneralizeHeapObjFieldToHeapObj) {
@@ -1230,34 +1227,42 @@ TEST(ReconfigureDataFieldAttribute_GeneralizeHeapObjFieldToHeapObj) {
   // Check generalizations that trigger deopts.
   if (FLAG_track_constant_fields) {
     TestReconfigureDataFieldAttribute_GeneralizeFieldTrivial(
-        {kConst, Representation::HeapObject(), current_type},
-        {kConst, Representation::HeapObject(), new_type},
-        {kConst, Representation::HeapObject(), expected_type});
+        {PropertyConstness::kConst, Representation::HeapObject(), current_type},
+        {PropertyConstness::kConst, Representation::HeapObject(), new_type},
+        {PropertyConstness::kConst, Representation::HeapObject(),
+         expected_type});
 
     if (FLAG_modify_map_inplace) {
-      // kConst to kMutable migration does not create a new map, therefore
-      // trivial generalization.
+      // PropertyConstness::kConst to PropertyConstness::kMutable migration does
+      // not create a new map, therefore trivial generalization.
       TestReconfigureDataFieldAttribute_GeneralizeFieldTrivial(
-          {kConst, Representation::HeapObject(), current_type},
-          {kMutable, Representation::HeapObject(), new_type},
-          {kMutable, Representation::HeapObject(), expected_type});
+          {PropertyConstness::kConst, Representation::HeapObject(),
+           current_type},
+          {PropertyConstness::kMutable, Representation::HeapObject(), new_type},
+          {PropertyConstness::kMutable, Representation::HeapObject(),
+           expected_type});
     } else {
-      // kConst to kMutable migration causes map change, therefore
-      // non-trivial generalization.
+      // PropertyConstness::kConst to PropertyConstness::kMutable migration
+      // causes map change, therefore non-trivial generalization.
       TestReconfigureDataFieldAttribute_GeneralizeField(
-          {kConst, Representation::HeapObject(), current_type},
-          {kMutable, Representation::HeapObject(), new_type},
-          {kMutable, Representation::HeapObject(), expected_type});
+          {PropertyConstness::kConst, Representation::HeapObject(),
+           current_type},
+          {PropertyConstness::kMutable, Representation::HeapObject(), new_type},
+          {PropertyConstness::kMutable, Representation::HeapObject(),
+           expected_type});
     }
     TestReconfigureDataFieldAttribute_GeneralizeFieldTrivial(
-        {kMutable, Representation::HeapObject(), current_type},
-        {kConst, Representation::HeapObject(), new_type},
-        {kMutable, Representation::HeapObject(), expected_type});
+        {PropertyConstness::kMutable, Representation::HeapObject(),
+         current_type},
+        {PropertyConstness::kConst, Representation::HeapObject(), new_type},
+        {PropertyConstness::kMutable, Representation::HeapObject(),
+         expected_type});
   }
   TestReconfigureDataFieldAttribute_GeneralizeFieldTrivial(
-      {kMutable, Representation::HeapObject(), current_type},
-      {kMutable, Representation::HeapObject(), new_type},
-      {kMutable, Representation::HeapObject(), expected_type});
+      {PropertyConstness::kMutable, Representation::HeapObject(), current_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), new_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(),
+       expected_type});
   current_type = expected_type;
 
   // Check generalizations that do not trigger deopts.
@@ -1265,34 +1270,39 @@ TEST(ReconfigureDataFieldAttribute_GeneralizeHeapObjFieldToHeapObj) {
 
   if (FLAG_track_constant_fields) {
     TestReconfigureDataFieldAttribute_GeneralizeFieldTrivial(
-        {kConst, Representation::HeapObject(), any_type},
-        {kConst, Representation::HeapObject(), new_type},
-        {kConst, Representation::HeapObject(), any_type}, false);
+        {PropertyConstness::kConst, Representation::HeapObject(), any_type},
+        {PropertyConstness::kConst, Representation::HeapObject(), new_type},
+        {PropertyConstness::kConst, Representation::HeapObject(), any_type},
+        false);
 
     if (FLAG_modify_map_inplace) {
-      // kConst to kMutable migration does not create a new map, therefore
-      // trivial generalization.
+      // PropertyConstness::kConst to PropertyConstness::kMutable migration does
+      // not create a new map, therefore trivial generalization.
       TestReconfigureDataFieldAttribute_GeneralizeFieldTrivial(
-          {kConst, Representation::HeapObject(), any_type},
-          {kMutable, Representation::HeapObject(), new_type},
-          {kMutable, Representation::HeapObject(), any_type});
+          {PropertyConstness::kConst, Representation::HeapObject(), any_type},
+          {PropertyConstness::kMutable, Representation::HeapObject(), new_type},
+          {PropertyConstness::kMutable, Representation::HeapObject(),
+           any_type});
     } else {
-      // kConst to kMutable migration causes map change, therefore
-      // non-trivial generalization.
+      // PropertyConstness::kConst to PropertyConstness::kMutable migration
+      // causes map change, therefore non-trivial generalization.
       TestReconfigureDataFieldAttribute_GeneralizeField(
-          {kConst, Representation::HeapObject(), any_type},
-          {kMutable, Representation::HeapObject(), new_type},
-          {kMutable, Representation::HeapObject(), any_type});
+          {PropertyConstness::kConst, Representation::HeapObject(), any_type},
+          {PropertyConstness::kMutable, Representation::HeapObject(), new_type},
+          {PropertyConstness::kMutable, Representation::HeapObject(),
+           any_type});
     }
     TestReconfigureDataFieldAttribute_GeneralizeFieldTrivial(
-        {kMutable, Representation::HeapObject(), any_type},
-        {kConst, Representation::HeapObject(), new_type},
-        {kMutable, Representation::HeapObject(), any_type}, false);
+        {PropertyConstness::kMutable, Representation::HeapObject(), any_type},
+        {PropertyConstness::kConst, Representation::HeapObject(), new_type},
+        {PropertyConstness::kMutable, Representation::HeapObject(), any_type},
+        false);
   }
   TestReconfigureDataFieldAttribute_GeneralizeFieldTrivial(
-      {kMutable, Representation::HeapObject(), any_type},
-      {kMutable, Representation::HeapObject(), new_type},
-      {kMutable, Representation::HeapObject(), any_type}, false);
+      {PropertyConstness::kMutable, Representation::HeapObject(), any_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), new_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), any_type},
+      false);
 }
 
 TEST(ReconfigureDataFieldAttribute_GeneralizeHeapObjectFieldToTagged) {
@@ -1304,11 +1314,10 @@ TEST(ReconfigureDataFieldAttribute_GeneralizeHeapObjectFieldToTagged) {
       FieldType::Class(Map::Create(isolate, 0), isolate);
 
   TestReconfigureDataFieldAttribute_GeneralizeField(
-      {kMutable, Representation::HeapObject(), value_type},
-      {kMutable, Representation::Smi(), any_type},
-      {kMutable, Representation::Tagged(), any_type});
+      {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+      {PropertyConstness::kMutable, Representation::Smi(), any_type},
+      {PropertyConstness::kMutable, Representation::Tagged(), any_type});
 }
-
 
 // Checks that given |map| is deprecated and that it updates to given |new_map|
 // which in turn should match expectations.
@@ -1326,7 +1335,6 @@ struct CheckDeprecated {
     CHECK_EQ(*new_map, *updated_map);
   }
 };
-
 
 // Checks that given |map| is NOT deprecated, equals to given |new_map| and
 // matches expectations.
@@ -1347,7 +1355,6 @@ struct CheckSameMap {
   }
 };
 
-
 // Checks that given |map| is NOT deprecated and matches expectations.
 // |new_map| is unrelated to |map|.
 struct CheckUnrelated {
@@ -1361,7 +1368,6 @@ struct CheckUnrelated {
     CHECK(!new_map->is_deprecated());
   }
 };
-
 
 // Checks that given |map| is NOT deprecated, and |new_map| is a result of
 // copy-generalize-all-representations.
@@ -1405,7 +1411,7 @@ static void TestReconfigureProperty_CustomPropertyAfterTargetMap(
   const int kSplitProp = 2;
   CHECK_LT(kSplitProp, kCustomPropIndex);
 
-  const PropertyConstness constness = kMutable;
+  const PropertyConstness constness = PropertyConstness::kMutable;
   const Representation representation = Representation::Smi();
 
   // Create common part of transition tree.
@@ -1418,7 +1424,6 @@ static void TestReconfigureProperty_CustomPropertyAfterTargetMap(
   CHECK(!map->is_deprecated());
   CHECK(map->is_stable());
   CHECK(expectations.Check(*map));
-
 
   // Create branch to |map1|.
   Handle<Map> map1 = map;
@@ -1435,7 +1440,6 @@ static void TestReconfigureProperty_CustomPropertyAfterTargetMap(
   CHECK(!map1->is_deprecated());
   CHECK(map1->is_stable());
   CHECK(expectations1.Check(*map1));
-
 
   // Create another branch in transition tree (property at index |kSplitProp|
   // has different attributes), initialize expectations.
@@ -1456,7 +1460,6 @@ static void TestReconfigureProperty_CustomPropertyAfterTargetMap(
   CHECK(map2->is_stable());
   CHECK(expectations2.Check(*map2));
 
-
   // Reconfigure attributes of property |kSplitProp| of |map2| to NONE, which
   // should generalize representations in |map1|.
   Handle<Map> new_map =
@@ -1471,7 +1474,6 @@ static void TestReconfigureProperty_CustomPropertyAfterTargetMap(
   config.UpdateExpectations(kCustomPropIndex, expectations1);
   checker.Check(map1, new_map, expectations1);
 }
-
 
 TEST(ReconfigureDataFieldAttribute_SameDataConstantAfterTargetMap) {
   CcTest::InitializeVM();
@@ -1502,7 +1504,6 @@ TEST(ReconfigureDataFieldAttribute_SameDataConstantAfterTargetMap) {
   CheckSameMap checker;
   TestReconfigureProperty_CustomPropertyAfterTargetMap(config, checker);
 }
-
 
 TEST(ReconfigureDataFieldAttribute_DataConstantToDataFieldAfterTargetMap) {
   CcTest::InitializeVM();
@@ -1538,8 +1539,9 @@ TEST(ReconfigureDataFieldAttribute_DataConstantToDataFieldAfterTargetMap) {
     }
 
     void UpdateExpectations(int property_index, Expectations& expectations) {
-      PropertyConstness expected_constness =
-          FLAG_track_constant_fields ? kConst : kMutable;
+      PropertyConstness expected_constness = FLAG_track_constant_fields
+                                                 ? PropertyConstness::kConst
+                                                 : PropertyConstness::kMutable;
       expectations.SetDataField(property_index, expected_constness,
                                 Representation::HeapObject(), function_type_);
     }
@@ -1556,7 +1558,6 @@ TEST(ReconfigureDataFieldAttribute_DataConstantToDataFieldAfterTargetMap) {
     TestReconfigureProperty_CustomPropertyAfterTargetMap(config, checker);
   }
 }
-
 
 TEST(ReconfigureDataFieldAttribute_DataConstantToAccConstantAfterTargetMap) {
   CcTest::InitializeVM();
@@ -1591,7 +1592,6 @@ TEST(ReconfigureDataFieldAttribute_DataConstantToAccConstantAfterTargetMap) {
   TestReconfigureProperty_CustomPropertyAfterTargetMap(config, checker);
 }
 
-
 TEST(ReconfigureDataFieldAttribute_SameAccessorConstantAfterTargetMap) {
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());
@@ -1617,7 +1617,6 @@ TEST(ReconfigureDataFieldAttribute_SameAccessorConstantAfterTargetMap) {
   CheckSameMap checker;
   TestReconfigureProperty_CustomPropertyAfterTargetMap(config, checker);
 }
-
 
 TEST(ReconfigureDataFieldAttribute_AccConstantToAccFieldAfterTargetMap) {
   CcTest::InitializeVM();
@@ -1660,7 +1659,6 @@ TEST(ReconfigureDataFieldAttribute_AccConstantToAccFieldAfterTargetMap) {
   }
 }
 
-
 TEST(ReconfigureDataFieldAttribute_AccConstantToDataFieldAfterTargetMap) {
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());
@@ -1690,7 +1688,6 @@ TEST(ReconfigureDataFieldAttribute_AccConstantToDataFieldAfterTargetMap) {
   CheckUnrelated checker;
   TestReconfigureProperty_CustomPropertyAfterTargetMap(config, checker);
 }
-
 
 ////////////////////////////////////////////////////////////////////////////////
 // A set of tests for elements kind reconfiguration case.
@@ -1892,24 +1889,24 @@ TEST(ReconfigureElementsKind_GeneralizeSmiFieldToDouble) {
 
   if (FLAG_track_constant_fields) {
     TestReconfigureElementsKind_GeneralizeField(
-        {kConst, Representation::Smi(), any_type},
-        {kConst, Representation::Double(), any_type},
-        {kConst, Representation::Double(), any_type});
+        {PropertyConstness::kConst, Representation::Smi(), any_type},
+        {PropertyConstness::kConst, Representation::Double(), any_type},
+        {PropertyConstness::kConst, Representation::Double(), any_type});
 
     TestReconfigureElementsKind_GeneralizeField(
-        {kConst, Representation::Smi(), any_type},
-        {kMutable, Representation::Double(), any_type},
-        {kMutable, Representation::Double(), any_type});
+        {PropertyConstness::kConst, Representation::Smi(), any_type},
+        {PropertyConstness::kMutable, Representation::Double(), any_type},
+        {PropertyConstness::kMutable, Representation::Double(), any_type});
 
     TestReconfigureElementsKind_GeneralizeField(
-        {kMutable, Representation::Smi(), any_type},
-        {kConst, Representation::Double(), any_type},
-        {kMutable, Representation::Double(), any_type});
+        {PropertyConstness::kMutable, Representation::Smi(), any_type},
+        {PropertyConstness::kConst, Representation::Double(), any_type},
+        {PropertyConstness::kMutable, Representation::Double(), any_type});
   }
   TestReconfigureElementsKind_GeneralizeField(
-      {kMutable, Representation::Smi(), any_type},
-      {kMutable, Representation::Double(), any_type},
-      {kMutable, Representation::Double(), any_type});
+      {PropertyConstness::kMutable, Representation::Smi(), any_type},
+      {PropertyConstness::kMutable, Representation::Double(), any_type},
+      {PropertyConstness::kMutable, Representation::Double(), any_type});
 }
 
 TEST(ReconfigureElementsKind_GeneralizeSmiFieldToTagged) {
@@ -1922,24 +1919,24 @@ TEST(ReconfigureElementsKind_GeneralizeSmiFieldToTagged) {
 
   if (FLAG_track_constant_fields) {
     TestReconfigureElementsKind_GeneralizeField(
-        {kConst, Representation::Smi(), any_type},
-        {kConst, Representation::HeapObject(), value_type},
-        {kConst, Representation::Tagged(), any_type});
+        {PropertyConstness::kConst, Representation::Smi(), any_type},
+        {PropertyConstness::kConst, Representation::HeapObject(), value_type},
+        {PropertyConstness::kConst, Representation::Tagged(), any_type});
 
     TestReconfigureElementsKind_GeneralizeField(
-        {kConst, Representation::Smi(), any_type},
-        {kMutable, Representation::HeapObject(), value_type},
-        {kMutable, Representation::Tagged(), any_type});
+        {PropertyConstness::kConst, Representation::Smi(), any_type},
+        {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+        {PropertyConstness::kMutable, Representation::Tagged(), any_type});
 
     TestReconfigureElementsKind_GeneralizeField(
-        {kMutable, Representation::Smi(), any_type},
-        {kConst, Representation::HeapObject(), value_type},
-        {kMutable, Representation::Tagged(), any_type});
+        {PropertyConstness::kMutable, Representation::Smi(), any_type},
+        {PropertyConstness::kConst, Representation::HeapObject(), value_type},
+        {PropertyConstness::kMutable, Representation::Tagged(), any_type});
   }
   TestReconfigureElementsKind_GeneralizeField(
-      {kMutable, Representation::Smi(), any_type},
-      {kMutable, Representation::HeapObject(), value_type},
-      {kMutable, Representation::Tagged(), any_type});
+      {PropertyConstness::kMutable, Representation::Smi(), any_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+      {PropertyConstness::kMutable, Representation::Tagged(), any_type});
 }
 
 TEST(ReconfigureElementsKind_GeneralizeDoubleFieldToTagged) {
@@ -1952,24 +1949,24 @@ TEST(ReconfigureElementsKind_GeneralizeDoubleFieldToTagged) {
 
   if (FLAG_track_constant_fields) {
     TestReconfigureElementsKind_GeneralizeField(
-        {kConst, Representation::Double(), any_type},
-        {kConst, Representation::HeapObject(), value_type},
-        {kConst, Representation::Tagged(), any_type});
+        {PropertyConstness::kConst, Representation::Double(), any_type},
+        {PropertyConstness::kConst, Representation::HeapObject(), value_type},
+        {PropertyConstness::kConst, Representation::Tagged(), any_type});
 
     TestReconfigureElementsKind_GeneralizeField(
-        {kConst, Representation::Double(), any_type},
-        {kMutable, Representation::HeapObject(), value_type},
-        {kMutable, Representation::Tagged(), any_type});
+        {PropertyConstness::kConst, Representation::Double(), any_type},
+        {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+        {PropertyConstness::kMutable, Representation::Tagged(), any_type});
 
     TestReconfigureElementsKind_GeneralizeField(
-        {kMutable, Representation::Double(), any_type},
-        {kConst, Representation::HeapObject(), value_type},
-        {kMutable, Representation::Tagged(), any_type});
+        {PropertyConstness::kMutable, Representation::Double(), any_type},
+        {PropertyConstness::kConst, Representation::HeapObject(), value_type},
+        {PropertyConstness::kMutable, Representation::Tagged(), any_type});
   }
   TestReconfigureElementsKind_GeneralizeField(
-      {kMutable, Representation::Double(), any_type},
-      {kMutable, Representation::HeapObject(), value_type},
-      {kMutable, Representation::Tagged(), any_type});
+      {PropertyConstness::kMutable, Representation::Double(), any_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+      {PropertyConstness::kMutable, Representation::Tagged(), any_type});
 }
 
 TEST(ReconfigureElementsKind_GeneralizeHeapObjFieldToHeapObj) {
@@ -1989,33 +1986,41 @@ TEST(ReconfigureElementsKind_GeneralizeHeapObjFieldToHeapObj) {
   // Check generalizations that trigger deopts.
   if (FLAG_track_constant_fields) {
     TestReconfigureElementsKind_GeneralizeFieldTrivial(
-        {kConst, Representation::HeapObject(), current_type},
-        {kConst, Representation::HeapObject(), new_type},
-        {kConst, Representation::HeapObject(), expected_type});
+        {PropertyConstness::kConst, Representation::HeapObject(), current_type},
+        {PropertyConstness::kConst, Representation::HeapObject(), new_type},
+        {PropertyConstness::kConst, Representation::HeapObject(),
+         expected_type});
     if (FLAG_modify_map_inplace) {
-      // kConst to kMutable migration does not create a new map, therefore
-      // trivial generalization.
+      // PropertyConstness::kConst to PropertyConstness::kMutable migration does
+      // not create a new map, therefore trivial generalization.
       TestReconfigureElementsKind_GeneralizeFieldTrivial(
-          {kConst, Representation::HeapObject(), current_type},
-          {kMutable, Representation::HeapObject(), new_type},
-          {kMutable, Representation::HeapObject(), expected_type});
+          {PropertyConstness::kConst, Representation::HeapObject(),
+           current_type},
+          {PropertyConstness::kMutable, Representation::HeapObject(), new_type},
+          {PropertyConstness::kMutable, Representation::HeapObject(),
+           expected_type});
     } else {
-      // kConst to kMutable migration causes map change, therefore
-      // non-trivial generalization.
+      // PropertyConstness::kConst to PropertyConstness::kMutable migration
+      // causes map change, therefore non-trivial generalization.
       TestReconfigureElementsKind_GeneralizeField(
-          {kConst, Representation::HeapObject(), current_type},
-          {kMutable, Representation::HeapObject(), new_type},
-          {kMutable, Representation::HeapObject(), expected_type});
+          {PropertyConstness::kConst, Representation::HeapObject(),
+           current_type},
+          {PropertyConstness::kMutable, Representation::HeapObject(), new_type},
+          {PropertyConstness::kMutable, Representation::HeapObject(),
+           expected_type});
     }
     TestReconfigureElementsKind_GeneralizeFieldTrivial(
-        {kMutable, Representation::HeapObject(), current_type},
-        {kConst, Representation::HeapObject(), new_type},
-        {kMutable, Representation::HeapObject(), expected_type});
+        {PropertyConstness::kMutable, Representation::HeapObject(),
+         current_type},
+        {PropertyConstness::kConst, Representation::HeapObject(), new_type},
+        {PropertyConstness::kMutable, Representation::HeapObject(),
+         expected_type});
   }
   TestReconfigureElementsKind_GeneralizeFieldTrivial(
-      {kMutable, Representation::HeapObject(), current_type},
-      {kMutable, Representation::HeapObject(), new_type},
-      {kMutable, Representation::HeapObject(), expected_type});
+      {PropertyConstness::kMutable, Representation::HeapObject(), current_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), new_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(),
+       expected_type});
   current_type = expected_type;
 
   // Check generalizations that do not trigger deopts.
@@ -2023,35 +2028,37 @@ TEST(ReconfigureElementsKind_GeneralizeHeapObjFieldToHeapObj) {
 
   if (FLAG_track_constant_fields) {
     TestReconfigureElementsKind_GeneralizeFieldTrivial(
-        {kConst, Representation::HeapObject(), any_type},
-        {kConst, Representation::HeapObject(), new_type},
-        {kConst, Representation::HeapObject(), any_type});
+        {PropertyConstness::kConst, Representation::HeapObject(), any_type},
+        {PropertyConstness::kConst, Representation::HeapObject(), new_type},
+        {PropertyConstness::kConst, Representation::HeapObject(), any_type});
 
     if (FLAG_modify_map_inplace) {
-      // kConst to kMutable migration does not create a new map, therefore
-      // trivial generalization.
+      // PropertyConstness::kConst to PropertyConstness::kMutable migration does
+      // not create a new map, therefore trivial generalization.
       TestReconfigureElementsKind_GeneralizeFieldTrivial(
-          {kConst, Representation::HeapObject(), any_type},
-          {kMutable, Representation::HeapObject(), new_type},
-          {kMutable, Representation::HeapObject(), any_type});
+          {PropertyConstness::kConst, Representation::HeapObject(), any_type},
+          {PropertyConstness::kMutable, Representation::HeapObject(), new_type},
+          {PropertyConstness::kMutable, Representation::HeapObject(),
+           any_type});
     } else {
-      // kConst to kMutable migration causes map change, therefore
-      // non-trivial generalization.
+      // PropertyConstness::kConst to PropertyConstness::kMutable migration
+      // causes map change, therefore non-trivial generalization.
       TestReconfigureElementsKind_GeneralizeField(
-          {kConst, Representation::HeapObject(), any_type},
-          {kMutable, Representation::HeapObject(), new_type},
-          {kMutable, Representation::HeapObject(), any_type});
+          {PropertyConstness::kConst, Representation::HeapObject(), any_type},
+          {PropertyConstness::kMutable, Representation::HeapObject(), new_type},
+          {PropertyConstness::kMutable, Representation::HeapObject(),
+           any_type});
     }
 
     TestReconfigureElementsKind_GeneralizeFieldTrivial(
-        {kMutable, Representation::HeapObject(), any_type},
-        {kConst, Representation::HeapObject(), new_type},
-        {kMutable, Representation::HeapObject(), any_type});
+        {PropertyConstness::kMutable, Representation::HeapObject(), any_type},
+        {PropertyConstness::kConst, Representation::HeapObject(), new_type},
+        {PropertyConstness::kMutable, Representation::HeapObject(), any_type});
   }
   TestReconfigureElementsKind_GeneralizeFieldTrivial(
-      {kMutable, Representation::HeapObject(), any_type},
-      {kMutable, Representation::HeapObject(), new_type},
-      {kMutable, Representation::HeapObject(), any_type});
+      {PropertyConstness::kMutable, Representation::HeapObject(), any_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), new_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), any_type});
 }
 
 TEST(ReconfigureElementsKind_GeneralizeHeapObjectFieldToTagged) {
@@ -2064,24 +2071,24 @@ TEST(ReconfigureElementsKind_GeneralizeHeapObjectFieldToTagged) {
 
   if (FLAG_track_constant_fields) {
     TestReconfigureElementsKind_GeneralizeField(
-        {kConst, Representation::HeapObject(), value_type},
-        {kConst, Representation::Smi(), any_type},
-        {kConst, Representation::Tagged(), any_type});
+        {PropertyConstness::kConst, Representation::HeapObject(), value_type},
+        {PropertyConstness::kConst, Representation::Smi(), any_type},
+        {PropertyConstness::kConst, Representation::Tagged(), any_type});
 
     TestReconfigureElementsKind_GeneralizeField(
-        {kConst, Representation::HeapObject(), value_type},
-        {kMutable, Representation::Smi(), any_type},
-        {kMutable, Representation::Tagged(), any_type});
+        {PropertyConstness::kConst, Representation::HeapObject(), value_type},
+        {PropertyConstness::kMutable, Representation::Smi(), any_type},
+        {PropertyConstness::kMutable, Representation::Tagged(), any_type});
 
     TestReconfigureElementsKind_GeneralizeField(
-        {kMutable, Representation::HeapObject(), value_type},
-        {kConst, Representation::Smi(), any_type},
-        {kMutable, Representation::Tagged(), any_type});
+        {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+        {PropertyConstness::kConst, Representation::Smi(), any_type},
+        {PropertyConstness::kMutable, Representation::Tagged(), any_type});
   }
   TestReconfigureElementsKind_GeneralizeField(
-      {kMutable, Representation::HeapObject(), value_type},
-      {kMutable, Representation::Smi(), any_type},
-      {kMutable, Representation::Tagged(), any_type});
+      {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+      {PropertyConstness::kMutable, Representation::Smi(), any_type},
+      {PropertyConstness::kMutable, Representation::Tagged(), any_type});
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -2100,8 +2107,8 @@ TEST(ReconfigurePropertySplitMapTransitionsOverflow) {
   Handle<Map> initial_map = Map::Create(isolate, 0);
   Handle<Map> map = initial_map;
   for (int i = 0; i < kPropCount; i++) {
-    map = expectations.AddDataField(map, NONE, kMutable, Representation::Smi(),
-                                    any_type);
+    map = expectations.AddDataField(map, NONE, PropertyConstness::kMutable,
+                                    Representation::Smi(), any_type);
   }
   CHECK(!map->is_deprecated());
   CHECK(map->is_stable());
@@ -2125,8 +2132,8 @@ TEST(ReconfigurePropertySplitMapTransitionsOverflow) {
 
     map2 = Map::ReconfigureProperty(map2, kSplitProp, kData, NONE,
                                     Representation::Double(), any_type);
-    expectations.SetDataField(kSplitProp, kMutable, Representation::Double(),
-                              any_type);
+    expectations.SetDataField(kSplitProp, PropertyConstness::kMutable,
+                              Representation::Double(), any_type);
 
     CHECK(expectations.Check(*split_map, kSplitProp));
     CHECK(expectations.Check(*map2, kSplitProp + 1));
@@ -2143,7 +2150,7 @@ TEST(ReconfigurePropertySplitMapTransitionsOverflow) {
   for (int i = 0; i < TransitionsAccessor::kMaxNumberOfTransitions; i++) {
     CHECK(TransitionsAccessor(map2).CanHaveMoreTransitions());
     Handle<String> name = MakeName("foo", i);
-    Map::CopyWithField(map2, name, any_type, NONE, kMutable,
+    Map::CopyWithField(map2, name, any_type, NONE, PropertyConstness::kMutable,
                        Representation::Smi(), INSERT_TRANSITION)
         .ToHandleChecked();
   }
@@ -2155,11 +2162,11 @@ TEST(ReconfigurePropertySplitMapTransitionsOverflow) {
   CHECK(updated_map->GetBackPointer()->IsUndefined(isolate));
 
   for (int i = 0; i < kPropCount; i++) {
-    expectations.SetDataField(i, kMutable, Representation::Tagged(), any_type);
+    expectations.SetDataField(i, PropertyConstness::kMutable,
+                              Representation::Tagged(), any_type);
   }
   CHECK(expectations.Check(*updated_map));
 }
-
 
 ////////////////////////////////////////////////////////////////////////////////
 // A set of tests involving special transitions (such as elements kind
@@ -2273,7 +2280,6 @@ static void TestGeneralizeFieldWithSpecialTransition(TestConfig& config,
   }
 }
 
-
 TEST(ElementsKindTransitionFromMapOwningDescriptor) {
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());
@@ -2295,11 +2301,10 @@ TEST(ElementsKindTransitionFromMapOwningDescriptor) {
   };
   TestConfig config;
   TestGeneralizeFieldWithSpecialTransition(
-      config, {kMutable, Representation::Smi(), any_type},
-      {kMutable, Representation::HeapObject(), value_type},
-      {kMutable, Representation::Tagged(), any_type});
+      config, {PropertyConstness::kMutable, Representation::Smi(), any_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+      {PropertyConstness::kMutable, Representation::Tagged(), any_type});
 }
-
 
 TEST(ElementsKindTransitionFromMapNotOwningDescriptor) {
   CcTest::InitializeVM();
@@ -2317,8 +2322,9 @@ TEST(ElementsKindTransitionFromMapNotOwningDescriptor) {
       // Add one more transition to |map| in order to prevent descriptors
       // ownership.
       CHECK(map->owns_descriptors());
-      Map::CopyWithField(map, MakeString("foo"), any_type, NONE, kMutable,
-                         Representation::Smi(), INSERT_TRANSITION)
+      Map::CopyWithField(map, MakeString("foo"), any_type, NONE,
+                         PropertyConstness::kMutable, Representation::Smi(),
+                         INSERT_TRANSITION)
           .ToHandleChecked();
       CHECK(!map->owns_descriptors());
 
@@ -2333,11 +2339,10 @@ TEST(ElementsKindTransitionFromMapNotOwningDescriptor) {
   };
   TestConfig config;
   TestGeneralizeFieldWithSpecialTransition(
-      config, {kMutable, Representation::Smi(), any_type},
-      {kMutable, Representation::HeapObject(), value_type},
-      {kMutable, Representation::Tagged(), any_type});
+      config, {PropertyConstness::kMutable, Representation::Smi(), any_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+      {PropertyConstness::kMutable, Representation::Tagged(), any_type});
 }
-
 
 TEST(PrototypeTransitionFromMapOwningDescriptor) {
   CcTest::InitializeVM();
@@ -2368,11 +2373,10 @@ TEST(PrototypeTransitionFromMapOwningDescriptor) {
   };
   TestConfig config;
   TestGeneralizeFieldWithSpecialTransition(
-      config, {kMutable, Representation::Smi(), any_type},
-      {kMutable, Representation::HeapObject(), value_type},
-      {kMutable, Representation::Tagged(), any_type});
+      config, {PropertyConstness::kMutable, Representation::Smi(), any_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+      {PropertyConstness::kMutable, Representation::Tagged(), any_type});
 }
-
 
 TEST(PrototypeTransitionFromMapNotOwningDescriptor) {
   CcTest::InitializeVM();
@@ -2399,8 +2403,9 @@ TEST(PrototypeTransitionFromMapNotOwningDescriptor) {
       // Add one more transition to |map| in order to prevent descriptors
       // ownership.
       CHECK(map->owns_descriptors());
-      Map::CopyWithField(map, MakeString("foo"), any_type, NONE, kMutable,
-                         Representation::Smi(), INSERT_TRANSITION)
+      Map::CopyWithField(map, MakeString("foo"), any_type, NONE,
+                         PropertyConstness::kMutable, Representation::Smi(),
+                         INSERT_TRANSITION)
           .ToHandleChecked();
       CHECK(!map->owns_descriptors());
 
@@ -2414,11 +2419,10 @@ TEST(PrototypeTransitionFromMapNotOwningDescriptor) {
   };
   TestConfig config;
   TestGeneralizeFieldWithSpecialTransition(
-      config, {kMutable, Representation::Smi(), any_type},
-      {kMutable, Representation::HeapObject(), value_type},
-      {kMutable, Representation::Tagged(), any_type});
+      config, {PropertyConstness::kMutable, Representation::Smi(), any_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+      {PropertyConstness::kMutable, Representation::Tagged(), any_type});
 }
-
 
 ////////////////////////////////////////////////////////////////////////////////
 // A set of tests for higher level transitioning mechanics.
@@ -2448,7 +2452,6 @@ struct TransitionToDataFieldOperator {
   }
 };
 
-
 struct TransitionToDataConstantOperator {
   PropertyAttributes attributes_;
   Handle<JSFunction> value_;
@@ -2462,7 +2465,6 @@ struct TransitionToDataConstantOperator {
   }
 };
 
-
 struct TransitionToAccessorConstantOperator {
   PropertyAttributes attributes_;
   Handle<AccessorPair> pair_;
@@ -2475,7 +2477,6 @@ struct TransitionToAccessorConstantOperator {
     return expectations.TransitionToAccessorConstant(map, attributes_, pair_);
   }
 };
-
 
 struct ReconfigureAsDataPropertyOperator {
   int descriptor_;
@@ -2493,13 +2494,12 @@ struct ReconfigureAsDataPropertyOperator {
         heap_type_(heap_type) {}
 
   Handle<Map> DoTransition(Expectations& expectations, Handle<Map> map) {
-    expectations.SetDataField(descriptor_, kMutable, representation_,
-                              heap_type_);
+    expectations.SetDataField(descriptor_, PropertyConstness::kMutable,
+                              representation_, heap_type_);
     return Map::ReconfigureExistingProperty(map, descriptor_, kData,
                                             attributes_);
   }
 };
-
 
 struct ReconfigureAsAccessorPropertyOperator {
   int descriptor_;
@@ -2548,7 +2548,6 @@ struct FieldGeneralizationChecker {
   }
 };
 
-
 // Checks that existing transition was taken as is.
 struct SameMapChecker {
   void Check(Expectations& expectations, Handle<Map> map1, Handle<Map> map2) {
@@ -2557,7 +2556,6 @@ struct SameMapChecker {
     CHECK(expectations.Check(*map2));
   }
 };
-
 
 // Checks that both |map1| and |map2| should stays non-deprecated, this is
 // the case when property kind is change.
@@ -2569,7 +2567,6 @@ struct PropertyKindReconfigurationChecker {
     CHECK(expectations.Check(*map2));
   }
 };
-
 
 // This test transitions to various property types under different
 // circumstances.
@@ -2598,8 +2595,8 @@ static void TestTransitionTo(TransitionOp1& transition_op1,
   Handle<Map> initial_map = Map::Create(isolate, 0);
   Handle<Map> map = initial_map;
   for (int i = 0; i < kPropCount - 1; i++) {
-    map = expectations.AddDataField(map, NONE, kMutable, Representation::Smi(),
-                                    any_type);
+    map = expectations.AddDataField(map, NONE, PropertyConstness::kMutable,
+                                    Representation::Smi(), any_type);
   }
   CHECK(expectations.Check(*map));
 
@@ -2614,7 +2611,6 @@ static void TestTransitionTo(TransitionOp1& transition_op1,
   checker.Check(expectations2, map1, map2);
 }
 
-
 TEST(TransitionDataFieldToDataField) {
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());
@@ -2622,18 +2618,18 @@ TEST(TransitionDataFieldToDataField) {
   Handle<FieldType> any_type = FieldType::Any(isolate);
 
   Handle<Object> value1 = handle(Smi::kZero, isolate);
-  TransitionToDataFieldOperator transition_op1(kMutable, Representation::Smi(),
-                                               any_type, value1);
+  TransitionToDataFieldOperator transition_op1(
+      PropertyConstness::kMutable, Representation::Smi(), any_type, value1);
 
   Handle<Object> value2 = isolate->factory()->NewHeapNumber(0);
   TransitionToDataFieldOperator transition_op2(
-      kMutable, Representation::Double(), any_type, value2);
+      PropertyConstness::kMutable, Representation::Double(), any_type, value2);
 
-  FieldGeneralizationChecker checker(kPropCount - 1, kMutable,
+  FieldGeneralizationChecker checker(kPropCount - 1,
+                                     PropertyConstness::kMutable,
                                      Representation::Double(), any_type);
   TestTransitionTo(transition_op1, transition_op2, checker);
 }
-
 
 TEST(TransitionDataConstantToSameDataConstant) {
   CcTest::InitializeVM();
@@ -2648,7 +2644,6 @@ TEST(TransitionDataConstantToSameDataConstant) {
   SameMapChecker checker;
   TestTransitionTo(transition_op, transition_op, checker);
 }
-
 
 TEST(TransitionDataConstantToAnotherDataConstant) {
   CcTest::InitializeVM();
@@ -2676,11 +2671,11 @@ TEST(TransitionDataConstantToAnotherDataConstant) {
 
   } else {
     FieldGeneralizationChecker checker(
-        kPropCount - 1, kMutable, Representation::HeapObject(), function_type);
+        kPropCount - 1, PropertyConstness::kMutable,
+        Representation::HeapObject(), function_type);
     TestTransitionTo(transition_op1, transition_op2, checker);
   }
 }
-
 
 TEST(TransitionDataConstantToDataField) {
   CcTest::InitializeVM();
@@ -2695,13 +2690,13 @@ TEST(TransitionDataConstantToDataField) {
 
   Handle<Object> value2 = isolate->factory()->NewHeapNumber(0);
   TransitionToDataFieldOperator transition_op2(
-      kMutable, Representation::Double(), any_type, value2);
+      PropertyConstness::kMutable, Representation::Double(), any_type, value2);
 
-  FieldGeneralizationChecker checker(kPropCount - 1, kMutable,
+  FieldGeneralizationChecker checker(kPropCount - 1,
+                                     PropertyConstness::kMutable,
                                      Representation::Tagged(), any_type);
   TestTransitionTo(transition_op1, transition_op2, checker);
 }
-
 
 TEST(TransitionAccessorConstantToSameAccessorConstant) {
   CcTest::InitializeVM();
