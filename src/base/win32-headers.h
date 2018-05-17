@@ -65,7 +65,7 @@
 #undef DELETE
 #undef IN
 #undef THIS
-#undef CONST
+#undef kConst
 #undef NAN
 #undef UNKNOWN
 #undef NONE

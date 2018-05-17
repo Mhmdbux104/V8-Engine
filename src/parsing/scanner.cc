@@ -1566,7 +1566,7 @@ uc32 Scanner::ScanUnicodeEscape() {
   KEYWORD("case", Token::CASE)                              \
   KEYWORD("catch", Token::CATCH)                            \
   KEYWORD("class", Token::CLASS)                            \
-  KEYWORD("const", Token::CONST)                            \
+  KEYWORD("const", Token::kConst)                            \
   KEYWORD("constructor", Token::CONSTRUCTOR)                \
   KEYWORD("continue", Token::CONTINUE)                      \
   KEYWORD_GROUP('d')                                        \
@@ -1596,7 +1596,7 @@ uc32 Scanner::ScanUnicodeEscape() {
   KEYWORD("instanceof", Token::INSTANCEOF)                  \
   KEYWORD("interface", Token::FUTURE_STRICT_RESERVED_WORD)  \
   KEYWORD_GROUP('l')                                        \
-  KEYWORD("let", Token::LET)                                \
+  KEYWORD("let", Token::kLet)                                \
   KEYWORD_GROUP('m')                                        \
   KEYWORD("meta", Token::META)                              \
   KEYWORD_GROUP('n')                                        \
@@ -1628,7 +1628,7 @@ uc32 Scanner::ScanUnicodeEscape() {
   KEYWORD_GROUP('u')                                        \
   KEYWORD("undefined", Token::UNDEFINED)                    \
   KEYWORD_GROUP('v')                                        \
-  KEYWORD("var", Token::VAR)                                \
+  KEYWORD("var", Token::kVar)                                \
   KEYWORD("void", Token::VOID)                              \
   KEYWORD_GROUP('w')                                        \
   KEYWORD("while", Token::WHILE)                            \
@@ -1812,7 +1812,7 @@ Token::Value Scanner::ScanIdentifierSuffix(LiteralScope* literal,
     if (token == Token::IDENTIFIER || Token::IsContextualKeyword(token)) {
       return token;
     } else if (token == Token::FUTURE_STRICT_RESERVED_WORD ||
-               token == Token::LET || token == Token::STATIC) {
+               token == Token::kLet || token == Token::STATIC) {
       return Token::ESCAPED_STRICT_RESERVED_WORD;
     } else {
       return Token::ESCAPED_KEYWORD;
