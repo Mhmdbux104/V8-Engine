@@ -3870,19 +3870,19 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseVariableDeclarations(
   }
 
   switch (peek()) {
-    case Token::VAR:
-      parsing_result->descriptor.mode = VAR;
-      Consume(Token::VAR);
+    case Token::kVar:
+      parsing_result->descriptor.mode = kVar;
+      Consume(Token::kVar);
       break;
     case Token::CONST:
       Consume(Token::CONST);
       DCHECK_NE(var_context, kStatement);
-      parsing_result->descriptor.mode = CONST;
+      parsing_result->descriptor.mode = kConst;
       break;
     case Token::LET:
       Consume(Token::LET);
       DCHECK_NE(var_context, kStatement);
-      parsing_result->descriptor.mode = LET;
+      parsing_result->descriptor.mode = kLet;
       break;
     default:
       UNREACHABLE();  // by current callers
@@ -3947,7 +3947,7 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseVariableDeclarations(
     } else {
       if (var_context != kForStatement || !PeekInOrOf()) {
         // ES6 'const' and binding patterns require initializers.
-        if (parsing_result->descriptor.mode == CONST ||
+        if (parsing_result->descriptor.mode == kConst ||
             !impl()->IsIdentifier(pattern)) {
           impl()->ReportMessageAt(
               Scanner::Location(decl_pos, scanner()->location().end_pos),
@@ -3957,7 +3957,7 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseVariableDeclarations(
           return impl()->NullStatement();
         }
         // 'let x' initializes 'x' to undefined.
-        if (parsing_result->descriptor.mode == LET) {
+        if (parsing_result->descriptor.mode == kLet) {
           value = factory()->NewUndefinedLiteral(position());
         }
       }
@@ -4073,8 +4073,8 @@ ParserBase<Impl>::ParseHoistableDeclaration(
   // In ES6, a function behaves as a lexical binding, except in
   // a script scope, or the initial scope of eval or another function.
   VariableMode mode =
-      (!scope()->is_declaration_scope() || scope()->is_module_scope()) ? LET
-                                                                       : VAR;
+      (!scope()->is_declaration_scope() || scope()->is_module_scope()) ? kLet
+                                                                       : kVar;
   // Async functions don't undergo sloppy mode block scoped hoisting, and don't
   // allow duplicates in a block. Both are represented by the
   // sloppy_block_function_map. Don't add them to the map for async functions.
@@ -4960,7 +4960,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseStatementListItem(
     case Token::CLASS:
       Consume(Token::CLASS);
       return ParseClassDeclaration(nullptr, false, ok);
-    case Token::VAR:
+    case Token::kVar:
     case Token::CONST:
       return ParseVariableStatement(kStatementListItem, nullptr, ok);
     case Token::LET:
@@ -5064,7 +5064,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseStatement(
       return impl()->NullStatement();
     case Token::DEBUGGER:
       return ParseDebuggerStatement(ok);
-    case Token::VAR:
+    case Token::kVar:
       return ParseVariableStatement(kStatement, nullptr, ok);
     case Token::ASYNC:
       if (!scanner()->HasAnyLineTerminatorAfterNext() &&
@@ -5741,10 +5741,10 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
   }
 
   StatementT init = impl()->NullStatement();
-  if (peek() == Token::VAR) {
+  if (peek() == Token::kVar) {
     ParseVariableDeclarations(kForStatement, &for_info.parsing_result, nullptr,
                               CHECK_OK);
-    DCHECK_EQ(for_info.parsing_result.descriptor.mode, VAR);
+    DCHECK_EQ(for_info.parsing_result.descriptor.mode, kVar);
     for_info.position = scanner()->location().beg_pos;
 
     if (CheckInOrOf(&for_info.mode)) {
@@ -6048,7 +6048,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
   bool has_declarations = false;
   Scope* inner_block_scope = NewScope(BLOCK_SCOPE);
 
-  if (peek() == Token::VAR || peek() == Token::CONST ||
+  if (peek() == Token::kVar || peek() == Token::CONST ||
       (peek() == Token::LET && IsNextLetKeyword())) {
     // The initializer contains declarations
     // 'for' 'await' '(' ForDeclaration 'of' AssignmentExpression ')'
