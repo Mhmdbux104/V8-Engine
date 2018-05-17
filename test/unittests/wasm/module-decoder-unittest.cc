@@ -371,7 +371,7 @@ TEST_F(WasmModuleVerifyTest, NGlobals) {
       WASM_INIT_EXPR_F32(7.7),  // init
   };
 
-  for (uint32_t i = 0; i < kV8MaxWasmGlobals; i = i * 13 + 1) {
+  for (uint32_t i = 0; i < kJSWasmMaxGlobals; i = i * 13 + 1) {
     std::vector<byte> buffer;
     size_t size = SizeOfVarInt(i) + i * sizeof(data);
     const byte globals[] = {kGlobalSectionCode, U32V_5(size)};
@@ -1048,7 +1048,7 @@ TEST_F(WasmSignatureDecodeTest, Ok_i_tt) {
 
 TEST_F(WasmSignatureDecodeTest, TooManyParams) {
   static const byte data[] = {kWasmFunctionTypeCode,
-                              WASM_I32V_3(kV8MaxWasmFunctionParams + 1),
+                              WASM_I32V_3(kJSWasmMaxFunctionParams + 1),
                               kLocalI32, 0};
   FunctionSig* sig =
       DecodeWasmSignatureForTesting(zone(), data, data + sizeof(data));
@@ -1059,8 +1059,8 @@ TEST_F(WasmSignatureDecodeTest, TooManyReturns) {
   for (int i = 0; i < 2; i++) {
     FlagScope<bool> flag_scope(&FLAG_experimental_wasm_mv, i != 0);
     const int max_return_count = static_cast<int>(
-        FLAG_experimental_wasm_mv ? kV8MaxWasmFunctionMultiReturns
-                                  : kV8MaxWasmFunctionReturns);
+        FLAG_experimental_wasm_mv ? kJSWasmMaxFunctionMultiReturns
+                                  : kJSWasmMaxFunctionReturns);
     byte data[] = {kWasmFunctionTypeCode, 0, WASM_I32V_3(max_return_count + 1),
                    kLocalI32};
     FunctionSig* sig =
@@ -1590,8 +1590,8 @@ TEST_F(WasmModuleVerifyTest, Regression_738097) {
 
 TEST_F(WasmModuleVerifyTest, FunctionBodySizeLimit) {
   const uint32_t delta = 3;
-  for (uint32_t body_size = kV8MaxWasmFunctionSize - delta;
-       body_size < kV8MaxWasmFunctionSize + delta; body_size++) {
+  for (uint32_t body_size = kJSWasmMaxFunctionSize - delta;
+       body_size < kJSWasmMaxFunctionSize + delta; body_size++) {
     byte data[] = {
         SIGNATURES_SECTION(1, SIG_ENTRY_v_v),  // --
         FUNCTION_SIGNATURES_SECTION(1, 0),     // --
@@ -1604,7 +1604,7 @@ TEST_F(WasmModuleVerifyTest, FunctionBodySizeLimit) {
     byte* buffer = reinterpret_cast<byte*>(calloc(1, total));
     memcpy(buffer, data, sizeof(data));
     ModuleResult result = DecodeModule(buffer, buffer + total);
-    if (body_size <= kV8MaxWasmFunctionSize) {
+    if (body_size <= kJSWasmMaxFunctionSize) {
       EXPECT_TRUE(result.ok());
     } else {
       EXPECT_FALSE(result.ok());

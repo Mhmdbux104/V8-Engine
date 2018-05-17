@@ -145,7 +145,7 @@ class LiftoffCompiler {
         min_size_(uint64_t{env_->module->initial_pages} * wasm::kWasmPageSize),
         max_size_(uint64_t{env_->module->has_maximum_pages
                                ? env_->module->maximum_pages
-                               : wasm::kV8MaxWasmMemoryPages} *
+                               : FLAG_wasm_max_mem_pages} *
                   wasm::kWasmPageSize),
         source_position_table_builder_(source_position_table_builder),
         protected_instructions_(protected_instructions),

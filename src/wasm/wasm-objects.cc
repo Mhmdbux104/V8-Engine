@@ -460,16 +460,16 @@ MaybeHandle<JSArrayBuffer> GrowMemoryBuffer(Isolate* isolate,
   uint32_t old_size = 0;
   CHECK(old_buffer->byte_length()->ToUint32(&old_size));
   DCHECK_EQ(0, old_size % wasm::kWasmPageSize);
+
   uint32_t old_pages = old_size / wasm::kWasmPageSize;
-  DCHECK_GE(std::numeric_limits<uint32_t>::max(),
-            old_size + pages * wasm::kWasmPageSize);
-  if (old_pages > maximum_pages || pages > maximum_pages - old_pages) return {};
-  size_t new_size =
-      static_cast<size_t>(old_pages + pages) * wasm::kWasmPageSize;
-  if (new_size > FLAG_wasm_max_mem_pages * wasm::kWasmPageSize ||
-      new_size > kMaxInt) {
+  uint32_t new_pages = old_pages + pages;
+  if (new_pages > maximum_pages ||                // enforce buffer maximum
+      new_pages > wasm::kV8WasmMaxMemoryPages ||  // enforce V8 maximum
+      new_pages > FLAG_wasm_max_mem_pages) {      // enforce spec maximum
     return {};
   }
+  size_t new_size = static_cast<size_t>(new_pages) * wasm::kWasmPageSize;
+
   // Reusing the backing store from externalized buffers causes problems with
   // Blink's array buffers. The connection between the two is lost, which can
   // lead to Blink not knowing about the other reference to the buffer and
@@ -514,7 +514,6 @@ MaybeHandle<JSArrayBuffer> GrowMemoryBuffer(Isolate* isolate,
   }
 }
 
-// May GC, because SetSpecializationMemInfoFrom may GC
 void SetInstanceMemory(Isolate* isolate, Handle<WasmInstanceObject> instance,
                        Handle<JSArrayBuffer> buffer) {
   instance->SetRawMemory(reinterpret_cast<byte*>(buffer->backing_store()),
@@ -747,7 +746,7 @@ bool WasmInstanceObject::EnsureIndirectFunctionTableWithMinimumSize(
 }
 
 void WasmInstanceObject::SetRawMemory(byte* mem_start, uint32_t mem_size) {
-  DCHECK_LE(mem_size, wasm::kV8MaxWasmMemoryPages * wasm::kWasmPageSize);
+  DCHECK_LE(mem_size, wasm::kJSWasmMaxMemoryPages * wasm::kWasmPageSize);
   uint32_t mem_size64 = mem_size;
   uint32_t mem_mask64 = base::bits::RoundUpToPowerOfTwo32(mem_size) - 1;
   DCHECK_LE(mem_size, mem_mask64 + 1);

@@ -540,9 +540,9 @@ DEFINE_BOOL(wasm_test_streaming, false,
             "use streaming compilation instead of async compilation for tests")
 // Parallel compilation confuses turbo_stats, force single threaded.
 DEFINE_VALUE_IMPLICATION(turbo_stats, wasm_num_compilation_tasks, 0)
-DEFINE_UINT(wasm_max_mem_pages, v8::internal::wasm::kV8MaxWasmMemoryPages,
-            "maximum memory size of a wasm instance")
-DEFINE_UINT(wasm_max_table_size, v8::internal::wasm::kV8MaxWasmTableSize,
+DEFINE_UINT(wasm_max_mem_pages, v8::internal::wasm::kJSWasmMaxMemoryPages,
+            "maximum memory pages of a wasm instance")
+DEFINE_UINT(wasm_max_table_size, v8::internal::wasm::kJSWasmMaxTableSize,
             "maximum table size of a wasm instance")
 DEFINE_BOOL(wasm_tier_up, false,
             "enable basic tiering up to the optimizing compiler")

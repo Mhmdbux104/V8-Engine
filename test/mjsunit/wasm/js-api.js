@@ -599,7 +599,7 @@ assertTrue(new Table({initial: 1.5, element: 'anyfunc'}) instanceof Table);
 assertTrue(
     new Table({initial: 1, maximum: 1.5, element: 'anyfunc'}) instanceof Table);
 assertTrue(
-    new Table({initial: 1, maximum: Math.pow(2, 32) - 1, element: 'anyfunc'})
+    new Table({initial: 1, maximum: 10000000, element: 'anyfunc'})
         instanceof Table);
 
 // 'WebAssembly.Table.prototype' data property
