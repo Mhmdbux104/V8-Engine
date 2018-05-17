@@ -1628,7 +1628,7 @@ uc32 Scanner::ScanUnicodeEscape() {
   KEYWORD_GROUP('u')                                        \
   KEYWORD("undefined", Token::UNDEFINED)                    \
   KEYWORD_GROUP('v')                                        \
-  KEYWORD("var", Token::VAR)                                \
+  KEYWORD("var", Token::kVar)                               \
   KEYWORD("void", Token::VOID)                              \
   KEYWORD_GROUP('w')                                        \
   KEYWORD("while", Token::WHILE)                            \
