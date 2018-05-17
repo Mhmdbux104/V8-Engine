@@ -6,6 +6,7 @@
 #define V8_PROFILER_PROFILER_LISTENER_H_
 
 #include <memory>
+#include <unordered_set>
 #include <vector>
 
 #include "src/code-events.h"
@@ -79,7 +80,7 @@ class ProfilerListener : public CodeEventListener {
 
  private:
   void RecordInliningInfo(CodeEntry* entry, AbstractCode* abstract_code);
-  void RecordDeoptInlinedFrames(CodeEntry* entry, AbstractCode* abstract_code);
+  void RecordDeoptInlinedFrames(CodeEntry* entry, Code* code);
   Name* InferScriptName(Name* name, SharedFunctionInfo* info);
   V8_INLINE void DispatchCodeEvent(const CodeEventsContainer& evt_rec) {
     observer_->CodeEventHandler(evt_rec);
@@ -88,6 +89,8 @@ class ProfilerListener : public CodeEventListener {
   Isolate* isolate_;
   CodeEventObserver* observer_;
   StringsStorage function_and_resource_names_;
+  std::unordered_multiset<CodeEntry*, CodeEntry::Hash, CodeEntry::Equal>
+      code_entry_buckets_;
 
   DISALLOW_COPY_AND_ASSIGN(ProfilerListener);
 };
