@@ -198,11 +198,13 @@ void HeapObject::HeapObjectVerify() {
     case JS_SPECIAL_API_OBJECT_TYPE:
     case JS_CONTEXT_EXTENSION_OBJECT_TYPE:
     case WASM_GLOBAL_TYPE:
-    case WASM_INSTANCE_TYPE:
     case WASM_MEMORY_TYPE:
     case WASM_MODULE_TYPE:
     case WASM_TABLE_TYPE:
       JSObject::cast(this)->JSObjectVerify();
+      break;
+    case WASM_INSTANCE_TYPE:
+      WasmInstanceObject::cast(this)->WasmInstanceObjectVerify();
       break;
     case JS_ARGUMENTS_TYPE:
       JSArgumentsObject::cast(this)->JSArgumentsObjectVerify();
@@ -1570,7 +1572,6 @@ void WasmCompiledModule::WasmCompiledModuleVerify() {
 void WasmDebugInfo::WasmDebugInfoVerify() {
   CHECK(IsWasmDebugInfo());
   VerifyObjectField(kInstanceOffset);
-  CHECK(wasm_instance()->IsWasmInstanceObject());
   VerifyObjectField(kInterpreterHandleOffset);
   CHECK(interpreter_handle()->IsUndefined(GetIsolate()) ||
         interpreter_handle()->IsForeign());
@@ -1578,6 +1579,54 @@ void WasmDebugInfo::WasmDebugInfoVerify() {
   VerifyObjectField(kLocalsNamesOffset);
   VerifyObjectField(kCWasmEntriesOffset);
   VerifyObjectField(kCWasmEntryMapOffset);
+}
+
+void WasmInstanceObject::WasmInstanceObjectVerify() {
+  JSObjectVerify();
+  CHECK(IsWasmInstanceObject());
+  VerifyObjectField(kCompiledModuleOffset);
+  CHECK(compiled_module()->IsWasmCompiledModule());
+  VerifyObjectField(kModuleObjectOffset);
+  CHECK(module_object()->IsWasmModuleObject());
+  VerifyObjectField(kExportsObjectOffset);
+  CHECK(exports_object()->IsJSObject());
+  VerifyObjectField(kNativeContextOffset);
+  CHECK(native_context()->IsNativeContext());
+  VerifyObjectField(kMemoryObjectOffset);
+  CHECK(!has_memory_object() || memory_object()->IsWasmMemoryObject());
+  VerifyObjectField(kGlobalsBufferOffset);
+  CHECK(!has_globals_buffer() || globals_buffer()->IsJSArrayBuffer());
+  VerifyObjectField(kImportedMutableGlobalsBuffersOffset);
+  CHECK(!has_imported_mutable_globals_buffers() ||
+        imported_mutable_globals_buffers()->IsFixedArray());
+  VerifyObjectField(kDebugInfoOffset);
+  CHECK(!has_debug_info() || debug_info()->IsFixedArray());
+  VerifyObjectField(kTableObjectOffset);
+  CHECK(!has_table_object() || table_object()->IsWasmTableObject());
+  VerifyObjectField(kImportedFunctionInstancesOffset);
+  CHECK(imported_function_instances()->IsFixedArray());
+  VerifyObjectField(kImportedFunctionCallablesOffset);
+  CHECK(imported_function_callables()->IsFixedArray());
+  VerifyObjectField(kIndirectFunctionTableInstancesOffset);
+  CHECK(!has_indirect_function_table_instances() ||
+        indirect_function_table_instances()->IsFixedArray());
+  VerifyObjectField(kManagedNativeAllocationsOffset);
+  CHECK(!has_managed_native_allocations() ||
+        managed_native_allocations()->IsForeign());
+  VerifyObjectField(kManagedIndirectPatcherOffset);
+  CHECK(!has_managed_indirect_patcher() ||
+        managed_indirect_patcher()->IsForeign());
+  CHECK(IsAligned(reinterpret_cast<Address>(memory_start()),
+                  wasm::kWasmPageSize));
+  CHECK(IsAligned(memory_size(), wasm::kWasmPageSize));
+  CHECK_EQ(base::bits::RoundUpToPowerOfTwo32(memory_size()) - 1, memory_mask());
+  CHECK(IsAligned(reinterpret_cast<Address>(globals_start()), kPointerSize));
+  CHECK(IsAligned(reinterpret_cast<Address>(imported_mutable_globals()),
+                  kPointerSize));
+  CHECK(IsAligned(reinterpret_cast<Address>(indirect_function_table_sig_ids()),
+                  kPointerSize));
+  CHECK(IsAligned(reinterpret_cast<Address>(indirect_function_table_targets()),
+                  kPointerSize));
 }
 
 void WasmExportedFunctionData::WasmExportedFunctionDataVerify() {
