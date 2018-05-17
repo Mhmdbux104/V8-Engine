@@ -135,7 +135,7 @@ namespace internal {
   K(THROW, "throw", 0)                                             \
   K(TRY, "try", 0)                                                 \
   /* TYPEOF */                                                     \
-  K(VAR, "var", 0)                                                 \
+  K(kVar, "var", 0)                                                 \
   /* VOID */                                                       \
   K(WHILE, "while", 0)                                             \
   K(WITH, "with", 0)                                               \
@@ -159,7 +159,7 @@ namespace internal {
   /* `await` is a reserved word in module code only */             \
   K(AWAIT, "await", 0)                                             \
   K(CLASS, "class", 0)                                             \
-  K(CONST, "const", 0)                                             \
+  K(kConst, "const", 0)                                             \
   K(ENUM, "enum", 0)                                               \
   K(EXPORT, "export", 0)                                           \
   K(EXTENDS, "extends", 0)                                         \

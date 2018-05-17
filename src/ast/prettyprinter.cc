@@ -803,7 +803,7 @@ void AstPrinter::PrintParameters(DeclarationScope* scope) {
   if (scope->num_parameters() > 0) {
     IndentedScope indent(this, "PARAMS");
     for (int i = 0; i < scope->num_parameters(); i++) {
-      PrintLiteralWithModeIndented("VAR", scope->parameter(i),
+      PrintLiteralWithModeIndented("kVar", scope->parameter(i),
                                    scope->parameter(i)->raw_name());
     }
   }
@@ -1168,7 +1168,7 @@ void AstPrinter::VisitArrayLiteral(ArrayLiteral* node) {
 
 void AstPrinter::VisitVariableProxy(VariableProxy* node) {
   EmbeddedVector<char, 128> buf;
-  int pos = SNPrintF(buf, "VAR PROXY");
+  int pos = SNPrintF(buf, "kVar PROXY");
 
   if (!node->is_resolved()) {
     SNPrintF(buf + pos, " unresolved");
