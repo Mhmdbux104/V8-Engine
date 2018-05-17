@@ -21,23 +21,30 @@ namespace internal {
 void SourcePositionTable::SetPosition(int pc_offset, int line) {
   DCHECK_GE(pc_offset, 0);
   DCHECK_GT(line, 0);  // The 1-based number of the source line.
+  // Check that we are inserting in ascending order, so that the vector remains
+  // sorted.
+  if (!pc_offsets_to_lines_.empty()) {
+    DCHECK_GT(pc_offset, pc_offsets_to_lines_.back().pc_offset);
+  }
   if (GetSourceLineNumber(pc_offset) != line) {
-    auto result = pc_offset_to_line_map_.emplace(pc_offset, line);
-    // Check that a new element was inserted.
-    USE(result);
-    DCHECK(result.second);
+    pc_offsets_to_lines_.emplace_back(pc_offset, line);
   }
 }
 
 int SourcePositionTable::GetSourceLineNumber(int pc_offset) const {
-  if (pc_offset_to_line_map_.empty()) {
+  if (pc_offsets_to_lines_.empty()) {
     return v8::CpuProfileNode::kNoLineNumberInfo;
   }
-  auto it = pc_offset_to_line_map_.upper_bound(pc_offset);
-  if (it != pc_offset_to_line_map_.begin()) {
-    return (--it)->second;
+  auto it = std::upper_bound(
+      pc_offsets_to_lines_.begin(), pc_offsets_to_lines_.end(),
+      PCOffsetAndLineNumber(pc_offset, 0),
+      [&](const PCOffsetAndLineNumber& e1, const PCOffsetAndLineNumber& e2) {
+        return e1.pc_offset < e2.pc_offset;
+      });
+  if (it != pc_offsets_to_lines_.begin()) {
+    return (--it)->line_number;
   }
-  return it->second;
+  return it->line_number;
 }
 
 const char* const CodeEntry::kEmptyResourceName = "";
