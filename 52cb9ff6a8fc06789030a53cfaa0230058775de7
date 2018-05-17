@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cfc2d9b_01084782",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2860,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-17T12:10:54Z",
+      "side": 1,
+      "message": "Please also change Variable* parameter to TVariable\u003cMaybeObject\u003e* in TryProbeStubCache and friends.",
+      "range": {
+        "startLine": 2860,
+        "startChar": 35,
+        "endLine": 2860,
+        "endChar": 47
+      },
+      "revId": "52cb9ff6a8fc06789030a53cfaa0230058775de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
