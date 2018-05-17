@@ -43,6 +43,7 @@ class LinearAllocationArea;
 class LocalArrayBufferTracker;
 class MemoryAllocator;
 class MemoryChunk;
+class MemoryChunkListNode;
 class Page;
 class PagedSpace;
 class SemiSpace;
@@ -238,6 +239,27 @@ class FreeListCategory {
   DISALLOW_IMPLICIT_CONSTRUCTORS(FreeListCategory);
 };
 
+class MemoryChunkListNode {
+ public:
+  MemoryChunkListNode() {
+    next_.SetValue(nullptr);
+    prev_.SetValue(nullptr);
+  }
+
+  MemoryChunk* next() { return next_.Value(); }
+  MemoryChunk* prev() { return prev_.Value(); }
+
+ private:
+  void set_next(MemoryChunk* next) { next_.SetValue(next); }
+  void set_prev(MemoryChunk* prev) { prev_.SetValue(prev); }
+
+  base::AtomicValue<MemoryChunk*> next_;
+  base::AtomicValue<MemoryChunk*> prev_;
+
+  friend class MemoryChunkList;
+  friend class LargePage;
+};
+
 // MemoryChunk represents a memory region owned by a specific space.
 // It is divided into the header and the body. Chunk start is always
 // 1MB aligned. Start of the body is aligned so it can accommodate
@@ -303,12 +325,9 @@ class MemoryChunk {
     // triggering on the same page.
     COMPACTION_WAS_ABORTED_FOR_TESTING = 1u << 16,
 
-    // |ANCHOR|: Flag is set if page is an anchor.
-    ANCHOR = 1u << 17,
-
     // |SWEEP_TO_ITERATE|: The page requires sweeping using external markbits
     // to iterate the page.
-    SWEEP_TO_ITERATE = 1u << 18
+    SWEEP_TO_ITERATE = 1u << 17
   };
 
   using Flags = uintptr_t;
@@ -606,22 +625,11 @@ class MemoryChunk {
 
   bool InFromSpace() { return IsFlagSet(IN_FROM_SPACE); }
 
-  MemoryChunk* next_chunk() { return next_chunk_.Value(); }
-
-  MemoryChunk* prev_chunk() { return prev_chunk_.Value(); }
-
-  void set_next_chunk(MemoryChunk* next) { next_chunk_.SetValue(next); }
-
-  void set_prev_chunk(MemoryChunk* prev) { prev_chunk_.SetValue(prev); }
-
   Space* owner() const { return owner_.Value(); }
 
   void set_owner(Space* space) { owner_.SetValue(space); }
 
   bool IsPagedSpace() const;
-
-  void InsertAfter(MemoryChunk* other);
-  void Unlink();
 
   // Emits a memory barrier. For TSAN builds the other thread needs to perform
   // MemoryChunk::synchronized_heap() to simulate the barrier.
@@ -629,6 +637,8 @@ class MemoryChunk {
 
   void SetReadAndExecutable();
   void SetReadAndWritable();
+
+  MemoryChunkListNode& list_node() { return list_node_; }
 
  protected:
   static MemoryChunk* Initialize(Heap* heap, Address base, size_t size,
@@ -702,10 +712,7 @@ class MemoryChunk {
   // Freed memory that was not added to the free list.
   size_t wasted_memory_;
 
-  // next_chunk_ holds a pointer of type MemoryChunk
-  base::AtomicValue<MemoryChunk*> next_chunk_;
-  // prev_chunk_ holds a pointer of type MemoryChunk
-  base::AtomicValue<MemoryChunk*> prev_chunk_;
+  MemoryChunkListNode list_node_;
 
   FreeListCategory* categories_[kNumberOfCategories];
 
@@ -779,18 +786,12 @@ class Page : public MemoryChunk {
 
   static Page* ConvertNewToOld(Page* old_page);
 
-  // Create a Page object that is only used as anchor for the doubly-linked
-  // list of real pages.
-  explicit Page(Space* owner) { InitializeAsAnchor(owner); }
-
   inline void MarkNeverAllocateForTesting();
   inline void MarkEvacuationCandidate();
   inline void ClearEvacuationCandidate();
 
-  Page* next_page() { return static_cast<Page*>(next_chunk()); }
-  Page* prev_page() { return static_cast<Page*>(prev_chunk()); }
-  void set_next_page(Page* page) { set_next_chunk(page); }
-  void set_prev_page(Page* page) { set_prev_chunk(page); }
+  Page* next_page() { return static_cast<Page*>(list_node_.next()); }
+  Page* prev_page() { return static_cast<Page*>(list_node_.prev()); }
 
   template <typename Callback>
   inline void ForAllFreeListCategories(Callback callback) {
@@ -830,8 +831,6 @@ class Page : public MemoryChunk {
     return categories_[type];
   }
 
-  bool is_anchor() { return IsFlagSet(Page::ANCHOR); }
-
   size_t wasted_memory() { return wasted_memory_; }
   void add_wasted_memory(size_t waste) { wasted_memory_ += waste; }
   size_t allocated_bytes() { return allocated_bytes_; }
@@ -863,8 +862,6 @@ class Page : public MemoryChunk {
  private:
   enum InitializationMode { kFreeMemory, kDoNotFreeMemory };
 
-  void InitializeAsAnchor(Space* owner);
-
   friend class MemoryAllocator;
 };
 
@@ -880,10 +877,10 @@ class LargePage : public MemoryChunk {
   HeapObject* GetObject() { return HeapObject::FromAddress(area_start()); }
 
   inline LargePage* next_page() {
-    return static_cast<LargePage*>(next_chunk());
+    return static_cast<LargePage*>(list_node_.next());
   }
 
-  inline void set_next_page(LargePage* page) { set_next_chunk(page); }
+  inline void set_next_page(LargePage* page) { list_node_.set_next(page); }
 
   // Uncommit memory that is not in use anymore by the object. If the object
   // cannot be shrunk 0 is returned.
@@ -904,13 +901,44 @@ class LargePage : public MemoryChunk {
   friend class MemoryAllocator;
 };
 
+class MemoryChunkList {
+ public:
+  explicit MemoryChunkList(Space* space)
+      : space_(space), head_(nullptr), tail_(nullptr) {}
+
+  void InsertAtTail(MemoryChunk* chunk);
+  void InsertAtHead(MemoryChunk* chunk);
+  void Remove(MemoryChunk* chunk);
+
+  void Clear() {
+    head_ = nullptr;
+    tail_ = nullptr;
+  }
+
+  MemoryChunk* head() { return head_; }
+  MemoryChunk* tail() { return tail_; }
+
+  Space* space() { return space_; }
+
+ private:
+  void AddFirstElement(MemoryChunk* chunk);
+
+  static void InsertAfter(MemoryChunk* element, MemoryChunk* other);
+  static void InsertBefore(MemoryChunk* element, MemoryChunk* other);
+  static void Unlink(MemoryChunk* chunk);
+
+  Space* space_;
+  MemoryChunk* head_;
+  MemoryChunk* tail_;
+};
 
 // ----------------------------------------------------------------------------
 // Space is the abstract superclass for all allocation spaces.
 class Space : public Malloced {
  public:
   Space(Heap* heap, AllocationSpace id)
-      : allocation_observers_paused_(false),
+      : memory_chunk_list_(this),
+        allocation_observers_paused_(false),
         heap_(heap),
         id_(id),
         committed_(0),
@@ -994,6 +1022,11 @@ class Space : public Malloced {
 
   V8_EXPORT_PRIVATE void* GetRandomMmapAddr();
 
+  MemoryChunk* first_page() { return memory_chunk_list_.head(); }
+  MemoryChunk* last_page() { return memory_chunk_list_.tail(); }
+
+  MemoryChunkList& memory_chunk_list() { return memory_chunk_list_; }
+
 #ifdef DEBUG
   virtual void Print() = 0;
 #endif
@@ -1005,6 +1038,9 @@ class Space : public Malloced {
   }
 
   std::vector<AllocationObserver*> allocation_observers_;
+
+  // The MemoryChunkList manages the pages that belong to the given space.
+  MemoryChunkList memory_chunk_list_;
 
  private:
   bool allocation_observers_paused_;
@@ -2196,9 +2232,6 @@ class V8_EXPORT_PRIVATE PagedSpace
 
   void RefineAllocatedBytesAfterSweeping(Page* page);
 
-  // The dummy page that anchors the linked list of pages.
-  Page* anchor() { return &anchor_; }
-
   Page* InitializePage(MemoryChunk* chunk, Executability executable);
   void ReleasePage(Page* page);
   // Adds the page to this space and returns the number of bytes added to the
@@ -2234,9 +2267,6 @@ class V8_EXPORT_PRIVATE PagedSpace
   static void ResetCodeStatistics(Isolate* isolate);
 #endif
 
-  Page* FirstPage() { return anchor_.next_page(); }
-  Page* LastPage() { return anchor_.prev_page(); }
-
   bool CanExpand(size_t size);
 
   // Returns the number of total pages in this space.
@@ -2262,8 +2292,10 @@ class V8_EXPORT_PRIVATE PagedSpace
   inline void UnlinkFreeListCategories(Page* page);
   inline size_t RelinkFreeListCategories(Page* page);
 
-  iterator begin() { return iterator(anchor_.next_page()); }
-  iterator end() { return iterator(&anchor_); }
+  Page* first_page() { return reinterpret_cast<Page*>(Space::first_page()); }
+
+  iterator begin() { return iterator(first_page()); }
+  iterator end() { return iterator(nullptr); }
 
   // Shrink immortal immovable pages of the space to be exactly the size needed
   // using the high water mark.
@@ -2294,7 +2326,7 @@ class V8_EXPORT_PRIVATE PagedSpace
   // smaller, initial pages.
   virtual bool snapshotable() { return true; }
 
-  bool HasPages() { return anchor_.next_page() != &anchor_; }
+  bool HasPages() { return first_page() != nullptr; }
 
   // Cleans up the space, frees all pages in this space except those belonging
   // to the initial chunk, uncommits addresses in the initial chunk.
@@ -2346,9 +2378,6 @@ class V8_EXPORT_PRIVATE PagedSpace
   // Accounting information for this space.
   AllocationStats accounting_stats_;
 
-  // The dummy page that anchors the double linked list of pages.
-  Page anchor_;
-
   // The space's free list.
   FreeList free_list_;
 
@@ -2384,7 +2413,6 @@ class SemiSpace : public Space {
         age_mark_(kNullAddress),
         committed_(false),
         id_(semispace),
-        anchor_(this),
         current_page_(nullptr),
         pages_used_(0) {}
 
@@ -2413,16 +2441,15 @@ class SemiSpace : public Space {
 
   // Returns the start address of the first page of the space.
   Address space_start() {
-    DCHECK_NE(anchor_.next_page(), anchor());
-    return anchor_.next_page()->area_start();
+    DCHECK_NE(memory_chunk_list_.head(), nullptr);
+    return memory_chunk_list_.head()->area_start();
   }
 
-  Page* first_page() { return anchor_.next_page(); }
   Page* current_page() { return current_page_; }
   int pages_used() { return pages_used_; }
 
   // Returns one past the end address of the space.
-  Address space_end() { return anchor_.prev_page()->area_end(); }
+  Address space_end() { return memory_chunk_list_.tail()->area_end(); }
 
   // Returns the start address of the current page of the space.
   Address page_low() { return current_page_->area_start(); }
@@ -2436,7 +2463,7 @@ class SemiSpace : public Space {
     // that we need to account for the next page already for this check as we
     // could potentially fill the whole page after advancing.
     const bool reached_max_pages = (pages_used_ + 1) == max_pages();
-    if (next_page == anchor() || reached_max_pages) {
+    if (next_page == nullptr || reached_max_pages) {
       return false;
     }
     current_page_ = next_page;
@@ -2447,8 +2474,8 @@ class SemiSpace : public Space {
   // Resets the space to using the first page.
   void Reset();
 
-  void RemovePage(Page* page);
   void PrependPage(Page* page);
+  void RemovePage(Page* page);
   Page* InitializePage(MemoryChunk* chunk, Executability executable);
 
   // Age mark accessors.
@@ -2482,8 +2509,10 @@ class SemiSpace : public Space {
     UNREACHABLE();
   }
 
-  iterator begin() { return iterator(anchor_.next_page()); }
-  iterator end() { return iterator(anchor()); }
+  Page* first_page() { return reinterpret_cast<Page*>(Space::first_page()); }
+
+  iterator begin() { return iterator(first_page()); }
+  iterator end() { return iterator(nullptr); }
 
   std::unique_ptr<ObjectIterator> GetObjectIterator() override;
 
@@ -2503,9 +2532,8 @@ class SemiSpace : public Space {
 #endif
 
  private:
-  void RewindPages(Page* start, int num_pages);
+  void RewindPages(int num_pages);
 
-  inline Page* anchor() { return &anchor_; }
   inline int max_pages() {
     return static_cast<int>(current_capacity_ / Page::kPageSize);
   }
@@ -2529,8 +2557,8 @@ class SemiSpace : public Space {
   bool committed_;
   SemiSpaceId id_;
 
-  Page anchor_;
   Page* current_page_;
+
   int pages_used_;
 
   friend class NewSpace;
