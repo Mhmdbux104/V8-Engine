@@ -499,7 +499,9 @@ RUNTIME_FUNCTION(Runtime_GetArrayKeys) {
     j++;
   }
 
-  if (j != keys->length()) {
+  if (j == 0) {
+    keys = handle(isolate->heap()->empty_fixed_array(), isolate);
+  } else if (j != keys->length()) {
     isolate->heap()->RightTrimFixedArray(*keys, keys->length() - j);
   }
 

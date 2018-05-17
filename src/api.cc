@@ -6401,7 +6401,7 @@ i::Object** GetSerializedDataFromFixedArray(i::Isolate* isolate,
       // Shrink the list so that the last element is not the hole.
       int last = list->length() - 1;
       while (last >= 0 && list->is_the_hole(isolate, last)) last--;
-      list->Shrink(last + 1);
+      if (last > -1) list->Shrink(last + 1);  // XXX
       return i::Handle<i::Object>(object, isolate).location();
     }
   }

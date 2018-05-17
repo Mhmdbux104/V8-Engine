@@ -1097,6 +1097,9 @@ void JSArray::JSArrayVerify() {
     if (elements()->length() > 0) {
       CHECK_IMPLIES(HasDoubleElements(), elements()->IsFixedDoubleArray());
     }
+    if (elements()->length() == 0) {
+      CHECK_EQ(elements(), isolate->heap()->empty_fixed_array());
+    }
     int size = Smi::ToInt(length());
     // Holey / Packed backing stores might have slack or might have not been
     // properly initialized yet.
