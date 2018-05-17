@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "241a5402_0f843966",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-17T14:20:01Z",
+      "side": 1,
+      "message": "nit: Needs to be marked as inline IMHO.",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 13
+      },
+      "revId": "e3ba8e2928892487dba731c8c809e8240bf743d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
