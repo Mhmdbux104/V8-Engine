@@ -135,7 +135,7 @@ namespace internal {
   K(THROW, "throw", 0)                                             \
   K(TRY, "try", 0)                                                 \
   /* TYPEOF */                                                     \
-  K(VAR, "var", 0)                                                 \
+  K(kVar, "var", 0)                                                \
   /* VOID */                                                       \
   K(WHILE, "while", 0)                                             \
   K(WITH, "with", 0)                                               \
@@ -229,7 +229,7 @@ class Token {
         return true;
       case ESCAPED_STRICT_RESERVED_WORD:
       case FUTURE_STRICT_RESERVED_WORD:
-      case LET:
+      case kLet:
       case STATIC:
         return is_sloppy(language_mode);
       case YIELD:
