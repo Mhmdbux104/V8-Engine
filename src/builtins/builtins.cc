@@ -376,9 +376,7 @@ bool Builtins::HasCppImplementation(int index) {
 }
 
 Handle<Code> Builtins::JSConstructStubGeneric() {
-  return FLAG_harmony_restrict_constructor_return
-             ? builtin_handle(kJSConstructStubGenericRestrictedReturn)
-             : builtin_handle(kJSConstructStubGenericUnrestrictedReturn);
+  return builtin_handle(kJSConstructStubGenericUnrestrictedReturn);
 }
 
 // static
