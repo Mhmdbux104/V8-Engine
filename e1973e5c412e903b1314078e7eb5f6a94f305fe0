@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98ee46e5_c37fdbd5",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-18T10:01:01Z",
+      "side": 1,
+      "message": "Strangely we\u0027re not testing for !is_clang here... but I guess it works somehow, since all the other warnings are also disabled here. Is the win_clang case just ignoring all these flags?",
+      "range": {
+        "startLine": 568,
+        "startChar": 2,
+        "endLine": 568,
+        "endChar": 15
+      },
+      "revId": "e1973e5c412e903b1314078e7eb5f6a94f305fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
