@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ad70616_544df24b",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-18T18:06:05Z",
+      "side": 1,
+      "message": "You cannot write the CodeEntry on this thread as all the created entries being accessed on the processing thread. So it\u0027s going to be a race condition here.\n\nLet\u0027s pack and send the deopt info in a regular way as CodeDeoptEventRecord and process it on the right thread. This way you can move code_entry_buckets_ into CodeMap to have them stored together.",
+      "revId": "4b4e322fe305e98e21f43c95acd5de4b73528f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
