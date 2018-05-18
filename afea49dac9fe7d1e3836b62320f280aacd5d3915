@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9686bdaf_d4e7b93b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-05-18T06:27:01Z",
+      "side": 1,
+      "message": "How about LoadElementNoHole or LoadNonHoleyElement?\n\nAlso, you probably should create the default generic that has an unreachable implementation, and then a specific FixedArray implementation. That makes sure it is only used for FixedArray FixedDoubleArray",
+      "range": {
+        "startLine": 299,
+        "startChar": 6,
+        "endLine": 299,
+        "endChar": 28
+      },
+      "revId": "afea49dac9fe7d1e3836b62320f280aacd5d3915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2412a995_4737c67d",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-05-18T06:27:01Z",
+      "side": 1,
+      "message": "nit: Perhaps CamelCaps for this and the new labels in array.tq? just for consistency.",
+      "range": {
+        "startLine": 309,
+        "startChar": 8,
+        "endLine": 309,
+        "endChar": 11
+      },
+      "revId": "afea49dac9fe7d1e3836b62320f280aacd5d3915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
