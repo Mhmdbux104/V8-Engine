@@ -2,6 +2,144 @@
   "comments": [
     {
       "key": {
+        "uuid": "d0f14018_e105990f",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-18T08:48:01Z",
+      "side": 1,
+      "message": "Let\u0027s DCHECK that prev and next pointers in chunk are nullptrs here and in all other public functions.\n\nThis will catch accidental double insertion",
+      "range": {
+        "startLine": 666,
+        "startChar": 4,
+        "endLine": 666,
+        "endChar": 34
+      },
+      "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee906149_c9157e4e",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-18T08:48:01Z",
+      "side": 1,
+      "message": "Can we set tail_ \u003d element the else branch here?\n\nSo that InsertAfter(element, any_other_element) works standalone without InsertAtTail.\nAlternative would be to merge it into InsertAtTail.",
+      "range": {
+        "startLine": 711,
+        "startChar": 2,
+        "endLine": 711,
+        "endChar": 60
+      },
+      "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eafad84_db421237",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-18T08:48:01Z",
+      "side": 1,
+      "message": "Similarly, can we set head_ \u003d element here?",
+      "range": {
+        "startLine": 720,
+        "startChar": 2,
+        "endLine": 720,
+        "endChar": 60
+      },
+      "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd423574_59ee6c8f",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-18T08:48:01Z",
+      "side": 1,
+      "message": "Let\u0027s merge it with Remove() since this function cannot be used standalone?",
+      "range": {
+        "startLine": 724,
+        "startChar": 22,
+        "endLine": 724,
+        "endChar": 28
+      },
+      "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "149174df_989b5863",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-18T08:48:01Z",
+      "side": 1,
+      "message": "DCHECK that the prev and next are nullptr",
+      "range": {
+        "startLine": 736,
+        "startChar": 1,
+        "endLine": 736,
+        "endChar": 39
+      },
+      "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6677e738_54dc368b",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-18T08:48:01Z",
+      "side": 1,
+      "message": "Why are the pointers atomic?\nThe MemoryChunkList operations doesn\u0027t seem to support concurrency.",
+      "range": {
+        "startLine": 256,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 34
+      },
+      "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f31819f9_08dd9a14",
         "filename": "src/heap/spaces.h",
         "patchSetId": 10
