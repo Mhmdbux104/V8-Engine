@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fc4bf68e_4a0a7e7a",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-18T21:36:13Z",
+      "side": 1,
+      "message": "Done. Note, that requires explicit clearing in the memory allocator for pooled pages.",
+      "parentUuid": "d0f14018_e105990f",
+      "range": {
+        "startLine": 666,
+        "startChar": 4,
+        "endLine": 666,
+        "endChar": 34
+      },
+      "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee906149_c9157e4e",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1b01a02_05512e79",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-18T21:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee906149_c9157e4e",
+      "range": {
+        "startLine": 711,
+        "startChar": 2,
+        "endLine": 711,
+        "endChar": 60
+      },
+      "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5837a8e0_051042dc",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-18T21:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eafad84_db421237",
+      "range": {
+        "startLine": 720,
+        "startChar": 2,
+        "endLine": 720,
+        "endChar": 60
+      },
+      "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd423574_59ee6c8f",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 10
@@ -91,6 +163,30 @@
       "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "569b9e23_ee6cabe9",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-18T21:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd423574_59ee6c8f",
+      "range": {
+        "startLine": 724,
+        "startChar": 22,
+        "endLine": 724,
+        "endChar": 28
+      },
+      "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "9cfe14de_a1aed619",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-18T21:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "149174df_989b5863",
+      "range": {
+        "startLine": 736,
+        "startChar": 1,
+        "endLine": 736,
+        "endChar": 39
+      },
+      "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6677e738_54dc368b",
         "filename": "src/heap/spaces.h",
         "patchSetId": 10
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "b16080a3_6d716ecb",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-18T21:36:13Z",
+      "side": 1,
+      "message": "Hmm, that actually may be a relict. Let\u0027s remove it and see if TSAN complains. I don\u0027t see a reason why this should be the case.",
+      "parentUuid": "6677e738_54dc368b",
+      "range": {
+        "startLine": 256,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 34
+      },
+      "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f31819f9_08dd9a14",
         "filename": "src/heap/spaces.h",
         "patchSetId": 10
@@ -151,6 +295,30 @@
       "writtenOn": "2018-05-18T08:27:45Z",
       "side": 1,
       "message": "Wouldn\u0027t this return false if the node is in the list but it is the only node there?",
+      "range": {
+        "startLine": 642,
+        "startChar": 31,
+        "endLine": 642,
+        "endChar": 69
+      },
+      "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2abf4ba5_7afb4db0",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-18T21:36:13Z",
+      "side": 1,
+      "message": "Awesome catch! Done.",
+      "parentUuid": "f31819f9_08dd9a14",
       "range": {
         "startLine": 642,
         "startChar": 31,
@@ -195,6 +363,24 @@
       "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29e1fd86_b92015b6",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-18T21:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8d21068_1f2a29c4",
+      "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
