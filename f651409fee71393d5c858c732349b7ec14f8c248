@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdd785d9_4a82fa42",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-18T08:27:45Z",
+      "side": 0,
+      "message": "Shouldn\u0027t we initialize the new list node here?",
+      "range": {
+        "startLine": 635,
+        "startChar": 2,
+        "endLine": 636,
+        "endChar": 33
+      },
+      "revId": "f651409fee71393d5c858c732349b7ec14f8c248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

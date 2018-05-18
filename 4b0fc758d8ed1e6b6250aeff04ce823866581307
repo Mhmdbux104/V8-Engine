@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f31819f9_08dd9a14",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-18T08:27:45Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this return false if the node is in the list but it is the only node there?",
+      "range": {
+        "startLine": 642,
+        "startChar": 31,
+        "endLine": 642,
+        "endChar": 69
+      },
+      "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a105a2b6_1823cee1",
         "filename": "src/heap/spaces.h",
         "patchSetId": 10
@@ -13,6 +36,47 @@
       "writtenOn": "2018-05-18T07:30:46Z",
       "side": 1,
       "message": "It would of course be possible to templatize this and MemoryChunkListNode. WDYT? Would have benefits for testing since it would decouple it from MemoryChunk.",
+      "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8d21068_1f2a29c4",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-18T08:27:45Z",
+      "side": 1,
+      "message": "Yes, unit testing this would be great.",
+      "parentUuid": "a105a2b6_1823cee1",
+      "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9998dbef_fb06629e",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-18T08:27:45Z",
+      "side": 1,
+      "message": "Style nit: \nHow about using the std interface? Like push_front, pop_back, and defining an iterator so that\nfor(auto x : list) {} works (similar to PageRange::iterator).",
+      "range": {
+        "startLine": 909,
+        "startChar": 7,
+        "endLine": 909,
+        "endChar": 19
+      },
       "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
