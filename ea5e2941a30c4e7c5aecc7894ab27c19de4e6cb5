@@ -16,6 +16,24 @@
       "revId": "ea5e2941a30c4e7c5aecc7894ab27c19de4e6cb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0614508_b86aefd1",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-05-18T08:10:00Z",
+      "side": 1,
+      "message": "Ah, yes, I should not have declared it pure virtual. These destructors are needed though because of the unique_ptr.",
+      "parentUuid": "d2a3c580_07b09385",
+      "revId": "ea5e2941a30c4e7c5aecc7894ab27c19de4e6cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
