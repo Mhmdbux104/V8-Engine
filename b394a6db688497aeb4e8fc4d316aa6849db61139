@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92f4ceb9_50b37f55",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-18T13:09:24Z",
+      "side": 1,
+      "message": "This can be simplified to\n\n GotoIf(WordEqual(limit_number, smi_zero), \u0026return_empty_array);\n\nThis way we don\u0027t need an extra smi check and the next label.",
+      "revId": "b394a6db688497aeb4e8fc4d316aa6849db61139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
