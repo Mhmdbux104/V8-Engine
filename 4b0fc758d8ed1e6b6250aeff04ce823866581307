@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a105a2b6_1823cee1",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-18T07:30:46Z",
+      "side": 1,
+      "message": "It would of course be possible to templatize this and MemoryChunkListNode. WDYT? Would have benefits for testing since it would decouple it from MemoryChunk.",
+      "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
