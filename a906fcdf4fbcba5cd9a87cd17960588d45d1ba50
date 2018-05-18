@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbc5b774_1fde2ba9",
+        "filename": "src/compiler/graph-visualizer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-18T12:12:50Z",
+      "side": 1,
+      "message": "nit: I can\u0027t help but read this as the opposite of \"yes\" :)",
+      "range": {
+        "startLine": 47,
+        "startChar": 20,
+        "endLine": 47,
+        "endChar": 22
+      },
+      "revId": "a906fcdf4fbcba5cd9a87cd17960588d45d1ba50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7461222b_e154c6e3",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-18T12:12:50Z",
+      "side": 1,
+      "message": "To guarantee no memory overhead, I think you could just execute this line conditionally.\nFor this to work, NodeOriginTable::Scope has to handle nullptr.",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 62
+      },
+      "revId": "a906fcdf4fbcba5cd9a87cd17960588d45d1ba50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abe8a739_7c791fe9",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-18T12:12:50Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary. Same for SourcePositionWrapper.",
+      "range": {
+        "startLine": 664,
+        "startChar": 2,
+        "endLine": 664,
+        "endChar": 32
+      },
+      "revId": "a906fcdf4fbcba5cd9a87cd17960588d45d1ba50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
