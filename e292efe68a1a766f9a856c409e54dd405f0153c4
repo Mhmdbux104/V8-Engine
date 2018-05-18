@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce12459a_02784fb0",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-18T13:11:27Z",
+      "side": 1,
+      "message": "As usual, everything copied from:\nhttps://cs.chromium.org/chromium/build/scripts/slave/recipe_modules/v8/builders.py?q\u003dv8/builders\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d1835",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 29
+      },
+      "revId": "e292efe68a1a766f9a856c409e54dd405f0153c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d009b799_f7b261e2",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-18T13:11:27Z",
+      "side": 1,
+      "message": "Will remove this before landing... but watching the trybots now.",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 28
+      },
+      "revId": "e292efe68a1a766f9a856c409e54dd405f0153c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
