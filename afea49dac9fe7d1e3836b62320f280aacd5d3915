@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dc08c3f4_3f9df043",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-05-18T08:27:07Z",
+      "side": 1,
+      "message": "Good solution, done.",
+      "parentUuid": "9686bdaf_d4e7b93b",
+      "range": {
+        "startLine": 299,
+        "startChar": 6,
+        "endLine": 299,
+        "endChar": 28
+      },
+      "revId": "afea49dac9fe7d1e3836b62320f280aacd5d3915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2412a995_4737c67d",
         "filename": "src/builtins/base.tq",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-18T06:27:01Z",
       "side": 1,
       "message": "nit: Perhaps CamelCaps for this and the new labels in array.tq? just for consistency.",
+      "range": {
+        "startLine": 309,
+        "startChar": 8,
+        "endLine": 309,
+        "endChar": 11
+      },
+      "revId": "afea49dac9fe7d1e3836b62320f280aacd5d3915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0072cf8c_3399d81b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-05-18T08:27:07Z",
+      "side": 1,
+      "message": "Yep, fixed that. I touched some other labels where the casing was wrong.",
+      "parentUuid": "2412a995_4737c67d",
       "range": {
         "startLine": 309,
         "startChar": 8,
