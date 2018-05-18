@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "03205d0f_3392facc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-18T07:57:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0518b964_163de030",
+      "revId": "6e34f1892cfa705c853e301aa72e4aaea424c309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0744d408_1b817a5d",
         "filename": "src/profiler/profile-generator.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "6e34f1892cfa705c853e301aa72e4aaea424c309",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53d79626_6b8894be",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-18T07:57:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0744d408_1b817a5d",
+      "revId": "6e34f1892cfa705c853e301aa72e4aaea424c309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1cada5e1_c8e3d344",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-18T07:57:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "910d064a_b0fc17fb",
+      "revId": "6e34f1892cfa705c853e301aa72e4aaea424c309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80724686_8898463f",
         "filename": "src/profiler/profile-generator.cc",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "6e34f1892cfa705c853e301aa72e4aaea424c309",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0253aa1a_da83580d",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-18T07:57:21Z",
+      "side": 1,
+      "message": "Done. I moved this into the struct as the operator\u003c, I think it makes more sense there in case we want to add something else that compares them, the logic is attached to the type rather than scattered over the codebase.",
+      "parentUuid": "80724686_8898463f",
+      "revId": "6e34f1892cfa705c853e301aa72e4aaea424c309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "84554556_60a315f1",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-18T07:57:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cc051b9_10139973",
+      "revId": "6e34f1892cfa705c853e301aa72e4aaea424c309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bef293f_0c39b6ed",
         "filename": "src/profiler/profile-generator.h",
         "patchSetId": 1
@@ -101,6 +191,24 @@
       "revId": "6e34f1892cfa705c853e301aa72e4aaea424c309",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3381be9d_c6d9b00c",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-18T07:57:21Z",
+      "side": 1,
+      "message": "I wrote it that way originally but the whole .first .second thing made it a bit unclear.",
+      "parentUuid": "2bef293f_0c39b6ed",
+      "revId": "6e34f1892cfa705c853e301aa72e4aaea424c309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
