@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7828e182_d4de1a41",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1811,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-18T15:12:47Z",
+      "side": 1,
+      "message": "This can still be removed, TryToDirect below will handle it.",
+      "revId": "4bef573d7ee6ef2410de29f8474617ed866ac0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ab1fd5e_069fd048",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-18T15:12:47Z",
+      "side": 1,
+      "message": "This probably needs kAllowLargeObjectAllocation.",
+      "revId": "4bef573d7ee6ef2410de29f8474617ed866ac0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cd070c2_da3c828c",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1854,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-18T15:12:47Z",
+      "side": 1,
+      "message": "Nit: Please either fill with undefined or rename the label to fill_thehole_and_call_runtime.",
+      "revId": "4bef573d7ee6ef2410de29f8474617ed866ac0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
