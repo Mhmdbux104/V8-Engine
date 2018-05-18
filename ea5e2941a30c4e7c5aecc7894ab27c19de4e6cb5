@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2a3c580_07b09385",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-18T07:57:06Z",
+      "side": 1,
+      "message": "What am I missing here?\nThe destructor was declared pure virtual, so I would have expected this to result in a compile error...",
+      "revId": "ea5e2941a30c4e7c5aecc7894ab27c19de4e6cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
