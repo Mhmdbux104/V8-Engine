@@ -212,7 +212,7 @@ class GitRecipesMixin(object):
     if author:
       args += ["--email", Quoted(author)]
     if reviewer:
-      args += ["-r", Quoted(reviewer)]
+      args += ["--tbrs", Quoted(reviewer)]
     if force:
       args.append("-f")
     if cq:
