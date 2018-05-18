@@ -22,6 +22,30 @@
       "revId": "2074ddf816ec55ef636dca89c9195b8da3ca613b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "111c83de_1dff209e",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-18T11:17:56Z",
+      "side": 1,
+      "message": "I removed this, we probably won\u0027t do this extra mode.",
+      "parentUuid": "0eda189a_cc94f23c",
+      "range": {
+        "startLine": 283,
+        "startChar": 2,
+        "endLine": 283,
+        "endChar": 21
+      },
+      "revId": "2074ddf816ec55ef636dca89c9195b8da3ca613b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
