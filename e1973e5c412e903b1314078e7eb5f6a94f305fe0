@@ -46,6 +46,30 @@
       "revId": "e1973e5c412e903b1314078e7eb5f6a94f305fe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f3708f6_29433dd2",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-18T10:14:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "93ad8fec_6a565d00",
+      "range": {
+        "startLine": 568,
+        "startChar": 2,
+        "endLine": 568,
+        "endChar": 15
+      },
+      "revId": "e1973e5c412e903b1314078e7eb5f6a94f305fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
