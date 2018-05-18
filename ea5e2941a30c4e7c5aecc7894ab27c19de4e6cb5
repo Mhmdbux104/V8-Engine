@@ -34,6 +34,24 @@
       "revId": "ea5e2941a30c4e7c5aecc7894ab27c19de4e6cb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65aaaf38_a1510afe",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-05-18T08:48:43Z",
+      "side": 1,
+      "message": "I was mostly wondering that the compiler even accepts this.\nApart from that, you can just define the destructors in the header. They are empty anyway :)",
+      "parentUuid": "c0614508_b86aefd1",
+      "revId": "ea5e2941a30c4e7c5aecc7894ab27c19de4e6cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
