@@ -179,8 +179,7 @@ Object* RemoveArrayHoles(Isolate* isolate, Handle<JSReceiver> receiver,
     // Convert to fast elements containing only the existing properties.
     // Ordering is irrelevant, since we are going to sort anyway.
     Handle<NumberDictionary> dict(object->element_dictionary());
-    if (object->IsJSArray() || dict->requires_slow_elements() ||
-        dict->max_number_key() >= limit) {
+    if (dict->requires_slow_elements() || dict->max_number_key() >= limit) {
       return RemoveArrayHolesGeneric(isolate, receiver, limit);
     }
     // Convert to fast elements.
