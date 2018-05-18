@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a36f14e5_9ddb6fe0",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-18T18:19:00Z",
+      "side": 1,
+      "message": "We generally avoid adding comments that describe actions that is clear from the code itself. See https://google.github.io/styleguide/cppguide.html#Comments",
+      "revId": "2742cfa5ec4abf64b06911fd2dac5fff602ae750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "531fb27e_556f52b0",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-18T18:19:00Z",
+      "side": 1,
+      "message": "nit: Mind to replace this if with:\nif (it !\u003d pc_offsets_to_lines_.begin()) --it;\nThanks!",
+      "revId": "2742cfa5ec4abf64b06911fd2dac5fff602ae750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
