@@ -161,7 +161,6 @@ class V8_EXPORT_PRIVATE Node final {
 
   // Returns true if addressing related operands (such as load, store, lea)
   // are the only users of {this} node.
-  bool OwnedByAddressingOperand() const;
   void Print() const;
 
  private:
