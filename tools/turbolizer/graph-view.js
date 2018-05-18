@@ -15,7 +15,7 @@ class GraphView extends View {
     return pane;
   }
 
-  constructor(d3, id, broker, showPhaseByName) {
+  constructor(id, broker, showPhaseByName) {
     super(id, broker);
     var graph = this;
     this.showPhaseByName = showPhaseByName
