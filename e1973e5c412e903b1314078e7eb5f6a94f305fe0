@@ -22,6 +22,30 @@
       "revId": "e1973e5c412e903b1314078e7eb5f6a94f305fe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93ad8fec_6a565d00",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2018-05-18T10:12:52Z",
+      "side": 1,
+      "message": "clang-cl is designed to be VC++ compatible so it understands many VC++ warning flags, and (presumably) knows to ignore ones that it isn\u0027t familiar with. This logic in clang-cl lets us avoid lots of if checks in our .gn files.",
+      "parentUuid": "98ee46e5_c37fdbd5",
+      "range": {
+        "startLine": 568,
+        "startChar": 2,
+        "endLine": 568,
+        "endChar": 15
+      },
+      "revId": "e1973e5c412e903b1314078e7eb5f6a94f305fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
