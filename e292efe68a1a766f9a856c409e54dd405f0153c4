@@ -45,6 +45,29 @@
       "revId": "e292efe68a1a766f9a856c409e54dd405f0153c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b0b820_de41d362",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-18T13:28:51Z",
+      "side": 1,
+      "message": "Actually, I\u0027ll remove this one again. This bot is too special and the config is needed on the infra side anyways to give simulation test coverage for all the special paths.",
+      "range": {
+        "startLine": 211,
+        "startChar": 2,
+        "endLine": 215,
+        "endChar": 4
+      },
+      "revId": "e292efe68a1a766f9a856c409e54dd405f0153c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
