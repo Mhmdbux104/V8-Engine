@@ -302,6 +302,10 @@ namespace compiler {
   V(AVXS128Select)                 \
   V(IA32S8x16Shuffle)              \
   V(IA32S32x4Swizzle)              \
+  V(SSES32x4Shuffle)               \
+  V(AVXS32x4Shuffle)               \
+  V(SSES16x8Blend)                 \
+  V(AVXS16x8Blend)                 \
   V(IA32S1x4AnyTrue)               \
   V(IA32S1x4AllTrue)               \
   V(IA32S1x8AnyTrue)               \

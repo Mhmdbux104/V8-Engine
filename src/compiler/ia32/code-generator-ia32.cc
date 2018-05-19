@@ -3175,6 +3175,32 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ Pshufd(i.OutputSimd128Register(), i.InputOperand(0), i.InputInt8(1));
       break;
     }
+    case kSSES32x4Shuffle: {
+      CpuFeatureScope sse_scope(tasm(), SSE4_1);
+      __ pshufd(i.OutputSimd128Register(), i.InputOperand(0), i.InputInt8(2));
+      __ pshufd(kScratchDoubleReg, i.InputOperand(1), i.InputInt8(2));
+      __ pblendw(i.OutputSimd128Register(), kScratchDoubleReg, i.InputInt8(3));
+      break;
+    }
+    case kAVXS32x4Shuffle: {
+      CpuFeatureScope avx_scope(tasm(), AVX);
+      __ vpshufd(i.OutputSimd128Register(), i.InputOperand(0), i.InputInt8(2));
+      __ vpshufd(kScratchDoubleReg, i.InputOperand(1), i.InputInt8(2));
+      __ vpblendw(i.OutputSimd128Register(), i.OutputSimd128Register(),
+                  kScratchDoubleReg, i.InputInt8(3));
+      break;
+    }
+    case kSSES16x8Blend: {
+      CpuFeatureScope sse_scope(tasm(), SSE4_1);
+      __ pblendw(i.OutputSimd128Register(), i.InputOperand(0), i.InputInt8(2));
+      break;
+    }
+    case kAVXS16x8Blend: {
+      CpuFeatureScope avx_scope(tasm(), AVX);
+      __ vpblendw(i.OutputSimd128Register(), i.OutputSimd128Register(),
+                  i.InputOperand(1), i.InputInt8(2));
+      break;
+    }
     case kIA32S1x4AnyTrue:
     case kIA32S1x8AnyTrue:
     case kIA32S1x16AnyTrue: {
