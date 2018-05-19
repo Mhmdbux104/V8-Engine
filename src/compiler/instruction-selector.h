@@ -625,6 +625,10 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
   // successful, it writes the 32x4 shuffle word indices.
   static bool TryMatch32x4Shuffle(const uint8_t* shuffle, uint8_t* shuffle32x4);
 
+  // Tries to match 8x16 byte shuffle to an equivalent 16x8 word shuffle. If
+  // successful, it writes the 16x8 shuffle word indices.
+  static bool TryMatch16x8Shuffle(const uint8_t* shuffle, uint8_t* shuffle16x8);
+
   // Tries to match a byte shuffle to a concatenate operation. If successful,
   // it writes the byte offset.
   static bool TryMatchConcat(const uint8_t* shuffle, uint8_t mask,

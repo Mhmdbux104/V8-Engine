@@ -2873,6 +2873,19 @@ bool InstructionSelector::TryMatch32x4Shuffle(const uint8_t* shuffle,
 }
 
 // static
+bool InstructionSelector::TryMatch16x8Shuffle(const uint8_t* shuffle,
+                                              uint8_t* shuffle16x8) {
+  for (int i = 0; i < 8; ++i) {
+    if (shuffle[i * 2] % 2 != 0) return false;
+    for (int j = 1; j < 8; ++j) {
+      if (shuffle[i * 2 + j] - shuffle[i * 2 + j - 1] != 1) return false;
+    }
+    shuffle16x8[i] = shuffle[i * 2] / 4;
+  }
+  return true;
+}
+
+// static
 bool InstructionSelector::TryMatchConcat(const uint8_t* shuffle, uint8_t mask,
                                          uint8_t* vext) {
   uint8_t start = shuffle[0];
