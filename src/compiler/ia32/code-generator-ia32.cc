@@ -3175,6 +3175,23 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ Pshufd(i.OutputSimd128Register(), i.InputOperand(0), i.InputInt8(1));
       break;
     }
+    case kIA32S32x4Shuffle: {
+      CpuFeatureScope sse_scope(tasm(), SSE4_1);
+      __ Pshufd(i.OutputSimd128Register(), i.InputOperand(0), i.InputInt8(2));
+      __ Pshufd(kScratchDoubleReg, i.InputOperand(1), i.InputInt8(2));
+      __ Pblendw(i.OutputSimd128Register(), kScratchDoubleReg, i.InputInt8(3));
+      break;
+    }
+    case kIA32S16x8Blend: {
+      CpuFeatureScope sse_scope(tasm(), SSE4_1);
+      __ Pblendw(i.OutputSimd128Register(), i.InputOperand(1), i.InputInt8(2));
+      break;
+    }
+    case kIA32S16x8Alignr: {
+      CpuFeatureScope sse_scope(tasm(), SSE4_1);
+      __ Palignr(i.OutputSimd128Register(), i.InputOperand(1), i.InputInt8(2));
+      break;
+    }
     case kIA32S1x4AnyTrue:
     case kIA32S1x8AnyTrue:
     case kIA32S1x16AnyTrue: {
