@@ -111,9 +111,9 @@ bool ContainsInt64(wasm::FunctionSig* sig) {
 }  // namespace
 
 WasmGraphBuilder::WasmGraphBuilder(
-    Isolate* isolate, wasm::ModuleEnv* env, Zone* zone, MachineGraph* mcgraph,
-    Handle<Code> centry_stub, Handle<Oddball> anyref_null,
-    wasm::FunctionSig* sig,
+    Isolate* isolate, const wasm::ModuleEnv* env, Zone* zone,
+    MachineGraph* mcgraph, Handle<Code> centry_stub,
+    Handle<Oddball> anyref_null, wasm::FunctionSig* sig,
     compiler::SourcePositionTable* source_position_table)
     : isolate_(isolate),
       zone_(zone),
