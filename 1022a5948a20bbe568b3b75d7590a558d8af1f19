@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3789fcdb_93b75431",
+        "filename": "test/mjsunit/harmony/linecontinuation.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-05-21T17:36:33Z",
+      "side": 1,
+      "message": "I’m using `eval` to make the source code easier to read.\n\nThis also prevents our .gitattributes config from turning CR/CRLF line endings into LF, which is useful behavior in general, but in this case it would change the meaning of the test.",
+      "revId": "1022a5948a20bbe568b3b75d7590a558d8af1f19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
