@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87bc3ad4_b851381b",
+        "filename": "test/mjsunit/harmony/linecontinuation.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-05-21T20:52:10Z",
+      "side": 0,
+      "message": "Note: This test is still available as test/mjsunit/linecontinuation.js.",
+      "revId": "b09b2369924ae5ab8e63518e5576cb832bcaa205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
