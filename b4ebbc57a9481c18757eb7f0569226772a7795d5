@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e27bcef5_d1eb180c",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-05-22T00:34:20Z",
+      "side": 1,
+      "message": "This allocation invalidates {string_data}, causing segmentation faults in the loop below. Fix: https://chromium-review.googlesource.com/#/c/v8/v8/+/1068213",
+      "range": {
+        "startLine": 1830,
+        "startChar": 8,
+        "endLine": 1830,
+        "endChar": 26
+      },
+      "revId": "b4ebbc57a9481c18757eb7f0569226772a7795d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
