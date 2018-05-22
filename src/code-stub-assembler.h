@@ -182,6 +182,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
     return CAST(result);
   }
 
+  // Returns true iff number is NaN.
+  // TOOD(szuend): Remove when UncheckedCasts are supported in Torque.
+  TNode<BoolT> NumberIsNaN(TNode<Number> number);
+
   Node* MatchesParameterMode(Node* value, ParameterMode mode);
 
 #define PARAMETER_BINOP(OpName, IntPtrOpName, SmiOpName) \
@@ -782,6 +786,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
       ParameterMode parameter_mode = INTPTR_PARAMETERS,
       Label* if_hole = nullptr);
 
+  Node* LoadFixedDoubleArrayElement(TNode<FixedDoubleArray> object,
+                                    TNode<Smi> index) {
+    return LoadFixedDoubleArrayElement(object, index, MachineType::Float64(), 0,
+                                       SMI_PARAMETERS);
+  }
+
   // Load a feedback slot from a FeedbackVector.
   TNode<MaybeObject> LoadFeedbackVectorSlot(
       Node* object, Node* index, int additional_offset = 0,
@@ -892,6 +902,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* StoreFixedDoubleArrayElement(
       Node* object, Node* index, Node* value,
       ParameterMode parameter_mode = INTPTR_PARAMETERS);
+
+  Node* StoreFixedDoubleArrayElementSmi(TNode<FixedDoubleArray> object,
+                                        TNode<Smi> index,
+                                        TNode<Float64T> value) {
+    return StoreFixedDoubleArrayElement(object, index, value, SMI_PARAMETERS);
+  }
 
   Node* StoreFeedbackVectorSlot(
       Node* object, Node* index, Node* value,
@@ -2349,6 +2365,14 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   }
 
   bool ConstexprBoolNot(bool value) { return !value; }
+
+  // TODO(szuend): Remove when UncheckedCast is available in Torque.
+  TNode<HeapNumber> UncheckedCastToHeapNumber(TNode<Object> object) {
+    return UncheckedCast<HeapNumber>(object);
+  }
+  TNode<String> UncheckedCastToString(TNode<Object> object) {
+    return UncheckedCast<String>(object);
+  }
 
   void PerformStackCheck(Node* context);
 
