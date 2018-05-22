@@ -96,8 +96,8 @@ class CodeEntry {
   const std::vector<std::unique_ptr<CodeEntry>>* GetInlineStack(
       int pc_offset) const;
 
-  void AddDeoptInlinedFrames(int deopt_id, std::vector<CpuProfileDeoptFrame>);
-  bool HasDeoptInlinedFramesFor(int deopt_id) const;
+  // Add frames for the currently set deopt_id.
+  void AddDeoptInlinedFrames(std::vector<CpuProfileDeoptFrame>);
 
   Address instruction_start() const { return instruction_start_; }
   CodeEventListener::LogEventsAndTags tag() const {
@@ -124,14 +124,22 @@ class CodeEntry {
     return kUnresolvedEntry.Pointer();
   }
 
+  struct Equal {
+    bool operator()(CodeEntry* entry1, CodeEntry* entry2) const {
+      return entry1->IsSameFunctionAs(entry2);
+    }
+  };
+  struct Hash {
+    std::size_t operator()(CodeEntry* entry) const { return entry->GetHash(); }
+  };
+
  private:
   struct RareData {
     const char* deopt_reason_ = kNoDeoptReason;
     int deopt_id_ = kNoDeoptimizationId;
     std::unordered_map<int, std::vector<std::unique_ptr<CodeEntry>>>
         inline_locations_;
-    std::unordered_map<int, std::vector<CpuProfileDeoptFrame>>
-        deopt_inlined_frames_;
+    std::vector<CpuProfileDeoptFrame> deopt_inlined_frames_;
   };
 
   RareData* EnsureRareData();
@@ -210,19 +218,11 @@ class ProfileNode {
   void Print(int indent);
 
  private:
-  struct CodeEntryEqual {
-    bool operator()(CodeEntry* entry1, CodeEntry* entry2) const {
-      return entry1 == entry2 || entry1->IsSameFunctionAs(entry2);
-    }
-  };
-  struct CodeEntryHash {
-    std::size_t operator()(CodeEntry* entry) const { return entry->GetHash(); }
-  };
-
   ProfileTree* tree_;
   CodeEntry* entry_;
   unsigned self_ticks_;
-  std::unordered_map<CodeEntry*, ProfileNode*, CodeEntryHash, CodeEntryEqual>
+  std::unordered_map<CodeEntry*, ProfileNode*, CodeEntry::Hash,
+                     CodeEntry::Equal>
       children_;
   std::vector<ProfileNode*> children_list_;
   ProfileNode* parent_;

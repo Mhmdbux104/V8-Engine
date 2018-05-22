@@ -35,7 +35,16 @@ void CodeDisableOptEventRecord::UpdateCodeMap(CodeMap* code_map) {
 
 void CodeDeoptEventRecord::UpdateCodeMap(CodeMap* code_map) {
   CodeEntry* entry = code_map->FindEntry(start);
-  if (entry != nullptr) entry->set_deopt_info(deopt_reason, deopt_id);
+  if (entry != nullptr) {
+    entry->set_deopt_info(deopt_reason, deopt_id);
+    std::vector<CpuProfileDeoptFrame> frames_vector;
+    for (int i = 0; i < deopt_frame_count; i++) {
+      frames_vector.push_back(deopt_frames[i]);
+    }
+    entry->AddDeoptInlinedFrames(std::move(frames_vector));
+    if (deopt_frames) delete[] deopt_frames;
+    deopt_frame_count = 0;
+  }
 }
 
 
