@@ -4281,8 +4281,8 @@ void Genesis::InitializeGlobal_harmony_array_flatten() {
   Handle<JSFunction> array_constructor(native_context()->array_function());
   Handle<JSObject> array_prototype(
       JSObject::cast(array_constructor->instance_prototype()));
-  SimpleInstallFunction(array_prototype, "flatten",
-                        Builtins::kArrayPrototypeFlatten, 0, false, DONT_ENUM);
+  SimpleInstallFunction(array_prototype, "flat", Builtins::kArrayPrototypeFlat,
+                        0, false, DONT_ENUM);
   SimpleInstallFunction(array_prototype, "flatMap",
                         Builtins::kArrayPrototypeFlatMap, 1, false, DONT_ENUM);
 }
