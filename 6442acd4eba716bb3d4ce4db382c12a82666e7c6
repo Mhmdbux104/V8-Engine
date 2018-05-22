@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ee32fbc_facb6946",
+        "filename": "src/torque/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-05-22T12:30:23Z",
+      "side": 1,
+      "message": "Can this be nullptr?",
+      "range": {
+        "startLine": 95,
+        "startChar": 20,
+        "endLine": 95,
+        "endChar": 27
+      },
+      "revId": "6442acd4eba716bb3d4ce4db382c12a82666e7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "382df6c5_ddfd13fc",
+        "filename": "src/torque/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-05-22T12:30:23Z",
+      "side": 1,
+      "message": "Could this be protected/private + friend ? (also for FunctionPointerType?)",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 14
+      },
+      "revId": "6442acd4eba716bb3d4ce4db382c12a82666e7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
