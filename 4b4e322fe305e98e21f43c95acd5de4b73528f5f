@@ -16,6 +16,24 @@
       "revId": "4b4e322fe305e98e21f43c95acd5de4b73528f5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af7e25e8_04d494f2",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-22T14:27:49Z",
+      "side": 1,
+      "message": "That makes sense, thanks. I think we don\u0027t actually need code_entry_buckets_ anymore, because the deopt will only be associated with one CodeEntry - the one found in the CodeMap using the start address. Previously we attached the deopt info to all of them because we didn\u0027t know which would be deoptimized.",
+      "parentUuid": "0ad70616_544df24b",
+      "revId": "4b4e322fe305e98e21f43c95acd5de4b73528f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
