@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f59de5d_114f6bb6",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-22T15:56:15Z",
+      "side": 1,
+      "message": "Let\u0027s pass the heap as a parameter here and above.",
+      "range": {
+        "startLine": 690,
+        "startChar": 12,
+        "endLine": 690,
+        "endChar": 53
+      },
+      "revId": "48f4b985087677048e5a897e6edb55169c622dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
