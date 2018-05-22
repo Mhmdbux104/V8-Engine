@@ -152,7 +152,7 @@ class StreamingDecoder::DecodeSectionID : public DecodingState {
 class StreamingDecoder::DecodeSectionLength : public DecodeVarInt32 {
  public:
   explicit DecodeSectionLength(uint8_t id, uint32_t module_offset)
-      : DecodeVarInt32(kV8MaxWasmModuleSize, "section length"),
+      : DecodeVarInt32(kJSWasmMaxModuleSize, "section length"),
         section_id_(id),
         module_offset_(module_offset) {}
 
@@ -185,7 +185,7 @@ class StreamingDecoder::DecodeSectionPayload : public DecodingState {
 class StreamingDecoder::DecodeNumberOfFunctions : public DecodeVarInt32 {
  public:
   explicit DecodeNumberOfFunctions(SectionBuffer* section_buffer)
-      : DecodeVarInt32(kV8MaxWasmFunctions, "functions count"),
+      : DecodeVarInt32(kJSWasmMaxFunctions, "functions count"),
         section_buffer_(section_buffer) {}
 
   std::unique_ptr<DecodingState> NextWithValue(
@@ -200,7 +200,7 @@ class StreamingDecoder::DecodeFunctionLength : public DecodeVarInt32 {
   explicit DecodeFunctionLength(SectionBuffer* section_buffer,
                                 size_t buffer_offset,
                                 size_t num_remaining_functions)
-      : DecodeVarInt32(kV8MaxWasmFunctionSize, "body size"),
+      : DecodeVarInt32(kJSWasmMaxFunctionSize, "body size"),
         section_buffer_(section_buffer),
         buffer_offset_(buffer_offset),
         // We are reading a new function, so one function less is remaining.

@@ -691,8 +691,8 @@ class WasmDecoder : public Decoder {
       uint32_t count = decoder->consume_u32v("local count");
       if (decoder->failed()) return false;
 
-      DCHECK_LE(type_list->size(), kV8MaxWasmFunctionLocals);
-      if (count > kV8MaxWasmFunctionLocals - type_list->size()) {
+      DCHECK_LE(type_list->size(), kJSWasmMaxFunctionLocals);
+      if (count > kJSWasmMaxFunctionLocals - type_list->size()) {
         decoder->error(decoder->pc() - 1, "local count too large");
         return false;
       }
@@ -868,7 +868,7 @@ class WasmDecoder : public Decoder {
 
   bool Validate(const byte* pc, BranchTableImmediate<validate>& imm,
                 size_t block_depth) {
-    if (!VALIDATE(imm.table_count < kV8MaxWasmFunctionSize)) {
+    if (!VALIDATE(imm.table_count < kJSWasmMaxFunctionSize)) {
       errorf(pc + 1, "invalid table count (> max function size): %u",
              imm.table_count);
       return false;

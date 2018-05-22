@@ -747,7 +747,7 @@ void AsmJsParser::ValidateFunction() {
   ValidateFunctionParams(&params);
 
   // Check against limit on number of parameters.
-  if (params.size() >= kV8MaxWasmFunctionParams) {
+  if (params.size() >= kJSWasmMaxFunctionParams) {
     FAIL("Number of parameters exceeds internal limit");
   }
 
@@ -790,7 +790,7 @@ void AsmJsParser::ValidateFunction() {
   }
 
   // Check against limit on number of local variables.
-  if (locals.size() + function_temp_locals_used_ > kV8MaxWasmFunctionLocals) {
+  if (locals.size() + function_temp_locals_used_ > kJSWasmMaxFunctionLocals) {
     FAIL("Number of local variables exceeds internal limit");
   }
 

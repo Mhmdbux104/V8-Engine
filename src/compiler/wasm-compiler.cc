@@ -3046,9 +3046,9 @@ Node* WasmGraphBuilder::BoundsCheckMem(uint8_t access_size, Node* index,
   }
 
   uint32_t min_size = env_->module->initial_pages * wasm::kWasmPageSize;
-  uint32_t max_size =
-      (env_->module->has_maximum_pages ? env_->module->maximum_pages
-                                       : wasm::kV8MaxWasmMemoryPages) *
+  uint64_t max_size =
+      uint64_t{env_->module->has_maximum_pages ? env_->module->maximum_pages
+                                               : FLAG_wasm_max_mem_pages} *
       wasm::kWasmPageSize;
 
   if (access_size > max_size || offset > max_size - access_size) {
@@ -4542,9 +4542,9 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     }
 
     // The return value is also passed via this buffer:
-    DCHECK_GE(wasm::kV8MaxWasmFunctionReturns, sig_->return_count());
+    DCHECK_GE(wasm::kJSWasmMaxFunctionReturns, sig_->return_count());
     // TODO(wasm): Handle multi-value returns.
-    DCHECK_EQ(1, wasm::kV8MaxWasmFunctionReturns);
+    DCHECK_EQ(1, wasm::kJSWasmMaxFunctionReturns);
     int return_size_bytes =
         sig_->return_count() == 0
             ? 0

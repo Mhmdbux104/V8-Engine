@@ -11,6 +11,8 @@ const known_failures = {
   // Enter failing tests like follows:
   // "'WebAssembly.Instance.prototype.exports' accessor property":
   //  'https://bugs.chromium.org/p/v8/issues/detail?id=5507',
+  "'WebAssembly.Table' constructor function":
+  'https://bugs.chromium.org/p/v8/issues/detail?id=7778',
 };
 
 let failures = [];
