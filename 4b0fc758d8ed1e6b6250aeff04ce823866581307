@@ -404,6 +404,30 @@
       "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27071d24_e2b7c8a2",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-22T11:25:57Z",
+      "side": 1,
+      "message": "I renamed it so that it corresponds to our coding style.\n\nCurrently, we use the iterator from the space. Let\u0027s add a list iterator as soon as we need it.",
+      "parentUuid": "9998dbef_fb06629e",
+      "range": {
+        "startLine": 909,
+        "startChar": 7,
+        "endLine": 909,
+        "endChar": 19
+      },
+      "revId": "4b0fc758d8ed1e6b6250aeff04ce823866581307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
