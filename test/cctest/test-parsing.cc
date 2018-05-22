@@ -3644,7 +3644,8 @@ TEST(AsmModuleFlag) {
   const char* src =
       "function m() {"
       "  'use asm';"
-      "  function f() { return 0 };"
+      "  function f() { return g() };"
+      "  function g() { return 0 };"
       "  return { f:f };"
       "}"
       "m();";

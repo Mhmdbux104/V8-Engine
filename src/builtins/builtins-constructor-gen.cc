@@ -68,7 +68,7 @@ Node* ConstructorBuiltinsAssembler::LoadAllocationSiteBoilerplate(Node* site) {
 TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
   Node* shared_function_info = Parameter(Descriptor::kSharedFunctionInfo);
   Node* feedback_cell = Parameter(Descriptor::kFeedbackCell);
-  Node* context = Parameter(Descriptor::kContext);
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   CSA_ASSERT(this, IsFeedbackCell(feedback_cell));
   CSA_ASSERT(this, IsSharedFunctionInfo(shared_function_info));
@@ -111,11 +111,17 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
 
   // Get the function map in the current native context and set that
   // as the map of the allocated object.
-  Node* const native_context = LoadNativeContext(context);
+  TNode<Context> native_context = LoadNativeContext(context);
   Node* const function_map =
       LoadContextElement(native_context, function_map_index);
 
-  // Create a new closure from the given function info in new space
+  TVARIABLE(Context, var_context);
+  TNode<BoolT> needs_context = Word32NotEqual(
+      DecodeWord32<SharedFunctionInfo::NeedsOuterContextBit>(flags),
+      Int32Constant(0));
+  var_context = SelectConstant(needs_context, context, native_context);
+
+  // Create a new closure from the given function info in new space.
   Node* instance_size_in_bytes =
       TimesPointerSize(LoadMapInstanceSizeInWords(function_map));
   Node* const result = Allocate(instance_size_in_bytes);
@@ -147,7 +153,8 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
                                  feedback_cell);
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kSharedFunctionInfoOffset,
                                  shared_function_info);
-  StoreObjectFieldNoWriteBarrier(result, JSFunction::kContextOffset, context);
+  StoreObjectFieldNoWriteBarrier(result, JSFunction::kContextOffset,
+                                 var_context.value());
   Handle<Code> lazy_builtin_handle(
       isolate()->builtins()->builtin(Builtins::kCompileLazy));
   Node* lazy_builtin = HeapConstant(lazy_builtin_handle);

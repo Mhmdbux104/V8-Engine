@@ -185,6 +185,14 @@ void SharedFunctionInfo::CalculateConstructAsBuiltin() {
   set_flags(f);
 }
 
+bool SharedFunctionInfo::needs_outer_context() const {
+  return NeedsOuterContextBit::decode(flags());
+}
+
+void SharedFunctionInfo::set_needs_outer_context(bool value) {
+  set_flags(NeedsOuterContextBit::update(flags(), value));
+}
+
 int SharedFunctionInfo::function_map_index() const {
   // Note: Must be kept in sync with the FastNewClosure builtin.
   int index =

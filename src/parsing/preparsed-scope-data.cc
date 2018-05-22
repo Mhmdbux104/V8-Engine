@@ -40,6 +40,8 @@ const int kSkippableFunctionDataSize = 4 * kUint32Size + 1 * kUint8Size;
 
 class LanguageField : public BitField8<LanguageMode, 0, 1> {};
 class UsesSuperField : public BitField8<bool, LanguageField::kNext, 1> {};
+class ReferencesContextField
+    : public BitField8<bool, UsesSuperField::kNext, 1> {};
 STATIC_ASSERT(LanguageModeSize <= LanguageField::kNumValues);
 
 }  // namespace
@@ -232,10 +234,44 @@ void ProducedPreParsedScopeData::AddSkippableFunction(
   byte_data_->WriteUint32(num_parameters);
   byte_data_->WriteUint32(num_inner_functions);
 
-  uint8_t language_and_super = LanguageField::encode(language_mode) |
-                               UsesSuperField::encode(uses_super_property);
+  uint8_t flags = LanguageField::encode(language_mode) |
+                  UsesSuperField::encode(uses_super_property) |
+                  // Real value hasn't been computed yet; be conservative.
+                  ReferencesContextField::encode(true);
 
-  byte_data_->WriteQuarter(language_and_super);
+  byte_data_->WriteUint8(flags);
+}
+
+void ProducedPreParsedScopeData::ByteData::UpdateSkippableFunctionFlags(
+    int start_position, bool references_context) {
+  auto it = backing_store_.begin();
+  // Skip over scope_data_start.
+  for (size_t i = 0; i < kUint32Size; i++) it++;
+
+  int found_position = -1;
+  auto it_end = backing_store_.end();
+  while (found_position < start_position) {
+    if (it == it_end) return;
+    uint32_t data = 0;
+    uint8_t* d = reinterpret_cast<uint8_t*>(&data);
+    // Skip over expected item size in debug mode.
+    DCHECK_EQ(*it++, kUint32Size);
+    for (size_t i = 0; i < 4; i++) {
+      *d++ = *it++;
+    }
+    found_position = static_cast<int>(data);
+    // Skip end_position, num_parameters, num_inner_functions.
+    for (size_t i = 0; i < kUint32Size * 3; i++) it++;
+    if (found_position > start_position) return;
+    if (found_position == start_position) break;
+    // Skip over flags.
+    for (size_t i = 0; i < kUint8Size; i++) it++;
+  }
+  DCHECK_EQ(found_position, start_position);
+  // Skip over expected item size in debug mode.
+  DCHECK_EQ(*it++, kUint8Size);
+  uint8_t flags = *it;
+  *it = ReferencesContextField::update(flags, references_context);
 }
 
 void ProducedPreParsedScopeData::SaveScopeAllocationData(
@@ -368,12 +404,12 @@ void ProducedPreParsedScopeData::SaveDataForScope(Scope* scope) {
   byte_data_->WriteUint8(scope->scope_type());
 #endif
 
-  uint8_t eval =
+  uint8_t flags =
       ScopeCallsSloppyEvalField::encode(
           scope->is_declaration_scope() &&
           scope->AsDeclarationScope()->calls_sloppy_eval()) |
       InnerScopeCallsEvalField::encode(scope->inner_scope_calls_eval());
-  byte_data_->WriteUint8(eval);
+  byte_data_->WriteUint8(flags);
 
   if (scope->scope_type() == ScopeType::FUNCTION_SCOPE) {
     Variable* function = scope->AsDeclarationScope()->function_var();
@@ -502,7 +538,7 @@ ProducedPreParsedScopeData*
 ConsumedPreParsedScopeData::GetDataForSkippableFunction(
     Zone* zone, int start_position, int* end_position, int* num_parameters,
     int* num_inner_functions, bool* uses_super_property,
-    LanguageMode* language_mode) {
+    LanguageMode* language_mode, bool* references_context) {
   // The skippable function *must* be the next function in the data. Use the
   // start position as a sanity check.
   ByteData::ReadingScope reading_scope(this);
@@ -515,9 +551,10 @@ ConsumedPreParsedScopeData::GetDataForSkippableFunction(
   *num_parameters = scope_data_->ReadUint32();
   *num_inner_functions = scope_data_->ReadUint32();
 
-  uint8_t language_and_super = scope_data_->ReadQuarter();
-  *language_mode = LanguageMode(LanguageField::decode(language_and_super));
-  *uses_super_property = UsesSuperField::decode(language_and_super);
+  uint8_t flags = scope_data_->ReadUint8();
+  *language_mode = LanguageMode(LanguageField::decode(flags));
+  *uses_super_property = UsesSuperField::decode(flags);
+  *references_context = ReferencesContextField::decode(flags);
 
   // Retrieve the corresponding PreParsedScopeData and associate it to the
   // skipped function. If the skipped functions contains inner functions, those
@@ -579,11 +616,11 @@ void ConsumedPreParsedScopeData::RestoreData(Scope* scope) {
   CHECK_GE(scope_data_->RemainingBytes(), kUint8Size);
   DCHECK_EQ(scope_data_->ReadUint8(), scope->scope_type());
 
-  uint32_t eval = scope_data_->ReadUint8();
-  if (ScopeCallsSloppyEvalField::decode(eval)) {
+  uint32_t flags = scope_data_->ReadUint8();
+  if (ScopeCallsSloppyEvalField::decode(flags)) {
     scope->RecordEvalCall();
   }
-  if (InnerScopeCallsEvalField::decode(eval)) {
+  if (InnerScopeCallsEvalField::decode(flags)) {
     scope->RecordInnerScopeEvalCall();
   }
 

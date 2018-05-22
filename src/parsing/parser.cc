@@ -2729,11 +2729,12 @@ Parser::LazyParsingResult Parser::SkipFunction(
     LanguageMode language_mode;
     int num_inner_functions;
     bool uses_super_property;
+    bool references_context;
     *produced_preparsed_scope_data =
         consumed_preparsed_scope_data_->GetDataForSkippableFunction(
             main_zone(), function_scope->start_position(), &end_position,
             num_parameters, &num_inner_functions, &uses_super_property,
-            &language_mode);
+            &language_mode, &references_context);
 
     function_scope->outer_scope()->SetMustUsePreParsedScopeData();
     function_scope->set_is_skipped_function(true);
@@ -2743,6 +2744,9 @@ Parser::LazyParsingResult Parser::SkipFunction(
     SetLanguageMode(function_scope, language_mode);
     if (uses_super_property) {
       function_scope->RecordSuperPropertyUsage();
+    }
+    if (references_context) {
+      function_scope->set_has_free_variables();
     }
     SkipFunctionLiterals(num_inner_functions);
     return kLazyParsingComplete;
@@ -3278,6 +3282,8 @@ Expression* Parser::RewriteClassLiteral(Scope* block_scope,
     instance_fields_initializer_function = CreateInitializerFunction(
         class_info->instance_fields_scope, class_info->instance_fields);
     class_info->constructor->set_requires_instance_fields_initializer(true);
+    // Make sure the class fields are accessible.
+    class_info->constructor->scope()->set_has_free_variables();
   }
 
   ClassLiteral* class_literal = factory()->NewClassLiteral(

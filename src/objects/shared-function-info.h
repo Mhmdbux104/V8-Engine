@@ -423,6 +423,8 @@ class SharedFunctionInfo : public HeapObject {
   // construct this function.
   inline void CalculateConstructAsBuiltin();
 
+  DECL_BOOLEAN_ACCESSORS(needs_outer_context)
+
   // Dispatched behavior.
   DECL_PRINTER(SharedFunctionInfo)
   DECL_VERIFIER(SharedFunctionInfo)
@@ -535,7 +537,8 @@ class SharedFunctionInfo : public HeapObject {
   V(FunctionMapIndexBits, int, 5, _)                     \
   V(DisabledOptimizationReasonBits, BailoutReason, 4, _) \
   V(RequiresInstanceFieldsInitializer, bool, 1, _)       \
-  V(ConstructAsBuiltinBit, bool, 1, _)
+  V(ConstructAsBuiltinBit, bool, 1, _)                   \
+  V(NeedsOuterContextBit, bool, 1, _)
 
   DEFINE_BIT_FIELDS(FLAGS_BIT_FIELDS)
 #undef FLAGS_BIT_FIELDS

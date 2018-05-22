@@ -2495,6 +2495,7 @@ ParserBase<Impl>::ParseClassFieldInitializer(ClassInfo* class_info,
     // TODO(gsathya): Make scopes be non contiguous.
     initializer_scope->set_start_position(scanner()->location().end_pos);
     initializer_scope->SetLanguageMode(LanguageMode::kStrict);
+    initializer_scope->set_has_free_variables();
   }
 
   ExpressionT initializer;

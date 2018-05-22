@@ -54,7 +54,6 @@ await test(
     async function() { debugger; }, [],
     exec_state => {
       CheckScopeChain([debug.ScopeType.Local,
-                       debug.ScopeType.Closure,
                        debug.ScopeType.Script,
                        debug.ScopeType.Global], exec_state);
       CheckScopeContent({}, 0, exec_state);
@@ -65,7 +64,6 @@ await test(
     async function() { let z = await 2; debugger; }, [],
     exec_state => {
       CheckScopeChain([debug.ScopeType.Local,
-                       debug.ScopeType.Closure,
                        debug.ScopeType.Script,
                        debug.ScopeType.Global], exec_state);
       CheckScopeContent({z: 2}, 0, exec_state);
@@ -93,7 +91,6 @@ await test(
     async function(a) { debugger; }, [1],
     exec_state => {
       CheckScopeChain([debug.ScopeType.Local,
-                       debug.ScopeType.Closure,
                        debug.ScopeType.Script,
                        debug.ScopeType.Global], exec_state);
       CheckScopeContent({ a: 1 }, 0, exec_state);
@@ -104,7 +101,6 @@ await test(
     async function(a) { let z = await 2; debugger; }, [1],
     exec_state => {
       CheckScopeChain([debug.ScopeType.Local,
-                       debug.ScopeType.Closure,
                        debug.ScopeType.Script,
                        debug.ScopeType.Global], exec_state);
       CheckScopeContent({ a: 1, z: 2 }, 0, exec_state);
@@ -130,7 +126,6 @@ await test(
     async function(a) { var b = 2; debugger; }, [1],
     exec_state => {
       CheckScopeChain([debug.ScopeType.Local,
-                       debug.ScopeType.Closure,
                        debug.ScopeType.Script,
                        debug.ScopeType.Global], exec_state);
       CheckScopeContent({ a: 1, b: 2 }, 0, exec_state);
@@ -142,7 +137,6 @@ await test(
                         debugger; }, [1],
     exec_state => {
       CheckScopeChain([debug.ScopeType.Local,
-                       debug.ScopeType.Closure,
                        debug.ScopeType.Script,
                        debug.ScopeType.Global], exec_state);
       CheckScopeContent({ a: 1, b: 2, y: 3, z: 4 }, 0, exec_state);
@@ -169,7 +163,6 @@ await test(
     async function(a, b) { var x = 3; var y = 4; debugger; }, [1, 2],
     exec_state => {
       CheckScopeChain([debug.ScopeType.Local,
-                       debug.ScopeType.Closure,
                        debug.ScopeType.Script,
                        debug.ScopeType.Global], exec_state);
       CheckScopeContent({a:1,b:2,x:3,y:4}, 0, exec_state);
@@ -181,7 +174,6 @@ await test(
                            let r = await 6; debugger; }, [1, 2],
     exec_state => {
       CheckScopeChain([debug.ScopeType.Local,
-                       debug.ScopeType.Closure,
                        debug.ScopeType.Script,
                        debug.ScopeType.Global], exec_state);
       CheckScopeContent({a:1,b:2,x:3,y:4, q: 5, r: 6}, 0, exec_state);
@@ -322,7 +314,6 @@ await test(
                        debug.ScopeType.Script,
                        debug.ScopeType.Global], exec_state);
       CheckScopeContent({e: 'Exception'}, 0, exec_state);
-      //CheckScopeContent({a:1,b:2,x:3,y:4,i:5,j:6, z:7}, 1, exec_state);
     });
 
 // Nested empty with blocks.
@@ -333,7 +324,6 @@ await test(
       CheckScopeChain([debug.ScopeType.With,
                        debug.ScopeType.With,
                        debug.ScopeType.Local,
-                       debug.ScopeType.Closure,
                        debug.ScopeType.Script,
                        debug.ScopeType.Global], exec_state);
       CheckScopeContent({}, 0, exec_state);
@@ -349,7 +339,6 @@ await test(
                        debug.ScopeType.With,
                        debug.ScopeType.With,
                        debug.ScopeType.Local,
-                       debug.ScopeType.Closure,
                        debug.ScopeType.Script,
                        debug.ScopeType.Global], exec_state);
       CheckScopeContent({y:2}, 0, exec_state);
@@ -385,7 +374,6 @@ await test(
     exec_state => {
       CheckScopeChain([debug.ScopeType.Local,
                        debug.ScopeType.Closure,
-                       debug.ScopeType.Closure,
                        debug.ScopeType.Script,
                        debug.ScopeType.Global], exec_state);
       CheckScopeContent({a:1}, 1, exec_state);
@@ -398,7 +386,6 @@ await test(
                         return function() { debugger; return a; } }, [1],
     exec_state => {
       CheckScopeChain([debug.ScopeType.Local,
-                       debug.ScopeType.Closure,
                        debug.ScopeType.Closure,
                        debug.ScopeType.Script,
                        debug.ScopeType.Global], exec_state);
@@ -430,7 +417,6 @@ await test(
     exec_state => {
       CheckScopeChain([debug.ScopeType.Catch,
                        debug.ScopeType.Local,
-                       debug.ScopeType.Closure,
                        debug.ScopeType.Script,
                        debug.ScopeType.Global], exec_state);
       CheckScopeContent({e:'Exception'}, 0, exec_state);
@@ -445,7 +431,6 @@ await test(
       CheckScopeChain([debug.ScopeType.Block,
                        debug.ScopeType.Catch,
                        debug.ScopeType.Local,
-                       debug.ScopeType.Closure,
                        debug.ScopeType.Script,
                        debug.ScopeType.Global], exec_state);
       CheckScopeContent({y: 2}, 0, exec_state);

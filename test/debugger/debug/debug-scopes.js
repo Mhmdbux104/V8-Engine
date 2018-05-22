@@ -887,6 +887,7 @@ function closure_in_with_1() {
   with({x:1}) {
     (function inner(x) {
       debugger;
+      typeof y;  // Keep full scope chain alive.
     })(2);
   }
 }
@@ -909,6 +910,7 @@ function closure_in_with_2() {
     (function inner(x) {
       with({x:3}) {
         debugger;
+        typeof y;  // Keep full scope chain alive.
       }
     })(2);
   }

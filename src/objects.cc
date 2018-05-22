@@ -13902,7 +13902,8 @@ void SharedFunctionInfo::InitFromFunctionLiteral(
   //  shared_info->set_kind(lit->kind());
   // FunctionKind must have already been set.
   DCHECK(lit->kind() == shared_info->kind());
-  shared_info->set_needs_home_object(lit->scope()->NeedsHomeObject());
+  DeclarationScope* scope = lit->scope();
+  shared_info->set_needs_home_object(scope->NeedsHomeObject());
   shared_info->set_function_literal_id(lit->function_literal_id());
   DCHECK_IMPLIES(lit->requires_instance_fields_initializer(),
                  IsClassConstructor(lit->kind()));
@@ -13912,11 +13913,14 @@ void SharedFunctionInfo::InitFromFunctionLiteral(
   shared_info->set_is_toplevel(is_toplevel);
   DCHECK(shared_info->outer_scope_info()->IsTheHole(shared_info->GetIsolate()));
   if (!is_toplevel) {
-    Scope* outer_scope = lit->scope()->GetOuterScopeWithContext();
+    Scope* outer_scope = scope->GetOuterScopeWithContext();
     if (outer_scope) {
       shared_info->set_outer_scope_info(*outer_scope->scope_info());
     }
   }
+  shared_info->set_needs_outer_context(scope->inner_scope_calls_eval() ||
+                                       scope->calls_sloppy_eval() ||
+                                       scope->has_free_variables());
 
   // For lazy parsed functions, the following flags will be inaccurate since we
   // don't have the information yet. They're set later in

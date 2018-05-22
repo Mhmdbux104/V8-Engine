@@ -311,6 +311,8 @@ void DeclarationScope::SetDefaults() {
   should_eager_compile_ = false;
   was_lazily_parsed_ = false;
   is_skipped_function_ = false;
+  has_inferred_function_name_ = false;
+  has_free_variables_ = false;
   produced_preparsed_scope_data_ = nullptr;
 #ifdef DEBUG
   DeclarationScope* outer_declaration_scope =
@@ -1530,6 +1532,16 @@ void DeclarationScope::SavePreParsedScopeDataForDeclarationScope() {
   if (produced_preparsed_scope_data_ != nullptr) {
     DCHECK(FLAG_preparser_scope_analysis);
     produced_preparsed_scope_data_->SaveScopeAllocationData(this);
+    if (produced_preparsed_scope_data_->parent() != nullptr) {
+      bool needs_context =
+          has_free_variables() | calls_sloppy_eval() | inner_scope_calls_eval();
+      // Stored data is conservative by default; only update it when it turns
+      // out that the context can be skipped.
+      if (!needs_context) {
+        produced_preparsed_scope_data_->parent()->UpdateSkippableFunctionFlags(
+            start_position(), needs_context);
+      }
+    }
   }
 }
 
@@ -1559,6 +1571,14 @@ void DeclarationScope::AnalyzePartially(AstNodeFactory* ast_node_factory) {
 
     if (FLAG_preparser_scope_analysis) {
       SavePreParsedScopeData();
+    }
+    if (has_free_variables()) {
+      // If a lazily-parsed inner scope has free variables, conservatively
+      // assume that they are defined in a scope that's farther away than
+      // the containing (eagerly parsed) closure. We can't do a precise
+      // lookup here because all outer scopes aren't complete yet.
+      // TODO(jkummerow): Having to be so pessimistic is unfortunate.
+      outer_scope_->GetClosureScope()->set_has_free_variables();
     }
   }
 
@@ -1734,6 +1754,9 @@ void Scope::Print(int n) {
   if (is_declaration_scope() && AsDeclarationScope()->NeedsHomeObject()) {
     Indent(n1, "// scope needs home object\n");
   }
+  if (is_declaration_scope() && AsDeclarationScope()->has_free_variables()) {
+    Indent(n1, "// refers to variables from context\n");
+  }
   if (inner_scope_calls_eval_) Indent(n1, "// inner scope calls 'eval'\n");
   if (is_declaration_scope()) {
     DeclarationScope* scope = AsDeclarationScope();
@@ -1862,7 +1885,17 @@ Variable* Scope::LookupRecursive(ParseInfo* info, VariableProxy* proxy,
   var = outer_scope_->LookupRecursive(info, proxy, outer_scope_end);
 
   // The variable could not be resolved statically.
-  if (var == nullptr) return var;
+  if (var == nullptr) {
+    // Conservatively assume that this is going to be an outer-context
+    // reference.
+    // TODO(jkummerow): Requiring such pessimism here is unfortunate, because
+    // it potentially keeps many unnecessary contexts around. Find a way to
+    // make smarter decisions here.
+    if (is_declaration_scope()) {
+      AsDeclarationScope()->set_has_free_variables();
+    }
+    return var;
+  }
 
   // TODO(marja): Separate LookupRecursive for preparsed scopes better.
   if (var == kDummyPreParserVariable || var == kDummyPreParserLexicalVariable) {
@@ -1871,8 +1904,15 @@ Variable* Scope::LookupRecursive(ParseInfo* info, VariableProxy* proxy,
     return var;
   }
 
-  if (is_function_scope() && !var->is_dynamic()) {
-    var->ForceContextAllocation();
+  if (is_function_scope()) {
+    // All non-dynamic variables must be context-allocated.
+    if (!var->is_dynamic()) {
+      var->ForceContextAllocation();
+    }
+    // All outer-scope variables need access to the full context chain.
+    // Even when they are globals, they could be shadowed dynamically
+    // by eval-introduced variables
+    AsDeclarationScope()->set_has_free_variables();
   }
   // "this" can't be shadowed by "eval"-introduced bindings or by "with"
   // scopes.
@@ -1891,6 +1931,7 @@ Variable* Scope::LookupRecursive(ParseInfo* info, VariableProxy* proxy,
       var->set_is_used();
       var->ForceContextAllocation();
       if (proxy->is_assigned()) var->set_maybe_assigned();
+      GetClosureScope()->set_has_free_variables();
     }
     return NonLocal(proxy->raw_name(), DYNAMIC);
   }
@@ -2041,6 +2082,7 @@ bool Scope::ResolveVariablesRecursively(ParseInfo* info) {
         var->ForceContextAllocation();
         if (proxy->is_assigned()) var->set_maybe_assigned();
       }
+      AsDeclarationScope()->set_has_free_variables();
     }
   } else {
     // Resolve unresolved variables for this scope.
@@ -2084,6 +2126,9 @@ VariableProxy* Scope::FetchFreeVariables(DeclarationScope* max_outer_scope,
       stack = proxy;
     } else if (var != kDummyPreParserVariable &&
                var != kDummyPreParserLexicalVariable) {
+      if (var->scope() != this && is_declaration_scope()) {
+        AsDeclarationScope()->set_has_free_variables();
+      }
       if (info != nullptr) {
         // In this case we need to leave scopes in a way that they can be
         // allocated. If we resolved variables from lazy parsed scopes, we need
