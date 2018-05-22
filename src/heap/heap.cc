@@ -4220,7 +4220,7 @@ uint64_t Heap::PromotedExternalMemorySize() {
 
 
 const double Heap::kMinHeapGrowingFactor = 1.1;
-const double Heap::kMaxHeapGrowingFactor = 4.0;
+const double Heap::kMaxHeapGrowingFactor = 2.0;
 const double Heap::kMaxHeapGrowingFactorMemoryConstrained = 2.0;
 const double Heap::kMaxHeapGrowingFactorIdle = 1.5;
 const double Heap::kConservativeHeapGrowingFactor = 1.3;
@@ -4285,9 +4285,9 @@ double Heap::HeapGrowingFactor(double gc_speed, double mutator_speed,
 }
 
 double Heap::MaxHeapGrowingFactor(size_t max_old_generation_size) {
-  const double min_small_factor = 1.3;
-  const double max_small_factor = 2.0;
-  const double high_factor = 4.0;
+  const double min_small_factor = kConservativeHeapGrowingFactor;
+  const double max_small_factor = kMaxHeapGrowingFactorMemoryConstrained;
+  const double high_factor = kMaxHeapGrowingFactor;
 
   size_t max_old_generation_size_in_mb = max_old_generation_size / MB;
   max_old_generation_size_in_mb =
