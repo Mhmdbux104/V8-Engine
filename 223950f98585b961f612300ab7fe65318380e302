@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "885caf41_0427d23f",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-22T12:32:27Z",
+      "side": 1,
+      "message": "Let\u0027s rename Clear() to Initialize() here and below.",
+      "range": {
+        "startLine": 674,
+        "startChar": 20,
+        "endLine": 674,
+        "endChar": 25
+      },
+      "revId": "223950f98585b961f612300ab7fe65318380e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5ece1ed_497f7a31",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1798,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-22T12:32:27Z",
+      "side": 1,
+      "message": "As discussed, caller should remove the page.",
+      "range": {
+        "startLine": 1798,
+        "startChar": 4,
+        "endLine": 1798,
+        "endChar": 36
+      },
+      "revId": "223950f98585b961f612300ab7fe65318380e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f22568e_a14be707",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-22T12:32:27Z",
+      "side": 1,
+      "message": "As discusses offline, we can maintain the invariant that actual_pages counts the pages in range  [first_page(), current_page) that doesn\u0027t include the current_page.",
+      "range": {
+        "startLine": 2083,
+        "startChar": 22,
+        "endLine": 2083,
+        "endChar": 42
+      },
+      "revId": "223950f98585b961f612300ab7fe65318380e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05a6e7ab_a01fb02e",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-22T12:32:27Z",
+      "side": 1,
+      "message": "We don\u0027t need new_last_page and last_page_it, if we do\nwhile (num_pages \u003e 0) {\n  last_page \u003d memory_chunk_list_.tail();\n  memory_chunk_list_.Remove(last_page);\n  ..-\u003eFree\u003c..\u003e(last_page);\n  num_pages--;\n}",
+      "range": {
+        "startLine": 2502,
+        "startChar": 1,
+        "endLine": 2502,
+        "endChar": 42
+      },
+      "revId": "223950f98585b961f612300ab7fe65318380e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fc849f4_3516eed7",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2519,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-22T12:32:27Z",
+      "side": 1,
+      "message": "Should be Page::kPageSize?",
+      "range": {
+        "startLine": 2519,
+        "startChar": 28,
+        "endLine": 2519,
+        "endChar": 46
+      },
+      "revId": "223950f98585b961f612300ab7fe65318380e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9973787_4bb316bb",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2561,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-22T12:32:27Z",
+      "side": 1,
+      "message": "This might hide bugs.\n\nCan we just remove the current_page_ completely? It seems to be used only for copying the flags.",
+      "range": {
+        "startLine": 2561,
+        "startChar": 6,
+        "endLine": 2561,
+        "endChar": 40
+      },
+      "revId": "223950f98585b961f612300ab7fe65318380e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc1cbeec_c3ecfd86",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2634,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-22T12:32:27Z",
+      "side": 1,
+      "message": "Nit: CHECK_IMPLIES(page-\u003elist_node().prev(), ...)",
+      "range": {
+        "startLine": 2634,
+        "startChar": 4,
+        "endLine": 2634,
+        "endChar": 38
+      },
+      "revId": "223950f98585b961f612300ab7fe65318380e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "718bd013_2f17e979",
+        "filename": "test/unittests/base/list-unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-22T12:32:27Z",
+      "side": 1,
+      "message": "Maybe also EXPECT_TRUE(list.Contains(\u0026t1)) ?",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "223950f98585b961f612300ab7fe65318380e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
