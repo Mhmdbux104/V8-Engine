@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56d734ca_6a4cce25",
+        "filename": "tools/turbolizer/graph-view.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-22T17:11:02Z",
+      "side": 1,
+      "message": "Can also remove broker here",
+      "range": {
+        "startLine": 19,
+        "startChar": 14,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "9863bacd42bb289e4fe184793d338519fb9bf0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
