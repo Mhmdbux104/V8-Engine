@@ -685,9 +685,14 @@ void IncrementalMarking::UpdateWeakReferencesAfterScavenge() {
         if (map_word.IsForwardingAddress()) {
           slot_out->first = map_word.ToForwardingAddress();
           slot_out->second = slot_in.second;
-        } else {
-          *slot_out = slot_in;
+          return true;
         }
+        if (heap_obj->GetHeap()->InNewSpace(heap_obj)) {
+          // The new space object which is referred weakly is dead (i.e., didn't
+          // get scavenged). Drop references to it.
+          return false;
+        }
+        *slot_out = slot_in;
         return true;
       });
 }
