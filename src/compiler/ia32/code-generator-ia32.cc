@@ -3175,6 +3175,39 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ Pshufd(i.OutputSimd128Register(), i.InputOperand(0), i.InputInt8(1));
       break;
     }
+    case kIA32S32x4Shuffle: {
+      CpuFeatureScope sse_scope(tasm(), SSE4_1);
+      __ Pshufd(i.OutputSimd128Register(), i.InputOperand(0), i.InputInt8(2));
+      __ Pshufd(kScratchDoubleReg, i.InputOperand(1), i.InputInt8(2));
+      __ Pblendw(i.OutputSimd128Register(), kScratchDoubleReg, i.InputInt8(3));
+      break;
+    }
+    case kIA32S16x8Blend: {
+      CpuFeatureScope sse_scope(tasm(), SSE4_1);
+      __ Pblendw(i.OutputSimd128Register(), i.InputOperand(1), i.InputInt8(2));
+      break;
+    }
+    case kIA32S16x8ShuffleBlend: {
+      CpuFeatureScope sse_scope(tasm(), SSE4_1);
+      XMMRegister dst = i.OutputSimd128Register();
+      if (instr->InputCount() == 3) {
+        __ Pshuflw(dst, i.InputOperand(0), i.InputInt8(1));
+        __ Pshufhw(dst, dst, i.InputInt8(2));
+      } else {
+        DCHECK_EQ(5, instr->InputCount());
+        __ Pshuflw(dst, i.InputOperand(0), i.InputInt8(2));
+        __ Pshufhw(dst, dst, i.InputInt8(3));
+        __ Pshuflw(kScratchDoubleReg, i.InputOperand(1), i.InputInt8(2));
+        __ Pshufhw(kScratchDoubleReg, kScratchDoubleReg, i.InputInt8(3));
+        __ Pblendw(dst, kScratchDoubleReg, i.InputInt8(4));
+      }
+      break;
+    }
+    case kIA32S8x16Alignr: {
+      CpuFeatureScope sse_scope(tasm(), SSE4_1);
+      __ Palignr(i.OutputSimd128Register(), i.InputOperand(1), i.InputInt8(2));
+      break;
+    }
     case kIA32S1x4AnyTrue:
     case kIA32S1x8AnyTrue:
     case kIA32S1x16AnyTrue: {

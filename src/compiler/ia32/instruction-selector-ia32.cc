@@ -2019,40 +2019,109 @@ void InstructionSelector::VisitInt64AbsWithOverflow(Node* node) {
   UNREACHABLE();
 }
 
+namespace {
+
+uint8_t pack_shuffle8(uint8_t* shuffle) {
+  return (shuffle[0] & 3) | ((shuffle[1] & 3) << 2) | ((shuffle[2] & 3) << 4) |
+         ((shuffle[3] & 3) << 6);
+}
+
+uint8_t blend16_lane(uint8_t lane) { return lane > 7 ? 1 : 0; }
+uint8_t blend32_lane(uint8_t lane) { return lane > 3 ? 3 : 0; }
+
+bool Is16x8Blend(uint8_t* shuffle16x8, int8_t* blend_mask) {
+  *blend_mask = 0;
+  for (int i = 0; i < 8; i++) {
+    *blend_mask |= blend16_lane(shuffle16x8[i]) << i;
+    if ((shuffle16x8[i] & 0x7) != i) return false;
+  }
+  return true;
+}
+
+// Returns true if shuffle can be separated into two half shuffles and a blend.
+bool Is16x8BlendedShuffle(uint8_t* shuffle16x8, int8_t* blend_mask) {
+  *blend_mask = 0;
+  for (int i = 0; i < 8; i++) {
+    *blend_mask |= (shuffle16x8[i] > 7 ? 1 : 0) << i;
+    if ((shuffle16x8[i] & 0x4) != (i & 0x4)) return false;
+  }
+  return true;
+}
+
+}  // namespace
+
 void InstructionSelector::VisitS8x16Shuffle(Node* node) {
   static const int kMaxSwizzleIndex = 15;
   static const int kMaxShuffleIndex = 31;
   const uint8_t* shuffle = OpParameter<uint8_t*>(node->op());
   uint8_t mask = CanonicalizeShuffle(node);
-  uint8_t shuffle32x4[4];
   IA32OperandGenerator g(this);
-  InstructionOperand output = g.DefineAsRegister(node);
-  InstructionOperand inputs[6];
-  InstructionOperand temps[1];
-  size_t input_count = 0;
   Node* input0 = node->InputAt(0);
   Node* input1 = node->InputAt(1);
-  if (mask == kMaxSwizzleIndex) {
-    if (TryMatch32x4Shuffle(shuffle, shuffle32x4)) {
-      Emit(kIA32S32x4Swizzle, output, g.Use(input0),
-           g.UseImmediate((shuffle32x4[0] & 3) | ((shuffle32x4[1] & 3) << 2) |
-                          ((shuffle32x4[2] & 3) << 4) |
-                          ((shuffle32x4[3] & 3) << 6)));
+  uint8_t offset;
+  if (TryMatchConcat(shuffle, mask, &offset)) {
+    // Swap inputs for (v)palignr.
+    node->ReplaceInput(0, input1);
+    node->ReplaceInput(1, input0);
+    InstructionOperand output = g.DefineSameAsFirst(node);
+    Emit(kIA32S8x16Alignr, output, g.Use(input1), g.Use(input0),
+         g.UseImmediate(offset));
+    return;
+  }
+  InstructionOperand output = g.DefineSameAsFirst(node);
+  uint8_t shuffle16x8[8];
+  if (TryMatch16x8Shuffle(shuffle, shuffle16x8)) {
+    int8_t blend_mask;
+    if (Is16x8Blend(shuffle16x8, &blend_mask)) {
+      Emit(kIA32S16x8Blend, output, g.Use(input0), g.Use(input1),
+           g.UseImmediate(blend_mask));
       return;
     }
-    // TODO(ia32): handle non 32x4 swizzles here
-    inputs[input_count++] = g.Use(input0);
-  } else {
-    DCHECK_EQ(kMaxShuffleIndex, mask);
-    USE(kMaxShuffleIndex);
-    inputs[input_count++] = g.Use(input0);
-    inputs[input_count++] = g.Use(input1);
+    if (Is16x8BlendedShuffle(shuffle16x8, &blend_mask)) {
+      int8_t mask_lo = pack_shuffle8(shuffle16x8);
+      int8_t mask_hi = pack_shuffle8(shuffle16x8 + 4);
+      if (mask == kMaxSwizzleIndex) {
+        Emit(kIA32S16x8ShuffleBlend, output, g.Use(input0),
+             g.UseImmediate(mask_lo), g.UseImmediate(mask_hi));
+      } else {
+        DCHECK_EQ(kMaxShuffleIndex, mask);
+        Emit(kIA32S16x8ShuffleBlend, output, g.Use(input0), g.Use(input1),
+             g.UseImmediate(mask_lo), g.UseImmediate(mask_hi),
+             g.UseImmediate(blend_mask));
+      }
+      return;
+    }
   }
+  uint8_t shuffle32x4[4];
+  if (TryMatch32x4Shuffle(shuffle, shuffle32x4)) {
+    int8_t shuffle_mask = pack_shuffle8(shuffle32x4);
+    if (mask == kMaxSwizzleIndex) {
+      // 32x4 swizzle
+      Emit(kIA32S32x4Swizzle, output, g.Use(input0),
+           g.UseImmediate(shuffle_mask));
+    } else {
+      // 32x4 shuffle
+      DCHECK_EQ(kMaxShuffleIndex, mask);
+      USE(kMaxShuffleIndex);
+      int8_t blend_mask = blend32_lane(shuffle32x4[0]) |
+                          (blend32_lane(shuffle32x4[1]) << 2) |
+                          (blend32_lane(shuffle32x4[2]) << 4) |
+                          (blend32_lane(shuffle32x4[3]) << 6);
+      Emit(kIA32S32x4Shuffle, output, g.Use(input0), g.Use(input1),
+           g.UseImmediate(shuffle_mask), g.UseImmediate(blend_mask));
+    }
+    return;
+  }
+  // General shuffle.
+  InstructionOperand inputs[6];
+  size_t input_count = 0;
+  inputs[input_count++] = g.Use(input0);
+  inputs[input_count++] = g.Use(input1);
   inputs[input_count++] = g.UseImmediate(Pack4Lanes(shuffle, mask));
   inputs[input_count++] = g.UseImmediate(Pack4Lanes(shuffle + 4, mask));
   inputs[input_count++] = g.UseImmediate(Pack4Lanes(shuffle + 8, mask));
   inputs[input_count++] = g.UseImmediate(Pack4Lanes(shuffle + 12, mask));
-  temps[0] = g.TempRegister();
+  InstructionOperand temps[] = {g.TempRegister()};
   Emit(kIA32S8x16Shuffle, 1, &output, input_count, inputs, 1, temps);
 }
 
