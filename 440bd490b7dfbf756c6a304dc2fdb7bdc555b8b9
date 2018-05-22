@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6b65568_a511d31d",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2022,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-05-22T22:14:10Z",
+      "side": 1,
+      "message": "It took me a while to understand blend mask computations, would it be possible to add more descriptive comments?",
+      "revId": "440bd490b7dfbf756c6a304dc2fdb7bdc555b8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "502e58e1_e38591b5",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-05-22T22:14:10Z",
+      "side": 1,
+      "message": "I\u0027m confused by the concat case, especially w.r.t offset computation - could you explain?",
+      "revId": "440bd490b7dfbf756c6a304dc2fdb7bdc555b8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
