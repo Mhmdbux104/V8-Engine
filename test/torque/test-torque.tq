@@ -179,4 +179,9 @@ module test {
     let var2 : Number = 42 == 0 ? 1 : 0;
     return True;
   }
+
+  type SmiToSmi = builtin(Smi) => Smi;
+  macro TestTypeAlias(x : SmiToSmi) : Code {
+    return x;
+  }
 }
