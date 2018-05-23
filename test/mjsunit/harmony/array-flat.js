@@ -7,32 +7,50 @@
 assertEquals(Array.prototype.flat.length, 0);
 assertEquals(Array.prototype.flat.name, 'flat');
 
-const input = [1, [2], [[3]]];
+{
+  const input = [1, [2], [[3]]];
 
-assertEquals(input.flat(),          [1, 2, [3]]);
-assertEquals(input.flat(1),         [1, 2, [3]]);
-assertEquals(input.flat(true),      [1, 2, [3]]);
-assertEquals(input.flat(undefined), [1, 2, [3]]);
+  assertEquals(input.flat(),          [1, 2, [3]]);
+  assertEquals(input.flat(1),         [1, 2, [3]]);
+  assertEquals(input.flat(true),      [1, 2, [3]]);
+  assertEquals(input.flat(undefined), [1, 2, [3]]);
 
-assertEquals(input.flat(-Infinity), [1, [2], [[3]]]);
-assertEquals(input.flat(-1),        [1, [2], [[3]]]);
-assertEquals(input.flat(-0),        [1, [2], [[3]]]);
-assertEquals(input.flat(0),         [1, [2], [[3]]]);
-assertEquals(input.flat(false),     [1, [2], [[3]]]);
-assertEquals(input.flat(null),      [1, [2], [[3]]]);
-assertEquals(input.flat(''),        [1, [2], [[3]]]);
-assertEquals(input.flat('foo'),     [1, [2], [[3]]]);
-assertEquals(input.flat(/./),       [1, [2], [[3]]]);
-assertEquals(input.flat([]),        [1, [2], [[3]]]);
-assertEquals(input.flat({}),        [1, [2], [[3]]]);
-assertEquals(
-  input.flat(new Proxy({}, {})),    [1, [2], [[3]]]);
-assertEquals(input.flat((x) => x),  [1, [2], [[3]]]);
-assertEquals(
-  input.flat(String),               [1, [2], [[3]]]);
+  assertEquals(input.flat(-Infinity), [1, [2], [[3]]]);
+  assertEquals(input.flat(-1),        [1, [2], [[3]]]);
+  assertEquals(input.flat(-0),        [1, [2], [[3]]]);
+  assertEquals(input.flat(0),         [1, [2], [[3]]]);
+  assertEquals(input.flat(false),     [1, [2], [[3]]]);
+  assertEquals(input.flat(null),      [1, [2], [[3]]]);
+  assertEquals(input.flat(''),        [1, [2], [[3]]]);
+  assertEquals(input.flat('foo'),     [1, [2], [[3]]]);
+  assertEquals(input.flat(/./),       [1, [2], [[3]]]);
+  assertEquals(input.flat([]),        [1, [2], [[3]]]);
+  assertEquals(input.flat({}),        [1, [2], [[3]]]);
+  assertEquals(
+    input.flat(new Proxy({}, {})),    [1, [2], [[3]]]);
+  assertEquals(input.flat((x) => x),  [1, [2], [[3]]]);
+  assertEquals(
+    input.flat(String),               [1, [2], [[3]]]);
 
-assertEquals(input.flat(2),         [1, 2, 3]);
-assertEquals(input.flat(Infinity),  [1, 2, 3]);
+  assertEquals(input.flat(2),         [1, 2, 3]);
+  assertEquals(input.flat(Infinity),  [1, 2, 3]);
 
-assertThrows(() => { input.flat(Symbol()); }, TypeError);
-assertThrows(() => { input.flat(Object.create(null)); }, TypeError);
+  assertThrows(() => { input.flat(Symbol()); }, TypeError);
+  assertThrows(() => { input.flat(Object.create(null)); }, TypeError);
+}
+
+{
+  const input = { 0: 'a', 1: 'b', 2: 'c', length: 'wat' };
+  assertEquals(Array.prototype.flat.call(input, Infinity), []);
+}
+
+{
+  const descriptor = Object.getOwnPropertyDescriptor(
+    Array.prototype,
+    'flat'
+  );
+  assertEquals(descriptor.value, Array.prototype.flat);
+  assertEquals(descriptor.writable, true);
+  assertEquals(descriptor.enumerable, false);
+  assertEquals(descriptor.configurable, true);
+}
