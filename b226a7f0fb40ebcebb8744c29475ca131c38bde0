@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44b96aba_9f2d4349",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1656,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-05-23T08:34:20Z",
+      "side": 1,
+      "message": "You can make the ADD, SUB, MUL, etc macro definitions below unnecessary by replacing FUNC with an \"expr\" parameter, and introducing locals in the body of the loop.\n\nE.g. in the loop below:\n\nfor ... {\n  auto a \u003d s1.val[i];\n  auto b \u003d s2.val[i];\n  res.val[i] \u003d expr;\n}\n\nAnd then \"expr\" can be passed as follows, below:\n\nBINOP_CASE(F32x4Add, f32x4, float4, 4, a + b)\n\nThis is a little trickier because of the non-hygienic \"a\" and \"b\" references in the expression, but it makes the code clearer, IMO.",
+      "revId": "b226a7f0fb40ebcebb8744c29475ca131c38bde0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
