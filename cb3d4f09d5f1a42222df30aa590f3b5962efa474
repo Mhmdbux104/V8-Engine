@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "5a4a83d7_6e25cb26",
+        "filename": "src/torque/torque.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-23T13:19:20Z",
+      "side": 1,
+      "message": "Yes, but \"\\n\" does the same: It will actually output \"\\r\\n\" on Windows.\nThey are really equivalent except for the flushing behavior.\nhttp://en.cppreference.com/w/cpp/io/manip/endl\nhttps://stackoverflow.com/questions/2520900/portable-end-of-line",
+      "parentUuid": "c831293d_1356d08a",
+      "range": {
+        "startLine": 50,
+        "startChar": 60,
+        "endLine": 50,
+        "endChar": 69
+      },
+      "revId": "cb3d4f09d5f1a42222df30aa590f3b5962efa474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e14351a_309099fe",
         "filename": "src/torque/torque.cc",
         "patchSetId": 1
