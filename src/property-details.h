@@ -32,7 +32,6 @@ enum PropertyAttributes {
   // a non-existent property.
 };
 
-
 enum PropertyFilter {
   ALL_PROPERTIES = 0,
   ONLY_WRITABLE = 1,
@@ -76,11 +75,12 @@ enum PropertyLocation { kField = 0, kDescriptor = 1 };
 
 // Order of modes is significant.
 // Must fit in the BitField PropertyDetails::ConstnessField.
-enum PropertyConstness { kMutable = 0, kConst = 1 };
+enum class PropertyConstness { kMutable = 0, kConst = 1 };
 
 // TODO(ishell): remove once constant field tracking is done.
 const PropertyConstness kDefaultFieldConstness =
-    FLAG_track_constant_fields ? kConst : kMutable;
+    FLAG_track_constant_fields ? PropertyConstness::kConst
+                               : PropertyConstness::kMutable;
 
 class Representation {
  public:
@@ -99,7 +99,7 @@ class Representation {
     kNumRepresentations
   };
 
-  Representation() : kind_(kNone) { }
+  Representation() : kind_(kNone) {}
 
   static Representation None() { return Representation(kNone); }
   static Representation Tagged() { return Representation(kTagged); }
@@ -121,7 +121,7 @@ class Representation {
 
   bool IsCompatibleForLoad(const Representation& other) const {
     return (IsDouble() && other.IsDouble()) ||
-        (!IsDouble() && !other.IsDouble());
+           (!IsDouble() && !other.IsDouble());
   }
 
   bool IsCompatibleForStore(const Representation& other) const {
@@ -180,21 +180,19 @@ class Representation {
   bool IsHeapObject() const { return kind_ == kHeapObject; }
   bool IsExternal() const { return kind_ == kExternal; }
   bool IsSpecialization() const {
-    return IsInteger8() || IsUInteger8() ||
-      IsInteger16() || IsUInteger16() ||
-      IsSmi() || IsInteger32() || IsDouble();
+    return IsInteger8() || IsUInteger8() || IsInteger16() || IsUInteger16() ||
+           IsSmi() || IsInteger32() || IsDouble();
   }
   const char* Mnemonic() const;
 
  private:
-  explicit Representation(Kind k) : kind_(k) { }
+  explicit Representation(Kind k) : kind_(k) {}
 
   // Make sure kind fits in int8.
   STATIC_ASSERT(kNumRepresentations <= (1 << kBitsPerByte));
 
   int8_t kind_;
 };
-
 
 static const int kDescriptorIndexBitCount = 10;
 static const int kFirstInobjectPropertyOffsetBitCount = 7;
@@ -225,7 +223,6 @@ enum class PropertyCellConstantType {
   kSmi,
   kStableMap,
 };
-
 
 // PropertyDetails captures type and attributes for a property.
 // They are used both in property dictionaries and instance descriptors.
@@ -391,8 +388,8 @@ class PropertyDetails BASE_EMBEDDED {
     value_ = DescriptorPointer::update(value, pointer);
   }
   PropertyDetails(int value, Representation representation) {
-    value_ = RepresentationField::update(
-        value, EncodeRepresentation(representation));
+    value_ = RepresentationField::update(value,
+                                         EncodeRepresentation(representation));
   }
   PropertyDetails(int value, PropertyConstness constness) {
     value_ = ConstnessField::update(value, constness);
@@ -413,12 +410,12 @@ inline bool IsGeneralizableTo(PropertyLocation a, PropertyLocation b) {
 // kMutable constness is more general than kConst, kConst generalizes only to
 // itself.
 inline bool IsGeneralizableTo(PropertyConstness a, PropertyConstness b) {
-  return b == kMutable || a == kConst;
+  return b == PropertyConstness::kMutable || a == PropertyConstness::kConst;
 }
 
 inline PropertyConstness GeneralizeConstness(PropertyConstness a,
                                              PropertyConstness b) {
-  return a == kMutable ? kMutable : b;
+  return a == PropertyConstness::kMutable ? PropertyConstness::kMutable : b;
 }
 
 std::ostream& operator<<(std::ostream& os,

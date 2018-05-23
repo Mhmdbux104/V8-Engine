@@ -50,7 +50,7 @@ namespace v8 {
 namespace base {
 class Mutex;
 class RecursiveMutex;
-}
+}  // namespace base
 
 namespace internal {
 
@@ -298,7 +298,6 @@ F FUNCTION_CAST(Address addr) {
   return reinterpret_cast<F>(addr);
 }
 
-
 // Determine whether the architecture uses function descriptors
 // which provide a level of indirection between the function pointer
 // and the function entrypoint.
@@ -311,7 +310,6 @@ F FUNCTION_CAST(Address addr) {
 #else
 #define USES_FUNCTION_DESCRIPTORS 0
 #endif
-
 
 // -----------------------------------------------------------------------------
 // Declarations for use in both the preparser and the rest of V8.
@@ -487,8 +485,10 @@ class NumberDictionary;
 class SimpleNumberDictionary;
 class NameDictionary;
 class GlobalDictionary;
-template <typename T> class MaybeHandle;
-template <typename T> class Handle;
+template <typename T>
+class MaybeHandle;
+template <typename T>
+class Handle;
 class Heap;
 class HeapObject;
 class HeapObjectReference;
@@ -665,17 +665,14 @@ struct CodeDesc {
   Assembler* origin;
 };
 
-
 // Callback function used for checking constraints when copying/relocating
 // objects. Returns true if an object can be copied/relocated from its
 // old_addr to a new_addr.
 typedef bool (*ConstraintCallback)(Address new_addr, Address old_addr);
 
-
 // Callback function on inline caches, used for iterating over inline caches
 // in compiled code.
 typedef void (*InlineCacheCallback)(Code* code, Address ic);
-
 
 // State for inline cache call sites. Aliased as IC::State.
 enum InlineCacheState {
@@ -708,9 +705,7 @@ typedef enum {
   kStoreBufferScanningPageEvent
 } StoreBufferEvent;
 
-
-typedef void (*StoreBufferCallback)(Heap* heap,
-                                    MemoryChunk* page,
+typedef void (*StoreBufferCallback)(Heap* heap, MemoryChunk* page,
                                     StoreBufferEvent event);
 
 // Union used for customized checking of the IEEE double types
@@ -719,21 +714,20 @@ typedef void (*StoreBufferCallback)(Heap* heap,
 union IeeeDoubleLittleEndianArchType {
   double d;
   struct {
-    unsigned int man_low  :32;
-    unsigned int man_high :20;
-    unsigned int exp      :11;
-    unsigned int sign     :1;
+    unsigned int man_low : 32;
+    unsigned int man_high : 20;
+    unsigned int exp : 11;
+    unsigned int sign : 1;
   } bits;
 };
-
 
 union IeeeDoubleBigEndianArchType {
   double d;
   struct {
-    unsigned int sign     :1;
-    unsigned int exp      :11;
-    unsigned int man_high :20;
-    unsigned int man_low  :32;
+    unsigned int sign : 1;
+    unsigned int exp : 11;
+    unsigned int man_high : 20;
+    unsigned int man_low : 32;
   } bits;
 };
 
@@ -760,21 +754,20 @@ constexpr int kIeeeDoubleExponentWordOffset = 0;
     ::i::kHeapObjectTag))
 
 // OBJECT_POINTER_ALIGN returns the value aligned as a HeapObject pointer
-#define OBJECT_POINTER_ALIGN(value)                             \
+#define OBJECT_POINTER_ALIGN(value) \
   (((value) + kObjectAlignmentMask) & ~kObjectAlignmentMask)
 
 // POINTER_SIZE_ALIGN returns the value aligned as a pointer.
-#define POINTER_SIZE_ALIGN(value)                               \
+#define POINTER_SIZE_ALIGN(value) \
   (((value) + kPointerAlignmentMask) & ~kPointerAlignmentMask)
 
 // CODE_POINTER_ALIGN returns the value aligned as a generated code segment.
-#define CODE_POINTER_ALIGN(value)                               \
+#define CODE_POINTER_ALIGN(value) \
   (((value) + kCodeAlignmentMask) & ~kCodeAlignmentMask)
 
 // DOUBLE_POINTER_ALIGN returns the value algined for double pointers.
 #define DOUBLE_POINTER_ALIGN(value) \
   (((value) + kDoubleAlignmentMask) & ~kDoubleAlignmentMask)
-
 
 // CPU feature flags.
 enum CpuFeature {
@@ -937,24 +930,24 @@ constexpr double kMaxSafeInteger = 9007199254740991.0;  // 2^53-1
 // The order of this enum has to be kept in sync with the predicates below.
 enum VariableMode : uint8_t {
   // User declared variables:
-  LET,  // declared via 'let' declarations (first lexical)
+  kLet,  // declared via 'let' declarations (first lexical)
 
-  CONST,  // declared via 'const' declarations (last lexical)
+  kConst,  // declared via 'const' declarations (last lexical)
 
-  VAR,  // declared via 'var', and 'function' declarations
+  kVar,  // declared via 'var', and 'function' declarations
 
   // Variables introduced by the compiler:
-  TEMPORARY,  // temporary variables (not user-visible), stack-allocated
-              // unless the scope as a whole has forced context allocation
+  kTemporary,  // temporary variables (not user-visible), stack-allocated
+               // unless the scope as a whole has forced context allocation
 
-  DYNAMIC,  // always require dynamic lookup (we don't know
-            // the declaration)
+  kDynamic,  // always require dynamic lookup (we don't know
+             // the declaration)
 
-  DYNAMIC_GLOBAL,  // requires dynamic lookup, but we know that the
+  kDynamicGlobal,  // requires dynamic lookup, but we know that the
                    // variable is global unless it has been shadowed
                    // by an eval-introduced variable
 
-  DYNAMIC_LOCAL  // requires dynamic lookup, but we know that the
+  kDynamicLocal  // requires dynamic lookup, but we know that the
                  // variable is local and where it is unless it
                  // has been shadowed by an eval-introduced
                  // variable
@@ -964,19 +957,19 @@ enum VariableMode : uint8_t {
 #ifdef DEBUG
 inline const char* VariableMode2String(VariableMode mode) {
   switch (mode) {
-    case VAR:
+    case kVar:
       return "VAR";
-    case LET:
+    case kLet:
       return "LET";
-    case CONST:
+    case kConst:
       return "CONST";
-    case DYNAMIC:
+    case kDynamic:
       return "DYNAMIC";
-    case DYNAMIC_GLOBAL:
+    case kDynamicGlobal:
       return "DYNAMIC_GLOBAL";
-    case DYNAMIC_LOCAL:
+    case kDynamicLocal:
       return "DYNAMIC_LOCAL";
-    case TEMPORARY:
+    case kTemporary:
       return "TEMPORARY";
   }
   UNREACHABLE();
@@ -991,19 +984,17 @@ enum VariableKind : uint8_t {
 };
 
 inline bool IsDynamicVariableMode(VariableMode mode) {
-  return mode >= DYNAMIC && mode <= DYNAMIC_LOCAL;
+  return mode >= kDynamic && mode <= kDynamicLocal;
 }
-
 
 inline bool IsDeclaredVariableMode(VariableMode mode) {
-  STATIC_ASSERT(LET == 0);  // Implies that mode >= LET.
-  return mode <= VAR;
+  STATIC_ASSERT(kLet == 0);  // Implies that mode >= kLet.
+  return mode <= kVar;
 }
 
-
 inline bool IsLexicalVariableMode(VariableMode mode) {
-  STATIC_ASSERT(LET == 0);  // Implies that mode >= LET.
-  return mode <= CONST;
+  STATIC_ASSERT(kLet == 0);  // Implies that mode >= kLet.
+  return mode <= kConst;
 }
 
 enum VariableLocation : uint8_t {
@@ -1157,7 +1148,6 @@ inline bool IsDerivedConstructor(FunctionKind kind) {
   return kind == FunctionKind::kDerivedConstructor ||
          kind == FunctionKind::kDefaultDerivedConstructor;
 }
-
 
 inline bool IsClassConstructor(FunctionKind kind) {
   return IsBaseConstructor(kind) || IsDerivedConstructor(kind);
