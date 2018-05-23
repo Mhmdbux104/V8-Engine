@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcd141fd_cfd54b5d",
+        "filename": "src/globals.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1161299
+      },
+      "writtenOn": "2018-05-23T19:37:50Z",
+      "side": 1,
+      "message": "Should I return these strings or the new enum name?",
+      "revId": "ec83ac622fbfee344ec33332638db23bd6aabc96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
