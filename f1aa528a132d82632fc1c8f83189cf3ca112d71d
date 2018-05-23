@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4df56587_6c20a319",
+        "filename": "test/mjsunit/harmony/array-flat.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-05-23T01:25:53Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/v8/v8/+/1069467/1#message-0921b9c89ddc2def4a72921dbe74cac64780124d",
+      "parentUuid": "deced534_a06d44d6",
+      "range": {
+        "startLine": 5,
+        "startChar": 30,
+        "endLine": 5,
+        "endChar": 33
+      },
+      "revId": "f1aa528a132d82632fc1c8f83189cf3ca112d71d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a667fd1_ddce63d6",
         "filename": "test/test262/testcfg.py",
         "patchSetId": 3
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "0bbb234a_1249a926",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-05-23T01:25:53Z",
+      "side": 1,
+      "message": "As discussed offline, this will magically start working once we roll in https://github.com/tc39/test262/pull/1569.",
+      "parentUuid": "1a667fd1_ddce63d6",
+      "revId": "f1aa528a132d82632fc1c8f83189cf3ca112d71d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26024b34_30a2a883",
         "filename": "test/test262/testcfg.py",
         "patchSetId": 3
@@ -56,6 +98,24 @@
       "revId": "f1aa528a132d82632fc1c8f83189cf3ca112d71d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83b097a7_1ba8049d",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-05-23T01:25:53Z",
+      "side": 1,
+      "message": "That’s what I’m doing. flatMap has its own Test262 feature flag.",
+      "parentUuid": "26024b34_30a2a883",
+      "revId": "f1aa528a132d82632fc1c8f83189cf3ca112d71d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
