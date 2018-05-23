@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "472fd902_adbbfad3",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-23T12:27:24Z",
+      "side": 1,
+      "message": "WeakCell?",
+      "range": {
+        "startLine": 724,
+        "startChar": 8,
+        "endLine": 724,
+        "endChar": 14
+      },
+      "revId": "4477a16c64c245f8275c44cc17f2f2af75a93c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6a37102_bc16f47c",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-23T12:27:24Z",
+      "side": 1,
+      "message": "Let\u0027s use IteratePointers(obj, kData1Offset + kPointerSize, object_size) to be robust against kData2Offset, kData3Offset and potential new fields.\n\nAlso, please static assert that kValidityCellOffset \u003c kData10Offset \u003c kSizeWithData1.",
+      "range": {
+        "startLine": 544,
+        "startChar": 8,
+        "endLine": 547,
+        "endChar": 9
+      },
+      "revId": "4477a16c64c245f8275c44cc17f2f2af75a93c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
