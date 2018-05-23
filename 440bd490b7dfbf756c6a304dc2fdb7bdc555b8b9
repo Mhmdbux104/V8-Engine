@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5d34ecec_80f2bc5f",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3179,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-05-23T12:51:07Z",
+      "side": 1,
+      "message": "Since we check for AVX/SSE in the macros, perhaps we don\u0027t need the CpuFeatureScope here? Similiar on following CpuFeatureScopes.",
+      "revId": "440bd490b7dfbf756c6a304dc2fdb7bdc555b8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6b65568_a511d31d",
         "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
         "patchSetId": 11
@@ -30,6 +47,74 @@
       "writtenOn": "2018-05-22T22:14:10Z",
       "side": 1,
       "message": "I\u0027m confused by the concat case, especially w.r.t offset computation - could you explain?",
+      "revId": "440bd490b7dfbf756c6a304dc2fdb7bdc555b8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9021856d_5f0caf6a",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-05-23T12:51:07Z",
+      "side": 1,
+      "message": "Do we need UseRegister for input1? Similar confusions on following Emits",
+      "revId": "440bd490b7dfbf756c6a304dc2fdb7bdc555b8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13c28e2d_4bb6c215",
+        "filename": "src/ia32/assembler-ia32.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2748,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-05-23T12:51:07Z",
+      "side": 1,
+      "message": "palignr is SSSE3 instruction",
+      "revId": "440bd490b7dfbf756c6a304dc2fdb7bdc555b8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87f93d6a_616d5984",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-05-23T12:51:07Z",
+      "side": 1,
+      "message": "palignr is SSSE3 instruction",
+      "revId": "440bd490b7dfbf756c6a304dc2fdb7bdc555b8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa7b0ad7_c4181625",
+        "filename": "test/cctest/test-disasm-ia32.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-05-23T12:51:07Z",
+      "side": 1,
+      "message": "palignr is SSSE3 instruction",
       "revId": "440bd490b7dfbf756c6a304dc2fdb7bdc555b8b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
