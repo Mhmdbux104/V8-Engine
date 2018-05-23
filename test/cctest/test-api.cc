@@ -3921,7 +3921,6 @@ THREADED_TEST(ArrayBuffer_NeuteringScript) {
   CheckIsTypedArrayVarNeutered("i32a");
   CheckIsTypedArrayVarNeutered("f32a");
   CheckIsTypedArrayVarNeutered("f64a");
-
   CHECK(CompileRun("dv.byteLength == 0 && dv.byteOffset == 0")->IsTrue());
   CheckDataViewIsNeutered(dv);
 }
