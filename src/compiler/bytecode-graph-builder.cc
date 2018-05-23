@@ -1490,9 +1490,10 @@ void BytecodeGraphBuilder::VisitCreateBlockContext() {
 void BytecodeGraphBuilder::VisitCreateFunctionContext() {
   Handle<ScopeInfo> scope_info = Handle<ScopeInfo>::cast(
       bytecode_iterator().GetConstantForIndexOperand(0));
-  uint32_t slots = bytecode_iterator().GetUnsignedImmediateOperand(1);
-  const Operator* op =
-      javascript()->CreateFunctionContext(scope_info, slots, FUNCTION_SCOPE);
+  DCHECK_EQ(FUNCTION_SCOPE, scope_info->scope_type());
+  DCHECK_EQ(bytecode_iterator().GetUnsignedImmediateOperand(1),
+            scope_info->ContextLength() - Context::MIN_CONTEXT_SLOTS);
+  const Operator* op = javascript()->CreateFunctionContext(scope_info);
   Node* context = NewNode(op);
   environment()->BindAccumulator(context);
 }
@@ -1500,9 +1501,10 @@ void BytecodeGraphBuilder::VisitCreateFunctionContext() {
 void BytecodeGraphBuilder::VisitCreateEvalContext() {
   Handle<ScopeInfo> scope_info = Handle<ScopeInfo>::cast(
       bytecode_iterator().GetConstantForIndexOperand(0));
-  uint32_t slots = bytecode_iterator().GetUnsignedImmediateOperand(1);
-  const Operator* op =
-      javascript()->CreateFunctionContext(scope_info, slots, EVAL_SCOPE);
+  DCHECK_EQ(EVAL_SCOPE, scope_info->scope_type());
+  DCHECK_EQ(bytecode_iterator().GetUnsignedImmediateOperand(1),
+            scope_info->ContextLength() - Context::MIN_CONTEXT_SLOTS);
+  const Operator* op = javascript()->CreateFunctionContext(scope_info);
   Node* context = NewNode(op);
   environment()->BindAccumulator(context);
 }

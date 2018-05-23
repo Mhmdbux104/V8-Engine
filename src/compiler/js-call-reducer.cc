@@ -5513,13 +5513,13 @@ Reduction JSCallReducer::ReducePromiseConstructor(Node* node) {
 
   // 8. CreatePromiseResolvingFunctions
   // Allocate a promise context for the closures below.
-  Node* promise_context = effect =
-      graph()->NewNode(javascript()->CreateFunctionContext(
-                           handle(native_context()->scope_info(), isolate()),
+  Handle<ScopeInfo> scope_info =
+      ScopeInfo::CreateRaw(isolate(), FUNCTION_SCOPE, false,
                            PromiseBuiltinsAssembler::kPromiseContextLength -
-                               Context::MIN_CONTEXT_SLOTS,
-                           FUNCTION_SCOPE),
-                       context, effect, control);
+                               Context::MIN_CONTEXT_SLOTS);
+  Node* promise_context = effect =
+      graph()->NewNode(javascript()->CreateFunctionContext(scope_info), context,
+                       effect, control);
   effect =
       graph()->NewNode(simplified()->StoreField(AccessBuilder::ForContextSlot(
                            PromiseBuiltinsAssembler::kPromiseSlot)),
@@ -5821,13 +5821,13 @@ Reduction JSCallReducer::ReducePromisePrototypeFinally(Node* node) {
         handle(native_context()->promise_function(), isolate()));
 
     // Allocate shared context for the closures below.
-    context = etrue = graph()->NewNode(
-        javascript()->CreateFunctionContext(
-            handle(native_context()->scope_info(), isolate()),
-            PromiseBuiltinsAssembler::kPromiseFinallyContextLength -
-                Context::MIN_CONTEXT_SLOTS,
-            FUNCTION_SCOPE),
-        context, etrue, if_true);
+    Handle<ScopeInfo> scope_info = ScopeInfo::CreateRaw(
+        isolate(), FUNCTION_SCOPE, false,
+        PromiseBuiltinsAssembler::kPromiseFinallyContextLength -
+            Context::MIN_CONTEXT_SLOTS);
+    context = etrue =
+        graph()->NewNode(javascript()->CreateFunctionContext(scope_info),
+                         context, etrue, if_true);
     etrue =
         graph()->NewNode(simplified()->StoreField(AccessBuilder::ForContextSlot(
                              PromiseBuiltinsAssembler::kOnFinallySlot)),

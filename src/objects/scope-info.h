@@ -239,6 +239,10 @@ class ScopeInfo : public FixedArray {
         kVariablePartIndex
   };
 
+  static Handle<ScopeInfo> CreateRaw(Isolate* isolate, ScopeType type,
+                                     bool context_allocate_receiver,
+                                     int context_local_count);
+
  private:
   // The layout of the variable part of a ScopeInfo is as follows:
   // 1. ParameterNames:
@@ -300,8 +304,6 @@ class ScopeInfo : public FixedArray {
   int ModuleVariablesIndex() const;
 
   static bool NeedsPositionInfo(ScopeType type);
-  static Handle<ScopeInfo> CreateForBootstrapping(Isolate* isolate,
-                                                  ScopeType type);
 
   int Lookup(Handle<String> name, int start, int end, VariableMode* mode,
              VariableLocation* location, InitializationFlag* init_flag,
