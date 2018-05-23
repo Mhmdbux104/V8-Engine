@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ca04e0a_c598fff8",
+        "filename": "src/profiler/cpu-profiler-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-23T18:32:00Z",
+      "side": 1,
+      "message": "nit: if (entry \u003d\u003d nullptr) return;\n\nbtw, can\u0027t we DCHECK it instead?",
+      "revId": "9e66c6c49b93201400e08269784181cd1b3aabbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f268dba3_b2e74efe",
+        "filename": "src/profiler/cpu-profiler-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-23T18:32:00Z",
+      "side": 1,
+      "message": "nit:\nstd::vector\u003cCpuProfileDeoptFrame\u003e frames_vector(deopt_frames, deopt_frames + deopt_frame_count);",
+      "revId": "9e66c6c49b93201400e08269784181cd1b3aabbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f9ff5c3_a4c0aaae",
+        "filename": "src/profiler/cpu-profiler-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-23T18:32:00Z",
+      "side": 1,
+      "message": "you can skip \u0027if\u0027, as \u0027delete nullptr;\u0027 is nop.",
+      "revId": "9e66c6c49b93201400e08269784181cd1b3aabbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d19cadfe_ec746aab",
+        "filename": "src/profiler/cpu-profiler-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-23T18:32:00Z",
+      "side": 1,
+      "message": "not really neeeded",
+      "revId": "9e66c6c49b93201400e08269784181cd1b3aabbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63921033_83ce7768",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-23T18:32:00Z",
+      "side": 1,
+      "message": "Can you just merge set_deopt_info and AddDeoptInlinedFrames into a single function?",
+      "revId": "9e66c6c49b93201400e08269784181cd1b3aabbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f96a198a_9ab36a95",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-05-23T18:32:00Z",
+      "side": 1,
+      "message": "Not used anymore?",
+      "revId": "9e66c6c49b93201400e08269784181cd1b3aabbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
