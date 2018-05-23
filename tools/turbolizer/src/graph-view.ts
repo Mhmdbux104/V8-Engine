@@ -18,8 +18,8 @@ class GraphView extends View {
   constructor(id, broker, showPhaseByName) {
     super(id);
     var graph = this;
-    this.showPhaseByName = showPhaseByName
-
+    this.showPhaseByName = showPhaseByName;
+    this.divElement = d3.select(this.divNode);
     var svg = this.divElement.append("svg").attr('version', '1.1')
       .attr("width", "100%")
       .attr("height", "100%");
