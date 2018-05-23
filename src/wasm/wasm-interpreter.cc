@@ -1653,6 +1653,73 @@ class ThreadImpl {
       EXTRACT_LANE_CASE(I16x8, i16x8)
       EXTRACT_LANE_CASE(I8x16, i8x16)
 #undef EXTRACT_LANE_CASE
+#define BINOP_CASE(op, name, stype, count, FUNC) \
+  case kExpr##op: {                              \
+    WasmValue v2 = Pop();                        \
+    WasmValue v1 = Pop();                        \
+    stype s1 = v1.to_s128().to_##name();         \
+    stype s2 = v2.to_s128().to_##name();         \
+    stype res;                                   \
+    for (size_t i = 0; i < count; ++i) {         \
+      res.val[i] = FUNC(s1.val[i], s2.val[i]);   \
+    }                                            \
+    Push(WasmValue(Simd128(res)));               \
+    return true;                                 \
+  }
+#define ADD(a, b) a + b
+      BINOP_CASE(F32x4Add, f32x4, float4, 4, ADD)
+      BINOP_CASE(I32x4Add, i32x4, int4, 4, ADD)
+      BINOP_CASE(I16x8Add, i16x8, int8, 8, ADD)
+      BINOP_CASE(I8x16Add, i8x16, int16, 16, ADD)
+#undef ADD
+#define SUB(a, b) a - b
+      BINOP_CASE(F32x4Sub, f32x4, float4, 4, SUB)
+      BINOP_CASE(I32x4Sub, i32x4, int4, 4, SUB)
+      BINOP_CASE(I16x8Sub, i16x8, int8, 8, SUB)
+      BINOP_CASE(I8x16Sub, i8x16, int16, 16, SUB)
+#undef SUB
+#define MUL(a, b) a * b
+      BINOP_CASE(F32x4Mul, f32x4, float4, 4, MUL)
+      BINOP_CASE(I32x4Mul, i32x4, int4, 4, MUL)
+      BINOP_CASE(I16x8Mul, i16x8, int8, 8, MUL)
+      BINOP_CASE(I8x16Mul, i8x16, int16, 16, MUL)
+#undef MUL
+#define MIN(a, b) a < b ? a : b
+      BINOP_CASE(F32x4Min, f32x4, float4, 4, MIN)
+      BINOP_CASE(I32x4MinS, i32x4, int4, 4, MIN)
+      BINOP_CASE(I32x4MinU, ui32x4, uint4, 4, MIN)
+      BINOP_CASE(I16x8MinS, i16x8, int8, 8, MIN)
+      BINOP_CASE(I16x8MinU, ui16x8, uint8, 8, MIN)
+      BINOP_CASE(I8x16MinS, i8x16, int16, 16, MIN)
+      BINOP_CASE(I8x16MinU, ui8x16, uint16, 16, MIN)
+#undef MIN
+#define MAX(a, b) a > b ? a : b
+      BINOP_CASE(F32x4Max, f32x4, float4, 4, MAX)
+      BINOP_CASE(I32x4MaxS, i32x4, int4, 4, MAX)
+      BINOP_CASE(I32x4MaxU, ui32x4, uint4, 4, MAX)
+      BINOP_CASE(I16x8MaxS, i16x8, int8, 8, MAX)
+      BINOP_CASE(I16x8MaxU, ui16x8, uint8, 8, MAX)
+      BINOP_CASE(I8x16MaxS, i8x16, int16, 16, MAX)
+      BINOP_CASE(I8x16MaxU, ui8x16, uint16, 16, MAX)
+#undef MAX
+#define AND(a, b) a & b
+      BINOP_CASE(S128And, i32x4, int4, 4, AND)
+#undef AND
+#define OR(a, b) a | b
+      BINOP_CASE(S128Or, i32x4, int4, 4, OR)
+#undef OR
+#define XOR(a, b) a ^ b
+      BINOP_CASE(S128Xor, i32x4, int4, 4, XOR)
+#undef XOR
+      BINOP_CASE(I16x8AddSaturateS, i16x8, int8, 8, SaturateAdd<int16_t>)
+      BINOP_CASE(I16x8AddSaturateU, ui16x8, uint8, 8, SaturateAdd<uint16_t>)
+      BINOP_CASE(I16x8SubSaturateS, i16x8, int8, 8, SaturateSub<int16_t>)
+      BINOP_CASE(I16x8SubSaturateU, ui16x8, uint8, 8, SaturateSub<uint16_t>)
+      BINOP_CASE(I8x16AddSaturateS, i8x16, int16, 16, SaturateAdd<int8_t>)
+      BINOP_CASE(I8x16AddSaturateU, ui8x16, uint16, 16, SaturateAdd<uint8_t>)
+      BINOP_CASE(I8x16SubSaturateS, i8x16, int16, 16, SaturateSub<int8_t>)
+      BINOP_CASE(I8x16SubSaturateU, ui8x16, uint16, 16, SaturateSub<uint8_t>)
+#undef BINOP_CASE
       default:
         return false;
     }
