@@ -18,6 +18,7 @@ namespace internal {
 
 class BigInt;
 class BytecodeArray;
+class DataHandler;
 class JSArrayBuffer;
 class JSRegExp;
 class JSWeakCollection;
@@ -98,6 +99,7 @@ class HeapVisitor : public ObjectVisitor {
   V8_INLINE ResultType VisitStruct(Map* map, HeapObject* object);
   V8_INLINE ResultType VisitFreeSpace(Map* map, FreeSpace* object);
   V8_INLINE ResultType VisitWeakArray(Map* map, HeapObject* object);
+  V8_INLINE ResultType VisitDataHandler(Map* map, DataHandler* object);
 
   template <typename T>
   static V8_INLINE T* Cast(HeapObject* object);
