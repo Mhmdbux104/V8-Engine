@@ -16,6 +16,24 @@
       "revId": "baa241a27889a5c99acf50bef014c6a72cd871c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c7cfd9a_cadaba1b",
+        "filename": "src/ic/ic-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-23T08:30:54Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "fee83525_34ca718e",
+      "revId": "baa241a27889a5c99acf50bef014c6a72cd871c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
