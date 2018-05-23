@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ee1db9a3_8dd313b3",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-23T12:28:32Z",
+      "side": 1,
+      "message": "Can\u0027t, since this can be Null (see 2 lines below).",
+      "parentUuid": "472fd902_adbbfad3",
+      "range": {
+        "startLine": 724,
+        "startChar": 8,
+        "endLine": 724,
+        "endChar": 14
+      },
+      "revId": "4477a16c64c245f8275c44cc17f2f2af75a93c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6a37102_bc16f47c",
         "filename": "src/objects-body-descriptors-inl.h",
         "patchSetId": 4
