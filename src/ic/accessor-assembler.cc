@@ -1219,8 +1219,9 @@ void AccessorAssembler::HandleStoreICProtoHandler(
 
       BIND(&if_transitioning_element_store);
       {
-        Node* transition_map_cell = LoadHandlerDataField(handler, 1);
-        Node* transition_map = LoadWeakCellValue(transition_map_cell, miss);
+        Node* maybe_transition_map = LoadHandlerDataField(handler, 1);
+        Node* transition_map = ToWeakHeapObject(
+            ReinterpretCast<MaybeObject>(maybe_transition_map), miss);
         CSA_ASSERT(this, IsMap(transition_map));
 
         GotoIf(IsDeprecatedMap(transition_map), miss);
@@ -3077,8 +3078,9 @@ void AccessorAssembler::StoreInArrayLiteralIC(const StoreICParameters* p) {
 
       BIND(&if_transitioning_element_store);
       {
-        Node* transition_map_cell = LoadHandlerDataField(CAST(handler), 1);
-        Node* transition_map = LoadWeakCellValue(transition_map_cell, &miss);
+        Node* maybe_transition_map = LoadHandlerDataField(CAST(handler), 1);
+        Node* transition_map = ToWeakHeapObject(
+            ReinterpretCast<MaybeObject>(maybe_transition_map), &miss);
         CSA_ASSERT(this, IsMap(transition_map));
         GotoIf(IsDeprecatedMap(transition_map), &miss);
         Node* code = LoadObjectField(handler, StoreHandler::kSmiHandlerOffset);
