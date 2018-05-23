@@ -42,6 +42,7 @@
 #include "src/objects/js-regexp-string-iterator-inl.h"
 #include "src/objects/literal-objects.h"
 #include "src/objects/map-inl.h"
+#include "src/objects/maybe-object-inl.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/name-inl.h"
 #include "src/objects/regexp-match-info.h"
@@ -949,6 +950,10 @@ HeapObject* MapWord::ToForwardingAddress() {
 #ifdef VERIFY_HEAP
 void HeapObject::VerifyObjectField(int offset) {
   VerifyPointer(READ_FIELD(this, offset));
+}
+
+void HeapObject::VerifyMaybeObjectField(int offset) {
+  MaybeObject::VerifyMaybeObjectPointer(READ_WEAK_FIELD(this, offset));
 }
 
 void HeapObject::VerifySmiField(int offset) {
