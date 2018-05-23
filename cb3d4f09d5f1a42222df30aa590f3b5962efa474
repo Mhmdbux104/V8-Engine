@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c831293d_1356d08a",
+        "filename": "src/torque/torque.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-23T12:59:26Z",
+      "side": 1,
+      "message": "Out of curiosity, doesn\u0027t it also handle \\n and \\r\\n differences across OS\u0027s?",
+      "parentUuid": "aef169af_325dff8e",
+      "range": {
+        "startLine": 50,
+        "startChar": 60,
+        "endLine": 50,
+        "endChar": 69
+      },
+      "revId": "cb3d4f09d5f1a42222df30aa590f3b5962efa474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e14351a_309099fe",
         "filename": "src/torque/torque.cc",
         "patchSetId": 1
