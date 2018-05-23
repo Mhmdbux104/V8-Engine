@@ -555,8 +555,9 @@ Reduction JSCreateLowering::ReduceNewArray(Node* node, Node* length,
   // Constructing an Array via new Array(N) where N is an unsigned
   // integer, always creates a holey backing store.
   if (!IsHoleyElementsKind(initial_map->elements_kind())) {
-    initial_map = Map::AsElementsKind(
-        initial_map, GetHoleyElementsKind(initial_map->elements_kind()));
+    initial_map =
+        Map::AsElementsKind(isolate(), initial_map,
+                            GetHoleyElementsKind(initial_map->elements_kind()));
   }
 
   // Check that the {limit} is an unsigned integer in the valid range.
@@ -607,7 +608,7 @@ Reduction JSCreateLowering::ReduceNewArray(Node* node, Node* length,
   ElementsKind elements_kind = initial_map->elements_kind();
   if (NodeProperties::GetType(length).Max() > 0.0) {
     elements_kind = GetHoleyElementsKind(elements_kind);
-    initial_map = Map::AsElementsKind(initial_map, elements_kind);
+    initial_map = Map::AsElementsKind(isolate(), initial_map, elements_kind);
   }
   DCHECK(IsFastElementsKind(elements_kind));
 
@@ -764,9 +765,10 @@ Reduction JSCreateLowering::ReduceJSCreateArray(Node* node) {
   Handle<JSFunction> constructor(native_context()->array_function(), isolate());
   Node* target = NodeProperties::GetValueInput(node, 0);
   Node* new_target = NodeProperties::GetValueInput(node, 1);
-  Type new_target_type = (target == new_target)
-                             ? Type::HeapConstant(constructor, zone())
-                             : NodeProperties::GetType(new_target);
+  Type new_target_type =
+      (target == new_target)
+          ? Type::HeapConstant(isolate()->heap(), constructor, zone())
+          : NodeProperties::GetType(new_target);
 
   // Extract original constructor function.
   if (new_target_type.IsHeapConstant() &&
@@ -795,7 +797,8 @@ Reduction JSCreateLowering::ReduceJSCreateArray(Node* node) {
       if (!site.is_null()) {
         ElementsKind elements_kind = site->GetElementsKind();
         if (initial_map->elements_kind() != elements_kind) {
-          initial_map = Map::AsElementsKind(initial_map, elements_kind);
+          initial_map =
+              Map::AsElementsKind(isolate(), initial_map, elements_kind);
         }
         can_inline_call = site->CanInlineCall();
         pretenure = site->GetPretenureMode();
@@ -821,7 +824,8 @@ Reduction JSCreateLowering::ReduceJSCreateArray(Node* node) {
               elements_kind, IsHoleyElementsKind(elements_kind)
                                  ? HOLEY_ELEMENTS
                                  : PACKED_ELEMENTS);
-          initial_map = Map::AsElementsKind(initial_map, elements_kind);
+          initial_map =
+              Map::AsElementsKind(isolate(), initial_map, elements_kind);
           return ReduceNewArray(node, std::vector<Node*>{length}, initial_map,
                                 pretenure);
         }
@@ -877,7 +881,8 @@ Reduction JSCreateLowering::ReduceJSCreateArray(Node* node) {
           // we cannot inline this invocation of the Array constructor here.
           return NoChange();
         }
-        initial_map = Map::AsElementsKind(initial_map, elements_kind);
+        initial_map =
+            Map::AsElementsKind(isolate(), initial_map, elements_kind);
 
         return ReduceNewArray(node, values, initial_map, pretenure);
       }
@@ -1778,7 +1783,7 @@ Node* JSCreateLowering::AllocateFastLiteral(
   // Actually allocate and initialize the object.
   AllocationBuilder builder(jsgraph(), effect, control);
   builder.Allocate(boilerplate_map->instance_size(), pretenure,
-                   Type::For(boilerplate_map));
+                   Type::For(isolate()->heap(), boilerplate_map));
   builder.Store(AccessBuilder::ForMap(), boilerplate_map);
   builder.Store(AccessBuilder::ForJSObjectPropertiesOrHash(), properties);
   builder.Store(AccessBuilder::ForJSObjectElements(), elements);
@@ -1884,7 +1889,8 @@ Node* JSCreateLowering::AllocateLiteralRegExp(Node* effect, Node* control,
       JSRegExp::kSize + JSRegExp::kInObjectFieldCount * kPointerSize;
 
   AllocationBuilder builder(jsgraph(), effect, control);
-  builder.Allocate(size, pretenure, Type::For(boilerplate_map));
+  builder.Allocate(size, pretenure,
+                   Type::For(isolate()->heap(), boilerplate_map));
   builder.Store(AccessBuilder::ForMap(), boilerplate_map);
   builder.Store(AccessBuilder::ForJSObjectPropertiesOrHash(),
                 handle(boilerplate->raw_properties_or_hash(), isolate()));

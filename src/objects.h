@@ -1309,7 +1309,7 @@ class Object {
   // implementation of a JSObject's elements.
   inline bool HasValidElements();
 
-  bool BooleanValue();                                      // ECMA-262 9.2.
+  bool BooleanValue(Isolate* isolate = nullptr);  // ECMA-262 9.2.
 
   // ES6 section 7.2.11 Abstract Relational Comparison
   V8_WARN_UNUSED_RESULT static Maybe<ComparisonResult> Compare(
@@ -1774,7 +1774,16 @@ class HeapObject: public Object {
   inline MapWord map_word() const;
   inline void set_map_word(MapWord map_word);
 
-  // The Heap the object was allocated in. Used also to access Isolate.
+  // If the object is in RO_SPACE, there may be not be Heap that it's
+  // specifically attached to and so calls to GetHeap and GetIsolate will not
+  // function correctly.
+  inline bool IsInReadOnlySpace() const;
+
+  // The Heap the object was allocated in or nullptr for objects in RO_SPACE.
+  inline Heap* GetRawHeap() const;
+
+  // The Heap the object was allocated in or the heap attached to the current
+  // Isolate as determined by TLS. Used also to access Isolate.
   inline Heap* GetHeap() const;
 
   // Convenience method to get current isolate.
@@ -2131,7 +2140,7 @@ class JSReceiver: public HeapObject {
   V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> GetProperty(
       Isolate* isolate, Handle<JSReceiver> receiver, const char* key);
   V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> GetProperty(
-      Handle<JSReceiver> receiver, Handle<Name> name);
+      Isolate* isolate, Handle<JSReceiver> receiver, Handle<Name> name);
   V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> GetElement(
       Isolate* isolate, Handle<JSReceiver> receiver, uint32_t index);
 
@@ -2413,8 +2422,9 @@ class JSObject: public JSReceiver {
       LookupIterator* it, Handle<Object> value,
       ShouldThrow should_throw = kDontThrow);
 
-  static void AddProperty(Handle<JSObject> object, Handle<Name> name,
-                          Handle<Object> value, PropertyAttributes attributes);
+  static void AddProperty(Isolate* isolate, Handle<JSObject> object,
+                          Handle<Name> name, Handle<Object> value,
+                          PropertyAttributes attributes);
 
   V8_WARN_UNUSED_RESULT static Maybe<bool> AddDataElement(
       Handle<JSObject> receiver, uint32_t index, Handle<Object> value,

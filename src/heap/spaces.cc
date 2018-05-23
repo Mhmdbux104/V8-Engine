@@ -45,10 +45,14 @@ HeapObjectIterator::HeapObjectIterator(Page* page)
       current_page_(page_range_.begin()) {
 #ifdef DEBUG
   Space* owner = page->owner();
-  DCHECK(owner == page->heap()->old_space() ||
-         owner == page->heap()->map_space() ||
-         owner == page->heap()->code_space() ||
-         owner == page->heap()->read_only_space());
+  if (page->heap() == nullptr) {
+    DCHECK(owner->identity() == RO_SPACE);
+  } else {
+    DCHECK(owner == page->heap()->old_space() ||
+           owner == page->heap()->map_space() ||
+           owner == page->heap()->code_space() ||
+           owner == page->heap()->read_only_space());
+  }
 #endif  // DEBUG
 }
 
@@ -2362,7 +2366,7 @@ void NewSpace::Verify() {
       object->ObjectVerify();
 
       // All the interior pointers should be contained in the heap.
-      VerifyPointersVisitor visitor;
+      VerifyPointersVisitor visitor(heap());
       int size = object->Size();
       object->IterateBody(map, size, &visitor);
 
@@ -3143,11 +3147,11 @@ ReadOnlySpace::ReadOnlySpace(Heap* heap, AllocationSpace id,
 
 void ReadOnlyPage::MakeHeaderRelocatable() {
   if (mutex_ != nullptr) {
-    // TODO(v8:7464): heap_ and owner_ need to be cleared as well.
     delete mutex_;
     mutex_ = nullptr;
     local_tracker_ = nullptr;
     reservation_.Reset();
+    // heap_ = nullptr;
   }
 }
 
@@ -3489,7 +3493,7 @@ void LargeObjectSpace::Verify() {
 
     // Byte arrays and strings don't have interior pointers.
     if (object->IsAbstractCode()) {
-      VerifyPointersVisitor code_visitor;
+      VerifyPointersVisitor code_visitor(heap());
       object->IterateBody(map, object->Size(), &code_visitor);
     } else if (object->IsFixedArray()) {
       FixedArray* array = FixedArray::cast(object);
