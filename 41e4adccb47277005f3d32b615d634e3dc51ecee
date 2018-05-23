@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f855cc46_e9c89b74",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2091,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-23T08:45:25Z",
+      "side": 1,
+      "message": "Please use TVARIABLE macro (to be uniform with the rest of the code):\n  TVARIABLE(MaybeObject, var_handler);",
+      "range": {
+        "startLine": 2091,
+        "startChar": 4,
+        "endLine": 2091,
+        "endChar": 44
+      },
+      "revId": "41e4adccb47277005f3d32b615d634e3dc51ecee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00e45763_2df9ba79",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3153,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-23T08:45:25Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "41e4adccb47277005f3d32b615d634e3dc51ecee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
