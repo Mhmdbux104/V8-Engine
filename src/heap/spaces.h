@@ -2397,9 +2397,6 @@ class SemiSpace : public Space {
   Page* current_page() { return current_page_; }
   int pages_used() { return pages_used_; }
 
-  // Returns one past the end address of the space.
-  Address space_end() { return memory_chunk_list_.back()->area_end(); }
-
   // Returns the start address of the current page of the space.
   Address page_low() { return current_page_->area_start(); }
 
@@ -2460,6 +2457,7 @@ class SemiSpace : public Space {
   }
 
   Page* first_page() { return reinterpret_cast<Page*>(Space::first_page()); }
+  Page* last_page() { return reinterpret_cast<Page*>(Space::last_page()); }
 
   iterator begin() { return iterator(first_page()); }
   iterator end() { return iterator(nullptr); }
@@ -2685,8 +2683,9 @@ class NewSpace : public SpaceWithLinearArea {
   Address original_top() { return original_top_.Value(); }
   Address original_limit() { return original_limit_.Value(); }
 
-  // Return the address of the first object in the active semispace.
-  Address bottom() { return to_space_.space_start(); }
+  // Return the address of the first allocatable address in the active
+  // semispace. This may be the address where the first object resides.
+  Address first_allocatable_address() { return to_space_.space_start(); }
 
   // Get the age mark of the inactive semispace.
   Address age_mark() { return from_space_.age_mark(); }
@@ -2714,18 +2713,6 @@ class NewSpace : public SpaceWithLinearArea {
   // allocation_info_.limit to be lower than the actual limit and and increasing
   // it in steps to guarantee that the observers are notified periodically.
   void UpdateInlineAllocationLimit(size_t size_in_bytes) override;
-
-  // Get the extent of the inactive semispace (for use as a marking stack,
-  // or to zap it). Notice: space-addresses are not necessarily on the
-  // same page, so FromSpaceStart() might be above FromSpaceEnd().
-  Address FromSpacePageLow() { return from_space_.page_low(); }
-  Address FromSpacePageHigh() { return from_space_.page_high(); }
-  Address FromSpaceStart() { return from_space_.space_start(); }
-  Address FromSpaceEnd() { return from_space_.space_end(); }
-
-  // Get the extent of the active semispace's pages' memory.
-  Address ToSpaceStart() { return to_space_.space_start(); }
-  Address ToSpaceEnd() { return to_space_.space_end(); }
 
   inline bool ToSpaceContainsSlow(Address a);
   inline bool FromSpaceContainsSlow(Address a);
