@@ -1941,20 +1941,44 @@ WASM_SIMD_COMPILED_AND_LOWERED_TEST(S8x16Irregular) {
       {{0, 0, 0, 0, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7}});
 }
 
-// Test shuffles that concatenate the two vectors.
-
-WASM_SIMD_COMPILED_AND_LOWERED_TEST(S8x16Concat) {
+// Test shuffles that blend the two vectors (elements remain in their lanes.)
+WASM_SIMD_COMPILED_AND_LOWERED_TEST(S8x16Blend) {
   static const int kLanes = 16;
   std::array<uint8_t, kLanes> expected;
   for (int bias = 1; bias < kLanes; bias++) {
+    for (int i = 0; i < bias; i++) expected[i] = i;
+    for (int i = bias; i < kLanes; i++) expected[i] = i + kLanes;
+    RunBinaryLaneOpTest(execution_mode, lower_simd, kExprS8x16Shuffle,
+                        expected);
+  }
+}
+
+// Test shuffles that concatenate the two vectors.
+WASM_SIMD_COMPILED_AND_LOWERED_TEST(S8x16Concat) {
+  static const int kLanes = 16;
+  std::array<uint8_t, kLanes> expected;
+  // n is offset or bias of concatenation.
+  for (int n = 1; n < kLanes; ++n) {
     int i = 0;
-    // last kLanes - bias bytes of first vector.
-    for (int j = bias; j < kLanes; j++) {
+    // last kLanes - n bytes of first vector.
+    for (int j = n; j < kLanes; ++j) {
       expected[i++] = j;
     }
-    // first bias lanes of second vector
-    for (int j = 0; j < bias; j++) {
+    // first n bytes of second vector
+    for (int j = 0; j < n; ++j) {
       expected[i++] = j + kLanes;
+    }
+    RunBinaryLaneOpTest(execution_mode, lower_simd, kExprS8x16Shuffle,
+                        expected);
+    // flip the order of the operands
+    for (int j = 0; j < kLanes; ++j) {
+      expected[j] ^= kLanes;
+    }
+    RunBinaryLaneOpTest(execution_mode, lower_simd, kExprS8x16Shuffle,
+                        expected);
+    // convert to swizzle (one effective source operand)
+    for (int j = 0; j < kLanes; ++j) {
+      expected[j] &= kLanes - 1;
     }
     RunBinaryLaneOpTest(execution_mode, lower_simd, kExprS8x16Shuffle,
                         expected);
