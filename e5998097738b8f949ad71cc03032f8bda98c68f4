@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8940a1ef_9ca354f8",
+        "filename": "src/builtins/builtins-typed-array-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-23T14:56:31Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a CAST(array) in CSA? That way we still get debug-mode verification.",
+      "revId": "e5998097738b8f949ad71cc03032f8bda98c68f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d19f4dc_23587a14",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-23T14:56:31Z",
+      "side": 1,
+      "message": "UINT8_CLAMPED_ELEMENTS (perhaps add a test)",
+      "revId": "e5998097738b8f949ad71cc03032f8bda98c68f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc2b138f_cf9f350e",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-23T14:56:31Z",
+      "side": 1,
+      "message": "The name overload of Load/Store parameters vs. the templated Load/Store builtins above is a bit confusing. Could we rename the builtins?",
+      "revId": "e5998097738b8f949ad71cc03032f8bda98c68f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e3a480b_d9f7e8e7",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-23T14:56:31Z",
+      "side": 1,
+      "message": "Don\u0027t know if this has measurable impact, but we could cut down on the worst case # comparisons through binary-search (or even just one initial \u0027kind \u003e\u003d INT32_ELEMENTS\u0027).",
+      "revId": "e5998097738b8f949ad71cc03032f8bda98c68f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
