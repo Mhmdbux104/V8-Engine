@@ -26,6 +26,7 @@ bool HandleBase::IsDereferenceAllowed(DereferenceCheckMode mode) const {
   Object* object = *location_;
   if (object->IsSmi()) return true;
   HeapObject* heap_object = HeapObject::cast(object);
+  if (heap_object->IsInReadOnlySpace()) return true;
   Heap* heap = heap_object->GetHeap();
   Object** roots_array_start = heap->roots_array_start();
   if (roots_array_start <= location_ &&

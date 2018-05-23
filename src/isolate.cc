@@ -2589,6 +2589,14 @@ void Isolate::TearDown() {
     heap_profiler()->StopSamplingHeapProfiler();
   }
 
+#ifdef VERIFY_HEAP
+  if (FLAG_verify_heap) {
+    Enter();
+    heap()->Verify();
+    Exit();
+  }
+#endif
+
   // Temporarily set this isolate as current so that various parts of
   // the isolate can access it in their destructors without having a
   // direct pointer. We don't use Enter/Exit here to avoid

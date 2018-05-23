@@ -347,7 +347,15 @@ void HeapObject::HeapObjectVerify() {
 void HeapObject::VerifyHeapPointer(Object* p) {
   CHECK(p->IsHeapObject());
   HeapObject* ho = HeapObject::cast(p);
-  CHECK(ho->GetHeap()->Contains(ho));
+  Heap* heap = ho->GetRawHeap();
+  if (heap != nullptr) {
+    CHECK(heap->Contains(ho));
+  } else {
+    DCHECK_EQ(MemoryChunk::FromAddress(reinterpret_cast<Address>(ho))
+                  ->owner()
+                  ->identity(),
+              RO_SPACE);
+  }
 }
 
 
