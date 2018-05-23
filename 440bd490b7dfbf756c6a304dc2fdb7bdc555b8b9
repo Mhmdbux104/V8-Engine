@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "78f106ce_e3a243b2",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3179,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-05-23T21:37:27Z",
+      "side": 1,
+      "message": "You\u0027re right. Done.",
+      "parentUuid": "5d34ecec_80f2bc5f",
+      "revId": "440bd490b7dfbf756c6a304dc2fdb7bdc555b8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6b65568_a511d31d",
         "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
         "patchSetId": 11
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "18adfb9b_c9c50369",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2022,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-05-23T21:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6b65568_a511d31d",
+      "revId": "440bd490b7dfbf756c6a304dc2fdb7bdc555b8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "502e58e1_e38591b5",
         "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
         "patchSetId": 11
@@ -47,6 +83,24 @@
       "writtenOn": "2018-05-22T22:14:10Z",
       "side": 1,
       "message": "I\u0027m confused by the concat case, especially w.r.t offset computation - could you explain?",
+      "revId": "440bd490b7dfbf756c6a304dc2fdb7bdc555b8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "811a0718_e0bd250a",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-05-23T21:37:27Z",
+      "side": 1,
+      "message": "I added some ASCII art comments in instruction_selector.h.",
+      "parentUuid": "502e58e1_e38591b5",
       "revId": "440bd490b7dfbf756c6a304dc2fdb7bdc555b8b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "fb624e7f_f198f5fa",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-05-23T21:37:27Z",
+      "side": 1,
+      "message": "The generated code seems to do the right thing, but I\u0027ll change it to make it more explicit that we need a register.",
+      "parentUuid": "9021856d_5f0caf6a",
+      "revId": "440bd490b7dfbf756c6a304dc2fdb7bdc555b8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "13c28e2d_4bb6c215",
         "filename": "src/ia32/assembler-ia32.cc",
         "patchSetId": 11
@@ -84,6 +156,24 @@
       "revId": "440bd490b7dfbf756c6a304dc2fdb7bdc555b8b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2650dbb1_484f4eaf",
+        "filename": "src/ia32/assembler-ia32.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2748,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-05-23T21:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13c28e2d_4bb6c215",
+      "revId": "440bd490b7dfbf756c6a304dc2fdb7bdc555b8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "41eeaa4f_1ff6e3aa",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-05-23T21:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87f93d6a_616d5984",
+      "revId": "440bd490b7dfbf756c6a304dc2fdb7bdc555b8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa7b0ad7_c4181625",
         "filename": "test/cctest/test-disasm-ia32.cc",
         "patchSetId": 11
@@ -118,6 +226,24 @@
       "revId": "440bd490b7dfbf756c6a304dc2fdb7bdc555b8b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c297a5e7_d9c3c8bd",
+        "filename": "test/cctest/test-disasm-ia32.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-05-23T21:37:27Z",
+      "side": 1,
+      "message": "Done. I tried to reuse the SSSE3_INSTRUCTION_LIST machinery but apparently it can\u0027t handle opcode variations with immediate operands.",
+      "parentUuid": "fa7b0ad7_c4181625",
+      "revId": "440bd490b7dfbf756c6a304dc2fdb7bdc555b8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
