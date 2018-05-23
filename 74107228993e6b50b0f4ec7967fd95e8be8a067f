@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4a9110e_042e61b8",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-23T15:29:20Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s return a TNode",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "914050a9_9912e16f",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-23T15:29:20Z",
+      "side": 1,
+      "message": "Same here. Wouldn\u0027t this work nicely as a tq macro instead?",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "604c1d8e_5f0935c5",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2371,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-23T15:29:20Z",
+      "side": 1,
+      "message": "As in the previous CL, I think we should use CAST here instead of UncheckedCast.",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b37420d_fef7a650",
+        "filename": "src/js/array.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-23T15:29:20Z",
+      "side": 1,
+      "message": "Please add a TODO to remove this once the remaining call-site is gone.",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
