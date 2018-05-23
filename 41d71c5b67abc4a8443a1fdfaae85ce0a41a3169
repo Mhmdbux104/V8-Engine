@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0d0f437_ac14b94c",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-23T17:38:00Z",
+      "side": 1,
+      "message": "I\u0027d rather not add more tests skipped in DEBUG. The problem is that on tryserver we have release builds which are debug under the hood. And there the test would still run.\n\nFor some tests that are really to slow in real debug only, e.g. because of slow dchecks or other debug features that slow them down, it would be ok.\n\nRather add lexicographic-compare down where you removed array-sort and we keep it permanently skipped on arm/arm64 simulator with noopt variant.",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 59
+      },
+      "revId": "41d71c5b67abc4a8443a1fdfaae85ce0a41a3169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef596efb_3e38fd1f",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-23T17:38:00Z",
+      "side": 1,
+      "message": "There are lots of entries for array-sort in this file. Could you also add the new test everywhere in the same way? Maybe some of them would be obsolete for array-sort now... but I wouldn\u0027t want to re-test all this.",
+      "range": {
+        "startLine": 268,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 14
+      },
+      "revId": "41d71c5b67abc4a8443a1fdfaae85ce0a41a3169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
