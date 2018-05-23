@@ -39,6 +39,7 @@ EXTERN: 'extern';
 ASSERT: 'assert';
 UNREACHABLE_TOKEN: 'unreachable';
 DEBUG_TOKEN: 'debug';
+UNCHECKED_KEYWORD: 'unchecked';
 
 ASSIGNMENT: '=';
 ASSIGNMENT_OPERATOR
@@ -212,6 +213,7 @@ primaryExpression
         | DECIMAL_LITERAL
         | STRING_LITERAL
         | CAST_KEYWORD '<' type '>' '(' expression ')' OTHERWISE IDENTIFIER
+        | UNCHECKED_KEYWORD CAST_KEYWORD '<' type '>' '(' expression ')'
         | CONVERT_KEYWORD '<' type '>' '(' expression ')'
         | ('(' expression ')');
 

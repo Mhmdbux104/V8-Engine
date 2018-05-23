@@ -547,6 +547,10 @@ antlrcpp::Any AstGenerator::visitPrimaryExpression(
     return implicit_cast<Expression*>(RegisterNode(new ConvertExpression{
         Pos(context), GetType(context->type()),
         context->expression()->accept(this).as<Expression*>()}));
+  if (context->UNCHECKED_KEYWORD() && context->CAST_KEYWORD())
+    return implicit_cast<Expression*>(RegisterNode(new UncheckedCastExpression{
+        Pos(context), GetType(context->type()),
+        context->expression()->accept(this).as<Expression*>()}));
   if (context->CAST_KEYWORD())
     return implicit_cast<Expression*>(RegisterNode(new CastExpression{
         Pos(context), GetType(context->type()),

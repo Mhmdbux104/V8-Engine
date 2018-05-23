@@ -533,6 +533,23 @@ VisitResult ImplementationVisitor::Visit(ConvertExpression* expr) {
                            declarations()->GetType(expr->type));
 }
 
+VisitResult ImplementationVisitor::Visit(UncheckedCastExpression* expr) {
+  const Type* type = declarations()->GetType(expr->type);
+  if (type->IsConstexpr()) {
+    ReportError("unchecked cast can only be used for non constexpr types.");
+  }
+
+  VisitResult result = Visit(expr->value);
+
+  std::string result_variable_name = GenerateNewTempVariable(type);
+  source_out() << "UncheckedCast<";
+  source_out() << type->GetGeneratedTNodeTypeName();
+  source_out() << ">(";
+  source_out() << result.variable();
+  source_out() << ");\n";
+  return VisitResult{type, result_variable_name};
+}
+
 const Type* ImplementationVisitor::Visit(GotoStatement* stmt) {
   Label* label = declarations()->LookupLabel(stmt->label);
 

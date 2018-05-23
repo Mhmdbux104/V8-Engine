@@ -194,4 +194,14 @@ module test {
   macro TestTypeAlias(x : SmiToSmi) : Code {
     return x;
   }
+
+  macro TestUncheckedCast(c: Context, n: Number): Boolean {
+    if (TaggedIsSmi(n)) {
+      let m: Smi = unchecked cast<Smi>(n);
+
+      assert(TestHelperPlus1(c, m) == 11);
+      return True;
+    }
+    return False;
+  }
 }

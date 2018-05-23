@@ -61,6 +61,7 @@ class DeclarationVisitor : public FileVisitor {
   void Visit(FieldAccessExpression* expr) { Visit(expr->object); }
   void Visit(CastExpression* expr) { Visit(expr->value); }
   void Visit(ConvertExpression* expr) { Visit(expr->value); }
+  void Visit(UncheckedCastExpression* expr) { Visit(expr->value); }
   void Visit(BlockStatement* expr) {
     Declarations::NodeScopeActivator scope(declarations(), expr);
     for (Statement* stmt : expr->statements) Visit(stmt);
