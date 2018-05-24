@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9d2c31f_42c6454b",
+        "filename": "test/js-perf-test/RegExp.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-05-24T06:35:46Z",
+      "side": 1,
+      "message": "Please add test_inl.js to this section. The test fails on Android devices.\n\nAlso in the other json file.",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "74c341bea94d2bce3ff3bf7489da33619423950d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
