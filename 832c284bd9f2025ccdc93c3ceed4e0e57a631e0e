@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ec6f0b5_5cfbe702",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:58:16Z",
+      "side": 1,
+      "message": "Should we also SloppyTNodeify the args?",
+      "revId": "832c284bd9f2025ccdc93c3ceed4e0e57a631e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
