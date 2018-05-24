@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "1d3f2fba_5e107db3",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:15:19Z",
+      "side": 1,
+      "message": "I meant a mjsunit test with this case. I think there would\u0027ve been sign confusion for numbers \u003e 128 during sort?",
+      "parentUuid": "2ca3a30d_4be8c63f",
+      "revId": "e5998097738b8f949ad71cc03032f8bda98c68f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc2b138f_cf9f350e",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 1
