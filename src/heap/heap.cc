@@ -4220,9 +4220,7 @@ uint64_t Heap::PromotedExternalMemorySize() {
 
 
 const double Heap::kMinHeapGrowingFactor = 1.1;
-const double Heap::kMaxHeapGrowingFactor = 4.0;
-const double Heap::kMaxHeapGrowingFactorMemoryConstrained = 2.0;
-const double Heap::kMaxHeapGrowingFactorIdle = 1.5;
+const double Heap::kMaxHeapGrowingFactor = 2.0;
 const double Heap::kConservativeHeapGrowingFactor = 1.3;
 const double Heap::kTargetMutatorUtilization = 0.97;
 
@@ -4285,29 +4283,23 @@ double Heap::HeapGrowingFactor(double gc_speed, double mutator_speed,
 }
 
 double Heap::MaxHeapGrowingFactor(size_t max_old_generation_size) {
-  const double min_small_factor = 1.3;
-  const double max_small_factor = 2.0;
-  const double high_factor = 4.0;
+  const double min_factor = kConservativeHeapGrowingFactor;
+  const double max_factor = kMaxHeapGrowingFactor;
 
   size_t max_old_generation_size_in_mb = max_old_generation_size / MB;
   max_old_generation_size_in_mb =
-      Max(max_old_generation_size_in_mb,
-          static_cast<size_t>(kMinOldGenerationSize));
-
-  // If we are on a device with lots of memory, we allow a high heap
-  // growing factor.
-  if (max_old_generation_size_in_mb >= kMaxOldGenerationSize) {
-    return high_factor;
-  }
+      Min(Max(max_old_generation_size_in_mb,
+              static_cast<size_t>(kMinOldGenerationSize)),
+          kMaxOldGenerationSize);
 
   DCHECK_GE(max_old_generation_size_in_mb, kMinOldGenerationSize);
   DCHECK_LT(max_old_generation_size_in_mb, kMaxOldGenerationSize);
 
-  // On smaller devices we linearly scale the factor: (X-A)/(B-A)*(D-C)+C
+  // We linearly scale the factor: (X-A)/(B-A)*(D-C)+C
   double factor = (max_old_generation_size_in_mb - kMinOldGenerationSize) *
-                      (max_small_factor - min_small_factor) /
+                      (max_factor - min_factor) /
                       (kMaxOldGenerationSize - kMinOldGenerationSize) +
-                  min_small_factor;
+                  min_factor;
   return factor;
 }
 
