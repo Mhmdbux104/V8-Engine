@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4882ea7d_abe4d2b0",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-05-24T11:42:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0d0f437_ac14b94c",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 59
+      },
+      "revId": "41d71c5b67abc4a8443a1fdfaae85ce0a41a3169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef596efb_3e38fd1f",
         "filename": "test/mjsunit/mjsunit.status",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-23T17:38:00Z",
       "side": 1,
       "message": "There are lots of entries for array-sort in this file. Could you also add the new test everywhere in the same way? Maybe some of them would be obsolete for array-sort now... but I wouldn\u0027t want to re-test all this.",
+      "range": {
+        "startLine": 268,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 14
+      },
+      "revId": "41d71c5b67abc4a8443a1fdfaae85ce0a41a3169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "424b6469_845c974b",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-05-24T11:42:26Z",
+      "side": 1,
+      "message": "Done. I get the point about having to re-evaluate test durations.",
+      "parentUuid": "ef596efb_3e38fd1f",
       "range": {
         "startLine": 268,
         "startChar": 2,
