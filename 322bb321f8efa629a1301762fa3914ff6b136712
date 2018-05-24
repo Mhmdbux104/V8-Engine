@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4d9914ca_c19011bd",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3175,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-05-24T20:09:32Z",
+      "side": 1,
+      "message": "I\u0027m using DefineSameAsFirst and UseRegister in the instruction selector. Otherwise, it\u0027s possible that dst, src0, and src1 are distinct, in which case we have to move one operand into the destination register before shuffling since this is only a 2 operand instruction.",
+      "parentUuid": "83617a6a_c66d4a1f",
+      "revId": "322bb321f8efa629a1301762fa3914ff6b136712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eced057d_e66b9858",
         "filename": "src/compiler/ia32/code-generator-ia32.cc",
         "patchSetId": 13
@@ -70,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "b19ac862_a1557efe",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2106,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-05-24T20:09:32Z",
+      "side": 1,
+      "message": "Agreed. Done.",
+      "parentUuid": "ce5fab32_88b84259",
+      "revId": "322bb321f8efa629a1301762fa3914ff6b136712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "085f8a7a_09cbb82e",
         "filename": "src/ia32/assembler-ia32.cc",
         "patchSetId": 13
@@ -84,6 +120,24 @@
       "revId": "322bb321f8efa629a1301762fa3914ff6b136712",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bab5901_d6a0d3c2",
+        "filename": "src/ia32/assembler-ia32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2748,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-05-24T20:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "085f8a7a_09cbb82e",
+      "revId": "322bb321f8efa629a1301762fa3914ff6b136712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
