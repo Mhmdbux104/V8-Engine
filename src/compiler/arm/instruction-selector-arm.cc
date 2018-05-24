@@ -2518,7 +2518,11 @@ void InstructionSelector::VisitS8x16Shuffle(Node* node) {
   Node* input0 = node->InputAt(0);
   Node* input1 = node->InputAt(1);
   uint8_t offset;
-  if (TryMatchConcat(shuffle, mask, &offset)) {
+  bool source0_first;
+  if (TryMatchConcat(shuffle, mask, &offset, &source0_first)) {
+    if (!source0_first) {
+      std::swap(input0, input1);
+    }
     Emit(kArmS8x16Concat, g.DefineAsRegister(node), g.UseRegister(input0),
          g.UseRegister(input1), g.UseImmediate(offset));
     return;

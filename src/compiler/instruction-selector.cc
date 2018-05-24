@@ -2873,23 +2873,43 @@ bool InstructionSelector::TryMatch32x4Shuffle(const uint8_t* shuffle,
 }
 
 // static
-bool InstructionSelector::TryMatchConcat(const uint8_t* shuffle, uint8_t mask,
-                                         uint8_t* vext) {
-  uint8_t start = shuffle[0];
-  int i = 1;
-  for (; i < 16 - start; ++i) {
-    if ((shuffle[i] & mask) != ((shuffle[i - 1] + 1) & mask)) return false;
+bool InstructionSelector::TryMatch16x8Shuffle(const uint8_t* shuffle,
+                                              uint8_t* shuffle16x8) {
+  for (int i = 0; i < 8; ++i) {
+    if (shuffle[i * 2] % 2 != 0) return false;
+    for (int j = 1; j < 2; ++j) {
+      if (shuffle[i * 2 + j] - shuffle[i * 2 + j - 1] != 1) return false;
+    }
+    shuffle16x8[i] = shuffle[i * 2] / 2;
   }
-  uint8_t wrap = 16;
-  for (; i < 16; ++i, ++wrap) {
-    if ((shuffle[i] & mask) != (wrap & mask)) return false;
-  }
-  *vext = start;
   return true;
 }
 
-// Canonicalize shuffles to make pattern matching simpler. Returns a mask that
-// will ignore the high bit of indices in some cases.
+// static
+bool InstructionSelector::TryMatchConcat(const uint8_t* shuffle, uint8_t mask,
+                                         uint8_t* offset, bool* source0_first) {
+  static const uint8_t kLanes = 16;
+  static const uint8_t kLaneMask = kLanes - 1;
+  // A successful match is an ascending sequence of indices, modulo |mask|.
+  uint8_t start = shuffle[0];
+  for (int i = 1; i < kLanes; ++i) {
+    uint8_t required = (shuffle[i - 1] + 1) & mask;
+    uint8_t actual = shuffle[i] & mask;
+    if (required != actual) return false;
+  }
+  *offset = start & kLaneMask;
+  *source0_first = (start < kLanes);
+  return true;
+}
+
+// static
+bool InstructionSelector::TryMatchBlend(const uint8_t* shuffle, uint8_t mask) {
+  for (int i = 0; i < 16; ++i) {
+    if ((shuffle[i] & 0xF) != i) return false;
+  }
+  return true;
+}
+
 uint8_t InstructionSelector::CanonicalizeShuffle(Node* node) {
   static const int kMaxLaneIndex = 15;
   static const int kMaxShuffleIndex = 31;
@@ -2906,7 +2926,7 @@ uint8_t InstructionSelector::CanonicalizeShuffle(Node* node) {
     bool src0_is_used = false;
     bool src1_is_used = false;
     for (int i = 0; i < 16; ++i) {
-      if (shuffle[i] < 16) {
+      if (shuffle[i] <= kMaxLaneIndex) {
         src0_is_used = true;
       } else {
         src1_is_used = true;
