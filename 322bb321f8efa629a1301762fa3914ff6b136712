@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83617a6a_c66d4a1f",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3175,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-05-24T12:46:50Z",
+      "side": 1,
+      "message": "Maybe we don\u0027t need DCHECK on dst\u003dsrc0, and src0 doesn\u0027t have to be a register, because \"pshufd xmm1, xmm2/m128, imm8\" doesn\u0027t require so. We may also modify the output definition in instruction selector.",
+      "revId": "322bb321f8efa629a1301762fa3914ff6b136712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eced057d_e66b9858",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3180,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-05-24T12:46:50Z",
+      "side": 1,
+      "message": "Similar to above.",
+      "revId": "322bb321f8efa629a1301762fa3914ff6b136712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ae70b11_bb59851b",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3193,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-05-24T12:46:50Z",
+      "side": 1,
+      "message": "Similar to above.",
+      "revId": "322bb321f8efa629a1301762fa3914ff6b136712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce5fab32_88b84259",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2106,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-05-24T12:46:50Z",
+      "side": 1,
+      "message": "Shall we try to match here first before trying to match 16x8BlendedShuffle since it\u0027s faster? For example, in current order, [4,5,6,7, 0,1,2,3, 12,13,14,15, 8,9,10,11] will be matched to kIA32S16x8ShuffleBlend before it can be actually matched to kIA32S32x4Swizzle.\nI think it better to match patterns according to the order of their implementation complexity.",
+      "revId": "322bb321f8efa629a1301762fa3914ff6b136712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "085f8a7a_09cbb82e",
+        "filename": "src/ia32/assembler-ia32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2748,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-05-24T12:46:50Z",
+      "side": 1,
+      "message": "I think it should be SSSE3 instead of SSE3. Same on following \"SSE3\" with palignr",
+      "revId": "322bb321f8efa629a1301762fa3914ff6b136712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
