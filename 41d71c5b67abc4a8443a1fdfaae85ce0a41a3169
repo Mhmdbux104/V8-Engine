@@ -22,6 +22,30 @@
       "revId": "41d71c5b67abc4a8443a1fdfaae85ce0a41a3169",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f369ba6b_796728d6",
+        "filename": "test/mjsunit/compiler/alloc-number.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-05-24T12:34:06Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "32409def_6cfb82a8",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 8
+      },
+      "revId": "41d71c5b67abc4a8443a1fdfaae85ce0a41a3169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
