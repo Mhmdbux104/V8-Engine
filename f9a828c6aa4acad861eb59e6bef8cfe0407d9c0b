@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a2a9a34_02a2963a",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1766,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-05-24T07:01:13Z",
+      "side": 1,
+      "message": "You can also now use the universal initializer syntax:\n\nuint32_t{a} \u003e uint32_t{b}",
+      "revId": "f9a828c6aa4acad861eb59e6bef8cfe0407d9c0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
