@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b89d6eb0_3fe1c8d8",
+        "filename": "src/builtins/builtins-data-view-gen.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-24T11:43:00Z",
+      "side": 1,
+      "message": "I don\u0027t think there is much point in making this protected. It doesn\u0027t use any private state.",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 10
+      },
+      "revId": "672914baf0b51c7bf608f2ab63ae24e9fc5f268a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e62b113_502cf5df",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-24T11:43:00Z",
+      "side": 1,
+      "message": "I\u0027m curious: Is it possible to change this to Smi?",
+      "range": {
+        "startLine": 50,
+        "startChar": 55,
+        "endLine": 50,
+        "endChar": 61
+      },
+      "revId": "672914baf0b51c7bf608f2ab63ae24e9fc5f268a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
