@@ -784,7 +784,6 @@
   # Slow tests: https://crbug.com/v8/7783
   'lexicographic-compare': [SKIP],
   'regress/regress-2185': [SKIP],
-  'regress/regress-deep-proto': [SKIP],
   'wasm/grow-memory': [SKIP],
   # This test only makes sense in release mode.
   'compiler/alloc-number': [SKIP],
