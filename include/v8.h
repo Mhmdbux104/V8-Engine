@@ -84,6 +84,7 @@ class Integer;
 class Isolate;
 template <class T>
 class Maybe;
+class MicrotaskQueue;
 class Name;
 class Number;
 class NumberObject;
@@ -6505,6 +6506,7 @@ typedef void (*PromiseRejectCallback)(PromiseRejectMessage message);
 
 // --- Microtasks Callbacks ---
 typedef void (*MicrotasksCompletedCallback)(Isolate*);
+typedef void (*MicrotasksCompletedCallbackWithData)(void* data);
 typedef void (*MicrotaskCallback)(void* data);
 
 
@@ -6517,6 +6519,65 @@ typedef void (*MicrotaskCallback)(void* data);
  */
 enum class MicrotasksPolicy { kExplicit, kScoped, kAuto };
 
+/**
+ * Represents a microtask queue.
+ */
+class V8_EXPORT MicrotaskQueue {
+ public:
+  /**
+   * Creates a new MicrotaskQueue instance.
+   */
+  static Local<MicrotaskQueue> New(Isolate* isolate);
+
+  /**
+   * Enqueues the callback to the Microtask Work Queue
+   */
+  void EnqueueMicrotask(Local<Function> function);
+
+  /**
+   * Enqueues the callback to the Microtask Work Queue
+   */
+  void EnqueueMicrotask(MicrotaskCallback, void* data);
+
+  /**
+   * Runs microtasks unless it's currently running.
+   */
+  void PerformCheckpoint();
+
+  /**
+   * Returns true while microtasks are being executed.
+   */
+  bool IsRunning();
+
+  /**
+   * Returns current depth of nested kRunMicrotasks scopes for this instance.
+   */
+  int GetCurrentDepth();
+
+  /**
+   * Adds a callback to notify the host application after microtasks were run.
+   * The callback is triggered by explicit RunMicrotasks call or automatic
+   * microtasks execution (see SetAutorunMicrotasks).
+   *
+   * Callback will trigger even if microtasks were attempted to run, but the
+   * microtasks queue was empty and no single microtask was actually executed.
+   *
+   * Executing scripts inside the callback will not re-trigger microtasks and
+   * the callback.
+   */
+  void AddMicrotasksCompletedCallback(
+      MicrotasksCompletedCallbackWithData callback, void* data);
+
+  /**
+   * Removes callback that was installed by AddMicrotasksCompletedCallback.
+   */
+  void RemoveMicrotasksCompletedCallback(
+      MicrotasksCompletedCallbackWithData callback);
+
+ private:
+  MicrotaskQueue() = delete;
+  ~MicrotaskQueue() = delete;
+};
 
 /**
  * This scope is used to control microtasks when kScopeMicrotasksInvocation
@@ -7785,7 +7846,7 @@ class V8_EXPORT Isolate {
    * but the microtasks queue was empty and no single microtask was actually
    * executed.
    *
-   * Executing scriptsinside the callback will not re-trigger microtasks and
+   * Executing scripts inside the callback will not re-trigger microtasks and
    * the callback.
    */
   void AddMicrotasksCompletedCallback(MicrotasksCompletedCallback callback);
@@ -8790,13 +8851,21 @@ class V8_EXPORT Context {
    * created by a previous call to Context::New with the same global
    * template. The state of the global object will be completely reset
    * and only object identify will remain.
+   *
+   * \param microtask_queue An optional MicrotaskQueue to be associated
+   * to the context, that is used to queue a microtask while the resulting
+   * Context is active. If it's empty, a shared instance is used.
+   * The embedder must specify the same MicrotaskQueue instance for all
+   * Contexts that potentially access each other synchronously.
    */
   static Local<Context> New(
       Isolate* isolate, ExtensionConfiguration* extensions = NULL,
       MaybeLocal<ObjectTemplate> global_template = MaybeLocal<ObjectTemplate>(),
       MaybeLocal<Value> global_object = MaybeLocal<Value>(),
       DeserializeInternalFieldsCallback internal_fields_deserializer =
-          DeserializeInternalFieldsCallback());
+          DeserializeInternalFieldsCallback(),
+      MaybeLocal<MicrotaskQueue> microtask_queue =
+          MaybeLocal<MicrotaskQueue>());
 
   /**
    * Create a new context from a (non-default) context snapshot. There
@@ -8815,14 +8884,17 @@ class V8_EXPORT Context {
    * \param extensions See v8::Context::New.
    *
    * \param global_object See v8::Context::New.
+   *
+   * \param microtask_queue See v8::Context::New.
    */
-
   static MaybeLocal<Context> FromSnapshot(
       Isolate* isolate, size_t context_snapshot_index,
       DeserializeInternalFieldsCallback embedder_fields_deserializer =
           DeserializeInternalFieldsCallback(),
       ExtensionConfiguration* extensions = nullptr,
-      MaybeLocal<Value> global_object = MaybeLocal<Value>());
+      MaybeLocal<Value> global_object = MaybeLocal<Value>(),
+      MaybeLocal<MicrotaskQueue> microtask_queue =
+          MaybeLocal<MicrotaskQueue>());
 
   /**
    * Returns an global object that isn't backed by an actual context.

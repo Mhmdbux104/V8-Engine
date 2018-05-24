@@ -415,6 +415,7 @@ bool Debug::Load() {
   Handle<Context> context = isolate_->bootstrapper()->CreateEnvironment(
       MaybeHandle<JSGlobalProxy>(), v8::Local<ObjectTemplate>(), &no_extensions,
       kFirstContextSnapshotIndex, v8::DeserializeEmbedderFieldsCallback(),
+      Handle<MicrotaskQueue>(isolate_->heap()->default_microtask_queue()),
       DEBUG_CONTEXT);
 
   // Fail if no context could be created.

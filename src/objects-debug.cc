@@ -1812,6 +1812,8 @@ void JSLocale::JSLocaleVerify() {
 }
 #endif  // V8_INTL_SUPPORT
 
+void MicrotaskQueue::MicrotaskQueueVerify() {}
+
 #endif  // VERIFY_HEAP
 
 #ifdef DEBUG
