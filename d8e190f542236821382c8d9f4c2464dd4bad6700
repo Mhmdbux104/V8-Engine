@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "206bee6b_06dbb945",
+        "filename": "src/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4020,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-24T15:49:56Z",
+      "side": 1,
+      "message": "Actually this one would be ok, since the context would never be in RO_SPACE.\n\nBut you\u0027re right in general:\nbool Value::BooleanValue() is already deprecated due to maybe versions, but there are others there that need taking care of.\n\nThere are at least two types to be mindful of:\n1) Methods that need a specific heap/isolate e.g. because they want to create a new object, check an object belongs to it.\n2) Methods that need a heap so they can get hold of an RO_SPACE root.\n\nAll (1) methods need to be converted to take an isolate.\nWe need to do something different for (2). Ultimately they can access a global variable that contains the RO_SPACE roots, but we can\u0027t do that yet because there is no one RO_SPACE root list shared between isolates.\n\nI will update my new doc to discuss this. Thanks for raising the API owners/deprecation.",
+      "parentUuid": "e78264a2_d7e8f54b",
+      "revId": "d8e190f542236821382c8d9f4c2464dd4bad6700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3e248fa_f23c02cf",
         "filename": "src/api.cc",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "bdc75d98_a6c121fc",
+        "filename": "src/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4028,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-24T15:49:56Z",
+      "side": 1,
+      "message": "I was just copying the code from Object::BooleanValue...\n\nDone.",
+      "parentUuid": "b3e248fa_f23c02cf",
+      "revId": "d8e190f542236821382c8d9f4c2464dd4bad6700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "167e0ffb_5e2417be",
         "filename": "src/objects.h",
         "patchSetId": 6
@@ -50,6 +86,24 @@
       "revId": "d8e190f542236821382c8d9f4c2464dd4bad6700",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbb41bea_131b1f7e",
+        "filename": "src/objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-24T15:49:56Z",
+      "side": 1,
+      "message": "yep. Removed",
+      "parentUuid": "167e0ffb_5e2417be",
+      "revId": "d8e190f542236821382c8d9f4c2464dd4bad6700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
