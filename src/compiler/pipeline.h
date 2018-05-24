@@ -10,6 +10,7 @@
 #include "src/globals.h"
 #include "src/objects.h"
 #include "src/objects/code.h"
+#include "src/wasm/function-body-decoder.h"
 #include "src/zone/zone-containers.h"
 
 namespace v8 {
