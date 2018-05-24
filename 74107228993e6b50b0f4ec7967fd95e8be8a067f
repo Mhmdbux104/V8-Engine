@@ -2,6 +2,329 @@
   "comments": [
     {
       "key": {
+        "uuid": "6fbe0ee9_48c3be1c",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:11:49Z",
+      "side": 1,
+      "message": "Nit: Although not part of this CL, I\u0027d prefer kStrict/kSloppy, wdyt? Fine in separate CL.",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73f5cdfa_a979a390",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:11:49Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment around this like in CSA::StoreElement.",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fbde2ae_b8df84c2",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:11:49Z",
+      "side": 1,
+      "message": "Let\u0027s be clearer about parameter naming here and in other functions: what is obj/origMap/origLength? Maybe receiver/initialReceiverMap/initialReceiverLength?",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a6fc608_29c2bf8a",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:11:49Z",
+      "side": 1,
+      "message": "Hmm, another potential use site for unchecked casts.. This bailout is unnecessary :[ Let\u0027s add a TODO.",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a0c72ef_92f13f84",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:11:49Z",
+      "side": 1,
+      "message": "Just a comment: it\u0027s pretty confusing that CSA builtin and macro calls look the same in tq.",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54442a52_9f15a9df",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:11:49Z",
+      "side": 1,
+      "message": "Please add a TODO to replace this runtime call with a fast CallCFunction call (which does not have the CEntryStub overhead).",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02bede98_3eb82b20",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:11:49Z",
+      "side": 1,
+      "message": "Hmm, I wonder if this would be better as a function pointer. We do checks on the compare function initially in A.p.sort, and there we could also set the correct function pointer for SortCompare, instead of checking comparefn in each SortCompare call.\n\nIt\u0027s also quite a bit of code to inline at each SortCompare call site. My gut feeling is to use a builtin/function pointer here.",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "406c0cfc_52fb9f6e",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:11:49Z",
+      "side": 1,
+      "message": "TODO: replace with unchecked cast.\nMight even be worth replacing this with a CSA CAST() now since it\u0027s called so often.",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d31dc9da_996cb88c",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:11:49Z",
+      "side": 1,
+      "message": "Is this EnsureFastPath prior to ToNumber(cmp(...)) needed?",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23ab86fb_4e8ac1c9",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:11:49Z",
+      "side": 1,
+      "message": "Nit: if (a.map !\u003d origMap) :)",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b98e0efb_11d8d72f",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:11:49Z",
+      "side": 1,
+      "message": "Again, since it\u0027s called so often it might be worth doing this now through CSA. I\u0027d be interested to learn if it makes a noticeable performance difference.",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db16cb26_3224e1ee",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:11:49Z",
+      "side": 1,
+      "message": "I don\u0027t remember our conclusion from back when we discussed this. Does this check correctly handle the case where we modify a holey array to contain a *real* hole, but map and length remain unchanged?",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d8c6aca_1a7a57aa",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:11:49Z",
+      "side": 1,
+      "message": "This check is duplicate work. `arguments[i]` already defaults to Undefined if i is OOB. (I remember we had the same pattern elsewhere? We can also remove it there.)",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae725027_f062fdc4",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:11:49Z",
+      "side": 1,
+      "message": "q: would it be possible to move this check inside the JSArray path below? Then we could avoid the GetProperty call.",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1745e0ac_dcb62cb8",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:11:49Z",
+      "side": 1,
+      "message": "Can we skip this for packed arrays?",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eba715cd_1a1f009b",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:11:49Z",
+      "side": 1,
+      "message": "Let\u0027s add something like IsDoubleElementsKind.",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69045b55_33d5c7b4",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:11:49Z",
+      "side": 1,
+      "message": "TODO: Unchecked cast",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce77f513_2fa59ae1",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:11:49Z",
+      "side": 1,
+      "message": "Nit: Maybe make the convert implicit :)",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe9154a7_e37b28cc",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T09:11:49Z",
+      "side": 1,
+      "message": "In my understanding these should be casts, not converts.",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4a9110e_042e61b8",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 3
