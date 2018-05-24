@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf09cc15_e1ef52ab",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-24T16:19:03Z",
+      "side": 1,
+      "message": "We are actively trying to make/keep the WebAssembly compilation job independent of the Isolate. I am not a huge fan of adding Isolate field to the CommonOperatorReducer. See for example the following CL that removed the dependency on JSGraph from this job:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/1047609\n\nI understand that implicitly the reducer could already reach the Isolate through embedded heap objects, but WebAssembly graphs (almost) don\u0027t contain references to heap objects and we are actively working on removing the last ones. I\u0027d rather not make this dependency explicit, because for WebAssembly this dependency should not exist in the first place.",
+      "range": {
+        "startLine": 983,
+        "startChar": 41,
+        "endLine": 983,
+        "endChar": 56
+      },
+      "revId": "2e26db06cc43c96da57b371344dad3ac056fc000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c318fc52_6b438bde",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-24T16:19:03Z",
+      "side": 1,
+      "message": "This phase runs off the main thread. The reducer is not allowed to touch/inspect the heap in this phase. It seems a bit fishy that we are adding this dependency when any actual heap dereference in this phase could indicate a potential bug.",
+      "range": {
+        "startLine": 1363,
+        "startChar": 41,
+        "endLine": 1363,
+        "endChar": 56
+      },
+      "revId": "2e26db06cc43c96da57b371344dad3ac056fc000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4faed2d1_e101ae73",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1434,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-24T16:19:03Z",
+      "side": 1,
+      "message": "Likewise, runs off the main thread.",
+      "range": {
+        "startLine": 1434,
+        "startChar": 43,
+        "endLine": 1434,
+        "endChar": 58
+      },
+      "revId": "2e26db06cc43c96da57b371344dad3ac056fc000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8366fc2e_dcbf244c",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-24T16:19:03Z",
+      "side": 1,
+      "message": "Likewise, runs off the main thread.",
+      "range": {
+        "startLine": 1472,
+        "startChar": 41,
+        "endLine": 1472,
+        "endChar": 56
+      },
+      "revId": "2e26db06cc43c96da57b371344dad3ac056fc000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f7e8f07_2292423d",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-24T16:19:03Z",
+      "side": 1,
+      "message": "Likewise, runs off the main thread.",
+      "range": {
+        "startLine": 1524,
+        "startChar": 41,
+        "endLine": 1524,
+        "endChar": 56
+      },
+      "revId": "2e26db06cc43c96da57b371344dad3ac056fc000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
