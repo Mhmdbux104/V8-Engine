@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "873e9469_26acaee6",
+        "filename": "src/builtins/builtins-data-view-gen.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-05-24T12:23:18Z",
+      "side": 1,
+      "message": "I put it that way to mirror builtins-typed-array-gen.h, but I can also set it to public.",
+      "parentUuid": "b89d6eb0_3fe1c8d8",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 10
+      },
+      "revId": "672914baf0b51c7bf608f2ab63ae24e9fc5f268a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e62b113_502cf5df",
         "filename": "src/builtins/data-view.tq",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-24T11:43:00Z",
       "side": 1,
       "message": "I\u0027m curious: Is it possible to change this to Smi?",
+      "range": {
+        "startLine": 50,
+        "startChar": 55,
+        "endLine": 50,
+        "endChar": 61
+      },
+      "revId": "672914baf0b51c7bf608f2ab63ae24e9fc5f268a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff136d55_3830e901",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-05-24T12:23:18Z",
+      "side": 1,
+      "message": "I\u0027m not sure, the standard says that this offset is actually an \"integer index\" so it has to be able to go up to 2^53-1?\nAccording to https://tc39.github.io/ecma262/#integer-index",
+      "parentUuid": "4e62b113_502cf5df",
       "range": {
         "startLine": 50,
         "startChar": 55,
