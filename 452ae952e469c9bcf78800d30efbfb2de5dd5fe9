@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99b5869a_ded7a320",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-24T08:21:46Z",
+      "side": 1,
+      "message": "nit: how \u0027bout an accessor ScopeInfo::SlotCount or something.",
+      "revId": "452ae952e469c9bcf78800d30efbfb2de5dd5fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5854bc30_fa4bfcb2",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-24T08:21:46Z",
+      "side": 1,
+      "message": "Even though you\u0027ll catch this further down:\n\n  DCHECK_IMPLIES(context_allocate_receiver, 1 \u003c\u003d context_local_count);",
+      "revId": "452ae952e469c9bcf78800d30efbfb2de5dd5fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cac193b_9829d49c",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-24T08:21:46Z",
+      "side": 1,
+      "message": "nit: move comment to line 430.",
+      "revId": "452ae952e469c9bcf78800d30efbfb2de5dd5fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6714556_57a3854f",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-24T08:21:46Z",
+      "side": 1,
+      "message": "nit: probably better to move this inside the if (context_allocate_receiver) branch below.",
+      "revId": "452ae952e469c9bcf78800d30efbfb2de5dd5fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc5124e1_ac979ff2",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-24T08:21:46Z",
+      "side": 1,
+      "message": "nit: -{+ 0} :P",
+      "revId": "452ae952e469c9bcf78800d30efbfb2de5dd5fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
