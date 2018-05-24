@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e78264a2_d7e8f54b",
+        "filename": "src/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4020,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T15:09:52Z",
+      "side": 1,
+      "message": "At some point we\u0027d have to deprecate all affected API functions and create new ones that add an Isolate argument, right? Did you have a chance to chat with API owners about that?",
+      "revId": "d8e190f542236821382c8d9f4c2464dd4bad6700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3e248fa_f23c02cf",
+        "filename": "src/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4028,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T15:09:52Z",
+      "side": 1,
+      "message": "Unrelated to this CL, but it\u0027s simpler to compare `*obj \u003d\u003d Smi::kZero`.",
+      "revId": "d8e190f542236821382c8d9f4c2464dd4bad6700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "167e0ffb_5e2417be",
+        "filename": "src/objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T15:09:52Z",
+      "side": 1,
+      "message": "Is this a leftover?",
+      "revId": "d8e190f542236821382c8d9f4c2464dd4bad6700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
