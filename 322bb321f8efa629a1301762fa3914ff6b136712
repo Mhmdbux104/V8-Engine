@@ -106,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "ad00c063_d4e943b4",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2106,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-05-24T20:24:47Z",
+      "side": 1,
+      "message": "I reorganized the pattern detection code - now there\u0027s a platform-independent TryMatchBlend predicate function, and I also renamed the helpers to make imm8 masks.",
+      "parentUuid": "b19ac862_a1557efe",
+      "revId": "322bb321f8efa629a1301762fa3914ff6b136712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "085f8a7a_09cbb82e",
         "filename": "src/ia32/assembler-ia32.cc",
         "patchSetId": 13
