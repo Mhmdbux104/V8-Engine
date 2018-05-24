@@ -4,7 +4,7 @@
 
 module array {
   macro FastArraySplice(
-      context: Context, args: Arguments, o: Object,
+      context: Context, args: constexpr Arguments, o: Object,
       originalLengthNumber: Number, actualStartNumber: Number, insertCount: Smi,
       actualDeleteCountNumber: Number): Object
   labels Bailout {
