@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32409def_6cfb82a8",
+        "filename": "test/mjsunit/compiler/alloc-number.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-05-24T00:40:49Z",
+      "side": 0,
+      "message": "You could add\n  // Flags: --max_semi_spac_size\u003d1 --max_old_space_size\u003dXX\nif you want to keep them.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 8
+      },
+      "revId": "41d71c5b67abc4a8443a1fdfaae85ce0a41a3169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
