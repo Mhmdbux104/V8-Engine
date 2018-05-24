@@ -12,7 +12,12 @@ namespace compiler {
 
 void NodeOrigin::PrintJson(std::ostream& out) const {
   out << "{ ";
-  out << "\"nodeId\" : " << created_from();
+  if (origin_kind_ == NodeOrigin::kGraphNode) {
+    out << "\"nodeId\" : ";
+  } else {
+    out << "\"bytecodePosition\" : ";
+  }
+  out << created_from();
   out << ", \"reducer\" : \"" << reducer_name() << "\"";
   out << ", \"phase\" : \"" << phase_name() << "\"";
   out << "}";
