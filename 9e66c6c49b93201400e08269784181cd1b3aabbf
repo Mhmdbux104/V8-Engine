@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8ece64eb_46b0e4fa",
+        "filename": "src/profiler/cpu-profiler-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-24T09:34:28Z",
+      "side": 1,
+      "message": "I am not 100% sure. It doesn\u0027t crash on any tests/benchmarks with a CHECK there. I\u0027d prefer to leave the null check for now, as a DCHECK would basically be a CHECK here because we dereference the pointer",
+      "parentUuid": "3ca04e0a_c598fff8",
+      "revId": "9e66c6c49b93201400e08269784181cd1b3aabbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f268dba3_b2e74efe",
         "filename": "src/profiler/cpu-profiler-inl.h",
         "patchSetId": 11
@@ -33,6 +51,24 @@
       "revId": "9e66c6c49b93201400e08269784181cd1b3aabbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5477c659_8c220ab9",
+        "filename": "src/profiler/cpu-profiler-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-24T09:34:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f268dba3_b2e74efe",
+      "revId": "9e66c6c49b93201400e08269784181cd1b3aabbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7482f80b_77fe43aa",
+        "filename": "src/profiler/cpu-profiler-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-24T09:34:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f9ff5c3_a4c0aaae",
+      "revId": "9e66c6c49b93201400e08269784181cd1b3aabbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d19cadfe_ec746aab",
         "filename": "src/profiler/cpu-profiler-inl.h",
         "patchSetId": 11
@@ -67,6 +121,24 @@
       "revId": "9e66c6c49b93201400e08269784181cd1b3aabbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "961bb62a_e4b94037",
+        "filename": "src/profiler/cpu-profiler-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-24T09:34:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d19cadfe_ec746aab",
+      "revId": "9e66c6c49b93201400e08269784181cd1b3aabbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "80ff43de_7707b9cb",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-24T09:34:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63921033_83ce7768",
+      "revId": "9e66c6c49b93201400e08269784181cd1b3aabbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f96a198a_9ab36a95",
         "filename": "src/profiler/profile-generator.h",
         "patchSetId": 11
@@ -101,6 +191,24 @@
       "revId": "9e66c6c49b93201400e08269784181cd1b3aabbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce1e7c7b_d90c7a0b",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-05-24T09:34:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f96a198a_9ab36a95",
+      "revId": "9e66c6c49b93201400e08269784181cd1b3aabbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
