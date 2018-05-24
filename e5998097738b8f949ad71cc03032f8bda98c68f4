@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "684a5f0b_6f951e8c",
+        "filename": "src/builtins/builtins-typed-array-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-24T08:16:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8940a1ef_9ca354f8",
+      "revId": "e5998097738b8f949ad71cc03032f8bda98c68f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d19f4dc_23587a14",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "e5998097738b8f949ad71cc03032f8bda98c68f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ca3a30d_4be8c63f",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-24T08:16:03Z",
+      "side": 1,
+      "message": "Ack, currently Torque does not see module internal macros (Even if the test has the same module). I will probably fix that in torque first, and use KindForArrayType as a test case.",
+      "parentUuid": "9d19f4dc_23587a14",
+      "revId": "e5998097738b8f949ad71cc03032f8bda98c68f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5c359c9a_a5e52ecd",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-24T08:16:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc2b138f_cf9f350e",
+      "revId": "e5998097738b8f949ad71cc03032f8bda98c68f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e3a480b_d9f7e8e7",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "e5998097738b8f949ad71cc03032f8bda98c68f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76157ff0_8defea47",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-24T08:16:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e3a480b_d9f7e8e7",
+      "revId": "e5998097738b8f949ad71cc03032f8bda98c68f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
