@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2ec04fa_90facda3",
+        "filename": "src/arm/code-stubs-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-24T13:37:44Z",
+      "side": 1,
+      "message": "DirectCEntryStub should also move to builtins at some point. Until then we need this indirection :{",
+      "revId": "dbebdb66d9531b5b171ec793323dc96e0ef2ccf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
