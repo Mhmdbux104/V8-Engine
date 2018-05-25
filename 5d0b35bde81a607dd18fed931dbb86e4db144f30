@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ef13c785_256b76d9",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-25T10:19:36Z",
+      "side": 1,
+      "message": "I don\u0027t think so, location contains\n\n    SLOW_DCHECK(location_ \u003d\u003d nullptr ||\n                IsDereferenceAllowed(INCLUDE_DEFERRED_CHECK));\n\nWorking around disallowed dereferences is the purpose of this function (same as IsRootHandle).",
+      "parentUuid": "2564639d_c2e75238",
+      "range": {
+        "startLine": 203,
+        "startChar": 35,
+        "endLine": 203,
+        "endChar": 69
+      },
+      "revId": "5d0b35bde81a607dd18fed931dbb86e4db144f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c175c6ba_a3577841",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 3
