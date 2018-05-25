@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0977c1c_c232cd22",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-25T16:05:39Z",
+      "side": 1,
+      "message": "nit: How about \"WASM_SELECT_COUNTER\" or \"SELECT_WASM_COUNTER\" to avoid name clashes?",
+      "range": {
+        "startLine": 131,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 22
+      },
+      "revId": "cac3d4fe784b04db32a427c276f28584d0092159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
