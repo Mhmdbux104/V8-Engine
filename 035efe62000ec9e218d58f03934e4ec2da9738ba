@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19db0c51_464b3441",
+        "filename": "src/compiler/node-origin-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-05-25T07:59:27Z",
+      "side": 1,
+      "message": "I\u0027d prefer a switch case here, to get warnings if more values are added.",
+      "revId": "035efe62000ec9e218d58f03934e4ec2da9738ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
