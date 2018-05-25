@@ -806,9 +806,9 @@ Call::CallType Call::GetCallType() const {
     if (proxy->var()->IsUnallocated()) {
       return GLOBAL_CALL;
     } else if (proxy->var()->IsLookupSlot()) {
-      // Calls going through 'with' always use DYNAMIC rather than DYNAMIC_LOCAL
-      // or DYNAMIC_GLOBAL.
-      return proxy->var()->mode() == DYNAMIC ? WITH_CALL : OTHER_CALL;
+      // Calls going through 'with' always use kDynamic rather than
+      // kDynamicLocal or kDynamicGlobal.
+      return proxy->var()->mode() == kDynamic ? WITH_CALL : OTHER_CALL;
     }
   }
 
