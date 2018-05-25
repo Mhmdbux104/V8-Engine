@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2564639d_c2e75238",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-25T09:06:37Z",
+      "side": 1,
+      "message": "nit: Can we use \"code.location()\" instead, to avoid the bit_cast?",
+      "range": {
+        "startLine": 203,
+        "startChar": 35,
+        "endLine": 203,
+        "endChar": 69
+      },
+      "revId": "5d0b35bde81a607dd18fed931dbb86e4db144f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c175c6ba_a3577841",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 3
@@ -16,6 +39,24 @@
       "revId": "5d0b35bde81a607dd18fed931dbb86e4db144f30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc56c984_a3047439",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-25T09:06:37Z",
+      "side": 1,
+      "message": "Ack. Agreed, since the target in this case is a process-wide value (i.e. independent of the Isolate), it is fine to embedd it into {WasmCode} objects for now. We will only later work towards making those objects fully position-independent. For now Isolate-independent is totally fine.",
+      "parentUuid": "c175c6ba_a3577841",
+      "revId": "5d0b35bde81a607dd18fed931dbb86e4db144f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
