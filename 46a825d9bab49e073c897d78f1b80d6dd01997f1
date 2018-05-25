@@ -16,6 +16,24 @@
       "revId": "46a825d9bab49e073c897d78f1b80d6dd01997f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3644705_9ce4aa59",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-25T07:16:52Z",
+      "side": 1,
+      "message": "Did the version suggested by ulan@ (kData1Offset + kPointerSize instead of kData2Offset).",
+      "parentUuid": "00722d0e_90e2904e",
+      "revId": "46a825d9bab49e073c897d78f1b80d6dd01997f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

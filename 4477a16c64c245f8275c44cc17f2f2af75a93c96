@@ -69,6 +69,30 @@
       "revId": "4477a16c64c245f8275c44cc17f2f2af75a93c96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6af69f2_b5c84fc8",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-25T07:16:52Z",
+      "side": 1,
+      "message": "Done (except the modifications required by the bugfix (kSmiHandlerOffset instead of kValidityCelloffset).\n\n    static_assert(kSmiHandlerOffset \u003c kData1Offset,\n                  \"Field order must be in sync with this iteration code\");\n    static_assert(kData1Offset \u003c kSizeWithData1,\n                  \"Field order must be in sync with this iteration code\");\n\n(Though, the latter assert doesn\u0027t strictly belong here...)",
+      "parentUuid": "b6a37102_bc16f47c",
+      "range": {
+        "startLine": 544,
+        "startChar": 8,
+        "endLine": 547,
+        "endChar": 9
+      },
+      "revId": "4477a16c64c245f8275c44cc17f2f2af75a93c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
