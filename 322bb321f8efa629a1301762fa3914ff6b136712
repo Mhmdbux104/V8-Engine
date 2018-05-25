@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "67b42fca_9f5bdc32",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3175,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-05-25T02:40:57Z",
+      "side": 1,
+      "message": "Actually we don\u0027t need to move src0 to dst. Pshufd only has dst and src0 and they can be distinct, dst isn\u0027t one of the source registers. \npshufd is different from instructions like pblendw in IA32S16x8Blend. For pblendw, dst also serves as a source register (src0).\n\nBy the way, we can avoid DefineSameAsFirst when AVX is enabled if we split IA32S16x8Blend to SSES16x8Blend and AVXS16x8Blend. In my understanding, it may avoid unnecessary register move in register allocation when the first source register needs to be preserved, but it will add more implementation complexity. It depends on your decision.",
+      "parentUuid": "4d9914ca_c19011bd",
+      "revId": "322bb321f8efa629a1301762fa3914ff6b136712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eced057d_e66b9858",
         "filename": "src/compiler/ia32/code-generator-ia32.cc",
         "patchSetId": 13

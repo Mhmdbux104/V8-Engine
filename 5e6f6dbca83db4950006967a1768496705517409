@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97820515_e7c73698",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2134,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-05-25T02:40:57Z",
+      "side": 1,
+      "message": "Can we use \"if (mask \u003d\u003d kMaxShuffleIndex) {\" and delete the DCHECK_EQ?",
+      "revId": "5e6f6dbca83db4950006967a1768496705517409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cc8d6a1_f0d113e6",
+        "filename": "src/compiler/instruction-selector.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2905,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-05-25T02:40:57Z",
+      "side": 1,
+      "message": "Why do we need mask here?",
+      "revId": "5e6f6dbca83db4950006967a1768496705517409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
