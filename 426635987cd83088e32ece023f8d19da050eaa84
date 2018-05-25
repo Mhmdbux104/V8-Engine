@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6586eba3_c4abf768",
+        "filename": "src/compiler/node-origin-table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-25T14:10:46Z",
+      "side": 1,
+      "message": "nit: Can sit with the other accessors 8 lines above for readability.",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "revId": "426635987cd83088e32ece023f8d19da050eaa84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "965f150c_876e0c0e",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-25T14:10:46Z",
+      "side": 1,
+      "message": "I think we need to remove the decorator a little bit earlier, because otherwise the nodes created bu the above reducers (i.e. used with FLAG_wasm_opt) would all be decorated too.",
+      "range": {
+        "startLine": 1005,
+        "startChar": 0,
+        "endLine": 1007,
+        "endChar": 3
+      },
+      "revId": "426635987cd83088e32ece023f8d19da050eaa84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
