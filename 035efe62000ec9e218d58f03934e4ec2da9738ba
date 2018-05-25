@@ -16,6 +16,24 @@
       "revId": "035efe62000ec9e218d58f03934e4ec2da9738ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac093007_9c354100",
+        "filename": "src/compiler/node-origin-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-05-25T12:32:34Z",
+      "side": 1,
+      "message": "Good idea, done!",
+      "parentUuid": "19db0c51_464b3441",
+      "revId": "035efe62000ec9e218d58f03934e4ec2da9738ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
