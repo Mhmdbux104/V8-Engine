@@ -429,7 +429,7 @@ void ArrayConstructorStub::Generate(MacroAssembler* masm) {
   // Only look at the lower 16 bits of the transition info.
   __ movp(rdx, FieldOperand(
                    rbx, AllocationSite::kTransitionInfoOrBoilerplateOffset));
-  __ SmiToInteger32(rdx, rdx);
+  __ SmiUntag(rdx, rdx);
   STATIC_ASSERT(AllocationSite::ElementsKindBits::kShift == 0);
   __ andp(rdx, Immediate(AllocationSite::ElementsKindBits::kMask));
   GenerateDispatchToArrayStub(masm, DONT_OVERRIDE);
