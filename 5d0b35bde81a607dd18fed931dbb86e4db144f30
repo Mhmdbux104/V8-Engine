@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c175c6ba_a3577841",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-25T07:06:46Z",
+      "side": 1,
+      "message": "Michi, fyi. This omission caused crashes in later stub-to-builtin conversion CLs. Inlined off-heap trampolines load the absolute target address into a register and call/jump to it. \n\nI *think* that should be fine in WasmCode, but can you confirm? Is WasmCode shared cross-process with a possibly different .text location?",
+      "revId": "5d0b35bde81a607dd18fed931dbb86e4db144f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
