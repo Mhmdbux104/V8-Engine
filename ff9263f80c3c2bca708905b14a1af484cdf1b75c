@@ -16,6 +16,29 @@
       "revId": "ff9263f80c3c2bca708905b14a1af484cdf1b75c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95034f3a_b0eb5030",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-25T15:44:21Z",
+      "side": 1,
+      "message": "We could pass {nullptr} here (i.e. only in this one WebAssembly case) to make sure that at least the WebAssembly compilation job is independent of the Isolate.",
+      "range": {
+        "startLine": 984,
+        "startChar": 41,
+        "endLine": 984,
+        "endChar": 56
+      },
+      "revId": "ff9263f80c3c2bca708905b14a1af484cdf1b75c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
