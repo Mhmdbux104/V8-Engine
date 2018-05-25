@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "259fa38e_17264fd8",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-25T10:17:44Z",
+      "side": 1,
+      "message": "As discussed offline, the reducer is already reaching the Isolate through embedded heap objects as it calls BooleanValue which previously called GetIsolate.\n\nMy change makes this explicit. This is potentially a bug in the CommonOperatorReducer which could for instance find that the memory heap changes while it\u0027s accessing it.\n\nI\u0027ve added a TODO at the declaration of isolate_ in CommonOperatorReducer saying to remove this field as well as a comment it should not be used without great care.",
+      "parentUuid": "bf09cc15_e1ef52ab",
+      "range": {
+        "startLine": 983,
+        "startChar": 41,
+        "endLine": 983,
+        "endChar": 56
+      },
+      "revId": "2e26db06cc43c96da57b371344dad3ac056fc000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c318fc52_6b438bde",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "2e26db06cc43c96da57b371344dad3ac056fc000",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69489c7b_24c16bf1",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-25T10:17:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c318fc52_6b438bde",
+      "range": {
+        "startLine": 1363,
+        "startChar": 41,
+        "endLine": 1363,
+        "endChar": 56
+      },
+      "revId": "2e26db06cc43c96da57b371344dad3ac056fc000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "21dd0792_1620b401",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1434,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-25T10:17:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4faed2d1_e101ae73",
+      "range": {
+        "startLine": 1434,
+        "startChar": 43,
+        "endLine": 1434,
+        "endChar": 58
+      },
+      "revId": "2e26db06cc43c96da57b371344dad3ac056fc000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8366fc2e_dcbf244c",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 7
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "5dfb7b09_b95ce5e2",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-25T10:17:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8366fc2e_dcbf244c",
+      "range": {
+        "startLine": 1472,
+        "startChar": 41,
+        "endLine": 1472,
+        "endChar": 56
+      },
+      "revId": "2e26db06cc43c96da57b371344dad3ac056fc000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f7e8f07_2292423d",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 7
@@ -114,6 +210,30 @@
       "revId": "2e26db06cc43c96da57b371344dad3ac056fc000",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36b5fe9b_1028e258",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-25T10:17:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1f7e8f07_2292423d",
+      "range": {
+        "startLine": 1524,
+        "startChar": 41,
+        "endLine": 1524,
+        "endChar": 56
+      },
+      "revId": "2e26db06cc43c96da57b371344dad3ac056fc000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
