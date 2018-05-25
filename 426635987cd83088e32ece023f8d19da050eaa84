@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2065ad64_bd9f1f90",
+        "filename": "src/compiler/node-origin-table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-05-25T14:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6586eba3_c4abf768",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "revId": "426635987cd83088e32ece023f8d19da050eaa84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "965f150c_876e0c0e",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "426635987cd83088e32ece023f8d19da050eaa84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e42c4f8_3cfcb314",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-05-25T14:19:43Z",
+      "side": 1,
+      "message": "Actually this is correct. This removes the decorator that tracks node origins based on what node they were created from. The removal was missing in the wasm pipeline (only was removed in the normal pipeline) so I added it. It is independent of bytecode positions.",
+      "parentUuid": "965f150c_876e0c0e",
+      "range": {
+        "startLine": 1005,
+        "startChar": 0,
+        "endLine": 1007,
+        "endChar": 3
+      },
+      "revId": "426635987cd83088e32ece023f8d19da050eaa84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
