@@ -22,6 +22,30 @@
       "revId": "65eefdb83fed74e48545d4ef94c087bbd3260beb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d59bf276_94b8a353",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-05-25T14:43:17Z",
+      "side": 1,
+      "message": "Well, if we do not expect it to be negative I prefer unsigned - because an underflow would be a bug. Changed it back to intptr_t. Done.",
+      "parentUuid": "9b532dbe_0c657a8a",
+      "range": {
+        "startLine": 1265,
+        "startChar": 16,
+        "endLine": 1265,
+        "endChar": 28
+      },
+      "revId": "65eefdb83fed74e48545d4ef94c087bbd3260beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
