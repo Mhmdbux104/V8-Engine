@@ -18,8 +18,8 @@ class GraphView extends View {
   constructor(id, broker, showPhaseByName) {
     super(id);
     var graph = this;
-    this.showPhaseByName = showPhaseByName
-
+    this.showPhaseByName = showPhaseByName;
+    this.divElement = d3.select(this.divNode);
     var svg = this.divElement.append("svg").attr('version', '1.1')
       .attr("width", "100%")
       .attr("height", "100%");
@@ -480,8 +480,8 @@ class GraphView extends View {
     graph.toggleTypes();
   }
 
-  searchInputAction(graph, searchBar) {
-    if (d3.event.keyCode == 13) {
+  searchInputAction(graph, searchBar, e:KeyboardEvent) {
+    if (e.keyCode == 13) {
       graph.selectionHandler.clear();
       var query = searchBar.value;
       window.sessionStorage.setItem("lastSearch", query);
@@ -497,8 +497,8 @@ class GraphView extends View {
 
       const selection = graph.nodes.filter(
         function (n, i) {
-          if ((d3.event.ctrlKey || n.visible) && filterFunction(n)) {
-            if (d3.event.ctrlKey) n.visible = true;
+          if ((e.ctrlKey || n.visible) && filterFunction(n)) {
+            if (e.ctrlKey) n.visible = true;
             return true;
           }
           return false;
@@ -510,7 +510,7 @@ class GraphView extends View {
       searchBar.blur();
       graph.viewSelection();
     }
-    d3.event.stopPropagation();
+    e.stopPropagation();
   }
 
   svgMouseDown() {

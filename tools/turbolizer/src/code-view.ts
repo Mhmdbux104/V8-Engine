@@ -4,13 +4,21 @@
 
 "use strict";
 
+enum CodeMode {
+  MAIN_SOURCE = "main function",
+  INLINED_SOURCE = "inlined function"
+};
+
 class CodeView extends View {
-  static get MAIN_SOURCE() {
-    return "main function";
-  }
-  static get INLINED_SOURCE() {
-    return "inlined function";
-  }
+  broker: SelectionBroker;
+  source: Source;
+  sourceResolver: SourceResolver;
+  codeMode: CodeMode;
+  lineToSourcePositions: Map<string, SourcePosition>;
+  sourcePositionToHtmlElement: Map<string, HTMLElement>;
+  showAdditionalInliningPosition: boolean;
+  selectionHandler: SelectionHandler;
+  selection: Selection;
 
   createViewElement() {
     const sourceContainer = document.createElement("div");
@@ -18,10 +26,9 @@ class CodeView extends View {
     return sourceContainer;
   }
 
-  constructor(parentId, broker, sourceResolver, sourceFunction, codeMode) {
+  constructor(parentId, broker, sourceResolver, sourceFunction, codeMode: CodeMode) {
     super(parentId);
     let view = this;
-    view.mouseDown = false;
     view.broker = broker;
     view.source = null;
     view.sourceResolver = sourceResolver;
@@ -85,11 +92,11 @@ class CodeView extends View {
   }
 
   getHtmlElementForSourcePosition(sourcePosition) {
-    const key = sourcePositionToStringKey(lineNumber);
+    const key = sourcePositionToStringKey(sourcePosition);
     return this.sourcePositionToHtmlElement.get(key);
   }
 
-  updateSelection(scrollIntoView) {
+  updateSelection(scrollIntoView?: boolean) : void {
     const mkVisible = new ViewElements(this.divNode.parentNode);
     for (const [sp, el] of this.sourcePositionToHtmlElement.entries()) {
       const isSelected = this.selection.isKeySelected(sp);
@@ -138,7 +145,7 @@ class CodeView extends View {
     const sourceText = source.sourceText;
     if (!sourceText) return;
     const sourceContainer = view.divNode;
-    if (this.codeMode == CodeView.MAIN_SOURCE) {
+    if (this.codeMode == CodeMode.MAIN_SOURCE) {
       sourceContainer.classList.add("main-source");
     } else {
       sourceContainer.classList.add("inlined-source");
