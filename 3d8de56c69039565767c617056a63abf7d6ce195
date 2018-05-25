@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14d8dc75_2c7071d9",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-25T07:12:25Z",
+      "side": 1,
+      "message": "Should we reduce cognitive load \u0026 rename this to \u0027HasPropertyLookupMode\u0027? :)",
+      "revId": "3d8de56c69039565767c617056a63abf7d6ce195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1b2bbc8_d0f5c5a6",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-25T07:12:25Z",
+      "side": 1,
+      "message": "Likewise here, \u0027kInvalidArrayLength\u0027",
+      "revId": "3d8de56c69039565767c617056a63abf7d6ce195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43f52996_a5f82aef",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-25T07:12:25Z",
+      "side": 1,
+      "message": "Nit: LoadObjectField\u003cSmi\u003e",
+      "revId": "3d8de56c69039565767c617056a63abf7d6ce195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
