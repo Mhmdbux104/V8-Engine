@@ -4,11 +4,15 @@
 
 "use strict";
 
-function anyToString(x) {
+function anyToString(x:any): string {
   return "" + x;
 }
 
-class TextView extends View {
+abstract class TextView extends View {
+  selectionHandler: SelectionHandler;
+  blockSelectionHandler: BlockSelectionHandler;
+  nodeSelectionHandler: NodeSelectionHandler;
+
   constructor(id, broker, patterns) {
     super(id);
     let view = this;
@@ -146,7 +150,7 @@ class TextView extends View {
     return blockIds;
   }
 
-  updateSelection(scrollIntoView) {
+  updateSelection(scrollIntoView?: boolean) {
     if (this.divNode.parentNode == null) return;
     const mkVisible = new ViewElements(this.divNode.parentNode);
     const view = this;
