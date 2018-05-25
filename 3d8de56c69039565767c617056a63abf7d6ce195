@@ -68,6 +68,24 @@
       "revId": "3d8de56c69039565767c617056a63abf7d6ce195",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f54463cc_7e007ec1",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-25T13:01:37Z",
+      "side": 1,
+      "message": "Yep that\u0027s right, I just had the impression that LOF\u003cSmi\u003e was the new way of doing things whereas CAST(LOF) was the old, backwards-compatible way. Either lgtm though.",
+      "parentUuid": "4ddd1c13_5b9ded3c",
+      "revId": "3d8de56c69039565767c617056a63abf7d6ce195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
