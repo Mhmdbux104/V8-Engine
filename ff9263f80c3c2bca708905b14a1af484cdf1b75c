@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de86e612_d4d44e81",
+        "filename": "src/compiler/common-operator-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-05-25T15:41:45Z",
+      "side": 1,
+      "message": "Would it be possible to avoid this folding if the isolate is null? That would make this reducer more robust if the isolate is not available (e.g. for WASM...even though we shouldn\u0027t have heap constants in anything other than our wrappers, and they don\u0027t get optimized...)",
+      "revId": "ff9263f80c3c2bca708905b14a1af484cdf1b75c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
