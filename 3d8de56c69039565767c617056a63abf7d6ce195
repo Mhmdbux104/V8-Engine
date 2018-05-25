@@ -50,6 +50,24 @@
       "revId": "3d8de56c69039565767c617056a63abf7d6ce195",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ddd1c13_5b9ded3c",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-25T12:55:33Z",
+      "side": 1,
+      "message": "They are equivalent, no? My version has the advantage that if it ever fails, the error message will point to a more precise location.",
+      "parentUuid": "43f52996_a5f82aef",
+      "revId": "3d8de56c69039565767c617056a63abf7d6ce195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
