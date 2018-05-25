@@ -35,7 +35,6 @@ bool CanInlineElementAccess(Handle<Map> map) {
   return false;
 }
 
-
 bool CanInlinePropertyAccess(Handle<Map> map) {
   // We can inline property access to prototypes of all primitives, except
   // the special Oddball ones that have no wrapper counterparts (i.e. Null,
@@ -50,7 +49,6 @@ bool CanInlinePropertyAccess(Handle<Map> map) {
 }
 
 }  // namespace
-
 
 std::ostream& operator<<(std::ostream& os, AccessMode access_mode) {
   switch (access_mode) {
@@ -89,7 +87,8 @@ PropertyAccessInfo PropertyAccessInfo::DataField(
     FieldIndex field_index, MachineRepresentation field_representation,
     Type field_type, MaybeHandle<Map> field_map, MaybeHandle<JSObject> holder,
     MaybeHandle<Map> transition_map) {
-  Kind kind = constness == kConst ? kDataConstantField : kDataField;
+  Kind kind =
+      constness == PropertyConstness::kConst ? kDataConstantField : kDataField;
   return PropertyAccessInfo(kind, holder, transition_map, field_index,
                             field_representation, field_type, field_map,
                             receiver_maps);
@@ -245,7 +244,6 @@ AccessInfoFactory::AccessInfoFactory(CompilationDependencies* dependencies,
   DCHECK(native_context->IsNativeContext());
 }
 
-
 bool AccessInfoFactory::ComputeElementAccessInfo(
     Handle<Map> map, AccessMode access_mode, ElementAccessInfo* access_info) {
   // Check if it is safe to inline element access for the {map}.
@@ -321,7 +319,6 @@ bool AccessInfoFactory::ComputeElementAccessInfos(
   }
   return true;
 }
-
 
 bool AccessInfoFactory::ComputePropertyAccessInfo(
     Handle<Map> map, Handle<Name> name, AccessMode access_mode,
@@ -647,14 +644,13 @@ bool AccessInfoFactory::LookupSpecialFieldAccessor(
       }
     }
     // Special fields are always mutable.
-    *access_info =
-        PropertyAccessInfo::DataField(kMutable, MapHandles{map}, field_index,
-                                      field_representation, field_type);
+    *access_info = PropertyAccessInfo::DataField(
+        PropertyConstness::kMutable, MapHandles{map}, field_index,
+        field_representation, field_type);
     return true;
   }
   return false;
 }
-
 
 bool AccessInfoFactory::LookupTransition(Handle<Map> map, Handle<Name> name,
                                          MaybeHandle<JSObject> holder,
@@ -709,11 +705,10 @@ bool AccessInfoFactory::LookupTransition(Handle<Map> map, Handle<Name> name,
   dependencies()->AssumeMapNotDeprecated(transition_map);
   // Transitioning stores are never stores to constant fields.
   *access_info = PropertyAccessInfo::DataField(
-      kMutable, MapHandles{map}, field_index, field_representation, field_type,
-      field_map, holder, transition_map);
+      PropertyConstness::kMutable, MapHandles{map}, field_index,
+      field_representation, field_type, field_map, holder, transition_map);
   return true;
 }
-
 
 Factory* AccessInfoFactory::factory() const { return isolate()->factory(); }
 
