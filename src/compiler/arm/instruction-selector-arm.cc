@@ -2479,32 +2479,34 @@ void ArrangeShuffleTable(ArmOperandGenerator* g, Node* input0, Node* input1,
 void InstructionSelector::VisitS8x16Shuffle(Node* node) {
   const uint8_t* shuffle = OpParameter<uint8_t*>(node->op());
   uint8_t mask = CanonicalizeShuffle(node);
+  Node* input0 = node->InputAt(0);
+  Node* input1 = node->InputAt(1);
   uint8_t shuffle32x4[4];
   ArmOperandGenerator g(this);
   int index = 0;
   if (TryMatch32x4Shuffle(shuffle, shuffle32x4)) {
     if (TryMatchDup<4>(shuffle, &index)) {
-      InstructionOperand src = index < 4 ? g.UseRegister(node->InputAt(0))
-                                         : g.UseRegister(node->InputAt(1));
+      InstructionOperand src =
+          index < 4 ? g.UseRegister(input0) : g.UseRegister(input1);
       Emit(kArmS128Dup, g.DefineAsRegister(node), src, g.UseImmediate(Neon32),
            g.UseImmediate(index % 4));
     } else {
-      Emit(kArmS32x4Shuffle, g.DefineAsRegister(node),
-           g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1)),
+      Emit(kArmS32x4Shuffle, g.DefineAsRegister(node), g.UseRegister(input0),
+           g.UseRegister(input1),
            g.UseImmediate(Pack4Lanes(shuffle32x4, mask)));
     }
     return;
   }
   if (TryMatchDup<8>(shuffle, &index)) {
-    InstructionOperand src = index < 8 ? g.UseRegister(node->InputAt(0))
-                                       : g.UseRegister(node->InputAt(1));
+    InstructionOperand src =
+        index < 8 ? g.UseRegister(input0) : g.UseRegister(input1);
     Emit(kArmS128Dup, g.DefineAsRegister(node), src, g.UseImmediate(Neon16),
          g.UseImmediate(index % 8));
     return;
   }
   if (TryMatchDup<16>(shuffle, &index)) {
-    InstructionOperand src = index < 16 ? g.UseRegister(node->InputAt(0))
-                                        : g.UseRegister(node->InputAt(1));
+    InstructionOperand src =
+        index < 16 ? g.UseRegister(input0) : g.UseRegister(input1);
     Emit(kArmS128Dup, g.DefineAsRegister(node), src, g.UseImmediate(Neon8),
          g.UseImmediate(index % 16));
     return;
@@ -2515,10 +2517,12 @@ void InstructionSelector::VisitS8x16Shuffle(Node* node) {
     VisitRRRShuffle(this, opcode, node);
     return;
   }
-  Node* input0 = node->InputAt(0);
-  Node* input1 = node->InputAt(1);
   uint8_t offset;
-  if (TryMatchConcat(shuffle, mask, &offset)) {
+  bool source0_first;
+  if (TryMatchConcat(shuffle, mask, &offset, &source0_first)) {
+    if (!source0_first) {
+      std::swap(input0, input1);
+    }
     Emit(kArmS8x16Concat, g.DefineAsRegister(node), g.UseRegister(input0),
          g.UseRegister(input1), g.UseImmediate(offset));
     return;
