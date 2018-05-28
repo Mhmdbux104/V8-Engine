@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58262488_e9a3ad33",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-28T13:26:30Z",
+      "side": 1,
+      "message": "I think this should be s/kContextRegister/kWasmInstanceRegister/ here.",
+      "range": {
+        "startLine": 521,
+        "startChar": 39,
+        "endLine": 521,
+        "endChar": 55
+      },
+      "revId": "1806c56c569b7e5d55ab9e940af731b896f956e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3f72bf8_fa99bf77",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-28T13:26:30Z",
+      "side": 1,
+      "message": "I think this should be s/kContextRegister/kWasmInstanceRegister/ here.",
+      "range": {
+        "startLine": 550,
+        "startChar": 39,
+        "endLine": 550,
+        "endChar": 55
+      },
+      "revId": "1806c56c569b7e5d55ab9e940af731b896f956e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
