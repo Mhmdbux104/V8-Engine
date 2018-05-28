@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1700a92_a50a97b5",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-28T09:34:04Z",
+      "side": 1,
+      "message": "lets find some better names for these...",
+      "revId": "57b0fa96281b66b5d916f1ee087adf31630631f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaca89b1_7cb0a773",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-28T09:34:04Z",
+      "side": 1,
+      "message": "Can you make a helper macro out of the pivot calculation?",
+      "revId": "57b0fa96281b66b5d916f1ee087adf31630631f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5c3eddd_ea285364",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-28T09:34:04Z",
+      "side": 1,
+      "message": "Please don\u0027t use Path as a parameter name, this is quite confusing :P",
+      "revId": "57b0fa96281b66b5d916f1ee087adf31630631f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
