@@ -31,6 +31,7 @@ class CodeAssemblerState;
 
 class Builtins {
  public:
+  explicit Builtins(Isolate* isolate) : isolate_(isolate) {}
   ~Builtins();
 
   void TearDown();
@@ -75,23 +76,13 @@ class Builtins {
   // Used by BuiltinDeserializer and CreateOffHeapTrampolines in isolate.cc.
   void set_builtin(int index, HeapObject* builtin);
 
-  Code* builtin(int index) {
-    DCHECK(IsBuiltinId(index));
-    // Code::cast cannot be used here since we access builtins
-    // during the marking phase of mark sweep. See IC::Clear.
-    return reinterpret_cast<Code*>(builtins_[index]);
-  }
-
-  Address builtin_address(int index) {
-    DCHECK(IsBuiltinId(index));
-    return reinterpret_cast<Address>(&builtins_[index]);
-  }
-
+  Code* builtin(int index);
+  Address builtin_address(int index);
   V8_EXPORT_PRIVATE Handle<Code> builtin_handle(int index);
 
   // Used by lazy deserialization to determine whether a given builtin has been
   // deserialized. See the DeserializeLazy builtin.
-  Object** builtins_table_address() { return &builtins_[0]; }
+  Object** builtins_table_address();
 
   V8_EXPORT_PRIVATE static Callable CallableFor(Isolate* isolate, Name name);
 
@@ -115,7 +106,7 @@ class Builtins {
 
   // As above, but safe to access off the main thread since the check is done
   // by handle location. Similar to Heap::IsRootHandle.
-  bool IsBuiltinHandle(Handle<Code> code, int* index) const;
+  bool IsBuiltinHandle(Handle<HeapObject> maybe_code, int* index) const;
 
   // True, iff the given code object is a builtin with off-heap embedded code.
   static bool IsEmbeddedBuiltin(const Code* code);
@@ -197,10 +188,8 @@ class Builtins {
 #undef DECLARE_ASM
 #undef DECLARE_TF
 
-  // Note: These are always Code objects, but to conform with
-  // IterateBuiltins() above which assumes Object**'s for the callback
-  // function f, we use an Object* array here.
-  Object* builtins_[builtin_count];
+  Isolate* isolate_;
+
   bool initialized_;
 
   friend class Factory;  // For GenerateOffHeapTrampolineFor.

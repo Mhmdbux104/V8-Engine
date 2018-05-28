@@ -200,6 +200,16 @@ void TurboAssembler::LookupExternalReference(Register destination,
 
   movp(destination, Operand(kRootRegister, roots_to_external_reference_offset));
 }
+
+void TurboAssembler::LoadBuiltin(Register destination, int builtin_index) {
+  DCHECK(Builtins::IsBuiltinId(builtin_index));
+
+  int32_t roots_to_builtins_offset = Heap::roots_to_builtins_offset() -
+                                     kRootRegisterBias +
+                                     builtin_index * kPointerSize;
+
+  movp(destination, Operand(kRootRegister, roots_to_builtins_offset));
+}
 #endif  // V8_EMBEDDED_BUILTINS
 
 void TurboAssembler::LoadAddress(Register destination,
@@ -1405,10 +1415,21 @@ void TurboAssembler::Move(Register result, Handle<HeapObject> object,
 #ifdef V8_EMBEDDED_BUILTINS
   if (root_array_available_ && isolate()->ShouldLoadConstantsFromRootList()) {
     Heap::RootListIndex root_index;
-    if (!isolate()->heap()->IsRootHandle(object, &root_index)) {
-      LookupConstant(result, object);
-    } else {
+    if (isolate()->heap()->IsRootHandle(object, &root_index)) {
+      // Roots are loaded relative to the root register.
       LoadRoot(result, root_index);
+    } else if (object->IsCode() &&
+               isolate()->builtins()->IsBuiltin(Code::cast(*object))) {
+      // Similar to roots, builtins may be loaded from the builtins table.
+      LoadBuiltin(result, Code::cast(*object)->builtin_index());
+    } else if (object.is_identical_to(code_object_) &&
+               Builtins::IsBuiltinId(maybe_builtin_index_)) {
+      // The self-reference loaded through CodeObject() may also be a builtin
+      // and thus viable for a fast load.
+      LoadBuiltin(result, maybe_builtin_index_);
+    } else {
+      // Finally, fall back to a load through the builtins constants table.
+      LookupConstant(result, object);
     }
     return;
   }
