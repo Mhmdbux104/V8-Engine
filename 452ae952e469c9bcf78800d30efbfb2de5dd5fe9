@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a1c79cc_2bc25257",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-05-28T13:50:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99b5869a_ded7a320",
+      "revId": "452ae952e469c9bcf78800d30efbfb2de5dd5fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5854bc30_fa4bfcb2",
         "filename": "src/objects/scope-info.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "452ae952e469c9bcf78800d30efbfb2de5dd5fe9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4a433cf_0ad0b236",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-05-28T13:50:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5854bc30_fa4bfcb2",
+      "revId": "452ae952e469c9bcf78800d30efbfb2de5dd5fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e46c46c8_4bd55837",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-05-28T13:50:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cac193b_9829d49c",
+      "revId": "452ae952e469c9bcf78800d30efbfb2de5dd5fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6714556_57a3854f",
         "filename": "src/objects/scope-info.cc",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "452ae952e469c9bcf78800d30efbfb2de5dd5fe9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1754d432_1b8daa05",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-05-28T13:50:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6714556_57a3854f",
+      "revId": "452ae952e469c9bcf78800d30efbfb2de5dd5fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
