@@ -178,9 +178,10 @@ TEST(ReduceJSLoadContext1) {
 
   Node* start = t.graph()->NewNode(t.common()->Start(0));
   t.graph()->SetStart(start);
-  Handle<ScopeInfo> empty(ScopeInfo::Empty(t.main_isolate()));
+  Handle<ScopeInfo> scope_info =
+      ScopeInfo::CreateRaw(t.main_isolate(), FUNCTION_SCOPE, false, 42);
   const i::compiler::Operator* create_function_context =
-      t.javascript()->CreateFunctionContext(empty, 42, FUNCTION_SCOPE);
+      t.javascript()->CreateFunctionContext(scope_info);
 
   Node* context0 = t.graph()->NewNode(t.common()->Parameter(0), start);
   Node* context1 =
@@ -248,9 +249,10 @@ TEST(ReduceJSLoadContext2) {
 
   Node* start = t.graph()->NewNode(t.common()->Start(0));
   t.graph()->SetStart(start);
-  Handle<ScopeInfo> empty(ScopeInfo::Empty(t.main_isolate()));
+  Handle<ScopeInfo> scope_info =
+      ScopeInfo::CreateRaw(t.main_isolate(), FUNCTION_SCOPE, false, 42);
   const i::compiler::Operator* create_function_context =
-      t.javascript()->CreateFunctionContext(empty, 42, FUNCTION_SCOPE);
+      t.javascript()->CreateFunctionContext(scope_info);
 
   Handle<HeapObject> slot_value0 = t.factory()->InternalizeUtf8String("0");
   Handle<HeapObject> slot_value1 = t.factory()->InternalizeUtf8String("1");
@@ -339,9 +341,10 @@ TEST(ReduceJSLoadContext3) {
 
   Node* start = t.graph()->NewNode(t.common()->Start(2));
   t.graph()->SetStart(start);
-  Handle<ScopeInfo> empty(ScopeInfo::Empty(t.main_isolate()));
+  Handle<ScopeInfo> scope_info =
+      ScopeInfo::CreateRaw(t.main_isolate(), FUNCTION_SCOPE, false, 42);
   const i::compiler::Operator* create_function_context =
-      t.javascript()->CreateFunctionContext(empty, 42, FUNCTION_SCOPE);
+      t.javascript()->CreateFunctionContext(scope_info);
 
   Node* context0 = t.graph()->NewNode(t.common()->Parameter(0), start);
   Node* context1 =
@@ -465,9 +468,10 @@ TEST(ReduceJSStoreContext1) {
 
   Node* start = t.graph()->NewNode(t.common()->Start(0));
   t.graph()->SetStart(start);
-  Handle<ScopeInfo> empty(ScopeInfo::Empty(t.main_isolate()));
+  Handle<ScopeInfo> scope_info =
+      ScopeInfo::CreateRaw(t.main_isolate(), FUNCTION_SCOPE, false, 42);
   const i::compiler::Operator* create_function_context =
-      t.javascript()->CreateFunctionContext(empty, 42, FUNCTION_SCOPE);
+      t.javascript()->CreateFunctionContext(scope_info);
 
   Node* context0 = t.graph()->NewNode(t.common()->Parameter(0), start);
   Node* context1 =
@@ -509,9 +513,10 @@ TEST(ReduceJSStoreContext2) {
 
   Node* start = t.graph()->NewNode(t.common()->Start(0));
   t.graph()->SetStart(start);
-  Handle<ScopeInfo> empty(ScopeInfo::Empty(t.main_isolate()));
+  Handle<ScopeInfo> scope_info =
+      ScopeInfo::CreateRaw(t.main_isolate(), FUNCTION_SCOPE, false, 42);
   const i::compiler::Operator* create_function_context =
-      t.javascript()->CreateFunctionContext(empty, 42, FUNCTION_SCOPE);
+      t.javascript()->CreateFunctionContext(scope_info);
 
   Handle<HeapObject> slot_value0 = t.factory()->InternalizeUtf8String("0");
   Handle<HeapObject> slot_value1 = t.factory()->InternalizeUtf8String("1");
@@ -574,9 +579,10 @@ TEST(ReduceJSStoreContext3) {
 
   Node* start = t.graph()->NewNode(t.common()->Start(2));
   t.graph()->SetStart(start);
-  Handle<ScopeInfo> empty(ScopeInfo::Empty(t.main_isolate()));
+  Handle<ScopeInfo> scope_info =
+      ScopeInfo::CreateRaw(t.main_isolate(), FUNCTION_SCOPE, false, 42);
   const i::compiler::Operator* create_function_context =
-      t.javascript()->CreateFunctionContext(empty, 42, FUNCTION_SCOPE);
+      t.javascript()->CreateFunctionContext(scope_info);
 
   Node* context0 = t.graph()->NewNode(t.common()->Parameter(0), start);
   Node* context1 =

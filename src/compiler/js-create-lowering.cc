@@ -1283,11 +1283,9 @@ Reduction JSCreateLowering::ReduceJSCreateLiteralRegExp(Node* node) {
 
 Reduction JSCreateLowering::ReduceJSCreateFunctionContext(Node* node) {
   DCHECK_EQ(IrOpcode::kJSCreateFunctionContext, node->opcode());
-  const CreateFunctionContextParameters& parameters =
-      CreateFunctionContextParametersOf(node->op());
-  Handle<ScopeInfo> scope_info = parameters.scope_info();
-  int slot_count = parameters.slot_count();
-  ScopeType scope_type = parameters.scope_type();
+  Handle<ScopeInfo> scope_info = ScopeInfoOf(node->op());
+  int context_length = scope_info->ContextLength();
+  int slot_count = context_length - Context::MIN_CONTEXT_SLOTS;
 
   // Use inline allocation for function contexts up to a size limit.
   if (slot_count < kFunctionContextAllocationLimit) {
@@ -1298,9 +1296,8 @@ Reduction JSCreateLowering::ReduceJSCreateFunctionContext(Node* node) {
     Node* extension = jsgraph()->TheHoleConstant();
     AllocationBuilder a(jsgraph(), effect, control);
     STATIC_ASSERT(Context::MIN_CONTEXT_SLOTS == 4);  // Ensure fully covered.
-    int context_length = slot_count + Context::MIN_CONTEXT_SLOTS;
     Handle<Map> map;
-    switch (scope_type) {
+    switch (scope_info->scope_type()) {
       case EVAL_SCOPE:
         map = factory()->eval_context_map();
         break;

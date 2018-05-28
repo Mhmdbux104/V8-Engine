@@ -147,10 +147,11 @@ TEST_F(JSCreateLoweringTest, JSCreateFunctionContextViaInlinedAllocation) {
   Node* const context = Parameter(Type::Any());
   Node* const effect = graph()->start();
   Node* const control = graph()->start();
-  Reduction const r = Reduce(graph()->NewNode(
-      javascript()->CreateFunctionContext(handle(ScopeInfo::Empty(isolate())),
-                                          8, FUNCTION_SCOPE),
-      context, effect, control));
+  Handle<ScopeInfo> scope_info =
+      ScopeInfo::CreateRaw(isolate(), FUNCTION_SCOPE, false, 8);
+  Reduction const r =
+      Reduce(graph()->NewNode(javascript()->CreateFunctionContext(scope_info),
+                              context, effect, control));
   ASSERT_TRUE(r.Changed());
   EXPECT_THAT(r.replacement(),
               IsFinishRegion(IsAllocate(IsNumberConstant(Context::SizeFor(

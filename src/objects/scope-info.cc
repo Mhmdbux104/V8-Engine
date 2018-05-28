@@ -369,31 +369,31 @@ Handle<ScopeInfo> ScopeInfo::CreateForWithScope(
 
 // static
 Handle<ScopeInfo> ScopeInfo::CreateGlobalThisBinding(Isolate* isolate) {
-  return CreateForBootstrapping(isolate, SCRIPT_SCOPE);
+  return CreateRaw(isolate, SCRIPT_SCOPE, true, 1);
 }
 
 // static
 Handle<ScopeInfo> ScopeInfo::CreateForEmptyFunction(Isolate* isolate) {
-  return CreateForBootstrapping(isolate, FUNCTION_SCOPE);
+  return CreateRaw(isolate, FUNCTION_SCOPE, false, 0);
 }
 
 // static
-Handle<ScopeInfo> ScopeInfo::CreateForBootstrapping(Isolate* isolate,
-                                                    ScopeType type) {
-  DCHECK(isolate->bootstrapper()->IsActive());
+Handle<ScopeInfo> ScopeInfo::CreateRaw(Isolate* isolate, ScopeType type,
+                                       bool context_allocate_receiver,
+                                       int context_local_count) {
   DCHECK(type == SCRIPT_SCOPE || type == FUNCTION_SCOPE);
+  DCHECK_IMPLIES(context_allocate_receiver, 1 <= context_local_count);
 
   const int parameter_count = 0;
   const int stack_local_count = 0;
-  const bool is_empty_function = type == FUNCTION_SCOPE;
-  const int context_local_count = is_empty_function ? 0 : 1;
-  const bool has_receiver = !is_empty_function;
-  const bool has_inferred_function_name = is_empty_function;
+  const bool is_function = type == FUNCTION_SCOPE;
+  const bool has_inferred_function_name = is_function;
+  const bool has_receiver = context_allocate_receiver;
   const bool has_position_info = true;
   const int length = kVariablePartIndex + parameter_count +
                      (1 + stack_local_count) + 2 * context_local_count +
                      (has_receiver ? 1 : 0) +
-                     (is_empty_function ? kFunctionNameEntries : 0) +
+                     (is_function ? kFunctionNameEntries : 0) +
                      (has_inferred_function_name ? 1 : 0) +
                      (has_position_info ? kPositionInfoEntries : 0);
 
@@ -405,9 +405,10 @@ Handle<ScopeInfo> ScopeInfo::CreateForBootstrapping(Isolate* isolate,
       ScopeTypeField::encode(type) | CallsSloppyEvalField::encode(false) |
       LanguageModeField::encode(LanguageMode::kSloppy) |
       DeclarationScopeField::encode(true) |
-      ReceiverVariableField::encode(is_empty_function ? UNUSED : CONTEXT) |
+      ReceiverVariableField::encode(context_allocate_receiver ? CONTEXT
+                                                              : UNUSED) |
       HasNewTargetField::encode(false) |
-      FunctionVariableField::encode(is_empty_function ? UNUSED : NONE) |
+      FunctionVariableField::encode(is_function ? UNUSED : NONE) |
       HasInferredFunctionNameField::encode(has_inferred_function_name) |
       AsmModuleField::encode(false) | HasSimpleParametersField::encode(true) |
       FunctionKindField::encode(FunctionKind::kNormalFunction) |
@@ -424,28 +425,39 @@ Handle<ScopeInfo> ScopeInfo::CreateForBootstrapping(Isolate* isolate,
   scope_info->set(index++, Smi::FromInt(first_slot_index));
   DCHECK_EQ(index, scope_info->StackLocalNamesIndex());
 
-  // Here we add info for context-allocated "this".
-  DCHECK_EQ(index, scope_info->ContextLocalNamesIndex());
   if (context_local_count) {
-    scope_info->set(index++, isolate->heap()->this_string());
+    DCHECK_EQ(index, scope_info->ContextLocalNamesIndex());
+    int limit = index + context_local_count;
+    // Here we add info for context-allocated "this".
+    if (context_allocate_receiver) {
+      scope_info->set(index++, isolate->heap()->this_string());
+    }
+    while (index < limit) {
+      scope_info->set(index++, isolate->heap()->empty_string());
+    }
+    DCHECK_EQ(index, scope_info->ContextLocalInfosIndex());
+    limit = index + context_local_count;
+    // Here we add info for context-allocated "this".
+    if (context_allocate_receiver) {
+      const uint32_t value = VariableModeField::encode(CONST) |
+                             InitFlagField::encode(kCreatedInitialized) |
+                             MaybeAssignedFlagField::encode(kNotAssigned);
+      scope_info->set(index++, Smi::FromInt(value));
+    }
+    while (index < limit) {
+      scope_info->set(index++, Smi::FromInt(0));
+    }
   }
-  DCHECK_EQ(index, scope_info->ContextLocalInfosIndex());
-  if (context_local_count) {
-    const uint32_t value = VariableModeField::encode(CONST) |
-                           InitFlagField::encode(kCreatedInitialized) |
-                           MaybeAssignedFlagField::encode(kNotAssigned);
-    scope_info->set(index++, Smi::FromInt(value));
-  }
+  DCHECK_EQ(index, scope_info->ReceiverInfoIndex());
 
   // And here we record that this scopeinfo binds a receiver.
-  DCHECK_EQ(index, scope_info->ReceiverInfoIndex());
-  const int receiver_index = Context::MIN_CONTEXT_SLOTS + 0;
-  if (!is_empty_function) {
+  if (context_allocate_receiver) {
+    const int receiver_index = Context::MIN_CONTEXT_SLOTS + 0;
     scope_info->set(index++, Smi::FromInt(receiver_index));
   }
 
   DCHECK_EQ(index, scope_info->FunctionNameInfoIndex());
-  if (is_empty_function) {
+  if (is_function) {
     scope_info->set(index++, *isolate->factory()->empty_string());
     scope_info->set(index++, Smi::kZero);
   }
@@ -460,10 +472,11 @@ Handle<ScopeInfo> ScopeInfo::CreateForBootstrapping(Isolate* isolate,
   DCHECK_EQ(index, scope_info->OuterScopeInfoIndex());
   DCHECK_EQ(index, scope_info->length());
   DCHECK_EQ(scope_info->ParameterCount(), parameter_count);
-  if (type == FUNCTION_SCOPE) {
-    DCHECK_EQ(scope_info->ContextLength(), 0);
+  if (context_local_count) {
+    DCHECK_EQ(scope_info->ContextLength(),
+              Context::MIN_CONTEXT_SLOTS + context_local_count);
   } else {
-    DCHECK_EQ(scope_info->ContextLength(), Context::MIN_CONTEXT_SLOTS + 1);
+    DCHECK_EQ(scope_info->ContextLength(), 0);
   }
 
   return scope_info;
@@ -527,6 +540,12 @@ int ScopeInfo::ContextLength() const {
     }
   }
   return 0;
+}
+
+int ScopeInfo::SlotCount() const {
+  int context_length = ContextLength();
+  DCHECK_LT(0, context_length);
+  return context_length - Context::MIN_CONTEXT_SLOTS;
 }
 
 bool ScopeInfo::HasReceiver() const {
