@@ -383,8 +383,6 @@ struct types_have_common_values<MaybeObject, T> {
 template <class T>
 class TNode {
  public:
-  static_assert(is_valid_type_tag<T>::value, "invalid type tag");
-
   template <class U,
             typename std::enable_if<is_subtype<U, T>::value, int>::type = 0>
   TNode(const TNode<U>& other) : node_(other) {}
@@ -396,7 +394,10 @@ class TNode {
     return *this;
   }
 
-  operator compiler::Node*() const { return node_; }
+  operator compiler::Node*() const {
+    static_assert(is_valid_type_tag<T>::value, "invalid type tag");
+    return node_;
+  }
 
   static TNode UncheckedCast(compiler::Node* node) { return TNode(node); }
 
