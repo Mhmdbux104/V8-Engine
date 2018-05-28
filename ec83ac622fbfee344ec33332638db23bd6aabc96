@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0d636261_03d1ceea",
+        "filename": "src/globals.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-05-28T10:50:27Z",
+      "side": 1,
+      "message": "I would prefer this to be an enum class, if possible. Unless it\u0027s too much work :)",
+      "range": {
+        "startLine": 931,
+        "startChar": 5,
+        "endLine": 931,
+        "endChar": 17
+      },
+      "revId": "ec83ac622fbfee344ec33332638db23bd6aabc96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bcd141fd_cfd54b5d",
         "filename": "src/globals.h",
         "patchSetId": 14
@@ -13,6 +36,24 @@
       "writtenOn": "2018-05-23T19:37:50Z",
       "side": 1,
       "message": "Should I return these strings or the new enum name?",
+      "revId": "ec83ac622fbfee344ec33332638db23bd6aabc96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ae1b18a_40c5ae64",
+        "filename": "src/globals.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-05-28T10:50:27Z",
+      "side": 1,
+      "message": "These are only used in debugging outputs. Either would be fine but I prefer the old ones.",
+      "parentUuid": "bcd141fd_cfd54b5d",
       "revId": "ec83ac622fbfee344ec33332638db23bd6aabc96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
