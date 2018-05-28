@@ -386,6 +386,24 @@
     },
     {
       "key": {
+        "uuid": "bf95adf5_0337e4f4",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-28T08:34:10Z",
+      "side": 1,
+      "message": "Except for Packed Smis we check for the hole on each load and bail to the slowpath when that happens. Is that enough?",
+      "parentUuid": "db16cb26_3224e1ee",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d8c6aca_1a7a57aa",
         "filename": "src/builtins/array.tq",
         "patchSetId": 3
@@ -680,6 +698,24 @@
       "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81330b2e_23f7aa2a",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-28T08:34:10Z",
+      "side": 1,
+      "message": "Dont know what the return value/type of a store is (Got lost in machine assembler). Moved it to Torque though.",
+      "parentUuid": "914050a9_9912e16f",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
