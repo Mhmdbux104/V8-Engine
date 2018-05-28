@@ -3268,11 +3268,11 @@ Object* Object::GetSimpleHash(Object* object) {
   }
   if (object->IsName()) {
     uint32_t hash = Name::cast(object)->Hash();
-    return Smi::FromInt(hash);
+    return Smi::FromInt(hash & Smi::kMaxValue);
   }
   if (object->IsOddball()) {
     uint32_t hash = Oddball::cast(object)->to_string()->Hash();
-    return Smi::FromInt(hash);
+    return Smi::FromInt(hash & Smi::kMaxValue);
   }
   if (object->IsBigInt()) {
     uint32_t hash = BigInt::cast(object)->Hash();
