@@ -104,6 +104,40 @@
       "revId": "57b0fa96281b66b5d916f1ee087adf31630631f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "422bbf00_e51d8c17",
+        "filename": "src/builtins/builtins-typed-array-gen.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-28T13:20:13Z",
+      "side": 1,
+      "message": "Nit: CastFixed... to match the others in CSA.h.",
+      "revId": "57b0fa96281b66b5d916f1ee087adf31630631f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca3764b3_2d25ab0f",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2380,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-28T13:20:13Z",
+      "side": 1,
+      "message": "Let\u0027s assert IsCallable.",
+      "revId": "57b0fa96281b66b5d916f1ee087adf31630631f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

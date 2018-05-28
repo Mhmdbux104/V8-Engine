@@ -509,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "bf1f55ad_71374221",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-28T13:20:13Z",
+      "side": 1,
+      "message": "Hmm, even for PACKED_ELEMENT we could just keep Undefineds as part of the normal sort range and avoid the runtime call. Please add a TODO (and also keep the long comment above PerpareElementsForSort.",
+      "parentUuid": "3fe97811_01771ce4",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eba715cd_1a1f009b",
         "filename": "src/builtins/array.tq",
         "patchSetId": 3
@@ -611,6 +629,24 @@
       "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3801283f_35a9df18",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-28T13:20:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "abb38ecc_e95fcabe",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
