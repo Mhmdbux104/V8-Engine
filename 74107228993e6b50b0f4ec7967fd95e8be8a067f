@@ -159,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "a6888008_9eddcbd3",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-28T14:33:58Z",
+      "side": 1,
+      "message": "This is doomed to cause issues... we had the same kind of problem/confusing in an older project. Sticking to UPPERCASE for macros might do the trick.",
+      "parentUuid": "4a0c72ef_92f13f84",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54442a52_9f15a9df",
         "filename": "src/builtins/array.tq",
         "patchSetId": 3
