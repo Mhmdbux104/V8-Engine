@@ -520,16 +520,32 @@ VisitResult ImplementationVisitor::Visit(IdentifierExpression* expr) {
 }
 
 VisitResult ImplementationVisitor::Visit(CastExpression* expr) {
-  Arguments args;
-  args.parameters = {Visit(expr->value)};
-  args.labels = LabelsFromIdentifiers({expr->otherwise});
-  return GenerateOperation("cast<>", args, declarations()->GetType(expr->type));
+  const Type* type = declarations()->GetType(expr->type);
+  if (type->IsConstexpr()) {
+    ReportError("unchecked cast can only be used for non constexpr types.");
+  }
+
+  VisitResult result = Visit(expr->value);
+
+  std::string result_variable_name = GenerateNewTempVariable(type);
+  source_out() << "CAST(";
+  source_out() << result.variable();
+  source_out() << ");\n";
+  return VisitResult{type, result_variable_name};
 }
 
 VisitResult ImplementationVisitor::Visit(ConvertExpression* expr) {
   Arguments args;
   args.parameters = {Visit(expr->value)};
   return GenerateOperation("convert<>", args,
+                           declarations()->GetType(expr->type));
+}
+
+VisitResult ImplementationVisitor::Visit(TryCastExpression* expr) {
+  Arguments args;
+  args.parameters = {Visit(expr->value)};
+  args.labels = LabelsFromIdentifiers({expr->otherwise});
+  return GenerateOperation("trycast<>", args,
                            declarations()->GetType(expr->type));
 }
 

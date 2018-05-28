@@ -291,7 +291,7 @@ module typed_array {
 
     try {
       let comparefn: Callable =
-          cast<Callable>(comparefn_obj) otherwise CastError;
+          trycast<Callable>(comparefn_obj) otherwise CastError;
       let loadfn: LoadFn;
       let storefn: StoreFn;
 

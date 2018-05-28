@@ -8,14 +8,14 @@ module array {
       originalLengthNumber: Number, actualStartNumber: Number, insertCount: Smi,
       actualDeleteCountNumber: Number): Object
   labels Bailout {
-    let originalLength: Smi = cast<Smi>(originalLengthNumber) otherwise Bailout;
-    let actualStart: Smi = cast<Smi>(actualStartNumber) otherwise Bailout;
+    let originalLength: Smi = trycast<Smi>(originalLengthNumber) otherwise Bailout;
+    let actualStart: Smi = trycast<Smi>(actualStartNumber) otherwise Bailout;
     let actualDeleteCount: Smi =
-        cast<Smi>(actualDeleteCountNumber) otherwise Bailout;
+        trycast<Smi>(actualDeleteCountNumber) otherwise Bailout;
     let lengthDelta: Smi = insertCount - actualDeleteCount;
     let newLength: Smi = originalLength + lengthDelta;
 
-    let a: JSArray = cast<JSArray>(o) otherwise Bailout;
+    let a: JSArray = trycast<JSArray>(o) otherwise Bailout;
 
     let map: Map = a.map;
     if (!IsPrototypeInitialArrayPrototype(context, map)) goto Bailout;
@@ -36,7 +36,7 @@ module array {
     }
 
     // Make sure that the length hasn't been changed by side-effect.
-    let length: Smi = cast<Smi>(a.length) otherwise Bailout;
+    let length: Smi = trycast<Smi>(a.length) otherwise Bailout;
     if (originalLength != length) goto Bailout;
 
     let deletedResult: JSArray =
@@ -48,7 +48,7 @@ module array {
       return deletedResult;
     }
 
-    let elements: FixedArray = cast<FixedArray>(a.elements) otherwise Bailout;
+    let elements: FixedArray = trycast<FixedArray>(a.elements) otherwise Bailout;
     let elementsMap: Map = elements.map;
 
     // If the source is a COW array or the spliced array is larger then the
@@ -345,9 +345,9 @@ module array {
       array: Object, object: Object, initialK: Object, length: Object,
       to: Object): Object {
     try {
-      let callbackfn: Callable = cast<Callable>(callback) otherwise Unexpected;
-      let k: Smi = cast<Smi>(initialK) otherwise Unexpected;
-      let number_length: Number = cast<Number>(length) otherwise Unexpected;
+      let callbackfn: Callable = trycast<Callable>(callback) otherwise Unexpected;
+      let k: Smi = trycast<Smi>(initialK) otherwise Unexpected;
+      let number_length: Number = trycast<Number>(length) otherwise Unexpected;
 
       return ArrayForEachTorqueContinuation(
           context, object, number_length, callbackfn, thisArg, k);
@@ -397,8 +397,8 @@ module array {
   Bailout(Smi) {
     let k: Smi = 0;
     try {
-      let smi_len: Smi = cast<Smi>(len) otherwise Slow;
-      let a: JSArray = cast<JSArray>(o) otherwise Slow;
+      let smi_len: Smi = trycast<Smi>(len) otherwise Slow;
+      let a: JSArray = trycast<JSArray>(o) otherwise Slow;
       let map: Map = a.map;
 
       if (!IsPrototypeInitialArrayPrototype(context, map)) goto Slow;
@@ -440,7 +440,7 @@ module array {
         goto TypeError;
       }
       let callbackfn: Callable =
-          cast<Callable>(arguments[0]) otherwise TypeError;
+          trycast<Callable>(arguments[0]) otherwise TypeError;
 
       // 4. If thisArg is present, let T be thisArg; else let T be undefined.
       let thisArg: Object = arguments.length > 1 ? arguments[1] : Undefined;
