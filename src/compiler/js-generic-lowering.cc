@@ -426,12 +426,11 @@ void JSGenericLowering::LowerJSCreateClosure(Node* node) {
 
 
 void JSGenericLowering::LowerJSCreateFunctionContext(Node* node) {
-  const CreateFunctionContextParameters& parameters =
-      CreateFunctionContextParametersOf(node->op());
-  Handle<ScopeInfo> scope_info = parameters.scope_info();
-  int slot_count = parameters.slot_count();
-  ScopeType scope_type = parameters.scope_type();
+  Handle<ScopeInfo> scope_info = ScopeInfoOf(node->op());
   CallDescriptor::Flags flags = FrameStateFlagForCall(node);
+  int context_length = scope_info->ContextLength();
+  int slot_count = context_length - Context::MIN_CONTEXT_SLOTS;
+  ScopeType scope_type = scope_info->scope_type();
 
   if (slot_count <= ConstructorBuiltins::MaximumFunctionContextSlots()) {
     Callable callable =

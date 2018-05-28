@@ -262,36 +262,6 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&, ContextAccess const&);
 
 V8_EXPORT_PRIVATE ContextAccess const& ContextAccessOf(Operator const*);
 
-// Defines the slot count and ScopeType for a new function or eval context. This
-// is used as a parameter by the JSCreateFunctionContext operator.
-class CreateFunctionContextParameters final {
- public:
-  CreateFunctionContextParameters(Handle<ScopeInfo> scope_info, int slot_count,
-                                  ScopeType scope_type);
-
-  Handle<ScopeInfo> scope_info() const { return scope_info_; }
-  int slot_count() const { return slot_count_; }
-  ScopeType scope_type() const { return scope_type_; }
-
- private:
-  Handle<ScopeInfo> scope_info_;
-  int const slot_count_;
-  ScopeType const scope_type_;
-};
-
-bool operator==(CreateFunctionContextParameters const& lhs,
-                CreateFunctionContextParameters const& rhs);
-bool operator!=(CreateFunctionContextParameters const& lhs,
-                CreateFunctionContextParameters const& rhs);
-
-size_t hash_value(CreateFunctionContextParameters const& parameters);
-
-std::ostream& operator<<(std::ostream& os,
-                         CreateFunctionContextParameters const& parameters);
-
-CreateFunctionContextParameters const& CreateFunctionContextParametersOf(
-    Operator const*);
-
 // Defines parameters for JSStoreNamedOwn operator.
 class StoreNamedOwnParameters final {
  public:
@@ -808,8 +778,7 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
   const Operator* RejectPromise();
   const Operator* ResolvePromise();
 
-  const Operator* CreateFunctionContext(Handle<ScopeInfo> scope_info,
-                                        int slot_count, ScopeType scope_type);
+  const Operator* CreateFunctionContext(const Handle<ScopeInfo>& scope_info);
   const Operator* CreateCatchContext(const Handle<ScopeInfo>& scope_info);
   const Operator* CreateWithContext(const Handle<ScopeInfo>& scope_info);
   const Operator* CreateBlockContext(const Handle<ScopeInfo>& scpope_info);
