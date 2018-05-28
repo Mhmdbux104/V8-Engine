@@ -210,6 +210,13 @@ class Builtins {
   DISALLOW_COPY_AND_ASSIGN(Builtins);
 };
 
+// For Array constructor builtins.
+enum AllocationSiteOverrideMode {
+  DONT_OVERRIDE,
+  DISABLE_ALLOCATION_SITES,
+  LAST_ALLOCATION_SITE_OVERRIDE_MODE = DISABLE_ALLOCATION_SITES
+};
+
 }  // namespace internal
 }  // namespace v8
 
