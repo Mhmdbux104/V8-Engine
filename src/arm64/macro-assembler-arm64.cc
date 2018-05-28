@@ -2497,7 +2497,8 @@ void TurboAssembler::EnterFrame(StackFrame::Type type) {
 
   if (type == StackFrame::INTERNAL) {
     Register code_reg = temps.AcquireX();
-    Move(code_reg, CodeObject());
+    // TODO(jgruber): Remove the code slot from internal frames.
+    Mov(code_reg, 0);
     Register type_reg = temps.AcquireX();
     Mov(type_reg, StackFrame::TypeToMarker(type));
     Push(lr, fp, type_reg, code_reg);

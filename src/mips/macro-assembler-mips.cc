@@ -4829,7 +4829,8 @@ void TurboAssembler::EnterFrame(StackFrame::Type type) {
   sw(t9, MemOperand(sp, stack_offset));
   if (type == StackFrame::INTERNAL) {
     DCHECK_EQ(stack_offset, kPointerSize);
-    li(t9, CodeObject());
+    // TODO(jgruber): Remove the code slot from internal frames.
+    xor_(t9, t9, t9);
     sw(t9, MemOperand(sp, 0));
   } else {
     DCHECK_EQ(stack_offset, 0);

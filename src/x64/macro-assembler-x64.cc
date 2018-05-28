@@ -2434,15 +2434,9 @@ void TurboAssembler::EnterFrame(StackFrame::Type type) {
   movp(rbp, rsp);
   Push(Immediate(StackFrame::TypeToMarker(type)));
   if (type == StackFrame::INTERNAL) {
-    Move(kScratchRegister, CodeObject(), RelocInfo::EMBEDDED_OBJECT);
+    // TODO(jgruber): Remove the code slot from internal frames.
+    xorq(kScratchRegister, kScratchRegister);
     Push(kScratchRegister);
-    // Check at runtime that this code object was patched correctly.
-    if (emit_debug_code()) {
-      Move(kScratchRegister, isolate()->factory()->undefined_value(),
-           RelocInfo::EMBEDDED_OBJECT);
-      cmpp(Operand(rsp, 0), kScratchRegister);
-      Check(not_equal, AbortReason::kCodeObjectNotProperlyPatched);
-    }
   }
 }
 

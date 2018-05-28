@@ -1253,7 +1253,8 @@ void TurboAssembler::EnterFrame(StackFrame::Type type,
   mov(scratch, Operand(StackFrame::TypeToMarker(type)));
   PushCommonFrame(scratch);
   if (type == StackFrame::INTERNAL) {
-    Move(scratch, CodeObject());
+    // TODO(jgruber): Remove the code slot from internal frames.
+    eor(scratch, scratch, Operand(scratch));
     push(scratch);
   }
 }

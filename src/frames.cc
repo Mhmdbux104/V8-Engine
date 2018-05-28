@@ -1749,10 +1749,8 @@ Address InternalFrame::GetCallerStackPointer() const {
 }
 
 Code* InternalFrame::unchecked_code() const {
-  const int offset = InternalFrameConstants::kCodeOffset;
-  Object* code = Memory::Object_at(fp() + offset);
-  DCHECK_NOT_NULL(code);
-  return reinterpret_cast<Code*>(code);
+  // TODO(jgruber): Remove the code slot from internal frames.
+  UNREACHABLE();
 }
 
 
