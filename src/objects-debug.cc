@@ -658,7 +658,7 @@ void FeedbackMetadata::FeedbackMetadataVerify() {
 }
 
 void DescriptorArray::DescriptorArrayVerify() {
-  FixedArrayVerify();
+  WeakFixedArrayVerify();
   int nof_descriptors = number_of_descriptors();
   if (number_of_descriptors_storage() == 0) {
     Heap* heap = GetHeap();
@@ -673,7 +673,7 @@ void DescriptorArray::DescriptorArrayVerify() {
     Isolate* isolate = GetIsolate();
     // Check that properties with private symbols names are non-enumerable.
     for (int descriptor = 0; descriptor < nof_descriptors; descriptor++) {
-      Object* key = get(ToKeyIndex(descriptor));
+      Object* key = WeakFixedArray::Get(ToKeyIndex(descriptor))->ToObject();
       // number_of_descriptors() may be out of sync with the actual descriptors
       // written during descriptor array construction.
       if (key->IsUndefined(isolate)) continue;
