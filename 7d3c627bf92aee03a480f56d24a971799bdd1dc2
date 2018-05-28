@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a2eef09_7a88b4d3",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-28T14:03:50Z",
+      "side": 1,
+      "message": "Hmm, generic lowering runs concurrently to the main thread, dereferencing handles shouldn\u0027t be allowed here. I am confused about why this is not firing DCHECKs. WDYT?",
+      "range": {
+        "startLine": 431,
+        "startChar": 23,
+        "endLine": 431,
+        "endChar": 50
+      },
+      "revId": "7d3c627bf92aee03a480f56d24a971799bdd1dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
