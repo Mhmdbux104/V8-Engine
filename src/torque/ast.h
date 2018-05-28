@@ -40,7 +40,8 @@ DECLARE_CONTEXTUAL_VARIABLE(CurrentSourcePosition, SourcePosition)
   V(AssignmentExpression)                \
   V(IncrementDecrementExpression)        \
   V(CastExpression)                      \
-  V(ConvertExpression)
+  V(ConvertExpression)                   \
+  V(TryCastExpression)
 
 #define AST_TYPE_EXPRESSION_NODE_KIND_LIST(V) \
   V(BasicTypeExpression)                      \
@@ -303,11 +304,9 @@ struct NumberLiteralExpression : Expression {
 
 struct CastExpression : Expression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(CastExpression)
-  CastExpression(SourcePosition p, TypeExpression* t, std::string o,
-                 Expression* v)
-      : Expression(kKind, p), type(t), otherwise(o), value(v) {}
+  CastExpression(SourcePosition p, TypeExpression* t, Expression* v)
+      : Expression(kKind, p), type(t), value(v) {}
   TypeExpression* type;
-  std::string otherwise;
   Expression* value;
 };
 
@@ -316,6 +315,16 @@ struct ConvertExpression : Expression {
   ConvertExpression(SourcePosition p, TypeExpression* t, Expression* v)
       : Expression(kKind, p), type(t), value(v) {}
   TypeExpression* type;
+  Expression* value;
+};
+
+struct TryCastExpression : Expression {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(TryCastExpression)
+  TryCastExpression(SourcePosition p, TypeExpression* t, std::string o,
+                    Expression* v)
+      : Expression(kKind, p), type(t), otherwise(o), value(v) {}
+  TypeExpression* type;
+  std::string otherwise;
   Expression* value;
 };
 
