@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfc05f03_9d7d600b",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-28T09:36:59Z",
+      "side": 1,
+      "message": "I know, I suggested this function, but now that I think about it, it is pretty accidential that this function is always used.\n\nHow about adding a destructor and just putting the static_assert in there. I think this would be less confusing.",
+      "range": {
+        "startLine": 398,
+        "startChar": 4,
+        "endLine": 398,
+        "endChar": 67
+      },
+      "revId": "dc04a5760b002f4039c2a1ea8bb62c617684d86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
