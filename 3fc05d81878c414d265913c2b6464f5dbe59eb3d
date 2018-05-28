@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28d46aa6_43c5424c",
+        "filename": "src/json-stringifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-05-28T09:58:13Z",
+      "side": 1,
+      "message": "Surprisingly enough, not templatizing this function (and simply using uint16_t) made a performance difference on kraken/json-stringify-tinderbox.",
+      "range": {
+        "startLine": 646,
+        "startChar": 0,
+        "endLine": 646,
+        "endChar": 24
+      },
+      "revId": "3fc05d81878c414d265913c2b6464f5dbe59eb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
