@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1527a1d8_a013a610",
+        "filename": "src/frames.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1927,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-05-28T11:43:44Z",
+      "side": 1,
+      "message": "Why Object*\u0026 instead of Object**? Is this necessary because of the simulator somehow?",
+      "revId": "7b89ae0809894f64a791d352c723fb4beaf9a86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
