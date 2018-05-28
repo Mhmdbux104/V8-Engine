@@ -18,6 +18,7 @@ IMPLICIT: 'implicit';
 DEFERRED: 'deferred';
 IF: 'if';
 CAST_KEYWORD: 'cast';
+TRYCAST_KEYWORD: 'trycast';
 CONVERT_KEYWORD: 'convert';
 FOR: 'for';
 WHILE: 'while';
@@ -212,8 +213,9 @@ primaryExpression
         : helperCall
         | DECIMAL_LITERAL
         | STRING_LITERAL
-        | CAST_KEYWORD '<' type '>' '(' expression ')' OTHERWISE IDENTIFIER
+        | CAST_KEYWORD '<' type '>' '(' expression ')'
         | CONVERT_KEYWORD '<' type '>' '(' expression ')'
+        | TRYCAST_KEYWORD '<' type '>' '(' expression ')' OTHERWISE IDENTIFIER
         | ('(' expression ')');
 
 forInitialization : variableDeclarationWithInitialization?;

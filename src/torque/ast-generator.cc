@@ -550,6 +550,10 @@ antlrcpp::Any AstGenerator::visitPrimaryExpression(
   if (context->CAST_KEYWORD())
     return implicit_cast<Expression*>(RegisterNode(new CastExpression{
         Pos(context), GetType(context->type()),
+        context->expression()->accept(this).as<Expression*>()}));
+  if (context->TRYCAST_KEYWORD())
+    return implicit_cast<Expression*>(RegisterNode(new TryCastExpression{
+        Pos(context), GetType(context->type()),
         context->IDENTIFIER()->getSymbol()->getText(),
         context->expression()->accept(this).as<Expression*>()}));
   return context->expression()->accept(this);

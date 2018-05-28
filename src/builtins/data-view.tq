@@ -16,7 +16,7 @@ module data_view {
   macro ValidateDataView(context: Context,
         o: Object, method: String): JSDataView {
     try {
-      return cast<JSDataView>(o) otherwise CastError;
+      return trycast<JSDataView>(o) otherwise CastError;
     }
     label CastError {
       ThrowTypeError(context, kIncompatibleMethodReceiver, method);
