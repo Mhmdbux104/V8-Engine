@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac1b606e_52430bba",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-29T11:21:28Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this assert IsFastRegExpWithOriginalExec?",
+      "revId": "88421d268c541f9fa3315c3edfba607403eec47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b29f12c_bd4c4b0c",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-29T11:21:28Z",
+      "side": 1,
+      "message": "Nit: In general, new CSA code should use TNode style. I\u0027m ok with landing as-is, but TNode would be preferable :)",
+      "revId": "88421d268c541f9fa3315c3edfba607403eec47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab74bd4b_74f168e8",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-29T11:21:28Z",
+      "side": 1,
+      "message": "This may be worth mentioning in a comment before the function - we return true not only when exec is unmodified, but also when it\u0027s undefined.",
+      "revId": "88421d268c541f9fa3315c3edfba607403eec47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1705254_865448fa",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-29T11:21:28Z",
+      "side": 1,
+      "message": "We can\u0027t use FastLoadLastIndex here (e.g. getters may be installed).",
+      "revId": "88421d268c541f9fa3315c3edfba607403eec47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5e11abd_dc180ec1",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1785,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-29T11:21:28Z",
+      "side": 1,
+      "message": "Likewise here, TNode style if possible: TNode\u003cJSRegExp\u003e, TNode\u003cString\u003e, TNode\u003cContext\u003e.",
+      "revId": "88421d268c541f9fa3315c3edfba607403eec47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4732133_613766d3",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 6826,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-29T11:21:28Z",
+      "side": 1,
+      "message": "Just making sure: this condition is `0 \u003c\u003d lastIndex`, and we deopt if that is not the case?",
+      "revId": "88421d268c541f9fa3315c3edfba607403eec47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
