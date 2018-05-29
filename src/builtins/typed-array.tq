@@ -9,10 +9,6 @@ module typed_array {
   const kTypedArrayProtoSort: MethodName = '\"%TypedArray%.prototype.sort\"';
   extern macro ValidateTypedArray(Context, Object, MethodName): JSTypedArray;
 
-  extern macro NumberIsNaN(Number): bool;
-
-  type ParameterMode constexpr 'ParameterMode';
-  const SMI_PARAMETERS: constexpr ParameterMode = 'SMI_PARAMETERS';
   extern macro LoadFixedTypedArrayElementAsTagged(
       RawPtr, Smi, constexpr ElementsKind, constexpr ParameterMode): Object;
   extern macro StoreFixedTypedArrayElementFromTagged(
@@ -58,8 +54,8 @@ module typed_array {
   }
 
   extern operator
-  'convert<>' macro UncheckedCastFixedArrayBaseToFixedTypedArrayBase(
-      FixedArrayBase): FixedTypedArrayBase;
+  'convert<>' macro CastToFixedTypedArrayBase(FixedArrayBase):
+      FixedTypedArrayBase;
 
   builtin LoadFixedElement<T : type>(
       context: Context, array: JSTypedArray, index: Smi): Object {
