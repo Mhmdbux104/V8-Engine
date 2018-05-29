@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "beba056c_2b338ec7",
+        "filename": "test/js-perf-test/ArraySort/sort-presorted.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-29T15:21:54Z",
+      "side": 1,
+      "message": "This is already defined in sort-base.js so it cant be rebound here.",
+      "parentUuid": "8f62e1fd_ac117ea3",
+      "revId": "33f32d7dedc0f6cdd00a610529f967a74ba1672f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f7d77a7_e571a954",
         "filename": "test/js-perf-test/ArraySort/sort-presorted.js",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-05-29T11:31:32Z",
       "side": 1,
       "message": "Nit: OOB read :)",
+      "revId": "33f32d7dedc0f6cdd00a610529f967a74ba1672f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cac6367c_b96de38a",
+        "filename": "test/js-perf-test/ArraySort/sort-presorted.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-29T15:21:54Z",
+      "side": 1,
+      "message": "length is array.length - 1, so should be fine.",
+      "parentUuid": "2f7d77a7_e571a954",
       "revId": "33f32d7dedc0f6cdd00a610529f967a74ba1672f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "33f32d7dedc0f6cdd00a610529f967a74ba1672f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae98aea5_f85ddf3a",
+        "filename": "test/js-perf-test/ArraySort/sort-presorted.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-29T15:21:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55f8821c_8daa802e",
+      "revId": "33f32d7dedc0f6cdd00a610529f967a74ba1672f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
