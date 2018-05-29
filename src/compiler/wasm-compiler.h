@@ -157,7 +157,7 @@ class WasmGraphBuilder {
   };
   enum UseRetpoline : bool { kRetpoline = true, kNoRetpoline = false };
 
-  WasmGraphBuilder(Isolate* isolate, wasm::ModuleEnv* env, Zone* zone,
+  WasmGraphBuilder(Isolate* isolate, const wasm::ModuleEnv* env, Zone* zone,
                    MachineGraph* mcgraph, Handle<Code> centry_stub,
                    wasm::FunctionSig* sig,
                    compiler::SourcePositionTable* spt = nullptr);
@@ -337,7 +337,7 @@ class WasmGraphBuilder {
   Isolate* const isolate_;
   Zone* const zone_;
   MachineGraph* const mcgraph_;
-  wasm::ModuleEnv* const env_;
+  const wasm::ModuleEnv* const env_;
 
   Node** control_ = nullptr;
   Node** effect_ = nullptr;
