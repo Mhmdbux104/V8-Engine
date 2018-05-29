@@ -33,6 +33,8 @@ class GraphView extends View {
   maxGraphX: number;
   minGraphY: number;
   maxGraphY: number;
+  width: number;
+  height: number;
   maxGraphNodeX: number;
   drag: d3.behavior.Drag<{}>;
   dragSvg: d3.behavior.Zoom<{}>;
@@ -133,13 +135,12 @@ class GraphView extends View {
     graph.visibleEdges = this.graphElement.append("g");
     graph.visibleNodes = this.graphElement.append("g");
 
-    graph.drag = d3.behavior.drag<GNode>()
-      .origin(function (d) {
-        return { x: d.x, y: d.y };
-      })
+    graph.drag = d3.drag<GNode>()
+      .subject( (d) => ({ x: d.x, y: d.y }) )
       .on("drag", function (args) {
         graph.state.justDragged = true;
         graph.dragmove.call(graph, args);
+        //d3.event.stopPropagation();
       })
 
     d3.select("#layout").on("click", partial(this.layoutAction, graph));
@@ -158,7 +159,13 @@ class GraphView extends View {
         graph.svgKeyUp.call(graph);
       });
 
-    graph.dragSvg = d3.behavior.zoom()
+      /*
+      zoomed() {
+    this.state.justScaleTransGraph = true;
+    var scale = this.dragSvg.scale();
+    this.translateClipped(d3.event.translate, scale);
+  }
+    graph.dragSvg = d3.zoom()
       .on("zoom", function () {
         if (d3.event.sourceEvent.shiftKey) {
           return false;
@@ -167,15 +174,39 @@ class GraphView extends View {
         }
         return true;
       })
-      .on("zoomstart", function () {
+      .on("start", function () {
         if (!d3.event.sourceEvent.shiftKey) d3.select('body').style("cursor", "move");
       })
-      .on("zoomend", function () {
+      .on("end", function () {
         d3.select('body').style("cursor", "auto");
       });
 
     svg.call(graph.dragSvg).on("dblclick.zoom", null);
+  }*/  
+
+    function zoomed() {
+      if (d3.event.sourceEvent && d3.event.sourceEvent.shiftKey) return false;
+      console.log("zoomed", d3.event.transform);
+      graph.graphElement.attr("transform", d3.event.transform);
+    }
+
+    const zoomSvg = d3.zoom()
+      .scaleExtent([0.2, 40])
+      .on("zoom", zoomed)
+      .on("start", function () {
+        if (d3.event.sourceEvent && d3.event.sourceEvent.shiftKey) return;
+        d3.select('body').style("cursor", "move");
+      })
+      .on("end", function () {
+        d3.select('body').style("cursor", "auto");
+      });
+
+    svg.call(zoomSvg).on("dblclick.zoom", null);
+
+    graph.dragSvg = zoomSvg;
+
   }
+
 
   static get selectedClass() {
     return "selected";
@@ -246,7 +277,7 @@ class GraphView extends View {
     var graph = this;
     d.x += d3.event.dx;
     d.y += d3.event.dy;
-    graph.updateGraphVisibility();
+    //graph.updateGraphVisibility();
   }
 
   initializeContent(data, rememberedSelection) {
@@ -255,9 +286,9 @@ class GraphView extends View {
       this.attachSelection(rememberedSelection);
       this.connectVisibleSelectedNodes();
       this.viewSelection();
-    }
-    this.updateGraphVisibility();
-    this.fitGraphViewToWindow();
+    } else {
+      this.viewWholeGraph();
+      } 
   }
 
   deleteContent() {
@@ -328,7 +359,6 @@ class GraphView extends View {
         }
       }
     });
-    g.fitGraphViewToWindow();
     g.updateGraphVisibility();
     g.layoutGraph();
     g.updateGraphVisibility();
@@ -415,7 +445,7 @@ class GraphView extends View {
   };
 
   nodeMouseDown(node, d) {
-    d3.event.stopPropagation();
+    //d3.event.stopPropagation();
     this.state.mouseDownNode = d;
   }
 
@@ -922,8 +952,6 @@ class GraphView extends View {
     selEdges.attr("d", function (edge) {
       return edge.generatePath(graph);
     });
-
-    redetermineGraphBoundingBox(this);
   }
 
   getVisibleTranslation(translate, scale) {
@@ -981,54 +1009,29 @@ class GraphView extends View {
     return translate;
   }
 
-  translateClipped(translate, scale, transition?: boolean): void{
-    var graph = this;
-    var graphNode = this.graphElement.node() as SVGElement;
-    var translate = this.getVisibleTranslation(translate, scale);
-    if (transition) {
-      graphNode.classList.add('visible-transition');
-      clearTimeout(graph.transitionTimout);
-      graph.transitionTimout = setTimeout(function () {
-        graphNode.classList.remove('visible-transition');
-      }, 1000);
-    }
-    var translateString = "translate(" + translate[0] + "px," + translate[1] + "px) scale(" + scale + ")";
-    graphNode.style.transform = translateString;
-    graph.dragSvg.translate(translate);
-    graph.dragSvg.scale(scale);
-  }
-
-  zoomed() {
-    this.state.justScaleTransGraph = true;
-    var scale = this.dragSvg.scale();
-    this.translateClipped(d3.event.translate, scale);
-  }
-
-
   getSvgViewDimensions() {
-    var canvasWidth = this.container.clientWidth;
-    var documentElement = document.documentElement;
-    var canvasHeight = documentElement.clientHeight;
-    return [canvasWidth, canvasHeight];
+    return [this.container.clientWidth, this.container.clientHeight];
   }
 
+  getSvgExtent() {
+    return [[0,0], [this.container.clientWidth, this.container.clientHeight]];
+  }
 
   minScale() {
-    var graph = this;
-    var dimensions = this.getSvgViewDimensions();
-    var width = graph.maxGraphX - graph.minGraphX;
-    var height = graph.maxGraphY - graph.minGraphY;
-    var minScale = dimensions[0] / (width + GRAPH_MARGIN * 2);
-    var minScaleYCandidate = dimensions[1] / (height + GRAPH_MARGIN * 2);
-    if (minScaleYCandidate < minScale) {
-      minScale = minScaleYCandidate;
-    }
-    this.dragSvg.scaleExtent([minScale, 1.5]);
+    const graph = this;
+    const dimensions = this.getSvgViewDimensions();
+    const minXScale = dimensions[0] / (2*graph.width);
+    const minYScale = dimensions[1] / (2*graph.height);
+    const minScale = Math.min(minXScale, minYScale);
+    this.dragSvg.scaleExtent([minScale, 40]);
     return minScale;
   }
 
   fitGraphViewToWindow() {
-    this.translateClipped(this.dragSvg.translate(), this.dragSvg.scale());
+    const trans = d3.zoomTransform(this.svg.node());
+    const ctrans = this.dragSvg.constrain()(trans, this.getSvgExtent(), this.dragSvg.translateExtent())
+    console.log("fit", ctrans);
+    this.dragSvg.transform(this.svg, ctrans)
   }
 
   toggleTypes() {
@@ -1062,23 +1065,21 @@ class GraphView extends View {
   }
 
   viewGraphRegion(minX, minY, maxX, maxY, transition) {
-    var graph = this;
-    var dimensions = this.getSvgViewDimensions();
-    var width = maxX - minX;
-    var height = maxY - minY;
-    var scale = Math.min(dimensions[0] / width, dimensions[1] / height);
-    scale = Math.min(1.5, scale);
-    scale = Math.max(graph.minScale(), scale);
-    var translation = [-minX * scale, -minY * scale];
-    translation = graph.getVisibleTranslation(translation, scale);
-    graph.translateClipped(translation, scale, transition);
+    const [width, height] = this.getSvgViewDimensions();
+    const dx = maxX - minX;
+    const dy = maxY - minY;
+    const x = (minX + maxX) / 2;
+    const y = (minY + maxY) / 2;
+    const scale = .9 / Math.max(dx / width, dy / height);
+    const translate = [width / 2 - scale * x, height / 2 - scale * y];
+
+    this.svg.transition()
+      .duration(750)
+      .call(this.dragSvg.translate(translate).scale(scale).event);
   }
 
   viewWholeGraph() {
-    var graph = this;
-    var minScale = graph.minScale();
-    var translation = [0, 0];
-    translation = graph.getVisibleTranslation(translation, minScale);
-    graph.translateClipped(translation, minScale);
+    this.dragSvg.scaleTo(this.svg, 0);
+    this.dragSvg.translateTo(this.svg, this.minGraphX+this.width/2, this.minGraphY+this.height/2) 
   }
 }

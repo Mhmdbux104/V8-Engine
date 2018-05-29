@@ -9,7 +9,7 @@
   "author": "The V8 team",
   "license": "MIT",
   "dependencies": {
-    "@types/d3": "^3.5.40"
+    "@types/d3": "^5"
   },
   "repository": {
     "type": "git",
