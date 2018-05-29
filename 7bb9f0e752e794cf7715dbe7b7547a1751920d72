@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "32b2b10e_de7714c4",
+        "filename": "src/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-05-29T21:33:53Z",
+      "side": 1,
+      "message": "Not sure – they are only used in this file, so it seemed natural, but it’s definitely a valid point to say these always belong in the header file. I’ve moved it.",
+      "parentUuid": "0dcf81da_440b575d",
+      "revId": "7bb9f0e752e794cf7715dbe7b7547a1751920d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8946cd48_72e3badd",
         "filename": "src/futex-emulation.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "7bb9f0e752e794cf7715dbe7b7547a1751920d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "896fbcce_f1da5825",
+        "filename": "src/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-05-29T21:33:53Z",
+      "side": 1,
+      "message": "Good idea, done!",
+      "parentUuid": "8946cd48_72e3badd",
+      "revId": "7bb9f0e752e794cf7715dbe7b7547a1751920d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
