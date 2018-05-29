@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dabac869_961d14f6",
+        "filename": "tools/torque/vscode-torque/CHANGELOG.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-29T14:59:30Z",
+      "side": 1,
+      "message": "We don\u0027t really maintain changelog files anywhere in the tree, so I very much suspect this one will get stale very soon. Thus I would recommend deleting it, unless VSCode really needs it.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 18
+      },
+      "revId": "021f8b4d9026ee4886673413f0fd5c6fa1946f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
