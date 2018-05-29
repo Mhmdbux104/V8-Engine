@@ -62,6 +62,9 @@ OptimizedCompilationInfo::OptimizedCompilationInfo(
 #endif
   SetTracingFlags(
       PassesFilter(debug_name, CStrVector(FLAG_trace_turbo_filter)));
+  // We can always enable switch jump tables in stubs, because they are not
+  // user-generated.
+  SetFlag(kSwitchJumpTableEnabled);
 }
 
 OptimizedCompilationInfo::OptimizedCompilationInfo(
