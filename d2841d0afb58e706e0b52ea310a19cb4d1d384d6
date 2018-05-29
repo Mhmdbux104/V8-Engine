@@ -121,6 +121,40 @@
     },
     {
       "key": {
+        "uuid": "71f43c1b_21063d8b",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T10:39:35Z",
+      "side": 1,
+      "message": "nit: rename c01 \u003d\u003e v0_cmp_result or something similar :)",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2858a08a_156ad22f",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T10:39:35Z",
+      "side": 1,
+      "message": "same here :)",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a3acdc2_e24929a6",
         "filename": "src/builtins/array.tq",
         "patchSetId": 11
@@ -132,6 +166,74 @@
       "writtenOn": "2018-05-29T09:42:16Z",
       "side": 1,
       "message": "assert IsValidAccessor\u003cE\u003e(...)",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dacfce83_89323a52",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T10:39:35Z",
+      "side": 1,
+      "message": "length \u003e 2 and DOUBLE elements kind is guaranteed to be a FixedDoubleArray.\nHence this cast should just either be unchecked or crash.",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7789f5e_3062a786",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T10:39:35Z",
+      "side": 1,
+      "message": "same here :) (just saw the comment now only). It\u0027s just a bit weird to jump to the slow path on cast feilure.",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68cf8c8f_8fb6fc67",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T10:39:35Z",
+      "side": 1,
+      "message": "okay, this probably too much to complain about :P:\nnumNonUndefined \u003d\u003e nofNonUndefined",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4593b046_2dce6ccf",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T10:39:35Z",
+      "side": 1,
+      "message": "nit: find a better name.\n I would guess from the name that you store a Smi... which is not the case :)",
       "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
