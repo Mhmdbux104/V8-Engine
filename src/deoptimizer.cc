@@ -627,6 +627,34 @@ int Deoptimizer::GetDeoptimizationId(Isolate* isolate,
   return static_cast<int>(addr - start) / table_entry_size_;
 }
 
+bool Deoptimizer::IsInDeoptimizationTable(Isolate* isolate, Address addr,
+                                          BailoutType type) {
+  DeoptimizerData* data = isolate->deoptimizer_data();
+  CHECK_LE(type, kLastBailoutType);
+  Code* code = data->deopt_entry_code_[type];
+  if (code == nullptr) return false;
+  Address start = code->raw_instruction_start();
+  return ((table_entry_size_ == 0 && addr == start) ||
+          (addr >= start &&
+           addr < start + (kMaxNumberOfEntries * table_entry_size_)));
+}
+
+bool Deoptimizer::IsDeoptimizationEntry(Isolate* isolate, Address addr,
+                                        BailoutType* type) {
+  if (IsInDeoptimizationTable(isolate, addr, EAGER)) {
+    *type = EAGER;
+    return true;
+  }
+  if (IsInDeoptimizationTable(isolate, addr, SOFT)) {
+    *type = SOFT;
+    return true;
+  }
+  if (IsInDeoptimizationTable(isolate, addr, LAZY)) {
+    *type = LAZY;
+    return true;
+  }
+  return false;
+}
 
 int Deoptimizer::GetDeoptimizedCodeCount(Isolate* isolate) {
   int length = 0;

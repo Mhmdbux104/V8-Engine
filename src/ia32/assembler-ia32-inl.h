@@ -161,6 +161,8 @@ void RelocInfo::set_target_runtime_entry(Address target,
   }
 }
 
+int RelocInfo::target_runtime_entry_id() { UNIMPLEMENTED(); }
+
 Address RelocInfo::target_off_heap_target() {
   DCHECK(IsOffHeapTarget(rmode_));
   return Memory::Address_at(pc_);

@@ -515,6 +515,8 @@ const char* RelocInfo::RelocModeName(RelocInfo::Mode rmode) {
       return "code target";
     case RUNTIME_ENTRY:
       return "runtime entry";
+    case RUNTIME_ENTRY_WITH_ID:
+      return "runtime entry with id";
     case COMMENT:
       return "comment";
     case EXTERNAL_REFERENCE:
@@ -583,6 +585,9 @@ void RelocInfo::Print(Isolate* isolate, std::ostream& os) {  // NOLINT
       os << ") ";
     }
     os << " (" << reinterpret_cast<const void*>(target_address()) << ")";
+  } else if (IsRuntimeEntryWithId(rmode_) &&
+             isolate->deoptimizer_data() != nullptr) {
+    os << "  (deoptimization bailout " << target_runtime_entry_id() << ")";
   } else if (IsRuntimeEntry(rmode_) && isolate->deoptimizer_data() != nullptr) {
     // Depotimization bailouts are stored as runtime entries.
     int id = Deoptimizer::GetDeoptimizationId(
@@ -631,6 +636,7 @@ void RelocInfo::Verify(Isolate* isolate) {
       break;
     }
     case RUNTIME_ENTRY:
+    case RUNTIME_ENTRY_WITH_ID:
     case COMMENT:
     case EXTERNAL_REFERENCE:
     case DEOPT_SCRIPT_OFFSET:

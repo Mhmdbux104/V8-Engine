@@ -194,6 +194,8 @@ Address RelocInfo::target_runtime_entry(Assembler* origin) {
   return target_address();
 }
 
+int RelocInfo::target_runtime_entry_id() { UNIMPLEMENTED(); }
+
 Address RelocInfo::target_off_heap_target() {
   DCHECK(IsOffHeapTarget(rmode_));
   return Assembler::target_address_at(pc_, constant_pool_);

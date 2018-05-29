@@ -371,6 +371,7 @@ class RelocInfo {
     JS_TO_WASM_CALL,
 
     RUNTIME_ENTRY,
+    RUNTIME_ENTRY_WITH_ID,
     COMMENT,
 
     EXTERNAL_REFERENCE,  // The address of an external C++ function.
@@ -427,7 +428,10 @@ class RelocInfo {
     return mode == EMBEDDED_OBJECT;
   }
   static inline bool IsRuntimeEntry(Mode mode) {
-    return mode == RUNTIME_ENTRY;
+    return mode == RUNTIME_ENTRY || mode == RUNTIME_ENTRY_WITH_ID;
+  }
+  static inline bool IsRuntimeEntryWithId(Mode mode) {
+    return mode == RUNTIME_ENTRY_WITH_ID;
   }
   static inline bool IsWasmCall(Mode mode) { return mode == WASM_CALL; }
   // Is the relocation mode affected by GC?
@@ -530,6 +534,7 @@ class RelocInfo {
       Address target,
       WriteBarrierMode write_barrier_mode = UPDATE_WRITE_BARRIER,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED));
+  INLINE(int target_runtime_entry_id());
   INLINE(Address target_off_heap_target());
   INLINE(Cell* target_cell());
   INLINE(Handle<Cell> target_cell_handle());

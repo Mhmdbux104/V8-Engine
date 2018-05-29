@@ -767,6 +767,16 @@ void RelocInfo::set_target_runtime_entry(Address target,
   }
 }
 
+int RelocInfo::target_runtime_entry_id() {
+  DCHECK(IsRuntimeEntryWithId(rmode_));
+  Instruction* movz_instr = reinterpret_cast<Instruction*>(pc_)->preceding();
+  DCHECK(movz_instr->IsMovz());
+  uint64_t imm = static_cast<uint64_t>(movz_instr->ImmMoveWide())
+                 << (16 * movz_instr->ShiftMoveWide());
+  DCHECK_LE(imm, INT_MAX);
+  return static_cast<int>(imm);
+}
+
 Address RelocInfo::target_off_heap_target() {
   DCHECK(IsOffHeapTarget(rmode_));
   return Assembler::target_address_at(pc_, constant_pool_);
