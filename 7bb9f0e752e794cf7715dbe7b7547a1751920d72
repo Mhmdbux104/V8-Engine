@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dcf81da_440b575d",
+        "filename": "src/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-05-29T20:33:42Z",
+      "side": 1,
+      "message": "These comments are usually put on the definition in the header, right?",
+      "revId": "7bb9f0e752e794cf7715dbe7b7547a1751920d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8946cd48_72e3badd",
+        "filename": "src/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-05-29T20:33:42Z",
+      "side": 1,
+      "message": "It might be nice to mention these separately in the `FutexWaitListNode` definition too.",
+      "revId": "7bb9f0e752e794cf7715dbe7b7547a1751920d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
