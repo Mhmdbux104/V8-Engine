@@ -89,6 +89,8 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
   // Performs fast path checks on the given object itself, but omits prototype
   // checks.
   Node* IsFastRegExpNoPrototype(Node* const context, Node* const object);
+  Node* IsFastRegExpWithOriginalExec(TNode<Context> const context,
+                                     TNode<JSRegExp> const object);
   Node* IsFastRegExpNoPrototype(Node* const context, Node* const object,
                                 Node* const map);
 

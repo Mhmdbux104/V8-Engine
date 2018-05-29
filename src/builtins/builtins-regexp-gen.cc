@@ -672,7 +672,7 @@ Node* RegExpBuiltinsAssembler::RegExpPrototypeExecBodyWithoutResult(
   Node* const smi_zero = SmiConstant(0);
 
   if (is_fastpath) {
-    CSA_ASSERT(this, IsFastRegExpNoPrototype(context, regexp));
+    CSA_ASSERT(this, HasInstanceType(regexp, JS_REGEXP_TYPE));
   } else {
     ThrowIfNotInstanceType(context, regexp, JS_REGEXP_TYPE,
                            "RegExp.prototype.exec");
@@ -867,8 +867,50 @@ Node* RegExpBuiltinsAssembler::IsFastRegExpNoPrototype(Node* const context,
 
   // The smi check is required to omit ToLength(lastIndex) calls with possible
   // user-code execution on the fast path.
-  Node* const last_index = FastLoadLastIndex(object);
+  Node* const last_index = SlowLoadLastIndex(context, object);
   var_result.Bind(TaggedIsPositiveSmi(last_index));
+  Goto(&out);
+
+  BIND(&out);
+  return var_result.value();
+}
+
+// We also return true if exec is undefined (and hence per spec)
+// the original {exec} will be used.
+Node* RegExpBuiltinsAssembler::IsFastRegExpWithOriginalExec(
+    TNode<Context> const context, TNode<JSRegExp> const object) {
+  CSA_ASSERT(this, TaggedIsNotSmi(object));
+  Label out(this);
+  TVARIABLE(Word32T, var_result);
+
+#ifdef V8_ENABLE_FORCE_SLOW_PATH
+  var_result = Int32Constant(0);
+  GotoIfForceSlowPath(&out);
+#endif
+
+  TNode<BoolT> const is_regexp = HasInstanceType(object, JS_REGEXP_TYPE);
+
+  var_result = is_regexp;
+  GotoIfNot(is_regexp, &out);
+
+  Node* const native_context = LoadNativeContext(context);
+  Node* const original_exec =
+      LoadContextElement(native_context, Context::REGEXP_EXEC_FUNCTION_INDEX);
+
+  Node* const regexp_exec =
+      GetProperty(context, object, isolate()->factory()->exec_string());
+
+  TNode<BoolT> const has_initialexec = WordEqual(regexp_exec, original_exec);
+  TNode<BoolT> const is_undefined = IsUndefined(regexp_exec);
+  TNode<BoolT> const exec_ok = BoolOr(has_initialexec, is_undefined);
+
+  var_result = exec_ok;
+  GotoIfNot(exec_ok, &out);
+
+  // The smi check is required to omit ToLength(lastIndex) calls with possible
+  // user-code execution on the fast path.
+  Node* const last_index = FastLoadLastIndex(object);
+  var_result = TaggedIsPositiveSmi(last_index);
   Goto(&out);
 
   BIND(&out);
@@ -1739,6 +1781,20 @@ TF_BUILTIN(RegExpPrototypeTest, RegExpBuiltinsAssembler) {
     Node* const result = SelectBooleanConstant(IsNotNull(match_indices));
     Return(result);
   }
+}
+
+TF_BUILTIN(RegExpPrototypeTestFast, RegExpBuiltinsAssembler) {
+  TNode<JSRegExp> const regexp = CAST(Parameter(Descriptor::kReceiver));
+  TNode<String> const string = CAST(Parameter(Descriptor::kString));
+  TNode<Context> const context = CAST(Parameter(Descriptor::kContext));
+  Label if_didnotmatch(this);
+  CSA_ASSERT(this, IsFastRegExpWithOriginalExec(context, regexp));
+  RegExpPrototypeExecBodyWithoutResult(context, regexp, string, &if_didnotmatch,
+                                       true);
+  Return(TrueConstant());
+
+  BIND(&if_didnotmatch);
+  Return(FalseConstant());
 }
 
 Node* RegExpBuiltinsAssembler::AdvanceStringIndex(Node* const string,

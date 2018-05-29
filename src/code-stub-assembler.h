@@ -328,6 +328,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
     }
   }
 
+  TNode<BoolT> BoolOr(TNode<BoolT> left, TNode<BoolT> right);
+
 #define SMI_COMPARISON_OP(SmiOpName, IntPtrOpName)                       \
   TNode<BoolT> SmiOpName(TNode<Smi> a, TNode<Smi> b) {                   \
     return IntPtrOpName(BitcastTaggedToWord(a), BitcastTaggedToWord(b)); \

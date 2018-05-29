@@ -11774,5 +11774,13 @@ void CodeStubAssembler::InitializeFunctionContext(Node* native_context,
                                     native_context);
 }
 
+TNode<BoolT> CodeStubAssembler::BoolOr(TNode<BoolT> left, TNode<BoolT> right) {
+  TNode<Word32T> left32 = UncheckedCast<Word32T>(left);
+  TNode<Word32T> right32 = UncheckedCast<Word32T>(right);
+  CSA_ASSERT(this, Uint32LessThanOrEqual(left32, Int32Constant(1)));
+  CSA_ASSERT(this, Uint32LessThanOrEqual(right32, Int32Constant(1)));
+  return UncheckedCast<BoolT>(Word32Or(left32, right32));
+}
+
 }  // namespace internal
 }  // namespace v8
