@@ -2836,20 +2836,20 @@ void Builtins::Generate_DoubleToI(MacroAssembler* masm) {
 }
 
 void Builtins::Generate_MathPowInternal(MacroAssembler* masm) {
-  const Register exponent = MathPowTaggedDescriptor::exponent();
-  DCHECK(exponent == r2);
   const LowDwVfpRegister double_base = d0;
   const LowDwVfpRegister double_exponent = d1;
   const LowDwVfpRegister double_result = d2;
   const LowDwVfpRegister double_scratch = d3;
   const SwVfpRegister single_scratch = s6;
-  const Register scratch = r9;
-  const Register scratch2 = r4;
+  // Avoid using Registers r0-r3 as they may be needed when calling to C if the
+  // ABI is softfloat.
+  const Register integer_exponent = r4;
+  const Register scratch = r5;
 
   Label call_runtime, done, int_exponent;
 
   // Detect integer exponents stored as double.
-  __ TryDoubleToInt32Exact(scratch, double_exponent, double_scratch);
+  __ TryDoubleToInt32Exact(integer_exponent, double_exponent, double_scratch);
   __ b(eq, &int_exponent);
 
   __ push(lr);
@@ -2866,16 +2866,13 @@ void Builtins::Generate_MathPowInternal(MacroAssembler* masm) {
   // Calculate power with integer exponent.
   __ bind(&int_exponent);
 
-  // Get two copies of exponent in the registers scratch and exponent.
-  // Exponent has previously been stored into scratch as untagged integer.
-  __ mov(exponent, scratch);
-
   __ vmov(double_scratch, double_base);  // Back up base.
-  __ vmov(double_result, Double(1.0), scratch2);
+  __ vmov(double_result, Double(1.0), scratch);
 
   // Get absolute value of exponent.
-  __ cmp(scratch, Operand::Zero());
-  __ rsb(scratch, scratch, Operand::Zero(), LeaveCC, mi);
+  __ cmp(integer_exponent, Operand::Zero());
+  __ mov(scratch, integer_exponent);
+  __ rsb(scratch, integer_exponent, Operand::Zero(), LeaveCC, mi);
 
   Label while_true;
   __ bind(&while_true);
@@ -2884,7 +2881,7 @@ void Builtins::Generate_MathPowInternal(MacroAssembler* masm) {
   __ vmul(double_scratch, double_scratch, double_scratch, ne);
   __ b(ne, &while_true);
 
-  __ cmp(exponent, Operand::Zero());
+  __ cmp(integer_exponent, Operand::Zero());
   __ b(ge, &done);
   __ vmov(double_scratch, Double(1.0), scratch);
   __ vdiv(double_result, double_scratch, double_result);
@@ -2894,7 +2891,7 @@ void Builtins::Generate_MathPowInternal(MacroAssembler* masm) {
   __ b(ne, &done);
   // double_exponent may not containe the exponent value if the input was a
   // smi.  We set it with exponent value before bailing out.
-  __ vmov(single_scratch, exponent);
+  __ vmov(single_scratch, integer_exponent);
   __ vcvt_f64_s32(double_exponent, single_scratch);
 
   // Returning or bailing out.
