@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a4513cce_0ebd8085",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2507,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-29T12:33:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3084cab_11b7d81e",
+      "range": {
+        "startLine": 2507,
+        "startChar": 26,
+        "endLine": 2507,
+        "endChar": 58
+      },
+      "revId": "2d5b4f47c586a345058953e531c351584105b8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12dba48b_a7af6092",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "2d5b4f47c586a345058953e531c351584105b8b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cd30fd1_1543a27a",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-29T12:33:20Z",
+      "side": 1,
+      "message": "Can\u0027t static assert without asserting against FieldType::None() / Any() internals, so did a DCHECK here.",
+      "parentUuid": "12dba48b_a7af6092",
+      "range": {
+        "startLine": 1016,
+        "startChar": 21,
+        "endLine": 1016,
+        "endChar": 57
+      },
+      "revId": "2d5b4f47c586a345058953e531c351584105b8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7aac3eef_0c097bd6",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-29T12:33:20Z",
+      "side": 1,
+      "message": "ToWeakHeapObject below does goto bailout if it\u0027s cleared.",
+      "parentUuid": "789c1cc9_cfcd6750",
+      "range": {
+        "startLine": 1023,
+        "startChar": 3,
+        "endLine": 1024,
+        "endChar": 13
+      },
+      "revId": "2d5b4f47c586a345058953e531c351584105b8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5fdc8f1_cab0b17e",
         "filename": "src/ic/keyed-store-generic.cc",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "2d5b4f47c586a345058953e531c351584105b8b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9746b27d_2710af82",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-29T12:33:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5fdc8f1_cab0b17e",
+      "range": {
+        "startLine": 265,
+        "startChar": 28,
+        "endLine": 265,
+        "endChar": 60
+      },
+      "revId": "2d5b4f47c586a345058953e531c351584105b8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "8efbb620_72a36c6e",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-29T12:33:20Z",
+      "side": 1,
+      "message": "MaybeObject* value \u003d WeakFixedArray::Get(ToValueIndex(descriptor));\n      HeapObject* heap_object;\n      if (details.location() \u003d\u003d kField) {\n        CHECK(value \u003d\u003d MaybeObject::FromObject(FieldType::None()) ||\n              value \u003d\u003d MaybeObject::FromObject(FieldType::Any()) ||\n              value-\u003eIsClearedWeakHeapObject() ||\n              (value-\u003eToWeakHeapObject(\u0026heap_object) \u0026\u0026 heap_object-\u003eIsMap()));\n      } else {\n        CHECK(!value-\u003eIsWeakOrClearedHeapObject());\n        CHECK(!value-\u003eToObject()-\u003eIsMap());\n      }",
+      "parentUuid": "4fd57f5a_7a2ff443",
+      "range": {
+        "startLine": 660,
+        "startChar": 22,
+        "endLine": 660,
+        "endChar": 43
+      },
+      "revId": "2d5b4f47c586a345058953e531c351584105b8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba7ee8e6_3ba33df2",
         "filename": "src/objects-inl.h",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "2d5b4f47c586a345058953e531c351584105b8b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0efa6e42_a190611e",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2039,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-29T12:33:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba7ee8e6_3ba33df2",
+      "range": {
+        "startLine": 2039,
+        "startChar": 2,
+        "endLine": 2039,
+        "endChar": 8
+      },
+      "revId": "2d5b4f47c586a345058953e531c351584105b8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
