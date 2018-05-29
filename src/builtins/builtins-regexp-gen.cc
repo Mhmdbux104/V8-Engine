@@ -672,7 +672,7 @@ Node* RegExpBuiltinsAssembler::RegExpPrototypeExecBodyWithoutResult(
   Node* const smi_zero = SmiConstant(0);
 
   if (is_fastpath) {
-    CSA_ASSERT(this, IsFastRegExpNoPrototype(context, regexp));
+    CSA_ASSERT(this, HasInstanceType(regexp, JS_REGEXP_TYPE));
   } else {
     ThrowIfNotInstanceType(context, regexp, JS_REGEXP_TYPE,
                            "RegExp.prototype.exec");
@@ -864,6 +864,46 @@ Node* RegExpBuiltinsAssembler::IsFastRegExpNoPrototype(Node* const context,
 
   var_result.Bind(has_initialmap);
   GotoIfNot(has_initialmap, &out);
+
+  // The smi check is required to omit ToLength(lastIndex) calls with possible
+  // user-code execution on the fast path.
+  Node* const last_index = FastLoadLastIndex(object);
+  var_result.Bind(TaggedIsPositiveSmi(last_index));
+  Goto(&out);
+
+  BIND(&out);
+  return var_result.value();
+}
+
+Node* RegExpBuiltinsAssembler::IsFastRegExpWithOriginalExec(
+    Node* const context, Node* const object) {
+  CSA_ASSERT(this, TaggedIsNotSmi(object));
+  Label out(this);
+  VARIABLE(var_result, MachineRepresentation::kWord32);
+
+#ifdef V8_ENABLE_FORCE_SLOW_PATH
+  var_result.Bind(Int32Constant(0));
+  GotoIfForceSlowPath(&out);
+#endif
+
+  Node* const is_regexp = HasInstanceType(object, JS_REGEXP_TYPE);
+
+  var_result.Bind(is_regexp);
+  GotoIfNot(is_regexp, &out);
+
+  Node* const native_context = LoadNativeContext(context);
+  Node* const original_exec =
+      LoadContextElement(native_context, Context::REGEXP_EXEC_FUNCTION_INDEX);
+
+  Node* const regexp_exec =
+      GetProperty(context, object, isolate()->factory()->exec_string());
+
+  Node* const has_initialexec = WordEqual(regexp_exec, original_exec);
+  Node* const is_undefined = IsUndefined(regexp_exec);
+  Node* const exec_ok = Word32Or(has_initialexec, is_undefined);
+
+  var_result.Bind(exec_ok);
+  GotoIfNot(exec_ok, &out);
 
   // The smi check is required to omit ToLength(lastIndex) calls with possible
   // user-code execution on the fast path.
@@ -1739,6 +1779,20 @@ TF_BUILTIN(RegExpPrototypeTest, RegExpBuiltinsAssembler) {
     Node* const result = SelectBooleanConstant(IsNotNull(match_indices));
     Return(result);
   }
+}
+
+TF_BUILTIN(RegExpPrototypeTestFast, RegExpBuiltinsAssembler) {
+  Node* const regexp = Parameter(Descriptor::kReceiver);
+  Node* const string = Parameter(Descriptor::kString);
+  Node* const context = Parameter(Descriptor::kContext);
+  Label if_didnotmatch(this);
+  CSA_ASSERT(this, IsFastRegExpWithOriginalExec(context, regexp));
+  RegExpPrototypeExecBodyWithoutResult(context, regexp, string, &if_didnotmatch,
+                                       true);
+  Return(TrueConstant());
+
+  BIND(&if_didnotmatch);
+  Return(FalseConstant());
 }
 
 Node* RegExpBuiltinsAssembler::AdvanceStringIndex(Node* const string,
