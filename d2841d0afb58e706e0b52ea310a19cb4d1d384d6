@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "7c6a859d_e7eeaf04",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T12:12:05Z",
+      "side": 1,
+      "message": "Don\u0027t you need the {otherwise Bailout} anyway?\nIn case, not feeling too strongly about this :P",
+      "parentUuid": "77290447_71a16315",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd212081_abdce714",
         "filename": "src/builtins/array.tq",
         "patchSetId": 11
@@ -192,6 +210,40 @@
     },
     {
       "key": {
+        "uuid": "a6f1900d_97008a5b",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T12:12:05Z",
+      "side": 1,
+      "message": "Make this comment in sync with the CallCompareFn invocation:\n\n  // v0 \u003e v1, so swap them",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76eb9438_b2ee8239",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T12:12:05Z",
+      "side": 1,
+      "message": "improve comment:\n \n // Current state: v0 \u003c\u003d v1",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2858a08a_156ad22f",
         "filename": "src/builtins/array.tq",
         "patchSetId": 11
@@ -209,6 +261,108 @@
     },
     {
       "key": {
+        "uuid": "b3406295_c631b135",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T12:12:05Z",
+      "side": 1,
+      "message": "// v0 \u003c\u003d v1 and v0 \u003e\u003d v2, hence swap to v2 \u003c\u003d v0 \u003c\u003d v1",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72747ad7_66ea98a6",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T12:12:05Z",
+      "side": 1,
+      "message": "// v0 \u003c\u003d v1 and v0 \u003c v2.",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f2bb0fe_c1a9fe43",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T12:12:05Z",
+      "side": 1,
+      "message": "// v0 \u003c\u003d v1 and v0 \u003c v2 and v1 \u003e v2, hence swap to v0 \u003c\u003d v2 \u003c v1",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbf4795b_b7767bea",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T12:12:05Z",
+      "side": 1,
+      "message": "You could reuse the distance {to - from}\nIs the following better? (not sure :P):\n\n  while (true) {\n    let distance: Smi \u003d to - from;\n    if (distance \u003c\u003d 1) break;\n    if (distance \u003c\u003d 10) { ...",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e385d3e8_a92741b4",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T12:12:05Z",
+      "side": 1,
+      "message": "Add Comment:\n  \n  // Move pivot element to a place on the left.",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11c0d7a1_c2295d16",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T12:12:05Z",
+      "side": 1,
+      "message": "This moving of the pivot should probably also happen inside CalculatePivot.\nAlso, this triplet of operations appears in various places could probably be simplified by having a helper:\n\n  Swap(..., index_a, index_b, value):\n    let tmp \u003d Load\u003cE\u003e(.., index_a);\n    Store\u003cE\u003e(index_b, tmp);\n    Store\u003cE\u003e(index_a, value);",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a3acdc2_e24929a6",
         "filename": "src/builtins/array.tq",
         "patchSetId": 11
@@ -220,6 +374,74 @@
       "writtenOn": "2018-05-29T09:42:16Z",
       "side": 1,
       "message": "assert IsValidAccessor\u003cE\u003e(...)",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b79dc741_925cc42c",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T12:12:05Z",
+      "side": 1,
+      "message": "Use the Swap helper here.",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02409a24_d2f87273",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T12:12:05Z",
+      "side": 1,
+      "message": "Add comment:\n\n // Start looking from high_start to find the first value that is smaller\n // than the pivot.",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12b3e57d_e0dba8d8",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T12:12:05Z",
+      "side": 1,
+      "message": "Use the Swap helper here.",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e50dde03_625c5ac3",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T12:12:05Z",
+      "side": 1,
+      "message": "Use the Swap helper here.",
       "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
