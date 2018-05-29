@@ -65,6 +65,10 @@ const BuiltinMetadata builtin_metadata[] = {
 
 }  // namespace
 
+Builtins::Builtins() : initialized_(false) {
+  memset(builtins_, 0, sizeof(builtins_[0]) * builtin_count);
+}
+
 Builtins::~Builtins() {}
 
 BailoutId Builtins::GetContinuationBailoutId(Name name) {
@@ -83,8 +87,7 @@ void Builtins::TearDown() { initialized_ = false; }
 
 void Builtins::IterateBuiltins(RootVisitor* v) {
   for (int i = 0; i < builtin_count; i++) {
-    v->VisitRootPointer(Root::kBuiltins, name(i),
-                        &isolate_->heap()->builtins_[i]);
+    v->VisitRootPointer(Root::kBuiltins, name(i), &builtins_[i]);
   }
 }
 
@@ -92,7 +95,7 @@ const char* Builtins::Lookup(Address pc) {
   // may be called during initialization (disassembler!)
   if (initialized_) {
     for (int i = 0; i < builtin_count; i++) {
-      Code* entry = Code::cast(isolate_->heap()->builtins_[i]);
+      Code* entry = Code::cast(builtins_[i]);
       if (entry->contains(pc)) return name(i);
     }
   }
@@ -138,25 +141,7 @@ void Builtins::set_builtin(int index, HeapObject* builtin) {
   DCHECK(Internals::HasHeapObjectTag(builtin));
   // The given builtin may be completely uninitialized thus we cannot check its
   // type here.
-  isolate_->heap()->builtins_[index] = builtin;
-}
-
-Code* Builtins::builtin(int index) {
-  DCHECK(IsBuiltinId(index));
-  // Code::cast cannot be used here since we access builtins
-  // during the marking phase of mark sweep. See IC::Clear.
-  return reinterpret_cast<Code*>(isolate_->heap()->builtins_[index]);
-}
-
-Address Builtins::builtin_address(int index) {
-  DCHECK(IsBuiltinId(index));
-  return reinterpret_cast<Address>(&isolate_->heap()->builtins_[index]);
-}
-
-// Used by lazy deserialization to determine whether a given builtin has been
-// deserialized. See the DeserializeLazy builtin.
-Object** Builtins::builtins_table_address() {
-  return &isolate_->heap()->builtins_[0];
+  builtins_[index] = builtin;
 }
 
 Handle<Code> Builtins::builtin_handle(int index) {
@@ -214,11 +199,10 @@ bool Builtins::IsBuiltin(const Code* code) {
   return Builtins::IsBuiltinId(code->builtin_index());
 }
 
-bool Builtins::IsBuiltinHandle(Handle<HeapObject> maybe_code,
-                               int* index) const {
-  Object** const handle_location = bit_cast<Object**>(maybe_code.address());
-  Object* const* start = &isolate_->heap()->builtins_[0];
-  Object* const* end = &isolate_->heap()->builtins_[Builtins::builtin_count];
+bool Builtins::IsBuiltinHandle(Handle<Code> code, int* index) const {
+  Object** const handle_location = bit_cast<Object**>(code.address());
+  Object* const* start = &builtins_[0];
+  Object* const* end = &builtins_[Builtins::builtin_count];
   if (handle_location >= end) return false;
   if (handle_location < start) return false;
   *index = static_cast<int>(handle_location - start);
