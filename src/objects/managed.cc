@@ -13,8 +13,10 @@ namespace {
 void ManagedObjectFinalizerSecondPass(const v8::WeakCallbackInfo<void>& data) {
   auto destructor =
       reinterpret_cast<ManagedPtrDestructor*>(data.GetParameter());
+  size_t size = destructor->size_;
   destructor->destructor_(destructor->shared_ptr_ptr_);
   delete destructor;
+  data.GetIsolate()->AdjustAmountOfExternalAllocatedMemory(0 - size);
 }
 }  // namespace
 
