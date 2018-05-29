@@ -22,6 +22,30 @@
       "revId": "021f8b4d9026ee4886673413f0fd5c6fa1946f30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca13d23c_16313531",
+        "filename": "tools/torque/vscode-torque/CHANGELOG.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-29T15:28:21Z",
+      "side": 1,
+      "message": "Not needed, removed.",
+      "parentUuid": "dabac869_961d14f6",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 18
+      },
+      "revId": "021f8b4d9026ee4886673413f0fd5c6fa1946f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
