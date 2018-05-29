@@ -545,6 +545,24 @@
     },
     {
       "key": {
+        "uuid": "f9f0fe37_41ad370c",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-29T05:54:50Z",
+      "side": 1,
+      "message": "Done, comment moved to \"extern macro\" declaration because it has 2 call sites now. Added TODO.",
+      "parentUuid": "bf1f55ad_71374221",
+      "revId": "74107228993e6b50b0f4ec7967fd95e8be8a067f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eba715cd_1a1f009b",
         "filename": "src/builtins/array.tq",
         "patchSetId": 3
