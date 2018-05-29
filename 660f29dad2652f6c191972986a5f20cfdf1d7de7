@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14659952_5d47c46a",
+        "filename": "src/objects/descriptor-array.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-29T11:07:52Z",
+      "side": 1,
+      "message": "Could you please add description of which elements are weak under which condition?",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 72
+      },
+      "revId": "660f29dad2652f6c191972986a5f20cfdf1d7de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4109eddd_f5215ef4",
+        "filename": "src/objects/descriptor-array.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-29T11:07:52Z",
+      "side": 1,
+      "message": "How about making this GetValue() and adding GetStrongValue()?\nThat would be consistent with the type of GetValueSlot",
+      "range": {
+        "startLine": 71,
+        "startChar": 22,
+        "endLine": 71,
+        "endChar": 41
+      },
+      "revId": "660f29dad2652f6c191972986a5f20cfdf1d7de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
