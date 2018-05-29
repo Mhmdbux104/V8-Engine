@@ -49,6 +49,7 @@ class JSArrayBuffer;
 
 using v8::MemoryPressureLevel;
 
+
 // Defines all the roots in Heap.
 #define STRONG_ROOT_LIST(V)                                                    \
   /* Cluster the most popular ones in a few cache lines here at the top.    */ \
@@ -306,7 +307,6 @@ using v8::MemoryPressureLevel;
   STRONG_ROOT_LIST(V) \
   SMI_ROOT_LIST(V)    \
   V(StringTable, string_table, StringTable)
-
 
 // Heap roots that are known to be immortal immovable, for which we can safely
 // skip write barriers. This list is not complete and has omissions.
@@ -1117,6 +1117,10 @@ class Heap {
 
   static constexpr int roots_to_external_reference_table_offset() {
     return kRootsExternalReferenceTableOffset;
+  }
+
+  static constexpr int roots_to_builtins_offset() {
+    return kRootsBuiltinsOffset;
   }
 
   // Sets the stub_cache_ (only used when expanding the dictionary).
@@ -2233,6 +2237,15 @@ class Heap {
   static constexpr int kRootsExternalReferenceTableOffset =
       kRootListLength * kPointerSize;
   ExternalReferenceTable external_reference_table_;
+
+  // As external references above, builtins are accessed through an offset from
+  // the roots register. Its offset from roots_ must remain static. This is
+  // verified in Isolate::Init() using runtime checks.
+  static constexpr int kRootsBuiltinsOffset =
+      kRootsExternalReferenceTableOffset +
+      ExternalReferenceTable::SizeInBytes();
+  Object* builtins_[Builtins::builtin_count];
+  friend class Builtins;
 
   size_t code_range_size_;
   size_t max_semi_space_size_;
