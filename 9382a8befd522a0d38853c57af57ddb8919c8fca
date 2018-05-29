@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "771a1289_89716b35",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-29T12:54:38Z",
+      "side": 1,
+      "message": "There is currently none, but changed to camelCase for all arguments.",
+      "parentUuid": "d6c9c2d5_33c33d25",
+      "revId": "9382a8befd522a0d38853c57af57ddb8919c8fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0536ddda_a91a8202",
         "filename": "src/builtins/array.tq",
         "patchSetId": 8
@@ -47,6 +65,24 @@
       "writtenOn": "2018-05-29T09:27:08Z",
       "side": 1,
       "message": "yeah, I think it would be nice to repeat macro/builtin for the specialization :P",
+      "revId": "9382a8befd522a0d38853c57af57ddb8919c8fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5aeabb8_f8fa1e2d",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-05-29T12:54:38Z",
+      "side": 1,
+      "message": "Will discuss this with tebbi. Needs a grammar change.",
+      "parentUuid": "0536ddda_a91a8202",
       "revId": "9382a8befd522a0d38853c57af57ddb8919c8fca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
