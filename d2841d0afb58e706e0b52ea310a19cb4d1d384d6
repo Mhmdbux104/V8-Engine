@@ -87,6 +87,23 @@
     },
     {
       "key": {
+        "uuid": "31e8d000_ae5cce30",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T09:42:16Z",
+      "side": 1,
+      "message": "assert IsValidAccessor\u003cE\u003e(...)",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1829a40f_6b82f1d4",
         "filename": "src/builtins/array.tq",
         "patchSetId": 11
@@ -98,6 +115,23 @@
       "writtenOn": "2018-05-29T09:27:08Z",
       "side": 1,
       "message": "What could possibly fail when storing a value into the very same backing store you just loaded it from?",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a3acdc2_e24929a6",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T09:42:16Z",
+      "side": 1,
+      "message": "assert IsValidAccessor\u003cE\u003e(...)",
       "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
