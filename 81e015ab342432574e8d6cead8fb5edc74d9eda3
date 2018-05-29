@@ -50,6 +50,24 @@
       "revId": "81e015ab342432574e8d6cead8fb5edc74d9eda3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b3c43ba_621a4935",
+        "filename": "src/x64/frame-constants-x64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-05-29T10:53:53Z",
+      "side": 1,
+      "message": "Done. As discussed offline, I switched to the existing {kSimd128Size} from the \"globals.h\" file instead.",
+      "parentUuid": "9bae9bc1_8b3290f6",
+      "revId": "81e015ab342432574e8d6cead8fb5edc74d9eda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
