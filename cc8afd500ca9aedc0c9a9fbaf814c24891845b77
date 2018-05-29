@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dbc1048_fea60ae5",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-05-29T13:48:41Z",
+      "side": 1,
+      "message": "Really great that you added the aliases (good error messages are worth it!).",
+      "revId": "cc8afd500ca9aedc0c9a9fbaf814c24891845b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
