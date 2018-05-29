@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5275aa3c_5a966bae",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T09:27:08Z",
+      "side": 1,
+      "message": "I think none of the Store methods need a Bailout label.",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "640a0b18_607f88b2",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T09:27:08Z",
+      "side": 1,
+      "message": "assert comparefn \u003d\u003d Undefined",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "466245cc_c2264dd7",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T09:27:08Z",
+      "side": 1,
+      "message": "{void labels Bailout} should never be allowed as it can be solved with returning a bool, no?",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd212081_abdce714",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T09:27:08Z",
+      "side": 1,
+      "message": "confusing that SortCompare is uppercase, ended grepping for the declaration somewhere :)",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1538385d_8d283f14",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T09:27:08Z",
+      "side": 1,
+      "message": "Do we have to rely on the bailout logic here? The following seems more straight forward and avoids one level of gotos:\n\n If (!IsFastPath\u003c...\u003e) goto Bailout",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1829a40f_6b82f1d4",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T09:27:08Z",
+      "side": 1,
+      "message": "What could possibly fail when storing a value into the very same backing store you just loaded it from?",
+      "revId": "d2841d0afb58e706e0b52ea310a19cb4d1d384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

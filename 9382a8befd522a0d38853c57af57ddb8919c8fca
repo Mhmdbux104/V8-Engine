@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f478d7ba_d9845048",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T09:27:08Z",
+      "side": 1,
+      "message": "Can we rename E to something like ElementsAccessor (or at least a name that appears in a comment above the type definitions \u003d\u003e easy grepping :)",
+      "revId": "9382a8befd522a0d38853c57af57ddb8919c8fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6c9c2d5_33c33d25",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T09:27:08Z",
+      "side": 1,
+      "message": "nit: What\u0027s the convention for arg names: camelCase or with_spaces?",
+      "revId": "9382a8befd522a0d38853c57af57ddb8919c8fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0536ddda_a91a8202",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T09:27:08Z",
+      "side": 1,
+      "message": "yeah, I think it would be nice to repeat macro/builtin for the specialization :P",
+      "revId": "9382a8befd522a0d38853c57af57ddb8919c8fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
