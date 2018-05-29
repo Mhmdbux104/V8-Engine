@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "src/torque/contextual.h"
 #include "src/torque/declarable.h"
 #include "src/torque/scope.h"
 #include "src/torque/utils.h"
