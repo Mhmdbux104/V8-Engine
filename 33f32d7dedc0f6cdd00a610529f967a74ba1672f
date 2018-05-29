@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8f62e1fd_ac117ea3",
+        "filename": "test/js-perf-test/ArraySort/sort-presorted.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T12:25:09Z",
+      "side": 1,
+      "message": "let array_to_sort \u003d [];",
+      "revId": "33f32d7dedc0f6cdd00a610529f967a74ba1672f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f7d77a7_e571a954",
         "filename": "test/js-perf-test/ArraySort/sort-presorted.js",
         "patchSetId": 2
@@ -13,6 +30,23 @@
       "writtenOn": "2018-05-29T11:31:32Z",
       "side": 1,
       "message": "Nit: OOB read :)",
+      "revId": "33f32d7dedc0f6cdd00a610529f967a74ba1672f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55f8821c_8daa802e",
+        "filename": "test/js-perf-test/ArraySort/sort-presorted.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-29T12:25:09Z",
+      "side": 1,
+      "message": "Argh :S, didn\u0027t land my CL: https://chromium-review.googlesource.com/c/v8/v8/+/1051240\n\n\u003d\u003e use createSuite instead of benchy once mine landed",
       "revId": "33f32d7dedc0f6cdd00a610529f967a74ba1672f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
