@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2926d336_70cdfc3b",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3093,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-30T08:54:36Z",
+      "side": 1,
+      "message": "Why not CAST?",
+      "range": {
+        "startLine": 3093,
+        "startChar": 31,
+        "endLine": 3093,
+        "endChar": 49
+      },
+      "revId": "3d6904cb9d9aaf3a8935492227f0db4e86d43962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
