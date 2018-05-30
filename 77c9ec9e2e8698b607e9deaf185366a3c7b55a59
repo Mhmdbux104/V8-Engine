@@ -46,6 +46,30 @@
       "revId": "77c9ec9e2e8698b607e9deaf185366a3c7b55a59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e161ac1c_2afe5f82",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-05-30T12:47:49Z",
+      "side": 1,
+      "message": "Maybe. If we had hand-written assembly builtins, then this condition does not apply. I hope we don\u0027t have (m)any.",
+      "parentUuid": "8c61c3fe_1ac028c6",
+      "range": {
+        "startLine": 1710,
+        "startChar": 15,
+        "endLine": 1710,
+        "endChar": 70
+      },
+      "revId": "77c9ec9e2e8698b607e9deaf185366a3c7b55a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
