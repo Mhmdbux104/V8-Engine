@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8f65fcd5_2e6b7a2e",
+        "filename": "src/objects/managed.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-05-30T09:29:56Z",
+      "side": 1,
+      "message": "We had size_t underflow bugs in similar code.\nHow about casting to int64_t right away? Then we don\u0027t need \"0 - \" below.\n\nint64_t size \u003d static_cast\u003cint64_t\u003e(destructor-\u003esize_);",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 34
+      },
+      "revId": "f6137f2890c3d3c0487cca7e38e21cc996c34b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7911835_bc227340",
         "filename": "src/objects/managed.h",
         "patchSetId": 2
