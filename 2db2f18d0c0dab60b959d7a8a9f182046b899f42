@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b701192_d83a9e37",
+        "filename": "src/builtins/builtins-data-view-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-05-30T11:41:04Z",
+      "side": 1,
+      "message": "Implementations should live in a .cc file (unless they are really small).\n\nOut of curiosity, why is it not possible to write even the methods below in Torque?",
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01e45778_c4273610",
+        "filename": "src/builtins/builtins-data-view-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-05-30T11:41:04Z",
+      "side": 1,
+      "message": "Perhaps it is better not to define the byte_size, and just inline it on all uses (here and below).",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 33
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d462ab79_8243a5de",
+        "filename": "src/builtins/builtins-data-view-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-05-30T11:41:04Z",
+      "side": 1,
+      "message": "There is no need to add 0 (here and below).",
+      "range": {
+        "startLine": 46,
+        "startChar": 13,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f73d88a9_c4b15d19",
+        "filename": "src/builtins/builtins-data-view-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-05-30T11:41:04Z",
+      "side": 1,
+      "message": "Can\u0027t you use the Signed thing here (here and below)?\n\nAlso, this does not really work on when req_little_endian is set, no?",
+      "range": {
+        "startLine": 53,
+        "startChar": 17,
+        "endLine": 53,
+        "endChar": 38
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d4b5134_f367d0e9",
+        "filename": "src/builtins/builtins-data-view-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-05-30T11:41:04Z",
+      "side": 1,
+      "message": "Nit: This could be done without a branch. \n\nI am thinking something like result -\u003d (result \u0026 0x8000) \u003c\u003c 1",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 22
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3800752_36318f0c",
+        "filename": "src/builtins/builtins-data-view-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-05-30T11:41:04Z",
+      "side": 1,
+      "message": "This code is nearly identical to the one above. I am wondering whether it would not be better to have one shared method for loading word32.",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 16
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fcacdc3_9598e344",
+        "filename": "src/builtins/builtins-data-view-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-05-30T11:41:04Z",
+      "side": 1,
+      "message": "No commented-out code, please. Just remove it.",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 79
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d170f0d_2ba4b315",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-05-30T11:41:04Z",
+      "side": 1,
+      "message": "This template-ization looks weird - the type seems to be only used for KindForType. Could not you pass the type directly from DataViewPrototypeGet* methods? Then you would not have to template-ize this method, and you could get rid of KindForType. No?",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 3
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
