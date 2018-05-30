@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cce75c1_23ff57a7",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-30T12:33:35Z",
+      "side": 1,
+      "message": "TNode\u003cInt32T\u003e here and below, while you are here ))",
+      "range": {
+        "startLine": 249,
+        "startChar": 4,
+        "endLine": 249,
+        "endChar": 9
+      },
+      "revId": "61c62b4c8eb977f9697126ccb5acbfa677c1d66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18a5a31e_5d91f85c",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-30T12:33:35Z",
+      "side": 1,
+      "message": "TNode? It would be nice to add the fully typed functions.",
+      "range": {
+        "startLine": 626,
+        "startChar": 33,
+        "endLine": 626,
+        "endChar": 44
+      },
+      "revId": "61c62b4c8eb977f9697126ccb5acbfa677c1d66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
