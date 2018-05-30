@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c9c65fad_1f2ea0f2",
+        "filename": "src/objects/descriptor-array.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-30T09:45:20Z",
+      "side": 1,
+      "message": "// The \"value\" fields store either values or field types. A field type is either\n// FieldType::None(), FieldType::Any() or a weak reference to a Map. All other\n// references are strong.",
+      "parentUuid": "14659952_5d47c46a",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 72
+      },
+      "revId": "660f29dad2652f6c191972986a5f20cfdf1d7de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4109eddd_f5215ef4",
         "filename": "src/objects/descriptor-array.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "660f29dad2652f6c191972986a5f20cfdf1d7de7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85c75da1_86a2f2b6",
+        "filename": "src/objects/descriptor-array.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-05-30T09:45:20Z",
+      "side": 1,
+      "message": "Done;\n\nThis also exposed nicely the places where we do GetStrongValue, since now I had to touch them all :P\n\n(I went through them, fixed some to use GetValue instead of GetStrongValue, and I think it\u0027s correct now, though I\u0027m not 100% sure.)",
+      "parentUuid": "4109eddd_f5215ef4",
+      "range": {
+        "startLine": 71,
+        "startChar": 22,
+        "endLine": 71,
+        "endChar": 41
+      },
+      "revId": "660f29dad2652f6c191972986a5f20cfdf1d7de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
