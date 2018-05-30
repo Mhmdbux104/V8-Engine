@@ -9,6 +9,8 @@
 #include "src/inspector/string-util.h"
 #include "src/inspector/v8-console.h"
 #include "src/inspector/v8-inspector-impl.h"
+#include "src/inspector/v8-inspector-session-impl.h"
+#include "src/inspector/v8-runtime-agent-impl.h"
 
 #include "include/v8-inspector.h"
 
@@ -121,6 +123,47 @@ bool InspectedContext::createInjectedScript(int sessionId) {
 
 void InspectedContext::discardInjectedScript(int sessionId) {
   m_injectedScripts.erase(sessionId);
+}
+
+namespace {
+void bindingCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  v8::Isolate* isolate = info.GetIsolate();
+  if (info.Length() != 1 || !info[0]->IsString()) {
+    info.GetIsolate()->ThrowException(toV8String(
+        isolate, "Invalid arguments: should be exactly one string."));
+    return;
+  }
+  V8InspectorImpl* inspector =
+      static_cast<V8InspectorImpl*>(v8::debug::GetInspector(isolate));
+  int contextGroupId = inspector->contextGroupId(
+      InspectedContext::contextId(isolate->GetCurrentContext()));
+
+  String16 name = toProtocolString(v8::Local<v8::String>::Cast(info.Data()));
+  String16 payload = toProtocolString(v8::Local<v8::String>::Cast(info[0]));
+
+  inspector->forEachSession(
+      contextGroupId, [&name, &payload](V8InspectorSessionImpl* session) {
+        V8RuntimeAgentImpl* runtimeAgent = session->runtimeAgent();
+        if (!runtimeAgent || !runtimeAgent->enabled()) return;
+        if (!runtimeAgent->hasBinding(name)) return;
+        runtimeAgent->bindingCalled(payload);
+      });
+}
+}  // anonymous namespace
+
+void InspectedContext::installBinding(const String16& name) {
+  v8::HandleScope handles(m_inspector->isolate());
+  v8::Local<v8::Context> localContext = context();
+  v8::Local<v8::Object> global = localContext->Global();
+  v8::Local<v8::String> v8Name = toV8String(m_inspector->isolate(), name);
+  v8::Local<v8::Value> functionValue;
+  v8::MicrotasksScope microtasks(m_inspector->isolate(),
+                                 v8::MicrotasksScope::kDoNotRunMicrotasks);
+  if (v8::Function::New(localContext, bindingCallback, v8Name)
+          .ToLocal(&functionValue)) {
+    v8::Maybe<bool> success = global->Set(localContext, v8Name, functionValue);
+    USE(success);
+  }
 }
 
 }  // namespace v8_inspector
