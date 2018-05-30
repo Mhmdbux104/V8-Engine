@@ -33,6 +33,40 @@
       "revId": "1bbe696a05ff45f8ce0ffade87cbb952051861d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58d96146_1d5f88a7",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-05-30T09:29:16Z",
+      "side": 1,
+      "message": "How about using GotoIf(WordEqual(...)) and GotoIf(IsUndefined(...)) eplicitly instead? That\u0027s more readable and generates better code IMHO.",
+      "revId": "1bbe696a05ff45f8ce0ffade87cbb952051861d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cbb365f_4d8bc268",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 11777,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-05-30T09:29:16Z",
+      "side": 1,
+      "message": "Please don\u0027t introduce this helper. TurboFan is forced to materialize two bits here instead of just doing jumps directly, and this helper will only encourage the use of that.",
+      "revId": "1bbe696a05ff45f8ce0ffade87cbb952051861d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
