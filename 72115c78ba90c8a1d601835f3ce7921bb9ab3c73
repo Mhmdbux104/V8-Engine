@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5841ec5b_b070fd77",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-05-30T23:57:09Z",
+      "side": 1,
+      "message": "I don\u0027t get this code. Could you add a comment which explains what the two sides of the comparison mean?",
+      "revId": "72115c78ba90c8a1d601835f3ce7921bb9ab3c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c028d9ee_aab00fa3",
+        "filename": "test/mjsunit/wasm/module-memory.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-05-30T23:57:09Z",
+      "side": 1,
+      "message": "I guess for this test you also want to turn on --wasm-trap-handler-fallback",
+      "revId": "72115c78ba90c8a1d601835f3ce7921bb9ab3c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaa44f3c_97c9d951",
+        "filename": "test/mjsunit/wasm/trap-handler-fallback.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-05-30T23:57:09Z",
+      "side": 1,
+      "message": "Can you break when fallback_occurred becomes true?",
+      "revId": "72115c78ba90c8a1d601835f3ce7921bb9ab3c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2500bfde_b56b271e",
+        "filename": "test/mjsunit/wasm/trap-handler-fallback.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-05-30T23:57:09Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "72115c78ba90c8a1d601835f3ce7921bb9ab3c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a50d67d9_d2d7f5a0",
+        "filename": "test/mjsunit/wasm/trap-handler-fallback.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-05-30T23:57:09Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "72115c78ba90c8a1d601835f3ce7921bb9ab3c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
