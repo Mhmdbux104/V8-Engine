@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b225c3e2_71fab7eb",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1929,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-05-30T14:22:11Z",
+      "side": 1,
+      "message": "Let ms describe our inspector async instrumentation.\n\nOur instrumentation main goal is building nice async stacks. We use async call concept to build them. Async call - user function call using some builtin async primitive. E.g. setTimeout(foo, 1000) calls user function asynchronously after 1 second, requestAnimationFrame(foo) calls it when animation frame happens, promise.then(foo) calls foo when promise is fulfilled.\nAs result sync stack contains synchronous calls, async stack contain mix of sync and async call.\n\nWith this model we should only instrument promise created by .then, .catch or .finally call. We capture stack trace when promise created using one of these functions and later use it as async tail when we inside chained callback. So in this model promise created using new Promise or e.g. internally as part of Promise.all implementation do not need async task id and we do not need to capture and store async stack for them.\n\nAsync functions here are a little trickier. To be aligned with our model we consider first await in function as self async call - before first await we have just regular sync call of async function. At point when first await happens we convert current sync call into async call. Further awaits in async function are nop right now from instrumentation point of view. Every time when async function is resumed we should be able to install async stack captured on first await as current async tail. To achieve it we need to set async_task_id on throwaway promise equals to async function promise.\n\nAs bonus here we are now aligning our stepping with this async model:\n- step-into works similar with async and sync call, so you can click similar action in case of just foo() or setTimeout(foo, 1000) or promise.then(foo) to step into foo function - it works right now,\n- step-out in async functions - this CL and couple later CLs will make our step-out works better for async functions, it means that when you have to async functions and one calls another using await, step-out from callee functions should go to caller function.\n\nThis is briefly description of what is happening on inspector side and with our instrumentation. Feel free to ask any questions or schedule a meeting.",
+      "parentUuid": "fb41f320_d7b61e5f",
+      "revId": "0c94cf7c1045ebbc7a452b72f8cf8e08f078e9d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58b4e701_0b26b394",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 13
@@ -33,6 +51,24 @@
       "revId": "0c94cf7c1045ebbc7a452b72f8cf8e08f078e9d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e16894af_32a99d80",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2975,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-05-30T14:22:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58b4e701_0b26b394",
+      "revId": "0c94cf7c1045ebbc7a452b72f8cf8e08f078e9d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
