@@ -70,9 +70,9 @@ function createSuite(name, count, test, testSetup, tearDown) {
         new Benchmark(name, false, false, 0, test, testSetup, tearDown)]);
 }
 
-function createSuiteWithWarmup(name, count, testSetup, tearDown) {
+function createSuiteWithWarmup(name, count, test, testSetup, tearDown) {
   new BenchmarkSuite(name, [count], [
-    new Benchmark(name, true, false, 0, fn),
+    new Benchmark(name, true, false, 0, test, testSetup, tearDown),
   ]);
 }
 
