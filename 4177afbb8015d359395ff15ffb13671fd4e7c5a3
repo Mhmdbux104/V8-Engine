@@ -16,6 +16,24 @@
       "revId": "4177afbb8015d359395ff15ffb13671fd4e7c5a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c17c596_662e8442",
+        "filename": "test/js-perf-test/base.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-05-30T11:07:46Z",
+      "side": 1,
+      "message": "going to fix this while we\u0027re at it...",
+      "parentUuid": "c00ef2ee_a83c8edb",
+      "revId": "4177afbb8015d359395ff15ffb13671fd4e7c5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
