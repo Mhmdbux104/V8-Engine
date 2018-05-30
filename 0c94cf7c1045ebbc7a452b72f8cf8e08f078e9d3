@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58b4e701_0b26b394",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2975,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-05-30T08:14:26Z",
+      "side": 1,
+      "message": "Nit: How about adding a CanSuspend() method to FunctionState to make this more readable?",
+      "revId": "0c94cf7c1045ebbc7a452b72f8cf8e08f078e9d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
