@@ -4,12 +4,13 @@
   "description": "Visualization tool for V8 TurboFan IR graphs",
   "main": "index.html",
   "scripts": {
-    "build": "tsc; echo Done. Note that typescript errors are currently ignored."
+    "build": "tsc",
+    "watch": "tsc --watch"
   },
   "author": "The V8 team",
   "license": "MIT",
   "dependencies": {
-    "@types/d3": "^3.5.40"
+    "@types/d3": "^5"
   },
   "repository": {
     "type": "git",
