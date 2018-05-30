@@ -109,6 +109,7 @@ class V8RuntimeAgentImpl : public protocol::Runtime::Backend {
   Response getHeapUsage(double* out_usedSize, double* out_totalSize) override;
   void terminateExecution(
       std::unique_ptr<TerminateExecutionCallback> callback) override;
+  Response enableAsyncStackCollection() override;
 
   void reset();
   void reportExecutionContextCreated(InspectedContext*);

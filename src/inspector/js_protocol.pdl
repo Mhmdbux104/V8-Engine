@@ -1182,6 +1182,9 @@ domain Runtime
   # context.
   command enable
 
+  # Enables async stack trace collection.
+  command enableAsyncStackCollection
+
   # Evaluates expression on global object.
   command evaluate
     parameters
