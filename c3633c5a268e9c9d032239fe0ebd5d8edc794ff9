@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc01001e_5ebbf8c7",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1113672
+      },
+      "writtenOn": "2018-05-30T21:02:18Z",
+      "side": 1,
+      "message": "a little scary to do leftover work after a notification",
+      "range": {
+        "startLine": 210,
+        "startChar": 8,
+        "endLine": 210,
+        "endChar": 15
+      },
+      "revId": "c3633c5a268e9c9d032239fe0ebd5d8edc794ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
