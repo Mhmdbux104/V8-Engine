@@ -1364,6 +1364,7 @@ MaybeHandle<WasmModuleObject> CompileToModuleObjectInternal(
   compiled_module->GetNativeModule()->SetSharedModuleData(shared);
   Handle<WasmModuleObject> module_object =
       WasmModuleObject::New(isolate, compiled_module, export_wrappers, shared);
+  native_module->SetRuntimeStubs(isolate);
   if (lazy_compile) {
     if (wasm_module->origin == kWasmOrigin) {
       // Validate wasm modules for lazy compilation. Don't validate asm.js
@@ -3037,6 +3038,7 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
     // this object.
     ModuleEnv env = CreateDefaultModuleEnv(module_);
     job_->compiled_module_ = NewCompiledModule(job_->isolate_, module_, env);
+    job_->compiled_module_->GetNativeModule()->SetRuntimeStubs(isolate);
 
     {
       DeferredHandleScope deferred(job_->isolate_);
