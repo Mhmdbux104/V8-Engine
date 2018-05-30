@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "e160ff2b_cba54577",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-30T10:46:55Z",
+      "side": 1,
+      "message": "Nit: \u0027similar\u0027 and \u0027intent\u0027, and not sure I understand what the comment means.",
+      "revId": "6921bb2b91a2b771387aefbb0f129d85f383f1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0343a3c3_a7519318",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-30T10:46:55Z",
+      "side": 1,
+      "message": "Thinking out loud: doing this on every load (and store) seems like a lot of work. I wonder if it\u0027d be smart to have a pre-processing pass converting all doubles to HeapNumbers and a post-processing pass that does the reverse. Just a possible idea for the future.",
+      "revId": "6921bb2b91a2b771387aefbb0f129d85f383f1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f54b499_faceaa2e",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-30T10:46:55Z",
+      "side": 1,
+      "message": "So nice, good call on the helper.",
+      "revId": "6921bb2b91a2b771387aefbb0f129d85f383f1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85765965_b71cf4c2",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-30T10:46:55Z",
+      "side": 1,
+      "message": "Nit: // 3. Let len be ? ToLength(? Get(obj, \"length\")).",
+      "revId": "6921bb2b91a2b771387aefbb0f129d85f383f1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "21c6e8ef_28ff85cc",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 14
