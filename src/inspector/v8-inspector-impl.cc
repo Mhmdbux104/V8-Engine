@@ -207,6 +207,7 @@ void V8InspectorImpl::contextCreated(const V8ContextInfo& info) {
   forEachSession(
       info.contextGroupId, [&context](V8InspectorSessionImpl* session) {
         session->runtimeAgent()->reportExecutionContextCreated(context);
+        session->runtimeAgent()->installBindings(context);
       });
 }
 
