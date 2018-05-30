@@ -8,13 +8,15 @@ module data_view {
       JSArrayBufferView): JSArrayBuffer;
   extern operator '.byte_length' macro LoadDataViewByteLength(JSDataView): Smi;
   extern operator '.byte_offset' macro LoadDataViewByteOffset(JSDataView): Smi;
+  extern operator '.backing_store' macro LoadArrayBufferBackingStore(
+      JSArrayBuffer): intptr;
 
   macro WasNeutered(view: JSArrayBufferView): bool {
     return IsDetachedBuffer(view.buffer);
   }
 
   macro ValidateDataView(context: Context,
-        o: Object, method: String): JSDataView {
+      o: Object, method: String): JSDataView {
     try {
       return cast<JSDataView>(o) otherwise CastError;
     }
@@ -25,66 +27,163 @@ module data_view {
 
   // ES6 section 24.2.4.1 get DataView.prototype.buffer
   javascript builtin DataViewPrototypeGetBuffer(
-    context: Context, receiver: Object, ...arguments): JSArrayBuffer {
-      let data_view: JSDataView = ValidateDataView(
-          context, receiver, 'get DataView.prototype.buffer');
-      return data_view.buffer;
+      context: Context, receiver: Object, ...arguments): JSArrayBuffer {
+    let data_view: JSDataView = ValidateDataView(
+      context, receiver, 'get DataView.prototype.buffer');
+    return data_view.buffer;
   }
 
   // ES6 section 24.2.4.2 get DataView.prototype.byteLength
   javascript builtin DataViewPrototypeGetByteLength(
-    context: Context, receiver: Object, ...arguments): Smi {
-      let data_view: JSDataView = ValidateDataView(
-          context, receiver, 'get DataView.prototype.byte_length');
-      if (WasNeutered(data_view)) {
-        // TODO(bmeurer): According to the ES6 spec, we should throw a TypeError
-        // here if the JSArrayBuffer of the {data_view} was neutered.
-        let zero: Smi = 0;
-        return zero;
-      }
-      return data_view.byte_length;
+      context: Context, receiver: Object, ...arguments): Smi {
+    let data_view: JSDataView = ValidateDataView(
+        context, receiver, 'get DataView.prototype.byte_length');
+    if (WasNeutered(data_view)) {
+      // TODO(bmeurer): According to the ES6 spec, we should throw a TypeError
+      // here if the JSArrayBuffer of the {data_view} was neutered.
+      return 0;
+    }
+    return data_view.byte_length;
   }
 
   // ES6 section 24.2.4.3 get DataView.prototype.byteOffset
   javascript builtin DataViewPrototypeGetByteOffset(
-    context: Context, receiver: Object, ...arguments): Smi {
-      let data_view: JSDataView = ValidateDataView(
-          context, receiver, 'get DataView.prototype.byte_offset');
-      if (WasNeutered(data_view)) {
-        // TODO(bmeurer): According to the ES6 spec, we should throw a TypeError
-        // here if the JSArrayBuffer of the {data_view} was neutered.
-        let zero: Smi = 0;
-        return zero;
-      }
-      return data_view.byte_offset;
+      context: Context, receiver: Object, ...arguments): Smi {
+    let data_view: JSDataView = ValidateDataView(
+        context, receiver, 'get DataView.prototype.byte_offset');
+    if (WasNeutered(data_view)) {
+      // TODO(bmeurer): According to the ES6 spec, we should throw a TypeError
+      // here if the JSArrayBuffer of the {data_view} was neutered.
+      return 0;
+    }
+    return data_view.byte_offset;
   }
 
   // Context, receiver, byteOffset, littleEndian
-  extern runtime DataViewGetInt8(Context, Object, Object, Object): Object;
-  extern runtime DataViewGetUint8(Context, Object, Object, Object): Object;
-  extern runtime DataViewGetInt16(Context, Object, Object, Object): Object;
-  extern runtime DataViewGetUint16(Context, Object, Object, Object): Object;
-  extern runtime DataViewGetInt32(Context, Object, Object, Object): Object;
-  extern runtime DataViewGetUint32(Context, Object, Object, Object): Object;
   extern runtime DataViewGetFloat32(Context, Object, Object, Object): Object;
   extern runtime DataViewGetFloat64(Context, Object, Object, Object): Object;
   extern runtime DataViewGetBigInt64(Context, Object, Object, Object): Object;
   extern runtime DataViewGetBigUint64(Context, Object, Object, Object): Object;
 
-  javascript builtin DataViewPrototypeGetInt8(
-    context: Context, receiver: Object, ...arguments): Object {
-      let offset: Object = arguments.length > 0 ?
-          arguments[0] :
-          Undefined;
-      return DataViewGetInt8(context, receiver, offset, Undefined);
+  extern macro
+      LoadDataViewElement(intptr, Smi, bool, constexpr ElementsKind): Number;
+
+  macro ToIndex(context: Context, val: Object): Smi {
+    let index: Smi;
+    try {
+      index = cast<Smi>(ToInteger_Inline(context, val)) otherwise RangeError;
+      if (index < 0)
+        goto RangeError;
     }
+    label RangeError {
+      ThrowRangeError(context, kInvalidDataViewAccessorOffset);
+    }
+    return index;
+  }
+
+  type int8 generates 'TNode<Int32T>' constexpr 'int8_t';
+  type uint8 generates 'TNode<Int32T>' constexpr 'uint8_t';
+  type int16 generates 'TNode<Int32T>' constexpr 'int16_t';
+  type uint16 generates 'TNode<Int32T>' constexpr 'uint16_t';
+  type int32 generates 'TNode<Int32T>' constexpr 'int32_t';
+  type uint32 generates 'TNode<Uint32T>' constexpr 'uint32_t';
+  type float32 generates 'TNode<Float32T>' constexpr 'float';
+  type float64 generates 'TNode<Float64T>' constexpr 'double';
+  type bigint64 generates 'TNode<BigInt64T>' constexpr 'int64_t';
+  type biguint64 generates 'TNode<BigUint64T>' constexpr 'uint64_t';
+
+  macro KindForType<T : type>(): constexpr ElementsKind;
+  KindForType<int8>(): constexpr ElementsKind {
+    return INT8_ELEMENTS;
+  }
+  KindForType<uint8>(): constexpr ElementsKind {
+    return UINT8_ELEMENTS;
+  }
+  KindForType<int16>(): constexpr ElementsKind {
+    return INT16_ELEMENTS;
+  }
+  KindForType<uint16>(): constexpr ElementsKind {
+    return UINT16_ELEMENTS;
+  }
+  KindForType<int32>(): constexpr ElementsKind {
+    return INT32_ELEMENTS;
+  }
+  KindForType<uint32>(): constexpr ElementsKind {
+    return UINT32_ELEMENTS;
+  }
+  KindForType<float32>(): constexpr ElementsKind {
+    return FLOAT32_ELEMENTS;
+  }
+  KindForType<float64>(): constexpr ElementsKind {
+    return FLOAT64_ELEMENTS;
+  }
+  KindForType<bigint64>(): constexpr ElementsKind {
+    return BIGINT64_ELEMENTS;
+  }
+  KindForType<biguint64>(): constexpr ElementsKind {
+    return BIGUINT64_ELEMENTS;
+  }
+
+  extern macro BranchIfToBooleanIsTrue(Object): never labels Taken, NotTaken;
+
+  macro ToBoolean(boolean: Object): Boolean {
+      try {
+        BranchIfToBooleanIsTrue(boolean) otherwise Taken, NotTaken;
+      } label Taken {
+        return True;
+      } label NotTaken {
+        return False;
+    }
+  }
+
+  macro DataViewGet<T: type>(context: Context, receiver: Object,
+      offset: Object, req_little_endian: Object): Object {
+    let data_view: JSDataView = ValidateDataView(
+        //TODO (theotime): add more specific method name to match old implem
+        context, receiver, 'get DataView.prototype.get');
+    let getIndex: Smi = ToIndex(context, offset);
+    let littleEndian: bool;
+    if (ToBoolean(req_little_endian) == True)
+      littleEndian = true;
+    else
+      littleEndian = false;
+
+    let buffer: JSArrayBuffer = data_view.buffer;
+
+    if (IsDetachedBuffer(buffer)) {
+      ThrowTypeError(context, kDetachedOperation, 'DataView.prototype.get');
+    }
+
+    let viewOffset: Smi = data_view.byte_offset;
+    let viewSize: Smi = data_view.byte_length;
+    let elementSize: Smi = 1;
+
+    if (getIndex + elementSize > viewSize) {
+      //TODO (theotime): do we need to check for overflow here like in the C++?
+      ThrowRangeError(context, kInvalidDataViewAccessorOffset);
+    }
+
+    let bufferIndex: Smi = getIndex + viewOffset;
+
+    let data_ptr: intptr = buffer.backing_store;
+    return LoadDataViewElement(
+               data_ptr, bufferIndex, littleEndian, KindForType<T>());
+  }
+
+  javascript builtin DataViewPrototypeGetInt8(
+      context: Context, receiver: Object, ...arguments): Object {
+    let offset: Object = arguments.length > 0 ?
+        arguments[0] :
+        Undefined;
+    return DataViewGet<int8>(context, receiver, offset, Undefined);
+  }
 
   javascript builtin DataViewPrototypeGetUint8(
     context: Context, receiver: Object, ...arguments): Object {
       let offset: Object = arguments.length > 0 ?
           arguments[0] :
           Undefined;
-      return DataViewGetUint8(context, receiver, offset, Undefined);
+      return DataViewGet<uint8>(context, receiver, offset, Undefined);
     }
 
   javascript builtin DataViewPrototypeGetInt16(
@@ -95,7 +194,7 @@ module data_view {
       let is_little_endian : Object = arguments.length > 1 ?
           arguments[1] :
           Undefined;
-      return DataViewGetInt16(context, receiver, offset, is_little_endian);
+      return DataViewGet<int16>(context, receiver, offset, is_little_endian);
     }
 
   javascript builtin DataViewPrototypeGetUint16(
@@ -106,7 +205,7 @@ module data_view {
       let is_little_endian : Object = arguments.length > 1 ?
           arguments[1] :
           Undefined;
-      return DataViewGetUint16(context, receiver, offset, is_little_endian);
+      return DataViewGet<uint16>(context, receiver, offset, is_little_endian);
     }
 
   javascript builtin DataViewPrototypeGetInt32(
@@ -117,7 +216,7 @@ module data_view {
       let is_little_endian : Object = arguments.length > 1 ?
           arguments[1] :
           Undefined;
-      return DataViewGetInt32(context, receiver, offset, is_little_endian);
+      return DataViewGet<int32>(context, receiver, offset, is_little_endian);
     }
 
   javascript builtin DataViewPrototypeGetUint32(
@@ -128,7 +227,7 @@ module data_view {
       let is_little_endian : Object = arguments.length > 1 ?
           arguments[1] :
           Undefined;
-      return DataViewGetUint32(context, receiver, offset, is_little_endian);
+      return DataViewGet<uint32>(context, receiver, offset, is_little_endian);
     }
 
   javascript builtin DataViewPrototypeGetFloat32(

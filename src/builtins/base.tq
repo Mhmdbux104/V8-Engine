@@ -115,6 +115,8 @@ const kBadSortComparisonFunction: constexpr MessageTemplate =
     'MessageTemplate::kBadSortComparisonFunction';
 const kIncompatibleMethodReceiver: constexpr MessageTemplate =
     'MessageTemplate::kIncompatibleMethodReceiver';
+const kInvalidDataViewAccessorOffset: constexpr MessageTemplate =
+    'MessageTemplate::kInvalidDataViewAccessorOffset';
 
 const Hole: Oddball = 'TheHoleConstant()';
 const Null: Oddball = 'NullConstant()';
