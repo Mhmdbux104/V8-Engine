@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "53a9b1f4_7659e521",
+        "filename": "test/js-perf-test/ArraySort/sort-presorted.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-30T06:47:49Z",
+      "side": 1,
+      "message": "Oh, uh right. Missed that, lgtm.",
+      "parentUuid": "cac6367c_b96de38a",
+      "revId": "33f32d7dedc0f6cdd00a610529f967a74ba1672f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55f8821c_8daa802e",
         "filename": "test/js-perf-test/ArraySort/sort-presorted.js",
         "patchSetId": 2
