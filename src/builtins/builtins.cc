@@ -332,6 +332,7 @@ bool Builtins::IsIsolateIndependent(int index) {
     // compilation, which breaks pc-relative calls. It can be marked
     // isolate-independent once copies are no longer generated for wasm.
     case kWasmCompileLazy:
+    case kWasmStackGuard:
       return false;
     default:
       return true;

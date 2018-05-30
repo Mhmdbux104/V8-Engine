@@ -224,6 +224,7 @@ Handle<WasmInstanceObject> TestingModuleBuilder::InitInstanceObject() {
   Handle<WasmCompiledModule> compiled_module =
       WasmCompiledModule::New(isolate_, test_module_ptr_, env);
   compiled_module->GetNativeModule()->SetSharedModuleData(shared_module_data);
+  compiled_module->GetNativeModule()->SetRuntimeStubs(isolate());
   Handle<WasmModuleObject> module_object = WasmModuleObject::New(
       isolate_, compiled_module, export_wrappers, shared_module_data);
   // This method is called when we initialize TestEnvironment. We don't
@@ -268,7 +269,7 @@ void TestBuildingGraph(Zone* zone, compiler::JSGraph* jsgraph,
                        ModuleEnv* module, FunctionSig* sig,
                        compiler::SourcePositionTable* source_position_table,
                        const byte* start, const byte* end) {
-  compiler::WasmGraphBuilder builder(jsgraph->isolate(), module, zone, jsgraph,
+  compiler::WasmGraphBuilder builder(module, zone, jsgraph,
                                      CodeFactory::CEntry(jsgraph->isolate(), 1),
                                      sig, source_position_table);
   TestBuildingGraphWithBuilder(&builder, zone, sig, start, end);
