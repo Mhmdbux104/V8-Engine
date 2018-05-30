@@ -793,6 +793,9 @@ class DebugWrapper {
     } else if (method == "Debugger.scriptFailedToParse") {
       this.handleDebuggerScriptFailedToParse(message);
     }
+    if (message.result && message.result.bindingId) {
+      this.handleBindingCreated(message.result.bindingId);
+    }
   }
 
   handleDebuggerPaused(message) {
