@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "369c5e26_f9133d4a",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-30T09:20:12Z",
+      "side": 1,
+      "message": "By the way, it appears I was wrong - lastIndex should always be accessible through FastLoadLastIndex if the instance type is JS_REGEXP_TYPE. See this test that nicely enumerates different cases: https://cs.chromium.org/chromium/src/v8/test/webkit/fast/regex/lastIndex.js?q\u003dlastIndex.js\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d1 \n\nThanks for pointing that out :)",
+      "parentUuid": "1546cbe3_e50ebd0d",
+      "revId": "88421d268c541f9fa3315c3edfba607403eec47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5e11abd_dc180ec1",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 12

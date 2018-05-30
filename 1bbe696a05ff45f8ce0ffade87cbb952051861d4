@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "deadb4f6_a59bab3c",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-30T09:20:12Z",
+      "side": 1,
+      "message": "Please keep this as FastLoadLastIndex (we just verified the map above).",
+      "revId": "1bbe696a05ff45f8ce0ffade87cbb952051861d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7df46364_5f79820f",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-30T09:20:12Z",
+      "side": 1,
+      "message": "Nit: The return type could also be typed (and all the consts removed from \u0027TNode\u003c\u003e const\u0027).\n\nI originally used the \u0027Node* const\u0027 style everywhere, but nowadays the convention is to skip the const.",
+      "revId": "1bbe696a05ff45f8ce0ffade87cbb952051861d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
