@@ -1,0 +1,33 @@
+Test for Runtime.createBinding.
+
+Running test: testBasic
+Replace console.debug by binding..
+
+Call binding from page..
+{
+    method : Runtime.bindingCalled
+    params : {
+        payload : 1
+    }
+}
+
+Call binding with non string argument..
+Invalid arguments: should be exactly one string.
+
+Call binding when runtime agent is disabled..
+RuntimeAgent is disabled
+
+Running test: testTwoSessions
+Install binding..
+
+Call binding..
+binding called in session1
+{
+    method : Runtime.bindingCalled
+    params : {
+        payload : 
+    }
+}
+
+Disconnect session and call binding..
+Session is gone

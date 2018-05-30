@@ -109,6 +109,8 @@ class V8RuntimeAgentImpl : public protocol::Runtime::Backend {
   Response getHeapUsage(double* out_usedSize, double* out_totalSize) override;
   void terminateExecution(
       std::unique_ptr<TerminateExecutionCallback> callback) override;
+  Response createBinding(Maybe<int> executionContextId,
+                         String16* outBindingId) override;
 
   void reset();
   void reportExecutionContextCreated(InspectedContext*);
@@ -116,6 +118,7 @@ class V8RuntimeAgentImpl : public protocol::Runtime::Backend {
   void inspect(std::unique_ptr<protocol::Runtime::RemoteObject> objectToInspect,
                std::unique_ptr<protocol::DictionaryValue> hints);
   void messageAdded(V8ConsoleMessage*);
+  void bindingCalled(const String16& payload);
   bool enabled() const { return m_enabled; }
 
  private:

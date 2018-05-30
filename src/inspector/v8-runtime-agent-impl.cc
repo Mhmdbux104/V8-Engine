@@ -639,6 +639,60 @@ void V8RuntimeAgentImpl::terminateExecution(
   m_inspector->debugger()->terminateExecution(std::move(callback));
 }
 
+namespace {
+void bindingCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  v8::Isolate* isolate = info.GetIsolate();
+  if (info.Length() != 1 || !info[0]->IsString()) {
+    isolate->ThrowException(toV8String(
+        isolate, "Invalid arguments: should be exactly one string."));
+    return;
+  }
+  V8InspectorImpl* inspector =
+      static_cast<V8InspectorImpl*>(v8::debug::GetInspector(isolate));
+  DCHECK(inspector);
+  int sessionId = static_cast<int>(info.Data().As<v8::Integer>()->Value());
+  int groupId = inspector->contextGroupId(
+      InspectedContext::contextId(isolate->GetCurrentContext()));
+  V8InspectorSessionImpl* session = inspector->sessionById(groupId, sessionId);
+  if (!session) {
+    isolate->ThrowException(toV8String(isolate, "Session is gone"));
+    return;
+  }
+  V8RuntimeAgentImpl* runtimeAgent = session->runtimeAgent();
+  if (!runtimeAgent->enabled()) {
+    isolate->ThrowException(toV8String(isolate, "RuntimeAgent is disabled"));
+    return;
+  }
+  runtimeAgent->bindingCalled(toProtocolString(info[0].As<v8::String>()));
+}
+}  // namespace
+
+Response V8RuntimeAgentImpl::createBinding(Maybe<int> executionContextId,
+                                           String16* outBindingId) {
+  if (!m_enabled) return Response::Error("Runtime agent is not enabled");
+  int contextId = 0;
+  Response response = ensureContext(m_inspector, m_session->contextGroupId(),
+                                    std::move(executionContextId), &contextId);
+  if (!response.isSuccess()) return response;
+  InjectedScript::ContextScope scope(m_session, contextId);
+  response = scope.initialize();
+  if (!response.isSuccess()) return response;
+  v8::Local<v8::Value> functionValue;
+  if (!v8::Function::New(
+           scope.context(), bindingCallback,
+           v8::Integer::New(m_inspector->isolate(), m_session->sessionId()))
+           .ToLocal(&functionValue)) {
+    return Response::InternalError();
+  }
+
+  std::unique_ptr<RemoteObject> wrappedValue;
+  response = scope.injectedScript()->wrapObject(functionValue, String16(),
+                                                false, false, &wrappedValue);
+  if (!response.isSuccess()) return response;
+  *outBindingId = wrappedValue->getObjectId(String16());
+  return Response::OK();
+}
+
 void V8RuntimeAgentImpl::restore() {
   if (!m_state->booleanProperty(V8RuntimeAgentImplState::runtimeEnabled, false))
     return;
@@ -722,6 +776,10 @@ void V8RuntimeAgentImpl::inspect(
 
 void V8RuntimeAgentImpl::messageAdded(V8ConsoleMessage* message) {
   if (m_enabled) reportMessage(message, true);
+}
+
+void V8RuntimeAgentImpl::bindingCalled(const String16& payload) {
+  if (m_enabled) m_frontend.bindingCalled(payload);
 }
 
 bool V8RuntimeAgentImpl::reportMessage(V8ConsoleMessage* message,
