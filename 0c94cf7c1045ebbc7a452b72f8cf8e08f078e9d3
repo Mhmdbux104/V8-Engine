@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "fb41f320_d7b61e5f",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1929,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-05-30T11:29:02Z",
+      "side": 1,
+      "message": "Question for me to better understand your change: what does it mean when the promise doesn\u0027t have an async id?",
+      "revId": "0c94cf7c1045ebbc7a452b72f8cf8e08f078e9d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58b4e701_0b26b394",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 13
