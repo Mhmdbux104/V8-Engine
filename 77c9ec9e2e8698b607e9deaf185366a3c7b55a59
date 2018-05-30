@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1bf0d1f_460e8c62",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-05-30T07:40:41Z",
+      "side": 1,
+      "message": "This path could be perhaps widened. We essentially just need to detect which JS function have immutable code object field, so we only need to avoid things like interpreter entry trampoline or compile lazy stub. Not sure what is the least brittle way to express that.",
+      "range": {
+        "startLine": 1710,
+        "startChar": 15,
+        "endLine": 1710,
+        "endChar": 70
+      },
+      "revId": "77c9ec9e2e8698b607e9deaf185366a3c7b55a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
