@@ -2551,6 +2551,10 @@
                     "description": "Enables reporting of execution contexts creation by means of `executionContextCreated` event.\nWhen the reporting gets enabled the event will be sent immediately for each existing execution\ncontext."
                 },
                 {
+                    "name": "enableAsyncStackCollection",
+                    "description": "Enables async stack trace collection."
+                },
+                {
                     "name": "evaluate",
                     "description": "Evaluates expression on global object.",
                     "parameters": [
@@ -3052,3 +3056,4 @@
         }
     ]
 }
+
