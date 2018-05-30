@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41042344_511630b6",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-30T09:56:29Z",
+      "side": 1,
+      "message": "SetNumberOfDescriptors(0)",
+      "range": {
+        "startLine": 320,
+        "startChar": 30,
+        "endLine": 320,
+        "endChar": 49
+      },
+      "revId": "5a24f5bde30276fe4d52bc1bb36efdcc53e04f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29b6b2a8_0bcb656e",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-05-30T09:56:29Z",
+      "side": 1,
+      "message": "or WeakFixedArray::cast(obj)-\u003eSet(",
+      "range": {
+        "startLine": 323,
+        "startChar": 2,
+        "endLine": 323,
+        "endChar": 49
+      },
+      "revId": "5a24f5bde30276fe4d52bc1bb36efdcc53e04f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
