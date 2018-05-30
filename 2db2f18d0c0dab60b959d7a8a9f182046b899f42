@@ -19,6 +19,47 @@
     },
     {
       "key": {
+        "uuid": "a9615429_a6007e36",
+        "filename": "src/builtins/builtins-data-view-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-30T14:53:50Z",
+      "side": 1,
+      "message": "The correct type for raw pointers is RawPtrT, not IntPtrT",
+      "range": {
+        "startLine": 26,
+        "startChar": 37,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e7f29ab_4f22d028",
+        "filename": "src/builtins/builtins-data-view-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-30T14:53:50Z",
+      "side": 1,
+      "message": "I agree. Since we already expose raw pointers to Torque, we can also expose an unsafe read primitive. But it should have a scary name, like UnsafeRead\u003cT\u003e(ptr, offset).",
+      "parentUuid": "0b701192_d83a9e37",
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01e45778_c4273610",
         "filename": "src/builtins/builtins-data-view-gen.h",
         "patchSetId": 1
@@ -111,6 +152,98 @@
     },
     {
       "key": {
+        "uuid": "332cd46d_6745a2a4",
+        "filename": "src/builtins/builtins-data-view-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-30T14:53:50Z",
+      "side": 1,
+      "message": "I don\u0027t understand, what does it mean to overflow?\nThe above addition should never overflow. But the resulting value might not be sign-extended.\nI would load b0 with machine type Int8, while loading b1 with machine type Uint8 and then either use\nvar_result \u003d b0 \u003c\u003c 8 + b1;\nor\nvar_result \u003d b0 \u003c\u003c 8 | b1;\nwhich should be the same.",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 16
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "739067e9_788e36d0",
+        "filename": "src/builtins/builtins-data-view-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-30T14:53:50Z",
+      "side": 1,
+      "message": "I don\u0027t think we can. These loads can be unaligned.",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 49
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "066ead8c_c7906fc5",
+        "filename": "src/builtins/builtins-data-view-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-30T14:53:50Z",
+      "side": 1,
+      "message": "This function could just use LoadDataViewInt16 and bit-mask away the higher bits to prevent sign-extension.",
+      "range": {
+        "startLine": 72,
+        "startChar": 13,
+        "endLine": 72,
+        "endChar": 31
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f09993b_6c84d49b",
+        "filename": "src/builtins/builtins-data-view-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-30T14:53:50Z",
+      "side": 1,
+      "message": "As above, I think unaligned loads might bite us.\nOn Intel, this will work, but not on Arm.\nWe already do this in InterpreterAssembler::BytecodeOperandReadUnaligned.",
+      "range": {
+        "startLine": 156,
+        "startChar": 4,
+        "endLine": 156,
+        "endChar": 49
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3800752_36318f0c",
         "filename": "src/builtins/builtins-data-view-gen.h",
         "patchSetId": 1
@@ -157,6 +290,144 @@
     },
     {
       "key": {
+        "uuid": "f76d8103_7a57e998",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-30T14:53:50Z",
+      "side": 1,
+      "message": "We should introduce a raw_ptr type for this.",
+      "range": {
+        "startLine": 12,
+        "startChar": 22,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fd2653f_3bd78508",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-30T14:53:50Z",
+      "side": 1,
+      "message": "I think we should use ToSmiIndex. This would usually avoid a builtin call, if {val} is already a Smi.",
+      "range": {
+        "startLine": 74,
+        "startChar": 24,
+        "endLine": 74,
+        "endChar": 40
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db1dc7a4_7855342e",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-30T14:53:50Z",
+      "side": 1,
+      "message": "You can move the let and the return inside of the try block.",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 17
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb361d70_333103ef",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-30T14:53:50Z",
+      "side": 1,
+      "message": "This is not a boolean, so it should have a different name.",
+      "range": {
+        "startLine": 129,
+        "startChar": 18,
+        "endLine": 129,
+        "endChar": 25
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3721f5e6_d6723a56",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-30T14:53:50Z",
+      "side": 1,
+      "message": "convert\u003cbool\u003e(ToBoolean(req_little_endian)) would be nicer.\nWe should define this conversion in base.tq.",
+      "range": {
+        "startLine": 145,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 27
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9a6cc6f_f3cca344",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-30T14:53:50Z",
+      "side": 1,
+      "message": "Why is elementSize always 1?",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 29
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d170f0d_2ba4b315",
         "filename": "src/builtins/data-view.tq",
         "patchSetId": 1
@@ -173,6 +444,75 @@
         "startChar": 0,
         "endLine": 171,
         "endChar": 3
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38ba8bbf_0ebf1abe",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11314,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-30T14:53:50Z",
+      "side": 1,
+      "message": "RawPtrT",
+      "range": {
+        "startLine": 11314,
+        "startChar": 6,
+        "endLine": 11314,
+        "endChar": 13
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41f1b300_fbb1838d",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11316,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-30T14:53:50Z",
+      "side": 1,
+      "message": "RawPtrT",
+      "range": {
+        "startLine": 11316,
+        "startChar": 25,
+        "endLine": 11316,
+        "endChar": 32
+      },
+      "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57f52664_0a79b2a2",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2303,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-05-30T14:53:50Z",
+      "side": 1,
+      "message": "RawPtrT",
+      "range": {
+        "startLine": 2303,
+        "startChar": 8,
+        "endLine": 2303,
+        "endChar": 15
       },
       "revId": "2db2f18d0c0dab60b959d7a8a9f182046b899f42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
