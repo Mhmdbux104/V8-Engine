@@ -22,6 +22,30 @@
       "revId": "77c9ec9e2e8698b607e9deaf185366a3c7b55a59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c61c3fe_1ac028c6",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-30T08:10:48Z",
+      "side": 1,
+      "message": "I don\u0027t think we have anything like that currently. A blacklist (for CompileLazy, WasmCompileLazy, DeserializeLazy, etc) is a bit scary, but I think it might be an option.\n\nOTOH, this only really applies to JS-linkage builtins, right? Since stub-linkage can\u0027t be the Code object of a JSFunction. So the current condition could be sufficient.",
+      "parentUuid": "c1bf0d1f_460e8c62",
+      "range": {
+        "startLine": 1710,
+        "startChar": 15,
+        "endLine": 1710,
+        "endChar": 70
+      },
+      "revId": "77c9ec9e2e8698b607e9deaf185366a3c7b55a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
