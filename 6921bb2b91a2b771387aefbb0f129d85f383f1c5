@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21c6e8ef_28ff85cc",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-05-30T10:19:14Z",
+      "side": 1,
+      "message": "We could already do this now, right? I\u0027d be ok with a separate CL though if you prefer.",
+      "revId": "6921bb2b91a2b771387aefbb0f129d85f383f1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
