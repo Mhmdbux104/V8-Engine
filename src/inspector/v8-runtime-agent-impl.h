@@ -110,6 +110,12 @@ class V8RuntimeAgentImpl : public protocol::Runtime::Backend {
   void terminateExecution(
       std::unique_ptr<TerminateExecutionCallback> callback) override;
 
+  Response installBinding(const String16& name) override;
+  Response removeBinding(const String16& name) override;
+  bool hasBinding(const String16& name) const;
+  void bindingCalled(const String16& payload);
+  void installBindings(InspectedContext* context);
+
   void reset();
   void reportExecutionContextCreated(InspectedContext*);
   void reportExecutionContextDestroyed(InspectedContext*);
