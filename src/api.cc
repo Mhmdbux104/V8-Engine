@@ -9546,6 +9546,12 @@ void debug::SetDebugDelegate(Isolate* v8_isolate,
   isolate->debug()->SetDebugDelegate(delegate, false);
 }
 
+void debug::SetAsyncEventDelegate(Isolate* v8_isolate,
+                                  debug::AsyncEventDelegate* delegate) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  isolate->debug()->SetAsyncEventDelegate(delegate);
+}
+
 void debug::ResetBlackboxedStateCache(Isolate* v8_isolate,
                                       v8::Local<debug::Script> script) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
