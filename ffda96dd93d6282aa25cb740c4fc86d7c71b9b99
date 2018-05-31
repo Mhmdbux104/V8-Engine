@@ -22,6 +22,30 @@
       "revId": "ffda96dd93d6282aa25cb740c4fc86d7c71b9b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8811c615_4c25c2d4",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-05-31T15:16:38Z",
+      "side": 1,
+      "message": "Yes, it\u0027s only used for printing the deopt ids. Another option would be to have a function that gets the id if it can, instead of a separate reloc type and if not, we can get it via the deopt entry address as usual, but that would also need to be architecture-specific.\n\nOr we can skip printing the deopt id with the RUNTIME_ENTRY reloc info, and perhaps add a comment with the id instead when --code-comments is enabled?",
+      "parentUuid": "2df27a12_0aa0372a",
+      "range": {
+        "startLine": 770,
+        "startChar": 0,
+        "endLine": 778,
+        "endChar": 1
+      },
+      "revId": "ffda96dd93d6282aa25cb740c4fc86d7c71b9b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
