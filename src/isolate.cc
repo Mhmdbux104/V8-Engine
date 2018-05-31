@@ -3758,7 +3758,8 @@ void Isolate::FireCallCompletedCallback() {
 }
 
 void Isolate::DebugStateUpdated() {
-  bool promise_hook_or_debug_is_active = promise_hook_ || debug()->is_active();
+  bool promise_hook_or_debug_is_active =
+      promise_hook_ || debug()->has_async_event_delegate();
   if (promise_hook_or_debug_is_active && IsPromiseHookProtectorIntact()) {
     InvalidatePromiseHookProtector();
   }

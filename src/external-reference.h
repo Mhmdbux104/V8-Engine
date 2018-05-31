@@ -56,6 +56,8 @@ class StatsCounter;
   V(promise_hook_or_debug_is_active_address,                                   \
     "Isolate::promise_hook_or_debug_is_active_address()")                      \
   V(debug_is_active_address, "Debug::is_active_address()")                     \
+  V(debug_has_async_event_delegate_address,                                    \
+    "Debug::debug_has_async_event_delegate_address()")                         \
   V(debug_hook_on_function_call_address,                                       \
     "Debug::hook_on_function_call_address()")                                  \
   V(debug_execution_mode_address, "Isolate::debug_execution_mode()")           \

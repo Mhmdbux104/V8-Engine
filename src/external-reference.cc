@@ -848,6 +848,11 @@ ExternalReference ExternalReference::debug_is_active_address(Isolate* isolate) {
   return ExternalReference(isolate->debug()->is_active_address());
 }
 
+ExternalReference ExternalReference::debug_has_async_event_delegate_address(
+    Isolate* isolate) {
+  return ExternalReference(isolate->debug()->has_async_event_delegate());
+}
+
 ExternalReference ExternalReference::debug_hook_on_function_call_address(
     Isolate* isolate) {
   return ExternalReference(isolate->debug()->hook_on_function_call_address());

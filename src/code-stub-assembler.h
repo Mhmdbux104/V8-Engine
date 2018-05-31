@@ -2294,6 +2294,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
 
   // Debug helpers
   Node* IsDebugActive();
+  Node* HasAsyncEventDelegate();
 
   // TypedArray/ArrayBuffer helpers
   Node* IsDetachedBuffer(Node* buffer);
