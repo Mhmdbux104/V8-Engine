@@ -16,6 +16,24 @@
       "revId": "53d4dfc3771dda011ba95d0f825fabb83219ff51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9474fc3_cb57b223",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-05-31T21:11:30Z",
+      "side": 0,
+      "message": "Yes, I think so.\n\nIn Build I had to use a new_compiled_module variable to make sure everything got initialized in the right order, but otherwise we can just use module_object_-\u003ecompiled_module() or InstanceBuilder::compiled_module() to find it.",
+      "parentUuid": "d8366e02_7eb0b1f8",
+      "revId": "53d4dfc3771dda011ba95d0f825fabb83219ff51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

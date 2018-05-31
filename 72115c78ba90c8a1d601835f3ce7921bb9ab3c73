@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "eafcaf35_28c0eccc",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-05-31T21:11:30Z",
+      "side": 1,
+      "message": "I added a comment explaining this. Please let me know if it makes sense.",
+      "parentUuid": "5841ec5b_b070fd77",
+      "revId": "72115c78ba90c8a1d601835f3ce7921bb9ab3c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c028d9ee_aab00fa3",
         "filename": "test/mjsunit/wasm/module-memory.js",
         "patchSetId": 20
@@ -33,6 +51,24 @@
       "revId": "72115c78ba90c8a1d601835f3ce7921bb9ab3c73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc621a10_b187f73f",
+        "filename": "test/mjsunit/wasm/module-memory.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-05-31T21:11:30Z",
+      "side": 1,
+      "message": "No, this test works in either mode. Previously it made sure we fail to allocate if we get above the allocation limit. With the fallback, we don\u0027t fail, and instead fall through to this line. I updated the comment to make this more clear.",
+      "parentUuid": "c028d9ee_aab00fa3",
+      "revId": "72115c78ba90c8a1d601835f3ce7921bb9ab3c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "18faccf2_57fab028",
+        "filename": "test/mjsunit/wasm/trap-handler-fallback.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-05-31T21:11:30Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "aaa44f3c_97c9d951",
+      "revId": "72115c78ba90c8a1d601835f3ce7921bb9ab3c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2500bfde_b56b271e",
         "filename": "test/mjsunit/wasm/trap-handler-fallback.js",
         "patchSetId": 20
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "8f3f953e_6cdec0e4",
+        "filename": "test/mjsunit/wasm/trap-handler-fallback.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-05-31T21:11:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2500bfde_b56b271e",
+      "revId": "72115c78ba90c8a1d601835f3ce7921bb9ab3c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a50d67d9_d2d7f5a0",
         "filename": "test/mjsunit/wasm/trap-handler-fallback.js",
         "patchSetId": 20
@@ -84,6 +156,24 @@
       "revId": "72115c78ba90c8a1d601835f3ce7921bb9ab3c73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63384cde_dcff8bcf",
+        "filename": "test/mjsunit/wasm/trap-handler-fallback.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-05-31T21:11:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a50d67d9_d2d7f5a0",
+      "revId": "72115c78ba90c8a1d601835f3ce7921bb9ab3c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
