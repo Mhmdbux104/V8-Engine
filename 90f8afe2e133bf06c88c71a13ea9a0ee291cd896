@@ -16,6 +16,23 @@
       "revId": "90f8afe2e133bf06c88c71a13ea9a0ee291cd896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a91380d2_717cedc9",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-05-31T13:46:09Z",
+      "side": 1,
+      "message": "Right now we need enabled debugger for async stack capturing. Otherwise required async instrumentation on V8 side would not be called and async stacks for promises and async functions won\u0027t work. I have an idea to decouple async stacks flag from general debugger flag and I can prioritize this work. Let me check today how hard is it.\n\nAnd we cleanup all captured async stacks as soon as last debugger is disabled - it is easier to fix.\n\nIn general I believe that setAsyncCallStackDepth method has more sense in runtime agent and agree with Pavel here about moving this method from debugger to runtime.",
+      "revId": "90f8afe2e133bf06c88c71a13ea9a0ee291cd896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
