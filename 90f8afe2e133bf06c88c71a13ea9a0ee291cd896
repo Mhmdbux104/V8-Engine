@@ -33,6 +33,24 @@
       "revId": "90f8afe2e133bf06c88c71a13ea9a0ee291cd896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "837343f1_84ff04a4",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2018-05-31T16:33:46Z",
+      "side": 1,
+      "message": "Can we have it running w/o promises for now? setTimeout is roughly what we are after. Can we enforce cleanup with setAsyncCallStackDepth(0) in Runtime::disable?",
+      "parentUuid": "a91380d2_717cedc9",
+      "revId": "90f8afe2e133bf06c88c71a13ea9a0ee291cd896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
