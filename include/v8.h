@@ -7606,6 +7606,77 @@ class V8_EXPORT Isolate {
   void SetEmbedderHeapTracer(EmbedderHeapTracer* tracer);
 
   /**
+   * Use for |AtomicsWaitCallback| to indicate the type of event it receives.
+   */
+  enum class AtomicsWaitEvent {
+    /** Indicates that this call is happening before waiting. */
+    kAtomicsStartWait,
+    /** `Atomics.wait()` finished because of an `Atomics.wake()` call. */
+    kAtomicsEndWaitWokenUp,
+    /** `Atomics.wait()` finished because it timed out. */
+    kAtomicsEndWaitTimedout,
+    /** `Atomics.wait()` was interrupted through |TerminateExecution()|. */
+    kAtomicsEndWaitTerminated,
+    /** `Atomics.wait()` was stopped through |AtomicsWaitWakeHandle|. */
+    kAtomicsEndWaitAPIStopped
+  };
+
+  /**
+   * Passed to |AtomicsWaitCallback| as a means of stopping an ongoing
+   * `Atomics.wait` call.
+   */
+  class V8_EXPORT AtomicsWaitWakeHandle {
+   public:
+    /**
+     * Stop this `Atomics.wait()` call and call the |AtomicsWaitCallback|
+     * with |kAtomicsEndWaitAPIStopped|.
+     */
+    void Awake();
+  };
+
+  /**
+   * Embedder callback for `Atomics.wait()` that can be added through
+   * |SetAtomicsWaitCallback|.
+   *
+   * This will be called just before starting to wait with the |event| value
+   * |kAtomicsStartWait| and after finishing waiting with one of the other
+   * values of |AtomicsWaitEvent| inside of an `Atomics.wait()` call.
+   *
+   * |array_buffer| will refer to the underlying SharedArrayBuffer,
+   * |offset_in_bytes| to the location of the waited-on memory address inside
+   * the SharedArrayBuffer.
+   *
+   * |value| and |timeout_in_ms| will be the values passed to
+   * the `Atomics.wait()` call. If no timeout was used, |timeout_in_ms|
+   * will be `-1`.
+   *
+   * In the |kAtomicsStartWait| callback, |stop_handle| will be an object that
+   * is only valid until the corresponding finishing callback and that
+   * can be used to stop the wait process while it is happening.
+   *
+   * This callback may schedule exceptions, *unless* |event| is equal to
+   * |kAtomicsEndWaitTerminated|.
+   *
+   * This callback is not called if |value| did not match the expected value
+   * inside the SharedArrayBuffer and `Atomics.wait()` returns immediately
+   * because of that.
+   */
+  typedef void (*AtomicsWaitCallback)(enum AtomicsWaitEvent event,
+                                      Local<SharedArrayBuffer> array_buffer,
+                                      size_t offset_in_bytes, int32_t value,
+                                      double timeout_in_ms,
+                                      AtomicsWaitWakeHandle* stop_handle,
+                                      void* data);
+
+  /**
+   * Set a new |AtomicsWaitCallback|. This overrides an earlier
+   * |AtomicsWaitCallback|, if there was any. If |callback| is nullptr,
+   * this unsets the callback. |data| will be passed to the callback
+   * as its last parameter.
+   */
+  void SetAtomicsWaitCallback(AtomicsWaitCallback callback, void* data);
+
+  /**
    * Enables the host application to receive a notification after a
    * garbage collection. Allocations are allowed in the callback function,
    * but the callback is not re-entrant: if the allocation inside it will
