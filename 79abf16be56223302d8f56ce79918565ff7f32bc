@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4aa233b_46273b6c",
+        "filename": "src/inspector/js_protocol.pdl",
+        "patchSetId": 10
+      },
+      "lineNbr": 1329,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2018-05-31T02:37:40Z",
+      "side": 1,
+      "message": "Installs binding with the given name on the global objects of all inspected contexts, including those created later. Bindings survive reloads.\n\u003crest is ok\u003e",
+      "range": {
+        "startLine": 1325,
+        "startChar": 4,
+        "endLine": 1329,
+        "endChar": 75
+      },
+      "revId": "79abf16be56223302d8f56ce79918565ff7f32bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaee2a26_88f70eea",
+        "filename": "src/inspector/js_protocol.pdl",
+        "patchSetId": 10
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2018-05-31T02:37:40Z",
+      "side": 1,
+      "message": "either add/removeBinding or install/uninstallBinding.",
+      "range": {
+        "startLine": 1336,
+        "startChar": 23,
+        "endLine": 1336,
+        "endChar": 36
+      },
+      "revId": "79abf16be56223302d8f56ce79918565ff7f32bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e35d4baa_086dcb5d",
+        "filename": "src/inspector/js_protocol.pdl",
+        "patchSetId": 10
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2018-05-31T02:37:40Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 1340,
+        "startChar": 38,
+        "endLine": 1341,
+        "endChar": 3
+      },
+      "revId": "79abf16be56223302d8f56ce79918565ff7f32bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40676647_89bc4865",
+        "filename": "src/inspector/js_protocol.pdl",
+        "patchSetId": 10
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2018-05-31T02:37:40Z",
+      "side": 1,
+      "message": "which binding though? would be nice to provide a name.",
+      "revId": "79abf16be56223302d8f56ce79918565ff7f32bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
