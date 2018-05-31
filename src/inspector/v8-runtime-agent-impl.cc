@@ -60,6 +60,8 @@ using protocol::Runtime::RemoteObject;
 
 namespace {
 
+static constexpr int kDefaultAsyncCallStackDepth = 5;
+
 template <typename ProtocolCallback>
 class EvaluateCallbackWrapper : public EvaluateCallback {
  public:
@@ -731,4 +733,11 @@ bool V8RuntimeAgentImpl::reportMessage(V8ConsoleMessage* message,
   return m_inspector->hasConsoleMessageStorage(m_session->contextGroupId());
 }
 
+Response V8RuntimeAgentImpl::enableAsyncStackCollection() {
+  if (m_inspector->debugger() && m_session->debuggerAgent()) {
+    m_inspector->debugger()->setAsyncCallStackDepth(
+        m_session->debuggerAgent(), kDefaultAsyncCallStackDepth);
+  }
+  return Response::OK();
+}
 }  // namespace v8_inspector
