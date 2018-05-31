@@ -11487,11 +11487,26 @@ Node* CodeStubAssembler::IsDebugActive() {
   return Word32NotEqual(is_debug_active, Int32Constant(0));
 }
 
-Node* CodeStubAssembler::IsPromiseHookEnabledOrDebugIsActive() {
+Node* CodeStubAssembler::IsPromiseHookEnabled() {
+  Node* const promise_hook_or_debug_is_active = Load(
+      MachineType::Uint8(),
+      ExternalConstant(ExternalReference::promise_hook_address(isolate())));
+  return Word32NotEqual(promise_hook_or_debug_is_active, Int32Constant(0));
+}
+
+Node* CodeStubAssembler::HasAsyncEventDelegate() {
   Node* const promise_hook_or_debug_is_active =
       Load(MachineType::Uint8(),
            ExternalConstant(
-               ExternalReference::promise_hook_or_debug_is_active_address(
+               ExternalReference::async_event_delegate_address(isolate())));
+  return Word32NotEqual(promise_hook_or_debug_is_active, Int32Constant(0));
+}
+
+Node* CodeStubAssembler::IsPromiseHookEnabledOrHasAsyncEventDelegate() {
+  Node* const promise_hook_or_debug_is_active =
+      Load(MachineType::Uint8(),
+           ExternalConstant(
+               ExternalReference::promise_hook_or_async_event_delegate_address(
                    isolate())));
   return Word32NotEqual(promise_hook_or_debug_is_active, Int32Constant(0));
 }
