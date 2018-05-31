@@ -303,11 +303,14 @@ namespace compiler {
   V(IA32S8x16Shuffle)              \
   V(IA32S32x4Swizzle)              \
   V(IA32S32x4Shuffle)              \
-  V(SSES16x8Blend)                 \
-  V(AVXS16x8Blend)                 \
-  V(IA32S16x8ShuffleBlend)         \
-  V(SSES8x16Alignr)                \
-  V(AVXS8x16Alignr)                \
+  V(IA32S16x8Blend1)               \
+  V(SSES16x8Blend2)                \
+  V(AVXS16x8Blend2)                \
+  V(IA32S16x8HalfShuffle1)         \
+  V(IA32S16x8HalfShuffle2)         \
+  V(IA32S8x16Alignr1)              \
+  V(SSES8x16Alignr2)               \
+  V(AVXS8x16Alignr2)               \
   V(IA32S1x4AnyTrue)               \
   V(IA32S1x4AllTrue)               \
   V(IA32S1x8AnyTrue)               \

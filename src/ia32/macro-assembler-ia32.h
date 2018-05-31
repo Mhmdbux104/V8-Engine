@@ -283,6 +283,10 @@ class TurboAssembler : public Assembler {
     Pblendw(dst, Operand(src), imm8);
   }
   void Pblendw(XMMRegister dst, Operand src, uint8_t imm8);
+  void Palignr(XMMRegister dst, XMMRegister src, uint8_t imm8) {
+    Palignr(dst, Operand(src), imm8);
+  }
+  void Palignr(XMMRegister dst, Operand src, uint8_t imm8);
 
   void Psignb(XMMRegister dst, XMMRegister src) { Psignb(dst, Operand(src)); }
   void Psignb(XMMRegister dst, Operand src);
