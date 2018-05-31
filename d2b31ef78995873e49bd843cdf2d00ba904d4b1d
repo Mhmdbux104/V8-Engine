@@ -22,6 +22,30 @@
       "revId": "d2b31ef78995873e49bd843cdf2d00ba904d4b1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1691cc8_b29791ab",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-05-31T10:31:34Z",
+      "side": 1,
+      "message": "Done. Also converted every \"Handle\u003cX\u003e foo \u003d Handle\u003cX\u003e(...)\" to \"Handle\u003cX\u003e foo(...)\"",
+      "parentUuid": "4e7f14e4_8f36288e",
+      "range": {
+        "startLine": 964,
+        "startChar": 13,
+        "endLine": 964,
+        "endChar": 31
+      },
+      "revId": "d2b31ef78995873e49bd843cdf2d00ba904d4b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
