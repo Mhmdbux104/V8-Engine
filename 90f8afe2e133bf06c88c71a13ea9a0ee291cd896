@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f38d12a7_e13d52f0",
+        "filename": "src/inspector/js_protocol.pdl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2018-05-31T02:31:23Z",
+      "side": 1,
+      "message": "I wonder if we should redirect Debugger.setAsyncCallStackDepth instead. For that, you would introduce Runtime.setAsyncCallStackDepth and then under the Debugger.setAsyncCallStackDepth you would say \"redirect Runtime\". See https://cs.chromium.org/chromium/src/third_party/blink/renderer/core/inspector/browser_protocol.pdl?q\u003dbrowser_protoc\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d3978 as an example.\n\nYou would not need changes to .h and .cc.",
+      "revId": "90f8afe2e133bf06c88c71a13ea9a0ee291cd896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
