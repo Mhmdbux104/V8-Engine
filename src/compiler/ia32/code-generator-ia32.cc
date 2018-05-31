@@ -3134,10 +3134,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       XMMRegister dst = i.OutputSimd128Register();
       Operand src0 = i.InputOperand(0);
       Register tmp = i.TempRegister(0);
-      if (!src0.is_reg(dst)) {
-        __ movups(dst, src0);
-      }
-      // Prepare 16-byte boundary buffer for shuffle control mask
+      __ movups(kScratchDoubleReg, src0);
+      // Prepare 16 byte aligned buffer for shuffle control mask
       __ mov(tmp, esp);
       __ and_(esp, -16);
       if (instr->InputCount() == 5) {  // only one input operand
@@ -3157,8 +3155,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
           }
           __ push(Immediate(mask));
         }
-        __ Pshufb(dst, Operand(esp, 0));
-        __ movups(kScratchDoubleReg, i.InputOperand(1));
+        __ Pshufb(kScratchDoubleReg, Operand(esp, 0));
+        Operand src1 = i.InputOperand(1);
+        if (!src1.is_reg(dst)) __ movups(dst, src1);
         for (int j = 5; j > 1; j--) {
           uint32_t lanes = i.InputUint32(j);
           uint32_t mask = 0;
@@ -3168,77 +3167,66 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
           }
           __ push(Immediate(mask));
         }
-        __ Pshufb(kScratchDoubleReg, Operand(esp, 0));
+        __ Pshufb(dst, Operand(esp, 0));
         __ por(dst, kScratchDoubleReg);
       }
       __ mov(esp, tmp);
       break;
     }
     case kIA32S32x4Swizzle: {
-      __ Pshufd(i.OutputSimd128Register(), i.InputOperand(0), i.InputInt8(2));
+      DCHECK_EQ(2, instr->InputCount());
+      __ Pshufd(i.OutputSimd128Register(), i.InputOperand(0), i.InputInt8(1));
       break;
     }
     case kIA32S32x4Shuffle: {
       DCHECK_EQ(4, instr->InputCount());  // Swizzles should be handled above.
-      __ Pshufd(i.OutputSimd128Register(), i.InputOperand(0), i.InputInt8(2));
       __ Pshufd(kScratchDoubleReg, i.InputOperand(1), i.InputInt8(2));
+      __ Pshufd(i.OutputSimd128Register(), i.InputOperand(0), i.InputInt8(2));
       __ Pblendw(i.OutputSimd128Register(), kScratchDoubleReg, i.InputInt8(3));
       break;
     }
-    case kSSES16x8Blend: {
-      CpuFeatureScope sse_scope(tasm(), SSSE3);
-      if (instr->InputCount() == 2) {
-        // swizzle
-        __ pblendw(i.OutputSimd128Register(), i.InputOperand(0),
-                   i.InputInt8(1));
-      } else {
-        // shuffle
-        DCHECK_EQ(3, instr->InputCount());
-        DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
-        __ pblendw(i.OutputSimd128Register(), i.InputOperand(1),
-                   i.InputInt8(2));
-      }
+    case kIA32S16x8Blend1: {
+      __ Pblendw(i.OutputSimd128Register(), i.InputOperand(0), i.InputInt8(1));
       break;
     }
-    case kAVXS16x8Blend: {
-      CpuFeatureScope avx_scope(tasm(), AVX);
+    case kSSES16x8Blend2: {
+      CpuFeatureScope sse_scope(tasm(), SSSE3);
+      DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
+      __ pblendw(i.OutputSimd128Register(), i.InputOperand(1), i.InputInt8(2));
+      break;
+    }
+    case kAVXS16x8Blend2: {
+      CpuFeatureScope sse_scope(tasm(), AVX);
       __ vpblendw(i.OutputSimd128Register(), i.InputSimd128Register(0),
                   i.InputOperand(1), i.InputInt8(2));
       break;
     }
-    case kIA32S16x8ShuffleBlend: {
+    case kIA32S16x8HalfShuffle1: {
       XMMRegister dst = i.OutputSimd128Register();
-      if (instr->InputCount() == 3) {
-        // swizzle
-        __ Pshuflw(dst, i.InputOperand(0), i.InputInt8(1));
-        __ Pshufhw(dst, dst, i.InputInt8(2));
-      } else {
-        // shuffle
-        DCHECK_EQ(5, instr->InputCount());
-        __ Pshuflw(dst, i.InputOperand(0), i.InputInt8(2));
-        __ Pshufhw(dst, dst, i.InputInt8(3));
-        __ Pshuflw(kScratchDoubleReg, i.InputOperand(1), i.InputInt8(2));
-        __ Pshufhw(kScratchDoubleReg, kScratchDoubleReg, i.InputInt8(3));
-        __ Pblendw(dst, kScratchDoubleReg, i.InputInt8(4));
-      }
+      __ Pshuflw(dst, i.InputOperand(0), i.InputInt8(1));
+      __ Pshufhw(dst, dst, i.InputInt8(2));
       break;
     }
-    case kSSES8x16Alignr: {
+    case kIA32S16x8HalfShuffle2: {
+      XMMRegister dst = i.OutputSimd128Register();
+      __ Pshuflw(kScratchDoubleReg, i.InputOperand(1), i.InputInt8(2));
+      __ Pshufhw(kScratchDoubleReg, kScratchDoubleReg, i.InputInt8(3));
+      __ Pshuflw(dst, i.InputOperand(0), i.InputInt8(2));
+      __ Pshufhw(dst, dst, i.InputInt8(3));
+      __ Pblendw(dst, kScratchDoubleReg, i.InputInt8(4));
+      break;
+    }
+    case kIA32S8x16Alignr1: {
+      __ Palignr(i.OutputSimd128Register(), i.InputOperand(0), i.InputInt8(1));
+      break;
+    }
+    case kSSES8x16Alignr2: {
       CpuFeatureScope sse_scope(tasm(), SSSE3);
-      if (instr->InputCount() == 2) {
-        // swizzle
-        __ palignr(i.OutputSimd128Register(), i.InputOperand(0),
-                   i.InputInt8(1));
-      } else {
-        // shuffle
-        DCHECK_EQ(3, instr->InputCount());
-        DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
-        __ palignr(i.OutputSimd128Register(), i.InputOperand(1),
-                   i.InputInt8(2));
-      }
+      DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
+      __ palignr(i.OutputSimd128Register(), i.InputOperand(1), i.InputInt8(2));
       break;
     }
-    case kAVXS8x16Alignr: {
+    case kAVXS8x16Alignr2: {
       CpuFeatureScope avx_scope(tasm(), AVX);
       __ vpalignr(i.OutputSimd128Register(), i.InputSimd128Register(0),
                   i.InputOperand(1), i.InputInt8(2));
