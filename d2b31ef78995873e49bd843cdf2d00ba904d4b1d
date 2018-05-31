@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e7f14e4_8f36288e",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-05-31T10:08:06Z",
+      "side": 1,
+      "message": "can you change this (and the others below) to \"handle\"?",
+      "range": {
+        "startLine": 964,
+        "startChar": 13,
+        "endLine": 964,
+        "endChar": 31
+      },
+      "revId": "d2b31ef78995873e49bd843cdf2d00ba904d4b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
