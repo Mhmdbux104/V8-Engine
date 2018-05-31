@@ -886,7 +886,7 @@ WASM_SIMD_COMPILED_AND_LOWERED_TEST(I32x4ConvertF32x4) {
 }
 
 // Tests both signed and unsigned conversion from I16x8 (unpacking).
-WASM_SIMD_COMPILED_TEST(I32x4ConvertI16x8) {
+WASM_SIMD_COMPILED_AND_LOWERED_TEST(I32x4ConvertI16x8) {
   WasmRunner<int32_t, int32_t, int32_t, int32_t> r(execution_mode, lower_simd);
   byte a = 0;
   byte unpacked_signed = 1;
@@ -1092,7 +1092,7 @@ WASM_SIMD_COMPILED_AND_LOWERED_TEST(I32x4ShrU) {
 #if V8_TARGET_ARCH_ARM || V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_MIPS || \
     V8_TARGET_ARCH_MIPS64
 // Tests both signed and unsigned conversion from I8x16 (unpacking).
-WASM_SIMD_COMPILED_TEST(I16x8ConvertI8x16) {
+WASM_SIMD_COMPILED_AND_LOWERED_TEST(I16x8ConvertI8x16) {
   WasmRunner<int32_t, int32_t, int32_t, int32_t> r(execution_mode, lower_simd);
   byte a = 0;
   byte unpacked_signed = 1;
