@@ -1733,15 +1733,6 @@ MaybeHandle<Object> Debug::MakeCompileEvent(Handle<Script> script,
   return CallFunction("MakeCompileEvent", arraysize(argv), argv);
 }
 
-MaybeHandle<Object> Debug::MakeAsyncTaskEvent(
-    v8::debug::DebugAsyncActionType type, int id) {
-  // Create the async task event object.
-  Handle<Object> argv[] = {Handle<Smi>(Smi::FromInt(type), isolate_),
-                           Handle<Smi>(Smi::FromInt(id), isolate_)};
-  return CallFunction("MakeAsyncTaskEvent", arraysize(argv), argv);
-}
-
-
 void Debug::OnThrow(Handle<Object> exception) {
   if (in_debug_scope() || ignore_events()) return;
   // Temporarily clear any scheduled_exception to allow evaluating
@@ -1773,11 +1764,9 @@ void Debug::OnPromiseReject(Handle<Object> promise, Handle<Object> value) {
 
 void Debug::OnAsyncFunctionStateChanged(Handle<JSPromise> promise,
                                         debug::DebugAsyncActionType event) {
-  if (in_debug_scope() || ignore_events()) return;
-  if (!debug_delegate_) return;
-  PostponeInterruptsScope no_interrupts(isolate_);
-  int id = NextAsyncTaskId(promise);
-  debug_delegate_->AsyncEventOccurred(event, id, false);
+  if (!async_event_delegate_) return;
+  async_event_delegate_->AsyncEventOccurred(event, NextAsyncTaskId(promise),
+                                            false);
 }
 
 namespace {
@@ -1921,18 +1910,16 @@ void Debug::OnAfterCompile(Handle<Script> script) {
 void Debug::RunPromiseHook(PromiseHookType hook_type, Handle<JSPromise> promise,
                            Handle<Object> parent) {
   if (hook_type == PromiseHookType::kResolve) return;
-  if (in_debug_scope() || ignore_events()) return;
-  if (!debug_delegate_) return;
-  PostponeInterruptsScope no_interrupts(isolate_);
+  if (!async_event_delegate_) return;
 
   if (hook_type == PromiseHookType::kBefore) {
     if (!promise->async_task_id()) return;
-    debug_delegate_->AsyncEventOccurred(debug::kDebugWillHandle,
-                                        promise->async_task_id(), false);
+    async_event_delegate_->AsyncEventOccurred(debug::kDebugWillHandle,
+                                              promise->async_task_id(), false);
   } else if (hook_type == PromiseHookType::kAfter) {
     if (!promise->async_task_id()) return;
-    debug_delegate_->AsyncEventOccurred(debug::kDebugDidHandle,
-                                        promise->async_task_id(), false);
+    async_event_delegate_->AsyncEventOccurred(debug::kDebugDidHandle,
+                                              promise->async_task_id(), false);
   } else {
     DCHECK(hook_type == PromiseHookType::kInit);
     debug::DebugAsyncActionType type = debug::kDebugPromiseThen;
@@ -1948,7 +1935,8 @@ void Debug::RunPromiseHook(PromiseHookType hook_type, Handle<JSPromise> promise,
           // indirectly, e.g. Promise.all calls Promise.then internally.
           if (last_frame_was_promise_builtin) {
             int id = NextAsyncTaskId(promise);
-            debug_delegate_->AsyncEventOccurred(type, id, IsBlackboxed(info));
+            async_event_delegate_->AsyncEventOccurred(type, id,
+                                                      IsBlackboxed(info));
           }
           return;
         }
@@ -2115,6 +2103,11 @@ void Debug::SetDebugDelegate(debug::DebugDelegate* delegate,
   debug_delegate_ = delegate;
   owns_debug_delegate_ = pass_ownership;
   UpdateState();
+}
+
+void Debug::SetAsyncEventDelegate(debug::AsyncEventDelegate* delegate) {
+  async_event_delegate_ = delegate;
+  has_async_event_delegate_ = !!async_event_delegate_;
 }
 
 void Debug::RemoveDebugDelegate() {
@@ -2460,17 +2453,6 @@ bool Debug::PerformSideEffectCheckForObject(Handle<Object> object) {
   // Throw an uncatchable termination exception.
   isolate_->TerminateExecution();
   return false;
-}
-
-void LegacyDebugDelegate::AsyncEventOccurred(
-    v8::debug::DebugAsyncActionType type, int id, bool is_blackboxed) {
-  DebugScope debug_scope(isolate_->debug());
-  if (debug_scope.failed()) return;
-  HandleScope scope(isolate_);
-  Handle<Object> event_data;
-  if (isolate_->debug()->MakeAsyncTaskEvent(type, id).ToHandle(&event_data)) {
-    ProcessDebugEvent(v8::AsyncTaskEvent, Handle<JSObject>::cast(event_data));
-  }
 }
 
 void LegacyDebugDelegate::ScriptCompiled(v8::Local<v8::debug::Script> script,

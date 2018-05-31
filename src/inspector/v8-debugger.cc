@@ -200,7 +200,6 @@ void V8Debugger::disable() {
   }
   if (--m_enableCount) return;
   clearContinueToLocation();
-  allAsyncTasksCanceled();
   m_taskWithScheduledBreak = nullptr;
   m_taskWithScheduledBreakDebuggerId = String16();
   m_pauseOnAsyncCall = false;
@@ -854,7 +853,11 @@ void V8Debugger::setAsyncCallStackDepth(V8DebuggerAgentImpl* agent, int depth) {
   m_maxAsyncCallStackDepth = maxAsyncCallStackDepth;
   m_inspector->client()->maxAsyncCallStackDepthChanged(
       m_maxAsyncCallStackDepth);
-  if (!maxAsyncCallStackDepth) allAsyncTasksCanceled();
+  if (!maxAsyncCallStackDepth) {
+    allAsyncTasksCanceled();
+  } else {
+    v8::debug::SetAsyncEventDelegate(m_isolate, this);
+  }
 }
 
 std::shared_ptr<AsyncStackTrace> V8Debugger::stackTraceFor(
@@ -1069,6 +1072,7 @@ void V8Debugger::allAsyncTasksCanceled() {
   m_framesCache.clear();
   m_allAsyncStacks.clear();
   m_asyncStacksCount = 0;
+  v8::debug::SetAsyncEventDelegate(m_isolate, nullptr);
 }
 
 void V8Debugger::muteScriptParsedEvents() {
