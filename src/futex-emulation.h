@@ -35,6 +35,18 @@ class Handle;
 class Isolate;
 class JSArrayBuffer;
 
+class AtomicsWaitAwakeHandle {
+ public:
+  explicit AtomicsWaitAwakeHandle(Isolate* isolate) : isolate_(isolate) {}
+
+  void Awake();
+  inline bool has_stopped() const { return stopped_; }
+
+ private:
+  Isolate* isolate_;
+  bool stopped_ = false;
+};
+
 class FutexWaitListNode {
  public:
   FutexWaitListNode()
