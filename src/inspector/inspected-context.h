@@ -43,6 +43,8 @@ class InspectedContext {
   bool createInjectedScript(int sessionId);
   void discardInjectedScript(int sessionId);
 
+  void addBinding(const String16& name);
+
  private:
   friend class V8InspectorImpl;
   InspectedContext(V8InspectorImpl*, const V8ContextInfo&, int contextId);
