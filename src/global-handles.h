@@ -156,9 +156,10 @@ class GlobalHandles {
   void IterateNewSpaceStrongAndDependentRootsAndIdentifyUnmodified(
       RootVisitor* v, size_t start, size_t end);
 
-  // Marks weak unmodified handles satisfying |is_dead| as pending.
+  // Finds weak independent or unmodified handles satisfying
+  // the callback predicate and marks them as pending. See the note above.
   void MarkNewSpaceWeakUnmodifiedObjectsPending(
-      WeakSlotCallbackWithHeap is_dead);
+      WeakSlotCallbackWithHeap is_unscavenged);
 
   // Iterates over weak independent or unmodified handles.
   // See the note above.
