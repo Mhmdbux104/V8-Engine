@@ -1490,6 +1490,13 @@ void MacroAssembler::PushImm32(int32_t imm32) {
   }
 }
 
+void TurboAssembler::Push(Handle<Object> value, RelocInfo::Mode rmode) {
+  AllowDeferredHandleDereference using_raw_address;
+  DCHECK(!RelocInfo::IsNone(rmode));
+  DCHECK(value->IsHeapObject());
+  pushq_cp(reinterpret_cast<int64_t>(value.location()),
+           RelocInfo::EMBEDDED_OBJECT);
+}
 
 void MacroAssembler::Pop(Register dst) {
   if (kPointerSize == kInt64Size) {
@@ -2399,8 +2406,12 @@ void TurboAssembler::EnterFrame(StackFrame::Type type) {
   movp(rbp, rsp);
   Push(Immediate(StackFrame::TypeToMarker(type)));
   if (type == StackFrame::INTERNAL) {
-    Move(kScratchRegister, CodeObject(), RelocInfo::EMBEDDED_OBJECT);
-    Push(kScratchRegister);
+    if (FLAG_constant_pool_objects && !predictable_code_size()) {
+      Push(CodeObject(), RelocInfo::EMBEDDED_OBJECT);
+    } else {
+      Move(kScratchRegister, CodeObject(), RelocInfo::EMBEDDED_OBJECT);
+      Push(kScratchRegister);
+    }
     // Check at runtime that this code object was patched correctly.
     if (emit_debug_code()) {
       Move(kScratchRegister, isolate()->factory()->undefined_value(),

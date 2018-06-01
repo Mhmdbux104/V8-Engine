@@ -39,9 +39,13 @@
 
 #include <deque>
 #include <forward_list>
+#include <list>
+#include <map>
 #include <vector>
 
 #include "src/assembler.h"
+#include "src/globals.h"
+#include "src/utils.h"
 #include "src/x64/sse-instr.h"
 
 namespace v8 {
@@ -421,6 +425,72 @@ static_assert(sizeof(Operand) <= 2 * kPointerSize,
   V(shr, 0x5)                     \
   V(sar, 0x7)
 
+// Constant Pool
+
+const unsigned kMaxLoadLiteralRange = 1 * MB;
+
+class ConstPool {
+ public:
+  explicit ConstPool(Assembler* assm) : assm_(assm), first_use_(-1) {}
+  // Returns true when we need to write RelocInfo and false when we do not.
+  bool RecordEntry(intptr_t data, RelocInfo::Mode mode);
+  int EntryCount() const { return static_cast<int>(entries_.size()); }
+  bool IsEmpty() const { return entries_.empty(); }
+  // Distance in bytes between the current pc and the first instruction
+  // using the pool. If there are no pending entries return kMaxInt.
+  int DistanceToFirstUse();
+  // Offset after which instructions using the pool will be out of range.
+  int MaxPcOffset();
+  // Maximum size the constant pool can be with current entries. It always
+  // includes alignment padding and branch over.
+  int WorstCaseSize() const {
+    if (IsEmpty()) return 0;
+    // Max size prologue:
+    // jmp over                   ;; 5 bytes, if require_jump
+    // nop                        ;; 7 bytes for worst align case
+    // nop nop nop jmp #pool_size ;; 8 bytes, conatant pool header
+    // All entries are 64-bit for now.
+    return 20 + EntryCount() * kPointerSize;
+  }
+  // Size in bytes of the literal pool *if* it is emitted at the current
+  // pc. The size will include the branch over the pool if it was requested.
+  int SizeIfEmittedAtCurrentPc(bool require_jump);
+  // Emit the literal pool at the current pc with a branch over the pool if
+  // requested.
+  void Emit(bool require_jump);
+  // Discard any pending pool entries.
+  void Clear();
+
+ private:
+  bool CanBeShared(RelocInfo::Mode mode);
+  void EmitHeader();
+  void EmitEntries();
+
+  typedef std::map<uint64_t, int> SharedEntryMap;
+  // Adds a shared entry to entries_, using 'entry_map' to determine whether we
+  // already track this entry. Returns true if this is the first time we add
+  // this entry, false otherwise.
+  bool AddSharedEntry(SharedEntryMap& entry_map, uint64_t data, int offset);
+
+  Assembler* assm_;
+  // Keep track of the first instruction requiring a constant pool entry
+  // since the previous constant pool was emitted.
+  int first_use_;
+
+  // Map of data to index in entries_ for shared entries.
+  SharedEntryMap shared_entries_;
+
+  // Map of address of handle to index in entries_. We need to keep track of
+  // code targets separately from other shared entries, as they can be
+  // relocated.
+  SharedEntryMap handle_to_index_map_;
+
+  // Values, pc offset(s) of entries. Use a vector to preserve the order of
+  // insertion, as the serializer expects code target RelocInfo to point to
+  // constant pool addresses in an ascending order.
+  std::vector<std::pair<uint64_t, std::vector<int>>> entries_;
+};
+
 class Assembler : public AssemblerBase {
  private:
   // We check before assembling an instruction that there is sufficient
@@ -459,6 +529,8 @@ class Assembler : public AssemblerBase {
   // Assembler functions are invoked in between GetCode() calls.
   void GetCode(Isolate* isolate, CodeDesc* desc);
 
+  virtual void AbortedCodeGeneration() { constpool_.Clear(); }
+
   // Read/Modify the code target in the relative branch/call instruction at pc.
   // On the x64 architecture, we use relative jumps with a 32-bit displacement
   // to jump to other Code objects in the Code space in the heap.
@@ -467,6 +539,8 @@ class Assembler : public AssemblerBase {
   // These functions convert between absolute Addresses of Code objects and
   // the relative displacements stored in the code.
   // The isolate argument is unused (and may be nullptr) when skipping flushing.
+  static inline Address target_pointer_address_at(Address pc,
+                                                  RelocInfo::Mode rmode);
   static inline Address target_address_at(Address pc, Address constant_pool);
   static inline void set_target_address_at(
       Address pc, Address constant_pool, Address target,
@@ -529,6 +603,19 @@ class Assembler : public AssemblerBase {
   enum VectorLength { kL128 = 0x0, kL256 = 0x4, kLIG = kL128, kLZ = kL128 };
   enum VexW { kW0 = 0x0, kW1 = 0x80, kWIG = kW0 };
   enum LeadingOpcode { k0F = 0x1, k0F38 = 0x2, k0F3A = 0x3 };
+
+  // Prevent contant pool emission until EndBlockConstPool is called.
+  // Call to this function can be nested but must be followed by an equal
+  // number of calls to EndBlockConstpool.
+  void StartBlockConstPool();
+
+  // Resume constant pool emission. Need to be called as many time as
+  // StartBlockConstPool to have an effect.
+  void EndBlockConstPool();
+
+  bool is_const_pool_blocked() const;
+  static bool IsConstantPoolAt(byte* instr);
+  static int ConstantPoolSizeAt(byte* instr);
 
   // ---------------------------------------------------------------------------
   // Code generation
@@ -616,6 +703,7 @@ class Assembler : public AssemblerBase {
   // Push a 32 bit integer, and guarantee that it is actually pushed as a
   // 32 bit value, the normal push will optimize the 8 bit case.
   void pushq_imm32(int32_t imm32);
+  void pushq_cp(int64_t imm64, RelocInfo::Mode rmode);
   void pushq(Register src);
   void pushq(Operand src);
 
@@ -658,6 +746,10 @@ class Assembler : public AssemblerBase {
             RelocInfo::Mode rmode = RelocInfo::NONE);
   void movq(Register dst, uint64_t value,
             RelocInfo::Mode rmode = RelocInfo::NONE);
+
+  // Loads a 64-bit immediate into a register with constant pool
+  void movq_cp(Register dst, int64_t value,
+               RelocInfo::Mode rmode = RelocInfo::NONE);
 
   void movsxbl(Register dst, Register src);
   void movsxbl(Register dst, Operand src);
@@ -1110,6 +1202,10 @@ class Assembler : public AssemblerBase {
   void movd(XMMRegister dst, Operand src);
   void movd(Register dst, XMMRegister src);
   void movq(XMMRegister dst, Register src);
+  void movq(XMMRegister dst, int64_t value,
+            RelocInfo::Mode rmode = RelocInfo::NONE);
+  void movq(XMMRegister dst, uint64_t value,
+            RelocInfo::Mode rmode = RelocInfo::NONE);
   void movq(Register dst, XMMRegister src);
   void movq(XMMRegister dst, XMMRegister src);
 
@@ -1887,6 +1983,29 @@ class Assembler : public AssemblerBase {
     UNREACHABLE();
   }
 
+  void RecordProtectedInstructionLanding(int pc_offset);
+
+  int buffer_space() const;
+
+  // Record the emission of a constant pool.
+  //
+  // The emission of constant depends on the size of the code
+  // generated and the number of RelocInfo recorded.
+  // The Debug mechanism needs to map code offsets between two versions of a
+  // function, compiled with and without debugger support (see for example
+  // Debug::PrepareForBreakPoints()).
+  // Compiling functions with debugger support generates additional code
+  // (DebugCodegen::GenerateSlot()). This may affect the emission of the pools
+  // and cause the version of the code with debugger support to have pools
+  // generated in different places.
+  // Recording the position and size of emitted pools allows to correctly
+  // compute the offset mappings between the different versions of a function in
+  // all situations.
+  //
+  // The parameter indicates the size of the pool (in bytes), including
+  // the marker and branch over the data.
+  void RecordConstPool(int size);
+
   // Writes a single word of data in the code stream.
   // Used for inline tables, e.g., jump-tables.
   void db(uint8_t data);
@@ -1895,11 +2014,36 @@ class Assembler : public AssemblerBase {
   void dp(uintptr_t data) { dq(data); }
   void dq(Label* label);
 
-  // Check if there is less than kGap bytes available in the buffer.
+  // Code generation helpers --------------------------------------------------
+
+  bool IsConstPoolEmpty() const { return constpool_.IsEmpty(); }
+
+  byte* InstructionAt(ptrdiff_t offset) const {
+    return reinterpret_cast<byte*>(buffer_ + offset);
+  }
+
+  // Check if is time to emit a constant pool.
+  void CheckConstPool(bool force_emit, bool require_jump);
+
+  class BlockPoolsScope {
+   public:
+    explicit BlockPoolsScope(Assembler* assem) : assem_(assem) {
+      assem_->StartBlockConstPool();
+    }
+    ~BlockPoolsScope() { assem_->EndBlockConstPool(); }
+
+   private:
+    Assembler* assem_;
+
+    DISALLOW_IMPLICIT_CONSTRUCTORS(BlockPoolsScope);
+  };
+
+  // Check if there is less than kGap bytes plus constant pool size
+  // available in the buffer.
   // If this is the case, we need to grow the buffer before emitting
-  // an instruction or relocation information.
+  // an instruction, constant pool or relocation information.
   inline bool buffer_overflow() const {
-    return pc_ >= reloc_info_writer.pos() - kGap;
+    return pc_ >= reloc_info_writer.pos() - kGap - constpool_.WorstCaseSize();
   }
 
   // Get the number of bytes available in the buffer.
@@ -2362,6 +2506,49 @@ class Assembler : public AssemblerBase {
   friend class EnsureSpace;
   friend class RegExpMacroAssemblerX64;
 
+  // Postpone the generation of the constant pool for the specified number of
+  // instructions.
+  void BlockConstPoolFor(int offset_bytes);
+
+  // Set how far from current pc the next constant pool check will be.
+  void SetNextConstPoolCheckIn(int offset_bytes) {
+    next_constant_pool_check_ = pc_offset() + offset_bytes;
+  }
+
+  // Pc offset of the next constant pool check.
+  int next_constant_pool_check_;
+
+  // Constant pool generation
+  // Pools are emitted in the instruction stream. They are emitted when:
+  //  * the distance to the first use is above a pre-defined distance or
+  //  * the numbers of entries in the pool is above a pre-defined size or
+  //  * code generation is finished
+  // If a pool needs to be emitted before code generation is finished a branch
+  // over the emitted pool will be inserted.
+
+  // Constants in the pool may be addresses of functions that gets relocated;
+  // if so, a relocation info entry is associated to the constant pool entry.
+
+  // Repeated checking whether the constant pool should be emitted is rather
+  // expensive. By default we only check again once a number of instructions
+  // has been generated. That also means that the sizing of the buffers is not
+  // an exact science, and that we rely on some slop to not overrun buffers.
+  static constexpr int kCheckConstPoolInterval = 128 * 4;
+
+  // Distance to first use after a which a pool will be emitted. Pool entries
+  // are accessed with pc relative load therefore this cannot be more than
+  // 1 * MB. Since constant pool emission checks are interval based this value
+  // is an approximation.
+  static const int kApproxMaxDistToConstPool = 64 * KB;
+
+  // Number of pool entries after which a pool will be emitted. Since constant
+  // pool emission checks are interval based this value is an approximation.
+  static const int kApproxMaxPoolEntryCount = 512;
+
+  // Emission of the constant pool may be blocked in some code sequences.
+  int const_pool_blocked_nesting_;  // Block emission if this is not zero.
+  int no_const_pool_before_;        // Block emission before this pc offset.
+
   // code generation
   RelocInfoWriter reloc_info_writer;
 
@@ -2389,6 +2576,19 @@ class Assembler : public AssemblerBase {
   int farjmp_num_ = 0;
   std::deque<int> farjmp_positions_;
   std::map<Label*, std::vector<int>> label_farjmp_maps_;
+
+  // Relocation info records are also used during code generation as temporary
+  // containers for constants and code target addresses until they are emitted
+  // to the constant pool. These pending relocation info records are temporarily
+  // stored in a separate buffer until a constant pool is emitted.
+  // If every instruction in a long sequence is accessing the pool, we need one
+  // pending relocation entry per instruction.
+
+  // The pending constant pool.
+  ConstPool constpool_;
+
+  friend class AssemblerPositionsRecorder;
+  friend class ConstPool;
 };
 
 
@@ -2409,6 +2609,9 @@ class EnsureSpace BASE_EMBEDDED {
   ~EnsureSpace() {
     int bytes_generated = space_before_ - assembler_->available_space();
     DCHECK(bytes_generated < assembler_->kGap);
+    if (pc_offset() >= next_constant_pool_check_) {
+      CheckConstPool(false, true);
+    }
   }
 #endif
 

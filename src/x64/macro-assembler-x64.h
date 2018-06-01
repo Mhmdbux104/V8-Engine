@@ -243,6 +243,7 @@ class TurboAssembler : public Assembler {
   void Push(Immediate value);
   void Push(Smi* smi);
   void Push(Handle<HeapObject> source);
+  void Push(Handle<Object> value, RelocInfo::Mode rmode);
 
   // Before calling a C-function from generated code, align arguments on stack.
   // After aligning the frame, arguments must be stored in rsp[0], rsp[8],

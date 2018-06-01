@@ -12,6 +12,8 @@
 #include "src/base/lazy-instance.h"
 #include "src/base/v8-fallthrough.h"
 #include "src/disasm.h"
+#include "src/x64/assembler-x64-inl.h"
+#include "src/x64/assembler-x64.h"
 #include "src/x64/sse-instr.h"
 
 namespace disasm {
@@ -2838,9 +2840,8 @@ int Disassembler::InstructionDecodeForTesting(v8::internal::Vector<char> buffer,
   return d.InstructionDecode(buffer, instruction);
 }
 
-// The X64 assembler does not use constant pools.
-int Disassembler::ConstantPoolSizeAt(byte* instruction) {
-  return -1;
+int Disassembler::ConstantPoolSizeAt(byte* instr) {
+  return v8::internal::Assembler::ConstantPoolSizeAt(instr);
 }
 
 

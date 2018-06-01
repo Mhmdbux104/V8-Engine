@@ -179,6 +179,7 @@ static void PrintRelocInfo(StringBuilder* out, Isolate* isolate,
   } else {
     out->AddFormatted("    ;; %s", RelocInfo::RelocModeName(rmode));
   }
+  out->AddFormatted("    ;; %s", RelocInfo::RelocModeName(rmode));
 }
 
 static int DecodeIt(Isolate* isolate, std::ostream* os,
