@@ -72,6 +72,23 @@
     },
     {
       "key": {
+        "uuid": "66896b18_84832efb",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-01T08:36:04Z",
+      "side": 1,
+      "message": "nit: line wrap?",
+      "revId": "6921bb2b91a2b771387aefbb0f129d85f383f1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f54b499_faceaa2e",
         "filename": "src/builtins/array.tq",
         "patchSetId": 14
