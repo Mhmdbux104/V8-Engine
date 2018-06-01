@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fc421d6_03e2eec0",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3678,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-01T09:53:09Z",
+      "side": 1,
+      "message": "Can you help me understand why we subtract the index here? I was expecting that we add the index.",
+      "range": {
+        "startLine": 3678,
+        "startChar": 39,
+        "endLine": 3678,
+        "endChar": 40
+      },
+      "revId": "389762595a24b51f1593a136e5a4b6040e1c8fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
