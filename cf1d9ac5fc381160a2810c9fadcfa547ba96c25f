@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1fe57cb5_4ded9197",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-06-01T20:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "808b36df_d31c47be",
+      "revId": "cf1d9ac5fc381160a2810c9fadcfa547ba96c25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89bcfb80_b69a5a85",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 21
@@ -33,6 +51,24 @@
       "revId": "cf1d9ac5fc381160a2810c9fadcfa547ba96c25f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "535491f1_086f8f80",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2315,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-06-01T20:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89bcfb80_b69a5a85",
+      "revId": "cf1d9ac5fc381160a2810c9fadcfa547ba96c25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "cf1d9ac5fc381160a2810c9fadcfa547ba96c25f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52f4821f_b25708af",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-06-01T20:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0609dca_4676a754",
+      "range": {
+        "startLine": 106,
+        "startChar": 18,
+        "endLine": 106,
+        "endChar": 27
+      },
+      "revId": "cf1d9ac5fc381160a2810c9fadcfa547ba96c25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
