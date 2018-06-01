@@ -16,6 +16,46 @@
       "revId": "cf1d9ac5fc381160a2810c9fadcfa547ba96c25f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89bcfb80_b69a5a85",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2315,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-01T12:25:28Z",
+      "side": 1,
+      "message": "nit: missing period.",
+      "revId": "cf1d9ac5fc381160a2810c9fadcfa547ba96c25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0609dca_4676a754",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-01T12:25:28Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 106,
+        "startChar": 18,
+        "endLine": 106,
+        "endChar": 27
+      },
+      "revId": "cf1d9ac5fc381160a2810c9fadcfa547ba96c25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
