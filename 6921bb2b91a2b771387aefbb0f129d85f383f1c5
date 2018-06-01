@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "67ee17d2_0f51ce85",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-06-01T09:05:48Z",
+      "side": 1,
+      "message": "Bug in Torque that causes crashes for multiline asserts. Added a TODO.",
+      "parentUuid": "66896b18_84832efb",
+      "revId": "6921bb2b91a2b771387aefbb0f129d85f383f1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f54b499_faceaa2e",
         "filename": "src/builtins/array.tq",
         "patchSetId": 14
