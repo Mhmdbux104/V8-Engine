@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0ec9853_69a6c200",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-01T06:04:22Z",
+      "side": 1,
+      "message": "if this is an autoroller, is there a reason it needs to run presubmit at all? ie have you considered No-Presubmit: True?",
+      "revId": "287f3b88ea0c5c285e0125cb52e5e4a25436994c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
