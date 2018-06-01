@@ -34,6 +34,24 @@
       "revId": "287f3b88ea0c5c285e0125cb52e5e4a25436994c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01a596b1_7d125b0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-06-01T07:06:26Z",
+      "side": 1,
+      "message": "Example CL created by autoroller, where presubmit fails: https://chromium-review.googlesource.com/c/v8/v8/+/1074204/1.",
+      "parentUuid": "00eed497_f4123841",
+      "revId": "287f3b88ea0c5c285e0125cb52e5e4a25436994c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
