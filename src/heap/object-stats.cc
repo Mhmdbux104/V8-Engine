@@ -702,12 +702,6 @@ void ObjectStatsCollectorImpl::CollectGlobalStatistics() {
                                  ObjectStats::REGEXP_MULTIPLE_CACHE_TYPE);
   RecordSimpleVirtualObjectStats(nullptr, heap_->retained_maps(),
                                  ObjectStats::RETAINED_MAPS_TYPE);
-
-  // FixedArrayOfWeakCells.
-  RecordSimpleVirtualObjectStats(
-      nullptr,
-      FixedArrayOfWeakCells::cast(heap_->noscript_shared_function_infos()),
-      ObjectStats::NOSCRIPT_SHARED_FUNCTION_INFOS_TYPE);
   RecordSimpleVirtualObjectStats(
       nullptr, FixedArrayOfWeakCells::cast(heap_->script_list()),
       ObjectStats::SCRIPT_LIST_TYPE);

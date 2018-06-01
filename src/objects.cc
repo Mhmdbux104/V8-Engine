@@ -13556,23 +13556,6 @@ void SharedFunctionInfo::ScriptIterator::Reset(Handle<Script> script) {
   index_ = 0;
 }
 
-SharedFunctionInfo::GlobalIterator::GlobalIterator(Isolate* isolate)
-    : script_iterator_(isolate),
-      noscript_sfi_iterator_(isolate->heap()->noscript_shared_function_infos()),
-      sfi_iterator_(handle(script_iterator_.Next(), isolate)) {}
-
-SharedFunctionInfo* SharedFunctionInfo::GlobalIterator::Next() {
-  SharedFunctionInfo* next = noscript_sfi_iterator_.Next<SharedFunctionInfo>();
-  if (next != nullptr) return next;
-  for (;;) {
-    next = sfi_iterator_.Next();
-    if (next != nullptr) return next;
-    Script* next_script = script_iterator_.Next();
-    if (next_script == nullptr) return nullptr;
-    sfi_iterator_.Reset(handle(next_script));
-  }
-}
-
 void SharedFunctionInfo::SetScript(Handle<SharedFunctionInfo> shared,
                                    Handle<Object> script_object,
                                    int function_literal_id,
@@ -13601,22 +13584,6 @@ void SharedFunctionInfo::SetScript(Handle<SharedFunctionInfo> shared,
     }
 #endif
     list->Set(function_literal_id, HeapObjectReference::Weak(*shared));
-  } else {
-    Handle<Object> list = isolate->factory()->noscript_shared_function_infos();
-
-#ifdef DEBUG
-    if (FLAG_enable_slow_asserts) {
-      FixedArrayOfWeakCells::Iterator iterator(*list);
-      SharedFunctionInfo* next;
-      while ((next = iterator.Next<SharedFunctionInfo>()) != nullptr) {
-        DCHECK_NE(next, *shared);
-      }
-    }
-#endif  // DEBUG
-
-    list = FixedArrayOfWeakCells::Add(list, shared);
-
-    isolate->heap()->SetRootNoScriptSharedFunctionInfos(*list);
   }
 
   if (shared->script()->IsScript()) {
@@ -13636,10 +13603,6 @@ void SharedFunctionInfo::SetScript(Handle<SharedFunctionInfo> shared,
             HeapObjectReference::Strong(isolate->heap()->undefined_value()));
       }
     }
-  } else {
-    // Remove shared function info from root array.
-    Object* list = isolate->heap()->noscript_shared_function_infos();
-    CHECK(FixedArrayOfWeakCells::cast(list)->Remove(shared));
   }
 
   // Finally set new script.
