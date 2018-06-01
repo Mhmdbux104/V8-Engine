@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "808b36df_d31c47be",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-01T08:14:31Z",
+      "side": 1,
+      "message": "Getter for a private field here isn\u0027t necessary. It\u0027s clearer to use the field directly.",
+      "revId": "cf1d9ac5fc381160a2810c9fadcfa547ba96c25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
