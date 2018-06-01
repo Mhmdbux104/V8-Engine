@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fb46cf0_45d4453a",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-06-01T01:05:07Z",
+      "side": 1,
+      "message": "Let\u0027s call setAsyncCallStackDepth(0) iff debugger agent is disabled.",
+      "revId": "fdb2b86ec62d3e430b368f0fc31ae10dd54ef02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb2ace2a_7936fe4c",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-06-01T01:05:07Z",
+      "side": 1,
+      "message": "It is not needed here.\nReset is called to invalidate own agent state, e.g. V8DebuggerAgentImpl::reset does not reset asyncCallStackDepth.",
+      "revId": "fdb2b86ec62d3e430b368f0fc31ae10dd54ef02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
