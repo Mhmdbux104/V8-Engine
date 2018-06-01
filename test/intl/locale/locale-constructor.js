@@ -115,3 +115,58 @@ assertDoesNotThrow(
       }
     }),
     Error);
+
+// Preserve the order of getter initialization.
+let getCount = 0;
+let calendar = -1;
+let caseFirst = -1;
+let collation = -1;
+let hourCycle = -1;
+let numeric = -1;
+let numberingSystem = -1;
+
+
+new Intl.Locale('en-US', {
+  get calendar() {
+    calendar = ++getCount;
+  },
+  get caseFirst() {
+    caseFirst = ++getCount;
+  },
+  get collation() {
+    collation = ++getCount;
+  },
+  get hourCycle() {
+    hourCycle = ++getCount;
+  },
+  get numeric() {
+    numeric = ++getCount;
+  },
+  get numberingSystem() {
+    numberingSystem = ++getCount;
+  },
+});
+
+assertEquals(1, calendar);
+assertEquals(2, caseFirst);
+assertEquals(3, collation);
+assertEquals(4, hourCycle);
+assertEquals(5, numeric);
+assertEquals(6, numberingSystem);
+
+// Check getter properties against the spec.
+function checkProperties(property) {
+  let desc = Object.getOwnPropertyDescriptor(Intl.Locale.prototype, property);
+  assertEquals(`get ${property}`, desc.get.name);
+  assertEquals('function', typeof desc.get)
+  assertEquals(undefined, desc.set);
+  assertFalse(desc.enumerable);
+  assertTrue(desc.configurable);
+}
+
+checkProperties('calendar');
+checkProperties('caseFirst');
+checkProperties('collation');
+checkProperties('hourCycle');
+checkProperties('numeric');
+checkProperties('numberingSystem');
