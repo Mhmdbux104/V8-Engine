@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a5c1062_c7012ba5",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-06-01T20:44:47Z",
+      "side": 1,
+      "message": "should this be a \u003c\u003d?\n\nthanks for the comment.",
+      "range": {
+        "startLine": 598,
+        "startChar": 49,
+        "endLine": 598,
+        "endChar": 50
+      },
+      "revId": "2d1ea35ca51e982764892c821c7829a85b50627b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c19eb3c0_f175c5d1",
+        "filename": "test/mjsunit/wasm/trap-handler-fallback.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-06-01T20:44:47Z",
+      "side": 1,
+      "message": "Can you add a test that for the first instance we are guaranteed to get a full guard region if we are on a platform that supports guard regions?",
+      "revId": "2d1ea35ca51e982764892c821c7829a85b50627b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
