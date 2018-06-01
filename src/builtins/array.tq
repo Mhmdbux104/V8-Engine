@@ -640,11 +640,14 @@ module array {
       initialReceiverMap: Object, initialReceiverLength: Number, from: Smi,
       to: Smi, userCmpFn: Object, sortCompare: CompareBuiltinFn): Object
   labels Bailout {
-    // TODO(szuend): Check if a more involved third_index calculation is
-    //               worth it for very large arrays.
-    let third_index: Smi = from + ((to - from) >>> 1);
+    let random: Number = Rand() % (to - from - 2);
+    assert(TaggedIsSmi(random));
 
-    // Find a pivot as the median of first, last and middle element.
+    let third_index: Smi = from + 1 + unsafe_cast<Smi>(random);
+    assert(third_index > from);
+    assert(third_index <= to - 1);
+
+    // Find a pivot as the median of first, last and a random middle element.
     let v0: Object = Load<E>(context, elements, from) otherwise Bailout;
     let v1: Object = Load<E>(context, elements, to - 1) otherwise Bailout;
     let v2: Object = Load<E>(context, elements, third_index) otherwise Bailout;
