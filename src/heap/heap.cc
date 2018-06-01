@@ -2625,7 +2625,6 @@ bool Heap::RootCanBeWrittenAfterInitialization(Heap::RootListIndex root_index) {
     case kRetainedMapsRootIndex:
     case kRetainingPathTargetsRootIndex:
     case kFeedbackVectorsForProfilingToolsRootIndex:
-    case kNoScriptSharedFunctionInfosRootIndex:
     case kWeakStackTraceListRootIndex:
     case kSerializedObjectsRootIndex:
     case kSerializedGlobalProxySizesRootIndex:
@@ -5097,7 +5096,6 @@ void Heap::CompactFixedArraysOfWeakCells() {
       }
     }
   }
-  CompactFixedArrayOfWeakCells(noscript_shared_function_infos());
   CompactFixedArrayOfWeakCells(script_list());
   CompactFixedArrayOfWeakCells(weak_stack_trace_list());
 }
