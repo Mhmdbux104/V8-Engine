@@ -22,6 +22,30 @@
       "revId": "bbfe7f32c56767d4f3983ee03121882be18a582b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9a1a25c_1b76901d",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-06-01T16:46:05Z",
+      "side": 0,
+      "message": "Yes, test-api.js still uses them. We probably may remove usages in followup.",
+      "parentUuid": "76d2fece_8a79357b",
+      "range": {
+        "startLine": 36,
+        "startChar": 45,
+        "endLine": 36,
+        "endChar": 60
+      },
+      "revId": "bbfe7f32c56767d4f3983ee03121882be18a582b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
