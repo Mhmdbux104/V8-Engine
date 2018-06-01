@@ -194,13 +194,10 @@ class Debug {
  public:
   class EventDetails {
    public:
-    virtual DebugEvent GetEvent() const = 0;
-    virtual Local<Object> GetExecutionState() const = 0;
-    virtual Local<Object> GetEventData() const = 0;
-    virtual Local<Context> GetEventContext() const = 0;
-    virtual Local<Value> GetCallbackData() const = 0;
-
-    virtual Isolate* GetIsolate() const = 0;
+    // virtual DebugEvent GetEvent() const = 0;
+    // virtual Local<Context> GetEventContext() const = 0;
+    // virtual Local<Value> GetCallbackData() const = 0;
+    // virtual Isolate* GetIsolate() const = 0;
 
     virtual ~EventDetails() {}
   };
