@@ -16,6 +16,24 @@
       "revId": "287f3b88ea0c5c285e0125cb52e5e4a25436994c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00eed497_f4123841",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-06-01T07:05:11Z",
+      "side": 1,
+      "message": "It runs all tests in order to verify that rolled-in changes do not break any tests. Presubmit is a useful test as well, so I see no reason not to run it.",
+      "parentUuid": "c0ec9853_69a6c200",
+      "revId": "287f3b88ea0c5c285e0125cb52e5e4a25436994c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
