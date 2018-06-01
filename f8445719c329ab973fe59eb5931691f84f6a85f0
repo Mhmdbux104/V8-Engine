@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5260d63_eba8bdaa",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1682,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-01T13:44:52Z",
+      "side": 1,
+      "message": "This looks like undefined behaviour (casting {int32_t*} to {uint32_t*}). Did you mean to cast the value instead (i.e. \"reinterpret_cast\u003cuint32_t\u003e(a)\"?\nIf so, this should be a static_cast instead of a reinterpret_cast.",
+      "revId": "f8445719c329ab973fe59eb5931691f84f6a85f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
