@@ -203,6 +203,6 @@
 
 // Number of bits to represent the page size for paged spaces. The value of 19
 // gives 512Kb bytes per page.
-const int kPageSizeBits = 19;
+const int kPageSizeBits = 16;
 
 #endif  // V8_BASE_BUILD_CONFIG_H_
