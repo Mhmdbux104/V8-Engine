@@ -249,7 +249,7 @@ constexpr int kExternalAllocationSoftLimit = 64 * MB;
 // account.
 //
 // Current value: Page::kAllocatableMemory (on 32-bit arch) - 512 (slack).
-constexpr int kMaxRegularHeapObjectSize = 507136;
+constexpr int kMaxRegularHeapObjectSize = 32768;
 
 STATIC_ASSERT(kPointerSize == (1 << kPointerSizeLog2));
 

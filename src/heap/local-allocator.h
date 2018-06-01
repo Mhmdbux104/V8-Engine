@@ -16,8 +16,8 @@ namespace internal {
 // allocations also go through LocalAllocator.
 class LocalAllocator {
  public:
-  static const int kLabSize = 32 * KB;
-  static const int kMaxLabObjectSize = 8 * KB;
+  static const int kLabSize = 8 * KB;
+  static const int kMaxLabObjectSize = 2 * KB;
 
   explicit LocalAllocator(Heap* heap)
       : heap_(heap),
