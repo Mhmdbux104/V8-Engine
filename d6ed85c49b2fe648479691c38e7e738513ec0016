@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23e0de52_eeb3f490",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-01T08:02:00Z",
+      "side": 1,
+      "message": "I think we can remove this, and the two tests that still use this.",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 21
+      },
+      "revId": "d6ed85c49b2fe648479691c38e7e738513ec0016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

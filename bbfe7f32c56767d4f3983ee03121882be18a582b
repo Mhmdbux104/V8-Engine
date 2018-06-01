@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76d2fece_8a79357b",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-01T08:02:00Z",
+      "side": 0,
+      "message": "Do we still need Script wrappers at all? E.g. Script::GetWrapper.",
+      "range": {
+        "startLine": 36,
+        "startChar": 45,
+        "endLine": 36,
+        "endChar": 60
+      },
+      "revId": "bbfe7f32c56767d4f3983ee03121882be18a582b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
