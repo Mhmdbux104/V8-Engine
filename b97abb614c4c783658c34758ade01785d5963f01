@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b97aa10_56ad1a11",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-02T03:17:24Z",
+      "side": 1,
+      "message": "Wasn\u0027t the previous order correct per spec? \n\nIf I\u0027m reading the spec correctly, the order should be:\n 1) language\n 2) script\n 3) region\n 4) calendar\n 5) collation\n 6) hourCycle\n 7) caseFirst\n 8) numeric\n 9) numberingSystem\n\nIt looks like we\u0027re missing the first three as well?",
+      "revId": "b97abb614c4c783658c34758ade01785d5963f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59e27f29_4df585d8",
+        "filename": "test/intl/locale/locale-constructor.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-02T03:17:24Z",
+      "side": 1,
+      "message": "It\u0027d be nice to pass the function itself to checkProperties and assert that get in the descriptor is the same function.\n  checkProperties(\u0027calendar\u0027, Intl.Locale.prototype.calendar)\n\nand in checkProperties:\n  function checkProperties(property, getter) {\n    assertSame(desc.get, getter)\n    ...\n   }",
+      "revId": "b97abb614c4c783658c34758ade01785d5963f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
