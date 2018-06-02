@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "86bfb949_576cd05e",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-06-02T00:54:07Z",
+      "side": 1,
+      "message": "Yes. Done.",
+      "parentUuid": "3a5c1062_c7012ba5",
+      "range": {
+        "startLine": 598,
+        "startChar": 49,
+        "endLine": 598,
+        "endChar": 50
+      },
+      "revId": "2d1ea35ca51e982764892c821c7829a85b50627b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c19eb3c0_f175c5d1",
         "filename": "test/mjsunit/wasm/trap-handler-fallback.js",
         "patchSetId": 23
@@ -39,6 +63,24 @@
       "revId": "2d1ea35ca51e982764892c821c7829a85b50627b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35d25717_d453d2c1",
+        "filename": "test/mjsunit/wasm/trap-handler-fallback.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-06-02T00:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c19eb3c0_f175c5d1",
+      "revId": "2d1ea35ca51e982764892c821c7829a85b50627b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
