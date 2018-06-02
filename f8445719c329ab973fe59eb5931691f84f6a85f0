@@ -16,6 +16,24 @@
       "revId": "f8445719c329ab973fe59eb5931691f84f6a85f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16508915_f9ee042d",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1682,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-06-02T00:09:40Z",
+      "side": 1,
+      "message": "Changing to bit_cast",
+      "parentUuid": "b5260d63_eba8bdaa",
+      "revId": "f8445719c329ab973fe59eb5931691f84f6a85f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
