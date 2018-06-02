@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "a92035a1_980debca",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-02T10:00:53Z",
+      "side": 1,
+      "message": "I was kind of assuming that this work would fall back on me because I’m doing this CL in the first place? That’s very very okay with me, assuming that the contribution process for Chromium doesn’t differ too significantly from V8’s.",
+      "parentUuid": "aa371c3b_4f253ce7",
+      "range": {
+        "startLine": 915,
+        "startChar": 2,
+        "endLine": 915,
+        "endChar": 15
+      },
+      "revId": "0fc2a978ad04edee6de398ec25f9de5c685155b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee57c112_e8430787",
         "filename": "test/cctest/test-heap-profiler.cc",
         "patchSetId": 2
