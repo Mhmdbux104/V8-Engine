@@ -2046,35 +2046,109 @@ uint8_t PackBlend4(const uint8_t* shuffle32x4) {
   return result;
 }
 
-// Returns true if shuffle can be separated into two half shuffles, i.e.lanes
-// don't move from low 4 lanes to high 4 lanes or vice versa) and a blend.
+// Returns true if shuffle can be decomposed into two 16x4 half shuffles
+// followed by a 16x8 blend.
 // E.g. [3 2 1 0 15 14 13 12].
-bool Is16x8BlendedShuffle(uint8_t* shuffle16x8, uint8_t* blend_mask) {
+bool TryMatch16x8HalfShuffle(uint8_t* shuffle16x8, uint8_t* blend_mask) {
   *blend_mask = 0;
   for (int i = 0; i < 8; i++) {
-    *blend_mask |= (shuffle16x8[i] > 7 ? 1 : 0) << i;
     if ((shuffle16x8[i] & 0x4) != (i & 0x4)) return false;
+    *blend_mask |= (shuffle16x8[i] > 7 ? 1 : 0) << i;
   }
   return true;
 }
 
-void SwapShuffleInputs(Node* node) {
-  Node* input0 = node->InputAt(0);
-  Node* input1 = node->InputAt(1);
-  node->ReplaceInput(0, input1);
-  node->ReplaceInput(1, input0);
+// Returns true if shuffle can be decomposed into a 32x4 shuffle and a blend,
+// followed by two 16x4 half shuffles.
+// E.g. [2 3 1 0 14 15 13 12].
+bool TryMatch16x8QuarterShuffle(uint8_t* shuffle16x8, uint8_t* shuffle_mask,
+                                uint8_t* blend_mask) {
+  *shuffle_mask = 0;
+  *blend_mask = 0;
+  for (int i = 0; i < 4; i++) {
+    // Each lane pair must be from same operand and 32x4 lane.
+    uint8_t first = shuffle16x8[2 * i];
+    uint8_t second = shuffle16x8[2 * i + 1];
+    if ((first & 0xa) != (second & 0xa)) return false;
+    *shuffle_mask |= ((first >> 1) & 0x3) << (2 * i);
+    *blend_mask |= ((first > 7 ? 2 : 0) | (second > 7 ? 1 : 0)) << (2 * i);
+  }
+  return true;
+}
+
+struct ShuffleEntry {
+  uint8_t shuffle[kSimd128Size];
+  ArchOpcode opcode;
+  ArchOpcode avx_opcode;
+};
+
+static const ShuffleEntry arch_shuffles[] = {
+    {{0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23},
+     kIA32S64x2UnpackLow,
+     kIA32S64x2UnpackLow},
+    {{8, 9, 10, 11, 12, 13, 14, 15, 24, 25, 26, 27, 28, 29, 30, 31},
+     kIA32S64x2UnpackHigh,
+     kIA32S64x2UnpackHigh},
+
+    {{0, 1, 2, 3, 16, 17, 18, 19, 4, 5, 6, 7, 20, 21, 22, 23},
+     kIA32S32x4UnpackLow,
+     kIA32S32x4UnpackLow},
+    {{8, 9, 10, 11, 24, 25, 26, 27, 12, 13, 14, 15, 28, 29, 30, 31},
+     kIA32S32x4UnpackHigh,
+     kIA32S32x4UnpackHigh},
+
+    {{0, 1, 16, 17, 2, 3, 18, 19, 4, 5, 20, 21, 6, 7, 22, 23},
+     kIA32S16x8UnpackLow,
+     kIA32S16x8UnpackLow},
+    {{8, 9, 24, 25, 10, 11, 26, 27, 12, 13, 28, 29, 14, 15, 30, 31},
+     kIA32S16x8UnpackHigh,
+     kIA32S16x8UnpackHigh},
+    {{0, 1, 4, 5, 8, 9, 12, 13, 16, 17, 20, 21, 24, 25, 28, 29},
+     kSSES16x8UnzipLow,
+     kAVXS16x8UnzipLow},
+    {{2, 3, 6, 7, 10, 11, 14, 15, 18, 19, 22, 23, 26, 27, 30, 31},
+     kSSES16x8UnzipHigh,
+     kAVXS16x8UnzipHigh},
+
+    {{0, 16, 1, 17, 2, 18, 3, 19, 4, 20, 5, 21, 6, 22, 7, 23},
+     kIA32S8x16UnpackLow,
+     kIA32S8x16UnpackLow},
+    {{8, 24, 9, 25, 10, 26, 11, 27, 12, 28, 13, 29, 14, 30, 15, 31},
+     kIA32S8x16UnpackHigh,
+     kIA32S8x16UnpackHigh},
+    {{0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30},
+     kSSES8x16UnzipLow,
+     kAVXS8x16UnzipLow},
+    {{1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31},
+     kSSES8x16UnzipHigh,
+     kAVXS8x16UnzipHigh}};
+
+bool TryMatchArchShuffle(const uint8_t* shuffle, const ShuffleEntry* table,
+                         size_t num_entries, bool is_swizzle, bool use_avx,
+                         ArchOpcode* opcode) {
+  uint8_t mask = is_swizzle ? kSimd128Size - 1 : 2 * kSimd128Size - 1;
+  for (size_t i = 0; i < num_entries; ++i) {
+    const ShuffleEntry& entry = table[i];
+    int j = 0;
+    for (; j < kSimd128Size; ++j) {
+      if ((entry.shuffle[j] & mask) != (shuffle[j] & mask)) {
+        break;
+      }
+    }
+    if (j == kSimd128Size) {
+      *opcode = use_avx ? entry.avx_opcode : entry.opcode;
+      return true;
+    }
+  }
+  return false;
 }
 
 }  // namespace
 
 void InstructionSelector::VisitS8x16Shuffle(Node* node) {
-  static const int kMaxSwizzleIndex = 15;
-  static const int kMaxShuffleIndex = 31;
-  const uint8_t* shuffle = OpParameter<uint8_t*>(node->op());
-  uint8_t mask = CanonicalizeShuffle(node);
-  bool is_swizzle = (mask == kMaxSwizzleIndex);
-  DCHECK_IMPLIES(!is_swizzle, mask == kMaxShuffleIndex);
-  USE(kMaxShuffleIndex);
+  uint8_t shuffle[kSimd128Size];
+  bool is_swizzle;
+  CanonicalizeShuffle(node, shuffle, &is_swizzle);
 
   int imm_count = 0;
   static const int kMaxImms = 6;
@@ -2085,18 +2159,23 @@ void InstructionSelector::VisitS8x16Shuffle(Node* node) {
 
   IA32OperandGenerator g(this);
   bool use_avx = CpuFeatures::IsSupported(AVX);
+  // AVX and swizzles don't need DefineSameAsFirst to avoid a move.
+  bool no_same_as_first = use_avx || is_swizzle;
   ArchOpcode opcode = kIA32S8x16Shuffle;  // general shuffle is the default
 
   uint8_t offset;
   uint8_t shuffle32x4[4];
   uint8_t shuffle16x8[8];
-  if (TryMatchConcat(shuffle, mask, &offset)) {
-    // Swap inputs for (v)palignr.
-    // TODO(bbudge) Handle concatenations where the sources are reversed.
+  if (TryMatchConcat(shuffle, &offset)) {
+    // Swap inputs from the normal order for (v)palignr.
     SwapShuffleInputs(node);
+    opcode = is_swizzle ? kIA32S8x16Alignr1 : kIA32S8x16Alignr2;
     // palignr takes a single imm8 offset.
-    opcode = use_avx ? kAVXS8x16Alignr : kSSES8x16Alignr;
     imms[imm_count++] = offset;
+  } else if (TryMatchArchShuffle(shuffle, arch_shuffles,
+                                 arraysize(arch_shuffles), is_swizzle, use_avx,
+                                 &opcode)) {
+    // Opcode is set.
   } else if (TryMatch32x4Shuffle(shuffle, shuffle32x4)) {
     uint8_t shuffle_mask = PackShuffle4(shuffle32x4);
     if (is_swizzle) {
@@ -2107,7 +2186,7 @@ void InstructionSelector::VisitS8x16Shuffle(Node* node) {
       // 2 operand shuffle
       // A blend is more efficient than a general 32x4 shuffle; try it first.
       if (TryMatchBlend(shuffle)) {
-        opcode = use_avx ? kAVXS16x8Blend : kSSES16x8Blend;
+        opcode = is_swizzle ? kIA32S16x8Blend1 : kIA32S16x8Blend2;
         uint8_t blend_mask = PackBlend4(shuffle32x4);
         imms[imm_count++] = blend_mask;
       } else {
@@ -2119,38 +2198,54 @@ void InstructionSelector::VisitS8x16Shuffle(Node* node) {
     }
   } else if (TryMatch16x8Shuffle(shuffle, shuffle16x8)) {
     uint8_t blend_mask;
+    uint8_t shuffle_mask;
     if (TryMatchBlend(shuffle)) {
-      opcode = use_avx ? kAVXS16x8Blend : kSSES16x8Blend;
+      opcode = is_swizzle ? kIA32S16x8Blend1 : kIA32S16x8Blend2;
       blend_mask = PackBlend8(shuffle16x8);
       imms[imm_count++] = blend_mask;
-    } else if (Is16x8BlendedShuffle(shuffle16x8, &blend_mask)) {
-      opcode = kIA32S16x8ShuffleBlend;
+    } else if (TryMatch16x8HalfShuffle(shuffle16x8, &blend_mask)) {
+      opcode = is_swizzle ? kIA32S16x8HalfShuffle1 : kIA32S16x8HalfShuffle2;
+      // Half-shuffles and blend don't need DefineSameAsFirst.
+      no_same_as_first = true;
       uint8_t mask_lo = PackShuffle4(shuffle16x8);
       uint8_t mask_hi = PackShuffle4(shuffle16x8 + 4);
       imms[imm_count++] = mask_lo;
       imms[imm_count++] = mask_hi;
-      // TODO(bbudge) eliminate the blend for swizzles.
-      imms[imm_count++] = blend_mask;
+      if (!is_swizzle) imms[imm_count++] = blend_mask;
+    } else if (TryMatch16x8QuarterShuffle(shuffle16x8, &shuffle_mask,
+                                          &blend_mask)) {
+      opcode =
+          is_swizzle ? kIA32S16x8QuarterShuffle1 : kIA32S16x8QuarterShuffle2;
+      // Quarter-shuffles and blend don't need DefineSameAsFirst.
+      no_same_as_first = true;
+      imms[imm_count++] = shuffle_mask;
+      if (!is_swizzle) imms[imm_count++] = blend_mask;
+      // Now get the half shuffles.
+      uint8_t mask_lo = PackShuffle4(shuffle16x8);
+      uint8_t mask_hi = PackShuffle4(shuffle16x8 + 4);
+      imms[imm_count++] = mask_lo;
+      imms[imm_count++] = mask_hi;
     }
   }
   if (opcode == kIA32S8x16Shuffle) {
-    // General shuffle.
-    imms[imm_count++] = Pack4Lanes(shuffle, mask);
-    imms[imm_count++] = Pack4Lanes(shuffle + 4, mask);
-    imms[imm_count++] = Pack4Lanes(shuffle + 8, mask);
-    imms[imm_count++] = Pack4Lanes(shuffle + 12, mask);
+    // General shuffle, doesn't need DefineSameAsFirst.
+    no_same_as_first = true;
+    imms[imm_count++] = Pack4Lanes(shuffle);
+    imms[imm_count++] = Pack4Lanes(shuffle + 4);
+    imms[imm_count++] = Pack4Lanes(shuffle + 8);
+    imms[imm_count++] = Pack4Lanes(shuffle + 12);
     temps[temp_count++] = g.TempRegister();
   }
 
-  // Swizzles and AVX don't require input[0] == output.
-  InstructionOperand output = use_avx || is_swizzle ? g.DefineAsRegister(node)
-                                                    : g.DefineSameAsFirst(node);
+  // Avoid having to use DefineSameAsFirst whenever possible.
+  InstructionOperand output =
+      no_same_as_first ? g.DefineAsRegister(node) : g.DefineSameAsFirst(node);
 
   int input_count = 0;
   InstructionOperand inputs[2 + kMaxImms + kMaxTemps];
   InstructionOperand src0 = g.UseRegister(node->InputAt(0));
   inputs[input_count++] = src0;
-  if (!is_swizzle || (use_avx && opcode != kIA32S8x16Shuffle)) {
+  if (!is_swizzle) {
     inputs[input_count++] = g.Use(node->InputAt(1));
   }
   for (int i = 0; i < imm_count; ++i) {
