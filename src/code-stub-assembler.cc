@@ -533,6 +533,39 @@ TNode<Smi> CodeStubAssembler::SmiFromInt32(SloppyTNode<Int32T> value) {
       WordShl(value_intptr, SmiShiftBitsConstant()));
 }
 
+TNode<BoolT> CodeStubAssembler::IsValidSmi(TNode<IntPtrT> value) {
+// See also: PlatformSmiTagging::IsValidSmi. The two must be kept in sync.
+#ifdef V8_TARGET_ARCH_32_BIT
+  DCHECK(!Is64());
+  STATIC_ASSERT(kPointerSize == 4);
+  STATIC_ASSERT(sizeof(intptr_t) == 4);
+  STATIC_ASSERT(Internals::IsValidSmi(0x3FFFFFFFU));   // 2^30 - 1
+  STATIC_ASSERT(!Internals::IsValidSmi(0x40000000U));  // 2^30
+  STATIC_ASSERT(Internals::IsValidSmi(0xC0000000U));   // -1 * 2^30
+  STATIC_ASSERT(!Internals::IsValidSmi(0xBFFFFFFFU));  // -1 * 2^30 - 1
+
+  // To be representable as an tagged small integer, the two
+  // most-significant bits of 'value' must be either 00 or 11 due to
+  // sign-extension. To check this we add 01 to the two
+  // most-significant bits, and check if the most-significant bit is 0
+  return UintPtrLessThan(IntPtrAdd(value, IntPtrConstant(0x40000000U)),
+                         IntPtrConstant(0x80000000U));
+#else
+  typedef std::numeric_limits<int32_t> int32_limits;
+  STATIC_ASSERT(Internals::IsValidSmi(int32_limits::max()));
+  STATIC_ASSERT(Internals::IsValidSmi(int32_limits::min()));
+  STATIC_ASSERT(
+      !Internals::IsValidSmi(static_cast<intptr_t>(int32_limits::max())) + 1);
+  STATIC_ASSERT(
+      !Internals::IsValidSmi(static_cast<intptr_t>(int32_limits::min())) - 1);
+
+  // On 64-bit platforms, the value must fit into the int32_t range.
+  TNode<Int32T> int32_value = TruncateIntPtrToInt32(value);
+  TNode<IntPtrT> intptr_value = ChangeInt32ToIntPtr(int32_value);
+  return IntPtrEqual(value, intptr_value);
+#endif
+}
+
 TNode<Smi> CodeStubAssembler::SmiTag(SloppyTNode<IntPtrT> value) {
   int32_t constant_value;
   if (ToInt32Constant(value, constant_value) && Smi::IsValid(constant_value)) {
@@ -1023,6 +1056,10 @@ void CodeStubAssembler::GotoIfForceSlowPath(Label* if_true) {
 
 Node* CodeStubAssembler::AllocateRaw(Node* size_in_bytes, AllocationFlags flags,
                                      Node* top_address, Node* limit_address) {
+  // TODO(jgruber, chromium:848672): TNodeify AllocateRaw.
+  // TODO(jgruber, chromium:848672): Call FatalProcessOutOfMemory if this fails.
+  CSA_CHECK(this, IsValidSmi(UncheckedCast<IntPtrT>(size_in_bytes)));
+
   Node* top = Load(MachineType::Pointer(), top_address);
   Node* limit = Load(MachineType::Pointer(), limit_address);
 
