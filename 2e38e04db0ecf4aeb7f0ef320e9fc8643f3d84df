@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "454e1ad0_cf978d76",
+        "filename": "src/transitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-04T18:38:33Z",
+      "side": 1,
+      "message": "question: Wouldn\u0027t it be easier just to pass the Isolate to the constructors of {TransitionAccessor} and store it as a field instead of passing it to almost every method explicitly? No strong opinion/preference myself though, I am fine either way.",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "2e38e04db0ecf4aeb7f0ef320e9fc8643f3d84df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
