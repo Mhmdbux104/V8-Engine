@@ -24,14 +24,14 @@ class WasmCode;
 using WasmName = Vector<const char>;
 }  // namespace wasm
 
-#define LOG_EVENTS_LIST(V)                             \
-  V(CODE_CREATION_EVENT, code-creation)                \
-  V(CODE_DISABLE_OPT_EVENT, code-disable-optimization) \
-  V(CODE_MOVE_EVENT, code-move)                        \
-  V(CODE_DELETE_EVENT, code-delete)                    \
-  V(CODE_MOVING_GC, code-moving-gc)                    \
-  V(SHARED_FUNC_MOVE_EVENT, sfi-move)                  \
-  V(SNAPSHOT_CODE_NAME_EVENT, snapshot-code-name)      \
+#define LOG_EVENTS_LIST(V)                                 \
+  V(CODE_CREATION_EVENT, code - creation)                  \
+  V(CODE_DISABLE_OPT_EVENT, code - disable - optimization) \
+  V(CODE_MOVE_EVENT, code - move)                          \
+  V(CODE_DELETE_EVENT, code - delete)                      \
+  V(CODE_MOVING_GC, code - moving - gc)                    \
+  V(SHARED_FUNC_MOVE_EVENT, sfi - move)                    \
+  V(SNAPSHOT_CODE_NAME_EVENT, snapshot - code - name)      \
   V(TICK_EVENT, tick)
 
 #define TAGS_LIST(V)                               \

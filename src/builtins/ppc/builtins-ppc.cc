@@ -3165,8 +3165,8 @@ static void CreateArrayDispatchOneArgument(MacroAssembler* masm,
   }
 }
 
-void GenerateDispatchToArrayStub(
-    MacroAssembler* masm, AllocationSiteOverrideMode mode) {
+void GenerateDispatchToArrayStub(MacroAssembler* masm,
+                                 AllocationSiteOverrideMode mode) {
   Label not_zero_case, not_one_case;
   __ cmpi(r3, Operand::Zero());
   __ bne(&not_zero_case);
