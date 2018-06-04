@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65d8b792_346b5c37",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-04T09:58:48Z",
+      "side": 1,
+      "message": "Could you add a comment explaining the encoding (nullopt means implicit conversion is necessary, non-nullopt means super-type).",
+      "range": {
+        "startLine": 1127,
+        "startChar": 2,
+        "endLine": 1127,
+        "endChar": 55
+      },
+      "revId": "c71913eccb95782db18a252f8d90134f8fc2ee3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
