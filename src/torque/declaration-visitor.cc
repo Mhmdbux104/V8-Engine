@@ -258,7 +258,7 @@ void DeclarationVisitor::Visit(ForOfLoopStatement* stmt) {
       changed_vars);
 }
 
-void DeclarationVisitor::Visit(TryCatchStatement* stmt) {
+void DeclarationVisitor::Visit(TryLabelStatement* stmt) {
   // Activate a new scope to declare catch handler labels, they should not be
   // visible outside the catch.
   {
