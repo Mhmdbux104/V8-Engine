@@ -49,26 +49,28 @@ class TransitionsAccessor {
   // as necessary.
   // Requires the constructor that takes a Handle<Map> to have been used.
   // This TransitionsAccessor instance is unusable after this operation.
-  void Insert(Handle<Name> name, Handle<Map> target, SimpleTransitionFlag flag);
+  void Insert(Isolate* isolate, Handle<Name> name, Handle<Map> target,
+              SimpleTransitionFlag flag);
 
-  Map* SearchTransition(Name* name, PropertyKind kind,
+  Map* SearchTransition(Isolate* isolate, Name* name, PropertyKind kind,
                         PropertyAttributes attributes);
 
   Map* SearchSpecial(Symbol* name);
   // Returns true for non-property transitions like elements kind, or
   // or frozen/sealed transitions.
-  static bool IsSpecialTransition(Name* name);
+  static bool IsSpecialTransition(Isolate* isolate, Name* name);
 
   enum RequestedLocation { kAnyLocation, kFieldOnly };
   MaybeHandle<Map> FindTransitionToDataProperty(
-      Handle<Name> name, RequestedLocation requested_location = kAnyLocation);
+      Isolate* isolate, Handle<Name> name,
+      RequestedLocation requested_location = kAnyLocation);
 
-  MaybeHandle<Map> FindTransitionToField(Handle<Name> name) {
-    return FindTransitionToDataProperty(name, kFieldOnly);
+  MaybeHandle<Map> FindTransitionToField(Isolate* isolate, Handle<Name> name) {
+    return FindTransitionToDataProperty(isolate, name, kFieldOnly);
   }
 
-  Handle<String> ExpectedTransitionKey();
-  Handle<Map> ExpectedTransitionTarget();
+  Handle<String> ExpectedTransitionKey(Isolate* isolate);
+  Handle<Map> ExpectedTransitionTarget(Isolate* isolate);
 
   int NumberOfTransitions();
   // The size of transition arrays are limited so they do not end up in large
@@ -78,7 +80,8 @@ class TransitionsAccessor {
   bool CanHaveMoreTransitions();
   inline Name* GetKey(int transition_number);
   inline Map* GetTarget(int transition_number);
-  static inline PropertyDetails GetTargetDetails(Name* name, Map* target);
+  static inline PropertyDetails GetTargetDetails(Isolate* isolate, Name* name,
+                                                 Map* target);
 
   static bool IsMatchingMap(Map* target, Name* name, PropertyKind kind,
                             PropertyAttributes attributes);
@@ -101,8 +104,10 @@ class TransitionsAccessor {
   // prototype is set, rather than creating a new map every time.  The
   // transitions are in the form of a map where the keys are prototype objects
   // and the values are the maps they transition to.
-  void PutPrototypeTransition(Handle<Object> prototype, Handle<Map> target_map);
-  Handle<Map> GetPrototypeTransition(Handle<Object> prototype);
+  void PutPrototypeTransition(Isolate* isolate, Handle<Object> prototype,
+                              Handle<Map> target_map);
+  Handle<Map> GetPrototypeTransition(Isolate* isolate,
+                                     Handle<Object> prototype);
 
 #if DEBUG || OBJECT_PRINT
   void PrintTransitions(std::ostream& os);
@@ -112,7 +117,8 @@ class TransitionsAccessor {
                            DisallowHeapAllocation* no_gc);
 #endif
 #if DEBUG
-  void CheckNewTransitionsAreConsistent(TransitionArray* old_transitions,
+  void CheckNewTransitionsAreConsistent(Isolate* isolate,
+                                        TransitionArray* old_transitions,
                                         Object* transitions);
   bool IsConsistentWithBackPointers();
   bool IsSortedNoDuplicates();
@@ -164,13 +170,14 @@ class TransitionsAccessor {
   inline Map* GetSimpleTransition();
   bool HasSimpleTransitionTo(Map* map);
 
-  void ReplaceTransitions(MaybeObject* new_transitions);
+  void ReplaceTransitions(Isolate* isolate, MaybeObject* new_transitions);
 
   inline Map* GetTargetMapFromWeakRef();
 
-  void EnsureHasFullTransitionArray();
-  void SetPrototypeTransitions(Handle<WeakFixedArray> proto_transitions);
-  WeakFixedArray* GetPrototypeTransitions();
+  void EnsureHasFullTransitionArray(Isolate* isolate);
+  void SetPrototypeTransitions(Isolate* isolate,
+                               Handle<WeakFixedArray> proto_transitions);
+  WeakFixedArray* GetPrototypeTransitions(Isolate* isolate);
 
   void TraverseTransitionTreeInternal(TraverseCallback callback, void* data,
                                       DisallowHeapAllocation* no_gc);
@@ -230,7 +237,7 @@ class TransitionArray : public WeakFixedArray {
   bool IsSortedNoDuplicates(int valid_entries = -1);
 #endif
 
-  void Sort();
+  void Sort(Isolate* isolate);
 
 #if defined(DEBUG) || defined(OBJECT_PRINT)
   // For our gdb macros.
@@ -298,8 +305,8 @@ class TransitionArray : public WeakFixedArray {
   }
 
   // Search a  transition for a given kind, property name and attributes.
-  int Search(PropertyKind kind, Name* name, PropertyAttributes attributes,
-             int* out_insertion_index = nullptr);
+  int Search(Isolate* isolate, PropertyKind kind, Name* name,
+             PropertyAttributes attributes, int* out_insertion_index = nullptr);
 
   // Search a non-property transition (like elements kind, observe or frozen
   // transitions).
@@ -308,12 +315,13 @@ class TransitionArray : public WeakFixedArray {
   }
   // Search a first transition for a given property name.
   inline int SearchName(Name* name, int* out_insertion_index = nullptr);
-  int SearchDetails(int transition, PropertyKind kind,
+  int SearchDetails(Isolate* isolate, int transition, PropertyKind kind,
                     PropertyAttributes attributes, int* out_insertion_index);
 
   inline int number_of_transitions() const;
 
-  static bool CompactPrototypeTransitionArray(WeakFixedArray* array);
+  static bool CompactPrototypeTransitionArray(Isolate* isolate,
+                                              WeakFixedArray* array);
 
   static Handle<WeakFixedArray> GrowPrototypeTransitionArray(
       Handle<WeakFixedArray> array, int new_capacity, Isolate* isolate);
@@ -339,7 +347,7 @@ class TransitionArray : public WeakFixedArray {
 
   inline void Set(int transition_number, Name* key, MaybeObject* target);
 
-  void Zap();
+  void Zap(Isolate* isolate);
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(TransitionArray);
 };

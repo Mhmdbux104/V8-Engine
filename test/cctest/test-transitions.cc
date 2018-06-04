@@ -46,24 +46,27 @@ TEST(TransitionArray_SimpleFieldTransitions) {
 
   {
     TestTransitionsAccessor transitions(map0);
-    transitions.Insert(name1, map1, SIMPLE_PROPERTY_TRANSITION);
+    transitions.Insert(isolate, name1, map1, SIMPLE_PROPERTY_TRANSITION);
   }
   {
     TestTransitionsAccessor transitions(map0);
     CHECK(transitions.IsWeakRefEncoding());
-    CHECK_EQ(*map1, transitions.SearchTransition(*name1, kData, attributes));
+    CHECK_EQ(*map1,
+             transitions.SearchTransition(isolate, *name1, kData, attributes));
     CHECK_EQ(1, transitions.NumberOfTransitions());
     CHECK_EQ(*name1, transitions.GetKey(0));
     CHECK_EQ(*map1, transitions.GetTarget(0));
 
-    transitions.Insert(name2, map2, SIMPLE_PROPERTY_TRANSITION);
+    transitions.Insert(isolate, name2, map2, SIMPLE_PROPERTY_TRANSITION);
   }
   {
     TestTransitionsAccessor transitions(map0);
     CHECK(transitions.IsFullTransitionArrayEncoding());
 
-    CHECK_EQ(*map1, transitions.SearchTransition(*name1, kData, attributes));
-    CHECK_EQ(*map2, transitions.SearchTransition(*name2, kData, attributes));
+    CHECK_EQ(*map1,
+             transitions.SearchTransition(isolate, *name1, kData, attributes));
+    CHECK_EQ(*map2,
+             transitions.SearchTransition(isolate, *name2, kData, attributes));
     CHECK_EQ(2, transitions.NumberOfTransitions());
     for (int i = 0; i < 2; i++) {
       Name* key = transitions.GetKey(i);
@@ -103,24 +106,27 @@ TEST(TransitionArray_FullFieldTransitions) {
 
   {
     TestTransitionsAccessor transitions(map0);
-    transitions.Insert(name1, map1, PROPERTY_TRANSITION);
+    transitions.Insert(isolate, name1, map1, PROPERTY_TRANSITION);
   }
   {
     TestTransitionsAccessor transitions(map0);
     CHECK(transitions.IsFullTransitionArrayEncoding());
-    CHECK_EQ(*map1, transitions.SearchTransition(*name1, kData, attributes));
+    CHECK_EQ(*map1,
+             transitions.SearchTransition(isolate, *name1, kData, attributes));
     CHECK_EQ(1, transitions.NumberOfTransitions());
     CHECK_EQ(*name1, transitions.GetKey(0));
     CHECK_EQ(*map1, transitions.GetTarget(0));
 
-    transitions.Insert(name2, map2, PROPERTY_TRANSITION);
+    transitions.Insert(isolate, name2, map2, PROPERTY_TRANSITION);
   }
   {
     TestTransitionsAccessor transitions(map0);
     CHECK(transitions.IsFullTransitionArrayEncoding());
 
-    CHECK_EQ(*map1, transitions.SearchTransition(*name1, kData, attributes));
-    CHECK_EQ(*map2, transitions.SearchTransition(*name2, kData, attributes));
+    CHECK_EQ(*map1,
+             transitions.SearchTransition(isolate, *name1, kData, attributes));
+    CHECK_EQ(*map2,
+             transitions.SearchTransition(isolate, *name2, kData, attributes));
     CHECK_EQ(2, transitions.NumberOfTransitions());
     for (int i = 0; i < 2; i++) {
       Name* key = transitions.GetKey(i);
@@ -160,13 +166,13 @@ TEST(TransitionArray_DifferentFieldNames) {
     names[i] = name;
     maps[i] = map;
 
-    TransitionsAccessor(map0).Insert(name, map, PROPERTY_TRANSITION);
+    TransitionsAccessor(map0).Insert(isolate, name, map, PROPERTY_TRANSITION);
   }
 
   TransitionsAccessor transitions(map0);
   for (int i = 0; i < PROPS_COUNT; i++) {
-    CHECK_EQ(*maps[i],
-             transitions.SearchTransition(*names[i], kData, attributes));
+    CHECK_EQ(*maps[i], transitions.SearchTransition(isolate, *names[i], kData,
+                                                    attributes));
   }
   for (int i = 0; i < PROPS_COUNT; i++) {
     Name* key = transitions.GetKey(i);
@@ -208,7 +214,7 @@ TEST(TransitionArray_SameFieldNamesDifferentAttributesSimple) {
             .ToHandleChecked();
     attr_maps[i] = map;
 
-    TransitionsAccessor(map0).Insert(name, map, PROPERTY_TRANSITION);
+    TransitionsAccessor(map0).Insert(isolate, name, map, PROPERTY_TRANSITION);
   }
 
   // Ensure that transitions for |name| field are valid.
@@ -216,7 +222,7 @@ TEST(TransitionArray_SameFieldNamesDifferentAttributesSimple) {
   for (int i = 0; i < ATTRS_COUNT; i++) {
     PropertyAttributes attributes = static_cast<PropertyAttributes>(i);
     CHECK_EQ(*attr_maps[i],
-             transitions.SearchTransition(*name, kData, attributes));
+             transitions.SearchTransition(isolate, *name, kData, attributes));
     // All transitions use the same key, so this check doesn't need to
     // care about ordering.
     CHECK_EQ(*name, transitions.GetKey(i));
@@ -252,7 +258,7 @@ TEST(TransitionArray_SameFieldNamesDifferentAttributes) {
     names[i] = name;
     maps[i] = map;
 
-    TransitionsAccessor(map0).Insert(name, map, PROPERTY_TRANSITION);
+    TransitionsAccessor(map0).Insert(isolate, name, map, PROPERTY_TRANSITION);
   }
 
   const int ATTRS_COUNT = (READ_ONLY | DONT_ENUM | DONT_DELETE) + 1;
@@ -271,14 +277,15 @@ TEST(TransitionArray_SameFieldNamesDifferentAttributes) {
             .ToHandleChecked();
     attr_maps[i] = map;
 
-    TransitionsAccessor(map0).Insert(name, map, PROPERTY_TRANSITION);
+    TransitionsAccessor(map0).Insert(isolate, name, map, PROPERTY_TRANSITION);
   }
 
   // Ensure that transitions for |name| field are valid.
   TransitionsAccessor transitions(map0);
   for (int i = 0; i < ATTRS_COUNT; i++) {
     PropertyAttributes attr = static_cast<PropertyAttributes>(i);
-    CHECK_EQ(*attr_maps[i], transitions.SearchTransition(*name, kData, attr));
+    CHECK_EQ(*attr_maps[i],
+             transitions.SearchTransition(isolate, *name, kData, attr));
   }
 
   // Ensure that info about the other fields still valid.
