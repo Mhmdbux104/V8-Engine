@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca93c33f_51fac4dd",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-04T09:20:32Z",
+      "side": 1,
+      "message": "Please add a short comment why this is not isolate independent. If you plan to make it isolate independent eventually, please add a TODO.",
+      "revId": "3193d8ccce36d097eb4e97d1b9d4bc93d3a0ca07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "965649cd_2aad74a3",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-04T09:20:32Z",
+      "side": 1,
+      "message": "A retpoline for a direct call? Does this make sense?\nThe comment for {CallDescriptor::kRetpoline} is:\n// Use retpoline for this call if indirect.",
+      "revId": "3193d8ccce36d097eb4e97d1b9d4bc93d3a0ca07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a433d6e1_584bd1ef",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-04T09:20:32Z",
+      "side": 1,
+      "message": "Same here (retpoline for direct call).",
+      "revId": "3193d8ccce36d097eb4e97d1b9d4bc93d3a0ca07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a672dcb_57c52954",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1367,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-04T09:20:32Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be better to do this in \"WasmCompiledModule::New\"?",
+      "revId": "3193d8ccce36d097eb4e97d1b9d4bc93d3a0ca07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24d11f43_3aa9edd2",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-04T09:20:32Z",
+      "side": 1,
+      "message": "Maybe replace \"known runtime stubs\" by \"wasm runtime stubs\"?",
+      "revId": "3193d8ccce36d097eb4e97d1b9d4bc93d3a0ca07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2179a2c9_b90cf433",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-04T09:20:32Z",
+      "side": 1,
+      "message": "I think it reads nicer if we make this singular (i.e. \"RuntimeStubId\"), similar to \"Kind\" and \"Tier\".",
+      "revId": "3193d8ccce36d097eb4e97d1b9d4bc93d3a0ca07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3987973e_a6507e19",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-04T09:20:32Z",
+      "side": 1,
+      "message": "Please add one sentence that this must be called exactly once per native module.",
+      "revId": "3193d8ccce36d097eb4e97d1b9d4bc93d3a0ca07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "355badc8_3d6ebeab",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-04T09:20:32Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it make sense to change the argument type to RuntimeStubIds?",
+      "revId": "3193d8ccce36d097eb4e97d1b9d4bc93d3a0ca07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d5d46b4_b4d69f86",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-04T09:20:32Z",
+      "side": 1,
+      "message": "If we drop the initialization here, the compiler will ensure that all paths below will initialize it.",
+      "revId": "3193d8ccce36d097eb4e97d1b9d4bc93d3a0ca07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
