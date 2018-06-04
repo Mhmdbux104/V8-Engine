@@ -22,6 +22,30 @@
       "revId": "b1583b6cd35331375af1bc5ebc06f7f437644290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e75392b0_fed3bb5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-04T16:23:19Z",
+      "side": 1,
+      "message": "Ooops, indeed, should have been v8:7424 instead, sorry about that. :/",
+      "parentUuid": "96414595_bc082694",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 11
+      },
+      "revId": "b1583b6cd35331375af1bc5ebc06f7f437644290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
