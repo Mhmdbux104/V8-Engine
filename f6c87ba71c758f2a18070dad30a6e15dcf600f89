@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6809e33_3f8ed74d",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-04T07:52:22Z",
+      "side": 1,
+      "message": "Nit: how about PushBack similar to base::List.",
+      "range": {
+        "startLine": 318,
+        "startChar": 31,
+        "endLine": 318,
+        "endChar": 39
+      },
+      "revId": "f6c87ba71c758f2a18070dad30a6e15dcf600f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
