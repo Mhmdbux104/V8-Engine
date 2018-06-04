@@ -22,6 +22,30 @@
       "revId": "389762595a24b51f1593a136e5a4b6040e1c8fb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f097d901_dd6827c1",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3678,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-04T08:40:40Z",
+      "side": 1,
+      "message": "Thanks for that, this was in fact a copy\u0026paste error from x64 (there we first subtract the bias before adding the index). CQ didn\u0027t catch it because embedded builtins are only enabled by default on x64 :(\n\nFixed here and elsewhere!",
+      "parentUuid": "3fc421d6_03e2eec0",
+      "range": {
+        "startLine": 3678,
+        "startChar": 39,
+        "endLine": 3678,
+        "endChar": 40
+      },
+      "revId": "389762595a24b51f1593a136e5a4b6040e1c8fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
