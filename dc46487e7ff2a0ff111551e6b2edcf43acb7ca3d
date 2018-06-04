@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae283476_942c0924",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-06-04T21:39:02Z",
+      "side": 1,
+      "message": "please add empty line here",
+      "revId": "dc46487e7ff2a0ff111551e6b2edcf43acb7ca3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c24b806b_63288286",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-06-04T21:39:02Z",
+      "side": 1,
+      "message": "lets send an error for size \u003c\u003d 0\nreturn Response::Error(\"Size should be positive\");",
+      "revId": "dc46487e7ff2a0ff111551e6b2edcf43acb7ca3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4baa23b7_b422ce14",
+        "filename": "test/inspector/runtime/set-max-call-stack-size.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-06-04T21:39:02Z",
+      "side": 1,
+      "message": "You can use async function here.\n(async function test() {\n  InspectorTest.log(\u0027Test with max size 0\u0027);\n  Protocol.Runtime.setMaxCallStackSizeToCapture({size: 0});\n  await Protocol.Runtime.evaluate({ expression: \u0027test()//# sourceURL\u003dexpr.js\u0027});\n  ...\n})();\n\nor at least please add InspectorTest.log(\u0027Test with max size N\u0027) before test to make expected more descriptive.",
+      "revId": "dc46487e7ff2a0ff111551e6b2edcf43acb7ca3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
