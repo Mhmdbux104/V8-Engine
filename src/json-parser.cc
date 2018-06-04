@@ -405,11 +405,11 @@ Handle<Object> JsonParser<seq_one_byte>::ParseJsonObject() {
       if (seq_one_byte) {
         DisallowHeapAllocation no_gc;
         TransitionsAccessor transitions(*map, &no_gc);
-        key = transitions.ExpectedTransitionKey();
+        key = transitions.ExpectedTransitionKey(isolate());
         follow_expected = !key.is_null() && ParseJsonString(key);
         // If the expected transition hits, follow it.
         if (follow_expected) {
-          target = transitions.ExpectedTransitionTarget();
+          target = transitions.ExpectedTransitionTarget(isolate());
         }
       }
       if (!follow_expected) {
@@ -419,9 +419,9 @@ Handle<Object> JsonParser<seq_one_byte>::ParseJsonObject() {
         if (key.is_null()) return ReportUnexpectedCharacter();
 
         // If a transition was found, follow it and continue.
-        transitioning =
-            TransitionsAccessor(map).FindTransitionToField(key).ToHandle(
-                &target);
+        transitioning = TransitionsAccessor(map)
+                            .FindTransitionToField(isolate(), key)
+                            .ToHandle(&target);
       }
       if (c0_ != ':') return ReportUnexpectedCharacter();
 

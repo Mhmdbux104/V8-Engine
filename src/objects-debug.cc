@@ -1955,15 +1955,16 @@ bool TransitionArray::IsSortedNoDuplicates(int valid_entries) {
   PropertyKind prev_kind = kData;
   PropertyAttributes prev_attributes = NONE;
   uint32_t prev_hash = 0;
+  Isolate* isolate = GetIsolate();
   for (int i = 0; i < number_of_transitions(); i++) {
     Name* key = GetSortedKey(i);
     uint32_t hash = key->Hash();
     PropertyKind kind = kData;
     PropertyAttributes attributes = NONE;
-    if (!TransitionsAccessor::IsSpecialTransition(key)) {
+    if (!TransitionsAccessor::IsSpecialTransition(isolate, key)) {
       Map* target = GetTarget(i);
       PropertyDetails details =
-          TransitionsAccessor::GetTargetDetails(key, target);
+          TransitionsAccessor::GetTargetDetails(isolate, key, target);
       kind = details.kind();
       attributes = details.attributes();
     } else {

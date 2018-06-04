@@ -397,8 +397,8 @@ class Expectations {
                  heap_type);
 
     Handle<String> name = MakeName("prop", property_index);
-    Map* target =
-        TransitionsAccessor(map).SearchTransition(*name, kData, attributes);
+    Map* target = TransitionsAccessor(map).SearchTransition(isolate_, *name,
+                                                            kData, attributes);
     CHECK_NOT_NULL(target);
     return handle(target);
   }
@@ -2152,8 +2152,8 @@ TEST(ReconfigurePropertySplitMapTransitionsOverflow) {
       }
 
       Handle<String> name = MakeName("prop", i);
-      Map* target =
-          TransitionsAccessor(map2).SearchTransition(*name, kData, NONE);
+      Map* target = TransitionsAccessor(map2).SearchTransition(isolate, *name,
+                                                               kData, NONE);
       CHECK_NOT_NULL(target);
       map2 = handle(target);
     }

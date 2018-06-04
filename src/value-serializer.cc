@@ -1905,10 +1905,10 @@ Maybe<uint32_t> ValueDeserializer::ReadJSObjectProperties(
       Handle<Object> key;
       Handle<Map> target;
       TransitionsAccessor transitions(map);
-      Handle<String> expected_key = transitions.ExpectedTransitionKey();
+      Handle<String> expected_key = transitions.ExpectedTransitionKey(isolate_);
       if (!expected_key.is_null() && ReadExpectedString(expected_key)) {
         key = expected_key;
-        target = transitions.ExpectedTransitionTarget();
+        target = transitions.ExpectedTransitionTarget(isolate_);
       } else {
         if (!ReadObject().ToHandle(&key) || !IsValidObjectKey(key)) {
           return Nothing<uint32_t>();
@@ -1917,9 +1917,10 @@ Maybe<uint32_t> ValueDeserializer::ReadJSObjectProperties(
           key =
               isolate_->factory()->InternalizeString(Handle<String>::cast(key));
           // Don't reuse |transitions| because it could be stale.
-          transitioning = TransitionsAccessor(map)
-                              .FindTransitionToField(Handle<String>::cast(key))
-                              .ToHandle(&target);
+          transitioning =
+              TransitionsAccessor(map)
+                  .FindTransitionToField(isolate_, Handle<String>::cast(key))
+                  .ToHandle(&target);
         } else {
           transitioning = false;
         }

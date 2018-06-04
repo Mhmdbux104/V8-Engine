@@ -3653,7 +3653,7 @@ void HeapObject::RehashBasedOnMap() {
       DescriptorArray::cast(this)->Sort();
       break;
     case TRANSITION_ARRAY_TYPE:
-      TransitionArray::cast(this)->Sort();
+      TransitionArray::cast(this)->Sort(GetIsolate());
       break;
     case SMALL_ORDERED_HASH_MAP_TYPE:
       DCHECK_EQ(0, SmallOrderedHashMap::cast(this)->NumberOfElements());
@@ -4733,8 +4733,8 @@ Map* Map::TryReplayPropertyTransitions(Map* old_map) {
     PropertyDetails old_details = old_descriptors->GetDetails(i);
     Map* transition =
         TransitionsAccessor(new_map, &no_allocation)
-            .SearchTransition(old_descriptors->GetKey(i), old_details.kind(),
-                              old_details.attributes());
+            .SearchTransition(GetIsolate(), old_descriptors->GetKey(i),
+                              old_details.kind(), old_details.attributes());
     if (transition == nullptr) return nullptr;
     new_map = transition;
     DescriptorArray* new_descriptors = new_map->instance_descriptors();
@@ -9361,7 +9361,7 @@ void Map::ConnectTransition(Handle<Map> parent, Handle<Map> child,
       LOG(isolate, MapEvent("Transition", *parent, *child, "prototype", *name));
     }
   } else {
-    TransitionsAccessor(parent).Insert(name, child, flag);
+    TransitionsAccessor(parent).Insert(isolate, name, child, flag);
     if (FLAG_trace_maps) {
       LOG(isolate, MapEvent("Transition", *parent, *child, "", *name));
     }
@@ -9751,8 +9751,8 @@ Handle<Map> Map::TransitionToDataProperty(Handle<Map> map, Handle<Name> name,
   // Migrate to the newest map before storing the property.
   map = Update(map);
 
-  Map* maybe_transition =
-      TransitionsAccessor(map).SearchTransition(*name, kData, attributes);
+  Map* maybe_transition = TransitionsAccessor(map).SearchTransition(
+      map->GetIsolate(), *name, kData, attributes);
   if (maybe_transition != nullptr) {
     Handle<Map> transition(maybe_transition);
     int descriptor = transition->LastAdded();
@@ -9875,8 +9875,8 @@ Handle<Map> Map::TransitionToAccessorProperty(Isolate* isolate, Handle<Map> map,
                                        ? KEEP_INOBJECT_PROPERTIES
                                        : CLEAR_INOBJECT_PROPERTIES;
 
-  Map* maybe_transition =
-      TransitionsAccessor(map).SearchTransition(*name, kAccessor, attributes);
+  Map* maybe_transition = TransitionsAccessor(map).SearchTransition(
+      isolate, *name, kAccessor, attributes);
   if (maybe_transition != nullptr) {
     Handle<Map> transition(maybe_transition, isolate);
     DescriptorArray* descriptors = transition->instance_descriptors();
@@ -15121,11 +15121,13 @@ const char* DependentCode::DependencyGroupName(DependencyGroup group) {
 
 Handle<Map> Map::TransitionToPrototype(Handle<Map> map,
                                        Handle<Object> prototype) {
+  Isolate* isolate = map->GetIsolate();
   Handle<Map> new_map =
-      TransitionsAccessor(map).GetPrototypeTransition(prototype);
+      TransitionsAccessor(map).GetPrototypeTransition(isolate, prototype);
   if (new_map.is_null()) {
     new_map = Copy(map, "TransitionToPrototype");
-    TransitionsAccessor(map).PutPrototypeTransition(prototype, new_map);
+    TransitionsAccessor(map).PutPrototypeTransition(isolate, prototype,
+                                                    new_map);
     Map::SetPrototype(new_map, prototype);
   }
   return new_map;

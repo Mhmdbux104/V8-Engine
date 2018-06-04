@@ -307,9 +307,10 @@ MapUpdater::State MapUpdater::FindTargetMap() {
   int root_nof = root_map_->NumberOfOwnDescriptors();
   for (int i = root_nof; i < old_nof_; ++i) {
     PropertyDetails old_details = GetDetails(i);
-    Map* transition = TransitionsAccessor(target_map_)
-                          .SearchTransition(GetKey(i), old_details.kind(),
-                                            old_details.attributes());
+    Map* transition =
+        TransitionsAccessor(target_map_)
+            .SearchTransition(isolate_, GetKey(i), old_details.kind(),
+                              old_details.attributes());
     if (transition == nullptr) break;
     Handle<Map> tmp_map(transition, isolate_);
 
@@ -390,9 +391,10 @@ MapUpdater::State MapUpdater::FindTargetMap() {
   // Find the last compatible target map in the transition tree.
   for (int i = target_nof; i < old_nof_; ++i) {
     PropertyDetails old_details = GetDetails(i);
-    Map* transition = TransitionsAccessor(target_map_)
-                          .SearchTransition(GetKey(i), old_details.kind(),
-                                            old_details.attributes());
+    Map* transition =
+        TransitionsAccessor(target_map_)
+            .SearchTransition(isolate_, GetKey(i), old_details.kind(),
+                              old_details.attributes());
     if (transition == nullptr) break;
     Handle<Map> tmp_map(transition, isolate_);
     Handle<DescriptorArray> tmp_descriptors(tmp_map->instance_descriptors(),
@@ -597,9 +599,9 @@ Handle<Map> MapUpdater::FindSplitMap(Handle<DescriptorArray> descriptors) {
   for (int i = root_nof; i < old_nof_; i++) {
     Name* name = descriptors->GetKey(i);
     PropertyDetails details = descriptors->GetDetails(i);
-    Map* next =
-        TransitionsAccessor(current, &no_allocation)
-            .SearchTransition(name, details.kind(), details.attributes());
+    Map* next = TransitionsAccessor(current, &no_allocation)
+                    .SearchTransition(isolate_, name, details.kind(),
+                                      details.attributes());
     if (next == nullptr) break;
     DescriptorArray* next_descriptors = next->instance_descriptors();
 
@@ -638,7 +640,8 @@ MapUpdater::State MapUpdater::ConstructNewMap() {
 
   // Invalidate a transition target at |key|.
   Map* maybe_transition = transitions.SearchTransition(
-      GetKey(split_nof), split_details.kind(), split_details.attributes());
+      isolate_, GetKey(split_nof), split_details.kind(),
+      split_details.attributes());
   if (maybe_transition != nullptr) {
     maybe_transition->DeprecateTransitionTree();
   }
