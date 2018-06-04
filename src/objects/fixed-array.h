@@ -315,8 +315,8 @@ class WeakArrayList : public HeapObject {
   DECL_VERIFIER(WeakArrayList)
   DECL_PRINTER(WeakArrayList)
 
-  static Handle<WeakArrayList> Add(Handle<WeakArrayList> array,
-                                   Handle<HeapObject> obj1, Smi* obj2);
+  static Handle<WeakArrayList> AddToEnd(Handle<WeakArrayList> array,
+                                        MaybeObjectHandle value);
 
   inline MaybeObject* Get(int index) const;
 
