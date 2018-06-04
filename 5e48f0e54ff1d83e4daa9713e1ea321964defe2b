@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f3510f7_9420fea2",
+        "filename": "tools/parse-processor.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-04T14:06:08Z",
+      "side": 1,
+      "message": "Out of curiosity, why are you adding this?",
+      "range": {
+        "startLine": 691,
+        "startChar": 6,
+        "endLine": 691,
+        "endChar": 21
+      },
+      "revId": "5e48f0e54ff1d83e4daa9713e1ea321964defe2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "131a5507_2018c398",
+        "filename": "tools/parse-processor.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-04T14:06:08Z",
+      "side": 1,
+      "message": "Remove leftover debugging output?",
+      "range": {
+        "startLine": 823,
+        "startChar": 0,
+        "endLine": 827,
+        "endChar": 5
+      },
+      "revId": "5e48f0e54ff1d83e4daa9713e1ea321964defe2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
