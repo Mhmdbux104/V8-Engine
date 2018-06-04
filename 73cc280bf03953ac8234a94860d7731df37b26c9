@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a9d1f3b_25b83959",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-04T13:54:36Z",
+      "side": 1,
+      "message": "should be deleted",
+      "range": {
+        "startLine": 528,
+        "startChar": 0,
+        "endLine": 534,
+        "endChar": 2
+      },
+      "revId": "73cc280bf03953ac8234a94860d7731df37b26c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "536d3c42_ef5f8e05",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-04T13:54:36Z",
+      "side": 1,
+      "message": "should be deleted",
+      "range": {
+        "startLine": 554,
+        "startChar": 2,
+        "endLine": 554,
+        "endChar": 40
+      },
+      "revId": "73cc280bf03953ac8234a94860d7731df37b26c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89875a71_e7b6137a",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-04T13:54:36Z",
+      "side": 1,
+      "message": "should be deleted",
+      "range": {
+        "startLine": 291,
+        "startChar": 4,
+        "endLine": 292,
+        "endChar": 44
+      },
+      "revId": "73cc280bf03953ac8234a94860d7731df37b26c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6049ff7f_c6c41c4a",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-04T13:54:36Z",
+      "side": 1,
+      "message": "should be deleted",
+      "range": {
+        "startLine": 297,
+        "startChar": 2,
+        "endLine": 299,
+        "endChar": 3
+      },
+      "revId": "73cc280bf03953ac8234a94860d7731df37b26c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
