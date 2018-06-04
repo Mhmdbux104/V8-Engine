@@ -4709,6 +4709,10 @@ bool Heap::SetUp() {
   DCHECK_EQ(Smi::kZero, hash_seed());
   if (FLAG_randomize_hashes) InitializeHashSeed();
 
+  // Set up the random state that is used for random number generation in
+  // Torque.
+  set_random_state(Smi::FromInt(1));
+
   for (int i = 0; i < static_cast<int>(v8::Isolate::kUseCounterFeatureCount);
        i++) {
     deferred_counters_[i] = 0;
