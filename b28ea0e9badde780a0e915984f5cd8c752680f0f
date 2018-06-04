@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "105544c9_de32d56c",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-04T08:03:31Z",
+      "side": 1,
+      "message": "Oh, this is subtle :)\n\nMaybe static assert the the templatized version that T !\u003d DescriptorArray?",
+      "range": {
+        "startLine": 628,
+        "startChar": 38,
+        "endLine": 628,
+        "endChar": 53
+      },
+      "revId": "b28ea0e9badde780a0e915984f5cd8c752680f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
