@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "da47c9fb_8aeeb6b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1249702
+      },
+      "writtenOn": "2018-06-04T22:14:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae283476_942c0924",
+      "revId": "dc46487e7ff2a0ff111551e6b2edcf43acb7ca3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c24b806b_63288286",
         "filename": "src/inspector/v8-runtime-agent-impl.cc",
         "patchSetId": 2
