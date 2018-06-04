@@ -499,7 +499,7 @@ bool NativeModuleDeserializer::ReadCode(uint32_t fn_index, Reader* reader) {
       constant_pool_offset, stack_slot_count, safepoint_table_offset,
       handler_table_offset, std::move(protected_instructions), tier,
       WasmCode::kNoFlushICache);
-  native_module_->code_table_[fn_index] = ret;
+  native_module_->set_code(fn_index, ret);
 
   // Relocate the code.
   int mask = RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
