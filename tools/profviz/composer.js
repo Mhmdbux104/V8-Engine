@@ -176,7 +176,11 @@ function PlotScriptComposer(kResX, kResY, error_output) {
   }
 
   function MergeRanges(ranges) {
-    ranges.sort(function(a, b) { return a.start - b.start; });
+    ranges.sort(function(a, b) {
+      let startCmp = a.start - b.start;
+      if (startCmp != 0) return startCmp;
+      return a.end - b.end;
+    });
     var result = [];
     var j = 0;
     for (var i = 0; i < ranges.length; i = j) {
