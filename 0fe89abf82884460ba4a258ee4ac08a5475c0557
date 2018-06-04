@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7489736_49cc90f3",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-04T15:52:38Z",
+      "side": 1,
+      "message": "Please add a comment pointing out the issues with the fixed middle index, and sampling as the alternative.",
+      "revId": "0fe89abf82884460ba4a258ee4ac08a5475c0557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fef6449_1c5a632d",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-04T15:52:38Z",
+      "side": 1,
+      "message": "SmiMod is pretty involved. Can we use Int32Mod since we know neither lhs nor rhs are negative, are in smi range, etc?",
+      "revId": "0fe89abf82884460ba4a258ee4ac08a5475c0557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "379c43ab_d54559e6",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-04T15:52:38Z",
+      "side": 1,
+      "message": "I think we keep this in array.tq while it\u0027s only used there, wdyt?",
+      "revId": "0fe89abf82884460ba4a258ee4ac08a5475c0557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b602d5a_779601fa",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4714,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-04T15:52:38Z",
+      "side": 1,
+      "message": "We could tie this to FLAG_random_seed like in https://cs.chromium.org/chromium/src/v8/src/runtime/runtime-maths.cc?l\u003d47\u0026rcl\u003d9b39cfe022a85a3e9bdd08d27bac7365ceb6208e.\n\nIf it\u0027s zero, then initialize with the isolate-\u003erandom_number_generator(), otherwise set it to the given seed. That would at least give us reproducible behavior when a seed is specified.",
+      "revId": "0fe89abf82884460ba4a258ee4ac08a5475c0557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffe56e35_082f645f",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-04T15:52:38Z",
+      "side": 1,
+      "message": "I\u0027d prefer a more specific name for this, e.g. array_sort_random_state.",
+      "revId": "0fe89abf82884460ba4a258ee4ac08a5475c0557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e085951_c33e2c7d",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 12
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-04T15:52:38Z",
+      "side": 1,
+      "message": "Let\u0027s add a bug ID to this. And I don\u0027t think the different comparefn\u0027s are relevant here, we\u0027d have the same behavior even when using the same function. The problem is just that the sort order of \u0027equal\u0027 objects is not deterministic.",
+      "revId": "0fe89abf82884460ba4a258ee4ac08a5475c0557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bb57343_c224715e",
+        "filename": "tools/profviz/composer.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-04T15:52:38Z",
+      "side": 1,
+      "message": "Nit: Maybe a tiny bit nicer here and below:\n\n return (a.start \u003d\u003d b.start) ? a.end - b.end : a.start - b.start;",
+      "revId": "0fe89abf82884460ba4a258ee4ac08a5475c0557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
