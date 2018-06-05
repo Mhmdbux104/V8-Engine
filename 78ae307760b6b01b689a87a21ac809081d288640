@@ -16,6 +16,24 @@
       "revId": "78ae307760b6b01b689a87a21ac809081d288640",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad00fe13_89b55891",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-05T10:12:30Z",
+      "side": 1,
+      "message": "We store the hash field as uint32 with padding (GC just skips the whole string header). However the Hash() function shifts that value by 2, so for 31-bit Smis this ANDing indeed doesn\u0027t matter but probably it makes sense to keep it for consistency with the surrounding code.",
+      "parentUuid": "d41344cb_74b54012",
+      "revId": "78ae307760b6b01b689a87a21ac809081d288640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
