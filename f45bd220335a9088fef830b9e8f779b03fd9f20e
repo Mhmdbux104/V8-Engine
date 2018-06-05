@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34497225_b8d30907",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-05T15:14:37Z",
+      "side": 1,
+      "message": "FYI, Simon just added some of these here: https://chromium-review.googlesource.com/c/v8/v8/+/1082193/16/src/builtins/base.tq#226",
+      "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cc049b7_e7590e06",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-05T15:14:37Z",
+      "side": 1,
+      "message": "Nit: Please, in general, terminate comments with a period. Here and elsewhere.",
+      "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2adedb9f_b77f8f2b",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-05T15:14:37Z",
+      "side": 1,
+      "message": "Nit: 0xFFFF would be clearer, is that possible?",
+      "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ab5f7d0_349df27f",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-05T15:14:37Z",
+      "side": 1,
+      "message": "Without context, \u0027req_little_endian\u0027 doesn\u0027t tell me much - is it \u0027require_little_endian\u0027? I think the naming below \u0027is_little_endian\u0027 is clearer.",
+      "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a8dffe2_6e9e3606",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-05T15:14:37Z",
+      "side": 1,
+      "message": "Nit: Space before TODO and period at end here and below.",
+      "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d2fe4e7_1159e1b4",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-05T15:14:37Z",
+      "side": 1,
+      "message": "Instead of doing this at runtime through a dispatch table, why not just grab the element size at compile time? We already have the compile-time elements kind.\n\nThen you could also revert the GetDataViewElementSize/GetTypedArrayElementSize changes.",
+      "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7157a73_daa91907",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-05T15:14:37Z",
+      "side": 1,
+      "message": "Like below, could these be templated on elements kind? Ideally this whole if/else sequence could boil down to\n\n  LoadDataView\u003ckind\u003e(....)\n\nJust an idea :)",
+      "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9726270_38678f00",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-05T15:14:37Z",
+      "side": 1,
+      "message": "Out of curiosity, couldn\u0027t all these be templated on elements_kind?",
+      "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e20ca43_30c0494e",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 11349,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-05T15:14:37Z",
+      "side": 1,
+      "message": "Please also update the few kBackingStoreOffset loads in typed array and sharedarraybuffer builtins. Fine in another CL though :)",
+      "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
