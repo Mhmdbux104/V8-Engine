@@ -62,6 +62,11 @@ OptimizedCompilationInfo::OptimizedCompilationInfo(
 #endif
   SetTracingFlags(
       PassesFilter(debug_name, CStrVector(FLAG_trace_turbo_filter)));
+  // We can always enable switch jump tables for non-user-generated code.
+  if (!FLAG_turbo_disable_switch_jump_table || code_kind == Code::STUB ||
+      code_kind == Code::BUILTIN || code_kind == Code::BYTECODE_HANDLER) {
+    SetFlag(kSwitchJumpTableEnabled);
+  }
 }
 
 OptimizedCompilationInfo::OptimizedCompilationInfo(
