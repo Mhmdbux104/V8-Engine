@@ -13,14 +13,23 @@ namespace internal {
 typedef compiler::Node Node;
 
 TF_BUILTIN(WasmStackGuard, CodeStubAssembler) {
-  TailCallRuntime(Runtime::kWasmStackGuard, NoContextConstant());
+  Node* instance =
+      LoadFromParentFrame(WasmCompiledFrameConstants::kWasmInstanceOffset);
+  TNode<Object> centry =
+      LoadObjectField(instance, WasmInstanceObject::kCEntryStubOffset);
+  TailCallRuntimeWithCEntry(Runtime::kWasmStackGuard, centry,
+                            NoContextConstant());
 }
 
 #define DECLARE_ENUM(name)                                                    \
   TF_BUILTIN(ThrowWasm##name, CodeStubAssembler) {                            \
+    Node* instance =                                                          \
+        LoadFromParentFrame(WasmCompiledFrameConstants::kWasmInstanceOffset); \
+    TNode<Object> centry =                                                    \
+        LoadObjectField(instance, WasmInstanceObject::kCEntryStubOffset);     \
     int message_id = wasm::WasmOpcodes::TrapReasonToMessageId(wasm::k##name); \
-    TailCallRuntime(Runtime::kThrowWasmError, NoContextConstant(),            \
-                    SmiConstant(message_id));                                 \
+    TailCallRuntimeWithCEntry(Runtime::kThrowWasmError, centry,               \
+                              NoContextConstant(), SmiConstant(message_id));  \
   }
 FOREACH_WASM_TRAPREASON(DECLARE_ENUM)
 #undef DECLARE_ENUM
