@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8824cd5_7012950d",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-05T11:29:21Z",
+      "side": 1,
+      "message": "If it\u0027s not too much trouble, please fix this now that your tq CL is +1.",
+      "revId": "0b9e555f7a5cd24f37e0f2589bb889f5adbfe1c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a327dbb2_231f4770",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-05T11:29:21Z",
+      "side": 1,
+      "message": "I guess we should store convert\u003cSmi\u003e(new_state).",
+      "revId": "0b9e555f7a5cd24f37e0f2589bb889f5adbfe1c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c32c00d_1c79b89a",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-05T11:29:21Z",
+      "side": 1,
+      "message": "causes",
+      "revId": "0b9e555f7a5cd24f37e0f2589bb889f5adbfe1c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5151450b_df0bba42",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4716,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-05T11:29:21Z",
+      "side": 1,
+      "message": "Is there a NextInt() function?",
+      "revId": "0b9e555f7a5cd24f37e0f2589bb889f5adbfe1c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fefd216_7be21456",
+        "filename": "tools/profviz/composer.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-05T11:29:21Z",
+      "side": 1,
+      "message": "Nit: To be extra-safe, should this also consider `start` (I assume that exists?)",
+      "revId": "0b9e555f7a5cd24f37e0f2589bb889f5adbfe1c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
