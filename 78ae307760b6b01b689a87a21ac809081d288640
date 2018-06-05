@@ -34,6 +34,24 @@
       "revId": "78ae307760b6b01b689a87a21ac809081d288640",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0635a56a_629884f1",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-05T10:47:21Z",
+      "side": 1,
+      "message": "Offline discussion: for 31-bit Smis it\u0027s NOP and it\u0027s better to hard-crash here and review the reasons if anything changes instead of just silently throw away bits.",
+      "parentUuid": "ad00fe13_89b55891",
+      "revId": "78ae307760b6b01b689a87a21ac809081d288640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
