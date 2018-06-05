@@ -438,9 +438,8 @@ class TurboAssembler : public Assembler {
 #endif
 
 #ifdef V8_EMBEDDED_BUILTINS
-  void LookupConstant(Register destination, Handle<Object> object);
-  void LookupExternalReference(Register destination,
-                               ExternalReference reference);
+  void LoadFromConstantsTable(Register destination, Handle<Object> object);
+  void LoadExternalReference(Register destination, ExternalReference reference);
 #endif  // V8_EMBEDDED_BUILTINS
 
   // Returns the size of a call in instructions. Note, the value returned is
