@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59587ca6_1796e8db",
+        "filename": "src/compiler/common-operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-05T12:44:40Z",
+      "side": 1,
+      "message": "Again: Reuse FOREACH_WASM_TRAPREASON?",
+      "revId": "4b68e3baeba38613dfcfe128b7d74ff94311b29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36dd7b10_b430e5df",
+        "filename": "src/compiler/common-operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-05T12:44:40Z",
+      "side": 1,
+      "message": "Would it break too many abstractions to use the TrapReason from wasm-opcodes.h, or at least reuse FOREACH_WASM_TRAPREASON?",
+      "revId": "4b68e3baeba38613dfcfe128b7d74ff94311b29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fce0e655_31b98932",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-05T12:44:40Z",
+      "side": 1,
+      "message": "Again: Reuse FOREACH_WASM_TRAPREASON?",
+      "revId": "4b68e3baeba38613dfcfe128b7d74ff94311b29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
