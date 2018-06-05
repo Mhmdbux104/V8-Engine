@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1b50178d_7e8dbe82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-06-05T10:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e2bc558_9d453a74",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "2e38e04db0ecf4aeb7f0ef320e9fc8643f3d84df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "454e1ad0_cf978d76",
         "filename": "src/transitions.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "2e38e04db0ecf4aeb7f0ef320e9fc8643f3d84df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d49cff4e_11f2df8e",
+        "filename": "src/transitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-06-05T10:05:51Z",
+      "side": 1,
+      "message": "Done. (Previously I was trying to avoid the case where the calls don\u0027t need the isolate, but I think you\u0027re right).",
+      "parentUuid": "454e1ad0_cf978d76",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "2e38e04db0ecf4aeb7f0ef320e9fc8643f3d84df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
