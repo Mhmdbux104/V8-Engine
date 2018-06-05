@@ -34,6 +34,24 @@
       "revId": "f51535f2938a63ede3ca16ff06f2336e02e472db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4911f10d_b3295db5",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-05T16:26:56Z",
+      "side": 1,
+      "message": "Then we would need to also pass the call descriptor because to get the HeapConstant node we need to know the return count which we derive from the call descriptor. I would need to have 7 new (private) helpers in addition to the existing methods just to share the code. Still want me to do that?",
+      "parentUuid": "654213c7_8db5d597",
+      "revId": "f51535f2938a63ede3ca16ff06f2336e02e472db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
