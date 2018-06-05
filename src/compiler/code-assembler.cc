@@ -1140,6 +1140,33 @@ REPEAT_1_TO_7(INSTANTIATE, SloppyTNode<Object>)
 #undef INSTANTIATE
 
 template <class... TArgs>
+TNode<Object> CodeAssembler::TailCallRuntimeWithCEntryImpl(
+    Runtime::FunctionId function, SloppyTNode<Object> centry,
+    SloppyTNode<Object> context, TArgs... args) {
+  int argc = static_cast<int>(sizeof...(args));
+  auto call_descriptor = Linkage::GetRuntimeCallDescriptor(
+      zone(), function, argc, Operator::kNoProperties,
+      CallDescriptor::kNoFlags);
+
+  Node* ref = ExternalConstant(ExternalReference::Create(function));
+  Node* arity = Int32Constant(argc);
+
+  Node* nodes[] = {centry, args..., ref, arity, context};
+
+  return UncheckedCast<Object>(
+      raw_assembler()->TailCallN(call_descriptor, arraysize(nodes), nodes));
+}
+
+// Instantiate TailCallRuntimeWithCEntry() for argument counts used by
+// CSA-generated code.
+#define INSTANTIATE(...)                            \
+  template V8_EXPORT_PRIVATE TNode<Object>          \
+      CodeAssembler::TailCallRuntimeWithCEntryImpl( \
+          Runtime::FunctionId, SloppyTNode<Object>, __VA_ARGS__);
+REPEAT_1_TO_2(INSTANTIATE, SloppyTNode<Object>)
+#undef INSTANTIATE
+
+template <class... TArgs>
 Node* CodeAssembler::CallStubR(const CallInterfaceDescriptor& descriptor,
                                size_t result_size, Node* target, Node* context,
                                TArgs... args) {
