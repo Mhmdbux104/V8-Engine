@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d6840e51_56216d43",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3137,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-05T21:25:28Z",
+      "side": 1,
+      "message": "This changed because with the new canonicalization, switching the input operands may cause dst \u003d\u003d src1, so the original movups would clobber that operand. But I see your point - in the swizzle case, if src0 isn\u0027t dst, then the code is wrong. It appears our tests don\u0027t always exercise the different cases for dst, src0 and src1.\n\nI changed the code to DefineSameAsFirst for the swizzle case so dst \u003d\u003d src0, and to use the scratch register for src0 first in the shuffle case.",
+      "parentUuid": "46425deb_f8de34b3",
+      "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f2d64df_13e523ad",
         "filename": "src/compiler/ia32/code-generator-ia32.cc",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d86d6092_83e70b25",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3188,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-05T21:25:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f2d64df_13e523ad",
+      "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e18516db_779579a8",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3193,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-05T21:25:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "094225fa_07a19ed2",
+      "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "089561b4_011026c5",
         "filename": "src/compiler/ia32/code-generator-ia32.cc",
         "patchSetId": 12
@@ -64,6 +118,24 @@
       "writtenOn": "2018-06-05T13:37:31Z",
       "side": 1,
       "message": "Need DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0)), because OutputSimd128Register() also serves as input for palignr.",
+      "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6df47f9a_e4f409e9",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-05T21:25:28Z",
+      "side": 1,
+      "message": "Done. This has been reworked as you suggest in the instruction selector.",
+      "parentUuid": "089561b4_011026c5",
       "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "23be5110_72b6da4a",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2087,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-05T21:25:28Z",
+      "side": 1,
+      "message": "Thanks for pointing out the bug in TryMatchConcat. I\u0027ve fixed it and verified the match by manual inspection of the generated code.\n\nI also like your suggestion to simplify the palignr code generation, so we only have the two operand form now. That allowed me to remove Palignr from the macro assembler as well.",
+      "parentUuid": "d02f6a0f_ef300227",
+      "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b38674c_303e0c3f",
         "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
         "patchSetId": 12
@@ -98,6 +188,24 @@
       "writtenOn": "2018-06-05T13:37:31Z",
       "side": 1,
       "message": "Here is_swizzle is always false because it has been handled in above code with kIA32S32x4Swizzle.",
+      "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f01b04e_8518adec",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-05T21:25:28Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "4b38674c_303e0c3f",
       "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "68af2caa_1310cace",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2106,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-05T21:25:28Z",
+      "side": 1,
+      "message": "Nice. Thank you!",
+      "parentUuid": "8e5f6042_49ec86b7",
+      "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a982791_12bdd5d9",
         "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
         "patchSetId": 12
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "749039ce_e79005a9",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2116,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-05T21:25:28Z",
+      "side": 1,
+      "message": "Another good catch. I\u0027ve removed Blend1. I\u0027ll add a TODO to handle the identity shuffle.",
+      "parentUuid": "2a982791_12bdd5d9",
+      "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ddc22b78_b9d912c2",
         "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
         "patchSetId": 12
@@ -149,6 +293,24 @@
       "writtenOn": "2018-06-05T13:37:31Z",
       "side": 1,
       "message": "Sometimes we can use \"g.Use(node-\u003eInputAt(0))\" because we use \"i.InputOperand()\" in code generator. for example kIA32S8x16Shuffle, kIA32S32x4Swizzle,...\nI\u0027m not sure whether \"UseRegister\" will cause inconsistency.",
+      "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9ae8241_f30ba222",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2146,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-05T21:25:28Z",
+      "side": 1,
+      "message": "It looks like it\u0027s OK when not using same-as-first for the destination operand. Let\u0027s try it.",
+      "parentUuid": "ddc22b78_b9d912c2",
       "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
