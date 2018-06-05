@@ -853,8 +853,6 @@ void Heap::CreateInitialObjects() {
 
   set_weak_stack_trace_list(Smi::kZero);
 
-  set_noscript_shared_function_infos(Smi::kZero);
-
   STATIC_ASSERT(interpreter::BytecodeOperands::kOperandScaleCount == 3);
   set_deserialize_lazy_handler(Smi::kZero);
   set_deserialize_lazy_handler_wide(Smi::kZero);
