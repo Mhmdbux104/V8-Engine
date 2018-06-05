@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "b32c6367_52b45c1e",
+        "filename": "src/compiler/common-operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-05T13:00:05Z",
+      "side": 1,
+      "message": "As discussed offline, this would require common-operator.h to include the \"wasm-opcodes.h\" file, which I would really like to avoid. One alternative I could think of would be to move the FOREACH_WASM_TRAPREASON macro into \"globals.h\" instead. But I am not sure that would be beneficial for the opcode definition itself. So I am somewhat at a loss here.\n\nAlso note that there are static asserts in place in \"wasm-compiler.cc\" that ensure all these lists stay in sync.\n\nJaro, what is your take on this?",
+      "parentUuid": "36dd7b10_b430e5df",
+      "revId": "4b68e3baeba38613dfcfe128b7d74ff94311b29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fce0e655_31b98932",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 3
