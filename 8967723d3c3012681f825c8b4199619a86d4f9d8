@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "45d420d5_543d0bf2",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-05T15:48:34Z",
+      "side": 1,
+      "message": "Yes, it still calls a bunch of Generate_* methods like `Generate_ConstructFunction`.",
+      "parentUuid": "6283e568_1fc3bc5a",
+      "range": {
+        "startLine": 183,
+        "startChar": 15,
+        "endLine": 183,
+        "endChar": 35
+      },
+      "revId": "8967723d3c3012681f825c8b4199619a86d4f9d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "522b8c34_accd6568",
         "filename": "src/external-reference.cc",
         "patchSetId": 24
@@ -45,6 +69,30 @@
       "revId": "8967723d3c3012681f825c8b4199619a86d4f9d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7917c8c3_9dd39a58",
+        "filename": "src/external-reference.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-05T15:48:34Z",
+      "side": 1,
+      "message": "Ah, good point. Didn\u0027t see that ctor overload, fixing.",
+      "parentUuid": "522b8c34_accd6568",
+      "range": {
+        "startLine": 132,
+        "startChar": 6,
+        "endLine": 132,
+        "endChar": 29
+      },
+      "revId": "8967723d3c3012681f825c8b4199619a86d4f9d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
