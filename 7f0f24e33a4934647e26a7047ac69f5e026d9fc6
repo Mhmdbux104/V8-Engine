@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "806d9eab_64b67114",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-05T09:52:26Z",
+      "side": 1,
+      "message": "Can we also remove this?",
+      "revId": "7f0f24e33a4934647e26a7047ac69f5e026d9fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
