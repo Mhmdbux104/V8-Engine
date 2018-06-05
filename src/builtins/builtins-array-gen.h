@@ -68,6 +68,12 @@ class ArrayBuiltinsAssembler : public BaseBuiltinsFromDSLAssembler {
 
   void NullPostLoopAction();
 
+  // TODO(szuend): Move these to Torque when number literals no longer default
+  //               to constexpr float64.
+  TNode<Int32T> RandConstantA() { return Int32Constant(1103515245); }
+  TNode<Int32T> RandConstantC() { return Int32Constant(12345); }
+  TNode<Int32T> RandConstantMask() { return Int32Constant(0x3fffffff); }
+
  protected:
   TNode<Context> context() { return context_; }
   TNode<Object> receiver() { return receiver_; }
