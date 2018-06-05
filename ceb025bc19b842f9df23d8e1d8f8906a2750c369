@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46425deb_f8de34b3",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3137,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-05T13:37:31Z",
+      "side": 1,
+      "message": "Why do we need to exchange kScratchDoubleReg and dst? It seems wrong if we have only one input operand (i.e. instr-\u003eInputCount() \u003d\u003d 5).",
+      "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f2d64df_13e523ad",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3188,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-05T13:37:31Z",
+      "side": 1,
+      "message": "This is not needed, as described in instruction selector.",
+      "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "094225fa_07a19ed2",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3193,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-05T13:37:31Z",
+      "side": 1,
+      "message": "pblendw is SSE4_1 instruction.",
+      "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "089561b4_011026c5",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-05T13:37:31Z",
+      "side": 1,
+      "message": "Need DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0)), because OutputSimd128Register() also serves as input for palignr.",
+      "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d02f6a0f_ef300227",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2087,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-05T13:37:31Z",
+      "side": 1,
+      "message": "It seems that when is_swizzle\u003d\u003dtrue, the new TryMatchConcat will not detect concat of the same register, such as [5,6,7,8,9,10,11,12,13,14,15,0,1,2,3,4] ?\n\nWhat\u0027s more, for kIA32S8x16Alignr1, it still needs DefineSameAsFirst when AVX is not enabled.  We should generate:\n    palignr dst, dst, offset (SSE, here dst is also src)\n    vpalignr dst, src, src, offset (AVX)\nMaybe we can reuse kAVXS8x16Alignr2 and kSSES8x16Alignr2 for is_swizzle\u003d\u003dtrue case, by passing the src operand twice?",
+      "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b38674c_303e0c3f",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-05T13:37:31Z",
+      "side": 1,
+      "message": "Here is_swizzle is always false because it has been handled in above code with kIA32S32x4Swizzle.",
+      "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e5f6042_49ec86b7",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2106,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-05T13:37:31Z",
+      "side": 1,
+      "message": "We may set \"no_same_as_first \u003d true\" here.",
+      "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a982791_12bdd5d9",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2116,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-05T13:37:31Z",
+      "side": 1,
+      "message": "if (is_swizzle \u003d\u003d true \u0026\u0026 TryMatchBlend returns true), it means that the indices are [0,1,2,3,4,5,6,7], and output is identical to input0.\nIn current implementation, it should has been handled in line 2095 with kIA32S32x4Swizzle.\n\nSo I guess kIA32S16x8Blend1 is not needed.\nAlso we may handle this special identical case with empty instruction.",
+      "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddc22b78_b9d912c2",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2146,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-05T13:37:31Z",
+      "side": 1,
+      "message": "Sometimes we can use \"g.Use(node-\u003eInputAt(0))\" because we use \"i.InputOperand()\" in code generator. for example kIA32S8x16Shuffle, kIA32S32x4Swizzle,...\nI\u0027m not sure whether \"UseRegister\" will cause inconsistency.",
+      "revId": "ceb025bc19b842f9df23d8e1d8f8906a2750c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
