@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6283e568_1fc3bc5a",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-05T12:07:35Z",
+      "side": 1,
+      "message": "question: Is this friendship still needed? I am totally fine if it is, just wanted to double-check.",
+      "range": {
+        "startLine": 183,
+        "startChar": 15,
+        "endLine": 183,
+        "endChar": 35
+      },
+      "revId": "8967723d3c3012681f825c8b4199619a86d4f9d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "522b8c34_accd6568",
+        "filename": "src/external-reference.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-05T12:07:35Z",
+      "side": 1,
+      "message": "nit: Why this cast? AFAICT the {Heap::builtin_address} should already return {Address}.",
+      "range": {
+        "startLine": 132,
+        "startChar": 6,
+        "endLine": 132,
+        "endChar": 29
+      },
+      "revId": "8967723d3c3012681f825c8b4199619a86d4f9d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
