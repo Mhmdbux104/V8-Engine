@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d41344cb_74b54012",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-06-05T09:40:26Z",
+      "side": 1,
+      "message": "Isn\u0027t that Hash stored/calculated as a smi as well and hence should fit?",
+      "revId": "78ae307760b6b01b689a87a21ac809081d288640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
