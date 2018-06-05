@@ -260,8 +260,6 @@ NativeModuleSerializer::NativeModuleSerializer(Isolate* isolate,
     v8::internal::Code* code = Code::GetCodeFromTargetAddress(pair.first);
     int builtin_index = code->builtin_index();
     DCHECK_GE(builtin_index, 0);
-    // Note that ARM64 can only encode 26 bits in branch immediate instructions.
-    DCHECK_LT(builtin_index, 1 << 26);
     uint32_t tag = static_cast<uint32_t>(builtin_index);
     builtin_lookup_.insert(std::make_pair(pair.second, tag));
   }
@@ -343,6 +341,9 @@ void NativeModuleSerializer::WriteCode(const WasmCode* code, Writer* writer) {
       case RelocInfo::CODE_TARGET: {
         Address orig_target = orig_iter.rinfo()->target_address();
         uint32_t tag = EncodeBuiltin(orig_target);
+        // Note that ARM64 can only encode 26 bits in branch immediate
+        // instructions.
+        DCHECK_LT(tag, 1 << 26);
         SetWasmCalleeTag(iter.rinfo(), tag);
       } break;
       case RelocInfo::WASM_CALL: {
@@ -375,8 +376,16 @@ void NativeModuleSerializer::WriteCode(const WasmCode* code, Writer* writer) {
 }
 
 uint32_t NativeModuleSerializer::EncodeBuiltin(Address address) {
-  DCHECK_EQ(1, builtin_lookup_.count(address));
-  return builtin_lookup_.find(address)->second;
+  auto builtin_iter = builtin_lookup_.find(address);
+  if (builtin_iter != builtin_lookup_.end()) return builtin_iter->second;
+
+  // On platforms without trampolines, just get the builtin id from the Code
+  // object.
+  DCHECK_EQ(0, native_module_->trampolines_.size());
+  v8::internal::Code* code = Code::GetCodeFromTargetAddress(address);
+  int builtin_index = code->builtin_index();
+  DCHECK_GE(builtin_index, 0);
+  return static_cast<uint32_t>(builtin_index);
 }
 
 bool NativeModuleSerializer::Write(Writer* writer) {

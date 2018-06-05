@@ -605,34 +605,31 @@ WasmCode* NativeModule::AddCode(
 }
 
 Address NativeModule::CreateTrampolineTo(Handle<Code> code) {
+  // This check of a constexpr bool either turns into a noop statically, or
+  // makes the code below statically unreachable.
+  CHECK(kNeedsTrampoline);
   Address dest = code->raw_instruction_start();
-  Address ret = dest;
-  if (kNeedsTrampoline) {
-    WasmAssembler wasm_asm(code->GetIsolate());
-    wasm_asm.EmitJumpTrampoline(dest);
-    CodeDesc code_desc;
-    wasm_asm.GetCode(nullptr, &code_desc);
-    Vector<const byte> instructions(code_desc.buffer,
-                                    static_cast<size_t>(code_desc.instr_size));
-    WasmCode* wasm_code = AddOwnedCode(instructions,         // instructions
-                                       nullptr,              // reloc_info
-                                       0,                    // reloc_size
-                                       nullptr,              // source_pos
-                                       0,                    // source_pos_size
-                                       Nothing<uint32_t>(),  // index
-                                       WasmCode::kTrampoline,  // kind
-                                       0,   // constant_pool_offset
-                                       0,   // stack_slots
-                                       0,   // safepoint_table_offset
-                                       0,   // handler_table_offset
-                                       {},  // protected_instructions
-                                       WasmCode::kOther,         // tier
-                                       WasmCode::kFlushICache);  // flush_icache
-    ret = wasm_code->instruction_start();
-  }
-  DCHECK_EQ(0, trampolines_.count(dest));
-  trampolines_.emplace(std::make_pair(dest, ret));
-  return ret;
+  WasmAssembler wasm_asm(code->GetIsolate());
+  wasm_asm.EmitJumpTrampoline(dest);
+  CodeDesc code_desc;
+  wasm_asm.GetCode(nullptr, &code_desc);
+  Vector<const byte> instructions(code_desc.buffer,
+                                  static_cast<size_t>(code_desc.instr_size));
+  WasmCode* wasm_code = AddOwnedCode(instructions,           // instructions
+                                     nullptr,                // reloc_info
+                                     0,                      // reloc_size
+                                     nullptr,                // source_pos
+                                     0,                      // source_pos_size
+                                     Nothing<uint32_t>(),    // index
+                                     WasmCode::kTrampoline,  // kind
+                                     0,   // constant_pool_offset
+                                     0,   // stack_slots
+                                     0,   // safepoint_table_offset
+                                     0,   // handler_table_offset
+                                     {},  // protected_instructions
+                                     WasmCode::kOther,         // tier
+                                     WasmCode::kFlushICache);  // flush_icache
+  return wasm_code->instruction_start();
 }
 
 Address NativeModule::GetLocalAddressFor(Handle<Code> code) {
@@ -642,13 +639,12 @@ Address NativeModule::GetLocalAddressFor(Handle<Code> code) {
   // calls to {CodeStub} or dynamic code). The serializer depends on this.
   DCHECK(code->is_builtin());
 
-  Address index = code->raw_instruction_start();
-  auto trampoline_iter = trampolines_.find(index);
-  if (trampoline_iter == trampolines_.end()) {
-    return CreateTrampolineTo(code);
-  } else {
-    return trampoline_iter->second;
-  }
+  Address code_start = code->raw_instruction_start();
+  if (!kNeedsTrampoline) return code_start;
+
+  Address& trampoline = trampolines_[code_start];
+  if (!trampoline) trampoline = CreateTrampolineTo(code);
+  return trampoline;
 }
 
 Address NativeModule::AllocateForCode(size_t size) {
