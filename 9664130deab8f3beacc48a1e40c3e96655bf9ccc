@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f527d212_be3348f6",
+        "filename": "test/unittests/base/platform/time-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-06-06T05:56:07Z",
+      "side": 1,
+      "message": "// Some systems have low resolution timers. This code makes sure that thread time has progressed by at least one tick.",
+      "revId": "9664130deab8f3beacc48a1e40c3e96655bf9ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecf05ca4_c7109e04",
+        "filename": "test/unittests/base/platform/time-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-06-06T05:56:07Z",
+      "side": 1,
+      "message": "// Limit waiting to 10ms to prevent infinite loops.",
+      "range": {
+        "startLine": 399,
+        "startChar": 25,
+        "endLine": 399,
+        "endChar": 28
+      },
+      "revId": "9664130deab8f3beacc48a1e40c3e96655bf9ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ade9dd9d_5e60c5be",
+        "filename": "test/unittests/base/platform/time-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-06-06T05:56:07Z",
+      "side": 1,
+      "message": "This should be \"\u003d\u003d\", assuming that time is monotonically increasing.",
+      "range": {
+        "startLine": 401,
+        "startChar": 31,
+        "endLine": 401,
+        "endChar": 32
+      },
+      "revId": "9664130deab8f3beacc48a1e40c3e96655bf9ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
