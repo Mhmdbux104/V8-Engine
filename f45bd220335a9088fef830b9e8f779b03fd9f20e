@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "dfb0fd00_f6643c1e",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-06T12:11:46Z",
+      "side": 1,
+      "message": "Friendly ping",
+      "parentUuid": "2ab5f7d0_349df27f",
+      "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a8dffe2_6e9e3606",
         "filename": "src/builtins/data-view.tq",
         "patchSetId": 6
@@ -81,6 +99,24 @@
       "writtenOn": "2018-06-05T15:14:37Z",
       "side": 1,
       "message": "Nit: Space before TODO and period at end here and below.",
+      "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d56e62bd_0ba043a6",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-06T12:11:46Z",
+      "side": 1,
+      "message": "Nit2: keep the whole word \u0027implementation\u0027 and just start a new line ;)",
+      "parentUuid": "5a8dffe2_6e9e3606",
       "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
