@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "512476f6_852e9e1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-06T20:11:58Z",
+      "side": 1,
+      "message": "Bug: chromium:844008",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "ccd2d576ef208de10837c02f91d7f98b418c4355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3878e2e_a643a6f5",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18008,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-06T20:11:58Z",
+      "side": 1,
+      "message": "DerivedHashTable is equivalent to Derived, so this can be changed to\nDCHECK(Derived::IsKey(isolate, *key)) and DerivedHashTable can be removed.\nIf the current function is not static, we can also use this-\u003eIsKey(..)",
+      "range": {
+        "startLine": 18008,
+        "startChar": 9,
+        "endLine": 18008,
+        "endChar": 25
+      },
+      "revId": "ccd2d576ef208de10837c02f91d7f98b418c4355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81f5420c_40cdf8a4",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18010,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-06T20:11:58Z",
+      "side": 1,
+      "message": "How about this-\u003eFindEntry?\n\nThe same for other functions below.",
+      "range": {
+        "startLine": 18010,
+        "startChar": 13,
+        "endLine": 18010,
+        "endChar": 41
+      },
+      "revId": "ccd2d576ef208de10837c02f91d7f98b418c4355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
