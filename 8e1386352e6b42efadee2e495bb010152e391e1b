@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cc3f1c7_dec97ac2",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1187164
+      },
+      "writtenOn": "2018-06-06T15:45:22Z",
+      "side": 1,
+      "message": "I don\u0027t see this in https://github.com/tc39/test262/blob/master/features.txt yet, or in any pull requests to test262 --- are you (or are you coordinating with whoever is) working on the test coverage for this?",
+      "revId": "8e1386352e6b42efadee2e495bb010152e391e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
