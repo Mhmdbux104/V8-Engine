@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77956094_40dcb58b",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-06T10:56:21Z",
+      "side": 1,
+      "message": "https://crbug.com/v8/7808",
+      "revId": "d4a94c6c1518789a6e8d40aa29dc2f919512add7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
