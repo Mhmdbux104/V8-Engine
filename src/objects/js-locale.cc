@@ -43,7 +43,8 @@ Maybe<bool> ExtractStringSetting(Isolate* isolate, Handle<JSReceiver> options,
   // Returns Nothing<bool> on exception.
   Handle<Object> object;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-      isolate, object, JSReceiver::GetProperty(options, str), Nothing<bool>());
+      isolate, object, JSReceiver::GetProperty(isolate, options, str),
+      Nothing<bool>());
 
   if (object->IsString()) {
     v8::String::Utf8Value utf8_string(
