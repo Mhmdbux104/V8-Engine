@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85cb4e1b_38dc3ad6",
+        "filename": "src/heap/heap-controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-06T18:00:49Z",
+      "side": 1,
+      "message": "Let\u0027s turn all these dependencies on the heap into parameters, so that this class is decoupled from the heap.\n\nIt is probably best to do in a separate CL.",
+      "range": {
+        "startLine": 120,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 53
+      },
+      "revId": "f3854e9e0e5d7a89aac2cbcd79e16dbd54129527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7130876e_e42a6dc7",
+        "filename": "src/heap/heap-controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-06T18:00:49Z",
+      "side": 1,
+      "message": "As mentioned above, let\u0027s turn this into a parameter in a separate CL.",
+      "range": {
+        "startLine": 152,
+        "startChar": 14,
+        "endLine": 152,
+        "endChar": 54
+      },
+      "revId": "f3854e9e0e5d7a89aac2cbcd79e16dbd54129527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdf98709_c8bfa841",
+        "filename": "src/heap/heap-controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-06T18:00:49Z",
+      "side": 1,
+      "message": "How about merging this with the \"SetOldGenerationAllocationLimit\" above?",
+      "range": {
+        "startLine": 166,
+        "startChar": 23,
+        "endLine": 166,
+        "endChar": 60
+      },
+      "revId": "f3854e9e0e5d7a89aac2cbcd79e16dbd54129527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6470d050_e639b442",
+        "filename": "src/heap/heap-controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-06T18:00:49Z",
+      "side": 1,
+      "message": "As mentioned above, let\u0027s turn this into a parameter in a separate CL.",
+      "range": {
+        "startLine": 173,
+        "startChar": 11,
+        "endLine": 173,
+        "endChar": 42
+      },
+      "revId": "f3854e9e0e5d7a89aac2cbcd79e16dbd54129527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7b0fe64_84b40169",
+        "filename": "src/heap/heap-controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-06T18:00:49Z",
+      "side": 1,
+      "message": "Let\u0027s keep this function in the Heap class because it accesses many heap functions.",
+      "range": {
+        "startLine": 193,
+        "startChar": 21,
+        "endLine": 193,
+        "endChar": 62
+      },
+      "revId": "f3854e9e0e5d7a89aac2cbcd79e16dbd54129527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea98699f_304bee42",
+        "filename": "src/heap/heap-controller.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-06T18:00:49Z",
+      "side": 1,
+      "message": "Let\u0027s either remove \"Set\" or replace it with \"Compute\". Because the function is not setting the limit anymore.",
+      "range": {
+        "startLine": 23,
+        "startChar": 9,
+        "endLine": 23,
+        "endChar": 40
+      },
+      "revId": "f3854e9e0e5d7a89aac2cbcd79e16dbd54129527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08765e00_e36c42e4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4509,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-06T18:00:49Z",
+      "side": 1,
+      "message": "We need to also delete this in Heap::TearDown.",
+      "range": {
+        "startLine": 4509,
+        "startChar": 1,
+        "endLine": 4509,
+        "endChar": 46
+      },
+      "revId": "f3854e9e0e5d7a89aac2cbcd79e16dbd54129527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
