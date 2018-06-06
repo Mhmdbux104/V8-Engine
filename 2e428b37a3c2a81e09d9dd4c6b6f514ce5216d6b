@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2045439d_e0ca0a99",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-06T09:31:59Z",
+      "side": 0,
+      "message": "Perhaps for a future CL: I think we could move this \u0026 all helper functions to CSA as well, and only leave the fallthrough dispatch cases in ASM. That would be another 100+ LOC saved per architecture :)",
+      "revId": "2e428b37a3c2a81e09d9dd4c6b6f514ce5216d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

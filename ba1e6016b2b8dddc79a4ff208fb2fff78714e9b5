@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "68451658_33281846",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-06T09:31:59Z",
+      "side": 1,
+      "message": "Just thinking out loud.. Could this replace all TailCallStub calls with TFJ targets? See e.g. [0], I think there\u0027s only 4 such callsites overall. And if so, could we then remove the AssemblePopArgumentsAdaptorFrame \u0026 avoid the register lifetime issues https://crbug.com/v8/7449?\n\n[0] https://cs.chromium.org/chromium/src/v8/src/builtins/builtins-array-gen.cc?l\u003d1006\u0026rcl\u003de6c72ebcf1671937656e59a1e4d2a642c52a5374",
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc76ec0c_8e4f1455",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-06T09:31:59Z",
+      "side": 1,
+      "message": "Nit: We should probably reassign to benedikt/jaro. Or check whether CompileLazyDeoptimizedCode is indeed needed or not.",
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42a5f251_fd7ab5b5",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8508,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-06T09:31:59Z",
+      "side": 1,
+      "message": "In objects.h, `value` returns a HeapObject, could we do the same here?",
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d08cccae_d3e245cb",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 2
