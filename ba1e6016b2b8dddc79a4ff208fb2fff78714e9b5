@@ -99,6 +99,30 @@
     },
     {
       "key": {
+        "uuid": "6c35f1a1_239861a1",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-06T09:48:26Z",
+      "side": 1,
+      "message": "We should agree on what descriptor should be used. Any reason not to use BuiltinDescriptor?",
+      "parentUuid": "f35be3a3_14b5adbf",
+      "range": {
+        "startLine": 1257,
+        "startChar": 2,
+        "endLine": 1257,
+        "endChar": 53
+      },
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f1d48b5_3b605339",
         "filename": "src/compiler/code-assembler.h",
         "patchSetId": 2
@@ -138,6 +162,29 @@
         "startChar": 3,
         "endLine": 607,
         "endChar": 18
+      },
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62c265c4_8e90d7b6",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-06T09:48:26Z",
+      "side": 1,
+      "message": "We call it TargetRegister elsewhere.",
+      "range": {
+        "startLine": 614,
+        "startChar": 24,
+        "endLine": 614,
+        "endChar": 40
       },
       "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
