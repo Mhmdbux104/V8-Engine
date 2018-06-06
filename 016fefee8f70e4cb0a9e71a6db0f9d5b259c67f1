@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "5287c3ed_f489fb6d",
+        "filename": "src/base/platform/time.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-06-06T08:07:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "23553fa2_2aea6f05",
+      "range": {
+        "startLine": 95,
+        "startChar": 40,
+        "endLine": 95,
+        "endChar": 51
+      },
+      "revId": "016fefee8f70e4cb0a9e71a6db0f9d5b259c67f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0c98eb2_b8156392",
         "filename": "src/base/platform/time.cc",
         "patchSetId": 2
@@ -91,6 +115,30 @@
       "revId": "016fefee8f70e4cb0a9e71a6db0f9d5b259c67f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d713606_c3bd4bfd",
+        "filename": "src/base/platform/time.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-06-06T08:07:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f0c98eb2_b8156392",
+      "range": {
+        "startLine": 110,
+        "startChar": 17,
+        "endLine": 110,
+        "endChar": 19
+      },
+      "revId": "016fefee8f70e4cb0a9e71a6db0f9d5b259c67f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "e0944a12_b4fff771",
+        "filename": "src/base/platform/time.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-06-06T08:07:19Z",
+      "side": 1,
+      "message": "It might happen that the thread gets interrupted and we measure delta \u003e 1. We want to make sure that the reason why delta \u003e 1 is because of low resolution timer, and not because of thread being interrupted.\n\nIn a typical case on a high resolution system, this loop should execute one time only. On a low resolution system, this loop will execute for 100ms.",
+      "parentUuid": "e17b4e2a_364d20ee",
+      "range": {
+        "startLine": 111,
+        "startChar": 11,
+        "endLine": 111,
+        "endChar": 16
+      },
+      "revId": "016fefee8f70e4cb0a9e71a6db0f9d5b259c67f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "264b6025_44973be6",
         "filename": "src/base/platform/time.cc",
         "patchSetId": 2
@@ -128,6 +200,30 @@
       "writtenOn": "2018-06-06T06:08:15Z",
       "side": 1,
       "message": "Rewrite as\n#if ...\n  static bool is_high_resolution \u003d \n      IsHighResolutionTimer(CLOCK_MONOTONIC) ? kHighResolution : kLowResolution;\n  return is_high_resolution;\n#else",
+      "range": {
+        "startLine": 766,
+        "startChar": 6,
+        "endLine": 766,
+        "endChar": 22
+      },
+      "revId": "016fefee8f70e4cb0a9e71a6db0f9d5b259c67f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17578361_bf6e8e7e",
+        "filename": "src/base/platform/time.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-06-06T08:07:19Z",
+      "side": 1,
+      "message": "genius! the global variable was the most awkward part, this looks much better now.",
+      "parentUuid": "264b6025_44973be6",
       "range": {
         "startLine": 766,
         "startChar": 6,
