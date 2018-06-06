@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d08cccae_d3e245cb",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2461,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-06T09:17:25Z",
+      "side": 1,
+      "message": "nit: \"[...] to the given [...]\"",
+      "range": {
+        "startLine": 2461,
+        "startChar": 65,
+        "endLine": 2461,
+        "endChar": 73
+      },
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f35be3a3_14b5adbf",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-06T09:17:25Z",
+      "side": 1,
+      "message": "nit: Lets preserve the comment from the other file about why the construct trampoline descriptor is used ...\n\n  // Use the ConstructTrampolineDescriptor because it passes new.target too in\n  // case this is called during construct.",
+      "range": {
+        "startLine": 1257,
+        "startChar": 2,
+        "endLine": 1257,
+        "endChar": 53
+      },
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f1d48b5_3b605339",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-06T09:17:25Z",
+      "side": 1,
+      "message": "nit: Please add a sentence that specifically notes that no arguments adaptation is going on here. This tail call can only be used after arguments adaptation has been performed already.",
+      "range": {
+        "startLine": 1049,
+        "startChar": 0,
+        "endLine": 1052,
+        "endChar": 59
+      },
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b1ea087_5cfd8597",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-06T09:17:25Z",
+      "side": 1,
+      "message": "nit: Does not apply to \"DeserializeLazy\" (yet) I think?",
+      "range": {
+        "startLine": 607,
+        "startChar": 3,
+        "endLine": 607,
+        "endChar": 18
+      },
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
