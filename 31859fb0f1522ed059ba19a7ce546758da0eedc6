@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "087b3e28_708e525f",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8415,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-06T08:33:41Z",
+      "side": 1,
+      "message": "nit: closure is a JSFunction (you\u0027re using JSFunction::kFeedbackCellOffset below) so you can use SloppyTNode\u003cJSFunction\u003e",
+      "revId": "31859fb0f1522ed059ba19a7ce546758da0eedc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1d4823c_ce89190d",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8417,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-06T08:33:41Z",
+      "side": 1,
+      "message": "Given that you touched this method you might just type this as well :)\n\n  TNode\u003cFeedbackCell\u003e cell \u003d ...;",
+      "revId": "31859fb0f1522ed059ba19a7ce546758da0eedc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f5588a5_0f0db235",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8424,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-06T08:33:41Z",
+      "side": 1,
+      "message": "Same here, I think:\n\n  TNode\u003cJSFunction\u003e function \u003d CAST(...);",
+      "revId": "31859fb0f1522ed059ba19a7ce546758da0eedc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "227f8ea7_f4ff0687",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3197,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-06T08:33:41Z",
+      "side": 1,
+      "message": "I think it would make more sense to just type a single file vs. the a function + all its callers. Eventually we will end up with typed code everywhere. Hence, spreading SloppyTNode should be avoided if possible.",
+      "revId": "31859fb0f1522ed059ba19a7ce546758da0eedc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aa9ed22_6b8da38d",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-06T08:33:41Z",
+      "side": 1,
+      "message": "nit, type here as well:\n\n  TNode\u003cJSFunction\u003e function \u003d CAST(...);",
+      "revId": "31859fb0f1522ed059ba19a7ce546758da0eedc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5352d9d9_210a4e4a",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-06T08:33:41Z",
+      "side": 1,
+      "message": "let\u0027s stick with the existing style here:\n\n  compiler::SloppyTnode\u003c...\u003e",
+      "revId": "31859fb0f1522ed059ba19a7ce546758da0eedc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
