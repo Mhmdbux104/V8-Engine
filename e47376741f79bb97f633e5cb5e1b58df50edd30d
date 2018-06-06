@@ -16,6 +16,24 @@
       "revId": "e47376741f79bb97f633e5cb5e1b58df50edd30d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9450255_d0d8da9e",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-06T17:30:45Z",
+      "side": 1,
+      "message": "Ouch! Good to know ;)",
+      "parentUuid": "9bee3b96_24c5c908",
+      "revId": "e47376741f79bb97f633e5cb5e1b58df50edd30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
