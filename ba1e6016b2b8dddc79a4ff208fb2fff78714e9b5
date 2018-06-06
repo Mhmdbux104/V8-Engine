@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "172b96f9_63ed9898",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8508,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-06T10:44:42Z",
+      "side": 1,
+      "message": "Both of those are HeapObjects though - unless this can ever return a non-heap object I\u0027d vote for picking the most specific return type.",
+      "parentUuid": "55f336ce_04efd568",
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d08cccae_d3e245cb",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 2
