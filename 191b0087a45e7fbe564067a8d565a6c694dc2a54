@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c007cd94_d87bfa3e",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-06T13:17:03Z",
+      "side": 1,
+      "message": "question: If the callabillity of a function is unknown, then I assume this will also report \"false\". Could this be misleading and make users believe that the underlying value is guaranteed non-callable? I am not sure how to best deal with this tri-state of boolean predicates.",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 18
+      },
+      "revId": "191b0087a45e7fbe564067a8d565a6c694dc2a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f77c5685_42a25b7a",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-06T13:17:03Z",
+      "side": 1,
+      "message": "question: I assume eventually this method can \"fail\" at delivering information about a particular map. How will this be communication? Will it return a HeapReferenceType with all values set to \"unknown\"?",
+      "range": {
+        "startLine": 46,
+        "startChar": 20,
+        "endLine": 46,
+        "endChar": 44
+      },
+      "revId": "191b0087a45e7fbe564067a8d565a6c694dc2a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c1bc03c_b4801150",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-06T13:17:03Z",
+      "side": 1,
+      "message": "question: Is this field still needed?",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "191b0087a45e7fbe564067a8d565a6c694dc2a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
