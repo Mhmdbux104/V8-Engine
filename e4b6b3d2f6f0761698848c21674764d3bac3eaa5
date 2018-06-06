@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55a433ac_f1ce29fa",
+        "filename": "test/mjsunit/harmony/symbol-description.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-06T18:07:56Z",
+      "side": 1,
+      "message": "nit: I think it\u0027s clearer to just assert for undefined rather than a ToBoolean here.",
+      "range": {
+        "startLine": 10,
+        "startChar": 14,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "e4b6b3d2f6f0761698848c21674764d3bac3eaa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "223e30ed_8b659ee8",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-06T18:07:56Z",
+      "side": 1,
+      "message": "this needs to be removed for now, we can add it back in when we roll in the new test262 tests",
+      "revId": "e4b6b3d2f6f0761698848c21674764d3bac3eaa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
