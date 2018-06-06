@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "38d4544a_e34fdaa8",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-06T09:54:11Z",
+      "side": 1,
+      "message": "Just remove the comment.",
+      "parentUuid": "dc76ec0c_8e4f1455",
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42a5f251_fd7ab5b5",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 2
