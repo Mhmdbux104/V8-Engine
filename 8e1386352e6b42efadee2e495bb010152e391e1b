@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9a3fe45a_23548fb1",
+        "filename": "test/mjsunit/harmony/symbol-description.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-06T16:20:34Z",
+      "side": 1,
+      "message": "Also test object wrappers - Object(Symbol(\u0027foo\u0027)) and Object(Symbol())",
+      "parentUuid": "6bea77c9_d15f875d",
+      "revId": "8e1386352e6b42efadee2e495bb010152e391e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3cc3f1c7_dec97ac2",
         "filename": "test/test262/testcfg.py",
         "patchSetId": 3
