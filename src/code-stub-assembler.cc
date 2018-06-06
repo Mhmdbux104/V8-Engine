@@ -16,6 +16,8 @@ namespace internal {
 using compiler::Node;
 template <class T>
 using TNode = compiler::TNode<T>;
+template <class T>
+using SloppyTNode = compiler::SloppyTNode<T>;
 
 CodeStubAssembler::CodeStubAssembler(compiler::CodeAssemblerState* state)
     : compiler::CodeAssembler(state) {
@@ -8409,14 +8411,15 @@ TNode<BoolT> CodeStubAssembler::IsOffsetInBounds(SloppyTNode<IntPtrT> offset,
   return IntPtrLessThanOrEqual(offset, last_offset);
 }
 
-Node* CodeStubAssembler::LoadFeedbackVector(Node* closure) {
+SloppyTNode<FeedbackVector> CodeStubAssembler::LoadFeedbackVector(
+    SloppyTNode<HeapObject> closure) {
   Node* feedback_cell =
       LoadObjectField(closure, JSFunction::kFeedbackCellOffset);
   CSA_ASSERT(this, IsFeedbackCell(feedback_cell));
-  return LoadObjectField(feedback_cell, FeedbackCell::kValueOffset);
+  return CAST(LoadObjectField(feedback_cell, FeedbackCell::kValueOffset));
 }
 
-Node* CodeStubAssembler::LoadFeedbackVectorForStub() {
+SloppyTNode<FeedbackVector> CodeStubAssembler::LoadFeedbackVectorForStub() {
   Node* function =
       LoadFromParentFrame(JavaScriptFrameConstants::kFunctionOffset);
   return LoadFeedbackVector(function);
