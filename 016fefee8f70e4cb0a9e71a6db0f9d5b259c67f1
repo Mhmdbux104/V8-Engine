@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3af9e2ae_65a0965b",
+        "filename": "src/base/platform/time.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-06-06T06:08:15Z",
+      "side": 1,
+      "message": "No need for that enum (see below).",
+      "range": {
+        "startLine": 90,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 20
+      },
+      "revId": "016fefee8f70e4cb0a9e71a6db0f9d5b259c67f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aca86e5_02d91159",
+        "filename": "src/base/platform/time.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-06-06T06:08:15Z",
+      "side": 1,
+      "message": "Move to TimeTicks::IsHighResolution() (see below).",
+      "range": {
+        "startLine": 92,
+        "startChar": 12,
+        "endLine": 92,
+        "endChar": 27
+      },
+      "revId": "016fefee8f70e4cb0a9e71a6db0f9d5b259c67f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23553fa2_2aea6f05",
+        "filename": "src/base/platform/time.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-06-06T06:08:15Z",
+      "side": 1,
+      "message": "80 characters column size",
+      "range": {
+        "startLine": 95,
+        "startChar": 40,
+        "endLine": 95,
+        "endChar": 51
+      },
+      "revId": "016fefee8f70e4cb0a9e71a6db0f9d5b259c67f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0c98eb2_b8156392",
+        "filename": "src/base/platform/time.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-06-06T06:08:15Z",
+      "side": 1,
+      "message": "This should be \"\u003d\u003d\", no? Why would time go backwards?",
+      "range": {
+        "startLine": 110,
+        "startChar": 17,
+        "endLine": 110,
+        "endChar": 19
+      },
+      "revId": "016fefee8f70e4cb0a9e71a6db0f9d5b259c67f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e17b4e2a_364d20ee",
+        "filename": "src/base/platform/time.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-06-06T06:08:15Z",
+      "side": 1,
+      "message": "Why do we need to try again? Shouldn\u0027t a high resolution time always have delta of \u003c\u003d1?",
+      "range": {
+        "startLine": 111,
+        "startChar": 11,
+        "endLine": 111,
+        "endChar": 16
+      },
+      "revId": "016fefee8f70e4cb0a9e71a6db0f9d5b259c67f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "264b6025_44973be6",
+        "filename": "src/base/platform/time.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-06-06T06:08:15Z",
+      "side": 1,
+      "message": "Rewrite as\n#if ...\n  static bool is_high_resolution \u003d \n      IsHighResolutionTimer(CLOCK_MONOTONIC) ? kHighResolution : kLowResolution;\n  return is_high_resolution;\n#else",
+      "range": {
+        "startLine": 766,
+        "startChar": 6,
+        "endLine": 766,
+        "endChar": 22
+      },
+      "revId": "016fefee8f70e4cb0a9e71a6db0f9d5b259c67f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
