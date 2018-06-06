@@ -626,22 +626,31 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       frame_access_state()->ClearSPDelta();
       break;
     }
-    case kArchCallWasmFunction: {
-      if (arch_opcode == kArchTailCallCodeObjectFromJSFunction) {
-        AssemblePopArgumentsAdaptorFrame(kJavaScriptCallArgCountRegister,
-                                         i.TempRegister(0), i.TempRegister(1),
-                                         i.TempRegister(2));
-      }
+    case kArchCallWasmFunction:
+    case kArchTailCallWasm: {
       if (instr->InputAt(0)->IsImmediate()) {
         Constant constant = i.ToConstant(instr->InputAt(0));
         Address wasm_code = static_cast<Address>(constant.ToInt64());
-        __ Call(wasm_code, constant.rmode());
+        if (arch_opcode == kArchCallWasmFunction) {
+          __ Call(wasm_code, constant.rmode());
+        } else {
+          __ Jump(wasm_code, constant.rmode());
+        }
       } else {
         __ daddiu(kScratchReg, i.InputRegister(0), 0);
-        __ Call(kScratchReg);
+        if (arch_opcode == kArchCallWasmFunction) {
+          __ Call(kScratchReg);
+        } else {
+          __ Jump(kScratchReg);
+        }
       }
-      RecordCallPosition(instr);
+      if (arch_opcode == kArchCallWasmFunction) {
+        RecordCallPosition(instr);
+      }
       frame_access_state()->ClearSPDelta();
+      if (arch_opcode == kArchTailCallWasm) {
+        frame_access_state()->SetFrameAccessToDefault();
+      }
       break;
     }
     case kArchTailCallCodeObjectFromJSFunction:
@@ -656,19 +665,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       } else {
         __ daddiu(kScratchReg, i.InputRegister(0),
                   Code::kHeaderSize - kHeapObjectTag);
-        __ Jump(kScratchReg);
-      }
-      frame_access_state()->ClearSPDelta();
-      frame_access_state()->SetFrameAccessToDefault();
-      break;
-    }
-    case kArchTailCallWasm: {
-      if (instr->InputAt(0)->IsImmediate()) {
-        Constant constant = i.ToConstant(instr->InputAt(0));
-        Address wasm_code = static_cast<Address>(constant.ToInt64());
-        __ Jump(wasm_code, constant.rmode());
-      } else {
-        __ daddiu(kScratchReg, i.InputRegister(0), 0);
         __ Jump(kScratchReg);
       }
       frame_access_state()->ClearSPDelta();
