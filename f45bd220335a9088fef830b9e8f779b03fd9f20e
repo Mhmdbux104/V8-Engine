@@ -248,6 +248,24 @@
     },
     {
       "key": {
+        "uuid": "c51cfc50_e69db7cf",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-06T12:32:29Z",
+      "side": 1,
+      "message": "Discussed offline, looks good now!",
+      "parentUuid": "01b82de4_a3e63430",
+      "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7157a73_daa91907",
         "filename": "src/builtins/data-view.tq",
         "patchSetId": 6
