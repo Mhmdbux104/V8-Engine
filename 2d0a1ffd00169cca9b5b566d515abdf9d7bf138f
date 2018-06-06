@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7951a62_dac52180",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-06T11:55:27Z",
+      "side": 1,
+      "message": "nit: \"[...] not guarded [...]\"?",
+      "range": {
+        "startLine": 11,
+        "startChar": 58,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "2d0a1ffd00169cca9b5b566d515abdf9d7bf138f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb9c24f9_15111763",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-06T11:55:27Z",
+      "side": 1,
+      "message": "We could land this CL with the flag disabled by default and then have a separate CL just enabling this flag. This makes it easier to mechanically revert the enabling and reduces the risk of this entire CL being reverted.",
+      "range": {
+        "startLine": 602,
+        "startChar": 40,
+        "endLine": 602,
+        "endChar": 44
+      },
+      "revId": "2d0a1ffd00169cca9b5b566d515abdf9d7bf138f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86344191_c27b8664",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-06T11:55:27Z",
+      "side": 1,
+      "message": "nit: Please move this into {NativeModule::runtime_stub}, this seems to have been lost by a recent refactoring.",
+      "range": {
+        "startLine": 610,
+        "startChar": 6,
+        "endLine": 610,
+        "endChar": 27
+      },
+      "revId": "2d0a1ffd00169cca9b5b566d515abdf9d7bf138f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa1380cc_4f588965",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-06T11:55:27Z",
+      "side": 1,
+      "message": "nit: What does \"try_enable_full_guard_regions\" refer to? Is this an outdated version of the comment?",
+      "range": {
+        "startLine": 139,
+        "startChar": 3,
+        "endLine": 139,
+        "endChar": 32
+      },
+      "revId": "2d0a1ffd00169cca9b5b566d515abdf9d7bf138f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
