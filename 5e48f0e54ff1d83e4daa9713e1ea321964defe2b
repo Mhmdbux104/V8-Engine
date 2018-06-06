@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d539fa48_c1c9e5da",
+        "filename": "tools/parse-processor.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-06T11:05:50Z",
+      "side": 1,
+      "message": "gee you don\u0027t know all the JavaScript magicness? :D\n\n\u003d\u003e __proto__:null forces a dict-mode literal, so I don\u0027t end up wasting precious IC cycles in the lookup further down.\n\nLet me add a comment to clarify this.",
+      "parentUuid": "8f3510f7_9420fea2",
+      "range": {
+        "startLine": 691,
+        "startChar": 6,
+        "endLine": 691,
+        "endChar": 21
+      },
+      "revId": "5e48f0e54ff1d83e4daa9713e1ea321964defe2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "131a5507_2018c398",
         "filename": "tools/parse-processor.js",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "5e48f0e54ff1d83e4daa9713e1ea321964defe2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2af0df9_c2d70d79",
+        "filename": "tools/parse-processor.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-06T11:05:50Z",
+      "side": 1,
+      "message": "ah yup, going to remove this.",
+      "parentUuid": "131a5507_2018c398",
+      "range": {
+        "startLine": 823,
+        "startChar": 0,
+        "endLine": 827,
+        "endChar": 5
+      },
+      "revId": "5e48f0e54ff1d83e4daa9713e1ea321964defe2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
