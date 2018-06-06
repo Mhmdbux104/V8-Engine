@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "31f1a27d_20991b7c",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-06-06T12:16:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34497225_b8d30907",
+      "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cc049b7_e7590e06",
         "filename": "src/builtins/data-view.tq",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "49187579_6ba7069d",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-06-06T12:16:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cc049b7_e7590e06",
+      "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2adedb9f_b77f8f2b",
         "filename": "src/builtins/data-view.tq",
         "patchSetId": 6
@@ -50,6 +86,24 @@
       "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b344b876_f2b13481",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-06-06T12:16:11Z",
+      "side": 1,
+      "message": "It wasn\u0027t when I wrote the code, it is now :)",
+      "parentUuid": "2adedb9f_b77f8f2b",
+      "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "da3bafb2_1220214a",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-06-06T12:16:11Z",
+      "side": 1,
+      "message": "It used to be is_little_endian.\nWe changed it after discussion with Michael on this because there\u0027s two endianness settings that can change, the requested one (this variable) and the architecture, and we felt it was clearer this way.",
+      "parentUuid": "2ab5f7d0_349df27f",
+      "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a8dffe2_6e9e3606",
         "filename": "src/builtins/data-view.tq",
         "patchSetId": 6
@@ -123,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "8c5c1eda_155f9d53",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-06-06T12:16:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a8dffe2_6e9e3606",
+      "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d2fe4e7_1159e1b4",
         "filename": "src/builtins/data-view.tq",
         "patchSetId": 6
@@ -134,6 +224,24 @@
       "writtenOn": "2018-06-05T15:14:37Z",
       "side": 1,
       "message": "Instead of doing this at runtime through a dispatch table, why not just grab the element size at compile time? We already have the compile-time elements kind.\n\nThen you could also revert the GetDataViewElementSize/GetTypedArrayElementSize changes.",
+      "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01b82de4_a3e63430",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-06-06T12:16:11Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand what you mean by this, could you elaborate a bit more? Thanks :)",
+      "parentUuid": "1d2fe4e7_1159e1b4",
       "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -157,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "f5385b00_554b5281",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-06-06T12:16:11Z",
+      "side": 1,
+      "message": "I tried like that at first, but there was also a lot of boilerplate (I need to have the KindForType functions recoded here because I can\u0027t use code from another Torque file), we finally decided against it (see Jaro\u0027s comments on the first patch set).",
+      "parentUuid": "b7157a73_daa91907",
+      "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9726270_38678f00",
         "filename": "src/builtins/data-view.tq",
         "patchSetId": 6
@@ -171,6 +297,24 @@
       "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dee6783_f066f0d9",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-06-06T12:16:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9726270_38678f00",
+      "revId": "f45bd220335a9088fef830b9e8f779b03fd9f20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
