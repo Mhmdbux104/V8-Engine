@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f8ff0325_fb333dc1",
+        "filename": "test/mjsunit/harmony/symbol-description.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2018-06-06T17:11:01Z",
+      "side": 1,
+      "message": "Thanks for the review, tests added",
+      "parentUuid": "9a3fe45a_23548fb1",
+      "revId": "8e1386352e6b42efadee2e495bb010152e391e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3cc3f1c7_dec97ac2",
         "filename": "test/test262/testcfg.py",
         "patchSetId": 3
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Yeah, we shouldn\u0027t add this here yet as there are no test262 tests.\n\nI commented here: https://github.com/tc39/proposal-Symbol-description/issues/5 to see if Michael wants to take on writing the tests.",
       "parentUuid": "3cc3f1c7_dec97ac2",
+      "revId": "8e1386352e6b42efadee2e495bb010152e391e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e9ba44a_3b7d8a06",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2018-06-06T17:11:01Z",
+      "side": 1,
+      "message": "I\u0027d be happy to work on the tests as well",
+      "parentUuid": "bbff2945_da064110",
       "revId": "8e1386352e6b42efadee2e495bb010152e391e1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
