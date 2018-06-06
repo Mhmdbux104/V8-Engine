@@ -2458,8 +2458,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   TNode<Code> LoadBuiltin(TNode<Smi> builtin_id);
 
   // Figure out the SFI's code object using its data field.
-  // If |if_compile_lazy| is provided then the execution will go to the given
-  // label in case of an CompileLazy code object.
+  // If |if_compile_lazy| is provided then the execution will go to given label
+  // in case of an CompileLazy code object.
   TNode<Code> GetSharedFunctionInfoCode(
       SloppyTNode<SharedFunctionInfo> shared_info,
       Label* if_compile_lazy = nullptr);

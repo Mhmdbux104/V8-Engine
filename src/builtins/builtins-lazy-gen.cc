@@ -154,13 +154,55 @@ TF_BUILTIN(CompileLazy, LazyBuiltinsAssembler) {
   CompileLazy(function);
 }
 
+// TODO(jupvfranco): investigate whether there is any case where the CompileLazy
+// builtin does not set the code field in the JS function. If there isn't then
+// we do not need this builtin and can jump directly to CompileLazy.
 TF_BUILTIN(CompileLazyDeoptimizedCode, LazyBuiltinsAssembler) {
   TNode<JSFunction> function = CAST(Parameter(Descriptor::kFunction));
 
   // Set the code slot inside the JSFunction to CompileLazy.
   TNode<Code> code = HeapConstant(BUILTIN_CODE(isolate(), CompileLazy));
   StoreObjectField(function, JSFunction::kCodeOffset, code);
+
+  CompileLazy(function);
+}
+
+// Lazy deserialization design doc: http://goo.gl/dxkYDZ.
+TF_BUILTIN(DeserializeLazy, LazyBuiltinsAssembler) {
+  Label deserialize_in_runtime(this, Label::kDeferred);
+
+  TNode<JSFunction> function = CAST(Parameter(Descriptor::kFunction));
+
+  // Load the builtin id for lazy deserialization from SharedFunctionInfo.
+  TNode<SharedFunctionInfo> shared =
+      CAST(LoadObjectField(function, JSFunction::kSharedFunctionInfoOffset));
+
+  TNode<Smi> sfi_data =
+      CAST(LoadObjectField(shared, SharedFunctionInfo::kFunctionDataOffset));
+
+  // The builtin may already have been deserialized. If that is the case, it is
+  // stored in the builtins table, and we can copy to correct code object to
+  // both the shared function info and function without calling into runtime.
+  //
+  // Otherwise, we need to call into runtime to deserialize.
+
+  TNode<Code> code = LoadBuiltin(sfi_data);
+
+  // Check if the loaded code object has already been deserialized. This is
+  // the case iff it does not equal DeserializeLazy.
+  GotoIf(
+      WordEqual(code, HeapConstant(BUILTIN_CODE(isolate(), DeserializeLazy))),
+      &deserialize_in_runtime);
+
+  // If we've reached this spot, the target builtin has been deserialized and
+  // we simply need to copy it over to the target function.
+  StoreObjectField(function, JSFunction::kCodeOffset, code);
+
+  // All copying is done. Jump to the deserialized code object.
   GenerateTailCallToJSCode(code, function);
+
+  BIND(&deserialize_in_runtime);
+  { GenerateTailCallToReturnedCode(Runtime::kDeserializeLazy, function); }
 }
 
 }  // namespace internal
