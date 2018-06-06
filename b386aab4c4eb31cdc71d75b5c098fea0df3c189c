@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eaae9e7a_97c23c81",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-06T13:12:28Z",
+      "side": 1,
+      "message": "nit: The elipsis \", ...\" is not needed here.",
+      "revId": "b386aab4c4eb31cdc71d75b5c098fea0df3c189c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f164b5a_cec8b5a4",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-06T13:12:28Z",
+      "side": 1,
+      "message": "nit: I would prefer to avoid recursive macros here. The code would be shorter and simpler without them.",
+      "revId": "b386aab4c4eb31cdc71d75b5c098fea0df3c189c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
