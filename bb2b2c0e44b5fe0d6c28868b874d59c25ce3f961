@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cadb069b_7ba36fbc",
+        "filename": "src/base/platform/time.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-06-06T08:13:43Z",
+      "side": 1,
+      "message": "IIUC, this write can be dropped.",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 7
+      },
+      "revId": "bb2b2c0e44b5fe0d6c28868b874d59c25ce3f961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e320bac_bcfdf5ac",
+        "filename": "src/base/platform/time.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-06-06T08:13:43Z",
+      "side": 1,
+      "message": "Can we rewrite the inner loop this way:\n  do {\n    delta \u003d ClockNow(clk_id)-start;\n  } while (delta \u003d\u003d 0);",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 6
+      },
+      "revId": "bb2b2c0e44b5fe0d6c28868b874d59c25ce3f961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
