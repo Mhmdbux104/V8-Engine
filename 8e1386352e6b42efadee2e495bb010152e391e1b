@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "6bea77c9_d15f875d",
+        "filename": "test/mjsunit/harmony/symbol-description.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-06T15:56:12Z",
+      "side": 1,
+      "message": "Can you add more tests:\n * symbols that don\u0027t have a description\n * Proxy being used as a receiver\n * Smi being used as a receiver\n * String being used as a receiver\n * JSObject being as a receiver",
+      "revId": "8e1386352e6b42efadee2e495bb010152e391e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3cc3f1c7_dec97ac2",
         "filename": "test/test262/testcfg.py",
         "patchSetId": 3
@@ -13,6 +30,24 @@
       "writtenOn": "2018-06-06T15:45:22Z",
       "side": 1,
       "message": "I don\u0027t see this in https://github.com/tc39/test262/blob/master/features.txt yet, or in any pull requests to test262 --- are you (or are you coordinating with whoever is) working on the test coverage for this?",
+      "revId": "8e1386352e6b42efadee2e495bb010152e391e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbff2945_da064110",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-06T15:56:12Z",
+      "side": 1,
+      "message": "Yeah, we shouldn\u0027t add this here yet as there are no test262 tests.\n\nI commented here: https://github.com/tc39/proposal-Symbol-description/issues/5 to see if Michael wants to take on writing the tests.",
+      "parentUuid": "3cc3f1c7_dec97ac2",
       "revId": "8e1386352e6b42efadee2e495bb010152e391e1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
