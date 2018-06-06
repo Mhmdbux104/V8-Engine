@@ -607,6 +607,7 @@ WasmCode* NativeModule::AddCode(
       DCHECK_LT(stub_call_tag, WasmCode::kRuntimeStubCount);
       WasmCode* code =
           runtime_stub(static_cast<WasmCode::RuntimeStubId>(stub_call_tag));
+      DCHECK_NOT_NULL(code);
       it.rinfo()->set_wasm_stub_call_address(code->instruction_start(),
                                              SKIP_ICACHE_FLUSH);
     } else if (RelocInfo::IsCodeTarget(mode)) {
