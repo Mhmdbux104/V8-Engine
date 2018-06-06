@@ -4741,8 +4741,11 @@ bool Heap::SetUp() {
   if (array_sort_random_seed == 0) {
     array_sort_random_seed = isolate()->random_number_generator()->NextInt();
   }
-  // Cut the seed to valid Smi range.
-  array_sort_random_seed &= ((static_cast<intptr_t>(1) << kSmiShiftSize) - 1);
+  // The RNG uses 30 bits regardless of platform. Cut the seed down to that
+  // range.
+  const int kArraySortRandomStateSize = 30;
+  array_sort_random_seed &=
+      ((static_cast<intptr_t>(1) << kArraySortRandomStateSize) - 1);
   set_array_sort_random_state(Smi::FromInt(array_sort_random_seed));
 
   for (int i = 0; i < static_cast<int>(v8::Isolate::kUseCounterFeatureCount);
