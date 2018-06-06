@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bee3b96_24c5c908",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-06T10:26:33Z",
+      "side": 1,
+      "message": "Nit: scratch1 is no more",
+      "revId": "e47376741f79bb97f633e5cb5e1b58df50edd30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
