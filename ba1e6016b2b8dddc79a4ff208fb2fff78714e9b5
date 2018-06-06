@@ -141,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "cdd62570_0b5c0d08",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-06T10:17:58Z",
+      "side": 1,
+      "message": "If sticking with ConstructTrampolineDescriptor, should we rename it? Seems a bit confusing otherwise.",
+      "parentUuid": "6c35f1a1_239861a1",
+      "range": {
+        "startLine": 1257,
+        "startChar": 2,
+        "endLine": 1257,
+        "endChar": 53
+      },
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f1d48b5_3b605339",
         "filename": "src/compiler/code-assembler.h",
         "patchSetId": 2
