@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9c4096a_386c4cc8",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8414,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-06-06T10:53:31Z",
+      "side": 1,
+      "message": "throughout: why not return a TNode?",
+      "range": {
+        "startLine": 8414,
+        "startChar": 0,
+        "endLine": 8414,
+        "endChar": 11
+      },
+      "revId": "f2cc3e1ea707c6a8d5252994060987d11453efb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
