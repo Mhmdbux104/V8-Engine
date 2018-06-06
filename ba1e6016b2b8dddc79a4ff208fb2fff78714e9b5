@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d2027149_58f49e17",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-06T10:39:54Z",
+      "side": 1,
+      "message": "I\u0027m afraid we can\u0027t. \n1) TailCallJSCode() will work only for builtins with stub calling convention otherwise TF will tear down all the JS arguments from the stack. \n2) Probably we can\u0027t turn those stubs to TFC because then we will not see those builtins in JS exception stack traces.\n\nAs for AssemblePopArgumentsAdaptorFrame, I think this is a left-over from the proper tail calls support and we can drop it.",
+      "parentUuid": "68451658_33281846",
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc76ec0c_8e4f1455",
         "filename": "src/builtins/builtins-lazy-gen.cc",
         "patchSetId": 2
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "bf020df3_e77dac30",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-06T10:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc76ec0c_8e4f1455",
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42a5f251_fd7ab5b5",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 2
@@ -65,6 +101,24 @@
       "writtenOn": "2018-06-06T09:31:59Z",
       "side": 1,
       "message": "In objects.h, `value` returns a HeapObject, could we do the same here?",
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55f336ce_04efd568",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8508,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-06T10:39:54Z",
+      "side": 1,
+      "message": "The result can be Undefined or FeedbackVector and we have do checking \u0026 casting outside anyway... I think it\u0027s fine to leave it as an \u003cObject\u003e.",
+      "parentUuid": "42a5f251_fd7ab5b5",
       "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -91,6 +145,30 @@
       "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37b4b366_29ebddd3",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2461,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-06T10:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d08cccae_d3e245cb",
+      "range": {
+        "startLine": 2461,
+        "startChar": 65,
+        "endLine": 2461,
+        "endChar": 73
+      },
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -165,6 +243,30 @@
     },
     {
       "key": {
+        "uuid": "fcb25da6_9438aebc",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-06T10:39:54Z",
+      "side": 1,
+      "message": "Let\u0027s do the interface descriptor cleanup in a follow-up CL.\nBuiltinDescriptor magic is an incoming descriptor for TFJ stubs and we ConstructTrampolineDescriptor will not work there.\nHowever, we can use both as an outgoing descriptors for JS calls.\n\nI added a comment here.",
+      "parentUuid": "f35be3a3_14b5adbf",
+      "range": {
+        "startLine": 1257,
+        "startChar": 2,
+        "endLine": 1257,
+        "endChar": 53
+      },
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f1d48b5_3b605339",
         "filename": "src/compiler/code-assembler.h",
         "patchSetId": 2
@@ -185,6 +287,30 @@
       "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e4aa42e_4ed5aba0",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-06T10:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f1d48b5_3b605339",
+      "range": {
+        "startLine": 1049,
+        "startChar": 0,
+        "endLine": 1052,
+        "endChar": 59
+      },
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -211,6 +337,30 @@
     },
     {
       "key": {
+        "uuid": "ca72020a_12a94749",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-06T10:39:54Z",
+      "side": 1,
+      "message": "DeserializeLazy is already ported: https://chromium-review.googlesource.com/c/v8/v8/+/1087460 ))",
+      "parentUuid": "0b1ea087_5cfd8597",
+      "range": {
+        "startLine": 607,
+        "startChar": 3,
+        "endLine": 607,
+        "endChar": 18
+      },
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62c265c4_8e90d7b6",
         "filename": "src/interface-descriptors.h",
         "patchSetId": 2
@@ -222,6 +372,30 @@
       "writtenOn": "2018-06-06T09:48:26Z",
       "side": 1,
       "message": "We call it TargetRegister elsewhere.",
+      "range": {
+        "startLine": 614,
+        "startChar": 24,
+        "endLine": 614,
+        "endChar": 40
+      },
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47cb9e00_9d63f757",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-06T10:39:54Z",
+      "side": 1,
+      "message": "I just followed the parameter names in the enum. Let me do the interface descriptor cleanup in a follow-up CL.",
+      "parentUuid": "62c265c4_8e90d7b6",
       "range": {
         "startLine": 614,
         "startChar": 24,
