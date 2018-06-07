@@ -101,17 +101,14 @@ int MarkingVisitor<fixed_array_mode, retaining_path_mode, MarkingState>::
   int size = JSWeakCollection::BodyDescriptorWeak::SizeOf(map, weak_collection);
   JSWeakCollection::BodyDescriptorWeak::IterateBody(map, weak_collection, size,
                                                     this);
-
-  // Partially initialized weak collection is enqueued, but table is ignored.
-  if (!weak_collection->table()->IsHashTable()) return size;
-
-  // Mark the backing hash table without pushing it on the marking stack.
-  Object** slot =
-      HeapObject::RawField(weak_collection, JSWeakCollection::kTableOffset);
-  HeapObject* obj = HeapObject::cast(*slot);
-  collector_->RecordSlot(weak_collection, slot, obj);
-  MarkObjectWithoutPush(weak_collection, obj);
   return size;
+}
+
+template <FixedArrayVisitationMode fixed_array_mode,
+          TraceRetainingPathMode retaining_path_mode, typename MarkingState>
+int MarkingVisitor<fixed_array_mode, retaining_path_mode, MarkingState>::
+    VisitEphemeronHashTable(Map* map, EphemeronHashTable* table) {
+  return 0;
 }
 
 template <FixedArrayVisitationMode fixed_array_mode,
