@@ -832,7 +832,7 @@ class TestEnvironment : public HandleAndZoneScope {
   ParallelMove* GenerateRandomMoves(int size) {
     ParallelMove* parallel_move = new (main_zone()) ParallelMove(main_zone());
 
-    for (int i = 0; i < size;) {
+    for (int i = 0; i < size; ++i) {
       MachineRepresentation rep = CreateRandomMachineRepresentation();
       MoveOperands mo(CreateRandomOperand(kNone, rep),
                       CreateRandomOperand(kCannotBeConstant, rep));
@@ -840,8 +840,6 @@ class TestEnvironment : public HandleAndZoneScope {
       // moves.
       if (mo.IsRedundant()) continue;
       parallel_move->AddMove(mo.source(), mo.destination());
-      // Iterate only when a move was created.
-      i++;
     }
 
     return parallel_move;
@@ -850,7 +848,7 @@ class TestEnvironment : public HandleAndZoneScope {
   ParallelMove* GenerateRandomSwaps(int size) {
     ParallelMove* parallel_move = new (main_zone()) ParallelMove(main_zone());
 
-    for (int i = 0; i < size;) {
+    for (int i = 0; i < size; ++i) {
       MachineRepresentation rep = CreateRandomMachineRepresentation();
       InstructionOperand lhs = CreateRandomOperand(kCannotBeConstant, rep);
       InstructionOperand rhs = CreateRandomOperand(kCannotBeConstant, rep);
@@ -864,8 +862,6 @@ class TestEnvironment : public HandleAndZoneScope {
         std::swap(lhs, rhs);
       }
       parallel_move->AddMove(lhs, rhs);
-      // Iterate only when a swap was created.
-      i++;
     }
 
     return parallel_move;
