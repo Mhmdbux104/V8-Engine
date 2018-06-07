@@ -22,6 +22,30 @@
       "revId": "9553d50a295ecd4f1e3dcf3cd1a13a2834b9706a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4be933a_f948f890",
+        "filename": "src/s390/macro-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-07T12:13:00Z",
+      "side": 1,
+      "message": "Damn, my regexp did not find this because it\u0027s not const like the other fields :/\nFixed both (const and nullptr).",
+      "parentUuid": "2a1a711d_72cc5c96",
+      "range": {
+        "startLine": 1054,
+        "startChar": 2,
+        "endLine": 1054,
+        "endChar": 20
+      },
+      "revId": "9553d50a295ecd4f1e3dcf3cd1a13a2834b9706a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
