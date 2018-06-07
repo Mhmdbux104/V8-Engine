@@ -143,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "31c84546_5500f9d5",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8508,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-07T15:22:57Z",
+      "side": 1,
+      "message": "I think I found a better solution. In most of the cases the clients expect to get FeedbackVector and only CompileLazy may see an undefined there. So I just added an optional Label* if_undefined which enables the IsUndefined check.",
+      "parentUuid": "172b96f9_63ed9898",
+      "revId": "ba1e6016b2b8dddc79a4ff208fb2fff78714e9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d08cccae_d3e245cb",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 2
