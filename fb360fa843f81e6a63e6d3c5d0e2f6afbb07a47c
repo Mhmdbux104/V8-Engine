@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c01e5c4f_cc84f3c2",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-07T12:55:01Z",
+      "side": 1,
+      "message": "The comment can be removed now.",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 77
+      },
+      "revId": "fb360fa843f81e6a63e6d3c5d0e2f6afbb07a47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d17d2f6_431c7f23",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-07T12:55:01Z",
+      "side": 1,
+      "message": "We can also use just \"BodyDescriptor\"",
+      "range": {
+        "startLine": 101,
+        "startChar": 31,
+        "endLine": 101,
+        "endChar": 49
+      },
+      "revId": "fb360fa843f81e6a63e6d3c5d0e2f6afbb07a47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
