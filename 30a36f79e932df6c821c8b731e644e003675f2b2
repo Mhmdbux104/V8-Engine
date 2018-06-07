@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "550eb45a_0f5822e9",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-06-07T06:32:04Z",
+      "side": 1,
+      "message": "Nit: Can we have separate instance types for these?",
+      "revId": "30a36f79e932df6c821c8b731e644e003675f2b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1592275f_dc424ef2",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-06-07T06:32:04Z",
+      "side": 1,
+      "message": "Nit: Make these const?",
+      "revId": "30a36f79e932df6c821c8b731e644e003675f2b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d89f803d_ea5c9ffa",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-06-07T06:32:04Z",
+      "side": 1,
+      "message": "Nit: Can you make this Isolate* const isolate_?",
+      "revId": "30a36f79e932df6c821c8b731e644e003675f2b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
