@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94dd89e8_1263c1b5",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-07T08:19:00Z",
+      "side": 1,
+      "message": "I\u0027d like to see some named constants here. 6 is quite a magic number :)",
+      "revId": "d560096e66c64421d70a7d40fec45eb75f68feea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
