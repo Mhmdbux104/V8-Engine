@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4a8ca28_4b5b3a0a",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-07T03:04:48Z",
+      "side": 1,
+      "message": "Seems we still have no setting of no_same_as_first \u003d true here?",
+      "revId": "3604dac6c69a3aa2461c4b8447bb3e8582966e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a18edf2_656d1272",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-07T03:04:48Z",
+      "side": 1,
+      "message": "Shall we add DCHECK(is_swizzle \u003d\u003d false) here? To help debugging if we change the matching logic in the future",
+      "revId": "3604dac6c69a3aa2461c4b8447bb3e8582966e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68d651de_7761cde7",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2146,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-07T03:04:48Z",
+      "side": 1,
+      "message": "For AVXopcodes (AVXS16x8Blend, AVXS8x16Alignr), we need src0\u003dg.UseRegister(input0), even if no_same_as_first\u003d\u003dtrue.",
+      "revId": "3604dac6c69a3aa2461c4b8447bb3e8582966e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
