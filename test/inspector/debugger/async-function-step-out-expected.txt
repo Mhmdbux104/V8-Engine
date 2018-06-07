@@ -191,7 +191,7 @@ Running test: testStepOutFromNotAwaitedCall
 Checks stepOut from not awaited call
 bar (testStepIntoAtReturn.js:158:8)
 -- async function --
-bar (testStepIntoAtReturn.js:157:22)
+bar (testStepIntoAtReturn.js:157:32)
 foo (testStepIntoAtReturn.js:152:8)
 -- async function --
 foo (testStepIntoAtReturn.js:151:22)
