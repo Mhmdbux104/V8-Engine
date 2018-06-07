@@ -46,6 +46,40 @@
       "revId": "934f4a1e20d12dab7764147d188e0944133bcda5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00614220_4664e333",
+        "filename": "test/inspector/debugger/async-function-step-out.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-06-07T18:49:00Z",
+      "side": 1,
+      "message": "This is not needed. Without this we just fast enough to make one more StepOut which looks fine. Feel free to remove this addition and just rebaseline test.",
+      "revId": "934f4a1e20d12dab7764147d188e0944133bcda5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6138a46_4b00509a",
+        "filename": "test/inspector/debugger/break-locations-var-init.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-06-07T18:49:00Z",
+      "side": 1,
+      "message": "This test is fine as well.",
+      "revId": "934f4a1e20d12dab7764147d188e0944133bcda5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
