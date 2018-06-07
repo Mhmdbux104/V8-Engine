@@ -16,6 +16,24 @@
       "revId": "d4a94c6c1518789a6e8d40aa29dc2f919512add7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47b0222c_9b17e639",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-06-07T07:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77956094_40dcb58b",
+      "revId": "d4a94c6c1518789a6e8d40aa29dc2f919512add7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
