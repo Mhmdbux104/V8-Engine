@@ -41,3 +41,40 @@ var multiLocale =
 assertEquals('sr-Thai-RS', multiLocale[0]);
 assertEquals('de', multiLocale[1]);
 assertEquals('zh-CN', multiLocale[2]);
+
+////////////////////////////////////
+
+undef = Intl.Collator.supportedLocalesOf();
+assertEquals(undefined, undef[0]);
+
+empty = Intl.Collator.supportedLocalesOf([]);
+assertEquals(undefined, empty[0]);
+
+numLocale = Intl.Collator.supportedLocalesOf(1);
+assertEquals(undefined, numLocale[0]);
+
+strLocale = Intl.Collator.supportedLocalesOf('sr');
+// Chrome returns: ["sr"]
+// assertEquals('sr', strLocale[0]);
+
+// need to check localeMatcher:
+// 'lookup'
+// 'best fit'
+// an invalid string value
+// an invalid value type; eg, number
+
+// need to check for invalid localeMatcher
+extensionLocale = Intl.Collator.supportedLocalesOf('id-u-co-pinyin');
+assertEquals('id-u-co-pinyin', extensionLocale[0]);
+
+// Need to test lookup vs "best" once it is supported.
+lookupLocale =
+    Intl.Collator.supportedLocalesOf('id-u-co-pinyin',
+        { lookupMatcher: 'lookup' });
+assertEquals('id-u-co-pinyin', lookupLocale[0]);
+
+multiLocale =
+    Intl.Collator.supportedLocalesOf(['sr-Thai-RS', 'de', 'zh-CN']);
+assertEquals('sr-Thai-RS', multiLocale[0]);
+assertEquals('de', multiLocale[1]);
+assertEquals('zh-CN', multiLocale[2]);
