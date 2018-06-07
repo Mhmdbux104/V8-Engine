@@ -19,6 +19,47 @@
     },
     {
       "key": {
+        "uuid": "e701e049_baee8ead",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9114,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-07T14:43:25Z",
+      "side": 1,
+      "message": "Please do not use auto here and below they are less readable. And FYI we have Signed(xx) and Unsigned(xx) for converting WordT to IntPtrT and UintPtrT respectively.",
+      "parentUuid": "883f8747_7a0d770c",
+      "revId": "73620703e990995d68a36064991bf1ed5ff06f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10b35a97_bce3f5c1",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9130,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-07T14:43:25Z",
+      "side": 1,
+      "message": "UncheckedCast\u003cIntPtrT\u003e(",
+      "range": {
+        "startLine": 9130,
+        "startChar": 23,
+        "endLine": 9130,
+        "endChar": 52
+      },
+      "revId": "73620703e990995d68a36064991bf1ed5ff06f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f26c1a9_ccefa334",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 3
@@ -30,6 +71,24 @@
       "writtenOn": "2018-06-07T14:36:08Z",
       "side": 1,
       "message": "This should be BitcastWordToTaggedSigned(field) to make sure it\u0027s certainly smi encoded and does not accidentally end up being an object pointer.",
+      "revId": "73620703e990995d68a36064991bf1ed5ff06f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30131ce0_5abaa825",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9178,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-07T14:43:25Z",
+      "side": 1,
+      "message": "Why is SmiTag gone? It\u0027s not about typing but it\u0027s actually converts IntPtrT value to Smi.\nWhat you probably wanted here is SmiTag(Signed(field)).",
+      "parentUuid": "9f26c1a9_ccefa334",
       "revId": "73620703e990995d68a36064991bf1ed5ff06f75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
