@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "883f8747_7a0d770c",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9114,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-07T14:36:08Z",
+      "side": 1,
+      "message": "From what I can see BitcastTaggedToWord does return already an IntPtrT, I think you can skip the cast here.",
+      "revId": "73620703e990995d68a36064991bf1ed5ff06f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f26c1a9_ccefa334",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9178,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-07T14:36:08Z",
+      "side": 1,
+      "message": "This should be BitcastWordToTaggedSigned(field) to make sure it\u0027s certainly smi encoded and does not accidentally end up being an object pointer.",
+      "revId": "73620703e990995d68a36064991bf1ed5ff06f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
