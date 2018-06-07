@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "0bc8d6b9_563450d7",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9114,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-07T15:56:45Z",
+      "side": 1,
+      "message": "I have removed the cast.",
+      "parentUuid": "e701e049_baee8ead",
+      "revId": "73620703e990995d68a36064991bf1ed5ff06f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10b35a97_bce3f5c1",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 3
@@ -57,6 +75,30 @@
       "revId": "73620703e990995d68a36064991bf1ed5ff06f75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c43c3cdc_06bf7b66",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9130,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-07T15:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10b35a97_bce3f5c1",
+      "range": {
+        "startLine": 9130,
+        "startChar": 23,
+        "endLine": 9130,
+        "endChar": 52
+      },
+      "revId": "73620703e990995d68a36064991bf1ed5ff06f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -92,6 +134,24 @@
       "revId": "73620703e990995d68a36064991bf1ed5ff06f75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9d15ee2_5f2e41a6",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9178,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-07T15:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30131ce0_5abaa825",
+      "revId": "73620703e990995d68a36064991bf1ed5ff06f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
