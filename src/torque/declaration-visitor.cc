@@ -129,7 +129,9 @@ void DeclarationVisitor::Visit(ExternalMacroDeclaration* decl,
 
   std::string generated_name = GetGeneratedCallableName(
       decl->name, declarations()->GetCurrentSpecializationTypeNamesVector());
-  declarations()->DeclareMacro(generated_name, signature);
+  declarations()->DeclareMacro(
+      generated_name, signature,
+      decl->op ? (*decl->op) : base::Optional<std::string>());
   if (decl->op) {
     OperationHandler handler(
         {decl->name, signature.parameter_types, signature.return_type});
@@ -139,20 +141,6 @@ void DeclarationVisitor::Visit(ExternalMacroDeclaration* decl,
       i = global_context_.op_handlers_.find(*decl->op);
     }
     i->second.push_back(handler);
-  }
-
-  if (decl->implicit) {
-    if (!decl->op || *decl->op != "convert<>") {
-      ReportError("implicit can only be used with cast<> operator");
-    }
-
-    const TypeVector& parameter_types = signature.parameter_types.types;
-    if (parameter_types.size() != 1 || signature.parameter_types.var_args) {
-      ReportError(
-          "implicit cast operators doesn't only have a single parameter");
-    }
-    TypeOracle::RegisterImplicitConversion(signature.return_type,
-                                           parameter_types[0]);
   }
 }
 
