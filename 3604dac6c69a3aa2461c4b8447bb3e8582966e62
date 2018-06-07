@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "19f6ecd6_12c958e6",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-07T18:04:32Z",
+      "side": 1,
+      "message": "Done. (set for all 32x4 shuffles and swizzles)",
+      "parentUuid": "e4a8ca28_4b5b3a0a",
+      "revId": "3604dac6c69a3aa2461c4b8447bb3e8582966e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a18edf2_656d1272",
         "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
         "patchSetId": 16
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "539aab75_4820ac5b",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-07T18:04:32Z",
+      "side": 1,
+      "message": "I\u0027ve added a TODO above this method to detect the identity swizzle. Right now, that would cause a DCHECK here to fail.",
+      "parentUuid": "9a18edf2_656d1272",
+      "revId": "3604dac6c69a3aa2461c4b8447bb3e8582966e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68d651de_7761cde7",
         "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
         "patchSetId": 16
@@ -47,6 +83,24 @@
       "writtenOn": "2018-06-07T03:04:48Z",
       "side": 1,
       "message": "For AVXopcodes (AVXS16x8Blend, AVXS8x16Alignr), we need src0\u003dg.UseRegister(input0), even if no_same_as_first\u003d\u003dtrue.",
+      "revId": "3604dac6c69a3aa2461c4b8447bb3e8582966e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e76213c0_5939890e",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2146,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-07T18:04:32Z",
+      "side": 1,
+      "message": "I\u0027ve added a separate boolean to track whether UseRegister is required. Unfortunately, our tests don\u0027t seem very thorough since there is no register pressure.",
+      "parentUuid": "68d651de_7761cde7",
       "revId": "3604dac6c69a3aa2461c4b8447bb3e8582966e62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
