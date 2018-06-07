@@ -117,6 +117,30 @@
       "revId": "ddcb7a7f976476ff9b4b10604097596dbfe2a52e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfb52c45_00368525",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-07T11:58:02Z",
+      "side": 1,
+      "message": "Got it, thanks. Done, with some minor cleanup in other constructors.",
+      "parentUuid": "9e52706e_d5db1190",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 74
+      },
+      "revId": "ddcb7a7f976476ff9b4b10604097596dbfe2a52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
