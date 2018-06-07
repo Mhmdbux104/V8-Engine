@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "172a0d1f_74f62612",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-07T11:40:54Z",
+      "side": 1,
+      "message": "Generating loop code instead of writing out the 3 lines seems excessive here :)",
+      "revId": "5784474ea9707721cb86fc9085f587cd4eda7061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
