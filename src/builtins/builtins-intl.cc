@@ -10,11 +10,14 @@
 #include "src/builtins/builtins-utils.h"
 #include "src/builtins/builtins.h"
 #include "src/date.h"
+#include "src/elements.h"
 #include "src/intl.h"
 #include "src/objects-inl.h"
+#include "src/objects/fixed-array.h"
 #include "src/objects/intl-objects.h"
 #include "src/objects/js-locale-inl.h"
 
+#include "unicode/coll.h"
 #include "unicode/datefmt.h"
 #include "unicode/decimfmt.h"
 #include "unicode/fieldpos.h"
@@ -635,6 +638,184 @@ BUILTIN(LocalePrototypeToString) {
   CHECK_RECEIVER(JSLocale, locale_holder, "Intl.Locale.prototype.toString");
 
   return locale_holder->locale();
+}
+
+// TODO(bstell): make this work for other intl objects ala
+//     RUNTIME_FUNCTION(Runtime_AvailableLocalesOf)
+Handle<JSObject> getAvailableLocales(Isolate* isolate) {
+  // SHOULD THIS BE A SINGLETON?
+  Factory* factory = isolate->factory();
+
+  int32_t count = 0;
+  const icu::Locale* available_locales = nullptr;
+  available_locales = icu::Collator::getAvailableLocales(count);
+
+  UErrorCode error = U_ZERO_ERROR;
+  char result[ULOC_FULLNAME_CAPACITY];
+  Handle<JSObject> locales = factory->NewJSObject(isolate->object_function());
+
+  for (int32_t i = 0; i < count; ++i) {
+    const char* icu_name = available_locales[i].getName();
+
+    error = U_ZERO_ERROR;
+    // No need to force strict BCP47 rules.
+    uloc_toLanguageTag(icu_name, result, ULOC_FULLNAME_CAPACITY, FALSE, &error);
+    if (U_FAILURE(error) || error == U_STRING_NOT_TERMINATED_WARNING) {
+      // This shouldn't happen, but lets not break the user.
+      continue;
+    }
+
+    // IS THIS THE RIGHT THING TO DO HERE?
+    RETURN_ON_EXCEPTION_VALUE(
+        isolate,
+        JSObject::SetOwnPropertyIgnoreAttributes(
+            locales, factory->NewStringFromAsciiChecked(result),
+            factory->NewNumber(i), NONE),
+        locales);
+  }
+
+  return locales;
+}
+
+Handle<FixedArray> lookupSupportedLocalesOf(Isolate* isolate,
+                                            Handle<FixedArray> requestedLocales,
+                                            Handle<JSObject> availableLocales) {
+  Factory* factory = isolate->factory();
+
+  uint32_t length = requestedLocales->length();
+  Handle<FixedArray> supportedLocales = factory->NewFixedArray(length);
+
+  int supportedLocalesSeen = 0;
+  for (uint32_t i = 0; i < length; i++) {
+    Object* element = requestedLocales->get(i);
+    if (!element->IsString()) {
+      continue;
+    }
+    Handle<Object> handleElement = Handle<Object>(element, isolate);
+
+    Handle<String> element_string;
+    MaybeHandle<String> maybe_element_string =
+        Object::ToString(isolate, handleElement);
+    if (!maybe_element_string.ToHandle(&element_string)) {
+      // do I need to worry about not being unable to get the string?
+      continue;
+    }
+    Handle<String> aLocale = element_string;
+
+    // Remove -u- extension.
+    Handle<String> extensionTagSeparator =
+        factory->NewStringFromStaticChars("-u-");
+    int extensionPos =
+        Smi::ToInt(String::LastIndexOf(isolate, aLocale, extensionTagSeparator,
+                                       isolate->factory()->undefined_value()));
+    if (extensionPos != -1) {
+      aLocale = factory->NewProperSubString(aLocale, 0, extensionPos);
+    }
+
+    Handle<String> subTagSeparator = factory->NewStringFromStaticChars("-");
+    do {
+      // Check for a match.
+      Handle<Object> localeMatch;
+      MaybeHandle<Object> maybe_locale_obj =
+          JSObject::GetProperty(availableLocales, aLocale);
+      if (maybe_locale_obj.ToHandle(&localeMatch) &&
+          !localeMatch->IsUndefined(isolate)) {
+        supportedLocales->set(supportedLocalesSeen, *element_string);
+        supportedLocalesSeen++;
+        break;
+      }
+
+      // Truncate locale if possible, if not break.
+      int lastPos = Smi::ToInt(
+          String::LastIndexOf(isolate, aLocale, subTagSeparator,
+                              isolate->factory()->undefined_value()));
+      if (lastPos == -1) {
+        break;
+      }
+      aLocale = factory->NewProperSubString(aLocale, 0, lastPos);
+    } while (true);
+  }
+  supportedLocales =
+      FixedArray::ShrinkOrEmpty(supportedLocales, supportedLocalesSeen);
+  return supportedLocales;
+}
+
+Handle<FixedArray> bestFitSupportedLocalesOf(
+    Isolate* isolate, Handle<FixedArray> requestedLocales,
+    Handle<JSObject> availableLocales) {
+  // The followng TODO is copied from the Javascript version of this code.
+  // TODO(cira): implement better best fit algorithm.
+  return lookupSupportedLocalesOf(isolate, requestedLocales, availableLocales);
+}
+
+BUILTIN(CollatorSupportedLocalesOf) {
+  // const char* const method = "Intl.Collator.supportedLocalesOf";
+  HandleScope handle_scope(isolate);
+  // CHECK_RECEIVER(JSObject, supportedLocales, method);
+  Factory* factory = isolate->factory();
+
+  // Convert the input to an array.
+  Handle<Object> arg1 = args.atOrUndefined(isolate, 1);
+  Handle<FixedArray> requestedLocales;
+  if (arg1->IsName() /* why not arg1->IsString()  */) {
+    requestedLocales = isolate->factory()->NewFixedArray(1);
+    Handle<String> locale = Object::ToString(isolate, arg1).ToHandleChecked();
+    requestedLocales->set(0, *locale);
+  } else if (arg1->IsJSReceiver() /*&& arg1->IsJSArray()*/) {
+    Handle<JSObject> receiver = Handle<JSObject>::cast(arg1);
+    FixedArray* requestedLocalesIn = FixedArray::cast(receiver->elements());
+    uint32_t maxLength = requestedLocalesIn->length();
+    requestedLocales = isolate->factory()->NewFixedArray(maxLength);
+    int requestedLocalesSeen = 0;
+    for (uint32_t i = 0; i < maxLength; i++) {
+      Object* element = requestedLocalesIn->get(i);
+      if (element->IsString()) {
+        requestedLocales->set(requestedLocalesSeen, element);
+        requestedLocalesSeen++;
+      }
+    }
+    requestedLocales =
+        FixedArray::ShrinkOrEmpty(requestedLocales, requestedLocalesSeen);
+  } else {
+    requestedLocales = isolate->factory()->NewFixedArray(0);
+  }
+
+  // Handle the localeMatcher option.
+  bool useBestFit = true;
+  Handle<Object> options = args.atOrUndefined(isolate, 2);
+  if (!options->IsNullOrUndefined(isolate)) {
+    Handle<String> matcher_name =
+        factory->NewStringFromStaticChars("localeMatcher");
+    Handle<Object> matcher_obj =
+        Object::GetProperty(options, matcher_name).ToHandleChecked();
+    if (!matcher_obj->IsUndefined(isolate)) {
+      Handle<String> matcher =
+          Object::ToString(isolate, matcher_obj).ToHandleChecked();
+      Handle<String> best_fit = factory->NewStringFromStaticChars("best fit");
+      Handle<String> lookup = factory->NewStringFromStaticChars("lookup");
+      if (matcher->Equals(*best_fit)) {
+        useBestFit = true;
+      } else if (matcher->Equals(*lookup)) {
+        useBestFit = false;
+      } else {
+        THROW_NEW_ERROR_RETURN_FAILURE(
+            isolate, NewRangeError(MessageTemplate::kLocaleMatcher, matcher));
+      }
+    }
+  }
+
+  Handle<JSObject> availableLocales = getAvailableLocales(isolate);
+  Handle<FixedArray> supportedLocales;
+  if (useBestFit) {
+    supportedLocales =
+        bestFitSupportedLocalesOf(isolate, requestedLocales, availableLocales);
+  } else {
+    supportedLocales =
+        lookupSupportedLocalesOf(isolate, requestedLocales, availableLocales);
+  }
+  Handle<JSObject> result =
+      isolate->factory()->NewJSArrayWithElements(supportedLocales);
+  return *result;
 }
 
 }  // namespace internal
