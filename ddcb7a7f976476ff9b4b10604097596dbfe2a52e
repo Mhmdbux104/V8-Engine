@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2bc6382_c7c7309a",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-07T09:56:14Z",
+      "side": 1,
+      "message": "nit: s/isolate/isolate_data/ for readability.",
+      "range": {
+        "startLine": 82,
+        "startChar": 43,
+        "endLine": 82,
+        "endChar": 50
+      },
+      "revId": "ddcb7a7f976476ff9b4b10604097596dbfe2a52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5897ad31_30e23edb",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-07T09:56:14Z",
+      "side": 1,
+      "message": "question: Wouldn\u0027t you want this constructor on all architectures then?",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 74
+      },
+      "revId": "ddcb7a7f976476ff9b4b10604097596dbfe2a52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
