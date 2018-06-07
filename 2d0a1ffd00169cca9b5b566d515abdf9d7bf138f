@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5e54027c_0725aafc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-06-07T00:52:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7951a62_dac52180",
+      "range": {
+        "startLine": 11,
+        "startChar": 58,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "2d0a1ffd00169cca9b5b566d515abdf9d7bf138f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb9c24f9_15111763",
         "filename": "src/flag-definitions.h",
         "patchSetId": 26
@@ -45,6 +69,30 @@
       "revId": "2d0a1ffd00169cca9b5b566d515abdf9d7bf138f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea16d584_93fe5079",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-06-07T00:52:11Z",
+      "side": 1,
+      "message": "Good catch, this is actually what I intended. I think it\u0027d still be good to expand our tests to make sure we have all the corner cases covered. I just wanted to get the first steps landed so we have something to build on.",
+      "parentUuid": "bb9c24f9_15111763",
+      "range": {
+        "startLine": 602,
+        "startChar": 40,
+        "endLine": 602,
+        "endChar": 44
+      },
+      "revId": "2d0a1ffd00169cca9b5b566d515abdf9d7bf138f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "33632b19_5f5f3ffc",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-06-07T00:52:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86344191_c27b8664",
+      "range": {
+        "startLine": 610,
+        "startChar": 6,
+        "endLine": 610,
+        "endChar": 27
+      },
+      "revId": "2d0a1ffd00169cca9b5b566d515abdf9d7bf138f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa1380cc_4f588965",
         "filename": "src/wasm/wasm-memory.h",
         "patchSetId": 26
@@ -91,6 +163,30 @@
       "revId": "2d0a1ffd00169cca9b5b566d515abdf9d7bf138f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "028a9c3f_fbe60896",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-06-07T00:52:11Z",
+      "side": 1,
+      "message": "It was an old parameter. I updated the comment.",
+      "parentUuid": "fa1380cc_4f588965",
+      "range": {
+        "startLine": 139,
+        "startChar": 3,
+        "endLine": 139,
+        "endChar": 32
+      },
+      "revId": "2d0a1ffd00169cca9b5b566d515abdf9d7bf138f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
