@@ -93,6 +93,30 @@
       "revId": "ddcb7a7f976476ff9b4b10604097596dbfe2a52e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e52706e_d5db1190",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-07T10:42:27Z",
+      "side": 1,
+      "message": "This constructor is in the x64-specific file. I assume at some point we want to use this constructor not taking an Isolate on other architectures as well. I am totally fine with landing this as is, I was just wondering whether we should do the \"ports\" now or later, either is fine with me.",
+      "parentUuid": "0f0f59c6_988ef484",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 74
+      },
+      "revId": "ddcb7a7f976476ff9b4b10604097596dbfe2a52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
