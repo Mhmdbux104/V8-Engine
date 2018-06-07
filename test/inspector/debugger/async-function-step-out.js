@@ -154,7 +154,7 @@ InspectorTest.runAsyncTestSuite([
       }
 
       async function bar() {
-        await Promise.resolve();
+        await Promise.resolve().then(x => x);
         debugger;
       }`, 'testStepIntoAtReturn.js');
     await runTestAndStepAction('stepOut');
