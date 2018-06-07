@@ -22,6 +22,30 @@
       "revId": "934f4a1e20d12dab7764147d188e0944133bcda5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5527262e_afae30fb",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-06-07T18:29:18Z",
+      "side": 1,
+      "message": "On inspector side for async functions we expect to get following events, all events should have async function promise async_task_id:\n- AsyncFunctionSuspended every time when async function suspends,\n- WillHanlde and DidHandle around microtask where async function is running,\n- AsyncFunctionFinished when async function finished.\n\nIn this line we used to mark throwaway promise with outer_promise async_task_id and later use throwaway promise WillHandle and DidHandle hooks to implement our logic.",
+      "parentUuid": "206fd310_3673b52c",
+      "range": {
+        "startLine": 95,
+        "startChar": 54,
+        "endLine": 95,
+        "endChar": 61
+      },
+      "revId": "934f4a1e20d12dab7764147d188e0944133bcda5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
