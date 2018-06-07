@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1af5b4b3_667551ba",
+        "filename": "src/async-hooks-wrapper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-07T14:59:59Z",
+      "side": 1,
+      "message": "nit: enabled_: private vars have a trailing \u0027_\u0027 \n\ndoesn\u0027t have to block this CL, feel free to make this change in a later CL when you\u0027re editing this file again",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "2bdf23d3f77978e65cb6e06fa7237dbe6ec8822f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
