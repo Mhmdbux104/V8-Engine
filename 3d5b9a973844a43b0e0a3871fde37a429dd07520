@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1716ed6_e5e44efb",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-07T09:52:19Z",
+      "side": 1,
+      "message": "This was a bug on tip-of-tree. We should account the size of the backing store, otherwise our old generation size counters are wrong.\n\nIt is fine to keep this as 0 for now (to preserve the tip-of-tree behavior). In subsequent CL let\u0027s change it to the proper size.",
+      "range": {
+        "startLine": 111,
+        "startChar": 9,
+        "endLine": 111,
+        "endChar": 10
+      },
+      "revId": "3d5b9a973844a43b0e0a3871fde37a429dd07520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
