@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "206fd310_3673b52c",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-06-07T17:15:45Z",
+      "side": 1,
+      "message": "As discussed offline, this will fire the init hook twice for promise. And it\u0027ll likely be chained in the wrong way in DevTools. I guess this\u0027ll need to be adapted.",
+      "range": {
+        "startLine": 95,
+        "startChar": 54,
+        "endLine": 95,
+        "endChar": 61
+      },
+      "revId": "934f4a1e20d12dab7764147d188e0944133bcda5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
