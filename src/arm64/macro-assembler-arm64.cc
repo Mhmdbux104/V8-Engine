@@ -2163,7 +2163,7 @@ void TurboAssembler::CallForDeoptimization(Address target,
   Mov(temp, Immediate(target, rmode));
 
   int64_t offset = static_cast<int64_t>(target) -
-                   static_cast<int64_t>(isolate_data().code_range_start_);
+                   static_cast<int64_t>(isolate_data().code_range_start);
   DCHECK_EQ(offset % kInstructionSize, 0);
   offset = offset / static_cast<int>(kInstructionSize);
   DCHECK(IsNearCallOffset(offset));
