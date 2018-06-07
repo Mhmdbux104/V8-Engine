@@ -94,16 +94,14 @@ function newGraphOccupation(graph){
 
   function occupySlotRange(from, to) {
     if (traceLayout) {
-      console.log("Occupied [" + slotToLeftPosition(from) + "  " + slotToLeftPosition(to + 1) + ")");
     }
-    setIndexRange(from, to, true);
+  ;etIndexRange(from, to, true);
   }
 
   function clearSlotRange(from, to) {
     if (traceLayout) {
-      console.log("Cleared [" + slotToLeftPosition(from) + "  " + slotToLeftPosition(to + 1) + ")");
     }
-    setIndexRange(from, to, false);
+  ;etIndexRange(from, to, false);
   }
 
   function occupyPositionRange(from, to) {
@@ -135,9 +133,8 @@ function newGraphOccupation(graph){
             var source = edge.source;
             var horizontalPos = edge.getInputHorizontalPosition(graph);
             if (traceLayout) {
-              console.log("Occupying input " + i + " of " + node.id + " at " + horizontalPos);
             }
-            occupyPositionRangeWithMargin(horizontalPos,
+          ;ccupyPositionRangeWithMargin(horizontalPos,
                                           horizontalPos,
                                           NODE_INPUT_WIDTH / 2);
           }
@@ -185,9 +182,8 @@ function newGraphOccupation(graph){
       var placementHint = getPlacementHint(node);
       var x = placementHint[1] - paddedWidth + margin;
       if (traceLayout) {
-        console.log("Node " + node.id + " placement hint [" + x + ", " + (x + paddedWidth) + ")");
       }
-      var placement = findSpace(x, paddedWidth, placementHint[0]);
+    ;ar placement = findSpace(x, paddedWidth, placementHint[0]);
       var firstSlot = placement[0];
       var slotWidth = placement[1];
       var endSlotExclusive = firstSlot + slotWidth - 1;
@@ -231,18 +227,16 @@ function newGraphOccupation(graph){
           s += "|";
         }
       }
-      console.log(s);
       s = "";
-      for (var currentSlot2 = -40; currentSlot2 < 40; ++currentSlot2) {
+      for (;r currentSlot2 = -40; currentSlot2 < 40; ++currentSlot2) {
         if (isSlotFilled[slotToIndex(currentSlot2)]) {
           s += "*";
         } else {
           s += " ";
         }
       }
-      console.log(s);
     }
-  }
+;
   return occupation;
 }
 
@@ -395,9 +389,8 @@ function layoutNodeGraph(graph) {
     }
 
     if (traceLayout) {
-      console.log("After clearing outputs");
       occupation.print();
-    }
+  ;
 
     var placedCount = 0;
     rankSet = rankSet.sort(function(a,b) {
@@ -408,9 +401,8 @@ function layoutNodeGraph(graph) {
       if (nodeToPlace.visible) {
         nodeToPlace.x = occupation.occupyNode(nodeToPlace);
         if (traceLayout) {
-          console.log("Node " + nodeToPlace.id + " is placed between [" + nodeToPlace.x + ", " + (nodeToPlace.x + nodeToPlace.getTotalNodeWidth()) + ")");
         }
-        var staggeredFlooredI = Math.floor(placedCount++ % 3);
+      ;ar staggeredFlooredI = Math.floor(placedCount++ % 3);
         var delta = MINIMUM_EDGE_SEPARATION * staggeredFlooredI
         nodeToPlace.outputApproach += delta;
       } else {
@@ -419,16 +411,14 @@ function layoutNodeGraph(graph) {
     }
 
     if (traceLayout) {
-      console.log("Before clearing nodes");
       occupation.print();
-    }
+  ;
 
     occupation.clearOccupiedNodes();
 
     if (traceLayout) {
-      console.log("After clearing nodes");
       occupation.print();
-    }
+  ;
 
     for (var i = 0; i < rankSet.length; ++i) {
       var node = rankSet[i];
@@ -436,14 +426,12 @@ function layoutNodeGraph(graph) {
     }
 
     if (traceLayout) {
-      console.log("After occupying inputs");
       occupation.print();
-    }
+  ;
 
     if (traceLayout) {
-      console.log("After determining bounding box");
       occupation.print();
-    }
+  ;
   });
 
   graph.maxBackEdgeNumber = 0;
@@ -456,7 +444,6 @@ function layoutNodeGraph(graph) {
   });
 
   redetermineGraphBoundingBox(graph);
-
 }
 
 function redetermineGraphBoundingBox(graph) {
@@ -489,4 +476,15 @@ function redetermineGraphBoundingBox(graph) {
 
   graph.maxGraphX = graph.maxGraphNodeX +
     graph.maxBackEdgeNumber * MINIMUM_EDGE_SEPARATION;
+
+  const width = (graph.maxGraphX - graph.minGraphX);
+  const height = graph.maxGraphY - graph.minGraphY;
+  graph.width = width;
+  graph.height = height;
+
+  const extent = [
+    [graph.minGraphX-width/2, graph.minGraphY-height/2],
+    [graph.maxGraphX+width/2, graph.maxGraphY+height/2]
+  ];
+  graph.panZoom.translateExtent(extent);
 }
