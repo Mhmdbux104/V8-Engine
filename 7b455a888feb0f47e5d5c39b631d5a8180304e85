@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "434d322b_f146eb7f",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-07T09:39:35Z",
+      "side": 1,
+      "message": "please add a comment on what\u0027s happening here.",
+      "revId": "7b455a888feb0f47e5d5c39b631d5a8180304e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df5f6295_77bb2f8e",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-07T09:39:35Z",
+      "side": 1,
+      "message": "nit: comment",
+      "revId": "7b455a888feb0f47e5d5c39b631d5a8180304e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cd82fb3_a53671c3",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-07T09:39:35Z",
+      "side": 1,
+      "message": "If I were to nitpick here....: state 0 - 3 can be set outside the try-catch below and thus don\u0027t need initializing :)",
+      "revId": "7b455a888feb0f47e5d5c39b631d5a8180304e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5b55a42_69114206",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-07T09:39:35Z",
+      "side": 1,
+      "message": "extend: \n\n  sort_state[3] \u003d map;\n // Or use a for loop...\n  sort_state[4] \u003d undefined;\n  sort_state[4] \u003d undefined;\n  sort_state[4] \u003d undefined;",
+      "revId": "7b455a888feb0f47e5d5c39b631d5a8180304e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
