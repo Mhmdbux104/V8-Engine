@@ -222,7 +222,6 @@ antlrcpp::Any AstGenerator::visitExternalMacro(
   MacroDeclaration* macro = RegisterNode(new ExternalMacroDeclaration{
       Pos(context),
       context->IDENTIFIER()->getSymbol()->getText(),
-      context->IMPLICIT() != nullptr,
       {},
       std::move(
           context->typeListMaybeVarArgs()->accept(this).as<ParameterList>()),
@@ -538,10 +537,6 @@ antlrcpp::Any AstGenerator::visitPrimaryExpression(
   if (auto* e = context->STRING_LITERAL())
     return implicit_cast<Expression*>(RegisterNode(
         new StringLiteralExpression{Pos(context), e->getSymbol()->getText()}));
-  if (context->CONVERT_KEYWORD())
-    return implicit_cast<Expression*>(RegisterNode(new ConvertExpression{
-        Pos(context), GetType(context->type()),
-        context->expression()->accept(this).as<Expression*>()}));
   if (context->UNSAFE_CAST_KEYWORD())
     return implicit_cast<Expression*>(RegisterNode(new UnsafeCastExpression{
         Pos(context), GetType(context->type()),
