@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c8d7cdee_a0d3f151",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-07T09:52:33Z",
+      "side": 1,
+      "message": "Discussed offline about adding macros for the constants. That should improve this.",
+      "parentUuid": "434d322b_f146eb7f",
+      "revId": "7b455a888feb0f47e5d5c39b631d5a8180304e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df5f6295_77bb2f8e",
         "filename": "src/builtins/array.tq",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-07T09:39:35Z",
       "side": 1,
       "message": "nit: comment",
+      "revId": "7b455a888feb0f47e5d5c39b631d5a8180304e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcb8daf3_ee941a48",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-07T09:52:33Z",
+      "side": 1,
+      "message": "Why not return Undefined or even SmiConstant(0)? AFAICT the return value is completely unused. Do we need a \u0027return\u0027 statement at all in tq?",
+      "parentUuid": "df5f6295_77bb2f8e",
       "revId": "7b455a888feb0f47e5d5c39b631d5a8180304e85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -64,6 +100,41 @@
       "writtenOn": "2018-06-07T09:39:35Z",
       "side": 1,
       "message": "extend: \n\n  sort_state[3] \u003d map;\n // Or use a for loop...\n  sort_state[4] \u003d undefined;\n  sort_state[4] \u003d undefined;\n  sort_state[4] \u003d undefined;",
+      "revId": "7b455a888feb0f47e5d5c39b631d5a8180304e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "496edccc_ebd31773",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-07T09:52:33Z",
+      "side": 1,
+      "message": "+1 (except we should also initialize indices 5 and 6 ;).\n\nAnd let\u0027s document what each magic number stands for explicitly, while we\u0027re waiting for int constant support.",
+      "parentUuid": "e5b55a42_69114206",
+      "revId": "7b455a888feb0f47e5d5c39b631d5a8180304e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "967bc4b1_60a7ff73",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-07T09:52:33Z",
+      "side": 1,
+      "message": "Not related to this CL, but I was so surprised this does not initialize the allocated memory. For example, the similar AllocateJSArray function does. Kinda dangerous..",
       "revId": "7b455a888feb0f47e5d5c39b631d5a8180304e85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
