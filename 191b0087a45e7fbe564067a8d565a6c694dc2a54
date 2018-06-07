@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "08d18acc_3c07cbf0",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-07T04:05:50Z",
+      "side": 1,
+      "message": "As discussed offline, currently I am thinking all the data in HeapReferenceType will be always extracted from the heap (so it will be known for any reference).",
+      "parentUuid": "c007cd94_d87bfa3e",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 18
+      },
+      "revId": "191b0087a45e7fbe564067a8d565a6c694dc2a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f77c5685_42a25b7a",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-06-06T13:17:03Z",
       "side": 1,
       "message": "question: I assume eventually this method can \"fail\" at delivering information about a particular map. How will this be communication? Will it return a HeapReferenceType with all values set to \"unknown\"?",
+      "range": {
+        "startLine": 46,
+        "startChar": 20,
+        "endLine": 46,
+        "endChar": 44
+      },
+      "revId": "191b0087a45e7fbe564067a8d565a6c694dc2a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdc13394_cccbd587",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-07T04:05:50Z",
+      "side": 1,
+      "message": "See above, this method should not fail.\n\nIf I change my mind, I would prefer to return failure explicitly (either Maybe\u003c\u003e or boolean) rather than having \"unknown\" sentinel.",
+      "parentUuid": "f77c5685_42a25b7a",
       "range": {
         "startLine": 46,
         "startChar": 20,
@@ -68,6 +116,30 @@
       "revId": "191b0087a45e7fbe564067a8d565a6c694dc2a54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa3dc0a3_1332c0e7",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-07T04:05:50Z",
+      "side": 1,
+      "message": "No, removed now.",
+      "parentUuid": "7c1bc03c_b4801150",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "191b0087a45e7fbe564067a8d565a6c694dc2a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
