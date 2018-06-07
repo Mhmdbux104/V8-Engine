@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "89e5845e_365b0f13",
+        "filename": "test/mjsunit/harmony/symbol-description.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2018-06-07T06:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55a433ac_f1ce29fa",
+      "range": {
+        "startLine": 10,
+        "startChar": 14,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "e4b6b3d2f6f0761698848c21674764d3bac3eaa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "223e30ed_8b659ee8",
         "filename": "test/test262/testcfg.py",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "e4b6b3d2f6f0761698848c21674764d3bac3eaa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "658f008c_c850d7e9",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2018-06-07T06:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "223e30ed_8b659ee8",
+      "revId": "e4b6b3d2f6f0761698848c21674764d3bac3eaa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

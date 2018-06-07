@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "d3cd6c0a_a00515e6",
+        "filename": "test/mjsunit/harmony/symbol-description.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2018-06-07T06:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8ff0325_fb333dc1",
+      "revId": "8e1386352e6b42efadee2e495bb010152e391e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cc3f1c7_dec97ac2",
         "filename": "test/test262/testcfg.py",
         "patchSetId": 3
