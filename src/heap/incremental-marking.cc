@@ -694,6 +694,19 @@ void IncrementalMarking::UpdateWeakReferencesAfterScavenge() {
         *slot_out = slot_in;
         return true;
       });
+  weak_objects_->ephemeron_hash_tables.Update(
+      [heap](EphemeronHashTable* slot_in,
+             EphemeronHashTable** slot_out) -> bool {
+        HeapObject* heap_obj = slot_in;
+        MapWord map_word = heap_obj->map_word();
+        if (map_word.IsForwardingAddress()) {
+          *slot_out = EphemeronHashTable::cast(map_word.ToForwardingAddress());
+          return true;
+        }
+
+        *slot_out = slot_in;
+        return true;
+      });
 }
 
 void IncrementalMarking::UpdateMarkedBytesAfterScavenge(
