@@ -70,6 +70,29 @@
       "revId": "ffda96dd93d6282aa25cb740c4fc86d7c71b9b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d0e636d_172c480b",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-08T13:40:07Z",
+      "side": 1,
+      "message": "@mstarzinger had a great idea to unify back RUNTIME_ENTRY and RUNTIME_ENTRY_ID, and move the logic to get the id from here to a platform dependent function - perhaps RelocInfo::GetTargetRuntimeEntryId(isolate, addr, type) that would get the id either by harvesting it from the code (on arm64) or by calling Deoptimizer::GetDeoptimizationid (on other platforms). WDYT?\n\nNote that RUNTIME_ENTRY is a misnomer, in reality it is only used for deopt.\n\nThe conditional above just seems to be a strange way to have a special case for arm64.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 75
+      },
+      "revId": "ffda96dd93d6282aa25cb740c4fc86d7c71b9b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
