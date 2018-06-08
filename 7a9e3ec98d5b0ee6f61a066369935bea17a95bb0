@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a19a5365_d2c4a52a",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-08T16:29:44Z",
+      "side": 0,
+      "message": "You can remove this completely and it fill dispatch to the default implementation provided by the HeapVisitor, which does the same.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 1
+      },
+      "revId": "7a9e3ec98d5b0ee6f61a066369935bea17a95bb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
