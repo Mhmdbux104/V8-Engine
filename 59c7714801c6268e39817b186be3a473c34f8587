@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dc0776e_58ccda23",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2108,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-08T01:57:19Z",
+      "side": 1,
+      "message": "Here we may add  \n  no_same_as_first \u003d use_avx;\n  no_use_register \u003d false;\n\nAlso hoping that there can be testing about register pressure to avoid manual inspection. Register/memory usage is complicated on IA :)",
+      "revId": "59c7714801c6268e39817b186be3a473c34f8587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
