@@ -139,7 +139,7 @@ module data_view {
   }
 
   macro LoadDataViewFloat32(data_pointer: RawPtr, offset: intptr,
-                            requested_little_endian: bool): Number {
+                            requested_little_endian: bool): HeapNumber {
     let b0: int32 = LoadUint8(data_pointer, offset);
     let b1: int32 = LoadUint8(data_pointer, offset + 1);
     let b2: int32 = LoadUint8(data_pointer, offset + 2);
@@ -161,7 +161,7 @@ module data_view {
   }
 
   macro LoadDataViewFloat64(data_pointer: RawPtr, offset: intptr,
-                            requested_little_endian: bool): Number {
+                            requested_little_endian: bool): HeapNumber {
     let b0: int32 = LoadUint8(data_pointer, offset);
     let b1: int32 = LoadUint8(data_pointer, offset + 1);
     let b2: int32 = LoadUint8(data_pointer, offset + 2);
@@ -177,8 +177,7 @@ module data_view {
       let high_part: int32 = (b7 << 24) + (b6 << 16) + (b5 << 8) + b4;
       result = Float64InsertLowWord32(result, low_part);
       result = Float64InsertHighWord32(result, high_part);
-    }
-    else {
+    } else {
       let high_part: int32 = (b0 << 24) + (b1 << 16) + (b2 << 8) + b3;
       let low_part: int32 = (b4 << 24) + (b5 << 16) + (b6 << 8) + b7;
       result = Float64InsertLowWord32(result, low_part);
@@ -188,9 +187,115 @@ module data_view {
     return AllocateHeapNumberWithValue(result);
   }
 
-  // Context, receiver, byteOffset, littleEndian
-  extern runtime DataViewGetBigInt64(Context, Object, Object, Object): Number;
-  extern runtime DataViewGetBigUint64(Context, Object, Object, Object): Number;
+  extern macro AllocateBigInt(intptr): BigInt;
+  extern macro AllocateRawBigInt(intptr): BigInt;
+  extern macro StoreBigIntBitfield(BigInt, intptr): void;
+  extern macro StoreBigIntDigit(BigInt, constexpr int31, uintptr): void;
+  extern macro DataViewEncodeBigIntBits(constexpr bool,
+      constexpr int31): intptr;
+
+  macro LoadDataViewBigInt(data_pointer: RawPtr, offset: intptr,
+                           requested_little_endian: bool,
+                           signed: constexpr bool): BigInt {
+    let b0: int32 = LoadUint8(data_pointer, offset);
+    let b1: int32 = LoadUint8(data_pointer, offset + 1);
+    let b2: int32 = LoadUint8(data_pointer, offset + 2);
+    let b3: int32 = LoadUint8(data_pointer, offset + 3);
+    let b4: int32 = LoadUint8(data_pointer, offset + 4);
+    let b5: int32 = LoadUint8(data_pointer, offset + 5);
+    let b6: int32 = LoadUint8(data_pointer, offset + 6);
+    let b7: int32 = LoadUint8(data_pointer, offset + 7);
+    let low_part: int32;
+    let high_part: int32;
+    let result: BigInt;
+
+    if (requested_little_endian) {
+      low_part = (b3 << 24) + (b2 << 16) + (b1 << 8) + b0;
+      high_part = (b7 << 24) + (b6 << 16) + (b5 << 8) + b4;
+    } else {
+      high_part = (b0 << 24) + (b1 << 16) + (b2 << 8) + b3;
+      low_part = (b4 << 24) + (b5 << 16) + (b6 << 8) + b7;
+    }
+
+    // 0 is a special case (0 BigInt digits), we handle it separately here.
+    if (low_part == 0 && high_part == 0) {
+      result = AllocateBigInt(0);
+    } else {
+      // A BigInt digit has the platform word size, so we only need one digit
+      // on 64-bit platforms but may need two on 32-bit.
+      if constexpr (Is64()) {
+        result = AllocateRawBigInt(1);
+        // Do not sign-extend the low part when converting.
+        let bit_mask: intptr = (convert<intptr>(1) << convert<intptr>(32)) - 1;
+        let value: intptr = (convert<intptr>(high_part) << 32) +
+                            (convert<intptr>(low_part) & bit_mask);
+
+        if constexpr (signed) {
+          if (value < 0) {
+            StoreBigIntBitfield(result, DataViewEncodeBigIntBits(true, 1));
+            // We have to store the absolute value in the digits.
+            value = 0 - value;
+          } else {
+            StoreBigIntBitfield(result, DataViewEncodeBigIntBits(false, 1));
+          }
+        } else {
+          StoreBigIntBitfield(result, DataViewEncodeBigIntBits(false, 1));
+        }
+
+        StoreBigIntDigit(result, 0, convert<uintptr>(value));
+
+      } else {
+        // 32-bit platform, we might need 1 or 2 digits to store the number.
+        let two_digits: bool = false;
+        if (high_part == 0) {
+          // In this case, the number is positive, so we only need 1 digit.
+          result = AllocateRawBigInt(1);
+          StoreBigIntBitfield(result, DataViewEncodeBigIntBits(false, 1));
+        } else {
+          if constexpr (signed) {
+            if (high_part < 0) {
+              // We have to compute the absolute value by hand.
+              // There will be a negative carry from the low word
+              // to the high word iff low != 0.
+              high_part = convert<int32>(0) - high_part;
+              if (low_part != 0) {
+                high_part = high_part - convert<int32>(1);
+              }
+              low_part = 0 - low_part;
+              // Here, high_part can be 0 again so we might have 1 or 2 digits.
+              if (high_part == 0) {
+                result = AllocateRawBigInt(1);
+                StoreBigIntBitfield(result, DataViewEncodeBigIntBits(true, 1));
+              } else {
+                result = AllocateRawBigInt(2);
+                StoreBigIntBitfield(result, DataViewEncodeBigIntBits(true, 2));
+                two_digits = true;
+              }
+            } else {
+              // In this case, the number is positive, and we need 2 digits.
+              result = AllocateRawBigInt(2);
+              StoreBigIntBitfield(result, DataViewEncodeBigIntBits(false, 2));
+              two_digits = true;
+            }
+          } else {
+            // In this case, the number is positive (unsigned),
+            // and we need 2 digits.
+            result = AllocateRawBigInt(2);
+            StoreBigIntBitfield(result, DataViewEncodeBigIntBits(false, 2));
+            two_digits = true;
+          }
+        }
+        // Finally, write the digit(s) to the BigInt.
+        let low_word: intptr = convert<intptr>(low_part);
+        StoreBigIntDigit(result, 0, convert<uintptr>(low_word));
+        if (two_digits) {
+            let high_word: intptr = convert<intptr>(high_part);
+            StoreBigIntDigit(result, 1, convert<uintptr>(high_word));
+        }
+      }
+    }
+    return result;
+  }
 
   extern macro ToSmiIndex(Object, Context): Smi labels RangeError;
   extern macro DataViewElementSize(constexpr ElementsKind): constexpr int32;
@@ -199,7 +304,7 @@ module data_view {
                     receiver: Object,
                     offset: Object,
                     requested_little_endian: Object,
-                    kind: constexpr ElementsKind): Number {
+                    kind: constexpr ElementsKind): Numeric {
 
     // TODO(theotime): add more specific method name to match
     // the former implementation.
@@ -250,6 +355,10 @@ module data_view {
       return LoadDataViewFloat32(data_pointer, bufferIndex, littleEndian);
     } else if constexpr (kind == FLOAT64_ELEMENTS) {
       return LoadDataViewFloat64(data_pointer, bufferIndex, littleEndian);
+    } else if constexpr (kind == BIGINT64_ELEMENTS) {
+      return LoadDataViewBigInt(data_pointer, bufferIndex, littleEndian, true);
+    } else if constexpr (kind == BIGUINT64_ELEMENTS) {
+      return LoadDataViewBigInt(data_pointer, bufferIndex, littleEndian, false);
     } else {
       unreachable;
     }
@@ -351,7 +460,8 @@ module data_view {
       let is_little_endian : Object = arguments.length > 1 ?
           arguments[1] :
           Undefined;
-      return DataViewGetBigInt64(context, receiver, offset, is_little_endian);
+      return DataViewGet(context, receiver, offset, is_little_endian,
+                         BIGINT64_ELEMENTS);
     }
 
   javascript builtin DataViewPrototypeGetBigUint64(
@@ -362,7 +472,8 @@ module data_view {
       let is_little_endian : Object = arguments.length > 1 ?
           arguments[1] :
           Undefined;
-      return DataViewGetBigUint64(context, receiver, offset, is_little_endian);
+      return DataViewGet(context, receiver, offset, is_little_endian,
+                         BIGUINT64_ELEMENTS);
     }
 
   // Context, receiver, byteOffset, value, littleEndian
