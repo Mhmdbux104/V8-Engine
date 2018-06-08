@@ -36,7 +36,7 @@ module test {
   }
 
   macro TestConstexpr1() {
-    check(convert<bool>(IsFastElementsKind(PACKED_SMI_ELEMENTS)));
+    check(non_const<bool>(IsFastElementsKind(PACKED_SMI_ELEMENTS)));
   }
 
   macro TestConstexprIf() {
@@ -46,10 +46,10 @@ module test {
   }
 
   macro TestConstexprReturn() {
-    check(convert<bool>(ElementsKindTestHelper3(UINT8_ELEMENTS)));
-    check(convert<bool>(ElementsKindTestHelper3(UINT16_ELEMENTS)));
-    check(!convert<bool>(ElementsKindTestHelper3(UINT32_ELEMENTS)));
-    check(convert<bool>(!ElementsKindTestHelper3(UINT32_ELEMENTS)));
+    check(non_const<bool>(ElementsKindTestHelper3(UINT8_ELEMENTS)));
+    check(non_const<bool>(ElementsKindTestHelper3(UINT16_ELEMENTS)));
+    check(!non_const<bool>(ElementsKindTestHelper3(UINT32_ELEMENTS)));
+    check(non_const<bool>(!ElementsKindTestHelper3(UINT32_ELEMENTS)));
   }
 
   macro TestGotoLabel(): Boolean {
@@ -210,7 +210,7 @@ module test {
   }
 
   macro TestLargeIntegerLiterals(c: Context) {
-    let x: int32 = 0x40000000;
-    let y: int32 = 0x7fffffff;
+    let x: int32 = Int32Constant(0x40000000);
+    let y: int32 = Int32Constant(0x7fffffff);
   }
 }
