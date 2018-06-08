@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63d6316c_40689033",
+        "filename": "BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-08T09:19:17Z",
+      "side": 1,
+      "message": "nit: This looks like a rebase artifact. Is this intended?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 80
+      },
+      "revId": "fc7a42036c14a0488e758b5e26bba56522737bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
