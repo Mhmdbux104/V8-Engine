@@ -517,6 +517,8 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
     __ SubP(r5, Operand(kPointerSize));
     __ blt(&done_loop);
 
+    __ lgfi(r7, Operand(-kPointerSize));
+
     __ bind(&loop);
 
     // parameter copy loop
@@ -525,10 +527,8 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
 
     // update offsets
     __ lay(r1, MemOperand(r1, kPointerSize));
-    // TODO(john-yan): combine SubP/bge with brxh/brxhg
-    __ SubP(r5, Operand(kPointerSize));
 
-    __ bge(&loop);
+    __ BranchRelativeOnIdxHigh(r5, r7, Operand(__ branch_offset(&loop) / 2));
 
     __ bind(&done_loop);
   }

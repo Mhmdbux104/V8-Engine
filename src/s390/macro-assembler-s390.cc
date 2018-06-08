@@ -465,6 +465,15 @@ void TurboAssembler::RotateInsertSelectBits(Register dst, Register src,
     risbg(dst, src, startBit, endBit, shiftAmt);
 }
 
+void TurboAssembler::BranchRelativeOnIdxHigh(Register dst, Register inc,
+                                             const Operand& op) {
+#if V8_TARGET_ARCH_S390X
+  brxhg(dst, inc, op);
+#else
+  brxh(dst, inc, op);
+#endif // V8_TARGET_ARCH_S390X
+}
+
 void TurboAssembler::MultiPush(RegList regs, Register location) {
   int16_t num_to_push = base::bits::CountPopulation(regs);
   int16_t stack_offset = num_to_push * kPointerSize;
