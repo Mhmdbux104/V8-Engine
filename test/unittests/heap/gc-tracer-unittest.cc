@@ -460,6 +460,7 @@ class GcHistogram {
   }
 
   static void AddHistogramSample(void* histogram, int sample) {
+    if (histograms_.empty()) return;
     static_cast<GcHistogram*>(histogram)->samples_.push_back(sample);
   }
 
