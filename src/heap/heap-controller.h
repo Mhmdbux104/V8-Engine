@@ -33,7 +33,7 @@ class HeapController {
  private:
   FRIEND_TEST(HeapController, HeapGrowingFactor);
   FRIEND_TEST(HeapController, MaxHeapGrowingFactor);
-  FRIEND_TEST(HeapController, OldGenerationSize);
+  FRIEND_TEST(HeapControllerTest, OldGenerationAllocationLimit);
 
   V8_EXPORT_PRIVATE static const double kMinHeapGrowingFactor;
   V8_EXPORT_PRIVATE static const double kMaxHeapGrowingFactor;
