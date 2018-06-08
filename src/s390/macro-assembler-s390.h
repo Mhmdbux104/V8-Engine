@@ -246,6 +246,8 @@ class TurboAssembler : public Assembler {
                      const Operand& startBit, const Operand& endBit,
                      const Operand& shiftAmt, bool zeroBits);
 
+  void BranchRelativeOnIdxHigh(Register dst, Register inc, const Operand& op);
+
   void SaveRegisters(RegList registers);
   void RestoreRegisters(RegList registers);
 
