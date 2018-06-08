@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94c73bed_d03f9540",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-08T10:53:22Z",
+      "side": 1,
+      "message": "Isn\u0027t this assertion already implicit in the unsafe_cast (which translates to CAST) below?",
+      "revId": "570edd794f357e38aeb27dbbd5148daddb058646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
