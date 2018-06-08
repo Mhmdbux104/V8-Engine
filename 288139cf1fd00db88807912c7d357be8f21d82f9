@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4e0bab2_c88471c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-08T15:48:30Z",
+      "side": 1,
+      "message": "[heap ] \u003d\u003e [heap]\n\nPlease make the first line of the CL message fit into ~70 chars.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 125
+      },
+      "revId": "288139cf1fd00db88807912c7d357be8f21d82f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
