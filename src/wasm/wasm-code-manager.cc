@@ -538,6 +538,10 @@ WasmCode* NativeModule::AddAnonymousCode(Handle<Code> code,
     if (RelocInfo::IsCodeTarget(it.rinfo()->rmode())) {
       Code* call_target =
           Code::GetCodeFromTargetAddress(orig_it.rinfo()->target_address());
+      // TODO(7424): This is by now limited to only contain references to the
+      // {Builtins::Abort} builtin. Soon anonymous code will be completely free
+      // of {RelocInfo::CODE_TARGET} relocation entries altogether.
+      CHECK_EQ(Builtins::kAbort, call_target->builtin_index());
       it.rinfo()->set_target_address(GetLocalAddressFor(handle(call_target)),
                                      SKIP_WRITE_BARRIER, SKIP_ICACHE_FLUSH);
     } else {
