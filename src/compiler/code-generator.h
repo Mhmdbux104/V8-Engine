@@ -192,6 +192,12 @@ class CodeGenerator final : public GapResolver::Assembler {
 
   void AssembleArchBoolean(Instruction* instr, FlagsCondition condition);
   void AssembleArchTrap(Instruction* instr, FlagsCondition condition);
+  static const int kBinarySearchSwitchMinimalCases = 4;
+  void AssembleArchBinarySearchSwitchRange(
+      Register input, RpoNumber def_block,
+      ZoneVector<std::pair<int32_t, Label*>>::iterator begin,
+      ZoneVector<std::pair<int32_t, Label*>>::iterator end);
+  void AssembleArchBinarySearchSwitch(Instruction* instr);
   void AssembleArchLookupSwitch(Instruction* instr);
   void AssembleArchTableSwitch(Instruction* instr);
 
