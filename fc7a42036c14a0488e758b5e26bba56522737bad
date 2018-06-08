@@ -46,6 +46,30 @@
       "revId": "fc7a42036c14a0488e758b5e26bba56522737bad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e425c8eb_72b4293c",
+        "filename": "BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-08T09:55:04Z",
+      "side": 1,
+      "message": "Ack. Ooops, sorry, missed the comment because it was in an earlier patch set.",
+      "parentUuid": "2185de19_201e5c19",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 80
+      },
+      "revId": "fc7a42036c14a0488e758b5e26bba56522737bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
