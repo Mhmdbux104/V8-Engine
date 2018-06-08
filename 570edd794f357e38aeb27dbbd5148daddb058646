@@ -16,6 +16,23 @@
       "revId": "570edd794f357e38aeb27dbbd5148daddb058646",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "240a9480_00266382",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-06-08T11:12:09Z",
+      "side": 1,
+      "message": "Yes, only added for readability. Will remove it.",
+      "revId": "570edd794f357e38aeb27dbbd5148daddb058646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
