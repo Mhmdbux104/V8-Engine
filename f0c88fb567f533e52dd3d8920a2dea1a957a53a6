@@ -1,0 +1,754 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35780fa3_da3c18f3",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "Let\u0027s move this intl-objects.cc (can be a TODO for now too)",
+      "range": {
+        "startLine": 645,
+        "startChar": 17,
+        "endLine": 645,
+        "endChar": 36
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "520bbe5f_d4f5f294",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "We can move the core logic of Runtime_AvailableLocalesOf here in this function and have it operate on and return an ArrayList. Then Runtime_AvailableLocalesOf can be refactored to use this and iterate over the ArrayList (returned by this) to create the JSObject and return that to JavaScript.\n\nDoesn\u0027t have to block this CL, can be done in a follow on patch",
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11e7a207_df69a198",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "https://cs.chromium.org/chromium/src/v8/src/isolate.h?l\u003d996\n\nThe Factory doesn\u0027t have any state, it\u0027s a class with all static methods",
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b530375_9a74a296",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "Above two lines can be combined into a single line.",
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46179991_313dad50",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL(available_locales)",
+      "range": {
+        "startLine": 651,
+        "startChar": 2,
+        "endLine": 651,
+        "endChar": 19
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ef539a8_1a56f783",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "Since this isn\u0027t passed back to JavaScript, we can just use an ArrayList or here and pass that around in C++ land. Then you don\u0027t have to do SetOwnPropertyIgnoreAttributes or any of that stuff.",
+      "range": {
+        "startLine": 655,
+        "startChar": 19,
+        "endLine": 655,
+        "endChar": 26
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7b4678f_221ebe67",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "It seems like we do a bunch of post processing here that is missing now:\nhttps://cs.chromium.org/chromium/src/v8/src/js/intl.js?sq\u003dpackage:chromium\u0026q\u003dintl.js+file:%5Esrc/v8/+package:%5Echromium$\u0026g\u003d0\u0026l\u003d677-687\n\nDo you know why?",
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c938864e_542b8e17",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "Let\u0027s move this to intl-objects.cc too (can be a TODO for now)",
+      "range": {
+        "startLine": 680,
+        "startChar": 19,
+        "endLine": 680,
+        "endChar": 43
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "512d3283_391a09b9",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "An ArrayList seems like a better fit here to grow",
+      "range": {
+        "startLine": 686,
+        "startChar": 49,
+        "endLine": 686,
+        "endChar": 62
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4b8a78c_34c6e31f",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "nit: let\u0027s call it subset as per spec",
+      "range": {
+        "startLine": 686,
+        "startChar": 21,
+        "endLine": 686,
+        "endChar": 37
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35ce019d_a27f8f90",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "Let\u0027s handlify it right here.\n\n  Handle\u003cObject\u003e locale \u003d handle(requestedLocales-\u003eget(i), isolate)",
+      "range": {
+        "startLine": 690,
+        "startChar": 22,
+        "endLine": 690,
+        "endChar": 46
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "895d3ca8_afbf6954",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "nit: locale",
+      "range": {
+        "startLine": 690,
+        "startChar": 12,
+        "endLine": 690,
+        "endChar": 19
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6b6d9c4_4883267f",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "Why do we have this check?",
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00e1d539_f4bac21d",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "nit: locales\n\nwe generally try to reuse spec names so it\u0027s easy to check for spec compatibility",
+      "range": {
+        "startLine": 758,
+        "startChar": 17,
+        "endLine": 758,
+        "endChar": 21
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1114af50_de5eaa58",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "We should follow the order specified by the spec:\nif (locales-\u003eIsUndefined()) { .. }\n\nHandle\u003cObject\u003e O;\nif (locales-\u003eIsString()) { .. } \nelse { O \u003d Object::ToObject(locales); }",
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01800320_ebea4914",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "This can throw, so you need to use the ASSIGN_REUTRN_FAILURE_ON_EXCEPTION macro here.",
+      "range": {
+        "startLine": 762,
+        "startChar": 60,
+        "endLine": 762,
+        "endChar": 75
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee3fab05_152dd175",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "This is a general else clause, not just for JSReceiver.",
+      "range": {
+        "startLine": 764,
+        "startChar": 13,
+        "endLine": 764,
+        "endChar": 58
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aad4611_56272ffc",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "You\u0027ll have to perform the spec operation `ToObject` by calling Object::ToObject. Directly casting doesn\u0027t work because the spec operation ToObject could have side effects in JS and we would miss executing that.",
+      "range": {
+        "startLine": 765,
+        "startChar": 50,
+        "endLine": 765,
+        "endChar": 54
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a961dd9_3f1ede15",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "nit: this isn\u0027t the receiver -- rename to locales_obj?",
+      "range": {
+        "startLine": 765,
+        "startChar": 21,
+        "endLine": 765,
+        "endChar": 29
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a9b1557_7124c15c",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "This is no longer required.",
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aa4d006_0182f735",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "The spec also defines that we do a ToLength which can also be side effecting. \nYou\u0027ll have to use `Object::ToLength` here.",
+      "range": {
+        "startLine": 767,
+        "startChar": 13,
+        "endLine": 767,
+        "endChar": 22
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6678469_76edf240",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "The spec defines that we perform a Get(o, \"length\") operation which is observable. For ex - \n  Intl.Collator.supportedLocalesOf({ length() { throw new Error(\u0027foo\u0027))}) \n\nshould throw. \n\nYou\u0027ll need to change this to use Object::GetProperty(locales_obj, factory-\u003elength_string())",
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6239438c_71635fdf",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "Let\u0027s use an ArrayList here.",
+      "range": {
+        "startLine": 768,
+        "startChar": 43,
+        "endLine": 768,
+        "endChar": 56
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0b49b32_97b120f5",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "The spec defines that we perform a `ToString`, `HasProperty` and a `Get` here, each of which is potentially side effecting in JavaScript.\n\nThis needs to be changed to do Object::ToString, JSReciever::HasProperty, and JSReceiver::GetPropertyOrElement respectively.",
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82027da6_d907c08f",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "You\u0027ll have to check if this an JSReceiver (which the spec calls an Object) or a String here. If it\u0027s not true then you\u0027ll have to throw an error using THROW_NEW_ERROR_RETURN_FAILUE(isolate, NewTypeError(...))",
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "028b094b_16b6c46f",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "The spec defines that we perform another `ToString` operation here on the element. You\u0027ll have to Object::ToString for this",
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab654b45_cb78272e",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "The spec also says that we need to check this element doesn\u0027t already exist in this list. It\u0027s fine to just re-iterate the list and check, let\u0027s add a TODO to use a hash table in a follow on patch.",
+      "range": {
+        "startLine": 773,
+        "startChar": 26,
+        "endLine": 773,
+        "endChar": 29
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f70ee54e_d076e276",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "The spec defines that we canonicalize each element before adding to the list.\n\nWe need to port the canonicalizeLocaleList function from intl.js to C++ and call it here.",
+      "range": {
+        "startLine": 773,
+        "startChar": 52,
+        "endLine": 773,
+        "endChar": 59
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c3c1c92_ab958f22",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "As mentioned above, this else should be an IsUndefined in the beginning not here in the end",
+      "range": {
+        "startLine": 779,
+        "startChar": 4,
+        "endLine": 779,
+        "endChar": 8
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0583f816_eaf6c44c",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "Can we move all this into a separate canonicalizeLocaleList function in src/objects/intl-objects?",
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e2293c3_e2fcfabc",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "Just IsUndefined as per the spec, no need for the null check",
+      "range": {
+        "startLine": 786,
+        "startChar": 16,
+        "endLine": 786,
+        "endChar": 34
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee37d87a_e5d964af",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "As per spec, we need to perform a ToObject on the options object before getting the \"localeMatcher\" property",
+      "range": {
+        "startLine": 790,
+        "startChar": 69,
+        "endLine": 790,
+        "endChar": 0
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "886edccb_2bd1e55e",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "This can throw as well, please use the above mentioned macro",
+      "range": {
+        "startLine": 790,
+        "startChar": 51,
+        "endLine": 790,
+        "endChar": 66
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54a5e831_52d389a3",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "This can throw as well, you can use the above mentioned macro here as well",
+      "range": {
+        "startLine": 793,
+        "startChar": 49,
+        "endLine": 793,
+        "endChar": 64
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91dc6b70_edbc8d97",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81a8b8b2_b04868fb",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-08T22:12:44Z",
+      "side": 1,
+      "message": "nit: JSArray",
+      "range": {
+        "startLine": 816,
+        "startChar": 9,
+        "endLine": 816,
+        "endChar": 17
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
