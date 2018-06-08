@@ -58,6 +58,7 @@ class Declarations {
 
   Value* LookupValue(const std::string& name);
 
+  Macro* TryLookupMacro(const std::string& name, const TypeVector& types);
   Macro* LookupMacro(const std::string& name, const TypeVector& types);
 
   Builtin* LookupBuiltin(const std::string& name);
@@ -74,7 +75,8 @@ class Declarations {
 
   Label* DeclareLabel(const std::string& name);
 
-  Macro* DeclareMacro(const std::string& name, const Signature& signature);
+  Macro* DeclareMacro(const std::string& name, const Signature& signature,
+                      base::Optional<std::string> op = {});
 
   Builtin* DeclareBuiltin(const std::string& name, Builtin::Kind kind,
                           bool external, const Signature& signature);
@@ -124,6 +126,9 @@ class Declarations {
     declarables_.push_back(std::move(d));
     return ptr;
   }
+
+  MacroList* GetMacroListForName(const std::string& name,
+                                 const Signature& signature);
 
   void Declare(const std::string& name, std::unique_ptr<Declarable> d) {
     chain_.Declare(name, RegisterDeclarable(std::move(d)));
@@ -198,6 +203,9 @@ class Declarations::ScopedGenericScopeChainSnapshot {
  private:
   ScopeChain::ScopedSnapshotRestorer restorer_;
 };
+
+std::string GetGeneratedCallableName(const std::string& name,
+                                     const TypeVector& specialized_types);
 
 }  // namespace torque
 }  // namespace internal

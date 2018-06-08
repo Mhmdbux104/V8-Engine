@@ -653,7 +653,7 @@ module array {
     let current_state_smi: Smi = unsafe_cast<Smi>(sortState[kRandomStateIdx()]);
     let current_state: int32 = convert<int32>(current_state_smi);
 
-    let a: int32 = 1103515245;
+    let a: int32 = Int32Constant(1103515245);
     let c: int32 = 12345;
     let m: int32 = 0x3fffffff;  // 2^30 bitmask.
 
@@ -928,14 +928,11 @@ module array {
       sort_state[kElementsIdx()] = a.elements;
       sort_state[kRandomStateIdx()] = nofNonUndefined;
 
-      // TODO(szuend): Extract into IsDoubleElementsKind when bool types are
-      //               fixed in Torque.
-      if (elementsKind == convert<ElementsKind>(PACKED_DOUBLE_ELEMENTS) ||
-          elementsKind == convert<ElementsKind>(HOLEY_DOUBLE_ELEMENTS)) {
+      if (IsDoubleElementsKind(elementsKind)) {
         ArrayQuickSort<FastDoubleElements>(
             context, sort_state, 0, nofNonUndefined);
       } else {
-        if (elementsKind == convert<ElementsKind>(PACKED_SMI_ELEMENTS)) {
+        if (elementsKind == PACKED_SMI_ELEMENTS) {
           ArrayQuickSort<FastPackedSmiElements>(
               context, sort_state, 0, nofNonUndefined);
         } else {
