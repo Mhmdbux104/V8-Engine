@@ -7528,14 +7528,19 @@ MaybeLocal<WasmCompiledModule> WasmCompiledModule::Compile(Isolate* isolate,
                                                            const uint8_t* start,
                                                            size_t length) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  i::wasm::ErrorThrower thrower(i_isolate, "WasmCompiledModule::Compile()");
   if (!i::wasm::IsWasmCodegenAllowed(i_isolate, i_isolate->native_context())) {
-    return MaybeLocal<WasmCompiledModule>();
+    return {};
   }
+  i::MaybeHandle<i::Object> exception;
   i::MaybeHandle<i::JSObject> maybe_compiled =
       i_isolate->wasm_engine()->SyncCompile(
-          i_isolate, &thrower, i::wasm::ModuleWireBytes(start, start + length));
-  if (maybe_compiled.is_null()) return MaybeLocal<WasmCompiledModule>();
+          i_isolate, i::wasm::ModuleWireBytes(start, start + length),
+          &exception);
+  DCHECK_EQ(maybe_compiled.is_null(), !exception.is_null());
+  if (maybe_compiled.is_null()) {
+    i_isolate->Throw(*exception.ToHandleChecked());
+    return {};
+  }
   return Local<WasmCompiledModule>::Cast(
       Utils::ToLocal(maybe_compiled.ToHandleChecked()));
 }

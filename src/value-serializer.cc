@@ -1798,9 +1798,9 @@ MaybeHandle<JSObject> ValueDeserializer::ReadWasmModule() {
   MaybeHandle<WasmModuleObject> result =
       wasm::DeserializeNativeModule(isolate_, compiled_bytes, wire_bytes);
   if (result.is_null()) {
-    wasm::ErrorThrower thrower(isolate_, "ValueDeserializer::ReadWasmModule");
+    MaybeHandle<Object> exception;
     result = isolate_->wasm_engine()->SyncCompile(
-        isolate_, &thrower, wasm::ModuleWireBytes(wire_bytes));
+        isolate_, wasm::ModuleWireBytes(wire_bytes), &exception);
   }
   uint32_t id = next_id_++;
   if (!result.is_null()) {

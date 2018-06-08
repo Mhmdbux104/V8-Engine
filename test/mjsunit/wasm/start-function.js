@@ -36,7 +36,7 @@ assertThrows(() => {instantiate(kSig_i_dd, [kExprGetLocal, 0]);});
 assertThrows(() => {instantiate(kSig_i_v, [kExprI32Const, 0]);});
 
 (function testInvalidIndex() {
-  print("testInvalidIndex");
+  print(arguments.callee.name);
   var builder = new WasmModuleBuilder();
 
   var func = builder.addFunction("", kSig_v_v)
@@ -52,7 +52,7 @@ assertThrows(() => {instantiate(kSig_i_v, [kExprI32Const, 0]);});
 
 
 (function testTwoStartFuncs() {
-  print("testTwoStartFuncs");
+  print(arguments.callee.name);
   var builder = new WasmModuleBuilder();
 
   var func = builder.addFunction("", kSig_v_v)
@@ -69,7 +69,7 @@ assertThrows(() => {instantiate(kSig_i_v, [kExprI32Const, 0]);});
 
 
 (function testRun1() {
-  print("testRun1");
+  print(arguments.callee.name);
   var builder = new WasmModuleBuilder();
 
   builder.addMemory(12, 12, true);
@@ -86,7 +86,7 @@ assertThrows(() => {instantiate(kSig_i_v, [kExprI32Const, 0]);});
 })();
 
 (function testRun2() {
-  print("testRun2");
+  print(arguments.callee.name);
   var builder = new WasmModuleBuilder();
 
   builder.addMemory(12, 12, true);
@@ -103,7 +103,7 @@ assertThrows(() => {instantiate(kSig_i_v, [kExprI32Const, 0]);});
 })();
 
 (function testStartFFI() {
-  print("testStartFFI");
+  print(arguments.callee.name);
   var ranned = false;
   var ffi = {gak: {foo : function() {
     print("we ranned at stert!");
@@ -123,8 +123,7 @@ assertThrows(() => {instantiate(kSig_i_v, [kExprI32Const, 0]);});
   assertTrue(ranned);
 })();
 
-(function testStartFunctionThrowsExplicitly() {
-  print('testStartFunctionThrowsExplicitly');
+function buildExplicitlyThrowingStartFunction() {
   let error = new Error('my explicit error');
   var ffi = {
     foo: {
@@ -137,25 +136,51 @@ assertThrows(() => {instantiate(kSig_i_v, [kExprI32Const, 0]);});
   builder.addImport('foo', 'throw_fn', kSig_v_v);
   let func = builder.addFunction('', kSig_v_v).addBody([kExprCallFunction, 0]);
   builder.addStart(func.index);
+  return {builder: builder, error: error, ffi: ffi};
+}
 
+(function testStartFunctionThrowsExplicitlySync() {
+  print(arguments.callee.name);
+  let {error, builder, ffi} = buildExplicitlyThrowingStartFunction();
   assertThrowsEquals(() => builder.instantiate(ffi), error);
-  assertPromiseResult(builder.asyncInstantiate(ffi), assertUnreachable,
-    e => assertSame(e, error));
-  assertPromiseResult(WebAssembly.instantiate(builder.toModule(), ffi),
-    assertUnreachable, e => assertSame(e, error));
 })();
 
-(function testStartFunctionThrowsImplicitly() {
-  print("testStartFunctionThrowsImplicitly");
+(function testStartFunctionThrowsExplicitlyAsync() {
+  print(arguments.callee.name);
+  let {error, builder, ffi} = buildExplicitlyThrowingStartFunction();
+  assertPromiseResult(
+      builder.asyncInstantiate(ffi), assertUnreachable,
+      e => assertSame(e, error));
+  assertPromiseResult(
+      WebAssembly.instantiate(builder.toModule(), ffi), assertUnreachable,
+      e => assertSame(e, error));
+})();
+
+(function testStartFunctionThrowsImplicitlySync() {
+  print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
   let func = builder.addFunction('', kSig_v_v).addBody([kExprUnreachable]);
   builder.addStart(func.index);
 
   assertThrows(
-      () => builder.instantiate(), WebAssembly.RuntimeError, /unreachable/);
-  assertPromiseResult(builder.asyncInstantiate(), assertUnreachable,
-    e => assertInstanceof(e, WebAssembly.RuntimeError));
-  assertPromiseResult(WebAssembly.instantiate(builder.toModule()),
-    assertUnreachable,
-    e => assertInstanceof(e, WebAssembly.RuntimeError));
+      () => builder.instantiate(), WebAssembly.RuntimeError,
+      kTrapMsgs[kTrapUnreachable]);
+})();
+
+(function testStartFunctionThrowsImplicitlyAsync() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  let func = builder.addFunction('', kSig_v_v).addBody([kExprUnreachable]);
+  builder.addStart(func.index);
+
+  function checkUnreachableTrap(e) {
+      assertInstanceof(e, WebAssembly.RuntimeError);
+      assertEquals(e.message, kTrapMsgs[kTrapUnreachable])
+  };
+
+  assertPromiseResult(
+      builder.asyncInstantiate(), assertUnreachable, checkUnreachableTrap);
+  assertPromiseResult(
+      WebAssembly.instantiate(builder.toModule()), assertUnreachable,
+      checkUnreachableTrap);
 })();

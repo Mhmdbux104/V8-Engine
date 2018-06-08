@@ -24,75 +24,61 @@ bool WasmEngine::SyncValidate(Isolate* isolate, const ModuleWireBytes& bytes) {
 }
 
 MaybeHandle<WasmModuleObject> WasmEngine::SyncCompileTranslatedAsmJs(
-    Isolate* isolate, ErrorThrower* thrower, const ModuleWireBytes& bytes,
-    Handle<Script> asm_js_script,
-    Vector<const byte> asm_js_offset_table_bytes) {
+    Isolate* isolate, const ModuleWireBytes& bytes,
+    Handle<Script> asm_js_script, Vector<const byte> asm_js_offset_table_bytes,
+    MaybeHandle<Object>* exception_out) {
   ModuleResult result = SyncDecodeWasmModule(isolate, bytes.start(),
                                              bytes.end(), false, kAsmJsOrigin);
   CHECK(!result.failed());
 
   // Transfer ownership of the WasmModule to the {Managed<WasmModule>} generated
   // in {CompileToModuleObject}.
-  return CompileToModuleObject(isolate, thrower, std::move(result.val), bytes,
-                               asm_js_script, asm_js_offset_table_bytes);
+  return CompileToModuleObject(isolate, std::move(result.val), bytes,
+                               asm_js_script, asm_js_offset_table_bytes,
+                               exception_out);
 }
 
 MaybeHandle<WasmModuleObject> WasmEngine::SyncCompile(
-    Isolate* isolate, ErrorThrower* thrower, const ModuleWireBytes& bytes) {
+    Isolate* isolate, const ModuleWireBytes& bytes,
+    MaybeHandle<Object>* exception_out) {
   ModuleResult result = SyncDecodeWasmModule(isolate, bytes.start(),
                                              bytes.end(), false, kWasmOrigin);
   if (result.failed()) {
-    thrower->CompileFailed("Wasm decoding failed", result);
+    ErrorThrower thrower(isolate, "WebAssembly.Module()");
+    thrower.CompileFailed("Wasm decoding failed", result);
+    *exception_out = thrower.Reify();
     return {};
   }
 
   // Transfer ownership of the WasmModule to the {Managed<WasmModule>} generated
   // in {CompileToModuleObject}.
-  return CompileToModuleObject(isolate, thrower, std::move(result.val), bytes,
-                               Handle<Script>(), Vector<const byte>());
+  return CompileToModuleObject(isolate, std::move(result.val), bytes,
+                               Handle<Script>(), Vector<const byte>(),
+                               exception_out);
 }
 
 MaybeHandle<WasmInstanceObject> WasmEngine::SyncInstantiate(
-    Isolate* isolate, ErrorThrower* thrower,
-    Handle<WasmModuleObject> module_object, MaybeHandle<JSReceiver> imports,
-    MaybeHandle<JSArrayBuffer> memory) {
-  return InstantiateToInstanceObject(isolate, thrower, module_object, imports,
-                                     memory);
+    Isolate* isolate, Handle<WasmModuleObject> module_object,
+    MaybeHandle<JSReceiver> imports, MaybeHandle<JSArrayBuffer> memory,
+    MaybeHandle<Object>* exception_out) {
+  return InstantiateToInstanceObject(isolate, module_object, imports, memory,
+                                     exception_out);
 }
 
 void WasmEngine::AsyncInstantiate(
     Isolate* isolate, std::unique_ptr<InstantiationResultResolver> resolver,
     Handle<WasmModuleObject> module_object, MaybeHandle<JSReceiver> imports) {
-  ErrorThrower thrower(isolate, nullptr);
-  // Instantiate a TryCatch so that caught exceptions won't progagate out.
-  // They will still be set as pending exceptions on the isolate.
-  // TODO(clemensh): Avoid TryCatch, use Execution::TryCall internally to invoke
-  // start function and report thrown exception explicitly via out argument.
-  v8::TryCatch catcher(reinterpret_cast<v8::Isolate*>(isolate));
-  catcher.SetVerbose(false);
-  catcher.SetCaptureMessage(false);
-
-  MaybeHandle<WasmInstanceObject> instance_object = SyncInstantiate(
-      isolate, &thrower, module_object, imports, Handle<JSArrayBuffer>::null());
-
-  if (!instance_object.is_null()) {
-    resolver->OnInstantiationSucceeded(instance_object.ToHandleChecked());
-    return;
-  }
-
-  // We either have a pending exception (if the start function threw), or an
-  // exception in the ErrorThrower.
-  DCHECK_EQ(1, isolate->has_pending_exception() + thrower.error());
-  if (thrower.error()) {
-    resolver->OnInstantiationFailed(thrower.Reify());
+  MaybeHandle<Object> exception;
+  MaybeHandle<WasmInstanceObject> instance_object =
+      SyncInstantiate(isolate, module_object, imports,
+                      Handle<JSArrayBuffer>::null(), &exception);
+  // Exceptions should be reported explicitly by {SyncInstantiate}.
+  DCHECK(!isolate->has_pending_exception());
+  DCHECK_EQ(instance_object.is_null(), !exception.is_null());
+  if (instance_object.is_null()) {
+    resolver->OnInstantiationFailed(exception.ToHandleChecked());
   } else {
-    // The start function has thrown an exception. We have to move the
-    // exception to the promise chain.
-    Handle<Object> exception(isolate->pending_exception(), isolate);
-    isolate->clear_pending_exception();
-    DCHECK(*isolate->external_caught_exception_address());
-    *isolate->external_caught_exception_address() = false;
-    resolver->OnInstantiationFailed(exception);
+    resolver->OnInstantiationSucceeded(instance_object.ToHandleChecked());
   }
 }
 
@@ -101,26 +87,25 @@ void WasmEngine::AsyncCompile(
     const ModuleWireBytes& bytes, bool is_shared) {
   if (!FLAG_wasm_async_compilation) {
     // Asynchronous compilation disabled; fall back on synchronous compilation.
-    ErrorThrower thrower(isolate, "WasmCompile");
     MaybeHandle<WasmModuleObject> module_object;
+    MaybeHandle<Object> exception;
     if (is_shared) {
       // Make a copy of the wire bytes to avoid concurrent modification.
       std::unique_ptr<uint8_t[]> copy(new uint8_t[bytes.length()]);
       memcpy(copy.get(), bytes.start(), bytes.length());
       i::wasm::ModuleWireBytes bytes_copy(copy.get(),
                                           copy.get() + bytes.length());
-      module_object = SyncCompile(isolate, &thrower, bytes_copy);
+      module_object = SyncCompile(isolate, bytes_copy, &exception);
     } else {
       // The wire bytes are not shared, OK to use them directly.
-      module_object = SyncCompile(isolate, &thrower, bytes);
+      module_object = SyncCompile(isolate, bytes, &exception);
     }
-    if (thrower.error()) {
-      resolver->OnCompilationFailed(thrower.Reify());
-      return;
+    DCHECK_EQ(module_object.is_null(), !exception.is_null());
+    if (module_object.is_null()) {
+      resolver->OnCompilationFailed(exception.ToHandleChecked());
+    } else {
+      resolver->OnCompilationSucceeded(module_object.ToHandleChecked());
     }
-    Handle<WasmModuleObject> module = module_object.ToHandleChecked();
-    resolver->OnCompilationSucceeded(module);
-    return;
   }
 
   if (FLAG_wasm_test_streaming) {

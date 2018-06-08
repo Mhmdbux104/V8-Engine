@@ -25,7 +25,6 @@
 #include "src/wasm/wasm-js.h"
 #include "src/wasm/wasm-module-builder.h"
 #include "src/wasm/wasm-objects-inl.h"
-#include "src/wasm/wasm-result.h"
 
 namespace v8 {
 namespace internal {
@@ -279,16 +278,16 @@ UnoptimizedCompilationJob::Status AsmJsCompilationJob::FinalizeJobImpl(
   Handle<HeapNumber> uses_bitset =
       isolate->factory()->NewHeapNumberFromBits(stdlib_uses_.ToIntegral());
 
-  wasm::ErrorThrower thrower(isolate, "AsmJs::Compile");
+  MaybeHandle<Object> exception;
   Handle<WasmModuleObject> compiled =
       isolate->wasm_engine()
           ->SyncCompileTranslatedAsmJs(
-              isolate, &thrower,
-              wasm::ModuleWireBytes(module_->begin(), module_->end()),
+              isolate, wasm::ModuleWireBytes(module_->begin(), module_->end()),
               parse_info()->script(),
-              Vector<const byte>(asm_offsets_->begin(), asm_offsets_->size()))
+              Vector<const byte>(asm_offsets_->begin(), asm_offsets_->size()),
+              &exception)
           .ToHandleChecked();
-  DCHECK(!thrower.error());
+  DCHECK(exception.is_null());
   compile_time_ = compile_timer.Elapsed().InMillisecondsF();
 
   // The result is a compiled module and serialized standard library uses.
@@ -384,19 +383,16 @@ MaybeHandle<Object> AsmJs::InstantiateAsmWasm(Isolate* isolate,
     memory = Handle<JSArrayBuffer>::null();
   }
 
-  wasm::ErrorThrower thrower(isolate, "AsmJs::Instantiate");
+  MaybeHandle<Object> exception;
   MaybeHandle<Object> maybe_module_object =
-      isolate->wasm_engine()->SyncInstantiate(isolate, &thrower, module,
-                                              foreign, memory);
+      isolate->wasm_engine()->SyncInstantiate(isolate, module, foreign, memory,
+                                              &exception);
+  DCHECK_EQ(maybe_module_object.is_null(), !exception.is_null());
+  DCHECK(!isolate->has_pending_exception());
   if (maybe_module_object.is_null()) {
-    // An exception caused by the module start function will be set as pending
-    // and bypass the {ErrorThrower}, this happens in case of a stack overflow.
-    if (isolate->has_pending_exception()) isolate->clear_pending_exception();
-    thrower.Reset();  // Ensure exceptions do not propagate.
     ReportInstantiationFailure(script, position, "Internal wasm failure");
     return MaybeHandle<Object>();
   }
-  DCHECK(!thrower.error());
   Handle<Object> module_object = maybe_module_object.ToHandleChecked();
 
   ReportInstantiationSuccess(script, position,

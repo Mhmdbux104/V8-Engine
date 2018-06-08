@@ -422,25 +422,29 @@ void WebAssemblyModule(const v8::FunctionCallbackInfo<v8::Value>& args) {
   bool is_shared = false;
   auto bytes = GetFirstArgumentAsBytes(args, &thrower, &is_shared);
 
-  if (thrower.error()) {
-    return;
-  }
+  if (thrower.error()) return;
+
   i::MaybeHandle<i::Object> module_obj;
+  i::MaybeHandle<i::Object> exception;
   if (is_shared) {
     // Make a copy of the wire bytes to avoid concurrent modification.
     std::unique_ptr<uint8_t[]> copy(new uint8_t[bytes.length()]);
     memcpy(copy.get(), bytes.start(), bytes.length());
     i::wasm::ModuleWireBytes bytes_copy(copy.get(),
                                         copy.get() + bytes.length());
-    module_obj =
-        i_isolate->wasm_engine()->SyncCompile(i_isolate, &thrower, bytes_copy);
+    module_obj = i_isolate->wasm_engine()->SyncCompile(i_isolate, bytes_copy,
+                                                       &exception);
   } else {
     // The wire bytes are not shared, OK to use them directly.
     module_obj =
-        i_isolate->wasm_engine()->SyncCompile(i_isolate, &thrower, bytes);
+        i_isolate->wasm_engine()->SyncCompile(i_isolate, bytes, &exception);
   }
 
-  if (module_obj.is_null()) return;
+  DCHECK_EQ(module_obj.is_null(), !exception.is_null());
+  if (module_obj.is_null()) {
+    i_isolate->ScheduleThrow(*exception.ToHandleChecked());
+    return;
+  }
 
   v8::ReturnValue<v8::Value> return_value = args.GetReturnValue();
   return_value.Set(Utils::ToLocal(module_obj.ToHandleChecked()));
@@ -516,9 +520,15 @@ MaybeLocal<Value> WebAssemblyInstantiateImpl(Isolate* isolate,
         GetValueAsImports(ffi, &thrower);
     if (thrower.error()) return {};
 
+    i::MaybeHandle<i::Object> exception;
     instance_object = i_isolate->wasm_engine()->SyncInstantiate(
-        i_isolate, &thrower, i::Handle<i::WasmModuleObject>::cast(module_obj),
-        maybe_imports, i::MaybeHandle<i::JSArrayBuffer>());
+        i_isolate, i::Handle<i::WasmModuleObject>::cast(module_obj),
+        maybe_imports, i::MaybeHandle<i::JSArrayBuffer>(), &exception);
+    if (!exception.is_null()) {
+      DCHECK(!i_isolate->has_pending_exception() &&
+             !i_isolate->has_scheduled_exception());
+      i_isolate->ScheduleThrow(*exception.ToHandleChecked());
+    }
   }
 
   DCHECK_EQ(instance_object.is_null(), i_isolate->has_scheduled_exception());

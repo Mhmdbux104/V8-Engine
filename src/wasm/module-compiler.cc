@@ -245,8 +245,9 @@ class InstanceBuilder {
 
   // Build an instance, in all of its glory.
   MaybeHandle<WasmInstanceObject> Build();
-  // Run the start function, if any.
-  bool ExecuteStartFunction();
+  // Run the start function, if any. Any exception thrown by the start function
+  // is returned in the output operator.
+  void ExecuteStartFunction(MaybeHandle<Object>* exception_out);
 
  private:
   // Represents the initialized state of a table.
@@ -365,15 +366,22 @@ class InstanceBuilder {
 }  // namespace
 
 MaybeHandle<WasmInstanceObject> InstantiateToInstanceObject(
-    Isolate* isolate, ErrorThrower* thrower,
-    Handle<WasmModuleObject> module_object, MaybeHandle<JSReceiver> imports,
-    MaybeHandle<JSArrayBuffer> memory) {
-  InstanceBuilder builder(isolate, thrower, module_object, imports, memory);
-  auto instance = builder.Build();
-  if (!instance.is_null() && builder.ExecuteStartFunction()) {
-    return instance;
+    Isolate* isolate, Handle<WasmModuleObject> module_object,
+    MaybeHandle<JSReceiver> imports, MaybeHandle<JSArrayBuffer> memory,
+    MaybeHandle<Object>* exception_out) {
+  DCHECK_NOT_NULL(exception_out);
+  DCHECK(exception_out->is_null());
+  ErrorThrower thrower(isolate, "WebAssembly Instantiation");
+  InstanceBuilder builder(isolate, &thrower, module_object, imports, memory);
+  MaybeHandle<WasmInstanceObject> instance = builder.Build();
+  DCHECK_EQ(instance.is_null(), thrower.error());
+  if (thrower.error()) {
+    *exception_out = thrower.Reify();
+    return {};
   }
-  return {};
+  builder.ExecuteStartFunction(exception_out);
+  if (!exception_out->is_null()) return {};
+  return instance;
 }
 
 // A helper class to prevent pathological patching behavior for indirect
@@ -1333,9 +1341,10 @@ void CompileNativeModule(Isolate* isolate, ErrorThrower* thrower,
 }
 
 MaybeHandle<WasmModuleObject> CompileToModuleObjectInternal(
-    Isolate* isolate, ErrorThrower* thrower, std::unique_ptr<WasmModule> module,
+    Isolate* isolate, std::unique_ptr<WasmModule> module,
     const ModuleWireBytes& wire_bytes, Handle<Script> asm_js_script,
-    Vector<const byte> asm_js_offset_table_bytes) {
+    Vector<const byte> asm_js_offset_table_bytes,
+    MaybeHandle<Object>* exception_out) {
   WasmModule* wasm_module = module.get();
   TimedHistogramScope wasm_compile_module_time_scope(
       SELECT_WASM_COUNTER(isolate->async_counters(), wasm_module->origin,
@@ -1403,8 +1412,12 @@ MaybeHandle<WasmModuleObject> CompileToModuleObjectInternal(
   compiled_module->GetNativeModule()->SetSharedModuleData(shared);
   Handle<WasmModuleObject> module_object =
       WasmModuleObject::New(isolate, compiled_module, export_wrappers, shared);
-  CompileNativeModule(isolate, thrower, module_object, wasm_module, &env);
-  if (thrower->error()) return {};
+  ErrorThrower thrower(isolate, "Compile");
+  CompileNativeModule(isolate, &thrower, module_object, wasm_module, &env);
+  if (thrower.error()) {
+    *exception_out = thrower.Reify();
+    return {};
+  }
 
   // Compile JS->wasm wrappers for exported functions.
   CompileJsToWasmWrappers(isolate, module_object,
@@ -1540,12 +1553,13 @@ class BackgroundCompileTask : public CancelableTask {
 }  // namespace
 
 MaybeHandle<WasmModuleObject> CompileToModuleObject(
-    Isolate* isolate, ErrorThrower* thrower, std::unique_ptr<WasmModule> module,
+    Isolate* isolate, std::unique_ptr<WasmModule> module,
     const ModuleWireBytes& wire_bytes, Handle<Script> asm_js_script,
-    Vector<const byte> asm_js_offset_table_bytes) {
-  return CompileToModuleObjectInternal(isolate, thrower, std::move(module),
-                                       wire_bytes, asm_js_script,
-                                       asm_js_offset_table_bytes);
+    Vector<const byte> asm_js_offset_table_bytes,
+    MaybeHandle<Object>* exception_out) {
+  return CompileToModuleObjectInternal(isolate, std::move(module), wire_bytes,
+                                       asm_js_script, asm_js_offset_table_bytes,
+                                       exception_out);
 }
 
 InstanceBuilder::InstanceBuilder(Isolate* isolate, ErrorThrower* thrower,
@@ -1919,20 +1933,19 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   return instance;
 }
 
-bool InstanceBuilder::ExecuteStartFunction() {
-  if (start_function_.is_null()) return true;  // No start function.
+void InstanceBuilder::ExecuteStartFunction(MaybeHandle<Object>* exception_out) {
+  if (start_function_.is_null()) return;  // No start function.
 
   HandleScope scope(isolate_);
   // Call the JS function.
   Handle<Object> undefined = isolate_->factory()->undefined_value();
   MaybeHandle<Object> retval =
-      Execution::Call(isolate_, start_function_, undefined, 0, nullptr);
-
+      Execution::TryCall(isolate_, start_function_, undefined, 0, nullptr,
+                         Execution::MessageHandling::kReport, exception_out);
+  DCHECK_EQ(retval.is_null(), !exception_out->is_null());
   if (retval.is_null()) {
-    DCHECK(isolate_->has_pending_exception());
-    return false;
+    *exception_out = scope.CloseAndEscape(exception_out->ToHandleChecked());
   }
-  return true;
 }
 
 // Look up an import value in the {ffi_} object.

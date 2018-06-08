@@ -262,7 +262,6 @@ class WasmSerializationTest {
   }
 
   v8::MaybeLocal<v8::WasmCompiledModule> Deserialize() {
-    ErrorThrower thrower(current_isolate(), "");
     v8::MaybeLocal<v8::WasmCompiledModule> deserialized =
         v8::WasmCompiledModule::DeserializeOrCompile(
             current_isolate_v8(), serialized_bytes(), wire_bytes());
@@ -270,7 +269,6 @@ class WasmSerializationTest {
   }
 
   void DeserializeAndRun() {
-    ErrorThrower thrower(current_isolate(), "");
     v8::Local<v8::WasmCompiledModule> deserialized_module;
     CHECK(Deserialize().ToLocal(&deserialized_module));
     Handle<WasmModuleObject> module_object = Handle<WasmModuleObject>::cast(
@@ -284,17 +282,18 @@ class WasmSerializationTest {
               wire_bytes().first, wire_bytes().second),
           0);
     }
+    MaybeHandle<Object> exception;
     Handle<WasmInstanceObject> instance =
         current_isolate()
             ->wasm_engine()
-            ->SyncInstantiate(current_isolate(), &thrower, module_object,
+            ->SyncInstantiate(current_isolate(), module_object,
                               Handle<JSReceiver>::null(),
-                              MaybeHandle<JSArrayBuffer>())
+                              MaybeHandle<JSArrayBuffer>(), &exception)
             .ToHandleChecked();
     Handle<Object> params[1] = {
         Handle<Object>(Smi::FromInt(41), current_isolate())};
     int32_t result = testing::CallWasmFunctionForTesting(
-        current_isolate(), instance, &thrower, kFunctionName, 1, params);
+        current_isolate(), instance, kFunctionName, 1, params);
     CHECK_EQ(42, result);
   }
 
@@ -326,17 +325,17 @@ class WasmSerializationTest {
     WasmSerializationTest::BuildWireBytes(zone(), &buffer);
 
     Isolate* serialization_isolate = CcTest::InitIsolateOnce();
-    ErrorThrower thrower(serialization_isolate, "");
     uint8_t* bytes = nullptr;
     size_t bytes_size = 0;
     {
       HandleScope scope(serialization_isolate);
       testing::SetupIsolateForWasmModule(serialization_isolate);
 
+      MaybeHandle<Object> exception;
       MaybeHandle<WasmModuleObject> maybe_module_object =
           serialization_isolate->wasm_engine()->SyncCompile(
-              serialization_isolate, &thrower,
-              ModuleWireBytes(buffer.begin(), buffer.end()));
+              serialization_isolate,
+              ModuleWireBytes(buffer.begin(), buffer.end()), &exception);
       Handle<WasmModuleObject> module_object =
           maybe_module_object.ToHandleChecked();
 
@@ -471,16 +470,17 @@ TEST(TransferrableWasmModules) {
   WasmSerializationTest::BuildWireBytes(&zone, &buffer);
 
   Isolate* from_isolate = CcTest::InitIsolateOnce();
-  ErrorThrower thrower(from_isolate, "");
   std::vector<v8::WasmCompiledModule::TransferrableModule> store;
   {
     HandleScope scope(from_isolate);
     testing::SetupIsolateForWasmModule(from_isolate);
 
+    MaybeHandle<Object> exception;
     MaybeHandle<WasmModuleObject> module_object =
         from_isolate->wasm_engine()->SyncCompile(
-            from_isolate, &thrower,
-            ModuleWireBytes(buffer.begin(), buffer.end()));
+            from_isolate, ModuleWireBytes(buffer.begin(), buffer.end()),
+            &exception);
+    CHECK(exception.is_null());
     v8::Local<v8::WasmCompiledModule> v8_module =
         v8::Local<v8::WasmCompiledModule>::Cast(v8::Utils::ToLocal(
             Handle<JSObject>::cast(module_object.ToHandleChecked())));
@@ -631,10 +631,9 @@ TEST(TestInterruptLoop) {
 
     HandleScope scope(isolate);
     testing::SetupIsolateForWasmModule(isolate);
-    ErrorThrower thrower(isolate, "Test");
     const Handle<WasmInstanceObject> instance =
         CompileAndInstantiateForTesting(
-            isolate, &thrower, ModuleWireBytes(buffer.begin(), buffer.end()))
+            isolate, ModuleWireBytes(buffer.begin(), buffer.end()))
             .ToHandleChecked();
 
     Handle<JSArrayBuffer> memory(instance->memory_object()->array_buffer(),
@@ -714,10 +713,9 @@ TEST(Run_WasmModule_GrowMemOobFixedIndex) {
     builder->WriteTo(buffer);
     testing::SetupIsolateForWasmModule(isolate);
 
-    ErrorThrower thrower(isolate, "Test");
     Handle<WasmInstanceObject> instance =
         CompileAndInstantiateForTesting(
-            isolate, &thrower, ModuleWireBytes(buffer.begin(), buffer.end()))
+            isolate, ModuleWireBytes(buffer.begin(), buffer.end()))
             .ToHandleChecked();
 
     // Initial memory size is 16 pages, should trap till index > MemSize on
@@ -761,10 +759,9 @@ TEST(Run_WasmModule_GrowMemOobVariableIndex) {
     builder->WriteTo(buffer);
     testing::SetupIsolateForWasmModule(isolate);
 
-    ErrorThrower thrower(isolate, "Test");
     Handle<WasmInstanceObject> instance =
         CompileAndInstantiateForTesting(
-            isolate, &thrower, ModuleWireBytes(buffer.begin(), buffer.end()))
+            isolate, ModuleWireBytes(buffer.begin(), buffer.end()))
             .ToHandleChecked();
 
     // Initial memory size is 16 pages, should trap till index > MemSize on
@@ -871,8 +868,6 @@ TEST(InitDataAtTheUpperLimit) {
     HandleScope scope(isolate);
     testing::SetupIsolateForWasmModule(isolate);
 
-    ErrorThrower thrower(isolate, "Run_WasmModule_InitDataAtTheUpperLimit");
-
     const byte data[] = {
         WASM_MODULE_HEADER,   // --
         kMemorySectionCode,   // --
@@ -891,12 +886,10 @@ TEST(InitDataAtTheUpperLimit) {
         'c'         // data bytes
     };
 
-    CompileAndInstantiateForTesting(
-        isolate, &thrower, ModuleWireBytes(data, data + arraysize(data)));
-    if (thrower.error()) {
-      thrower.Reify()->Print();
-      FATAL("compile or instantiate error");
-    }
+    // It should be possible to instantiate this module.
+    CHECK(!CompileAndInstantiateForTesting(
+               isolate, ModuleWireBytes(data, data + arraysize(data)))
+               .is_null());
   }
   Cleanup();
 }
@@ -906,8 +899,6 @@ TEST(EmptyMemoryNonEmptyDataSegment) {
     Isolate* isolate = CcTest::InitIsolateOnce();
     HandleScope scope(isolate);
     testing::SetupIsolateForWasmModule(isolate);
-
-    ErrorThrower thrower(isolate, "Run_WasmModule_InitDataAtTheUpperLimit");
 
     const byte data[] = {
         WASM_MODULE_HEADER,  // --
@@ -927,10 +918,10 @@ TEST(EmptyMemoryNonEmptyDataSegment) {
         'c'         // data bytes
     };
 
-    CompileAndInstantiateForTesting(
-        isolate, &thrower, ModuleWireBytes(data, data + arraysize(data)));
     // It should not be possible to instantiate this module.
-    CHECK(thrower.error());
+    CHECK(CompileAndInstantiateForTesting(
+              isolate, ModuleWireBytes(data, data + arraysize(data)))
+              .is_null());
   }
   Cleanup();
 }
@@ -940,8 +931,6 @@ TEST(EmptyMemoryEmptyDataSegment) {
     Isolate* isolate = CcTest::InitIsolateOnce();
     HandleScope scope(isolate);
     testing::SetupIsolateForWasmModule(isolate);
-
-    ErrorThrower thrower(isolate, "Run_WasmModule_InitDataAtTheUpperLimit");
 
     const byte data[] = {
         WASM_MODULE_HEADER,  // --
@@ -960,10 +949,10 @@ TEST(EmptyMemoryEmptyDataSegment) {
         U32V_1(0),  // source size
     };
 
-    CompileAndInstantiateForTesting(
-        isolate, &thrower, ModuleWireBytes(data, data + arraysize(data)));
     // It should be possible to instantiate this module.
-    CHECK(!thrower.error());
+    CHECK(!CompileAndInstantiateForTesting(
+               isolate, ModuleWireBytes(data, data + arraysize(data)))
+               .is_null());
   }
   Cleanup();
 }
@@ -973,8 +962,6 @@ TEST(MemoryWithOOBEmptyDataSegment) {
     Isolate* isolate = CcTest::InitIsolateOnce();
     HandleScope scope(isolate);
     testing::SetupIsolateForWasmModule(isolate);
-
-    ErrorThrower thrower(isolate, "Run_WasmModule_InitDataAtTheUpperLimit");
 
     const byte data[] = {
         WASM_MODULE_HEADER,      // --
@@ -993,10 +980,10 @@ TEST(MemoryWithOOBEmptyDataSegment) {
         U32V_1(0),  // source size
     };
 
-    CompileAndInstantiateForTesting(
-        isolate, &thrower, ModuleWireBytes(data, data + arraysize(data)));
     // It should not be possible to instantiate this module.
-    CHECK(thrower.error());
+    CHECK(CompileAndInstantiateForTesting(
+              isolate, ModuleWireBytes(data, data + arraysize(data)))
+              .is_null());
   }
   Cleanup();
 }
@@ -1047,10 +1034,9 @@ TEST(Run_WasmModule_Buffer_Externalized_GrowMem) {
     ZoneBuffer buffer(&zone);
     builder->WriteTo(buffer);
     testing::SetupIsolateForWasmModule(isolate);
-    ErrorThrower thrower(isolate, "Test");
     const Handle<WasmInstanceObject> instance =
         CompileAndInstantiateForTesting(
-            isolate, &thrower, ModuleWireBytes(buffer.begin(), buffer.end()))
+            isolate, ModuleWireBytes(buffer.begin(), buffer.end()))
             .ToHandleChecked();
     Handle<WasmMemoryObject> memory_object(instance->memory_object(), isolate);
 
@@ -1175,10 +1161,10 @@ TEST(AtomicOpDisassembly) {
     builder->WriteTo(buffer);
     testing::SetupIsolateForWasmModule(isolate);
 
-    ErrorThrower thrower(isolate, "Test");
+    MaybeHandle<Object> exception;
     MaybeHandle<WasmModuleObject> module_object =
         isolate->wasm_engine()->SyncCompile(
-            isolate, &thrower, ModuleWireBytes(buffer.begin(), buffer.end()));
+            isolate, ModuleWireBytes(buffer.begin(), buffer.end()), &exception);
 
     module_object.ToHandleChecked()->shared()->DisassembleFunction(0);
   }

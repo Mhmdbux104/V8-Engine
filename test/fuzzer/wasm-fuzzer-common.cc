@@ -57,30 +57,27 @@ int FuzzWasmSection(SectionCode section, const uint8_t* data, size_t size) {
     buffer.write(data, size);
   }
 
-  ErrorThrower thrower(i_isolate, "decoder");
-
   std::unique_ptr<const WasmModule> module(testing::DecodeWasmModuleForTesting(
-      i_isolate, &thrower, buffer.begin(), buffer.end(), kWasmOrigin));
+      i_isolate, buffer.begin(), buffer.end(), kWasmOrigin));
 
   return 0;
 }
 
 void InterpretAndExecuteModule(i::Isolate* isolate,
                                Handle<WasmModuleObject> module_object) {
-  ErrorThrower thrower(isolate, "WebAssembly Instantiation");
   MaybeHandle<WasmInstanceObject> maybe_instance;
+  MaybeHandle<Object> exception;
   Handle<WasmInstanceObject> instance;
 
   // Try to instantiate and interpret the module_object.
   maybe_instance = isolate->wasm_engine()->SyncInstantiate(
-      isolate, &thrower, module_object,
-      Handle<JSReceiver>::null(),     // imports
-      MaybeHandle<JSArrayBuffer>());  // memory
-  if (!maybe_instance.ToHandle(&instance)) {
-    isolate->clear_pending_exception();
-    thrower.Reset();  // Ignore errors.
-    return;
-  }
+      isolate, module_object,
+      Handle<JSReceiver>::null(),    // imports
+      MaybeHandle<JSArrayBuffer>(),  // memory
+      &exception);
+  DCHECK(!isolate->has_pending_exception());
+  if (!maybe_instance.ToHandle(&instance)) return;
+
   if (!testing::InterpretWasmModuleForTesting(isolate, instance, "main", 0,
                                               nullptr)) {
     isolate->clear_pending_exception();
@@ -89,14 +86,13 @@ void InterpretAndExecuteModule(i::Isolate* isolate,
 
   // Try to instantiate and execute the module_object.
   maybe_instance = isolate->wasm_engine()->SyncInstantiate(
-      isolate, &thrower, module_object,
-      Handle<JSReceiver>::null(),     // imports
-      MaybeHandle<JSArrayBuffer>());  // memory
-  if (!maybe_instance.ToHandle(&instance)) {
-    isolate->clear_pending_exception();
-    thrower.Reset();  // Ignore errors.
-    return;
-  }
+      isolate, module_object,
+      Handle<JSReceiver>::null(),    // imports
+      MaybeHandle<JSArrayBuffer>(),  // memory
+      &exception);
+  DCHECK(!isolate->has_pending_exception());
+  if (!maybe_instance.ToHandle(&instance)) return;
+
   if (testing::RunWasmModuleForTesting(isolate, instance, 0, nullptr) < 0) {
     isolate->clear_pending_exception();
     return;
@@ -267,17 +263,18 @@ int WasmExecutionFuzzer::FuzzWasmModule(const uint8_t* data, size_t size,
 
   testing::SetupIsolateForWasmModule(i_isolate);
 
-  ErrorThrower interpreter_thrower(i_isolate, "Interpreter");
   ModuleWireBytes wire_bytes(buffer.begin(), buffer.end());
 
   // Compile with Turbofan here. Liftoff will be tested later.
   MaybeHandle<WasmModuleObject> compiled_module;
+  MaybeHandle<Object> exception;
   {
     FlagScope<bool> no_liftoff(&FLAG_liftoff, false);
     compiled_module = i_isolate->wasm_engine()->SyncCompile(
-        i_isolate, &interpreter_thrower, wire_bytes);
+        i_isolate, wire_bytes, &exception);
   }
   bool compiles = !compiled_module.is_null();
+  CHECK_EQ(compiles, exception.is_null());
 
   if (FLAG_wasm_fuzzer_gen_test) {
     GenerateTestCase(i_isolate, wire_bytes, compiles);
@@ -293,43 +290,43 @@ int WasmExecutionFuzzer::FuzzWasmModule(const uint8_t* data, size_t size,
 
   int32_t result_interpreter;
   bool possible_nondeterminism = false;
+  bool executes_too_long = false;
   {
     MaybeHandle<WasmInstanceObject> interpreter_instance =
         i_isolate->wasm_engine()->SyncInstantiate(
-            i_isolate, &interpreter_thrower, compiled_module.ToHandleChecked(),
-            MaybeHandle<JSReceiver>(), MaybeHandle<JSArrayBuffer>());
+            i_isolate, compiled_module.ToHandleChecked(),
+            MaybeHandle<JSReceiver>(), MaybeHandle<JSArrayBuffer>(),
+            &exception);
+    CHECK_EQ(interpreter_instance.is_null(), !exception.is_null());
 
     // Ignore instantiation failure.
-    if (interpreter_thrower.error()) {
-      return 0;
-    }
+    if (interpreter_instance.is_null()) return 0;
 
     result_interpreter = testing::InterpretWasmModule(
-        i_isolate, interpreter_instance.ToHandleChecked(), &interpreter_thrower,
-        0, interpreter_args.get(), &possible_nondeterminism);
+        i_isolate, interpreter_instance.ToHandleChecked(), 0,
+        interpreter_args.get(), &possible_nondeterminism, &executes_too_long);
   }
 
   // Do not execute the generated code if the interpreter did not finished after
   // a bounded number of steps.
-  if (interpreter_thrower.error()) {
-    return 0;
-  }
+  if (executes_too_long) return 0;
 
   bool expect_exception =
       result_interpreter == static_cast<int32_t>(0xDEADBEEF);
 
   int32_t result_turbofan;
   {
-    ErrorThrower compiler_thrower(i_isolate, "Turbofan");
     MaybeHandle<WasmInstanceObject> compiled_instance =
         i_isolate->wasm_engine()->SyncInstantiate(
-            i_isolate, &compiler_thrower, compiled_module.ToHandleChecked(),
-            MaybeHandle<JSReceiver>(), MaybeHandle<JSArrayBuffer>());
+            i_isolate, compiled_module.ToHandleChecked(),
+            MaybeHandle<JSReceiver>(), MaybeHandle<JSArrayBuffer>(),
+            &exception);
+    CHECK(!compiled_instance.is_null());
+    CHECK(exception.is_null());
 
-    DCHECK(!compiler_thrower.error());
     result_turbofan = testing::CallWasmFunctionForTesting(
-        i_isolate, compiled_instance.ToHandleChecked(), &compiler_thrower,
-        "main", num_args, compiler_args.get());
+        i_isolate, compiled_instance.ToHandleChecked(), "main", num_args,
+        compiler_args.get());
   }
 
   // The WebAssembly spec allows the sign bit of NaN to be non-deterministic.
@@ -348,15 +345,13 @@ int WasmExecutionFuzzer::FuzzWasmModule(const uint8_t* data, size_t size,
   int32_t result_liftoff;
   {
     FlagScope<bool> liftoff(&FLAG_liftoff, true);
-    ErrorThrower compiler_thrower(i_isolate, "Liftoff");
     // Re-compile with Liftoff.
     MaybeHandle<WasmInstanceObject> compiled_instance =
-        testing::CompileAndInstantiateForTesting(i_isolate, &compiler_thrower,
-                                                 wire_bytes);
-    DCHECK(!compiler_thrower.error());
+        testing::CompileAndInstantiateForTesting(i_isolate, wire_bytes);
+    CHECK(!compiled_instance.is_null());
     result_liftoff = testing::CallWasmFunctionForTesting(
-        i_isolate, compiled_instance.ToHandleChecked(), &compiler_thrower,
-        "main", num_args, compiler_args.get());
+        i_isolate, compiled_instance.ToHandleChecked(), "main", num_args,
+        compiler_args.get());
   }
   if (!possible_nondeterminism) {
     CHECK_EQ(expect_exception, i_isolate->has_pending_exception());

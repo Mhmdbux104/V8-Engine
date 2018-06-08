@@ -18,7 +18,6 @@ class WasmInstanceObject;
 
 namespace wasm {
 
-class ErrorThrower;
 struct ModuleWireBytes;
 
 class V8_EXPORT_PRIVATE CompilationResultResolver {
@@ -49,23 +48,24 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // Synchronously compiles the given bytes that represent a translated
   // asm.js module.
   MaybeHandle<WasmModuleObject> SyncCompileTranslatedAsmJs(
-      Isolate* isolate, ErrorThrower* thrower, const ModuleWireBytes& bytes,
+      Isolate* isolate, const ModuleWireBytes& bytes,
       Handle<Script> asm_js_script,
-      Vector<const byte> asm_js_offset_table_bytes);
+      Vector<const byte> asm_js_offset_table_bytes,
+      MaybeHandle<Object>* exception_out);
 
   // Synchronously compiles the given bytes that represent an encoded WASM
   // module.
   MaybeHandle<WasmModuleObject> SyncCompile(Isolate* isolate,
-                                            ErrorThrower* thrower,
-                                            const ModuleWireBytes& bytes);
+                                            const ModuleWireBytes& bytes,
+                                            MaybeHandle<Object>* exception_out);
 
   // Synchronously instantiate the given WASM module with the given imports.
   // If the module represents an asm.js module, then the supplied {memory}
   // should be used as the memory of the instance.
   MaybeHandle<WasmInstanceObject> SyncInstantiate(
-      Isolate* isolate, ErrorThrower* thrower,
-      Handle<WasmModuleObject> module_object, MaybeHandle<JSReceiver> imports,
-      MaybeHandle<JSArrayBuffer> memory);
+      Isolate* isolate, Handle<WasmModuleObject> module_object,
+      MaybeHandle<JSReceiver> imports, MaybeHandle<JSArrayBuffer> memory,
+      MaybeHandle<Object>* exception_out);
 
   // Begin an asynchronous compilation of the given bytes that represent an
   // encoded WASM module.

@@ -39,8 +39,7 @@ class Execution final : public AllStatic {
       Isolate* isolate, Handle<Object> constructor, Handle<Object> new_target,
       int argc, Handle<Object> argv[]);
 
-  // Call a function, just like Call(), but handle don't report exceptions
-  // externally.
+  // Call a function, just like Call(), but don't report exceptions externally.
   // The return value is either the result of calling the function (if no
   // exception occurred), or an empty handle.
   // If message_handling is MessageHandling::kReport, exceptions (except for

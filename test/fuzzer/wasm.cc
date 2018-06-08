@@ -39,10 +39,10 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   i::wasm::testing::SetupIsolateForWasmModule(i_isolate);
 
   i::HandleScope scope(i_isolate);
-  i::wasm::ErrorThrower thrower(i_isolate, "wasm fuzzer");
+  i::MaybeHandle<i::Object> exception;
   i::MaybeHandle<i::WasmModuleObject> maybe_object =
       i_isolate->wasm_engine()->SyncCompile(
-          i_isolate, &thrower, i::wasm::ModuleWireBytes(data, data + size));
+          i_isolate, i::wasm::ModuleWireBytes(data, data + size), &exception);
   i::Handle<i::WasmModuleObject> module_object;
   if (maybe_object.ToHandle(&module_object)) {
     i::wasm::fuzzer::InterpretAndExecuteModule(i_isolate, module_object);

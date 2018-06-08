@@ -27,29 +27,28 @@ uint32_t GetInitialMemSize(const WasmModule* module) {
 }
 
 MaybeHandle<WasmInstanceObject> CompileAndInstantiateForTesting(
-    Isolate* isolate, ErrorThrower* thrower, const ModuleWireBytes& bytes) {
+    Isolate* isolate, const ModuleWireBytes& bytes) {
+  MaybeHandle<Object> exception;
   MaybeHandle<WasmModuleObject> module =
-      isolate->wasm_engine()->SyncCompile(isolate, thrower, bytes);
-  DCHECK_EQ(thrower->error(), module.is_null());
+      isolate->wasm_engine()->SyncCompile(isolate, bytes, &exception);
+  DCHECK_EQ(module.is_null(), !exception.is_null());
   if (module.is_null()) return {};
 
   return isolate->wasm_engine()->SyncInstantiate(
-      isolate, thrower, module.ToHandleChecked(), {}, {});
+      isolate, module.ToHandleChecked(), {}, {}, &exception);
 }
 
-std::unique_ptr<WasmModule> DecodeWasmModuleForTesting(
-    Isolate* isolate, ErrorThrower* thrower, const byte* module_start,
-    const byte* module_end, ModuleOrigin origin, bool verify_functions) {
+std::unique_ptr<WasmModule> DecodeWasmModuleForTesting(Isolate* isolate,
+                                                       const byte* module_start,
+                                                       const byte* module_end,
+                                                       ModuleOrigin origin,
+                                                       bool verify_functions) {
   // Decode the module, but don't verify function bodies, since we'll
   // be compiling them anyway.
   ModuleResult decoding_result = SyncDecodeWasmModule(
       isolate, module_start, module_end, verify_functions, origin);
 
-  if (decoding_result.failed()) {
-    // Module verification failed. throw.
-    thrower->CompileError("DecodeWasmModule failed: %s",
-                          decoding_result.error_msg().c_str());
-  }
+  if (decoding_result.failed()) return {};
 
   return std::move(decoding_result.val);
 }
@@ -118,17 +117,14 @@ bool InterpretWasmModuleForTesting(Isolate* isolate,
 int32_t RunWasmModuleForTesting(Isolate* isolate,
                                 Handle<WasmInstanceObject> instance, int argc,
                                 Handle<Object> argv[]) {
-  ErrorThrower thrower(isolate, "RunWasmModule");
-  return CallWasmFunctionForTesting(isolate, instance, &thrower, "main", argc,
-                                    argv);
+  return CallWasmFunctionForTesting(isolate, instance, "main", argc, argv);
 }
 
 int32_t CompileAndRunWasmModule(Isolate* isolate, const byte* module_start,
                                 const byte* module_end) {
   HandleScope scope(isolate);
-  ErrorThrower thrower(isolate, "CompileAndRunWasmModule");
   MaybeHandle<WasmInstanceObject> instance = CompileAndInstantiateForTesting(
-      isolate, &thrower, ModuleWireBytes(module_start, module_end));
+      isolate, ModuleWireBytes(module_start, module_end));
   if (instance.is_null()) {
     return -1;
   }
@@ -139,30 +135,33 @@ int32_t CompileAndRunWasmModule(Isolate* isolate, const byte* module_start,
 int32_t CompileAndRunAsmWasmModule(Isolate* isolate, const byte* module_start,
                                    const byte* module_end) {
   HandleScope scope(isolate);
-  ErrorThrower thrower(isolate, "CompileAndRunAsmWasmModule");
+  MaybeHandle<Object> exception;
   MaybeHandle<WasmModuleObject> module =
       isolate->wasm_engine()->SyncCompileTranslatedAsmJs(
-          isolate, &thrower, ModuleWireBytes(module_start, module_end),
-          Handle<Script>::null(), Vector<const byte>());
-  DCHECK_EQ(thrower.error(), module.is_null());
+          isolate, ModuleWireBytes(module_start, module_end),
+          Handle<Script>::null(), Vector<const byte>(), &exception);
+  DCHECK_EQ(module.is_null(), !exception.is_null());
   if (module.is_null()) return -1;
 
   MaybeHandle<WasmInstanceObject> instance =
       isolate->wasm_engine()->SyncInstantiate(
-          isolate, &thrower, module.ToHandleChecked(),
-          Handle<JSReceiver>::null(), Handle<JSArrayBuffer>::null());
-  DCHECK_EQ(thrower.error(), instance.is_null());
+          isolate, module.ToHandleChecked(), Handle<JSReceiver>::null(),
+          Handle<JSArrayBuffer>::null(), &exception);
+  DCHECK_EQ(instance.is_null(), !exception.is_null());
   if (instance.is_null()) return -1;
 
   return RunWasmModuleForTesting(isolate, instance.ToHandleChecked(), 0,
                                  nullptr);
 }
+
 int32_t InterpretWasmModule(Isolate* isolate,
                             Handle<WasmInstanceObject> instance,
-                            ErrorThrower* thrower, int32_t function_index,
-                            WasmValue* args, bool* possible_nondeterminism) {
+                            int32_t function_index, WasmValue* args,
+                            bool* possible_nondeterminism,
+                            bool* executes_too_long) {
   // Don't execute more than 16k steps.
   constexpr int kMaxNumSteps = 16 * 1024;
+  *executes_too_long = false;
 
   Zone zone(isolate->allocator(), ZONE_NAME);
   v8::internal::HandleScope scope(isolate);
@@ -191,8 +190,7 @@ int32_t InterpretWasmModule(Isolate* isolate,
   if (interpreter_result == WasmInterpreter::FINISHED)
     return thread->GetReturnValue().to<int32_t>();
 
-  thrower->RangeError(
-      "Interpreter did not finish execution within its step bound");
+  *executes_too_long = true;
   return -1;
 }
 
@@ -215,8 +213,8 @@ MaybeHandle<WasmExportedFunction> GetExportedFunction(
 
 int32_t CallWasmFunctionForTesting(Isolate* isolate,
                                    Handle<WasmInstanceObject> instance,
-                                   ErrorThrower* thrower, const char* name,
-                                   int argc, Handle<Object> argv[]) {
+                                   const char* name, int argc,
+                                   Handle<Object> argv[]) {
   MaybeHandle<WasmExportedFunction> maybe_export =
       GetExportedFunction(isolate, instance, name);
   Handle<WasmExportedFunction> main_export;
@@ -231,9 +229,7 @@ int32_t CallWasmFunctionForTesting(Isolate* isolate,
 
   // The result should be a number.
   if (retval.is_null()) {
-    DCHECK(isolate->has_pending_exception());
-    isolate->clear_pending_exception();
-    thrower->RuntimeError("Calling exported wasm function failed.");
+    printf("Calling exported wasm function failed.\n");
     return -1;
   }
   Handle<Object> result = retval.ToHandleChecked();
@@ -243,8 +239,9 @@ int32_t CallWasmFunctionForTesting(Isolate* isolate,
   if (result->IsHeapNumber()) {
     return static_cast<int32_t>(HeapNumber::cast(*result)->value());
   }
-  thrower->RuntimeError(
-      "Calling exported wasm function failed: Return value should be number");
+  printf(
+      "Calling exported wasm function failed: Return value should be "
+      "number.\n");
   return -1;
 }
 
