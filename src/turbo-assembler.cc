@@ -73,8 +73,12 @@ void TurboAssemblerBase::IndirectLoadExternalReference(
   ExternalReferenceEncoder::Value v = encoder.Encode(reference.address());
   CHECK(!v.is_from_api());
 
-  // TODO(jgruber, v8:6666): Addresses within the isolate can be loaded through
-  // an offset from the roots pointer, skipping one level of indirection.
+  // Some external references can be efficiently loaded as an offset from
+  // kRootRegister.
+  if (reference.IsAddressableThroughRootRegister(isolate())) {
+    intptr_t offset = reference.OffsetFromRootRegister(isolate());
+    if (TryLoadAddressOfRootRegisterOffset(destination, offset)) return;
+  }
 
   LoadExternalReference(destination, v.index());
 }

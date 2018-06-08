@@ -880,6 +880,8 @@ class TurboAssembler : public TurboAssemblerBase {
   void LoadExternalReference(Register destination,
                              int reference_index) override;
   void LoadBuiltin(Register destination, int builtin_index) override;
+  bool TryLoadAddressOfRootRegisterOffset(Register destination,
+                                          intptr_t offset) override;
 #endif  // V8_EMBEDDED_BUILTINS
 
   void Jump(Register target, Condition cond = al);

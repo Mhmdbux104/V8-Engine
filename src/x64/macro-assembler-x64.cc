@@ -172,6 +172,13 @@ void TurboAssembler::LoadBuiltin(Register destination, int builtin_index) {
 
   movp(destination, Operand(kRootRegister, roots_to_builtins_offset));
 }
+
+bool TurboAssembler::TryLoadAddressOfRootRegisterOffset(Register destination,
+                                                        intptr_t offset) {
+  if (!is_int32(offset)) return false;
+  leap(destination, Operand(kRootRegister, static_cast<int32_t>(offset)));
+  return true;
+}
 #endif  // V8_EMBEDDED_BUILTINS
 
 void TurboAssembler::LoadAddress(Register destination,

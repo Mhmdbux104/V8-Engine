@@ -3623,6 +3623,12 @@ void TurboAssembler::LoadBuiltin(Register destination, int builtin_index) {
       Heap::roots_to_builtins_offset() + builtin_index * kPointerSize;
   lw(destination, MemOperand(kRootRegister, roots_to_builtins_offset));
 }
+
+bool TurboAssembler::TryLoadAddressOfRootRegisterOffset(Register destination,
+                                                        intptr_t offset) {
+  Addu(destination, kRootRegister, offset);
+  return true;
+}
 #endif  // V8_EMBEDDED_BUILTINS
 
 void TurboAssembler::Jump(Register target, int16_t offset, Condition cond,

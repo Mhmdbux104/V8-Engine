@@ -366,6 +366,8 @@ class TurboAssembler : public TurboAssemblerBase {
   void LoadBuiltin(Register destination, int builtin_index) override;
   void LoadExternalReference(Register destination,
                              int reference_index) override;
+  bool TryLoadAddressOfRootRegisterOffset(Register destination,
+                                          intptr_t offset) override;
 #endif  // V8_EMBEDDED_BUILTINS
 
   // Operand pointing to an external reference.
