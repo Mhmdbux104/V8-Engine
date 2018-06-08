@@ -46,6 +46,30 @@
       "revId": "ffda96dd93d6282aa25cb740c4fc86d7c71b9b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0b1b087_6e4715dd",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-08T08:25:20Z",
+      "side": 1,
+      "message": "I believe it would be fine to skip printing the deopt id (on arm64) because it is pretty obviously in the code (assigned to x16). Then we would not need the new RelocInfo and this disassembling code above, right?",
+      "parentUuid": "8811c615_4c25c2d4",
+      "range": {
+        "startLine": 770,
+        "startChar": 0,
+        "endLine": 778,
+        "endChar": 1
+      },
+      "revId": "ffda96dd93d6282aa25cb740c4fc86d7c71b9b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
