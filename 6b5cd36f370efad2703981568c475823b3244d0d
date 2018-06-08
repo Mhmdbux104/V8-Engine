@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57631443_fc91b490",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-06-08T14:06:52Z",
+      "side": 0,
+      "message": "Just checked the generated code. Apparently the TNode\u003cInt32\u003e got converted to Smis and then compared using SmiEqual.",
+      "revId": "6b5cd36f370efad2703981568c475823b3244d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

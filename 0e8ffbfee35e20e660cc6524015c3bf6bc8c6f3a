@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad829645_74323b2e",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-06-08T14:06:52Z",
+      "side": 1,
+      "message": "I wrote a small CL (https://http://crrev.com/c/1084991) that assigns either constexpr int31 or constexpr int32 based on the size of an integer literal. I think the only thing needed here is to add:\n\nnon_const\u003cint32\u003e(i: constexpr int32): int32 {\n  return Int32Constant(i);\n}\n\nto base.tq to make this implicitly convertible and work on 32-bit archs as well (same in test-torque.tq).",
+      "revId": "0e8ffbfee35e20e660cc6524015c3bf6bc8c6f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9baa18fa_160500d1",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-06-08T14:06:52Z",
+      "side": 1,
+      "message": "nit: remove line break",
+      "revId": "0e8ffbfee35e20e660cc6524015c3bf6bc8c6f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56a40941_79e1dd1b",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 11596,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-06-08T14:06:52Z",
+      "side": 1,
+      "message": "Should we add a small CSA/Torque unit test for this one?",
+      "revId": "0e8ffbfee35e20e660cc6524015c3bf6bc8c6f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
