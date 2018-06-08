@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df95fccb_56154b5b",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-08T09:53:19Z",
+      "side": 1,
+      "message": "nit: Lets DCHECK_EQ(dest_it-\u003eend, range.start) here.",
+      "range": {
+        "startLine": 120,
+        "startChar": 5,
+        "endLine": 120,
+        "endChar": 32
+      },
+      "revId": "216b09a5b1f587bd5887d5b9efea6dbb69c37d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9599783_2d6fc9cf",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-08T09:53:19Z",
+      "side": 1,
+      "message": "nit: DCHECK_LT",
+      "range": {
+        "startLine": 139,
+        "startChar": 6,
+        "endLine": 139,
+        "endChar": 12
+      },
+      "revId": "216b09a5b1f587bd5887d5b9efea6dbb69c37d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca71e26e_2c5f243e",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-08T09:53:19Z",
+      "side": 1,
+      "message": "nit: Why not {mem.end} instead?",
+      "range": {
+        "startLine": 664,
+        "startChar": 31,
+        "endLine": 664,
+        "endChar": 47
+      },
+      "revId": "216b09a5b1f587bd5887d5b9efea6dbb69c37d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "829b93c7_1c768fa2",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-08T09:53:19Z",
+      "side": 1,
+      "message": "nit: I think this comment mostly applies to DisjointAllocationPool below, lets move it there.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 63
+      },
+      "revId": "216b09a5b1f587bd5887d5b9efea6dbb69c37d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5405c11a_ba9f2683",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-08T09:53:19Z",
+      "side": 1,
+      "message": "nit: Was this supposed to be DCHECK_LE(start, end) instead?",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 58
+      },
+      "revId": "216b09a5b1f587bd5887d5b9efea6dbb69c37d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "644d66e7_1d5ffee5",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-08T09:53:19Z",
+      "side": 1,
+      "message": "nit: Empty newline after the AddressRange struct for readability.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "216b09a5b1f587bd5887d5b9efea6dbb69c37d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
