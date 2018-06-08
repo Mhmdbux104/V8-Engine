@@ -415,6 +415,7 @@ class MajorNonAtomicMarkingState final
 struct WeakObjects {
   Worklist<WeakCell*, 64> weak_cells;
   Worklist<TransitionArray*, 64> transition_arrays;
+  Worklist<EphemeronHashTable*, 64> ephemeron_hash_tables;
   // TODO(marja): For old space, we only need the slot, not the host
   // object. Optimize this by adding a different storage for old space.
   Worklist<std::pair<HeapObject*, HeapObjectReference**>, 64> weak_references;
@@ -605,6 +606,10 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
 
   void AddTransitionArray(TransitionArray* array) {
     weak_objects_.transition_arrays.Push(kMainThread, array);
+  }
+
+  void AddEphemeronHashTable(EphemeronHashTable* table) {
+    weak_objects_.ephemeron_hash_tables.Push(kMainThread, table);
   }
 
   void AddWeakReference(HeapObject* host, HeapObjectReference** slot) {
