@@ -8,6 +8,7 @@
 #include <string>
 
 #include "src/torque/ast.h"
+#include "src/torque/types.h"
 #include "src/torque/utils.h"
 
 namespace v8 {
