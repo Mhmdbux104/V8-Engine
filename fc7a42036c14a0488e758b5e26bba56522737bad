@@ -22,6 +22,30 @@
       "revId": "fc7a42036c14a0488e758b5e26bba56522737bad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2185de19_201e5c19",
+        "filename": "BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-08T09:30:41Z",
+      "side": 1,
+      "message": "It\u0027s there temporarily to make sure CQ runs on all supported arches with embedded builtins enabled. I\u0027ll remove before landing (see my earlier comment).",
+      "parentUuid": "63d6316c_40689033",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 80
+      },
+      "revId": "fc7a42036c14a0488e758b5e26bba56522737bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
