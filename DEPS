@@ -12,7 +12,7 @@ vars = {
 
 deps = {
   'v8/build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '41d1fdd182cadf74c137390cd83efdb7800a6273',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '472d5df73fb1e61ffcbed46d0d5a769bb1e05878',
   'v8/tools/gyp':
     Var('chromium_url') + '/external/gyp.git' + '@' + 'd61a9397e668fa9843c4aa7da9e79460fe590bfb',
   'v8/third_party/depot_tools':
@@ -34,7 +34,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'v8/third_party/catapult': {
-    'url': Var('chromium_url') + '/catapult.git' + '@' + '09b82f4a5ef5fd8f73b5ff5d3a3b3b5aeacfd51c',
+    'url': Var('chromium_url') + '/catapult.git' + '@' + 'c9718952e5d02e7003820e47503e9f9335f4a8c4',
     'condition': 'checkout_android',
   },
   'v8/third_party/colorama/src': {
@@ -42,7 +42,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'v8/third_party/fuchsia-sdk': {
-    'url': Var('chromium_url') + '/chromium/src/third_party/fuchsia-sdk.git' + '@' + '5131d44e69a921a56a5b3663e29faa9882acb3f2',
+    'url': Var('chromium_url') + '/chromium/src/third_party/fuchsia-sdk.git' + '@' + 'f19ea0bd82489e087887b1bc26928207a395514b',
     'condition': 'checkout_fuchsia',
   },
   'v8/third_party/googletest/src':
