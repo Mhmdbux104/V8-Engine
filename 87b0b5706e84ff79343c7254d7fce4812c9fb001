@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce83f9ff_67c1b823",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14274,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-08T11:38:47Z",
+      "side": 1,
+      "message": "Drive-by: alpha-sorted here and below. The only real change is that INTERNAL_REFERENCE{,_ENCODED} moved from here to the static assert.",
+      "revId": "87b0b5706e84ff79343c7254d7fce4812c9fb001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
