@@ -84,7 +84,6 @@ class ImplementationVisitor : public FileVisitor {
   }
 
   VisitResult Visit(UnsafeCastExpression* expr);
-  VisitResult Visit(ConvertExpression* expr);
 
   void Visit(ModuleDeclaration* decl);
   void Visit(DefaultModuleDeclaration* decl) {
