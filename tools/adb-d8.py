@@ -28,7 +28,7 @@ import SocketServer # TODO(leszeks): python 3 compatibility
 
 def CreateFileHandlerClass(root_dirs, verbose):
   class FileHandler(SocketServer.BaseRequestHandler):
-    def handle(self):
+    def handle(self, self->GetIsolate()):
       data = self.request.recv(1024);
       while data[-1] != "\0":
         data += self.request.recv(1024);
