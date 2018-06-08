@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4460d40e_ee8727eb",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-06-08T03:28:00Z",
+      "side": 1,
+      "message": "Ah bummer, just missed the train...\nThese tests were removed with this PR, that was just merged: https://github.com/tc39/test262/pull/1587",
+      "revId": "5b6b271a5679d68c2ba335fe94a981f48f6d5098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "627aeea3_47d6d13c",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-06-08T03:28:00Z",
+      "side": 1,
+      "message": "This too was fixed with the recently merged:  https://github.com/tc39/test262/pull/1587",
+      "revId": "5b6b271a5679d68c2ba335fe94a981f48f6d5098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
