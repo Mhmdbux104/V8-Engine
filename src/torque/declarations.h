@@ -58,6 +58,7 @@ class Declarations {
 
   Value* LookupValue(const std::string& name);
 
+  Macro* TryLookupMacro(const std::string& name, const TypeVector& types);
   Macro* LookupMacro(const std::string& name, const TypeVector& types);
 
   Builtin* LookupBuiltin(const std::string& name);
@@ -198,6 +199,11 @@ class Declarations::ScopedGenericScopeChainSnapshot {
  private:
   ScopeChain::ScopedSnapshotRestorer restorer_;
 };
+
+std::string GetGeneratedCallableName(const std::string& name,
+                                     const TypeVector& specialized_types);
+
+static const char* kNonConstMacroName = "non_const";
 
 }  // namespace torque
 }  // namespace internal
