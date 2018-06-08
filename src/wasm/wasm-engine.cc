@@ -66,6 +66,15 @@ void WasmEngine::AsyncInstantiate(
   ErrorThrower thrower(isolate, nullptr);
   MaybeHandle<WasmInstanceObject> instance_object = SyncInstantiate(
       isolate, &thrower, module_object, imports, Handle<JSArrayBuffer>::null());
+  // Check if the start function has thrown an exception.
+  if (isolate->has_pending_exception()) {
+    // The start function has thrown an exception. We have to move the exception
+    // to the promise chain.
+    Handle<Object> exception(isolate->pending_exception(), isolate);
+    isolate->clear_pending_exception();
+    resolver->OnInstantiationFailed(exception);
+    return;
+  }
   if (thrower.error()) {
     resolver->OnInstantiationFailed(thrower.Reify());
     return;
