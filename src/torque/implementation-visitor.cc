@@ -535,13 +535,6 @@ VisitResult ImplementationVisitor::Visit(UnsafeCastExpression* expr) {
   return VisitResult{type, result_variable_name};
 }
 
-VisitResult ImplementationVisitor::Visit(ConvertExpression* expr) {
-  Arguments args;
-  args.parameters = {Visit(expr->value)};
-  return GenerateOperation("convert<>", args,
-                           declarations()->GetType(expr->type));
-}
-
 const Type* ImplementationVisitor::Visit(GotoStatement* stmt) {
   Label* label = declarations()->LookupLabel(stmt->label);
 
@@ -1632,11 +1625,11 @@ VisitResult ImplementationVisitor::GenerateImplicitConvert(
   if (destination_type == source.type()) {
     return source;
   }
+
   if (TypeOracle::IsImplicitlyConverableFrom(destination_type, source.type())) {
-    VisitResult result(source.type(), source.variable());
-    Arguments args;
-    args.parameters = {result};
-    return GenerateOperation("convert<>", args, destination_type);
+    std::string name =
+        GetGeneratedCallableName(kNonConstMacroName, {destination_type});
+    return GenerateCall(name, {{source}, {}}, false);
   } else if (IsAssignableFrom(destination_type, source.type())) {
     return VisitResult(destination_type, source.variable());
   } else {
