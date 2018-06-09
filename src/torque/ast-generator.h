@@ -44,6 +44,9 @@ class AstGenerator : public TorqueBaseVisitor {
   antlrcpp::Any visitGenericSpecialization(
       TorqueParser::GenericSpecializationContext* context) override;
 
+  antlrcpp::Any visitExternalGenericSpecialization(
+      TorqueParser::ExternalGenericSpecializationContext* context) override;
+
   antlrcpp::Any visitConstDeclaration(
       TorqueParser::ConstDeclarationContext* context) override;
 

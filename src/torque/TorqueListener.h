@@ -296,6 +296,11 @@ class TorqueListener : public antlr4::tree::ParseTreeListener {
   virtual void exitGenericSpecialization(
       TorqueParser::GenericSpecializationContext* ctx) = 0;
 
+  virtual void enterExternalGenericSpecialization(
+      TorqueParser::ExternalGenericSpecializationContext* ctx) = 0;
+  virtual void exitExternalGenericSpecialization(
+      TorqueParser::ExternalGenericSpecializationContext* ctx) = 0;
+
   virtual void enterMacroDeclaration(
       TorqueParser::MacroDeclarationContext* ctx) = 0;
   virtual void exitMacroDeclaration(
