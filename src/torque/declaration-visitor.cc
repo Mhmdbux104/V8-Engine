@@ -140,20 +140,6 @@ void DeclarationVisitor::Visit(ExternalMacroDeclaration* decl,
     }
     i->second.push_back(handler);
   }
-
-  if (decl->implicit) {
-    if (!decl->op || *decl->op != "convert<>") {
-      ReportError("implicit can only be used with cast<> operator");
-    }
-
-    const TypeVector& parameter_types = signature.parameter_types.types;
-    if (parameter_types.size() != 1 || signature.parameter_types.var_args) {
-      ReportError(
-          "implicit cast operators doesn't only have a single parameter");
-    }
-    TypeOracle::RegisterImplicitConversion(signature.return_type,
-                                           parameter_types[0]);
-  }
 }
 
 void DeclarationVisitor::Visit(TorqueBuiltinDeclaration* decl,
