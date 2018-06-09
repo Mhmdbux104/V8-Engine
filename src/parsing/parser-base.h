@@ -2493,6 +2493,7 @@ ParserBase<Impl>::ParseClassFieldInitializer(ClassInfo* class_info,
     // TODO(gsathya): Make scopes be non contiguous.
     initializer_scope->set_start_position(scanner()->location().end_pos);
     initializer_scope->SetLanguageMode(LanguageMode::kStrict);
+    initializer_scope->set_has_free_variables();
   }
 
   ExpressionT initializer;
@@ -4439,6 +4440,14 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
 
     formal_parameters.scope->set_end_position(scanner()->location().end_pos);
 
+    // Lazily parsed arrow functions currently don't do partial scope
+    // analysis, so we must conservatively assume that they refer to
+    // their outer context.
+    // TODO(jkummerow): Having to be so pessimistic here is unfortunate.
+    // Figure out what it would take to run DeclarationScope::AnalyzePartially
+    // for arrow functions.
+    formal_parameters.scope->set_has_free_variables();
+
     // Arrow function formal parameters are parsed as StrictFormalParameterList,
     // which is not the same as "parameters of a strict function"; it only means
     // that duplicates are not allowed.  Of course, the arrow function may
@@ -5169,6 +5178,12 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseDebuggerStatement(
   int pos = peek_position();
   Expect(Token::DEBUGGER, CHECK_OK);
   ExpectSemicolon(CHECK_OK);
+  // Keep the entire context chain alive for debugging.
+  for (Scope* s = scope(); s != nullptr; s = s->outer_scope()) {
+    if (s->is_declaration_scope()) {
+      s->AsDeclarationScope()->set_has_free_variables();
+    }
+  }
   return factory()->NewDebuggerStatement(pos);
 }
 

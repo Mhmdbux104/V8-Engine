@@ -79,6 +79,9 @@ class ProducedPreParsedScopeData : public ZoneObject {
     // For overwriting previously written data at position 0.
     void OverwriteFirstUint32(uint32_t data);
 
+    void UpdateSkippableFunctionFlags(int start_position,
+                                      bool references_context);
+
     Handle<PodArray<uint8_t>> Serialize(Isolate* isolate);
 
     size_t size() const { return backing_store_.size(); }
@@ -119,6 +122,12 @@ class ProducedPreParsedScopeData : public ZoneObject {
   // Saves the information needed for allocating the Scope's (and its
   // subscopes') variables.
   void SaveScopeAllocationData(DeclarationScope* scope);
+
+  void UpdateSkippableFunctionFlags(int start_position,
+                                    bool references_context) {
+    byte_data_->UpdateSkippableFunctionFlags(start_position,
+                                             references_context);
+  }
 
   // In some cases, PreParser cannot produce the same Scope structure as
   // Parser. If it happens, we're unable to produce the data that would enable
@@ -232,7 +241,7 @@ class ConsumedPreParsedScopeData {
   ProducedPreParsedScopeData* GetDataForSkippableFunction(
       Zone* zone, int start_position, int* end_position, int* num_parameters,
       int* num_inner_functions, bool* uses_super_property,
-      LanguageMode* language_mode);
+      LanguageMode* language_mode, bool* references_context);
 
   // Restores the information needed for allocating the Scope's (and its
   // subscopes') variables.

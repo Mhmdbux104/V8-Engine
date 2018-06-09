@@ -910,6 +910,9 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
     has_inferred_function_name_ = value;
   }
 
+  bool has_free_variables() const { return has_free_variables_; }
+  void set_has_free_variables() { has_free_variables_ = true; }
+
   // Save data describing the context allocation of the variables in this scope
   // and its subscopes (except scopes at the laziness boundary). The data is
   // saved in produced_preparsed_scope_data_.
@@ -962,6 +965,7 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
 #endif
   bool is_skipped_function_ : 1;
   bool has_inferred_function_name_ : 1;
+  bool has_free_variables_ : 1;
 
   // Parameter list in source order.
   ZoneList<Variable*> params_;

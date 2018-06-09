@@ -1323,6 +1323,10 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromEval(
     }
     allow_eval_cache = parse_info.allow_eval_cache();
   }
+  // Eval'ed code always needs to run in its full context: even if it
+  // doesn't have free variables, it could redeclare existing variables,
+  // which must be checked for because it could throw an exception.
+  shared_info->set_needs_outer_context(true);
 
   // If caller is strict mode, the result must be in strict mode as well.
   DCHECK(is_sloppy(language_mode) || is_strict(shared_info->language_mode()));
