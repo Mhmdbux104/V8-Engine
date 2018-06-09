@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "cb465d5e_02262b00",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-06-09T15:41:26Z",
+      "side": 1,
+      "message": "Update: This really was bugging me too, so I created a new C++ int31_t class that allows both definitions. So, fixed.",
+      "parentUuid": "3589ebaa_d8046d8f",
+      "revId": "0e8ffbfee35e20e660cc6524015c3bf6bc8c6f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9baa18fa_160500d1",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 10
