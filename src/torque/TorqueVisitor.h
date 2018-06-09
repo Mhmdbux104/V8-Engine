@@ -213,6 +213,9 @@ class TorqueVisitor : public antlr4::tree::AbstractParseTreeVisitor {
   virtual antlrcpp::Any visitGenericSpecialization(
       TorqueParser::GenericSpecializationContext* context) = 0;
 
+  virtual antlrcpp::Any visitExternalGenericSpecialization(
+      TorqueParser::ExternalGenericSpecializationContext* context) = 0;
+
   virtual antlrcpp::Any visitMacroDeclaration(
       TorqueParser::MacroDeclarationContext* context) = 0;
 

@@ -42,10 +42,10 @@ class TypeBase {
     return kind() == Kind::kFunctionPointerType;
   }
   bool IsUnionType() const { return kind() == Kind::kUnionType; }
+  Kind kind() const { return kind_; }
 
  protected:
   explicit TypeBase(Kind kind) : kind_(kind) {}
-  Kind kind() const { return kind_; }
 
  private:
   const Kind kind_;
@@ -105,6 +105,8 @@ class Type : public TypeBase {
   const Type* parent_;
   mutable std::set<std::string> aliases_;
 };
+
+bool operator<(const Type& a, const Type& b);
 
 using TypeVector = std::vector<const Type*>;
 
@@ -242,10 +244,15 @@ class UnionType final : public Type {
       set_parent(CommonSupertype(parent(), t));
       for (const Type* member : types_) {
         if (member->IsSubtypeOf(t)) {
-          types_.erase(member);
+          auto i = std::find(types_.begin(), types_.end(), member);
+          if (i != types_.end()) {
+            types_.erase(i);
+          }
         }
       }
-      types_.insert(t);
+      types_.push_back(t);
+      std::sort(types_.begin(), types_.end(),
+                [](const Type* a, const Type* b) { return *a < *b; });
     }
   }
 
@@ -257,7 +264,7 @@ class UnionType final : public Type {
  private:
   explicit UnionType(const Type* t) : Type(Kind::kUnionType, t), types_({t}) {}
 
-  std::set<const Type*> types_;
+  std::vector<const Type*> types_;
 };
 
 inline std::ostream& operator<<(std::ostream& os, const Type* t) {
