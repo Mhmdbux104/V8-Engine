@@ -16,6 +16,24 @@
       "revId": "59c7714801c6268e39817b186be3a473c34f8587",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "568b74fe_3a38783f",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2108,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-09T17:24:32Z",
+      "side": 1,
+      "message": "Right. To make the logic easier to follow, I\u0027ve moved lines 2097-2098 into the two 32x4 swizzle/shuffle cases where they\u0027re needed.",
+      "parentUuid": "9dc0776e_58ccda23",
+      "revId": "59c7714801c6268e39817b186be3a473c34f8587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
