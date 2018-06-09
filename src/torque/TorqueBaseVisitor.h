@@ -331,6 +331,11 @@ class TorqueBaseVisitor : public TorqueVisitor {
     return visitChildren(ctx);
   }
 
+  antlrcpp::Any visitExternalGenericSpecialization(
+      TorqueParser::ExternalGenericSpecializationContext* ctx) override {
+    return visitChildren(ctx);
+  }
+
   antlrcpp::Any visitMacroDeclaration(
       TorqueParser::MacroDeclarationContext* ctx) override {
     return visitChildren(ctx);
