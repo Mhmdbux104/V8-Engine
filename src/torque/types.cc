@@ -223,6 +223,46 @@ bool IsCompatibleSignature(const ParameterTypes& to, const TypeVector& from) {
   return true;
 }
 
+bool operator<(const Type& a, const Type& b) {
+  TypeBase::Kind a_kind = a.kind();
+  TypeBase::Kind b_kind = a.kind();
+  if (a_kind != b_kind) return a_kind < b_kind;
+  switch (a_kind) {
+    case TypeBase::Kind::kAbstractType: {
+      const AbstractType& casted_a(static_cast<const AbstractType&>(a));
+      const AbstractType& casted_b(static_cast<const AbstractType&>(b));
+      return casted_a.name() < casted_b.name();
+    }
+    case TypeBase::Kind::kFunctionPointerType: {
+      const FunctionPointerType& casted_a(
+          static_cast<const FunctionPointerType&>(a));
+      const FunctionPointerType& casted_b(
+          static_cast<const FunctionPointerType&>(b));
+      if (casted_a.parameter_types().size() !=
+          casted_b.parameter_types().size()) {
+        return casted_a.parameter_types().size() <
+               casted_b.parameter_types().size();
+      }
+      auto b_iterator = casted_b.parameter_types().begin();
+      for (auto p_type : casted_a.parameter_types()) {
+        if (*p_type < **b_iterator) {
+          return true;
+        }
+        if (**b_iterator < *p_type) {
+          return false;
+        }
+      }
+      return *casted_a.return_type() < *casted_b.return_type();
+    }
+    case TypeBase::Kind::kUnionType: {
+      const UnionType& casted_a(static_cast<const UnionType&>(a));
+      const UnionType& casted_b(static_cast<const UnionType&>(b));
+      return casted_a.MangledName() < casted_b.MangledName();
+    }
+  }
+  return false;
+}
+
 }  // namespace torque
 }  // namespace internal
 }  // namespace v8
