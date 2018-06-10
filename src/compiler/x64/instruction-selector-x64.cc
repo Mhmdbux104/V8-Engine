@@ -2052,6 +2052,14 @@ void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
         return VisitWordCompare(this, value, kX64Cmp32, cont);
       case IrOpcode::kWord32And:
         return VisitWordCompare(this, value, kX64Test32, cont);
+      case IrOpcode::kInt32Constant:
+        if (cont->IsBranch() &&
+            (cont->condition() == kNotEqual || cont->condition() == kEqual)) {
+          int32_t val = OpParameter<int32_t>(value->op());
+          if (cont->condition() == kEqual) val = !val;
+          return VisitGoto(val ? cont->true_block() : cont->false_block());
+        }
+        break;
       default:
         break;
     }
