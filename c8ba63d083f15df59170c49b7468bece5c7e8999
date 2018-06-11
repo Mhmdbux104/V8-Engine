@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69371c79_32521e6b",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-06-11T07:31:24Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we rather pass it in from the outside?",
+      "revId": "c8ba63d083f15df59170c49b7468bece5c7e8999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
