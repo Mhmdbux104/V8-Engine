@@ -15,7 +15,9 @@ namespace internal {
 TurboAssemblerBase::TurboAssemblerBase(Isolate* isolate, void* buffer,
                                        int buffer_size,
                                        CodeObjectRequired create_code_object)
-    : Assembler(isolate, buffer, buffer_size), isolate_(isolate) {
+    : Assembler(isolate, buffer, buffer_size),
+      isolate_(isolate),
+      trap_on_abort_(FLAG_trap_on_abort) {
   if (create_code_object == CodeObjectRequired::kYes) {
     code_object_ = Handle<HeapObject>::New(
         isolate->heap()->self_reference_marker(), isolate);
@@ -24,7 +26,8 @@ TurboAssemblerBase::TurboAssemblerBase(Isolate* isolate, void* buffer,
 
 TurboAssemblerBase::TurboAssemblerBase(IsolateData isolate_data, void* buffer,
                                        int buffer_size)
-    : Assembler(isolate_data, buffer, buffer_size) {}
+    : Assembler(isolate_data, buffer, buffer_size),
+      trap_on_abort_(FLAG_trap_on_abort) {}
 
 #ifdef V8_EMBEDDED_BUILTINS
 void TurboAssemblerBase::IndirectLoadConstant(Register destination,
