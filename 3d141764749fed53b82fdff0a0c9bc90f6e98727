@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5e2560f_e50bc3cf",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2411,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-11T10:02:10Z",
+      "side": 1,
+      "message": "For the sake of readability, can we avoid kShiftMask and s_zero_mask and just write something like the following?\n\ndigit_t un32 \u003d (hight \u003c\u003c s) | (s \u003d\u003d 0 ? 0 : low \u003e\u003e (kDigitBits - s));",
+      "revId": "3d141764749fed53b82fdff0a0c9bc90f6e98727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
