@@ -352,9 +352,11 @@ class ConcurrentMarkingVisitor final
   }
 
   int VisitJSWeakCollection(Map* map, JSWeakCollection* object) {
-    // TODO(ulan): implement iteration of strong fields.
-    bailout_.Push(object);
-    return 0;
+    if (!ShouldVisit(object)) return 0;
+    VisitMapPointer(object, object->map_slot());
+    int size = JSWeakCollection::BodyDescriptor::SizeOf(map, object);
+    JSWeakCollection::BodyDescriptor::IterateBody(map, object, size, this);
+    return size;
   }
 
   int VisitEphemeronHashTable(Map* map, EphemeronHashTable* object) {
