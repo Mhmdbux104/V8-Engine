@@ -313,6 +313,11 @@ class TorqueBaseListener : public TorqueListener {
   void exitGenericSpecialization(
       TorqueParser::GenericSpecializationContext* /*ctx*/) override {}
 
+  void enterExternalGenericSpecialization(
+      TorqueParser::ExternalGenericSpecializationContext* /*ctx*/) override {}
+  void exitExternalGenericSpecialization(
+      TorqueParser::ExternalGenericSpecializationContext* /*ctx*/) override {}
+
   void enterMacroDeclaration(
       TorqueParser::MacroDeclarationContext* /*ctx*/) override {}
   void exitMacroDeclaration(

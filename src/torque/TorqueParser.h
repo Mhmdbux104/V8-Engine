@@ -39,63 +39,60 @@ class TorqueParser : public antlr4::Parser {
     RUNTIME = 24,
     MODULE = 25,
     JAVASCRIPT = 26,
-    IMPLICIT = 27,
-    DEFERRED = 28,
-    IF = 29,
-    UNSAFE_CAST_KEYWORD = 30,
-    CONVERT_KEYWORD = 31,
-    FOR = 32,
-    WHILE = 33,
-    RETURN = 34,
-    CONSTEXPR = 35,
-    CONTINUE = 36,
-    BREAK = 37,
-    GOTO = 38,
-    OTHERWISE = 39,
-    TRY = 40,
-    LABEL = 41,
-    LABELS = 42,
-    TAIL = 43,
-    ISNT = 44,
-    IS = 45,
-    LET = 46,
-    EXTERN = 47,
-    ASSERT_TOKEN = 48,
-    CHECK_TOKEN = 49,
-    UNREACHABLE_TOKEN = 50,
-    DEBUG_TOKEN = 51,
-    ASSIGNMENT = 52,
-    ASSIGNMENT_OPERATOR = 53,
-    EQUAL = 54,
-    PLUS = 55,
-    MINUS = 56,
-    MULTIPLY = 57,
-    DIVIDE = 58,
-    MODULO = 59,
-    BIT_OR = 60,
-    BIT_AND = 61,
-    BIT_NOT = 62,
-    MAX = 63,
-    MIN = 64,
-    NOT_EQUAL = 65,
-    LESS_THAN = 66,
-    LESS_THAN_EQUAL = 67,
-    GREATER_THAN = 68,
-    GREATER_THAN_EQUAL = 69,
-    SHIFT_LEFT = 70,
-    SHIFT_RIGHT = 71,
-    SHIFT_RIGHT_ARITHMETIC = 72,
-    VARARGS = 73,
-    EQUALITY_OPERATOR = 74,
-    INCREMENT = 75,
-    DECREMENT = 76,
-    NOT = 77,
-    STRING_LITERAL = 78,
-    IDENTIFIER = 79,
-    WS = 80,
-    BLOCK_COMMENT = 81,
-    LINE_COMMENT = 82,
-    DECIMAL_LITERAL = 83
+    DEFERRED = 27,
+    IF = 28,
+    FOR = 29,
+    WHILE = 30,
+    RETURN = 31,
+    CONSTEXPR = 32,
+    CONTINUE = 33,
+    BREAK = 34,
+    GOTO = 35,
+    OTHERWISE = 36,
+    TRY = 37,
+    LABEL = 38,
+    LABELS = 39,
+    TAIL = 40,
+    ISNT = 41,
+    IS = 42,
+    LET = 43,
+    EXTERN = 44,
+    ASSERT_TOKEN = 45,
+    CHECK_TOKEN = 46,
+    UNREACHABLE_TOKEN = 47,
+    DEBUG_TOKEN = 48,
+    ASSIGNMENT = 49,
+    ASSIGNMENT_OPERATOR = 50,
+    EQUAL = 51,
+    PLUS = 52,
+    MINUS = 53,
+    MULTIPLY = 54,
+    DIVIDE = 55,
+    MODULO = 56,
+    BIT_OR = 57,
+    BIT_AND = 58,
+    BIT_NOT = 59,
+    MAX = 60,
+    MIN = 61,
+    NOT_EQUAL = 62,
+    LESS_THAN = 63,
+    LESS_THAN_EQUAL = 64,
+    GREATER_THAN = 65,
+    GREATER_THAN_EQUAL = 66,
+    SHIFT_LEFT = 67,
+    SHIFT_RIGHT = 68,
+    SHIFT_RIGHT_ARITHMETIC = 69,
+    VARARGS = 70,
+    EQUALITY_OPERATOR = 71,
+    INCREMENT = 72,
+    DECREMENT = 73,
+    NOT = 74,
+    STRING_LITERAL = 75,
+    IDENTIFIER = 76,
+    WS = 77,
+    BLOCK_COMMENT = 78,
+    LINE_COMMENT = 79,
+    DECIMAL_LITERAL = 80
   };
 
   enum {
@@ -164,11 +161,12 @@ class TorqueParser : public antlr4::Parser {
     RuleExternalRuntime = 62,
     RuleBuiltinDeclaration = 63,
     RuleGenericSpecialization = 64,
-    RuleMacroDeclaration = 65,
-    RuleConstDeclaration = 66,
-    RuleDeclaration = 67,
-    RuleModuleDeclaration = 68,
-    RuleFile = 69
+    RuleExternalGenericSpecialization = 65,
+    RuleMacroDeclaration = 66,
+    RuleConstDeclaration = 67,
+    RuleDeclaration = 68,
+    RuleModuleDeclaration = 69,
+    RuleFile = 70
   };
 
   explicit TorqueParser(antlr4::TokenStream* input);
@@ -247,6 +245,7 @@ class TorqueParser : public antlr4::Parser {
   class ExternalRuntimeContext;
   class BuiltinDeclarationContext;
   class GenericSpecializationContext;
+  class ExternalGenericSpecializationContext;
   class MacroDeclarationContext;
   class ConstDeclarationContext;
   class DeclarationContext;
@@ -731,10 +730,7 @@ class TorqueParser : public antlr4::Parser {
     HelperCallContext* helperCall();
     antlr4::tree::TerminalNode* DECIMAL_LITERAL();
     antlr4::tree::TerminalNode* STRING_LITERAL();
-    antlr4::tree::TerminalNode* UNSAFE_CAST_KEYWORD();
-    TypeContext* type();
     ExpressionContext* expression();
-    antlr4::tree::TerminalNode* CONVERT_KEYWORD();
 
     void enterRule(antlr4::tree::ParseTreeListener* listener) override;
     void exitRule(antlr4::tree::ParseTreeListener* listener) override;
@@ -1312,7 +1308,6 @@ class TorqueParser : public antlr4::Parser {
     OptionalTypeContext* optionalType();
     OptionalLabelListContext* optionalLabelList();
     antlr4::tree::TerminalNode* STRING_LITERAL();
-    antlr4::tree::TerminalNode* IMPLICIT();
 
     void enterRule(antlr4::tree::ParseTreeListener* listener) override;
     void exitRule(antlr4::tree::ParseTreeListener* listener) override;
@@ -1382,6 +1377,27 @@ class TorqueParser : public antlr4::Parser {
 
   GenericSpecializationContext* genericSpecialization();
 
+  class ExternalGenericSpecializationContext
+      : public antlr4::ParserRuleContext {
+   public:
+    ExternalGenericSpecializationContext(antlr4::ParserRuleContext* parent,
+                                         size_t invokingState);
+    size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode* EXTERN();
+    antlr4::tree::TerminalNode* IDENTIFIER();
+    GenericSpecializationTypeListContext* genericSpecializationTypeList();
+    TypeListContext* typeList();
+    OptionalTypeContext* optionalType();
+    OptionalLabelListContext* optionalLabelList();
+
+    void enterRule(antlr4::tree::ParseTreeListener* listener) override;
+    void exitRule(antlr4::tree::ParseTreeListener* listener) override;
+
+    antlrcpp::Any accept(antlr4::tree::ParseTreeVisitor* visitor) override;
+  };
+
+  ExternalGenericSpecializationContext* externalGenericSpecialization();
+
   class MacroDeclarationContext : public antlr4::ParserRuleContext {
    public:
     MacroDeclarationContext(antlr4::ParserRuleContext* parent,
@@ -1428,6 +1444,7 @@ class TorqueParser : public antlr4::Parser {
     TypeAliasDeclarationContext* typeAliasDeclaration();
     BuiltinDeclarationContext* builtinDeclaration();
     GenericSpecializationContext* genericSpecialization();
+    ExternalGenericSpecializationContext* externalGenericSpecialization();
     MacroDeclarationContext* macroDeclaration();
     ExternalMacroContext* externalMacro();
     ExternalBuiltinContext* externalBuiltin();
