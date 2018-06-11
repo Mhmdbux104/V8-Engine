@@ -16,6 +16,47 @@
       "revId": "c8ba63d083f15df59170c49b7468bece5c7e8999",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e857bbd_c754cc7e",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-11T08:20:31Z",
+      "side": 1,
+      "message": "+1. Or at least call {GetIsolate} only once at the top to pull it into a local variable. That way passing in the value ar an arguments later becomes a one-line change here, instead of having to touch exactly the same lines again in a follow-up CL.",
+      "parentUuid": "69371c79_32521e6b",
+      "revId": "c8ba63d083f15df59170c49b7468bece5c7e8999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aa52c99_4f839764",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-11T08:20:31Z",
+      "side": 1,
+      "message": "nit: isolate()",
+      "range": {
+        "startLine": 304,
+        "startChar": 58,
+        "endLine": 304,
+        "endChar": 66
+      },
+      "revId": "c8ba63d083f15df59170c49b7468bece5c7e8999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
