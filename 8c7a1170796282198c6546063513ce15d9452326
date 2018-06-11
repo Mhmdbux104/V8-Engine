@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42f386b3_1c162b22",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-06-11T06:37:55Z",
+      "side": 1,
+      "message": "I am not sure about implementing unsafe_casts this way. Its nice that we simplify the Grammar, but on the other hand, if one has to introduce a CSA macro anyway, why bother with getting the name for the generic right and just name it something else? This in turn will make it harder for us to find theses places.\n\nThe first things that come to mind is, that if we add \"scope bindings\" for union types. If we leave unsafe_casts in the language and notice a cast from the super-type to one of the sub-types, we could emit a warning to use that feature of the language. This way it might fall through the cracks.",
+      "revId": "8c7a1170796282198c6546063513ce15d9452326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
