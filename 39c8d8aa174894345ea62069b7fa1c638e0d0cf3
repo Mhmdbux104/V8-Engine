@@ -16,6 +16,24 @@
       "revId": "39c8d8aa174894345ea62069b7fa1c638e0d0cf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1e16d55_b523ae38",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-11T16:27:34Z",
+      "side": 1,
+      "message": "The code is still being hold in owned_code_, so it will be released when the NativeModule dies.\nWith tier-up, we will need a way to release individual code objects anyway, so we can resolve this TODO together with this change then.",
+      "parentUuid": "abf4a2c2_e5f8e2a4",
+      "revId": "39c8d8aa174894345ea62069b7fa1c638e0d0cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
