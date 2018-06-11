@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec81dd97_e9510551",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 23
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-11T12:21:42Z",
+      "side": 1,
+      "message": "Why is this overload necessary?",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 48
+      },
+      "revId": "d50b409cb24bbd4b92d3ec2d2f5f732c79a49e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7ac5464_349d7a79",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 23
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-11T12:21:42Z",
+      "side": 1,
+      "message": "Ideally, these should only be available for int31. It\u0027s a bit weird: In some sense the right thing here would be a subtype of intptr in 31bit-range.",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 38
+      },
+      "revId": "d50b409cb24bbd4b92d3ec2d2f5f732c79a49e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aa11597_6cd86041",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 23
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-11T12:21:42Z",
+      "side": 1,
+      "message": "Isn\u0027t this unsafe?",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 320,
+        "endChar": 47
+      },
+      "revId": "d50b409cb24bbd4b92d3ec2d2f5f732c79a49e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95a5afd1_67174ba0",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 23
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-11T12:21:42Z",
+      "side": 1,
+      "message": "This one should be unnecessary: SmiConstant can replace it.",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 53
+      },
+      "revId": "d50b409cb24bbd4b92d3ec2d2f5f732c79a49e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e2c6584_c498791e",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 1511,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-11T12:21:42Z",
+      "side": 1,
+      "message": "I don\u0027t think we should call this unchecked, it just re-interprets data.\nUnless the intention is this should only be used for non-negative numbers.\n\nCan we use Unsigned() directly?",
+      "range": {
+        "startLine": 1511,
+        "startChar": 17,
+        "endLine": 1511,
+        "endChar": 43
+      },
+      "revId": "d50b409cb24bbd4b92d3ec2d2f5f732c79a49e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfa70f2c_9fa6ec4e",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 1706,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-11T12:21:42Z",
+      "side": 1,
+      "message": "It\u0027s better to CSA-type functions before using them from Torque.",
+      "range": {
+        "startLine": 1706,
+        "startChar": 2,
+        "endLine": 1706,
+        "endChar": 50
+      },
+      "revId": "d50b409cb24bbd4b92d3ec2d2f5f732c79a49e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a804fa0_fd1bb380",
+        "filename": "src/torque/declarations.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-11T12:21:42Z",
+      "side": 1,
+      "message": "How about \"from_constexpr\"?",
+      "range": {
+        "startLine": 18,
+        "startChar": 57,
+        "endLine": 18,
+        "endChar": 66
+      },
+      "revId": "d50b409cb24bbd4b92d3ec2d2f5f732c79a49e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
