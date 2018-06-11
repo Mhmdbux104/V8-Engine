@@ -93,6 +93,30 @@
       "revId": "ffda96dd93d6282aa25cb740c4fc86d7c71b9b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74e3f582_e6b5aed8",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-06-11T14:49:51Z",
+      "side": 1,
+      "message": "Whilst trying this out, I hit an include cycle between the assembler and the deoptimizer which can be avoided by separating BailoutType from the rest of the Deoptimizer. I\u0027m wondering though if it is worth merging this with DeoptimizeKind in src/globals.h (probably best in a separate CL?)\n\nIs there a reason to keep both? (I can\u0027t see any, other than perhaps avoiding the explicit casts to int that DeoptimizeKind would require in some places, as an enum class). WDYT?",
+      "parentUuid": "4d0e636d_172c480b",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 75
+      },
+      "revId": "ffda96dd93d6282aa25cb740c4fc86d7c71b9b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
