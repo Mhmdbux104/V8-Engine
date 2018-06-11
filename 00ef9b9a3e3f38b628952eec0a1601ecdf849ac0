@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f4ee5d6f_82d55ab6",
+        "filename": "src/turbo-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-11T11:36:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b4433f5_41d592f6",
+      "revId": "00ef9b9a3e3f38b628952eec0a1601ecdf849ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b433776_ae1f0b0a",
         "filename": "src/x64/macro-assembler-x64.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-11T10:39:32Z",
       "side": 1,
       "message": "Interesting that the flag only used to have an effect with DEBUG defined.. I prefer the new way, +1.",
+      "revId": "00ef9b9a3e3f38b628952eec0a1601ecdf849ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88390cd7_e84227ad",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-11T11:36:40Z",
+      "side": 1,
+      "message": "Ack. But please note that the flag itself is still debug-only, meaning it is read-only in release builds in the \"flag-definitions.h\" file. I don\u0027t intend to change that.",
+      "parentUuid": "7b433776_ae1f0b0a",
       "revId": "00ef9b9a3e3f38b628952eec0a1601ecdf849ac0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
