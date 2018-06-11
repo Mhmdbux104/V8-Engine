@@ -113,7 +113,7 @@ void FrameInspector::MaterializeStackLocals(Handle<JSObject> target,
         i < GetParametersCount()
             ? GetParameter(i)
             : Handle<Object>::cast(isolate_->factory()->undefined_value());
-    DCHECK(!value->IsTheHole(isolate_));
+    DCHECK(!value->IsTheHole()));
 
     JSObject::SetOwnPropertyIgnoreAttributes(target, name, value, NONE).Check();
   }
@@ -154,7 +154,7 @@ void FrameInspector::UpdateStackLocalsFromMaterializedObject(
     if (ScopeInfo::VariableIsSynthetic(*name)) continue;
     if (ParameterIsShadowedByContextLocal(scope_info, name)) continue;
 
-    DCHECK(!javascript_frame()->GetParameter(i)->IsTheHole(isolate_));
+    DCHECK(!javascript_frame()->GetParameter(i)->IsTheHole()));
     Handle<Object> value =
         Object::GetPropertyOrElement(target, name).ToHandleChecked();
     javascript_frame()->SetParameterValue(i, *value);

@@ -1029,7 +1029,7 @@ class VectorBackedMatch : public String::Match {
         captures_(captures) {
     subject_ = String::Flatten(subject);
 
-    DCHECK(groups_obj->IsUndefined(isolate) || groups_obj->IsJSReceiver());
+    DCHECK(groups_obj->IsUndefined()) || groups_obj->IsJSReceiver());
     has_named_captures_ = !groups_obj->IsUndefined(isolate);
     if (has_named_captures_) groups_obj_ = Handle<JSReceiver>::cast(groups_obj);
   }
@@ -1113,7 +1113,7 @@ Handle<JSObject> ConstructNamedCaptureGroupsObject(
     DCHECK(1 <= capture_ix && capture_ix <= capture_count);
 
     Handle<Object> capture_value(f_get_capture(capture_ix), isolate);
-    DCHECK(capture_value->IsUndefined(isolate) || capture_value->IsString());
+    DCHECK(capture_value->IsUndefined()) || capture_value->IsString());
 
     JSObject::AddProperty(groups, capture_name, capture_value, NONE);
   }

@@ -1504,7 +1504,7 @@ MaybeObjectHandle StoreIC::ComputeHandler(LookupIterator* lookup) {
       Handle<JSObject> holder = lookup->GetHolder<JSObject>();
       USE(holder);
 
-      DCHECK(!holder->GetNamedInterceptor()->setter()->IsUndefined(isolate()));
+      DCHECK(!holder->GetNamedInterceptor()->setter()->IsUndefined()));
       TRACE_HANDLER_STATS(isolate(), StoreIC_StoreInterceptorStub);
       StoreInterceptorStub stub(isolate());
       return MaybeObjectHandle(stub.GetCode());

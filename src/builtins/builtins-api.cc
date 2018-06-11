@@ -53,7 +53,7 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> HandleApiCallHelper(
   Handle<JSReceiver> js_receiver;
   JSReceiver* raw_holder;
   if (is_construct) {
-    DCHECK(args.receiver()->IsTheHole(isolate));
+    DCHECK(args.receiver()->IsTheHole()));
     if (fun_data->instance_template()->IsUndefined(isolate)) {
       v8::Local<ObjectTemplate> templ =
           ObjectTemplate::New(reinterpret_cast<v8::Isolate*>(isolate),
@@ -189,7 +189,7 @@ MaybeHandle<Object> Builtins::InvokeApiFunction(Isolate* isolate,
     // function, use the DebugBreakTrampoline, and call it through JS.
     if (info->BreakAtEntry()) {
       DCHECK(!is_construct);
-      DCHECK(new_target->IsUndefined(isolate));
+      DCHECK(new_target->IsUndefined()));
       Handle<JSFunction> function;
       ASSIGN_RETURN_ON_EXCEPTION(isolate, function,
                                  ApiNatives::InstantiateFunction(
@@ -272,7 +272,7 @@ V8_WARN_UNUSED_RESULT static Object* HandleApiCallAsFunctionOrConstructor(
   CHECK(constructor->shared()->IsApiFunction());
   Object* handler =
       constructor->shared()->get_api_func_data()->instance_call_handler();
-  DCHECK(!handler->IsUndefined(isolate));
+  DCHECK(!handler->IsUndefined()));
   CallHandlerInfo* call_data = CallHandlerInfo::cast(handler);
 
   // Get the data for the call and perform the callback.
