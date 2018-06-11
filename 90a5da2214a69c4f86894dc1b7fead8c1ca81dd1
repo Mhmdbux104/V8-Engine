@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "caef5461_4d3b4539",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-11T13:58:27Z",
+      "side": 1,
+      "message": "It is preferable to load an ...",
+      "revId": "90a5da2214a69c4f86894dc1b7fead8c1ca81dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
