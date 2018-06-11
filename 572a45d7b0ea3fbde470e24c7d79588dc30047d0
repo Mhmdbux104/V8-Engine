@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9ec62d0_6edafbea",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2521,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-11T07:01:55Z",
+      "side": 1,
+      "message": "Just making sure - kRootRegister is reliably initialized at this point, correct? The target runtime function may be loaded through it.",
+      "revId": "572a45d7b0ea3fbde470e24c7d79588dc30047d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
