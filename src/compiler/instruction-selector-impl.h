@@ -49,6 +49,7 @@ class SwitchInfo {
   int32_t max_value() const { return max_value_; }
   size_t value_range() const { return value_range_; }
   size_t case_count() const { return cases_.size(); }
+  const ZoneVector<CaseInfo>& cases() const { return cases_; }
   const CaseInfo& GetCase(size_t i) const {
     DCHECK_LT(i, cases_.size());
     return cases_[i];
