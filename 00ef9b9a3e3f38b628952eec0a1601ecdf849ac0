@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b4433f5_41d592f6",
+        "filename": "src/turbo-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-11T10:39:32Z",
+      "side": 1,
+      "message": "Suggestion: Wdyt of \u0027\u003d FLAG_trap_on_abort\u0027 here instead of explicit mentions in the ctor?",
+      "revId": "00ef9b9a3e3f38b628952eec0a1601ecdf849ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b433776_ae1f0b0a",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-11T10:39:32Z",
+      "side": 1,
+      "message": "Interesting that the flag only used to have an effect with DEBUG defined.. I prefer the new way, +1.",
+      "revId": "00ef9b9a3e3f38b628952eec0a1601ecdf849ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
