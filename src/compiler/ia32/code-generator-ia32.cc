@@ -770,6 +770,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kArchJmp:
       AssembleArchJump(i.InputRpo(0));
       break;
+    case kArchBinarySearchSwitch:
+      AssembleArchBinarySearchSwitch(instr);
+      break;
     case kArchLookupSwitch:
       AssembleArchLookupSwitch(instr);
       break;
@@ -3566,6 +3569,38 @@ void CodeGenerator::AssembleArchBoolean(Instruction* instr,
   __ bind(&done);
 }
 
+void CodeGenerator::AssembleArchBinarySearchSwitchRange(
+    Register input, RpoNumber def_block,
+    ZoneVector<std::pair<int32_t, Label*>>::iterator begin,
+    ZoneVector<std::pair<int32_t, Label*>>::iterator end) {
+  if (end - begin < kBinarySearchSwitchMinimalCases) {
+    while (begin != end) {
+      __ cmp(input, Immediate(begin->first));
+      __ j(equal, begin->second);
+      ++begin;
+    }
+    AssembleArchJump(def_block);
+    return;
+  }
+  auto middle = begin + (end - begin) / 2;
+  Label less_label;
+  __ cmp(input, Immediate(middle->first));
+  __ j(less, &less_label);
+  AssembleArchBinarySearchSwitchRange(input, def_block, middle, end);
+  __ bind(&less_label);
+  AssembleArchBinarySearchSwitchRange(input, def_block, begin, middle);
+}
+
+void CodeGenerator::AssembleArchBinarySearchSwitch(Instruction* instr) {
+  IA32OperandConverter i(this, instr);
+  Register input = i.InputRegister(0);
+  ZoneVector<std::pair<int32_t, Label*>> cases(zone());
+  for (size_t index = 2; index < instr->InputCount(); index += 2) {
+    cases.push_back({i.InputInt32(index + 0), GetLabel(i.InputRpo(index + 1))});
+  }
+  AssembleArchBinarySearchSwitchRange(input, i.InputRpo(1), cases.begin(),
+                                      cases.end());
+}
 
 void CodeGenerator::AssembleArchLookupSwitch(Instruction* instr) {
   IA32OperandConverter i(this, instr);
