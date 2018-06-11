@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6262e1a4_1245d6c7",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-11T15:01:51Z",
+      "side": 1,
+      "message": "nit: Lets move this up to before the simple getters. After {ReleaseProtectedInstructions} would actually fit nicely from a semantic point of view. :)",
+      "range": {
+        "startLine": 330,
+        "startChar": 7,
+        "endLine": 330,
+        "endChar": 25
+      },
+      "revId": "d532bbb73a0046c762b6d23509e704ecb70baf7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
