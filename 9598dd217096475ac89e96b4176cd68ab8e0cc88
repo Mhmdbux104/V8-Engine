@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc5dfdcc_3d6c40c2",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-11T12:50:51Z",
+      "side": 1,
+      "message": "I\u0027d prefer not to duplicate these magic conditions (the last two). They already appear in ScopeInfo::VarialbeIsSynthetic, which also checks for \"this\". Should/could DeclaresLocals also check for \"this\"? If not, can you introduce a helper that you use in both places?",
+      "revId": "9598dd217096475ac89e96b4176cd68ab8e0cc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebbdc245_87a2effc",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-11T12:50:51Z",
+      "side": 1,
+      "message": "You\u0027re now basically doing that, aren\u0027t you?",
+      "revId": "9598dd217096475ac89e96b4176cd68ab8e0cc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fae3a392_c61c8213",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-11T12:50:51Z",
+      "side": 1,
+      "message": "See above.",
+      "revId": "9598dd217096475ac89e96b4176cd68ab8e0cc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dadc5d34_23e6ea29",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-11T12:50:51Z",
+      "side": 1,
+      "message": "Leftover?",
+      "revId": "9598dd217096475ac89e96b4176cd68ab8e0cc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "846a17fa_e527ef06",
+        "filename": "src/debug/debug-scopes.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-11T12:50:51Z",
+      "side": 1,
+      "message": "from",
+      "range": {
+        "startLine": 61,
+        "startChar": 13,
+        "endLine": 61,
+        "endChar": 15
+      },
+      "revId": "9598dd217096475ac89e96b4176cd68ab8e0cc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
