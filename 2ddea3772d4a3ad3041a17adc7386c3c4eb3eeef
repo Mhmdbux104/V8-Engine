@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77ff812a_825eb438",
+        "filename": "src/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-06-11T21:54:55Z",
+      "side": 1,
+      "message": "It\u0027s a bit unfortunate that this calculation happens even if the values are not equal. OTOH, this function is not very hot (`Atomics.wait` is meant to be the \"slow\" path), so I suppose it doesn\u0027t matter much.",
+      "revId": "2ddea3772d4a3ad3041a17adc7386c3c4eb3eeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65c8ce6e_bce9c27f",
+        "filename": "src/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-06-11T21:54:55Z",
+      "side": 1,
+      "message": "Would it be clearer to move this into its own function?",
+      "revId": "2ddea3772d4a3ad3041a17adc7386c3c4eb3eeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb5d0f20_bf03574b",
+        "filename": "src/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-06-11T21:54:55Z",
+      "side": 1,
+      "message": "This seems somewhat subtle -- is it required that `waiting_` be true during the callback?",
+      "revId": "2ddea3772d4a3ad3041a17adc7386c3c4eb3eeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
