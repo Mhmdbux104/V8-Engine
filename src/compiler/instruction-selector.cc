@@ -4,6 +4,7 @@
 
 #include "src/compiler/instruction-selector.h"
 
+#include <fstream>
 #include <limits>
 
 #include "src/assembler-inl.h"
@@ -28,7 +29,7 @@ InstructionSelector::InstructionSelector(
     SourcePositionMode source_position_mode, Features features,
     EnableScheduling enable_scheduling,
     EnableSerialization enable_serialization,
-    PoisoningMitigationLevel poisoning_level)
+    PoisoningMitigationLevel poisoning_level, bool record_origins)
     : zone_(zone),
       linkage_(linkage),
       sequence_(sequence),
@@ -52,10 +53,16 @@ InstructionSelector::InstructionSelector(
       enable_switch_jump_table_(enable_switch_jump_table),
       poisoning_level_(poisoning_level),
       frame_(frame),
-      instruction_selection_failed_(false) {
+      instruction_selection_failed_(false),
+      instr_origins_(sequence->zone()),
+      record_origins_(record_origins) {
   instructions_.reserve(node_count);
   continuation_inputs_.reserve(5);
   continuation_outputs_.reserve(2);
+
+  if (record_origins_) {
+    instr_origins_.assign(node_count, -1);
+  }
 }
 
 bool InstructionSelector::SelectInstructions() {
@@ -1092,6 +1099,9 @@ void InstructionSelector::VisitBlock(BasicBlock* block) {
   // Visit code in reverse control flow order, because architecture-specific
   // matching may cover more than one node at a time.
   for (auto node : base::Reversed(*block)) {
+    if (record_origins_) {
+      instr_origins_[node->id()] = static_cast<int>(instructions_.size());
+    }
     // Skip nodes that are unused or already defined.
     if (!IsUsed(node) || IsDefined(node)) continue;
     // Generate code for this node "top down", but schedule the code "bottom
