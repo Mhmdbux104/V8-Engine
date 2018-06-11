@@ -117,6 +117,30 @@
       "revId": "ffda96dd93d6282aa25cb740c4fc86d7c71b9b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44ebe412_e04e95a8",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-11T15:13:35Z",
+      "side": 1,
+      "message": "That would be indeed a neat clean-up! There is no reason to keep them separate. I assume you would remove BailoutType(?).",
+      "parentUuid": "74e3f582_e6b5aed8",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 75
+      },
+      "revId": "ffda96dd93d6282aa25cb740c4fc86d7c71b9b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
