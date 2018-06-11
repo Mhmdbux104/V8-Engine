@@ -57,7 +57,7 @@ Object* VisitWeakList(Heap* heap, Object* list, WeakObjectRetainer* retainer) {
         }
       }
       // Retained object is new tail.
-      DCHECK(!retained->IsUndefined(heap->isolate()));
+      DCHECK(!retained->IsUndefined()));
       candidate = reinterpret_cast<T*>(retained);
       tail = candidate;
 

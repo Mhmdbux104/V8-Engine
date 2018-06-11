@@ -1670,7 +1670,7 @@ Node* JSNativeContextSpecialization::InlinePropertyGetterCall(
     DCHECK(access_info.constant()->IsFunctionTemplateInfo());
     Handle<FunctionTemplateInfo> function_template_info(
         Handle<FunctionTemplateInfo>::cast(access_info.constant()));
-    DCHECK(!function_template_info->call_code()->IsUndefined(isolate()));
+    DCHECK(!function_template_info->call_code()->IsUndefined()));
     Node* holder =
         access_info.holder().is_null()
             ? receiver
@@ -1708,7 +1708,7 @@ void JSNativeContextSpecialization::InlinePropertySetterCall(
     DCHECK(access_info.constant()->IsFunctionTemplateInfo());
     Handle<FunctionTemplateInfo> function_template_info(
         Handle<FunctionTemplateInfo>::cast(access_info.constant()));
-    DCHECK(!function_template_info->call_code()->IsUndefined(isolate()));
+    DCHECK(!function_template_info->call_code()->IsUndefined()));
     Node* holder =
         access_info.holder().is_null()
             ? receiver

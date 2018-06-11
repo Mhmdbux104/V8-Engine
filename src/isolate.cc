@@ -1623,7 +1623,7 @@ void Isolate::RestorePendingMessageFromTryCatch(v8::TryCatch* handler) {
   DCHECK(handler->rethrow_);
   DCHECK(handler->capture_message_);
   Object* message = reinterpret_cast<Object*>(handler->message_obj_);
-  DCHECK(message->IsJSMessageObject() || message->IsTheHole(this));
+  DCHECK(message->IsJSMessageObject() || message->IsTheHole()));
   thread_local_top()->pending_message_obj_ = message;
 }
 
@@ -3285,7 +3285,7 @@ bool Isolate::NeedsSourcePositionsForProfiling() const {
 }
 
 void Isolate::SetFeedbackVectorsForProfilingTools(Object* value) {
-  DCHECK(value->IsUndefined(this) || value->IsArrayList());
+  DCHECK(value->IsUndefined()) || value->IsArrayList());
   heap()->set_feedback_vectors_for_profiling_tools(value);
 }
 
@@ -3972,7 +3972,7 @@ void Isolate::EnqueueMicrotask(Handle<Microtask> microtask) {
   }
   DCHECK_LE(8, queue->length());
   DCHECK_LT(num_tasks, queue->length());
-  DCHECK(queue->get(num_tasks)->IsUndefined(this));
+  DCHECK(queue->get(num_tasks)->IsUndefined()));
   queue->set(num_tasks, *microtask);
   set_pending_microtask_count(num_tasks + 1);
 }

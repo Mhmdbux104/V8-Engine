@@ -125,7 +125,7 @@ void Module::CreateIndirectExport(Handle<Module> module, Handle<String> name,
                                   Handle<ModuleInfoEntry> entry) {
   Isolate* isolate = module->GetIsolate();
   Handle<ObjectHashTable> exports(module->exports(), isolate);
-  DCHECK(exports->Lookup(name)->IsTheHole(isolate));
+  DCHECK(exports->Lookup(name)->IsTheHole()));
   exports = ObjectHashTable::Put(exports, name, entry);
   module->set_exports(*exports);
 }
@@ -142,7 +142,7 @@ void Module::CreateExport(Handle<Module> module, int cell_index,
   Handle<ObjectHashTable> exports(module->exports(), isolate);
   for (int i = 0, n = names->length(); i < n; ++i) {
     Handle<String> name(String::cast(names->get(i)), isolate);
-    DCHECK(exports->Lookup(name)->IsTheHole(isolate));
+    DCHECK(exports->Lookup(name)->IsTheHole()));
     exports = ObjectHashTable::Put(exports, name, cell);
   }
   module->set_exports(*exports);
@@ -213,7 +213,7 @@ void Module::ResetGraph(Handle<Module> module) {
     if (descendant->IsModule()) {
       ResetGraph(Handle<Module>::cast(descendant));
     } else {
-      DCHECK(descendant->IsUndefined(isolate));
+      DCHECK(descendant->IsUndefined()));
     }
   }
 }
@@ -224,8 +224,8 @@ void Module::Reset(Handle<Module> module) {
 
   DCHECK(module->status() == kPreInstantiating ||
          module->status() == kInstantiating);
-  DCHECK(module->exception()->IsTheHole(isolate));
-  DCHECK(module->import_meta()->IsTheHole(isolate));
+  DCHECK(module->exception()->IsTheHole()));
+  DCHECK(module->import_meta()->IsTheHole()));
   // The namespace object cannot exist, because it would have been created
   // by RunInitializationCode, which is called only after this module's SCC
   // succeeds instantiation.
@@ -259,9 +259,9 @@ void Module::RecordError() {
   DisallowHeapAllocation no_alloc;
   Isolate* isolate = GetIsolate();
 
-  DCHECK(exception()->IsTheHole(isolate));
+  DCHECK(exception()->IsTheHole()));
   Object* the_exception = isolate->pending_exception();
-  DCHECK(!the_exception->IsTheHole(isolate));
+  DCHECK(!the_exception->IsTheHole()));
 
   set_code(info());
 #ifdef DEBUG
@@ -274,7 +274,7 @@ void Module::RecordError() {
 Object* Module::GetException() {
   DisallowHeapAllocation no_alloc;
   DCHECK_EQ(status(), Module::kErrored);
-  DCHECK(!exception()->IsTheHole(GetIsolate()));
+  DCHECK(!exception()->IsTheHole()));
   return exception();
 }
 
@@ -382,7 +382,7 @@ MaybeHandle<Cell> Module::ResolveExport(Handle<Module> module,
     return cell;
   }
 
-  DCHECK(object->IsTheHole(isolate));
+  DCHECK(object->IsTheHole()));
   return Module::ResolveExportUsingStarExports(
       module, module_specifier, export_name, loc, must_resolve, resolve_set);
 }
@@ -427,7 +427,7 @@ MaybeHandle<Cell> Module::ResolveExportUsingStarExports(
     if (!unique_cell.is_null()) {
       // Found a unique star export for this name.
       Handle<ObjectHashTable> exports(module->exports(), isolate);
-      DCHECK(exports->Lookup(export_name)->IsTheHole(isolate));
+      DCHECK(exports->Lookup(export_name)->IsTheHole()));
       exports = ObjectHashTable::Put(exports, export_name, unique_cell);
       module->set_exports(*exports);
       return unique_cell;

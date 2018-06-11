@@ -544,7 +544,7 @@ wasm::InterpreterHandle* GetOrCreateInterpreterHandle(
 
 wasm::InterpreterHandle* GetInterpreterHandle(WasmDebugInfo* debug_info) {
   Object* handle_obj = debug_info->interpreter_handle();
-  DCHECK(!handle_obj->IsUndefined(debug_info->GetIsolate()));
+  DCHECK(!handle_obj->IsUndefined()));
   return Managed<wasm::InterpreterHandle>::cast(handle_obj)->raw();
 }
 
@@ -769,7 +769,7 @@ Handle<JSFunction> WasmDebugInfo::GetCWasmEntry(
           entries, entries->length(), TENURED);
       debug_info->set_c_wasm_entries(*entries);
     }
-    DCHECK(entries->get(index)->IsUndefined(isolate));
+    DCHECK(entries->get(index)->IsUndefined()));
     Handle<Code> new_entry_code = compiler::CompileCWasmEntry(isolate, sig);
     Handle<WasmExportedFunctionData> function_data =
         Handle<WasmExportedFunctionData>::cast(isolate->factory()->NewStruct(

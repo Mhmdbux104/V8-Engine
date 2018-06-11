@@ -548,8 +548,8 @@ void LookupIterator::PrepareTransitionToDataProperty(
           global, name(), PropertyCellType::kUninitialized, &entry);
       Handle<GlobalDictionary> dictionary(global->global_dictionary(),
                                           isolate_);
-      DCHECK(cell->value()->IsTheHole(isolate_));
-      DCHECK(!value->IsTheHole(isolate_));
+      DCHECK(cell->value()->IsTheHole()));
+      DCHECK(!value->IsTheHole()));
       transition_ = cell;
       // Assign an enumeration index to the property and update
       // SetNextEnumerationIndex.
@@ -675,7 +675,7 @@ void LookupIterator::Delete() {
 void LookupIterator::TransitionToAccessorProperty(
     Handle<Object> getter, Handle<Object> setter,
     PropertyAttributes attributes) {
-  DCHECK(!getter->IsNull(isolate_) || !setter->IsNull(isolate_));
+  DCHECK(!getter->IsNull()) || !setter->IsNull()));
   // Can only be called when the receiver is a JSObject. JSProxy has to be
   // handled via a trap. Adding properties to primitive values is not
   // observable.
