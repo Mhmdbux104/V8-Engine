@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9562b16d_65788f62",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-11T11:23:00Z",
+      "side": 1,
+      "message": "Since WeakMap is a JSObject, we can do double-unboxing for it, so we need to do the snapshotting protocol (see VisitJSObjectSubclass).",
+      "range": {
+        "startLine": 355,
+        "startChar": 6,
+        "endLine": 355,
+        "endChar": 27
+      },
+      "revId": "89682e9e94845888b4679115440faac1862c9681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6caaee88_6a5f67c9",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-11T11:23:00Z",
+      "side": 1,
+      "message": "We can record the slot for the key unconditionnaly",
+      "range": {
+        "startLine": 372,
+        "startChar": 8,
+        "endLine": 372,
+        "endChar": 69
+      },
+      "revId": "89682e9e94845888b4679115440faac1862c9681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f93dabd_1d6d8a35",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-11T11:23:00Z",
+      "side": 1,
+      "message": "else {\n  record slot for the value\n}",
+      "range": {
+        "startLine": 376,
+        "startChar": 6,
+        "endLine": 376,
+        "endChar": 7
+      },
+      "revId": "89682e9e94845888b4679115440faac1862c9681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
