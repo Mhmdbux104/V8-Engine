@@ -1079,7 +1079,6 @@ void ImplementationVisitor::GenerateMacroFunctionDeclaration(
   o << ")";
 }
 
-
 VisitResult ImplementationVisitor::GenerateOperation(
     const std::string& operation, Arguments arguments,
     base::Optional<const Type*> return_type) {

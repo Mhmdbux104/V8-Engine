@@ -37,7 +37,7 @@ std::ostream& operator<<(std::ostream& os, const RuntimeFunction& b) {
 std::ostream& operator<<(std::ostream& os, const Generic& g) {
   os << "generic " << g.name() << "<";
   bool first = true;
-  for (auto t : g.declaration()->generic_parameters) {
+  for (auto& t : g.declaration()->generic_parameters) {
     if (!first) {
       os << ", ";
     }
