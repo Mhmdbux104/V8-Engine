@@ -371,7 +371,7 @@ Handle<SmallOrderedHashSet> SmallOrderedHashSet::Add(
     table = SmallOrderedHashSet::Grow(table);
   }
 
-  int hash = key->GetOrCreateHash(table->GetIsolate())->value();
+  int hash = key->GetOrCreateHash(isolate)->value();
   int nof = table->NumberOfElements();
 
   // Read the existing bucket values.
@@ -401,7 +401,7 @@ Handle<SmallOrderedHashMap> SmallOrderedHashMap::Add(
     table = SmallOrderedHashMap::Grow(table);
   }
 
-  int hash = key->GetOrCreateHash(table->GetIsolate())->value();
+  int hash = key->GetOrCreateHash(isolate)->value();
   int nof = table->NumberOfElements();
 
   // Read the existing bucket values.
