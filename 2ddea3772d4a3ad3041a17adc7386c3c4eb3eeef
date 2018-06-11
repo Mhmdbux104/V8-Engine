@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "29c324da_e7e8189e",
+        "filename": "src/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-06-11T22:18:38Z",
+      "side": 1,
+      "message": "Thanks! I think this is fine.",
+      "parentUuid": "e5f93d3b_e019116e",
+      "revId": "2ddea3772d4a3ad3041a17adc7386c3c4eb3eeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65c8ce6e_bce9c27f",
         "filename": "src/futex-emulation.cc",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I think almost all the variables declared outside this scoped are used inside, so probably not … or are you talking about a lambda IIFE? I could do that but it seems a bit unidiomatic for C++ :)",
       "parentUuid": "65c8ce6e_bce9c27f",
+      "revId": "2ddea3772d4a3ad3041a17adc7386c3c4eb3eeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dd3bbf7_43e695fd",
+        "filename": "src/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-06-11T22:18:38Z",
+      "side": 1,
+      "message": "Agreed, I was just thinking that you could use a return instead of a break in that case. But I think you\u0027re right.",
+      "parentUuid": "2f906e5c_0ff91913",
       "revId": "2ddea3772d4a3ad3041a17adc7386c3c4eb3eeef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
