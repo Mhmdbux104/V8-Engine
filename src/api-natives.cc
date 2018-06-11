@@ -332,7 +332,7 @@ void UncacheTemplateInstantiation(Isolate* isolate, int serial_number,
   if (serial_number <= TemplateInfo::kFastTemplateInstantiationsCacheSize) {
     Handle<FixedArray> fast_cache =
         isolate->fast_template_instantiations_cache();
-    DCHECK(!fast_cache->get(serial_number - 1)->IsUndefined(isolate));
+    DCHECK(!fast_cache->get(serial_number - 1)->IsUndefined());
     fast_cache->set_undefined(serial_number - 1);
   } else if (caching_mode == CachingMode::kUnlimited ||
              (serial_number <=

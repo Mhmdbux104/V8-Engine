@@ -872,7 +872,7 @@ MaybeHandle<FixedArray> Debug::GetHitBreakPoints(Handle<DebugInfo> debug_info,
                                                  int position) {
   Handle<Object> break_points = debug_info->GetBreakPoints(position);
   bool is_break_at_entry = debug_info->BreakAtEntry();
-  DCHECK(!break_points->IsUndefined(isolate_));
+  DCHECK(!break_points->IsUndefined());
   if (!break_points->IsFixedArray()) {
     if (!CheckBreakPoint(Handle<BreakPoint>::cast(break_points),
                          is_break_at_entry)) {

@@ -678,7 +678,7 @@ RUNTIME_FUNCTION(Runtime_SetForceSlowPath) {
   if (arg->IsTrue(isolate)) {
     isolate->set_force_slow_path(true);
   } else {
-    DCHECK(arg->IsFalse(isolate));
+    DCHECK(arg->IsFalse());
     isolate->set_force_slow_path(false);
   }
   return isolate->heap()->undefined_value();
