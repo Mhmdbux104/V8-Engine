@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4e4d006_ca73be46",
+        "filename": "test/intl/general/supported-locales-of.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-11T21:20:00Z",
+      "side": 1,
+      "message": "It\u0027s fine to leave these in even if most of the code paths would be tested by the above DateTimeFormat tests after the porting :)\n\nSame for all the tests below",
+      "revId": "6ef906d72bd7dbeb5c738f07ab3ea1383ac0bb18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf726da4_421e1a53",
+        "filename": "test/intl/general/supported-locales-of.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-11T21:20:00Z",
+      "side": 1,
+      "message": "I\u0027ve found overwriting variables to introduce surprising annoyances due to JavaScript\u0027s hoisting rules. Let\u0027s use a different variable for these Intl.Collator.supportedLocalesOf tests",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 5
+      },
+      "revId": "6ef906d72bd7dbeb5c738f07ab3ea1383ac0bb18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7569526d_f0f0fb5a",
+        "filename": "test/intl/general/supported-locales-of.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-11T21:20:00Z",
+      "side": 1,
+      "message": "assertEquals([], undef)\n\nsame for below (also, can you update the above DateTimeFormat.supportedLocalesOf tests too)",
+      "revId": "6ef906d72bd7dbeb5c738f07ab3ea1383ac0bb18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7115bd34_b42054d5",
+        "filename": "test/intl/general/supported-locales-of.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-11T21:20:00Z",
+      "side": 1,
+      "message": "assertEquals([], numLocale)",
+      "revId": "6ef906d72bd7dbeb5c738f07ab3ea1383ac0bb18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8243422_5e1ecd52",
+        "filename": "test/intl/general/supported-locales-of.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-11T21:20:00Z",
+      "side": 1,
+      "message": "Yeah, this should throw. Following the specs:\n\nhttps://tc39.github.io/ecma402/#sec-intl.collator.supportedlocalesof -\u003e \nhttps://tc39.github.io/ecma402/#sec-canonicalizelocalelist -\u003e\nIf Type(kValue) is not String or Object, throw a TypeError exception.",
+      "revId": "6ef906d72bd7dbeb5c738f07ab3ea1383ac0bb18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ddc4751_a13979e8",
+        "filename": "test/intl/general/supported-locales-of.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-11T21:20:00Z",
+      "side": 1,
+      "message": "assertThrows(function() { ..}, TypeError)",
+      "revId": "6ef906d72bd7dbeb5c738f07ab3ea1383ac0bb18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bba4d630_22647537",
+        "filename": "test/intl/general/supported-locales-of.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-11T21:20:00Z",
+      "side": 1,
+      "message": "nit: formatting looks off",
+      "revId": "6ef906d72bd7dbeb5c738f07ab3ea1383ac0bb18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "691a4bcf_9b7ddedd",
+        "filename": "test/intl/general/supported-locales-of.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-11T21:20:00Z",
+      "side": 1,
+      "message": "Did you mean localeMatcher?",
+      "range": {
+        "startLine": 91,
+        "startChar": 13,
+        "endLine": 91,
+        "endChar": 26
+      },
+      "revId": "6ef906d72bd7dbeb5c738f07ab3ea1383ac0bb18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
