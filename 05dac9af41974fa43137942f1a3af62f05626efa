@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb6fe082_d9363797",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-11T11:13:30Z",
+      "side": 1,
+      "message": "TODO: Revert this before landing.",
+      "revId": "05dac9af41974fa43137942f1a3af62f05626efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cc4a14c_a0b3b559",
+        "filename": "src/external-reference.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-11T11:13:30Z",
+      "side": 1,
+      "message": "Unfortunately, we currently can\u0027t safely address the region [root_register_addressable_end_offset, isolate + 1[ because the Isolate layout may change between mksnapshot-time and runtime in cross-compilation builds. It might be worth fixing that instead at some point.",
+      "revId": "05dac9af41974fa43137942f1a3af62f05626efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

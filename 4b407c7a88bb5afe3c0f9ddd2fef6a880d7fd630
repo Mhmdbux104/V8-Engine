@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92ea5b56_bb015917",
+        "filename": "src/turbo-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-11T11:13:30Z",
+      "side": 1,
+      "message": "This is basically add(destination, kRootRegister, offset).",
+      "revId": "4b407c7a88bb5afe3c0f9ddd2fef6a880d7fd630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
