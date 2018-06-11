@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc1ecf5a_d40fc03a",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-11T16:44:30Z",
+      "side": 1,
+      "message": "Looks like this fits nicely in WasmCode::Validate. WDYT?",
+      "revId": "8b6608db2711de49fdfa538d523c564c7552de9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
