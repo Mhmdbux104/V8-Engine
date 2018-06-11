@@ -41,3 +41,52 @@ var multiLocale =
 assertEquals('sr-Thai-RS', multiLocale[0]);
 assertEquals('de', multiLocale[1]);
 assertEquals('zh-CN', multiLocale[2]);
+
+// TODO(bstell): remove this once the C++ version is used for all Intl types.
+undef = Intl.Collator.supportedLocalesOf();
+assertEquals(undefined, undef[0]);
+
+// TODO(bstell): remove this once the C++ version is used for all Intl types.
+empty = Intl.Collator.supportedLocalesOf([]);
+assertEquals(undefined, empty[0]);
+
+// TODO(bstell): remove this once the C++ version is used for all Intl types.
+strLocale = Intl.Collator.supportedLocalesOf('sr');
+assertEquals('sr', strLocale[0]);
+
+// TODO(bstell): remove this once the C++ version is used for all Intl types.
+multiLocale =
+    Intl.Collator.supportedLocalesOf(['sr-Thai-RS', 'de', 'zh-CN']);
+assertEquals('sr-Thai-RS', multiLocale[0]);
+assertEquals('de', multiLocale[1]);
+assertEquals('zh-CN', multiLocale[2]);
+
+numLocale = Intl.Collator.supportedLocalesOf(1);
+assertEquals(undefined, numLocale[0]);
+
+// TODO(bstell): determine if this should throw.
+// See https://www.ecma-international.org/ecma-402/1.0/#sec-9.2.6
+assertThrows(function() {
+  numLocale = Intl.Collator.supportedLocalesOf([1]);
+});
+
+extensionLocale = Intl.Collator.supportedLocalesOf('id-u-co-pinyin');
+assertEquals('id-u-co-pinyin', extensionLocale[0]);
+
+lookupLocale =
+    Intl.Collator.supportedLocalesOf('de',
+        { lookupMatcher: 'best fit' });
+assertEquals('de', lookupLocale[0]);
+
+// Need a better test for "lookup" once it differs from "best fit".
+lookupLocale =
+    Intl.Collator.supportedLocalesOf('zh-CN',
+        { lookupMatcher: 'lookup' });
+assertEquals('zh-CN', lookupLocale[0]);
+
+// TODO(bstell): determine if this should throw.
+// See https://www.ecma-international.org/ecma-402/1.0/#sec-9.2.6 item 1.c.ii
+// assertThrows(function() {
+//     Intl.Collator.supportedLocalesOf('id-u-co-pinyin',
+//         { lookupMatcher: 'xyz' });
+// };
