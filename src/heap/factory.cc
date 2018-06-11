@@ -2260,7 +2260,7 @@ Handle<JSFunction> Factory::NewFunction(const NewFunctionArgs& args) {
 
   // Proper language mode in shared function info will be set later.
   DCHECK(is_sloppy(info->language_mode()));
-  DCHECK(!map->IsUndefined(isolate()));
+  DCHECK(!map->IsUndefined());
 
 #ifdef DEBUG
   if (isolate()->bootstrapper()->IsActive()) {
@@ -3266,7 +3266,7 @@ Handle<JSProxy> Factory::NewJSProxy(Handle<JSReceiver> target,
   } else {
     map = Handle<Map>(isolate()->proxy_map());
   }
-  DCHECK(map->prototype()->IsNull(isolate()));
+  DCHECK(map->prototype()->IsNull());
   Handle<JSProxy> result(JSProxy::cast(New(map, NOT_TENURED)), isolate());
   result->initialize_properties();
   result->set_target(*target);

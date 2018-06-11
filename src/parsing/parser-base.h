@@ -4860,7 +4860,7 @@ ParserBase<Impl>::ParseStatementList(StatementListT body,
   typename Types::TargetScope target_scope(this);
   int count_statements = 0;
 
-  DCHECK(!impl()->IsNull(body));
+  DCHECK(!impl()->IsNull());
   bool directive_prologue = true;  // Parsing directive prologue.
 
   while (peek() != end_token) {
@@ -5662,7 +5662,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseTryStatement(
   }
 
   BlockT finally_block = impl()->NullStatement();
-  DCHECK(peek() == Token::FINALLY || !impl()->IsNull(catch_block));
+  DCHECK(peek() == Token::FINALLY || !impl()->IsNull());
   {
     SourceRangeScope range_scope(scanner(), &finally_range);
     if (Check(Token::FINALLY)) {
@@ -5963,7 +5963,7 @@ ParserBase<Impl>::ParseStandardForLoopWithLexicalDeclarations(
     //     for (; c; n) b
     //   }
     //
-    DCHECK(!impl()->IsNull(init));
+    DCHECK(!impl()->IsNull());
     BlockT block = factory()->NewBlock(2, false);
     block->statements()->Add(init, zone());
     block->statements()->Add(loop, zone());

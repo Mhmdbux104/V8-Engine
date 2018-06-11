@@ -4336,7 +4336,7 @@ void JSObject::MigrateToMap(Handle<JSObject> object, Handle<Map> new_map,
       // Ensure that no transition was inserted for prototype migrations.
       DCHECK_EQ(0, TransitionsAccessor(old_map->GetIsolate(), old_map)
                        .NumberOfTransitions());
-      DCHECK(new_map->GetBackPointer()->IsUndefined(old_map->GetIsolate()));
+      DCHECK(new_map->GetBackPointer()->IsUndefined());
       DCHECK(object->map() != *old_map);
     }
   } else {
@@ -5510,7 +5510,7 @@ Handle<Map> Map::TransitionElementsTo(Handle<Map> map,
     }
   }
 
-  DCHECK(!map->IsUndefined(isolate));
+  DCHECK(!map->IsUndefined());
   // Check if we can go back in the elements kind transition chain.
   if (IsHoleyOrDictionaryElementsKind(from_kind) &&
       to_kind == GetPackedElementsKind(from_kind) &&
@@ -6160,7 +6160,7 @@ Maybe<bool> JSObject::DefineOwnPropertyIgnoreAttributes(
 MaybeHandle<Object> JSObject::SetOwnPropertyIgnoreAttributes(
     Handle<JSObject> object, Handle<Name> name, Handle<Object> value,
     PropertyAttributes attributes) {
-  DCHECK(!value->IsTheHole(object->GetIsolate()));
+  DCHECK(!value->IsTheHole());
   LookupIterator it(object, name, object, LookupIterator::OWN);
   return DefineOwnPropertyIgnoreAttributes(&it, value, attributes);
 }
@@ -8997,9 +8997,9 @@ MaybeHandle<Object> JSObject::DefineAccessor(LookupIterator* it,
     return it->factory()->undefined_value();
   }
 
-  DCHECK(getter->IsCallable() || getter->IsUndefined(isolate) ||
+  DCHECK(getter->IsCallable() || getter->IsUndefined() ||
          getter->IsNull(isolate) || getter->IsFunctionTemplateInfo());
-  DCHECK(setter->IsCallable() || setter->IsUndefined(isolate) ||
+  DCHECK(setter->IsCallable() || setter->IsUndefined() ||
          setter->IsNull(isolate) || setter->IsFunctionTemplateInfo());
   it->TransitionToAccessorProperty(getter, setter, attributes);
 
@@ -9877,7 +9877,7 @@ Handle<Map> Map::TransitionToAccessorProperty(Isolate* isolate, Handle<Map> map,
           : RuntimeCallCounterId::kMap_TransitionToAccessorProperty);
 
   // At least one of the accessors needs to be a new value.
-  DCHECK(!getter->IsNull(isolate) || !setter->IsNull(isolate));
+  DCHECK(!getter->IsNull() || !setter->IsNull());
   DCHECK(name->IsUniqueName());
 
   // Dictionary maps can always have additional data properties.
@@ -12392,7 +12392,7 @@ void Map::CompleteInobjectSlackTracking() {
   DisallowHeapAllocation no_gc;
   Isolate* isolate = GetIsolate();
   // Has to be an initial map.
-  DCHECK(GetBackPointer()->IsUndefined(isolate));
+  DCHECK(GetBackPointer()->IsUndefined());
 
   int slack = UnusedPropertyFields();
   TransitionsAccessor transitions(isolate, this, &no_gc);
@@ -13331,7 +13331,7 @@ void Script::InitLineEnds(Handle<Script> script) {
 
   Object* src_obj = script->source();
   if (!src_obj->IsString()) {
-    DCHECK(src_obj->IsUndefined(isolate));
+    DCHECK(src_obj->IsUndefined());
     script->set_line_ends(isolate->heap()->empty_fixed_array());
   } else {
     DCHECK(src_obj->IsString());
@@ -13946,7 +13946,7 @@ void SharedFunctionInfo::InitFromFunctionLiteral(
       lit->requires_instance_fields_initializer());
 
   shared_info->set_is_toplevel(is_toplevel);
-  DCHECK(shared_info->outer_scope_info()->IsTheHole(shared_info->GetIsolate()));
+  DCHECK(shared_info->outer_scope_info()->IsTheHole());
   if (!is_toplevel) {
     Scope* outer_scope = lit->scope()->GetOuterScopeWithContext();
     if (outer_scope) {
@@ -15179,7 +15179,7 @@ Maybe<bool> JSProxy::SetPrototype(Handle<JSProxy> proxy, Handle<Object> value,
   STACK_CHECK(isolate, Nothing<bool>());
   Handle<Name> trap_name = isolate->factory()->setPrototypeOf_string();
   // 1. Assert: Either Type(V) is Object or Type(V) is Null.
-  DCHECK(value->IsJSReceiver() || value->IsNull(isolate));
+  DCHECK(value->IsJSReceiver() || value->IsNull());
   // 2. Let handler be the value of the [[ProxyHandler]] internal slot of O.
   Handle<Object> handler(proxy->handler(), isolate);
   // 3. If handler is null, throw a TypeError exception.
@@ -16861,7 +16861,7 @@ Handle<PropertyCell> JSGlobalObject::EnsureEmptyPropertyCell(
     PropertyCellType original_cell_type = cell->property_details().cell_type();
     DCHECK(original_cell_type == PropertyCellType::kInvalidated ||
            original_cell_type == PropertyCellType::kUninitialized);
-    DCHECK(cell->value()->IsTheHole(isolate));
+    DCHECK(cell->value()->IsTheHole());
     if (original_cell_type == PropertyCellType::kInvalidated) {
       cell = PropertyCell::InvalidateEntry(dictionary, entry);
     }
@@ -18040,7 +18040,7 @@ Handle<Derived> ObjectHashTableBase<Derived, Shape>::Put(Handle<Derived> table,
                                                          Handle<Object> value) {
   Isolate* isolate = table->GetIsolate();
   DCHECK(table->IsKey(isolate, *key));
-  DCHECK(!value->IsTheHole(isolate));
+  DCHECK(!value->IsTheHole());
 
   // Make sure the key object has an identity hash code.
   int32_t hash = key->GetOrCreateHash(isolate)->value();
@@ -18055,7 +18055,7 @@ Handle<Derived> ObjectHashTableBase<Derived, Shape>::Put(Handle<Derived> table,
                                                          int32_t hash) {
   Isolate* isolate = table->GetIsolate();
   DCHECK(table->IsKey(isolate, *key));
-  DCHECK(!value->IsTheHole(isolate));
+  DCHECK(!value->IsTheHole());
 
   int entry = table->FindEntry(isolate, key, hash);
 
@@ -18698,7 +18698,7 @@ PropertyCellType PropertyCell::UpdatedType(Handle<PropertyCell> cell,
                                            PropertyDetails details) {
   PropertyCellType type = details.cell_type();
   Isolate* isolate = cell->GetIsolate();
-  DCHECK(!value->IsTheHole(isolate));
+  DCHECK(!value->IsTheHole());
   if (cell->value()->IsTheHole(isolate)) {
     switch (type) {
       // Only allow a cell to transition once into constant state.
@@ -18732,7 +18732,7 @@ Handle<PropertyCell> PropertyCell::PrepareForValue(
     Handle<GlobalDictionary> dictionary, int entry, Handle<Object> value,
     PropertyDetails details) {
   Isolate* isolate = dictionary->GetIsolate();
-  DCHECK(!value->IsTheHole(isolate));
+  DCHECK(!value->IsTheHole());
   Handle<PropertyCell> cell(dictionary->CellAt(entry));
   const PropertyDetails original_details = cell->property_details();
   // Data accesses could be cached in ics or optimized code.

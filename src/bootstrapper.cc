@@ -1141,7 +1141,7 @@ static void AddToWeakNativeContextList(Isolate* isolate, Context* context) {
   Heap* heap = isolate->heap();
 #ifdef DEBUG
   { // NOLINT
-    DCHECK(context->next_context_link()->IsUndefined(isolate));
+    DCHECK(context->next_context_link()->IsUndefined());
     // Check that context is not in the list yet.
     for (Object* current = heap->native_contexts_list();
          !current->IsUndefined(isolate);
@@ -5441,7 +5441,7 @@ void Genesis::TransferNamedProperties(Handle<JSObject> from,
       Handle<Object> value =
           Handle<Object>(properties->ValueAt(key_index), isolate());
       DCHECK(!value->IsCell());
-      DCHECK(!value->IsTheHole(isolate()));
+      DCHECK(!value->IsTheHole());
       PropertyDetails details = properties->DetailsAt(key_index);
       DCHECK_EQ(kData, details.kind());
       JSObject::AddProperty(to, key, value, details.attributes());

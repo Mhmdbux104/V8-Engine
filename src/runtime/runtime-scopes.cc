@@ -222,7 +222,7 @@ Object* DeclareEvalHelper(Isolate* isolate, Handle<String> name,
 
   bool is_function = value->IsJSFunction();
   bool is_var = !is_function;
-  DCHECK(!is_var || value->IsUndefined(isolate));
+  DCHECK(!is_var || value->IsUndefined());
 
   int index;
   PropertyAttributes attributes;
@@ -834,7 +834,7 @@ MaybeHandle<Object> LoadLookupSlot(Isolate* isolate, Handle<String> name,
                       NewReferenceError(MessageTemplate::kNotDefined, name),
                       Object);
     }
-    DCHECK(!value->IsTheHole(isolate));
+    DCHECK(!value->IsTheHole());
     if (receiver_return) *receiver_return = receiver;
     return value;
   }

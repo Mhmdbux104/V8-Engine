@@ -2327,12 +2327,12 @@ void Heap::ExternalStringTable::Verify() {
   for (size_t i = 0; i < new_space_strings_.size(); ++i) {
     Object* obj = Object::cast(new_space_strings_[i]);
     DCHECK(heap_->InNewSpace(obj));
-    DCHECK(!obj->IsTheHole(heap_->isolate()));
+    DCHECK(!obj->IsTheHole());
   }
   for (size_t i = 0; i < old_space_strings_.size(); ++i) {
     Object* obj = Object::cast(old_space_strings_[i]);
     DCHECK(!heap_->InNewSpace(obj));
-    DCHECK(!obj->IsTheHole(heap_->isolate()));
+    DCHECK(!obj->IsTheHole());
   }
 #endif
 }
