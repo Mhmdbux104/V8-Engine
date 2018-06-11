@@ -2335,7 +2335,18 @@ Handle<Code> PipelineImpl::FinalizeCode() {
 
   if (info()->trace_turbo_json_enabled()) {
     TurboJsonFile json_of(info(), std::ios_base::app);
-    json_of << "{\"name\":\"disassembly\",\"type\":\"disassembly\",\"data\":\"";
+
+    json_of << "{\"name\":\"disassembly\",\"type\":\"disassembly\",";
+    json_of << "\"blockIdToOffset\": {";
+    bool need_comma = false;
+    for (size_t i = 0; i < data->code_generator()->block_starts().size(); ++i) {
+      if (need_comma) json_of << ", ";
+      int offset = data->code_generator()->block_starts()[i];
+      json_of << "\"" << i << "\":" << offset;
+      need_comma = true;
+    }
+    json_of << "},";
+    json_of << "\"data\":\"";
 #ifdef ENABLE_DISASSEMBLER
     std::stringstream disassembly_stream;
     code->Disassemble(nullptr, disassembly_stream);
