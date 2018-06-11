@@ -2046,14 +2046,32 @@ uint8_t PackBlend4(const uint8_t* shuffle32x4) {
   return result;
 }
 
-// Returns true if shuffle can be separated into two half shuffles, i.e.lanes
-// don't move from low 4 lanes to high 4 lanes or vice versa) and a blend.
+// Returns true if shuffle can be decomposed into two 16x4 half shuffles
+// followed by a 16x8 blend.
 // E.g. [3 2 1 0 15 14 13 12].
-bool Is16x8BlendedShuffle(uint8_t* shuffle16x8, uint8_t* blend_mask) {
+bool Is16x8HalfShuffle(uint8_t* shuffle16x8, uint8_t* blend_mask) {
   *blend_mask = 0;
   for (int i = 0; i < 8; i++) {
-    *blend_mask |= (shuffle16x8[i] > 7 ? 1 : 0) << i;
     if ((shuffle16x8[i] & 0x4) != (i & 0x4)) return false;
+    *blend_mask |= (shuffle16x8[i] > 7 ? 1 : 0) << i;
+  }
+  return true;
+}
+
+// Returns true if shuffle can be decomposed into a 32x4 shuffle and a blend,
+// followed by two 16x4 half shuffles.
+// E.g. [2 3 1 0 14 15 13 12].
+bool Is16x8QuarterShuffle(uint8_t* shuffle16x8, uint8_t* shuffle_mask,
+                          uint8_t* blend_mask) {
+  *shuffle_mask = 0;
+  *blend_mask = 0;
+  for (int i = 0; i < 4; i++) {
+    // Each lane pair must be from same operand and 32x4 lane.
+    uint8_t first = shuffle16x8[2 * i];
+    uint8_t second = shuffle16x8[2 * i + 1];
+    if ((first & 0xa) != (second & 0xa)) return false;
+    *shuffle_mask |= ((first >> 1) & 0x3) << (2 * i);
+    *blend_mask |= ((first > 7 ? 2 : 0) | (second > 7 ? 1 : 0)) << (2 * i);
   }
   return true;
 }
@@ -2118,11 +2136,12 @@ void InstructionSelector::VisitS8x16Shuffle(Node* node) {
     }
   } else if (TryMatch16x8Shuffle(shuffle, shuffle16x8)) {
     uint8_t blend_mask;
+    uint8_t shuffle_mask;
     if (TryMatchBlend(shuffle)) {
       opcode = use_avx ? kAVXS16x8Blend : kSSES16x8Blend;
       blend_mask = PackBlend8(shuffle16x8);
       imms[imm_count++] = blend_mask;
-    } else if (Is16x8BlendedShuffle(shuffle16x8, &blend_mask)) {
+    } else if (Is16x8HalfShuffle(shuffle16x8, &blend_mask)) {
       opcode = is_swizzle ? kIA32S16x8HalfShuffle1 : kIA32S16x8HalfShuffle2;
       // Half-shuffles don't need DefineSameAsFirst or UseRegister(src0).
       no_same_as_first = true;
@@ -2132,6 +2151,19 @@ void InstructionSelector::VisitS8x16Shuffle(Node* node) {
       imms[imm_count++] = mask_lo;
       imms[imm_count++] = mask_hi;
       if (!is_swizzle) imms[imm_count++] = blend_mask;
+    } else if (Is16x8QuarterShuffle(shuffle16x8, &shuffle_mask, &blend_mask)) {
+      opcode =
+          is_swizzle ? kIA32S16x8QuarterShuffle1 : kIA32S16x8QuarterShuffle2;
+      // Quarter-shuffles don't need DefineSameAsFirst or UseRegister(src0).
+      no_same_as_first = true;
+      no_use_register = true;
+      imms[imm_count++] = shuffle_mask;
+      if (!is_swizzle) imms[imm_count++] = blend_mask;
+      // Now get the half shuffles.
+      uint8_t mask_lo = PackShuffle4(shuffle16x8);
+      uint8_t mask_hi = PackShuffle4(shuffle16x8 + 4);
+      imms[imm_count++] = mask_lo;
+      imms[imm_count++] = mask_hi;
     }
   }
   if (opcode == kIA32S8x16Shuffle) {
