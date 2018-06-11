@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "15f3f230_81b589d3",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-06-11T09:53:41Z",
+      "side": 1,
+      "message": "Done for this case, just to keep this CL clean, but I\u0027m trying to do these changes in as automated a way as possible (including adding arguments etc.), but split up, so in general I want to avoid doing too many manual changes in individual CLs.",
+      "parentUuid": "6e857bbd_c754cc7e",
+      "revId": "c8ba63d083f15df59170c49b7468bece5c7e8999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2aa52c99_4f839764",
         "filename": "src/compiler/access-info.cc",
         "patchSetId": 3
@@ -57,6 +75,30 @@
       "revId": "c8ba63d083f15df59170c49b7468bece5c7e8999",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfd64d3a_c8bcf88e",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-06-11T09:53:41Z",
+      "side": 1,
+      "message": "Done -- also fixed in AccessInfoFactory::LookupTransition",
+      "parentUuid": "2aa52c99_4f839764",
+      "range": {
+        "startLine": 304,
+        "startChar": 58,
+        "endLine": 304,
+        "endChar": 66
+      },
+      "revId": "c8ba63d083f15df59170c49b7468bece5c7e8999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
