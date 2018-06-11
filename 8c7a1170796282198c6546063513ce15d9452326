@@ -16,6 +16,24 @@
       "revId": "8c7a1170796282198c6546063513ce15d9452326",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ef8a4c9_8670c7d4",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-06-11T08:04:20Z",
+      "side": 1,
+      "message": "There are couple of reasons that expressing unsafe_casts this way is a good idea. \n\nFirst of all, simplifying the grammar is more than just cleanup. In order to be able to do rudimentary analysis on the code, it will be a lot easier if operators and calls are unified, i.e. modulo syntactic sugar, there is only one way to express calls. Unifying unsafe_cast/convert/non_const is part of preparation for that.\n\nSecond, I believe it is actually a feature that when you introduce an unsafe case, you have to explicitly create the narrow specialized macro to make it 100% explicit what the types are and to keep the set of supported unsafe_casts as narrow as possible.",
+      "parentUuid": "42f386b3_1c162b22",
+      "revId": "8c7a1170796282198c6546063513ce15d9452326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
