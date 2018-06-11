@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e5f93d3b_e019116e",
+        "filename": "src/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-11T22:11:52Z",
+      "side": 1,
+      "message": "I guess we could if it’s important, but I’d say there isn’t all *that* much code that does this.\n\nI’m moving the `TimeTicks` initializations below after the comparison and making them conditional on `use_timeout` – from an educated guess, that would probably be the part with the largest overhead.",
+      "parentUuid": "77ff812a_825eb438",
+      "revId": "2ddea3772d4a3ad3041a17adc7386c3c4eb3eeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65c8ce6e_bce9c27f",
         "filename": "src/futex-emulation.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-11T21:54:55Z",
       "side": 1,
       "message": "Would it be clearer to move this into its own function?",
+      "revId": "2ddea3772d4a3ad3041a17adc7386c3c4eb3eeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f906e5c_0ff91913",
+        "filename": "src/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-11T22:11:52Z",
+      "side": 1,
+      "message": "I think almost all the variables declared outside this scoped are used inside, so probably not … or are you talking about a lambda IIFE? I could do that but it seems a bit unidiomatic for C++ :)",
+      "parentUuid": "65c8ce6e_bce9c27f",
       "revId": "2ddea3772d4a3ad3041a17adc7386c3c4eb3eeef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "2ddea3772d4a3ad3041a17adc7386c3c4eb3eeef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eb87ac8_44dd5b3a",
+        "filename": "src/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-11T22:11:52Z",
+      "side": 1,
+      "message": "No, you’re right, I think it’s better to switch them.",
+      "parentUuid": "eb5d0f20_bf03574b",
+      "revId": "2ddea3772d4a3ad3041a17adc7386c3c4eb3eeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
