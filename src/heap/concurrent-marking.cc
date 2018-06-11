@@ -19,6 +19,7 @@
 #include "src/heap/objects-visiting.h"
 #include "src/heap/worklist.h"
 #include "src/isolate.h"
+#include "src/objects/hash-table-inl.h"
 #include "src/utils-inl.h"
 #include "src/utils.h"
 #include "src/v8.h"
@@ -352,14 +353,30 @@ class ConcurrentMarkingVisitor final
   }
 
   int VisitJSWeakCollection(Map* map, JSWeakCollection* object) {
-    // TODO(ulan): implement iteration of strong fields.
-    bailout_.Push(object);
-    return 0;
+    if (!ShouldVisit(object)) return 0;
+    VisitMapPointer(object, object->map_slot());
+    int size = JSWeakCollection::BodyDescriptor::SizeOf(map, object);
+    JSWeakCollection::BodyDescriptor::IterateBody(map, object, size, this);
+    return size;
   }
 
-  int VisitEphemeronHashTable(Map* map, EphemeronHashTable* object) {
-    bailout_.Push(object);
-    return 0;
+  int VisitEphemeronHashTable(Map* map, EphemeronHashTable* table) {
+    if (!ShouldVisit(table)) return 0;
+    weak_objects_->ephemeron_hash_tables.Push(task_id_, table);
+
+    for (int i = 0; i < table->Capacity(); i++) {
+      HeapObject* heap_object = HeapObject::cast(table->KeyAt(i));
+      if (marking_state_.IsBlackOrGrey(heap_object)) {
+        Object** key_slot =
+            table->RawFieldOfElementAt(EphemeronHashTable::EntryToIndex(i));
+        MarkCompactCollector::RecordSlot(table, key_slot, *key_slot);
+        Object** value_slot = table->RawFieldOfElementAt(
+            EphemeronHashTable::EntryToValueIndex(i));
+        VisitPointer(table, value_slot);
+      }
+    }
+
+    return table->SizeFromMap(map);
   }
 
   void MarkObject(HeapObject* object) {
@@ -580,6 +597,7 @@ void ConcurrentMarking::Run(int task_id, TaskState* task_state) {
 
     weak_objects_->weak_cells.FlushToGlobal(task_id);
     weak_objects_->transition_arrays.FlushToGlobal(task_id);
+    weak_objects_->ephemeron_hash_tables.FlushToGlobal(task_id);
     weak_objects_->weak_references.FlushToGlobal(task_id);
     base::AsAtomicWord::Relaxed_Store<size_t>(&task_state->marked_bytes, 0);
     total_marked_bytes_ += marked_bytes;
