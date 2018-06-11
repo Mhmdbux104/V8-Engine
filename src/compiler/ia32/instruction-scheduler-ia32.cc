@@ -289,6 +289,8 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kAVXS16x8Blend:
     case kIA32S16x8HalfShuffle1:
     case kIA32S16x8HalfShuffle2:
+    case kIA32S16x8QuarterShuffle1:
+    case kIA32S16x8QuarterShuffle2:
     case kSSES8x16Alignr:
     case kAVXS8x16Alignr:
     case kIA32S1x4AnyTrue:
