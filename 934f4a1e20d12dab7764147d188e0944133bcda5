@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4fc3d20e_4979bdd1",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-06-11T23:31:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5527262e_afae30fb",
+      "range": {
+        "startLine": 95,
+        "startChar": 54,
+        "endLine": 95,
+        "endChar": 61
+      },
+      "revId": "934f4a1e20d12dab7764147d188e0944133bcda5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00614220_4664e333",
         "filename": "test/inspector/debugger/async-function-step-out.js",
         "patchSetId": 4
@@ -66,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "d045d15e_8f8890aa",
+        "filename": "test/inspector/debugger/async-function-step-out.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-06-11T23:31:10Z",
+      "side": 1,
+      "message": "Reverted, thanks!",
+      "parentUuid": "00614220_4664e333",
+      "revId": "934f4a1e20d12dab7764147d188e0944133bcda5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6138a46_4b00509a",
         "filename": "test/inspector/debugger/break-locations-var-init.js",
         "patchSetId": 4
@@ -80,6 +122,24 @@
       "revId": "934f4a1e20d12dab7764147d188e0944133bcda5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f30d710_0701def2",
+        "filename": "test/inspector/debugger/break-locations-var-init.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-06-11T23:31:10Z",
+      "side": 1,
+      "message": "Reverted, thanks!",
+      "parentUuid": "b6138a46_4b00509a",
+      "revId": "934f4a1e20d12dab7764147d188e0944133bcda5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
