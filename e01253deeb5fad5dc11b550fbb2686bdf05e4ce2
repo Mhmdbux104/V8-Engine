@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91f13dc1_80fa6efc",
+        "filename": "src/torque/Torque.g4",
+        "patchSetId": 24
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-12T09:32:10Z",
+      "side": 1,
+      "message": "We don\u0027t need this anymore.\nIf we were to re-introduce a short form for this, I would suggest something like:\nname\u003cT1\u003e(T2...) : T3 \u003d extern \"ExternalName\";\nI think it would actually be nice if \"ExternName\" would not be bound in a scope then.",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 123
+      },
+      "revId": "e01253deeb5fad5dc11b550fbb2686bdf05e4ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3bc5746_c1cd62a1",
+        "filename": "src/torque/type-oracle.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-12T09:32:10Z",
+      "side": 1,
+      "message": "\"kNonConstMacroName\" should be renamed.",
+      "range": {
+        "startLine": 60,
+        "startChar": 48,
+        "endLine": 60,
+        "endChar": 66
+      },
+      "revId": "e01253deeb5fad5dc11b550fbb2686bdf05e4ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ec642d0_0a55ba8a",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-12T09:32:10Z",
+      "side": 1,
+      "message": "If we don\u0027t care too much about performance, then\nreturn a.MangledName() \u003c b.MangledName();\nwill also be enough.\nIf we do care about performance, I would suggest attaching an id to each type that are assigned deterministically in creation order.",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 263,
+        "endChar": 15
+      },
+      "revId": "e01253deeb5fad5dc11b550fbb2686bdf05e4ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e11edeb_bf3581d7",
+        "filename": "src/torque/types.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-12T09:32:10Z",
+      "side": 1,
+      "message": "Instead of making kind() public, I would rather make operator\u003c a friend of Type.",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 37
+      },
+      "revId": "e01253deeb5fad5dc11b550fbb2686bdf05e4ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e37ebe1_9f99d269",
+        "filename": "src/torque/types.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-12T09:32:10Z",
+      "side": 1,
+      "message": "I think it was correct before. Why this change?",
+      "range": {
+        "startLine": 253,
+        "startChar": 10,
+        "endLine": 253,
+        "endChar": 26
+      },
+      "revId": "e01253deeb5fad5dc11b550fbb2686bdf05e4ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

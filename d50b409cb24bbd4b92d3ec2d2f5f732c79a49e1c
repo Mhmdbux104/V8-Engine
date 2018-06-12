@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "7be52841_de4f250f",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 23
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-12T09:32:10Z",
+      "side": 1,
+      "message": "Yes, it\u0027s a difficult tradeoff. Ideally, we would have static overflow checking. But we are not there yet. Since it\u0027s explicit, I am ok with it as is.",
+      "parentUuid": "6dab4670_9e5edd31",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 38
+      },
+      "revId": "d50b409cb24bbd4b92d3ec2d2f5f732c79a49e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9aa11597_6cd86041",
         "filename": "src/builtins/base.tq",
         "patchSetId": 23
@@ -187,6 +211,75 @@
       "revId": "d50b409cb24bbd4b92d3ec2d2f5f732c79a49e1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f128c7_8ddba877",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-12T09:32:10Z",
+      "side": 1,
+      "message": "nit: // NOLINT(runtime/explicit)",
+      "range": {
+        "startLine": 186,
+        "startChar": 40,
+        "endLine": 186,
+        "endChar": 49
+      },
+      "revId": "d50b409cb24bbd4b92d3ec2d2f5f732c79a49e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "083af7dd_4ca0847b",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-12T09:32:10Z",
+      "side": 1,
+      "message": "This one should be generated automatically.",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 189,
+        "endChar": 68
+      },
+      "revId": "d50b409cb24bbd4b92d3ec2d2f5f732c79a49e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e876954b_9c865968",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-12T09:32:10Z",
+      "side": 1,
+      "message": "UnsafeCastToCompareBuiltinFn",
+      "range": {
+        "startLine": 340,
+        "startChar": 14,
+        "endLine": 340,
+        "endChar": 41
+      },
+      "revId": "d50b409cb24bbd4b92d3ec2d2f5f732c79a49e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
