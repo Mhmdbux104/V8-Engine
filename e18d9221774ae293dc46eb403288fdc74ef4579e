@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb95d8c7_f05ecea7",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-12T13:37:49Z",
+      "side": 1,
+      "message": "nit: It should be possible to make this \"static\" I think. That would indicate that this is a non-dynamic value solely dependent on the module, and also make the call site in {WasmCompiledModule::New} simpler.",
+      "range": {
+        "startLine": 439,
+        "startChar": 9,
+        "endLine": 439,
+        "endChar": 33
+      },
+      "revId": "e18d9221774ae293dc46eb403288fdc74ef4579e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b105ed86_7919fa0c",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-12T13:37:49Z",
+      "side": 1,
+      "message": "suggestion: Would actually be a nice candidate to place in the \"vector.h\" file.",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 1
+      },
+      "revId": "e18d9221774ae293dc46eb403288fdc74ef4579e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
