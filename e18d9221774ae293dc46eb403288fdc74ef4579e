@@ -93,6 +93,30 @@
       "revId": "e18d9221774ae293dc46eb403288fdc74ef4579e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "994b40c8_ff55196d",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-12T16:14:33Z",
+      "side": 1,
+      "message": "Ack. Sorry, I confused myself. Please disregard this comment.",
+      "parentUuid": "3cd56d59_ff7a317d",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 1
+      },
+      "revId": "e18d9221774ae293dc46eb403288fdc74ef4579e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
