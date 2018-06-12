@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c576f902_dfcb436e",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-12T15:54:26Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "bb95d8c7_f05ecea7",
+      "range": {
+        "startLine": 439,
+        "startChar": 9,
+        "endLine": 439,
+        "endChar": 33
+      },
+      "revId": "e18d9221774ae293dc46eb403288fdc74ef4579e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b105ed86_7919fa0c",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-06-12T13:37:49Z",
       "side": 1,
       "message": "suggestion: Would actually be a nice candidate to place in the \"vector.h\" file.",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 1
+      },
+      "revId": "e18d9221774ae293dc46eb403288fdc74ef4579e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cd56d59_ff7a317d",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-12T15:54:26Z",
+      "side": 1,
+      "message": "Would do that if it was a Vector\u003c\u003e, but this is a std::vector\u003c\u003e, so it wouldn\u0027t fit properly in that header.",
+      "parentUuid": "b105ed86_7919fa0c",
       "range": {
         "startLine": 346,
         "startChar": 0,
