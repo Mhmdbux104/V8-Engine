@@ -1104,7 +1104,13 @@ void InstructionSelector::VisitBlock(BasicBlock* block) {
   // We're done with the block.
   InstructionBlock* instruction_block =
       sequence()->InstructionBlockAt(RpoNumber::FromInt(block->rpo_number()));
-  instruction_block->set_code_start(static_cast<int>(instructions_.size()));
+  int current_block_start = static_cast<int>(instructions_.size());
+  if (current_block_start ==
+      current_block_end) {  // Empty block.  Insert a nop.
+    Emit(Instruction::New(sequence()->zone(), kArchNop));
+    current_block_start = static_cast<int>(instructions_.size());
+  }
+  instruction_block->set_code_start(current_block_start);
   instruction_block->set_code_end(current_block_end);
 
   current_block_ = nullptr;
