@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02195044_7787c1ff",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-06-12T01:37:45Z",
+      "side": 1,
+      "message": "this is always 0. Use WASM_I32V(0) and remove the extra param.",
+      "range": {
+        "startLine": 904,
+        "startChar": 48,
+        "endLine": 904,
+        "endChar": 62
+      },
+      "revId": "9b07600efc04e5b1a67dc94ab6a70c3c89892071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74117cf1_a3c27225",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-06-12T01:37:45Z",
+      "side": 1,
+      "message": "How\u0027s this working? Shouldn\u0027t this be 0 and not zero_value (which is 3)?",
+      "range": {
+        "startLine": 913,
+        "startChar": 44,
+        "endLine": 913,
+        "endChar": 54
+      },
+      "revId": "9b07600efc04e5b1a67dc94ab6a70c3c89892071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7fd81a8_65fd6054",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-06-12T01:37:45Z",
+      "side": 1,
+      "message": "same as above?",
+      "range": {
+        "startLine": 917,
+        "startChar": 44,
+        "endLine": 917,
+        "endChar": 54
+      },
+      "revId": "9b07600efc04e5b1a67dc94ab6a70c3c89892071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72ac51f4_ad8038ef",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-06-12T01:37:45Z",
+      "side": 1,
+      "message": "same comments as above.",
+      "range": {
+        "startLine": 1111,
+        "startChar": 0,
+        "endLine": 1111,
+        "endChar": 35
+      },
+      "revId": "9b07600efc04e5b1a67dc94ab6a70c3c89892071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
