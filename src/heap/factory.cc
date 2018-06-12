@@ -2227,7 +2227,8 @@ Handle<JSFunction> Factory::NewFunction(Handle<Map> map,
   function->initialize_elements();
   function->set_shared(*info);
   function->set_code(info->GetCode());
-  function->set_context(*context);
+  function->set_context(
+      info->needs_outer_context() ? *context : context->native_context());
   function->set_feedback_cell(*many_closures_cell());
   int header_size;
   if (map->has_prototype_slot()) {
@@ -3425,6 +3426,7 @@ Handle<SharedFunctionInfo> Factory::NewSharedFunctionInfo(
     share->set_function_token_position(0);
     // All flags default to false or 0.
     share->set_flags(0);
+    share->set_needs_outer_context(true);  // Be conservative.
     share->CalculateConstructAsBuiltin();
     share->set_kind(kind);
 
