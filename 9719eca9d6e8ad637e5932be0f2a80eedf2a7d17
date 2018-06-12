@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "261f6f7e_e9200c86",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 14616,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-12T14:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f35bad2_7f35e2f3",
+      "range": {
+        "startLine": 14616,
+        "startChar": 11,
+        "endLine": 14616,
+        "endChar": 23
+      },
+      "revId": "9719eca9d6e8ad637e5932be0f2a80eedf2a7d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78d3532d_556f7fe0",
         "filename": "src/objects.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-06-12T12:31:54Z",
       "side": 1,
       "message": "can this ever be true for a builtin?",
+      "range": {
+        "startLine": 14629,
+        "startChar": 6,
+        "endLine": 14629,
+        "endChar": 21
+      },
+      "revId": "9719eca9d6e8ad637e5932be0f2a80eedf2a7d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2d9f6e6_ee8b51af",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 14629,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-12T14:00:00Z",
+      "side": 1,
+      "message": "We call this method for all code objects in the heap after deserialization, so theoretically there could be some non-stub-or-builtin-or-bytecode-handler code object for which we will call this.",
+      "parentUuid": "78d3532d_556f7fe0",
       "range": {
         "startLine": 14629,
         "startChar": 6,
