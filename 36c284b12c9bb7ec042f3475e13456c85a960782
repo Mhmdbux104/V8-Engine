@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8160631a_844ebe5a",
+        "filename": "src/compilation-cache.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-12T17:43:47Z",
+      "side": 1,
+      "message": "1) Why not track the miss too?\n2) Why do we distinguish between global and contextual?\n3) What about LookupScript?\n\n(same for below)",
+      "revId": "36c284b12c9bb7ec042f3475e13456c85a960782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f63d67e_7bbd0557",
+        "filename": "src/compiler-dispatcher/unoptimized-compile-job.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-12T17:43:47Z",
+      "side": 1,
+      "message": "new ParseInfo(isolate, script);",
+      "revId": "36c284b12c9bb7ec042f3475e13456c85a960782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b43b9bb7_308768be",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-12T17:43:47Z",
+      "side": 1,
+      "message": "Do we need both these APIs? We can make the caller create the script id and pass it in always.",
+      "revId": "36c284b12c9bb7ec042f3475e13456c85a960782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9bc99f4_3ab42b10",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-12T17:43:47Z",
+      "side": 1,
+      "message": "Why not have set_script_id similar to all the other setters instead of changing the constructor here?",
+      "revId": "36c284b12c9bb7ec042f3475e13456c85a960782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
