@@ -716,18 +716,6 @@
 }],  # 'predictable == True'
 
 ##############################################################################
-['arch == ppc and simulator_run or arch == ppc64 and simulator_run', {
-
-  # take too long with the simulator.
-  'regress/regress-1132': [SKIP],
-  'regress/regress-740784': [SKIP],
-  'regress/regress-crbug-482998': [PASS, SLOW],
-  'regress/regress-91008': [PASS, SLOW],
-  'harmony/regexp-property-lu-ui': [PASS, SLOW],
-  'whitespaces': [PASS, SLOW],
-}],  # 'arch == ppc and simulator_run'
-
-##############################################################################
 ['arch == ppc64', {
 
   # stack overflow
@@ -743,6 +731,18 @@
   'regress/wasm/regress-808980': [SKIP],
   'regress/wasm/regress-808848': [SKIP],
 }],  # 'arch == ppc64 or arch == ppc or arch == s390 or arch == s390x'
+
+##############################################################################
+['simulator_run and (arch == ppc or arch == ppc64 or arch == s390 or arch == s390x)', {
+  # take too long with the simulator.
+  'regress/regress-1132': [SKIP],
+  'regress/regress-740784': [SKIP],
+  'regress/regress-779407': [PASS, SLOW, NO_VARIANTS],
+  'regress/regress-crbug-482998': [PASS, SLOW],
+  'regress/regress-91008': [PASS, SLOW],
+  'harmony/regexp-property-lu-ui': [PASS, SLOW],
+  'whitespaces': [PASS, SLOW],
+}], # simulator_run and (arch == ppc or arch == ppc64 or arch == s390 or arch == s390x)
 
 ##############################################################################
 ['variant == stress', {
