@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0216e03f_a56ceab9",
+        "filename": "src/objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1815,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-12T08:11:16Z",
+      "side": 1,
+      "message": "... and slower ;)",
+      "revId": "8f68adab4abbfa1e83fe99187612c4cb875657f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
