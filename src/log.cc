@@ -1578,6 +1578,39 @@ void Logger::FunctionEvent(const char* reason, Script* script, int script_id,
   msg.WriteToLogFile();
 }
 
+namespace {
+void AppendCompilationCacheMessage(Log::MessageBuilder& msg,
+                                   SharedFunctionInfo* sfi) {
+  int script_id = -1;
+  if (sfi->script()->IsScript()) {
+    script_id = Script::cast(sfi->script())->id();
+  }
+  msg << script_id << Logger::kNext << sfi->StartPosition() << Logger::kNext
+      << sfi->EndPosition();
+}
+}  // namespace
+
+void Logger::CompilationCacheEvent(const char* action, const char* cache_type,
+                                   SharedFunctionInfo* sfi) {
+  if (!log_->IsEnabled() || !FLAG_log_function_events) return;
+  Log::MessageBuilder msg(log_);
+  msg << "compilation-cache" << Logger::kNext << action << Logger::kNext
+      << cache_type << Logger::kNext;
+  AppendCompilationCacheMessage(msg, sfi);
+  msg.WriteToLogFile();
+}
+
+void Logger::CompilationCacheStreamingHit(SharedFunctionInfo* sfi,
+                                          int streaming_script_id) {
+  if (!log_->IsEnabled() || !FLAG_log_function_events) return;
+  Log::MessageBuilder msg(log_);
+  msg << "compilation-cache" << Logger::kNext << "streaming-hit"
+      << Logger::kNext;
+  AppendCompilationCacheMessage(msg, sfi);
+  msg << Logger::kNext << streaming_script_id;
+  msg.WriteToLogFile();
+}
+
 void Logger::RuntimeCallTimerEvent() {
   RuntimeCallStats* stats = isolate_->counters()->runtime_call_stats();
   RuntimeCallCounter* counter = stats->current_counter();

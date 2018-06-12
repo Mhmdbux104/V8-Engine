@@ -121,9 +121,11 @@ void UnoptimizedCompileJob::PrepareOnMainThread(Isolate* isolate) {
   Handle<Script> script(Script::cast(shared_->script()), isolate);
   DCHECK(script->type() != Script::TYPE_NATIVE);
 
+  ParseInfo* parse_info = new ParseInfo(isolate);
+  parse_info->set_script(script);
+  parse_info_.reset(parse_info);
+
   Handle<String> source(String::cast(script->source()), isolate);
-  parse_info_.reset(new ParseInfo(isolate->allocator()));
-  parse_info_->InitFromIsolate(isolate);
   if (source->IsExternalTwoByteString() || source->IsExternalOneByteString()) {
     std::unique_ptr<Utf16CharacterStream> stream(ScannerStream::For(
         source, shared_->StartPosition(), shared_->EndPosition()));
