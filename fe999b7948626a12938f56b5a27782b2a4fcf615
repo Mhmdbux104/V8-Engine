@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c87dfff_195beffd",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-12T17:20:51Z",
+      "side": 1,
+      "message": "I think you can just write\ntemplate \u003cclass T \u003d Object, class... TArgs\u003e\ninstead of the overload above.",
+      "range": {
+        "startLine": 1021,
+        "startChar": 2,
+        "endLine": 1021,
+        "endChar": 36
+      },
+      "revId": "fe999b7948626a12938f56b5a27782b2a4fcf615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d24a7b54_528a3549",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-12T17:20:51Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 1035,
+        "startChar": 12,
+        "endLine": 1035,
+        "endChar": 19
+      },
+      "revId": "fe999b7948626a12938f56b5a27782b2a4fcf615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
