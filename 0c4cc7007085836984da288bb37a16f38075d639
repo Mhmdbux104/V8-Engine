@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f7006ca_3086752f",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2072,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-12T08:45:21Z",
+      "side": 1,
+      "message": "I\u0027m confused about this check...\n\nFor 0xa(0x1010), I guess bit 3 is to check if they are from the same operand, but why do we need this check? We are able to blend each lane by pblendw, right?\n\nAnd what is the check of bit 1 used for?\nSince we have pshuflw and pshufhw, shouldn\u0027t we check that the low 4 lanes are from only two 34x4 big lanes, and the same check for the high half? e.g. [0,7,1,6,  4,3,2,5]\n\nCould you please explain more? Thanks a lot!",
+      "revId": "0c4cc7007085836984da288bb37a16f38075d639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
