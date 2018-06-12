@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c334378_d65dae23",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-12T19:23:22Z",
+      "side": 1,
+      "message": "Note: I moved all methods which were previously defined on WasmSharedModuleData here, such that all methods of WasmModuleObjects are defined in one block in wasm-objects.cc. The implementation is unchanged.",
+      "revId": "e7c939ad1eebee8183af2d9ecf9135d440f2b9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
