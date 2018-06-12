@@ -37,16 +37,12 @@ class Zone;
 // A container for the inputs, configuration options, and outputs of parsing.
 class V8_EXPORT_PRIVATE ParseInfo {
  public:
-  ParseInfo(AccountingAllocator* zone_allocator);
+  ParseInfo(Isolate*, int script_id = -1);
+  ParseInfo(Isolate*, AccountingAllocator* zone_allocator, int script_id = -1);
   ParseInfo(Isolate* isolate, Handle<Script> script);
   ParseInfo(Isolate* isolate, Handle<SharedFunctionInfo> shared);
 
   ~ParseInfo();
-
-  void InitFromIsolate(Isolate* isolate);
-
-  static ParseInfo* AllocateWithoutScript(Isolate* isolate,
-                                          Handle<SharedFunctionInfo> shared);
 
   // Either returns the ast-value-factory associcated with this ParseInfo, or
   // creates and returns a new factory if none exists.
@@ -208,11 +204,18 @@ class V8_EXPORT_PRIVATE ParseInfo {
   MaybeHandle<ScopeInfo> maybe_outer_scope_info() const {
     return maybe_outer_scope_info_;
   }
-  void clear_script() { script_ = Handle<Script>::null(); }
   void set_outer_scope_info(Handle<ScopeInfo> outer_scope_info) {
     maybe_outer_scope_info_ = outer_scope_info;
   }
-  void set_script(Handle<Script> script) { script_ = script; }
+  void set_script(Handle<Script> script) {
+    script_ = script;
+    script_id_ = script->id();
+  }
+
+  int script_id() const {
+    DCHECK_NE(script_id_, -1);
+    return script_id_;
+  }
   //--------------------------------------------------------------------------
 
   LanguageMode language_mode() const {
@@ -221,16 +224,6 @@ class V8_EXPORT_PRIVATE ParseInfo {
   void set_language_mode(LanguageMode language_mode) {
     STATIC_ASSERT(LanguageModeSize == 2);
     set_strict_mode(is_strict(language_mode));
-  }
-
-  void ReopenHandlesInNewHandleScope() {
-    if (!script_.is_null()) {
-      script_ = Handle<Script>(*script_);
-    }
-    Handle<ScopeInfo> outer_scope_info;
-    if (maybe_outer_scope_info_.ToHandle(&outer_scope_info)) {
-      maybe_outer_scope_info_ = Handle<ScopeInfo>(*outer_scope_info);
-    }
   }
 
   void EmitBackgroundParseStatisticsOnBackgroundThread();
@@ -269,6 +262,7 @@ class V8_EXPORT_PRIVATE ParseInfo {
   // TODO(leszeks): Move any remaining flags used here either to the flags_
   // field or to other fields.
   int function_flags_;
+  int script_id_;
   int start_position_;
   int end_position_;
   int parameters_end_pos_;

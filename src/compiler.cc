@@ -973,8 +973,7 @@ BackgroundCompileTask::BackgroundCompileTask(ScriptStreamingData* source,
 
   // Prepare the data for the internalization phase and compilation phase, which
   // will happen in the main thread after parsing.
-  ParseInfo* info = new ParseInfo(isolate->allocator());
-  info->InitFromIsolate(isolate);
+  ParseInfo* info = new ParseInfo(isolate, isolate->heap()->NextScriptId());
   if (V8_UNLIKELY(FLAG_runtime_stats)) {
     info->set_runtime_call_stats(new (info->zone()) RuntimeCallStats());
   } else {
@@ -1605,9 +1604,14 @@ struct ScriptCompileTimerScope {
 Handle<Script> NewScript(Isolate* isolate, Handle<String> source,
                          Compiler::ScriptDetails script_details,
                          ScriptOriginOptions origin_options,
-                         NativesFlag natives) {
+                         NativesFlag natives, int script_id = -1) {
   // Create a script object describing the script to be compiled.
-  Handle<Script> script = isolate->factory()->NewScript(source);
+  Handle<Script> script;
+  if (script_id == -1) {
+    script = isolate->factory()->NewScript(source);
+  } else {
+    script = isolate->factory()->NewScriptWithId(source, script_id);
+  }
   if (isolate->NeedsSourcePositionsForProfiling()) {
     Script::InitLineEnds(script);
   }
@@ -1841,15 +1845,19 @@ Compiler::GetSharedFunctionInfoForStreamedScript(
           source, script_details.name_obj, script_details.line_offset,
           script_details.column_offset, origin_options,
           isolate->native_context(), parse_info->language_mode());
+
   if (!maybe_result.is_null()) {
     compile_timer.set_hit_isolate_cache();
-  }
-
-  if (maybe_result.is_null()) {
+    // Compilation cache entry found, make sure we properly associate the
+    // preparse stats {script_id} with the found script id.
+    LOG(isolate, CompilationCacheStreamingHit(*maybe_result.ToHandleChecked(),
+                                              parse_info->script_id()));
+  } else {
     // No cache entry found, finalize compilation of the script and add it to
     // the isolate cache.
-    Handle<Script> script = NewScript(isolate, source, script_details,
-                                      origin_options, NOT_NATIVES_CODE);
+    Handle<Script> script =
+        NewScript(isolate, source, script_details, origin_options,
+                  NOT_NATIVES_CODE, parse_info->script_id());
     parse_info->set_script(script);
     streaming_data->parser->UpdateStatistics(isolate, script);
     streaming_data->parser->HandleSourceURLComments(isolate, script);
@@ -1870,7 +1878,6 @@ Compiler::GetSharedFunctionInfoForStreamedScript(
                                  Compiler::ClearExceptionFlag::KEEP_EXCEPTION);
       }
     }
-
     // Add compiled code to the isolate cache.
     Handle<SharedFunctionInfo> result;
     if (maybe_result.ToHandle(&result)) {

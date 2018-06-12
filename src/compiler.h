@@ -336,6 +336,8 @@ struct ScriptStreamingData {
   UnicodeCache unicode_cache;
   std::unique_ptr<ParseInfo> info;
   std::unique_ptr<Parser> parser;
+  // Script id used to associate preparsing statistics with the final script.
+  int script_id_ = -1;
 
   // Data needed for finalizing compilation after background compilation.
   std::unique_ptr<UnoptimizedCompilationJob> outer_function_job;
