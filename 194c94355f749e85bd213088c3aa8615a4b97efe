@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6aa97855_212a1b5d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1718,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-12T18:28:02Z",
+      "side": 0,
+      "message": "I removed this check because ArrayConstructorImpl does it again anyway.",
+      "revId": "194c94355f749e85bd213088c3aa8615a4b97efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
