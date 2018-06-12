@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3bc38e0_d429e774",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-12T08:29:09Z",
+      "side": 1,
+      "message": "by the main thread when it performs incremental marking step.",
+      "range": {
+        "startLine": 528,
+        "startChar": 69,
+        "endLine": 529,
+        "endChar": 51
+      },
+      "revId": "bcbe39289c1e8e205aaf58a7390223718906e671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72f5b56e_9c57a822",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-12T08:29:09Z",
+      "side": 1,
+      "message": "allocated",
+      "range": {
+        "startLine": 535,
+        "startChar": 19,
+        "endLine": 535,
+        "endChar": 27
+      },
+      "revId": "bcbe39289c1e8e205aaf58a7390223718906e671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
