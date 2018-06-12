@@ -3218,6 +3218,22 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ Pblendw(dst, kScratchDoubleReg, i.InputInt8(4));
       break;
     }
+    case kIA32S16x8QuarterShuffle1: {
+      XMMRegister dst = i.OutputSimd128Register();
+      __ Pshufd(dst, i.InputOperand(0), i.InputInt8(1));
+      __ Pshuflw(dst, dst, i.InputInt8(2));
+      __ Pshufhw(dst, dst, i.InputInt8(3));
+      break;
+    }
+    case kIA32S16x8QuarterShuffle2: {
+      XMMRegister dst = i.OutputSimd128Register();
+      __ Pshufd(kScratchDoubleReg, i.InputOperand(0), i.InputInt8(2));
+      __ Pshufd(dst, i.InputOperand(1), i.InputInt8(2));
+      __ Pblendw(dst, kScratchDoubleReg, i.InputInt8(3));
+      __ Pshuflw(dst, dst, i.InputInt8(4));
+      __ Pshufhw(dst, dst, i.InputInt8(5));
+      break;
+    }
     case kSSES8x16Alignr: {
       CpuFeatureScope sse_scope(tasm(), SSSE3);
       DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
