@@ -658,8 +658,7 @@ const wasm::WasmCode* LazyCompileDirectCall(Isolate* isolate,
   uint32_t num_non_compiled_callees = 0;  // For stats.
   {
     DisallowHeapAllocation no_gc;
-    Handle<WasmSharedModuleData> shared(
-        wasm_caller->native_module()->shared_module_data(), isolate);
+    WasmSharedModuleData* shared = instance->module_object()->shared();
     SeqOneByteString* module_bytes = shared->module_bytes();
     uint32_t caller_func_index = wasm_caller->index();
     SourcePositionTableIterator source_pos_iterator(
@@ -3723,7 +3722,7 @@ void CompileJsToWasmWrappers(Isolate* isolate,
       module_object->compiled_module()->GetNativeModule();
   wasm::UseTrapHandler use_trap_handler =
       native_module->use_trap_handler() ? kUseTrapHandler : kNoTrapHandler;
-  WasmModule* module = native_module->shared_module_data()->module();
+  WasmModule* module = module_object->shared()->module();
   for (auto exp : module->export_table) {
     if (exp.kind != kExternalFunction) continue;
     Address call_target =
