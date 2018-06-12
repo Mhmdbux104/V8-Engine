@@ -276,11 +276,10 @@ size_t NativeModuleSerializer::MeasureCode(const WasmCode* code) const {
 
 size_t NativeModuleSerializer::Measure() const {
   size_t size = kHeaderSize;
-  uint32_t first_wasm_fn = native_module_->num_imported_functions();
-  uint32_t total_fns = native_module_->num_functions();
-  for (uint32_t i = first_wasm_fn; i < total_fns; ++i) {
+  for (WasmCode* code : native_module_->code_table()) {
+    if (code == nullptr) continue;
     size += kCodeHeaderSize;
-    size += MeasureCode(native_module_->code(i));
+    size += MeasureCode(code);
   }
   return size;
 }
@@ -385,10 +384,8 @@ bool NativeModuleSerializer::Write(Writer* writer) {
 
   WriteHeader(writer);
 
-  uint32_t total_fns = native_module_->num_functions();
-  uint32_t first_wasm_fn = native_module_->num_imported_functions();
-  for (uint32_t i = first_wasm_fn; i < total_fns; ++i) {
-    const WasmCode* code = native_module_->code(i);
+  for (WasmCode* code : native_module_->code_table()) {
+    if (code == nullptr) continue;
     WriteCode(code, writer);
   }
   return true;

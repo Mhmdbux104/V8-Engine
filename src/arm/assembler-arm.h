@@ -1579,6 +1579,9 @@ class Assembler : public AssemblerBase {
     UNREACHABLE();
   }
 
+  // 32-bit immediate values
+  void Move32BitImmediate(Register rd, const Operand& x, Condition cond = al);
+
  protected:
   int buffer_space() const { return reloc_info_writer.pos() - pc_; }
 
@@ -1729,9 +1732,6 @@ class Assembler : public AssemblerBase {
 
   inline void CheckBuffer();
   void GrowBuffer();
-
-  // 32-bit immediate values
-  void Move32BitImmediate(Register rd, const Operand& x, Condition cond = al);
 
   // Instruction generation
   void AddrMode1(Instr instr, Register rd, Register rn, const Operand& x);
