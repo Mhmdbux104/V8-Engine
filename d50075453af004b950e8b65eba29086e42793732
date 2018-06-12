@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6de9dcf1_2b163f86",
+        "filename": "test/mjsunit/wasm/export-global.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-06-12T04:26:25Z",
+      "side": 0,
+      "message": "FYI: this behavior is now covered in mjsunit/wasm/export-mutable-global.js",
+      "revId": "d50075453af004b950e8b65eba29086e42793732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
