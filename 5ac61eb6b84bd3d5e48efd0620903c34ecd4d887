@@ -16,6 +16,24 @@
       "revId": "5ac61eb6b84bd3d5e48efd0620903c34ecd4d887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "027680de_9d1ed7d0",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-12T11:54:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d8ea99f_8ef7f9a1",
+      "revId": "5ac61eb6b84bd3d5e48efd0620903c34ecd4d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
