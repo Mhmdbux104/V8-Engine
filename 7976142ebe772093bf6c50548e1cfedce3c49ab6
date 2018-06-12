@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "cbcbb747_9e13462a",
+        "filename": "src/compiler/instruction-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-12T14:16:40Z",
+      "side": 1,
+      "message": "Nit: How about the code below?\n\n  if (static_cast\u003cint\u003e(instructions_.size()) \u003d\u003d current_block_end) {\n    // Empty block.  Insert a nop.\n    Emit(Instruction::New(sequence()-\u003ezone(), kArchNop));\n  }\n  int current_block_start \u003d static_cast\u003cint\u003e(instructions_.size());\n\n(Or even fold current_block_start into the line below).",
+      "range": {
+        "startLine": 1107,
+        "startChar": 0,
+        "endLine": 1112,
+        "endChar": 3
+      },
+      "revId": "7976142ebe772093bf6c50548e1cfedce3c49ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4518896_09177e28",
         "filename": "src/compiler/instruction.cc",
         "patchSetId": 1
@@ -22,6 +45,30 @@
       "revId": "7976142ebe772093bf6c50548e1cfedce3c49ab6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f5f7a91_f5d64528",
+        "filename": "src/compiler/instruction.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-12T14:16:40Z",
+      "side": 1,
+      "message": "sgtm.",
+      "parentUuid": "c4518896_09177e28",
+      "range": {
+        "startLine": 873,
+        "startChar": 5,
+        "endLine": 873,
+        "endChar": 6
+      },
+      "revId": "7976142ebe772093bf6c50548e1cfedce3c49ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
