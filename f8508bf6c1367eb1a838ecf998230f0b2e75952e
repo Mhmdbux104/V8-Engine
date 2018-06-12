@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "533701ca_1b71061b",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1823,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-12T08:37:04Z",
+      "side": 1,
+      "message": "This is just \"return ExecuteLoad\u003c...\u003e(...);\"",
+      "range": {
+        "startLine": 1819,
+        "startChar": 7,
+        "endLine": 1823,
+        "endChar": 23
+      },
+      "revId": "f8508bf6c1367eb1a838ecf998230f0b2e75952e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bdb3145_651aaa7f",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-12T08:37:04Z",
+      "side": 1,
+      "message": "This is just \"return ExecuteStore\u003c...\u003e(...);\"",
+      "range": {
+        "startLine": 1826,
+        "startChar": 7,
+        "endLine": 1830,
+        "endChar": 23
+      },
+      "revId": "f8508bf6c1367eb1a838ecf998230f0b2e75952e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
