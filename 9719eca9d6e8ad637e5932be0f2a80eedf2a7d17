@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f35bad2_7f35e2f3",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 14616,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-06-12T12:31:54Z",
+      "side": 1,
+      "message": "Can you pass the isolate in please? We\u0027re trying to get rid of the GetIsolate calls.",
+      "range": {
+        "startLine": 14616,
+        "startChar": 11,
+        "endLine": 14616,
+        "endChar": 23
+      },
+      "revId": "9719eca9d6e8ad637e5932be0f2a80eedf2a7d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78d3532d_556f7fe0",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 14629,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-06-12T12:31:54Z",
+      "side": 1,
+      "message": "can this ever be true for a builtin?",
+      "range": {
+        "startLine": 14629,
+        "startChar": 6,
+        "endLine": 14629,
+        "endChar": 21
+      },
+      "revId": "9719eca9d6e8ad637e5932be0f2a80eedf2a7d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
