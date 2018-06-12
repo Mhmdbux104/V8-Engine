@@ -139,7 +139,9 @@ Code* BuiltinDeserializer::DeserializeHandler(Bytecode bytecode,
                                               OperandScale operand_scale) {
   allocator()->ReserveForHandler(bytecode, operand_scale);
   DisallowHeapAllocation no_gc;
-  return DeserializeHandlerRaw(bytecode, operand_scale);
+  Code* code = DeserializeHandlerRaw(bytecode, operand_scale);
+
+  return code;
 }
 
 Code* BuiltinDeserializer::DeserializeBuiltinRaw(int builtin_id) {
@@ -169,6 +171,7 @@ Code* BuiltinDeserializer::DeserializeBuiltinRaw(int builtin_id) {
                  CodeLinePosInfoRecordEvent(
                      code->raw_instruction_start(),
                      ByteArray::cast(code->source_position_table())));
+
   return code;
 }
 
@@ -194,12 +197,15 @@ Code* BuiltinDeserializer::DeserializeHandlerRaw(Bytecode bytecode,
   Assembler::FlushICache(code->raw_instruction_start(),
                          code->raw_instruction_size());
 
-  std::string name = Bytecodes::ToString(bytecode, operand_scale);
+  const char* handler_name = Bytecodes::ToString(bytecode);
+  if (handler_name == nullptr) {
+    handler_name = "UnknownBytecodeHadler";
+  }
   PROFILE(isolate(), CodeCreateEvent(CodeEventListener::HANDLER_TAG,
-                                     AbstractCode::cast(code), name.c_str()));
+                                     AbstractCode::cast(code), handler_name));
 #ifdef ENABLE_DISASSEMBLER
   if (FLAG_print_builtin_code) {
-    code->PrintBuiltinCode(name.c_str());
+    code->PrintBuiltinCode(handler_name);
   }
 #endif  // ENABLE_DISASSEMBLER
 

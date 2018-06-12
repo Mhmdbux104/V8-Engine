@@ -29,9 +29,7 @@ void PostBuildProfileAndTracing(Isolate* isolate, Code* code,
   PROFILE(isolate, CodeCreateEvent(CodeEventListener::BUILTIN_TAG,
                                    AbstractCode::cast(code), name));
 #ifdef ENABLE_DISASSEMBLER
-  if (FLAG_print_builtin_code) {
-    code->PrintBuiltinCode(name);
-  }
+  if (FLAG_print_builtin_code) code->PrintBuiltinCode(name);
 #endif
 }
 
