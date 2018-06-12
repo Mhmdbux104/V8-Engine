@@ -1045,7 +1045,7 @@ void Logger::SharedLibraryEvent(const std::string& library_path,
   msg.WriteToLogFile();
 }
 
-void Logger::CodeDeoptEvent(Code* code, DeoptKind kind, Address pc,
+void Logger::CodeDeoptEvent(Code* code, DeoptimizeKind kind, Address pc,
                             int fp_to_sp_delta) {
   if (!log_->IsEnabled()) return;
   Deoptimizer::DeoptInfo info = Deoptimizer::GetDeoptInfo(code, pc);
@@ -1067,13 +1067,13 @@ void Logger::CodeDeoptEvent(Code* code, DeoptKind kind, Address pc,
   }
   msg << kNext << inlining_id << kNext << script_offset << kNext;
   switch (kind) {
-    case kLazy:
+    case DeoptimizeKind::kLazy:
       msg << "lazy" << kNext;
       break;
-    case kSoft:
+    case DeoptimizeKind::kSoft:
       msg << "soft" << kNext;
       break;
-    case kEager:
+    case DeoptimizeKind::kEager:
       msg << "eager" << kNext;
       break;
   }
