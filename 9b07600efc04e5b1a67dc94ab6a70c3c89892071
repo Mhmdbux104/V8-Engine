@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5c227c3f_0770d726",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-12T01:46:31Z",
+      "side": 1,
+      "message": "Please see the following reply.",
+      "parentUuid": "02195044_7787c1ff",
+      "range": {
+        "startLine": 904,
+        "startChar": 48,
+        "endLine": 904,
+        "endChar": 62
+      },
+      "revId": "9b07600efc04e5b1a67dc94ab6a70c3c89892071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74117cf1_a3c27225",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-06-12T01:37:45Z",
       "side": 1,
       "message": "How\u0027s this working? Shouldn\u0027t this be 0 and not zero_value (which is 3)?",
+      "range": {
+        "startLine": 913,
+        "startChar": 44,
+        "endLine": 913,
+        "endChar": 54
+      },
+      "revId": "9b07600efc04e5b1a67dc94ab6a70c3c89892071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c437320a_f40c7504",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-12T01:46:31Z",
+      "side": 1,
+      "message": "WASM_SIMD_CHECK4 will expand to use WASM_GET_LOCAL(zero_value) which is actually 0.\nI couldn\u0027t find an elegant way to check with WASM_I32V(0), this is why I pass 0 as param instead of using WASM_I32V(0)/WASM_ZERO.",
+      "parentUuid": "74117cf1_a3c27225",
       "range": {
         "startLine": 913,
         "startChar": 44,
