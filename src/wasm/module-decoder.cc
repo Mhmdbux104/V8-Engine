@@ -984,9 +984,9 @@ class ModuleDecoderImpl : public Decoder {
   // Calculate individual global offsets and total size of globals table.
   void CalculateGlobalOffsets(WasmModule* module) {
     uint32_t offset = 0;
+    module->num_imported_mutable_globals = 0;
     if (module->globals.size() == 0) {
       module->globals_buffer_size = 0;
-      module->num_imported_mutable_globals = 0;
       return;
     }
     for (WasmGlobal& global : module->globals) {
