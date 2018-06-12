@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9b64ce07_857314a0",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-12T10:47:14Z",
+      "side": 1,
+      "message": "Nit: Maybe move UnwrapEvaluationContext() into the if-branch instead of the early return.",
+      "revId": "9598dd217096475ac89e96b4176cd68ab8e0cc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc5dfdcc_3d6c40c2",
         "filename": "src/debug/debug-scopes.cc",
         "patchSetId": 5
