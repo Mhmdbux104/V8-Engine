@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45f99b88_06f3577b",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-12T16:19:46Z",
+      "side": 1,
+      "message": "suggestion: Would it be possible to DCHECK_EQ(WasmCode::kFunction, code-\u003ekind()) at this point?",
+      "range": {
+        "startLine": 299,
+        "startChar": 2,
+        "endLine": 299,
+        "endChar": 3
+      },
+      "revId": "c65bd383b7a637bc7852766eca635093905ac5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
