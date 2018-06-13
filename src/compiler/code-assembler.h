@@ -572,7 +572,8 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   explicit CodeAssembler(CodeAssemblerState* state) : state_(state) {}
   ~CodeAssembler();
 
-  static Handle<Code> GenerateCode(CodeAssemblerState* state);
+  static Handle<Code> GenerateCode(CodeAssemblerState* state,
+                                   JumpOptimizationInfo* jump_opt = nullptr);
 
   bool Is64() const;
   bool IsFloat64RoundUpSupported() const;

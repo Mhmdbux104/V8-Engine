@@ -2340,7 +2340,11 @@ Handle<Code> PipelineImpl::FinalizeCode() {
   }
 
   info()->SetCode(code);
-  PrintCode(code, info());
+
+  auto jump_opt = data->jump_optimization_info();
+  if (!jump_opt || jump_opt->is_optimizing() || !jump_opt->is_optimizable()) {
+    PrintCode(code, info());
+  }
 
   if (info()->trace_turbo_json_enabled()) {
     TurboJsonFile json_of(info(), std::ios_base::app);

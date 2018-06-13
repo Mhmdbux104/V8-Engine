@@ -79,8 +79,20 @@ void SetupInterpreter::InstallBytecodeHandler(Isolate* isolate,
                                               OperandScale operand_scale) {
   if (!Bytecodes::BytecodeHasHandler(bytecode, operand_scale)) return;
 
+  JumpOptimizationInfo jump_opt;
+  bool should_optimize_jumps =
+      isolate->serializer_enabled() && FLAG_turbo_rewrite_far_jumps;
   size_t index = Interpreter::GetDispatchTableIndex(bytecode, operand_scale);
-  Handle<Code> code = GenerateBytecodeHandler(isolate, bytecode, operand_scale);
+  Handle<Code> code =
+      GenerateBytecodeHandler(isolate, bytecode, operand_scale,
+                              should_optimize_jumps ? &jump_opt : nullptr);
+
+  if (jump_opt.is_optimizable()) {
+    jump_opt.set_optimizing();
+
+    // Regenerate code
+    code = GenerateBytecodeHandler(isolate, bytecode, operand_scale, &jump_opt);
+  }
   dispatch_table[index] = code->entry();
 
   if (FLAG_print_builtin_size) PrintBuiltinSize(bytecode, operand_scale, code);
