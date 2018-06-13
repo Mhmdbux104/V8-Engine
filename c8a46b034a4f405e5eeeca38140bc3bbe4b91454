@@ -22,6 +22,30 @@
       "revId": "c8a46b034a4f405e5eeeca38140bc3bbe4b91454",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8690faa_0402ee5f",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-06-13T11:45:02Z",
+      "side": 1,
+      "message": "I did that first, but apparently \u003cregex\u003e is a \"restricted\" C++11 header and the presubmit script complained about it.",
+      "parentUuid": "ff619259_8e9276eb",
+      "range": {
+        "startLine": 685,
+        "startChar": 2,
+        "endLine": 695,
+        "endChar": 16
+      },
+      "revId": "c8a46b034a4f405e5eeeca38140bc3bbe4b91454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
