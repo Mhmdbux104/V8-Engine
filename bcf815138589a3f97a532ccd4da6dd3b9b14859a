@@ -16,6 +16,24 @@
       "revId": "bcf815138589a3f97a532ccd4da6dd3b9b14859a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31325833_b985ec37",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3179,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-13T09:05:33Z",
+      "side": 0,
+      "message": "1. yes\n2. we overwrite the original receiver argument because we don\u0027t need it but we need to pass target, new_target and allocation site to the runtime function. The order is like that only because the Runtime::kNewArray expects it like that. \n3. yes\n4. yes",
+      "parentUuid": "21968718_80a16435",
+      "revId": "bcf815138589a3f97a532ccd4da6dd3b9b14859a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
