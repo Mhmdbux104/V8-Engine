@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b0f4bd7_6c31c23a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11930,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-13T17:11:48Z",
+      "side": 1,
+      "message": "Why is it LessThanOrEqual?\nA \u003c B \u003c-\u003e B \u003e A",
+      "range": {
+        "startLine": 11930,
+        "startChar": 31,
+        "endLine": 11930,
+        "endChar": 42
+      },
+      "revId": "35ad96f97f552b38a68590d29c55c003a1169269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
