@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af77811a_3516a488",
+        "filename": "src/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-13T14:38:07Z",
+      "side": 1,
+      "message": "Right!",
+      "range": {
+        "startLine": 2679,
+        "startChar": 2,
+        "endLine": 2679,
+        "endChar": 45
+      },
+      "revId": "1b9a5e6c3edd808192996df917a13d44f9a38aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
