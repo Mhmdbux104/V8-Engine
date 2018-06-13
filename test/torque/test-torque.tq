@@ -173,9 +173,11 @@ module test {
     return True;
   }
 
-  macro TestVariableRedeclaration(context : Context) : Boolean {
-    let var1 : Number = 42 == 0 ? 0 : 1;
-    let var2 : Number = 42 == 0 ? 1 : 0;
+  macro TestTestVariableRedeclaration(context : Context) : Boolean {
+    let x1: Smi = 42;
+    let x2: Smi = 0;
+    let var1 : Smi = x1 == x2 ? 0 : 1;
+    let var2 : Smi = x1 == x2 ? 1 : 0;
     return True;
   }
 
