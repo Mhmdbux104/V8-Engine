@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8303bcb5_313824a2",
+        "filename": "tools/run-tests.py.vpython",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-06-13T19:29:53Z",
+      "side": 1,
+      "message": "Do these files need copyright entries?",
+      "revId": "d27ba2a915a4b250875de95c01ea85a6ff6a7285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
