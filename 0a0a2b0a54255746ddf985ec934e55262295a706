@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "cb9e116c_71981b69",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-13T18:51:46Z",
+      "side": 1,
+      "message": "You are missing the AllowHandleDereferenceScope here.",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 37
+      },
+      "revId": "0a0a2b0a54255746ddf985ec934e55262295a706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5eb61af9_4fadeaf9",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 1
@@ -13,6 +36,24 @@
       "writtenOn": "2018-06-13T16:56:12Z",
       "side": 1,
       "message": "This is a little hacky, what do you think? (Note that the subclasses have no constructors.)",
+      "revId": "0a0a2b0a54255746ddf985ec934e55262295a706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2912db39_d738e508",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-13T18:51:46Z",
+      "side": 1,
+      "message": "Can\u0027t you equip the subclasses with constructors and create new instances here? That seems a bit less hacky.",
+      "parentUuid": "5eb61af9_4fadeaf9",
       "revId": "0a0a2b0a54255746ddf985ec934e55262295a706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
