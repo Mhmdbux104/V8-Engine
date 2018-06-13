@@ -2337,6 +2337,26 @@ bool PipelineImpl::SelectInstructions(Linkage* linkage) {
                       run_verifier);
   }
 
+  // Verify the instruction sequence is always the same in two stages.
+  if (jump_opt) {
+    InstructionSequence* code = data->sequence();
+    int instr_blocks = code->InstructionBlockCount();
+    int v_registers = code->VirtualRegisterCount();
+    size_t hash_code = base::hash_combine(instr_blocks, v_registers);
+    for (auto instr : *code) {
+      hash_code = base::hash_combine(hash_code, instr->opcode(),
+                                     instr->InputCount(), instr->OutputCount());
+    }
+    for (int i = 0; i < v_registers; i++) {
+      hash_code = base::hash_combine(hash_code, code->GetRepresentation(i));
+    }
+    if (jump_opt->is_collecting()) {
+      jump_opt->set_hash_code(hash_code);
+    } else {
+      CHECK_EQ(hash_code, jump_opt->hash_code());
+    }
+  }
+
   Run<FrameElisionPhase>();
   if (data->compilation_failed()) {
     info()->AbortOptimization(
