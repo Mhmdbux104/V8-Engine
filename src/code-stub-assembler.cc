@@ -3212,6 +3212,84 @@ template Node* CodeStubAssembler::AllocateOrderedHashTable<OrderedHashMap>();
 template Node* CodeStubAssembler::AllocateOrderedHashTable<OrderedHashSet>();
 
 template <typename CollectionType>
+Node* CodeStubAssembler::AllocateSmallOrderedHashTable(
+    TNode<IntPtrT> capacity) {
+  CSA_ASSERT(this, IntPtrLessThan(
+                       capacity, IntPtrConstant(CollectionType::kMaxCapacity)));
+  TNode<Int32T> bucket_count =
+      Int32Div(TruncateIntPtrToInt32(capacity),
+               Int32Constant(CollectionType::kLoadFactor));
+  TNode<WordT> data_table_size = IntPtrMul(
+      TimesPointerSize(capacity), IntPtrConstant(CollectionType::kEntrySize));
+  TNode<IntPtrT> hash_table_size =
+      IntPtrAdd(ChangeInt32ToIntPtr(bucket_count), capacity);
+  TNode<IntPtrT> data_table_start_offset = IntPtrConstant(
+      CollectionType::kHeaderSize + CollectionType::kDataTableStartOffset);
+  TNode<WordT> hash_table_start_offset =
+      IntPtrAdd(data_table_start_offset, data_table_size);
+  TNode<WordT> total_size = IntPtrAdd(hash_table_start_offset, hash_table_size);
+
+  CSA_ASSERT(this, WordIsPowerOfTwo(capacity));
+  CSA_ASSERT(this, IntPtrLessThanOrEqual(
+                       capacity, IntPtrConstant(CollectionType::kMaxCapacity)));
+
+  // Allocate the table and add the proper map.
+  TNode<Map> small_ordered_hash_map = CAST(LoadRoot(
+      static_cast<Heap::RootListIndex>(CollectionType::GetMapRootIndex())));
+  Node* table = AllocateInNewSpace(total_size);
+  StoreMapNoWriteBarrier(table, small_ordered_hash_map);
+
+  auto calculateByteOffset = [this](typename CollectionType::ByteIndex byte) {
+    return IntPtrConstant(CollectionType::kHeaderSize + (byte * kOneByteSize) -
+                          kHeapObjectTag);
+  };
+
+  // Initialize the SmallOrderedHashTable fields.
+  StoreNoWriteBarrier(
+      MachineRepresentation::kWord8, table,
+      calculateByteOffset(CollectionType::kNumberOfBucketsByteIndex),
+      Word32And(Int32Constant(0xFF), bucket_count));
+  StoreNoWriteBarrier(
+      MachineRepresentation::kWord8, table,
+      calculateByteOffset(CollectionType::kNumberOfElementsByteIndex),
+      IntPtrConstant(0));
+  StoreNoWriteBarrier(
+      MachineRepresentation::kWord8, table,
+      calculateByteOffset(CollectionType::kNumberOfDeletedElementsByteIndex),
+      IntPtrConstant(0));
+
+  TNode<WordT> table_word = BitcastTaggedToWord(table);
+  TNode<WordT> hash_table_start_address =
+      IntPtrSub(IntPtrAdd(table_word, hash_table_start_offset),
+                IntPtrConstant(kHeapObjectTag));
+
+  // Initialize the HashTable part.
+  Node* memset = ExternalConstant(ExternalReference::libc_memset_function());
+  CallCFunction3(
+      MachineType::AnyTagged(), MachineType::Pointer(), MachineType::Int8(),
+      MachineType::UintPtr(), memset, hash_table_start_address,
+      Word32And(Int32Constant(0xFF), Int32Constant(CollectionType::kNotFound)),
+      hash_table_size);
+
+  // Initialize the DataTable part.
+  TNode<HeapObject> filler = UndefinedConstant();
+  TNode<WordT> data_table_start_address =
+      IntPtrSub(IntPtrAdd(table_word, data_table_start_offset),
+                IntPtrConstant(kHeapObjectTag));
+  TNode<WordT> data_table_end_address =
+      IntPtrAdd(data_table_start_address, data_table_size);
+  StoreFieldsNoWriteBarrier(data_table_start_address, data_table_end_address,
+                            filler);
+
+  return table;
+}
+
+template Node* CodeStubAssembler::AllocateSmallOrderedHashTable<
+    SmallOrderedHashMap>(TNode<IntPtrT> capacity);
+template Node* CodeStubAssembler::AllocateSmallOrderedHashTable<
+    SmallOrderedHashSet>(TNode<IntPtrT> capacity);
+
+template <typename CollectionType>
 void CodeStubAssembler::FindOrderedHashTableEntry(
     Node* table, Node* hash,
     std::function<void(Node*, Label*, Label*)> key_compare,
