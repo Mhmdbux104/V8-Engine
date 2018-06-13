@@ -13,6 +13,7 @@
 #include "src/isolate.h"
 #include "src/objects-inl.h"
 #include "src/objects/shared-function-info.h"
+#include "src/snapshot/snapshot.h"
 
 namespace v8 {
 namespace internal {
@@ -152,12 +153,14 @@ Code* BuildWithCodeStubAssemblerCS(Isolate* isolate, int32_t builtin_index,
 }
 }  // anonymous namespace
 
+// static
 void SetupIsolateDelegate::AddBuiltin(Builtins* builtins, int index,
                                       Code* code) {
   DCHECK_EQ(index, code->builtin_index());
   builtins->set_builtin(index, code);
 }
 
+// static
 void SetupIsolateDelegate::PopulateWithPlaceholders(Isolate* isolate) {
   // Fill the builtins list with placeholders. References to these placeholder
   // builtins are eventually replaced by the actual builtins. This is to
@@ -170,7 +173,14 @@ void SetupIsolateDelegate::PopulateWithPlaceholders(Isolate* isolate) {
   }
 }
 
+// static
 void SetupIsolateDelegate::ReplacePlaceholders(Isolate* isolate) {
+#ifdef V8_EMBEDDED_BUILTINS
+  // Handle the case where we generated builtins even though an embedded blob
+  // exists.
+  if (isolate->has_embedded_blob()) ReplaceWithOffHeapTrampolines(isolate);
+#endif  // V8_EMBEDDED_BUILTINS
+
   // Replace references from all code objects to placeholders.
   Builtins* builtins = isolate->builtins();
   DisallowHeapAllocation no_gc;
@@ -209,6 +219,33 @@ void SetupIsolateDelegate::ReplacePlaceholders(Isolate* isolate) {
   }
 }
 
+#ifdef V8_EMBEDDED_BUILTINS
+// static
+void SetupIsolateDelegate::ReplaceWithOffHeapTrampolines(Isolate* isolate) {
+  CHECK(isolate->has_embedded_blob());
+
+  // If we've reached this point, we already have an embedded blob while
+  // builtins are being set up. This can happen in tests that force fresh full
+  // creation of an isolate (e.g. test-serialize/StartupSerializerOnce). In this
+  // case, immediately replace the created builtin with an off-heap trampoline.
+
+  CodeSpaceMemoryModificationScope code_allocation(isolate->heap());
+  EmbeddedData d = EmbeddedData::FromBlob();
+  Heap* heap = isolate->heap();
+
+  for (int i = 0; i < Builtins::builtin_count; i++) {
+    if (!Builtins::IsIsolateIndependent(i)) continue;
+
+    Handle<Code> on_heap_builtin(heap->builtin(i), isolate);
+    Handle<Code> trampoline = isolate->factory()->NewOffHeapTrampolineFor(
+        on_heap_builtin, d.InstructionStartOfBuiltin(i));
+
+    heap->set_builtin(i, *trampoline);
+  }
+}
+#endif  // V8_EMBEDDED_BUILTINS
+
+// static
 void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   Builtins* builtins = isolate->builtins();
   DCHECK(!builtins->initialized_);
