@@ -508,7 +508,8 @@ WasmCode* NativeModule::AddAnonymousCode(Handle<Code> code,
 
   // Apply the relocation delta by iterating over the RelocInfo.
   intptr_t delta = ret->instruction_start() - code->InstructionStart();
-  int mask = RelocInfo::kApplyMask | RelocInfo::kCodeTargetMask;
+  int mask =
+      RelocInfo::kApplyMask | RelocInfo::ModeMask(RelocInfo::CODE_TARGET);
   RelocIterator orig_it(*code, mask);
   for (RelocIterator it(ret->instructions(), ret->reloc_info(),
                         ret->constant_pool(), mask);
@@ -567,8 +568,9 @@ WasmCode* NativeModule::AddCode(
   // Apply the relocation delta by iterating over the RelocInfo.
   AllowDeferredHandleDereference embedding_raw_address;
   intptr_t delta = ret->instructions().start() - desc.buffer;
-  int mode_mask = RelocInfo::kApplyMask | RelocInfo::kCodeTargetMask |
-                  RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL);
+  int mode_mask =
+      RelocInfo::kApplyMask |
+      RelocInfo::ModeMask(RelocInfo::CODE_TARGET, RelocInfo::WASM_STUB_CALL);
   for (RelocIterator it(ret->instructions(), ret->reloc_info(),
                         ret->constant_pool(), mode_mask);
        !it.done(); it.next()) {
