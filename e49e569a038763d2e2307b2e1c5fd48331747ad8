@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06af4328_469376ee",
+        "filename": "src/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-13T15:39:02Z",
+      "side": 1,
+      "message": "Do you plan in future to move it close to NEW_SPACE?",
+      "range": {
+        "startLine": 568,
+        "startChar": 2,
+        "endLine": 568,
+        "endChar": 14
+      },
+      "revId": "e49e569a038763d2e2307b2e1c5fd48331747ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
