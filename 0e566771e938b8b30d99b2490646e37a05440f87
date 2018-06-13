@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a70eb8d6_b8e22a39",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3222,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-13T14:10:28Z",
+      "side": 1,
+      "message": "nit: XXX_size probably implies TNode\u003cIntPtrT\u003e",
+      "revId": "0e566771e938b8b30d99b2490646e37a05440f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5052269b_022bb24e",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3223,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-13T14:10:28Z",
+      "side": 1,
+      "message": "future performance nit: TimesPointerSize * kEntrySize might make sense to be folded together",
+      "revId": "0e566771e938b8b30d99b2490646e37a05440f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a019f164_75fb0105",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3229,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-13T14:10:28Z",
+      "side": 1,
+      "message": "nit: I think XXX_offset also implies IntPtrT (I hope this makes sense :P)",
+      "revId": "0e566771e938b8b30d99b2490646e37a05440f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc3ec7c9_2343d5b0",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3259,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-13T14:10:28Z",
+      "side": 1,
+      "message": "nit: here and above Int32Constant(0) to be a bit more consistent.",
+      "revId": "0e566771e938b8b30d99b2490646e37a05440f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ac5dfba_0945937e",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3264,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-13T14:10:28Z",
+      "side": 1,
+      "message": "nit: There should be a helper to get the address of a tagged object\u0027s field (not feeling strongly about this one).",
+      "revId": "0e566771e938b8b30d99b2490646e37a05440f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5da62532_81782a30",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3337,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-13T14:10:28Z",
+      "side": 1,
+      "message": "How about just verifying {result} within the loop and do the full heap verification outside?",
+      "revId": "0e566771e938b8b30d99b2490646e37a05440f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
