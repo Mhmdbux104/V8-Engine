@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "218c915f_9d109e49",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-13T14:07:31Z",
+      "side": 1,
+      "message": "This may not be true in the future, e.g. if we concurrently compile functions and put them into the code table.",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a5fb123_44c3b455",
+        "filename": "src/wasm/wasm-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-13T14:07:31Z",
+      "side": 1,
+      "message": "explicit shouldn\u0027t be needed for multi-parameter constructors.",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2a0b7a1_95047ef2",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-13T14:07:31Z",
+      "side": 1,
+      "message": "I think we shouldn\u0027t have the commented-out DCHECK, as all it does is enforce a specific tiering strategy, and thus it might break with, e.g. debugging or another tiering strategy.",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f706b193_7ba1ed06",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-13T14:07:31Z",
+      "side": 1,
+      "message": "Why don\u0027t we factor the updating of the code table (and jump table) out of this and into another routine, getting rid of this Maybe\u003cuint32_t\u003e stuff?",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74393c3e_b2bc7ea4",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-13T14:07:31Z",
+      "side": 1,
+      "message": "s/that/the given/",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e171ab3c_7b77479c",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-13T14:07:31Z",
+      "side": 1,
+      "message": "I would drop the \"(jump table slot)\" from this comment",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
