@@ -1220,6 +1220,8 @@ class TurboAssembler : public TurboAssemblerBase {
   inline void Fcvtas(const Register& rd, const VRegister& fn);
   inline void Fcvtau(const Register& rd, const VRegister& fn);
 
+  inline void Nop() { nop(); }
+
   // Compute the start of the generated instruction stream from the current PC.
   // This is an alternative to embedding the {CodeObject} handle as a reference.
   void ComputeCodeStartAddress(const Register& rd);
@@ -1385,7 +1387,6 @@ class MacroAssembler : public TurboAssembler {
                    const MemOperand& src);
   inline void Movk(const Register& rd, uint64_t imm, int shift = -1);
   inline void Msr(SystemRegister sysreg, const Register& rt);
-  inline void Nop() { nop(); }
   void Mvni(const VRegister& vd, const int imm8, Shift shift = LSL,
             const int shift_amount = 0) {
     DCHECK(allow_macro_instructions());
