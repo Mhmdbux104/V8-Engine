@@ -331,10 +331,9 @@ void NativeModuleSerializer::WriteCode(const WasmCode* code, Writer* writer) {
 #endif
   memcpy(code_start, code->instructions().start(), code_size);
   // Relocate the code.
-  int mask = RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
-             RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
-             RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL) |
-             RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE);
+  int mask = RelocInfo::ModeMask(RelocInfo::CODE_TARGET, RelocInfo::WASM_CALL,
+                                 RelocInfo::WASM_STUB_CALL,
+                                 RelocInfo::EXTERNAL_REFERENCE);
   RelocIterator orig_iter(code->instructions(), code->reloc_info(),
                           code->constant_pool(), mask);
   for (RelocIterator iter(
@@ -505,10 +504,9 @@ bool NativeModuleDeserializer::ReadCode(uint32_t fn_index, Reader* reader) {
   native_module_->set_code(fn_index, ret);
 
   // Relocate the code.
-  int mask = RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
-             RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL) |
-             RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE) |
-             RelocInfo::ModeMask(RelocInfo::WASM_CODE_TABLE_ENTRY);
+  int mask = RelocInfo::ModeMask(
+      RelocInfo::CODE_TARGET, RelocInfo::WASM_STUB_CALL,
+      RelocInfo::EXTERNAL_REFERENCE, RelocInfo::WASM_CODE_TABLE_ENTRY);
   for (RelocIterator iter(ret->instructions(), ret->reloc_info(),
                           ret->constant_pool(), mask);
        !iter.done(); iter.next()) {

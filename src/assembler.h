@@ -40,6 +40,7 @@
 #include <map>
 
 #include "src/allocation.h"
+#include "src/base/template-utils.h"
 #include "src/code-reference.h"
 #include "src/contexts.h"
 #include "src/deoptimize-reason.h"
@@ -484,7 +485,16 @@ class RelocInfo {
     return mode == WASM_CALL || mode == JS_TO_WASM_CALL;
   }
 
-  static constexpr int ModeMask(Mode mode) { return 1 << mode; }
+  template <typename... Modes>
+  static constexpr int ModeMask(Modes... modes) {
+    // Defined as functor so it's constexpr also for gcc < 5.
+    struct ExtendModeMaskFunctor {
+      constexpr int operator()(int mask, Mode mode) const {
+        return mask | (1 << mode);
+      }
+    };
+    return base::fold(ExtendModeMaskFunctor{}, 0, modes...);
+  }
 
   // Accessors
   Address pc() const { return pc_; }

@@ -444,12 +444,12 @@ class Code::BodyDescriptor final : public BodyDescriptorBase {
   template <typename ObjectVisitor>
   static inline void IterateBody(Map* map, HeapObject* obj, ObjectVisitor* v) {
     int mode_mask = RelocInfo::kCodeTargetMask |
-                    RelocInfo::ModeMask(RelocInfo::EMBEDDED_OBJECT) |
-                    RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE) |
-                    RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE) |
-                    RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE_ENCODED) |
-                    RelocInfo::ModeMask(RelocInfo::OFF_HEAP_TARGET) |
-                    RelocInfo::ModeMask(RelocInfo::RUNTIME_ENTRY);
+                    RelocInfo::ModeMask(RelocInfo::EMBEDDED_OBJECT,
+                                        RelocInfo::EXTERNAL_REFERENCE,
+                                        RelocInfo::INTERNAL_REFERENCE,
+                                        RelocInfo::INTERNAL_REFERENCE_ENCODED,
+                                        RelocInfo::OFF_HEAP_TARGET,
+                                        RelocInfo::RUNTIME_ENTRY);
 
     // GC does not visit data/code in the header and in the body directly.
     IteratePointers(obj, kRelocationInfoOffset, kDataStart, v);

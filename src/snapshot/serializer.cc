@@ -994,11 +994,10 @@ void Serializer<AllocatorT>::ObjectSerializer::OutputCode(int size) {
   // and wipe all pointers in the copy, which we then serialize.
   code = serializer_->CopyCode(code);
   int mode_mask = RelocInfo::kCodeTargetMask |
-                  RelocInfo::ModeMask(RelocInfo::EMBEDDED_OBJECT) |
-                  RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE) |
-                  RelocInfo::ModeMask(RelocInfo::RUNTIME_ENTRY) |
-                  RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE) |
-                  RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE_ENCODED);
+                  RelocInfo::ModeMask(
+                      RelocInfo::EMBEDDED_OBJECT, RelocInfo::EXTERNAL_REFERENCE,
+                      RelocInfo::RUNTIME_ENTRY, RelocInfo::INTERNAL_REFERENCE,
+                      RelocInfo::INTERNAL_REFERENCE_ENCODED);
   for (RelocIterator it(code, mode_mask); !it.done(); it.next()) {
     RelocInfo* rinfo = it.rinfo();
     rinfo->WipeOut();

@@ -14075,8 +14075,8 @@ void Code::CopyFromNoFlush(Heap* heap, const CodeDesc& desc) {
 
   // unbox handles and relocate
   int mode_mask = RelocInfo::kCodeTargetMask |
-                  RelocInfo::ModeMask(RelocInfo::EMBEDDED_OBJECT) |
-                  RelocInfo::ModeMask(RelocInfo::RUNTIME_ENTRY) |
+                  RelocInfo::ModeMask(RelocInfo::EMBEDDED_OBJECT,
+                                      RelocInfo::RUNTIME_ENTRY) |
                   RelocInfo::kApplyMask;
   // Needed to find target_object and runtime_entry on X64
   Assembler* origin = desc.origin;
@@ -14275,24 +14275,21 @@ const char* AbstractCode::Kind2String(Kind kind) {
 bool Code::IsProcessIndependent(Isolate* isolate) {
   constexpr int all_real_modes_mask =
       (1 << (RelocInfo::LAST_REAL_RELOC_MODE + 1)) - 1;
-  constexpr int mode_mask = all_real_modes_mask &
-                            ~RelocInfo::ModeMask(RelocInfo::COMMENT) &
-                            ~RelocInfo::ModeMask(RelocInfo::CONST_POOL) &
-                            ~RelocInfo::ModeMask(RelocInfo::OFF_HEAP_TARGET) &
-                            ~RelocInfo::ModeMask(RelocInfo::VENEER_POOL);
+  constexpr int mode_mask =
+      all_real_modes_mask &
+      ~RelocInfo::ModeMask(RelocInfo::COMMENT, RelocInfo::CONST_POOL,
+                           RelocInfo::OFF_HEAP_TARGET, RelocInfo::VENEER_POOL);
   STATIC_ASSERT(RelocInfo::LAST_REAL_RELOC_MODE == RelocInfo::VENEER_POOL);
   STATIC_ASSERT(RelocInfo::ModeMask(RelocInfo::COMMENT) ==
                 (1 << RelocInfo::COMMENT));
-  STATIC_ASSERT(mode_mask ==
-                (RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
-                 RelocInfo::ModeMask(RelocInfo::EMBEDDED_OBJECT) |
-                 RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE) |
-                 RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE) |
-                 RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE_ENCODED) |
-                 RelocInfo::ModeMask(RelocInfo::JS_TO_WASM_CALL) |
-                 RelocInfo::ModeMask(RelocInfo::RUNTIME_ENTRY) |
-                 RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
-                 RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL)));
+  STATIC_ASSERT(
+      mode_mask ==
+      (RelocInfo::ModeMask(RelocInfo::CODE_TARGET, RelocInfo::EMBEDDED_OBJECT,
+                           RelocInfo::EXTERNAL_REFERENCE,
+                           RelocInfo::INTERNAL_REFERENCE,
+                           RelocInfo::INTERNAL_REFERENCE_ENCODED,
+                           RelocInfo::JS_TO_WASM_CALL, RelocInfo::RUNTIME_ENTRY,
+                           RelocInfo::WASM_CALL, RelocInfo::WASM_STUB_CALL)));
 
   bool is_process_independent = true;
   for (RelocIterator it(this, mode_mask); !it.done(); it.next()) {
