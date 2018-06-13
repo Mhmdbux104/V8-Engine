@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ca2579d_21b5a297",
+        "filename": "src/arm/macro-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-13T10:58:58Z",
+      "side": 1,
+      "message": "As discussed offline, I would prefer an enum for the specific information we need here (kWasmCode / kOnHeapCode (or similar)).",
+      "revId": "dd57a4c660d1e70b7670affca77fd101ce695fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
