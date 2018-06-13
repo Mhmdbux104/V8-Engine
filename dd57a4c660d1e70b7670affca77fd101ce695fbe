@@ -34,6 +34,24 @@
       "revId": "dd57a4c660d1e70b7670affca77fd101ce695fbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b5502fb_f0491dd4",
+        "filename": "src/arm/macro-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-13T11:45:47Z",
+      "side": 1,
+      "message": "Done, yep, certainly cleaner.",
+      "parentUuid": "7ce1a25d_f16f11b8",
+      "revId": "dd57a4c660d1e70b7670affca77fd101ce695fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
