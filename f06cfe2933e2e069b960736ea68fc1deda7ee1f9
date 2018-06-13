@@ -1,0 +1,412 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "563152a3_a5b2da78",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-13T10:06:21Z",
+      "side": 1,
+      "message": "CheckAmbiguity",
+      "range": {
+        "startLine": 68,
+        "startChar": 11,
+        "endLine": 68,
+        "endChar": 22
+      },
+      "revId": "f06cfe2933e2e069b960736ea68fc1deda7ee1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da0ae2f1_59350b94",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-13T10:06:21Z",
+      "side": 1,
+      "message": "Cleanup?",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 24
+      },
+      "revId": "f06cfe2933e2e069b960736ea68fc1deda7ee1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e5d2917_f0124e71",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-13T10:06:21Z",
+      "side": 1,
+      "message": "MatchToken?",
+      "range": {
+        "startLine": 98,
+        "startChar": 23,
+        "endLine": 98,
+        "endChar": 31
+      },
+      "revId": "f06cfe2933e2e069b960736ea68fc1deda7ee1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "574c631e_4a750ad0",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-13T10:06:21Z",
+      "side": 1,
+      "message": "Token?",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 65
+      },
+      "revId": "f06cfe2933e2e069b960736ea68fc1deda7ee1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a5d7910_b839bff9",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-13T10:06:21Z",
+      "side": 1,
+      "message": "MatchRegexp",
+      "range": {
+        "startLine": 108,
+        "startChar": 10,
+        "endLine": 108,
+        "endChar": 21
+      },
+      "revId": "f06cfe2933e2e069b960736ea68fc1deda7ee1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ade998b_4311663a",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-13T10:06:21Z",
+      "side": 1,
+      "message": "// Find longest matching pattern.",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 5
+      },
+      "revId": "f06cfe2933e2e069b960736ea68fc1deda7ee1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "721d1462_727bf118",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-13T10:06:21Z",
+      "side": 1,
+      "message": "// Check if matched token is a keyword (patterns and keywords are allowed to overlap).",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 5
+      },
+      "revId": "f06cfe2933e2e069b960736ea68fc1deda7ee1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c0f99ea_27f73f45",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-13T10:06:21Z",
+      "side": 1,
+      "message": "//Now see if it is a keyword (that doesn\u0027t overlap with a pattern).\n// Iterate from the end to ensure that one keyword is a prefix of another, we first try to match the longer one.",
+      "revId": "f06cfe2933e2e069b960736ea68fc1deda7ee1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99c81fe1_3a126768",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-13T10:06:21Z",
+      "side": 1,
+      "message": "// Start with one top_level symbol mapping to the start symbol of the grammar.",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 157,
+        "endChar": 3
+      },
+      "revId": "f06cfe2933e2e069b960736ea68fc1deda7ee1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "915f3538_d1e3ba41",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-13T10:06:21Z",
+      "side": 1,
+      "message": "constructor?",
+      "range": {
+        "startLine": 161,
+        "startChar": 25,
+        "endLine": 161,
+        "endChar": 26
+      },
+      "revId": "f06cfe2933e2e069b960736ea68fc1deda7ee1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31456bf9_41e3109f",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-13T10:06:21Z",
+      "side": 1,
+      "message": "Check if the {top_level} production matches the complete input.",
+      "range": {
+        "startLine": 175,
+        "startChar": 11,
+        "endLine": 175,
+        "endChar": 18
+      },
+      "revId": "f06cfe2933e2e069b960736ea68fc1deda7ee1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a72fdf2_987e3135",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-13T10:06:21Z",
+      "side": 1,
+      "message": "// \u0027Complete\u0027 phase: Advance all items that were waiting to match this symbol next.",
+      "range": {
+        "startLine": 180,
+        "startChar": 11,
+        "endLine": 180,
+        "endChar": 19
+      },
+      "revId": "f06cfe2933e2e069b960736ea68fc1deda7ee1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5902036_63cd08e1",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-13T10:06:21Z",
+      "side": 1,
+      "message": "\u0027Scan\u0027 phase: Check if {next} is the next symbol in the input (this is never the case if {next} is a non-terminal).",
+      "range": {
+        "startLine": 186,
+        "startChar": 11,
+        "endLine": 186,
+        "endChar": 15
+      },
+      "revId": "f06cfe2933e2e069b960736ea68fc1deda7ee1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b0c5a74_14d1f527",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-13T10:06:21Z",
+      "side": 1,
+      "message": "\u0027Predict\u0027 phase: Add items for every production of the non-terminal.",
+      "range": {
+        "startLine": 191,
+        "startChar": 11,
+        "endLine": 191,
+        "endChar": 18
+      },
+      "revId": "f06cfe2933e2e069b960736ea68fc1deda7ee1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3e28559_1f5b99f2",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-13T10:06:21Z",
+      "side": 1,
+      "message": "Remember that this item is waiting for non-terminal {next}.",
+      "range": {
+        "startLine": 193,
+        "startChar": 10,
+        "endLine": 193,
+        "endChar": 17
+      },
+      "revId": "f06cfe2933e2e069b960736ea68fc1deda7ee1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73b8d3b5_46836f62",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-13T10:06:21Z",
+      "side": 1,
+      "message": "for : loop?",
+      "range": {
+        "startLine": 195,
+        "startChar": 14,
+        "endLine": 195,
+        "endChar": 60
+      },
+      "revId": "f06cfe2933e2e069b960736ea68fc1deda7ee1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd1ed4a0_6fbc00c4",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-13T10:06:21Z",
+      "side": 1,
+      "message": "We discussed this fix, we should think about an appropriate way to document it.",
+      "range": {
+        "startLine": 199,
+        "startChar": 9,
+        "endLine": 201,
+        "endChar": 78
+      },
+      "revId": "f06cfe2933e2e069b960736ea68fc1deda7ee1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab6ebbf3_5f957c32",
+        "filename": "src/torque/earley-parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-13T10:06:21Z",
+      "side": 1,
+      "message": "Let\u0027s put a comment here that a Symbol has an optional Result type; and that we only use Symbol\u003c\u003e (no result) or Symbol\u003cT\u003e result of type T.",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 27
+      },
+      "revId": "f06cfe2933e2e069b960736ea68fc1deda7ee1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
