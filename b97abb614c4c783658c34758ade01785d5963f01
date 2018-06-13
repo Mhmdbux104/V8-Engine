@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "2359360f_04d4dcbc",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115880
+      },
+      "writtenOn": "2018-06-13T20:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24cdb559_3824faff",
+      "revId": "b97abb614c4c783658c34758ade01785d5963f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59e27f29_4df585d8",
         "filename": "test/intl/locale/locale-constructor.js",
         "patchSetId": 2
