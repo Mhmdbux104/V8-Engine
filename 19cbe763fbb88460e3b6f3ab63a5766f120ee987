@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca1dd450_3599ed62",
+        "filename": "src/heap/array-buffer-collector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-13T19:48:48Z",
+      "side": 1,
+      "message": "I think it\u0027s more readable if auto is replaced with JSArrayBuffer::Allocation.",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 13
+      },
+      "revId": "19cbe763fbb88460e3b6f3ab63a5766f120ee987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
