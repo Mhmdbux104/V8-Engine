@@ -45,8 +45,13 @@ class SetupIsolateDelegate {
  protected:
   static void SetupBuiltinsInternal(Isolate* isolate);
   static void AddBuiltin(Builtins* builtins, int index, Code* code);
+
   static void PopulateWithPlaceholders(Isolate* isolate);
   static void ReplacePlaceholders(Isolate* isolate);
+
+#ifdef V8_EMBEDDED_BUILTINS
+  static void ReplaceWithOffHeapTrampolines(Isolate* isolate);
+#endif  // V8_EMBEDDED_BUILTINS
 
   static bool SetupHeapInternal(Heap* heap);
 
