@@ -65,8 +65,8 @@ Maybe<bool> InsertOptionsIntoLocale(Isolate* isolate,
   static const std::array<std::pair<const char*, const char*>, 6>
       kOptionToUnicodeTagMap = {{{"calendar", "ca"},
                                  {"collation", "co"},
-                                 {"hourCycle", "hc"},
                                  {"caseFirst", "kf"},
+                                 {"hourCycle", "hc"},
                                  {"numeric", "kn"},
                                  {"numberingSystem", "nu"}}};
 
