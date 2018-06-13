@@ -3318,6 +3318,12 @@ Node* WasmGraphBuilder::BuildAsmjsLoadMem(MachineType type, Node* index) {
 
 Node* WasmGraphBuilder::Uint32ToUintptr(Node* node) {
   if (mcgraph()->machine()->Is32()) return node;
+  // Fold instances of ChangeUint32ToUint64(IntConstant) directly.
+  IntPtrMatcher matcher(node);
+  if (matcher.HasValue()) {
+    intptr_t value = matcher.Value();
+    return mcgraph()->IntPtrConstant(value);
+  }
   return graph()->NewNode(mcgraph()->machine()->ChangeUint32ToUint64(), node);
 }
 
