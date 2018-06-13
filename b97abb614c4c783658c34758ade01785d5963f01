@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "24cdb559_3824faff",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-13T20:49:40Z",
+      "side": 1,
+      "message": "It still seems off .. we need to move caseFist after hourCycle.",
+      "parentUuid": "671990cc_c16d24b3",
+      "revId": "b97abb614c4c783658c34758ade01785d5963f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "59e27f29_4df585d8",
         "filename": "test/intl/locale/locale-constructor.js",
         "patchSetId": 2
@@ -69,6 +87,24 @@
       "revId": "b97abb614c4c783658c34758ade01785d5963f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70ca1a59_58f53f03",
+        "filename": "test/intl/locale/locale-constructor.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-13T20:49:40Z",
+      "side": 1,
+      "message": "Ah, yes, the current test for typeof is fine then.",
+      "parentUuid": "74865482_ec4af819",
+      "revId": "b97abb614c4c783658c34758ade01785d5963f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
