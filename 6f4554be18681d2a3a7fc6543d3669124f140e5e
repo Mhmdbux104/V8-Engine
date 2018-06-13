@@ -36,6 +36,74 @@
     },
     {
       "key": {
+        "uuid": "936cf593_9da2e133",
+        "filename": "src/wasm/wasm-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2018-06-13T15:08:10Z",
+      "side": 1,
+      "message": "Did you consider having separate arch specific files already? I assume it\u0027ll grow soon by adding support for MIPS and PPC.\n\nI was also wondering, will the new assembler be used for more WASM features? If that\u0027s not the case, did you consider implementing this with arch-specific functions instead of a custom assembler? For instance, maybe we could have a common \"wasm-jump-table.h\" header and then separate \"arch/wasm-jump-table-arch.cc\" files for each architecture, what do you think?",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4690e2b_9a3cd420",
+        "filename": "src/wasm/wasm-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2018-06-13T15:08:10Z",
+      "side": 1,
+      "message": "What about using `DCHECK(is_int26(offset))`?",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54ea0091_e3de0198",
+        "filename": "src/wasm/wasm-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2018-06-13T15:08:10Z",
+      "side": 1,
+      "message": "Is it possible to use `Jump(lazy_compile_target, RelocInfo::NONE)` directly here? I was going to suggest doing that for 32-bit Arm too but it would generate a `mov pc, #offset` instead of a single branch. Looks like there are cleanups for us to do around those :-).",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ceb0581_83ad7dd9",
+        "filename": "src/wasm/wasm-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2018-06-13T15:08:10Z",
+      "side": 1,
+      "message": "And here too?",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e2a0b7a1_95047ef2",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 5
