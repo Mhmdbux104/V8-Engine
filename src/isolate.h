@@ -1314,6 +1314,7 @@ class Isolate : private HiddenFactory {
   // TODO(jgruber): Remove these in favor of the static methods above.
   const uint8_t* embedded_blob() const;
   uint32_t embedded_blob_size() const;
+  bool has_embedded_blob() const { return embedded_blob_ != nullptr; }
 #endif
 
   void set_array_buffer_allocator(v8::ArrayBuffer::Allocator* allocator) {
