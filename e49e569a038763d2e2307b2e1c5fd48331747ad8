@@ -22,6 +22,30 @@
       "revId": "e49e569a038763d2e2307b2e1c5fd48331747ad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcc4d816_75497981",
+        "filename": "src/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-06-13T18:23:23Z",
+      "side": 1,
+      "message": "I moved it there to ignore it in the deserializer. The byte code gets crowded. Yang, WDYT?",
+      "parentUuid": "06af4328_469376ee",
+      "range": {
+        "startLine": 568,
+        "startChar": 2,
+        "endLine": 568,
+        "endChar": 14
+      },
+      "revId": "e49e569a038763d2e2307b2e1c5fd48331747ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
