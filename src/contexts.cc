@@ -252,7 +252,8 @@ Handle<Object> Context::Lookup(Handle<String> name, ContextLookupFlags flags,
         // thorough fix can be applied.
         // TODO(v8:5405): Replace this check with a DCHECK when resolution of
         // of synthetic variables does not go through this code path.
-        if (ScopeInfo::VariableIsSynthetic(*name)) {
+        if (ScopeInfo::VariableIsSynthetic(*name) ||
+            name->Equals(isolate->heap()->this_string())) {
           maybe = Just(ABSENT);
         } else {
           LookupIterator it(object, name, object);
