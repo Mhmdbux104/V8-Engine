@@ -16,6 +16,24 @@
       "revId": "0c4cc7007085836984da288bb37a16f38075d639",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12b13a09_3f513d81",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2072,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-13T01:08:33Z",
+      "side": 1,
+      "message": "This is cryptic. I thought a bit more about this shuffle pattern and it doesn\u0027t seem very useful. I have another shuffle patch that subsumes many of these cases with better instruction sequences. Let\u0027s move ahead with that CL, not this one.",
+      "parentUuid": "2f7006ca_3086752f",
+      "revId": "0c4cc7007085836984da288bb37a16f38075d639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
