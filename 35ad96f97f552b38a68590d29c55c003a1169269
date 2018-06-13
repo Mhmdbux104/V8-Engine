@@ -22,6 +22,29 @@
       "revId": "35ad96f97f552b38a68590d29c55c003a1169269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bc93ddd_4325d94f",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11930,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-13T18:58:46Z",
+      "side": 1,
+      "message": "interrupt should be renamed because in fact it means dont-interrupt here.\n\nperhaps sp_within_limit, or some such?",
+      "range": {
+        "startLine": 11930,
+        "startChar": 8,
+        "endLine": 11930,
+        "endChar": 17
+      },
+      "revId": "35ad96f97f552b38a68590d29c55c003a1169269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
