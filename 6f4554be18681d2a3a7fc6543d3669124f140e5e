@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "4616eaf1_520066d9",
+        "filename": "src/wasm/wasm-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-13T16:04:41Z",
+      "side": 1,
+      "message": "I\u0027m OK with the inline implementation here as long as it doesn\u0027t grow too much. I think we want to keep this class focused on just being a jump table and there was some offline discussion about changing the name to keep it focused.",
+      "parentUuid": "936cf593_9da2e133",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4690e2b_9a3cd420",
         "filename": "src/wasm/wasm-assembler.h",
         "patchSetId": 5
