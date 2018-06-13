@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "734432c8_263aef19",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2941,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-13T11:12:18Z",
+      "side": 0,
+      "message": "I think this was the last use of SmiAddConstant",
+      "revId": "bf6f7e91252987b5b529d5ff0dfbf8e75f39ca84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
