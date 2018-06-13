@@ -2434,7 +2434,8 @@ void TurboAssembler::TryConvertDoubleToInt64(Register result,
 
 void TurboAssembler::TruncateDoubleToI(Isolate* isolate, Zone* zone,
                                        Register result,
-                                       DoubleRegister double_input) {
+                                       DoubleRegister double_input,
+                                       Code::Kind code_kind) {
   Label done;
 
   // Try to convert the double to an int64. If successful, the bottom 32 bits
@@ -2445,7 +2446,12 @@ void TurboAssembler::TruncateDoubleToI(Isolate* isolate, Zone* zone,
   Push(lr, double_input);
 
   // DoubleToI preserves any registers it needs to clobber.
-  Call(BUILTIN_CODE(isolate, DoubleToI), RelocInfo::CODE_TARGET);
+  if (code_kind == Code::WASM_FUNCTION ||
+      code_kind == Code::WASM_TO_JS_FUNCTION) {
+    Call(wasm::WasmCode::kDoubleToI, RelocInfo::WASM_STUB_CALL);
+  } else {
+    Call(BUILTIN_CODE(isolate, DoubleToI), RelocInfo::CODE_TARGET);
+  }
   Ldr(result, MemOperand(sp, 0));
 
   DCHECK_EQ(xzr.SizeInBytes(), double_input.SizeInBytes());
