@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21968718_80a16435",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3179,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-13T07:15:07Z",
+      "side": 0,
+      "message": "Let me sum this up just to make sure I understand correctly:\n\n1. Pop the return address into rcx.\n2. The original args for the array ctor call are on the stack. Overwrite the   original target there with the constructor function. (Why, what\u0027s originally there? Is this ConstructFrame::kNewTargetOrImplicitReceiverOffset? Is it related to subclassing?)\n3. Then push new args for the runtime call: target, allocation site.\n4. Push back the return address \u0026 tail-call.",
+      "revId": "bcf815138589a3f97a532ccd4da6dd3b9b14859a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

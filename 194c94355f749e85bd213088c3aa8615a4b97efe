@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b9a39e1_de6982e0",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11486,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-13T07:15:07Z",
+      "side": 1,
+      "message": "Suggestion: Could we use -JavaScriptFrameConstants::kReceiverOffset here (and above) for clarity?",
+      "revId": "194c94355f749e85bd213088c3aa8615a4b97efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
