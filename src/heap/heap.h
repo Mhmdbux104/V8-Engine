@@ -999,6 +999,7 @@ class Heap {
   inline Address NewSpaceTop();
 
   NewSpace* new_space() { return new_space_; }
+  LargeObjectSpace* new_lo_space() { return new_lo_space_; }
   OldSpace* old_space() { return old_space_; }
   CodeSpace* code_space() { return code_space_; }
   MapSpace* map_space() { return map_space_; }
@@ -2267,6 +2268,7 @@ class Heap {
   int number_of_disposed_maps_;
 
   NewSpace* new_space_;
+  LargeObjectSpace* new_lo_space_;
   OldSpace* old_space_;
   CodeSpace* code_space_;
   MapSpace* map_space_;

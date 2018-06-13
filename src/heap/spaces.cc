@@ -3246,6 +3246,9 @@ LargeObjectSpace::LargeObjectSpace(Heap* heap)
       objects_size_(0),
       chunk_map_(1024) {}
 
+LargeObjectSpace::LargeObjectSpace(Heap* heap, AllocationSpace id)
+    : Space(heap, id) {}
+
 void LargeObjectSpace::TearDown() {
   while (!memory_chunk_list_.Empty()) {
     LargePage* page = first_page();
@@ -3536,5 +3539,8 @@ void Page::Print() {
 }
 
 #endif  // DEBUG
+
+NewLargeObjectSpace::NewLargeObjectSpace(Heap* heap)
+    : LargeObjectSpace(heap, NEW_LO_SPACE) {}
 }  // namespace internal
 }  // namespace v8
