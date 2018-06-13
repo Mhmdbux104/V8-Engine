@@ -119,7 +119,24 @@ Code* BuildWithCodeStubAssemblerJS(Isolate* isolate, int32_t builtin_index,
       isolate, &zone, argc_with_recv, Code::BUILTIN, name,
       PoisoningMitigationLevel::kDontPoison, builtin_index);
   generator(&state);
-  Handle<Code> code = compiler::CodeAssembler::GenerateCode(&state);
+
+  JumpOptimizationInfo jump_opt;
+  bool should_optimize_jumps =
+      isolate->serializer_enabled() && FLAG_turbo_rewrite_far_jumps;
+  Handle<Code> code = compiler::CodeAssembler::GenerateCode(
+      &state, should_optimize_jumps ? &jump_opt : nullptr);
+
+  if (jump_opt.is_optimizable()) {
+    jump_opt.set_optimizing();
+
+    // Regenerate code
+    compiler::CodeAssemblerState state2(
+        isolate, &zone, argc_with_recv, Code::BUILTIN, name,
+        PoisoningMitigationLevel::kDontPoison, builtin_index);
+    generator(&state2);
+    code = compiler::CodeAssembler::GenerateCode(&state2, &jump_opt);
+  }
+
   PostBuildProfileAndTracing(isolate, *code, name);
   return *code;
 }
@@ -146,7 +163,23 @@ Code* BuildWithCodeStubAssemblerCS(Isolate* isolate, int32_t builtin_index,
       isolate, &zone, descriptor, Code::BUILTIN, name,
       PoisoningMitigationLevel::kDontPoison, result_size, 0, builtin_index);
   generator(&state);
-  Handle<Code> code = compiler::CodeAssembler::GenerateCode(&state);
+
+  JumpOptimizationInfo jump_opt;
+  bool should_optimize_jumps =
+      isolate->serializer_enabled() && FLAG_turbo_rewrite_far_jumps;
+  Handle<Code> code = compiler::CodeAssembler::GenerateCode(
+      &state, should_optimize_jumps ? &jump_opt : nullptr);
+
+  if (jump_opt.is_optimizable()) {
+    jump_opt.set_optimizing();
+
+    // Regenerate code
+    compiler::CodeAssemblerState state2(
+        isolate, &zone, descriptor, Code::BUILTIN, name,
+        PoisoningMitigationLevel::kDontPoison, result_size, 0, builtin_index);
+    generator(&state2);
+    code = compiler::CodeAssembler::GenerateCode(&state2, &jump_opt);
+  }
   PostBuildProfileAndTracing(isolate, *code, name);
   return *code;
 }

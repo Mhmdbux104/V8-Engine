@@ -10,10 +10,14 @@
 
 namespace v8 {
 namespace internal {
+
+class JumpOptimizationInfo;
+
 namespace interpreter {
 
-extern Handle<Code> GenerateBytecodeHandler(Isolate* isolate, Bytecode bytecode,
-                                            OperandScale operand_scale);
+extern Handle<Code> GenerateBytecodeHandler(
+    Isolate* isolate, Bytecode bytecode, OperandScale operand_scale,
+    JumpOptimizationInfo* jump_opt = nullptr);
 
 extern Handle<Code> GenerateDeserializeLazyHandler(Isolate* isolate,
                                                    OperandScale operand_scale);

@@ -265,7 +265,25 @@ Handle<Code> TurboFanCodeStub::GenerateCode() {
       isolate(), &zone, descriptor, Code::STUB, name,
       PoisoningMitigationLevel::kDontPoison, 1, GetKey());
   GenerateAssembly(&state);
-  return compiler::CodeAssembler::GenerateCode(&state);
+
+  JumpOptimizationInfo jump_opt;
+  bool should_optimize_jumps =
+      isolate()->serializer_enabled() && FLAG_turbo_rewrite_far_jumps;
+  Handle<Code> code = compiler::CodeAssembler::GenerateCode(
+      &state, should_optimize_jumps ? &jump_opt : nullptr);
+
+  if (jump_opt.is_optimizable()) {
+    jump_opt.set_optimizing();
+
+    // Regenerate code
+    compiler::CodeAssemblerState state2(
+        isolate(), &zone, descriptor, Code::STUB, name,
+        PoisoningMitigationLevel::kDontPoison, 1, GetKey());
+    GenerateAssembly(&state2);
+
+    code = compiler::CodeAssembler::GenerateCode(&state2, &jump_opt);
+  }
+  return code;
 }
 
 TF_STUB(ElementsTransitionAndStoreStub, CodeStubAssembler) {
