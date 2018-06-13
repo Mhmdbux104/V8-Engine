@@ -186,9 +186,9 @@ void Displacement::init(Label* L, Type type) {
 // -----------------------------------------------------------------------------
 // Implementation of RelocInfo
 
-const int RelocInfo::kApplyMask =
-    RelocInfo::kCodeTargetMask | 1 << RelocInfo::RUNTIME_ENTRY |
-    1 << RelocInfo::INTERNAL_REFERENCE | 1 << RelocInfo::JS_TO_WASM_CALL;
+const int RelocInfo::kApplyMask = RelocInfo::ModeMask(
+    RelocInfo::CODE_TARGET, RelocInfo::RUNTIME_ENTRY,
+    RelocInfo::INTERNAL_REFERENCE, RelocInfo::JS_TO_WASM_CALL);
 
 bool RelocInfo::IsCodedSpecially() {
   // The deserializer needs to know whether a pointer is specially coded.  Being

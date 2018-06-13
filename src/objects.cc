@@ -14074,10 +14074,10 @@ void Code::CopyFromNoFlush(Heap* heap, const CodeDesc& desc) {
             static_cast<size_t>(desc.reloc_size));
 
   // unbox handles and relocate
-  int mode_mask = RelocInfo::kCodeTargetMask |
-                  RelocInfo::ModeMask(RelocInfo::EMBEDDED_OBJECT,
-                                      RelocInfo::RUNTIME_ENTRY) |
-                  RelocInfo::kApplyMask;
+  int mode_mask =
+      RelocInfo::ModeMask(RelocInfo::CODE_TARGET, RelocInfo::EMBEDDED_OBJECT,
+                          RelocInfo::RUNTIME_ENTRY) |
+      RelocInfo::kApplyMask;
   // Needed to find target_object and runtime_entry on X64
   Assembler* origin = desc.origin;
   AllowDeferredHandleDereference embedding_raw_address;
