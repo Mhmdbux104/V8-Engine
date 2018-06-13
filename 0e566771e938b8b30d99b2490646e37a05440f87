@@ -36,6 +36,40 @@
     },
     {
       "key": {
+        "uuid": "260a2d16_0afb4910",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3225,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-13T14:39:14Z",
+      "side": 1,
+      "message": "Sorry, nitpicking: I would argue that the hash_table is only the actual hash-table (mapping hash to bucket index). Not sure what\u0027s a better name though. {hash_table_and_chains_size} is a bit of a killer name.",
+      "revId": "0e566771e938b8b30d99b2490646e37a05440f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb7d8648_b82f58da",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3227,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-13T14:39:14Z",
+      "side": 1,
+      "message": "Can you order the calculations of the different numbers to match the memory layout if possible?\n\ndata_table_start_offset \u003d ...;\ndata_table_size \u003d ...;\nbucket_count \u003d ...;\nhash_table_start_offset \u003d ...;\nhash_table_and_chains_size \u003d ...;",
+      "revId": "0e566771e938b8b30d99b2490646e37a05440f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a019f164_75fb0105",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 2
@@ -47,6 +81,23 @@
       "writtenOn": "2018-06-13T14:10:28Z",
       "side": 1,
       "message": "nit: I think XXX_offset also implies IntPtrT (I hope this makes sense :P)",
+      "revId": "0e566771e938b8b30d99b2490646e37a05440f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84ea97e8_31776c0a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3234,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-13T14:39:14Z",
+      "side": 1,
+      "message": "duplicate assertion, move them to the beginning of the function.",
       "revId": "0e566771e938b8b30d99b2490646e37a05440f87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +138,41 @@
     },
     {
       "key": {
+        "uuid": "03a51b40_843c842a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3264,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-13T14:39:14Z",
+      "side": 1,
+      "message": "... or rename {table_word} to {table_address} and do the kHeapObjectTag removal only once.",
+      "parentUuid": "6ac5dfba_0945937e",
+      "revId": "0e566771e938b8b30d99b2490646e37a05440f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90f609ae_762a0db0",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3271,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-13T14:39:14Z",
+      "side": 1,
+      "message": "For compatibility reasons the char input to memset is an intptr:\n\n  IntPtrConstant(CollectionType::kNotFound \u0026 0xFF)",
+      "revId": "0e566771e938b8b30d99b2490646e37a05440f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5da62532_81782a30",
         "filename": "test/cctest/test-code-stub-assembler.cc",
         "patchSetId": 2
@@ -98,6 +184,23 @@
       "writtenOn": "2018-06-13T14:10:28Z",
       "side": 1,
       "message": "How about just verifying {result} within the loop and do the full heap verification outside?",
+      "revId": "0e566771e938b8b30d99b2490646e37a05440f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff8e6114_7f4df71a",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3343,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-13T14:39:14Z",
+      "side": 1,
+      "message": "nice tests!",
       "revId": "0e566771e938b8b30d99b2490646e37a05440f87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
