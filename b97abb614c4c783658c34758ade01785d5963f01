@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "671990cc_c16d24b3",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115880
+      },
+      "writtenOn": "2018-06-13T20:03:39Z",
+      "side": 1,
+      "message": "I fixed the order. Yes, we are missing language/script/region overrides from options. They are tricky to implement with grandfathered tags. We\u0027ll do that later.",
+      "parentUuid": "0b97aa10_56ad1a11",
+      "revId": "b97abb614c4c783658c34758ade01785d5963f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "59e27f29_4df585d8",
         "filename": "test/intl/locale/locale-constructor.js",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-02T03:17:24Z",
       "side": 1,
       "message": "It\u0027d be nice to pass the function itself to checkProperties and assert that get in the descriptor is the same function.\n  checkProperties(\u0027calendar\u0027, Intl.Locale.prototype.calendar)\n\nand in checkProperties:\n  function checkProperties(property, getter) {\n    assertSame(desc.get, getter)\n    ...\n   }",
+      "revId": "b97abb614c4c783658c34758ade01785d5963f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74865482_ec4af819",
+        "filename": "test/intl/locale/locale-constructor.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1115880
+      },
+      "writtenOn": "2018-06-13T20:03:39Z",
+      "side": 1,
+      "message": "There is an error as soon as I write Intl.Locale.prototype.calendar.\n\ncheckProperties(\u0027calendar\u0027, Intl.Locale.prototype.calendar);\n                                       ^\nTypeError: Method Intl.Locale.prototype.calendar called on incompatible receiver [object Locale]",
+      "parentUuid": "59e27f29_4df585d8",
       "revId": "b97abb614c4c783658c34758ade01785d5963f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "b97abb614c4c783658c34758ade01785d5963f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0f7446c_8d261911",
+        "filename": "test/intl/locale/locale-constructor.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1115880
+      },
+      "writtenOn": "2018-06-13T20:03:39Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "c05ae66d_71056ed8",
+      "revId": "b97abb614c4c783658c34758ade01785d5963f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
