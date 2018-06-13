@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d6bf197_9b9c899d",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4026,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-13T08:00:39Z",
+      "side": 1,
+      "message": "Off-topic: with embedded builtins, each of these constant accesses results in a memory load through the roots pointer. \n\nI wish we could be smarter and remove useless duplicate loads (maybe unrealistic because it would be an optimization pass). \n\nOr at least rewrite comparisons as above to \u0027cmp [kRootRegister,offset], reg\u0027 instead of a \u0027mov,cmp\u0027 pair.",
+      "revId": "bf6f7e91252987b5b529d5ff0dfbf8e75f39ca84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "212c70e8_97027ad8",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4033,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-13T08:00:39Z",
+      "side": 1,
+      "message": "Please add a TODO to replace this by TailCallBuiltin once ArrayConstructorImpl is ported to TFC.\n\nWould it make sense to inline ArrayConstructorImpl in a later CL? Since we know we don\u0027t have an allocation site here, we could even skip a bit of logic there.",
+      "revId": "bf6f7e91252987b5b529d5ff0dfbf8e75f39ca84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
