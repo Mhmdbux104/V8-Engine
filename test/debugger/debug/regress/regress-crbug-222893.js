@@ -44,33 +44,6 @@ function listener(event, exec_state, event_data, data) {
 };
 
 Debug.setListener(listener);
-
-
-function f(a, b) {
-  arguments;
-  debugger;  // Arguments object is already materialized.
-}
-
-result = null;
-f.apply(this, array);
-assertArrayEquals(array, result);
-result = null;
-f("a", "b", "c");
-assertArrayEquals(array, result);
-assertNull(error);
-
-function g(a, b) {
-  debugger;  // Arguments object is not yet materialized.
-}
-
-result = null;
-g.apply(this, array);
-assertArrayEquals(array, result);
-result = null;
-g("a", "b", "c");
-assertArrayEquals(array, result);
-assertNull(error);
-
 function h(a, b) {
   var arguments = undefined;
   debugger;  // Arguments already used as local variable.
