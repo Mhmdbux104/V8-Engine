@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "327d7266_b099a804",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-13T13:08:36Z",
+      "side": 1,
+      "message": "we might also want to check that {target} equals {code-\u003einstructions_start()}.",
+      "revId": "e7177feecee2d95d3d123f1ba129dbb34dc9dfa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
