@@ -16,6 +16,24 @@
       "revId": "7f8d926f68324ace9262b79488e5d3b80956a7ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50c22429_afb53600",
+        "filename": "src/interface-descriptors.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-14T14:09:05Z",
+      "side": 1,
+      "message": "Thanks, will try that. I thought that would create a static initializer and static destructor, which is forbidden. But we should have a check for that.",
+      "parentUuid": "8e0cb9f5_478abab1",
+      "revId": "7f8d926f68324ace9262b79488e5d3b80956a7ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
