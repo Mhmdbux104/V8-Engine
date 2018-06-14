@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e330627f_a4e1e0fb",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-14T09:27:41Z",
+      "side": 1,
+      "message": "That\u0027s true. In that case, we will need better synchronization here anyway. For now, I think this DCHECK documents the assumptions of the current implementation. It\u0027s fine to remove or change it later if the implementation changes.",
+      "parentUuid": "218c915f_9d109e49",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a5fb123_44c3b455",
         "filename": "src/wasm/wasm-assembler.h",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f382e0f_8ecfa721",
+        "filename": "src/wasm/wasm-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-14T09:27:41Z",
+      "side": 1,
+      "message": "Unfortunately, it is:\nConstructors callable with one argument should be marked explicit.  [runtime/explicit]",
+      "parentUuid": "2a5fb123_44c3b455",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "60a2852b_86d27a01",
+        "filename": "src/wasm/wasm-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-14T09:27:41Z",
+      "side": 1,
+      "message": "+1, we already agreed on renaming the file to \"jump-table-assembler.h\", and the class to \"JumpTableAssembler\". There should not be much functionality added. So I think we can keep it as one file.",
+      "parentUuid": "4616eaf1_520066d9",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4690e2b_9a3cd420",
         "filename": "src/wasm/wasm-assembler.h",
         "patchSetId": 5
@@ -85,6 +139,24 @@
       "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "493b1025_afb5fe1c",
+        "filename": "src/wasm/wasm-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-14T09:27:41Z",
+      "side": 1,
+      "message": "Great! Done (even though the error message shows less information if it fails).",
+      "parentUuid": "c4690e2b_9a3cd420",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "7e6115dd_5eadd937",
+        "filename": "src/wasm/wasm-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-14T09:27:41Z",
+      "side": 1,
+      "message": "Yeah, it will emit exactly the same, but compute and check a lot of things before doing so.\nChanged it anyway, shouldn\u0027t be performance critical.\nFeel free to refactor arm later!",
+      "parentUuid": "54ea0091_e3de0198",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ceb0581_83ad7dd9",
         "filename": "src/wasm/wasm-assembler.h",
         "patchSetId": 5
@@ -119,6 +209,24 @@
       "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0c5c9b3_4ab46ebb",
+        "filename": "src/wasm/wasm-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-14T09:27:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ceb0581_83ad7dd9",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "7777d9ea_6bb53885",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-14T09:27:41Z",
+      "side": 1,
+      "message": "Ack. Removed it.",
+      "parentUuid": "e2a0b7a1_95047ef2",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f706b193_7ba1ed06",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 5
@@ -153,6 +279,24 @@
       "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ce4a197_4941eb9d",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-14T09:27:41Z",
+      "side": 1,
+      "message": "Yes, makes sense. I move it into {AddCode} now, where we always have the index. Unfortunately, the call to {PatchJumpTable} now also has to be added in {NativeModuleDeserializer::ReadCode}, which calls {AddOwnedCode} directly.",
+      "parentUuid": "f706b193_7ba1ed06",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -173,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "6bb3e414_1020c1a8",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-14T09:27:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74393c3e_b2bc7ea4",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e171ab3c_7b77479c",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 5
@@ -187,6 +349,24 @@
       "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f3c9006_0a5f9e70",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-14T09:27:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e171ab3c_7b77479c",
+      "revId": "6f4554be18681d2a3a7fc6543d3669124f140e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
