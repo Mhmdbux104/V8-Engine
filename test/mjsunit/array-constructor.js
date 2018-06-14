@@ -84,9 +84,7 @@ function innerArrayLiteral(n) {
   return a.join();
 }
 
-
-function testConstructOfSizeSize(n) {
-  var str = innerArrayLiteral(n);
+function testConstructOfSizeSize(n, str) {
   var a = eval('[' + str + ']');
   var b = eval('new Array(' + str + ')')
   var c = eval('Array(' + str + ')')
@@ -95,14 +93,15 @@ function testConstructOfSizeSize(n) {
   assertArrayEquals(a, c);
 }
 
-
 for (var i = 0; i < loop_count; i++) {
+  const literal = innerArrayLiteral(1000);
+  let str = literal;
   // JSObject::kInitialMaxFastElementArray is 10000.
   for (var j = 1000; j < 12000; j += 1000) {
-    testConstructOfSizeSize(j);
+    testConstructOfSizeSize(j, str);
+    str += ", " + literal;
   }
 }
-
 
 for (var i = 0; i < loop_count; i++) {
   assertArrayEquals(['xxx'], new Array('xxx'));
