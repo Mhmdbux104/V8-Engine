@@ -56,7 +56,7 @@ class AllocationSiteUsageContext : public AllocationSiteContext {
         top_site_(site),
         activated_(activated) { }
 
-  inline Handle<AllocationSite> EnterNewScope() {
+  inline Handle<AllocationSite> EnterNewScope(bool last = false) {
     if (top().is_null()) {
       InitializeTraversal(top_site_);
     } else {

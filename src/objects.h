@@ -3919,6 +3919,9 @@ class AllocationSite: public Struct {
 
   inline void Initialize();
 
+  // Checks if the allocation site contain weak_next field;
+  inline bool ContainsWeakNext() const;
+
   // This method is expensive, it should only be called for reporting.
   bool IsNested();
 
@@ -4016,14 +4019,22 @@ class AllocationSite: public Struct {
       kTransitionInfoOrBoilerplateOffset;
   static const int kPointerFieldsEndOffset = kWeakNextOffset;
 
-  // Ignores weakness.
-  typedef FixedBodyDescriptor<HeapObject::kHeaderSize, kSize, kSize>
+  static const int kStartOffset = HeapObject::kHeaderSize;
+
+  template <int kEndOffsetForMapWithWeakNext,
+            int kEndOffsetForMapWithoutWeakNext>
+  class BodyDescriptorT;
+
+  typedef BodyDescriptorT<kSizeWithWeakNext, kSizeWithoutWeakNext>
       BodyDescriptor;
 
-  // Respects weakness.
-  typedef FixedBodyDescriptor<kPointerFieldsBeginOffset,
-                              kPointerFieldsEndOffset, kSize>
+  typedef BodyDescriptorT<kSizeWithoutWeakNext, kSizeWithoutWeakNext>
       BodyDescriptorWeak;
+
+  // Respects weakness.
+  //   typedef FixedBodyDescriptor<HeapObject::kHeaderSize, kSizeWithWeakNext,
+  //                               kSizeWithWeakNext>
+  //       BodyDescriptorWeak;
 
  private:
   inline bool PretenuringDecisionMade() const;
