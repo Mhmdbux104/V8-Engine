@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "612d3a42_7ee4e54e",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-14T08:31:49Z",
+      "side": 1,
+      "message": "nit: Lets move the public section to the top and {GetDefaultIsolateData} below into a private section, according to the style guide. The declaration order shouldn\u0027t matter and we should still be to use the function in the constructor IIRC.",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 8
+      },
+      "revId": "b1b57ab1705f330038a5351dd0cecfed4a5a8f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d97bba00_7ad07f10",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-14T08:31:49Z",
+      "side": 1,
+      "message": "nit: On ARM64 this will require the \"macro-assembler-inl.h\" file, which we are not allowed to include in a plain header. So I think eventually we should move the {EmitJumpTrampoline} method into a \"jump-table-assembler.cc\" file. Totally fine to do this at a later point when it starts to become a problem.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 6
+      },
+      "revId": "b1b57ab1705f330038a5351dd0cecfed4a5a8f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
