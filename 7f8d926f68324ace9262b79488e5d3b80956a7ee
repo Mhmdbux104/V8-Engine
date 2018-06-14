@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e0cb9f5_478abab1",
+        "filename": "src/interface-descriptors.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-14T14:04:21Z",
+      "side": 1,
+      "message": "It looks like you can just define the mutex as a static field of CallDescriptors. We do so in all the other places.",
+      "revId": "7f8d926f68324ace9262b79488e5d3b80956a7ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
