@@ -46,6 +46,29 @@
       "revId": "e49e569a038763d2e2307b2e1c5fd48331747ad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c22c894_f17569d2",
+        "filename": "src/snapshot/serializer-common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-14T05:45:01Z",
+      "side": 1,
+      "message": "In that case we should DCHECK in Serializer\u003cAllocatorT\u003e::ObjectSerializer::SerializeObject() that we are indeed not running into NEW_LO_SPACE objects.\n\nMaybe we can also do this for NEW_SPACE too. At least for the startup snapshot I\u0027m certain that we do not have anything in the new space.\n\nAlternatively, when we encounter new space objects in Serializer\u003cAllocatorT\u003e::ObjectSerializer::SerializeObject(), we simply change it into the corresponding old space.",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 53
+      },
+      "revId": "e49e569a038763d2e2307b2e1c5fd48331747ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
