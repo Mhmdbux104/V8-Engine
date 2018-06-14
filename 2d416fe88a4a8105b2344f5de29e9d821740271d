@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c2699b0f_10f1056a",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-14T14:10:46Z",
+      "side": 1,
+      "message": "I was thinking of CollectNonLocals as a read-only operation on the scope, that\u0027s why I was surprised. Maybe you can give it a better name or at least add a comment saying that it also mutates the scope (and perhaps that this function only exists for use by the debugger).",
+      "parentUuid": "0fd3dd90_0f25da0e",
+      "revId": "2d416fe88a4a8105b2344f5de29e9d821740271d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26873dab_aeb461ba",
         "filename": "src/debug/debug-scopes.cc",
         "patchSetId": 23
