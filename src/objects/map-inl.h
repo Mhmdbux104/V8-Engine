@@ -634,6 +634,10 @@ Object* Map::GetBackPointer() const {
   return GetIsolate()->heap()->undefined_value();
 }
 
+bool Map::ContainsAllocationSiteWeakNext() const {
+  return (this == GetHeap()->allocation_site_map());
+}
+
 Map* Map::ElementsTransitionMap() {
   DisallowHeapAllocation no_gc;
   return TransitionsAccessor(GetIsolate(), this, &no_gc)
