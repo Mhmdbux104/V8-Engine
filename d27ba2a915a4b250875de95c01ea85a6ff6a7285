@@ -16,6 +16,24 @@
       "revId": "d27ba2a915a4b250875de95c01ea85a6ff6a7285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4a73063_de0bf7da",
+        "filename": "tools/run-tests.py.vpython",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-06-14T08:09:13Z",
+      "side": 1,
+      "message": "I am not sure what our policy for copyright headers is, but it doesn\u0027t hurt, so I added it.",
+      "parentUuid": "8303bcb5_313824a2",
+      "revId": "d27ba2a915a4b250875de95c01ea85a6ff6a7285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
