@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b24b193_7b47fa8a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3322,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-14T09:17:07Z",
+      "side": 1,
+      "message": "Semantically, this should be a \"Uint32Matcher\", right? The input is an uint32, and we want to convert it to uintptr.\nTechnically, it does not make a difference on 32-bit systems (UintPtrMatcher is typedef\u0027ed to Uint32Matcher), but the code would be more clear IMO.",
+      "revId": "83864aa236e602a51e406fa73100d7df3672d4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
