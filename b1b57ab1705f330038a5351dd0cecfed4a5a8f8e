@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3a9976b0_c1bfefeb",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-14T09:18:03Z",
+      "side": 1,
+      "message": "No, if I move it down, I unfortunately cannot use it in the constructor :/",
+      "parentUuid": "612d3a42_7ee4e54e",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 8
+      },
+      "revId": "b1b57ab1705f330038a5351dd0cecfed4a5a8f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d97bba00_7ad07f10",
         "filename": "src/wasm/jump-table-assembler.h",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "b1b57ab1705f330038a5351dd0cecfed4a5a8f8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f0faae0_7a72184c",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-14T09:18:03Z",
+      "side": 1,
+      "message": "Yes, let\u0027s do this right away. I move it to \"jump-table-assembler.cc\" now.",
+      "parentUuid": "d97bba00_7ad07f10",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 6
+      },
+      "revId": "b1b57ab1705f330038a5351dd0cecfed4a5a8f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
