@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc1c84a9_6e18dd69",
+        "filename": "src/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-14T14:52:17Z",
+      "side": 0,
+      "message": "Why this change? I don\u0027t think this is correct. Also this seems to cause failures on the try jobs.",
+      "range": {
+        "startLine": 467,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 35
+      },
+      "revId": "1f0153b5ffd96dc94ae3ed23e07d963f137a1e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52bac381_1132f14b",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-14T14:52:17Z",
+      "side": 0,
+      "message": "I think we need to bring this back to not confuse the stack walker instead or marking the lazy compile stubs as a {kRuntimeStub}, we can always clean this up in a separate CL to not cram too many things into this one.",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 13
+      },
+      "revId": "1f0153b5ffd96dc94ae3ed23e07d963f137a1e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

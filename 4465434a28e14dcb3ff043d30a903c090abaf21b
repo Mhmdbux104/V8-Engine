@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d5fbe48_1a7a57f2",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2514,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-14T14:52:17Z",
+      "side": 1,
+      "message": "Likewise as for x64.",
+      "range": {
+        "startLine": 2514,
+        "startChar": 2,
+        "endLine": 2514,
+        "endChar": 14
+      },
+      "revId": "4465434a28e14dcb3ff043d30a903c090abaf21b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "308cf909_fc01d961",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2456,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-14T14:52:17Z",
+      "side": 1,
+      "message": "Can you elaborate on why this is passed on the stack instead of in the {r11} register directly? Is it due to instruction size? Might be worth to add a comment here (or somewhere else) with the reasoning.",
+      "range": {
+        "startLine": 2456,
+        "startChar": 2,
+        "endLine": 2456,
+        "endChar": 14
+      },
+      "revId": "4465434a28e14dcb3ff043d30a903c090abaf21b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
