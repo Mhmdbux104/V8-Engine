@@ -70,6 +70,24 @@
       "revId": "7f8d926f68324ace9262b79488e5d3b80956a7ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55c54226_609ed0aa",
+        "filename": "src/interface-descriptors.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-14T16:52:28Z",
+      "side": 1,
+      "message": "At first I did not like this idea, because we would have to include mutex.h in interface-descriptors.h. Then I realized that it\u0027s only used in interface-descriptors.cc, so now it\u0027s just a static variable in the cc file. That I like :)\nBut it still has to be a LazyMutex, otherwise we would have a static constructor and destructor, which is forbidden (see https://crrev.com/c/1101206).",
+      "parentUuid": "adc8f800_6500c493",
+      "revId": "7f8d926f68324ace9262b79488e5d3b80956a7ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
