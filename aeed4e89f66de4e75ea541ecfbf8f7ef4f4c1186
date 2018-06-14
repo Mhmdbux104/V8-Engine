@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17a8ee3f_3c669139",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 11928,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-14T13:56:21Z",
+      "side": 1,
+      "message": "UintPtrLessThan please to match TurboFan (see JSGenericLowering::LowerJSStackCheck). The stack limit is not a hard limit, so the off-by-one is OK.",
+      "range": {
+        "startLine": 11928,
+        "startChar": 33,
+        "endLine": 11928,
+        "endChar": 55
+      },
+      "revId": "aeed4e89f66de4e75ea541ecfbf8f7ef4f4c1186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48900bed_abbf0b5f",
+        "filename": "src/compiler/node-matchers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-14T13:56:21Z",
+      "side": 1,
+      "message": "Please address this immediatelly, for example with another template argument \ntemplate \u003cclass BinopMatcher, IrOpcode::Value compare_opcode\u003e.",
+      "range": {
+        "startLine": 756,
+        "startChar": 4,
+        "endLine": 757,
+        "endChar": 76
+      },
+      "revId": "aeed4e89f66de4e75ea541ecfbf8f7ef4f4c1186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
