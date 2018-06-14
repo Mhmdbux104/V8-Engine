@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e44b03c2_e3988fe6",
+        "filename": "test/mjsunit/array-constructor.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-14T15:42:18Z",
+      "side": 1,
+      "message": "Please rename the function to something like testContruction and rename n to elements_count and str to elements_str.",
+      "range": {
+        "startLine": 64,
+        "startChar": 9,
+        "endLine": 64,
+        "endChar": 32
+      },
+      "revId": "a321a879a42d48edf5a65433a6e4f60e37b9942e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63260fc4_fb0426ed",
+        "filename": "test/mjsunit/array-constructor.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-14T15:42:18Z",
+      "side": 1,
+      "message": "please put 1000 into a const variable called increment or so and use it in the loop too when incrementing j.",
+      "range": {
+        "startLine": 74,
+        "startChar": 36,
+        "endLine": 74,
+        "endChar": 40
+      },
+      "revId": "a321a879a42d48edf5a65433a6e4f60e37b9942e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d37730b_3b561637",
+        "filename": "test/mjsunit/array-constructor.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-14T15:42:18Z",
+      "side": 1,
+      "message": "I doubt that\u0027s true.",
+      "revId": "a321a879a42d48edf5a65433a6e4f60e37b9942e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
