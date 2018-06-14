@@ -404,6 +404,7 @@ class Map : public HeapObject {
 
   inline Map* ElementsTransitionMap();
 
+  inline bool ContainsAllocationSiteWeakNext() const;
   inline FixedArrayBase* GetInitialElements() const;
 
   // [raw_transitions]: Provides access to the transitions storage field.
