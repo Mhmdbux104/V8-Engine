@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "875abb10_b7fdc8e9",
+        "filename": "src/assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-14T10:43:14Z",
+      "side": 1,
+      "message": "nit: Lets also remove this part of the comment.",
+      "range": {
+        "startLine": 366,
+        "startChar": 64,
+        "endLine": 366,
+        "endChar": 76
+      },
+      "revId": "bc7be06a38d767b44ef8f645a1e0004d986a955b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34cd7f74_0d4389c6",
+        "filename": "src/assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-14T10:43:14Z",
+      "side": 1,
+      "message": "nit: Lets move it down 5 lines so that it is not sitting in the middle of the range-based predicates and that the range-based predicates remain on top.",
+      "range": {
+        "startLine": 431,
+        "startChar": 21,
+        "endLine": 431,
+        "endChar": 33
+      },
+      "revId": "bc7be06a38d767b44ef8f645a1e0004d986a955b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
