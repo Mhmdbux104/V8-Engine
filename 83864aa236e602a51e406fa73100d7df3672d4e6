@@ -16,6 +16,24 @@
       "revId": "83864aa236e602a51e406fa73100d7df3672d4e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "667fb2cf_afa74767",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3322,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-14T09:21:02Z",
+      "side": 1,
+      "message": "Wait, this code is executed on 64 bit only. Then I don\u0027t understand how this works at all :)\nDoes this ever match a uint32 on 64 bit? Or are we accidentally converting uint64 constants to uintptr?",
+      "parentUuid": "9b24b193_7b47fa8a",
+      "revId": "83864aa236e602a51e406fa73100d7df3672d4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
