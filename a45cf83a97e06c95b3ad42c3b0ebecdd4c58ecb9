@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afe8cc64_9659b69c",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-14T20:25:09Z",
+      "side": 1,
+      "message": "I\u0027m not fully convinced that the original DCHECK makes much sense.\nMaybe comparing against the two possible maps makes more sense here:\n\n  DCHECK(...-\u003emap() \u003d\u003d allocation_site_map || ...-\u003emap() \u003d\u003d slim_allocation_site_map());",
+      "revId": "a45cf83a97e06c95b3ad42c3b0ebecdd4c58ecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bc16a4d_23dbb4a4",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-14T20:25:09Z",
+      "side": 1,
+      "message": "How about skipping the template and directly accessing the constants (like the JSArrayBuffer::BodyDescriptor below).",
+      "revId": "a45cf83a97e06c95b3ad42c3b0ebecdd4c58ecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "572dc1e9_908aab98",
+        "filename": "src/objects/map.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-14T20:25:09Z",
+      "side": 1,
+      "message": "I prefer not modify Map in this case. Just push the check on AllocationSite.\nSomething like AllocationSite::IsFullAllocationSite()?",
+      "revId": "a45cf83a97e06c95b3ad42c3b0ebecdd4c58ecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
