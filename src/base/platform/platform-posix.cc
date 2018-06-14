@@ -142,6 +142,15 @@ void* Allocate(void* address, size_t size, OS::MemoryPermission access) {
   int flags = GetFlagsForMemoryPermission(access);
   void* result = mmap(address, size, prot, flags, kMmapFd, kMmapFdOffset);
   if (result == MAP_FAILED) return nullptr;
+#if defined(V8_USE_MADV_DONTFORK)
+  // Don't persistent the mapping across fork() calls. This is beneficial
+  // to Node.js processes that create child processes because they don't
+  // incur the performance penalty of cloning the heap when that memory is
+  // immediately discarded again when the fork calls execve().
+  // The return value is ignored because this is a performance optimization
+  // that does not otherwise change the observable behavior of the program.
+  USE(madvise(address, size, MADV_DONTFORK));
+#endif  // V8_USE_MADV_DONTFORK
   return result;
 }
 
