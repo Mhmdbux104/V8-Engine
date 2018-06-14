@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "ba31137a_4aeac041",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-14T16:52:40Z",
+      "side": 0,
+      "message": "What I just thought about on the way home: This debugging code should still be valid, we are still calling this builtin from the compile lazy stub and the frames should look the same, only the way we jump into the lazy compile stub changed. This will/would catch regressions similar to the ones in the stack walker. I vote for keeping this debugging code.",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 0
+      },
+      "revId": "1f0153b5ffd96dc94ae3ed23e07d963f137a1e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "52bac381_1132f14b",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 6
