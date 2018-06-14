@@ -34,6 +34,24 @@
       "revId": "83864aa236e602a51e406fa73100d7df3672d4e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29a7c6e0_e9840876",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3322,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-06-14T11:00:56Z",
+      "side": 1,
+      "message": "So, the UintPtrMatcher on 64 bit is a Uint64Matcher, which matches 32 and 64 bit integer constants and casts them to unsigned values (without sign extension from 32 to 64 bit). Which is the same as what the ChangeUint32ToUint64 would do.\nAFAIK the graph only has signed 32/64 bit constants to represent the desired bit patterns.",
+      "parentUuid": "667fb2cf_afa74767",
+      "revId": "83864aa236e602a51e406fa73100d7df3672d4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
