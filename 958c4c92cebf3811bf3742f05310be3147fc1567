@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9c54380b_0d855e52",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4033,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-14T09:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06e3001e_4976d5a4",
+      "revId": "958c4c92cebf3811bf3742f05310be3147fc1567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee9da57c_072475f1",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "0ae47a93_b19b8973",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4053,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-14T09:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee9da57c_072475f1",
+      "revId": "958c4c92cebf3811bf3742f05310be3147fc1567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "036f4678_ab90f94f",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2018-06-13T11:12:18Z",
       "side": 1,
       "message": "I\u0027d prefer if we split this into a separate helper that doesn\u0027t take a - possibly empty - allocation site TNode. Or just inline the code below.",
+      "revId": "958c4c92cebf3811bf3742f05310be3147fc1567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3798b371_e087d7ca",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4064,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-14T09:44:37Z",
+      "side": 1,
+      "message": "Unfortunately, inlining would require to add another version of GenerateDispatchToArrayStub().\n\nI added the AllocationSiteOverrideMode parameter instead like it was in the platform code.",
+      "parentUuid": "036f4678_ab90f94f",
       "revId": "958c4c92cebf3811bf3742f05310be3147fc1567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "9dae837f_c6dae559",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4071,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-14T09:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "267e0a4d_648e3d20",
+      "revId": "958c4c92cebf3811bf3742f05310be3147fc1567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfe5cd0d_9e281f3b",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 2
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "79f52d7c_a6e5dd7d",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4105,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-14T09:44:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bfe5cd0d_9e281f3b",
+      "revId": "958c4c92cebf3811bf3742f05310be3147fc1567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd425909_892f4f46",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2018-06-13T11:12:18Z",
       "side": 1,
       "message": "Nit: I don\u0027t think we need this intermediate step with TVARIABLEs - they can be implicitly used in place of TNodes (so this can be removed and the variable named elements_kind).",
+      "revId": "958c4c92cebf3811bf3742f05310be3147fc1567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c10a2f6_07ef4364",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4143,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-14T09:44:37Z",
+      "side": 1,
+      "message": "Replaced usage with var_elements_kind.value() (the implicit conversion from TVariable to TNode is no longer there).",
+      "parentUuid": "cd425909_892f4f46",
       "revId": "958c4c92cebf3811bf3742f05310be3147fc1567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
