@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5add0e91_cbc755f6",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3185,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-14T22:10:15Z",
+      "side": 1,
+      "message": "Personally, I would prefer to use the term \"digits\" rather than \"words\" throughout this CL, i.e. \"NewFromDigits\", \"DigitCount\", etc.\nDo you think that\u0027s too confusing? Is the term \"words\" significantly easier to understand?\n\nEither way, I like that this comment explains that both terms are synonyms!",
+      "range": {
+        "startLine": 3185,
+        "startChar": 23,
+        "endLine": 3185,
+        "endChar": 35
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2786d9ff_5bd5f552",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3195,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-14T22:10:15Z",
+      "side": 1,
+      "message": "nit: add \"was truncated or\"",
+      "range": {
+        "startLine": 3195,
+        "startChar": 72,
+        "endLine": 3195,
+        "endChar": 73
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd3ea2e5_896bc737",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3221,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-14T22:10:15Z",
+      "side": 1,
+      "message": "I find this name unintuitive, because it makes me think of writing words into the BigInt; but I realize that intuition is very subjective here. How about \"ToWordsArray\" to make it analogous to \"NewFromWords\"? (Or \"ToDigitsArray\"/\"NewFromDigits\" taking my other comment into account.)",
+      "range": {
+        "startLine": 3221,
+        "startChar": 7,
+        "endLine": 3221,
+        "endChar": 17
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e7b7ad9_61c679ff",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8081,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-14T22:10:15Z",
+      "side": 1,
+      "message": "nit: s/auto/i::Isolate*/ please.",
+      "range": {
+        "startLine": 8081,
+        "startChar": 2,
+        "endLine": 8081,
+        "endChar": 6
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae05891a_4a87ab8d",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2265,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-14T22:10:15Z",
+      "side": 1,
+      "message": "How about enforcing that words64_count must be \u003e\u003d 0? You can either use a size_t, or keep the int, document the requirement in v8.h, and here have:\n\n  if (words64_count \u003c 0) {\n    THROW_NEW_ERROR(isolate,\n                    NewRangeError(MessageTemplate::kBigIntTooBig), BigInt);\n  }\n  if (words64_count \u003d\u003d 0) return MutableBigInt::Zero(isolate);\n\n(\"kBigIntTooBig\" at first doesn\u0027t seem entirely accurate, but it\u0027s probably not worth introducing a new error message for this, and pretending that a \"\u003e\u003e\u003e 0\"-style signed-to-unsigned bitcast has happened is not unreasonable.)",
+      "range": {
+        "startLine": 2265,
+        "startChar": 20,
+        "endLine": 2265,
+        "endChar": 22
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27efee4f_2ac55f21",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2268,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-14T22:10:15Z",
+      "side": 1,
+      "message": "This is unsafe (signed multiplication overflow is C++ undefined behavior; the compiler could simply drop the check). Please use this check:\n\n  if (words64_count \u003e kMaxLength / (64 / kDigitBits)) {\n    THROW_NEW_ERROR(isolate,\n                    NewRangeError(MessageTemplate::kBigIntTooBig), BigInt);\n  }",
+      "range": {
+        "startLine": 2268,
+        "startChar": 2,
+        "endLine": 2268,
+        "endChar": 77
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e38dda8_0ca439cb",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2273,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-14T22:10:15Z",
+      "side": 1,
+      "message": "nit: {} around the \"then\" part please. (When *everything* is on one line like on 2269, that\u0027s fine; whenever you need more than one line, please use {}.)",
+      "range": {
+        "startLine": 2273,
+        "startChar": 4,
+        "endLine": 2273,
+        "endChar": 33
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "897366ab_7860b3e8",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-14T22:10:15Z",
+      "side": 1,
+      "message": "nit: {} please",
+      "range": {
+        "startLine": 2278,
+        "startChar": 6,
+        "endLine": 2278,
+        "endChar": 59
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3460b2c_c69df9fd",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2281,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-14T22:10:15Z",
+      "side": 1,
+      "message": "nit: unnecessary (the static_cast does this implicitly).",
+      "range": {
+        "startLine": 2281,
+        "startChar": 52,
+        "endLine": 2281,
+        "endChar": 66
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b45007db_7f300447",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-14T22:10:15Z",
+      "side": 1,
+      "message": "nit: unnecessary (the next line would crash anyway).\nIf you want to keep the check for documentation purposes, please make it a DCHECK_NE, and check all three parameters right here at the top of the function.",
+      "range": {
+        "startLine": 2298,
+        "startChar": 2,
+        "endLine": 2298,
+        "endChar": 30
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60c153ae_c48df851",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2303,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-14T22:10:15Z",
+      "side": 1,
+      "message": "see above.",
+      "range": {
+        "startLine": 2303,
+        "startChar": 2,
+        "endLine": 2303,
+        "endChar": 27
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cce75192_a0089d91",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28328,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-14T22:10:15Z",
+      "side": 1,
+      "message": "nit: \"Local\", \"TryCatch\", \"MaybeLocal\" should all work without \"v8::\" prefix.",
+      "range": {
+        "startLine": 28328,
+        "startChar": 4,
+        "endLine": 28328,
+        "endChar": 8
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "114ec0a5_832641be",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28329,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-14T22:10:15Z",
+      "side": 1,
+      "message": "0 (see other comment)",
+      "range": {
+        "startLine": 28329,
+        "startChar": 57,
+        "endLine": 28329,
+        "endChar": 59
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
