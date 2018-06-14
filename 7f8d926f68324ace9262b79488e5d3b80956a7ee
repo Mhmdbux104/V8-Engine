@@ -52,6 +52,24 @@
       "revId": "7f8d926f68324ace9262b79488e5d3b80956a7ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adc8f800_6500c493",
+        "filename": "src/interface-descriptors.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-14T14:25:37Z",
+      "side": 1,
+      "message": "LazyMutex actually uses a LazyInstance.",
+      "parentUuid": "430db9e3_14ca8698",
+      "revId": "7f8d926f68324ace9262b79488e5d3b80956a7ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
