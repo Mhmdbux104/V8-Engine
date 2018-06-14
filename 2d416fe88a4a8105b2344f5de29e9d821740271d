@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0fd3dd90_0f25da0e",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-06-14T08:05:25Z",
+      "side": 1,
+      "message": "I can drop it. As you prefer. I added this to match regular scope analysis (DeclarationScope::Analyze) since CollectNonLocals is basically a partial scope analysis step. To do this correctly you\u0027d need to hoist. E.g., without this kind of hoisting, the last \u0027a\u0027 in\n\nassertEquals(\u0027function\u0027, typeof (function() {\n    return eval(\u0027with ({a: 1}) { function a() {} }; a\u0027)\n})());\n\ndoes not resolve to the matching function. If it doesn\u0027t, we\u0027ll think it\u0027s a free variable. However, that will just indicate that it will be available in the outer scope. Which will be the case because the eval already ran by the time we are in the debugger and the variable will already be in the eval scope ...",
+      "parentUuid": "76e2a584_d2ccc2e4",
+      "revId": "2d416fe88a4a8105b2344f5de29e9d821740271d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26873dab_aeb461ba",
         "filename": "src/debug/debug-scopes.cc",
         "patchSetId": 23
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-13T16:48:08Z",
       "side": 1,
       "message": "Why does this depend on IsInnerScope()?",
+      "revId": "2d416fe88a4a8105b2344f5de29e9d821740271d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a39c9c4f_665ae08d",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-06-14T08:05:25Z",
+      "side": 1,
+      "message": "If we\u0027re in an inner scope we can set more than just module and context variables in the module scope. You can also set stack locals. (e.g., DebugEvaluate in module scope.)",
+      "parentUuid": "26873dab_aeb461ba",
       "revId": "2d416fe88a4a8105b2344f5de29e9d821740271d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "2d416fe88a4a8105b2344f5de29e9d821740271d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3ed216c_2337c2f0",
+        "filename": "src/debug/debug-scopes.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-06-14T08:05:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d7d4b61f_890ac925",
+      "revId": "2d416fe88a4a8105b2344f5de29e9d821740271d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
