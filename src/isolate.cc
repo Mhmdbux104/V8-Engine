@@ -1179,6 +1179,8 @@ Object* Isolate::Throw(Object* exception, MessageLocation* location) {
                Script::GetColumnNumber(script, location->start_pos()),
                Script::GetLineNumber(script, location->end_pos()) + 1,
                Script::GetColumnNumber(script, location->end_pos()));
+        // Make sure to update the exception pointer in case it moved.
+        exception = *exception_handle;
       } else {
         printf(", line %d\n", script->GetLineNumber(location->start_pos()) + 1);
       }
