@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de4b67ae_f53341c1",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-14T15:25:54Z",
+      "side": 1,
+      "message": "be",
+      "range": {
+        "startLine": 427,
+        "startChar": 25,
+        "endLine": 427,
+        "endChar": 29
+      },
+      "revId": "338592f0cb5d7559fb510073d5336b70e8649fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
