@@ -1951,10 +1951,45 @@ void MarkCompactCollector::ProcessWeakCollections() {
                               &page_parallel_job_semaphore_);
   size_t elements = 0;
 
+  static const int kSmallCollectionSize = 32;
+  MarkingWorklist::ConcurrentMarkingWorklist small_collections;
+
   // Split EphemeronHashTables into chunks such that we can divide work more
   // equally between tasks
   weak_objects_.ephemeron_hash_tables.Iterate([&](EphemeronHashTable* table) {
     int capacity = table->Capacity();
+
+    // Traverse small collections in the main thread
+    if (capacity <= kSmallCollectionSize || !FLAG_parallel_ephemeron_visiting) {
+      for (int i = 0; i < capacity; i++) {
+        HeapObject* key = HeapObject::cast(table->KeyAt(i));
+        if (non_atomic_marking_state()->IsBlackOrGrey(key)) {
+          Object** key_slot =
+              table->RawFieldOfElementAt(EphemeronHashTable::EntryToIndex(i));
+          RecordSlot(table, key_slot, key);
+          Object** value_slot = table->RawFieldOfElementAt(
+              EphemeronHashTable::EntryToValueIndex(i));
+          Object* value_obj = *value_slot;
+
+          if (value_obj->IsHeapObject()) {
+            HeapObject* value = HeapObject::cast(value_obj);
+            RecordSlot(table, value_slot, value);
+
+            if (non_atomic_marking_state()->WhiteToGrey(value)) {
+              marking_worklist_.Push(value);
+
+              if (V8_UNLIKELY(FLAG_track_retaining_path)) {
+                heap()->AddEphemeronRetainer(key, value);
+                heap()->AddRetainer(table, value);
+              }
+            }
+          }
+        }
+      }
+
+      return;
+    }
+
     int chunks = (capacity + kEphemeronChunkSize - 1) / kEphemeronChunkSize;
     elements += static_cast<size_t>(capacity);
 
@@ -1963,6 +1998,9 @@ void MarkCompactCollector::ProcessWeakCollections() {
           new EphemeronHashTableMarkingItem(table, i * kEphemeronChunkSize));
     }
   });
+
+  // Without any elements don't even try to run any task
+  if (elements == 0) return;
 
   int num_tasks = NumberOfParallelEphemeronVisitingTasks(elements);
   for (int i = 0; i < num_tasks; i++) {
@@ -1975,8 +2013,9 @@ void MarkCompactCollector::ProcessWeakCollections() {
 
 int MarkCompactCollector::NumberOfParallelEphemeronVisitingTasks(
     size_t elements) {
-  DCHECK_GE(elements, 0);
-  if (!FLAG_parallel_ephemeron_visiting || elements == 0) return 1;
+  DCHECK(FLAG_parallel_ephemeron_visiting);
+  DCHECK_GT(elements, 0);
+
   size_t chunks = (elements + kEphemeronChunkSize - 1) / kEphemeronChunkSize;
   const size_t kMaxNumTasks =
       MarkingWorklist::ConcurrentMarkingWorklist::kMaxNumTasks;
