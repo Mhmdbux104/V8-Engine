@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a560e6f9_e155064e",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2345,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-06-15T14:13:33Z",
+      "side": 1,
+      "message": "Please move the nullptr test into the Verify method. The gating test should be co-located with the code relying on it. Right now, it\u0027s a bit fragile (although you wouldn\u0027t want to call it anywhere else, if you did and jump_opt were null, it would crash).",
+      "range": {
+        "startLine": 2345,
+        "startChar": 15,
+        "endLine": 2345,
+        "endChar": 16
+      },
+      "revId": "25d9a1d6ec2aef6b05b3b25a4d82beb7ec67363c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
