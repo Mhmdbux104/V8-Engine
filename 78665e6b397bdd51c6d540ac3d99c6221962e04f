@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "aff26ee5_427fb462",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3185,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-15T22:46:01Z",
+      "side": 1,
+      "message": "OK, I\u0027m fine with sticking with \"words\".",
+      "parentUuid": "bb9faa5a_b2945aea",
+      "range": {
+        "startLine": 3185,
+        "startChar": 23,
+        "endLine": 3185,
+        "endChar": 35
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2786d9ff_5bd5f552",
         "filename": "include/v8.h",
         "patchSetId": 3
@@ -212,6 +236,30 @@
       "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fec183d_bfa809cc",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3221,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-15T22:46:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b5610e8f_570199cb",
+      "range": {
+        "startLine": 3221,
+        "startChar": 7,
+        "endLine": 3221,
+        "endChar": 17
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -544,6 +592,30 @@
     },
     {
       "key": {
+        "uuid": "8356d108_7f49da92",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-15T22:46:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5219f63a_de01a441",
+      "range": {
+        "startLine": 2298,
+        "startChar": 2,
+        "endLine": 2298,
+        "endChar": 30
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60c153ae_c48df851",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 3
@@ -635,6 +707,30 @@
       "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef7b8edf_9d8c496a",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28328,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-15T22:46:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "14b8843a_19e66f8d",
+      "range": {
+        "startLine": 28328,
+        "startChar": 4,
+        "endLine": 28328,
+        "endChar": 8
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
