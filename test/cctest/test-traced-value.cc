@@ -35,6 +35,16 @@ TEST(NoDotPathExpansion) {
       json);
 }
 
+TEST(CreateArray) {
+  auto value = TracedValue::CreateArray();
+  value->AppendInteger(1);
+  value->AppendString("foo");
+  value->AppendNull();
+  std::string json;
+  value->AppendAsTraceFormat(&json);
+  CHECK_EQ("[1,\"foo\",null]", json);
+}
+
 TEST(Hierarchy) {
   auto value = TracedValue::Create();
   value->SetInteger("i0", 2014);
@@ -56,6 +66,7 @@ TEST(Hierarchy) {
   value->EndDictionary();
   value->EndArray();
   value->SetString("s0", "foo");
+  value->SetNull("n0");
 
   value->BeginArray("arr1");
   value->BeginDictionary();
@@ -64,6 +75,7 @@ TEST(Hierarchy) {
   value->EndArray();
   value->BeginDictionary();
   value->EndDictionary();
+  value->AppendNull();
   value->EndArray();
 
   std::string json;
@@ -71,7 +83,7 @@ TEST(Hierarchy) {
   CHECK_EQ(
       "{\"i0\":2014,\"dict1\":{\"i1\":2014,\"dict2\":{\"b2\":false},"
       "\"s1\":\"foo\"},\"d0\":0,\"d1\":10.5,\"b0\":true,\"a1\":[1,true,{\"i2\":"
-      "3}],\"s0\":\"foo\",\"arr1\":[{},[],{}]}",
+      "3}],\"s0\":\"foo\",\"n0\":null,\"arr1\":[{},[],{},null]}",
       json);
 }
 
