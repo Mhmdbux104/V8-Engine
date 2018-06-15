@@ -69,6 +69,30 @@
       "revId": "e49e569a038763d2e2307b2e1c5fd48331747ad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "316e9ddd_a743bb67",
+        "filename": "src/snapshot/serializer-common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-06-15T11:45:21Z",
+      "side": 1,
+      "message": "Cool. I decided to add a DCHECK for now and will do the re-routing to old space/regular lo space in a follow-up cl.",
+      "parentUuid": "6c22c894_f17569d2",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 53
+      },
+      "revId": "e49e569a038763d2e2307b2e1c5fd48331747ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
