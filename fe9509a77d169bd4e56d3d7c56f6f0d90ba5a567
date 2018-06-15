@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8873490_441713aa",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-15T08:51:08Z",
+      "side": 1,
+      "message": "The conditional is unnecesary:\ndeclarations()-\u003eDeclareMacro(generated_name, signature, decl-\u003eop);",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 62
+      },
+      "revId": "fe9509a77d169bd4e56d3d7c56f6f0d90ba5a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1763791f_5b89004a",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-15T08:51:08Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 156,
+        "startChar": 6,
+        "endLine": 157,
+        "endChar": 62
+      },
+      "revId": "fe9509a77d169bd4e56d3d7c56f6f0d90ba5a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09b63a86_bea2a135",
+        "filename": "src/torque/file-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-15T08:51:08Z",
+      "side": 1,
+      "message": "Ideally, this check would be part of IsCompatibleSignature.",
+      "range": {
+        "startLine": 42,
+        "startChar": 11,
+        "endLine": 42,
+        "endChar": 67
+      },
+      "revId": "fe9509a77d169bd4e56d3d7c56f6f0d90ba5a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "512c1a7a_cc3ab5e5",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-15T08:51:08Z",
+      "side": 1,
+      "message": "Is it always a macro here?",
+      "range": {
+        "startLine": 1355,
+        "startChar": 51,
+        "endLine": 1355,
+        "endChar": 56
+      },
+      "revId": "fe9509a77d169bd4e56d3d7c56f6f0d90ba5a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7670515_0016895e",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-15T08:51:08Z",
+      "side": 1,
+      "message": "Is this still necessary?",
+      "range": {
+        "startLine": 1529,
+        "startChar": 0,
+        "endLine": 1536,
+        "endChar": 3
+      },
+      "revId": "fe9509a77d169bd4e56d3d7c56f6f0d90ba5a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
