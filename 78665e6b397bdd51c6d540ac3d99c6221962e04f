@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "01aceab6_f65b3fe2",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3185,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2018-06-15T10:36:39Z",
+      "side": 1,
+      "message": "I personally find \"words\" being more obvious. \"digits\" implies that each element is a single digit to me.\n\nOr maybe `NewFromBytes` would be more obvious? It could introduce a slightly bit more overhead though but I doubt if it matters?",
+      "parentUuid": "5add0e91_cbc755f6",
+      "range": {
+        "startLine": 3185,
+        "startChar": 23,
+        "endLine": 3185,
+        "endChar": 35
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2786d9ff_5bd5f552",
         "filename": "include/v8.h",
         "patchSetId": 3
