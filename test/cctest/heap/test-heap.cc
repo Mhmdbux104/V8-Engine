@@ -3489,13 +3489,29 @@ TEST(DisableInlineAllocation) {
 static int AllocationSitesCount(Heap* heap) {
   int count = 0;
   for (Object* site = heap->allocation_sites_list();
-       !(site->IsUndefined(heap->isolate()));
-       site = AllocationSite::cast(site)->weak_next()) {
+       !(site->IsUndefined(heap->isolate()));) {
+    AllocationSite* cur = AllocationSite::cast(site);
+    CHECK_EQ(cur->ContainsWeakNext(), true);
+    site = cur->weak_next();
     count++;
   }
   return count;
 }
 
+static int AllocationSiteCountSlimSites(Heap* heap) {
+  int count = 0;
+  // The allocation site at the head of the list is the most recent allocation
+  AllocationSite* top = AllocationSite::cast(heap->allocation_sites_list());
+  if (top->IsUndefined(heap->isolate())) return -1;
+  for (Object* site = top->nested_site();
+       site && !(site->IsUndefined(heap->isolate()));) {
+    AllocationSite* cur = AllocationSite::cast(site);
+    CHECK_EQ(cur->ContainsWeakNext(), false);
+    site = cur->nested_site();
+    count++;
+  }
+  return count;
+}
 
 TEST(EnsureAllocationSiteDependentCodesProcessed) {
   if (FLAG_always_opt || !FLAG_opt) return;
@@ -3574,22 +3590,33 @@ TEST(AllocationSiteCreation) {
 
   int prev_count = 0;
   int count = 0;
+  int fat_alloc_sites = 0;
+  int slim_alloc_sites = 0;
 
   // Array literals.
   prev_count = AllocationSitesCount(heap);
   CompileRun("(function f1() { return []; })()");
   count = AllocationSitesCount(heap);
-  CHECK_EQ(1, count - prev_count);
+  fat_alloc_sites = count - prev_count;
+  slim_alloc_sites = AllocationSiteCountSlimSites(heap);
+  CHECK_EQ(1, fat_alloc_sites);
+  CHECK_EQ(0, slim_alloc_sites);
 
   prev_count = count;
   CompileRun("(function f2() { return [1, 2]; })()");
   count = AllocationSitesCount(heap);
-  CHECK_EQ(1, count - prev_count);
+  fat_alloc_sites = count - prev_count;
+  slim_alloc_sites = AllocationSiteCountSlimSites(heap);
+  CHECK_EQ(1, fat_alloc_sites);
+  CHECK_EQ(0, slim_alloc_sites);
 
   prev_count = count;
   CompileRun("(function f3() { return [[1], [2]]; })()");
   count = AllocationSitesCount(heap);
-  CHECK_EQ(3, count - prev_count);
+  fat_alloc_sites = count - prev_count;
+  slim_alloc_sites = AllocationSiteCountSlimSites(heap);
+  CHECK_EQ(1, fat_alloc_sites);
+  CHECK_EQ(2, slim_alloc_sites);
 
   prev_count = count;
   CompileRun(
@@ -3598,7 +3625,10 @@ TEST(AllocationSiteCreation) {
       "], 1.5, [2.1, 2.2], 3];"
       "})()");
   count = AllocationSitesCount(heap);
-  CHECK_EQ(3, count - prev_count);
+  fat_alloc_sites = count - prev_count;
+  slim_alloc_sites = AllocationSiteCountSlimSites(heap);
+  CHECK_EQ(1, fat_alloc_sites);
+  CHECK_EQ(2, slim_alloc_sites);
 
   // Object literals have lazy AllocationSites
   prev_count = AllocationSitesCount(heap);
@@ -3620,7 +3650,10 @@ TEST(AllocationSiteCreation) {
   prev_count = AllocationSitesCount(heap);
   CompileRun("f6(); ");
   count = AllocationSitesCount(heap);
-  CHECK_EQ(1, count - prev_count);
+  fat_alloc_sites = count - prev_count;
+  slim_alloc_sites = AllocationSiteCountSlimSites(heap);
+  CHECK_EQ(1, fat_alloc_sites);
+  CHECK_EQ(0, slim_alloc_sites);
 
   prev_count = AllocationSitesCount(heap);
   CompileRun("function f7() { return {a:1, b:2}; }; f7(); ");
@@ -3629,7 +3662,10 @@ TEST(AllocationSiteCreation) {
   prev_count = AllocationSitesCount(heap);
   CompileRun("f7(); ");
   count = AllocationSitesCount(heap);
-  CHECK_EQ(1, count - prev_count);
+  fat_alloc_sites = count - prev_count;
+  slim_alloc_sites = AllocationSiteCountSlimSites(heap);
+  CHECK_EQ(1, fat_alloc_sites);
+  CHECK_EQ(0, slim_alloc_sites);
 
   prev_count = AllocationSitesCount(heap);
   CompileRun(
@@ -3641,7 +3677,10 @@ TEST(AllocationSiteCreation) {
   prev_count = AllocationSitesCount(heap);
   CompileRun("f8(); ");
   count = AllocationSitesCount(heap);
-  CHECK_EQ(6, count - prev_count);
+  fat_alloc_sites = count - prev_count;
+  slim_alloc_sites = AllocationSiteCountSlimSites(heap);
+  CHECK_EQ(1, fat_alloc_sites);
+  CHECK_EQ(5, slim_alloc_sites);
 
   // We currently eagerly create allocation sites if there are sub-arrays.
   prev_count = AllocationSitesCount(heap);
@@ -3650,7 +3689,10 @@ TEST(AllocationSiteCreation) {
       "return {a:[1, 2, 3], b:{ a:2, c:{ d:{f:[]} } }}; "
       "}; f9(); ");
   count = AllocationSitesCount(heap);
-  CHECK_EQ(6, count - prev_count);
+  fat_alloc_sites = count - prev_count;
+  slim_alloc_sites = AllocationSiteCountSlimSites(heap);
+  CHECK_EQ(1, fat_alloc_sites);
+  CHECK_EQ(5, slim_alloc_sites);
   prev_count = AllocationSitesCount(heap);
   CompileRun("f9(); ");
   count = AllocationSitesCount(heap);
