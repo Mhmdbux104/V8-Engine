@@ -25,6 +25,18 @@ Signature FileVisitor::MakeSignature(const CallableNodeSignature* signature) {
   return result;
 }
 
+namespace {
+
+void PrintMacroSignatures(std::stringstream& s,
+                          const std::vector<Macro*>& macros) {
+  for (Macro* m : macros) {
+    s << "\n    (" << m->signature().parameter_types << ") => "
+      << m->signature().return_type;
+  }
+}
+
+}  // namespace
+
 Callable* FileVisitor::LookupCall(const std::string& name,
                                   const TypeVector& parameter_types) {
   Callable* result = nullptr;
@@ -35,10 +47,13 @@ Callable* FileVisitor::LookupCall(const std::string& name,
     result = RuntimeFunction::cast(declarable);
   } else if (declarable->IsMacroList()) {
     std::vector<Macro*> candidates;
+    std::vector<Macro*> macros_with_same_name;
     for (Macro* m : MacroList::cast(declarable)->list()) {
       if (IsCompatibleSignature(m->signature().parameter_types,
                                 parameter_types)) {
         candidates.push_back(m);
+      } else if (m->name() == name) {
+        macros_with_same_name.push_back(m);
       }
     }
 
@@ -56,18 +71,25 @@ Callable* FileVisitor::LookupCall(const std::string& name,
           std::stringstream s;
           s << "ambiguous macro \"" << name << "\" with types ("
             << parameter_types << "), candidates:";
-          for (Macro* m : candidates) {
-            s << "\n    (" << m->signature().parameter_types << ") => "
-              << m->signature().return_type;
-          }
+          PrintMacroSignatures(s, candidates);
           ReportError(s.str());
         }
       }
       return best;
     }
-    std::stringstream stream;
-    stream << "cannot find macro with name \"" << name << "\"";
-    ReportError(stream.str());
+
+    if (macros_with_same_name.empty()) {
+      std::stringstream stream;
+      stream << "cannot find macro with name \"" << name << "\"";
+      ReportError(stream.str());
+    } else {
+      std::stringstream stream;
+      stream << "cannot find macro with name \"" << name
+             << "\" and parameter type(s) (" << parameter_types
+             << "), candidates are:";
+      PrintMacroSignatures(stream, macros_with_same_name);
+      ReportError(stream.str());
+    }
   } else {
     std::stringstream stream;
     stream << "can't call " << declarable->type_name() << " " << name
