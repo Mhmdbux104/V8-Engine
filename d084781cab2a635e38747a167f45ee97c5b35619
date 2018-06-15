@@ -16,6 +16,24 @@
       "revId": "d084781cab2a635e38747a167f45ee97c5b35619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e782d610_39d7eee5",
+        "filename": "src/compiler/js-graph.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-06-15T12:38:37Z",
+      "side": 1,
+      "message": "I don\u0027t think of this interface as unsafe, as long as the Object* is valid on entry this should be perfectly fine?",
+      "parentUuid": "5a4d5f78_a105650d",
+      "revId": "d084781cab2a635e38747a167f45ee97c5b35619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
