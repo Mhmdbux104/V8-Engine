@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5591d35d_9f7493e0",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-15T22:11:58Z",
+      "side": 1,
+      "message": "Is it an option to limit category names to ASCII? That would make the implementation quite a bit simpler imo, and avoid the performance cliff for two-byte strings.",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11ad109e_107833b1",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-15T22:11:58Z",
+      "side": 1,
+      "message": "I don\u0027t think this is true. One-byte means Latin1 charset. Non-ASCII Latin1 characters need to be converted into Utf8. Then again, all we need are a distinct const char*, regardless of whether the encoding of the content makes sense. Can we add a comment for this?",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
