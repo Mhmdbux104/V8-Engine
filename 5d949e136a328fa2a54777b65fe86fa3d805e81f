@@ -16,6 +16,24 @@
       "revId": "5d949e136a328fa2a54777b65fe86fa3d805e81f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aedda012_d9660695",
+        "filename": "src/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-06-15T09:21:58Z",
+      "side": 1,
+      "message": "I ran the formatter on both files afterwards and just realized that the formatter \"unfolded\" the \"constant index macros\" used for accesing the sort state (around line 180)",
+      "parentUuid": "30b164ed_40e0bf3e",
+      "revId": "5d949e136a328fa2a54777b65fe86fa3d805e81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
