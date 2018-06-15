@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "15b2a691_73a70de6",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1289798
+      },
+      "writtenOn": "2018-06-15T22:34:15Z",
+      "side": 1,
+      "message": "That would be easiest, for sure, and would be easily enforceable for Node.js\u0027 use of this... it could make things a bit difficult if this were ever exposed to end users.\n\nEven still, I think we\u0027d still need this to support non-ASCII data arguments, which are far more likely and more difficult to enforce.",
+      "parentUuid": "5591d35d_9f7493e0",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11ad109e_107833b1",
         "filename": "src/builtins/builtins-trace.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-06-15T22:11:58Z",
       "side": 1,
       "message": "I don\u0027t think this is true. One-byte means Latin1 charset. Non-ASCII Latin1 characters need to be converted into Utf8. Then again, all we need are a distinct const char*, regardless of whether the encoding of the content makes sense. Can we add a comment for this?",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f78f5820_450d3195",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1289798
+      },
+      "writtenOn": "2018-06-15T22:34:15Z",
+      "side": 1,
+      "message": "This part is definitely something I was unsure about and the docs / existing code aren\u0027t super clear. The specific encoding should be irrelevant here, thankfully.",
+      "parentUuid": "11ad109e_107833b1",
       "range": {
         "startLine": 25,
         "startChar": 8,
