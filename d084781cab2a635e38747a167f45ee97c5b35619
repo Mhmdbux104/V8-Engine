@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a4d5f78_a105650d",
+        "filename": "src/compiler/js-graph.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-15T12:12:50Z",
+      "side": 1,
+      "message": "To be honest, I do not like exposing inherently unsafe interfaces. Could you make the caller create the handles immediately from the raw pointers?",
+      "revId": "d084781cab2a635e38747a167f45ee97c5b35619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
