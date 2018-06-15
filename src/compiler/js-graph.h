@@ -54,6 +54,7 @@ class V8_EXPORT_PRIVATE JSGraph : public MachineGraph {
   // Accesses the heap to inspect the object and determine whether one of the
   // canonicalized globals or a number constant should be returned.
   Node* Constant(Handle<Object> value);
+  Node* Constant(Object* value);
 
   // Creates a NumberConstant node, usually canonicalized.
   Node* Constant(double value);
