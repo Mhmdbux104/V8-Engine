@@ -34,6 +34,24 @@
       "revId": "d084781cab2a635e38747a167f45ee97c5b35619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a658e25b_c1b9b5da",
+        "filename": "src/compiler/js-graph.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-15T12:49:44Z",
+      "side": 1,
+      "message": "It does encourage the caller to keep around raw pointers.",
+      "parentUuid": "e782d610_39d7eee5",
+      "revId": "d084781cab2a635e38747a167f45ee97c5b35619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
