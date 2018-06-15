@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1ad1d6c7_db963164",
+        "filename": "src/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-15T11:05:10Z",
+      "side": 1,
+      "message": "Nit: x -\u003e hash_code",
+      "range": {
+        "startLine": 84,
+        "startChar": 28,
+        "endLine": 84,
+        "endChar": 29
+      },
+      "revId": "41ba742f824c36141e9718f92b16c93e412d3bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8bcc649a_a69a7692",
         "filename": "src/assembler.h",
         "patchSetId": 1
@@ -25,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "4e72a8d1_5ae84238",
+        "filename": "src/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-15T11:05:10Z",
+      "side": 1,
+      "message": "Or even better just here:\n\nsize_t hash_code_ \u003d 0u;",
+      "parentUuid": "8bcc649a_a69a7692",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 19
+      },
+      "revId": "41ba742f824c36141e9718f92b16c93e412d3bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e81bc2f_13920e84",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 1
@@ -36,6 +83,53 @@
       "writtenOn": "2018-06-15T07:31:11Z",
       "side": 1,
       "message": "Perhaps break this into a separate method like \u0027VerifyGeneratedCodeIsIdempotent\u0027.\nAlso, these checks should only be performed in debug builds.",
+      "range": {
+        "startLine": 2340,
+        "startChar": 16,
+        "endLine": 2340,
+        "endChar": 27
+      },
+      "revId": "41ba742f824c36141e9718f92b16c93e412d3bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e93adbc_379da2d3",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2340,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-15T11:05:10Z",
+      "side": 1,
+      "message": "is always the same \u003d\u003e has the same hash",
+      "range": {
+        "startLine": 2340,
+        "startChar": 37,
+        "endLine": 2340,
+        "endChar": 55
+      },
+      "revId": "41ba742f824c36141e9718f92b16c93e412d3bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d81fb78d_e28c2539",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2340,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-15T11:05:10Z",
+      "side": 1,
+      "message": "Danno, why only debug builds? This should be only snapshot time thing, so it would not be extra work. Also, it is probably very cheap (relative to the register allocation that runs just before).",
+      "parentUuid": "0e81bc2f_13920e84",
       "range": {
         "startLine": 2340,
         "startChar": 16,
