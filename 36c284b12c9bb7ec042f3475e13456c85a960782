@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "bd9e239d_84dbefe4",
+        "filename": "src/compilation-cache.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-06-15T10:43:50Z",
+      "side": 1,
+      "message": "nit: inconsistent - and _",
+      "range": {
+        "startLine": 290,
+        "startChar": 22,
+        "endLine": 290,
+        "endChar": 23
+      },
+      "revId": "36c284b12c9bb7ec042f3475e13456c85a960782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8160631a_844ebe5a",
         "filename": "src/compilation-cache.cc",
         "patchSetId": 2
@@ -36,6 +59,29 @@
     },
     {
       "key": {
+        "uuid": "8678281b_00a9f5a9",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-06-15T10:43:50Z",
+      "side": 1,
+      "message": "For minimally better encapsulation, this could be wrapped up in a static Script method, e.g. Script::ReserveNewScriptId or similar",
+      "range": {
+        "startLine": 976,
+        "startChar": 43,
+        "endLine": 976,
+        "endChar": 74
+      },
+      "revId": "36c284b12c9bb7ec042f3475e13456c85a960782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b43b9bb7_308768be",
         "filename": "src/heap/factory.cc",
         "patchSetId": 2
@@ -64,6 +110,29 @@
       "writtenOn": "2018-06-12T17:43:47Z",
       "side": 1,
       "message": "Why not have set_script_id similar to all the other setters instead of changing the constructor here?",
+      "revId": "36c284b12c9bb7ec042f3475e13456c85a960782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8099ff37_8c7892fb",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-06-15T10:43:50Z",
+      "side": 1,
+      "message": "maybe DCHECK(script_id_ \u003d\u003d -1 || script_id_ \u003d\u003d script-\u003eid())",
+      "range": {
+        "startLine": 212,
+        "startChar": 4,
+        "endLine": 212,
+        "endChar": 30
+      },
       "revId": "36c284b12c9bb7ec042f3475e13456c85a960782",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
