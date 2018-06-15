@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "bb9faa5a_b2945aea",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3185,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-15T11:38:05Z",
+      "side": 1,
+      "message": "I think `NewFromBytes` would imply using an `uint8_t*` here? We could do that, like the other libraries do, but it’s also something that’s easily enough implemented on top of this, I think.\n\nI can see how `digits` makes sense, but I agree with Joyee that the intuition doesn’t quite match for the current implemtation, because the digits our brains are usually dealing with are on a completely different scale…",
+      "parentUuid": "01aceab6_f65b3fe2",
+      "range": {
+        "startLine": 3185,
+        "startChar": 23,
+        "endLine": 3185,
+        "endChar": 35
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2786d9ff_5bd5f552",
         "filename": "include/v8.h",
         "patchSetId": 3
@@ -93,6 +117,30 @@
       "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89ada6b3_4b8773b1",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3195,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-15T11:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2786d9ff_5bd5f552",
+      "range": {
+        "startLine": 3195,
+        "startChar": 72,
+        "endLine": 3195,
+        "endChar": 73
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -143,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "b5610e8f_570199cb",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3221,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-15T11:38:05Z",
+      "side": 1,
+      "message": "Switched to `ToWordsArray`\n\n\u003e WriteWords sounds a bit too close to String methods imo.\n\nFwiw, I started out with `ReadWords`, but chose this naming precisely because of the similarity to the String methods :)",
+      "parentUuid": "e5b30fce_a69fa0ab",
+      "range": {
+        "startLine": 3221,
+        "startChar": 7,
+        "endLine": 3221,
+        "endChar": 17
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e7b7ad9_61c679ff",
         "filename": "src/api.cc",
         "patchSetId": 3
@@ -163,6 +235,30 @@
       "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "def80c8f_dadc3df1",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8081,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-15T11:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e7b7ad9_61c679ff",
+      "range": {
+        "startLine": 8081,
+        "startChar": 2,
+        "endLine": 8081,
+        "endChar": 6
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "18740f0a_fb75324b",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2265,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-15T11:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae05891a_4a87ab8d",
+      "range": {
+        "startLine": 2265,
+        "startChar": 20,
+        "endLine": 2265,
+        "endChar": 22
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27efee4f_2ac55f21",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 3
@@ -209,6 +329,30 @@
       "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89a36427_72a2c39f",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2268,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-15T11:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27efee4f_2ac55f21",
+      "range": {
+        "startLine": 2268,
+        "startChar": 2,
+        "endLine": 2268,
+        "endChar": 77
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -235,6 +379,30 @@
     },
     {
       "key": {
+        "uuid": "df21bdcf_01657ff5",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2273,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-15T11:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e38dda8_0ca439cb",
+      "range": {
+        "startLine": 2273,
+        "startChar": 4,
+        "endLine": 2273,
+        "endChar": 33
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "897366ab_7860b3e8",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 3
@@ -255,6 +423,30 @@
       "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5899398d_2774dd7d",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-15T11:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "897366ab_7860b3e8",
+      "range": {
+        "startLine": 2278,
+        "startChar": 6,
+        "endLine": 2278,
+        "endChar": 59
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -281,6 +473,30 @@
     },
     {
       "key": {
+        "uuid": "ecd149b1_385627d5",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2281,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-15T11:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3460b2c_c69df9fd",
+      "range": {
+        "startLine": 2281,
+        "startChar": 52,
+        "endLine": 2281,
+        "endChar": 66
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b45007db_7f300447",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 3
@@ -292,6 +508,30 @@
       "writtenOn": "2018-06-14T22:10:15Z",
       "side": 1,
       "message": "nit: unnecessary (the next line would crash anyway).\nIf you want to keep the check for documentation purposes, please make it a DCHECK_NE, and check all three parameters right here at the top of the function.",
+      "range": {
+        "startLine": 2298,
+        "startChar": 2,
+        "endLine": 2298,
+        "endChar": 30
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5219f63a_de01a441",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-15T11:38:05Z",
+      "side": 1,
+      "message": "\u003e check all three parameters right here at the top of the function.\n\nI don’t think we should be making the assumption that `words !\u003d nullptr` if `*words64_count \u003d\u003d 0`.  Done, apart from that",
+      "parentUuid": "b45007db_7f300447",
       "range": {
         "startLine": 2298,
         "startChar": 2,
@@ -327,6 +567,30 @@
     },
     {
       "key": {
+        "uuid": "0a93c611_85d69aa8",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2303,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-15T11:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60c153ae_c48df851",
+      "range": {
+        "startLine": 2303,
+        "startChar": 2,
+        "endLine": 2303,
+        "endChar": 27
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cce75192_a0089d91",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 3
@@ -338,6 +602,30 @@
       "writtenOn": "2018-06-14T22:10:15Z",
       "side": 1,
       "message": "nit: \"Local\", \"TryCatch\", \"MaybeLocal\" should all work without \"v8::\" prefix.",
+      "range": {
+        "startLine": 28328,
+        "startChar": 4,
+        "endLine": 28328,
+        "endChar": 8
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14b8843a_19e66f8d",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28328,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-15T11:38:05Z",
+      "side": 1,
+      "message": "`MaybeLocal` is not in the `using` list at the top of the file\n\nDone otherwise",
+      "parentUuid": "cce75192_a0089d91",
       "range": {
         "startLine": 28328,
         "startChar": 4,
@@ -370,6 +658,30 @@
       "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d358e8dd_16b22b6a",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28329,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-15T11:38:05Z",
+      "side": 1,
+      "message": "Done (+ added a test for the throw on -1)",
+      "parentUuid": "114ec0a5_832641be",
+      "range": {
+        "startLine": 28329,
+        "startChar": 57,
+        "endLine": 28329,
+        "endChar": 59
+      },
+      "revId": "78665e6b397bdd51c6d540ac3d99c6221962e04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
