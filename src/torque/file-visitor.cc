@@ -25,10 +25,19 @@ Signature FileVisitor::MakeSignature(const CallableNodeSignature* signature) {
   return result;
 }
 
+std::string FileVisitor::GetGeneratedCallableName(
+    const std::string& name, const TypeVector& specialized_types) {
+  std::string result = name;
+  for (auto type : specialized_types) {
+    std::string type_string = type->MangledName();
+    result += std::to_string(type_string.size()) + type_string;
+  }
+  return result;
+}
+
 Callable* FileVisitor::LookupCall(const std::string& name,
-                                  const Arguments& arguments) {
+                                  const TypeVector& parameter_types) {
   Callable* result = nullptr;
-  TypeVector parameter_types(arguments.parameters.GetTypeVector());
   Declarable* declarable = declarations()->Lookup(name);
   if (declarable->IsBuiltin()) {
     result = Builtin::cast(declarable);
@@ -37,8 +46,8 @@ Callable* FileVisitor::LookupCall(const std::string& name,
   } else if (declarable->IsMacroList()) {
     std::vector<Macro*> candidates;
     for (Macro* m : MacroList::cast(declarable)->list()) {
-      if (IsCompatibleSignature(m->signature(), parameter_types,
-                                arguments.labels)) {
+      if (IsCompatibleSignature(m->signature().parameter_types,
+                                parameter_types)) {
         candidates.push_back(m);
       }
     }
@@ -49,24 +58,26 @@ Callable* FileVisitor::LookupCall(const std::string& name,
           .StrictlyBetterThan(ParameterDifference(
               b->signature().parameter_types.types, parameter_types));
     };
-    if (candidates.empty()) {
-      return nullptr;
-    }
-    Macro* best = *std::min_element(candidates.begin(), candidates.end(),
-                                    is_better_candidate);
-    for (Macro* candidate : candidates) {
-      if (candidate != best && !is_better_candidate(best, candidate)) {
-        std::stringstream s;
-        s << "ambiguous macro \"" << name << "\" with types ("
-          << parameter_types << "), candidates:";
-        for (Macro* m : candidates) {
-          s << "\n    (" << m->signature().parameter_types << ") => "
-            << m->signature().return_type;
+    if (!candidates.empty()) {
+      Macro* best = *std::min_element(candidates.begin(), candidates.end(),
+                                      is_better_candidate);
+      for (Macro* candidate : candidates) {
+        if (candidate != best && !is_better_candidate(best, candidate)) {
+          std::stringstream s;
+          s << "ambiguous macro \"" << name << "\" with types ("
+            << parameter_types << "), candidates:";
+          for (Macro* m : candidates) {
+            s << "\n    (" << m->signature().parameter_types << ") => "
+              << m->signature().return_type;
+          }
+          ReportError(s.str());
         }
-        ReportError(s.str());
       }
+      return best;
     }
-    result = best;
+    std::stringstream stream;
+    stream << "cannot find macro with name \"" << name << "\"";
+    ReportError(stream.str());
   } else {
     std::stringstream stream;
     stream << "can't call " << declarable->type_name() << " " << name

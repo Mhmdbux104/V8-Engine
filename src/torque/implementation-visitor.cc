@@ -66,11 +66,13 @@ void ImplementationVisitor::Visit(CallableNode* decl,
   }
 }
 
-void ImplementationVisitor::BeginModuleFile(Module* module) {
+void ImplementationVisitor::Visit(ModuleDeclaration* decl) {
+  Module* module = decl->GetModule();
+
   std::ostream& source = module->source_stream();
   std::ostream& header = module->header_stream();
 
-  if (module->IsDefault()) {
+  if (decl->IsDefault()) {
     source << "#include \"src/code-stub-assembler.h\"";
   } else {
     source << "#include \"src/builtins/builtins-" +
@@ -101,7 +103,7 @@ void ImplementationVisitor::BeginModuleFile(Module* module) {
       std::string("V8_TORQUE_") + upper_name + "_FROM_DSL_BASE_H__";
   header << "#ifndef " << headerDefine << std::endl;
   header << "#define " << headerDefine << std::endl << std::endl;
-  if (module->IsDefault()) {
+  if (decl->IsDefault()) {
     header << "#include \"src/code-stub-assembler.h\"";
   } else {
     header << "#include \"src/builtins/builtins-" +
@@ -128,19 +130,14 @@ void ImplementationVisitor::BeginModuleFile(Module* module) {
   header << "  template <class T>" << std::endl;
   header << "  using SloppyTNode = compiler::SloppyTNode<T>;" << std::endl
          << std::endl;
-}
 
-void ImplementationVisitor::EndModuleFile(Module* module) {
-  std::ostream& source = module->source_stream();
-  std::ostream& header = module->header_stream();
+  Module* saved_module = module_;
+  module_ = module;
+  Declarations::NodeScopeActivator scope(declarations(), decl);
+  for (auto& child : decl->declarations) Visit(child);
+  module_ = saved_module;
 
   DrainSpecializationQueue();
-
-  std::string upper_name(module->name());
-  transform(upper_name.begin(), upper_name.end(), upper_name.begin(),
-            ::toupper);
-  std::string headerDefine =
-      std::string("V8_TORQUE_") + upper_name + "_FROM_DSL_BASE_H__";
 
   source << "}  // namepsace internal" << std::endl
          << "}  // namespace v8" << std::endl
@@ -153,15 +150,6 @@ void ImplementationVisitor::EndModuleFile(Module* module) {
   header << "#endif  // " << headerDefine << std::endl;
 }
 
-void ImplementationVisitor::Visit(ModuleDeclaration* decl) {
-  Module* module = decl->GetModule();
-  Module* saved_module = module_;
-  module_ = module;
-  Declarations::NodeScopeActivator scope(declarations(), decl);
-  for (auto& child : decl->declarations) Visit(child);
-  module_ = saved_module;
-}
-
 void ImplementationVisitor::Visit(TorqueMacroDeclaration* decl,
                                   const Signature& sig, Statement* body) {
   Signature signature = MakeSignature(decl->signature.get());
@@ -172,69 +160,67 @@ void ImplementationVisitor::Visit(TorqueMacroDeclaration* decl,
 
   CurrentCallableActivator activator(global_context_, macro, decl);
 
-  if (body != nullptr) {
-    header_out() << "  ";
-    GenerateMacroFunctionDeclaration(header_out(), "", macro);
-    header_out() << ";" << std::endl;
+  header_out() << "  ";
+  GenerateMacroFunctionDeclaration(header_out(), "", macro);
+  header_out() << ";" << std::endl;
 
-    GenerateMacroFunctionDeclaration(
-        source_out(), GetDSLAssemblerName(CurrentModule()) + "::", macro);
-    source_out() << " {" << std::endl;
+  GenerateMacroFunctionDeclaration(
+      source_out(), GetDSLAssemblerName(CurrentModule()) + "::", macro);
+  source_out() << " {" << std::endl;
 
-    const Variable* result_var = nullptr;
-    if (macro->HasReturnValue()) {
-      const Type* return_type = macro->signature().return_type;
-      if (!return_type->IsConstexpr()) {
-        GenerateIndent();
-        source_out() << "Node* return_default = &*SmiConstant(0);" << std::endl;
-      }
-      VisitResult init = {return_type,
-                          return_type->IsConstexpr()
-                              ? (return_type->GetGeneratedTypeName() + "()")
-                              : (std::string("UncheckedCast<") +
-                                 return_type->GetGeneratedTNodeTypeName() +
-                                 ">(return_default)")};
-      result_var =
-          GenerateVariableDeclaration(decl, kReturnValueVariable, {}, init);
-    }
-    Label* macro_end = declarations()->DeclareLabel("macro_end");
-    GenerateLabelDefinition(macro_end, decl);
-
-    const Type* result = Visit(body);
-    if (result->IsNever()) {
-      if (!macro->signature().return_type->IsNever() && !macro->HasReturns()) {
-        std::stringstream s;
-        s << "macro " << decl->name
-          << " that never returns must have return type never";
-        ReportError(s.str());
-      }
-    } else {
-      if (macro->signature().return_type->IsNever()) {
-        std::stringstream s;
-        s << "macro " << decl->name
-          << " has implicit return at end of its declartion but return type "
-             "never";
-        ReportError(s.str());
-      } else if (!macro->signature().return_type->IsVoid()) {
-        std::stringstream s;
-        s << "macro " << decl->name
-          << " expects to return a value but doesn't on all paths";
-        ReportError(s.str());
-      }
-    }
-    if (macro->HasReturns()) {
-      if (!result->IsNever()) {
-        GenerateLabelGoto(macro_end);
-      }
-      GenerateLabelBind(macro_end);
-    }
-    if (result_var != nullptr) {
+  const Variable* result_var = nullptr;
+  if (macro->HasReturnValue()) {
+    const Type* return_type = macro->signature().return_type;
+    if (!return_type->IsConstexpr()) {
       GenerateIndent();
-      source_out() << "return " << result_var->GetValueForRead() << ";"
-                   << std::endl;
+      source_out() << "Node* return_default = &*SmiConstant(0);" << std::endl;
     }
-    source_out() << "}" << std::endl << std::endl;
+    VisitResult init = {
+        return_type,
+        return_type->IsConstexpr()
+            ? (return_type->GetGeneratedTypeName() + "()")
+            : (std::string("UncheckedCast<") +
+               return_type->GetGeneratedTNodeTypeName() + ">(return_default)")};
+    result_var =
+        GenerateVariableDeclaration(decl, kReturnValueVariable, {}, init);
   }
+  Label* macro_end = declarations()->DeclareLabel("macro_end");
+  GenerateLabelDefinition(macro_end, decl);
+
+  const Type* result = Visit(body);
+  if (result->IsNever()) {
+    if (!macro->signature().return_type->IsNever() && !macro->HasReturns()) {
+      std::stringstream s;
+      s << "macro " << decl->name
+        << " that never returns must have return type never";
+      ReportError(s.str());
+    }
+  } else {
+    if (macro->signature().return_type->IsNever()) {
+      std::stringstream s;
+      s << "macro " << decl->name
+        << " has implicit return at end of its declartion but return type "
+           "never";
+      ReportError(s.str());
+    } else if (!macro->signature().return_type->IsVoid()) {
+      std::stringstream s;
+      s << "macro " << decl->name
+        << " expects to return a value but doesn't on all paths";
+      ReportError(s.str());
+    }
+  }
+  if (macro->HasReturns()) {
+    if (!result->IsNever()) {
+      GenerateLabelGoto(macro_end);
+    }
+    GenerateLabelBind(macro_end);
+  }
+  if (result_var != nullptr) {
+    GenerateIndent();
+    source_out() << "return " << result_var->GetValueForRead() << ";"
+                 << std::endl;
+  }
+  source_out() << "}" << std::endl << std::endl;
 }
 
 void ImplementationVisitor::Visit(TorqueBuiltinDeclaration* decl,
@@ -448,7 +434,7 @@ VisitResult ImplementationVisitor::Visit(IncrementDecrementExpression* expr) {
   VisitResult one = {TypeOracle::GetConstInt31Type(), "1"};
   Arguments args;
   args.parameters = {current_value, one};
-  VisitResult assignment_value = GenerateCall(
+  VisitResult assignment_value = GenerateOperation(
       expr->op == IncrementDecrementOperator::kIncrement ? "+" : "-", args);
   GenerateAssignToLocation(expr->location, location_ref, assignment_value);
   return expr->postfix ? value_copy : assignment_value;
@@ -463,7 +449,7 @@ VisitResult ImplementationVisitor::Visit(AssignmentExpression* expr) {
     assignment_value = Visit(expr->value);
     Arguments args;
     args.parameters = {assignment_value, assignment_value};
-    assignment_value = GenerateCall(*expr->op, args);
+    assignment_value = GenerateOperation(*expr->op, args);
     GenerateAssignToLocation(expr->location, location_ref, assignment_value);
   } else {
     assignment_value = Visit(expr->value);
@@ -532,6 +518,28 @@ VisitResult ImplementationVisitor::Visit(IdentifierExpression* expr) {
   }
 
   return GenerateFetchFromLocation(expr, GetLocationReference(expr));
+}
+
+VisitResult ImplementationVisitor::Visit(UnsafeCastExpression* expr) {
+  const Type* type = declarations()->GetType(expr->type);
+  if (type->IsConstexpr()) {
+    ReportError("unsafe_cast can only be used for non constexpr types.");
+  }
+
+  VisitResult result = Visit(expr->value);
+
+  std::string result_variable_name = GenerateNewTempVariable(type);
+  source_out() << "CAST(";
+  source_out() << result.variable();
+  source_out() << ");\n";
+  return VisitResult{type, result_variable_name};
+}
+
+VisitResult ImplementationVisitor::Visit(ConvertExpression* expr) {
+  Arguments args;
+  args.parameters = {Visit(expr->value)};
+  return GenerateOperation("convert<>", args,
+                           declarations()->GetType(expr->type));
 }
 
 const Type* ImplementationVisitor::Visit(GotoStatement* stmt) {
@@ -822,9 +830,9 @@ const Type* ImplementationVisitor::Visit(ForOfLoopStatement* stmt) {
                           ? Visit(*stmt->begin)
                           : VisitResult(TypeOracle::GetConstInt31Type(), "0");
 
-  VisitResult end = stmt->end
-                        ? Visit(*stmt->end)
-                        : GenerateCall(".length", {{expression_result}, {}});
+  VisitResult end =
+      stmt->end ? Visit(*stmt->end)
+                : GenerateOperation(".length", {{expression_result}, {}});
 
   Label* body_label = declarations()->DeclarePrivateLabel("body");
   GenerateLabelDefinition(body_label);
@@ -851,12 +859,12 @@ const Type* ImplementationVisitor::Visit(ForOfLoopStatement* stmt) {
   BreakContinueActivator activator(global_context_, exit_label,
                                    increment_label);
 
-  VisitResult result = GenerateCall("<", {{index_for_read, end}, {}});
+  VisitResult result = GenerateOperation("<", {{index_for_read, end}, {}});
   GenerateBranch(result, body_label, exit_label);
 
   GenerateLabelBind(body_label);
   VisitResult element_result =
-      GenerateCall("[]", {{expression_result, index_for_read}, {}});
+      GenerateOperation("[]", {{expression_result, index_for_read}, {}});
   GenerateVariableDeclaration(stmt->var_declaration,
                               stmt->var_declaration->name, {}, element_result);
   Visit(stmt->body);
@@ -866,7 +874,7 @@ const Type* ImplementationVisitor::Visit(ForOfLoopStatement* stmt) {
   Arguments increment_args;
   increment_args.parameters = {index_for_read,
                                {TypeOracle::GetConstInt31Type(), "1"}};
-  VisitResult increment_result = GenerateCall("+", increment_args);
+  VisitResult increment_result = GenerateOperation("+", increment_args);
 
   GenerateAssignToVariable(index_var, increment_result);
 
@@ -1090,6 +1098,60 @@ void ImplementationVisitor::GenerateMacroFunctionDeclaration(
   o << ")";
 }
 
+VisitResult ImplementationVisitor::GenerateOperation(
+    const std::string& operation, Arguments arguments,
+    base::Optional<const Type*> return_type) {
+  TypeVector parameter_types(arguments.parameters.GetTypeVector());
+
+  auto i = global_context_.op_handlers_.find(operation);
+  if (i != global_context_.op_handlers_.end()) {
+    std::vector<OperationHandler*> candidates;
+    for (OperationHandler& handler : i->second) {
+      if (IsCompatibleSignature(handler.parameter_types, parameter_types)) {
+        if (!return_type || *return_type == handler.result_type) {
+          candidates.push_back(&handler);
+        }
+      }
+    }
+    auto is_better_candidate = [&](OperationHandler* a, OperationHandler* b) {
+      return ParameterDifference(a->parameter_types.types, parameter_types)
+          .StrictlyBetterThan(
+              ParameterDifference(b->parameter_types.types, parameter_types));
+    };
+    if (!candidates.empty()) {
+      OperationHandler* best = *std::min_element(
+          candidates.begin(), candidates.end(), is_better_candidate);
+      for (OperationHandler* candidate : candidates) {
+        if (candidate != best && !is_better_candidate(best, candidate)) {
+          std::stringstream s;
+          s << "ambiguous operation \"" << operation << "\" with types ("
+            << parameter_types << "), candidates:";
+          for (OperationHandler* handler : candidates) {
+            s << "\n    (" << handler->parameter_types << ") => "
+              << handler->result_type;
+          }
+          ReportError(s.str());
+        }
+      }
+      // Operators used in a bit context can also be function calls that never
+      // return but have a True and False label
+      if (!return_type && best->result_type->IsNever()) {
+        if (arguments.labels.size() == 0) {
+          Label* true_label = declarations()->LookupLabel(kTrueLabelName);
+          arguments.labels.push_back(true_label);
+          Label* false_label = declarations()->LookupLabel(kFalseLabelName);
+          arguments.labels.push_back(false_label);
+        }
+      }
+      return GenerateCall(best->macro_name, arguments, false);
+    }
+  }
+  std::stringstream s;
+  s << "cannot find implementation of operation \"" << operation
+    << "\" with types " << parameter_types;
+  ReportError(s.str());
+}
+
 void ImplementationVisitor::GenerateChangedVarsFromControlSplit(AstNode* node) {
   const std::set<const Variable*>& changed_vars =
       global_context_.GetControlSplitChangedVariables(
@@ -1187,12 +1249,12 @@ void ImplementationVisitor::GenerateAssignToLocation(
     Variable* var = Variable::cast(value);
     GenerateAssignToVariable(var, assignment_value);
   } else if (auto access = FieldAccessExpression::cast(location)) {
-    GenerateCall(std::string(".") + access->field + "=",
-                 {{reference.base, assignment_value}, {}});
+    GenerateOperation(std::string(".") + access->field + "=",
+                      {{reference.base, assignment_value}, {}});
   } else {
     DCHECK_NOT_NULL(ElementAccessExpression::cast(location));
-    GenerateCall("[]=",
-                 {{reference.base, reference.index, assignment_value}, {}});
+    GenerateOperation(
+        "[]=", {{reference.base, reference.index, assignment_value}, {}});
   }
 }
 
@@ -1286,9 +1348,7 @@ VisitResult ImplementationVisitor::GeneratePointerCall(
   }
 
   ParameterTypes types{type->parameter_types(), false};
-  Signature sig;
-  sig.parameter_types = types;
-  if (!IsCompatibleSignature(sig, parameter_types, {})) {
+  if (!IsCompatibleSignature(types, parameter_types)) {
     std::stringstream stream;
     stream << "parameters do not match function pointer signature. Expected: ("
            << type->parameter_types() << ") but got: (" << parameter_types
@@ -1342,29 +1402,10 @@ VisitResult ImplementationVisitor::GeneratePointerCall(
 }
 
 VisitResult ImplementationVisitor::GenerateCall(
-    const std::string& callable_name, Arguments arguments, bool is_tailcall) {
-  Callable* callable = LookupCall(callable_name, arguments);
-  // Operators used in a bit context can also be function calls that never
-  // return but have a True and False label
-  if (callable == nullptr && arguments.labels.size() == 0) {
-    Label* true_label = declarations()->LookupLabel(kTrueLabelName);
-    arguments.labels.push_back(true_label);
-    Label* false_label = declarations()->LookupLabel(kFalseLabelName);
-    arguments.labels.push_back(false_label);
-    callable = LookupCall(callable_name, arguments);
-    if (callable == nullptr) {
-      std::stringstream stream;
-      stream << "no matching declaration found for callable " << callable_name;
-      ReportError(stream.str());
-    }
-    if (!callable->signature().return_type->IsNever()) {
-      std::stringstream stream;
-      stream << "macthing macro declaration for " << callable_name
-             << " matches if-branch protocol but isn't of type 'never'";
-      ReportError(stream.str());
-    }
-  }
-
+    const std::string& callable_name, const Arguments& arguments,
+    bool is_tailcall) {
+  TypeVector parameter_types(arguments.parameters.GetTypeVector());
+  Callable* callable = LookupCall(callable_name, parameter_types);
   const Type* result_type = callable->signature().return_type;
 
   std::vector<std::string> variables;
@@ -1528,6 +1569,14 @@ VisitResult ImplementationVisitor::Visit(CallExpression* expr,
   for (Expression* arg : expr->arguments)
     arguments.parameters.push_back(Visit(arg));
   arguments.labels = LabelsFromIdentifiers(expr->labels);
+  if (expr->is_operator) {
+    if (is_tailcall) {
+      std::stringstream s;
+      s << "can't tail call an operator";
+      ReportError(s.str());
+    }
+    return GenerateOperation(name, arguments);
+  }
   VisitResult result;
   if (!has_template_arguments &&
       declarations()->Lookup(expr->callee.name)->IsValue()) {
@@ -1601,11 +1650,11 @@ VisitResult ImplementationVisitor::GenerateImplicitConvert(
   if (destination_type == source.type()) {
     return source;
   }
-
   if (TypeOracle::IsImplicitlyConverableFrom(destination_type, source.type())) {
-    std::string name =
-        GetGeneratedCallableName(kFromConstexprMacroName, {destination_type});
-    return GenerateCall(name, {{source}, {}}, false);
+    VisitResult result(source.type(), source.variable());
+    Arguments args;
+    args.parameters = {result};
+    return GenerateOperation("convert<>", args, destination_type);
   } else if (IsAssignableFrom(destination_type, source.type())) {
     return VisitResult(destination_type, source.variable());
   } else {

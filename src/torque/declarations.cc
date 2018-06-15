@@ -145,9 +145,9 @@ Label* Declarations::LookupLabel(const std::string& name) {
   return Label::cast(d);
 }
 
-Macro* Declarations::TryLookupMacro(const std::string& name,
-                                    const TypeVector& types) {
-  Declarable* declarable = TryLookup(name);
+Macro* Declarations::LookupMacro(const std::string& name,
+                                 const TypeVector& types) {
+  Declarable* declarable = Lookup(name);
   if (declarable != nullptr) {
     if (declarable->IsMacroList()) {
       for (auto& m : MacroList::cast(declarable)->list()) {
@@ -158,13 +158,6 @@ Macro* Declarations::TryLookupMacro(const std::string& name,
       }
     }
   }
-  return nullptr;
-}
-
-Macro* Declarations::LookupMacro(const std::string& name,
-                                 const TypeVector& types) {
-  Macro* result = TryLookupMacro(name, types);
-  if (result != nullptr) return result;
   std::stringstream stream;
   stream << "macro " << name << " with parameter types " << types
          << " is not defined";
@@ -234,8 +227,8 @@ Label* Declarations::DeclareLabel(const std::string& name) {
   return result;
 }
 
-MacroList* Declarations::GetMacroListForName(const std::string& name,
-                                             const Signature& signature) {
+Macro* Declarations::DeclareMacro(const std::string& name,
+                                  const Signature& signature) {
   auto previous = chain_.Lookup(name);
   MacroList* macro_list = nullptr;
   if (previous == nullptr) {
@@ -260,17 +253,8 @@ MacroList* Declarations::GetMacroListForName(const std::string& name,
       ReportError(s.str());
     }
   }
-  return macro_list;
-}
-
-Macro* Declarations::DeclareMacro(const std::string& name,
-                                  const Signature& signature,
-                                  base::Optional<std::string> op) {
-  Macro* macro =
-      RegisterDeclarable(std::unique_ptr<Macro>(new Macro(name, signature)));
-  GetMacroListForName(name, signature)->AddMacro(macro);
-  if (op) GetMacroListForName(*op, signature)->AddMacro(macro);
-  return macro;
+  return macro_list->AddMacro(
+      RegisterDeclarable(std::unique_ptr<Macro>(new Macro(name, signature))));
 }
 
 Builtin* Declarations::DeclareBuiltin(const std::string& name,
@@ -349,16 +333,6 @@ TypeVector Declarations::GetCurrentSpecializationTypeNamesVector() {
   TypeVector result;
   if (current_generic_specialization_ != nullptr) {
     result = current_generic_specialization_->second;
-  }
-  return result;
-}
-
-std::string GetGeneratedCallableName(const std::string& name,
-                                     const TypeVector& specialized_types) {
-  std::string result = name;
-  for (auto type : specialized_types) {
-    std::string type_string = type->MangledName();
-    result += std::to_string(type_string.size()) + type_string;
   }
   return result;
 }

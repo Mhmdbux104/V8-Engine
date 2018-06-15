@@ -129,7 +129,31 @@ void DeclarationVisitor::Visit(ExternalMacroDeclaration* decl,
 
   std::string generated_name = GetGeneratedCallableName(
       decl->name, declarations()->GetCurrentSpecializationTypeNamesVector());
-  declarations()->DeclareMacro(generated_name, signature, decl->op);
+  declarations()->DeclareMacro(generated_name, signature);
+  if (decl->op) {
+    OperationHandler handler(
+        {decl->name, signature.parameter_types, signature.return_type});
+    auto i = global_context_.op_handlers_.find(*decl->op);
+    if (i == global_context_.op_handlers_.end()) {
+      global_context_.op_handlers_[*decl->op] = std::vector<OperationHandler>();
+      i = global_context_.op_handlers_.find(*decl->op);
+    }
+    i->second.push_back(handler);
+  }
+
+  if (decl->implicit) {
+    if (!decl->op || *decl->op != "convert<>") {
+      ReportError("implicit can only be used with cast<> operator");
+    }
+
+    const TypeVector& parameter_types = signature.parameter_types.types;
+    if (parameter_types.size() != 1 || signature.parameter_types.var_args) {
+      ReportError(
+          "implicit cast operators doesn't only have a single parameter");
+    }
+    TypeOracle::RegisterImplicitConversion(signature.return_type,
+                                           parameter_types[0]);
+  }
 }
 
 void DeclarationVisitor::Visit(TorqueBuiltinDeclaration* decl,
@@ -150,8 +174,7 @@ void DeclarationVisitor::Visit(TorqueMacroDeclaration* decl,
                                const Signature& signature, Statement* body) {
   std::string generated_name = GetGeneratedCallableName(
       decl->name, declarations()->GetCurrentSpecializationTypeNamesVector());
-  Macro* macro =
-      declarations()->DeclareMacro(generated_name, signature, decl->op);
+  Macro* macro = declarations()->DeclareMacro(generated_name, signature);
 
   CurrentCallableActivator activator(global_context_, macro, decl);
 
@@ -162,9 +185,7 @@ void DeclarationVisitor::Visit(TorqueMacroDeclaration* decl,
   }
 
   PushControlSplit();
-  if (body != nullptr) {
-    Visit(body);
-  }
+  Visit(body);
   auto changed_vars = PopControlSplit();
   global_context_.AddControlSplitChangedVariables(
       decl, declarations()->GetCurrentSpecializationTypeNamesVector(),
@@ -181,14 +202,8 @@ void DeclarationVisitor::Visit(GenericDeclaration* decl) {
 }
 
 void DeclarationVisitor::Visit(SpecializationDeclaration* decl) {
-  if ((decl->body != nullptr) == decl->external) {
-    std::stringstream stream;
-    stream << "specialization of " << decl->name
-           << " must either be marked 'extern' or have a body";
-    ReportError(stream.str());
-  }
-
   GenericList* generic_list = declarations()->LookupGeneric(decl->name);
+
   // Find the matching generic specialization based on the concrete parameter
   // list.
   CallableNode* matching_callable = nullptr;
