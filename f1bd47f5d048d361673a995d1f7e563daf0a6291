@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b71f439_ebf0f4a3",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2406,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-15T09:05:24Z",
+      "side": 1,
+      "message": "nit: let\u0027s also mention the new case in the message. I guess \u0027embedded space\u0027 would be ok.",
+      "revId": "f1bd47f5d048d361673a995d1f7e563daf0a6291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
