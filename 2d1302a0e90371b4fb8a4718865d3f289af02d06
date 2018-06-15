@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e22b4f76_107e987a",
+        "filename": "src/torque/file-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-15T12:50:12Z",
+      "side": 1,
+      "message": "I think you should also include the labels.",
+      "range": {
+        "startLine": 33,
+        "startChar": 57,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "2d1302a0e90371b4fb8a4718865d3f289af02d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
