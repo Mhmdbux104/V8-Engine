@@ -142,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "7227e48b_91354a49",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2340,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-06-15T13:50:52Z",
+      "side": 1,
+      "message": "Oh, you\u0027re right, sorry. If jump_opt is only set for mksnapshot, then it\u0027s fine as-is. Still, wrapping it a separate function would be clearer.",
+      "parentUuid": "d81fb78d_e28c2539",
+      "range": {
+        "startLine": 2340,
+        "startChar": 16,
+        "endLine": 2340,
+        "endChar": 27
+      },
+      "revId": "41ba742f824c36141e9718f92b16c93e412d3bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67006cbe_c9a64110",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 1
