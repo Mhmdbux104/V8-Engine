@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2838db29_34189312",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-15T08:10:37Z",
+      "side": 1,
+      "message": "One advantage of using instance_type is that we don`t need to update this code if we add\na new allocation_site type. So should I replace this with individual map checks?",
+      "parentUuid": "afe8cc64_9659b69c",
+      "revId": "a45cf83a97e06c95b3ad42c3b0ebecdd4c58ecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6bc16a4d_23dbb4a4",
         "filename": "src/objects-body-descriptors-inl.h",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-14T20:25:09Z",
       "side": 1,
       "message": "How about skipping the template and directly accessing the constants (like the JSArrayBuffer::BodyDescriptor below).",
+      "revId": "a45cf83a97e06c95b3ad42c3b0ebecdd4c58ecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31cf7915_3638d2ec",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-15T08:10:37Z",
+      "side": 1,
+      "message": "I have used the fields that are common like AllocationSite::kStartOffset directly but\nthe template is necessary for code reuse. The Only difference between BodyDescriptor and BodyDescriptorWeak is the kEndOffset.",
+      "parentUuid": "6bc16a4d_23dbb4a4",
       "revId": "a45cf83a97e06c95b3ad42c3b0ebecdd4c58ecb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "a45cf83a97e06c95b3ad42c3b0ebecdd4c58ecb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22a95ccf_3907000d",
+        "filename": "src/objects/map.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-15T08:10:37Z",
+      "side": 1,
+      "message": "Okay will remove it. I added this because JSFuction`s map type queries are in here. But for AllocationSite map we are not using the bit fields, so I will remove these.",
+      "parentUuid": "572dc1e9_908aab98",
+      "revId": "a45cf83a97e06c95b3ad42c3b0ebecdd4c58ecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
