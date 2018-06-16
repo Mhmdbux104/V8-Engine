@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a744b01_cb20983b",
+        "filename": "src/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-16T22:04:46Z",
+      "side": 1,
+      "message": "It might be nice to avoid the overhead of unlocking and re-locking the mutex inside of `NotifyWake()`, but it feels like adding a separate `NotifyWake()` variant that doesn’t acquire the lock itself would be more unnecessary complexity.\n\nThe split lock by itself isn’t an issue here, as long as the caller properly synchronizes this with the closing `AtomicsWaitCallback`.",
+      "revId": "f101cb841150f64392ed3e04a9fb7174056439ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d084df9_16cd44fd",
+        "filename": "src/futex-emulation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-16T22:04:46Z",
+      "side": 1,
+      "message": "There might be existing utilities in V8 for this kind of thing that I am unaware of; e.g. in Node.js we use:\n\nstruct OnScopeLeave {\n  std::function\u003cvoid()\u003e fn_;\n\n  explicit OnScopeLeave(std::function\u003cvoid()\u003e fn) : fn_(fn) {}\n  ~OnScopeLeave() { fn_(); }\n};",
+      "revId": "f101cb841150f64392ed3e04a9fb7174056439ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
