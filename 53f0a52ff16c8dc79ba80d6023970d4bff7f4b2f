@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "48d38c85_87278d40",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-16T05:31:49Z",
+      "side": 1,
+      "message": "I wonder whether it makes more sense to use an ArrayBuffer for category name. That makes the usage a bit unwieldy for sure, but presumably you reuse category names, and that way would avoid  the overhead of converting every single time.",
+      "parentUuid": "15b2a691_73a70de6",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11ad109e_107833b1",
         "filename": "src/builtins/builtins-trace.cc",
         "patchSetId": 1
@@ -89,6 +113,214 @@
         "startChar": 8,
         "endLine": 25,
         "endChar": 17
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cf1d3b0_2ebad85f",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-16T05:31:49Z",
+      "side": 1,
+      "message": "Doesn\u0027t the encoded content at least matter when used in post processing? It would be kind of lame if it had to work around quirks introduced here.",
+      "parentUuid": "f78f5820_450d3195",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c22b6db_ee62df59",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-16T05:31:49Z",
+      "side": 1,
+      "message": "This case is already caught by the ASSIGN... macro.",
+      "range": {
+        "startLine": 508,
+        "startChar": 5,
+        "endLine": 508,
+        "endChar": 39
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da27d99f_f6b0b6b6",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-16T05:31:49Z",
+      "side": 1,
+      "message": "Why are null and undefined not supported?\n\nAlso, we could make this code less nested by returning early if we see null or undefined here.",
+      "range": {
+        "startLine": 517,
+        "startChar": 5,
+        "endLine": 517,
+        "endChar": 42
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15d9811d_382c41af",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-16T05:31:49Z",
+      "side": 1,
+      "message": "I don\u0027t think we should see this here. Iirc mutable heap numbers should not be exposed to the user in any way.",
+      "range": {
+        "startLine": 523,
+        "startChar": 11,
+        "endLine": 523,
+        "endChar": 35
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "693c1a9a_a63b93d7",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-16T05:31:49Z",
+      "side": 1,
+      "message": "Can we write this as a chain of else-ifs?",
+      "range": {
+        "startLine": 545,
+        "startChar": 8,
+        "endLine": 545,
+        "endChar": 35
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "597f6978_912acb93",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-16T05:31:49Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this throw an exception?",
+      "range": {
+        "startLine": 559,
+        "startChar": 4,
+        "endLine": 559,
+        "endChar": 17
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d0d2615_520d298c",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-16T05:31:49Z",
+      "side": 1,
+      "message": "Does it make sense to perform the category check before checking other arguments? That probably will make the likely case a bit faster at the cost that thw args are only checked when enabled.",
+      "range": {
+        "startLine": 610,
+        "startChar": 6,
+        "endLine": 610,
+        "endChar": 61
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb8e0cb2_8f445691",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-16T05:31:49Z",
+      "side": 1,
+      "message": "Can we make sure the exception is always thrown either at the fail location or here, but not have both possibilities? If the former, we should simply DCHECK here that there is a pending exception.",
+      "range": {
+        "startLine": 629,
+        "startChar": 13,
+        "endLine": 629,
+        "endChar": 28
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ced6502b_86885699",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-16T05:31:49Z",
+      "side": 1,
+      "message": "A bit inconsistent that this check is performed only in the enabled case.",
+      "range": {
+        "startLine": 634,
+        "startChar": 7,
+        "endLine": 634,
+        "endChar": 26
       },
       "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
