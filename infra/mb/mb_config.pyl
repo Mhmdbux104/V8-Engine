@@ -295,7 +295,7 @@
     'default_optdebug_ppc64': [
       'debug', 'simulate_ppc64', 'v8_enable_slow_dchecks'],
     'default_release_ppc64': [
-      'release', 'simulate_ppc64'],
+      'release', 'ppc64', 'gcc'],
     'default_debug_s390': [
       'debug', 'simulate_s390', 'v8_enable_slow_dchecks', 'v8_full_debug'],
     'default_optdebug_s390': [
@@ -817,6 +817,10 @@
 
     'x86': {
       'gn_args': 'target_cpu="x86"',
+    },
+
+    'ppc64': {
+      'gn_args': 'target_cpu="ppc64"',
     },
   },
 }
