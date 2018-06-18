@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bea5e147_64aca407",
+        "filename": "src/compiler/mips/instruction-selector-mips.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-18T18:08:59Z",
+      "side": 1,
+      "message": "What is the reason for the std::move here and for removing the passing by const reference?",
+      "range": {
+        "startLine": 1559,
+        "startChar": 32,
+        "endLine": 1559,
+        "endChar": 45
+      },
+      "revId": "f1c427f92deefaf5ef9c82e21a98a564e6596f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
