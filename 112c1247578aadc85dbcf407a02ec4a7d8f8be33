@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1909d2d4_a4c53a81",
+        "filename": "src/interface-descriptors.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-18T12:09:23Z",
+      "side": 1,
+      "message": "nit: I think we now no longer need a mutex here.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "112c1247578aadc85dbcf407a02ec4a7d8f8be33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5af370a_6676cd79",
+        "filename": "src/isolate.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-18T12:09:23Z",
+      "side": 1,
+      "message": "nit: Why this forward declaration? Could we drop it?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 21
+      },
+      "revId": "112c1247578aadc85dbcf407a02ec4a7d8f8be33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1e1f9a7_b157f3e0",
+        "filename": "src/v8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-18T12:09:23Z",
+      "side": 1,
+      "message": "nit: I think we try to keep the reverse order of the initialization sequence here (it looks like the simulator is the only outlier). Could we move this up to before the bootstrapper is torn down? No strong opinion though, so feel free to ignore this if it isn\u0027t possible.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "112c1247578aadc85dbcf407a02ec4a7d8f8be33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
