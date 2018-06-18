@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "de6758ae_c29d5b4d",
+        "filename": "src/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-18T22:25:28Z",
+      "side": 1,
+      "message": "\u003e Probably worth adding a code comment describing what you mentioned in this CL comment.\n\nYup, done! :)",
+      "parentUuid": "0ccb9037_f990185e",
+      "revId": "f101cb841150f64392ed3e04a9fb7174056439ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d084df9_16cd44fd",
         "filename": "src/futex-emulation.h",
         "patchSetId": 2
@@ -69,6 +87,24 @@
       "revId": "f101cb841150f64392ed3e04a9fb7174056439ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "450183a1_780807f0",
+        "filename": "src/futex-emulation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-18T22:25:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "76ef4e3f_778bc789",
+      "revId": "f101cb841150f64392ed3e04a9fb7174056439ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
