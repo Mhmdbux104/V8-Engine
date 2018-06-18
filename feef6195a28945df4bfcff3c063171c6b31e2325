@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a4a349e_bc847b17",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-18T14:36:00Z",
+      "side": 0,
+      "message": "The slot is not needed anymore, we can load the value directly.",
+      "range": {
+        "startLine": 1916,
+        "startChar": 10,
+        "endLine": 1917,
+        "endChar": 56
+      },
+      "revId": "feef6195a28945df4bfcff3c063171c6b31e2325",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
