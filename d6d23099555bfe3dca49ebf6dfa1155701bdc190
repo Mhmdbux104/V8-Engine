@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "a7b83170_9ec17593",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-18T14:05:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ee369a10_0e95c129",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00b1e35c_b6c69f10",
         "filename": "src/heap/heap.cc",
         "patchSetId": 6
@@ -50,6 +68,24 @@
       "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc5d5309_0031f91f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2461,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-18T14:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00b1e35c_b6c69f10",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "4459d213_f4ba5fa9",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2463,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-18T14:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8a0e4c4_bf061e1b",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31f96ce9_867f7d5f",
         "filename": "src/heap/heap.cc",
         "patchSetId": 6
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "1e2fb4bb_a68dee46",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2465,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-18T14:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31f96ce9_867f7d5f",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12ed8e40_9ef9c0a7",
         "filename": "src/heap/heap.cc",
         "patchSetId": 6
@@ -101,6 +173,24 @@
       "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b140790d_02bc8c9f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2467,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-18T14:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12ed8e40_9ef9c0a7",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +217,30 @@
     },
     {
       "key": {
+        "uuid": "380e1d2e_6730b53e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2468,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-18T14:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c846272_349c86c9",
+      "range": {
+        "startLine": 2468,
+        "startChar": 5,
+        "endLine": 2468,
+        "endChar": 27
+      },
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c2da3e9_b4a45ad4",
         "filename": "src/heap/heap.cc",
         "patchSetId": 6
@@ -141,6 +255,24 @@
       "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f0052f8_17e89916",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2480,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-18T14:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c2da3e9_b4a45ad4",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -184,6 +316,30 @@
     },
     {
       "key": {
+        "uuid": "db24f661_ad479665",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-18T14:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7184b4e9_feaa5c96",
+      "range": {
+        "startLine": 152,
+        "startChar": 15,
+        "endLine": 152,
+        "endChar": 30
+      },
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9756109f_f0099a8b",
         "filename": "src/objects-body-descriptors-inl.h",
         "patchSetId": 6
@@ -204,6 +360,30 @@
       "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43c19a8c_52b5ae58",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-18T14:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9756109f_f0099a8b",
+      "range": {
+        "startLine": 171,
+        "startChar": 20,
+        "endLine": 171,
+        "endChar": 33
+      },
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -230,6 +410,30 @@
     },
     {
       "key": {
+        "uuid": "6acee10f_3d201b65",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-18T14:05:09Z",
+      "side": 1,
+      "message": "I don`t know if comparing sizes of maps is more generic. In future \nthere could be multiple different maps with the same size. \nI will just leave it the in the current state which is comparing \nthe pointer values of the maps.",
+      "parentUuid": "c9c940be_3cdf4ea9",
+      "range": {
+        "startLine": 1142,
+        "startChar": 9,
+        "endLine": 1142,
+        "endChar": 50
+      },
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aca06df2_f94e1919",
         "filename": "src/objects.h",
         "patchSetId": 6
@@ -244,6 +448,24 @@
       "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12ad44dc_c5b7ea5d",
+        "filename": "src/objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3923,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-18T14:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aca06df2_f94e1919",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -264,6 +486,24 @@
     },
     {
       "key": {
+        "uuid": "958b1170_4dfa96c4",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3492,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-18T14:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0c18912_40700026",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27eeda5b_da50dac8",
         "filename": "test/cctest/heap/test-heap.cc",
         "patchSetId": 6
@@ -278,6 +518,24 @@
       "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab71eb2b_1704fb17",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3494,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-18T14:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27eeda5b_da50dac8",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -298,6 +556,24 @@
     },
     {
       "key": {
+        "uuid": "deb0f531_29d39775",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3501,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-18T14:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "814d4b4f_8477008a",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d1031d6_69f45e8b",
         "filename": "test/cctest/heap/test-heap.cc",
         "patchSetId": 6
@@ -312,6 +588,24 @@
       "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c19e6d74_f2629f2a",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3504,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-18T14:05:09Z",
+      "side": 1,
+      "message": "Leaving as it is. After using IsAllocationSite, there is only one use of isolate.",
+      "parentUuid": "6d1031d6_69f45e8b",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -332,6 +626,24 @@
     },
     {
       "key": {
+        "uuid": "8f0a5c2d_129de76a",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3507,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-18T14:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20b1a23b_fe1627f6",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0497af01_35542c76",
         "filename": "test/cctest/heap/test-heap.cc",
         "patchSetId": 6
@@ -349,6 +661,24 @@
     },
     {
       "key": {
+        "uuid": "7299eade_2f386825",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3509,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-18T14:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0497af01_35542c76",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "414d0e47_6faf8d4c",
         "filename": "test/cctest/heap/test-heap.cc",
         "patchSetId": 6
@@ -360,6 +690,24 @@
       "writtenOn": "2018-06-18T11:24:39Z",
       "side": 1,
       "message": "I\u0027d prefer having a full visit over all AllocationSites and count all nested_sites, currently you just assume that we\u0027re just creating one top-level site.",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cadbe5eb_d37ced37",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3510,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-18T14:05:09Z",
+      "side": 1,
+      "message": "I don`t understand. Aren`t all the nested sites of a given literal linked together?",
+      "parentUuid": "414d0e47_6faf8d4c",
       "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
