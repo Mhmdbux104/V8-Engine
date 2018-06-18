@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d3cb951_2c8db738",
+        "filename": "src/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-18T09:58:26Z",
+      "side": 1,
+      "message": "Suggestion: reuse kElementsIdx",
+      "revId": "fc6a5a5daf3cc9387b9fffbe53b411ad1316ceb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
