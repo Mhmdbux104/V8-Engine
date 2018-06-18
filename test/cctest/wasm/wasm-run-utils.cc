@@ -51,7 +51,7 @@ TestingModuleBuilder::TestingModuleBuilder(
       native_module_->SetNumFunctionsForTesting(maybe_import_index + 1);
     }
     auto wasm_to_js_wrapper = native_module_->AddCodeCopy(
-        code, wasm::WasmCode::kWasmToJsWrapper, maybe_import_index);
+        isolate_, code, wasm::WasmCode::kWasmToJsWrapper, maybe_import_index);
 
     ImportedFunctionEntry(instance_object_, maybe_import_index)
         .set_wasm_to_js(*maybe_import->js_function, wasm_to_js_wrapper);
