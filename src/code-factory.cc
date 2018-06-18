@@ -440,13 +440,14 @@ Callable CodeFactory::InternalArraySingleArgumentConstructor(
 
 // static
 Callable CodeFactory::ArrayPop(Isolate* isolate) {
-  return Callable(BUILTIN_CODE(isolate, ArrayPop), BuiltinDescriptor(isolate));
+  return Callable(BUILTIN_CODE(isolate, ArrayPop),
+                  JSTrampolineDescriptor(isolate));
 }
 
 // static
 Callable CodeFactory::ArrayShift(Isolate* isolate) {
   return Callable(BUILTIN_CODE(isolate, ArrayShift),
-                  BuiltinDescriptor(isolate));
+                  JSTrampolineDescriptor(isolate));
 }
 
 // static
@@ -463,13 +464,14 @@ Callable CodeFactory::CloneFastJSArray(Isolate* isolate) {
 
 // static
 Callable CodeFactory::ArrayPush(Isolate* isolate) {
-  return Callable(BUILTIN_CODE(isolate, ArrayPush), BuiltinDescriptor(isolate));
+  return Callable(BUILTIN_CODE(isolate, ArrayPush),
+                  JSTrampolineDescriptor(isolate));
 }
 
 // static
 Callable CodeFactory::FunctionPrototypeBind(Isolate* isolate) {
   return Callable(BUILTIN_CODE(isolate, FunctionPrototypeBind),
-                  BuiltinDescriptor(isolate));
+                  JSTrampolineDescriptor(isolate));
 }
 
 }  // namespace internal
