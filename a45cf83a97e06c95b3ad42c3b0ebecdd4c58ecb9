@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d8598523_13a7076d",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T11:24:39Z",
+      "side": 1,
+      "message": "as discussed offline, it probably makes sense to just drop the DCHECK alltogether.",
+      "parentUuid": "2838db29_34189312",
+      "revId": "a45cf83a97e06c95b3ad42c3b0ebecdd4c58ecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6bc16a4d_23dbb4a4",
         "filename": "src/objects-body-descriptors-inl.h",
         "patchSetId": 4
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I have used the fields that are common like AllocationSite::kStartOffset directly but\nthe template is necessary for code reuse. The Only difference between BodyDescriptor and BodyDescriptorWeak is the kEndOffset.",
       "parentUuid": "6bc16a4d_23dbb4a4",
+      "revId": "a45cf83a97e06c95b3ad42c3b0ebecdd4c58ecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28e8f332_8b34c1eb",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T11:24:39Z",
+      "side": 1,
+      "message": "As discussed offline: let\u0027s just drop the second template parameter.",
+      "parentUuid": "31cf7915_3638d2ec",
       "revId": "a45cf83a97e06c95b3ad42c3b0ebecdd4c58ecb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

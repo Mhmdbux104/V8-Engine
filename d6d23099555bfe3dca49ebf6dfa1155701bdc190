@@ -2,6 +2,108 @@
   "comments": [
     {
       "key": {
+        "uuid": "5b81db16_aa17ad8b",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T11:24:39Z",
+      "side": 1,
+      "message": "let\u0027s drop this DCHECK.",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee369a10_0e95c129",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T11:24:39Z",
+      "side": 1,
+      "message": "For a future CL we could introduce fully named helpers: NewSlimAllocationSite / NewAllocationSite",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00b1e35c_b6c69f10",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2461,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T11:24:39Z",
+      "side": 1,
+      "message": "Let\u0027s improve the naming compared to the old code a bit here...\nThis name is a bit confusing since {weak_cur} isn\u0027t weak per-se.\nHow about sticking with {current}?",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8a0e4c4_bf061e1b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2463,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T11:24:39Z",
+      "side": 1,
+      "message": "weak_cast \u003d\u003e site",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31f96ce9_867f7d5f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2465,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T11:24:39Z",
+      "side": 1,
+      "message": "nested_cur \u003d\u003e current_nested",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12ed8e40_9ef9c0a7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2467,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T11:24:39Z",
+      "side": 1,
+      "message": "nested_cast \u003d\u003e nested_site",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c846272_349c86c9",
         "filename": "src/heap/heap.cc",
         "patchSetId": 6
@@ -19,6 +121,40 @@
         "endLine": 2468,
         "endChar": 27
       },
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c2da3e9_b4a45ad4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2480,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T11:24:39Z",
+      "side": 1,
+      "message": "nit: alloc_site \u003d\u003e site",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f1589aa_33dbec97",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T11:24:39Z",
+      "side": 1,
+      "message": "The code does look cleaner with the lambda. Ulan will have the ultimate word on this though :)",
       "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -88,6 +224,142 @@
         "endLine": 1142,
         "endChar": 50
       },
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aca06df2_f94e1919",
+        "filename": "src/objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3923,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T11:24:39Z",
+      "side": 1,
+      "message": "nit: ContainsWeakNext \u003d\u003e HasWeakNext",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0c18912_40700026",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3492,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T11:24:39Z",
+      "side": 1,
+      "message": "let\u0027s replace this with the more explicit check:\n\n  site-\u003eIsAllocationSite();",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27eeda5b_da50dac8",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3494,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T11:24:39Z",
+      "side": 1,
+      "message": "CHECK(cur-\u003eContainsWeakNext());",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "814d4b4f_8477008a",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3501,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T11:24:39Z",
+      "side": 1,
+      "message": "nit: AllocationSiteCountSlimSites \u003d\u003e SlimAllocationSitesCount",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d1031d6_69f45e8b",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3504,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T11:24:39Z",
+      "side": 1,
+      "message": "Create a temp var for isolate and use it below:\n\n  Isolate* isolate \u003d heap-\u003eisolate();",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20b1a23b_fe1627f6",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3507,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T11:24:39Z",
+      "side": 1,
+      "message": "Let\u0027s be explicit (and in sync withe heap.cc):\n\n  site-\u003eIsAllocationSite();",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0497af01_35542c76",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3509,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T11:24:39Z",
+      "side": 1,
+      "message": "CHECK(!cur-\u003eContainsWeakNext());",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "414d0e47_6faf8d4c",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3510,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T11:24:39Z",
+      "side": 1,
+      "message": "I\u0027d prefer having a full visit over all AllocationSites and count all nested_sites, currently you just assume that we\u0027re just creating one top-level site.",
       "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
