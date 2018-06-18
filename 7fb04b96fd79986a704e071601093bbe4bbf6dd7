@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46490c13_f34efb00",
+        "filename": "src/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T12:52:47Z",
+      "side": 1,
+      "message": "why Size and not Idx?",
+      "revId": "7fb04b96fd79986a704e071601093bbe4bbf6dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf1817e5_61eaac4e",
+        "filename": "test/mjsunit/regress/regress-crbug-852592.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T12:52:47Z",
+      "side": 1,
+      "message": "assertEquals(array.length, kArraySize);",
+      "revId": "7fb04b96fd79986a704e071601093bbe4bbf6dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
