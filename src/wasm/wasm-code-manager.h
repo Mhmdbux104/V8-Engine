@@ -95,8 +95,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
     kWasmToJsWrapper,
     kLazyStub,
     kRuntimeStub,
-    kInterpreterEntry,
-    kTrampoline
+    kInterpreterEntry
   };
 
   // Each runtime stub is identified by an id. This id is used to reference the
@@ -127,8 +126,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
   }
 
   uint32_t index() const { return index_.ToChecked(); }
-  // Anonymous functions are functions that don't carry an index, like
-  // trampolines.
+  // Anonymous functions are functions that don't carry an index.
   bool IsAnonymous() const { return index_.IsNothing(); }
   Kind kind() const { return kind_; }
   NativeModule* native_module() const { return native_module_; }
@@ -358,8 +356,6 @@ class V8_EXPORT_PRIVATE NativeModule final {
                          WasmCode::FlushICache);
   WasmCode* CloneCode(const WasmCode*, WasmCode::FlushICache);
   WasmCode* Lookup(Address);
-  Address GetLocalAddressFor(Handle<Code>);
-  Address CreateTrampolineTo(Handle<Code>);
 
   void set_code(uint32_t index, WasmCode* code) {
     DCHECK_LT(index, num_functions_);
@@ -378,11 +374,6 @@ class V8_EXPORT_PRIVATE NativeModule final {
   std::unique_ptr<WasmCode* []> lazy_compile_stubs_;
 
   WasmCode* runtime_stub_table_[WasmCode::kRuntimeStubCount] = {nullptr};
-
-  // Maps from instruction start of an immovable code object to instruction
-  // start of the trampoline.
-  // TODO(mstarzinger): By now trampolines are unused. Remove.
-  std::unordered_map<Address, Address> trampolines_;
 
   std::unique_ptr<CompilationState, CompilationStateDeleter> compilation_state_;
 
