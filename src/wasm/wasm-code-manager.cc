@@ -411,24 +411,25 @@ WasmCode* NativeModule::AddOwnedCode(
   return ret;
 }
 
-WasmCode* NativeModule::AddCodeCopy(Handle<Code> code, WasmCode::Kind kind,
-                                    uint32_t index) {
+WasmCode* NativeModule::AddCodeCopy(Isolate* isolate, Handle<Code> code,
+                                    WasmCode::Kind kind, uint32_t index) {
   // TODO(wasm): Adding instance-specific wasm-to-js wrappers as owned code to
   // this NativeModule is a memory leak until the whole NativeModule dies.
-  WasmCode* ret = AddAnonymousCode(code, kind);
+  WasmCode* ret = AddAnonymousCode(isolate, code, kind);
   ret->index_ = Just(index);
   if (index >= num_imported_functions_) set_code(index, ret);
   return ret;
 }
 
-WasmCode* NativeModule::AddInterpreterEntry(Handle<Code> code, uint32_t index) {
-  WasmCode* ret = AddAnonymousCode(code, WasmCode::kInterpreterEntry);
+WasmCode* NativeModule::AddInterpreterEntry(Isolate* isolate, Handle<Code> code,
+                                            uint32_t index) {
+  WasmCode* ret = AddAnonymousCode(isolate, code, WasmCode::kInterpreterEntry);
   ret->index_ = Just(index);
   return ret;
 }
 
-void NativeModule::SetLazyBuiltin(Handle<Code> code) {
-  WasmCode* lazy_builtin = AddAnonymousCode(code, WasmCode::kLazyStub);
+void NativeModule::SetLazyBuiltin(Isolate* isolate, Handle<Code> code) {
+  WasmCode* lazy_builtin = AddAnonymousCode(isolate, code, WasmCode::kLazyStub);
   for (WasmCode*& code_table_entry : code_table()) {
     code_table_entry = lazy_builtin;
   }
@@ -436,10 +437,10 @@ void NativeModule::SetLazyBuiltin(Handle<Code> code) {
 
 void NativeModule::SetRuntimeStubs(Isolate* isolate) {
   DCHECK_NULL(runtime_stub_table_[0]);  // Only called once.
-#define COPY_BUILTIN(Name)                                                     \
-  runtime_stub_table_[WasmCode::k##Name] =                                     \
-      AddAnonymousCode(isolate->builtins()->builtin_handle(Builtins::k##Name), \
-                       WasmCode::kRuntimeStub);
+#define COPY_BUILTIN(Name)                                             \
+  runtime_stub_table_[WasmCode::k##Name] = AddAnonymousCode(           \
+      isolate, isolate->builtins()->builtin_handle(Builtins::k##Name), \
+      WasmCode::kRuntimeStub);
 #define COPY_BUILTIN_TRAP(Name) COPY_BUILTIN(ThrowWasm##Name)
   WASM_RUNTIME_STUB_LIST(COPY_BUILTIN, COPY_BUILTIN_TRAP);
 #undef COPY_BUILTIN_TRAP
@@ -460,7 +461,7 @@ void NativeModule::SetModuleObject(Handle<WasmModuleObject> module_object) {
   GlobalHandles::MakeWeak(reinterpret_cast<Object***>(&module_object_));
 }
 
-WasmCode* NativeModule::AddAnonymousCode(Handle<Code> code,
+WasmCode* NativeModule::AddAnonymousCode(Isolate* isolate, Handle<Code> code,
                                          WasmCode::Kind kind) {
   std::unique_ptr<byte[]> reloc_info;
   if (code->relocation_size() > 0) {
@@ -518,8 +519,8 @@ WasmCode* NativeModule::AddAnonymousCode(Handle<Code> code,
       Code* call_target =
           Code::GetCodeFromTargetAddress(orig_it.rinfo()->target_address());
       it.rinfo()->set_target_address(
-          GetLocalAddressFor(handle(call_target, call_target->GetIsolate())),
-          SKIP_WRITE_BARRIER, SKIP_ICACHE_FLUSH);
+          GetLocalAddressFor(handle(call_target, isolate)), SKIP_WRITE_BARRIER,
+          SKIP_ICACHE_FLUSH);
     } else {
       it.rinfo()->apply(delta);
     }
@@ -531,7 +532,7 @@ WasmCode* NativeModule::AddAnonymousCode(Handle<Code> code,
                          ret->instructions().size());
   if (FLAG_print_code || FLAG_print_wasm_code) {
     // TODO(mstarzinger): don't need the isolate here.
-    ret->Print(code->GetIsolate());
+    ret->Print(isolate);
   }
   ret->Validate();
   return ret;
@@ -588,7 +589,7 @@ WasmCode* NativeModule::AddCode(
       Handle<Object> p = it.rinfo()->target_object_handle(origin);
       Code* code = Code::cast(*p);
       it.rinfo()->set_target_address(
-          GetLocalAddressFor(handle(code, code->GetIsolate())),
+          GetLocalAddressFor(handle(code, origin->isolate())),
           SKIP_WRITE_BARRIER, SKIP_ICACHE_FLUSH);
     } else {
       it.rinfo()->apply(delta);
@@ -601,7 +602,7 @@ WasmCode* NativeModule::AddCode(
                          ret->instructions().size());
   if (FLAG_print_code || FLAG_print_wasm_code) {
     // TODO(mstarzinger): don't need the isolate here.
-    ret->Print(source_pos_table->GetIsolate());
+    ret->Print(origin->isolate());
   }
   ret->Validate();
   return ret;

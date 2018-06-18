@@ -1582,7 +1582,7 @@ void WasmCompiledModule::InsertInChain(WasmModuleObject* module) {
 
 void WasmCompiledModule::RemoveFromChain() {
   DisallowHeapAllocation no_gc;
-  Isolate* isolate = GetIsolate();
+  Isolate* isolate = owning_instance()->GetIsolate();
 
   Object* next = raw_next_instance();
   Object* prev = raw_prev_instance();

@@ -243,20 +243,22 @@ class V8_EXPORT_PRIVATE NativeModule final {
 
   // A way to copy over JS-allocated code. This is because we compile
   // certain wrappers using a different pipeline.
-  WasmCode* AddCodeCopy(Handle<Code> code, WasmCode::Kind kind, uint32_t index);
+  WasmCode* AddCodeCopy(Isolate* isolate, Handle<Code> code,
+                        WasmCode::Kind kind, uint32_t index);
 
   // Add an interpreter entry. For the same reason as AddCodeCopy, we
   // currently compile these using a different pipeline and we can't get a
   // CodeDesc here. When adding interpreter wrappers, we do not insert them in
   // the code_table, however, we let them self-identify as the {index} function
-  WasmCode* AddInterpreterEntry(Handle<Code> code, uint32_t index);
+  WasmCode* AddInterpreterEntry(Isolate* isolate, Handle<Code> code,
+                                uint32_t index);
 
   // When starting lazy compilation, provide the WasmLazyCompile builtin by
   // calling SetLazyBuiltin. It will initialize the code table with it. Copies
   // of it might be cloned from them later when creating entries for exported
   // functions and indirect callable functions, so that they may be identified
   // by the runtime.
-  void SetLazyBuiltin(Handle<Code> code);
+  void SetLazyBuiltin(Isolate* isolate, Handle<Code> code);
 
   // Initializes all runtime stubs by copying them over from the JS-allocated
   // heap into this native module. It must be called exactly once per native
@@ -343,7 +345,8 @@ class V8_EXPORT_PRIVATE NativeModule final {
                bool can_request_more, VirtualMemory* code_space,
                WasmCodeManager* code_manager, ModuleEnv& env);
 
-  WasmCode* AddAnonymousCode(Handle<Code>, WasmCode::Kind kind);
+  WasmCode* AddAnonymousCode(Isolate* isolate, Handle<Code>,
+                             WasmCode::Kind kind);
   Address AllocateForCode(size_t size);
 
   // Primitive for adding code to the native module. All code added to a native

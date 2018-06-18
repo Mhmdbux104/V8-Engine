@@ -604,7 +604,8 @@ MaybeHandle<WasmModuleObject> DeserializeNativeModule(
       WasmCompiledModule::New(isolate, module, env);
   NativeModule* native_module = compiled_module->GetNativeModule();
   if (FLAG_wasm_lazy_compilation) {
-    native_module->SetLazyBuiltin(BUILTIN_CODE(isolate, WasmCompileLazy));
+    native_module->SetLazyBuiltin(isolate,
+                                  BUILTIN_CODE(isolate, WasmCompileLazy));
   }
   NativeModuleDeserializer deserializer(isolate, native_module);
 

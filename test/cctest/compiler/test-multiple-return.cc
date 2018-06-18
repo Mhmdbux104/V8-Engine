@@ -183,7 +183,9 @@ void TestReturnMultipleValues(MachineType type) {
 
     std::unique_ptr<wasm::NativeModule> module = AllocateNativeModule(
         handles.main_isolate(), code->raw_instruction_size());
-    byte* code_start = module->AddCodeCopy(code, wasm::WasmCode::kFunction, 0)
+    byte* code_start = module
+                           ->AddCodeCopy(handles.main_isolate(), code,
+                                         wasm::WasmCode::kFunction, 0)
                            ->instructions()
                            .start();
 
@@ -261,7 +263,9 @@ void ReturnLastValue(MachineType type) {
 
     std::unique_ptr<wasm::NativeModule> module = AllocateNativeModule(
         handles.main_isolate(), code->raw_instruction_size());
-    byte* code_start = module->AddCodeCopy(code, wasm::WasmCode::kFunction, 0)
+    byte* code_start = module
+                           ->AddCodeCopy(handles.main_isolate(), code,
+                                         wasm::WasmCode::kFunction, 0)
                            ->instructions()
                            .start();
 
@@ -321,7 +325,9 @@ void ReturnSumOfReturns(MachineType type) {
 
     std::unique_ptr<wasm::NativeModule> module = AllocateNativeModule(
         handles.main_isolate(), code->raw_instruction_size());
-    byte* code_start = module->AddCodeCopy(code, wasm::WasmCode::kFunction, 0)
+    byte* code_start = module
+                           ->AddCodeCopy(handles.main_isolate(), code,
+                                         wasm::WasmCode::kFunction, 0)
                            ->instructions()
                            .start();
 
