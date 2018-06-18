@@ -711,6 +711,24 @@
       "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aece0748_ad29d579",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3510,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-18T16:53:50Z",
+      "side": 1,
+      "message": "Changed to return total number of slim allocation sites",
+      "parentUuid": "cadbe5eb_d37ced37",
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
