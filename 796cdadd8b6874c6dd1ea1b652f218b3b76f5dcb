@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4e6daec_2172442a",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-18T09:55:06Z",
+      "side": 0,
+      "message": "You can add the jump table to the native module size estimate as well.",
+      "revId": "796cdadd8b6874c6dd1ea1b652f218b3b76f5dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
