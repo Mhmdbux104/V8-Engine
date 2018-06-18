@@ -21,17 +21,18 @@ LocalArrayBufferTracker::~LocalArrayBufferTracker() {
 template <typename Callback>
 void LocalArrayBufferTracker::Process(Callback callback) {
   std::vector<JSArrayBuffer::Allocation> backing_stores_to_free;
+  TrackingData kept_array_buffers;
 
   JSArrayBuffer* new_buffer = nullptr;
   JSArrayBuffer* old_buffer = nullptr;
   size_t freed_memory = 0;
   size_t moved_memory = 0;
   for (TrackingData::iterator it = array_buffers_.begin();
-       it != array_buffers_.end();) {
+       it != array_buffers_.end(); ++it) {
     old_buffer = reinterpret_cast<JSArrayBuffer*>(it->first);
     const CallbackResult result = callback(old_buffer, &new_buffer);
     if (result == kKeepEntry) {
-      ++it;
+      kept_array_buffers.insert(*it);
     } else if (result == kUpdateEntry) {
       DCHECK_NOT_NULL(new_buffer);
       Page* target_page = Page::FromAddress(new_buffer->address());
@@ -46,17 +47,15 @@ void LocalArrayBufferTracker::Process(Callback callback) {
         const size_t size = NumberToSize(new_buffer->byte_length());
         tracker->Add(new_buffer, size);
       }
-      moved_memory += it->second;
-      it = array_buffers_.erase(it);
+      moved_memory += it->second.length;
     } else if (result == kRemoveEntry) {
-      freed_memory += it->second;
+      freed_memory += it->second.length;
       // We pass backing_store() and stored length to the collector for freeing
       // the backing store. Wasm allocations will go through their own tracker
       // based on the backing store.
       backing_stores_to_free.emplace_back(
-          old_buffer->backing_store(), it->second, old_buffer->backing_store(),
+          it->second.backing_store, it->second.length, it->second.backing_store,
           old_buffer->allocation_mode(), old_buffer->is_wasm_memory());
-      it = array_buffers_.erase(it);
     } else {
       UNREACHABLE();
     }
@@ -69,6 +68,8 @@ void LocalArrayBufferTracker::Process(Callback callback) {
     space_->heap()->update_external_memory_concurrently_freed(
         static_cast<intptr_t>(freed_memory));
   }
+
+  array_buffers_.swap(kept_array_buffers);
 
   // Pass the backing stores that need to be freed to the main thread for later
   // distribution.
