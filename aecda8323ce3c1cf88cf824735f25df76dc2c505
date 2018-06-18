@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58a9e6d4_bd736eba",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T13:39:02Z",
+      "side": 1,
+      "message": "I don\u0027t particularly like going via the API from within V8 but it seems there is no easy way yet to convert two-byte strings directly within v8.",
+      "revId": "aecda8323ce3c1cf88cf824735f25df76dc2c505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f502670_7f247b9d",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T13:39:02Z",
+      "side": 1,
+      "message": "one_byte_ is not used outside the constructor.",
+      "revId": "aecda8323ce3c1cf88cf824735f25df76dc2c505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac6c73e3_710fd6d6",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T13:39:02Z",
+      "side": 1,
+      "message": "why don\u0027t you treat null and undefined as normal oddballs?",
+      "revId": "aecda8323ce3c1cf88cf824735f25df76dc2c505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "132f239f_cee42188",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T13:39:02Z",
+      "side": 1,
+      "message": "Storing the HeapObject separately will avoid further smi checks.",
+      "revId": "aecda8323ce3c1cf88cf824735f25df76dc2c505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a0040ec_837b56be",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T13:39:02Z",
+      "side": 1,
+      "message": "This seems like a quite arbitrary choice of supported elements_kind.\n\nI\u0027d use a more JS-based approach and use the check methods instead.\n\n\nif (...IsSmi()) {\n\n} else {\n  Handle\u003cHeapObject\u003e heap_object \u003d Handle\u003cHeapObject\u003e::cast(object);\n  if (..-\u003eIsNumber()) {\n  } ...\n  ... -\u003eIsJsArray()",
+      "revId": "aecda8323ce3c1cf88cf824735f25df76dc2c505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03539182_9b122fe9",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T13:39:02Z",
+      "side": 1,
+      "message": "You should check for JS visible oddballs: true,false,undefined,null all other are *never* allowed to enter here.",
+      "revId": "aecda8323ce3c1cf88cf824735f25df76dc2c505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5859a4ab_fa1ef95b",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T13:39:02Z",
+      "side": 1,
+      "message": "Please use the THROW_NEW_ERROR_RETURN_FAILURE macro for all errors.",
+      "revId": "aecda8323ce3c1cf88cf824735f25df76dc2c505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeabec69_33d9b36a",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T13:39:02Z",
+      "side": 1,
+      "message": "maybe push this down to where it\u0027s used.",
+      "revId": "aecda8323ce3c1cf88cf824735f25df76dc2c505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efa51745_a4724331",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-18T13:39:02Z",
+      "side": 1,
+      "message": "I\u0027d like to follow the pattern of returning  a MaybeHandle if a method can throw and it\u0027s callers have to check it.",
+      "revId": "aecda8323ce3c1cf88cf824735f25df76dc2c505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
