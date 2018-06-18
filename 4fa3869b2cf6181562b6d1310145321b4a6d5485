@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90f608dd_d20d075c",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-18T11:23:16Z",
+      "side": 1,
+      "message": "nit: Stray change. Please keep in sync with {NativeModule::AddAnonymousCode}.",
+      "range": {
+        "startLine": 607,
+        "startChar": 0,
+        "endLine": 609,
+        "endChar": 13
+      },
+      "revId": "4fa3869b2cf6181562b6d1310145321b4a6d5485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
