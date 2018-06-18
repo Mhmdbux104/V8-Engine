@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4f375ea_bc12810f",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-18T12:16:17Z",
+      "side": 1,
+      "message": "We should use \u0027\u003e\u003e\u003e\u0027 here, as it\u0027s an unsigned shift.",
+      "range": {
+        "startLine": 237,
+        "startChar": 17,
+        "endLine": 237,
+        "endChar": 19
+      },
+      "revId": "da0d483f606691d9a63aa3d60d408d0d70e7d0bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d62c512_68a9a777",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-18T12:16:17Z",
+      "side": 1,
+      "message": "Also here: \u0027\u003e\u003e\u003e\u0027",
+      "range": {
+        "startLine": 249,
+        "startChar": 16,
+        "endLine": 249,
+        "endChar": 20
+      },
+      "revId": "da0d483f606691d9a63aa3d60d408d0d70e7d0bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78f985ef_62200c3e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-18T12:16:17Z",
+      "side": 1,
+      "message": "This from_constexpr should be unnecessary.",
+      "range": {
+        "startLine": 354,
+        "startChar": 28,
+        "endLine": 354,
+        "endChar": 51
+      },
+      "revId": "da0d483f606691d9a63aa3d60d408d0d70e7d0bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c9b0059_48df4db5",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-18T12:16:17Z",
+      "side": 1,
+      "message": "This one is a no-op.",
+      "range": {
+        "startLine": 546,
+        "startChar": 35,
+        "endLine": 546,
+        "endChar": 41
+      },
+      "revId": "da0d483f606691d9a63aa3d60d408d0d70e7d0bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1359675c_9a07ad2f",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-18T12:16:17Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 567,
+        "startChar": 38,
+        "endLine": 567,
+        "endChar": 44
+      },
+      "revId": "da0d483f606691d9a63aa3d60d408d0d70e7d0bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf134b53_fbd644f1",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-18T12:16:17Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 572,
+        "startChar": 39,
+        "endLine": 572,
+        "endChar": 45
+      },
+      "revId": "da0d483f606691d9a63aa3d60d408d0d70e7d0bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0f87b59_ecf9eb8d",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-18T12:16:17Z",
+      "side": 1,
+      "message": "You can just use intptr arithmetic here to avoid even the possibility of overflows.",
+      "range": {
+        "startLine": 684,
+        "startChar": 8,
+        "endLine": 684,
+        "endChar": 41
+      },
+      "revId": "da0d483f606691d9a63aa3d60d408d0d70e7d0bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "376974cc_0155cf9e",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-18T12:16:17Z",
+      "side": 1,
+      "message": "We should try to do this load as late as possible, because RawPtr is so dangerous.",
+      "range": {
+        "startLine": 690,
+        "startChar": 31,
+        "endLine": 690,
+        "endChar": 51
+      },
+      "revId": "da0d483f606691d9a63aa3d60d408d0d70e7d0bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
