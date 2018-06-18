@@ -184,10 +184,14 @@ TF_BUILTIN(FastFunctionPrototypeBind, CodeStubAssembler) {
   }
 
   BIND(&slow);
-  Node* target = LoadFromFrame(StandardFrameConstants::kFunctionOffset,
-                               MachineType::TaggedPointer());
-  TailCallStub(CodeFactory::FunctionPrototypeBind(isolate()), context, target,
-               new_target, argc);
+  {
+    // We are not using Parameter(Descriptor::kJSTarget) and loading the value
+    // from the current frame here in order to reduce register pressure.
+    TNode<JSFunction> target = CAST(LoadFromFrame(
+        StandardFrameConstants::kFunctionOffset, MachineType::TaggedPointer()));
+    TailCallStub(CodeFactory::FunctionPrototypeBind(isolate()), context, target,
+                 new_target, argc);
+  }
 }
 
 // ES6 #sec-function.prototype-@@hasinstance
