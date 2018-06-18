@@ -22,6 +22,30 @@
       "revId": "2d1302a0e90371b4fb8a4718865d3f289af02d06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e26e0e78_5e6d540a",
+        "filename": "src/torque/file-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-06-18T06:58:46Z",
+      "side": 1,
+      "message": "Done, re-use existing functionality but extended it.",
+      "parentUuid": "e22b4f76_107e987a",
+      "range": {
+        "startLine": 33,
+        "startChar": 57,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "2d1302a0e90371b4fb8a4718865d3f289af02d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
