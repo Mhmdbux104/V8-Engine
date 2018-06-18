@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0ccb9037_f990185e",
+        "filename": "src/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-06-18T21:55:31Z",
+      "side": 1,
+      "message": "The code seems fine, but it does look a bit strange to just lock this one value. Probably worth adding a code comment describing what you mentioned in this CL comment.",
+      "parentUuid": "3a744b01_cb20983b",
+      "revId": "f101cb841150f64392ed3e04a9fb7174056439ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d084df9_16cd44fd",
         "filename": "src/futex-emulation.h",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-16T22:04:46Z",
       "side": 1,
       "message": "There might be existing utilities in V8 for this kind of thing that I am unaware of; e.g. in Node.js we use:\n\nstruct OnScopeLeave {\n  std::function\u003cvoid()\u003e fn_;\n\n  explicit OnScopeLeave(std::function\u003cvoid()\u003e fn) : fn_(fn) {}\n  ~OnScopeLeave() { fn_(); }\n};",
+      "revId": "f101cb841150f64392ed3e04a9fb7174056439ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76ef4e3f_778bc789",
+        "filename": "src/futex-emulation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-06-18T21:55:31Z",
+      "side": 1,
+      "message": "I don\u0027t know of anything like this, but perhaps others who work more closely on v8 do.",
+      "parentUuid": "5d084df9_16cd44fd",
       "revId": "f101cb841150f64392ed3e04a9fb7174056439ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
