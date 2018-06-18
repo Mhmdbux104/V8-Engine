@@ -33,8 +33,10 @@ struct WasmModule;
 // elements of the list coincide with {compiler::TrapId}, order matters.
 #define WASM_RUNTIME_STUB_LIST(V, VTRAP) \
   FOREACH_WASM_TRAPREASON(VTRAP)         \
+  V(WasmAllocateHeapNumber)              \
   V(WasmArgumentsAdaptor)                \
   V(WasmCallJavaScript)                  \
+  V(WasmToNumber)                        \
   V(WasmStackGuard)                      \
   V(DoubleToI)
 
@@ -358,8 +360,6 @@ class V8_EXPORT_PRIVATE NativeModule final {
   WasmCode* Lookup(Address);
   Address GetLocalAddressFor(Handle<Code>);
   Address CreateTrampolineTo(Handle<Code>);
-  // TODO(7424): Only used for debugging in {WasmCode::Validate}. Remove.
-  Code* ReverseTrampolineLookup(Address target);
 
   void set_code(uint32_t index, WasmCode* code) {
     DCHECK_LT(index, num_functions_);
@@ -381,6 +381,7 @@ class V8_EXPORT_PRIVATE NativeModule final {
 
   // Maps from instruction start of an immovable code object to instruction
   // start of the trampoline.
+  // TODO(mstarzinger): By now trampolines are unused. Remove.
   std::unordered_map<Address, Address> trampolines_;
 
   std::unique_ptr<CompilationState, CompilationStateDeleter> compilation_state_;
