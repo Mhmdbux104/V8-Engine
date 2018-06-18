@@ -22,6 +22,30 @@
       "revId": "1a3255f7a92473acab84ba7abd5791422d3a5d86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17d2dfbc_36323b4b",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-18T15:22:46Z",
+      "side": 1,
+      "message": "The old way of parameter referencing was inconsistent with kDontAdaptArgumentsSentinel builtins and we had to use the BuiltinDescriptor trick. See BuildWithCodeStubAssemblerJS() - it sets \nthe \"argc\" to 0 for the kDontAdaptArgumentsSentinel case. We could have set it to 1 too, but then the receiver argument will be popped from the stack if we try to tail-call to continuation builtin from such a TFJ.\n\nThis CL fixes the issue: we don\u0027t declare the kReceiver for kDontAdaptArgumentsSentinel builtins and declare it for all the other TFJ builtins. In the former case all the JS arguments will stay on the stack upon tail-calling.\n\nI added stasic_assert to the TFJ builtin descriptor that ensures that the number of declared arguments in the TFJ macro matches the Argc value.",
+      "parentUuid": "14a8054b_08443e21",
+      "range": {
+        "startLine": 235,
+        "startChar": 25,
+        "endLine": 235,
+        "endChar": 34
+      },
+      "revId": "1a3255f7a92473acab84ba7abd5791422d3a5d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
