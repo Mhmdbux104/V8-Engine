@@ -1393,6 +1393,9 @@ class Heap {
   inline bool InNewSpaceSlow(Address address);
   inline bool InOldSpaceSlow(Address address);
 
+  // Get the heap from the given HeapObject.
+  static Heap* GetFromObject(HeapObject* object);
+
   // ===========================================================================
   // Object statistics tracking. ===============================================
   // ===========================================================================
