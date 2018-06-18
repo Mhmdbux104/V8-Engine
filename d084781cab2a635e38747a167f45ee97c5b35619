@@ -52,6 +52,24 @@
       "revId": "d084781cab2a635e38747a167f45ee97c5b35619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15ed46e1_970ccc54",
+        "filename": "src/compiler/js-graph.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-06-18T09:55:58Z",
+      "side": 1,
+      "message": "Fair enough, I\u0027m ok with amending the callers if you want.",
+      "parentUuid": "a658e25b_c1b9b5da",
+      "revId": "d084781cab2a635e38747a167f45ee97c5b35619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
