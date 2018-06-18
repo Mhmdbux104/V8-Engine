@@ -3909,9 +3909,9 @@ class AllocationSite: public Struct {
   DECL_ACCESSORS(nested_site, Object)
 
   // Bitfield containing pretenuring information.
-  DECL_INT_ACCESSORS(pretenure_data)
+  DECL_INT32_ACCESSORS(pretenure_data)
 
-  DECL_INT_ACCESSORS(pretenure_create_count)
+  DECL_INT32_ACCESSORS(pretenure_create_count)
   DECL_ACCESSORS(dependent_code, DependentCode)
 
   // heap->allocation_site_list() points to the last AllocationSite which form
@@ -3996,35 +3996,36 @@ class AllocationSite: public Struct {
 
 // Layout description.
 #define ALLOCATION_SITE_FIELDS(V)                     \
+  V(kPointerFieldsBeginOffset, 0)                     \
   V(kTransitionInfoOrBoilerplateOffset, kPointerSize) \
   V(kNestedSiteOffset, kPointerSize)                  \
-  V(kPretenureDataOffset, kPointerSize)               \
-  V(kPretenureCreateCountOffset, kPointerSize)        \
   V(kDependentCodeOffset, kPointerSize)               \
   /* Size of AllocationSite without WeakNext field */ \
-  V(kSizeWithoutWeakNext, 0)                          \
+  V(kPointerFieldsWithoutWeakNextEndOffset, 0)        \
   V(kWeakNextOffset, kPointerSize)                    \
   /* Size of AllocationSite with WeakNext field */    \
-  V(kSizeWithWeakNext, 0)
+  V(kPointerFieldsWithWeakNextEndOffset, 0)           \
+  V(kPretenureDataOffset, kInt32Size)                 \
+  V(kPretenureCreateCountOffset, kInt32Size)          \
+  V(kSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize, ALLOCATION_SITE_FIELDS)
 
   // Need KSize to statisfy Struct Macro gen machineary
-  static const int kSize = kSizeWithWeakNext;
+  static const int kSizeWithWeakNext = kSize;
+  static const int kSizeWithoutWeakNext = kSize - kPointerSize;
 
   // During mark compact we need to take special care for the dependent code
   // field.
-  static const int kPointerFieldsBeginOffset =
-      kTransitionInfoOrBoilerplateOffset;
-  static const int kPointerFieldsEndOffset = kWeakNextOffset;
 
   // Ignores weakness.
-  typedef FixedBodyDescriptor<HeapObject::kHeaderSize, kSize, kSize>
+  typedef FixedBodyDescriptor<kPointerFieldsBeginOffset,
+                              kPointerFieldsWithWeakNextEndOffset, kSize>
       BodyDescriptor;
 
   // Respects weakness.
   typedef FixedBodyDescriptor<kPointerFieldsBeginOffset,
-                              kPointerFieldsEndOffset, kSize>
+                              kPointerFieldsWithoutWeakNextEndOffset, kSize>
       BodyDescriptorWeak;
 
  private:
