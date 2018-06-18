@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c319b96f_e3fad05b",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2505,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-18T10:31:46Z",
+      "side": 1,
+      "message": "Let\u0027s perhaps add this to LoadFixedArrayElement as well (wow, this would really improve with a operator|| overload for TNode\u003cBool\u003e).",
+      "revId": "e7813a612deefa719351ae4098dd2e893d1633c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
