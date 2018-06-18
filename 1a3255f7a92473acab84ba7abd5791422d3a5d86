@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14a8054b_08443e21",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-06-18T14:41:18Z",
+      "side": 1,
+      "message": "I don\u0027t understand why you changed this. kReceiver is required, shouldn\u0027t it remain an implicit parameter and added to the Descriptor implicitly? Seems more robust and the current code redundant.",
+      "range": {
+        "startLine": 235,
+        "startChar": 25,
+        "endLine": 235,
+        "endChar": 34
+      },
+      "revId": "1a3255f7a92473acab84ba7abd5791422d3a5d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
