@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c846272_349c86c9",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2468,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-18T11:13:51Z",
+      "side": 1,
+      "message": "At this point we don\u0027t know if the visitor will trigger GC and invalidate the next pointer.\n\nLet\u0027s declare \"DisallowHeapAllocation disallow_heap_allocation;\" at the beginning of this function.",
+      "range": {
+        "startLine": 2468,
+        "startChar": 5,
+        "endLine": 2468,
+        "endChar": 27
+      },
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7184b4e9_feaa5c96",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-18T11:13:51Z",
+      "side": 1,
+      "message": "Nit: includeWeakNext",
+      "range": {
+        "startLine": 152,
+        "startChar": 15,
+        "endLine": 152,
+        "endChar": 30
+      },
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9756109f_f0099a8b",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-18T11:13:51Z",
+      "side": 1,
+      "message": "Nit: GetEndOffset (without k)",
+      "range": {
+        "startLine": 171,
+        "startChar": 20,
+        "endLine": 171,
+        "endChar": 33
+      },
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9c940be_3cdf4ea9",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-18T11:13:51Z",
+      "side": 1,
+      "message": "Can we make it more generic by SizeFromMap(map()) \u003d\u003d kSizeWithWeakNext?",
+      "range": {
+        "startLine": 1142,
+        "startChar": 9,
+        "endLine": 1142,
+        "endChar": 50
+      },
+      "revId": "d6d23099555bfe3dca49ebf6dfa1155701bdc190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
