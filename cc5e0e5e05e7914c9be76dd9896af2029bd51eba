@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "75ce382d_9c4ec126",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-18T11:08:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "318e81ef_7e4180f4",
+      "range": {
+        "startLine": 12,
+        "startChar": 47,
+        "endLine": 12,
+        "endChar": 51
+      },
+      "revId": "cc5e0e5e05e7914c9be76dd9896af2029bd51eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "484c598f_971616aa",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "cc5e0e5e05e7914c9be76dd9896af2029bd51eba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f373a1d_03bd22ea",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-18T11:08:27Z",
+      "side": 1,
+      "message": "Yep, added a DCHECK in {RegisterTrapHandlerData} to ensure that we call it exactly once per WasmCode object, and removed this call.",
+      "parentUuid": "484c598f_971616aa",
+      "range": {
+        "startLine": 572,
+        "startChar": 0,
+        "endLine": 574,
+        "endChar": 3
+      },
+      "revId": "cc5e0e5e05e7914c9be76dd9896af2029bd51eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e18dbac5_342968ec",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-18T11:08:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dceb9e7c_11134bfe",
+      "range": {
+        "startLine": 603,
+        "startChar": 0,
+        "endLine": 607,
+        "endChar": 3
+      },
+      "revId": "cc5e0e5e05e7914c9be76dd9896af2029bd51eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df8f8b32_98f70e71",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "fd27c635_2aee5887",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-18T11:08:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df8f8b32_98f70e71",
+      "range": {
+        "startLine": 154,
+        "startChar": 7,
+        "endLine": 154,
+        "endChar": 30
+      },
+      "revId": "cc5e0e5e05e7914c9be76dd9896af2029bd51eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "254b78f9_670fb327",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "cc5e0e5e05e7914c9be76dd9896af2029bd51eba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7aa01a8_e12aee11",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-18T11:08:27Z",
+      "side": 1,
+      "message": "Good catch, done.",
+      "parentUuid": "254b78f9_670fb327",
+      "range": {
+        "startLine": 209,
+        "startChar": 7,
+        "endLine": 209,
+        "endChar": 28
+      },
+      "revId": "cc5e0e5e05e7914c9be76dd9896af2029bd51eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
