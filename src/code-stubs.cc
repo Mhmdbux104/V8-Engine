@@ -262,7 +262,7 @@ Handle<Code> TurboFanCodeStub::GenerateCode() {
       isolate(), &zone, descriptor, Code::STUB, name,
       PoisoningMitigationLevel::kDontPoison, 1, GetKey());
   GenerateAssembly(&state);
-  return compiler::CodeAssembler::GenerateCode(&state);
+  return compiler::CodeAssembler::GenerateCode(&state).ToHandleChecked();
 }
 
 TF_STUB(ElementsTransitionAndStoreStub, CodeStubAssembler) {
