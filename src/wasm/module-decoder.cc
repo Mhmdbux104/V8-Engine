@@ -1098,12 +1098,10 @@ class ModuleDecoderImpl : public Decoder {
     uint8_t flags = consume_u8("resizable limits flags");
     const byte* pos = pc();
 
-    if (FLAG_experimental_wasm_threads) {
-      bool is_memory = (strcmp(name, "memory") == 0);
-      if (flags & 0xFC || (!is_memory && (flags & 0xFE))) {
+    if (FLAG_experimental_wasm_threads && (strcmp(name, "memory") == 0)) {
+      if (flags & 0xFC) {
         errorf(pos - 1, "invalid %s limits flags", name);
-      }
-      if (flags == 3) {
+      } else if (flags == 3) {
         DCHECK_NOT_NULL(has_shared_memory);
         *has_shared_memory = true;
       } else if (flags == 2) {
