@@ -16,6 +16,24 @@
       "revId": "f9fc8a66b8e862b1c0dd08175fce154e9aa64497",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17e74c8e_c6e27dec",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-18T10:37:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07354fb4_1443215e",
+      "revId": "f9fc8a66b8e862b1c0dd08175fce154e9aa64497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
