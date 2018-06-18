@@ -369,8 +369,9 @@ bool CodeAssembler::IsNullConstant(TNode<Object> node) {
   return m.Is(isolate()->factory()->null_value());
 }
 
-Node* CodeAssembler::Parameter(int value) {
-  return raw_assembler()->Parameter(value);
+Node* CodeAssembler::Parameter(int index) {
+  if (index == -1) return raw_assembler()->TargetParameter();
+  return raw_assembler()->Parameter(index);
 }
 
 TNode<Context> CodeAssembler::GetJSContextParameter() {
