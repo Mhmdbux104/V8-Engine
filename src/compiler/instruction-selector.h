@@ -461,6 +461,7 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
   void EmitTableSwitch(const SwitchInfo& sw, InstructionOperand& index_operand);
   void EmitLookupSwitch(const SwitchInfo& sw,
                         InstructionOperand& value_operand);
+  void EmitBinarySearchSwitch(SwitchInfo sw, InstructionOperand& value_operand);
 
   void TryRename(InstructionOperand* op);
   int GetRename(int virtual_register);
@@ -577,7 +578,7 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
   void VisitTailCall(Node* call);
   void VisitGoto(BasicBlock* target);
   void VisitBranch(Node* input, BasicBlock* tbranch, BasicBlock* fbranch);
-  void VisitSwitch(Node* node, const SwitchInfo& sw);
+  void VisitSwitch(Node* node, SwitchInfo sw);
   void VisitDeoptimize(DeoptimizeKind kind, DeoptimizeReason reason,
                        VectorSlotPair const& feedback, Node* value);
   void VisitReturn(Node* ret);
