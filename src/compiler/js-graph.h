@@ -55,6 +55,8 @@ class V8_EXPORT_PRIVATE JSGraph : public MachineGraph {
   // canonicalized globals or a number constant should be returned.
   Node* Constant(Handle<Object> value);
 
+  Node* Constant(const JSHeapBroker* broker, ObjectRef ref);
+
   // Creates a NumberConstant node, usually canonicalized.
   Node* Constant(double value);
 
