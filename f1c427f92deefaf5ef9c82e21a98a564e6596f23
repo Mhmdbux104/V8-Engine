@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "e35ded5e_680e94b0",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-19T12:46:39Z",
+      "side": 1,
+      "message": "It is close to impossible to safely convert an std::vector iterator into a raw pointer. The problem is that \u0026*it can dereference the past-the-end iterator, which is undefined behavior. For an empty std::vector, this could even be nullptr.",
+      "parentUuid": "85794113_bb8c3d70",
+      "revId": "f1c427f92deefaf5ef9c82e21a98a564e6596f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a0a0b8a_ad7ea2d4",
         "filename": "src/compiler/code-generator.h",
         "patchSetId": 10
@@ -47,6 +65,30 @@
       "writtenOn": "2018-06-19T09:15:27Z",
       "side": 1,
       "message": "constexpr",
+      "range": {
+        "startLine": 129,
+        "startChar": 9,
+        "endLine": 129,
+        "endChar": 14
+      },
+      "revId": "f1c427f92deefaf5ef9c82e21a98a564e6596f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be731c83_98e78296",
+        "filename": "src/compiler/code-generator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-19T12:46:39Z",
+      "side": 1,
+      "message": "const and constexpr mean exactly the same here.\nThis is the more common and traditional style in the codebase, so I would prefer it.",
+      "parentUuid": "2a0a0b8a_ad7ea2d4",
       "range": {
         "startLine": 129,
         "startChar": 9,

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b0559958_a00bbe48",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2882,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-19T12:46:39Z",
+      "side": 1,
+      "message": "This actually allows to make AssembleArchBinarySearchSwitchRange platform-independent, without introducing a new platform independent abstraction for OperandConverter.",
+      "parentUuid": "c428b468_21f07e9c",
+      "revId": "fb2f16085d9352408f04d3f9196300ecfefc8bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c6cfc36_99b3dd30",
         "filename": "src/compiler/instruction-selector.cc",
         "patchSetId": 7
