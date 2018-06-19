@@ -34,6 +34,24 @@
       "revId": "40d122a09a191d8df1e7a1db4020d7c7429a2d7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f09f3757_99a66f16",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-19T14:53:42Z",
+      "side": 1,
+      "message": "Oh, it would even be 8 bytes more. I will do this for now, to be on the safe side. Will leave a TODO(arm) to optimize this.",
+      "parentUuid": "b6786ee8_38b6736d",
+      "revId": "40d122a09a191d8df1e7a1db4020d7c7429a2d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
