@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69db3f3b_251d44ad",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-06-19T13:03:54Z",
+      "side": 1,
+      "message": "I\u0027m not sure I like the -1 mapping. It seems like we should also have a TargetParameter in the CSA? At the very least we need/should check that the descriptor is a TFJ, right?",
+      "revId": "c22565017188558741a05ff46d267d614f31af94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
