@@ -429,6 +429,13 @@
 }],  # variant == stress_incremental_marking
 
 ##############################################################################
+['variant == optimize_for_size', {
+  # https://crbug.com/v8/7859
+  'test-heap/Regress538257': [SKIP],
+}],  # variant == optimize_for_size
+
+
+##############################################################################
 ['variant == no_wasm_traps', {
   'test-accessors/*': [SKIP],
   'test-api-interceptors/*': [SKIP],
