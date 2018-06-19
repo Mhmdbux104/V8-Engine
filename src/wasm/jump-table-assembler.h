@@ -12,19 +12,13 @@ namespace internal {
 namespace wasm {
 
 class JumpTableAssembler : public TurboAssembler {
+ public:
   // {JumpTableAssembler} is never used during snapshot generation, and its code
   // must be independent of the code range of any isolate anyway. So just use
-  // this default {IsolateData} for each {JumpTableAssembler}.
-  static constexpr IsolateData GetDefaultIsolateData() {
-#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
-    return IsolateData(kSerializerDisabled, kNullAddress);
-#else
-    return IsolateData(kSerializerDisabled);
-#endif
-  }
-
- public:
-  JumpTableAssembler() : TurboAssembler(GetDefaultIsolateData(), nullptr, 0) {}
+  // this default {Options} for each {JumpTableAssembler}.
+  JumpTableAssembler()
+      : TurboAssembler(nullptr, Assembler::Options{}, nullptr, 0,
+                       CodeObjectRequired::kNo) {}
 
   // Emit a trampoline to a possibly far away code target.
   void EmitJumpTrampoline(Address target);

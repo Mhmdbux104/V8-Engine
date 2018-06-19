@@ -4202,7 +4202,7 @@ void TurboAssembler::Jump(Handle<Code> code, RelocInfo::Mode rmode,
     Daddu(t9, t9, Operand(Code::kHeaderSize - kHeapObjectTag));
     Jump(t9, cond, rs, rt, bd);
     return;
-  } else if (!isolate()->serializer_enabled()) {
+  } else if (options().enable_isolate_independent_builtins) {
     int builtin_index = Builtins::kNoBuiltinId;
     if (isolate()->builtins()->IsBuiltinHandle(code, &builtin_index) &&
         Builtins::IsIsolateIndependent(builtin_index)) {
@@ -4305,7 +4305,7 @@ void TurboAssembler::Call(Handle<Code> code, RelocInfo::Mode rmode,
     Daddu(t9, t9, Operand(Code::kHeaderSize - kHeapObjectTag));
     Call(t9, cond, rs, rt, bd);
     return;
-  } else if (!isolate()->serializer_enabled()) {
+  } else if (options().enable_isolate_independent_builtins) {
     int builtin_index = Builtins::kNoBuiltinId;
     if (isolate()->builtins()->IsBuiltinHandle(code, &builtin_index) &&
         Builtins::IsIsolateIndependent(builtin_index)) {
