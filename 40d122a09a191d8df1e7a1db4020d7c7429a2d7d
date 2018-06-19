@@ -70,6 +70,24 @@
       "revId": "40d122a09a191d8df1e7a1db4020d7c7429a2d7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0b2c1a2_9e615474",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2018-06-19T15:04:11Z",
+      "side": 1,
+      "message": "That would be my guess yes, 6 instructions should be the worst case scenario right?\n\nTo sum it up and make sure we get this right:\n\n  - v7 and later, Move32BitImmediate generates at most 3 instructions and doesn\u0027t use literal pools. The biggest the jump slot can be is 6 * 4 bytes.\n  - v6 and previous, Move32BitImmediate generates a ldr from the literal pool so we generate 2 ldr, 1 branch over the pool and 2 words in the pool. That\u0027s 5 * 4 bytes. v7 wins! :-)\n\nMaybe this warrants a debug check after `CheckConstPool(true, false)` to make sure we haven\u0027t gone over the budget, what do you think?",
+      "parentUuid": "b6786ee8_38b6736d",
+      "revId": "40d122a09a191d8df1e7a1db4020d7c7429a2d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
