@@ -1696,9 +1696,32 @@ TF_BUILTIN(IterableToList, TypedArrayBuiltinsAssembler) {
   TNode<Object> iterable = CAST(Parameter(Descriptor::kIterable));
   TNode<Object> iterator_fn = CAST(Parameter(Descriptor::kIteratorFn));
 
-  TVARIABLE(JSArray, created_list);
-  IterableToListSlowPath(context, iterable, iterator_fn, &created_list);
+  Label fast_path(this), slow_path(this), done(this);
 
+  TVARIABLE(JSArray, created_list);
+
+  // This is a fast-path for ignoring the iterator.
+  // TODO(petermarshall): Port to CSA.
+  Node* elided =
+      CallRuntime(Runtime::kIterableToListCanBeElided, context, iterable);
+  CSA_ASSERT(this, IsBoolean(elided));
+  Branch(IsTrue(elided), &fast_path, &slow_path);
+
+  BIND(&fast_path);
+  {
+    TNode<JSArray> input_array = CAST(iterable);
+    TNode<JSArray> new_array = CAST(CloneFastJSArray(context, input_array));
+    created_list = new_array;
+    Goto(&done);
+  }
+
+  BIND(&slow_path);
+  {
+    IterableToListSlowPath(context, iterable, iterator_fn, &created_list);
+    Goto(&done);
+  }
+
+  BIND(&done);
   Return(created_list.value());
 }
 
