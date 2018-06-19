@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f1ebd7c_cf3eaf6e",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2018-06-19T14:44:00Z",
+      "side": 1,
+      "message": "Is this always true? Unless I\u0027ve missed something `Move32BitImmediate` would generate a series of mov instead of an ldr if it can (https://cs.chromium.org/chromium/src/v8/src/arm/assembler-arm.cc?q\u003dMove32BitIm\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d1155).\n\nSo, for Armv7+ platforms we would get:\n```\nmovw ip, #offset \u0026 0xffff\nmovt ip, #(offset \u003e\u003e 16)\nmov pc, ip\n```\n\nWhile on platforms which do not have `movw/movt` instructions we\u0027d get:\n```\nldr pc, [pc, #literal_pool]\n```\n\nSo is the kJumpTableSlotSize correct?",
+      "revId": "40d122a09a191d8df1e7a1db4020d7c7429a2d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
