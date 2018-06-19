@@ -16,6 +16,24 @@
       "revId": "ee2c6ff891fe56346c568a6c9742ff04503273a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "784085cf_f371276a",
+        "filename": "test/cctest/test-heap-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-06-19T12:40:21Z",
+      "side": 1,
+      "message": "Yes, otherwise we won\u0027t find it in the walk below. This code is a little weird...",
+      "parentUuid": "6646f71f_d678dbaa",
+      "revId": "ee2c6ff891fe56346c568a6c9742ff04503273a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
