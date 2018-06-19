@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e37425a9_6c1ba924",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3309,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-19T14:20:18Z",
+      "side": 1,
+      "message": "Shall we use vpxor?",
+      "revId": "d53254b0a6577f642bd76995db60bb3d04cc2df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c083be61_cb561758",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3381,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-19T14:20:18Z",
+      "side": 1,
+      "message": "In swizzle case, src1\u003d\u003ddst, we can eliminate one psllw\n  __ psllw(dst, 8);\n  __ movaps(kScratchDoubleReg, dst);\n  __ psrlw(dst, 8);\n  __ por(dst, kScratchDoubleReg);\n\nSimiliar for the following 3 transpose opcodes",
+      "revId": "d53254b0a6577f642bd76995db60bb3d04cc2df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0bb0dff_cf9a21d8",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2205,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-19T14:20:18Z",
+      "side": 1,
+      "message": "Should set src0_needs_reg \u003d false?",
+      "revId": "d53254b0a6577f642bd76995db60bb3d04cc2df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3411cfa_3c2b4620",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2225,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-19T14:20:18Z",
+      "side": 1,
+      "message": "I think that matching of unpack is too late here, as S64x2UnpackLow/High and S32x4UnpackLow/High will be caught by TryMatch32x4Shuffle, which will take more instructions than unpacking.",
+      "revId": "d53254b0a6577f642bd76995db60bb3d04cc2df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b0f71db_0e977de9",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2229,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-19T14:20:18Z",
+      "side": 1,
+      "message": "Should set no_same_as_first \u003d use_avx here?",
+      "revId": "d53254b0a6577f642bd76995db60bb3d04cc2df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63506702_00f41caf",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-19T14:20:18Z",
+      "side": 1,
+      "message": "packuswb is SSE2 instruction.",
+      "revId": "d53254b0a6577f642bd76995db60bb3d04cc2df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8705aa4b_d7f61c12",
+        "filename": "src/ia32/macro-assembler-ia32.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-19T14:20:18Z",
+      "side": 1,
+      "message": "Seems that Packusdw and Packuswb are not used?",
+      "revId": "d53254b0a6577f642bd76995db60bb3d04cc2df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
