@@ -332,6 +332,7 @@ extern macro IntPtrConstant(constexpr int31): intptr;
 extern macro IntPtrConstant(constexpr int32): intptr;
 extern macro Int32Constant(constexpr int31): int32;
 extern macro Int32Constant(constexpr int32): int32;
+extern macro Float64Constant(constexpr int31): float64;
 extern macro SmiConstant(constexpr int31): Smi;
 extern macro BoolConstant(constexpr bool): bool;
 extern macro LanguageModeConstant(constexpr LanguageMode): LanguageMode;
@@ -352,6 +353,9 @@ from_constexpr<Smi>(i: constexpr int31): Smi {
 }
 from_constexpr<Number>(i: constexpr int31): Number {
   return SmiConstant(i);
+}
+from_constexpr<float64>(i: constexpr int31): float64 {
+  return Float64Constant(i);
 }
 macro from_constexpr<A : type>(o: constexpr int32): A;
 from_constexpr<intptr>(i: constexpr int32): intptr {
@@ -530,8 +534,28 @@ extern operator '.length=' macro StoreJSArrayLength(JSArray, Smi);
 extern operator '.length' macro LoadFixedArrayBaseLength(FixedArrayBase): Smi;
 extern operator '[]' macro LoadFixedArrayElement(FixedArray, intptr): Object;
 extern operator '[]' macro LoadFixedArrayElement(FixedArray, Smi): Object;
+operator '[]' macro LoadFixedArrayElementConstexprInt31(
+    a: FixedArray, i: constexpr int31): Object {
+  return a[from_constexpr<intptr>(i)];
+}
+operator '[]' macro LoadFixedArrayElementWithHoleCheck(
+    a: FixedArray, index: intptr): Object labels IfHole {
+  let result: Object = a[index];
+  if (result == Hole) goto IfHole;
+  return result;
+}
+operator '[]' macro LoadFixedArrayElementWithHoleCheck(
+    a: FixedArray, index: Smi): Object labels IfHole {
+  let result: Object = a[index];
+  if (result == Hole) goto IfHole;
+  return result;
+}
+
 extern operator
-'[]' macro LoadFixedArrayElementInt(FixedArray, constexpr int31): Object;
+'[]' macro LoadDoubleWithHoleCheck(FixedDoubleArray, Smi): float64 labels IfHole;
+extern operator
+'[]' macro LoadDoubleWithHoleCheck(FixedDoubleArray, intptr): float64 labels IfHole;
+
 extern operator
 '[]=' macro StoreFixedArrayElement(FixedArray, intptr, Object): void;
 extern operator
@@ -579,9 +603,6 @@ extern macro AllocateJSArray(constexpr ElementsKind, Map, Smi, Smi): JSArray;
 extern macro IsElementsKindGreaterThan(
     ElementsKind, constexpr ElementsKind): bool;
 
-extern macro LoadDoubleWithHoleCheck(FixedDoubleArray, Smi): float64
-labels IfHole;
-
 extern macro Call(Context, Callable, Object, ...): Object;
 
 extern macro ExtractFixedArray(
@@ -589,18 +610,14 @@ extern macro ExtractFixedArray(
 
 extern builtin ExtractFastJSArray(Context, JSArray, Smi, Smi): JSArray;
 
-macro LoadElementNoHole<T : type>(a: JSArray, index: Smi): Object labels IfHole;
+macro LoadElementNoHole<T: type>(a: JSArray, index: Smi): Object labels IfHole;
 
 LoadElementNoHole<FixedArray>(a: JSArray, index: Smi): Object
 labels IfHole {
   try {
     let elements: FixedArray =
         cast<FixedArray>(a.elements) otherwise Unexpected;
-    let e: Object = elements[index];
-    if (e == Hole) {
-      goto IfHole;
-    }
-    return e;
+    return elements[index] otherwise IfHole;
   }
   label Unexpected {
     unreachable;
@@ -612,7 +629,7 @@ labels IfHole {
   try {
     let elements: FixedDoubleArray =
         cast<FixedDoubleArray>(a.elements) otherwise Unexpected;
-    let e: float64 = LoadDoubleWithHoleCheck(elements, index) otherwise IfHole;
+    let e: float64 = elements[index] otherwise IfHole;
     return AllocateHeapNumberWithValue(e);
   }
   label Unexpected {
