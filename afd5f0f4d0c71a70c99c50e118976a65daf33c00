@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa8d69c5_7d8a4664",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-19T09:56:37Z",
+      "side": 1,
+      "message": "Better: shift by kPointerSizeLog2, and convert to IntPtr before that. The assert can then be \u0027UintPtrLessThan(unshifted_value, shifted_value)\u0027 (with better names ofc).",
+      "revId": "afd5f0f4d0c71a70c99c50e118976a65daf33c00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adbaaee9_3a35b574",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-19T09:56:37Z",
+      "side": 1,
+      "message": "TNode\u003cExternalReference\u003e",
+      "revId": "afd5f0f4d0c71a70c99c50e118976a65daf33c00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "615bb99b_3db4c097",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-19T09:56:37Z",
+      "side": 1,
+      "message": "memset doesn\u0027t return a tagged value ;) And perhaps a static assert that kSizetSize \u003d\u003d kIntptrSize.",
+      "revId": "afd5f0f4d0c71a70c99c50e118976a65daf33c00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b2cae20_1cf14ff1",
+        "filename": "src/builtins/builtins-array-gen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-19T09:56:37Z",
+      "side": 1,
+      "message": "Please add a comment that this effectively initializes the array with smi zero.",
+      "revId": "afd5f0f4d0c71a70c99c50e118976a65daf33c00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
