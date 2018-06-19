@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96df4df5_bbddd69c",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-19T09:10:24Z",
+      "side": 1,
+      "message": "We\u0027ll need the same change for all other platforms as well. Could you please add a comment explaining why we don\u0027t emit OFF_HEAP_TARGET here?",
+      "revId": "fd2c573df0657a214626c41fcc5c5c92b0f1e513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
