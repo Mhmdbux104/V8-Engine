@@ -22,6 +22,75 @@
       "revId": "e18e6899a4d88f368f1bed9a5aa0f0766db0e200",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "339f4214_8b121851",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18162,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-06-19T15:00:50Z",
+      "side": 1,
+      "message": "Isn\u0027t set a JSObject? So isn\u0027t its GetIsolate() guaranteed to be ok? Same for JSMap::Clear below.\n\nOTOH we should probably try to get rid of all of them if possible.",
+      "range": {
+        "startLine": 18162,
+        "startChar": 36,
+        "endLine": 18162,
+        "endChar": 53
+      },
+      "revId": "e18e6899a4d88f368f1bed9a5aa0f0766db0e200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b720291d_0a36dc59",
+        "filename": "src/runtime/runtime-bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-06-19T15:00:50Z",
+      "side": 1,
+      "message": "you can just use \"isolate\" here.\n\nSame for the rest of this file.",
+      "range": {
+        "startLine": 45,
+        "startChar": 30,
+        "endLine": 45,
+        "endChar": 45
+      },
+      "revId": "e18e6899a4d88f368f1bed9a5aa0f0766db0e200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6b6c7df_68b7b9cd",
+        "filename": "src/runtime/runtime-collections.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-06-19T15:00:50Z",
+      "side": 1,
+      "message": "just \"isolate\" and same for rest of files in runtime/",
+      "range": {
+        "startLine": 27,
+        "startChar": 41,
+        "endLine": 27,
+        "endChar": 56
+      },
+      "revId": "e18e6899a4d88f368f1bed9a5aa0f0766db0e200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
