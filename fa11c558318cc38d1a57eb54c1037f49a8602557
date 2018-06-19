@@ -16,6 +16,24 @@
       "revId": "fa11c558318cc38d1a57eb54c1037f49a8602557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0b4f683_b5e10620",
+        "filename": "test/js-perf-test/ArraySort/sort-base.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-06-19T09:39:17Z",
+      "side": 1,
+      "message": "Ack, as discussed offline: Each Create... function (which are used for setup) verifies that the\nelements kind for \"array_to_sort\" is correct.",
+      "parentUuid": "d0575ff5_a14bbf88",
+      "revId": "fa11c558318cc38d1a57eb54c1037f49a8602557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
