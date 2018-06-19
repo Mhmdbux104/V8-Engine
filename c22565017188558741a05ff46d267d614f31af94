@@ -16,6 +16,24 @@
       "revId": "c22565017188558741a05ff46d267d614f31af94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a5af836_9c77cce0",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-19T15:13:35Z",
+      "side": 1,
+      "message": "I think it makes sense to have an index for the JS target parameter in order to make the parameter access pattern uniform: Parameter(Descriptor::kBlahBlah). I added respective constant to CodeAssembler and refer to it from the TFJ interface descriptor definition.",
+      "parentUuid": "69db3f3b_251d44ad",
+      "revId": "c22565017188558741a05ff46d267d614f31af94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
