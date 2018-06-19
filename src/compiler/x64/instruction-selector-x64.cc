@@ -1726,6 +1726,19 @@ void VisitWord64Compare(InstructionSelector* selector, Node* node,
     selector->EmitWithContinuation(opcode, cont);
     return;
   }
+  WasmStackCheckMatcher<Int64BinopMatcher, IrOpcode::kUint64LessThan> wasm_m(
+      node);
+  if (wasm_m.Matched()) {
+    // This is a wasm stack check. By structure, we know that we can use the
+    // stack pointer directly, as wasm code does not modify the stack at points
+    // where stack checks are performed.
+    X64OperandGenerator g(selector);
+    Node* left = node->InputAt(0);
+    return VisitCompareWithMemoryOperand(
+        selector, kX64Cmp, left,
+        g.UseExplicit(LinkageLocation::ForRegister(RegisterCode::kRegCode_rsp)),
+        cont);
+  }
   VisitWordCompare(selector, node, kX64Cmp, cont);
 }
 

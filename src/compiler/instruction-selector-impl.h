@@ -184,7 +184,10 @@ class OperandGenerator {
   InstructionOperand UseExplicit(LinkageLocation location) {
     MachineRepresentation rep = InstructionSequence::DefaultRepresentation();
     if (location.IsRegister()) {
-      return ExplicitOperand(LocationOperand::REGISTER, rep,
+      // TODO(herhut): Using the base class here to avoid DCHECKS. Host checks
+      // to test?
+      return LocationOperand(InstructionOperand::EXPLICIT,
+                             LocationOperand::REGISTER, rep,
                              location.AsRegister());
     } else {
       return ExplicitOperand(LocationOperand::STACK_SLOT, rep,
