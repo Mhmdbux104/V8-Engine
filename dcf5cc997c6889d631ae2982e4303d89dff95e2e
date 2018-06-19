@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3394c94_3073d7b6",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1696,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-19T11:58:16Z",
+      "side": 1,
+      "message": "Please add something like\n\n// Unlike IterableToListUnsafe, this builtin always returns a new JSArray\n// and is thus safe to use even in the presence of code that may call back\n// into user-JS.\n\nAnd likewise below (why is it unsafe)?",
+      "revId": "dcf5cc997c6889d631ae2982e4303d89dff95e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
