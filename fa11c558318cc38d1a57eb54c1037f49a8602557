@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0575ff5_a14bbf88",
+        "filename": "test/js-perf-test/ArraySort/sort-base.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-19T09:23:01Z",
+      "side": 1,
+      "message": "Please verify the elements kinds in all of these setup functions. IIRC Array.from can modify elements kinds, it\u0027s not just a straight-up copy. (In a follow-up is fine as long as we don\u0027t forget.)",
+      "revId": "fa11c558318cc38d1a57eb54c1037f49a8602557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
