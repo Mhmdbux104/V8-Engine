@@ -168,7 +168,7 @@ void ImplementationVisitor::Visit(TorqueMacroDeclaration* decl,
   std::string name = GetGeneratedCallableName(
       decl->name, declarations()->GetCurrentSpecializationTypeNamesVector());
   const TypeVector& list = signature.types();
-  Macro* macro = declarations()->LookupMacro(name, list);
+  Macro* macro = declarations()->LookupMacro(name, list, sig.labels);
 
   CurrentCallableActivator activator(global_context_, macro, decl);
 
@@ -1364,6 +1364,11 @@ VisitResult ImplementationVisitor::GenerateCall(
       ReportError(stream.str());
     }
   }
+  if (callable == nullptr) {
+    std::stringstream stream;
+    stream << "no matching declaration found for macro " << callable_name;
+    ReportError(stream.str());
+  }
 
   const Type* result_type = callable->signature().return_type;
 
@@ -1476,7 +1481,8 @@ VisitResult ImplementationVisitor::GenerateCall(
 }
 
 void ImplementationVisitor::Visit(StandardDeclaration* decl) {
-  Visit(decl->callable, {}, decl->body);
+  Signature signature = MakeSignature(decl->callable->signature.get());
+  Visit(decl->callable, signature, decl->body);
 }
 
 void ImplementationVisitor::Visit(SpecializationDeclaration* decl) {

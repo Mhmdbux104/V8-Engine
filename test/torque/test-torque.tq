@@ -219,4 +219,26 @@ module test {
     check(someVeryLongVariableNameThatWillCauseLineBreaks > 0
            && someVeryLongVariableNameThatWillCauseLineBreaks < 10);
   }
+
+  macro TestFixedArrayOperatorWithLabel(a: FixedArray) {
+    let result: Object = False;
+    try {
+      result = a[convert<Smi>(0)] otherwise X;
+    } label X {
+      result = True;
+    }
+    assert(result == True);
+  }
+
+  macro TestFixedDoubleArrayOperatorWithLabel(a: FixedDoubleArray) {
+    let result: Object = False;
+    let value: float64 = convert<float64>(0);
+    try {
+      value = a[convert<Smi>(0)] otherwise X;
+      value = a[convert<intptr>(0)] otherwise X;
+    } label X {
+      result = True;
+    }
+    assert(result == True);
+  }
 }
