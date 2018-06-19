@@ -155,8 +155,8 @@ Reduction JSNativeContextSpecialization::ReduceJSGetSuperConstructor(
   // to guard against [[Prototype]] changes of {function}.
   if (function_map->is_stable()) {
     Node* value = jsgraph()->Constant(function_prototype);
-    dependencies()->AssumeMapStable(function_map);
     if (function_prototype->IsConstructor()) {
+      dependencies()->AssumeMapStable(function_map);
       ReplaceWithValue(node, value);
       return Replace(value);
     }
