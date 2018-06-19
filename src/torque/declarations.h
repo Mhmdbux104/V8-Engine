@@ -60,8 +60,10 @@ class Declarations {
 
   Value* LookupValue(const std::string& name);
 
-  Macro* TryLookupMacro(const std::string& name, const TypeVector& types);
-  Macro* LookupMacro(const std::string& name, const TypeVector& types);
+  Macro* TryLookupMacro(const std::string& name, const TypeVector& types,
+                        const LabelDeclarationVector& labels);
+  Macro* LookupMacro(const std::string& name, const TypeVector& types,
+                     const LabelDeclarationVector& labels);
 
   Builtin* LookupBuiltin(const std::string& name);
 
