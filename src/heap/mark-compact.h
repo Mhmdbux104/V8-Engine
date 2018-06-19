@@ -422,6 +422,14 @@ struct WeakObjects {
   Worklist<std::pair<HeapObject*, Code*>, 64> weak_objects_in_code;
 };
 
+struct EphemeronMarking {
+  std::vector<HeapObject*> newly_discovered;
+  bool newly_discovered_overflowed;
+  std::unordered_set<EphemeronHashTable*> encountered_tables;
+
+  static const int kMaxNewlyDiscoveredSize = 128;
+};
+
 // Collector for young and old generation.
 class MarkCompactCollector final : public MarkCompactCollectorBase {
  public:
@@ -633,6 +641,23 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
                                             std::make_pair(object, code));
   }
 
+  void AddNewlyDiscovered(HeapObject* object) {
+    if (!ephemeron_marking_.newly_discovered_overflowed &&
+        ephemeron_marking_.newly_discovered.size() <
+            EphemeronMarking::kMaxNewlyDiscoveredSize) {
+      ephemeron_marking_.newly_discovered.push_back(object);
+    }
+  }
+
+  void ResetNewlyDiscovered() {
+    ephemeron_marking_.newly_discovered_overflowed = false;
+    ephemeron_marking_.newly_discovered.clear();
+  }
+
+  void AddEncounteredTable(EphemeronHashTable* table) {
+    ephemeron_marking_.encountered_tables.insert(table);
+  }
+
   Sweeper* sweeper() { return sweeper_; }
 
 #ifdef DEBUG
@@ -688,6 +713,7 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
 
   // Marks object reachable from harmony weak maps and wrapper tracing.
   void ProcessEphemeronMarking();
+  void ProcessEphemeronMarkingInLinearTime();
 
   // If the call-site of the top optimized code was not prepared for
   // deoptimization, then treat embedded pointers in the code as strong as
@@ -730,6 +756,8 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
   // encountered so far.  This might push new object or even new weak maps onto
   // the marking stack.
   void ProcessWeakCollections();
+  void ProcessWeakCollections(
+      const std::unordered_set<EphemeronHashTable*>& tables);
 
   // After all reachable objects have been marked those weak map entries
   // with an unreachable key are removed from all encountered weak maps.
@@ -806,6 +834,7 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
 
   MarkingWorklist marking_worklist_;
   WeakObjects weak_objects_;
+  EphemeronMarking ephemeron_marking_;
 
   // Candidates for pages that should be evacuated.
   std::vector<Page*> evacuation_candidates_;
