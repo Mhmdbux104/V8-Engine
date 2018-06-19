@@ -150,7 +150,8 @@ Handle<JSFunction> FunctionTester::Compile(Handle<JSFunction> function) {
   CHECK(info.shared_info()->HasBytecodeArray());
   JSFunction::EnsureFeedbackVector(function);
 
-  Handle<Code> code = Pipeline::GenerateCodeForTesting(&info, isolate);
+  Handle<Code> code =
+      Pipeline::GenerateCodeForTesting(&info, isolate).ToHandleChecked();
   CHECK(!code.is_null());
   info.dependencies()->Commit(code);
   info.context()->native_context()->AddOptimizedCode(*code);
@@ -165,7 +166,8 @@ Handle<JSFunction> FunctionTester::CompileGraph(Graph* graph) {
   Zone zone(isolate->allocator(), ZONE_NAME);
   OptimizedCompilationInfo info(&zone, isolate, shared, function);
 
-  Handle<Code> code = Pipeline::GenerateCodeForTesting(&info, isolate, graph);
+  Handle<Code> code =
+      Pipeline::GenerateCodeForTesting(&info, isolate, graph).ToHandleChecked();
   CHECK(!code.is_null());
   function->set_code(*code);
   return function;
