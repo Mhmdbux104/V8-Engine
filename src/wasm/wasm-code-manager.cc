@@ -906,12 +906,12 @@ size_t WasmCodeManager::EstimateNativeModuleSize(const WasmModule* module) {
   return estimate;
 }
 
-std::unique_ptr<NativeModule> WasmCodeManager::NewNativeModule(
-    Isolate* isolate, const WasmModule& module, ModuleEnv& env) {
-  size_t memory_estimate = EstimateNativeModuleSize(&module);
+std::unique_ptr<NativeModule> WasmCodeManager::NewNativeModule(Isolate* isolate,
+                                                               ModuleEnv& env) {
+  size_t memory_estimate = EstimateNativeModuleSize(env.module);
   return NewNativeModule(
-      isolate, memory_estimate, static_cast<uint32_t>(module.functions.size()),
-      module.num_imported_functions, kModuleCanAllocateMoreMemory, env);
+      isolate, memory_estimate, env.module->num_declared_functions,
+      env.module->num_imported_functions, kModuleCanAllocateMoreMemory, env);
 }
 
 std::unique_ptr<NativeModule> WasmCodeManager::NewNativeModule(
