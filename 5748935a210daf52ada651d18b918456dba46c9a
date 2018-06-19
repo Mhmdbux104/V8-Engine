@@ -22,6 +22,30 @@
       "revId": "5748935a210daf52ada651d18b918456dba46c9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7a8d661_c31e9f9b",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-06-19T08:31:14Z",
+      "side": 1,
+      "message": "I actually had that here originally, but I felt I wanted it to feel extra ugly to actually do this. If there are any more usages like this, I\u0027ll add it, otherwise I\u0027d prefer to follow YAGNI for this case.",
+      "parentUuid": "f9bcde31_5ef63a4c",
+      "range": {
+        "startLine": 786,
+        "startChar": 2,
+        "endLine": 788,
+        "endChar": 45
+      },
+      "revId": "5748935a210daf52ada651d18b918456dba46c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
