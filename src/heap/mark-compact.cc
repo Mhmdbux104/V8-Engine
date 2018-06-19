@@ -1031,8 +1031,19 @@ class MarkCompactWeakObjectRetainer : public WeakObjectRetainer {
       // "dead" AllocationSites need to live long enough for a traversal of new
       // space. These sites get a one-time reprieve.
       AllocationSite* site = AllocationSite::cast(object);
+      // MarkZombie will override the nested_site, read it first before
+      // marking
+      Object* nested = site->nested_site();
       site->MarkZombie();
       marking_state_->WhiteToBlack(site);
+
+      while (nested->IsAllocationSite()) {
+        AllocationSite* cur = AllocationSite::cast(nested);
+        nested = cur->nested_site();
+        cur->MarkZombie();
+        marking_state_->WhiteToBlack(cur);
+      }
+
       return object;
     } else {
       return nullptr;
