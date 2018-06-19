@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e06e7eb5_ad1150c8",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3309,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-19T18:10:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e37425a9_6c1ba924",
+      "revId": "d53254b0a6577f642bd76995db60bb3d04cc2df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c083be61_cb561758",
         "filename": "src/compiler/ia32/code-generator-ia32.cc",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-19T14:20:18Z",
       "side": 1,
       "message": "In swizzle case, src1\u003d\u003ddst, we can eliminate one psllw\n  __ psllw(dst, 8);\n  __ movaps(kScratchDoubleReg, dst);\n  __ psrlw(dst, 8);\n  __ por(dst, kScratchDoubleReg);\n\nSimiliar for the following 3 transpose opcodes",
+      "revId": "d53254b0a6577f642bd76995db60bb3d04cc2df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77271428_ed112069",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3381,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-19T18:10:11Z",
+      "side": 1,
+      "message": "Done for SSE. I think for AVX the improvement is slight - we can replace a shift with a movups so it\u0027s still 4 instructions. Is that worth doing?",
+      "parentUuid": "c083be61_cb561758",
       "revId": "d53254b0a6577f642bd76995db60bb3d04cc2df9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3010b290_dc2b3419",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2205,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-19T18:10:11Z",
+      "side": 1,
+      "message": "Right. Done.",
+      "parentUuid": "e0bb0dff_cf9a21d8",
+      "revId": "d53254b0a6577f642bd76995db60bb3d04cc2df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3411cfa_3c2b4620",
         "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
         "patchSetId": 7
@@ -64,6 +118,24 @@
       "writtenOn": "2018-06-19T14:20:18Z",
       "side": 1,
       "message": "I think that matching of unpack is too late here, as S64x2UnpackLow/High and S32x4UnpackLow/High will be caught by TryMatch32x4Shuffle, which will take more instructions than unpacking.",
+      "revId": "d53254b0a6577f642bd76995db60bb3d04cc2df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "245c1c70_8c298602",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2225,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-19T18:10:11Z",
+      "side": 1,
+      "message": "Good catch. I moved this match up, just after checking for palignr, and added a comment to the arch_shuffles array to give guidance on what kinds of patterns we should be matching.",
+      "parentUuid": "b3411cfa_3c2b4620",
       "revId": "d53254b0a6577f642bd76995db60bb3d04cc2df9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "e8a8fb89_53da4db6",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2229,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-19T18:10:11Z",
+      "side": 1,
+      "message": "Yes, good catch. SSE needs it. Not sure why DCHECKS don\u0027t catch it - maybe register allocator is doing it anyway.\n\nDone.",
+      "parentUuid": "4b0f71db_0e977de9",
+      "revId": "d53254b0a6577f642bd76995db60bb3d04cc2df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63506702_00f41caf",
         "filename": "src/ia32/macro-assembler-ia32.cc",
         "patchSetId": 7
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "661a655a_4a307c83",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-19T18:10:11Z",
+      "side": 1,
+      "message": "Removed these.",
+      "parentUuid": "63506702_00f41caf",
+      "revId": "d53254b0a6577f642bd76995db60bb3d04cc2df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8705aa4b_d7f61c12",
         "filename": "src/ia32/macro-assembler-ia32.h",
         "patchSetId": 7
@@ -115,6 +223,24 @@
       "writtenOn": "2018-06-19T14:20:18Z",
       "side": 1,
       "message": "Seems that Packusdw and Packuswb are not used?",
+      "revId": "d53254b0a6577f642bd76995db60bb3d04cc2df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e52c8efe_9d628cee",
+        "filename": "src/ia32/macro-assembler-ia32.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-19T18:10:11Z",
+      "side": 1,
+      "message": "Removed these.",
+      "parentUuid": "8705aa4b_d7f61c12",
       "revId": "d53254b0a6577f642bd76995db60bb3d04cc2df9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
