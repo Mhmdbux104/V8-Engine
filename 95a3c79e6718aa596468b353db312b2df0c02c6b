@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10f38f99_fe09d21f",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-19T08:32:30Z",
+      "side": 1,
+      "message": "I think we should not do a string comparison here, but instead we should return the raw flags to the caller. In the case of the memory, we can check for the shared flag.",
+      "revId": "95a3c79e6718aa596468b353db312b2df0c02c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7dd3e30_d22a1557",
+        "filename": "test/mjsunit/regress/wasm/regress-853453.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-19T08:32:30Z",
+      "side": 1,
+      "message": "I think we should run this through a binary-\u003etext conversion (either WABT or the internal V8 one) and then massage the output to work with the existing module builder.",
+      "revId": "95a3c79e6718aa596468b353db312b2df0c02c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
