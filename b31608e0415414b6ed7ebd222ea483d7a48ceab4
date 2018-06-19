@@ -16,6 +16,24 @@
       "revId": "b31608e0415414b6ed7ebd222ea483d7a48ceab4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46e1a6ff_1632cf13",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3782,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-19T10:50:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e889f7d_5a0e3de2",
+      "revId": "b31608e0415414b6ed7ebd222ea483d7a48ceab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
