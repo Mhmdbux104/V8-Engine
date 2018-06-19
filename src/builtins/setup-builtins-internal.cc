@@ -13,6 +13,8 @@
 #include "src/isolate.h"
 #include "src/objects-inl.h"
 #include "src/objects/shared-function-info.h"
+#include "src/snapshot/builtin-deserializer.h"
+#include "src/snapshot/snapshot.h"
 
 namespace v8 {
 namespace internal {
@@ -34,6 +36,14 @@ void PostBuildProfileAndTracing(Isolate* isolate, Code* code,
   }
 #endif
 }
+
+#ifdef V8_EMBEDDED_BUILTINS
+bool ShouldDeserializeBuiltinTrampoline(Isolate* isolate,
+                                        int32_t builtin_index) {
+  return isolate->has_embedded_blob() &&
+         Builtins::IsIsolateIndependent(builtin_index);
+}
+#endif  // V8_EMBEDDED_BUILTINS
 
 typedef void (*MacroAssemblerGenerator)(MacroAssembler*);
 typedef void (*CodeAssemblerGenerator)(compiler::CodeAssemblerState*);
@@ -61,6 +71,15 @@ Handle<Code> BuildPlaceholder(Isolate* isolate, int32_t builtin_index) {
 Code* BuildWithMacroAssembler(Isolate* isolate, int32_t builtin_index,
                               MacroAssemblerGenerator generator,
                               const char* s_name) {
+#ifdef V8_EMBEDDED_BUILTINS
+  if (ShouldDeserializeBuiltinTrampoline(isolate, builtin_index)) {
+    Handle<Code> code(Snapshot::DeserializeBuiltin(isolate, builtin_index),
+                      isolate);
+    PostBuildProfileAndTracing(isolate, *code, s_name);
+    return *code;
+  }
+#endif
+
   HandleScope scope(isolate);
   // Canonicalize handles, so that we can share constant pool entries pointing
   // to code targets without dereferencing their handles.
@@ -82,6 +101,15 @@ Code* BuildWithMacroAssembler(Isolate* isolate, int32_t builtin_index,
 Code* BuildAdaptor(Isolate* isolate, int32_t builtin_index,
                    Address builtin_address,
                    Builtins::ExitFrameType exit_frame_type, const char* name) {
+#ifdef V8_EMBEDDED_BUILTINS
+  if (ShouldDeserializeBuiltinTrampoline(isolate, builtin_index)) {
+    Handle<Code> code(Snapshot::DeserializeBuiltin(isolate, builtin_index),
+                      isolate);
+    PostBuildProfileAndTracing(isolate, *code, name);
+    return *code;
+  }
+#endif
+
   HandleScope scope(isolate);
   // Canonicalize handles, so that we can share constant pool entries pointing
   // to code targets without dereferencing their handles.
@@ -104,6 +132,15 @@ Code* BuildAdaptor(Isolate* isolate, int32_t builtin_index,
 Code* BuildWithCodeStubAssemblerJS(Isolate* isolate, int32_t builtin_index,
                                    CodeAssemblerGenerator generator, int argc,
                                    const char* name) {
+#ifdef V8_EMBEDDED_BUILTINS
+  if (ShouldDeserializeBuiltinTrampoline(isolate, builtin_index)) {
+    Handle<Code> code(Snapshot::DeserializeBuiltin(isolate, builtin_index),
+                      isolate);
+    PostBuildProfileAndTracing(isolate, *code, name);
+    return *code;
+  }
+#endif
+
   HandleScope scope(isolate);
   // Canonicalize handles, so that we can share constant pool entries pointing
   // to code targets without dereferencing their handles.
@@ -129,6 +166,15 @@ Code* BuildWithCodeStubAssemblerCS(Isolate* isolate, int32_t builtin_index,
                                    CodeAssemblerGenerator generator,
                                    CallDescriptors::Key interface_descriptor,
                                    const char* name, int result_size) {
+#ifdef V8_EMBEDDED_BUILTINS
+  if (ShouldDeserializeBuiltinTrampoline(isolate, builtin_index)) {
+    Handle<Code> code(Snapshot::DeserializeBuiltin(isolate, builtin_index),
+                      isolate);
+    PostBuildProfileAndTracing(isolate, *code, name);
+    return *code;
+  }
+#endif
+
   HandleScope scope(isolate);
   // Canonicalize handles, so that we can share constant pool entries pointing
   // to code targets without dereferencing their handles.
@@ -152,12 +198,14 @@ Code* BuildWithCodeStubAssemblerCS(Isolate* isolate, int32_t builtin_index,
 }
 }  // anonymous namespace
 
+// static
 void SetupIsolateDelegate::AddBuiltin(Builtins* builtins, int index,
                                       Code* code) {
   DCHECK_EQ(index, code->builtin_index());
   builtins->set_builtin(index, code);
 }
 
+// static
 void SetupIsolateDelegate::PopulateWithPlaceholders(Isolate* isolate) {
   // Fill the builtins list with placeholders. References to these placeholder
   // builtins are eventually replaced by the actual builtins. This is to
@@ -170,6 +218,7 @@ void SetupIsolateDelegate::PopulateWithPlaceholders(Isolate* isolate) {
   }
 }
 
+// static
 void SetupIsolateDelegate::ReplacePlaceholders(Isolate* isolate) {
   // Replace references from all code objects to placeholders.
   Builtins* builtins = isolate->builtins();
@@ -209,6 +258,7 @@ void SetupIsolateDelegate::ReplacePlaceholders(Isolate* isolate) {
   }
 }
 
+// static
 void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   Builtins* builtins = isolate->builtins();
   DCHECK(!builtins->initialized_);

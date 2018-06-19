@@ -143,7 +143,8 @@ static void PrintRelocInfo(StringBuilder* out, Isolate* isolate,
       out->AddFormatted(" wasm(%s)",
                         wasm::GetWasmCodeKindAsString(wasmCode->kind()));
     } else {
-      Code* code = Code::GetCodeFromTargetAddress(relocinfo->target_address());
+      Code* code = isolate->heap()->GcSafeFindCodeForInnerPointer(
+          relocinfo->target_address());
       Code::Kind kind = code->kind();
       if (kind == Code::STUB) {
         // Get the STUB key and extract major and minor key.
