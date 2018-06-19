@@ -12,6 +12,22 @@ namespace internal {
 
 typedef compiler::Node Node;
 
+TF_BUILTIN(WasmAllocateHeapNumber, CodeStubAssembler) {
+  TNode<Object> context =
+      UncheckedCast<Object>(Parameter(Descriptor::kContext));
+  TNode<Object> instance = UncheckedCast<Object>(
+      LoadFromParentFrame(WasmCompiledFrameConstants::kWasmInstanceOffset));
+  TNode<IntPtrT> roots = UncheckedCast<IntPtrT>(
+      Load(MachineType::Pointer(), instance,
+           IntPtrConstant(WasmInstanceObject::kRootsArrayAddressOffset -
+                          kHeapObjectTag)));
+  TNode<Code> target = UncheckedCast<Code>(
+      Load(MachineType::TaggedPointer(), roots,
+           IntPtrConstant(Heap::roots_to_builtins_offset() +
+                          Builtins::kAllocateHeapNumber * kPointerSize)));
+  TailCallStub(AllocateHeapNumberDescriptor(), target, context);
+}
+
 TF_BUILTIN(WasmArgumentsAdaptor, CodeStubAssembler) {
   TNode<Object> context =
       UncheckedCast<Object>(Parameter(Descriptor::kContext));
@@ -55,6 +71,24 @@ TF_BUILTIN(WasmCallJavaScript, CodeStubAssembler) {
            IntPtrConstant(Heap::roots_to_builtins_offset() +
                           Builtins::kCall_ReceiverIsAny * kPointerSize)));
   TailCallStub(CallTrampolineDescriptor{}, target, context, function, argc);
+}
+
+TF_BUILTIN(WasmToNumber, CodeStubAssembler) {
+  TNode<Object> context =
+      UncheckedCast<Object>(Parameter(Descriptor::kContext));
+  TNode<Object> argument =
+      UncheckedCast<Object>(Parameter(Descriptor::kArgument));
+  TNode<Object> instance = UncheckedCast<Object>(
+      LoadFromParentFrame(WasmCompiledFrameConstants::kWasmInstanceOffset));
+  TNode<IntPtrT> roots = UncheckedCast<IntPtrT>(
+      Load(MachineType::Pointer(), instance,
+           IntPtrConstant(WasmInstanceObject::kRootsArrayAddressOffset -
+                          kHeapObjectTag)));
+  TNode<Code> target = UncheckedCast<Code>(
+      Load(MachineType::TaggedPointer(), roots,
+           IntPtrConstant(Heap::roots_to_builtins_offset() +
+                          Builtins::kToNumber * kPointerSize)));
+  TailCallStub(TypeConversionDescriptor(), target, context, argument);
 }
 
 TF_BUILTIN(WasmStackGuard, CodeStubAssembler) {
