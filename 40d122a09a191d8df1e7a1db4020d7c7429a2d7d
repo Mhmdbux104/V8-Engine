@@ -142,6 +142,24 @@
       "revId": "40d122a09a191d8df1e7a1db4020d7c7429a2d7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b68c28a_4943e0e1",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-19T15:19:33Z",
+      "side": 1,
+      "message": "Great! Landing the last patch set then, which is identical to the one that Michi reviewed, except for comments.\nThanks for your help!",
+      "parentUuid": "5e313a2d_b5d647f3",
+      "revId": "40d122a09a191d8df1e7a1db4020d7c7429a2d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
