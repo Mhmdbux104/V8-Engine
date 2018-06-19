@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "fab7c0b7_cc21e886",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-19T13:18:06Z",
+      "side": 1,
+      "message": "I would have used \"vec.data()\" and \"vec.data() + vec.size()\". But if you prefer iterators, that\u0027s also fine. I just feel that pointers are the simpler construct, hence it\u0027s easier to reason about them.",
+      "parentUuid": "e35ded5e_680e94b0",
+      "revId": "f1c427f92deefaf5ef9c82e21a98a564e6596f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a0a0b8a_ad7ea2d4",
         "filename": "src/compiler/code-generator.h",
         "patchSetId": 10
@@ -89,6 +107,30 @@
       "side": 1,
       "message": "const and constexpr mean exactly the same here.\nThis is the more common and traditional style in the codebase, so I would prefer it.",
       "parentUuid": "2a0a0b8a_ad7ea2d4",
+      "range": {
+        "startLine": 129,
+        "startChar": 9,
+        "endLine": 129,
+        "endChar": 14
+      },
+      "revId": "f1c427f92deefaf5ef9c82e21a98a564e6596f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd4f4a90_38a1bc1b",
+        "filename": "src/compiler/code-generator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-19T13:18:06Z",
+      "side": 1,
+      "message": "Our style guide sais:\nIn C++11, use constexpr to define true constants or to ensure constant initialization.\n\nAnd in the C++11/C++14 page:\n[constexpr] Prefer to const for variables where possible.\n\nBut we also have the policy to adapt the code style to the surrounding code, so I leave this up to you.",
+      "parentUuid": "be731c83_98e78296",
       "range": {
         "startLine": 129,
         "startChar": 9,
