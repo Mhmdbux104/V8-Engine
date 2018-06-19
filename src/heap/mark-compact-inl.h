@@ -91,6 +91,7 @@ template <FixedArrayVisitationMode fixed_array_mode,
 int MarkingVisitor<fixed_array_mode, retaining_path_mode, MarkingState>::
     VisitEphemeronHashTable(Map* map, EphemeronHashTable* table) {
   collector_->AddEphemeronHashTable(table);
+  collector_->AddEncounteredEphemeronHashTable(table);
 
   for (int i = 0; i < table->Capacity(); i++) {
     Object** key_slot =
@@ -281,6 +282,7 @@ void MarkingVisitor<fixed_array_mode, retaining_path_mode,
                                               HeapObject* object) {
   if (marking_state()->WhiteToGrey(object)) {
     marking_worklist()->Push(object);
+    collector_->AddNewlyDiscovered(object);
     if (retaining_path_mode == TraceRetainingPathMode::kEnabled &&
         V8_UNLIKELY(FLAG_track_retaining_path)) {
       heap_->AddRetainer(host, object);
