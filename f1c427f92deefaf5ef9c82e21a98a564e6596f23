@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "413ddc4d_4ebcdb50",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-19T13:39:36Z",
+      "side": 1,
+      "message": "I wasn\u0027t aware of this solution, thanks!",
+      "parentUuid": "fab7c0b7_cc21e886",
+      "revId": "f1c427f92deefaf5ef9c82e21a98a564e6596f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a0a0b8a_ad7ea2d4",
         "filename": "src/compiler/code-generator.h",
         "patchSetId": 10
@@ -140,6 +158,30 @@
       "revId": "f1c427f92deefaf5ef9c82e21a98a564e6596f23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2150f76_990fcbbe",
+        "filename": "src/compiler/code-generator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-19T13:39:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cd4f4a90_38a1bc1b",
+      "range": {
+        "startLine": 129,
+        "startChar": 9,
+        "endLine": 129,
+        "endChar": 14
+      },
+      "revId": "f1c427f92deefaf5ef9c82e21a98a564e6596f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
