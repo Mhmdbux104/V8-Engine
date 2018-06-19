@@ -182,6 +182,33 @@ TEST(TestHexLiteral) {
   ft.Call();
 }
 
+TEST(TestFixedArrayOperatorWithLabel) {
+  Isolate* isolate(CcTest::InitIsolateOnce());
+  CodeAssemblerTester asm_tester(isolate, 1);
+  TestBuiltinsFromDSLAssembler m(asm_tester.state());
+  {
+    Handle<FixedArray> array = isolate->factory()->NewFixedArrayWithHoles(5);
+    m.TestFixedArrayOperatorWithLabel(m.HeapConstant(array));
+    m.Return(m.UndefinedConstant());
+  }
+  FunctionTester ft(asm_tester.GenerateCode(), 0);
+  ft.Call();
+}
+
+TEST(TestFixedDoubleArrayOperatorWithLabel) {
+  Isolate* isolate(CcTest::InitIsolateOnce());
+  CodeAssemblerTester asm_tester(isolate, 1);
+  TestBuiltinsFromDSLAssembler m(asm_tester.state());
+  {
+    Handle<FixedDoubleArray> array = Handle<FixedDoubleArray>::cast(
+        isolate->factory()->NewFixedDoubleArrayWithHoles(5));
+    m.TestFixedDoubleArrayOperatorWithLabel(m.HeapConstant(array));
+    m.Return(m.UndefinedConstant());
+  }
+  FunctionTester ft(asm_tester.GenerateCode(), 0);
+  ft.Call();
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8

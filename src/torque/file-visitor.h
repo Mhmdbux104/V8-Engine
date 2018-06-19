@@ -67,7 +67,13 @@ class FileVisitor {
     return std::string("p_") + name;
   }
 
-  Callable* LookupCall(const std::string& name, const Arguments& arguments);
+  enum LookupCallMode {
+    kFailIfExactMatchDoesntExist,
+    kReturnNullIfSecondDefinitionExists
+  };
+
+  Callable* LookupCall(const std::string& name, const Arguments& arguments,
+                       LookupCallMode mode);
 
   Signature MakeSignature(const CallableNodeSignature* signature);
 

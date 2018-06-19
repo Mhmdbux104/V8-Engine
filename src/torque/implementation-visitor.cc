@@ -168,7 +168,7 @@ void ImplementationVisitor::Visit(TorqueMacroDeclaration* decl,
   std::string name = GetGeneratedCallableName(
       decl->name, declarations()->GetCurrentSpecializationTypeNamesVector());
   const TypeVector& list = signature.types();
-  Macro* macro = declarations()->LookupMacro(name, list);
+  Macro* macro = declarations()->LookupMacro(name, list, sig.labels);
 
   CurrentCallableActivator activator(global_context_, macro, decl);
 
@@ -1342,7 +1342,8 @@ VisitResult ImplementationVisitor::GeneratePointerCall(
 
 VisitResult ImplementationVisitor::GenerateCall(
     const std::string& callable_name, Arguments arguments, bool is_tailcall) {
-  Callable* callable = LookupCall(callable_name, arguments);
+  Callable* callable =
+      LookupCall(callable_name, arguments, kReturnNullIfSecondDefinitionExists);
   // Operators used in a bit context can also be function calls that never
   // return but have a True and False label
   if (callable == nullptr && arguments.labels.size() == 0) {
@@ -1350,12 +1351,8 @@ VisitResult ImplementationVisitor::GenerateCall(
     arguments.labels.push_back(true_label);
     Label* false_label = declarations()->LookupLabel(kFalseLabelName);
     arguments.labels.push_back(false_label);
-    callable = LookupCall(callable_name, arguments);
-    if (callable == nullptr) {
-      std::stringstream stream;
-      stream << "no matching declaration found for callable " << callable_name;
-      ReportError(stream.str());
-    }
+    callable =
+        LookupCall(callable_name, arguments, kFailIfExactMatchDoesntExist);
     if (!callable->signature().return_type->IsNever()) {
       std::stringstream stream;
       stream << "macthing macro declaration for " << callable_name
@@ -1475,7 +1472,8 @@ VisitResult ImplementationVisitor::GenerateCall(
 }
 
 void ImplementationVisitor::Visit(StandardDeclaration* decl) {
-  Visit(decl->callable, {}, decl->body);
+  Signature signature = MakeSignature(decl->callable->signature.get());
+  Visit(decl->callable, signature, decl->body);
 }
 
 void ImplementationVisitor::Visit(SpecializationDeclaration* decl) {

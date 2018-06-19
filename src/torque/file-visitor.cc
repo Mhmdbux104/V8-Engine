@@ -37,7 +37,8 @@ void PrintMacroSignatures(std::stringstream& s,
 }  // namespace
 
 Callable* FileVisitor::LookupCall(const std::string& name,
-                                  const Arguments& arguments) {
+                                  const Arguments& arguments,
+                                  LookupCallMode mode) {
   Callable* result = nullptr;
   TypeVector parameter_types(arguments.parameters.GetTypeVector());
   Declarable* declarable = declarations()->Lookup(name);
@@ -57,9 +58,11 @@ Callable* FileVisitor::LookupCall(const std::string& name,
       }
     }
 
-    if (candidates.empty() && macros_with_same_name.empty()) {
+    if (candidates.empty() && macros_with_same_name.empty() &&
+        mode == kReturnNullIfSecondDefinitionExists) {
       return nullptr;
     } else if (candidates.empty()) {
+      DCHECK(mode == kFailIfExactMatchDoesntExist);
       std::stringstream stream;
       stream << "cannot find macro with name \"" << name
              << "\" and parameter type(s) (" << parameter_types
