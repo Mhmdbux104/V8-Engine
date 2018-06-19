@@ -34,6 +34,24 @@
       "revId": "fa11c558318cc38d1a57eb54c1037f49a8602557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b32fbd59_d956d418",
+        "filename": "test/js-perf-test/ArraySort/sort-base.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-19T09:43:36Z",
+      "side": 1,
+      "message": "Right, good. For posterity (just do show that Array.from can change elements kinds):\n\n d8\u003e %DebugPrint(Array.from([1,,2]))  // This is HOLEY_SMI.\n DebugPrint: 0x280753313481: [JSArray]\n  - map: 0x20681f302a99 \u003cMap(PACKED_ELEMENTS)\u003e [FastProperties]\n\nThe related bug is https://crbug.com/v8/7557",
+      "parentUuid": "a0b4f683_b5e10620",
+      "revId": "fa11c558318cc38d1a57eb54c1037f49a8602557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
