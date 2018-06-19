@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db944811_e3106faf",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1868,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-06-19T20:18:47Z",
+      "side": 1,
+      "message": "The formatting for both the double cases is off - run through git cl format, or fix if clang-format is off.",
+      "revId": "1a6a15c2faa430c5b95f5bd9e5d674d420471981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d72802c_fd724c09",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-06-19T20:18:47Z",
+      "side": 1,
+      "message": "I understand the need to be terse with variable names, but this obfuscates the test. Maybe add comments to clarify? Here, and below as well.",
+      "revId": "1a6a15c2faa430c5b95f5bd9e5d674d420471981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
