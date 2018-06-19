@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9cca59f9_bb4f7929",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-06-19T15:53:45Z",
+      "side": 1,
+      "message": "Good catch -- the tool is supposed to catch methods before catching proxy objects, but the priority was wrong. I fixed it here and elsewhere, thanks!",
+      "parentUuid": "cd68d982_5fce300b",
+      "range": {
+        "startLine": 1640,
+        "startChar": 8,
+        "endLine": 1640,
+        "endChar": 26
+      },
+      "revId": "e18e6899a4d88f368f1bed9a5aa0f0766db0e200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "339f4214_8b121851",
         "filename": "src/objects.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "e18e6899a4d88f368f1bed9a5aa0f0766db0e200",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95c4790f_2e9d188e",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18162,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-06-19T15:53:45Z",
+      "side": 1,
+      "message": "Good point, the tool wasn\u0027t finding the set-\u003eGetIsolate() because it goes through a Handle. I\u0027ll leave these changes since they\u0027re not too invasive, but I\u0027ll consider updating the tool to support isolates via JSReceiver/Context Handles",
+      "parentUuid": "339f4214_8b121851",
+      "range": {
+        "startLine": 18162,
+        "startChar": 36,
+        "endLine": 18162,
+        "endChar": 53
+      },
+      "revId": "e18e6899a4d88f368f1bed9a5aa0f0766db0e200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "751d75e3_52644d5a",
+        "filename": "src/runtime/runtime-bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-06-19T15:53:45Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b720291d_0a36dc59",
+      "range": {
+        "startLine": 45,
+        "startChar": 30,
+        "endLine": 45,
+        "endChar": 45
+      },
+      "revId": "e18e6899a4d88f368f1bed9a5aa0f0766db0e200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6b6c7df_68b7b9cd",
         "filename": "src/runtime/runtime-collections.cc",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "e18e6899a4d88f368f1bed9a5aa0f0766db0e200",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e33b9e7d_b3f4c29e",
+        "filename": "src/runtime/runtime-collections.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-06-19T15:53:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6b6c7df_68b7b9cd",
+      "range": {
+        "startLine": 27,
+        "startChar": 41,
+        "endLine": 27,
+        "endChar": 56
+      },
+      "revId": "e18e6899a4d88f368f1bed9a5aa0f0766db0e200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
