@@ -139,38 +139,21 @@ enum class CodeObjectRequired { kNo, kYes };
 
 class AssemblerBase : public Malloced {
  public:
-  enum SerializerEnabled : bool {
-    kSerializerEnabled = true,
-    kSerializerDisabled = false
-  };
-  struct IsolateData {
-    explicit IsolateData(Isolate* isolate);
-
-#if V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_X64
-    constexpr IsolateData(SerializerEnabled serializer_enabled,
-                          Address code_range_start)
-        : serializer_enabled(serializer_enabled),
-          code_range_start(code_range_start) {}
-#else
-    explicit constexpr IsolateData(SerializerEnabled serializer_enabled)
-        : serializer_enabled(serializer_enabled) {}
-#endif
-
-    SerializerEnabled serializer_enabled;
-#if V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_X64
-    Address code_range_start;
-#endif
+  struct Options {
+    bool record_reloc_info_for_exrefs = true;
+    bool enable_root_array_delta_access = false;
+    bool enable_isolate_independent_builtins = false;
+    bool enable_isolate_independent_constants = false;
+    Address code_range_start = 0;
   };
 
-  AssemblerBase(IsolateData isolate_data, void* buffer, int buffer_size);
+  static Options DefaultOptions(Isolate* isolate,
+                                bool explicitly_enable_serialization = false);
+
+  AssemblerBase(const Options&, void* buffer, int buffer_size);
   virtual ~AssemblerBase();
 
-  IsolateData isolate_data() const { return isolate_data_; }
-
-  bool serializer_enabled() const { return isolate_data_.serializer_enabled; }
-  void enable_serializer() {
-    isolate_data_.serializer_enabled = kSerializerEnabled;
-  }
+  const Options& options() const { return options_; }
 
   bool emit_debug_code() const { return emit_debug_code_; }
   void set_emit_debug_code(bool value) { emit_debug_code_ = value; }
@@ -255,7 +238,7 @@ class AssemblerBase : public Malloced {
   void RequestHeapObject(HeapObjectRequest request);
 
  private:
-  IsolateData isolate_data_;
+  Options options_;
   uint64_t enabled_cpu_features_;
   bool emit_debug_code_;
   bool predictable_code_size_;
