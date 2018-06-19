@@ -161,7 +161,7 @@ Handle<ScopeInfo> ScopeInfo::Create(Isolate* isolate, Zone* zone, Scope* scope,
     asm_module = function_scope->asm_module();
   }
   FunctionKind function_kind = kNormalFunction;
-  if (scope->is_declaration_scope()) {
+  if (scope->is_declaration_scope() && !scope->is_eval_scope()) {
     function_kind = scope->AsDeclarationScope()->function_kind();
     calls_sloppy_eval = scope->AsDeclarationScope()->calls_sloppy_eval();
   }
@@ -171,7 +171,6 @@ Handle<ScopeInfo> ScopeInfo::Create(Isolate* isolate, Zone* zone, Scope* scope,
       ScopeTypeField::encode(scope->scope_type()) |
       CallsSloppyEvalField::encode(calls_sloppy_eval) |
       LanguageModeField::encode(scope->language_mode()) |
-      DeclarationScopeField::encode(scope->is_declaration_scope()) |
       ReceiverVariableField::encode(receiver_info) |
       HasNewTargetField::encode(has_new_target) |
       FunctionVariableField::encode(function_name_info) |
@@ -329,7 +328,6 @@ Handle<ScopeInfo> ScopeInfo::CreateForWithScope(
   int flags =
       ScopeTypeField::encode(WITH_SCOPE) | CallsSloppyEvalField::encode(false) |
       LanguageModeField::encode(LanguageMode::kSloppy) |
-      DeclarationScopeField::encode(false) |
       ReceiverVariableField::encode(NONE) | HasNewTargetField::encode(false) |
       FunctionVariableField::encode(NONE) | AsmModuleField::encode(false) |
       HasSimpleParametersField::encode(true) |
@@ -391,7 +389,6 @@ Handle<ScopeInfo> ScopeInfo::CreateForBootstrapping(Isolate* isolate,
   int flags =
       ScopeTypeField::encode(type) | CallsSloppyEvalField::encode(false) |
       LanguageModeField::encode(LanguageMode::kSloppy) |
-      DeclarationScopeField::encode(true) |
       ReceiverVariableField::encode(is_empty_function ? UNUSED : CONTEXT) |
       HasNewTargetField::encode(false) |
       FunctionVariableField::encode(is_empty_function ? UNUSED : NONE) |
@@ -466,17 +463,12 @@ bool ScopeInfo::CallsSloppyEval() const {
   bool calls_sloppy_eval =
       length() > 0 && CallsSloppyEvalField::decode(Flags());
   DCHECK_IMPLIES(calls_sloppy_eval, is_sloppy(language_mode()));
-  DCHECK_IMPLIES(calls_sloppy_eval, is_declaration_scope());
   return calls_sloppy_eval;
 }
 
 LanguageMode ScopeInfo::language_mode() const {
   return length() > 0 ? LanguageModeField::decode(Flags())
                       : LanguageMode::kSloppy;
-}
-
-bool ScopeInfo::is_declaration_scope() const {
-  return DeclarationScopeField::decode(Flags());
 }
 
 int ScopeInfo::ContextLength() const {
@@ -486,8 +478,7 @@ int ScopeInfo::ContextLength() const {
         FunctionVariableField::decode(Flags()) == CONTEXT;
     bool has_context = context_locals > 0 || function_name_context_slot ||
                        scope_type() == WITH_SCOPE ||
-                       (scope_type() == BLOCK_SCOPE && CallsSloppyEval() &&
-                        is_declaration_scope()) ||
+                       (scope_type() == BLOCK_SCOPE && CallsSloppyEval()) ||
                        (scope_type() == FUNCTION_SCOPE && CallsSloppyEval()) ||
                        (scope_type() == FUNCTION_SCOPE && IsAsmModule()) ||
                        scope_type() == MODULE_SCOPE;

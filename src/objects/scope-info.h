@@ -43,9 +43,6 @@ class ScopeInfo : public FixedArray {
   // Return the language mode of this scope.
   LanguageMode language_mode() const;
 
-  // True if this scope is a (var) declaration scope.
-  bool is_declaration_scope() const;
-
   // Does this scope make a sloppy eval call?
   bool CallsSloppyEval() const;
 
@@ -280,11 +277,8 @@ class ScopeInfo : public FixedArray {
   STATIC_ASSERT(LanguageModeSize == 2);
   class LanguageModeField
       : public BitField<LanguageMode, CallsSloppyEvalField::kNext, 1> {};
-  class DeclarationScopeField
-      : public BitField<bool, LanguageModeField::kNext, 1> {};
   class ReceiverVariableField
-      : public BitField<VariableAllocationInfo, DeclarationScopeField::kNext,
-                        2> {};
+      : public BitField<VariableAllocationInfo, LanguageModeField::kNext, 2> {};
   class HasNewTargetField
       : public BitField<bool, ReceiverVariableField::kNext, 1> {};
   class FunctionVariableField

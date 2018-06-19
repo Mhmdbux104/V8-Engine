@@ -213,12 +213,16 @@ Object* DeclareEvalHelper(Isolate* isolate, Handle<String> name,
   // context passed is the context of the caller, which may be some nested
   // context and not the declaration context.
   Handle<Context> context_arg(isolate->context(), isolate);
-  Handle<Context> context(context_arg->declaration_context(), isolate);
+  Context* current = *context_arg;
+  while (!current->IsNativeContext() &&
+         !current->scope_info()->CallsSloppyEval()) {
+    current = current->previous();
+  }
+  Handle<Context> context(current, isolate);
 
   DCHECK(context->IsFunctionContext() || context->IsNativeContext() ||
          context->IsScriptContext() || context->IsEvalContext() ||
-         (context->IsBlockContext() &&
-          context->scope_info()->is_declaration_scope()));
+         context->IsBlockContext());
 
   bool is_function = value->IsJSFunction();
   bool is_var = !is_function;
@@ -293,9 +297,7 @@ Object* DeclareEvalHelper(Isolate* isolate, Handle<String> name,
     // Sloppy varblock and function contexts might not have an extension object
     // yet. Sloppy eval will never have an extension object, as vars are hoisted
     // out, and lets are known statically.
-    DCHECK((context->IsBlockContext() &&
-            context->scope_info()->is_declaration_scope()) ||
-           context->IsFunctionContext());
+    DCHECK(context->IsFunctionContext() || context->IsBlockContext());
     object =
         isolate->factory()->NewJSObject(isolate->context_extension_function());
 

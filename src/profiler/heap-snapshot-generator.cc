@@ -1054,7 +1054,7 @@ void V8HeapExplorer::ExtractEphemeronHashTableReferences(
 }
 
 void V8HeapExplorer::ExtractContextReferences(int entry, Context* context) {
-  if (!context->IsNativeContext() && context->is_declaration_context()) {
+  if (!context->IsNativeContext()) {
     ScopeInfo* scope_info = context->scope_info();
     // Add context allocated locals.
     int context_locals = scope_info->ContextLocalCount();

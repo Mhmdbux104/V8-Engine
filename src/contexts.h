@@ -508,11 +508,6 @@ class Context : public FixedArray {
   // module object.
   Module* module();
 
-  // Get the context where var declarations will be hoisted to, which
-  // may be the context itself.
-  Context* declaration_context();
-  bool is_declaration_context();
-
   // Get the next closure's context on the context chain.
   Context* closure_context();
 

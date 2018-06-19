@@ -58,27 +58,6 @@ bool ScriptContextTable::Lookup(Handle<ScriptContextTable> table,
 }
 
 
-bool Context::is_declaration_context() {
-  if (IsFunctionContext() || IsNativeContext() || IsScriptContext() ||
-      IsModuleContext()) {
-    return true;
-  }
-  if (IsEvalContext()) {
-    return scope_info()->language_mode() == LanguageMode::kStrict;
-  }
-  if (!IsBlockContext()) return false;
-  return scope_info()->is_declaration_scope();
-}
-
-
-Context* Context::declaration_context() {
-  Context* current = this;
-  while (!current->is_declaration_context()) {
-    current = current->previous();
-  }
-  return current;
-}
-
 Context* Context::closure_context() {
   Context* current = this;
   while (!current->IsFunctionContext() && !current->IsScriptContext() &&
@@ -383,7 +362,7 @@ Handle<Object> Context::Lookup(Handle<String> name, ContextLookupFlags flags,
     // 3. Prepare to continue with the previous (next outermost) context.
     if (context->IsNativeContext() ||
         ((flags & STOP_AT_DECLARATION_SCOPE) != 0 &&
-         context->is_declaration_context())) {
+         context->scope_info()->CallsSloppyEval())) {
       follow_context_chain = false;
     } else {
       do {
