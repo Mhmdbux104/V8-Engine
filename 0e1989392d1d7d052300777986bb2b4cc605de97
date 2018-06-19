@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66624e24_0c784cb7",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-19T14:18:10Z",
+      "side": 1,
+      "message": "Perhaps we want to introduce ObjectRef::IsHole()?",
+      "range": {
+        "startLine": 744,
+        "startChar": 0,
+        "endLine": 746,
+        "endChar": 36
+      },
+      "revId": "0e1989392d1d7d052300777986bb2b4cc605de97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
