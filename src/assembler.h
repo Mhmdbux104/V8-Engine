@@ -430,15 +430,15 @@ class RelocInfo {
   static const int kMaxSmallPCDelta;
 
   enum Mode : int8_t {
-    // Please note the order is important (see IsRealRelocMode, IsCodeTarget,
-    // IsGCRelocMode, and IsShareableRelocMode predicates below).
+    // Please note the order is important (see IsRealRelocMode, IsGCRelocMode,
+    // and IsShareableRelocMode predicates below).
 
     CODE_TARGET,
     EMBEDDED_OBJECT,  // LAST_GCED_ENUM
 
     JS_TO_WASM_CALL,
-    WASM_CALL,
-    WASM_STUB_CALL,  // FIRST_SHAREABLE_RELOC_MODE
+    WASM_CALL,  // FIRST_SHAREABLE_RELOC_MODE
+    WASM_STUB_CALL,
 
     RUNTIME_ENTRY,
     COMMENT,
@@ -477,7 +477,7 @@ class RelocInfo {
     FIRST_REAL_RELOC_MODE = CODE_TARGET,
     LAST_REAL_RELOC_MODE = VENEER_POOL,
     LAST_GCED_ENUM = EMBEDDED_OBJECT,
-    FIRST_SHAREABLE_RELOC_MODE = WASM_STUB_CALL,
+    FIRST_SHAREABLE_RELOC_MODE = WASM_CALL,
   };
 
   STATIC_ASSERT(NUMBER_OF_MODES <= kBitsPerInt);
@@ -495,12 +495,12 @@ class RelocInfo {
   static inline bool IsRealRelocMode(Mode mode) {
     return mode >= FIRST_REAL_RELOC_MODE && mode <= LAST_REAL_RELOC_MODE;
   }
-  static inline bool IsCodeTarget(Mode mode) { return mode == CODE_TARGET; }
   // Is the relocation mode affected by GC?
   static inline bool IsGCRelocMode(Mode mode) { return mode <= LAST_GCED_ENUM; }
   static inline bool IsShareableRelocMode(Mode mode) {
     return mode >= RelocInfo::FIRST_SHAREABLE_RELOC_MODE;
   }
+  static inline bool IsCodeTarget(Mode mode) { return mode == CODE_TARGET; }
   static inline bool IsEmbeddedObject(Mode mode) {
     return mode == EMBEDDED_OBJECT;
   }
