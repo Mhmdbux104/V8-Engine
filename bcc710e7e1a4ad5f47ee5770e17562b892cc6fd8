@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49e431b5_5ce79877",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-19T08:12:43Z",
+      "side": 1,
+      "message": "fyi there\u0027s now a convenience function for this: Smi::ToInt(Object*)\nEdit: Oh you use actually use it below :)",
+      "revId": "bcc710e7e1a4ad5f47ee5770e17562b892cc6fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73f7e120_4fc98413",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-19T08:12:43Z",
+      "side": 1,
+      "message": "Just for my understanding, why do we grab parameter(i) above but store i+1 as the parameter number?\n\nIs 0 the \u0027not-found\u0027 marker? If so, I\u0027d prefer if we add a constant for both that the and the \u0027+ 1\u0027 offset, just for posterity :)",
+      "revId": "bcc710e7e1a4ad5f47ee5770e17562b892cc6fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84c49db3_4c6b7da9",
+        "filename": "src/objects/scope-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-19T08:12:43Z",
+      "side": 1,
+      "message": "I think this needs some documentation since its behavior is kinda tricky (0 has special semantics, and returned numbers are off-by-one). And perhaps named constants.",
+      "revId": "bcc710e7e1a4ad5f47ee5770e17562b892cc6fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f177a0b6_8d2045da",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-19T08:12:43Z",
+      "side": 1,
+      "message": "What is \u0027+ 2\u0027? I guess \u0027context\u0027 and \u0027arguments\u0027? A named constant would be nice :)",
+      "revId": "bcc710e7e1a4ad5f47ee5770e17562b892cc6fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0003185b_ca756db7",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-19T08:12:43Z",
+      "side": 1,
+      "message": "Likewise here, or at least a comment.",
+      "revId": "bcc710e7e1a4ad5f47ee5770e17562b892cc6fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
