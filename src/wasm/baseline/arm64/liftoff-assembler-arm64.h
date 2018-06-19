@@ -148,8 +148,8 @@ void LiftoffAssembler::PatchPrepareStackFrame(uint32_t offset,
     return;
   }
 #endif
-  PatchingAssembler patching_assembler(IsolateData(isolate()), buffer_ + offset,
-                                       1);
+  PatchingAssembler patching_assembler(Assember::DefaultOptions(isolate()),
+                                       buffer_ + offset, 1);
   patching_assembler.PatchSubSp(bytes);
 }
 
