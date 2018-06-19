@@ -212,7 +212,8 @@ Handle<ScopeInfo> ScopeInfo::Create(Isolate* isolate, Zone* zone, Scope* scope,
         DCHECK_LT(local_index, context_local_count);
         uint32_t info = VariableModeField::encode(var->mode()) |
                         InitFlagField::encode(var->initialization_flag()) |
-                        MaybeAssignedFlagField::encode(var->maybe_assigned());
+                        MaybeAssignedFlagField::encode(var->maybe_assigned()) |
+                        ParameterNumberField::encode(0);
         scope_info->set(context_local_base + local_index, *var->name());
         scope_info->set(context_local_info_base + local_index,
                         Smi::FromInt(info));
@@ -234,6 +235,25 @@ Handle<ScopeInfo> ScopeInfo::Create(Isolate* isolate, Zone* zone, Scope* scope,
       }
       default:
         break;
+    }
+  }
+
+  if (scope->is_declaration_scope()) {
+    // Mark contexts slots with the parameter number they represent. We walk the
+    // list of parameters. That can include duplicate entries if a parameter
+    // name is repeated. By walking upwards, we'll automatically mark the
+    // context slot with the highest parameter number that uses this variable.
+    // That will be the parameter number that is represented by the context
+    // slot. All lower parameters will only be available on the stack through
+    // the arguments object.
+    for (int i = 0; i < parameter_count; i++) {
+      Variable* parameter = scope->AsDeclarationScope()->parameter(i);
+      if (parameter->location() != VariableLocation::CONTEXT) continue;
+      int index = parameter->index() - Context::MIN_CONTEXT_SLOTS;
+      int info_index = context_local_info_base + index;
+      int info = Smi::cast(scope_info->get(info_index))->value();
+      info = ParameterNumberField::update(info, i + 1);
+      scope_info->set(info_index, Smi::FromInt(info));
     }
   }
 
@@ -402,7 +422,8 @@ Handle<ScopeInfo> ScopeInfo::CreateForBootstrapping(Isolate* isolate,
   if (context_local_count) {
     const uint32_t value = VariableModeField::encode(VariableMode::kConst) |
                            InitFlagField::encode(kCreatedInitialized) |
-                           MaybeAssignedFlagField::encode(kNotAssigned);
+                           MaybeAssignedFlagField::encode(kNotAssigned) |
+                           ParameterNumberField::encode(0);
     scope_info->set(index++, Smi::FromInt(value));
   }
 
@@ -634,6 +655,15 @@ InitializationFlag ScopeInfo::ContextLocalInitFlag(int var) const {
   int info_index = ContextLocalInfosIndex() + var;
   int value = Smi::ToInt(get(info_index));
   return InitFlagField::decode(value);
+}
+
+uint32_t ScopeInfo::ContextLocalParameterNumber(int var) const {
+  DCHECK_LE(0, var);
+  DCHECK_LT(var, ContextLocalCount());
+  DCHECK_LT(var, ParameterCount());
+  int info_index = ContextLocalInfosIndex() + var;
+  int value = Smi::ToInt(get(info_index));
+  return ParameterNumberField::decode(value);
 }
 
 MaybeAssignedFlag ScopeInfo::ContextLocalMaybeAssignedFlag(int var) const {
