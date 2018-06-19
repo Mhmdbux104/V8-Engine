@@ -16,6 +16,24 @@
       "revId": "53735fdd074c8e7149f247ee49305ebf49c32253",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c651487_9ae1ee05",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-06-19T08:42:42Z",
+      "side": 1,
+      "message": "As you answered yourself on the bug.",
+      "parentUuid": "719b6bf6_1c2b299e",
+      "revId": "53735fdd074c8e7149f247ee49305ebf49c32253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
