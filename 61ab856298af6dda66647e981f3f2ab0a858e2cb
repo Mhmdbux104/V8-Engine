@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "873f4a61_cba2f388",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-19T13:50:10Z",
+      "side": 1,
+      "message": "The pattern for these builtins seems to always be the same: Get parameter nodes, load call target from instance, tail call target. Do you think we could/should factor this out into a helper which generates this code?",
+      "revId": "61ab856298af6dda66647e981f3f2ab0a858e2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf64c12e_0357823d",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-19T13:50:10Z",
+      "side": 1,
+      "message": "nit: Move it down by one entry to keep the list semi-sorted. Maybe also move DoubleToI up to keep it completely sorted?",
+      "revId": "61ab856298af6dda66647e981f3f2ab0a858e2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
