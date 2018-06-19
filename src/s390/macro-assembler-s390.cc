@@ -211,7 +211,8 @@ void TurboAssembler::Jump(Handle<Code> code, RelocInfo::Mode rmode,
       Address entry = d.InstructionStartOfBuiltin(builtin_index);
       // Use ip directly instead of using UseScratchRegisterScope, as we do not
       // preserve scratch registers across calls.
-      mov(ip, Operand(entry, RelocInfo::OFF_HEAP_TARGET));
+      // RelocInfo is only neccessary if serializer is enabled.
+      mov(ip, Operand(entry, RelocInfo::NONE));
       Jump(ip, cond);
       return;
     }
@@ -307,7 +308,8 @@ void TurboAssembler::Call(Handle<Code> code, RelocInfo::Mode rmode,
       Address entry = d.InstructionStartOfBuiltin(builtin_index);
       // Use ip directly instead of using UseScratchRegisterScope, as we do not
       // preserve scratch registers across calls.
-      mov(ip, Operand(entry, RelocInfo::OFF_HEAP_TARGET));
+      // RelocInfo is only neccessary if serializer is enabled.
+      mov(ip, Operand(entry, RelocInfo::NONE));
       Call(ip);
       return;
     }
