@@ -16,6 +16,24 @@
       "revId": "40d122a09a191d8df1e7a1db4020d7c7429a2d7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6786ee8_38b6736d",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-19T14:45:36Z",
+      "side": 1,
+      "message": "You are the expert :)\nSo you think we should allocate 4 more bytes per slot? I can certainly do that.",
+      "parentUuid": "3f1ebd7c_cf3eaf6e",
+      "revId": "40d122a09a191d8df1e7a1db4020d7c7429a2d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
