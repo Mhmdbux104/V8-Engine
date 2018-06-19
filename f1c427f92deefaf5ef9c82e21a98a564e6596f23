@@ -2,6 +2,63 @@
   "comments": [
     {
       "key": {
+        "uuid": "18f99f48_4d89d172",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2308,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-19T09:15:27Z",
+      "side": 1,
+      "message": "There is a typo here (missing \"\u003e\").",
+      "revId": "f1c427f92deefaf5ef9c82e21a98a564e6596f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85794113_bb8c3d70",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-19T09:15:27Z",
+      "side": 1,
+      "message": "I would prefer a simple \"std::pair\u003c...\u003e*\" here.",
+      "revId": "f1c427f92deefaf5ef9c82e21a98a564e6596f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a0a0b8a_ad7ea2d4",
+        "filename": "src/compiler/code-generator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-19T09:15:27Z",
+      "side": 1,
+      "message": "constexpr",
+      "range": {
+        "startLine": 129,
+        "startChar": 9,
+        "endLine": 129,
+        "endChar": 14
+      },
+      "revId": "f1c427f92deefaf5ef9c82e21a98a564e6596f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "320b1a60_ea42d2b3",
         "filename": "src/compiler/instruction-selector.cc",
         "patchSetId": 10
@@ -13,6 +70,30 @@
       "writtenOn": "2018-06-18T19:26:13Z",
       "side": 1,
       "message": "Oh, is this the reason to remove the constness of SwitchInfo?\n\nI am not sure that I like this solution as we somewhat confusingly sort the cases array twice now - see https://cs.chromium.org/chromium/src/v8/src/compiler/instruction-selector.cc?l\u003d1196 (could this be the cause of the crashiness you see when you turn on table switches?).\n\nThere are at least two alternative solutions:\n1. Treat SwitchInfo as a mutable data structure and pass SwitchInfo* around.\n2. Copy out the cases array and sort it in each switch flavour as necessary \n   using a local copy.\n\nI would prefer (2). I believe performance and memory do not matter too much here - we normally do not see many switches. The cost of massive switches here is dwarfed by the cost we already incur during register allocation and scheduling.",
+      "range": {
+        "startLine": 2158,
+        "startChar": 2,
+        "endLine": 2159,
+        "endChar": 77
+      },
+      "revId": "f1c427f92deefaf5ef9c82e21a98a564e6596f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0289e767_dbcff665",
+        "filename": "src/compiler/instruction-selector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2159,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-19T09:15:27Z",
+      "side": 1,
+      "message": "+1, and then make it an std::vector instead of ZoneVector.",
+      "parentUuid": "320b1a60_ea42d2b3",
       "range": {
         "startLine": 2158,
         "startChar": 2,
