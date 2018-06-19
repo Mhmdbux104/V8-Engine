@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd68d982_5fce300b",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-19T14:46:55Z",
+      "side": 1,
+      "message": "nit: Why not just \"isolate()\" here?",
+      "range": {
+        "startLine": 1640,
+        "startChar": 8,
+        "endLine": 1640,
+        "endChar": 26
+      },
+      "revId": "e18e6899a4d88f368f1bed9a5aa0f0766db0e200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
