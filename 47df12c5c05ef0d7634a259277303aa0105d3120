@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "beb835ea_2823e267",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-06-19T07:08:37Z",
+      "side": 1,
+      "message": "I\u0027d prefer not to mix up configurations with similar naming schemes. Could you add a separate configuration for each simulator configuration with a different name? At least for all ppc/ppc64, s390 and just leave a TODO for the others. E.g. for each a pair like default_release_ppc64 and default_release_ppc64_sim for native and simulator of ppc64.",
+      "range": {
+        "startLine": 297,
+        "startChar": 4,
+        "endLine": 298,
+        "endChar": 33
+      },
+      "revId": "47df12c5c05ef0d7634a259277303aa0105d3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79c6d02d_013cb38d",
+        "filename": "tools/mb/mb.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-06-19T07:08:37Z",
+      "side": 1,
+      "message": "Please also add this change to the upstream version from where we forked this script:\nhttps://cs.chromium.org/chromium/src/tools/mb/mb.py?q\u003dmb.py\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d1\n\nMaybe some day we manage to merge the two again...",
+      "revId": "47df12c5c05ef0d7634a259277303aa0105d3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
