@@ -14,7 +14,7 @@ BUILTIN(MapPrototypeClear) {
   HandleScope scope(isolate);
   const char* const kMethodName = "Map.prototype.clear";
   CHECK_RECEIVER(JSMap, map, kMethodName);
-  JSMap::Clear(map);
+  JSMap::Clear(scope.isolate(), map);
   return isolate->heap()->undefined_value();
 }
 
@@ -22,7 +22,7 @@ BUILTIN(SetPrototypeClear) {
   HandleScope scope(isolate);
   const char* const kMethodName = "Set.prototype.clear";
   CHECK_RECEIVER(JSSet, set, kMethodName);
-  JSSet::Clear(set);
+  JSSet::Clear(scope.isolate(), set);
   return isolate->heap()->undefined_value();
 }
 

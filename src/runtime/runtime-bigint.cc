@@ -40,8 +40,9 @@ RUNTIME_FUNCTION(Runtime_BigIntCompareToString) {
   CONVERT_ARG_HANDLE_CHECKED(Smi, mode, 0);
   CONVERT_ARG_HANDLE_CHECKED(BigInt, lhs, 1);
   CONVERT_ARG_HANDLE_CHECKED(String, rhs, 2);
-  bool result = ComparisonResultToBool(static_cast<Operation>(mode->value()),
-                                       BigInt::CompareToString(lhs, rhs));
+  bool result = ComparisonResultToBool(
+      static_cast<Operation>(mode->value()),
+      BigInt::CompareToString(scope.isolate(), lhs, rhs));
   return *isolate->factory()->ToBoolean(result);
 }
 
@@ -68,7 +69,7 @@ RUNTIME_FUNCTION(Runtime_BigIntEqualToString) {
   DCHECK_EQ(2, args.length());
   CONVERT_ARG_HANDLE_CHECKED(BigInt, lhs, 0);
   CONVERT_ARG_HANDLE_CHECKED(String, rhs, 1);
-  bool result = BigInt::EqualToString(lhs, rhs);
+  bool result = BigInt::EqualToString(scope.isolate(), lhs, rhs);
   return *isolate->factory()->ToBoolean(result);
 }
 
@@ -83,7 +84,7 @@ RUNTIME_FUNCTION(Runtime_BigIntToNumber) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_HANDLE_CHECKED(BigInt, x, 0);
-  return *BigInt::ToNumber(x);
+  return *BigInt::ToNumber(scope.isolate(), x);
 }
 
 RUNTIME_FUNCTION(Runtime_ToBigInt) {
@@ -110,40 +111,40 @@ RUNTIME_FUNCTION(Runtime_BigIntBinaryOp) {
   MaybeHandle<BigInt> result;
   switch (op) {
     case Operation::kAdd:
-      result = BigInt::Add(left, right);
+      result = BigInt::Add(scope.isolate(), left, right);
       break;
     case Operation::kSubtract:
-      result = BigInt::Subtract(left, right);
+      result = BigInt::Subtract(scope.isolate(), left, right);
       break;
     case Operation::kMultiply:
-      result = BigInt::Multiply(left, right);
+      result = BigInt::Multiply(scope.isolate(), left, right);
       break;
     case Operation::kDivide:
-      result = BigInt::Divide(left, right);
+      result = BigInt::Divide(scope.isolate(), left, right);
       break;
     case Operation::kModulus:
-      result = BigInt::Remainder(left, right);
+      result = BigInt::Remainder(scope.isolate(), left, right);
       break;
     case Operation::kExponentiate:
-      result = BigInt::Exponentiate(left, right);
+      result = BigInt::Exponentiate(scope.isolate(), left, right);
       break;
     case Operation::kBitwiseAnd:
-      result = BigInt::BitwiseAnd(left, right);
+      result = BigInt::BitwiseAnd(scope.isolate(), left, right);
       break;
     case Operation::kBitwiseOr:
-      result = BigInt::BitwiseOr(left, right);
+      result = BigInt::BitwiseOr(scope.isolate(), left, right);
       break;
     case Operation::kBitwiseXor:
-      result = BigInt::BitwiseXor(left, right);
+      result = BigInt::BitwiseXor(scope.isolate(), left, right);
       break;
     case Operation::kShiftLeft:
-      result = BigInt::LeftShift(left, right);
+      result = BigInt::LeftShift(scope.isolate(), left, right);
       break;
     case Operation::kShiftRight:
-      result = BigInt::SignedRightShift(left, right);
+      result = BigInt::SignedRightShift(scope.isolate(), left, right);
       break;
     case Operation::kShiftRightLogical:
-      result = BigInt::UnsignedRightShift(left, right);
+      result = BigInt::UnsignedRightShift(scope.isolate(), left, right);
       break;
     default:
       UNREACHABLE();
@@ -161,16 +162,16 @@ RUNTIME_FUNCTION(Runtime_BigIntUnaryOp) {
   MaybeHandle<BigInt> result;
   switch (op) {
     case Operation::kBitwiseNot:
-      result = BigInt::BitwiseNot(x);
+      result = BigInt::BitwiseNot(scope.isolate(), x);
       break;
     case Operation::kNegate:
-      result = BigInt::UnaryMinus(x);
+      result = BigInt::UnaryMinus(scope.isolate(), x);
       break;
     case Operation::kIncrement:
-      result = BigInt::Increment(x);
+      result = BigInt::Increment(scope.isolate(), x);
       break;
     case Operation::kDecrement:
-      result = BigInt::Decrement(x);
+      result = BigInt::Decrement(scope.isolate(), x);
       break;
     default:
       UNREACHABLE();
