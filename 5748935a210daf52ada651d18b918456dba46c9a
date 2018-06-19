@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9bcde31_5ef63a4c",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-06-19T08:19:57Z",
+      "side": 1,
+      "message": "I wonder if we shouldn\u0027t create a static method Heap::FromHeapObject().\n\nIt would have glaring warnings that it only works for non-RO_SPACE objects that would say each usage would have to justify why the object will not be RO_SPACE. This way we can at least audit the usage a little more easily.",
+      "range": {
+        "startLine": 786,
+        "startChar": 2,
+        "endLine": 788,
+        "endChar": 45
+      },
+      "revId": "5748935a210daf52ada651d18b918456dba46c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
