@@ -34,31 +34,33 @@
 // change they are 114 characters away from each other. New instance of Code is
 // required when those numbers cross the border value of 64 (in any direction).
 
+// Flags: --allow-natives-syntax
+
 Debug = debug.Debug
 
-eval(
-    "function BeingReplaced(changer, opt_x, opt_y) {\n" +
-    "  changer();\n" +
-    "  var res = new Object();\n" +
-    "  if (opt_x) { res.y = opt_y; }\n" +
-    "  res.a = (function() {})();\n" +
-    "  return res.a;\n" +
-    "}"
-);
+const source = 'function BeingReplaced(changer, opt_x, opt_y) {\n' +
+    '  changer();\n' +
+    '  var res = new Object();\n' +
+    '  if (opt_x) { res.y = opt_y; }\n' +
+    '  res.a = (function() {})();\n' +
+    '  return res.a;\n' +
+    '}';
+eval(source);
 
-var script = Debug.findScript(BeingReplaced);
-
-var orig_body = "{}";
-var patch_pos = script.source.indexOf(orig_body);
 // Line long enough to change rinfo encoding.
 var new_body_patch = "{return 'Capybara';" +
     "                                                                          " +
     "}";
 
-var change_log = new Array();
+var replaced = false;
 function Changer() {
-  Debug.LiveEdit.TestApi.ApplySingleChunkPatch(script, patch_pos, orig_body.length, new_body_patch, change_log);
-  print("Change log: " + JSON.stringify(change_log) + "\n");
+  Debug.setListener(function(event) {
+    if (event != Debug.DebugEvent.Break || replaced) return;
+    replaced = true;
+    %LiveEditPatchScript(BeingReplaced, source.replace('{}', new_body_patch));
+  });
+  debugger;
+  Debug.setListener(null);
 }
 
 function NoOp() {
@@ -78,4 +80,5 @@ CallM(NoOp);
 CallM(NoOp);
 
 var res = CallM(Changer);
+var res = CallM(NoOp);
 assertEquals("Capybara", res);

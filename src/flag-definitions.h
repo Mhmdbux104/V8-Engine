@@ -909,6 +909,8 @@ DEFINE_BOOL(enable_liveedit, true, "enable liveedit experimental feature")
 DEFINE_BOOL(
     trace_side_effect_free_debug_evaluate, false,
     "print debug messages for side-effect-free debug-evaluate for testing")
+DEFINE_BOOL(trace_live_edit, false,
+            "print debug messages for liveedit for testing")
 DEFINE_BOOL(hard_abort, true, "abort by crashing")
 
 // inspector

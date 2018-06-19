@@ -149,6 +149,6 @@ TestCase('C==', "FEDCBA=CBA=");
 TestCase('B=C=A=D==', "FEDCBA=BA=CBA=A=DCBA=");
 
 // Successive restarts don't work now and require additional fix.
-//TestCase('BCDE==', "FEDCBA=EDCBA=");
-//TestCase('BC=BCDE==', "FEDCBA=CBA=EDCBA=");
-//TestCase('EF==', "FEDCBA=FEDCBA=");
+// TestCase('BCDE==', "FEDCBA=EDCBA=");
+// TestCase('BC=BCDE==', "FEDCBA=CBA=EDCBA=");
+// TestCase('EF==', "FEDCBA=FEDCBA=");
