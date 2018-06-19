@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e4a4c35_8be36080",
+        "filename": "src/builtins/ppc/builtins-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2371,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-19T11:13:17Z",
+      "side": 1,
+      "message": "This comment needs to be updated.",
+      "range": {
+        "startLine": 2371,
+        "startChar": 35,
+        "endLine": 2371,
+        "endChar": 37
+      },
+      "revId": "02837540194bb86e0f762632cf2d636f6fff22fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27008745_c86f0440",
+        "filename": "src/builtins/s390/builtins-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2376,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-19T11:13:17Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 2376,
+        "startChar": 35,
+        "endLine": 2376,
+        "endChar": 37
+      },
+      "revId": "02837540194bb86e0f762632cf2d636f6fff22fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f267cdc_c935b600",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-19T11:13:17Z",
+      "side": 1,
+      "message": "This check is already done in the caller code (via NopBytes).",
+      "revId": "02837540194bb86e0f762632cf2d636f6fff22fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f5c90cb_bd67668c",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-19T11:13:17Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "02837540194bb86e0f762632cf2d636f6fff22fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
