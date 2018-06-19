@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e889f7d_5a0e3de2",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3782,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-19T09:41:49Z",
+      "side": 1,
+      "message": "Nit: necessary ;) Maybe a bit clearer \u0027necessary if generating code for the snapshot. Otherwise, the target address is immortal-immovable and never needs to be fixed up by GC (or deserialization).\u0027",
+      "revId": "b31608e0415414b6ed7ebd222ea483d7a48ceab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
