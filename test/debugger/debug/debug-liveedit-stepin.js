@@ -2,12 +2,13 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+// Flags: --allow-natives-syntax
 
 Debug = debug.Debug
-
-function BestEditor() {
+// TODO: fix.
+BestEditor = eval(`(function BestEditor() {
   return 'Emacs';
-}
+})`);
 
 var exception = null;
 var results = [];
@@ -18,6 +19,7 @@ function listener(event, exec_state, event_data, data) {
   try {
     var source_line = event_data.sourceLineText();
     log.push(source_line);
+    print(source_line);
     if (source_line.indexOf("return") >= 0) {
       switch (results.length) {
         case 0:
@@ -41,9 +43,7 @@ function listener(event, exec_state, event_data, data) {
 function Replace(fun, original, patch) {
   var script = Debug.findScript(fun);
   if (fun.toString().indexOf(original) < 0) return;
-  var patch_pos = script.source.indexOf(original);
-  var change_log = [];
-  Debug.LiveEdit.TestApi.ApplySingleChunkPatch(script, patch_pos, original.length, patch, change_log);
+  %LiveEditPatchScript(fun, script.source.replace(original, patch));
 }
 
 Debug.setListener(listener);

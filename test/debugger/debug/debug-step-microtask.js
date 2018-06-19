@@ -43,9 +43,10 @@ function() {
 setTimeout(function() {
   Debug.setListener(null);
   assertNull(exception);
-  var expectation =
-    ["debugger;","","  print(1);","}","  return 2;","  return 2;",
-     "  throw new Error();","  print(3);","}  // STOP"];
+  var expectation = [
+    'debugger;', '', '  print(1);', '}', '  return 2;', '  return 2;',
+    '  throw new Error();', '  print(3);', '}  // STOP'
+  ];
   assertEquals(log, expectation);
 });
 
