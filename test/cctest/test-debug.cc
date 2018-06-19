@@ -156,7 +156,6 @@ Handle<FixedArray> GetDebuggedFunctions() {
 void CheckDebuggerUnloaded() {
   // Check that the debugger context is cleared and that there is no debug
   // information stored for the debugger.
-  CHECK(CcTest::i_isolate()->debug()->debug_context().is_null());
   CHECK(!CcTest::i_isolate()->debug()->debug_info_list_);
 
   // Collect garbage to ensure weak handles are cleared.
@@ -2670,7 +2669,7 @@ TEST(PauseInScript) {
 
   // Register a debug event listener which counts.
   DebugEventCounter event_counter;
-  SetDebugDelegate(env->GetIsolate(), &event_counter);
+  v8::debug::SetDebugDelegate(env->GetIsolate(), &event_counter);
 
   v8::Local<v8::Context> context = env.local();
   // Create a script that returns a function.
@@ -3040,8 +3039,6 @@ TEST(DebugScriptLineEndsAreAscending) {
   Handle<v8::internal::FixedArray> instances;
   {
     v8::internal::Debug* debug = CcTest::i_isolate()->debug();
-    v8::internal::DebugScope debug_scope(debug);
-    CHECK(!debug_scope.failed());
     instances = debug->GetLoadedScripts();
   }
 
@@ -3655,7 +3652,7 @@ TEST(DebuggerCreatesContextIffActive) {
   NopListener delegate;
   v8::debug::SetDebugDelegate(env->GetIsolate(), &delegate);
   CompileRun("debugger;");
-  CHECK_EQ(2, v8::internal::heap::CountNativeContexts());
+  CHECK_EQ(1, v8::internal::heap::CountNativeContexts());
 
   v8::debug::SetDebugDelegate(env->GetIsolate(), nullptr);
 }
@@ -3666,7 +3663,7 @@ TEST(LiveEditEnabled) {
   LocalContext env;
   v8::HandleScope scope(env->GetIsolate());
   v8::debug::SetLiveEditEnabled(env->GetIsolate(), true);
-  CompileRun("%LiveEditCompareStrings('', '')");
+  CompileRun("%LiveEditPatchScript(function foo() {}, 'function foo(){}')");
 }
 
 
@@ -3675,7 +3672,7 @@ TEST(LiveEditDisabled) {
   LocalContext env;
   v8::HandleScope scope(env->GetIsolate());
   v8::debug::SetLiveEditEnabled(env->GetIsolate(), false);
-  CompileRun("%LiveEditCompareStrings('', '')");
+  CompileRun("%LiveEditPatchScript(function foo() {}, 'function foo(){}')");
 }
 
 class DebugBreakStackTraceListener : public v8::debug::DebugDelegate {
