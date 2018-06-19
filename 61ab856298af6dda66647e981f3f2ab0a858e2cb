@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9fea0f59_f7305963",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-19T14:21:27Z",
+      "side": 1,
+      "message": "Done. Factored out the loading of the target builtin as well as the unchecked parameter stuff.",
+      "parentUuid": "873f4a61_cba2f388",
+      "revId": "61ab856298af6dda66647e981f3f2ab0a858e2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf64c12e_0357823d",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "61ab856298af6dda66647e981f3f2ab0a858e2cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "996a2885_8c80ee17",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-19T14:21:27Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "bf64c12e_0357823d",
+      "revId": "61ab856298af6dda66647e981f3f2ab0a858e2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
