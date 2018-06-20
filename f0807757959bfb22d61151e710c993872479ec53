@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e6a70d8_246a6c2f",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-20T11:38:27Z",
+      "side": 0,
+      "message": "Removing this is the gist of this CL.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "f0807757959bfb22d61151e710c993872479ec53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad68ea86_e0489386",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-20T11:38:27Z",
+      "side": 0,
+      "message": "And this.",
+      "revId": "f0807757959bfb22d61151e710c993872479ec53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
