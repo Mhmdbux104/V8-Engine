@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "515bfc72_9b2ef0a7",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3381,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-20T17:29:52Z",
+      "side": 1,
+      "message": "Thanks for showing me that. You\u0027re right, since operands are all in registers. Done.",
+      "parentUuid": "7ebe2814_5a18f904",
+      "revId": "d53254b0a6577f642bd76995db60bb3d04cc2df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0bb0dff_cf9a21d8",
         "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
         "patchSetId": 7

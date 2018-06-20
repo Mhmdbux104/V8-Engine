@@ -16,6 +16,24 @@
       "revId": "2dd47faf58054337286bd6e5d371693b01500a6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e60765a_f0b53c14",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3412,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-20T17:29:52Z",
+      "side": 1,
+      "message": "Good catch. We can move the psrlw(dst, 8) to before the \u0027if\u0027 since it\u0027s in both code paths. I\u0027m assuming that scheduling to avoid register dependencies isn\u0027t important for these code sequences. Is that reasonable?\n\nWe must not be testing SSE, at least on the trybots. We should. (I\u0027ve manually verified the SSE shuffles for now.)",
+      "parentUuid": "6b0a9e42_509b919c",
+      "revId": "2dd47faf58054337286bd6e5d371693b01500a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
