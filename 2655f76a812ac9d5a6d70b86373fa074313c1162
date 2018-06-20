@@ -22,6 +22,30 @@
       "revId": "2655f76a812ac9d5a6d70b86373fa074313c1162",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "265d7270_d7da9046",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1190695
+      },
+      "writtenOn": "2018-06-20T12:23:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "971a3598_75e00d15",
+      "range": {
+        "startLine": 302,
+        "startChar": 4,
+        "endLine": 303,
+        "endChar": 74
+      },
+      "revId": "2655f76a812ac9d5a6d70b86373fa074313c1162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
