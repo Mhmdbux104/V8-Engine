@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "646e86ae_3873c814",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-06-20T10:41:39Z",
+      "side": 1,
+      "message": "nit: explicit is now redundant",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 11
+      },
+      "revId": "89eadd56eb65ef4d66d9a08fd28cf0972b8641d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5e624dd_34fd5a70",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-06-20T10:41:39Z",
+      "side": 1,
+      "message": "should just be isolate",
+      "range": {
+        "startLine": 391,
+        "startChar": 37,
+        "endLine": 391,
+        "endChar": 52
+      },
+      "revId": "89eadd56eb65ef4d66d9a08fd28cf0972b8641d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdacdc0d_e9946593",
+        "filename": "src/runtime/runtime-liveedit.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-06-20T10:41:39Z",
+      "side": 1,
+      "message": "should just be isolate (and same for rest of file).",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 21
+      },
+      "revId": "89eadd56eb65ef4d66d9a08fd28cf0972b8641d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
