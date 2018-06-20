@@ -1003,6 +1003,8 @@ template("run_mksnapshot") {
                                         "root_out_dir") + "/mksnapshot",
                          root_build_dir),
       "--turbo_instruction_scheduling",
+      "--constant_pool_values",
+      "--constant_pool_objects",
     ]
 
     args += invoker.args

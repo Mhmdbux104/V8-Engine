@@ -308,12 +308,14 @@ Address RelocInfo::target_address_address() {
   DCHECK(IsCodeTarget(rmode_) || IsRuntimeEntry(rmode_) || IsWasmCall(rmode_) ||
          IsWasmStubCall(rmode_) || IsEmbeddedObject(rmode_) ||
          IsExternalReference(rmode_) || IsOffHeapTarget(rmode_));
-  return pc_;
+  return reinterpret_cast<Address>(
+      IsInConstantPool() ? constant_pool_entry_address() : pc_);
 }
 
 
 Address RelocInfo::constant_pool_entry_address() {
-  UNREACHABLE();
+  DCHECK(IsInConstantPool());
+  return Memory::int32_at(pc_) + pc_ + 4;
 }
 
 
@@ -327,13 +329,15 @@ int RelocInfo::target_address_size() {
 
 HeapObject* RelocInfo::target_object() {
   DCHECK(IsCodeTarget(rmode_) || rmode_ == EMBEDDED_OBJECT);
-  return HeapObject::cast(Memory::Object_at(pc_));
+  return HeapObject::cast(Memory::Object_at(
+      IsInConstantPool() ? constant_pool_entry_address() : pc_));
 }
 
 Handle<HeapObject> RelocInfo::target_object_handle(Assembler* origin) {
   DCHECK(IsCodeTarget(rmode_) || rmode_ == EMBEDDED_OBJECT);
   if (rmode_ == EMBEDDED_OBJECT) {
-    return Handle<HeapObject>::cast(Memory::Object_Handle_at(pc_));
+    return Handle<HeapObject>::cast(Memory::Object_Handle_at(
+        IsInConstantPool() ? constant_pool_entry_address() : pc_));
   } else {
     return origin->code_target_object_handle_at(pc_);
   }
@@ -350,7 +354,8 @@ void RelocInfo::set_wasm_code_table_entry(Address target,
 
 Address RelocInfo::target_external_reference() {
   DCHECK(rmode_ == RelocInfo::EXTERNAL_REFERENCE);
-  return Memory::Address_at(pc_);
+  return Memory::Address_at(IsInConstantPool() ? constant_pool_entry_address()
+                                               : pc_);
 }
 
 void RelocInfo::set_target_external_reference(
@@ -377,9 +382,12 @@ void RelocInfo::set_target_object(Heap* heap, HeapObject* target,
                                   WriteBarrierMode write_barrier_mode,
                                   ICacheFlushMode icache_flush_mode) {
   DCHECK(IsCodeTarget(rmode_) || rmode_ == EMBEDDED_OBJECT);
-  Memory::Object_at(pc_) = target;
+  Memory::Object_at(IsInConstantPool() ? constant_pool_entry_address() : pc_) =
+      target;
   if (icache_flush_mode != SKIP_ICACHE_FLUSH) {
-    Assembler::FlushICache(pc_, sizeof(Address));
+    Assembler::FlushICache(
+        IsInConstantPool() ? constant_pool_entry_address() : pc_,
+        sizeof(Address));
   }
   if (write_barrier_mode == UPDATE_WRITE_BARRIER && host() != nullptr) {
     heap->incremental_marking()->RecordWriteIntoCode(host(), this, target);
@@ -410,7 +418,8 @@ Address RelocInfo::target_off_heap_target() {
 void RelocInfo::WipeOut() {
   if (IsEmbeddedObject(rmode_) || IsExternalReference(rmode_) ||
       IsInternalReference(rmode_)) {
-    Memory::Address_at(pc_) = kNullAddress;
+    Memory::Address_at(IsInConstantPool() ? constant_pool_entry_address()
+                                          : pc_) = kNullAddress;
   } else if (IsCodeTarget(rmode_) || IsRuntimeEntry(rmode_)) {
     // Effectively write zero into the relocation.
     Assembler::set_target_address_at(pc_, constant_pool_,
@@ -425,7 +434,9 @@ void RelocInfo::Visit(ObjectVisitor* visitor) {
   RelocInfo::Mode mode = rmode();
   if (mode == RelocInfo::EMBEDDED_OBJECT) {
     visitor->VisitEmbeddedPointer(host(), this);
-    Assembler::FlushICache(pc_, sizeof(Address));
+    Assembler::FlushICache(
+        IsInConstantPool() ? constant_pool_entry_address() : pc_,
+        sizeof(Address));
   } else if (RelocInfo::IsCodeTarget(mode)) {
     visitor->VisitCodeTarget(host(), this);
   } else if (mode == RelocInfo::EXTERNAL_REFERENCE) {
