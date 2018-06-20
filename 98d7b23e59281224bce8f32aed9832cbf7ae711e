@@ -22,6 +22,30 @@
       "revId": "98d7b23e59281224bce8f32aed9832cbf7ae711e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c69d8f3_49e4501b",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-20T07:41:06Z",
+      "side": 1,
+      "message": "Yes, you are absolutely right, this was an oversight. Will prepare a fix right away. Thanks for spotting this!",
+      "parentUuid": "a2943319_0b3c75bd",
+      "range": {
+        "startLine": 526,
+        "startChar": 31,
+        "endLine": 526,
+        "endChar": 64
+      },
+      "revId": "98d7b23e59281224bce8f32aed9832cbf7ae711e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
