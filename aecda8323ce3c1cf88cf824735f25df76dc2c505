@@ -104,6 +104,29 @@
     },
     {
       "key": {
+        "uuid": "846da0b5_61fca773",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1115914
+      },
+      "writtenOn": "2018-06-20T15:19:12Z",
+      "side": 1,
+      "message": "I am a bit scared that you are exposing the phase, which is a number that represents a char from a predefined list. There is no check for the value in your code, so passing an arbitrary number scares me.\n\nI am assuming that you are going to be using this basic API to build a JS tracing library on top of it? If this is case it might be OK.",
+      "range": {
+        "startLine": 584,
+        "startChar": 17,
+        "endLine": 584,
+        "endChar": 26
+      },
+      "revId": "aecda8323ce3c1cf88cf824735f25df76dc2c505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5859a4ab_fa1ef95b",
         "filename": "src/builtins/builtins-trace.cc",
         "patchSetId": 3
