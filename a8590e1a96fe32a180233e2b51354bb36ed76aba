@@ -22,6 +22,30 @@
       "revId": "a8590e1a96fe32a180233e2b51354bb36ed76aba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3d93e4c_18487216",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-20T16:04:07Z",
+      "side": 1,
+      "message": "Yes, let\u0027s keep the counters in sync.",
+      "parentUuid": "936be2e7_f6b70d97",
+      "range": {
+        "startLine": 1497,
+        "startChar": 2,
+        "endLine": 1497,
+        "endChar": 36
+      },
+      "revId": "a8590e1a96fe32a180233e2b51354bb36ed76aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
