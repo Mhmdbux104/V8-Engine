@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b0a9e42_509b919c",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3412,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-20T01:59:44Z",
+      "side": 1,
+      "message": "Seems wrong for instr-\u003eInputCount() \u003d\u003d 1 case. Should it be the following?\n\n      if (instr-\u003eInputCount() \u003d\u003d 1) {\n        __ psrlw(dst, 8);\n        __ movups(kScratchDoubleReg, dst);\n      } else {\n        DCHECK_EQ(2, instr-\u003eInputCount());\n        __ movups(kScratchDoubleReg, i.InputOperand(1));\n        __ psrlw(kScratchDoubleReg, 8);\n        __ psrlw(dst, 8);\n      }\n      __ psllw(kScratchDoubleReg, 8);",
+      "revId": "2dd47faf58054337286bd6e5d371693b01500a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

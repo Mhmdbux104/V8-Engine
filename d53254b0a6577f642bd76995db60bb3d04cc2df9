@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "7ebe2814_5a18f904",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3381,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-20T01:59:44Z",
+      "side": 1,
+      "message": "We don\u0027t need movups.\ne.g. For AVXS8x16TransposeLow, when src1\u003d\u003dsrc0\u003d\u003di.InputSimd128Register(0)\n\n      __ vpsllw(kScratchDoubleReg, src0, 8);\n      __ vpsrlw(dst, kScratchDoubleReg, 8);\n      __ vpor(dst, dst, kScratchDoubleReg);\n\nSimiliar for AVXS8x16TransposeHigh",
+      "parentUuid": "77271428_ed112069",
+      "revId": "d53254b0a6577f642bd76995db60bb3d04cc2df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0bb0dff_cf9a21d8",
         "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
         "patchSetId": 7
