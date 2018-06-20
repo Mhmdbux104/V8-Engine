@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b082d4e_3c501e5c",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-20T21:21:13Z",
+      "side": 1,
+      "message": "Comment that message and line/column numbers are here for COMPILE_ERROR only.",
+      "revId": "693f86a8ccdf6093f1c4d50f89d33dfa6e83757a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "219d38ed_4542189b",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1949,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-20T21:21:13Z",
+      "side": 1,
+      "message": "Intentional regression?",
+      "revId": "693f86a8ccdf6093f1c4d50f89d33dfa6e83757a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30ac4322_aef691d9",
+        "filename": "test/cctest/test-liveedit.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-20T21:21:13Z",
+      "side": 1,
+      "message": "Update description.",
+      "revId": "693f86a8ccdf6093f1c4d50f89d33dfa6e83757a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02dd279d_c4b11f43",
+        "filename": "test/cctest/test-liveedit.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-20T21:21:13Z",
+      "side": 1,
+      "message": "Let\u0027s also have (a1, b1) -\u003e (a1, b1, c1).",
+      "revId": "693f86a8ccdf6093f1c4d50f89d33dfa6e83757a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a518139_af372ae3",
+        "filename": "test/cctest/test-liveedit.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-20T21:21:13Z",
+      "side": 1,
+      "message": "Let\u0027s check that old \"ChooseAnimal.Helper\" \u003d\u003d\u003d new \"ChooseAnimal.Helper\"?",
+      "revId": "693f86a8ccdf6093f1c4d50f89d33dfa6e83757a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
