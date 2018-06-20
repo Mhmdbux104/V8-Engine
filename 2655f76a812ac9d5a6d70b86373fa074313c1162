@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "971a3598_75e00d15",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-06-20T06:51:06Z",
+      "side": 1,
+      "message": "So, IIUC, the native configurations for ppc, s390 and s390x don\u0027t work yet? In this case, could you just remove them please? I.e. Keep your changes for ppc64. For the other archs, just rename the key by adding _sim to have the same convention. We can add back the native configs once they are fixed.",
+      "range": {
+        "startLine": 302,
+        "startChar": 4,
+        "endLine": 303,
+        "endChar": 74
+      },
+      "revId": "2655f76a812ac9d5a6d70b86373fa074313c1162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
