@@ -105,6 +105,24 @@
       "revId": "81d720d761c673506b29d6803831393b50cc9bba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab59b53d_c45a8327",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-20T14:00:20Z",
+      "side": 1,
+      "message": "Aha, thanks for the explanation!",
+      "parentUuid": "253024d6_503f594d",
+      "revId": "81d720d761c673506b29d6803831393b50cc9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
