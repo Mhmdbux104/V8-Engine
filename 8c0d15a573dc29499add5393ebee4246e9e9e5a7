@@ -104,6 +104,24 @@
     },
     {
       "key": {
+        "uuid": "96622274_5ef63fe4",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-20T11:40:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4813ac0a_35a4b57b",
+      "revId": "8c0d15a573dc29499add5393ebee4246e9e9e5a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "569d2b4a_45c17340",
         "filename": "test/cctest/test-serialize.cc",
         "patchSetId": 7
@@ -115,6 +133,24 @@
       "writtenOn": "2018-06-20T09:53:28Z",
       "side": 1,
       "message": "This assumes that each cctest process only executes a single test. Just to double-check, is that true?",
+      "revId": "8c0d15a573dc29499add5393ebee4246e9e9e5a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a073bae_ce484347",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-20T11:40:09Z",
+      "side": 1,
+      "message": "Yes. Still true.",
+      "parentUuid": "569d2b4a_45c17340",
       "revId": "8c0d15a573dc29499add5393ebee4246e9e9e5a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
