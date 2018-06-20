@@ -160,6 +160,24 @@ void JumpTableAssembler::NopBytes(int bytes) {
     nop(0);
   }
 }
+#elif V8_TARGET_ARCH_MIPS || V8_TARGET_ARCH_MIPS64
+void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
+                                                 Address lazy_compile_target) {
+  li(t0, func_index);  // max. 2 instr
+  Jump(lazy_compile_target, RelocInfo::NONE);
+}
+
+void JumpTableAssembler::EmitJumpSlot(Address target) {
+  Jump(target, RelocInfo::NONE);
+}
+
+void JumpTableAssembler::NopBytes(int bytes) {
+  DCHECK_LE(0, bytes);
+  DCHECK_EQ(0, bytes % kInstrSize);
+  for (; bytes > 0; bytes -= kInstrSize) {
+    nop();
+  }
+}
 
 #elif V8_TARGET_ARCH_PPC
 void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
