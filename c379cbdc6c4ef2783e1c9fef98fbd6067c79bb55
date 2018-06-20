@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dfed7127_f7a9ec29",
+        "filename": "src/heap/array-buffer-tracker-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-06-20T14:33:10Z",
+      "side": 1,
+      "message": "Done, and for other locations too",
+      "parentUuid": "c7286faa_3fa9c1a8",
+      "range": {
+        "startLine": 61,
+        "startChar": 21,
+        "endLine": 61,
+        "endChar": 36
+      },
+      "revId": "c379cbdc6c4ef2783e1c9fef98fbd6067c79bb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80e33ef6_b4038612",
         "filename": "test/cctest/heap/test-array-buffer-tracker.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "c379cbdc6c4ef2783e1c9fef98fbd6067c79bb55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf33f93a_9bb3e91d",
+        "filename": "test/cctest/heap/test-array-buffer-tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-06-20T14:33:10Z",
+      "side": 1,
+      "message": "As discussed offline, we don\u0027t see this issue yet because buffers are moved straight to old space, not through compaction space (at least for now)",
+      "parentUuid": "80e33ef6_b4038612",
+      "range": {
+        "startLine": 409,
+        "startChar": 4,
+        "endLine": 410,
+        "endChar": 55
+      },
+      "revId": "c379cbdc6c4ef2783e1c9fef98fbd6067c79bb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

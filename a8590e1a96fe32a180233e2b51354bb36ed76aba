@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "936be2e7_f6b70d97",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-06-20T14:33:10Z",
+      "side": 1,
+      "message": "I haven\u0027t set the external bytes to 0 on `other`, on the assumption that is is about to die anyway. Maybe we should set it explicitly? In which case we could do:\n\nother-\u003eDecrementExternalBackingStoreBytes(other-\u003eExternalBackingStoreBytes())\n\nWDYT?",
+      "range": {
+        "startLine": 1497,
+        "startChar": 2,
+        "endLine": 1497,
+        "endChar": 36
+      },
+      "revId": "a8590e1a96fe32a180233e2b51354bb36ed76aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
