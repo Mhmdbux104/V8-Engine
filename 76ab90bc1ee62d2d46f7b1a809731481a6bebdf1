@@ -16,6 +16,24 @@
       "revId": "76ab90bc1ee62d2d46f7b1a809731481a6bebdf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9edff251_780be7b4",
+        "filename": "src/objects/api-callbacks.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-06-20T13:37:45Z",
+      "side": 1,
+      "message": "where do we call GetIsolate()?",
+      "parentUuid": "8e22fc91_d7ac6274",
+      "revId": "76ab90bc1ee62d2d46f7b1a809731481a6bebdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
