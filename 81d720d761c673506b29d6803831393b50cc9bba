@@ -87,6 +87,24 @@
       "revId": "81d720d761c673506b29d6803831393b50cc9bba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "253024d6_503f594d",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1192025
+      },
+      "writtenOn": "2018-06-20T13:57:35Z",
+      "side": 1,
+      "message": "You are right. li further expands in macro-assembler-mips64.cc according to immediate which needs to be loaded. In the worst case when 64-bit immediate has to be loaded, it expands to [lui, ori, dsll, ori, dsll, ori]. In case we are loading 48-bit immediate li expands to [lui, ori, dsll, ori], etc... It needs to be done this way because, although platform is 64-bit, size of instructions are still 32 bits. Therefore, maximum size of immediate that could fit in one instruction is 16 bits long.\nThe reason li expands max. two instructions in this function is because is loading 32-bit immediate.",
+      "parentUuid": "92c607f9_cc3c47e1",
+      "revId": "81d720d761c673506b29d6803831393b50cc9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
