@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e22fc91_d7ac6274",
+        "filename": "src/objects/api-callbacks.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T13:34:28Z",
+      "side": 1,
+      "message": "Should this inherit the new mixin since we call GetIsolate() inside?",
+      "revId": "76ab90bc1ee62d2d46f7b1a809731481a6bebdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
