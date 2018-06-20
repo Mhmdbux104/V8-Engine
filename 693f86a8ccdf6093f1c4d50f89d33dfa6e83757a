@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c48b3cf0_fe3d0f2d",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-06-20T21:52:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b082d4e_3c501e5c",
+      "revId": "693f86a8ccdf6093f1c4d50f89d33dfa6e83757a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "219d38ed_4542189b",
         "filename": "src/debug/debug.cc",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-20T21:21:13Z",
       "side": 1,
       "message": "Intentional regression?",
+      "revId": "693f86a8ccdf6093f1c4d50f89d33dfa6e83757a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "813cd663_8f48e289",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1949,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-06-20T21:52:33Z",
+      "side": 1,
+      "message": "yep. We do not use this information on frontend side and it is not correct all the time - sometimes liveedit returns undefined as line and column.",
+      "parentUuid": "219d38ed_4542189b",
       "revId": "693f86a8ccdf6093f1c4d50f89d33dfa6e83757a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f179d37d_8720fbc1",
+        "filename": "test/cctest/test-liveedit.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-06-20T21:52:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30ac4322_aef691d9",
+      "revId": "693f86a8ccdf6093f1c4d50f89d33dfa6e83757a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02dd279d_c4b11f43",
         "filename": "test/cctest/test-liveedit.cc",
         "patchSetId": 4
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "ee8d9b8a_573cfc8d",
+        "filename": "test/cctest/test-liveedit.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-06-20T21:52:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02dd279d_c4b11f43",
+      "revId": "693f86a8ccdf6093f1c4d50f89d33dfa6e83757a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a518139_af372ae3",
         "filename": "test/cctest/test-liveedit.cc",
         "patchSetId": 4
@@ -81,6 +153,24 @@
       "writtenOn": "2018-06-20T21:21:13Z",
       "side": 1,
       "message": "Let\u0027s check that old \"ChooseAnimal.Helper\" \u003d\u003d\u003d new \"ChooseAnimal.Helper\"?",
+      "revId": "693f86a8ccdf6093f1c4d50f89d33dfa6e83757a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a12b7bab_e5a3949d",
+        "filename": "test/cctest/test-liveedit.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-06-20T21:52:33Z",
+      "side": 1,
+      "message": "we check this behavior below as part of FunctionExpression test.",
+      "parentUuid": "5a518139_af372ae3",
       "revId": "693f86a8ccdf6093f1c4d50f89d33dfa6e83757a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
