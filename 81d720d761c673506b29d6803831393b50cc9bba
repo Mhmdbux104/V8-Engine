@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0644f183_4bff877d",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1192025
+      },
+      "writtenOn": "2018-06-20T13:14:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0264cd00_e85774b9",
+      "revId": "81d720d761c673506b29d6803831393b50cc9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac1e9cd1_765382da",
         "filename": "src/wasm/jump-table-assembler.cc",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-20T10:22:21Z",
       "side": 1,
       "message": "Can you add a comment explaining how many instructions this will emit? You set {kJumpTableSlotSize} to {10*kInstrSize} on mips64, which seems like a lot. Can a jump take up to 8 instructions?",
+      "revId": "81d720d761c673506b29d6803831393b50cc9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f85a364_4c2cf4c1",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1192025
+      },
+      "writtenOn": "2018-06-20T13:14:50Z",
+      "side": 1,
+      "message": "I discussed the topic with Sreten and Ivica. We concluded that in v8 on mips64 platform, addresses  could be represented with 48 least significant bits and that 16 most significant bits are either all zeros or ones. So Jump can thus maximally produce 6 instructions. I corrected kJumpTableSlotSize according to that.",
+      "parentUuid": "ac1e9cd1_765382da",
       "revId": "81d720d761c673506b29d6803831393b50cc9bba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
