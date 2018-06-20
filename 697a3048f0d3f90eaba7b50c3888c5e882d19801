@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fdcff6c3_f2221840",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-20T12:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b838e806_5d7262a0",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7445803d_21f45eac",
         "filename": "src/arm64/assembler-arm64.cc",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-20T10:56:11Z",
       "side": 1,
       "message": "I think we should stick with the old condition here (there\u0027s no root-relative access below).",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27a0fe1e_076a350c",
+        "filename": "src/arm64/assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4077,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-20T12:09:48Z",
+      "side": 1,
+      "message": "I agree, it was kinda weird. I added a new option, enable_simulator_code, sticking with the theme of not directly adding \"serializer_enabled\" but instead enabling/disabling specific assembler features.",
+      "parentUuid": "7445803d_21f45eac",
       "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e2ba50a1_aa1411f0",
+        "filename": "src/arm64/instructions-arm64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-20T12:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaa871ba_60dc4c51",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd0df069_41b33e96",
         "filename": "src/assembler.cc",
         "patchSetId": 6
@@ -64,6 +118,24 @@
       "writtenOn": "2018-06-20T10:56:11Z",
       "side": 1,
       "message": "Wdyt about adding a Validate method that asserts requirements and is called in AssemblerBase constructor? Invariants are:\n\nsupport_serialization -\u003e record_reloc_info_for_exrefs\nenable_root_array_delta_access -\u003e !support_serialization\nenable_isolate_independent_builtins -\u003e support_serialization",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee6e9bc5_cc775632",
+        "filename": "src/assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-20T12:09:48Z",
+      "side": 1,
+      "message": "Hmm, validation sounds fine in general, but in this CL serialization support is no longer part of the options, instead preferring the individual assembler behavior options instead of a \"big switch\". Are there invariants other than those that we should enforce?",
+      "parentUuid": "bd0df069_41b33e96",
       "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "4bf49d9f_bb7aab93",
+        "filename": "src/assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-20T12:09:48Z",
+      "side": 1,
+      "message": "Changed to \"explicitly_support_serialization\".",
+      "parentUuid": "ed5aca5d_09ff9d97",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c2aa4dea_810852fd",
         "filename": "src/assembler.cc",
         "patchSetId": 6
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "d75d6853_bbc392fa",
+        "filename": "src/assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-20T12:09:48Z",
+      "side": 1,
+      "message": "Done.\nI renamed the first to isolate_independent_constants and the second to offheap_builtin_trampolines. wdyt?",
+      "parentUuid": "c2aa4dea_810852fd",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "862a6865_abc0c5c4",
         "filename": "src/assembler.h",
         "patchSetId": 6
@@ -115,6 +223,24 @@
       "writtenOn": "2018-06-20T10:56:11Z",
       "side": 1,
       "message": "👍 \n\nSince we\u0027re here and just invested the time to understand all of this, it\u0027d be great to add some documentation.\n\nImportant points IMO are:\n* When not generating code for serialization, we can embed absolute addresses of external references without a reloc info, since they will never change during the Isolate\u0027s lifetime.\n* Likewise for root_array_delta_access. This switch enables access to things within register-relative addressable range through kRootRegister.",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e94bea4_ef1c3a8d",
+        "filename": "src/assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-20T12:09:48Z",
+      "side": 1,
+      "message": "Good idea. I tried to add documentation for each of the options.",
+      "parentUuid": "862a6865_abc0c5c4",
       "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "e4c20e9d_476a7716",
+        "filename": "src/assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-20T12:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0abeb1c6_8b7e4efb",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b774714e_96e68f21",
         "filename": "src/assembler.h",
         "patchSetId": 6
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "40a7fbf2_e244656b",
+        "filename": "src/assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-20T12:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b774714e_96e68f21",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b001bf97_b1b6679d",
         "filename": "src/assembler.h",
         "patchSetId": 6
@@ -166,6 +328,24 @@
       "writtenOn": "2018-06-20T10:56:11Z",
       "side": 1,
       "message": "Could this be const? IIUC options are immutable over the lifetime of an assembler, right?",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f283d21_a81a6e8a",
+        "filename": "src/assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-20T12:09:48Z",
+      "side": 1,
+      "message": "Yeah, it is meant to be immutable, so I \"const X foo const\"\u0027d it now. :)",
+      "parentUuid": "b001bf97_b1b6679d",
       "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -200,6 +380,24 @@
       "writtenOn": "2018-06-20T10:56:11Z",
       "side": 1,
       "message": "Kinda cryptic, not sure this change is an improvement (one first needs to make the mental connection between \u0027root_array_delta_access\u0027 and immortal-immovable addresses).\n\nWhat about renaming the condition to something more general, e.g. extrefs_are_immortal_immovable?",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc2dc594_01e0ae10",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-20T12:09:48Z",
+      "side": 1,
+      "message": "Yeah, I agree. I am wondering if this optimization even triggers, since external references are ASLR\u0027d and such, so even if they are binary code addresses, they are very likely not 32 bits. We could just remove it?",
+      "parentUuid": "24357afa_f1ca72f7",
       "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

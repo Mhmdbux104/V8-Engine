@@ -16,6 +16,24 @@
       "revId": "2ebd3ed2fac2689da175cfc5db1d18ed6c5b59e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09750215_0bf0e70b",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-20T12:09:48Z",
+      "side": 0,
+      "message": "Good catch. Disabling.",
+      "parentUuid": "0bf2d472_7c9cbdf5",
+      "revId": "2ebd3ed2fac2689da175cfc5db1d18ed6c5b59e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
