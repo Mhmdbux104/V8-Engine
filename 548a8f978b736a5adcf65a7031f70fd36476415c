@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6460da0f_34ecf88d",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-20T12:12:20Z",
+      "side": 1,
+      "message": "perhaps, these should be defined on word instead.",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 61
+      },
+      "revId": "548a8f978b736a5adcf65a7031f70fd36476415c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1288d65_89365b98",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-20T12:12:20Z",
+      "side": 1,
+      "message": "I wonder if we should just use Signed() and Unsigned() directly, instead of convert. It\u0027s shorter and I would consider it more readable and safe.",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 487,
+        "endChar": 1
+      },
+      "revId": "548a8f978b736a5adcf65a7031f70fd36476415c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "762dc4b7_b943aaa5",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-20T12:12:20Z",
+      "side": 1,
+      "message": "This could be type word.",
+      "range": {
+        "startLine": 72,
+        "startChar": 34,
+        "endLine": 72,
+        "endChar": 40
+      },
+      "revId": "548a8f978b736a5adcf65a7031f70fd36476415c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

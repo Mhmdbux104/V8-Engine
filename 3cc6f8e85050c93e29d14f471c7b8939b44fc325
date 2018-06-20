@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59ca585b_d5105d1e",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-20T12:12:20Z",
+      "side": 1,
+      "message": "You might consider always returning true here on Intel architectures.",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 24
+      },
+      "revId": "3cc6f8e85050c93e29d14f471c7b8939b44fc325",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c6a3e77_e229ebb7",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-20T12:12:20Z",
+      "side": 1,
+      "message": ": void\ncan be omitted.",
+      "range": {
+        "startLine": 658,
+        "startChar": 54,
+        "endLine": 658,
+        "endChar": 60
+      },
+      "revId": "3cc6f8e85050c93e29d14f471c7b8939b44fc325",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28c662c5_bb059ecc",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-20T12:12:20Z",
+      "side": 1,
+      "message": "Didn\u0027t you fix this issue already?",
+      "range": {
+        "startLine": 177,
+        "startChar": 24,
+        "endLine": 177,
+        "endChar": 53
+      },
+      "revId": "3cc6f8e85050c93e29d14f471c7b8939b44fc325",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
