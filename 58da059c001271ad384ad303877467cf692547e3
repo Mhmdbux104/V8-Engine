@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4778db78_014b10fb",
+        "filename": "test/inspector/debugger/set-script-source-exception-expected.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-06-20T17:36:17Z",
+      "side": 1,
+      "message": "It is expected regression, we do not use this position on frontend side, it will be fixed with new liveedit implementation.",
+      "range": {
+        "startLine": 19,
+        "startChar": 25,
+        "endLine": 19,
+        "endChar": 26
+      },
+      "revId": "58da059c001271ad384ad303877467cf692547e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
