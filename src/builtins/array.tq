@@ -3,6 +3,72 @@
 // found in the LICENSE file.
 
 module array {
+  macro FastDoubleSplice(
+      context: Context, args: constexpr Arguments, a: JSArray, length: Smi,
+      newLength: Smi, lengthDelta: Smi, actualStart: Smi, insertCount: Smi,
+      actualDeleteCount: Smi): void labels Bailout {
+    let elements: FixedDoubleArray =
+        cast<FixedDoubleArray>(a.elements) otherwise Bailout;
+    let elementsMap: Map = elements.map;
+
+    // If the spliced array is larger then the
+    // source array, then allocate a new FixedDoubleArray to hold the result.
+    let newElements: FixedDoubleArray = elements;
+    if (lengthDelta > 0) {
+      try {
+        newElements = ConvertFixedArrayBaseToFixedDoubleArray(ExtractFixedArray(
+            elements, 0, actualStart, newLength, kFixedDoubleArrays))
+            otherwise InvalidCast;
+      }
+      label InvalidCast {
+        // TODO(mvstanton): this should be unreachable.
+      }
+      // TODO(mvstanton): is this map copy necessary?
+      newElements.map = elementsMap;
+
+      a.elements = newElements;
+    }
+
+    // Copy over inserted elements.
+    let k: Smi = actualStart;
+    if (insertCount > 0) {
+      for (let e: Object of args [2: ]) {
+        // Actually, it might be that e is a smi, right?
+        let heapNumber: HeapNumber = UnsafeCastObjectToHeapNumber(e);
+        let floatValue: float64 = LoadHeapNumberValue(heapNumber);
+        newElements[k++] = floatValue;
+      }
+    }
+
+    // Copy over elements after deleted elements.
+    let count: Smi = length - actualStart - actualDeleteCount;
+    while (count > 0) {
+      try {
+        let floatValue: float64 =
+            LoadDoubleWithHoleCheck(elements, k - lengthDelta)
+        otherwise FoundHole;
+        newElements[k++] = floatValue;
+      }
+      label FoundHole {
+        StoreFixedDoubleArrayHoleSmi(newElements, k++);
+      }
+      count--;
+    }
+
+    // Fill rest of spliced FixedArray with the hole, but only if the
+    // destination FixedArray is the original array's, since otherwise the array
+    // is pre-filled with holes.
+    if (elements == newElements) {
+      let limit: Smi = elements.length;
+      while (k < limit) {
+        StoreFixedDoubleArrayHoleSmi(newElements, k++);
+      }
+    }
+
+    // Update the array's length after all the FixedArray shuffling is done.
+    a.length = newLength;
+  }
+
   macro FastArraySplice(
       context: Context, args: constexpr Arguments, o: Object,
       originalLengthNumber: Number, actualStartNumber: Number, insertCount: Smi,
@@ -26,12 +92,22 @@ module array {
     let elementsKind: ElementsKind = EnsureArrayPushable(map) otherwise Bailout;
     if (!IsFastElementsKind(elementsKind)) goto Bailout;
 
-    // For now, only support non-double fast elements
-    if (!IsFastSmiOrTaggedElementsKind(elementsKind)) goto Bailout;
-
-    if (IsFastSmiElementsKind(elementsKind)) {
-      for (let e: Object of args [2: ]) {
-        if (TaggedIsNotSmi(e)) goto Bailout;
+    let oldElementsKind: ElementsKind = elementsKind;
+    for (let e: Object of args [2: ]) {
+      if (IsFastSmiElementsKind(elementsKind)) {
+        if (TaggedIsNotSmi(e)) {
+          let heapObject: HeapObject = UnsafeCastObjectToHeapObject(e);
+          elementsKind = IsHeapNumber(heapObject) ?
+              ToDoubleElementsKind(elementsKind) :
+              ToFastElementsKind(elementsKind);
+        }
+      } else if (IsFastDoubleElementsKind(elementsKind)) {
+        if (TaggedIsNotSmi(e)) {
+          let heapObject: HeapObject = UnsafeCastObjectToHeapObject(e);
+          if (!IsHeapNumber(heapObject)) {
+            elementsKind = ToFastElementsKind(elementsKind);
+          }
+        }
       }
     }
 
@@ -48,6 +124,21 @@ module array {
       return deletedResult;
     }
 
+    if (elementsKind != oldElementsKind) {
+      Print('I am going to transition the array');
+      let int_elements_kind: int32 = convert<int32>(elementsKind);
+      TransitionElementsKindWithKind(
+          context, a, convert<Smi>(int_elements_kind));
+    }
+
+    if (!IsFastSmiOrTaggedElementsKind(elementsKind)) {
+      // Handle double case elsewhere.
+      FastDoubleSplice(
+          context, args, a, length, newLength, lengthDelta, actualStart,
+          insertCount, actualDeleteCount) otherwise Bailout;
+      return deletedResult;
+    }
+
     let elements: FixedArray = cast<FixedArray>(a.elements) otherwise Bailout;
     let elementsMap: Map = elements.map;
 
@@ -55,8 +146,14 @@ module array {
     // source array, then allocate a new FixedArray to hold the result.
     let newElements: FixedArray = elements;
     if ((elementsMap == kCOWMap) || (lengthDelta > 0)) {
-      newElements = ExtractFixedArray(
-          elements, 0, actualStart, newLength, kAllFixedArrays);
+      try {
+        newElements = ConvertFixedArrayBaseToFixedArray(ExtractFixedArray(
+            elements, 0, actualStart, newLength, kFixedArrays))
+            otherwise InvalidCast;
+      }
+      label InvalidCast {
+        // TODO(mvstanton): this should be unreachable.
+      }
       newElements.map = elementsMap;
       a.elements = newElements;
     }
@@ -97,7 +194,7 @@ module array {
   }
 
   // https://tc39.github.io/ecma262/#sec-array.prototype.splice
-  javascript builtin ArraySpliceTorque(
+  javascript builtin ArraySplice(
       context: Context, receiver: Object, ...arguments): Object {
     // 1. Let O be ? ToObject(this value).
     let o: Object = ToObject(context, receiver);
@@ -145,7 +242,7 @@ module array {
     // 8. If len + insertCount - actualDeleteCount > 2^53-1, throw a
     //    Bailout exception.
     if (len + insertCount - actualDeleteCount > kMaxSafeInteger) {
-      ThrowRangeError(context, kInvalidArrayLength);
+      ThrowTypeError(context, kInvalidArrayLength, arguments[0]);
     }
 
     try {

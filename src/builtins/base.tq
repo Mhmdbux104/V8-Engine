@@ -29,9 +29,9 @@ type Context extends HeapObject generates 'TNode<Context>';
 type String extends HeapObject generates 'TNode<String>';
 type Oddball extends HeapObject generates 'TNode<Oddball>';
 type HeapNumber extends HeapObject generates 'TNode<HeapNumber>';
-type Number = Smi | HeapNumber;
+type Number = Smi|HeapNumber;
 type BigInt extends HeapObject generates 'TNode<BigInt>';
-type Numeric = Number | BigInt;
+type Numeric = Number|BigInt;
 type Boolean extends Oddball generates 'TNode<Oddball>';
 type JSProxy extends JSReceiver generates 'TNode<JSProxy>';
 type JSObject extends JSReceiver generates 'TNode<JSObject>';
@@ -102,6 +102,10 @@ type FixedBigInt64Array extends FixedTypedArray;
 
 const kAllFixedArrays: constexpr ExtractFixedArrayFlags =
     'ExtractFixedArrayFlag::kAllFixedArrays';
+const kFixedDoubleArrays: constexpr ExtractFixedArrayFlags =
+    'ExtractFixedArrayFlag::kFixedDoubleArrays';
+const kFixedArrays: constexpr ExtractFixedArrayFlags =
+    'ExtractFixedArrayFlag::kFixedArrays';
 
 const kCOWMap: Map = 'LoadRoot(Heap::kFixedCOWArrayMapRootIndex)';
 const kEmptyFixedArray: FixedArrayBase =
@@ -166,6 +170,7 @@ extern macro IsTheHole(Object): bool;
 extern macro IsString(HeapObject): bool;
 extern builtin ToString(Context, Object): String;
 
+extern runtime TransitionElementsKindWithKind(Context, Object, Smi);
 extern runtime CreateDataProperty(Context, Object, Object, Object);
 extern runtime SetProperty(Context, Object, Object, Object, LanguageMode);
 extern runtime DeleteProperty(Context, Object, Object, LanguageMode);
@@ -195,6 +200,10 @@ extern operator '>=' macro SmiGreaterThanOrEqual(Smi, Smi): bool;
 extern operator '==' macro ElementsKindEqual(
     constexpr ElementsKind, constexpr ElementsKind): constexpr bool;
 extern operator '==' macro ElementsKindEqual(ElementsKind, ElementsKind): bool;
+operator '!=' macro ElementsKindNotEqual(
+    k1: ElementsKind, k2: ElementsKind): bool {
+  return !ElementsKindEqual(k1, k2);
+}
 extern macro IsFastElementsKind(constexpr ElementsKind): constexpr bool;
 extern macro IsDoubleElementsKind(constexpr ElementsKind): constexpr bool;
 
@@ -323,8 +332,8 @@ extern macro SmiToInt32(Smi): int32;
 extern macro LoadHeapNumberValue(HeapNumber): float64;
 extern macro ChangeFloat32ToFloat64(float32): float64;
 extern macro ChangeNumberToFloat64(Number): float64;
-extern macro ChangeInt32ToIntPtr(word32): intptr; // Sign-extends.
-extern macro ChangeUint32ToWord(word32): uintptr; // Doesn't sign-extend.
+extern macro ChangeInt32ToIntPtr(word32): intptr;  // Sign-extends.
+extern macro ChangeUint32ToWord(word32): uintptr;  // Doesn't sign-extend.
 
 extern macro NumberConstant(constexpr float64): Number;
 extern macro NumberConstant(constexpr int32): Number;
@@ -383,6 +392,13 @@ from_constexpr<ElementsKind>(e: constexpr ElementsKind): ElementsKind {
   return Int32Constant(e);
 }
 
+extern macro ConvertElementsKindToInt(ElementsKind): int32;
+
+macro convert<A : type>(elements_kind: ElementsKind): A;
+convert<int32>(elements_kind: ElementsKind): int32 {
+  return ConvertElementsKindToInt(elements_kind);
+}
+
 macro convert<A : type>(i: int32): A;
 convert<Number>(i: int32): Number {
   return ChangeInt32ToTagged(i);
@@ -400,7 +416,7 @@ macro convert<A : type>(ui: uint32): A;
 convert<Number>(ui: uint32): Number {
   return ChangeUint32ToTagged(ui);
 }
-macro convert<A: type>(word: word32): A;
+macro convert<A : type>(word: word32): A;
 convert<int32>(word: word32): int32 {
   return Signed(word);
 }
@@ -420,7 +436,7 @@ convert<uintptr>(i: intptr): uintptr {
 convert<Smi>(i: intptr): Smi {
   return SmiTag(i);
 }
-macro convert<A: type>(ui: uintptr): A;
+macro convert<A : type>(ui: uintptr): A;
 convert<intptr>(ui: uintptr): intptr {
   return Signed(ui);
 }
@@ -556,14 +572,34 @@ extern macro BasicLoadNumberDictionaryElement(NumberDictionary, intptr):
     Object labels NotData,
     IfHole;
 extern macro BasicStoreNumberDictionaryElement(NumberDictionary, intptr, Object)
-    labels Fail,
-    IfHole;
+labels Fail, IfHole;
 
 extern macro IsFastElementsKind(ElementsKind): bool;
 extern macro IsDoubleElementsKind(ElementsKind): bool;
 extern macro IsFastSmiOrTaggedElementsKind(ElementsKind): bool;
 extern macro IsFastSmiElementsKind(ElementsKind): bool;
 extern macro IsHoleyFastElementsKind(ElementsKind): bool;
+extern macro IsFastDoubleElementsKind(ElementsKind): bool;
+
+macro ToDoubleElementsKind(kind: ElementsKind): ElementsKind {
+  if (kind == PACKED_SMI_ELEMENTS)
+    return PACKED_DOUBLE_ELEMENTS;
+  else if (kind == HOLEY_SMI_ELEMENTS)
+    return HOLEY_DOUBLE_ELEMENTS;
+  return kind;
+}
+
+macro ToFastElementsKind(kind: ElementsKind): ElementsKind {
+  if (kind == PACKED_SMI_ELEMENTS)
+    return PACKED_ELEMENTS;
+  else if (kind == HOLEY_SMI_ELEMENTS)
+    return HOLEY_ELEMENTS;
+  else if (kind == PACKED_DOUBLE_ELEMENTS)
+    return PACKED_ELEMENTS;
+  else if (kind == HOLEY_DOUBLE_ELEMENTS)
+    return HOLEY_ELEMENTS;
+  return kind;
+}
 
 extern macro AllocateFixedArray(constexpr ElementsKind, intptr): FixedArray;
 
@@ -579,13 +615,19 @@ extern macro AllocateJSArray(constexpr ElementsKind, Map, Smi, Smi): JSArray;
 extern macro IsElementsKindGreaterThan(
     ElementsKind, constexpr ElementsKind): bool;
 
+extern operator
+'[]=' macro StoreFixedDoubleArrayElementSmi(
+    FixedDoubleArray, Smi, float64): void;
+
 extern macro LoadDoubleWithHoleCheck(FixedDoubleArray, Smi): float64
 labels IfHole;
+extern macro StoreFixedDoubleArrayHoleSmi(FixedDoubleArray, Smi): void;
 
 extern macro Call(Context, Callable, Object, ...): Object;
 
 extern macro ExtractFixedArray(
-    FixedArray, Smi, Smi, Smi, constexpr ExtractFixedArrayFlags): FixedArray;
+    FixedArrayBase, Smi, Smi, Smi,
+    constexpr ExtractFixedArrayFlags): FixedArrayBase;
 
 extern builtin ExtractFastJSArray(Context, JSArray, Smi, Smi): JSArray;
 
@@ -619,6 +661,9 @@ labels IfHole {
     unreachable;
   }
 }
+
+extern macro TransitionElementsKind(
+    HeapObject, Map, ElementsKind, ElementsKind): void labels Bailout;
 
 macro HasPropertyObject(
     o: Object, p: Object, c: Context,
