@@ -69,6 +69,24 @@
       "revId": "95a3c79e6718aa596468b353db312b2df0c02c6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4fdeef9_3a81dd2e",
+        "filename": "test/mjsunit/regress/wasm/regress-853453.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-06-20T19:15:28Z",
+      "side": 1,
+      "message": "This binary seems to cause the same crash: [0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00, 0x04, 0x04, 0x01, 0x70, 0x03, 0x00]",
+      "parentUuid": "1fecf888_c890c5c2",
+      "revId": "95a3c79e6718aa596468b353db312b2df0c02c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
