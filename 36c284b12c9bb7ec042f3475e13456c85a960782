@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8b62187e_4dbf93e3",
+        "filename": "src/compilation-cache.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-20T15:59:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd9e239d_84dbefe4",
+      "range": {
+        "startLine": 290,
+        "startChar": 22,
+        "endLine": 290,
+        "endChar": 23
+      },
+      "revId": "36c284b12c9bb7ec042f3475e13456c85a960782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8160631a_844ebe5a",
         "filename": "src/compilation-cache.cc",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "7aba31be_4a4eddf7",
+        "filename": "src/compilation-cache.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-20T15:59:41Z",
+      "side": 1,
+      "message": "1) miss implies actual compilation so you\u0027ll see this easily in a compile log entry\n2) no particular reason, given that there are two different caches it might make sense to track the differently (I\u0027ll probably combine them in the UI again)\n3) CompilationCacheScript::Lookup handles that case since it has a specific cache",
+      "parentUuid": "8160631a_844ebe5a",
+      "revId": "36c284b12c9bb7ec042f3475e13456c85a960782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f63d67e_7bbd0557",
         "filename": "src/compiler-dispatcher/unoptimized-compile-job.cc",
         "patchSetId": 2
@@ -53,6 +95,24 @@
       "writtenOn": "2018-06-12T17:43:47Z",
       "side": 1,
       "message": "new ParseInfo(isolate, script);",
+      "revId": "36c284b12c9bb7ec042f3475e13456c85a960782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2001f86c_cc9b1290",
+        "filename": "src/compiler-dispatcher/unoptimized-compile-job.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-20T15:59:41Z",
+      "side": 1,
+      "message": "let\u0027s see whether this works :S the flags are slightly different...",
+      "parentUuid": "1f63d67e_7bbd0557",
       "revId": "36c284b12c9bb7ec042f3475e13456c85a960782",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "74eebfa6_6f3af2c5",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-20T15:59:41Z",
+      "side": 1,
+      "message": "This is now handled in the ParseInfo constructor.",
+      "parentUuid": "8678281b_00a9f5a9",
+      "range": {
+        "startLine": 976,
+        "startChar": 43,
+        "endLine": 976,
+        "endChar": 74
+      },
+      "revId": "36c284b12c9bb7ec042f3475e13456c85a960782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b43b9bb7_308768be",
         "filename": "src/heap/factory.cc",
         "patchSetId": 2
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "6e84bfa2_08f797fb",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-20T15:59:41Z",
+      "side": 1,
+      "message": "There quite a few tests that rely on this helper, let\u0027s keep it for convenience.",
+      "parentUuid": "b43b9bb7_308768be",
+      "revId": "36c284b12c9bb7ec042f3475e13456c85a960782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9bc99f4_3ab42b10",
         "filename": "src/parsing/parse-info.h",
         "patchSetId": 2
@@ -110,6 +212,24 @@
       "writtenOn": "2018-06-12T17:43:47Z",
       "side": 1,
       "message": "Why not have set_script_id similar to all the other setters instead of changing the constructor here?",
+      "revId": "36c284b12c9bb7ec042f3475e13456c85a960782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca5c231b_cd3802c7",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-20T15:59:41Z",
+      "side": 1,
+      "message": "I now let the ParseInfo handle the script id, so nobody else has to mock with it.",
+      "parentUuid": "b9bc99f4_3ab42b10",
       "revId": "36c284b12c9bb7ec042f3475e13456c85a960782",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -136,6 +256,30 @@
       "revId": "36c284b12c9bb7ec042f3475e13456c85a960782",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26e77797_6a21b29b",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-20T15:59:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8099ff37_8c7892fb",
+      "range": {
+        "startLine": 212,
+        "startChar": 4,
+        "endLine": 212,
+        "endChar": 30
+      },
+      "revId": "36c284b12c9bb7ec042f3475e13456c85a960782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
