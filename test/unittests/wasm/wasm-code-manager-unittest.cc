@@ -238,11 +238,17 @@ TEST_P(WasmCodeManagerTest, DifferentHeapsApplyLimitsIndependently) {
 TEST_P(WasmCodeManagerTest, GrowingVsFixedModule) {
   WasmCodeManager manager(3 * page());
   NativeModulePtr nm = AllocModule(&manager, 1 * page(), GetParam());
+  size_t remaining_space_in_module = 1 * page() - kJumpTableSize;
   if (GetParam() == Fixed) {
-    ASSERT_DEATH_IF_SUPPORTED(AddCode(nm.get(), 0, kMaxWasmCodeMemory + 1),
-                              "OOM in NativeModule::AddOwnedCode");
+    // Requesting more than the remaining space fails because the module cannot
+    // grow.
+    ASSERT_DEATH_IF_SUPPORTED(
+        AddCode(nm.get(), 0, remaining_space_in_module + kCodeAlignment),
+        "OOM in NativeModule::AddOwnedCode");
   } else {
-    CHECK_NOT_NULL(AddCode(nm.get(), 0, 1 * page() + kCodeAlignment));
+    // The module grows by one page. One page remains uncommitted.
+    CHECK_NOT_NULL(
+        AddCode(nm.get(), 0, remaining_space_in_module + kCodeAlignment));
     CHECK_EQ(manager.remaining_uncommitted_code_space(), 1 * page());
   }
 }
