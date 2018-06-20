@@ -2374,6 +2374,48 @@ TEST(OptimizedPretenuringObjectArrayLiterals) {
   CHECK(CcTest::heap()->InOldSpace(*o));
 }
 
+TEST(OptimizedPretenuringNestedInObjectProperties) {
+  FLAG_allow_natives_syntax = true;
+  FLAG_expose_gc = true;
+  CcTest::InitializeVM();
+  if (!CcTest::i_isolate()->use_optimizer() || FLAG_always_opt) return;
+  if (FLAG_gc_global || FLAG_stress_compaction ||
+      FLAG_stress_incremental_marking)
+    return;
+  v8::HandleScope scope(CcTest::isolate());
+
+  // Grow new space unitl maximum capacity reached.
+  while (!CcTest::heap()->new_space()->IsAtMaximumCapacity()) {
+    CcTest::heap()->new_space()->Grow();
+  }
+
+  i::ScopedVector<char> source(1024);
+  i::SNPrintF(source,
+              "let number_elements = %d;"
+              "let elements = new Array(number_elements);"
+              "function f() {"
+              "  for (let i = 0; i < number_elements; i++) {"
+              "     let l =  {a: {c: 2.2, d: { e:3.3 }}, b: 1.1}; "
+              "    elements[i] = l.a;"
+              "  }"
+              "  return elements;"
+              "};"
+              "f(); gc();"
+              "f(); f();"
+              "%%OptimizeFunctionOnNextCall(f);"
+              "f();",
+              kPretenureCreationCount);
+
+  v8::Local<v8::Value> res = CompileRun(source.start());
+
+  i::Handle<JSObject> o = Handle<JSObject>::cast(
+      v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res)));
+
+  // Nested literal sites are not pretenured by the
+  // optimizing compiler or the runtime. The pretenureing data on
+  // the nested sites can be safely removed.
+  CHECK(CcTest::heap()->InNewSpace(*o));
+}
 
 TEST(OptimizedPretenuringMixedInObjectProperties) {
   FLAG_allow_natives_syntax = true;
