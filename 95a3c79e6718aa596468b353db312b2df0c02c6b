@@ -51,6 +51,24 @@
       "revId": "95a3c79e6718aa596468b353db312b2df0c02c6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fecf888_c890c5c2",
+        "filename": "test/mjsunit/regress/wasm/regress-853453.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-20T07:59:17Z",
+      "side": 1,
+      "message": "Ok, my concern in checking this in is that if it ever fails, it will be difficult to debug why. Is it possible to boil this bug down to a handwritten test case?",
+      "parentUuid": "4b2742f5_459d11b9",
+      "revId": "95a3c79e6718aa596468b353db312b2df0c02c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
