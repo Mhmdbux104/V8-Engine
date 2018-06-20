@@ -123,6 +123,24 @@
       "revId": "81d720d761c673506b29d6803831393b50cc9bba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0564946_7c33fb83",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1192025
+      },
+      "writtenOn": "2018-06-20T14:24:39Z",
+      "side": 1,
+      "message": "Thanks for asking :)",
+      "parentUuid": "ab59b53d_c45a8327",
+      "revId": "81d720d761c673506b29d6803831393b50cc9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
