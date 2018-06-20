@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b838e806_5d7262a0",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T10:56:11Z",
+      "side": 1,
+      "message": "Nitting on old code: The assembler !\u003d nullptr checks seems kinda useless since we directly access assembler in the next line.",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7445803d_21f45eac",
+        "filename": "src/arm64/assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4077,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T10:56:11Z",
+      "side": 1,
+      "message": "I think we should stick with the old condition here (there\u0027s no root-relative access below).",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaa871ba_60dc4c51",
+        "filename": "src/arm64/instructions-arm64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T10:56:11Z",
+      "side": 1,
+      "message": "Nit: options",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd0df069_41b33e96",
+        "filename": "src/assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T10:56:11Z",
+      "side": 1,
+      "message": "Wdyt about adding a Validate method that asserts requirements and is called in AssemblerBase constructor? Invariants are:\n\nsupport_serialization -\u003e record_reloc_info_for_exrefs\nenable_root_array_delta_access -\u003e !support_serialization\nenable_isolate_independent_builtins -\u003e support_serialization",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed5aca5d_09ff9d97",
+        "filename": "src/assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T10:56:11Z",
+      "side": 1,
+      "message": "Maybe \u0027force_serialization_support\u0027 or similar? We\u0027re not actually serializing here, just making sure the generated code can be serialized.",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2aa4dea_810852fd",
+        "filename": "src/assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T10:56:11Z",
+      "side": 1,
+      "message": "Hmm, this looks a bit fishy. \u0027enable_isolate_independent_builtins\u0027 in its current state enables inlining of the off-heap trampoline *at runtime*.\n\nI\u0027d suggest splitting it into two switches:\n\nenable_isolate_independent_builtins \u003d serializer \u0026\u0026 isolate()-\u003eShouldLoadConstantsFromRootList()\nenable_inlined_off_heap_trampoline \u003d !serializer",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "862a6865_abc0c5c4",
+        "filename": "src/assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T10:56:11Z",
+      "side": 1,
+      "message": "👍 \n\nSince we\u0027re here and just invested the time to understand all of this, it\u0027d be great to add some documentation.\n\nImportant points IMO are:\n* When not generating code for serialization, we can embed absolute addresses of external references without a reloc info, since they will never change during the Isolate\u0027s lifetime.\n* Likewise for root_array_delta_access. This switch enables access to things within register-relative addressable range through kRootRegister.",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0abeb1c6_8b7e4efb",
+        "filename": "src/assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T10:56:11Z",
+      "side": 1,
+      "message": "Seems unused",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b774714e_96e68f21",
+        "filename": "src/assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T10:56:11Z",
+      "side": 1,
+      "message": "Nit: const Options\u0026 options",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b001bf97_b1b6679d",
+        "filename": "src/assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T10:56:11Z",
+      "side": 1,
+      "message": "Could this be const? IIUC options are immutable over the lifetime of an assembler, right?",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2423e60a_12957a8d",
+        "filename": "src/code-stubs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T10:56:11Z",
+      "side": 1,
+      "message": "Why do we force serialization support here? Is it for wasm? Please add a comment:)",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24357afa_f1ca72f7",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T10:56:11Z",
+      "side": 1,
+      "message": "Kinda cryptic, not sure this change is an improvement (one first needs to make the mental connection between \u0027root_array_delta_access\u0027 and immortal-immovable addresses).\n\nWhat about renaming the condition to something more general, e.g. extrefs_are_immortal_immovable?",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

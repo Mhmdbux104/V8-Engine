@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bf2d472_7c9cbdf5",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T10:56:11Z",
+      "side": 0,
+      "message": "Hmm after this change enable_root_array_delta_access could be enabled for these code kinds. Is that ok? Just double-checking.",
+      "revId": "2ebd3ed2fac2689da175cfc5db1d18ed6c5b59e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
