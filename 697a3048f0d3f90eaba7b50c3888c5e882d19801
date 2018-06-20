@@ -160,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "6a566e91_d3220581",
+        "filename": "src/assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-20T13:13:52Z",
+      "side": 1,
+      "message": "Ack. In general I agree, but in this specific circumstance the default options are computed directly from the serializer flag, so we can keep them up to date. For the \"manual\" options constructions, there are only a couple, and I think we are OK for now.",
+      "parentUuid": "3fcd8618_4b4cd715",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ed5aca5d_09ff9d97",
         "filename": "src/assembler.cc",
         "patchSetId": 6
@@ -423,6 +441,24 @@
     },
     {
       "key": {
+        "uuid": "6c17e5de_5d7533e1",
+        "filename": "src/code-stubs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-20T13:13:52Z",
+      "side": 1,
+      "message": "Ah yes, sorry. I had removed the TODO by Yang, so I just added it back. Not sure the reason.",
+      "parentUuid": "1ecbe67b_ce9b148d",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24357afa_f1ca72f7",
         "filename": "src/x64/macro-assembler-x64.cc",
         "patchSetId": 6
@@ -487,6 +523,24 @@
       "writtenOn": "2018-06-20T12:53:22Z",
       "side": 1,
       "message": "Accidental edit?",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07d19af3_44a34261",
+        "filename": "test/cctest/test-isolate-independent-builtins.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-20T13:13:52Z",
+      "side": 1,
+      "message": "That is me refactoring with sed :)",
+      "parentUuid": "151dc4c6_aa6fc5db",
       "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

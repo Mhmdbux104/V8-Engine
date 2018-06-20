@@ -16,6 +16,24 @@
       "revId": "a561c5d79693eaa7ab5cf511ef6593fdbf168a71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1778ae0_1a3d4e40",
+        "filename": "src/assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-20T13:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "627576ef_6869470c",
+      "revId": "a561c5d79693eaa7ab5cf511ef6593fdbf168a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
