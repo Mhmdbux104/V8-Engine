@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "627576ef_6869470c",
+        "filename": "src/assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T12:53:22Z",
+      "side": 1,
+      "message": "Sorry, two more naming nits :)\n\n\u0027isolate_independent_constants\u0027 -\u003e \u0027generate_isolate_independent_code\u0027 or I guess \u0027enable_isolate_independent_builtins\u0027. It affects not only heap constants, but also external references and code targets.\n\n\u0027offheap_builtin_trampolines\u0027 -\u003e \u0027inline_offheap_trampolines\u0027 to stay consistent with e.g. kOffHeapTrampolineRegister, and to show that this affects trampoline inlining.",
+      "revId": "a561c5d79693eaa7ab5cf511ef6593fdbf168a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

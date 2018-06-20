@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "3fcd8618_4b4cd715",
+        "filename": "src/assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T12:53:22Z",
+      "side": 1,
+      "message": "By \u0027support_serialization\u0027, I meant \u0027isolate-\u003eserializer_enabled()\u0027. The invariants above should at least ensure we don\u0027t accidentally break things when mucking with options. As you like, no strong opinion.",
+      "parentUuid": "ee6e9bc5_cc775632",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ed5aca5d_09ff9d97",
         "filename": "src/assembler.cc",
         "patchSetId": 6
@@ -174,6 +192,24 @@
       "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32a7f905_67a83a14",
+        "filename": "src/assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T12:53:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4bf49d9f_bb7aab93",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -369,6 +405,24 @@
     },
     {
       "key": {
+        "uuid": "1ecbe67b_ce9b148d",
+        "filename": "src/code-stubs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T12:53:22Z",
+      "side": 1,
+      "message": "Hmm I still don\u0027t understand why. It doesn\u0027t seem necessary unless there\u0027s some special usage for wasm. In general I\u0027m fine with this though since it preserves old behavior.",
+      "parentUuid": "2423e60a_12957a8d",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24357afa_f1ca72f7",
         "filename": "src/x64/macro-assembler-x64.cc",
         "patchSetId": 6
@@ -398,6 +452,41 @@
       "side": 1,
       "message": "Yeah, I agree. I am wondering if this optimization even triggers, since external references are ASLR\u0027d and such, so even if they are binary code addresses, they are very likely not 32 bits. We could just remove it?",
       "parentUuid": "24357afa_f1ca72f7",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73f68313_26f44e16",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T12:53:22Z",
+      "side": 1,
+      "message": "Uh, what? Yeah this really weird. Removing sgtm.",
+      "parentUuid": "fc2dc594_01e0ae10",
+      "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "151dc4c6_aa6fc5db",
+        "filename": "test/cctest/test-isolate-independent-builtins.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T12:53:22Z",
+      "side": 1,
+      "message": "Accidental edit?",
       "revId": "697a3048f0d3f90eaba7b50c3888c5e882d19801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
