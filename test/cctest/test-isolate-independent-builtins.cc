@@ -18,7 +18,7 @@
 
 namespace v8 {
 namespace internal {
-namespace test_isolate_independent_builtins {
+namespace test_offheap_builtin_trampolines {
 
 // V8_CC_MSVC is true for both MSVC and clang on windows. clang can handle
 // __asm__-style inline assembly but MSVC cannot, and thus we need a more
@@ -200,6 +200,6 @@ TEST(ByteInText) {
 #undef GENERATE_TEST_FUNCTION_DATA
 #undef TEST_FUNCTION_FILE
 
-}  // namespace test_isolate_independent_builtins
+}  // namespace test_offheap_builtin_trampolines
 }  // namespace internal
 }  // namespace v8
