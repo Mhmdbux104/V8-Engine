@@ -35,18 +35,7 @@ void LocalArrayBufferTracker::Process(Callback callback) {
       kept_array_buffers.insert(*it);
     } else if (result == kUpdateEntry) {
       DCHECK_NOT_NULL(new_buffer);
-      Page* target_page = Page::FromAddress(new_buffer->address());
-      {
-        base::LockGuard<base::Mutex> guard(target_page->mutex());
-        LocalArrayBufferTracker* tracker = target_page->local_tracker();
-        if (tracker == nullptr) {
-          target_page->AllocateLocalTracker();
-          tracker = target_page->local_tracker();
-        }
-        DCHECK_NOT_NULL(tracker);
-        const size_t size = NumberToSize(new_buffer->byte_length());
-        tracker->Add(new_buffer, size);
-      }
+      ArrayBufferTracker::RegisterNew(page_->heap(), new_buffer);
       moved_memory += it->second.length;
     } else if (result == kRemoveEntry) {
       freed_memory += it->second.length;
