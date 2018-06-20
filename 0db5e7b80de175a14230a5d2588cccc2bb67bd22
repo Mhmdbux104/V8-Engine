@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9253d97_2c17c844",
+        "filename": "test/js-perf-test/ArraySort/sort-megamorphic.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T11:06:35Z",
+      "side": 0,
+      "message": "I just realized: the second run (with the 2nd compare function) will still be run on a sorted array, which still degenerates into a best/worst case.",
+      "revId": "0db5e7b80de175a14230a5d2588cccc2bb67bd22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
