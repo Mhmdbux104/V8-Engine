@@ -69,6 +69,24 @@
       "revId": "81d720d761c673506b29d6803831393b50cc9bba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92c607f9_cc3c47e1",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-20T13:22:39Z",
+      "side": 1,
+      "message": "Ack. I probably read the code wrong, to me it seems like Jump with cc_always emits either [li, jic] or [li, jr, nop]. If you want to spend the time to educate me, please do so, otherwise just land :)",
+      "parentUuid": "7f85a364_4c2cf4c1",
+      "revId": "81d720d761c673506b29d6803831393b50cc9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

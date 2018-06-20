@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f109075_08d40902",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-20T13:22:39Z",
+      "side": 1,
+      "message": "Please fix formatting of the comment, and add a period at the end.",
+      "revId": "b6b4d2d6ed8db6eb310927dd53492c2405d6df26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
