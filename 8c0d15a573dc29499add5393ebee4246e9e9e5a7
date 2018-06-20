@@ -87,6 +87,23 @@
     },
     {
       "key": {
+        "uuid": "4813ac0a_35a4b57b",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T09:59:10Z",
+      "side": 1,
+      "message": "Here\u0027s the real fix, the rest if this CL is just scaffolding around it.",
+      "revId": "8c0d15a573dc29499add5393ebee4246e9e9e5a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "569d2b4a_45c17340",
         "filename": "test/cctest/test-serialize.cc",
         "patchSetId": 7
