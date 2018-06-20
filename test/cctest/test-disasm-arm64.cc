@@ -62,13 +62,21 @@ namespace internal {
   DisassemblingDecoder* disasm = new DisassemblingDecoder();             \
   decoder->AppendVisitor(disasm)
 
+#ifdef USE_SIMULATOR
+constexpr bool kUseSimulator = true;
+#else
+constexpr bool kUseSimulator = false;
+#endif
+
 #define SET_UP_ASM()                                         \
   InitializeVM();                                            \
   Isolate* isolate = CcTest::i_isolate();                    \
   HandleScope scope(isolate);                                \
   byte* buf = static_cast<byte*>(malloc(INSTR_SIZE));        \
   uint32_t encoding = 0;                                     \
-  Assembler* assm = new Assembler(isolate, buf, INSTR_SIZE); \
+  Assembler::Options options;                                \
+  options.enable_simulator_code = kUseSimulator;             \
+  Assembler* assm = new Assembler(options, buf, INSTR_SIZE); \
   Decoder<DispatchingDecoderVisitor>* decoder =              \
       new Decoder<DispatchingDecoderVisitor>();              \
   DisassemblingDecoder* disasm = new DisassemblingDecoder(); \
@@ -1878,11 +1886,7 @@ TEST_(debug) {
 
   // All debug codes should produce the same instruction, and the debug code
   // can be any uint32_t.
-#ifdef USE_SIMULATOR
-  const char* expected_instruction = "hlt #0xdeb0";
-#else
-  const char* expected_instruction = "brk #0x0";
-#endif
+  const char* expected_instruction = kUseSimulator ? "hlt #0xdeb0" : "brk #0x0";
 
   COMPARE(debug("message", 0, BREAK), expected_instruction);
   COMPARE(debug("message", 1, BREAK), expected_instruction);
