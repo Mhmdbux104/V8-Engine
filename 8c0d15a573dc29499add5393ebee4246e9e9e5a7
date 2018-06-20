@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e792fe1e_a22b1388",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T09:53:28Z",
+      "side": 1,
+      "message": "By now, I think the proper solution is to mark off-heap trampolines by a bit on Code\u0027s kind-specific flags. We could then check that directly e.g. in Code::InstructionStart. Work for a follow-up.\n\nIdeally, we could create off-heap trampolines directly from the embedded blob and completely purge the builtins snapshot blob.",
+      "revId": "8c0d15a573dc29499add5393ebee4246e9e9e5a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca5789e9_3fd18dd4",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T09:53:28Z",
+      "side": 1,
+      "message": "GetCodeFromTargetAddress doesn\u0027t work for embedded builtins. I added a sanity check there.",
+      "revId": "8c0d15a573dc29499add5393ebee4246e9e9e5a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a335f774_e9f4dbe3",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2584,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T09:53:28Z",
+      "side": 1,
+      "message": "Only called at mksnapshot-time, just for safety let\u0027s make these CHECKs.",
+      "revId": "8c0d15a573dc29499add5393ebee4246e9e9e5a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e0987c4_04b8df9f",
+        "filename": "src/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2579,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T09:53:28Z",
+      "side": 1,
+      "message": "Moved to the ctor because we can then modify it for TestIsolate",
+      "revId": "8c0d15a573dc29499add5393ebee4246e9e9e5a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebce17f9_ee7cf95d",
+        "filename": "src/safepoint-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T09:53:28Z",
+      "side": 1,
+      "message": "An early guard for a condition in which we\u0027d always go to UNREACHABLE.",
+      "revId": "8c0d15a573dc29499add5393ebee4246e9e9e5a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "569d2b4a_45c17340",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-20T09:53:28Z",
+      "side": 1,
+      "message": "This assumes that each cctest process only executes a single test. Just to double-check, is that true?",
+      "revId": "8c0d15a573dc29499add5393ebee4246e9e9e5a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
