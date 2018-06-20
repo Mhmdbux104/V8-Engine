@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0264cd00_e85774b9",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-20T10:22:21Z",
+      "side": 1,
+      "message": "Please add a newline before this line.",
+      "revId": "81d720d761c673506b29d6803831393b50cc9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac1e9cd1_765382da",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-20T10:22:21Z",
+      "side": 1,
+      "message": "Can you add a comment explaining how many instructions this will emit? You set {kJumpTableSlotSize} to {10*kInstrSize} on mips64, which seems like a lot. Can a jump take up to 8 instructions?",
+      "revId": "81d720d761c673506b29d6803831393b50cc9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
