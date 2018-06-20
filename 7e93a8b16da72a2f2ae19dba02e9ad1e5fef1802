@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a7592fd_8d5088e2",
+        "filename": "src/builtins/mips/builtins-mips.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2373,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-06-20T14:01:22Z",
+      "side": 1,
+      "message": "You can use Push with two arguments which saves one instruction",
+      "revId": "7e93a8b16da72a2f2ae19dba02e9ad1e5fef1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25eee004_f34b5837",
+        "filename": "src/builtins/mips64/builtins-mips64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2390,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-06-20T14:01:22Z",
+      "side": 1,
+      "message": "sane as mips32",
+      "revId": "7e93a8b16da72a2f2ae19dba02e9ad1e5fef1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
