@@ -142,6 +142,13 @@ enum FreeMode { kLinkCategory, kDoNotLinkCategory };
 
 enum class SpaceAccountingMode { kSpaceAccounted, kSpaceUnaccounted };
 
+enum ExternalBackingStoreType {
+  kOther,
+  kArrayBuffer,
+  kExternalString,
+  kNumTypes
+};
+
 enum RememberedSetType {
   OLD_TO_NEW,
   OLD_TO_OLD,
@@ -887,8 +894,10 @@ class Space : public Malloced {
         heap_(heap),
         id_(id),
         committed_(0),
-        max_committed_(0),
-        external_backing_store_bytes_(0) {}
+        max_committed_(0) {
+    memset(external_backing_store_bytes_, 0,
+           sizeof(std::atomic<size_t>) * ExternalBackingStoreType::kNumTypes);
+  }
 
   virtual ~Space() {}
 
@@ -927,8 +936,9 @@ class Space : public Malloced {
   virtual size_t SizeOfObjects() { return Size(); }
 
   // Returns amount of off-heap memory in-use by objects in this Space.
-  virtual size_t ExternalBackingStoreBytes() const {
-    return external_backing_store_bytes_;
+  virtual size_t ExternalBackingStoreBytes(
+      ExternalBackingStoreType type = ExternalBackingStoreType::kOther) const {
+    return external_backing_store_bytes_[type];
   }
 
   // Approximate amount of physical memory committed for this space.
@@ -960,11 +970,15 @@ class Space : public Malloced {
     committed_ -= bytes;
   }
 
-  void IncrementExternalBackingStoreBytes(size_t amount) {
-    external_backing_store_bytes_ += amount;
+  void IncrementExternalBackingStoreBytes(
+      size_t amount,
+      ExternalBackingStoreType type = ExternalBackingStoreType::kOther) {
+    external_backing_store_bytes_[type] += amount;
   }
-  void DecrementExternalBackingStoreBytes(size_t amount) {
-    external_backing_store_bytes_ -= amount;
+  void DecrementExternalBackingStoreBytes(
+      size_t amount,
+      ExternalBackingStoreType type = ExternalBackingStoreType::kOther) {
+    external_backing_store_bytes_[type] -= amount;
   }
 
   V8_EXPORT_PRIVATE void* GetRandomMmapAddr();
@@ -999,7 +1013,8 @@ class Space : public Malloced {
   size_t max_committed_;
 
   // Tracks off-heap memory used by this space.
-  std::atomic<size_t> external_backing_store_bytes_;
+  std::atomic<size_t>
+      external_backing_store_bytes_[ExternalBackingStoreType::kNumTypes];
 
   DISALLOW_COPY_AND_ASSIGN(Space);
 };
@@ -2592,9 +2607,11 @@ class NewSpace : public SpaceWithLinearArea {
     return Capacity() - Size();
   }
 
-  size_t ExternalBackingStoreBytes() const override {
-    DCHECK_EQ(0, from_space_.ExternalBackingStoreBytes());
-    return to_space_.ExternalBackingStoreBytes();
+  size_t ExternalBackingStoreBytes(
+      ExternalBackingStoreType type =
+          ExternalBackingStoreType::kOther) const override {
+    DCHECK_EQ(0, from_space_.ExternalBackingStoreBytes(type));
+    return to_space_.ExternalBackingStoreBytes(type);
   }
 
   size_t AllocatedSinceLastGC() {
