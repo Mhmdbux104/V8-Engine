@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d71bad5_965552bf",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-06-21T15:00:01Z",
+      "side": 1,
+      "message": "BTW, why not just call AllocateHeapNumber directly?",
+      "revId": "73314e8cd52a54cc14d67c71c07b5762a59c4819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
