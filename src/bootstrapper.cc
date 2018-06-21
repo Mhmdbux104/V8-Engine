@@ -2499,6 +2499,15 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
       SimpleInstallGetter(isolate_, prototype, factory->unicode_string(),
                           Builtins::kRegExpPrototypeUnicodeGetter, true);
 
+      SimpleInstallFunction(isolate_, prototype, "test_builtin_empty",
+                            Builtins::kTestBuiltinEmpty, 0, true, DONT_ENUM);
+      SimpleInstallFunction(isolate_, prototype, "test_builtin_recursive_call",
+                            Builtins::kTestBuiltinRecursiveCall, 1, true,
+                            DONT_ENUM);
+      SimpleInstallFunction(
+          isolate_, prototype, "test_builtin_external_reference_load",
+          Builtins::kTestBuiltinExternalReferenceLoad, 0, true, DONT_ENUM);
+
       SimpleInstallFunction(isolate_, prototype, "compile",
                             Builtins::kRegExpPrototypeCompile, 2, true,
                             DONT_ENUM);

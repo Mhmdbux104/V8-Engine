@@ -1290,6 +1290,12 @@ namespace internal {
   ASM(CEntry_Return2_SaveFPRegs_ArgvOnStack_NoBuiltinExit)                     \
   ASM(CEntry_Return2_SaveFPRegs_ArgvOnStack_BuiltinExit)                       \
                                                                                \
+  /* For builtin tests */                                                      \
+  TFJ(TestBuiltinEmpty, 0)                                                     \
+  TFS(TestBuiltinRecursiveCallInternal, kX)                                    \
+  TFJ(TestBuiltinRecursiveCall, 1, kX)                                         \
+  TFJ(TestBuiltinExternalReferenceLoad, 0)                                     \
+                                                                               \
   /* StringAdd */                                                              \
   TFS(StringAdd_CheckNone_NotTenured, kLeft, kRight)                           \
   TFS(StringAdd_CheckNone_Tenured, kLeft, kRight)                              \

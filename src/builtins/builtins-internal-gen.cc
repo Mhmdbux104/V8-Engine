@@ -19,6 +19,40 @@ namespace internal {
 template <typename T>
 using TNode = compiler::TNode<T>;
 
+TF_BUILTIN(TestBuiltinEmpty, CodeStubAssembler) {
+  Parameter(Descriptor::kContext);
+  Return(SmiConstant(0));
+}
+
+TF_BUILTIN(TestBuiltinRecursiveCallInternal, CodeStubAssembler) {
+  Node* context = Parameter(Descriptor::kContext);
+  TNode<Smi> x = CAST(Parameter(Descriptor::kX));
+
+  Label return_one(this), recurse(this);
+  Branch(SmiLessThan(x, SmiConstant(3)), &return_one, &recurse);
+
+  BIND(&return_one);
+  Return(SmiConstant(1));
+
+  BIND(&recurse);
+  TNode<Smi> y = CAST(CallBuiltin(Builtins::kTestBuiltinRecursiveCallInternal,
+                                  context, SmiSub(x, SmiConstant(1))));
+  TNode<Smi> z = CAST(CallBuiltin(Builtins::kTestBuiltinRecursiveCallInternal,
+                                  context, SmiSub(x, SmiConstant(2))));
+  Return(SmiAdd(y, z));
+}
+
+TF_BUILTIN(TestBuiltinRecursiveCall, CodeStubAssembler) {
+  Node* context = Parameter(Descriptor::kContext);
+  TNode<Smi> x = CAST(Parameter(Descriptor::kX));
+  Return(CallBuiltin(Builtins::kTestBuiltinRecursiveCallInternal, context, x));
+}
+
+TF_BUILTIN(TestBuiltinExternalReferenceLoad, CodeStubAssembler) {
+  PerformStackCheck(GetJSContextParameter());
+  Return(SmiConstant(0));
+}
+
 // -----------------------------------------------------------------------------
 // Interrupt and stack checks.
 
