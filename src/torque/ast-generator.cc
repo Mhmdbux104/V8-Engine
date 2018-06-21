@@ -174,7 +174,7 @@ antlrcpp::Any AstGenerator::visitMacroDeclaration(
       Pos(context), context->IDENTIFIER()->getSymbol()->getText(),
       GetOptionalParameterList(context->parameterList()),
       GetOptionalType(context->optionalType()),
-      GetOptionalLabelAndTypeList(context->optionalLabelList())});
+      GetOptionalLabelAndTypeList(context->optionalLabelList()), false});
   if (auto* op = context->STRING_LITERAL()) {
     macro->op = StringLiteralUnquote(op->getSymbol()->getText());
   }
@@ -293,11 +293,25 @@ antlrcpp::Any AstGenerator::visitGenericSpecialization(
 
 antlrcpp::Any AstGenerator::visitConstDeclaration(
     TorqueParser::ConstDeclarationContext* context) {
-  return implicit_cast<Declaration*>(RegisterNode(new ConstDeclaration{
+  if (context->generatesDeclaration()) {
+    return implicit_cast<Declaration*>(RegisterNode(new ConstDeclaration{
+        Pos(context), context->IDENTIFIER()->getSymbol()->getText(),
+        GetType(context->type()),
+        StringLiteralUnquote(context->generatesDeclaration()
+                                 ->STRING_LITERAL()
+                                 ->getSymbol()
+                                 ->getText())}));
+  }
+  MacroDeclaration* macro = RegisterNode(new TorqueMacroDeclaration{
       Pos(context), context->IDENTIFIER()->getSymbol()->getText(),
-      GetType(context->type()),
-      StringLiteralUnquote(
-          context->STRING_LITERAL()->getSymbol()->getText())}));
+      ParameterList(), GetType(context->type()), LabelAndTypesVector(), true});
+
+  Statement* statement = RegisterNode(new ReturnStatement{
+      Pos(context), context->expression()->accept(this).as<Expression*>()});
+
+  Declaration* result =
+      RegisterNode(new StandardDeclaration{Pos(context), macro, statement});
+  return result;
 }
 
 antlrcpp::Any AstGenerator::visitTypeDeclaration(

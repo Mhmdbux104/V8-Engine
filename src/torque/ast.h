@@ -591,8 +591,10 @@ struct ExternalMacroDeclaration : MacroDeclaration {
 struct TorqueMacroDeclaration : MacroDeclaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(TorqueMacroDeclaration)
   TorqueMacroDeclaration(SourcePosition p, std::string n, ParameterList pl,
-                         TypeExpression* r, const LabelAndTypesVector& l)
-      : MacroDeclaration(kKind, p, n, {}, pl, r, l) {}
+                         TypeExpression* r, const LabelAndTypesVector& l,
+                         bool c)
+      : MacroDeclaration(kKind, p, n, {}, pl, r, l), constant(c) {}
+  bool constant;
 };
 
 struct BuiltinDeclaration : CallableNode {

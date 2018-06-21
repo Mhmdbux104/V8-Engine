@@ -530,6 +530,11 @@ VisitResult ImplementationVisitor::Visit(IdentifierExpression* expr) {
     return GetBuiltinCode(builtin);
   }
 
+  if (Macro* macro = Macro::DynamicCast(
+          declarations()->TryLookupMacro(name, TypeVector()))) {
+    if (macro->IsConstant()) return GenerateCall(name, Arguments());
+  }
+
   return GenerateFetchFromLocation(expr, GetLocationReference(expr));
 }
 
@@ -1506,6 +1511,14 @@ void ImplementationVisitor::Visit(SpecializationDeclaration* decl) {
   UNREACHABLE();
 }
 
+namespace {
+
+bool IsCallableConstant(Callable* callable) {
+  return callable && callable->IsMacro() && Macro::cast(callable)->IsConstant();
+}
+
+}  // namespace
+
 VisitResult ImplementationVisitor::Visit(CallExpression* expr,
                                          bool is_tailcall) {
   Arguments arguments;
@@ -1533,6 +1546,12 @@ VisitResult ImplementationVisitor::Visit(CallExpression* expr,
       declarations()->Lookup(expr->callee.name)->IsValue()) {
     result = GeneratePointerCall(&expr->callee, arguments, is_tailcall);
   } else {
+    Callable* callable = LookupCall(name, arguments);
+    if (IsCallableConstant(callable)) {
+      std::stringstream stream;
+      stream << "\"" << name << "\" is a constant. Call syntax not allowed!";
+      ReportError(stream.str());
+    }
     result = GenerateCall(name, arguments, is_tailcall);
   }
   if (!result.type()->IsVoidOrNever()) {
