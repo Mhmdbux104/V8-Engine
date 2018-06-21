@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "30a3bf06_71460d48",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1289798
+      },
+      "writtenOn": "2018-06-21T19:23:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7f502670_7f247b9d",
+      "revId": "aecda8323ce3c1cf88cf824735f25df76dc2c505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac6c73e3_710fd6d6",
         "filename": "src/builtins/builtins-trace.cc",
         "patchSetId": 3
@@ -47,6 +65,24 @@
       "writtenOn": "2018-06-18T13:39:02Z",
       "side": 1,
       "message": "why don\u0027t you treat null and undefined as normal oddballs?",
+      "revId": "aecda8323ce3c1cf88cf824735f25df76dc2c505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b13ae168_bfd11d7c",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1289798
+      },
+      "writtenOn": "2018-06-21T19:23:36Z",
+      "side": 1,
+      "message": "largely for convenience. When null or undefined are passed, no data argument is serialized. I could change this to at least handle null but undefined should likely be kept as a signal not to have a data argument.",
+      "parentUuid": "ac6c73e3_710fd6d6",
       "revId": "aecda8323ce3c1cf88cf824735f25df76dc2c505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -127,6 +163,30 @@
     },
     {
       "key": {
+        "uuid": "736d4a22_5f5e3a05",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1289798
+      },
+      "writtenOn": "2018-06-21T19:23:36Z",
+      "side": 1,
+      "message": "essentially yes... this will be used only within Node.js internals with some helper code. This is not intended to be exposed to general users.",
+      "parentUuid": "846da0b5_61fca773",
+      "range": {
+        "startLine": 584,
+        "startChar": 17,
+        "endLine": 584,
+        "endChar": 26
+      },
+      "revId": "aecda8323ce3c1cf88cf824735f25df76dc2c505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5859a4ab_fa1ef95b",
         "filename": "src/builtins/builtins-trace.cc",
         "patchSetId": 3
@@ -144,6 +204,24 @@
     },
     {
       "key": {
+        "uuid": "aae7560f_b67b2578",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1289798
+      },
+      "writtenOn": "2018-06-21T19:23:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5859a4ab_fa1ef95b",
+      "revId": "aecda8323ce3c1cf88cf824735f25df76dc2c505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aeabec69_33d9b36a",
         "filename": "src/builtins/builtins-trace.cc",
         "patchSetId": 3
@@ -158,6 +236,24 @@
       "revId": "aecda8323ce3c1cf88cf824735f25df76dc2c505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91e41066_e8f7f050",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1289798
+      },
+      "writtenOn": "2018-06-21T19:23:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aeabec69_33d9b36a",
+      "revId": "aecda8323ce3c1cf88cf824735f25df76dc2c505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
