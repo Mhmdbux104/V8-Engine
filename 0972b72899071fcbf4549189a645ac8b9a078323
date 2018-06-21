@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "efa28d5c_0a6d7856",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-21T09:36:59Z",
+      "side": 1,
+      "message": "Ack. I hope the default Options values are valid in all these situations.",
+      "parentUuid": "65d568fa_a2e9edba",
+      "revId": "0972b72899071fcbf4549189a645ac8b9a078323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "170bc72b_1ef19b68",
         "filename": "test/cctest/test-disasm-arm64.cc",
         "patchSetId": 3
