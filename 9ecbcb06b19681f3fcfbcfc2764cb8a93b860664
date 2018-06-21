@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0338c498_fe55f19a",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-21T06:42:16Z",
+      "side": 1,
+      "message": "Port what? IterableToListCanBeElided?",
+      "revId": "9ecbcb06b19681f3fcfbcfc2764cb8a93b860664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "214db3a1_a16fe330",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1713,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-21T06:42:16Z",
+      "side": 1,
+      "message": "CloneFastJSArray seems very bare-metal, there\u0027s no typing or assertions in there at all. Would you mind adding some based on BranchIfFastJSArray?",
+      "revId": "9ecbcb06b19681f3fcfbcfc2764cb8a93b860664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cffc2bc_6aa4731a",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1734,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-21T06:42:16Z",
+      "side": 1,
+      "message": "Is CloneFastJSArray fast enough to replace this unsafe fast path? It\u0027d be nice to avoid adding more paths if we can.",
+      "revId": "9ecbcb06b19681f3fcfbcfc2764cb8a93b860664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
