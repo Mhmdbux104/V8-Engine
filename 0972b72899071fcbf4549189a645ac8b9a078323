@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ccb4d82_c5acb446",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-21T07:02:25Z",
+      "side": 1,
+      "message": "From the uses in this CL, it seems like a\n\n Assembler(buffer, buffer_size);\n\nctor may be useful instead of passing in default-constructed Options everywhere. It may be nice to have Options construction at a single chokepoint, wdyt?",
+      "revId": "0972b72899071fcbf4549189a645ac8b9a078323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "170bc72b_1ef19b68",
+        "filename": "test/cctest/test-disasm-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-21T07:02:25Z",
+      "side": 1,
+      "message": "Would DefaultOptions() work here?",
+      "revId": "0972b72899071fcbf4549189a645ac8b9a078323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

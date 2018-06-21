@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "166c65ab_6a460815",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5739,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-21T07:02:25Z",
+      "side": 0,
+      "message": "Hmm a nullptr buffer of size 256? That seems a bit surprising. Oh I see, AssemblerBase allocs its own buffer if nullptr is passed.",
+      "revId": "4252d53f57e6ef4c5c16146886c2c1f69ab37f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
