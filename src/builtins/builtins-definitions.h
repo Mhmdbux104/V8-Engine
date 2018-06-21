@@ -1320,6 +1320,7 @@ namespace internal {
   CPP(NumberFormatPrototypeFormatToParts)                        \
   /* ecma402 #sec-intl.datetimeformat.prototype.formattoparts */ \
   CPP(DateTimeFormatPrototypeFormatToParts)                      \
+  CPP(CollatorSupportedLocalesOf)                                \
   /* ecma402 #new proposal */                                    \
   CPP(LocaleConstructor)                                         \
   CPP(LocalePrototypeLanguage)                                   \
