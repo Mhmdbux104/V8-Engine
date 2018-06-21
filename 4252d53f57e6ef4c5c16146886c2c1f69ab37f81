@@ -16,6 +16,24 @@
       "revId": "4252d53f57e6ef4c5c16146886c2c1f69ab37f81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e49a4db1_5b72da1d",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5739,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-21T09:34:19Z",
+      "side": 0,
+      "message": "Ack. I fixed it to pass 0 now, since it\u0027s not necessary to specify a size.",
+      "parentUuid": "166c65ab_6a460815",
+      "revId": "4252d53f57e6ef4c5c16146886c2c1f69ab37f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

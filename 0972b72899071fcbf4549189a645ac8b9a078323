@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "65d568fa_a2e9edba",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-21T09:34:19Z",
+      "side": 1,
+      "message": "My goal here was to de-magic Assembler and its constructor(s) as much as possible. So in removing the convenience constructor, it pushes the magic up the call chain on purpose. So now there is only one way to create an Assembler, forcing the user to provide options to it.",
+      "parentUuid": "0ccb4d82_c5acb446",
+      "revId": "0972b72899071fcbf4549189a645ac8b9a078323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "170bc72b_1ef19b68",
         "filename": "test/cctest/test-disasm-arm64.cc",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-21T07:02:25Z",
       "side": 1,
       "message": "Would DefaultOptions() work here?",
+      "revId": "0972b72899071fcbf4549189a645ac8b9a078323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b49ae63c_6edc5b57",
+        "filename": "test/cctest/test-disasm-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-21T09:34:19Z",
+      "side": 1,
+      "message": "Yeah, I went back and forth this one. The only test that depends on non-default options is the \"debug\" test below, which ended up being the reason that I introduced this flag. I changed the test to explicitly set the flag and run in both configurations, so now it doesn\u0027t depend on the SIMULATOR_ENABLED at all.",
+      "parentUuid": "170bc72b_1ef19b68",
       "revId": "0972b72899071fcbf4549189a645ac8b9a078323",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
