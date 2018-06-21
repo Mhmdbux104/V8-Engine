@@ -1404,7 +1404,9 @@ class TorqueParser : public antlr4::Parser {
     size_t getRuleIndex() const override;
     antlr4::tree::TerminalNode* IDENTIFIER();
     TypeContext* type();
-    antlr4::tree::TerminalNode* STRING_LITERAL();
+    GeneratesDeclarationContext* generatesDeclaration();
+    antlr4::tree::TerminalNode* ASSIGNMENT();
+    ExpressionContext* expression();
 
     void enterRule(antlr4::tree::ParseTreeListener* listener) override;
     void exitRule(antlr4::tree::ParseTreeListener* listener) override;

@@ -530,6 +530,11 @@ VisitResult ImplementationVisitor::Visit(IdentifierExpression* expr) {
     return GetBuiltinCode(builtin);
   }
 
+  if (Macro* macro = Macro::DynamicCast(
+          declarations()->TryLookupMacro(name, TypeVector()))) {
+    if (macro->IsConstant()) return GenerateCall(name, Arguments());
+  }
+
   return GenerateFetchFromLocation(expr, GetLocationReference(expr));
 }
 

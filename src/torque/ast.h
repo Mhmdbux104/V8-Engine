@@ -575,9 +575,10 @@ struct MacroDeclaration : CallableNode {
   DEFINE_AST_NODE_INNER_BOILERPLATE(MacroDeclaration)
   MacroDeclaration(AstNode::Kind kind, SourcePosition p, std::string n,
                    base::Optional<std::string> o, ParameterList pl,
-                   TypeExpression* r, const LabelAndTypesVector& l)
-      : CallableNode(kind, p, n, pl, r, l), op(std::move(o)) {}
+                   TypeExpression* r, const LabelAndTypesVector& l, bool c)
+      : CallableNode(kind, p, n, pl, r, l), op(std::move(o)), constant(c) {}
   base::Optional<std::string> op;
+  bool constant;
 };
 
 struct ExternalMacroDeclaration : MacroDeclaration {
@@ -585,14 +586,15 @@ struct ExternalMacroDeclaration : MacroDeclaration {
   ExternalMacroDeclaration(SourcePosition p, std::string n,
                            base::Optional<std::string> o, ParameterList pl,
                            TypeExpression* r, const LabelAndTypesVector& l)
-      : MacroDeclaration(kKind, p, n, o, pl, r, l) {}
+      : MacroDeclaration(kKind, p, n, o, pl, r, l, false) {}
 };
 
 struct TorqueMacroDeclaration : MacroDeclaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(TorqueMacroDeclaration)
   TorqueMacroDeclaration(SourcePosition p, std::string n, ParameterList pl,
-                         TypeExpression* r, const LabelAndTypesVector& l)
-      : MacroDeclaration(kKind, p, n, {}, pl, r, l) {}
+                         TypeExpression* r, const LabelAndTypesVector& l,
+                         bool c)
+      : MacroDeclaration(kKind, p, n, {}, pl, r, l, c) {}
 };
 
 struct BuiltinDeclaration : CallableNode {
