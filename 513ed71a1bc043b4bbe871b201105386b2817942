@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4efb5118_07604a96",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-21T10:49:54Z",
+      "side": 1,
+      "message": "Discussed offline - I think we can drop the kind() check, this might even be forward-compatible when/if bytecode handlers are also embedded.",
+      "revId": "513ed71a1bc043b4bbe871b201105386b2817942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98f8b967_290e2f37",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-21T10:49:54Z",
+      "side": 1,
+      "message": "But let\u0027s leave these DCHECKs for now as kind-specific-flags rely on the kind.",
+      "revId": "513ed71a1bc043b4bbe871b201105386b2817942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

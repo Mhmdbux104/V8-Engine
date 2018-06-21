@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02b8a095_c5f323e2",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-21T10:49:54Z",
+      "side": 1,
+      "message": "Thanks for fixing this, my bad. At some point in the future we should do a cleanup pass through all related functions. They grew historically and aren\u0027t as clear as they could be any more. Examples:\n\n Builtins::IsEmbeddedBuiltin\n Builtins::IsIsolateIndependent\n Code::IsProcessIndependent\n\nAll kind of refer to the same property and Embedded/IsolateIndependent/ProcessIndependent are used interchangeably. And Code::IsProcessIndependent actually verifies this while the Builtins methods don\u0027t.",
+      "revId": "e4f2610088dff044ba698d61cad4957f04afd65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
