@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "870361e3_feee6b97",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2399,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-21T09:16:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a99446f1_82c24075",
+      "range": {
+        "startLine": 2399,
+        "startChar": 14,
+        "endLine": 2399,
+        "endChar": 67
+      },
+      "revId": "6b24a9b3add9522c55afe487ac2f6559f233bc41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1558be26_66950db3",
         "filename": "test/cctest/heap/test-heap.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "6b24a9b3add9522c55afe487ac2f6559f233bc41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffec1ed3_cf66d306",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2416,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-06-21T09:16:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1558be26_66950db3",
+      "range": {
+        "startLine": 2414,
+        "startChar": 0,
+        "endLine": 2416,
+        "endChar": 40
+      },
+      "revId": "6b24a9b3add9522c55afe487ac2f6559f233bc41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
