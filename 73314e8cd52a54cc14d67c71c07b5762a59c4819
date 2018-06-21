@@ -34,6 +34,75 @@
       "revId": "73314e8cd52a54cc14d67c71c07b5762a59c4819",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47cf3723_5374f021",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2913,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-21T16:11:51Z",
+      "side": 1,
+      "message": "nit: I think Operator::kNoProperties is the default argument, we could remove it too.",
+      "range": {
+        "startLine": 2913,
+        "startChar": 40,
+        "endLine": 2913,
+        "endChar": 63
+      },
+      "revId": "73314e8cd52a54cc14d67c71c07b5762a59c4819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddaf4c8a_7fa59977",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-21T16:11:51Z",
+      "side": 1,
+      "message": "nit: I think Operator::kNoProperties is the default argument, we could remove it too.",
+      "range": {
+        "startLine": 1769,
+        "startChar": 40,
+        "endLine": 1769,
+        "endChar": 63
+      },
+      "revId": "73314e8cd52a54cc14d67c71c07b5762a59c4819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea402236_9e42505c",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-21T16:11:51Z",
+      "side": 1,
+      "message": "nit: Please #undef DEFINE_PARAMETERS_NO_CONTEXT as well.",
+      "range": {
+        "startLine": 1003,
+        "startChar": 0,
+        "endLine": 1003,
+        "endChar": 24
+      },
+      "revId": "73314e8cd52a54cc14d67c71c07b5762a59c4819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
