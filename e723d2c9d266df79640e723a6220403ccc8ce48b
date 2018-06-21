@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6819bed_70bf85f1",
+        "filename": "src/compiler-dispatcher/unoptimized-compile-job.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-21T20:12:38Z",
+      "side": 1,
+      "message": "nit: Initialize",
+      "range": {
+        "startLine": 205,
+        "startChar": 5,
+        "endLine": 205,
+        "endChar": 15
+      },
+      "revId": "e723d2c9d266df79640e723a6220403ccc8ce48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a3e7def_11e37d84",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-21T20:12:38Z",
+      "side": 1,
+      "message": "This is a bit confusing for me that ParseInfo has a script (which can be accessed with parse_info-\u003escript()) but it can also create a new script using this new function? But it doesn\u0027t store the script that is created?\n\nMaybe make this a static function?",
+      "revId": "e723d2c9d266df79640e723a6220403ccc8ce48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

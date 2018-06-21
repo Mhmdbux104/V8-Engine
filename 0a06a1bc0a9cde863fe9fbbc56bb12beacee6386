@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcafca50_79dd67a9",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-21T20:12:38Z",
+      "side": 0,
+      "message": "Nice cleanups!",
+      "revId": "0a06a1bc0a9cde863fe9fbbc56bb12beacee6386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
