@@ -52,6 +52,24 @@
       "revId": "2dd47faf58054337286bd6e5d371693b01500a6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07f8dbf8_a00e952c",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3412,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-06-21T14:03:32Z",
+      "side": 1,
+      "message": "I changed S8x16TransposeLow too.",
+      "parentUuid": "8fbd3752_c13c4995",
+      "revId": "2dd47faf58054337286bd6e5d371693b01500a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
