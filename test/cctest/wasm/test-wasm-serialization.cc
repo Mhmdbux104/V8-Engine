@@ -26,6 +26,7 @@
 namespace v8 {
 namespace internal {
 namespace wasm {
+namespace test_wasm_serialization {
 
 namespace {
 void Cleanup(Isolate* isolate = CcTest::InitIsolateOnce()) {
@@ -329,6 +330,7 @@ TEST(TransferrableWasmModules) {
 
 #undef EMIT_CODE_WITH_END
 
+}  // namespace test_wasm_serialization
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8

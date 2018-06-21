@@ -26,6 +26,7 @@
 namespace v8 {
 namespace internal {
 namespace wasm {
+namespace test_run_wasm_module {
 
 using testing::CompileAndInstantiateForTesting;
 
@@ -896,6 +897,7 @@ TEST(AtomicOpDisassembly) {
 
 #undef EMIT_CODE_WITH_END
 
+}  // namespace test_run_wasm_module
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
