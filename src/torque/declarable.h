@@ -224,15 +224,20 @@ class Macro : public Callable {
  public:
   DECLARE_DECLARABLE_BOILERPLATE(Macro, macro);
 
+  bool IsConstant() const { return constant_; }
+  void MarkConstant() { constant_ = true; }
+
  protected:
   Macro(Declarable::Kind type, const std::string& name,
         const Signature& signature)
-      : Callable(type, name, signature) {}
+      : Callable(type, name, signature), constant_(false) {}
 
  private:
   friend class Declarations;
   Macro(const std::string& name, const Signature& signature)
       : Macro(Declarable::kMacro, name, signature) {}
+
+  bool constant_;
 };
 
 class MacroList : public Declarable {

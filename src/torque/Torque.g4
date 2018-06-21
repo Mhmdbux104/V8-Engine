@@ -277,7 +277,8 @@ externalRuntime : EXTERN RUNTIME IDENTIFIER typeListMaybeVarArgs optionalType ';
 builtinDeclaration : JAVASCRIPT? BUILTIN IDENTIFIER optionalGenericTypeList parameterList optionalType (helperBody | ';');
 genericSpecialization: IDENTIFIER genericSpecializationTypeList parameterList optionalType optionalLabelList helperBody;
 macroDeclaration : ('operator' STRING_LITERAL)? MACRO IDENTIFIER optionalGenericTypeList parameterList optionalType optionalLabelList (helperBody | ';');
-constDeclaration : 'const' IDENTIFIER ':' type '=' STRING_LITERAL ';';
+constDeclaration : 'const' IDENTIFIER ':' type generatesDeclaration ';'
+                 | 'const' IDENTIFIER ':' type ASSIGNMENT expression ';';
 
 declaration
         : typeDeclaration

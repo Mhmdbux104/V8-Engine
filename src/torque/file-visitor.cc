@@ -69,6 +69,10 @@ Callable* FileVisitor::LookupCall(const std::string& name,
     }
 
     auto is_better_candidate = [&](Macro* a, Macro* b) {
+      // Constants are always the worst candidates.
+      if (a->IsConstant()) return false;
+      if (b->IsConstant()) return true;
+
       return ParameterDifference(a->signature().parameter_types.types,
                                  parameter_types)
           .StrictlyBetterThan(ParameterDifference(

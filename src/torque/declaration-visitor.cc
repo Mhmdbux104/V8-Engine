@@ -152,6 +152,7 @@ void DeclarationVisitor::Visit(TorqueMacroDeclaration* decl,
       decl->name, declarations()->GetCurrentSpecializationTypeNamesVector());
   Macro* macro =
       declarations()->DeclareMacro(generated_name, signature, decl->op);
+  if (decl->constant) macro->MarkConstant();
 
   CurrentCallableActivator activator(global_context_, macro, decl);
 

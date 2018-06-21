@@ -219,4 +219,14 @@ module test {
     check(someVeryLongVariableNameThatWillCauseLineBreaks > 0
            && someVeryLongVariableNameThatWillCauseLineBreaks < 10);
   }
+
+  const kOneConstant: constexpr int31 = 1;
+  const kSmiOneConstant: Smi = 1;
+
+  macro TestGlobalConstants() {
+    check(Int32Constant(1) == kOneConstant);
+
+    let x: Smi = 1;
+    check(x == kSmiOneConstant);
+  }
 }
