@@ -34,6 +34,24 @@
       "revId": "2dd47faf58054337286bd6e5d371693b01500a6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fbd3752_c13c4995",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3412,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-06-21T02:02:25Z",
+      "side": 1,
+      "message": "Agree with you.\nIf we want to keep consistent, we may also modify kSSES8x16TransposeLow. But it\u0027s also OK not to.",
+      "parentUuid": "1e60765a_f0b53c14",
+      "revId": "2dd47faf58054337286bd6e5d371693b01500a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
