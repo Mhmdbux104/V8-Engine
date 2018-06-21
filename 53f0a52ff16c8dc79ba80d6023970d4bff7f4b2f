@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "49eaab25_f8c6e575",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1289798
+      },
+      "writtenOn": "2018-06-21T17:44:03Z",
+      "side": 1,
+      "message": "Hmm.. I\u0027d rather avoid that but it\u0027s something we can wrap internally within Node.js to smooth over the difficulty. Still, it\u0027s not ideal. Within Node.js we can reasonably control the names and categories to only be ascii characters.",
+      "parentUuid": "48d38c85_87278d40",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11ad109e_107833b1",
         "filename": "src/builtins/builtins-trace.cc",
         "patchSetId": 1
@@ -144,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "0522643e_6fbf3edf",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1289798
+      },
+      "writtenOn": "2018-06-21T17:44:03Z",
+      "side": 1,
+      "message": "Yep, absolutely. Hmm... will have to stew on this a bit more.",
+      "parentUuid": "4cf1d3b0_2ebad85f",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c22b6db_ee62df59",
         "filename": "src/builtins/builtins-trace.cc",
         "patchSetId": 1
@@ -167,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "ca9f2be4_a09683b8",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1289798
+      },
+      "writtenOn": "2018-06-21T17:44:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9c22b6db_ee62df59",
+      "range": {
+        "startLine": 508,
+        "startChar": 5,
+        "endLine": 508,
+        "endChar": 39
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da27d99f_f6b0b6b6",
         "filename": "src/builtins/builtins-trace.cc",
         "patchSetId": 1
@@ -178,6 +250,30 @@
       "writtenOn": "2018-06-16T05:31:49Z",
       "side": 1,
       "message": "Why are null and undefined not supported?\n\nAlso, we could make this code less nested by returning early if we see null or undefined here.",
+      "range": {
+        "startLine": 517,
+        "startChar": 5,
+        "endLine": 517,
+        "endChar": 42
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "336ce158_d0ccb4a0",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1289798
+      },
+      "writtenOn": "2018-06-21T17:44:03Z",
+      "side": 1,
+      "message": "For simplicity really. We could limit this to undefined such that output is omitted if no value is passed. We could support null, however.",
+      "parentUuid": "da27d99f_f6b0b6b6",
       "range": {
         "startLine": 517,
         "startChar": 5,
@@ -213,6 +309,30 @@
     },
     {
       "key": {
+        "uuid": "e002e432_8481baa5",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1289798
+      },
+      "writtenOn": "2018-06-21T17:44:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "15d9811d_382c41af",
+      "range": {
+        "startLine": 523,
+        "startChar": 11,
+        "endLine": 523,
+        "endChar": 35
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "693c1a9a_a63b93d7",
         "filename": "src/builtins/builtins-trace.cc",
         "patchSetId": 1
@@ -236,6 +356,30 @@
     },
     {
       "key": {
+        "uuid": "07f45957_54b1f587",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1289798
+      },
+      "writtenOn": "2018-06-21T17:44:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "693c1a9a_a63b93d7",
+      "range": {
+        "startLine": 545,
+        "startChar": 8,
+        "endLine": 545,
+        "endChar": 35
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "597f6978_912acb93",
         "filename": "src/builtins/builtins-trace.cc",
         "patchSetId": 1
@@ -247,6 +391,30 @@
       "writtenOn": "2018-06-16T05:31:49Z",
       "side": 1,
       "message": "Shouldn\u0027t this throw an exception?",
+      "range": {
+        "startLine": 559,
+        "startChar": 4,
+        "endLine": 559,
+        "endChar": 17
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "179acd31_de3fab89",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1289798
+      },
+      "writtenOn": "2018-06-21T17:44:03Z",
+      "side": 1,
+      "message": "Possibly, but it really shouldn\u0027t be possible to get this far.",
+      "parentUuid": "597f6978_912acb93",
       "range": {
         "startLine": 559,
         "startChar": 4,
@@ -282,6 +450,30 @@
     },
     {
       "key": {
+        "uuid": "34d2cf9e_c2c9443b",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1289798
+      },
+      "writtenOn": "2018-06-21T17:44:03Z",
+      "side": 1,
+      "message": "We can for sure",
+      "parentUuid": "2d0d2615_520d298c",
+      "range": {
+        "startLine": 610,
+        "startChar": 6,
+        "endLine": 610,
+        "endChar": 61
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb8e0cb2_8f445691",
         "filename": "src/builtins/builtins-trace.cc",
         "patchSetId": 1
@@ -293,6 +485,30 @@
       "writtenOn": "2018-06-16T05:31:49Z",
       "side": 1,
       "message": "Can we make sure the exception is always thrown either at the fail location or here, but not have both possibilities? If the former, we should simply DCHECK here that there is a pending exception.",
+      "range": {
+        "startLine": 629,
+        "startChar": 13,
+        "endLine": 629,
+        "endChar": 28
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3f1f6a8_2c8dd1fb",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1289798
+      },
+      "writtenOn": "2018-06-21T17:44:03Z",
+      "side": 1,
+      "message": "Yes, absolutely",
+      "parentUuid": "fb8e0cb2_8f445691",
       "range": {
         "startLine": 629,
         "startChar": 13,
@@ -325,6 +541,30 @@
       "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74c6d139_51620074",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1289798
+      },
+      "writtenOn": "2018-06-21T17:44:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ced6502b_86885699",
+      "range": {
+        "startLine": 634,
+        "startChar": 7,
+        "endLine": 634,
+        "endChar": 26
+      },
+      "revId": "53f0a52ff16c8dc79ba80d6023970d4bff7f4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
