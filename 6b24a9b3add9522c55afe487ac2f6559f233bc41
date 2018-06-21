@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a99446f1_82c24075",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2399,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-21T03:46:58Z",
+      "side": 1,
+      "message": "Nit: Funny indent.",
+      "range": {
+        "startLine": 2399,
+        "startChar": 14,
+        "endLine": 2399,
+        "endChar": 67
+      },
+      "revId": "6b24a9b3add9522c55afe487ac2f6559f233bc41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1558be26_66950db3",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2416,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-21T03:46:58Z",
+      "side": 1,
+      "message": "Nit: Could you change the comment to say that nested literals are only pretenured if the top literal is pretenured?",
+      "range": {
+        "startLine": 2414,
+        "startChar": 0,
+        "endLine": 2416,
+        "endChar": 40
+      },
+      "revId": "6b24a9b3add9522c55afe487ac2f6559f233bc41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
