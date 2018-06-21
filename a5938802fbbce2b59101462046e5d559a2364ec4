@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34cb5504_5a386bde",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-21T07:59:23Z",
+      "side": 1,
+      "message": "What does this do? Doesn\u0027t this just assign the current value?",
+      "range": {
+        "startLine": 1918,
+        "startChar": 18,
+        "endLine": 1918,
+        "endChar": 33
+      },
+      "revId": "a5938802fbbce2b59101462046e5d559a2364ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41aae03f_ae852be9",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-21T07:59:23Z",
+      "side": 1,
+      "message": "I don\u0027t like this mixing of internal (pending) exception and external (scheduled) exception here.\n\nCan we change CallFunction to also return the exception (if any), and pass true for the catch_exceptions argument?",
+      "range": {
+        "startLine": 1927,
+        "startChar": 2,
+        "endLine": 1930,
+        "endChar": 78
+      },
+      "revId": "a5938802fbbce2b59101462046e5d559a2364ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
