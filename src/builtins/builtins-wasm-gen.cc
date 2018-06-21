@@ -35,9 +35,7 @@ class WasmBuiltinsAssembler : public CodeStubAssembler {
 };
 
 TF_BUILTIN(WasmAllocateHeapNumber, WasmBuiltinsAssembler) {
-  TNode<Object> context = UncheckedParameter(Descriptor::kContext);
-  TNode<Code> target = LoadBuiltinFromFrame(Builtins::kAllocateHeapNumber);
-  TailCallStub(AllocateHeapNumberDescriptor(), target, context);
+  TailCallBuiltin(Builtins::kAllocateHeapNumber, NoContextConstant());
 }
 
 TF_BUILTIN(WasmArgumentsAdaptor, WasmBuiltinsAssembler) {
