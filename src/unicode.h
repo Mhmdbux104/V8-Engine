@@ -98,11 +98,11 @@ class Utf16 {
     return IsLeadSurrogate(lead) && IsTrailSurrogate(trail);
   }
   static inline bool IsLeadSurrogate(int code) {
-    if (code == kNoPreviousCharacter) return false;
+    DCHECK_NE(kNoPreviousCharacter, code);
     return (code & 0xfc00) == 0xd800;
   }
   static inline bool IsTrailSurrogate(int code) {
-    if (code == kNoPreviousCharacter) return false;
+    DCHECK_NE(kNoPreviousCharacter, code);
     return (code & 0xfc00) == 0xdc00;
   }
 

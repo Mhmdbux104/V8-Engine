@@ -85,7 +85,8 @@ unsigned Utf8::Encode(char* str,
     str[1] = 0x80 | (c & kMask);
     return 2;
   } else if (c <= kMaxThreeByteChar) {
-    if (Utf16::IsSurrogatePair(previous, c)) {
+    if (previous != Utf16::kNoPreviousCharacter &&
+        Utf16::IsSurrogatePair(previous, c)) {
       const int kUnmatchedSize = kSizeOfUnmatchedSurrogate;
       return Encode(str - kUnmatchedSize,
                     Utf16::CombineSurrogatePair(previous, c),
@@ -127,7 +128,7 @@ unsigned Utf8::Length(uchar c, int previous) {
   } else if (c <= kMaxTwoByteChar) {
     return 2;
   } else if (c <= kMaxThreeByteChar) {
-    if (Utf16::IsTrailSurrogate(c) &&
+    if (previous != Utf16::kNoPreviousCharacter && Utf16::IsTrailSurrogate(c) &&
         Utf16::IsLeadSurrogate(previous)) {
       return kSizeOfUnmatchedSurrogate - kBytesSavedByCombiningSurrogates;
     }
