@@ -153,6 +153,9 @@ DEFINE_GETTER(ToNumberBuiltinConstant,
 DEFINE_GETTER(EmptyFixedArrayConstant,
               HeapConstant(factory()->empty_fixed_array()))
 
+DEFINE_GETTER(EmptyPropertyDictionaryConstant,
+              HeapConstant(factory()->empty_property_dictionary()))
+
 DEFINE_GETTER(EmptyStringConstant, HeapConstant(factory()->empty_string()))
 
 DEFINE_GETTER(FixedArrayMapConstant, HeapConstant(factory()->fixed_array_map()))
