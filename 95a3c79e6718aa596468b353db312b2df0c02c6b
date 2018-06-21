@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4db34df9_6e743c0a",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-06-21T22:43:58Z",
+      "side": 1,
+      "message": "Refactored into validate/consume methods. PTAL",
+      "parentUuid": "10f38f99_fe09d21f",
+      "revId": "95a3c79e6718aa596468b353db312b2df0c02c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7dd3e30_d22a1557",
         "filename": "test/mjsunit/regress/wasm/regress-853453.js",
         "patchSetId": 4
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Thanks Ben \u0026 Ben! Clemens pointed me to https://cs.chromium.org/chromium/src/v8/test/fuzzer/wasm-fuzzer-common.cc?q\u003dwasm-fuzzer-common.cc\u0026sq\u003dpackage:chromium\u0026dr\u0026l\u003d282 for how the other fuzzers generate test cases, I\u0027m experimenting with that. For now, I\u0027ll add a reduced test case for this CL.",
       "parentUuid": "e4fdeef9_3a81dd2e",
+      "revId": "95a3c79e6718aa596468b353db312b2df0c02c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0bff8d2_3fa3d5bd",
+        "filename": "test/mjsunit/regress/wasm/regress-853453.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-06-21T22:43:58Z",
+      "side": 1,
+      "message": "Reporting back,generating test cases with GenerateTestCase here will not work as the module fails to decode, generates an empty test case. I\u0027ve experimented a little bit with generating reduced test cases when the decoder fails, nothing useful to report. Added a reduced test case with comments for now.",
+      "parentUuid": "5f07cc68_0a492be9",
       "revId": "95a3c79e6718aa596468b353db312b2df0c02c6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
