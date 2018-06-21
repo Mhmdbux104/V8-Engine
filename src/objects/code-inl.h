@@ -226,7 +226,9 @@ void Code::set_next_code_link(Object* value) {
 
 int Code::InstructionSize() const {
 #ifdef V8_EMBEDDED_BUILTINS
-  if (Builtins::IsEmbeddedBuiltin(this)) return OffHeapInstructionSize();
+  if (kind() == BUILTIN && is_off_heap_trampoline()) {
+    return OffHeapInstructionSize();
+  }
 #endif
   return raw_instruction_size();
 }
@@ -237,7 +239,9 @@ Address Code::raw_instruction_start() const {
 
 Address Code::InstructionStart() const {
 #ifdef V8_EMBEDDED_BUILTINS
-  if (Builtins::IsEmbeddedBuiltin(this)) return OffHeapInstructionStart();
+  if (kind() == BUILTIN && is_off_heap_trampoline()) {
+    return OffHeapInstructionStart();
+  }
 #endif
   return raw_instruction_start();
 }
@@ -248,7 +252,9 @@ Address Code::raw_instruction_end() const {
 
 Address Code::InstructionEnd() const {
 #ifdef V8_EMBEDDED_BUILTINS
-  if (Builtins::IsEmbeddedBuiltin(this)) return OffHeapInstructionEnd();
+  if (kind() == BUILTIN && is_off_heap_trampoline()) {
+    return OffHeapInstructionEnd();
+  }
 #endif
   return raw_instruction_end();
 }
@@ -315,7 +321,7 @@ Address Code::entry() const { return raw_instruction_start(); }
 
 bool Code::contains(Address inner_pointer) {
 #ifdef V8_EMBEDDED_BUILTINS
-  if (Builtins::IsEmbeddedBuiltin(this)) {
+  if (kind() == BUILTIN && is_off_heap_trampoline()) {
     return (OffHeapInstructionStart() <= inner_pointer) &&
            (inner_pointer < OffHeapInstructionEnd());
   }
@@ -434,6 +440,19 @@ inline void Code::set_is_exception_caught(bool value) {
   DCHECK(kind() == BUILTIN);
   int previous = code_data_container()->kind_specific_flags();
   int updated = IsExceptionCaughtField::update(previous, value);
+  code_data_container()->set_kind_specific_flags(updated);
+}
+
+inline bool Code::is_off_heap_trampoline() const {
+  DCHECK(kind() == BUILTIN);
+  int flags = code_data_container()->kind_specific_flags();
+  return IsOffHeapTrampoline::decode(flags);
+}
+
+inline void Code::set_is_off_heap_trampoline(bool value) {
+  DCHECK(kind() == BUILTIN);
+  int previous = code_data_container()->kind_specific_flags();
+  int updated = IsOffHeapTrampoline::update(previous, value);
   code_data_container()->set_kind_specific_flags(updated);
 }
 
