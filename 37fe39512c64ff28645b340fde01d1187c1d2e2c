@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5e3dabb_cc22d722",
+        "filename": "src/torque/ast-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-06-21T14:21:31Z",
+      "side": 1,
+      "message": "I think I would prefer if you added a new type of ast node, e.g. ConstExpressionEvaluation, that derives from Callable and has simplified machinery (e.g. doesn\u0027t need to have StandardDeclaration wrapper). It doesn\u0027t need a body, just an expr, that has special handling in the declaratoin-visitor.cc and the implementation-visitor.cc. You can use the code for TorqueMacroDeclaration as a model. You\u0027ll also have to add ConstExpression to declarable.h.\n\nThe reason I prefer this is because macros have all this extra machinery for parameter matching and overloading, generics and specialization, which in this case you are successfully avoiding, but it\u0027s not quite intended for this use. It also avoid any accidental places where you would be able to use the constant as a macro unintentionally.\n\nI think being explicit about what you\u0027re trying to do is a bit better, it\u0027s easier to understand and it decouples the constexpr globals from the macros, allowing both to change without interference.\n\nI know it\u0027s a bit more work, it just feels cleaner.\n\nwdyt?",
+      "range": {
+        "startLine": 305,
+        "startChar": 45,
+        "endLine": 305,
+        "endChar": 67
+      },
+      "revId": "37fe39512c64ff28645b340fde01d1187c1d2e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
