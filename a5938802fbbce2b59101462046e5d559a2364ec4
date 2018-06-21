@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0b2095f3_a582d6ef",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-06-21T14:58:00Z",
+      "side": 1,
+      "message": "We need it for some of test/debugger/* liveedit tests, they trigger v8::Break event listener by triggering pause and call LiveEdit function there. In this case we would like to use break_frame_id captured on pause instead of current one which is captured inside DebugScope.\nThis code will be gone as soon as two following CLs are landed so it is just workaround to make tests happy.",
+      "parentUuid": "34cb5504_5a386bde",
+      "range": {
+        "startLine": 1918,
+        "startChar": 18,
+        "endLine": 1918,
+        "endChar": 33
+      },
+      "revId": "a5938802fbbce2b59101462046e5d559a2364ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41aae03f_ae852be9",
         "filename": "src/debug/debug.cc",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "a5938802fbbce2b59101462046e5d559a2364ec4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3d8c74e_a62272b5",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-06-21T14:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41aae03f_ae852be9",
+      "range": {
+        "startLine": 1927,
+        "startChar": 2,
+        "endLine": 1930,
+        "endChar": 78
+      },
+      "revId": "a5938802fbbce2b59101462046e5d559a2364ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
