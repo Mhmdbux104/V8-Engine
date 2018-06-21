@@ -226,6 +226,30 @@
     },
     {
       "key": {
+        "uuid": "fcb41c65_7796c758",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-21T16:21:41Z",
+      "side": 1,
+      "message": "This is a constructor call.",
+      "parentUuid": "915f3538_d1e3ba41",
+      "range": {
+        "startLine": 161,
+        "startChar": 25,
+        "endLine": 161,
+        "endChar": 26
+      },
+      "revId": "f06cfe2933e2e069b960736ea68fc1deda7ee1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "31456bf9_41e3109f",
         "filename": "src/torque/earley-parser.cc",
         "patchSetId": 6
@@ -352,6 +376,30 @@
       "writtenOn": "2018-06-13T10:06:21Z",
       "side": 1,
       "message": "for : loop?",
+      "range": {
+        "startLine": 195,
+        "startChar": 14,
+        "endLine": 195,
+        "endChar": 60
+      },
+      "revId": "f06cfe2933e2e069b960736ea68fc1deda7ee1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "179bf391_c2ac47f2",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-21T16:21:41Z",
+      "side": 1,
+      "message": "It\u0027s easier this way, because the underlying std::vector stores std::unique_ptr, which is a detail I would like to hide.",
+      "parentUuid": "73b8d3b5_46836f62",
       "range": {
         "startLine": 195,
         "startChar": 14,
