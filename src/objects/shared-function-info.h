@@ -74,7 +74,7 @@ class SharedFunctionInfo : public HeapObject {
   //
   // Note: function->IsInterpreted() does not necessarily return the same value
   // as function->shared()->IsInterpreted() because the closure might have been
-  // optimized.
+  // optimized or baselined.
   inline bool IsInterpreted() const;
 
   // Set up the link between shared function info and the script. The shared
