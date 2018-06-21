@@ -840,6 +840,24 @@
     },
     {
       "key": {
+        "uuid": "91de5a24_07321edc",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1000545
+      },
+      "writtenOn": "2018-06-21T23:40:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a9b1557_7124c15c",
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6aa4d006_0182f735",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 2
@@ -945,6 +963,30 @@
     },
     {
       "key": {
+        "uuid": "6de1bde8_89ce6ccf",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1000545
+      },
+      "writtenOn": "2018-06-21T23:40:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6239438c_71635fdf",
+      "range": {
+        "startLine": 768,
+        "startChar": 43,
+        "endLine": 768,
+        "endChar": 56
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0b49b32_97b120f5",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 2
@@ -962,6 +1004,24 @@
     },
     {
       "key": {
+        "uuid": "2797257f_b1543c23",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1000545
+      },
+      "writtenOn": "2018-06-21T23:40:42Z",
+      "side": 1,
+      "message": "I re-did all this. Kindly let me know what needs to be done to the newer version",
+      "parentUuid": "d0b49b32_97b120f5",
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82027da6_d907c08f",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 2
@@ -976,6 +1036,24 @@
       "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca089ed0_3b3b1a7d",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1000545
+      },
+      "writtenOn": "2018-06-21T23:40:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82027da6_d907c08f",
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1042,6 +1120,72 @@
     },
     {
       "key": {
+        "uuid": "ea3bfc3a_dbaf95fc",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1000545
+      },
+      "writtenOn": "2018-06-21T23:40:42Z",
+      "side": 1,
+      "message": "I\u0027ve added a comment to do this. Can we first get the rest of the code in order?",
+      "parentUuid": "f70ee54e_d076e276",
+      "range": {
+        "startLine": 773,
+        "startChar": 52,
+        "endLine": 773,
+        "endChar": 59
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d65b5982_24cc0582",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1000545
+      },
+      "writtenOn": "2018-06-21T23:40:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab654b45_cb78272e",
+      "range": {
+        "startLine": 773,
+        "startChar": 26,
+        "endLine": 773,
+        "endChar": 29
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b12756ce_218e4bea",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1000545
+      },
+      "writtenOn": "2018-06-21T23:40:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "028b094b_16b6c46f",
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c3c1c92_ab958f22",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 2
@@ -1065,6 +1209,30 @@
     },
     {
       "key": {
+        "uuid": "3119b535_2a87bf02",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1000545
+      },
+      "writtenOn": "2018-06-21T23:40:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c3c1c92_ab958f22",
+      "range": {
+        "startLine": 779,
+        "startChar": 4,
+        "endLine": 779,
+        "endChar": 8
+      },
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0583f816_eaf6c44c",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 2
@@ -1079,6 +1247,24 @@
       "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a62683f6_e6d847df",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1000545
+      },
+      "writtenOn": "2018-06-21T23:40:42Z",
+      "side": 1,
+      "message": "I would like to get the code working then refactor. I\u0027ve added at TODO.",
+      "parentUuid": "0583f816_eaf6c44c",
+      "revId": "f0c88fb567f533e52dd3d8920a2dea1a957a53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
