@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9d2f9fe_ee66ccef",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2384,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-21T09:20:43Z",
+      "side": 1,
+      "message": "nit: non-braced returns should only happen on a single line",
+      "revId": "22c20bca9e638f1e53bc6c852d6214f700c9256a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
