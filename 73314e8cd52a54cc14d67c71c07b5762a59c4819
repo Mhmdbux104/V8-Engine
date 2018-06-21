@@ -16,6 +16,24 @@
       "revId": "73314e8cd52a54cc14d67c71c07b5762a59c4819",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ca966b3_cd61d01e",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-21T16:01:00Z",
+      "side": 1,
+      "message": "As discussed offline: This code needs to remain independent of the Isolate, embedding the {AllocateHeapNumber} as done here (or calling it directly from WasmCode) is not possible. This is also the reason why {WasmCode::Validate} is failing on the try jobs. Please undo this part of the change.",
+      "parentUuid": "2d71bad5_965552bf",
+      "revId": "73314e8cd52a54cc14d67c71c07b5762a59c4819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
