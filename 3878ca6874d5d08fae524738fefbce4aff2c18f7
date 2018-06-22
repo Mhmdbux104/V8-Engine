@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "563a7515_2240b1d7",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-22T12:01:33Z",
+      "side": 1,
+      "message": "Could you open a bug for this and link it from the TODO and the CL message? Thanks :)",
+      "revId": "3878ca6874d5d08fae524738fefbce4aff2c18f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
