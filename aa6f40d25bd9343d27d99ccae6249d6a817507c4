@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ffeb44d_6829350e",
+        "filename": "src/api-natives.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-06-22T13:57:29Z",
+      "side": 0,
+      "message": "This should generate cpplint failure.",
+      "revId": "aa6f40d25bd9343d27d99ccae6249d6a817507c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
