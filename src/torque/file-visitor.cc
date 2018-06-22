@@ -27,11 +27,30 @@ Signature FileVisitor::MakeSignature(const CallableNodeSignature* signature) {
 
 namespace {
 
-void PrintMacroSignatures(std::stringstream& s,
+void PrintMacroSignatures(std::stringstream& s, const std::string& name,
                           const std::vector<Macro*>& macros) {
   for (Macro* m : macros) {
-    s << "\n    " << m->name() << m->signature();
+    s << "\n  " << name;
+    PrintSignature(s, m->signature(), false);
   }
+}
+
+void FailMacroLookup(const std::string& reason, const std::string& name,
+                     const Arguments& arguments,
+                     const std::vector<Macro*>& candidates) {
+  std::stringstream stream;
+  stream << "\n"
+         << reason << ": \n  " << name << "("
+         << arguments.parameters.GetTypeVector() << ")";
+  if (arguments.labels.size() != 0) {
+    stream << " labels ";
+    for (auto l : arguments.labels) {
+      PrintLabel(stream, *l, false);
+    }
+  }
+  stream << "\ncandidates are:";
+  PrintMacroSignatures(stream, name, candidates);
+  ReportError(stream.str());
 }
 
 }  // namespace
@@ -72,12 +91,8 @@ Callable* FileVisitor::LookupCall(const std::string& name,
     if (candidates.empty() && macros_with_same_name.empty()) {
       return nullptr;
     } else if (candidates.empty()) {
-      std::stringstream stream;
-      stream << "cannot find macro with name \"" << name
-             << "\" and parameter type(s) (" << parameter_types
-             << "), candidates are:";
-      PrintMacroSignatures(stream, macros_with_same_name);
-      ReportError(stream.str());
+      FailMacroLookup("cannot find macro with name", name, arguments,
+                      macros_with_same_name);
     }
 
     auto is_better_candidate = [&](Macro* a, Macro* b) {
@@ -91,11 +106,8 @@ Callable* FileVisitor::LookupCall(const std::string& name,
                                     is_better_candidate);
     for (Macro* candidate : candidates) {
       if (candidate != best && !is_better_candidate(best, candidate)) {
-        std::stringstream s;
-        s << "ambiguous macro \"" << name << "\" with types ("
-          << parameter_types << "), candidates:";
-        PrintMacroSignatures(s, candidates);
-        ReportError(s.str());
+        FailMacroLookup("ambiguous macro", name, arguments,
+                        macros_with_same_name);
       }
     }
     result = best;
