@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f18b0e5_9e946fe8",
+        "filename": "test/mjsunit/regress/wasm/regress-853453.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-22T11:00:49Z",
+      "side": 1,
+      "message": "This new test LGTM. Thanks!",
+      "revId": "e57dec13e58a165de387a8eefae7ac05372bd72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
