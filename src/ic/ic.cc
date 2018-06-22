@@ -627,7 +627,8 @@ bool IC::IsTransitionOfMonomorphicTarget(Map* source_map, Map* target_map) {
   if (more_general_transition) {
     MapHandles map_list;
     map_list.push_back(handle(target_map, isolate_));
-    transitioned_map = source_map->FindElementsKindTransitionedMap(map_list);
+    transitioned_map =
+        source_map->FindElementsKindTransitionedMap(isolate(), map_list);
   }
   return transitioned_map == target_map;
 }
@@ -998,7 +999,8 @@ bool KeyedLoadIC::CanChangeToAllowOutOfBounds(Handle<Map> receiver_map) {
   return LoadHandler::GetKeyedAccessLoadMode(*handler) == STANDARD_LOAD;
 }
 
-void KeyedLoadIC::UpdateLoadElement(Handle<HeapObject> receiver,
+void KeyedLoadIC::UpdateLoadElement(Isolate* isolate,
+                                    Handle<HeapObject> receiver,
                                     KeyedAccessLoadMode load_mode) {
   Handle<Map> receiver_map(receiver->map(), isolate());
   DCHECK(receiver_map->instance_type() != JS_VALUE_TYPE);  // Checked by caller.
@@ -1064,7 +1066,8 @@ void KeyedLoadIC::UpdateLoadElement(Handle<HeapObject> receiver,
 
   MaybeObjectHandles handlers;
   handlers.reserve(target_receiver_maps.size());
-  LoadElementPolymorphicHandlers(&target_receiver_maps, &handlers, load_mode);
+  LoadElementPolymorphicHandlers(isolate, &target_receiver_maps, &handlers,
+                                 load_mode);
   DCHECK_LE(1, target_receiver_maps.size());
   if (target_receiver_maps.size() == 1) {
     ConfigureVectorState(Handle<Name>(), target_receiver_maps[0], handlers[0]);
@@ -1120,7 +1123,7 @@ Handle<Object> KeyedLoadIC::LoadElementHandler(Handle<Map> receiver_map,
 }
 
 void KeyedLoadIC::LoadElementPolymorphicHandlers(
-    MapHandles* receiver_maps, MaybeObjectHandles* handlers,
+    Isolate* isolate, MapHandles* receiver_maps, MaybeObjectHandles* handlers,
     KeyedAccessLoadMode load_mode) {
   // Filter out deprecated maps to ensure their instances get migrated.
   receiver_maps->erase(
@@ -1134,7 +1137,8 @@ void KeyedLoadIC::LoadElementPolymorphicHandlers(
     // among receiver_maps as unstable because the optimizing compilers may
     // generate an elements kind transition for this kind of receivers.
     if (receiver_map->is_stable()) {
-      Map* tmap = receiver_map->FindElementsKindTransitionedMap(*receiver_maps);
+      Map* tmap = receiver_map->FindElementsKindTransitionedMap(isolate,
+                                                                *receiver_maps);
       if (tmap != nullptr) {
         receiver_map->NotifyLeafMapLayoutChange();
       }
@@ -1219,7 +1223,7 @@ KeyedAccessLoadMode GetLoadMode(Handle<Object> receiver, uint32_t index) {
 
 }  // namespace
 
-MaybeHandle<Object> KeyedLoadIC::Load(Handle<Object> object,
+MaybeHandle<Object> KeyedLoadIC::Load(Isolate* isolate, Handle<Object> object,
                                       Handle<Object> key) {
   if (MigrateDeprecated(object)) {
     Handle<Object> result;
@@ -1244,7 +1248,7 @@ MaybeHandle<Object> KeyedLoadIC::Load(Handle<Object> object,
                                Object);
   } else if (ConvertKeyToIndex(object, key, &index)) {
     KeyedAccessLoadMode load_mode = GetLoadMode(object, index);
-    UpdateLoadElement(Handle<HeapObject>::cast(object), load_mode);
+    UpdateLoadElement(isolate, Handle<HeapObject>::cast(object), load_mode);
     if (is_vector_set()) {
       TraceIC("LoadIC", key);
     }
@@ -1676,14 +1680,15 @@ MaybeObjectHandle StoreIC::ComputeHandler(LookupIterator* lookup) {
   return MaybeObjectHandle();
 }
 
-void KeyedStoreIC::UpdateStoreElement(Handle<Map> receiver_map,
+void KeyedStoreIC::UpdateStoreElement(Isolate* isolate,
+                                      Handle<Map> receiver_map,
                                       KeyedAccessStoreMode store_mode,
                                       bool receiver_was_cow) {
   MapHandles target_receiver_maps;
   TargetMaps(&target_receiver_maps);
   if (target_receiver_maps.empty()) {
     Handle<Map> monomorphic_map =
-        ComputeTransitionedMap(receiver_map, store_mode);
+        ComputeTransitionedMap(isolate, receiver_map, store_mode);
     store_mode = GetNonTransitioningStoreMode(store_mode, receiver_was_cow);
     Handle<Object> handler = StoreElementHandler(monomorphic_map, store_mode);
     return ConfigureVectorState(Handle<Name>(), monomorphic_map, handler);
@@ -1708,7 +1713,7 @@ void KeyedStoreIC::UpdateStoreElement(Handle<Map> receiver_map,
     Handle<Map> transitioned_receiver_map = receiver_map;
     if (IsTransitionStoreMode(store_mode)) {
       transitioned_receiver_map =
-          ComputeTransitionedMap(receiver_map, store_mode);
+          ComputeTransitionedMap(isolate, receiver_map, store_mode);
     }
     if ((receiver_map.is_identical_to(previous_receiver_map) &&
          IsTransitionStoreMode(store_mode)) ||
@@ -1743,7 +1748,7 @@ void KeyedStoreIC::UpdateStoreElement(Handle<Map> receiver_map,
 
   if (IsTransitionStoreMode(store_mode)) {
     Handle<Map> transitioned_receiver_map =
-        ComputeTransitionedMap(receiver_map, store_mode);
+        ComputeTransitionedMap(isolate, receiver_map, store_mode);
     map_added |= AddOneReceiverMapIfMissing(&target_receiver_maps,
                                             transitioned_receiver_map);
   }
@@ -1793,7 +1798,8 @@ void KeyedStoreIC::UpdateStoreElement(Handle<Map> receiver_map,
 
   MaybeObjectHandles handlers;
   handlers.reserve(target_receiver_maps.size());
-  StoreElementPolymorphicHandlers(&target_receiver_maps, &handlers, store_mode);
+  StoreElementPolymorphicHandlers(isolate, &target_receiver_maps, &handlers,
+                                  store_mode);
   if (target_receiver_maps.size() == 0) {
     ConfigureVectorState(PREMONOMORPHIC, Handle<Name>());
   } else if (target_receiver_maps.size() == 1) {
@@ -1803,23 +1809,22 @@ void KeyedStoreIC::UpdateStoreElement(Handle<Map> receiver_map,
   }
 }
 
-
 Handle<Map> KeyedStoreIC::ComputeTransitionedMap(
-    Handle<Map> map, KeyedAccessStoreMode store_mode) {
+    Isolate* isolate, Handle<Map> map, KeyedAccessStoreMode store_mode) {
   switch (store_mode) {
     case STORE_TRANSITION_TO_OBJECT:
     case STORE_AND_GROW_TRANSITION_TO_OBJECT: {
       ElementsKind kind = IsHoleyElementsKind(map->elements_kind())
                               ? HOLEY_ELEMENTS
                               : PACKED_ELEMENTS;
-      return Map::TransitionElementsTo(map, kind);
+      return Map::TransitionElementsTo(isolate, map, kind);
     }
     case STORE_TRANSITION_TO_DOUBLE:
     case STORE_AND_GROW_TRANSITION_TO_DOUBLE: {
       ElementsKind kind = IsHoleyElementsKind(map->elements_kind())
                               ? HOLEY_DOUBLE_ELEMENTS
                               : PACKED_DOUBLE_ELEMENTS;
-      return Map::TransitionElementsTo(map, kind);
+      return Map::TransitionElementsTo(isolate, map, kind);
     }
     case STORE_NO_TRANSITION_IGNORE_OUT_OF_BOUNDS:
       DCHECK(map->has_fixed_typed_array_elements());
@@ -1883,7 +1888,7 @@ Handle<Object> KeyedStoreIC::StoreElementHandler(
 }
 
 void KeyedStoreIC::StoreElementPolymorphicHandlers(
-    MapHandles* receiver_maps, MaybeObjectHandles* handlers,
+    Isolate* isolate, MapHandles* receiver_maps, MaybeObjectHandles* handlers,
     KeyedAccessStoreMode store_mode) {
   DCHECK(store_mode == STANDARD_STORE ||
          store_mode == STORE_AND_GROW_NO_TRANSITION_HANDLE_COW ||
@@ -1910,8 +1915,8 @@ void KeyedStoreIC::StoreElementPolymorphicHandlers(
 
     } else {
       {
-        Map* tmap =
-            receiver_map->FindElementsKindTransitionedMap(*receiver_maps);
+        Map* tmap = receiver_map->FindElementsKindTransitionedMap(
+            isolate, *receiver_maps);
         if (tmap != nullptr) {
           if (receiver_map->is_stable()) {
             receiver_map->NotifyLeafMapLayoutChange();
@@ -1984,8 +1989,7 @@ static KeyedAccessStoreMode GetStoreMode(Handle<JSObject> receiver,
   }
 }
 
-
-MaybeHandle<Object> KeyedStoreIC::Store(Handle<Object> object,
+MaybeHandle<Object> KeyedStoreIC::Store(Isolate* isolate, Handle<Object> object,
                                         Handle<Object> key,
                                         Handle<Object> value) {
   // TODO(verwaest): Let SetProperty do the migration, since storing a property
@@ -2032,7 +2036,7 @@ MaybeHandle<Object> KeyedStoreIC::Store(Handle<Object> object,
     // expect to be able to trap element sets to objects with those maps in
     // the runtime to enable optimization of element hole access.
     Handle<HeapObject> heap_object = Handle<HeapObject>::cast(object);
-    if (heap_object->map()->IsMapInArrayPrototypeChain()) {
+    if (heap_object->map()->IsMapInArrayPrototypeChain(isolate)) {
       set_slow_stub_reason("map in array prototype");
       use_ic = false;
     }
@@ -2085,7 +2089,8 @@ MaybeHandle<Object> KeyedStoreIC::Store(Handle<Object> object,
           // prototype chain does have dictionary elements. This ensures that
           // other non-dictionary receivers in the polymorphic case benefit
           // from fast path keyed stores.
-          UpdateStoreElement(old_receiver_map, store_mode, receiver_was_cow);
+          UpdateStoreElement(isolate, old_receiver_map, store_mode,
+                             receiver_was_cow);
         } else {
           set_slow_stub_reason("dictionary or proxy prototype");
         }
@@ -2122,7 +2127,7 @@ void StoreOwnElement(Handle<JSArray> array, Handle<Object> index,
 
 void StoreInArrayLiteralIC::Store(Handle<JSArray> array, Handle<Object> index,
                                   Handle<Object> value) {
-  DCHECK(!array->map()->IsMapInArrayPrototypeChain());
+  DCHECK(!array->map()->IsMapInArrayPrototypeChain(array->GetIsolate()));
   DCHECK(index->IsNumber());
 
   if (!FLAG_use_ic || MigrateDeprecated(array)) {
@@ -2146,7 +2151,8 @@ void StoreInArrayLiteralIC::Store(Handle<JSArray> array, Handle<Object> index,
 
   if (index->IsSmi()) {
     DCHECK(!old_array_map->is_abandoned_prototype_map());
-    UpdateStoreElement(old_array_map, store_mode, array_was_cow);
+    UpdateStoreElement(array->GetIsolate(), old_array_map, store_mode,
+                       array_was_cow);
   } else {
     set_slow_stub_reason("index out of Smi range");
   }
@@ -2190,7 +2196,7 @@ RUNTIME_FUNCTION(Runtime_LoadIC_Miss) {
     DCHECK(IsKeyedLoadICKind(kind));
     KeyedLoadIC ic(isolate, vector, vector_slot);
     ic.UpdateState(receiver, key);
-    RETURN_RESULT_OR_FAILURE(isolate, ic.Load(receiver, key));
+    RETURN_RESULT_OR_FAILURE(isolate, ic.Load(__isolate__, receiver, key));
   }
 }
 
@@ -2266,7 +2272,7 @@ RUNTIME_FUNCTION(Runtime_KeyedLoadIC_Miss) {
   FeedbackSlot vector_slot = FeedbackVector::ToSlot(slot->value());
   KeyedLoadIC ic(isolate, vector, vector_slot);
   ic.UpdateState(receiver, key);
-  RETURN_RESULT_OR_FAILURE(isolate, ic.Load(receiver, key));
+  RETURN_RESULT_OR_FAILURE(isolate, ic.Load(__isolate__, receiver, key));
 }
 
 RUNTIME_FUNCTION(Runtime_StoreIC_Miss) {
@@ -2294,7 +2300,8 @@ RUNTIME_FUNCTION(Runtime_StoreIC_Miss) {
     DCHECK(IsKeyedStoreICKind(kind));
     KeyedStoreIC ic(isolate, vector, vector_slot);
     ic.UpdateState(receiver, key);
-    RETURN_RESULT_OR_FAILURE(isolate, ic.Store(receiver, key, value));
+    RETURN_RESULT_OR_FAILURE(isolate,
+                             ic.Store(__isolate__, receiver, key, value));
   }
 }
 
@@ -2382,7 +2389,8 @@ RUNTIME_FUNCTION(Runtime_KeyedStoreIC_Miss) {
   if (IsKeyedStoreICKind(kind)) {
     KeyedStoreIC ic(isolate, vector, vector_slot);
     ic.UpdateState(receiver, key);
-    RETURN_RESULT_OR_FAILURE(isolate, ic.Store(receiver, key, value));
+    RETURN_RESULT_OR_FAILURE(isolate,
+                             ic.Store(__isolate__, receiver, key, value));
   } else {
     DCHECK(IsStoreInArrayLiteralICKind(kind));
     DCHECK(receiver->IsJSArray());

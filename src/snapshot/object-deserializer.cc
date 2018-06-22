@@ -115,8 +115,8 @@ void ObjectDeserializer::CommitPostProcessedObjects() {
     // Assign a new script id to avoid collision.
     script->set_id(isolate()->heap()->NextScriptId());
     // Add script to list.
-    Handle<Object> list =
-        FixedArrayOfWeakCells::Add(factory->script_list(), script);
+    Handle<Object> list = FixedArrayOfWeakCells::Add(
+        heap->isolate(), factory->script_list(), script);
     heap->SetRootScriptList(*list);
   }
 }

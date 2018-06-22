@@ -60,9 +60,9 @@ class Zone;
 
 #ifndef TEST
 #define TEST(Name)                                                      \
-  static void Test##Name();                                             \
+  static void Test##Name(Isolate* isolate);                             \
   CcTest register_test_##Name(Test##Name, __FILE__, #Name, true, true); \
-  static void Test##Name()
+  static void Test##Name(Isolate* isolate)
 #endif
 
 #ifndef UNINITIALIZED_TEST

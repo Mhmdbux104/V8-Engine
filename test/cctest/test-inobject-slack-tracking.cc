@@ -168,7 +168,7 @@ TEST(JSObjectBasic) {
 
 TEST(JSObjectBasicNoInlineNew) {
   FLAG_inline_new = false;
-  TestJSObjectBasic();
+  TestJSObjectBasic(isolate);
 }
 
 
@@ -248,7 +248,7 @@ TEST(JSObjectComplex) {
 
 TEST(JSObjectComplexNoInlineNew) {
   FLAG_inline_new = false;
-  TestJSObjectComplex();
+  TestJSObjectComplex(isolate);
 }
 
 
@@ -314,7 +314,7 @@ TEST(JSGeneratorObjectBasic) {
 
 TEST(JSGeneratorObjectBasicNoInlineNew) {
   FLAG_inline_new = false;
-  TestJSGeneratorObjectBasic();
+  TestJSGeneratorObjectBasic(isolate);
 }
 
 
@@ -406,7 +406,7 @@ TEST(SubclassBasicNoBaseClassInstances) {
 
 TEST(SubclassBasicNoBaseClassInstancesNoInlineNew) {
   FLAG_inline_new = false;
-  TestSubclassBasicNoBaseClassInstances();
+  TestSubclassBasicNoBaseClassInstances(isolate);
 }
 
 
@@ -509,7 +509,7 @@ TEST(SubclassBasic) {
 
 TEST(SubclassBasicNoInlineNew) {
   FLAG_inline_new = false;
-  TestSubclassBasic();
+  TestSubclassBasic(isolate);
 }
 
 
@@ -993,7 +993,7 @@ TEST(SubclassObjectBuiltin) {
 
 TEST(SubclassObjectBuiltinNoInlineNew) {
   FLAG_inline_new = false;
-  TestSubclassObjectBuiltin();
+  TestSubclassObjectBuiltin(isolate);
 }
 
 
@@ -1010,7 +1010,7 @@ TEST(SubclassFunctionBuiltin) {
 
 TEST(SubclassFunctionBuiltinNoInlineNew) {
   FLAG_inline_new = false;
-  TestSubclassFunctionBuiltin();
+  TestSubclassFunctionBuiltin(isolate);
 }
 
 
@@ -1027,7 +1027,7 @@ TEST(SubclassBooleanBuiltin) {
 
 TEST(SubclassBooleanBuiltinNoInlineNew) {
   FLAG_inline_new = false;
-  TestSubclassBooleanBuiltin();
+  TestSubclassBooleanBuiltin(isolate);
 }
 
 
@@ -1051,7 +1051,7 @@ TEST(SubclassErrorBuiltin) {
 
 TEST(SubclassErrorBuiltinNoInlineNew) {
   FLAG_inline_new = false;
-  TestSubclassErrorBuiltin();
+  TestSubclassErrorBuiltin(isolate);
 }
 
 
@@ -1068,7 +1068,7 @@ TEST(SubclassNumberBuiltin) {
 
 TEST(SubclassNumberBuiltinNoInlineNew) {
   FLAG_inline_new = false;
-  TestSubclassNumberBuiltin();
+  TestSubclassNumberBuiltin(isolate);
 }
 
 
@@ -1084,7 +1084,7 @@ TEST(SubclassDateBuiltin) {
 
 TEST(SubclassDateBuiltinNoInlineNew) {
   FLAG_inline_new = false;
-  TestSubclassDateBuiltin();
+  TestSubclassDateBuiltin(isolate);
 }
 
 
@@ -1101,7 +1101,7 @@ TEST(SubclassStringBuiltin) {
 
 TEST(SubclassStringBuiltinNoInlineNew) {
   FLAG_inline_new = false;
-  TestSubclassStringBuiltin();
+  TestSubclassStringBuiltin(isolate);
 }
 
 
@@ -1119,7 +1119,7 @@ TEST(SubclassRegExpBuiltin) {
 
 TEST(SubclassRegExpBuiltinNoInlineNew) {
   FLAG_inline_new = false;
-  TestSubclassRegExpBuiltin();
+  TestSubclassRegExpBuiltin(isolate);
 }
 
 
@@ -1135,7 +1135,7 @@ TEST(SubclassArrayBuiltin) {
 
 TEST(SubclassArrayBuiltinNoInlineNew) {
   FLAG_inline_new = false;
-  TestSubclassArrayBuiltin();
+  TestSubclassArrayBuiltin(isolate);
 }
 
 
@@ -1158,7 +1158,7 @@ TEST(SubclassTypedArrayBuiltin) {
 
 TEST(SubclassTypedArrayBuiltinNoInlineNew) {
   FLAG_inline_new = false;
-  TestSubclassTypedArrayBuiltin();
+  TestSubclassTypedArrayBuiltin(isolate);
 }
 
 
@@ -1177,7 +1177,7 @@ TEST(SubclassCollectionBuiltin) {
 
 TEST(SubclassCollectionBuiltinNoInlineNew) {
   FLAG_inline_new = false;
-  TestSubclassCollectionBuiltin();
+  TestSubclassCollectionBuiltin(isolate);
 }
 
 
@@ -1195,7 +1195,7 @@ TEST(SubclassArrayBufferBuiltin) {
 
 TEST(SubclassArrayBufferBuiltinNoInlineNew) {
   FLAG_inline_new = false;
-  TestSubclassArrayBufferBuiltin();
+  TestSubclassArrayBufferBuiltin(isolate);
 }
 
 
@@ -1212,7 +1212,7 @@ TEST(SubclassPromiseBuiltin) {
 
 TEST(SubclassPromiseBuiltinNoInlineNew) {
   FLAG_inline_new = false;
-  TestSubclassPromiseBuiltin();
+  TestSubclassPromiseBuiltin(isolate);
 }
 
 }  // namespace test_inobject_slack_tracking

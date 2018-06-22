@@ -42,10 +42,9 @@ TEST(Default) {
   CHECK_EQ(0, strcmp(FLAG_testing_string_flag, "Hello, world!"));
 }
 
-
-static void SetFlagsToDefault() {
+static void SetFlagsToDefault(Isolate* isolate) {
   FlagList::ResetAllFlags();
-  TestDefault();
+  TestDefault(isolate);
 }
 
 
@@ -55,7 +54,7 @@ TEST(Flags1) {
 
 
 TEST(Flags2) {
-  SetFlagsToDefault();
+  SetFlagsToDefault(isolate);
   int argc = 8;
   const char* argv[] = { "Test2", "-notesting-bool-flag",
                          "--notesting-maybe-bool-flag", "notaflag",
@@ -75,7 +74,7 @@ TEST(Flags2) {
 
 
 TEST(Flags2b) {
-  SetFlagsToDefault();
+  SetFlagsToDefault(isolate);
   const char* str =
       " -notesting-bool-flag notaflag   --testing_int_flag=77 "
       "-notesting-maybe-bool-flag   "
@@ -92,7 +91,7 @@ TEST(Flags2b) {
 
 
 TEST(Flags3) {
-  SetFlagsToDefault();
+  SetFlagsToDefault(isolate);
   int argc = 9;
   const char* argv[] =
       { "Test3", "--testing_bool_flag", "--testing-maybe-bool-flag", "notaflag",
@@ -112,7 +111,7 @@ TEST(Flags3) {
 
 
 TEST(Flags3b) {
-  SetFlagsToDefault();
+  SetFlagsToDefault(isolate);
   const char* str =
       "--testing_bool_flag --testing-maybe-bool-flag notaflag "
       "--testing_int_flag -666 "
@@ -129,7 +128,7 @@ TEST(Flags3b) {
 
 
 TEST(Flags4) {
-  SetFlagsToDefault();
+  SetFlagsToDefault(isolate);
   int argc = 3;
   const char* argv[] = { "Test4", "--testing_bool_flag", "--foo" };
   CHECK_EQ(0, FlagList::SetFlagsFromCommandLine(&argc,
@@ -141,7 +140,7 @@ TEST(Flags4) {
 
 
 TEST(Flags4b) {
-  SetFlagsToDefault();
+  SetFlagsToDefault(isolate);
   const char* str = "--testing_bool_flag --foo";
   CHECK_EQ(2, FlagList::SetFlagsFromString(str, StrLength(str)));
   CHECK(!FLAG_testing_maybe_bool_flag.has_value);
@@ -149,7 +148,7 @@ TEST(Flags4b) {
 
 
 TEST(Flags5) {
-  SetFlagsToDefault();
+  SetFlagsToDefault(isolate);
   int argc = 2;
   const char* argv[] = { "Test5", "--testing_int_flag=\"foobar\"" };
   CHECK_EQ(1, FlagList::SetFlagsFromCommandLine(&argc,
@@ -160,14 +159,14 @@ TEST(Flags5) {
 
 
 TEST(Flags5b) {
-  SetFlagsToDefault();
+  SetFlagsToDefault(isolate);
   const char* str = "                     --testing_int_flag=\"foobar\"";
   CHECK_EQ(1, FlagList::SetFlagsFromString(str, StrLength(str)));
 }
 
 
 TEST(Flags6) {
-  SetFlagsToDefault();
+  SetFlagsToDefault(isolate);
   int argc = 4;
   const char* argv[] = { "Test5", "--testing-int-flag", "0",
                          "--testing_float_flag" };
@@ -179,14 +178,14 @@ TEST(Flags6) {
 
 
 TEST(Flags6b) {
-  SetFlagsToDefault();
+  SetFlagsToDefault(isolate);
   const char* str = "       --testing-int-flag 0      --testing_float_flag    ";
   CHECK_EQ(3, FlagList::SetFlagsFromString(str, StrLength(str)));
 }
 
 
 TEST(FlagsJSArguments1) {
-  SetFlagsToDefault();
+  SetFlagsToDefault(isolate);
   int argc = 6;
   const char* argv[] = {"TestJSArgs1",
                         "--testing-int-flag", "42",
@@ -204,7 +203,7 @@ TEST(FlagsJSArguments1) {
 
 
 TEST(FlagsJSArguments1b) {
-  SetFlagsToDefault();
+  SetFlagsToDefault(isolate);
   const char* str = "--testing-int-flag 42 -- testing-float-flag 7";
   CHECK_EQ(0, FlagList::SetFlagsFromString(str, StrLength(str)));
   CHECK_EQ(42, FLAG_testing_int_flag);
@@ -216,7 +215,7 @@ TEST(FlagsJSArguments1b) {
 
 
 TEST(FlagsJSArguments2) {
-  SetFlagsToDefault();
+  SetFlagsToDefault(isolate);
   const char* str = "--testing-int-flag 42 --js-arguments testing-float-flag 7";
   CHECK_EQ(0, FlagList::SetFlagsFromString(str, StrLength(str)));
   CHECK_EQ(42, FLAG_testing_int_flag);
@@ -228,7 +227,7 @@ TEST(FlagsJSArguments2) {
 
 
 TEST(FlagsJSArguments3) {
-  SetFlagsToDefault();
+  SetFlagsToDefault(isolate);
   const char* str = "--testing-int-flag 42 --js-arguments=testing-float-flag 7";
   CHECK_EQ(0, FlagList::SetFlagsFromString(str, StrLength(str)));
   CHECK_EQ(42, FLAG_testing_int_flag);
@@ -240,7 +239,7 @@ TEST(FlagsJSArguments3) {
 
 
 TEST(FlagsJSArguments4) {
-  SetFlagsToDefault();
+  SetFlagsToDefault(isolate);
   const char* str = "--testing-int-flag 42 --";
   CHECK_EQ(0, FlagList::SetFlagsFromString(str, StrLength(str)));
   CHECK_EQ(42, FLAG_testing_int_flag);
@@ -251,7 +250,7 @@ TEST(FlagsJSArguments4) {
 TEST(FlagsRemoveIncomplete) {
   // Test that processed command line arguments are removed, even
   // if the list of arguments ends unexpectedly.
-  SetFlagsToDefault();
+  SetFlagsToDefault(isolate);
   int argc = 3;
   const char* argv[] = {"", "--opt", "--expose-natives-as"};
   CHECK_EQ(2, FlagList::SetFlagsFromCommandLine(&argc,

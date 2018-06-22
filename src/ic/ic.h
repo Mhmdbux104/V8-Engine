@@ -264,12 +264,13 @@ class KeyedLoadIC : public LoadIC {
               FeedbackSlot slot)
       : LoadIC(isolate, vector, slot) {}
 
-  V8_WARN_UNUSED_RESULT MaybeHandle<Object> Load(Handle<Object> object,
+  V8_WARN_UNUSED_RESULT MaybeHandle<Object> Load(Isolate* isolate,
+                                                 Handle<Object> object,
                                                  Handle<Object> key);
 
  protected:
   // receiver is HeapObject because it could be a String or a JSObject
-  void UpdateLoadElement(Handle<HeapObject> receiver,
+  void UpdateLoadElement(Isolate* isolate, Handle<HeapObject> receiver,
                          KeyedAccessLoadMode load_mode);
 
  private:
@@ -278,7 +279,8 @@ class KeyedLoadIC : public LoadIC {
   Handle<Object> LoadElementHandler(Handle<Map> receiver_map,
                                     KeyedAccessLoadMode load_mode);
 
-  void LoadElementPolymorphicHandlers(MapHandles* receiver_maps,
+  void LoadElementPolymorphicHandlers(Isolate* isolate,
+                                      MapHandles* receiver_maps,
                                       MaybeObjectHandles* handlers,
                                       KeyedAccessLoadMode load_mode);
 
@@ -355,12 +357,13 @@ class KeyedStoreIC : public StoreIC {
                FeedbackSlot slot)
       : StoreIC(isolate, vector, slot) {}
 
-  V8_WARN_UNUSED_RESULT MaybeHandle<Object> Store(Handle<Object> object,
+  V8_WARN_UNUSED_RESULT MaybeHandle<Object> Store(Isolate* isolate,
+                                                  Handle<Object> object,
                                                   Handle<Object> name,
                                                   Handle<Object> value);
 
  protected:
-  void UpdateStoreElement(Handle<Map> receiver_map,
+  void UpdateStoreElement(Isolate* isolate, Handle<Map> receiver_map,
                           KeyedAccessStoreMode store_mode,
                           bool receiver_was_cow);
 
@@ -369,13 +372,14 @@ class KeyedStoreIC : public StoreIC {
   }
 
  private:
-  Handle<Map> ComputeTransitionedMap(Handle<Map> map,
+  Handle<Map> ComputeTransitionedMap(Isolate* isolate, Handle<Map> map,
                                      KeyedAccessStoreMode store_mode);
 
   Handle<Object> StoreElementHandler(Handle<Map> receiver_map,
                                      KeyedAccessStoreMode store_mode);
 
-  void StoreElementPolymorphicHandlers(MapHandles* receiver_maps,
+  void StoreElementPolymorphicHandlers(Isolate* isolate,
+                                       MapHandles* receiver_maps,
                                        MaybeObjectHandles* handlers,
                                        KeyedAccessStoreMode store_mode);
 
