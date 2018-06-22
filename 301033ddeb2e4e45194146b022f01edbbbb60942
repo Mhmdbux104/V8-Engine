@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ca42e72_296f774e",
+        "filename": "src/torque/earley-parser.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-22T14:04:36Z",
+      "side": 1,
+      "message": "suggestion: introduce one public method, make the rest private (as discussed).",
+      "range": {
+        "startLine": 370,
+        "startChar": 9,
+        "endLine": 370,
+        "endChar": 24
+      },
+      "revId": "301033ddeb2e4e45194146b022f01edbbbb60942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
