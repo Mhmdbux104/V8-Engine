@@ -26,17 +26,18 @@ type AbstractCode extends HeapObject generates 'TNode<AbstractCode>';
 type Code extends AbstractCode generates 'TNode<Code>';
 type JSReceiver extends HeapObject generates 'TNode<JSReceiver>';
 type Context extends HeapObject generates 'TNode<Context>';
-type String extends HeapObject generates 'TNode<String>'
-    constexpr 'const char*';
+type String extends HeapObject generates
+'TNode<String>' constexpr 'const char*';
 type Oddball extends HeapObject generates 'TNode<Oddball>';
 type HeapNumber extends HeapObject generates 'TNode<HeapNumber>';
-type Number = Smi | HeapNumber;
+type Number = Smi|HeapNumber;
 type BigInt extends HeapObject generates 'TNode<BigInt>';
-type Numeric = Number | BigInt;
+type Numeric = Number|BigInt;
 type Boolean extends Oddball generates 'TNode<Oddball>';
 type JSProxy extends JSReceiver generates 'TNode<JSProxy>';
 type JSObject extends JSReceiver generates 'TNode<JSObject>';
 type JSArray extends JSObject generates 'TNode<JSArray>';
+type FastJSArray extends JSArray generates 'TNode<JSArray>';
 type JSFunction extends JSObject generates 'TNode<JSFunction>';
 type JSBoundFunction extends JSObject generates 'TNode<JSBoundFunction>';
 type Callable = JSFunction|JSBoundFunction|JSProxy;
@@ -249,7 +250,7 @@ extern operator '*' macro Int32Mul(int32, int32): int32;
 extern operator '%' macro Int32Mod(int32, int32): int32;
 extern operator '&' macro Word32And(word32, word32): int32;
 extern operator '==' macro
-  ConstexprInt31Equal(constexpr int31, constexpr int31): constexpr bool;
+ConstexprInt31Equal(constexpr int31, constexpr int31): constexpr bool;
 
 extern operator '==' macro Word32Equal(word32, word32): bool;
 extern operator '!=' macro Word32NotEqual(word32, word32): bool;
@@ -284,6 +285,7 @@ extern macro TaggedToJSDataView(Object): JSDataView labels CastError;
 extern macro TaggedToHeapObject(Object): HeapObject labels CastError;
 extern macro TaggedToSmi(Object): Smi labels CastError;
 extern macro TaggedToJSArray(Object): JSArray labels CastError;
+extern macro TaggedToFastJSArray(Context, Object): FastJSArray labels CastError;
 extern macro TaggedToCallable(Object): Callable labels CastError;
 extern macro ConvertFixedArrayBaseToFixedArray(FixedArrayBase):
     FixedArray labels CastError;
@@ -310,6 +312,10 @@ cast<Callable>(o: Object): Callable labels CastError {
 cast<JSArray>(o: Object): JSArray labels CastError {
   return TaggedToJSArray(o) otherwise CastError;
 }
+macro cast<A : type>(context: Context, o: Object): A labels CastError;
+cast<FastJSArray>(c: Context, o: Object): FastJSArray labels CastError {
+  return TaggedToFastJSArray(c, o) otherwise CastError;
+}
 macro cast<A : type>(o: FixedArrayBase): A labels CastError;
 cast<FixedArray>(o: FixedArrayBase): FixedArray labels CastError {
   return ConvertFixedArrayBaseToFixedArray(o) otherwise CastError;
@@ -333,8 +339,8 @@ extern macro SmiToInt32(Smi): int32;
 extern macro LoadHeapNumberValue(HeapNumber): float64;
 extern macro ChangeFloat32ToFloat64(float32): float64;
 extern macro ChangeNumberToFloat64(Number): float64;
-extern macro ChangeInt32ToIntPtr(word32): intptr; // Sign-extends.
-extern macro ChangeUint32ToWord(word32): uintptr; // Doesn't sign-extend.
+extern macro ChangeInt32ToIntPtr(word32): intptr;  // Sign-extends.
+extern macro ChangeUint32ToWord(word32): uintptr;  // Doesn't sign-extend.
 
 extern macro NumberConstant(constexpr float64): Number;
 extern macro NumberConstant(constexpr int32): Number;
@@ -342,6 +348,7 @@ extern macro IntPtrConstant(constexpr int31): intptr;
 extern macro IntPtrConstant(constexpr int32): intptr;
 extern macro Int32Constant(constexpr int31): int32;
 extern macro Int32Constant(constexpr int32): int32;
+extern macro Float64Constant(constexpr int31): float64;
 extern macro SmiConstant(constexpr int31): Smi;
 extern macro BoolConstant(constexpr bool): bool;
 extern macro StringConstant(constexpr String): String;
@@ -366,6 +373,9 @@ from_constexpr<Smi>(i: constexpr int31): Smi {
 }
 from_constexpr<Number>(i: constexpr int31): Number {
   return SmiConstant(i);
+}
+from_constexpr<float64>(i: constexpr int31): float64 {
+  return Float64Constant(i);
 }
 macro from_constexpr<A : type>(o: constexpr int32): A;
 from_constexpr<intptr>(i: constexpr int32): intptr {
@@ -396,7 +406,7 @@ macro from_constexpr<A : type>(e: constexpr ElementsKind): A;
 from_constexpr<ElementsKind>(e: constexpr ElementsKind): ElementsKind {
   return Int32Constant(e);
 }
-macro from_constexpr<A: type>(s: constexpr String): A;
+macro from_constexpr<A : type>(s: constexpr String): A;
 from_constexpr<String>(s: constexpr String): String {
   return StringConstant(s);
 }
@@ -476,7 +486,7 @@ extern macro UnsafeCastObjectToCallable(Object): Callable;
 extern macro UnsafeCastObjectToSmi(Object): Smi;
 extern macro UnsafeCastObjectToNumber(Object): Number;
 extern macro UnsafeCastObjectToHeapObject(Object): HeapObject;
-extern macro UnsafeCastObjectToJSArray(Object): JSArray;
+extern macro UnsafeCastObjectToJSArray(Object): FastJSArray;
 extern macro UnsafeCastObjectToFixedTypedArrayBase(Object): FixedTypedArrayBase;
 extern macro UnsafeCastObjectToNumberDictionary(Object): NumberDictionary;
 extern macro UnsafeCastObjectToJSReceiver(Object): JSReceiver;
@@ -508,7 +518,7 @@ unsafe_cast<Number>(o: Object): Number {
 unsafe_cast<HeapObject>(o: Object): HeapObject {
   return UnsafeCastObjectToHeapObject(o);
 }
-unsafe_cast<JSArray>(o: Object): JSArray {
+unsafe_cast<FastJSArray>(o: Object): FastJSArray {
   return UnsafeCastObjectToJSArray(o);
 }
 unsafe_cast<FixedTypedArrayBase>(o: Object): FixedTypedArrayBase {
@@ -547,15 +557,36 @@ extern operator '.elements' macro LoadElements(JSObject): FixedArrayBase;
 extern operator '.elements=' macro StoreElements(JSObject, FixedArrayBase);
 
 extern operator '.length' macro LoadTypedArrayLength(JSTypedArray): Smi;
-extern operator '.length' macro LoadJSArrayLength(JSArray): Number;
-extern operator '.length_fast' macro LoadFastJSArrayLength(JSArray): Smi;
+extern operator '.length' macro LoadJSArrayLength(FastJSArray): Smi;
 extern operator '.length=' macro StoreJSArrayLength(JSArray, Smi);
 
 extern operator '.length' macro LoadFixedArrayBaseLength(FixedArrayBase): Smi;
 extern operator '[]' macro LoadFixedArrayElement(FixedArray, intptr): Object;
 extern operator '[]' macro LoadFixedArrayElement(FixedArray, Smi): Object;
+operator '[]' macro LoadFixedArrayElementConstexprInt31(
+    a: FixedArray, i: constexpr int31): Object {
+  return a[from_constexpr<intptr>(i)];
+}
+operator '[]' macro LoadFixedArrayElementWithHoleCheck(
+    a: FixedArray, index: intptr): Object labels IfHole {
+  let result: Object = a[index];
+  if (result == Hole) goto IfHole;
+  return result;
+}
+operator '[]' macro LoadFixedArrayElementWithHoleCheck(
+    a: FixedArray, index: Smi): Object labels IfHole {
+  let result: Object = a[index];
+  if (result == Hole) goto IfHole;
+  return result;
+}
+
 extern operator
-'[]' macro LoadFixedArrayElementInt(FixedArray, constexpr int31): Object;
+'[]' macro LoadDoubleWithHoleCheck(
+    FixedDoubleArray, Smi): float64 labels IfHole;
+extern operator
+'[]' macro LoadDoubleWithHoleCheck(
+    FixedDoubleArray, intptr): float64 labels IfHole;
+
 extern operator
 '[]=' macro StoreFixedArrayElement(FixedArray, intptr, Object): void;
 extern operator
@@ -580,8 +611,7 @@ extern macro BasicLoadNumberDictionaryElement(NumberDictionary, intptr):
     Object labels NotData,
     IfHole;
 extern macro BasicStoreNumberDictionaryElement(NumberDictionary, intptr, Object)
-    labels Fail,
-    IfHole;
+labels Fail, IfHole;
 
 extern macro IsFastElementsKind(ElementsKind): bool;
 extern macro IsDoubleElementsKind(ElementsKind): bool;
@@ -603,9 +633,6 @@ extern macro AllocateJSArray(constexpr ElementsKind, Map, Smi, Smi): JSArray;
 extern macro IsElementsKindGreaterThan(
     ElementsKind, constexpr ElementsKind): bool;
 
-extern macro LoadDoubleWithHoleCheck(FixedDoubleArray, Smi): float64
-labels IfHole;
-
 extern macro Call(Context, Callable, Object, ...): Object;
 
 extern macro ExtractFixedArray(
@@ -620,11 +647,7 @@ labels IfHole {
   try {
     let elements: FixedArray =
         cast<FixedArray>(a.elements) otherwise Unexpected;
-    let e: Object = elements[index];
-    if (e == Hole) {
-      goto IfHole;
-    }
-    return e;
+    return elements[index] otherwise IfHole;
   }
   label Unexpected {
     unreachable;
@@ -636,7 +659,7 @@ labels IfHole {
   try {
     let elements: FixedDoubleArray =
         cast<FixedDoubleArray>(a.elements) otherwise Unexpected;
-    let e: float64 = LoadDoubleWithHoleCheck(elements, index) otherwise IfHole;
+    let e: float64 = elements[index] otherwise IfHole;
     return AllocateHeapNumberWithValue(e);
   }
   label Unexpected {
@@ -657,6 +680,9 @@ macro HasPropertyObject(
 
 extern macro IsCallable(HeapObject): bool;
 extern macro IsJSArray(HeapObject): bool;
+macro IsFastJSArray(o: Object, c: Context): bool {
+  return BranchIfFastJSArray(o, c) ? true : false;
+}
 extern macro TaggedIsCallable(Object): bool;
 extern macro IsDetachedBuffer(JSArrayBuffer): bool;
 extern macro IsHeapNumber(HeapObject): bool;
@@ -674,11 +700,5 @@ macro NumberIsNaN(number: Number): bool {
 extern macro BranchIfToBooleanIsTrue(Object): never labels Taken, NotTaken;
 
 macro ToBoolean(obj: Object): bool {
-    try {
-      BranchIfToBooleanIsTrue(obj) otherwise Taken, NotTaken;
-    } label Taken {
-      return true;
-    } label NotTaken {
-      return false;
-  }
+  return BranchIfToBooleanIsTrue(obj) ? true : false;
 }

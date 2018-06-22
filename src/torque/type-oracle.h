@@ -58,7 +58,7 @@ class TypeOracle : public ContextualClass<TypeOracle> {
 
   static bool IsImplicitlyConverableFrom(const Type* to, const Type* from) {
     std::string name = GetGeneratedCallableName(kFromConstexprMacroName, {to});
-    return Get().declarations_->TryLookupMacro(name, {from}) != nullptr;
+    return Get().declarations_->TryLookupMacro(name, {from}, {}) != nullptr;
   }
 
  private:

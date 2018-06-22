@@ -9,6 +9,14 @@ namespace v8 {
 namespace internal {
 namespace torque {
 
+Scope* Declarations::GetModuleScope(const Module* module) {
+  auto i = module_scopes_.find(module);
+  if (i != module_scopes_.end()) return i->second;
+  Scope* result = chain_.NewScope();
+  module_scopes_[module] = result;
+  return result;
+}
+
 Scope* Declarations::GetNodeScope(const AstNode* node, bool reset_scope) {
   std::pair<const AstNode*, TypeVector> key(
       node, current_generic_specialization_ == nullptr
@@ -146,12 +154,14 @@ Label* Declarations::LookupLabel(const std::string& name) {
 }
 
 Macro* Declarations::TryLookupMacro(const std::string& name,
-                                    const TypeVector& types) {
+                                    const TypeVector& types,
+                                    const LabelDeclarationVector& labels) {
   Declarable* declarable = TryLookup(name);
   if (declarable != nullptr) {
     if (declarable->IsMacroList()) {
       for (auto& m : MacroList::cast(declarable)->list()) {
         if (m->signature().parameter_types.types == types &&
+            m->signature().labels.size() == labels.size() &&
             !m->signature().parameter_types.var_args) {
           return m;
         }
@@ -162,8 +172,9 @@ Macro* Declarations::TryLookupMacro(const std::string& name,
 }
 
 Macro* Declarations::LookupMacro(const std::string& name,
-                                 const TypeVector& types) {
-  Macro* result = TryLookupMacro(name, types);
+                                 const TypeVector& types,
+                                 const LabelDeclarationVector& labels) {
+  Macro* result = TryLookupMacro(name, types, labels);
   if (result != nullptr) return result;
   std::stringstream stream;
   stream << "macro " << name << " with parameter types " << types
@@ -252,7 +263,8 @@ MacroList* Declarations::GetMacroListForName(const std::string& name,
     if (signature.parameter_types.types ==
             macro->signature().parameter_types.types &&
         signature.parameter_types.var_args ==
-            macro->signature().parameter_types.var_args) {
+            macro->signature().parameter_types.var_args &&
+        macro->signature().labels.size() == signature.labels.size()) {
       std::stringstream s;
       s << "cannot redeclare " << name
         << " as a macro with identical parameter list "
