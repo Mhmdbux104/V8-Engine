@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f119955_279fcf7f",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2850,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-06-22T14:39:44Z",
+      "side": 1,
+      "message": "I\u0027m not sure how I feel about this, so happy to change it to a local var (that can\u0027t be called \"isolate\") or a [\u0026] if you want.",
+      "range": {
+        "startLine": 2850,
+        "startChar": 30,
+        "endLine": 2850,
+        "endChar": 49
+      },
+      "revId": "5979c0e4e50de56270e008ed500f38acc93825ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
