@@ -1158,5 +1158,6 @@ std::set<std::string> IntlUtil::GetAvailableLocales(const IcuService& service) {
   return locales;
 }
 
+// TODO(bstell): add canonicalizeLocale function
 }  // namespace internal
 }  // namespace v8
