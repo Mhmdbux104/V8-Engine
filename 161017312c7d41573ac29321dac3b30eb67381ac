@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "767b9588_5a8e53cd",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2023,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-06-22T20:23:12Z",
+      "side": 1,
+      "message": "I believe you are right and we should\u0027ve been able to use the same for AVX also. I sent out a patch to get rid of VisitPack altogether (and make the fix in VisitRROFloat). Let\u0027s land that and then you can rebase and land.\nhttps://chromium-review.googlesource.com/c/v8/v8/+/1112070",
+      "range": {
+        "startLine": 2023,
+        "startChar": 33,
+        "endLine": 2023,
+        "endChar": 50
+      },
+      "revId": "161017312c7d41573ac29321dac3b30eb67381ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
