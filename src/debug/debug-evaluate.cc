@@ -602,7 +602,6 @@ SharedFunctionInfo::SideEffectState BuiltinGetSideEffectState(
     case Builtins::kObjectEntries:
     case Builtins::kObjectGetOwnPropertyDescriptor:
     case Builtins::kObjectGetOwnPropertyDescriptors:
-    case Builtins::kObjectGetOwnPropertyNames:
     case Builtins::kObjectGetOwnPropertySymbols:
     case Builtins::kObjectGetPrototypeOf:
     case Builtins::kObjectIs:

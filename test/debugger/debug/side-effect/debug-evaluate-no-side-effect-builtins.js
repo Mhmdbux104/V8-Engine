@@ -35,7 +35,6 @@ function listener(event, exec_state, event_data, data) {
     success("{\"a\":{\"value\":1,\"writable\":true," +
             "\"enumerable\":true,\"configurable\":true}}",
             `JSON.stringify(Object.getOwnPropertyDescriptors({a: 1}))`);
-    success(["a"], `Object.getOwnPropertyNames({a: 1})`);
     success(undefined, `Object.getOwnPropertySymbols(object_with_symbol_key)`);
     success({}, `Object.getPrototypeOf(Object.create({}))`);
     success(true, `Object.is(Object, Object)`);
