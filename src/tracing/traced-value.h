@@ -21,6 +21,7 @@ class TracedValue : public ConvertableToTraceFormat {
   ~TracedValue() override;
 
   static std::unique_ptr<TracedValue> Create();
+  static std::unique_ptr<TracedValue> CreateArray();
 
   void EndDictionary();
   void EndArray();
@@ -48,7 +49,7 @@ class TracedValue : public ConvertableToTraceFormat {
   void AppendAsTraceFormat(std::string* out) const override;
 
  private:
-  TracedValue();
+  explicit TracedValue(bool root_is_array = false);
 
   void WriteComma();
   void WriteName(const char* name);
@@ -60,6 +61,7 @@ class TracedValue : public ConvertableToTraceFormat {
 
   std::string data_;
   bool first_item_;
+  bool root_is_array_;
 
   DISALLOW_COPY_AND_ASSIGN(TracedValue);
 };

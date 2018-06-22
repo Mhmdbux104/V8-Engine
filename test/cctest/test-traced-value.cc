@@ -35,6 +35,15 @@ TEST(NoDotPathExpansion) {
       json);
 }
 
+TEST(CreateArray) {
+  auto value = TracedValue::CreateArray();
+  value->AppendInteger(1);
+  value->AppendString("foo");
+  std::string json;
+  value->AppendAsTraceFormat(&json);
+  CHECK_EQ("[1,\"foo\"]", json);
+}
+
 TEST(Hierarchy) {
   auto value = TracedValue::Create();
   value->SetInteger("i0", 2014);

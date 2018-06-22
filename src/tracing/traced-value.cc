@@ -59,11 +59,16 @@ void EscapeAndAppendString(const char* value, std::string* result) {
 }  // namespace
 
 std::unique_ptr<TracedValue> TracedValue::Create() {
-  return std::unique_ptr<TracedValue>(new TracedValue());
+  return std::unique_ptr<TracedValue>(new TracedValue(false));
 }
 
-TracedValue::TracedValue() : first_item_(true) {
-  DEBUG_PUSH_CONTAINER(kStackTypeDict);
+std::unique_ptr<TracedValue> TracedValue::CreateArray() {
+  return std::unique_ptr<TracedValue>(new TracedValue(true));
+}
+
+TracedValue::TracedValue(bool root_is_array)
+    : first_item_(true), root_is_array_(root_is_array) {
+  DEBUG_PUSH_CONTAINER(root_is_array ? kStackTypeDict : kStackTypeArray);
 }
 
 TracedValue::~TracedValue() {
@@ -184,9 +189,9 @@ void TracedValue::WriteName(const char* name) {
 }
 
 void TracedValue::AppendAsTraceFormat(std::string* out) const {
-  *out += '{';
+  *out += root_is_array_ ? '[' : '{';
   *out += data_;
-  *out += '}';
+  *out += root_is_array_ ? ']' : '}';
 }
 
 }  // namespace tracing
