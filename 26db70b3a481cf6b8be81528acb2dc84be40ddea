@@ -1,0 +1,306 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed645eec_c682e872",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-22T23:10:03Z",
+      "side": 1,
+      "message": "// If any of start/end position is kNoSourcePosition,\n// this literal is considered damaged and will not be mapped and edited at all.",
+      "revId": "26db70b3a481cf6b8be81528acb2dc84be40ddea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a9c5236_e613f73d",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-22T23:10:03Z",
+      "side": 1,
+      "message": "diffs",
+      "range": {
+        "startLine": 569,
+        "startChar": 42,
+        "endLine": 569,
+        "endChar": 56
+      },
+      "revId": "26db70b3a481cf6b8be81528acb2dc84be40ddea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4bf00fe_d43ab469",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-22T23:10:03Z",
+      "side": 1,
+      "message": "delta",
+      "range": {
+        "startLine": 584,
+        "startChar": 6,
+        "endLine": 584,
+        "endChar": 14
+      },
+      "revId": "26db70b3a481cf6b8be81528acb2dc84be40ddea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5df9465_40f3d366",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-22T23:10:03Z",
+      "side": 1,
+      "message": "// Note that outer literal has not necessarily changed, unless the diff\n// goes past the end of this literal. In this case, we\u0027ll mark this function\n// as damaged and parent as changed later in MapLiterals.",
+      "revId": "26db70b3a481cf6b8be81528acb2dc84be40ddea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e699784d_3a1eea64",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-22T23:10:03Z",
+      "side": 1,
+      "message": "Move this to DIFF_ENDS.",
+      "revId": "26db70b3a481cf6b8be81528acb2dc84be40ddea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33b2fe64_7e07db58",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-22T23:10:03Z",
+      "side": 1,
+      "message": "While we are here, let\u0027s double check:\n\n() \u003d\u003e {}\na \u003d\u003e {}\n\n\n() \u003d\u003e {}\na \u003d\u003d 2\n\n() \u003d\u003e 5\nfor (var a \u003d (() \u003d\u003e 5)(); a \u003c 10; a++);",
+      "revId": "26db70b3a481cf6b8be81528acb2dc84be40ddea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76c34ecf_443b6708",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-22T23:10:03Z",
+      "side": 1,
+      "message": "// Function which has not changed itself, but any variable in it\u0027s\n// outer context has been added/removed, we must consider this function\n// as damaged and not update references to it.\n// This is because old compiled function has hardcoded references to\n// it\u0027s outer context.",
+      "revId": "26db70b3a481cf6b8be81528acb2dc84be40ddea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b271a9c_bf56728b",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-22T23:10:03Z",
+      "side": 1,
+      "message": "UNCHANGED",
+      "range": {
+        "startLine": 643,
+        "startChar": 19,
+        "endLine": 643,
+        "endChar": 33
+      },
+      "revId": "26db70b3a481cf6b8be81528acb2dc84be40ddea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69e024a0_b5a516dd",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-22T23:10:03Z",
+      "side": 1,
+      "message": "unchanged",
+      "range": {
+        "startLine": 648,
+        "startChar": 29,
+        "endLine": 648,
+        "endChar": 43
+      },
+      "revId": "26db70b3a481cf6b8be81528acb2dc84be40ddea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5e1d7f8_d37c7795",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-22T23:10:03Z",
+      "side": 1,
+      "message": "std::map\u003cstd::pair\u003cint, int\u003e, FunctionLiteral*\u003e",
+      "revId": "26db70b3a481cf6b8be81528acb2dc84be40ddea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa69a903_abc09559",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-22T23:10:03Z",
+      "side": 1,
+      "message": "Update parent as CHANGED if it is not DAMAGED.",
+      "revId": "26db70b3a481cf6b8be81528acb2dc84be40ddea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e23aa29_67835733",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-22T23:10:03Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "26db70b3a481cf6b8be81528acb2dc84be40ddea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21c4b656_c03d8695",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-22T23:10:03Z",
+      "side": 1,
+      "message": "auto it \u003d source_position_to_new_literal.find(position);\nif (it !\u003d source_position_to_new_literal.end() \u0026\u0026 !HasChangedScope(literal, *it)) {\n  // add to mapping\n  // mark as changed/unchanged\n} else {\n  // mark as damaged\n  // update parent as changed\n}",
+      "revId": "26db70b3a481cf6b8be81528acb2dc84be40ddea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdc85b72_8bd1e179",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-22T23:10:03Z",
+      "side": 1,
+      "message": "// In case of multiple functions with different stack position, the latest one (in the order below) is used, since it is the most restrictive.\n\nPlease add a test!",
+      "revId": "26db70b3a481cf6b8be81528acb2dc84be40ddea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6427fff_1c2be616",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-22T23:10:03Z",
+      "side": 1,
+      "message": "AddInterestingLiteral",
+      "range": {
+        "startLine": 796,
+        "startChar": 7,
+        "endLine": 796,
+        "endChar": 10
+      },
+      "revId": "26db70b3a481cf6b8be81528acb2dc84be40ddea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21fec14a_053401b8",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-22T23:10:03Z",
+      "side": 1,
+      "message": "using UniqueLiteralId \u003d std::pair\u003cint, int\u003e; // script_id + literal_id\nstd::map\u003cUniqueLiteralId, FunctionData\u003e;",
+      "revId": "26db70b3a481cf6b8be81528acb2dc84be40ddea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
