@@ -31,6 +31,7 @@ Handle<Code> CodeFactory::RuntimeCEntry(Isolate* isolate, int result_size) {
 #define CENTRY_CODE(RS, SD, AM, BE) \
   BUILTIN_CODE(isolate, CEntry_##RS##_##SD##_##AM##_##BE)
 
+// TODO(ishell): return Callable.
 // static
 Handle<Code> CodeFactory::CEntry(Isolate* isolate, int result_size,
                                  SaveFPRegsMode save_doubles,
