@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f319728_e38389cb",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-22T15:18:46Z",
+      "side": 1,
+      "message": "nit: I would prefer the shorter {os \u003c\u003c \", \" \u003c\u003c (module-\u003emem_export ? \"true\" : \"false\");}",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 5
+      },
+      "revId": "c83d30fbff391cfe06bed0eee13486aa79b07715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
