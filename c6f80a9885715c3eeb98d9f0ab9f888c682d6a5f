@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dee798af_92e08e70",
+        "filename": "src/arm64/assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-22T08:54:51Z",
+      "side": 1,
+      "message": "This is confusing. I support just uwing {wasm_call_tag} for both wasm calls and wasm stub calls, but then why do you still provide a {wasm_stub_call_tag} method?",
+      "revId": "c6f80a9885715c3eeb98d9f0ab9f888c682d6a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67ec5464_bf11e609",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-22T08:54:51Z",
+      "side": 1,
+      "message": "nit: can you split this in two lines? CHECK_NOT_NULL plus CHECK for the kind?",
+      "revId": "c6f80a9885715c3eeb98d9f0ab9f888c682d6a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
