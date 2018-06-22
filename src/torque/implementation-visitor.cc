@@ -392,7 +392,8 @@ VisitResult ImplementationVisitor::Visit(LogicalOrExpression* expr) {
   if (right_result.type() != left_result.type()) {
     std::stringstream stream;
     stream << "types of left and right expression of logical OR don't match (\""
-           << left_result.type() << "\" vs. \"" << right_result.type() << "\")";
+           << *left_result.type() << "\" vs. \"" << *right_result.type()
+           << "\")";
     ReportError(stream.str());
   }
   if (left_result.type()->IsConstexprBool()) {
@@ -425,7 +426,7 @@ VisitResult ImplementationVisitor::Visit(LogicalAndExpression* expr) {
     std::stringstream stream;
     stream
         << "types of left and right expression of logical AND don't match (\""
-        << left_result.type() << "\" vs. \"" << right_result.type() << "\")";
+        << *left_result.type() << "\" vs. \"" << *right_result.type() << "\")";
     ReportError(stream.str());
   }
   if (left_result.type()->IsConstexprBool()) {
@@ -567,7 +568,7 @@ const Type* ImplementationVisitor::Visit(IfStatement* stmt) {
     if (!(expression_result.type() == TypeOracle::GetConstexprBoolType())) {
       std::stringstream stream;
       stream << "expression should return type constexpr bool "
-             << "but returns type " << expression_result.type();
+             << "but returns type " << *expression_result.type();
       ReportError(stream.str());
     }
 
@@ -738,7 +739,7 @@ const Type* ImplementationVisitor::Visit(AssertStatement* stmt) {
     } else {
       if (expression_result.type() != TypeOracle::GetNeverType()) {
         std::stringstream s;
-        s << "unexpected return type " << expression_result.type()
+        s << "unexpected return type " << *expression_result.type()
           << " for branch expression";
         ReportError(s.str());
       }
@@ -777,7 +778,7 @@ const Type* ImplementationVisitor::Visit(ReturnStatement* stmt) {
     if (!stmt->value) {
       std::stringstream s;
       s << "return expression needs to be specified for a return type of "
-        << current_callable->signature().return_type;
+        << *current_callable->signature().return_type;
       ReportError(s.str());
     }
     VisitResult expression_result = Visit(*stmt->value);
@@ -1117,7 +1118,7 @@ const Type* ImplementationVisitor::GetCommonType(const Type* left,
     common_type = right;
   } else {
     std::stringstream s;
-    s << "illegal combination of types " << left << " and " << right;
+    s << "illegal combination of types " << *left << " and " << *right;
     ReportError(s.str());
   }
   return common_type;
@@ -1270,7 +1271,7 @@ VisitResult ImplementationVisitor::GeneratePointerCall(
   if (!callee_result.type()->IsFunctionPointerType()) {
     std::stringstream stream;
     stream << "Expected a function pointer type but found "
-           << callee_result.type();
+           << *callee_result.type();
     ReportError(stream.str());
   }
   const FunctionPointerType* type =
@@ -1279,7 +1280,7 @@ VisitResult ImplementationVisitor::GeneratePointerCall(
   if (type->parameter_types().size() != parameter_types.size()) {
     std::stringstream stream;
     stream << "parameter count mismatch calling function pointer with Type: "
-           << type << " - expected "
+           << *type << " - expected "
            << std::to_string(type->parameter_types().size()) << ", found "
            << std::to_string(parameter_types.size());
     ReportError(stream.str());
@@ -1446,8 +1447,8 @@ VisitResult ImplementationVisitor::GenerateCall(
       Variable* variable = label->GetParameter(j);
       if (!(variable->type() == t)) {
         std::stringstream s;
-        s << "mismatch of label parameters (expected " << t << " got "
-          << label->GetParameter(j)->type() << " for parameter "
+        s << "mismatch of label parameters (expected " << *t << " got "
+          << *label->GetParameter(j)->type() << " for parameter "
           << std::to_string(i + 1) << ")";
         ReportError(s.str());
       }
@@ -1470,7 +1471,8 @@ VisitResult ImplementationVisitor::GenerateCall(
 }
 
 void ImplementationVisitor::Visit(StandardDeclaration* decl) {
-  Visit(decl->callable, {}, decl->body);
+  Signature signature = MakeSignature(decl->callable->signature.get());
+  Visit(decl->callable, signature, decl->body);
 }
 
 void ImplementationVisitor::Visit(SpecializationDeclaration* decl) {
@@ -1580,7 +1582,7 @@ bool ImplementationVisitor::GenerateExpressionBranch(
   } else {
     if (expression_result.type() != TypeOracle::GetNeverType()) {
       std::stringstream s;
-      s << "unexpected return type " << expression_result.type()
+      s << "unexpected return type " << *expression_result.type()
         << " for branch expression";
       ReportError(s.str());
     }
@@ -1604,8 +1606,8 @@ VisitResult ImplementationVisitor::GenerateImplicitConvert(
     return VisitResult(destination_type, source.variable());
   } else {
     std::stringstream s;
-    s << "cannot use expression of type " << source.type()
-      << " as a value of type " << destination_type;
+    s << "cannot use expression of type " << *source.type()
+      << " as a value of type " << *destination_type;
     ReportError(s.str());
   }
   return VisitResult(TypeOracle::GetVoidType(), "");
