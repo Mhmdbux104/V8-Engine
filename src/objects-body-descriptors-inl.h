@@ -153,23 +153,32 @@ template <bool includeWeakNext>
 class AllocationSite::BodyDescriptorImpl final : public BodyDescriptorBase {
  public:
   static bool IsValidSlot(Map* map, HeapObject* obj, int offset) {
-    return offset >= AllocationSite::kStartOffset && offset < GetEndOffset(map);
+    DCHECK(obj->IsAllocationSite());
+    if (offset >= AllocationSite::kStartOffset &&
+        offset < AllocationSite::kPretenureDataOffset) {
+      return true;
+    } else if (includeWeakNext && AllocationSite::cast(obj)->HasWeakNext()) {
+      if (offset <= AllocationSite::kWeakNextOffset &&
+          offset < AllocationSite::kSizeWithWeakNext)
+        return true;
+    }
+    return false;
   }
 
   template <typename ObjectVisitor>
   static inline void IterateBody(Map* map, HeapObject* obj, int object_size,
                                  ObjectVisitor* v) {
-    IteratePointers(obj, AllocationSite::kStartOffset, GetEndOffset(map), v);
+    DCHECK(obj->IsAllocationSite());
+    IteratePointers(obj, AllocationSite::kStartOffset,
+                    AllocationSite::kPretenureDataOffset, v);
+    // Skip Int32 fields PretenureDataOffset and PretenureCreateCount
+    if (includeWeakNext && AllocationSite::cast(obj)->HasWeakNext())
+      IteratePointers(obj, AllocationSite::kWeakNextOffset,
+                      AllocationSite::kSizeWithWeakNext, v);
   }
 
   static inline int SizeOf(Map* map, HeapObject* object) {
     return map->instance_size();
-  }
-
- private:
-  static inline int GetEndOffset(Map* map) {
-    return includeWeakNext ? map->instance_size()
-                           : AllocationSite::kSizeWithoutWeakNext;
   }
 };
 
