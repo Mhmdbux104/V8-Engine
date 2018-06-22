@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ad3521e0_c4019118",
+        "filename": "src/source-position-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-22T10:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d8f7f4c_e197ee02",
+      "revId": "0de50c1a0a96de05bd0889557ab23242d964e301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c49beb0_71e65d75",
         "filename": "src/source-position-table.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "0de50c1a0a96de05bd0889557ab23242d964e301",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6454f8f_de5203b2",
+        "filename": "src/source-position-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-22T10:00:22Z",
+      "side": 1,
+      "message": "Done. Called {as_vector} as per offline discussion.",
+      "parentUuid": "0c49beb0_71e65d75",
+      "revId": "0de50c1a0a96de05bd0889557ab23242d964e301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1299d1d2_a59c38e1",
+        "filename": "src/vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-22T10:00:22Z",
+      "side": 1,
+      "message": "Done. As discussed offline, this would be even more dangerous because it would mutate the length field and still leave the \"immutable\" vector accessible. This smells a lot like ArrayBuffer neutering in JavaScript with turned out to be a nightmare. Instead we decided to add DCHECKs to the accessors that make sure the vector is still self-consistent, hence none of the accessors are usable after data has actually been released.",
+      "parentUuid": "dbcfafdd_af099aca",
+      "revId": "0de50c1a0a96de05bd0889557ab23242d964e301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1af5f030_cde5e933",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "0de50c1a0a96de05bd0889557ab23242d964e301",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebe54e80_690a9785",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-22T10:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1af5f030_cde5e933",
+      "revId": "0de50c1a0a96de05bd0889557ab23242d964e301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
