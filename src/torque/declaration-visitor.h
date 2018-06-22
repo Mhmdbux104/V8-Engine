@@ -130,7 +130,7 @@ class DeclarationVisitor : public FileVisitor {
     declarations()->DeclareVariable(variable_name, type);
     if (global_context_.verbose()) {
       std::cout << "declared variable " << variable_name << " with type "
-                << type << "\n";
+                << *type << "\n";
     }
     if (stmt->initializer) {
       Visit(*stmt->initializer);
