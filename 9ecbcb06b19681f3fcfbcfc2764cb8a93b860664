@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "f208561d_69c706ed",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1713,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-22T13:47:58Z",
+      "side": 1,
+      "message": "Okay, sgtm, let\u0027s not forget about that :)",
+      "parentUuid": "0395b398_5fa446c6",
+      "revId": "9ecbcb06b19681f3fcfbcfc2764cb8a93b860664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cffc2bc_6aa4731a",
         "filename": "src/builtins/builtins-typed-array-gen.cc",
         "patchSetId": 1
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "I measured it.. turns out this isn\u0027t even on the fast-path for spread calls so we don\u0027t need it at all: https://cs.chromium.org/chromium/src/v8/src/builtins/builtins-call-gen.cc?l\u003d320\u0026rcl\u003dcd58665a4b60012b93672e557543a27b34972fea",
       "parentUuid": "6cffc2bc_6aa4731a",
+      "revId": "9ecbcb06b19681f3fcfbcfc2764cb8a93b860664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8cbfa8d_feb02e53",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1734,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-22T13:47:58Z",
+      "side": 1,
+      "message": "Ah nice.",
+      "parentUuid": "f3bdae16_62cd3894",
       "revId": "9ecbcb06b19681f3fcfbcfc2764cb8a93b860664",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
