@@ -22,6 +22,30 @@
       "revId": "37fe39512c64ff28645b340fde01d1187c1d2e2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7d19b76_038a40ef",
+        "filename": "src/torque/ast-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-06-22T07:52:24Z",
+      "side": 1,
+      "message": "Yes, I agree. The change started out as simple syntactic sugar around macros. But then we added the restriction that it can\u0027t be called and should be ignored for overload resolution.\n\nGoing forward I will split the syntax change for \"external constexpr constants\" into its own CL and implement the module-wide const bindings here.",
+      "parentUuid": "a5e3dabb_cc22d722",
+      "range": {
+        "startLine": 305,
+        "startChar": 45,
+        "endLine": 305,
+        "endChar": 67
+      },
+      "revId": "37fe39512c64ff28645b340fde01d1187c1d2e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
