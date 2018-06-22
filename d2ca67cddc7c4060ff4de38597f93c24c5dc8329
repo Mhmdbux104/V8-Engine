@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f39110d2_d77e50cb",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-22T08:29:35Z",
+      "side": 1,
+      "message": "nit: [...] count for CEntry [...]",
+      "range": {
+        "startLine": 715,
+        "startChar": 22,
+        "endLine": 715,
+        "endChar": 34
+      },
+      "revId": "d2ca67cddc7c4060ff4de38597f93c24c5dc8329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c5065b8_068ae243",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-22T08:29:35Z",
+      "side": 1,
+      "message": "nit: Lets somehow add \"ArgvOnStack\" into the name of this descriptor. Otherwise is is unclear why the layout passes half of the arguments on the stack. I was thinking along the lines of {CEntry1ArgvOnStackDescriptor} or {ArgvOnStackCEntry1Descriptor} for example.",
+      "range": {
+        "startLine": 729,
+        "startChar": 15,
+        "endLine": 729,
+        "endChar": 32
+      },
+      "revId": "d2ca67cddc7c4060ff4de38597f93c24c5dc8329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
