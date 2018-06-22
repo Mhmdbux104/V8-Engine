@@ -190,7 +190,12 @@ Object* FutexEmulation::Wait(Isolate* isolate,
         continue;
       }
 
-      if (stop_handle.has_stopped()) {
+      if (stop_handle.has_stopped() && node->waiting_) {
+        // Only set this if we were still waiting before. This makes sure that,
+        // if both Atomics.wake() and the C++ wake handle are used from the same
+        // thread to interrupt this wait, the AtomicsWaitCallback can tell
+        // which one came first. Since Atomics.wake() is not generally
+        // observable to embedders, this is impossible otherwise.
         node->waiting_ = false;
         callback_result = AtomicsWaitEvent::kAPIStopped;
       }
