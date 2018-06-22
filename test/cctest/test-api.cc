@@ -99,7 +99,6 @@ using ::v8::Value;
   }                                                                  \
   THREADED_TEST(Name)
 
-
 void RunWithProfiler(void (*test)()) {
   LocalContext env;
   v8::HandleScope scope(env->GetIsolate());
@@ -2819,9 +2818,9 @@ TEST(InternalFieldsSubclassing) {
       i::Handle<i::JSObject> i_value =
           i::Handle<i::JSObject>::cast(v8::Utils::OpenHandle(*value));
 #ifdef VERIFY_HEAP
-      i_value->HeapObjectVerify(i_value->GetIsolate());
-      i_value->map()->HeapObjectVerify(i_value->GetIsolate());
-      i_value->map()->FindRootMap()->HeapObjectVerify(i_value->GetIsolate());
+      i_value->HeapObjectVerify(isolate);
+      i_value->map()->HeapObjectVerify(isolate);
+      i_value->map()->FindRootMap(isolate)->HeapObjectVerify(isolate);
 #endif
       CHECK_EQ(nof_embedder_fields, value->InternalFieldCount());
       if (in_object_only) {
@@ -2831,7 +2830,8 @@ TEST(InternalFieldsSubclassing) {
       }
 
       // Make Sure we get the precise property count.
-      i_value->map()->FindRootMap()->CompleteInobjectSlackTracking();
+      i_value->map()->FindRootMap(isolate)->CompleteInobjectSlackTracking(
+          isolate);
       // TODO(cbruni): fix accounting to make this condition true.
       // CHECK_EQ(0, i_value->map()->UnusedPropertyFields());
       if (in_object_only) {
