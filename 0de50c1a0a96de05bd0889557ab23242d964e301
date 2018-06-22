@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d8f7f4c_e197ee02",
+        "filename": "src/source-position-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-22T09:12:49Z",
+      "side": 1,
+      "message": "I think I would prefer to store this is an OwnedVector right away. The OwnedVector could have a static {New} method, so you would just use \"OwnedVector\u003cbyte\u003e table \u003d OwnedVector\u003cbyte\u003e::New(bytes_.size);\".",
+      "revId": "0de50c1a0a96de05bd0889557ab23242d964e301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c49beb0_71e65d75",
+        "filename": "src/source-position-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-22T09:12:49Z",
+      "side": 1,
+      "message": "For this, the OwnedVector could have a method which returns a Vector \"view\" on the OwnedBuffer. Maybe just named \"vec\" or \"vector\".",
+      "revId": "0de50c1a0a96de05bd0889557ab23242d964e301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbcfafdd_af099aca",
+        "filename": "src/vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-22T09:12:49Z",
+      "side": 1,
+      "message": "This method should also set the length_ field to 0. We could then even allow to use it afterwards.",
+      "revId": "0de50c1a0a96de05bd0889557ab23242d964e301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1af5f030_cde5e933",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-22T09:12:49Z",
+      "side": 1,
+      "message": "Oh, if we change ReleaseData to reset the length_ field, then you need to get the size before and store it in a local variable.",
+      "revId": "0de50c1a0a96de05bd0889557ab23242d964e301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
