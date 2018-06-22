@@ -13205,185 +13205,16 @@ TEST(CallHandlerHasNoSideEffect) {
   CHECK(v8::debug::EvaluateGlobal(isolate, v8_str("new f()"), true).IsEmpty());
 
   // Side-effect-free version.
-  Local<v8::FunctionTemplate> templ2 = v8::FunctionTemplate::New(isolate);
-  templ2->SetCallHandler(EmptyHandler, v8::Local<Value>(),
-                         v8::SideEffectType::kHasNoSideEffect);
-  CHECK(context->Global()
-            ->Set(context.local(), v8_str("f2"),
-                  templ2->GetFunction(context.local()).ToLocalChecked())
-            .FromJust());
-  v8::debug::EvaluateGlobal(isolate, v8_str("f2()"), true).ToLocalChecked();
-  v8::debug::EvaluateGlobal(isolate, v8_str("new f2()"), true).ToLocalChecked();
-}
-
-TEST(FunctionTemplateNewHasNoSideEffect) {
-  v8::Isolate* isolate = CcTest::isolate();
-  v8::HandleScope scope(isolate);
-  LocalContext context;
-
-  // Function template with call handler.
-  Local<v8::FunctionTemplate> templ =
-      v8::FunctionTemplate::New(isolate, EmptyHandler);
-  CHECK(context->Global()
-            ->Set(context.local(), v8_str("f"),
-                  templ->GetFunction(context.local()).ToLocalChecked())
-            .FromJust());
-  CHECK(v8::debug::EvaluateGlobal(isolate, v8_str("f()"), true).IsEmpty());
-  CHECK(v8::debug::EvaluateGlobal(isolate, v8_str("new f()"), true).IsEmpty());
-
-  // Side-effect-free version.
-  Local<v8::FunctionTemplate> templ2 = v8::FunctionTemplate::New(
-      isolate, EmptyHandler, v8::Local<Value>(), v8::Local<v8::Signature>(), 0,
-      v8::ConstructorBehavior::kAllow, v8::SideEffectType::kHasNoSideEffect);
-  CHECK(context->Global()
-            ->Set(context.local(), v8_str("f2"),
-                  templ2->GetFunction(context.local()).ToLocalChecked())
-            .FromJust());
-  v8::debug::EvaluateGlobal(isolate, v8_str("f2()"), true).ToLocalChecked();
-  v8::debug::EvaluateGlobal(isolate, v8_str("new f2()"), true).ToLocalChecked();
-}
-
-TEST(FunctionTemplateNewWithCacheHasNoSideEffect) {
-  v8::Isolate* isolate = CcTest::isolate();
-  v8::HandleScope scope(isolate);
-  LocalContext context;
-  v8::Local<v8::Private> priv =
-      v8::Private::ForApi(isolate, v8_str("Foo#draft"));
-
-  // Function template with call handler.
-  Local<v8::FunctionTemplate> templ =
-      v8::FunctionTemplate::NewWithCache(isolate, EmptyHandler, priv);
-  CHECK(context->Global()
-            ->Set(context.local(), v8_str("f"),
-                  templ->GetFunction(context.local()).ToLocalChecked())
-            .FromJust());
-  CHECK(v8::debug::EvaluateGlobal(isolate, v8_str("f()"), true).IsEmpty());
-  CHECK(v8::debug::EvaluateGlobal(isolate, v8_str("new f()"), true).IsEmpty());
-
-  // Side-effect-free version.
-  Local<v8::FunctionTemplate> templ2 = v8::FunctionTemplate::NewWithCache(
-      isolate, EmptyHandler, priv, v8::Local<Value>(),
-      v8::Local<v8::Signature>(), 0, v8::SideEffectType::kHasNoSideEffect);
-  CHECK(context->Global()
-            ->Set(context.local(), v8_str("f2"),
-                  templ2->GetFunction(context.local()).ToLocalChecked())
-            .FromJust());
-  v8::debug::EvaluateGlobal(isolate, v8_str("f2()"), true).ToLocalChecked();
-  v8::debug::EvaluateGlobal(isolate, v8_str("new f2()"), true).ToLocalChecked();
-}
-
-TEST(FunctionNewHasNoSideEffect) {
-  v8::Isolate* isolate = CcTest::isolate();
-  v8::HandleScope scope(isolate);
-  LocalContext context;
-
-  // Function with side-effect.
-  Local<Function> func =
-      Function::New(context.local(), EmptyHandler).ToLocalChecked();
-  CHECK(context->Global()->Set(context.local(), v8_str("f"), func).FromJust());
-  CHECK(v8::debug::EvaluateGlobal(isolate, v8_str("f()"), true).IsEmpty());
-  CHECK(v8::debug::EvaluateGlobal(isolate, v8_str("new f()"), true).IsEmpty());
-
-  // Side-effect-free version.
-  Local<Function> func2 =
-      Function::New(context.local(), EmptyHandler, Local<Value>(), 0,
-                    v8::ConstructorBehavior::kAllow,
-                    v8::SideEffectType::kHasNoSideEffect)
-          .ToLocalChecked();
-  CHECK(
-      context->Global()->Set(context.local(), v8_str("f2"), func2).FromJust());
-  v8::debug::EvaluateGlobal(isolate, v8_str("f2()"), true).ToLocalChecked();
-  v8::debug::EvaluateGlobal(isolate, v8_str("new f2()"), true).ToLocalChecked();
-}
-
-// These handlers instantiate a function the embedder considers safe in some
-// cases (e.g. "building object wrappers"), but those functions themselves were
-// not explicitly marked as side-effect-free.
-static void DefaultConstructHandler(
-    const v8::FunctionCallbackInfo<v8::Value>& info) {
-  v8::Local<v8::Context> context = info.GetIsolate()->GetCurrentContext();
-  v8::Context::Scope context_scope(context);
-  v8::MaybeLocal<v8::Object> instance = Function::New(context, EmptyHandler)
-                                            .ToLocalChecked()
-                                            ->NewInstance(context, 0, nullptr);
-  USE(instance);
-}
-
-static void NoSideEffectConstructHandler(
-    const v8::FunctionCallbackInfo<v8::Value>& info) {
-  v8::Local<v8::Context> context = info.GetIsolate()->GetCurrentContext();
-  v8::Context::Scope context_scope(context);
-  v8::MaybeLocal<v8::Object> instance =
-      Function::New(context, EmptyHandler)
-          .ToLocalChecked()
-          ->NewInstanceWithSideEffectType(context, 0, nullptr,
-                                          v8::SideEffectType::kHasNoSideEffect);
-  USE(instance);
-}
-
-static void NoSideEffectAndSideEffectConstructHandler(
-    const v8::FunctionCallbackInfo<v8::Value>& info) {
-  v8::Local<v8::Context> context = info.GetIsolate()->GetCurrentContext();
-  v8::Context::Scope context_scope(context);
-  // Constructs an instance in a side-effect-free way, followed by another with
-  // side effects.
-  v8::MaybeLocal<v8::Object> instance =
-      Function::New(context, EmptyHandler)
-          .ToLocalChecked()
-          ->NewInstanceWithSideEffectType(context, 0, nullptr,
-                                          v8::SideEffectType::kHasNoSideEffect);
-  v8::MaybeLocal<v8::Object> instance2 = Function::New(context, EmptyHandler)
-                                             .ToLocalChecked()
-                                             ->NewInstance(context, 0, nullptr);
-  USE(instance);
-  USE(instance2);
-}
-
-TEST(FunctionNewInstanceHasNoSideEffect) {
-  v8::Isolate* isolate = CcTest::isolate();
-  v8::HandleScope scope(isolate);
-  LocalContext context;
-
-  // A whitelisted function that creates a new object with both side-effect
-  // free/full instantiations. Should throw.
-  Local<Function> func0 =
-      Function::New(context.local(), NoSideEffectAndSideEffectConstructHandler,
-                    Local<Value>(), 0, v8::ConstructorBehavior::kAllow,
-                    v8::SideEffectType::kHasNoSideEffect)
-          .ToLocalChecked();
-  CHECK(context->Global()->Set(context.local(), v8_str("f"), func0).FromJust());
-  CHECK(v8::debug::EvaluateGlobal(isolate, v8_str("f()"), true).IsEmpty());
-
-  // A whitelisted function that creates a new object. Should throw.
-  Local<Function> func =
-      Function::New(context.local(), DefaultConstructHandler, Local<Value>(), 0,
-                    v8::ConstructorBehavior::kAllow,
-                    v8::SideEffectType::kHasNoSideEffect)
-          .ToLocalChecked();
-  CHECK(context->Global()->Set(context.local(), v8_str("f"), func).FromJust());
-  CHECK(v8::debug::EvaluateGlobal(isolate, v8_str("f()"), true).IsEmpty());
-
-  // A whitelisted function that creates a new object with explicit intent to
-  // have no side-effects (e.g. building an "object wrapper"). Should not throw.
-  Local<Function> func2 =
-      Function::New(context.local(), NoSideEffectConstructHandler,
-                    Local<Value>(), 0, v8::ConstructorBehavior::kAllow,
-                    v8::SideEffectType::kHasNoSideEffect)
-          .ToLocalChecked();
-  CHECK(
-      context->Global()->Set(context.local(), v8_str("f2"), func2).FromJust());
-  v8::debug::EvaluateGlobal(isolate, v8_str("f2()"), true).ToLocalChecked();
-
-  // Check that side effect skipping did not leak outside to future evaluations.
-  Local<Function> func3 =
-      Function::New(context.local(), EmptyHandler).ToLocalChecked();
-  CHECK(
-      context->Global()->Set(context.local(), v8_str("f3"), func3).FromJust());
-  CHECK(v8::debug::EvaluateGlobal(isolate, v8_str("f3()"), true).IsEmpty());
-
-  // Check that using side effect free NewInstance works in normal evaluation
-  // (without throwOnSideEffect).
-  v8::debug::EvaluateGlobal(isolate, v8_str("f2()"), false).ToLocalChecked();
+  // TODO(luoe): turn on has_no_side_effect flag from API once it is exposed.
+  i::Handle<i::FunctionTemplateInfo> info =
+      i::Handle<i::FunctionTemplateInfo>::cast(v8::Utils::OpenHandle(*templ));
+  i::Heap* heap = reinterpret_cast<i::Isolate*>(isolate)->heap();
+  i::CallHandlerInfo* handler_info =
+      i::CallHandlerInfo::cast(info->call_code());
+  CHECK(!handler_info->IsSideEffectFreeCallHandlerInfo());
+  handler_info->set_map(heap->side_effect_free_call_handler_info_map());
+  v8::debug::EvaluateGlobal(isolate, v8_str("f()"), true).ToLocalChecked();
+  v8::debug::EvaluateGlobal(isolate, v8_str("new f()"), true).ToLocalChecked();
 }
 
 TEST(CallHandlerAsFunctionHasNoSideEffectNotSupported) {
@@ -13399,6 +13230,7 @@ TEST(CallHandlerAsFunctionHasNoSideEffectNotSupported) {
   CHECK(v8::debug::EvaluateGlobal(isolate, v8_str("obj()"), true).IsEmpty());
 
   // Side-effect-free version is not supported.
+  // TODO(luoe): turn on has_no_side_effect flag from API once it is exposed.
   i::FunctionTemplateInfo* cons = i::FunctionTemplateInfo::cast(
       v8::Utils::OpenHandle(*templ)->constructor());
   i::Heap* heap = reinterpret_cast<i::Isolate*>(isolate)->heap();
