@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9e84156_a73afc76",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-22T08:52:06Z",
+      "side": 1,
+      "message": "nit: move this down to where it\u0027s used the first time.",
+      "revId": "8879751bf411eb06db41487e167eaa7e5087a577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad617913_908f9dd7",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-22T08:52:06Z",
+      "side": 1,
+      "message": "nit: return false directly, and braces for statements on a new line.\n\n  if (...) {\n    return isolate-\u003eheap()-\u003efalse_value();\n  }",
+      "revId": "8879751bf411eb06db41487e167eaa7e5087a577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd1d111c_70090880",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-22T08:52:06Z",
+      "side": 1,
+      "message": "This check is currently not needed since you ensure above that id_arg IsNumber.",
+      "revId": "8879751bf411eb06db41487e167eaa7e5087a577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fca59f9_479ef5b7",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-22T08:52:06Z",
+      "side": 1,
+      "message": "I think you can drop the V8_UNLIKELY / V8_LIKELY here and above, since you\u0027ll be mainly dominated by the runtime call anyway.",
+      "revId": "8879751bf411eb06db41487e167eaa7e5087a577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83de6028_de30a2a9",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-22T08:52:06Z",
+      "side": 1,
+      "message": "nit:\n\n  return isolate-\u003eheap()-\u003etrue_value();",
+      "revId": "8879751bf411eb06db41487e167eaa7e5087a577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "513c8d53_8af2bc50",
+        "filename": "src/messages.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-22T08:52:06Z",
+      "side": 1,
+      "message": "Please add \"Error\" to all names here, to be consistent with the existing ones.",
+      "revId": "8879751bf411eb06db41487e167eaa7e5087a577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3161926_19a85bfc",
+        "filename": "src/tracing/traced-value.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-22T08:52:06Z",
+      "side": 1,
+      "message": "This is only used in the test, please remove.",
+      "revId": "8879751bf411eb06db41487e167eaa7e5087a577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4dd1631_83d09af9",
+        "filename": "test/cctest/test-traced-value.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-22T08:52:06Z",
+      "side": 1,
+      "message": "Please remove, this is not used anywhere else.",
+      "revId": "8879751bf411eb06db41487e167eaa7e5087a577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de7412b7_f8aeaaca",
+        "filename": "test/cctest/test-traced-value.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-22T08:52:06Z",
+      "side": 1,
+      "message": "I\u0027d probably drop this test and all helpers that you added.",
+      "revId": "8879751bf411eb06db41487e167eaa7e5087a577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6115270f_60bcd316",
+        "filename": "test/cctest/test-traced-value.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-22T08:52:06Z",
+      "side": 1,
+      "message": "Please remove, this is not used anywhere else.",
+      "revId": "8879751bf411eb06db41487e167eaa7e5087a577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97461871_a35ea4ec",
+        "filename": "test/cctest/test-traced-value.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-22T08:52:06Z",
+      "side": 1,
+      "message": "Please remove, this is not used anywhere else.",
+      "revId": "8879751bf411eb06db41487e167eaa7e5087a577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
