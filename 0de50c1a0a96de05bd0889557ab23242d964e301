@@ -139,6 +139,24 @@
       "revId": "0de50c1a0a96de05bd0889557ab23242d964e301",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce5e97c4_5a265f04",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-22T10:27:38Z",
+      "side": 1,
+      "message": "Now that you don\u0027t reset the length_ field, which change would not have been necessary ;)",
+      "parentUuid": "ebe54e80_690a9785",
+      "revId": "0de50c1a0a96de05bd0889557ab23242d964e301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

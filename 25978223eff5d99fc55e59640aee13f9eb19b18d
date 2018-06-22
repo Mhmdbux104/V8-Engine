@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34669645_75565aea",
+        "filename": "src/source-position-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-22T10:27:38Z",
+      "side": 1,
+      "message": "nit: \"bytes_.data()\" is the nicer way (sorry for not spotting this before).",
+      "range": {
+        "startLine": 180,
+        "startChar": 25,
+        "endLine": 180,
+        "endChar": 41
+      },
+      "revId": "25978223eff5d99fc55e59640aee13f9eb19b18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "248824d2_51475464",
+        "filename": "src/vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-22T10:27:38Z",
+      "side": 1,
+      "message": "Oh, damn, this doesn\u0027t work with constexpr. I am fine with any solution: remove constexpr, or remove the DCHECK.",
+      "revId": "25978223eff5d99fc55e59640aee13f9eb19b18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
