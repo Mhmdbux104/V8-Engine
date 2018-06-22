@@ -22,6 +22,30 @@
       "revId": "161017312c7d41573ac29321dac3b30eb67381ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b887fd0a_83cb81ed",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2023,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-06-22T23:59:09Z",
+      "side": 1,
+      "message": "Landed the change. You can now rebase (get rid of this as the function is removed) and land. Thanks",
+      "parentUuid": "767b9588_5a8e53cd",
+      "range": {
+        "startLine": 2023,
+        "startChar": 33,
+        "endLine": 2023,
+        "endChar": 50
+      },
+      "revId": "161017312c7d41573ac29321dac3b30eb67381ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
