@@ -157,6 +157,24 @@
       "revId": "0de50c1a0a96de05bd0889557ab23242d964e301",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4353010_b338300c",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-22T10:48:17Z",
+      "side": 1,
+      "message": "Done. I think it is necessary because the evaluation order of arguments does not guarantee that {size} is called before {ReleaseData} and the {size} accessor might fire the DCHECK. But as discussed offline, I removed the DCHECKs from the size accessors and left them on the data accessors only.",
+      "parentUuid": "ce5e97c4_5a265f04",
+      "revId": "0de50c1a0a96de05bd0889557ab23242d964e301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

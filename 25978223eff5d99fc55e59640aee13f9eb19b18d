@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2022ce9e_d0f07bda",
+        "filename": "src/source-position-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-22T10:48:17Z",
+      "side": 1,
+      "message": "Done. Here and above in the existing code.",
+      "parentUuid": "34669645_75565aea",
+      "range": {
+        "startLine": 180,
+        "startChar": 25,
+        "endLine": 180,
+        "endChar": 41
+      },
+      "revId": "25978223eff5d99fc55e59640aee13f9eb19b18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "248824d2_51475464",
         "filename": "src/vector.h",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "25978223eff5d99fc55e59640aee13f9eb19b18d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1e8bcb5_a142a1cb",
+        "filename": "src/vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-22T10:48:17Z",
+      "side": 1,
+      "message": "Done. Removed constexpr from the methods.",
+      "parentUuid": "248824d2_51475464",
+      "revId": "25978223eff5d99fc55e59640aee13f9eb19b18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
