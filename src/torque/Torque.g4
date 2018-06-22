@@ -191,7 +191,7 @@ unaryExpression
 locationExpression
         : IDENTIFIER genericSpecializationTypeList?
         | locationExpression '.' IDENTIFIER
-        | locationExpression '[' expression ']';
+        | locationExpression '[' expression ']' optionalOtherwise;
 
 incrementDecrement
         : INCREMENT locationExpression
