@@ -34,6 +34,24 @@
       "revId": "17c8c72143cface71a6f79843b8b0da36630193e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac255752_27fe81f9",
+        "filename": "test/mjsunit/harmony/regexp-property-script-extensions.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-06-25T14:09:29Z",
+      "side": 1,
+      "message": "SGTM. The CL has now landed.",
+      "parentUuid": "326d57db_ffd74b5d",
+      "revId": "17c8c72143cface71a6f79843b8b0da36630193e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
