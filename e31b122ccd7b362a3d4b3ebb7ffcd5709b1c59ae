@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a92eee17_2679b9da",
+        "filename": "src/torque/utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-25T08:32:11Z",
+      "side": 1,
+      "message": "template \u003cclass F, class T\u003e\nvoid PrintCommaSeparatedList(std::ostream\u0026 os, const T\u0026 list, F transform)\n\nallows all template parameters to be inferred automatically.\n\nBut I\u0027m also fine with it as is, since it makes the signature more explicit.",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 46
+      },
+      "revId": "e31b122ccd7b362a3d4b3ebb7ffcd5709b1c59ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaca0486_d3363946",
+        "filename": "src/torque/utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-25T08:32:11Z",
+      "side": 1,
+      "message": "template \u003cclass T, class \u003d typename std::enable_if\u003c\n        std::is_pointer\u003ctypename T::value_type\u003e::value\u003e::type\u003e\nvoid PrintCommaSeparatedList(\n    std::ostream\u0026 os, const T\u0026 list) {\n\nis more readable because it doesn\u0027t clutter the function signature.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 69
+      },
+      "revId": "e31b122ccd7b362a3d4b3ebb7ffcd5709b1c59ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43d44832_ccddd670",
+        "filename": "src/torque/utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-25T08:32:11Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 67
+      },
+      "revId": "e31b122ccd7b362a3d4b3ebb7ffcd5709b1c59ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
