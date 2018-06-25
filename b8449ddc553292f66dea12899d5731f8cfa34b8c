@@ -22,6 +22,30 @@
       "revId": "b8449ddc553292f66dea12899d5731f8cfa34b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14668e54_6248d404",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3191,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2018-06-25T19:16:58Z",
+      "side": 1,
+      "message": "Yeah, I thought about that … V8 does the same thing for strings, so I went with `int`, but I don’t have a strong preference personally",
+      "parentUuid": "35bbf47b_3a11a4af",
+      "range": {
+        "startLine": 3191,
+        "startChar": 64,
+        "endLine": 3191,
+        "endChar": 67
+      },
+      "revId": "b8449ddc553292f66dea12899d5731f8cfa34b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
