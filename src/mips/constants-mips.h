@@ -219,6 +219,10 @@ const int32_t kPrefHintStoreRetained = 7;
 const int32_t kPrefHintWritebackInvalidate = 25;
 const int32_t kPrefHintPrepareForStore = 30;
 
+// Actual value of root register is offset from the root array's start
+// to take advantage of negative displacement values.
+constexpr int kRootRegisterBias = 256;
+
 // Helper functions for converting between register numbers and names.
 class Registers {
  public:

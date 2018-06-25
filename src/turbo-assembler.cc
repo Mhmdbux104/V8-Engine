@@ -61,10 +61,11 @@ void TurboAssemblerBase::IndirectLoadExternalReference(
   CHECK(isolate()->ShouldLoadConstantsFromRootList());
   CHECK(root_array_available_);
 
-  if (reference.IsAddressableThroughRootRegister(isolate())) {
+  if (IsAddressableThroughRootRegister(isolate(), reference)) {
     // Some external references can be efficiently loaded as an offset from
     // kRootRegister.
-    intptr_t offset = reference.OffsetFromRootRegister(isolate());
+    intptr_t offset =
+        RootRegisterOffsetForExternalReference(isolate(), reference);
     LoadRootRegisterOffset(destination, offset);
   } else {
     // Otherwise, do a memory load from the external reference table.
@@ -79,6 +80,59 @@ void TurboAssemblerBase::IndirectLoadExternalReference(
   }
 }
 #endif  // V8_EMBEDDED_BUILTINS
+
+// static
+int32_t TurboAssemblerBase::RootRegisterOffset(Heap::RootListIndex root_index) {
+  return (root_index << kPointerSizeLog2) - kRootRegisterBias;
+}
+
+// static
+int32_t TurboAssemblerBase::RootRegisterOffsetForExternalReferenceIndex(
+    int reference_index) {
+  return Heap::roots_to_external_reference_table_offset() - kRootRegisterBias +
+         ExternalReferenceTable::OffsetOfEntry(reference_index);
+}
+
+// static
+intptr_t TurboAssemblerBase::RootRegisterOffsetForExternalReference(
+    Isolate* isolate, const ExternalReference& reference) {
+  return static_cast<intptr_t>(reference.address()) - kRootRegisterBias -
+         reinterpret_cast<intptr_t>(isolate->heap()->roots_array_start());
+}
+
+// static
+bool TurboAssemblerBase::IsAddressableThroughRootRegister(
+    Isolate* isolate, const ExternalReference& reference) {
+  Address start = reinterpret_cast<Address>(isolate);
+  Address end = isolate->heap()->root_register_addressable_end();
+  Address address = reference.address();
+  return start <= address && address < end;
+}
+
+// static
+int32_t TurboAssemblerBase::RootRegisterOffsetForBuiltinIndex(
+    int builtin_index) {
+  return Heap::roots_to_builtins_offset() - kRootRegisterBias +
+         builtin_index * kPointerSize;
+}
+
+void TurboAssemblerBase::LoadExternalReference(Register destination,
+                                               int reference_index) {
+  int32_t roots_to_external_reference_offset =
+      Heap::roots_to_external_reference_table_offset() - kRootRegisterBias +
+      ExternalReferenceTable::OffsetOfEntry(reference_index);
+
+  LoadRootRelative(destination, roots_to_external_reference_offset);
+}
+
+void TurboAssemblerBase::LoadBuiltin(Register destination, int builtin_index) {
+  DCHECK(Builtins::IsBuiltinId(builtin_index));
+  int32_t roots_to_builtins_offset = Heap::roots_to_builtins_offset() -
+                                     kRootRegisterBias +
+                                     builtin_index * kPointerSize;
+
+  LoadRootRelative(destination, roots_to_builtins_offset);
+}
 
 }  // namespace internal
 }  // namespace v8
