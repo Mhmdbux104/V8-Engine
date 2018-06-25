@@ -36,6 +36,53 @@ class Deduplicator {
   std::unordered_set<T, base::hash<T>> storage_;
 };
 
+template <class C, class T>
+void PrintCommaSeparatedList(
+    std::ostream& os, const T& list,
+    std::function<C(typename T::value_type v)> transform) {
+  bool first = true;
+  for (auto& e : list) {
+    if (first) {
+      first = false;
+    } else {
+      os << ", ";
+    }
+    os << transform(e);
+  }
+}
+
+template <class T>
+void PrintCommaSeparatedList(
+    std::ostream& os, const T& list,
+    typename std::enable_if<
+        std::is_pointer<typename T::value_type>::value>::type* = 0) {
+  bool first = true;
+  for (auto& e : list) {
+    if (first) {
+      first = false;
+    } else {
+      os << ", ";
+    }
+    os << *e;
+  }
+}
+
+template <class T>
+void PrintCommaSeparatedList(
+    std::ostream& os, const T& list,
+    typename std::enable_if<
+        !std::is_pointer<typename T::value_type>::value>::type* = 0) {
+  bool first = true;
+  for (auto& e : list) {
+    if (first) {
+      first = false;
+    } else {
+      os << ", ";
+    }
+    os << e;
+  }
+}
+
 }  // namespace torque
 }  // namespace internal
 }  // namespace v8
