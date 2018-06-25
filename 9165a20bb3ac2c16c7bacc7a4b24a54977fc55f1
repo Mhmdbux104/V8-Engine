@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6cb3a66_3c53550c",
+        "filename": "src/messages.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-25T13:54:08Z",
+      "side": 1,
+      "message": "Iiuc the creation context is already a native context.",
+      "range": {
+        "startLine": 964,
+        "startChar": 30,
+        "endLine": 964,
+        "endChar": 44
+      },
+      "revId": "9165a20bb3ac2c16c7bacc7a4b24a54977fc55f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
