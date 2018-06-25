@@ -16,6 +16,24 @@
       "revId": "17c8c72143cface71a6f79843b8b0da36630193e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "326d57db_ffd74b5d",
+        "filename": "test/mjsunit/harmony/regexp-property-script-extensions.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-06-25T10:37:43Z",
+      "side": 1,
+      "message": "I agree. (I saw your CL because this CL is in conflict with yours). Once your CL is landed, I\u0027ll update my CL (I\u0027ll re-run your generating-code to have a sampled test from Unicode 11).",
+      "parentUuid": "bd5921e6_fafe5095",
+      "revId": "17c8c72143cface71a6f79843b8b0da36630193e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
