@@ -211,6 +211,7 @@ class TurboAssembler : public TurboAssemblerBase {
   void Ret();
 
   void LoadRoot(Register destination, Heap::RootListIndex index) override;
+  void LoadRootRelative(Register destination, int32_t offset) override;
 
   // Return and drop arguments from stack, where the number of arguments
   // may be bigger than 2^16 - 1.  Requires a scratch register.

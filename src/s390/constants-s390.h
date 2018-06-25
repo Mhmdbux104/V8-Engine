@@ -37,6 +37,10 @@ const int kNumDoubleRegisters = 16;
 
 const int kNoRegister = -1;
 
+// Actual value of root register is offset from the root array's start
+// to take advantage of negative displacement values.
+constexpr int kRootRegisterBias = 128;
+
 // sign-extend the least significant 16-bits of value <imm>
 #define SIGN_EXT_IMM16(imm) ((static_cast<int>(imm) << 16) >> 16)
 

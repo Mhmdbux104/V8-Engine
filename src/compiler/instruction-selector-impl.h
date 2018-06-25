@@ -10,6 +10,7 @@
 #include "src/compiler/linkage.h"
 #include "src/compiler/schedule.h"
 #include "src/macro-assembler.h"
+#include "src/turbo-assembler.h"
 
 namespace v8 {
 namespace internal {

@@ -51,6 +51,10 @@ const int kNoRegister = -1;
 const int kLdrMaxReachBits = 12;
 const int kVldrMaxReachBits = 10;
 
+// Actual value of root register is offset from the root array's start
+// to take advantage of negative displacement values.
+constexpr int kRootRegisterBias = 2048;
+
 // -----------------------------------------------------------------------------
 // Conditions.
 

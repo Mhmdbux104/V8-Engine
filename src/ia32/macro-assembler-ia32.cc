@@ -60,6 +60,14 @@ void TurboAssembler::LoadRoot(Register destination, Heap::RootListIndex index) {
                                         roots_array_start));
 }
 
+void TurboAssembler::LoadRootRelative(Register destination, int32_t offset) {
+  ExternalReference roots_array_start =
+      ExternalReference::roots_array_start(isolate());
+  CHECK_EQ(0, offset);
+  mov(destination, offset);
+  mov(destination,
+      Operand::StaticArray(destination, times_1, roots_array_start));
+}
 
 void MacroAssembler::CompareRoot(Register with,
                                  Register scratch,
