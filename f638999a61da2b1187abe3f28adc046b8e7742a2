@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3438b988_9dcfd005",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-06-25T13:29:16Z",
+      "side": 1,
+      "message": "You\u0027re right, they were not being used anyway, so I just removed them.",
+      "parentUuid": "571497a1_8ac816a6",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 59
+      },
+      "revId": "f638999a61da2b1187abe3f28adc046b8e7742a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c42a106_d57946e6",
         "filename": "src/builtins/base.tq",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "f638999a61da2b1187abe3f28adc046b8e7742a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7804ce32_9cfacbab",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-06-25T13:29:16Z",
+      "side": 1,
+      "message": "We need that to be able to do math on the address to see if it\u0027s aligned.",
+      "parentUuid": "4c42a106_d57946e6",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 39
+      },
+      "revId": "f638999a61da2b1187abe3f28adc046b8e7742a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "695e5aec_7ff9e652",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-06-25T13:29:16Z",
+      "side": 1,
+      "message": "I use uint32 because we do shifts and logical ORs on values we get from LoadUint8 so I feel like it makes more sense to treat them that way, they\u0027re not meant to be interpreted as signed values but as intermediary bit patterns.",
+      "parentUuid": "b508dcac_8be843df",
+      "range": {
+        "startLine": 91,
+        "startChar": 42,
+        "endLine": 91,
+        "endChar": 48
+      },
+      "revId": "f638999a61da2b1187abe3f28adc046b8e7742a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6097934_2b97997f",
         "filename": "src/builtins/data-view.tq",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "f638999a61da2b1187abe3f28adc046b8e7742a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fe2a620_152bba5a",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-06-25T13:29:16Z",
+      "side": 1,
+      "message": "You\u0027re right, that was confusing and came from the incremental coding.\nI reworked it a bit so that low/high_word always refer to unsigned values and low/high_part to signed values.",
+      "parentUuid": "a6097934_2b97997f",
+      "range": {
+        "startLine": 361,
+        "startChar": 7,
+        "endLine": 361,
+        "endChar": 26
+      },
+      "revId": "f638999a61da2b1187abe3f28adc046b8e7742a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
