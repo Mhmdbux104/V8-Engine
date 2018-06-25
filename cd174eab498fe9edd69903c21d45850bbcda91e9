@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b569bf09_4970a918",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9426,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-25T15:56:14Z",
+      "side": 1,
+      "message": "nit: reuse the existing {zero} (although not much of a win :)",
+      "revId": "cd174eab498fe9edd69903c21d45850bbcda91e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
