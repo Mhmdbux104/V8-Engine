@@ -1223,7 +1223,7 @@ TEST(OrderedHashSetHandlerInsertion) {
   set = OrderedHashSetHandler::Add(isolate, set, key1);
   Verify(isolate, set);
   CHECK(OrderedHashSetHandler::HasKey(isolate, set, key1));
-  CHECK(SmallOrderedHashSet::Is(set));
+  CHECK(SmallOrderedHashSet::Is(*set));
 
   for (int i = 0; i < 1024; i++) {
     Handle<Smi> key_i(Smi::FromInt(i), isolate);
@@ -1234,7 +1234,7 @@ TEST(OrderedHashSetHandlerInsertion) {
       CHECK(OrderedHashSetHandler::HasKey(isolate, set, key_j));
     }
   }
-  CHECK(OrderedHashSet::Is(set));
+  CHECK(OrderedHashSet::Is(*set));
 }
 
 TEST(OrderedHashMapHandlerInsertion) {
@@ -1257,7 +1257,7 @@ TEST(OrderedHashMapHandlerInsertion) {
   map = OrderedHashMapHandler::Add(isolate, map, key1, value1);
   Verify(isolate, map);
   CHECK(OrderedHashMapHandler::HasKey(isolate, map, key1));
-  CHECK(SmallOrderedHashMap::Is(map));
+  CHECK(SmallOrderedHashMap::Is(*map));
   for (int i = 0; i < 1024; i++) {
     Handle<Smi> key_i(Smi::FromInt(i), isolate);
     Handle<Smi> value_i(Smi::FromInt(i), isolate);
@@ -1268,7 +1268,7 @@ TEST(OrderedHashMapHandlerInsertion) {
       CHECK(OrderedHashMapHandler::HasKey(isolate, map, key_j));
     }
   }
-  CHECK(OrderedHashMap::Is(map));
+  CHECK(OrderedHashMap::Is(*map));
 }
 
 }  // namespace test_orderedhashtable

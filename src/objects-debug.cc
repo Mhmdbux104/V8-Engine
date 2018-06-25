@@ -1302,6 +1302,7 @@ void SmallOrderedHashTable<Derived>::SmallOrderedHashTableVerify(
   int capacity = Capacity();
   CHECK_GE(capacity, kMinCapacity);
   CHECK_LE(capacity, kMaxCapacity);
+  VerifyPointer(GetNextTable());
 
   for (int entry = 0; entry < NumberOfBuckets(); entry++) {
     int bucket = GetFirstEntry(entry);

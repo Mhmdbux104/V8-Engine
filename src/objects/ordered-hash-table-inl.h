@@ -24,19 +24,19 @@ inline Object* OrderedHashMap::ValueAt(int entry) {
   return get(EntryToIndex(entry) + kValueOffset);
 }
 
-inline bool OrderedHashSet::Is(Handle<HeapObject> table) {
+inline bool OrderedHashSet::Is(HeapObject* table) {
   return table->IsOrderedHashSet();
 }
 
-inline bool OrderedHashMap::Is(Handle<HeapObject> table) {
+inline bool OrderedHashMap::Is(HeapObject* table) {
   return table->IsOrderedHashMap();
 }
 
-inline bool SmallOrderedHashSet::Is(Handle<HeapObject> table) {
+inline bool SmallOrderedHashSet::Is(HeapObject* table) {
   return table->IsSmallOrderedHashSet();
 }
 
-inline bool SmallOrderedHashMap::Is(Handle<HeapObject> table) {
+inline bool SmallOrderedHashMap::Is(HeapObject* table) {
   return table->IsSmallOrderedHashMap();
 }
 }  // namespace internal

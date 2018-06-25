@@ -2701,6 +2701,14 @@ void SmallOrderedHashTable<Derived>::SetDataEntry(int entry, int relative_index,
   WRITE_BARRIER(GetHeap(), this, static_cast<int>(entry_offset), value);
 }
 
+template <class Derived>
+void SmallOrderedHashTable<Derived>::SetNextTable(Object* table) {
+  DCHECK(table->IsSmi() || Derived::Is(HeapObject::cast(table)));
+  Address next_table_offset = kHeaderSize + kNextTableOffset;
+  RELAXED_WRITE_FIELD(this, next_table_offset, table);
+  WRITE_BARRIER(GetHeap(), this, static_cast<int>(next_table_offset), table);
+}
+
 ACCESSORS(JSGeneratorObject, function, JSFunction, kFunctionOffset)
 ACCESSORS(JSGeneratorObject, context, Context, kContextOffset)
 ACCESSORS(JSGeneratorObject, receiver, Object, kReceiverOffset)

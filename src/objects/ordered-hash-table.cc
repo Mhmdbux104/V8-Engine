@@ -331,6 +331,7 @@ void SmallOrderedHashTable<Derived>::Initialize(Isolate* isolate,
   SetNumberOfBuckets(num_buckets);
   SetNumberOfElements(0);
   SetNumberOfDeletedElements(0);
+  SetNextTable(Smi::FromInt(0));
 
   Address hashtable_start = GetHashTableStartAddress(capacity);
   memset(reinterpret_cast<byte*>(hashtable_start), kNotFound,
@@ -367,6 +368,7 @@ void SmallOrderedHashTable<Derived>::Initialize(Isolate* isolate,
 
 MaybeHandle<SmallOrderedHashSet> SmallOrderedHashSet::Add(
     Isolate* isolate, Handle<SmallOrderedHashSet> table, Handle<Object> key) {
+  DCHECK(!table->IsObsolete());
   if (table->HasKey(isolate, key)) return table;
 
   if (table->UsedCapacity() >= table->Capacity()) {
@@ -400,6 +402,7 @@ MaybeHandle<SmallOrderedHashSet> SmallOrderedHashSet::Add(
 MaybeHandle<SmallOrderedHashMap> SmallOrderedHashMap::Add(
     Isolate* isolate, Handle<SmallOrderedHashMap> table, Handle<Object> key,
     Handle<Object> value) {
+  DCHECK(!table->IsObsolete());
   if (table->HasKey(isolate, key)) return table;
 
   if (table->UsedCapacity() >= table->Capacity()) {
@@ -442,6 +445,7 @@ template <class Derived>
 bool SmallOrderedHashTable<Derived>::Delete(Isolate* isolate, Derived* table,
                                             Object* key) {
   DisallowHeapAllocation no_gc;
+  DCHECK(!table->IsObsolete());
   int entry = table->FindEntry(isolate, key);
   if (entry == kNotFound) return false;
 
@@ -463,6 +467,7 @@ template <class Derived>
 Handle<Derived> SmallOrderedHashTable<Derived>::Rehash(Isolate* isolate,
                                                        Handle<Derived> table,
                                                        int new_capacity) {
+  DCHECK(!table->IsObsolete());
   DCHECK_GE(kMaxCapacity, new_capacity);
 
   Handle<Derived> new_table = SmallOrderedHashTable<Derived>::Allocate(
@@ -471,12 +476,15 @@ Handle<Derived> SmallOrderedHashTable<Derived>::Rehash(Isolate* isolate,
   int nof = table->NumberOfElements();
   int nod = table->NumberOfDeletedElements();
   int new_entry = 0;
+  int removed_holes_index = 0;
 
   {
     DisallowHeapAllocation no_gc;
     for (int old_entry = 0; old_entry < (nof + nod); ++old_entry) {
       Object* key = table->KeyAt(old_entry);
-      if (key->IsTheHole(isolate)) continue;
+      if (key->IsTheHole(isolate)) {
+        table->SetRemovedIndexAt(removed_holes_index++, old_entry);
+      }
 
       int hash = Smi::ToInt(key->GetHash());
       int bucket = new_table->HashToBucket(hash);
@@ -494,13 +502,18 @@ Handle<Derived> SmallOrderedHashTable<Derived>::Rehash(Isolate* isolate,
     }
 
     new_table->SetNumberOfElements(nof);
+
+    DCHECK_EQ(nod, removed_holes_index);
+    table->SetNextTable(*new_table);
   }
+
   return new_table;
 }
 
 template <class Derived>
 MaybeHandle<Derived> SmallOrderedHashTable<Derived>::Grow(
     Isolate* isolate, Handle<Derived> table) {
+  DCHECK(!table->IsObsolete());
   int capacity = table->Capacity();
   int new_capacity = capacity;
 
@@ -572,11 +585,11 @@ OrderedHashTableHandler<SmallOrderedHashMap, OrderedHashMap>::Allocate(
 template <class SmallTable, class LargeTable>
 bool OrderedHashTableHandler<SmallTable, LargeTable>::Delete(
     Handle<HeapObject> table, Handle<Object> key) {
-  if (SmallTable::Is(table)) {
+  if (SmallTable::Is(*table)) {
     return SmallTable::Delete(Handle<SmallTable>::cast(table), key);
   }
 
-  DCHECK(LargeTable::Is(table));
+  DCHECK(LargeTable::Is(*table));
   // Note: Once we migrate to the a big hash table, we never migrate
   // down to a smaller hash table.
   return LargeTable::Delete(Handle<LargeTable>::cast(table), key);
@@ -585,11 +598,11 @@ bool OrderedHashTableHandler<SmallTable, LargeTable>::Delete(
 template <class SmallTable, class LargeTable>
 bool OrderedHashTableHandler<SmallTable, LargeTable>::HasKey(
     Isolate* isolate, Handle<HeapObject> table, Handle<Object> key) {
-  if (SmallTable::Is(table)) {
+  if (SmallTable::Is(*table)) {
     return Handle<SmallTable>::cast(table)->HasKey(isolate, key);
   }
 
-  DCHECK(LargeTable::Is(table));
+  DCHECK(LargeTable::Is(*table));
   return LargeTable::HasKey(isolate, LargeTable::cast(*table), *key);
 }
 

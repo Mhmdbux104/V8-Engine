@@ -232,7 +232,7 @@ class OrderedHashSet : public OrderedHashTable<OrderedHashSet, 1> {
                                                GetKeysConversion convert);
   static HeapObject* GetEmpty(Isolate* isolate);
   static inline int GetMapRootIndex();
-  static inline bool Is(Handle<HeapObject> table);
+  static inline bool Is(HeapObject* table);
 };
 
 class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
@@ -250,7 +250,7 @@ class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
 
   static HeapObject* GetEmpty(Isolate* isolate);
   static inline int GetMapRootIndex();
-  static inline bool Is(Handle<HeapObject> table);
+  static inline bool Is(HeapObject* table);
 
   static const int kValueOffset = 1;
 };
@@ -264,7 +264,18 @@ class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
 // that the DataTable entries start aligned. A bucket or chain value
 // of 255 is used to denote an unknown entry.
 //
-// Memory layout: [ Header ]  [ Padding ] [ DataTable ] [ HashTable ] [ Chains ]
+// The [ NextTable Pointer ] is used by the OrderedHashTableIterators
+// to iterate over cleared tables. This pointer stores a Smi in case
+// there is no next table. Otherwise stores a pointer to the next
+// table and the current table is marked obsolete. For obsolete
+// tables, the [ Chains ] store the indexes of deleted keys.
+//
+// Memory layout: [ Header ]
+//                [ Padding ]
+//                [ NextTable Pointer ]
+//                [ DataTable ]
+//                [ HashTable ]
+//                [ Chains ]
 //
 // The index are represented as bytes, on a 64 bit machine with
 // kEntrySize = 1, capacity = 4 and entries = 2:
@@ -277,21 +288,24 @@ class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
 // [ Padding ] :
 //    [3 .. 7] : Padding
 //
+// [NextTable Pointer]
+//    [8 .. 15] : Next table pointer
+//
 // [ DataTable ] :
-//    [8  .. 15] : Entry 1
-//    [16 .. 23] : Entry 2
-//    [24 .. 31] : empty
+//    [16 .. 23] : Entry 1
+//    [24 .. 31] : Entry 2
 //    [32 .. 39] : empty
+//    [40 .. 47] : empty
 //
 // [ HashTable ] :
-//    [40] : First chain-link for bucket 1
-//    [41] : empty
+//    [48] : First chain-link for bucket 1
+//    [49] : empty
 //
 // [ Chains ] :
-//    [42] : Next chain link for bucket 1
-//    [43] : empty
-//    [44] : empty
-//    [45] : empty
+//    [50] : Next chain link for bucket 1
+//    [51] : empty
+//    [52] : empty
+//    [53] : empty
 //
 template <class Derived>
 class SmallOrderedHashTable : public HeapObject {
@@ -370,6 +384,8 @@ class SmallOrderedHashTable : public HeapObject {
 
   int NumberOfBuckets() const { return getByte(0, kNumberOfBucketsByteIndex); }
 
+  bool IsObsolete() { return !GetNextTable()->IsSmi(); }
+
   DECL_VERIFIER(SmallOrderedHashTable)
 
   static const int kMinCapacity = 4;
@@ -397,6 +413,7 @@ class SmallOrderedHashTable : public HeapObject {
 
  protected:
   void SetDataEntry(int entry, int relative_index, Object* value);
+  void SetNextTable(Object* table);
 
   // TODO(gsathya): Calculate all the various possible values for this
   // at compile time since capacity can only be 4 different values.
@@ -445,11 +462,23 @@ class SmallOrderedHashTable : public HeapObject {
     return getByte(GetChainTableOffset(), entry);
   }
 
+  void SetRemovedIndexAt(ByteIndex index, ByteIndex removed_index) {
+    setByte(GetChainTableOffset(), index, removed_index);
+  }
+
+  int GetRemovedIndexAt(ByteIndex index) {
+    return getByte(GetChainTableOffset(), index);
+  }
+
   Object* GetDataEntry(int entry, int relative_index) {
     DCHECK_LT(entry, Capacity());
     DCHECK_LE(static_cast<unsigned>(relative_index), Derived::kEntrySize);
     Offset entry_offset = GetDataEntryOffset(entry, relative_index);
     return READ_FIELD(this, kHeaderSize + entry_offset);
+  }
+
+  Object* GetNextTable() {
+    return READ_FIELD(this, kHeaderSize + kNextTableOffset);
   }
 
   Object* KeyAt(int entry) const {
@@ -501,7 +530,8 @@ class SmallOrderedHashTable : public HeapObject {
   static const int kNumberOfDeletedElementsByteIndex = 1;
   static const int kNumberOfBucketsByteIndex = 2;
 
-  static const Offset kDataTableStartOffset = kPointerSize;
+  static const Offset kNextTableOffset = kPointerSize;
+  static const Offset kDataTableStartOffset = kNextTableOffset + kPointerSize;
   static constexpr int DataTableSizeFor(int capacity) {
     return capacity * Derived::kEntrySize * kPointerSize;
   }
@@ -553,7 +583,7 @@ class SmallOrderedHashSet : public SmallOrderedHashTable<SmallOrderedHashSet> {
   static MaybeHandle<SmallOrderedHashSet> Add(Isolate* isolate,
                                               Handle<SmallOrderedHashSet> table,
                                               Handle<Object> key);
-  static inline bool Is(Handle<HeapObject> table);
+  static inline bool Is(HeapObject* table);
 };
 
 class SmallOrderedHashMap : public SmallOrderedHashTable<SmallOrderedHashMap> {
@@ -573,7 +603,7 @@ class SmallOrderedHashMap : public SmallOrderedHashTable<SmallOrderedHashMap> {
                                               Handle<SmallOrderedHashMap> table,
                                               Handle<Object> key,
                                               Handle<Object> value);
-  static inline bool Is(Handle<HeapObject> table);
+  static inline bool Is(HeapObject* table);
 };
 
 // TODO(gsathya): Rename this to OrderedHashTable, after we rename
