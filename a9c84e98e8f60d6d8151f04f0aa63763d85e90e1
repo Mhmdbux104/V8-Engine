@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05aa8940_fdc56c92",
+        "filename": "src/arm/constants-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-06-25T17:18:44Z",
+      "side": 1,
+      "message": "You can use 4095 here instead - the sign bit is separate from the 12-bit immediate field.",
+      "revId": "a9c84e98e8f60d6d8151f04f0aa63763d85e90e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
