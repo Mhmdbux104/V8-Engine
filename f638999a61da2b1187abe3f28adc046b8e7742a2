@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "571497a1_8ac816a6",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-25T13:04:10Z",
+      "side": 1,
+      "message": "I think we shouldn\u0027t expose the unsigned right-shift on int32.",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 59
+      },
+      "revId": "f638999a61da2b1187abe3f28adc046b8e7742a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c42a106_d57946e6",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-25T13:04:10Z",
+      "side": 1,
+      "message": "Where do we need those?",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 39
+      },
+      "revId": "f638999a61da2b1187abe3f28adc046b8e7742a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b508dcac_8be843df",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-25T13:04:10Z",
+      "side": 1,
+      "message": "Why not int32?",
+      "range": {
+        "startLine": 91,
+        "startChar": 42,
+        "endLine": 91,
+        "endChar": 48
+      },
+      "revId": "f638999a61da2b1187abe3f28adc046b8e7742a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6097934_2b97997f",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-06-25T13:04:10Z",
+      "side": 1,
+      "message": "Sometimes you use high_word: uint32 and sometimes high_part: int32. Is there a difference? Otherwise, consistency would be better.",
+      "range": {
+        "startLine": 361,
+        "startChar": 7,
+        "endLine": 361,
+        "endChar": 26
+      },
+      "revId": "f638999a61da2b1187abe3f28adc046b8e7742a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
