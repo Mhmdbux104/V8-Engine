@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "730f2364_56e62b83",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-25T18:27:45Z",
+      "side": 1,
+      "message": "You should figure this out - could be done easier.",
+      "revId": "260de178536865de743d77e13081772fa4e05a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "582d0890_4ed46521",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-25T18:27:45Z",
+      "side": 1,
+      "message": "// This is important only for functions to be restarted.",
+      "revId": "260de178536865de743d77e13081772fa4e05a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49ec9562_f184157f",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-25T18:27:45Z",
+      "side": 1,
+      "message": "else if (!data-\u003eshould_restart) {\n  continue;\n}",
+      "revId": "260de178536865de743d77e13081772fa4e05a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c8263e6_b6ecce19",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-25T18:27:45Z",
+      "side": 1,
+      "message": "DCHECK it!",
+      "revId": "260de178536865de743d77e13081772fa4e05a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "255f3cb7_0471b935",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-25T18:27:45Z",
+      "side": 1,
+      "message": "diffs",
+      "range": {
+        "startLine": 1003,
+        "startChar": 59,
+        "endLine": 1003,
+        "endChar": 66
+      },
+      "revId": "260de178536865de743d77e13081772fa4e05a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19dc0156_1d1b2087",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-25T18:27:45Z",
+      "side": 1,
+      "message": "new_script_sfis",
+      "range": {
+        "startLine": 1093,
+        "startChar": 27,
+        "endLine": 1093,
+        "endChar": 31
+      },
+      "revId": "260de178536865de743d77e13081772fa4e05a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eee9544b_5ea53f6b",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-06-25T18:27:45Z",
+      "side": 1,
+      "message": "Could there be more references to the new sfi? Do they matter? Yang?",
+      "revId": "260de178536865de743d77e13081772fa4e05a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
