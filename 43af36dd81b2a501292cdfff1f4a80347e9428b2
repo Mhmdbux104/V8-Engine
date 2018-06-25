@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abf7ebec_59b5f7df",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-06-25T17:10:20Z",
+      "side": 1,
+      "message": "This is not true anymore, as the wire bytes are allocated on the native heap and hence not moving, right? So we could just print from the wire bytes.",
+      "range": {
+        "startLine": 391,
+        "startChar": 4,
+        "endLine": 392,
+        "endChar": 16
+      },
+      "revId": "43af36dd81b2a501292cdfff1f4a80347e9428b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db00c65d_240b765c",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-06-25T17:10:20Z",
+      "side": 1,
+      "message": "This might be empty and returning an empty string is super confusing UI. There was probably some code in the mess that GetFunctioName is, which mapped it to a default string.",
+      "range": {
+        "startLine": 155,
+        "startChar": 17,
+        "endLine": 155,
+        "endChar": 25
+      },
+      "revId": "43af36dd81b2a501292cdfff1f4a80347e9428b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
