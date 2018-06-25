@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6ab294a_3eb65857",
+        "filename": "src/objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-25T20:05:47Z",
+      "side": 1,
+      "message": "It is only used as a property storage, no?",
+      "range": {
+        "startLine": 1986,
+        "startChar": 38,
+        "endLine": 1986,
+        "endChar": 72
+      },
+      "revId": "ed0f19ba90bee3b49fcb24b3ee37fe0516fdb76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "705d9c93_26d38331",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-06-25T20:05:47Z",
+      "side": 1,
+      "message": "Could not you use the initializing factory method? I mean \n\nauto value \u003d NewMutableHeapNumberFromBits(double_value);",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 49
+      },
+      "revId": "ed0f19ba90bee3b49fcb24b3ee37fe0516fdb76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
