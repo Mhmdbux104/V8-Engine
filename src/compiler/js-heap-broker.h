@@ -55,11 +55,20 @@ class HeapObjectType {
 #define HEAP_BROKER_DATA_LIST(V) \
   V(Context)                     \
   V(HeapNumber)                  \
+  V(MutableHeapNumber)           \
   V(HeapObject)                  \
   V(JSFunction)                  \
   V(Name)                        \
   V(NativeContext)               \
-  V(ScriptContextTable)
+  V(ScriptContextTable)          \
+  V(FeedbackVector)              \
+  V(AllocationSite)              \
+  V(Map)                         \
+  V(FixedArrayBase)              \
+  V(FixedArray)                  \
+  V(FixedDoubleArray)            \
+  V(JSArray)                     \
+  V(JSObject)
 
 #define HEAP_BROKER_KIND_LIST(V) \
   HEAP_BROKER_DATA_LIST(V)       \
@@ -85,6 +94,7 @@ class ObjectRef {
 
   OddballType oddball_type(const JSHeapBroker* broker) const;
 
+  bool IsUninitialized(const JSHeapBroker* broker);
   bool IsSmi() const;
   int AsSmi() const;
 
@@ -104,6 +114,8 @@ class HeapObjectRef : public ObjectRef {
  public:
   explicit HeapObjectRef(Handle<Object> object);
   HeapObjectType type(const JSHeapBroker* broker) const;
+
+  MapRef map(const JSHeapBroker* broker) const;
 
  private:
   friend class JSHeapBroker;
@@ -142,6 +154,12 @@ class HeapNumberRef : public HeapObjectRef {
   double value() const;
 };
 
+class MutableHeapNumberRef : public HeapObjectRef {
+ public:
+  explicit MutableHeapNumberRef(Handle<Object> object);
+  double value() const;
+};
+
 class ContextRef : public HeapObjectRef {
  public:
   explicit ContextRef(Handle<Object> object);
@@ -171,6 +189,87 @@ class ScriptContextTableRef : public HeapObjectRef {
   };
 
   base::Optional<LookupResult> lookup(const NameRef& name) const;
+};
+
+class FeedbackVectorRef : public HeapObjectRef {
+ public:
+  explicit FeedbackVectorRef(Handle<HeapObject> object)
+      : HeapObjectRef(object) {}
+  ObjectRef get(const JSHeapBroker* broker, FeedbackSlot slot) const;
+};
+
+class AllocationSiteRef : public HeapObjectRef {
+ public:
+  explicit AllocationSiteRef(Handle<HeapObject> object)
+      : HeapObjectRef(object) {}
+
+  JSObjectRef boilerplate(const JSHeapBroker* broker);
+  PretenureFlag GetPretenureMode() const;
+
+  bool IsFastLiteral(const JSHeapBroker* broker);
+};
+
+class JSObjectRef : public HeapObjectRef {
+ public:
+  explicit JSObjectRef(Handle<HeapObject> object) : HeapObjectRef(object) {}
+
+  bool IsUnboxedDoubleField(FieldIndex index) const;
+  double RawFastDoublePropertyAt(FieldIndex index) const;
+  ObjectRef RawFastPropertyAt(const JSHeapBroker* broker,
+                              FieldIndex index) const;
+
+  FixedArrayBaseRef elements(const JSHeapBroker* broker) const;
+  void EnsureElementsTenured(const JSHeapBroker* broker);
+};
+
+class MapRef : public HeapObjectRef {
+ public:
+  explicit MapRef(Handle<HeapObject> object) : HeapObjectRef(object) {}
+
+  int instance_size() const;
+  InstanceType instance_type() const;
+  int GetInObjectProperties() const;
+  int NumberOfOwnDescriptors() const;
+  PropertyDetails GetPropertyDetails(int i) const;
+  NameRef GetPropertyKey(const JSHeapBroker* broker, int i) const;
+  FieldIndex GetFieldIndexFor(int i) const;
+
+  bool IsJSArrayMap() const;
+  bool IsFixedCowArrayMap(const JSHeapBroker* broker);
+};
+
+class FixedArrayBaseRef : public HeapObjectRef {
+ public:
+  explicit FixedArrayBaseRef(Handle<HeapObject> object)
+      : HeapObjectRef(object) {}
+
+  int length() const;
+};
+
+class FixedArrayRef : public FixedArrayBaseRef {
+ public:
+  explicit FixedArrayRef(Handle<HeapObject> object)
+      : FixedArrayBaseRef(object) {}
+
+  bool is_the_hole(const JSHeapBroker* broker, int i) const;
+  ObjectRef get(const JSHeapBroker* broker, int i) const;
+};
+
+class FixedDoubleArrayRef : public FixedArrayBaseRef {
+ public:
+  explicit FixedDoubleArrayRef(Handle<HeapObject> object)
+      : FixedArrayBaseRef(object) {}
+
+  bool is_the_hole(int i) const;
+  double get_scalar(int i) const;
+};
+
+class JSArrayRef : public HeapObjectRef {
+ public:
+  explicit JSArrayRef(Handle<HeapObject> object) : HeapObjectRef(object) {}
+
+  ElementsKind GetElementsKind() const;
+  ObjectRef length(const JSHeapBroker* broker) const;
 };
 
 }  // namespace compiler
