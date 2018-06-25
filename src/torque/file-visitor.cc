@@ -56,7 +56,8 @@ void FailMacroLookup(const std::string& reason, const std::string& name,
 }  // namespace
 
 Callable* FileVisitor::LookupCall(const std::string& name,
-                                  const Arguments& arguments) {
+                                  const Arguments& arguments,
+                                  LookupCallMode mode) {
   Callable* result = nullptr;
   TypeVector parameter_types(arguments.parameters.GetTypeVector());
   Declarable* declarable = declarations()->Lookup(name);
@@ -88,9 +89,10 @@ Callable* FileVisitor::LookupCall(const std::string& name,
       }
     }
 
-    if (candidates.empty() && macros_with_same_name.empty()) {
-      return nullptr;
-    } else if (candidates.empty()) {
+    if (candidates.empty()) {
+      if (mode == kReturnNullIfNoDefinition) {
+        return nullptr;
+      }
       FailMacroLookup("cannot find macro with name", name, arguments,
                       macros_with_same_name);
     }

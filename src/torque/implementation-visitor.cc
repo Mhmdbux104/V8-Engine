@@ -157,7 +157,7 @@ void ImplementationVisitor::Visit(ModuleDeclaration* decl) {
   Module* module = decl->GetModule();
   Module* saved_module = module_;
   module_ = module;
-  Declarations::NodeScopeActivator scope(declarations(), decl);
+  Declarations::ModuleScopeActivator scope(declarations(), decl->GetModule());
   for (auto& child : decl->declarations) Visit(child);
   module_ = saved_module;
 }
@@ -168,7 +168,7 @@ void ImplementationVisitor::Visit(TorqueMacroDeclaration* decl,
   std::string name = GetGeneratedCallableName(
       decl->name, declarations()->GetCurrentSpecializationTypeNamesVector());
   const TypeVector& list = signature.types();
-  Macro* macro = declarations()->LookupMacro(name, list);
+  Macro* macro = declarations()->LookupMacro(name, list, sig.labels);
 
   CurrentCallableActivator activator(global_context_, macro, decl);
 
@@ -1344,13 +1344,11 @@ VisitResult ImplementationVisitor::GeneratePointerCall(
 
 VisitResult ImplementationVisitor::GenerateCall(
     const std::string& callable_name, Arguments arguments, bool is_tailcall) {
-  Callable* callable = LookupCall(callable_name, arguments);
-  if (callable == nullptr) {
-    std::stringstream stream;
-    stream << "no matching declaration found for " << callable_name;
-    ReportError(stream.str());
-  }
-  // Operators used in a branching context can also be function calls that never
+  bool has_labels = arguments.labels.size() != 0;
+  LookupCallMode mode =
+      has_labels ? kFailIfNoMatchWithConversion : kReturnNullIfNoDefinition;
+  Callable* callable = LookupCall(callable_name, arguments, mode);
+  // Operators used in a bit context can also be function calls that never
   // return but have a True and False label
   if (arguments.labels.size() == 0 &&
       callable->signature().labels.size() == 2) {
@@ -1358,6 +1356,8 @@ VisitResult ImplementationVisitor::GenerateCall(
     arguments.labels.push_back(true_label);
     Label* false_label = declarations()->LookupLabel(kFalseLabelName);
     arguments.labels.push_back(false_label);
+    callable =
+        LookupCall(callable_name, arguments, kFailIfNoMatchWithConversion);
   }
 
   const Type* result_type = callable->signature().return_type;

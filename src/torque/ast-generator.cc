@@ -580,9 +580,14 @@ antlrcpp::Any AstGenerator::visitLocationExpression(
   if (auto* l = context->locationExpression()) {
     Expression* location = l->accept(this).as<Expression*>();
     if (auto* e = context->expression()) {
-      return implicit_cast<Expression*>(
-          RegisterNode(new ElementAccessExpression{
-              Pos(context), location, e->accept(this).as<Expression*>()}));
+      auto* result = RegisterNode(new ElementAccessExpression{
+          Pos(context), location, e->accept(this).as<Expression*>()});
+      if (context->optionalOtherwise()) {
+        for (auto label : context->optionalOtherwise()->IDENTIFIER()) {
+          result->labels.push_back(label->getSymbol()->getText());
+        }
+      }
+      return implicit_cast<Expression*>(result);
     }
     return implicit_cast<Expression*>(RegisterNode(new FieldAccessExpression{
         Pos(context), location,

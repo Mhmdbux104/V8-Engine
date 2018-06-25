@@ -659,6 +659,7 @@ class TorqueParser : public antlr4::Parser {
     GenericSpecializationTypeListContext* genericSpecializationTypeList();
     LocationExpressionContext* locationExpression();
     ExpressionContext* expression();
+    OptionalOtherwiseContext* optionalOtherwise();
 
     void enterRule(antlr4::tree::ParseTreeListener* listener) override;
     void exitRule(antlr4::tree::ParseTreeListener* listener) override;
