@@ -1,0 +1,272 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e92506f_3ceafaed",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-25T11:09:33Z",
+      "side": 1,
+      "message": "Nit: move this down two lines.",
+      "revId": "204a03abeecec546114dbd5be08804b6f31aee0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ee3653f_bbcc57f7",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1695,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-25T11:09:33Z",
+      "side": 1,
+      "message": "Is it guaranteed that we have a Smi value here?",
+      "range": {
+        "startLine": 1695,
+        "startChar": 60,
+        "endLine": 1695,
+        "endChar": 65
+      },
+      "revId": "204a03abeecec546114dbd5be08804b6f31aee0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bcad148_942f34af",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1778,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-25T11:09:33Z",
+      "side": 1,
+      "message": "You can use Constant(js_heap_broker(), element_value) here and in some other places.",
+      "revId": "204a03abeecec546114dbd5be08804b6f31aee0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d868abbb_41c7dd90",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-25T11:09:33Z",
+      "side": 1,
+      "message": "This should also have a AllowHandleDereference scope, shouldn\u0027t it? Same below.",
+      "revId": "204a03abeecec546114dbd5be08804b6f31aee0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fcb6056_4548aa6c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-25T11:09:33Z",
+      "side": 1,
+      "message": "No handle allocation needed, but handle dereference (see above). Same below.",
+      "revId": "204a03abeecec546114dbd5be08804b6f31aee0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aef442b2_1307a660",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-25T11:09:33Z",
+      "side": 1,
+      "message": "Nit: put this into an anonymous namespace.",
+      "revId": "204a03abeecec546114dbd5be08804b6f31aee0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a499fc15_6006bc9e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-25T11:09:33Z",
+      "side": 1,
+      "message": "This looks like left over.",
+      "revId": "204a03abeecec546114dbd5be08804b6f31aee0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78dcd902_a21adbbb",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-25T11:09:33Z",
+      "side": 1,
+      "message": "Let\u0027s keep it sorted.",
+      "revId": "204a03abeecec546114dbd5be08804b6f31aee0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff9777d0_3d1c5c80",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-25T11:09:33Z",
+      "side": 1,
+      "message": "Please add this to OddballType instead.",
+      "revId": "204a03abeecec546114dbd5be08804b6f31aee0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86fb60ff_00d1efee",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-25T11:09:33Z",
+      "side": 1,
+      "message": "This can be JSObjectRef now.",
+      "range": {
+        "startLine": 144,
+        "startChar": 29,
+        "endLine": 144,
+        "endChar": 42
+      },
+      "revId": "204a03abeecec546114dbd5be08804b6f31aee0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "110d76f0_092b7301",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-25T11:09:33Z",
+      "side": 1,
+      "message": "For consistency, please use Handle\u003cObject\u003e as argument type and add a DCHECK to the constructor here and below, just like all the others have it.",
+      "revId": "204a03abeecec546114dbd5be08804b6f31aee0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8181f3ed_dd288653",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-25T11:09:33Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 206,
+        "startChar": 53,
+        "endLine": 206,
+        "endChar": 54
+      },
+      "revId": "204a03abeecec546114dbd5be08804b6f31aee0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9da8b4ec_81efa05d",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-25T11:09:33Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 238,
+        "startChar": 53,
+        "endLine": 238,
+        "endChar": 54
+      },
+      "revId": "204a03abeecec546114dbd5be08804b6f31aee0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e2776aa_231cbe01",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-25T11:09:33Z",
+      "side": 1,
+      "message": "JSObjectRef",
+      "range": {
+        "startLine": 267,
+        "startChar": 26,
+        "endLine": 267,
+        "endChar": 39
+      },
+      "revId": "204a03abeecec546114dbd5be08804b6f31aee0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
