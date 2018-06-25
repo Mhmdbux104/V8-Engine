@@ -948,18 +948,31 @@ MaybeHandle<Object> ErrorUtils::FormatStackTrace(Isolate* isolate,
   Handle<FrameArray> elems(FrameArray::cast(raw_stack_array->elements()),
                            isolate);
 
-  // If there's a user-specified "prepareStackFrames" function, call it on the
+  // If there's a user-specified prepareStackFrames function, call it on the
   // frames and use its result.
+  // We need to be careful around fetching prepareStackFrames - the error object
+  // could be from a different realm, and if so we should use that realm's
+  // function.
 
-  Handle<JSFunction> global_error = isolate->error_function();
-  Handle<Object> prepare_stack_trace;
+  Handle<Object> ctor_obj;
   ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, prepare_stack_trace,
-      JSFunction::GetProperty(isolate, global_error, "prepareStackTrace"),
+      isolate, ctor_obj,
+      JSObject::GetProperty(isolate, error,
+                            isolate->factory()->constructor_string()),
       Object);
 
+  Handle<JSReceiver> ctor;
+  Handle<Object> prepare_stack_trace;
+  if (ctor_obj->IsJSReceiver()) {
+    ctor = Handle<JSReceiver>::cast(ctor_obj);
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, prepare_stack_trace,
+        JSFunction::GetProperty(isolate, ctor, "prepareStackTrace"), Object);
+  }
+
   const bool in_recursion = isolate->formatting_stack_trace();
-  if (prepare_stack_trace->IsJSFunction() && !in_recursion) {
+  if (!prepare_stack_trace.is_null() && prepare_stack_trace->IsJSFunction() &&
+      !in_recursion) {
     PrepareStackTraceScope scope(isolate);
 
     isolate->CountUsage(v8::Isolate::kErrorPrepareStackTrace);
@@ -976,8 +989,8 @@ MaybeHandle<Object> ErrorUtils::FormatStackTrace(Isolate* isolate,
 
     Handle<Object> result;
     ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, result, Execution::Call(isolate, prepare_stack_trace,
-                                         global_error, argc, argv.start()),
+        isolate, result,
+        Execution::Call(isolate, prepare_stack_trace, ctor, argc, argv.start()),
         Object);
 
     return result;
