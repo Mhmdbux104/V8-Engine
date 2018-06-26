@@ -1132,13 +1132,13 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
       // We do that last. Since we are holding on to the old instance,
       // the owner + original state used for cloning and patching
       // won't be mutated by possible finalizer runs.
-      TRACE("Cloning from %zu\n", native_module->instance_id);
+      TRACE("Cloning new WasmCompiledModule for %p\n", native_module);
       new_compiled_module = WasmCompiledModule::Clone(isolate_, original);
       RecordStats(module_object_->native_module(), counters());
     } else {
       // No instance owned the original compiled module.
       new_compiled_module = original;
-      TRACE("Reusing existing instance %zu\n", native_module->instance_id);
+      TRACE("Reusing unowned WasmCompiledModule of %p\n", native_module);
     }
   }
   wasm::NativeModuleModificationScope native_modification_scope(native_module);
@@ -1347,8 +1347,8 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   }
 
   DCHECK(!isolate_->has_pending_exception());
-  TRACE("Successfully built instance %zu\n",
-        module_object_->native_module()->instance_id);
+  TRACE("Successfully built instance for module %p\n",
+        module_object_->native_module());
   return instance;
 }
 
