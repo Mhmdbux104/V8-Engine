@@ -717,6 +717,33 @@ void IncrementalMarking::UpdateWeakReferencesAfterScavenge() {
         *slot_out = slot_in;
         return true;
       });
+
+  auto ephemeron_updater = [heap](Ephemeron slot_in,
+                                  Ephemeron* slot_out) -> bool {
+    HeapObject* key = slot_in.key;
+    HeapObject* value = slot_in.value;
+
+    MapWord map_word = key->map_word();
+    if (map_word.IsForwardingAddress()) {
+      key = map_word.ToForwardingAddress();
+    } else if (heap->InNewSpace(key)) {
+      return false;
+    }
+
+    map_word = value->map_word();
+    if (map_word.IsForwardingAddress()) {
+      value = map_word.ToForwardingAddress();
+    } else if (heap->InNewSpace(value)) {
+      return false;
+    }
+
+    *slot_out = Ephemeron{key, value};
+    return true;
+  };
+
+  weak_objects_->current_ephemerons.Update(ephemeron_updater);
+  weak_objects_->next_ephemerons.Update(ephemeron_updater);
+  weak_objects_->discovered_ephemerons.Update(ephemeron_updater);
 }
 
 void IncrementalMarking::UpdateMarkedBytesAfterScavenge(
