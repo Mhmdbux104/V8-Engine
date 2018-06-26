@@ -273,8 +273,7 @@ int Deserializer<AllocatorT>::MaybeReplaceWithDeserializeLazy(int builtin_id) {
 template <class AllocatorT>
 HeapObject* Deserializer<AllocatorT>::GetBackReferencedObject(int space) {
   HeapObject* obj;
-  SerializerReference back_reference =
-      SerializerReference::FromBitfield(source_.GetInt());
+  SerializerReference back_reference(space, source_.GetInt(), source_.GetInt());
 
   switch (space) {
     case LO_SPACE:
