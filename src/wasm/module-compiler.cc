@@ -377,20 +377,23 @@ wasm::WasmCode* LazyCompileFunction(Isolate* isolate,
   DCHECK(!native_module->has_code(static_cast<uint32_t>(func_index)));
 
   compilation_timer.Start();
+
+  ModuleEnv* module_env = native_module->compilation_state()->module_env();
   // TODO(wasm): Refactor this to only get the name if it is really needed for
   // tracing / debugging.
   std::string func_name;
   {
-    WasmName name = Vector<const char>::cast(
-        native_module->module_object()->GetRawFunctionName(func_index));
+    ModuleWireBytes wire_bytes(native_module->wire_bytes());
+    WireBytesRef name_ref =
+        module_env->module->LookupName(wire_bytes, func_index);
+    WasmName name = wire_bytes.GetName(name_ref);
+
     // Copy to std::string, because the underlying string object might move on
     // the heap.
-    func_name.assign(name.start(), static_cast<size_t>(name.length()));
+    func_name.assign(name.start(), name.size());
   }
 
   TRACE_LAZY("Compiling function '%s' (#%d).\n", func_name.c_str(), func_index);
-
-  ModuleEnv* module_env = native_module->compilation_state()->module_env();
 
   const uint8_t* module_start = native_module->wire_bytes().start();
 
