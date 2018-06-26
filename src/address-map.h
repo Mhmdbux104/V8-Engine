@@ -70,48 +70,69 @@ class RootIndexMap {
 };
 
 class SerializerReference {
- public:
-  SerializerReference() : bitfield_(Special(kInvalidValue)) {}
+ private:
+  enum SpecialValueType {
+    kSpecialValue,
+    kAttachedReference,
+    kOffHeapBackingStore,
+    kBuiltinReference,
+  };
 
-  static SerializerReference FromBitfield(uint32_t bitfield) {
-    return SerializerReference(bitfield);
-  }
+  static const int kSpecialValueSpace = LAST_SPACE + 1;
+  static const int kInvalidValue = 0;
+  static const int kDummyValue = 1;
+
+  SerializerReference(SpecialValueType type, uint32_t value)
+      : bitfield_(SpaceBits::encode(kSpecialValueSpace) |
+                  SpecialValueTypeBits::encode(type)),
+        value_(value) {}
+
+ public:
+  SerializerReference() : SerializerReference(kSpecialValue, kInvalidValue) {}
+
+  SerializerReference(uint32_t space, uint32_t chunk_index,
+                      uint32_t chunk_offset)
+      : bitfield_(SpaceBits::encode(space) |
+                  ChunkIndexBits::encode(chunk_index)),
+        value_(chunk_offset) {}
 
   static SerializerReference BackReference(AllocationSpace space,
                                            uint32_t chunk_index,
                                            uint32_t chunk_offset) {
     DCHECK(IsAligned(chunk_offset, kObjectAlignment));
-    DCHECK_NE(LO_SPACE, space);
-    return SerializerReference(
-        SpaceBits::encode(space) | ChunkIndexBits::encode(chunk_index) |
-        ChunkOffsetBits::encode(chunk_offset >> kObjectAlignmentBits));
+    DCHECK_LT(space, LO_SPACE);
+    return SerializerReference(space, chunk_index, chunk_offset);
   }
 
   static SerializerReference MapReference(uint32_t index) {
-    return SerializerReference(SpaceBits::encode(MAP_SPACE) |
-                               ValueIndexBits::encode(index));
+    return SerializerReference(MAP_SPACE, 0, index);
   }
 
   static SerializerReference OffHeapBackingStoreReference(uint32_t index) {
-    return SerializerReference(SpaceBits::encode(kExternalSpace) |
-                               ValueIndexBits::encode(index));
+    return SerializerReference(kOffHeapBackingStore, index);
   }
 
   static SerializerReference LargeObjectReference(uint32_t index) {
-    return SerializerReference(SpaceBits::encode(LO_SPACE) |
-                               ValueIndexBits::encode(index));
+    return SerializerReference(LO_SPACE, 0, index);
   }
 
   static SerializerReference AttachedReference(uint32_t index) {
-    return SerializerReference(SpaceBits::encode(kAttachedReferenceSpace) |
-                               ValueIndexBits::encode(index));
+    return SerializerReference(kAttachedReference, index);
+  }
+
+  static SerializerReference BuiltinReference(uint32_t index) {
+    return SerializerReference(kBuiltinReference, index);
   }
 
   static SerializerReference DummyReference() {
-    return SerializerReference(Special(kDummyValue));
+    return SerializerReference(kSpecialValue, kDummyValue);
   }
 
-  bool is_valid() const { return bitfield_ != Special(kInvalidValue); }
+  bool is_valid() const {
+    return SpaceBits::decode(bitfield_) != kSpecialValueSpace ||
+           SpecialValueTypeBits::decode(bitfield_) != kSpecialValue ||
+           value_ != kInvalidValue;
+  }
 
   bool is_back_reference() const {
     return SpaceBits::decode(bitfield_) <= LAST_SPACE;
@@ -124,26 +145,7 @@ class SerializerReference {
 
   uint32_t chunk_offset() const {
     DCHECK(is_back_reference());
-    return ChunkOffsetBits::decode(bitfield_) << kObjectAlignmentBits;
-  }
-
-  uint32_t map_index() const {
-    DCHECK(is_back_reference());
-    return ValueIndexBits::decode(bitfield_);
-  }
-
-  bool is_off_heap_backing_store_reference() const {
-    return SpaceBits::decode(bitfield_) == kExternalSpace;
-  }
-
-  uint32_t off_heap_backing_store_index() const {
-    DCHECK(is_off_heap_backing_store_reference());
-    return ValueIndexBits::decode(bitfield_);
-  }
-
-  uint32_t large_object_index() const {
-    DCHECK(is_back_reference());
-    return ValueIndexBits::decode(bitfield_);
+    return value_;
   }
 
   uint32_t chunk_index() const {
@@ -151,83 +153,85 @@ class SerializerReference {
     return ChunkIndexBits::decode(bitfield_);
   }
 
-  uint32_t back_reference() const {
-    DCHECK(is_back_reference());
-    return bitfield_ & (ChunkOffsetBits::kMask | ChunkIndexBits::kMask);
+  uint32_t map_index() const {
+    DCHECK_EQ(MAP_SPACE, SpaceBits::decode(bitfield_));
+    return value_;
+  }
+
+  bool is_off_heap_backing_store_reference() const {
+    return SpaceBits::decode(bitfield_) == kSpecialValueSpace &&
+           SpecialValueTypeBits::decode(bitfield_) == kOffHeapBackingStore;
+  }
+
+  uint32_t off_heap_backing_store_index() const {
+    DCHECK(is_off_heap_backing_store_reference());
+    return value_;
+  }
+
+  uint32_t large_object_index() const {
+    DCHECK_EQ(LO_SPACE, SpaceBits::decode(bitfield_));
+    return value_;
   }
 
   bool is_attached_reference() const {
-    return SpaceBits::decode(bitfield_) == kAttachedReferenceSpace;
+    return SpaceBits::decode(bitfield_) == kSpecialValueSpace &&
+           SpecialValueTypeBits::decode(bitfield_) == kAttachedReference;
   }
 
-  int attached_reference_index() const {
+  uint32_t attached_reference_index() const {
     DCHECK(is_attached_reference());
-    return ValueIndexBits::decode(bitfield_);
+    return value_;
+  }
+
+  bool is_builtin_reference() const {
+    return SpaceBits::decode(bitfield_) == kSpecialValueSpace &&
+           SpecialValueTypeBits::decode(bitfield_) == kBuiltinReference;
+  }
+
+  uint32_t builtin_offset() const {
+    DCHECK(is_builtin_reference());
+    return value_;
   }
 
  private:
-  explicit SerializerReference(uint32_t bitfield) : bitfield_(bitfield) {}
-
-  inline static uint32_t Special(int value) {
-    return SpaceBits::encode(kSpecialValueSpace) |
-           ValueIndexBits::encode(value);
-  }
-
-  // We use the 32-bit bitfield to encode either a back reference, a special
-  // value, or an attached reference index.
-  // Back reference:
-  //   [ Space index             ] [ Chunk index ] [ Chunk offset ]
-  //   [ LO_SPACE                ] [ large object index           ]
-  // Special value
-  //   [ kSpecialValueSpace      ] [ Special value index          ]
-  // Attached reference
-  //   [ kAttachedReferenceSpace ] [ Attached reference index     ]
-  // External
-  //   [ kExternalSpace          ] [ External reference index     ]
-
-  static const int kChunkOffsetSize = kPageSizeBits - kObjectAlignmentBits;
-  static const int kChunkIndexSize = 32 - kChunkOffsetSize - kSpaceTagSize;
-  static const int kValueIndexSize = kChunkOffsetSize + kChunkIndexSize;
-
-  static const int kSpecialValueSpace = LAST_SPACE + 1;
-  static const int kAttachedReferenceSpace = kSpecialValueSpace + 1;
-  static const int kExternalSpace = kAttachedReferenceSpace + 1;
-  STATIC_ASSERT(kExternalSpace < (1 << kSpaceTagSize));
-
-  static const int kInvalidValue = 0;
-  static const int kDummyValue = 1;
-
-  // The chunk offset can also be used to encode the index of special values.
-  class ChunkOffsetBits : public BitField<uint32_t, 0, kChunkOffsetSize> {};
+  class SpaceBits : public BitField<int, 0, kSpaceTagSize> {};
   class ChunkIndexBits
-      : public BitField<uint32_t, ChunkOffsetBits::kNext, kChunkIndexSize> {};
-  class ValueIndexBits : public BitField<uint32_t, 0, kValueIndexSize> {};
-  STATIC_ASSERT(ChunkIndexBits::kNext == ValueIndexBits::kNext);
-  class SpaceBits : public BitField<int, kValueIndexSize, kSpaceTagSize> {};
-  STATIC_ASSERT(SpaceBits::kNext == 32);
+      : public BitField<uint32_t, SpaceBits::kNext, 32 - kSpaceTagSize> {};
+  class SpecialValueTypeBits
+      : public BitField<SpecialValueType, SpaceBits::kNext,
+                        32 - kSpaceTagSize> {};
 
+  // We use two fields to store a reference.
+  // In case of a normal back reference, the bitfield_ stores the space and
+  // the chunk index. In case of special references, it uses a special value
+  // for space and stores the special value type.
   uint32_t bitfield_;
+  // value_ stores either chunk offset or special value.
+  uint32_t value_;
 
   friend class SerializerReferenceMap;
 };
 
-// Mapping objects to their location after deserialization.
-// This is used during building, but not at runtime by V8.
-class SerializerReferenceMap {
+class SerializerReferenceMap
+    : public base::TemplateHashMapImpl<uintptr_t, SerializerReference,
+                                       base::KeyEqualityMatcher<intptr_t>,
+                                       base::DefaultAllocationPolicy> {
  public:
-  SerializerReferenceMap()
-      : no_allocation_(), map_(), attached_reference_index_(0) {}
+  typedef base::TemplateHashMapEntry<uintptr_t, SerializerReference> Entry;
 
-  SerializerReference Lookup(void* obj) {
-    Maybe<uint32_t> maybe_index = map_.Get(obj);
-    return maybe_index.IsJust() ? SerializerReference(maybe_index.FromJust())
-                                : SerializerReference();
+  SerializerReferenceMap() : no_allocation_(), attached_reference_index_(0) {}
+
+  SerializerReference LookupReference(void* value) const {
+    uintptr_t key = Key(value);
+    Entry* entry = Lookup(key, Hash(key));
+    if (entry == nullptr) return SerializerReference();
+    return entry->value;
   }
 
   void Add(void* obj, SerializerReference b) {
     DCHECK(b.is_valid());
-    DCHECK(map_.Get(obj).IsNothing());
-    map_.Set(obj, b.bitfield_);
+    DCHECK(!LookupReference(obj).is_valid());
+    Set(obj, b);
   }
 
   SerializerReference AddAttachedReference(HeapObject* attached_reference) {
@@ -238,8 +242,18 @@ class SerializerReferenceMap {
   }
 
  private:
+  inline void Set(void* value, SerializerReference reference) {
+    uintptr_t key = Key(value);
+    LookupOrInsert(key, Hash(key))->value = reference;
+  }
+
+  static inline uintptr_t Key(void* value) {
+    return reinterpret_cast<uintptr_t>(value);
+  }
+
+  static uint32_t Hash(uintptr_t key) { return static_cast<uint32_t>(key); }
+
   DisallowHeapAllocation no_allocation_;
-  PointerToIndexHashMap<void*> map_;
   int attached_reference_index_;
   DISALLOW_COPY_AND_ASSIGN(SerializerReferenceMap);
 };
