@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc8f6e0d_9f6e1eb7",
+        "filename": "src/inspector/injected-script-source.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-06-26T16:25:26Z",
+      "side": 1,
+      "message": "should it be not nullable?",
+      "range": {
+        "startLine": 1046,
+        "startChar": 15,
+        "endLine": 1046,
+        "endChar": 16
+      },
+      "revId": "7c6130c37a2b44a6ab2229560b6a3ed1fbda58bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d2a1b00_2937b8a8",
+        "filename": "src/inspector/v8-injected-script-host.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-06-26T16:25:26Z",
+      "side": 1,
+      "message": "please update frontend side as well: https://cs.chromium.org/chromium/src/third_party/blink/renderer/devtools/front_end/console/ConsoleViewMessage.js?rcl\u003d2a89042961176ba73604eff836bedd5d8635a900\u0026l\u003d526",
+      "range": {
+        "startLine": 219,
+        "startChar": 63,
+        "endLine": 219,
+        "endChar": 74
+      },
+      "revId": "7c6130c37a2b44a6ab2229560b6a3ed1fbda58bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
