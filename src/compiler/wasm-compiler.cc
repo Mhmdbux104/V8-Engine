@@ -5031,9 +5031,8 @@ SourcePositionTable* TurbofanWasmCompilationUnit::BuildGraphForWasmFunction(
       new (mcgraph_->zone()) SourcePositionTable(mcgraph_->graph());
   WasmGraphBuilder builder(wasm_unit_->env_, mcgraph_->zone(), mcgraph_,
                            wasm_unit_->func_body_.sig, source_position_table);
-  graph_construction_result_ =
-      wasm::BuildTFGraph(wasm_unit_->isolate_->allocator(), &builder,
-                         wasm_unit_->func_body_, node_origins);
+  graph_construction_result_ = wasm::BuildTFGraph(
+      wasm_unit_->allocator(), &builder, wasm_unit_->func_body_, node_origins);
   if (graph_construction_result_.failed()) {
     if (FLAG_trace_wasm_compiler) {
       StdoutStream{} << "Compilation failed: "
@@ -5054,7 +5053,7 @@ SourcePositionTable* TurbofanWasmCompilationUnit::BuildGraphForWasmFunction(
 
   if (wasm_unit_->func_index_ >= FLAG_trace_wasm_ast_start &&
       wasm_unit_->func_index_ < FLAG_trace_wasm_ast_end) {
-    PrintRawWasmCode(wasm_unit_->isolate_->allocator(), wasm_unit_->func_body_,
+    PrintRawWasmCode(wasm_unit_->allocator(), wasm_unit_->func_body_,
                      wasm_unit_->env_->module, wasm::kPrintLocals);
   }
   if (FLAG_trace_wasm_decode_time) {
@@ -5091,7 +5090,7 @@ void TurbofanWasmCompilationUnit::ExecuteCompilation() {
 
   // Scope for the {graph_zone}.
   {
-    Zone graph_zone(wasm_unit_->isolate_->allocator(), ZONE_NAME);
+    Zone graph_zone(wasm_unit_->allocator(), ZONE_NAME);
     mcgraph_ = new (&graph_zone)
         MachineGraph(new (&graph_zone) Graph(&graph_zone),
                      new (&graph_zone) CommonOperatorBuilder(&graph_zone),
@@ -5100,8 +5099,7 @@ void TurbofanWasmCompilationUnit::ExecuteCompilation() {
                          InstructionSelector::SupportedMachineOperatorFlags(),
                          InstructionSelector::AlignmentRequirements()));
 
-    compilation_zone_.reset(
-        new Zone(wasm_unit_->isolate_->allocator(), ZONE_NAME));
+    compilation_zone_.reset(new Zone(wasm_unit_->allocator(), ZONE_NAME));
 
     info_.reset(new OptimizedCompilationInfo(
         GetDebugName(compilation_zone_.get(), wasm_unit_->func_name_,
@@ -5139,7 +5137,7 @@ void TurbofanWasmCompilationUnit::ExecuteCompilation() {
     }
 
     job_.reset(Pipeline::NewWasmCompilationJob(
-        info_.get(), wasm_unit_->isolate_, mcgraph_, call_descriptor,
+        wasm_unit_->allocator_, info_.get(), nullptr, mcgraph_, call_descriptor,
         source_positions, node_origins, &wasm_compilation_data_,
         wasm_unit_->func_body_,
         const_cast<wasm::WasmModule*>(wasm_unit_->env_->module),
@@ -5193,7 +5191,7 @@ wasm::WasmCode* TurbofanWasmCompilationUnit::FinishCompilation(
     codegen_timer.Start();
   }
 
-  if (job_->FinalizeJob(wasm_unit_->isolate_) != CompilationJob::SUCCEEDED) {
+  if (job_->FinalizeJob(nullptr) != CompilationJob::SUCCEEDED) {
     return nullptr;
   }
 

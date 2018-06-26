@@ -224,16 +224,25 @@ CompilationJob::Status OptimizedCompilationJob::ExecuteJob() {
 }
 
 CompilationJob::Status OptimizedCompilationJob::FinalizeJob(Isolate* isolate) {
-  DCHECK(ThreadId::Current().Equals(isolate->thread_id()));
   DisallowCodeDependencyChange no_dependency_change;
-  DisallowJavascriptExecution no_js(isolate);
   CHECK(!compilation_info()->dependencies() ||
         !compilation_info()->dependencies()->HasAborted());
 
-  // Delegate to the underlying implementation.
-  DCHECK_EQ(state(), State::kReadyToFinalize);
-  ScopedTimer t(&time_taken_to_finalize_);
-  return UpdateState(FinalizeJobImpl(isolate), State::kSucceeded);
+  if (isolate) {
+    DCHECK(ThreadId::Current().Equals(isolate->thread_id()));
+    DisallowJavascriptExecution no_js(isolate);
+
+    // Delegate to the underlying implementation.
+    DCHECK_EQ(state(), State::kReadyToFinalize);
+    ScopedTimer t(&time_taken_to_finalize_);
+    return UpdateState(FinalizeJobImpl(isolate), State::kSucceeded);
+  } else {
+    // No isolate (e.g. WASM job finished).
+    // Delegate to the underlying implementation.
+    DCHECK_EQ(state(), State::kReadyToFinalize);
+    ScopedTimer t(&time_taken_to_finalize_);
+    return UpdateState(FinalizeJobImpl(nullptr), State::kSucceeded);
+  }
 }
 
 CompilationJob::Status OptimizedCompilationJob::RetryOptimization(

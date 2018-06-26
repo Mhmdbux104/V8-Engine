@@ -39,12 +39,15 @@ class CodeGenerator::JumpTable final : public ZoneObject {
 };
 
 Assembler::Options AssemblerOptions(Isolate* isolate, Code::Kind kind) {
-  Assembler::Options options = Assembler::DefaultOptions(isolate);
   if (kind == Code::JS_TO_WASM_FUNCTION || kind == Code::WASM_FUNCTION) {
+    // WASM code path does not have an isolate.
+    Assembler::Options options;
     options.record_reloc_info_for_serialization = true;
     options.enable_root_array_delta_access = false;
+    return options;
   }
-  return options;
+  CHECK_NOT_NULL(isolate);
+  return Assembler::DefaultOptions(isolate);
 }
 
 CodeGenerator::CodeGenerator(Zone* codegen_zone, Frame* frame, Linkage* linkage,
