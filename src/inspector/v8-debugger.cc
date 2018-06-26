@@ -42,23 +42,25 @@ v8::MaybeLocal<v8::Array> collectionsEntries(v8::Local<v8::Context> context,
   for (uint32_t i = 0; i < entries->Length(); i += isKeyValue ? 2 : 1) {
     v8::Local<v8::Value> item;
     if (!entries->Get(context, i).ToLocal(&item)) continue;
-    v8::Local<v8::Value> value;
-    if (isKeyValue && !entries->Get(context, i + 1).ToLocal(&value)) continue;
-    v8::Local<v8::Object> wrapper = v8::Object::New(isolate);
-    if (!wrapper->SetPrototype(context, v8::Null(isolate)).FromMaybe(false))
-      continue;
-    createDataProperty(
-        context, wrapper,
-        toV8StringInternalized(isolate, isKeyValue ? "key" : "value"), item);
     if (isKeyValue) {
+      v8::Local<v8::Value> value;
+      if (!entries->Get(context, i + 1).ToLocal(&value)) continue;
+      v8::Local<v8::Object> wrapper = v8::Object::New(isolate);
+      if (!wrapper->SetPrototype(context, v8::Null(isolate)).FromMaybe(false))
+        continue;
+      createDataProperty(context, wrapper,
+                         toV8StringInternalized(isolate, "key"), item);
       createDataProperty(context, wrapper,
                          toV8StringInternalized(isolate, "value"), value);
+      createDataProperty(context, wrappedEntries, wrappedEntries->Length(),
+                         wrapper);
+    } else {
+      createDataProperty(context, wrappedEntries, wrappedEntries->Length(),
+                         item);
     }
-    createDataProperty(context, wrappedEntries, wrappedEntries->Length(),
-                       wrapper);
   }
-  if (!markArrayEntriesAsInternal(context, wrappedEntries,
-                                  V8InternalValueType::kEntry)) {
+  if (isKeyValue && !markArrayEntriesAsInternal(context, wrappedEntries,
+                                                V8InternalValueType::kEntry)) {
     return v8::MaybeLocal<v8::Array>();
   }
   return wrappedEntries;
