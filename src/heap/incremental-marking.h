@@ -327,6 +327,19 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
     heap_->SetIsMarkingFlag(s >= MARKING);
   }
 
+  template <typename T>
+  T* ForwardingAddress(T* heap_obj) {
+    MapWord map_word = heap_obj->map_word();
+
+    if (map_word.IsForwardingAddress()) {
+      return T::cast(map_word.ToForwardingAddress());
+    } else if (heap_->InNewSpace(heap_obj)) {
+      return nullptr;
+    } else {
+      return heap_obj;
+    }
+  }
+
   Heap* const heap_;
   MarkCompactCollector::MarkingWorklist* const marking_worklist_;
   WeakObjects* weak_objects_;
