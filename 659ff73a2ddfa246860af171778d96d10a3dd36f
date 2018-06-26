@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4f1456e_ba42367b",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3242,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-26T14:58:36Z",
+      "side": 1,
+      "message": "Can\u0027t we type the return value to TNode\u003cCollectionType\u003e ?",
+      "revId": "659ff73a2ddfa246860af171778d96d10a3dd36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96797c56_dfb7cfd7",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3249,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-26T14:58:36Z",
+      "side": 1,
+      "message": "This is a bit different from how it works in other objects. Usually the k*Offset constants include the kHeaderSize. I think for consistency we should do the same here.",
+      "revId": "659ff73a2ddfa246860af171778d96d10a3dd36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7df07cf5_15f65d9a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3273,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-26T14:58:36Z",
+      "side": 1,
+      "message": "nit: ... \u003d TimesPointerSize(...);",
+      "revId": "659ff73a2ddfa246860af171778d96d10a3dd36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c06fa9f6_8a8e12a2",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-26T14:58:36Z",
+      "side": 1,
+      "message": "helper-lambda, so javascripty :).\nHow about adding an StoreObjectByte(...) helper on CodeStubAssembler, a static helper on CollectionType and do the HeapObjectTag removal in there.\n\n...\nStoreObjectByteNoWriteBarrier(table, CollectionType::GetByteOffset(byte),\n ...);",
+      "revId": "659ff73a2ddfa246860af171778d96d10a3dd36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
