@@ -64,6 +64,10 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
   Response getStackTrace(
       std::unique_ptr<protocol::Runtime::StackTraceId> inStackTraceId,
       std::unique_ptr<protocol::Runtime::StackTrace>* outStackTrace) override;
+  Response getPendingStackTraces(
+      double pendingTime,
+      std::unique_ptr<protocol::Array<protocol::Runtime::StackTrace>>*
+          stackTraces) override;
   Response searchInContent(
       const String16& scriptId, const String16& query,
       Maybe<bool> optionalCaseSensitive, Maybe<bool> optionalIsRegex,

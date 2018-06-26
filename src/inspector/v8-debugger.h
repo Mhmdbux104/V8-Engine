@@ -132,6 +132,9 @@ class V8Debugger : public v8::debug::DebugDelegate,
       const String16& serializedDebuggerId);
   std::shared_ptr<AsyncStackTrace> stackTraceFor(int contextGroupId,
                                                  const V8StackTraceId& id);
+  void pendingStackTraces(
+      double pendingTime,
+      std::vector<std::shared_ptr<AsyncStackTrace>>* stacks);
 
  private:
   void clearContinueToLocation();
@@ -206,6 +209,9 @@ class V8Debugger : public v8::debug::DebugDelegate,
       protocol::HashMap<void*, std::weak_ptr<AsyncStackTrace>>;
   AsyncTaskToStackTrace m_asyncTaskStacks;
   protocol::HashSet<void*> m_recurringTasks;
+
+  using AsyncTaskToScheduledTime = protocol::HashMap<void*, double>;
+  AsyncTaskToScheduledTime m_asyncTaskToScheduledTime;
 
   int m_maxAsyncCallStacks;
   int m_maxAsyncCallStackDepth;

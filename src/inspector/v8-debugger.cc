@@ -860,6 +860,18 @@ std::shared_ptr<AsyncStackTrace> V8Debugger::stackTraceFor(
   return it->second.lock();
 }
 
+void V8Debugger::pendingStackTraces(
+    double pendingTime, std::vector<std::shared_ptr<AsyncStackTrace>>* stacks) {
+  double before = m_inspector->client()->currentTimeMS() - pendingTime;
+  for (const auto& task_with_time : m_asyncTaskToScheduledTime) {
+    if (task_with_time.second > before) continue;
+    auto it = m_asyncTaskStacks.find(task_with_time.first);
+    if (it != m_asyncTaskStacks.end() && !it->second.expired()) {
+      stacks->emplace_back(it->second);
+    }
+  }
+}
+
 V8StackTraceId V8Debugger::storeCurrentStackTrace(
     const StringView& description) {
   if (!m_maxAsyncCallStackDepth) return V8StackTraceId();
@@ -959,6 +971,7 @@ void V8Debugger::asyncTaskScheduledForStack(const String16& taskName,
     m_allAsyncStacks.push_back(std::move(asyncStack));
     ++m_asyncStacksCount;
     collectOldAsyncStacksIfNeeded();
+    m_asyncTaskToScheduledTime[task] = m_inspector->client()->currentTimeMS();
   }
 }
 
@@ -966,6 +979,7 @@ void V8Debugger::asyncTaskCanceledForStack(void* task) {
   if (!m_maxAsyncCallStackDepth) return;
   m_asyncTaskStacks.erase(task);
   m_recurringTasks.erase(task);
+  m_asyncTaskToScheduledTime.erase(task);
 }
 
 void V8Debugger::asyncTaskStartedForStack(void* task) {
@@ -978,6 +992,7 @@ void V8Debugger::asyncTaskStartedForStack(void* task) {
   //   <-- async stack requested here -->
   // - asyncTaskFinished
   m_currentTasks.push_back(task);
+  m_asyncTaskToScheduledTime.erase(task);
   AsyncTaskToStackTrace::iterator stackIt = m_asyncTaskStacks.find(task);
   if (stackIt != m_asyncTaskStacks.end() && !stackIt->second.expired()) {
     std::shared_ptr<AsyncStackTrace> stack(stackIt->second);
@@ -1001,6 +1016,8 @@ void V8Debugger::asyncTaskFinishedForStack(void* task) {
 
   if (m_recurringTasks.find(task) == m_recurringTasks.end()) {
     asyncTaskCanceledForStack(task);
+  } else {
+    m_asyncTaskToScheduledTime[task] = m_inspector->client()->currentTimeMS();
   }
 }
 
