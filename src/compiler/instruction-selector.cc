@@ -2893,6 +2893,17 @@ FrameStateDescriptor* InstructionSelector::GetFrameStateDescriptor(
 }
 
 // static
+bool InstructionSelector::TryMatchIdentity(const uint8_t* shuffle,
+                                           bool* is_src1) {
+  uint8_t first = shuffle[0];
+  if (first % kSimd128Size != 0) return false;
+  for (int i = 1; i < kSimd128Size; ++i)
+    if (shuffle[i] != shuffle[i - 1] + 1) return false;
+  *is_src1 = (first == 0);
+  return true;
+}
+
+// static
 bool InstructionSelector::TryMatch32x4Shuffle(const uint8_t* shuffle,
                                               uint8_t* shuffle32x4) {
   for (int i = 0; i < 4; ++i) {
