@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d6e04cb_b3d783e7",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-26T10:12:30Z",
+      "side": 1,
+      "message": "Please add STATIC_ASSERT that the offsets of PretenureDataOffset and PretenureCreateCount are exactly between PretenureCreateCount and  AllocationSite::kSizeWithWeakNext (without any holes).",
+      "range": {
+        "startLine": 174,
+        "startChar": 20,
+        "endLine": 174,
+        "endChar": 64
+      },
+      "revId": "388909a6e6a3eaee1b4e1e43755d4aa21301d27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
