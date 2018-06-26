@@ -16,6 +16,177 @@
       "revId": "a9c84e98e8f60d6d8151f04f0aa63763d85e90e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a82b359_61fdb57e",
+        "filename": "src/arm/constants-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-26T07:03:11Z",
+      "side": 1,
+      "message": "That\u0027s awesome. Could you please add a short explanation that this value was chosen s.t. the first root (roots_[0]) is still reachable through a single root-relative load?",
+      "parentUuid": "05aa8940_fdc56c92",
+      "revId": "a9c84e98e8f60d6d8151f04f0aa63763d85e90e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a1f072b_17b9e413",
+        "filename": "src/arm64/constants-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-26T07:03:11Z",
+      "side": 1,
+      "message": "Is this chosen deliberately or something arbitrary? If the latter, please add a TODO to chose the optimal value.",
+      "revId": "a9c84e98e8f60d6d8151f04f0aa63763d85e90e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d6737a5_a3df87bf",
+        "filename": "src/compiler/instruction-selector-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-26T07:03:11Z",
+      "side": 1,
+      "message": "Is this a leftover / could it move to the -x64 cc file?",
+      "revId": "a9c84e98e8f60d6d8151f04f0aa63763d85e90e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d227fde8_17c676a3",
+        "filename": "src/ia32/constants-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-26T07:03:11Z",
+      "side": 1,
+      "message": "Nit: short comment that this exists despite there not being a root register on ia32 for consistency across platforms.",
+      "revId": "a9c84e98e8f60d6d8151f04f0aa63763d85e90e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e03314a5_7c9bac54",
+        "filename": "src/ia32/macro-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-26T07:03:11Z",
+      "side": 1,
+      "message": "If this moves into the V8_EMBEDDED_BUILTINS ifdef, it can be removed here.",
+      "revId": "a9c84e98e8f60d6d8151f04f0aa63763d85e90e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "457a51b7_2bb1e7b8",
+        "filename": "src/mips/constants-mips.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-26T07:03:11Z",
+      "side": 1,
+      "message": "Same here (todo).",
+      "revId": "a9c84e98e8f60d6d8151f04f0aa63763d85e90e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c616c3a2_cfa10541",
+        "filename": "src/ppc/constants-ppc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-26T07:03:11Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "a9c84e98e8f60d6d8151f04f0aa63763d85e90e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "076e6f99_19706f73",
+        "filename": "src/turbo-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-26T07:03:11Z",
+      "side": 1,
+      "message": "Wdyt about inlining this and LoadBuiltin into their only use-sites above?",
+      "revId": "a9c84e98e8f60d6d8151f04f0aa63763d85e90e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93b81432_4445c3ea",
+        "filename": "src/turbo-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-26T07:03:11Z",
+      "side": 1,
+      "message": "Let\u0027s keep these within the V8_EMBEDDED_BUILTINS ifdef as long as they\u0027re not needed elsewhere. Afaict only RootRegisterOffset and RootRegisterOffsetForExternalReference are needed outside the ifdef?",
+      "revId": "a9c84e98e8f60d6d8151f04f0aa63763d85e90e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c894675_8d29265f",
+        "filename": "src/x64/constants-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-26T07:03:11Z",
+      "side": 1,
+      "message": "Same here, please comment. Why 1024?",
+      "revId": "a9c84e98e8f60d6d8151f04f0aa63763d85e90e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
