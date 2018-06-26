@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b7dbe90_61d1af32",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-06-26T06:33:55Z",
+      "side": 1,
+      "message": "This doesn\u0027t match the bug that\u0027s referenced in CL description.",
+      "range": {
+        "startLine": 300,
+        "startChar": 8,
+        "endLine": 300,
+        "endChar": 15
+      },
+      "revId": "b8626ca445554b8376b5a01f651b70cb8c01b7dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
