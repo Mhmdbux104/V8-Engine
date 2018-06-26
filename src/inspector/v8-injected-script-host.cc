@@ -215,8 +215,12 @@ void V8InjectedScriptHost::subtypeCallback(
     info.GetReturnValue().Set(toV8StringInternalized(isolate, "weakset"));
     return;
   }
-  if (value->IsMapIterator() || value->IsSetIterator()) {
-    info.GetReturnValue().Set(toV8StringInternalized(isolate, "iterator"));
+  if (value->IsMapIterator()) {
+    info.GetReturnValue().Set(toV8StringInternalized(isolate, "mapiterator"));
+    return;
+  }
+  if (value->IsSetIterator()) {
+    info.GetReturnValue().Set(toV8StringInternalized(isolate, "setiterator"));
     return;
   }
   if (value->IsGeneratorObject()) {

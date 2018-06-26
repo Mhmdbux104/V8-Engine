@@ -183,9 +183,7 @@ expression: it = new Map([[1,2],[3,4]]).entries(); it.next(); it
 }
 expression: it = new Map([[1,2],[3,4]]).keys(); it.next(); it
 [
-    [0] : {
-        value : 3
-    }
+    [0] : 3
 ]
 {
     id : <messageId>
@@ -197,11 +195,9 @@ expression: it = new Map([[1,2],[3,4]]).keys(); it.next(); it
                 isOwn : true
                 name : 0
                 value : {
-                    className : Object
                     description : 3
-                    objectId : <objectId>
-                    subtype : internal#entry
-                    type : object
+                    type : number
+                    value : 3
                 }
                 writable : true
             }
@@ -222,9 +218,7 @@ expression: it = new Map([[1,2],[3,4]]).keys(); it.next(); it
 }
 expression: it = new Map([[1,2],[3,4]]).values(); it.next(); it
 [
-    [0] : {
-        value : 4
-    }
+    [0] : 4
 ]
 {
     id : <messageId>
@@ -236,11 +230,9 @@ expression: it = new Map([[1,2],[3,4]]).values(); it.next(); it
                 isOwn : true
                 name : 0
                 value : {
-                    className : Object
                     description : 4
-                    objectId : <objectId>
-                    subtype : internal#entry
-                    type : object
+                    type : number
+                    value : 4
                 }
                 writable : true
             }
@@ -285,12 +277,8 @@ expression: it = new Map([[1,2],[3,4]]).entries(); it.next(); it.next(); it
 Running test: sets
 expression: new Set([1,2])
 [
-    [0] : {
-        value : 1
-    }
-    [1] : {
-        value : 2
-    }
+    [0] : 1
+    [1] : 2
 ]
 {
     id : <messageId>
@@ -302,11 +290,9 @@ expression: new Set([1,2])
                 isOwn : true
                 name : 0
                 value : {
-                    className : Object
                     description : 1
-                    objectId : <objectId>
-                    subtype : internal#entry
-                    type : object
+                    type : number
+                    value : 1
                 }
                 writable : true
             }
@@ -316,11 +302,9 @@ expression: new Set([1,2])
                 isOwn : true
                 name : 1
                 value : {
-                    className : Object
                     description : 2
-                    objectId : <objectId>
-                    subtype : internal#entry
-                    type : object
+                    type : number
+                    value : 2
                 }
                 writable : true
             }
@@ -365,12 +349,8 @@ expression: new Set()
 Running test: setIterators
 expression: new Set([1,2]).values()
 [
-    [0] : {
-        value : 1
-    }
-    [1] : {
-        value : 2
-    }
+    [0] : 1
+    [1] : 2
 ]
 {
     id : <messageId>
@@ -382,11 +362,9 @@ expression: new Set([1,2]).values()
                 isOwn : true
                 name : 0
                 value : {
-                    className : Object
                     description : 1
-                    objectId : <objectId>
-                    subtype : internal#entry
-                    type : object
+                    type : number
+                    value : 1
                 }
                 writable : true
             }
@@ -396,11 +374,9 @@ expression: new Set([1,2]).values()
                 isOwn : true
                 name : 1
                 value : {
-                    className : Object
                     description : 2
-                    objectId : <objectId>
-                    subtype : internal#entry
-                    type : object
+                    type : number
+                    value : 2
                 }
                 writable : true
             }
@@ -421,9 +397,7 @@ expression: new Set([1,2]).values()
 }
 expression: it = new Set([1,2]).values(); it.next(); it
 [
-    [0] : {
-        value : 2
-    }
+    [0] : 2
 ]
 {
     id : <messageId>
@@ -435,11 +409,9 @@ expression: it = new Set([1,2]).values(); it.next(); it
                 isOwn : true
                 name : 0
                 value : {
-                    className : Object
                     description : 2
-                    objectId : <objectId>
-                    subtype : internal#entry
-                    type : object
+                    type : number
+                    value : 2
                 }
                 writable : true
             }
@@ -460,9 +432,7 @@ expression: it = new Set([1,2]).values(); it.next(); it
 }
 expression: it = new Set([1,2]).keys(); it.next(); it
 [
-    [0] : {
-        value : 2
-    }
+    [0] : 2
 ]
 {
     id : <messageId>
@@ -474,11 +444,9 @@ expression: it = new Set([1,2]).keys(); it.next(); it
                 isOwn : true
                 name : 0
                 value : {
-                    className : Object
                     description : 2
-                    objectId : <objectId>
-                    subtype : internal#entry
-                    type : object
+                    type : number
+                    value : 2
                 }
                 writable : true
             }
@@ -499,9 +467,7 @@ expression: it = new Set([1,2]).keys(); it.next(); it
 }
 expression: it = new Set([1,2]).entries(); it.next(); it
 [
-    [0] : {
-        value : 2
-    }
+    [0] : 2
 ]
 {
     id : <messageId>
@@ -513,11 +479,9 @@ expression: it = new Set([1,2]).entries(); it.next(); it
                 isOwn : true
                 name : 0
                 value : {
-                    className : Object
                     description : 2
-                    objectId : <objectId>
-                    subtype : internal#entry
-                    type : object
+                    type : number
+                    value : 2
                 }
                 writable : true
             }
@@ -651,9 +615,7 @@ expression: new WeakSet()
 expression: new WeakSet([{a:2}])
 [
     [0] : {
-        value : {
-            a : 2
-        }
+        a : 2
     }
 ]
 {
@@ -669,7 +631,6 @@ expression: new WeakSet([{a:2}])
                     className : Object
                     description : Object
                     objectId : <objectId>
-                    subtype : internal#entry
                     type : object
                 }
                 writable : true
