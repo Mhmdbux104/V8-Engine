@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a2d40410_31cbe467",
+        "filename": "src/arm64/assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-26T09:26:38Z",
+      "side": 1,
+      "message": "Done. Yeah, on ARM64 it is ineeded confusing. On the other architectures the implementation was just a one-liner so I copied it. But given the ARM64 situation, I like your proposal of having one method handle both modes.",
+      "parentUuid": "dee798af_92e08e70",
+      "revId": "c6f80a9885715c3eeb98d9f0ab9f888c682d6a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67ec5464_bf11e609",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "c6f80a9885715c3eeb98d9f0ab9f888c682d6a5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1907f22_56692964",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-26T09:26:38Z",
+      "side": 1,
+      "message": "Done. Here and below.",
+      "parentUuid": "67ec5464_bf11e609",
+      "revId": "c6f80a9885715c3eeb98d9f0ab9f888c682d6a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
