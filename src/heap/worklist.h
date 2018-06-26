@@ -78,6 +78,35 @@ class Worklist {
     }
   }
 
+  // Move the content of the given Worklist into this, this should be empty.
+  Worklist<EntryType, SEGMENT_SIZE>& operator=(
+      Worklist<EntryType, SEGMENT_SIZE>&& other) {
+    CHECK(AreLocalsEmpty());
+    int limit = std::max(num_tasks_, other.num_tasks_);
+
+    for (int i = 0; i < limit; i++) {
+      if (i < num_tasks_) {
+        DCHECK_NOT_NULL(private_push_segment(i));
+        DCHECK_NOT_NULL(private_pop_segment(i));
+        delete private_push_segment(i);
+        delete private_pop_segment(i);
+        private_push_segment(i) = nullptr;
+        private_pop_segment(i) = nullptr;
+      }
+
+      if (i < other.num_tasks_) {
+        private_push_segment(i) = other.private_push_segment(i);
+        private_pop_segment(i) = other.private_pop_segment(i);
+        other.private_push_segment(i) = NewSegment();
+        other.private_pop_segment(i) = NewSegment();
+      }
+    }
+
+    num_tasks_ = other.num_tasks_;
+    global_pool_ = std::move(other.global_pool_);
+    return *this;
+  }
+
   bool Push(int task_id, EntryType entry) {
     DCHECK_LT(task_id, num_tasks_);
     DCHECK_NOT_NULL(private_push_segment(task_id));
@@ -120,10 +149,15 @@ class Worklist {
   bool IsGlobalPoolEmpty() { return global_pool_.IsEmpty(); }
 
   bool IsGlobalEmpty() {
+    if (!AreLocalsEmpty()) return false;
+    return global_pool_.IsEmpty();
+  }
+
+  bool AreLocalsEmpty() {
     for (int i = 0; i < num_tasks_; i++) {
       if (!IsLocalEmpty(i)) return false;
     }
-    return global_pool_.IsEmpty();
+    return true;
   }
 
   size_t LocalSize(int task_id) {
@@ -259,6 +293,13 @@ class Worklist {
   class GlobalPool {
    public:
     GlobalPool() : top_(nullptr) {}
+
+    GlobalPool& operator=(GlobalPool&& other) {
+      CHECK(IsEmpty());
+      set_top(other.top_);
+      other.set_top(nullptr);
+      return *this;
+    }
 
     V8_INLINE void Push(Segment* segment) {
       base::LockGuard<base::Mutex> guard(&lock_);
