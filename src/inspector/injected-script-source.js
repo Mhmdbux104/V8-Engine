@@ -1064,13 +1064,13 @@ InjectedScript.RemoteObject.prototype = {
                 break;
             }
             var entry = entries[i];
-            InjectedScriptHost.nullifyPrototype(entry);
-            var previewEntry = {
-                value: generateValuePreview(entry.value),
-                __proto__: null
-            };
-            if ("key" in entry)
+            var previewEntry = {__proto__: null};
+            if (entries.isKeyValue) {
                 previewEntry.key = generateValuePreview(entry.key);
+                previewEntry.value = generateValuePreview(entry.value);
+            } else {
+                previewEntry.value = generateValuePreview(entry);
+            }
             push(preview.entries, previewEntry);
         }
 
