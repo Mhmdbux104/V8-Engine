@@ -1469,9 +1469,17 @@ void MarkCompactCollector::MarkRoots(RootVisitor* root_visitor,
 }
 
 void MarkCompactCollector::ProcessEphemeronsUntilFixpoint() {
+  static const int kMaxFixpointIterations = 3;
+
   bool work_to_do = true;
+  int iterations = 0;
 
   while (work_to_do) {
+    if (iterations >= kMaxFixpointIterations) {
+      ProcessEphemeronsLinear();
+      break;
+    }
+
     // Move ephemerons from next_ephemerons into current_ephemerons to
     // drain them in this iteration.
     weak_objects_.current_ephemerons.Swap(weak_objects_.next_ephemerons);
@@ -1496,6 +1504,8 @@ void MarkCompactCollector::ProcessEphemeronsUntilFixpoint() {
 
     work_to_do = work_to_do || !marking_worklist()->IsEmpty() ||
                  heap()->concurrent_marking()->ephemeron_marked();
+
+    ++iterations;
   }
 
   CHECK(marking_worklist()->IsEmpty());
@@ -1532,6 +1542,120 @@ bool MarkCompactCollector::ProcessEphemerons() {
   weak_objects_.next_ephemerons.FlushToGlobal(kMainThread);
 
   return ephemeron_marked;
+}
+
+void MarkCompactCollector::ProcessEphemeronsLinear() {
+  std::unordered_multimap<HeapObject*, HeapObject*> key_to_values;
+  std::unordered_set<EphemeronHashTable*> all_encountered_tables;
+
+  ephemeron_marking_.encountered_tables.clear();
+
+  weak_objects_.ephemeron_hash_tables.Iterate([&](EphemeronHashTable* table) {
+    ephemeron_marking_.encountered_tables.insert(table);
+
+    for (int i = 0; i < table->Capacity(); ++i) {
+      HeapObject* key = HeapObject::cast(table->KeyAt(i));
+      Object* value_obj = table->ValueAt(i);
+
+      if (non_atomic_marking_state()->IsWhite(key) &&
+          value_obj->IsHeapObject()) {
+        HeapObject* value = HeapObject::cast(value_obj);
+
+        if (non_atomic_marking_state()->IsWhite(value)) {
+          key_to_values.insert(std::make_pair(key, value));
+        }
+      }
+    }
+  });
+
+  bool work_to_do = true;
+
+  while (work_to_do) {
+    ResetNewlyDiscovered();
+
+    {
+      // TRACE_GC(heap()->tracer(),
+      //          GCTracer::Scope::MC_MARK_WEAK_CLOSURE_EPHEMERON_VISITING);
+      ProcessWeakCollections(ephemeron_marking_.encountered_tables);
+    }
+
+    for (EphemeronHashTable* table : ephemeron_marking_.encountered_tables) {
+      for (int i = 0; i < table->Capacity(); ++i) {
+        HeapObject* key = HeapObject::cast(table->KeyAt(i));
+        Object* value_obj = table->ValueAt(i);
+
+        if (non_atomic_marking_state()->IsWhite(key) &&
+            value_obj->IsHeapObject()) {
+          HeapObject* value = HeapObject::cast(value_obj);
+
+          if (non_atomic_marking_state()->IsWhite(value)) {
+            key_to_values.insert(std::make_pair(key, value));
+          }
+        }
+      }
+    }
+
+    for (EphemeronHashTable* table : ephemeron_marking_.encountered_tables) {
+      all_encountered_tables.insert(table);
+    }
+
+    ephemeron_marking_.encountered_tables.clear();
+    work_to_do = !marking_worklist()->IsEmpty();
+
+    {
+      TRACE_GC(heap()->tracer(),
+               GCTracer::Scope::MC_MARK_WEAK_CLOSURE_EPHEMERON_MARKING);
+      ProcessMarkingWorklist();
+    }
+
+    if (ephemeron_marking_.newly_discovered_overflowed) {
+      ProcessWeakCollections(all_encountered_tables);
+
+    } else {
+      for (HeapObject* object : ephemeron_marking_.newly_discovered) {
+        for (auto values = key_to_values.find(object);
+             values != key_to_values.end(); values++) {
+          HeapObject* value = values->second;
+          MarkObject(object, value);
+        }
+      }
+    }
+  }
+
+  CHECK(marking_worklist()->IsEmpty());
+}
+
+void MarkCompactCollector::ProcessWeakCollections(
+    const std::unordered_set<EphemeronHashTable*>& tables) {
+  CHECK(heap()->concurrent_marking()->IsStopped());
+
+  // Split EphemeronHashTables into chunks such that we can divide work more
+  // equally between tasks
+  for (EphemeronHashTable* table : tables) {
+    int capacity = table->Capacity();
+
+    for (int i = 0; i < capacity; i++) {
+      HeapObject* key = HeapObject::cast(table->KeyAt(i));
+
+      if (marking_state()->IsBlackOrGrey(key)) {
+        Object* value_obj = table->ValueAt(i);
+
+        if (value_obj->IsHeapObject()) {
+          HeapObject* value = HeapObject::cast(value_obj);
+
+          if (marking_state()->WhiteToGrey(value)) {
+            marking_worklist()->Push(value);
+            AddNewlyDiscovered(value);
+
+            if (V8_UNLIKELY(FLAG_track_retaining_path)) {
+              heap()->AddEphemeronRetainer(key, value);
+              heap()->AddRetainer(table, value);
+            }
+          }
+        }
+      }
+    }
+  }
 }
 
 void MarkCompactCollector::ProcessMarkingWorklist() {
