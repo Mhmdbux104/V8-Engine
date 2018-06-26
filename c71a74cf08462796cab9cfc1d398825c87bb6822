@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f760e363_d7f4130f",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1287559
+      },
+      "writtenOn": "2018-06-26T16:12:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ffaaa65_851ef622",
+      "range": {
+        "startLine": 726,
+        "startChar": 4,
+        "endLine": 731,
+        "endChar": 5
+      },
+      "revId": "c71a74cf08462796cab9cfc1d398825c87bb6822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb46d4b3_60ea702d",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0970200e_5035ac35",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1287559
+      },
+      "writtenOn": "2018-06-26T16:12:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb46d4b3_60ea702d",
+      "range": {
+        "startLine": 1497,
+        "startChar": 8,
+        "endLine": 1497,
+        "endChar": 32
+      },
+      "revId": "c71a74cf08462796cab9cfc1d398825c87bb6822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb52bb5c_a573ba32",
         "filename": "src/heap/mark-compact.h",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "c71a74cf08462796cab9cfc1d398825c87bb6822",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18ad675c_78c914af",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1287559
+      },
+      "writtenOn": "2018-06-26T16:12:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb52bb5c_a573ba32",
+      "range": {
+        "startLine": 436,
+        "startChar": 2,
+        "endLine": 436,
+        "endChar": 39
+      },
+      "revId": "c71a74cf08462796cab9cfc1d398825c87bb6822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +177,30 @@
       "writtenOn": "2018-06-26T12:28:51Z",
       "side": 1,
       "message": "We could ensure that the private segments are empty, i.e. all threads flushed to the global pool.",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 0
+      },
+      "revId": "c71a74cf08462796cab9cfc1d398825c87bb6822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e59c8a5f_1f0cf512",
+        "filename": "src/heap/worklist.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1287559
+      },
+      "writtenOn": "2018-06-26T16:12:11Z",
+      "side": 1,
+      "message": "If both thread-local pools are empty it should be enough to just move the global pool.",
+      "parentUuid": "9a7856eb_e05dae5f",
       "range": {
         "startLine": 87,
         "startChar": 4,
