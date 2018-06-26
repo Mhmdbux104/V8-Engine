@@ -923,8 +923,7 @@ InjectedScript.RemoteObject.prototype = {
 
             this._appendPropertyPreviewDescriptors(preview, descriptors, secondLevelKeys, isTable);
 
-            if (subtype === "map" || subtype === "set" || subtype === "weakmap" || subtype === "weakset" || subtype === "iterator")
-                this._appendEntriesPreview(entries, preview, skipEntriesPreview);
+            this._appendEntriesPreviewIfNeeded(entries, preview, subtype, skipEntriesPreview);
 
         } catch (e) {}
 
@@ -1044,10 +1043,13 @@ InjectedScript.RemoteObject.prototype = {
     /**
      * @param {?Array<*>} entries
      * @param {!RuntimeAgent.ObjectPreview} preview
+     * @param {?string} subtype
      * @param {boolean=} skipEntriesPreview
      */
-    _appendEntriesPreview: function(entries, preview, skipEntriesPreview)
+    _appendEntriesPreviewIfNeeded: function(entries, preview, subtype, skipEntriesPreview)
     {
+        if (subtype !== "map" && subtype !== "set" && subtype !== "weakmap" && subtype !== "weakset" && subtype !== "mapiterator" && subtype !== "setiterator")
+            return;
         if (!entries)
             return;
         if (skipEntriesPreview) {
@@ -1055,6 +1057,7 @@ InjectedScript.RemoteObject.prototype = {
                 preview.overflow = true;
             return;
         }
+        var isKeyValue = subtype === "map" || subtype === "weakmap" || subtype === "mapiterator";
         preview.entries = [];
         InjectedScriptHost.nullifyPrototype(preview.entries);
         var entriesThreshold = 5;
@@ -1064,13 +1067,14 @@ InjectedScript.RemoteObject.prototype = {
                 break;
             }
             var entry = entries[i];
-            InjectedScriptHost.nullifyPrototype(entry);
-            var previewEntry = {
-                value: generateValuePreview(entry.value),
-                __proto__: null
-            };
-            if ("key" in entry)
+            var previewEntry = {__proto__: null};
+            if (isKeyValue) {
+                InjectedScriptHost.nullifyPrototype(entry);
                 previewEntry.key = generateValuePreview(entry.key);
+                previewEntry.value = generateValuePreview(entry.value);
+            } else {
+                previewEntry.value = generateValuePreview(entry);
+            }
             push(preview.entries, previewEntry);
         }
 
