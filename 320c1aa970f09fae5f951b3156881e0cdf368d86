@@ -33,6 +33,24 @@
       "revId": "320c1aa970f09fae5f951b3156881e0cdf368d86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d52a64cb_7e7a770f",
+        "filename": "test/mjsunit/harmony/async-generators-basic.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-06-26T12:12:21Z",
+      "side": 1,
+      "message": "oop, done.",
+      "parentUuid": "657f20b4_9e2247bd",
+      "revId": "320c1aa970f09fae5f951b3156881e0cdf368d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
