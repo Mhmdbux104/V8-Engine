@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "025df5d7_ebf5358f",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-26T09:42:45Z",
+      "side": 1,
+      "message": "I think you still have to teach the GC about the tagged pointer in the middle of the object...",
+      "revId": "6a1e000a8dc6b49d418c3ba0d64b8f63a23848fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efe7c08b_1921e4a9",
+        "filename": "src/objects/ordered-hash-table-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-26T09:42:45Z",
+      "side": 1,
+      "message": "let\u0027s sprinkle some DisallowHeapAllocation here...",
+      "revId": "6a1e000a8dc6b49d418c3ba0d64b8f63a23848fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5ab52d8_921ce15e",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-26T09:42:45Z",
+      "side": 1,
+      "message": "let\u0027s use an explicit marker. const Smi kNoNextTable \u003d Smi::kZero or so :)",
+      "revId": "6a1e000a8dc6b49d418c3ba0d64b8f63a23848fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b3b3061_b2c0df37",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-06-26T09:42:45Z",
+      "side": 1,
+      "message": "You probably need something like kPointerFieldStartOffset and use that in the BodyDescriptor",
+      "revId": "6a1e000a8dc6b49d418c3ba0d64b8f63a23848fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
