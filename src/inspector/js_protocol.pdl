@@ -230,6 +230,13 @@ domain Debugger
     returns
       Runtime.StackTrace stackTrace
 
+  # Returns stacks for pending async operations.
+  experimental command getPendingStackTraces
+    parameters
+      Runtime.TimeDelta pendingTime
+    returns
+      array of Runtime.StackTrace stackTraces
+
   # Stops on the next JavaScript statement.
   command pause
 

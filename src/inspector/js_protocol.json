@@ -483,6 +483,26 @@
                     ]
                 },
                 {
+                    "name": "getPendingStackTraces",
+                    "description": "Returns stacks for pending async operations.",
+                    "experimental": true,
+                    "parameters": [
+                        {
+                            "name": "pendingTime",
+                            "$ref": "Runtime.TimeDelta"
+                        }
+                    ],
+                    "returns": [
+                        {
+                            "name": "stackTraces",
+                            "type": "array",
+                            "items": {
+                                "$ref": "Runtime.StackTrace"
+                            }
+                        }
+                    ]
+                },
+                {
                     "name": "pause",
                     "description": "Stops on the next JavaScript statement."
                 },

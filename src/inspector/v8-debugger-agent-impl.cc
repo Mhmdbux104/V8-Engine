@@ -737,6 +737,19 @@ Response V8DebuggerAgentImpl::getStackTrace(
   return Response::OK();
 }
 
+Response V8DebuggerAgentImpl::getPendingStackTraces(
+    double pendingTime,
+    std::unique_ptr<protocol::Array<protocol::Runtime::StackTrace>>*
+        stackTraces) {
+  std::vector<std::shared_ptr<AsyncStackTrace>> stacks;
+  m_debugger->pendingStackTraces(pendingTime, &stacks);
+  *stackTraces = protocol::Array<protocol::Runtime::StackTrace>::create();
+  for (const auto& stack : stacks) {
+    (*stackTraces)->addItem(stack->buildInspectorObject(m_debugger, 0));
+  }
+  return Response::OK();
+}
+
 bool V8DebuggerAgentImpl::isFunctionBlackboxed(const String16& scriptId,
                                                const v8::debug::Location& start,
                                                const v8::debug::Location& end) {
