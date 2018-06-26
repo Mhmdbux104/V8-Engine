@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ffaaa65_851ef622",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-26T12:28:51Z",
+      "side": 1,
+      "message": "Can this be extracted into a separate function? Looks like it is used in many places above too.",
+      "range": {
+        "startLine": 726,
+        "startChar": 4,
+        "endLine": 731,
+        "endChar": 5
+      },
+      "revId": "c71a74cf08462796cab9cfc1d398825c87bb6822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb46d4b3_60ea702d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-26T12:28:51Z",
+      "side": 1,
+      "message": "Isn\u0027t this a no-op if both current_ephemerons and discovered_ephemerons are empty?",
+      "range": {
+        "startLine": 1497,
+        "startChar": 8,
+        "endLine": 1497,
+        "endChar": 32
+      },
+      "revId": "c71a74cf08462796cab9cfc1d398825c87bb6822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb52bb5c_a573ba32",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-26T12:28:51Z",
+      "side": 1,
+      "message": "Let\u0027s add short descriptions of each worklist.",
+      "range": {
+        "startLine": 436,
+        "startChar": 2,
+        "endLine": 436,
+        "endChar": 39
+      },
+      "revId": "c71a74cf08462796cab9cfc1d398825c87bb6822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29f81ebd_f1f8f01c",
+        "filename": "src/heap/worklist.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-26T12:28:51Z",
+      "side": 1,
+      "message": "Let\u0027s assert and ensure that the number of tasks are the same. Otherwise, there are many corner cases.",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 85,
+        "endChar": 55
+      },
+      "revId": "c71a74cf08462796cab9cfc1d398825c87bb6822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a7856eb_e05dae5f",
+        "filename": "src/heap/worklist.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-26T12:28:51Z",
+      "side": 1,
+      "message": "We could ensure that the private segments are empty, i.e. all threads flushed to the global pool.",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 0
+      },
+      "revId": "c71a74cf08462796cab9cfc1d398825c87bb6822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
