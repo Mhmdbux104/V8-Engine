@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "80a782d8_692eb744",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-26T08:48:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abf7ebec_59b5f7df",
+      "range": {
+        "startLine": 391,
+        "startChar": 4,
+        "endLine": 392,
+        "endChar": 16
+      },
+      "revId": "43af36dd81b2a501292cdfff1f4a80347e9428b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db00c65d_240b765c",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "43af36dd81b2a501292cdfff1f4a80347e9428b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "906b4b60_c5d59679",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-26T08:48:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db00c65d_240b765c",
+      "range": {
+        "startLine": 155,
+        "startChar": 17,
+        "endLine": 155,
+        "endChar": 25
+      },
+      "revId": "43af36dd81b2a501292cdfff1f4a80347e9428b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
