@@ -100,6 +100,8 @@ class Declarations {
 
   void DeclareConstant(const std::string& name, const Type* type,
                        const std::string& value);
+  ModuleConstant* DeclareModuleConstant(const std::string& name,
+                                        const Signature& signature);
 
   Generic* DeclareGeneric(const std::string& name, Module* module,
                           GenericDeclaration* generic);

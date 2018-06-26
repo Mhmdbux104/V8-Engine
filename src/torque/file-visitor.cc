@@ -45,6 +45,8 @@ Callable* FileVisitor::LookupCall(const std::string& name,
     result = Builtin::cast(declarable);
   } else if (declarable->IsRuntimeFunction()) {
     result = RuntimeFunction::cast(declarable);
+  } else if (declarable->IsModuleConstant()) {
+    result = ModuleConstant::cast(declarable);
   } else if (declarable->IsMacroList()) {
     std::vector<Macro*> candidates;
     std::vector<Macro*> macros_with_same_name;

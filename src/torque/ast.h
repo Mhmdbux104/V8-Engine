@@ -70,7 +70,8 @@ DECLARE_CONTEXTUAL_VARIABLE(CurrentSourcePosition, SourcePosition)
   V(SpecializationDeclaration)            \
   V(ExternConstDeclaration)               \
   V(DefaultModuleDeclaration)             \
-  V(ExplicitModuleDeclaration)
+  V(ExplicitModuleDeclaration)            \
+  V(ConstDeclaration)
 
 #define AST_CALLABLE_NODE_KIND_LIST(V) \
   V(TorqueMacroDeclaration)            \
@@ -621,6 +622,17 @@ struct ExternalRuntimeDeclaration : CallableNode {
   ExternalRuntimeDeclaration(SourcePosition p, std::string n, ParameterList pl,
                              TypeExpression* r)
       : CallableNode(kKind, p, n, pl, r, {}) {}
+};
+
+struct ConstDeclaration : Declaration {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(ConstDeclaration)
+  ConstDeclaration(SourcePosition p, std::string n, TypeExpression* r,
+                   Expression* e)
+      : Declaration(kKind, p),
+        callable(kKind, p, n, {}, r, {}),
+        expression(e) {}
+  CallableNode callable;
+  Expression* expression;
 };
 
 struct StandardDeclaration : Declaration {

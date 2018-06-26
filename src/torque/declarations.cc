@@ -324,6 +324,14 @@ void Declarations::DeclareConstant(const std::string& name, const Type* type,
   Declare(name, std::unique_ptr<Declarable>(result));
 }
 
+ModuleConstant* Declarations::DeclareModuleConstant(
+    const std::string& name, const Signature& signature) {
+  CheckAlreadyDeclared(name, "module constant");
+  ModuleConstant* result = new ModuleConstant(name, signature);
+  Declare(name, std::unique_ptr<Declarable>(result));
+  return result;
+}
+
 Generic* Declarations::DeclareGeneric(const std::string& name, Module* module,
                                       GenericDeclaration* generic) {
   auto previous = chain_.Lookup(name);

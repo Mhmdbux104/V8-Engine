@@ -162,6 +162,13 @@ void ImplementationVisitor::Visit(ModuleDeclaration* decl) {
   module_ = saved_module;
 }
 
+void ImplementationVisitor::Visit(ConstDeclaration* decl) {
+  Signature signature = MakeSignature(decl->callable->signature.get());
+  ModuleConstant* constant = declarations()->Lookup(name);
+
+  CurrentCallableActivator activator(global_context_, constant, decl);
+}
+
 void ImplementationVisitor::Visit(TorqueMacroDeclaration* decl,
                                   const Signature& sig, Statement* body) {
   Signature signature = MakeSignature(decl->signature.get());
@@ -528,6 +535,11 @@ VisitResult ImplementationVisitor::Visit(IdentifierExpression* expr) {
 
   if (Builtin* builtin = Builtin::DynamicCast(declarations()->Lookup(name))) {
     return GetBuiltinCode(builtin);
+  }
+
+  if (ModuleConstant* constant =
+          ModuleConstant::DynamicCast(declarations()->Lookup(name))) {
+    return GenerateCall(name, {});
   }
 
   return GenerateFetchFromLocation(expr, GetLocationReference(expr));
@@ -1401,6 +1413,8 @@ VisitResult ImplementationVisitor::GenerateCall(
     } else {
       source_out() << "CallRuntime(Runtime::k" << callable->name() << ", ";
     }
+  } else if (callable->IsModuleConstant()) {
+    source_out() << callable->name() << "(";
   } else {
     UNREACHABLE();
   }
