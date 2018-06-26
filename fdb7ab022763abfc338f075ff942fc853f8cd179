@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6779fbcb_2681527c",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-26T15:03:05Z",
+      "side": 1,
+      "message": "Nit: Revisit",
+      "range": {
+        "startLine": 384,
+        "startChar": 15,
+        "endLine": 384,
+        "endChar": 16
+      },
+      "revId": "fdb7ab022763abfc338f075ff942fc853f8cd179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94793df5_6c08c2fe",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-26T15:03:05Z",
+      "side": 1,
+      "message": "Nit: cycle. (dot)",
+      "range": {
+        "startLine": 385,
+        "startChar": 37,
+        "endLine": 385,
+        "endChar": 42
+      },
+      "revId": "fdb7ab022763abfc338f075ff942fc853f8cd179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e46184e8_c5300fae",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-26T15:03:05Z",
+      "side": 1,
+      "message": "Let\u0027s put it into anonymous namespace.",
+      "range": {
+        "startLine": 657,
+        "startChar": 3,
+        "endLine": 657,
+        "endChar": 20
+      },
+      "revId": "fdb7ab022763abfc338f075ff942fc853f8cd179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aa425ee_c3a51509",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-26T15:03:05Z",
+      "side": 1,
+      "message": "Nit:\nHeapObject* forwarded \u003d ForwardingAddress(heap, heap_obj)\nif (forwarded) { .. }",
+      "range": {
+        "startLine": 676,
+        "startChar": 12,
+        "endLine": 676,
+        "endChar": 63
+      },
+      "revId": "fdb7ab022763abfc338f075ff942fc853f8cd179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7372de18_cfaf237d",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-26T15:03:05Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 693,
+        "startChar": 12,
+        "endLine": 693,
+        "endChar": 63
+      },
+      "revId": "fdb7ab022763abfc338f075ff942fc853f8cd179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1e0f7d9_ee17f5e0",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-26T15:03:05Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 704,
+        "startChar": 12,
+        "endLine": 704,
+        "endChar": 70
+      },
+      "revId": "fdb7ab022763abfc338f075ff942fc853f8cd179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "730c4d18_5e77544b",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-26T15:03:05Z",
+      "side": 1,
+      "message": "HeapObject* key \u003d ForwardingAddress(heap, slot_in.key);\nHeapObject* value \u003d ForwardingAddress(heap, slot_in.value);\nif (key \u0026\u0026 value) {\n  ..\n} else {\n  return false;\n}",
+      "range": {
+        "startLine": 714,
+        "startChar": 4,
+        "endLine": 727,
+        "endChar": 5
+      },
+      "revId": "fdb7ab022763abfc338f075ff942fc853f8cd179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d50c7d4c_f94436a7",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-26T15:03:05Z",
+      "side": 1,
+      "message": "Nit: start with capital letter and add dot at the end.",
+      "range": {
+        "startLine": 115,
+        "startChar": 13,
+        "endLine": 115,
+        "endChar": 14
+      },
+      "revId": "fdb7ab022763abfc338f075ff942fc853f8cd179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25c4ab8f_063ccd8e",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-26T15:03:05Z",
+      "side": 1,
+      "message": "Let\u0027s inline this function at the call-site because it is used only once.",
+      "range": {
+        "startLine": 670,
+        "startChar": 7,
+        "endLine": 670,
+        "endChar": 23
+      },
+      "revId": "fdb7ab022763abfc338f075ff942fc853f8cd179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e05bd8f_e2247d11",
+        "filename": "src/heap/worklist.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-26T15:03:05Z",
+      "side": 1,
+      "message": "I would prefer for simplicity:\nvoid Swap(Worklist* other) {\n  CHECK(..);\n  global_pool_.Swap(other-\u003eglobal_pool_);\n}",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 3
+      },
+      "revId": "fdb7ab022763abfc338f075ff942fc853f8cd179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
