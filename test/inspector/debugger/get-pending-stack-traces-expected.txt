@@ -1,0 +1,87 @@
+Tests Debugger.getPendingStackTraces
+
+Create two pending promises and dump them..
+/* first*/
+new Promise(resolve => this[name] = resolve).#then(() => 42);
+
+/* second*/
+new Promise(resolve => this[name] = resolve).#then(() => 42);
+
+
+Resolve first promise and dump..
+/* second*/
+new Promise(resolve => this[name] = resolve).#then(() => 42);
+
+
+Resolve second promise and dump..
+
+Create third promise..
+
+Move time forward and create forth promise..
+
+Dump with pendingTime = 0:
+/* third*/
+new Promise(resolve => this[name] = resolve).#then(() => 42);
+
+/* forth*/
+new Promise(resolve => this[name] = resolve).#then(() => 42);
+
+
+Dump with pendingTime = 50:
+/* third*/
+new Promise(resolve => this[name] = resolve).#then(() => 42);
+
+
+Dump with pendingTime = 100:
+/* third*/
+new Promise(resolve => this[name] = resolve).#then(() => 42);
+
+
+Dump with pendingTime = 101:
+
+Resolve both promises and dump..
+
+Create promise with long async chain..
+
+Stack trace should contain one stack and parentId:
+{
+    callFrames : [
+        [0] : {
+            columnNumber : 47
+            functionName : recursion
+            lineNumber : 9
+            scriptId : <scriptId>
+            url : 
+        }
+        [1] : {
+            columnNumber : 49
+            functionName : Promise.resolve.then
+            lineNumber : 8
+            scriptId : <scriptId>
+            url : 
+        }
+    ]
+    description : Promise.then
+    parentId : {
+        id : 1
+    }
+}
+
+Dump stack trace:
+recursion (:9:47)
+Promise.resolve.then (:8:49)
+--Promise.then--
+recursion (:8:38)
+Promise.resolve.then (:8:49)
+--Promise.then--
+recursion (:8:38)
+Promise.resolve.then (:8:49)
+--Promise.then--
+recursion (:8:38)
+Promise.resolve.then (:8:49)
+--Promise.then--
+recursion (:8:38)
+Promise.resolve.then (:8:49)
+--Promise.then--
+recursion (:8:38)
+(anonymous) (:0:0)
