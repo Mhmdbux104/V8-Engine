@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2829dd38_b461488f",
+        "filename": "test/mjsunit/es6/typedarray-keyedstore-tonumber.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-27T19:52:24Z",
+      "side": 1,
+      "message": "nit: Keyed stores don\u0027t have a pre-monomorphic state.",
+      "range": {
+        "startLine": 17,
+        "startChar": 46,
+        "endLine": 17,
+        "endChar": 61
+      },
+      "revId": "6d233e61e1c12ad8edd11dc37dd6402684b8ff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eaba5c9_00b852d7",
+        "filename": "test/mjsunit/es6/typedarray-keyedstore-tonumber.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-27T19:52:24Z",
+      "side": 1,
+      "message": "nit: punctuation please.",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 9
+      },
+      "revId": "6d233e61e1c12ad8edd11dc37dd6402684b8ff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7212da0_3dc7d503",
+        "filename": "test/mjsunit/es6/typedarray-keyedstore-tonumber.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-27T19:52:24Z",
+      "side": 1,
+      "message": "nit: 3 iterations are enough",
+      "range": {
+        "startLine": 32,
+        "startChar": 22,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "6d233e61e1c12ad8edd11dc37dd6402684b8ff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24aa2976_02d3c655",
+        "filename": "test/mjsunit/es6/typedarray-keyedstore-tonumber.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-27T19:52:24Z",
+      "side": 1,
+      "message": "nit: for completeness, \"polymorphic and megamorphic states\".",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 35
+      },
+      "revId": "6d233e61e1c12ad8edd11dc37dd6402684b8ff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0133b4f1_e3e10fbb",
+        "filename": "test/mjsunit/es6/typedarray-keyedstore-tonumber.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-27T19:52:24Z",
+      "side": 1,
+      "message": "nit: 3",
+      "range": {
+        "startLine": 58,
+        "startChar": 22,
+        "endLine": 58,
+        "endChar": 24
+      },
+      "revId": "6d233e61e1c12ad8edd11dc37dd6402684b8ff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
