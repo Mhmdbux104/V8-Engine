@@ -635,6 +635,9 @@ WasmCode* NativeModule::AddDeserializedCode(
     }
   }
 
+  if (!ret->protected_instructions_.is_empty()) {
+    ret->RegisterTrapHandlerData();
+  }
   set_code(index, ret);
   PatchJumpTable(index, ret->instruction_start(), WasmCode::kFlushICache);
   // Flush the i-cache here instead of in AddOwnedCode, to include the changes
