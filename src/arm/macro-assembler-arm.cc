@@ -189,6 +189,16 @@ void TurboAssembler::Jump(Handle<Code> code, RelocInfo::Mode rmode,
   DCHECK(RelocInfo::IsCodeTarget(rmode));
 #ifdef V8_EMBEDDED_BUILTINS
   if (root_array_available_ && options().isolate_independent_code) {
+    int builtin_index = Builtins::kNoBuiltinId;
+    if (isolate()->builtins()->IsBuiltinHandle(code, &builtin_index) &&
+        Builtins::IsIsolateIndependent(builtin_index) &&
+        maybe_builtin_index_ != Builtins::kNoBuiltinId &&
+        Builtins::IsIsolateIndependent(maybe_builtin_index_)) {
+      DCHECK_GE(32 * 1024 * 1024,
+                isolate()->heap()->memory_allocator()->code_range()->size());
+      b_builtin(builtin_index, cond);
+      return;
+    }
     UseScratchRegisterScope temps(this);
     Register scratch = temps.Acquire();
     IndirectLoadConstant(scratch, code);
@@ -296,6 +306,16 @@ void TurboAssembler::Call(Handle<Code> code, RelocInfo::Mode rmode,
   if (root_array_available_ && options().isolate_independent_code) {
     // Use ip directly instead of using UseScratchRegisterScope, as we do not
     // preserve scratch registers across calls.
+    int builtin_index = Builtins::kNoBuiltinId;
+    if (isolate()->builtins()->IsBuiltinHandle(code, &builtin_index) &&
+        Builtins::IsIsolateIndependent(builtin_index) &&
+        maybe_builtin_index_ != Builtins::kNoBuiltinId &&
+        Builtins::IsIsolateIndependent(maybe_builtin_index_)) {
+      DCHECK_GE(32 * 1024 * 1024,
+                isolate()->heap()->memory_allocator()->code_range()->size());
+      bl_builtin(builtin_index, cond);
+      return;
+    }
     IndirectLoadConstant(ip, code);
     add(ip, ip, Operand(Code::kHeaderSize - kHeapObjectTag));
     Call(ip, cond);
