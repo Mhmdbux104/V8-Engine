@@ -324,8 +324,8 @@ void CpuFeatures::PrintFeatures() {
 // Implementation of RelocInfo
 
 // static
-const int RelocInfo::kApplyMask = 0;
-
+const int RelocInfo::kApplyMask =
+    RelocInfo::ModeMask(RelocInfo::RELATIVE_CODE_TARGET);
 
 bool RelocInfo::IsCodedSpecially() {
   // The deserializer needs to know whether a pointer is specially coded.  Being
@@ -333,7 +333,6 @@ bool RelocInfo::IsCodedSpecially() {
   // generate those for relocatable pointers.
   return false;
 }
-
 
 bool RelocInfo::IsInConstantPool() {
   return Assembler::is_constant_pool_load(pc_);
@@ -625,6 +624,13 @@ int Assembler::GetBranchOffset(Instr instr) {
   return ((instr & kImm24Mask) << 8) >> 6;
 }
 
+void Assembler::SetBranchOffset(Instr& instr, int32_t branch_offset) {
+  DCHECK((branch_offset >> 2) << 2 == branch_offset);
+  DCHECK_EQ(branch_offset & 3, 0);
+  intptr_t new_imm24 = branch_offset >> 2;
+  CHECK(is_int24(new_imm24));
+  instr = (instr & ~(kImm24Mask)) | (new_imm24 & kImm24Mask);
+}
 
 bool Assembler::IsLdrRegisterImmediate(Instr instr) {
   return (instr & (B27 | B26 | B25 | B22 | B20)) == (B26 | B20);
@@ -1449,6 +1455,15 @@ void Assembler::bl(int branch_offset, Condition cond) {
   int imm24 = branch_offset >> 2;
   CHECK(is_int24(imm24));
   emit(cond | B27 | B25 | B24 | (imm24 & kImm24Mask));
+}
+void Assembler::b_builtin(int builtin_index, Condition cond) {
+  RecordRelocInfo(RelocInfo::RELATIVE_CODE_TARGET);
+  b(builtin_index << 2, cond);
+}
+
+void Assembler::bl_builtin(int builtin_index, Condition cond) {
+  RecordRelocInfo(RelocInfo::RELATIVE_CODE_TARGET);
+  bl(builtin_index << 2, cond);
 }
 
 void Assembler::blx(int branch_offset) {

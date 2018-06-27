@@ -33,6 +33,7 @@
 
 #include "src/api.h"
 #include "src/assembler-inl.h"
+#include "src/base/sys-info.h"
 #include "src/bootstrapper.h"
 #include "src/compilation-cache.h"
 #include "src/compiler.h"
@@ -81,6 +82,13 @@ class TestIsolate : public Isolate {
     i::Isolate* isolate = new TestIsolate(kEnableSerializer, kGenerateHeap);
     v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
     v8::Isolate::Scope isolate_scope(v8_isolate);
+    ResourceConstraints constraints;
+    constraints.ConfigureDefaults(base::SysInfo::AmountOfPhysicalMemory(),
+                                  base::SysInfo::AmountOfVirtualMemory());
+    constraints.set_code_range_size(32);
+    isolate->heap()->ConfigureHeap(constraints.max_semi_space_size_in_kb(),
+                                   constraints.max_old_space_size(),
+                                   constraints.code_range_size());
     isolate->Init(nullptr);
     isolate->heap()->read_only_space()->ClearStringPaddingIfNeeded();
     return v8_isolate;

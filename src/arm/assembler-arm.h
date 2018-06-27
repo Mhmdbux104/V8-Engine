@@ -727,6 +727,8 @@ class Assembler : public AssemblerBase {
   // Branch instructions
   void b(int branch_offset, Condition cond = al);
   void bl(int branch_offset, Condition cond = al);
+  void b_builtin(int builtin_index, Condition cond = al);
+  void bl_builtin(int builtin_index, Condition cond = al);
   void blx(int branch_offset);  // v5 and above
   void blx(Register target, Condition cond = al);  // v5 and above
   void bx(Register target, Condition cond = al);  // v5 and above, plus v4t
@@ -1474,6 +1476,7 @@ class Assembler : public AssemblerBase {
   static Condition GetCondition(Instr instr);
   static bool IsBranch(Instr instr);
   static int GetBranchOffset(Instr instr);
+  static void SetBranchOffset(Instr& instr, int32_t branch_offset);
   static bool IsLdrRegisterImmediate(Instr instr);
   static bool IsVldrDRegisterImmediate(Instr instr);
   static int GetLdrRegisterImmediateOffset(Instr instr);
@@ -1697,7 +1700,7 @@ class Assembler : public AssemblerBase {
 
   // Labels
   void print(const Label* L);
-  void bind_to(Label* L, int pos);
+  void bind_to(Label* L, int ps);
   void next(Label* L);
 
   // Record reloc info for current pc_

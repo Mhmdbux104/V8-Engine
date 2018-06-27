@@ -330,7 +330,10 @@ bool BuiltinAliasesOffHeapTrampolineRegister(Isolate* isolate, Code* code) {
 }
 
 void FinalizeEmbeddedCodeTargets(Isolate* isolate, EmbeddedData* blob) {
-  static const int kRelocMask = RelocInfo::ModeMask(RelocInfo::CODE_TARGET);
+  PrintF("FinalizeEmbeddedCodeTargets\n");
+  static const int kRelocMask =
+      RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
+      RelocInfo::ModeMask(RelocInfo::RELATIVE_CODE_TARGET);
 
   for (int i = 0; i < Builtins::builtin_count; i++) {
     if (!Builtins::IsIsolateIndependent(i)) continue;
@@ -339,12 +342,12 @@ void FinalizeEmbeddedCodeTargets(Isolate* isolate, EmbeddedData* blob) {
     RelocIterator on_heap_it(code, kRelocMask);
     RelocIterator off_heap_it(blob, code, kRelocMask);
 
-#ifdef V8_TARGET_ARCH_X64
+#if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_ARM)
     while (!on_heap_it.done()) {
       DCHECK(!off_heap_it.done());
 
       RelocInfo* rinfo = on_heap_it.rinfo();
-      DCHECK(RelocInfo::IsCodeTarget(rinfo->rmode()));
+      DCHECK_EQ(rinfo->rmode(), off_heap_it.rinfo()->rmode());
       Code* target = Code::GetCodeFromTargetAddress(rinfo->target_address());
       CHECK(Builtins::IsIsolateIndependentBuiltin(target));
 
