@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57946172_14dee533",
+        "filename": "test/cctest/test-deoptimization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-27T18:13:49Z",
+      "side": 1,
+      "message": "Why is this change needed? \"i::Isolate\" should be a fully qualified, unique name?",
+      "range": {
+        "startLine": 101,
+        "startChar": 29,
+        "endLine": 101,
+        "endChar": 45
+      },
+      "revId": "7d8ba185ad7acb68d3410980d5a53f265559197d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62d2b9cc_87936f9c",
+        "filename": "test/cctest/test-func-name-inference.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-27T18:13:49Z",
+      "side": 1,
+      "message": "i::Isolate should work here (and would be more concise), no?",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "7d8ba185ad7acb68d3410980d5a53f265559197d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
