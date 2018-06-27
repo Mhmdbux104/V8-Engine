@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "681ed694_6a6d008d",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-27T12:34:17Z",
+      "side": 1,
+      "message": "nit: The {reloc_info()} getter would do the right thing already. Why change it? I\u0027d vote to keep using the getter here.",
+      "range": {
+        "startLine": 266,
+        "startChar": 50,
+        "endLine": 266,
+        "endChar": 63
+      },
+      "revId": "d7db3a228778a373e9659d587878e28e6affc7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
