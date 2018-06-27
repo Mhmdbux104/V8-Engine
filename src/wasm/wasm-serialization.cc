@@ -140,6 +140,7 @@ bool IsSupportedVersion(Isolate* isolate, const Vector<const byte> version) {
 // index). On Intel, that means accessing the raw displacement.
 // On ARM64, call sites are encoded as either a literal load or a direct branch.
 // Other platforms simply require accessing the target address.
+// Keep in sync with {GetWasmCalleeTag} in wasm-code-manager.cc.
 void SetWasmCalleeTag(RelocInfo* rinfo, uint32_t tag) {
 #if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32
   *(reinterpret_cast<uint32_t*>(rinfo->target_address_address())) = tag;
@@ -162,31 +163,6 @@ void SetWasmCalleeTag(RelocInfo* rinfo, uint32_t tag) {
   } else {
     rinfo->set_target_address(addr, SKIP_WRITE_BARRIER, SKIP_ICACHE_FLUSH);
   }
-#endif
-}
-
-uint32_t GetWasmCalleeTag(RelocInfo* rinfo) {
-#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32
-  return *(reinterpret_cast<uint32_t*>(rinfo->target_address_address()));
-#elif V8_TARGET_ARCH_ARM64
-  Instruction* instr = reinterpret_cast<Instruction*>(rinfo->pc());
-  if (instr->IsLdrLiteralX()) {
-    return static_cast<uint32_t>(
-        Memory::Address_at(rinfo->constant_pool_entry_address()));
-  } else {
-    DCHECK(instr->IsBranchAndLink() || instr->IsUnconditionalBranch());
-    return static_cast<uint32_t>(instr->ImmPCOffset() / kInstructionSize);
-  }
-#else
-  Address addr;
-  if (rinfo->rmode() == RelocInfo::EXTERNAL_REFERENCE) {
-    addr = rinfo->target_external_reference();
-  } else if (rinfo->rmode() == RelocInfo::WASM_STUB_CALL) {
-    addr = rinfo->wasm_stub_call_address();
-  } else {
-    addr = rinfo->target_address();
-  }
-  return static_cast<uint32_t>(addr);
 #endif
 }
 
@@ -453,58 +429,12 @@ bool NativeModuleDeserializer::ReadCode(uint32_t fn_index, Reader* reader) {
       OwnedVector<trap_handler::ProtectedInstructionData>::New(
           protected_instructions_size);
   reader->ReadVector(Vector<byte>::cast(protected_instructions.as_vector()));
-  WasmCode* ret = native_module_->AddOwnedCode(
-      code_buffer, std::move(reloc_info), std::move(source_pos), Just(fn_index),
-      WasmCode::kFunction, constant_pool_offset, stack_slot_count,
-      safepoint_table_offset, handler_table_offset,
-      std::move(protected_instructions), tier, WasmCode::kNoFlushICache);
-  native_module_->set_code(fn_index, ret);
-  native_module_->PatchJumpTable(fn_index, ret->instruction_start(),
-                                 WasmCode::kFlushICache);
 
-  // Relocate the code.
-  int mask = RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
-             RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL) |
-             RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE);
-  for (RelocIterator iter(ret->instructions(), ret->reloc_info(),
-                          ret->constant_pool(), mask);
-       !iter.done(); iter.next()) {
-    RelocInfo::Mode mode = iter.rinfo()->rmode();
-    switch (mode) {
-      case RelocInfo::WASM_CALL: {
-        uint32_t tag = GetWasmCalleeTag(iter.rinfo());
-        Address target = native_module_->GetCallTargetForFunction(tag);
-        iter.rinfo()->set_wasm_call_address(target, SKIP_ICACHE_FLUSH);
-        break;
-      }
-      case RelocInfo::WASM_STUB_CALL: {
-        uint32_t tag = GetWasmCalleeTag(iter.rinfo());
-        DCHECK_LT(tag, WasmCode::kRuntimeStubCount);
-        Address target =
-            native_module_
-                ->runtime_stub(static_cast<WasmCode::RuntimeStubId>(tag))
-                ->instruction_start();
-        iter.rinfo()->set_wasm_stub_call_address(target, SKIP_ICACHE_FLUSH);
-        break;
-      }
-      case RelocInfo::EXTERNAL_REFERENCE: {
-        uint32_t tag = GetWasmCalleeTag(iter.rinfo());
-        Address address =
-            isolate_->heap()->external_reference_table()->address(tag);
-        iter.rinfo()->set_target_external_reference(address, SKIP_ICACHE_FLUSH);
-        break;
-      }
-      default:
-        UNREACHABLE();
-    }
-  }
-
-  // Flush the i-cache here instead of in AddOwnedCode, to include the changes
-  // made while iterating over the RelocInfo above.
-  Assembler::FlushICache(ret->instructions().start(),
-                         ret->instructions().size());
-  if (FLAG_print_code || FLAG_print_wasm_code) ret->Print();
-  ret->Validate();
+  native_module_->AddDeserializedCode(
+      isolate_, fn_index, code_buffer, stack_slot_count, safepoint_table_offset,
+      handler_table_offset, constant_pool_offset,
+      std::move(protected_instructions), std::move(reloc_info),
+      std::move(source_pos), tier);
   return true;
 }
 

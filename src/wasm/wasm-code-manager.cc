@@ -147,7 +147,7 @@ bool WasmCode::ShouldBeLogged(Isolate* isolate) {
 
 void WasmCode::LogCode(Isolate* isolate) const {
   DCHECK(ShouldBeLogged(isolate));
-  if (index_.IsJust()) {
+  if (function_index_.IsJust()) {
     uint32_t index = this->index();
     ModuleWireBytes wire_bytes(native_module()->wire_bytes());
     // TODO(herhut): Allow to log code without on-heap round-trip of the name.
@@ -230,7 +230,8 @@ void WasmCode::Print(const char* name) const {
 void WasmCode::Disassemble(const char* name, std::ostream& os,
                            Address current_pc) const {
   if (name) os << "name: " << name << "\n";
-  if (index_.IsJust()) os << "index: " << index_.FromJust() << "\n";
+  if (function_index_.IsJust())
+    os << "index: " << function_index_.FromJust() << "\n";
   os << "kind: " << GetWasmCodeKindAsString(kind_) << "\n";
   os << "compiler: " << (is_liftoff() ? "Liftoff" : "TurboFan") << "\n";
   size_t body_size = instructions().size();
@@ -354,27 +355,29 @@ void NativeModule::LogWasmCodes(Isolate* isolate) {
 }
 
 WasmCode* NativeModule::AddOwnedCode(
-    Vector<const byte> orig_instructions, OwnedVector<const byte> reloc_info,
-    OwnedVector<const byte> source_pos, Maybe<uint32_t> index,
-    WasmCode::Kind kind, size_t constant_pool_offset, uint32_t stack_slots,
-    size_t safepoint_table_offset, size_t handler_table_offset,
+    Maybe<uint32_t> function_index, Vector<const byte> instructions,
+    uint32_t stack_slots, size_t safepoint_table_offset,
+    size_t handler_table_offset, size_t constant_pool_offset,
     OwnedVector<trap_handler::ProtectedInstructionData> protected_instructions,
+    OwnedVector<const byte> reloc_info,
+    OwnedVector<const byte> source_position_table, WasmCode::Kind kind,
     WasmCode::Tier tier, WasmCode::FlushICache flush_icache) {
   // both allocation and insertion in owned_code_ happen in the same critical
   // section, thus ensuring owned_code_'s elements are rarely if ever moved.
   base::LockGuard<base::Mutex> lock(&allocation_mutex_);
-  Address executable_buffer = AllocateForCode(orig_instructions.size());
+  Address executable_buffer = AllocateForCode(instructions.size());
   if (executable_buffer == kNullAddress) {
     V8::FatalProcessOutOfMemory(nullptr, "NativeModule::AddOwnedCode");
     UNREACHABLE();
   }
-  memcpy(reinterpret_cast<void*>(executable_buffer), orig_instructions.start(),
-         orig_instructions.size());
+  memcpy(reinterpret_cast<void*>(executable_buffer), instructions.start(),
+         instructions.size());
   std::unique_ptr<WasmCode> code(new WasmCode(
-      {reinterpret_cast<byte*>(executable_buffer), orig_instructions.size()},
-      std::move(reloc_info), std::move(source_pos), this, index, kind,
-      constant_pool_offset, stack_slots, safepoint_table_offset,
-      handler_table_offset, std::move(protected_instructions), tier));
+      this, function_index,
+      {reinterpret_cast<byte*>(executable_buffer), instructions.size()},
+      stack_slots, safepoint_table_offset, handler_table_offset,
+      constant_pool_offset, std::move(protected_instructions),
+      std::move(reloc_info), std::move(source_position_table), kind, tier));
   WasmCode* ret = code.get();
 
   // TODO(mtrofin): We allocate in increasing address order, and
@@ -393,19 +396,21 @@ WasmCode* NativeModule::AddOwnedCode(
 }
 
 WasmCode* NativeModule::AddCodeCopy(Handle<Code> code, WasmCode::Kind kind,
-                                    uint32_t index) {
+                                    uint32_t function_index) {
   // TODO(wasm): Adding instance-specific wasm-to-js wrappers as owned code to
   // this NativeModule is a memory leak until the whole NativeModule dies.
   WasmCode* ret = AddAnonymousCode(code, kind);
-  ret->index_ = Just(index);
-  if (index >= num_imported_functions_) set_code(index, ret);
+  ret->function_index_ = Just(function_index);
+  if (function_index >= num_imported_functions_) set_code(function_index, ret);
   return ret;
 }
 
-WasmCode* NativeModule::AddInterpreterEntry(Handle<Code> code, uint32_t index) {
+WasmCode* NativeModule::AddInterpreterEntry(Handle<Code> code,
+                                            uint32_t function_index) {
   WasmCode* ret = AddAnonymousCode(code, WasmCode::kInterpreterEntry);
-  ret->index_ = Just(index);
-  PatchJumpTable(index, ret->instruction_start(), WasmCode::kFlushICache);
+  ret->function_index_ = Just(function_index);
+  PatchJumpTable(function_index, ret->instruction_start(),
+                 WasmCode::kFlushICache);
   return ret;
 }
 
@@ -452,23 +457,23 @@ WasmCode* NativeModule::AddAnonymousCode(Handle<Code> code,
   OwnedVector<byte> source_pos =
       OwnedVector<byte>::New(source_pos_table->length());
   source_pos_table->copy_out(0, source_pos.start(), source_pos_table->length());
-  Vector<const byte> orig_instructions(
+  Vector<const byte> instructions(
       reinterpret_cast<byte*>(code->InstructionStart()),
       static_cast<size_t>(code->InstructionSize()));
   int stack_slots = code->has_safepoint_info() ? code->stack_slots() : 0;
   int safepoint_table_offset =
       code->has_safepoint_info() ? code->safepoint_table_offset() : 0;
   WasmCode* ret =
-      AddOwnedCode(orig_instructions,             // instructions
-                   std::move(reloc_info),         // reloc_info
-                   std::move(source_pos),         // source positions
-                   Nothing<uint32_t>(),           // index
-                   kind,                          // kind
-                   code->constant_pool_offset(),  // constant_pool_offset
+      AddOwnedCode(Nothing<uint32_t>(),           // function_index
+                   instructions,                  // instructions
                    stack_slots,                   // stack_slots
                    safepoint_table_offset,        // safepoint_table_offset
                    code->handler_table_offset(),  // handler_table_offset
+                   code->constant_pool_offset(),  // constant_pool_offset
                    {},                            // protected_instructions
+                   std::move(reloc_info),         // reloc_info
+                   std::move(source_pos),         // source positions
+                   kind,                          // kind
                    WasmCode::kOther,              // kind
                    WasmCode::kNoFlushICache);     // flush_icache
 
@@ -503,19 +508,20 @@ WasmCode* NativeModule::AddAnonymousCode(Handle<Code> code,
 }
 
 WasmCode* NativeModule::AddCode(
-    const CodeDesc& desc, uint32_t frame_slots, uint32_t index,
+    uint32_t function_index, const CodeDesc& desc, uint32_t stack_slots,
     size_t safepoint_table_offset, size_t handler_table_offset,
     OwnedVector<trap_handler::ProtectedInstructionData> protected_instructions,
-    OwnedVector<byte> source_pos_table, WasmCode::Tier tier) {
+    OwnedVector<const byte> source_pos_table, WasmCode::Tier tier) {
   OwnedVector<byte> reloc_info = OwnedVector<byte>::New(desc.reloc_size);
   memcpy(reloc_info.start(), desc.buffer + desc.buffer_size - desc.reloc_size,
          desc.reloc_size);
   WasmCode* ret = AddOwnedCode(
-      {desc.buffer, static_cast<size_t>(desc.instr_size)},
-      std::move(reloc_info), std::move(source_pos_table), Just(index),
-      WasmCode::kFunction, desc.instr_size - desc.constant_pool_size,
-      frame_slots, safepoint_table_offset, handler_table_offset,
-      std::move(protected_instructions), tier, WasmCode::kNoFlushICache);
+      Just(function_index), {desc.buffer, static_cast<size_t>(desc.instr_size)},
+      stack_slots, safepoint_table_offset, handler_table_offset,
+      desc.instr_size - desc.constant_pool_size,
+      std::move(protected_instructions), std::move(reloc_info),
+      std::move(source_pos_table), WasmCode::kFunction, tier,
+      WasmCode::kNoFlushICache);
 
   // Apply the relocation delta by iterating over the RelocInfo.
   intptr_t delta = ret->instructions().start() - desc.buffer;
@@ -545,9 +551,99 @@ WasmCode* NativeModule::AddCode(
   if (use_trap_handler_) {
     ret->RegisterTrapHandlerData();
   }
-  set_code(index, ret);
-  PatchJumpTable(index, ret->instruction_start(), WasmCode::kFlushICache);
+  set_code(function_index, ret);
+  PatchJumpTable(function_index, ret->instruction_start(),
+                 WasmCode::kFlushICache);
 
+  // Flush the i-cache here instead of in AddOwnedCode, to include the changes
+  // made while iterating over the RelocInfo above.
+  Assembler::FlushICache(ret->instructions().start(),
+                         ret->instructions().size());
+  if (FLAG_print_code || FLAG_print_wasm_code) ret->Print();
+  ret->Validate();
+  return ret;
+}
+
+namespace {
+// Keep in sync with {SetWasmCalleeTag} in wasm-serialization.cc.
+uint32_t GetWasmCalleeTag(RelocInfo* rinfo) {
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32
+  return *(reinterpret_cast<uint32_t*>(rinfo->target_address_address()));
+#elif V8_TARGET_ARCH_ARM64
+  Instruction* instr = reinterpret_cast<Instruction*>(rinfo->pc());
+  if (instr->IsLdrLiteralX()) {
+    return static_cast<uint32_t>(
+        Memory::Address_at(rinfo->constant_pool_entry_address()));
+  } else {
+    DCHECK(instr->IsBranchAndLink() || instr->IsUnconditionalBranch());
+    return static_cast<uint32_t>(instr->ImmPCOffset() / kInstructionSize);
+  }
+#else
+  Address addr;
+  if (rinfo->rmode() == RelocInfo::EXTERNAL_REFERENCE) {
+    addr = rinfo->target_external_reference();
+  } else if (rinfo->rmode() == RelocInfo::WASM_STUB_CALL) {
+    addr = rinfo->wasm_stub_call_address();
+  } else {
+    addr = rinfo->target_address();
+  }
+  return static_cast<uint32_t>(addr);
+#endif
+}
+}  // namespace
+
+WasmCode* NativeModule::AddDeserializedCode(
+    Isolate* isolate, uint32_t function_index, Vector<const byte> instructions,
+    uint32_t stack_slots, size_t safepoint_table_offset,
+    size_t handler_table_offset, size_t constant_pool_offset,
+    OwnedVector<trap_handler::ProtectedInstructionData> protected_instructions,
+    OwnedVector<const byte> reloc_info,
+    OwnedVector<const byte> source_position_table, WasmCode::Tier tier) {
+  WasmCode* ret =
+      AddOwnedCode(Just(function_index), instructions, stack_slots,
+                   safepoint_table_offset, handler_table_offset,
+                   constant_pool_offset, std::move(protected_instructions),
+                   std::move(reloc_info), std::move(source_position_table),
+                   WasmCode::kFunction, tier, WasmCode::kNoFlushICache);
+
+  // Relocate the code.
+  int mask = RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
+             RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL) |
+             RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE);
+  for (RelocIterator iter(ret->instructions(), ret->reloc_info(),
+                          ret->constant_pool(), mask);
+       !iter.done(); iter.next()) {
+    RelocInfo::Mode mode = iter.rinfo()->rmode();
+    switch (mode) {
+      case RelocInfo::WASM_CALL: {
+        uint32_t tag = GetWasmCalleeTag(iter.rinfo());
+        Address target = GetCallTargetForFunction(tag);
+        iter.rinfo()->set_wasm_call_address(target, SKIP_ICACHE_FLUSH);
+        break;
+      }
+      case RelocInfo::WASM_STUB_CALL: {
+        uint32_t tag = GetWasmCalleeTag(iter.rinfo());
+        DCHECK_LT(tag, WasmCode::kRuntimeStubCount);
+        Address target = runtime_stub(static_cast<WasmCode::RuntimeStubId>(tag))
+                             ->instruction_start();
+        iter.rinfo()->set_wasm_stub_call_address(target, SKIP_ICACHE_FLUSH);
+        break;
+      }
+      case RelocInfo::EXTERNAL_REFERENCE: {
+        uint32_t tag = GetWasmCalleeTag(iter.rinfo());
+        Address address =
+            isolate->heap()->external_reference_table()->address(tag);
+        iter.rinfo()->set_target_external_reference(address, SKIP_ICACHE_FLUSH);
+        break;
+      }
+      default:
+        UNREACHABLE();
+    }
+  }
+
+  set_code(function_index, ret);
+  PatchJumpTable(function_index, ret->instruction_start(),
+                 WasmCode::kFlushICache);
   // Flush the i-cache here instead of in AddOwnedCode, to include the changes
   // made while iterating over the RelocInfo above.
   Assembler::FlushICache(ret->instructions().start(),
@@ -563,16 +659,16 @@ WasmCode* NativeModule::CreateEmptyJumpTable(uint32_t num_wasm_functions) {
   OwnedVector<byte> instructions = OwnedVector<byte>::New(
       num_wasm_functions * JumpTableAssembler::kJumpTableSlotSize);
   memset(instructions.start(), 0, instructions.size());
-  return AddOwnedCode(instructions.as_vector(),   // instructions
-                      {},                         // reloc_info
-                      {},                         // source_pos
-                      Nothing<uint32_t>(),        // index
-                      WasmCode::kJumpTable,       // kind
-                      0,                          // constant_pool_offset
+  return AddOwnedCode(Nothing<uint32_t>(),        // function_index
+                      instructions.as_vector(),   // instructions
                       0,                          // stack_slots
                       0,                          // safepoint_table_offset
                       0,                          // handler_table_offset
+                      0,                          // constant_pool_offset
                       {},                         // protected_instructions
+                      {},                         // reloc_info
+                      {},                         // source_pos
+                      WasmCode::kJumpTable,       // kind
                       WasmCode::kOther,           // tier
                       WasmCode::kNoFlushICache);  // flush_icache
 }
