@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91c769f7_face931f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-27T15:05:50Z",
+      "side": 1,
+      "message": "Maybe mention that you are also removing some dead methods.",
+      "revId": "8aff8dd1ad2baf087348b7efd2c03a647d6a2c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
