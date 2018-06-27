@@ -51,6 +51,14 @@ class V8_EXPORT_PRIVATE ItemParallelJob {
     // Marks an item as being finished.
     void MarkFinished() { CHECK(state_.TrySetValue(kProcessing, kFinished)); }
 
+    // Obtain "complexity" weight of item, used for sorting items for
+    // heterogeneous tasks.
+    //
+    // A higher value indicates a more 'complex' item, but no consideration is
+    // made to "how" complex a item is relative to another one, only if it is
+    // more complex or not.
+    virtual unsigned int GetComplexity() { return 0; }
+
    private:
     enum ProcessingState { kAvailable, kProcessing, kFinished };
 
@@ -70,6 +78,7 @@ class V8_EXPORT_PRIVATE ItemParallelJob {
   class V8_EXPORT_PRIVATE Task : public CancelableTask {
    public:
     explicit Task(Isolate* isolate);
+    explicit Task(Isolate* isolate, bool items_have_complexity);
     virtual ~Task();
 
     virtual void RunInParallel() = 0;
@@ -92,6 +101,10 @@ class V8_EXPORT_PRIVATE ItemParallelJob {
       }
       return nullptr;
     }
+
+    bool ItemsHaveComplexity() { return items_have_complexity_; }
+
+    bool items_have_complexity_ = false;
 
    private:
     friend class ItemParallelJob;

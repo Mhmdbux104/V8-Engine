@@ -2431,6 +2431,17 @@ class PageEvacuationItem : public ItemParallelJob::Item {
   virtual ~PageEvacuationItem() {}
   Page* page() const { return page_; }
 
+  unsigned int GetComplexity() override {
+    // In testing on a 2+4 heterogeneous system, the live_byte_count of a page
+    // was seen to have a Spearman correlation of 0.79 with the time taken to
+    // evacuate that page, compared to a correlation of 0.81 between the number
+    // of live objects on that page and the evacuation duration.
+    //
+    // Therefore the live byte count seems to be a good enough estimator of
+    // complexity without adding extra tracking of live objects to v8's GC.
+    return page_->live_byte_count_;
+  }
+
  private:
   Page* page_;
 };
@@ -2438,7 +2449,7 @@ class PageEvacuationItem : public ItemParallelJob::Item {
 class PageEvacuationTask : public ItemParallelJob::Task {
  public:
   PageEvacuationTask(Isolate* isolate, Evacuator* evacuator)
-      : ItemParallelJob::Task(isolate),
+      : ItemParallelJob::Task(isolate, true),
         evacuator_(evacuator),
         tracer_(isolate->heap()->tracer()) {}
 
