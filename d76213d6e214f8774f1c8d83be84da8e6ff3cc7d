@@ -16,6 +16,24 @@
       "revId": "d76213d6e214f8774f1c8d83be84da8e6ff3cc7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7828c1a6_8f514905",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3342,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-06-27T16:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33301b36_b9e08c1f",
+      "revId": "d76213d6e214f8774f1c8d83be84da8e6ff3cc7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
