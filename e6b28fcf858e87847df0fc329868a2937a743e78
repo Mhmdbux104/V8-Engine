@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "92cc4c21_3b57ab3c",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2804,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-27T09:56:10Z",
+      "side": 1,
+      "message": "Yep maybe. I only wanted to put obvious fixes in this CL, this and the other possible optimization in my other comment could be done in a follow-up.",
+      "parentUuid": "809ce263_9aed440f",
+      "revId": "e6b28fcf858e87847df0fc329868a2937a743e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "25902e3c_ec3799f7",
         "filename": "src/compiler/register-allocator.cc",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-27T09:54:24Z",
       "side": 1,
       "message": "This DCHECK seems redundant, hence can be removed completely.",
+      "revId": "e6b28fcf858e87847df0fc329868a2937a743e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d2496ca_d714e43a",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2807,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-27T09:56:10Z",
+      "side": 1,
+      "message": "Already done :)",
+      "parentUuid": "25902e3c_ec3799f7",
       "revId": "e6b28fcf858e87847df0fc329868a2937a743e78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
