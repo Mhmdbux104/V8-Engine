@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "823d3d6d_45b7a87c",
+        "filename": "src/compiler/register-allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-06-27T14:30:23Z",
+      "side": 1,
+      "message": "Nit: I would drop the Unhandled here and below, as this is a general queue for liveranges, there is nothing special about unhandled ones.",
+      "range": {
+        "startLine": 1043,
+        "startChar": 9,
+        "endLine": 1043,
+        "endChar": 35
+      },
+      "revId": "7f6ad712c69c690a0522d03150faba1614037e34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
