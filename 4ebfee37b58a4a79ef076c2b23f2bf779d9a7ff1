@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6c0916b_85c87913",
+        "filename": "src/heap/item-parallel-job.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-06-27T18:09:41Z",
+      "side": 1,
+      "message": "I do not understand what this condition represents?",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 36
+      },
+      "revId": "4ebfee37b58a4a79ef076c2b23f2bf779d9a7ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "839adafc_81b8362f",
+        "filename": "src/heap/item-parallel-job.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-06-27T18:09:41Z",
+      "side": 1,
+      "message": "The goal with the algorithm below (i.e. |items_remainder| and all) is to load balance the items between the cores. By sorting we\u0027re effectively destroying that by assigning all of the expected-slower work items to the same thread (main). Maybe this is okay on heterogeneous platform, I don\u0027t know, but it feels to me like it is at best a little weird to mix a sort with the load-balancing algorithm below (and at worse the wrong solution for this problem).\n\nIf a sort is helping in benchmarks despite the load balancing algorithm trying to do the opposite, it probably means that we can do even better here with a load balance algorithm that favors all BIG cores on complex items (e.g. the second most complex item should likely not also be assigned to the main thread).",
+      "revId": "4ebfee37b58a4a79ef076c2b23f2bf779d9a7ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feb8c41a_cdca5d0d",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-06-27T18:09:41Z",
+      "side": 1,
+      "message": "How about:\n\n// A higher value indicates a more \"complex\" item. The magnitude of the delta is irrelevant,\n// only the relative ordering is considered.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 27
+      },
+      "revId": "4ebfee37b58a4a79ef076c2b23f2bf779d9a7ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "592027fb_63ffac98",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-06-27T18:09:41Z",
+      "side": 1,
+      "message": "nit: |items_have_complexity()|\n\nand const",
+      "range": {
+        "startLine": 105,
+        "startChar": 9,
+        "endLine": 105,
+        "endChar": 28
+      },
+      "revId": "4ebfee37b58a4a79ef076c2b23f2bf779d9a7ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0033075_308c415c",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-06-27T18:09:41Z",
+      "side": 1,
+      "message": "private",
+      "revId": "4ebfee37b58a4a79ef076c2b23f2bf779d9a7ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
