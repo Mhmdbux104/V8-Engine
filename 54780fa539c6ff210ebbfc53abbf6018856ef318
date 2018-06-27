@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93de3e8f_cabf47ba",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-27T17:29:56Z",
+      "side": 1,
+      "message": "This should be guaranteed to be a gp register, so we should make it a {Register} instead of {LiftoffRegister}.",
+      "range": {
+        "startLine": 519,
+        "startChar": 42,
+        "endLine": 519,
+        "endChar": 71
+      },
+      "revId": "54780fa539c6ff210ebbfc53abbf6018856ef318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
