@@ -118,6 +118,30 @@
       "revId": "b8449ddc553292f66dea12899d5731f8cfa34b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34b7b042_9edabcc4",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3191,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-06-27T00:04:42Z",
+      "side": 1,
+      "message": "I\u0027m quite torn on the int/size_t question. On the one hand, I feel like size_t would be more appropriate; on the other hand, the style guide https://google.github.io/styleguide/cppguide.html#Integer_Types seems to prefer int (which, by definition of a style guide\u0027s purpose, overrides any individual\u0027s personal feelings and opinions).\n\nLet\u0027s stick with int, in the spirit of \"int main(int argc, char** argv)\".",
+      "parentUuid": "73e948eb_ad3e32cb",
+      "range": {
+        "startLine": 3191,
+        "startChar": 64,
+        "endLine": 3191,
+        "endChar": 67
+      },
+      "revId": "b8449ddc553292f66dea12899d5731f8cfa34b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
