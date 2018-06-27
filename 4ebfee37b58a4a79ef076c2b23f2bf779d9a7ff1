@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "085fc2cb_6d635d4a",
+        "filename": "src/heap/item-parallel-job.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1190714
+      },
+      "writtenOn": "2018-06-27T19:21:21Z",
+      "side": 1,
+      "message": "As I understood it, |num_tasks| should never be higher than the core count, so it\u0027s saying, if we\u0027re handling |num_items| less than twice the number of cores on the system. I can comment to make this intention clearer.",
+      "parentUuid": "e6c0916b_85c87913",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 36
+      },
+      "revId": "4ebfee37b58a4a79ef076c2b23f2bf779d9a7ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "839adafc_81b8362f",
         "filename": "src/heap/item-parallel-job.cc",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "28423f79_8d617bf7",
+        "filename": "src/heap/item-parallel-job.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1190714
+      },
+      "writtenOn": "2018-06-27T19:21:21Z",
+      "side": 1,
+      "message": "\u003e The goal with the algorithm below (i.e. |items_remainder| and all) is to load balance the items between the cores. By sorting we\u0027re effectively destroying that by assigning all of the expected-slower work items to the same thread (main). Maybe this is okay on heterogeneous platform, I don\u0027t know, but it feels to me like it is at best a little weird to mix a sort with the load-balancing algorithm below (and at worse the wrong solution for this problem).\n\u003e \n\u003e If a sort is helping in benchmarks despite the load balancing algorithm trying to do the opposite, it probably means that we can do even better here with a load balance algorithm that favors all BIG cores on complex items (e.g. the second most complex item should likely not also be assigned to the main thread).\n\nThe problem AFAICS is that if we adjust the algorithm to do the complexity sorting, and then give the second ItemParallelTask the second most complex item, how do we know this will be scheduled onto a big core, and not the third ItemParallelTask? The only thing we can (kind of) guarantee at this point is that the renderer thread, with its utilisation history, is going to be on a big core, hence it should get the most complex tasks. This solution seemed like a good compromise between getting any improvement to the situation at all, and having to produce two different classes of ItemParallelTask, ones that are intended for execution on big, and ones that are intended for little. The mechanism by which we can even ensure they are scheduled in that way isn\u0027t clear (cpuset partitioning of the threads may introduce bad cases where an ItemParallelTask limited to big cannot execute at all due to those cores being currently busy, while little cores are available). If schedtune, or something similar to it, is adopted in the mainline kernel eventually (i.e. where we can \"influence\" that these workers should be put on big if possible) then that could be a solution, but IMO this is an improvement in the meantime.\n\nI\u0027m not sure the sorting and load balancing are necessarily working against each other - the workers can \"steal\" tasks, right?  As a slightly crazier idea, what if all the non-renderer threads were given indices at the end of the |items_| vector, and iterated backwards until they meet the renderer thread which is handling items from the start?",
+      "parentUuid": "839adafc_81b8362f",
+      "revId": "4ebfee37b58a4a79ef076c2b23f2bf779d9a7ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "feb8c41a_cdca5d0d",
         "filename": "src/heap/item-parallel-job.h",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2018-06-27T18:09:41Z",
       "side": 1,
       "message": "How about:\n\n// A higher value indicates a more \"complex\" item. The magnitude of the delta is irrelevant,\n// only the relative ordering is considered.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 27
+      },
+      "revId": "4ebfee37b58a4a79ef076c2b23f2bf779d9a7ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43723266_04bd8cad",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1190714
+      },
+      "writtenOn": "2018-06-27T19:21:21Z",
+      "side": 1,
+      "message": "Thanks, that sounds better.",
+      "parentUuid": "feb8c41a_cdca5d0d",
       "range": {
         "startLine": 57,
         "startChar": 0,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "f9963331_af2c63db",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1190714
+      },
+      "writtenOn": "2018-06-27T19:21:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "592027fb_63ffac98",
+      "range": {
+        "startLine": 105,
+        "startChar": 9,
+        "endLine": 105,
+        "endChar": 28
+      },
+      "revId": "4ebfee37b58a4a79ef076c2b23f2bf779d9a7ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0033075_308c415c",
         "filename": "src/heap/item-parallel-job.h",
         "patchSetId": 1
@@ -102,6 +192,24 @@
       "revId": "4ebfee37b58a4a79ef076c2b23f2bf779d9a7ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1feeaa00_c84f28bc",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1190714
+      },
+      "writtenOn": "2018-06-27T19:21:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f0033075_308c415c",
+      "revId": "4ebfee37b58a4a79ef076c2b23f2bf779d9a7ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
