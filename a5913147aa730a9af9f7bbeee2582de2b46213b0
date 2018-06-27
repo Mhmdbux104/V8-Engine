@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0061be4_8515df4f",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-27T15:07:26Z",
+      "side": 1,
+      "message": "I would prefer a \"fetch_sub\" call there, to make it explicit that this is an atomic update (you need to compare against \"1\" then).",
+      "revId": "a5913147aa730a9af9f7bbeee2582de2b46213b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
