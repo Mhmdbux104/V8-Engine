@@ -184,6 +184,7 @@ class Logger : public CodeEventListener {
                              SharedFunctionInfo* sfi);
   void ScriptEvent(ScriptEventType type, int script_id);
   void ScriptDetails(Script* script);
+  bool ScriptSource(Script* script);
 
   // ==== Events logged by --log-api. ====
   void ApiSecurityCheck();
