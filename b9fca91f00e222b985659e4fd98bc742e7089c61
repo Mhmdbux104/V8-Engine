@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c99ef298_c7519acd",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3199,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2018-06-27T20:13:09Z",
+      "side": 1,
+      "message": "internal_formal_parameter_count() returns an unsigned, so this comparison is always true. Is that intentional? Maybe this should just be an else?",
+      "revId": "b9fca91f00e222b985659e4fd98bc742e7089c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
