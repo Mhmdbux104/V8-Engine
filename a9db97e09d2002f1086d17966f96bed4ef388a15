@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "745fa29e_c335b8ac",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-27T13:54:41Z",
+      "side": 1,
+      "message": "Maybe DCHECK that start and size are both kPointerSize aligned?",
+      "range": {
+        "startLine": 1193,
+        "startChar": 1,
+        "endLine": 1193,
+        "endChar": 67
+      },
+      "revId": "a9db97e09d2002f1086d17966f96bed4ef388a15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
