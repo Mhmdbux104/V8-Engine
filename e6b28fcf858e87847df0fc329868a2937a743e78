@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "809ce263_9aed440f",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2804,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-27T09:54:24Z",
+      "side": 1,
+      "message": "I wonder if it would be enough to check that the second-last entry is smaller than the last entry?\nWe could put this check after the {pop_back()}, and check that the new last entry is smaller than {current} (if the vector is not empty).",
+      "revId": "e6b28fcf858e87847df0fc329868a2937a743e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25902e3c_ec3799f7",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2807,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-27T09:54:24Z",
+      "side": 1,
+      "message": "This DCHECK seems redundant, hence can be removed completely.",
+      "revId": "e6b28fcf858e87847df0fc329868a2937a743e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
