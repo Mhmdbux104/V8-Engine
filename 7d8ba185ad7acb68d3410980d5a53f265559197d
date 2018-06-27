@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aa92b9fa_979b7d34",
+        "filename": "test/cctest/test-deoptimization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1244341
+      },
+      "writtenOn": "2018-06-27T19:06:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57946172_14dee533",
+      "range": {
+        "startLine": 101,
+        "startChar": 29,
+        "endLine": 101,
+        "endChar": 45
+      },
+      "revId": "7d8ba185ad7acb68d3410980d5a53f265559197d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62d2b9cc_87936f9c",
         "filename": "test/cctest/test-func-name-inference.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "7d8ba185ad7acb68d3410980d5a53f265559197d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcf2ea1f_9fdf303e",
+        "filename": "test/cctest/test-func-name-inference.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1244341
+      },
+      "writtenOn": "2018-06-27T19:06:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62d2b9cc_87936f9c",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "7d8ba185ad7acb68d3410980d5a53f265559197d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
