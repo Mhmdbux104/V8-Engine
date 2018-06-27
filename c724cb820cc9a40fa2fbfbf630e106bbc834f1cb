@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d8026ca_45ec1649",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-27T12:58:27Z",
+      "side": 1,
+      "message": "Okay, it\u0027s complicated. I went back and forth on this. \n\nI don\u0027t like how this can disable snapshot slow asserts even if \u0027v8_enable_slow_dchecks\u0027 is explicitly passed in build args. \n\nBut I can\u0027t think of a better way to get what we want, which - in my mind - is a flag that says \u0027trust me I know what I\u0027m doing, make mksnapshot as fast as possible even though it may change certain behavior\u0027.\n\nThe current behavior (with v8_enable_fast_mksnapshot \u003d false):\n\nSlow asserts are disabled by default.\nRewrite far jumps is enabled by default on ia32/x64.\nRegister allocation verification is enabled by default.\n\nIMHO all of these settings make sense. We *could* disable allocation verification during mksnapshot and add a cctest instead (or rely on coverage from nosnap builds).\n\nWith v8_enable_fast_mksnapshot \u003d true:\n\nSlow asserts are explicitly disabled in mksnapshot, even if enabled in build flags. This *kind of* makes sense because most local build configs will include \u0027v8_enable_slow_dchecks \u003d true\u0027. OTOH it\u0027s a bit surprising that snapshots will silently not include slow DCHECKs.\nRewrite far jumps is disabled.\nRegister allocation verification is disabled.\n\nOpinions welcome..",
+      "revId": "c724cb820cc9a40fa2fbfbf630e106bbc834f1cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
