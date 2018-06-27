@@ -316,7 +316,7 @@ bool Builtins::IsIsolateIndependent(int index) {
     //    of the builtin itself (and not just the trampoline).
     case kInterpreterEntryTrampoline:
       return false;
-#if V8_TARGET_ARCH_MIPS64
+#if V8_TARGET_ARCH_MIPS64 || (V8_TARGET_ARCH_MIPS && V8_TARGET_BIG_ENDIAN)
     // TODO(7882): The size of ArraySpliceTorque on MIP64 is greater than 128KB,
     // and this triggers generation of MIPS specific trampolines. Trampoline
     // code is not PIC and therefore the builtin is not isolate independent.
