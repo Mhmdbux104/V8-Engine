@@ -450,6 +450,7 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
 
  private:
   friend class OperandGenerator;
+  friend class InstructionSelectorShuffleTest;
 
   bool UseInstructionScheduling() const {
     return (enable_scheduling_ == kEnableScheduling) &&
@@ -606,6 +607,11 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
   // ===========================================================================
   // ============= Vector instruction (SIMD) helper fns. =======================
   // ===========================================================================
+
+  // Tries to match an 8x16 byte shuffle to the identity shuffle, which is
+  // [0 1 ... 15]. This should be called after canonicalizing the shuffle, so
+  // the second identity shuffle, [16 17 .. 31] is converted to the first one.
+  static bool TryMatchIdentity(const uint8_t* shuffle);
 
   // Tries to match a byte shuffle to a scalar splat operation. Returns the
   // index of the lane if successful.
