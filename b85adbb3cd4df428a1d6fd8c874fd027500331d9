@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97319d7b_8ea7272e",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9161,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-28T08:40:12Z",
+      "side": 1,
+      "message": "Number/BigInt",
+      "range": {
+        "startLine": 9161,
+        "startChar": 52,
+        "endLine": 9161,
+        "endChar": 58
+      },
+      "revId": "b85adbb3cd4df428a1d6fd8c874fd027500331d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b49f3e0e_5eee54d6",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9165,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-28T08:40:12Z",
+      "side": 1,
+      "message": "Hmm, can we just use CAST(value) here and below?",
+      "revId": "b85adbb3cd4df428a1d6fd8c874fd027500331d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12abf15f_e454807f",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9167,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-28T08:40:12Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we can\u0027t make PrepareValueForWriteToTypedArray handle the BIG* elements_kind as well, so that we just need this one line here.",
+      "revId": "b85adbb3cd4df428a1d6fd8c874fd027500331d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b2deb57_2186d770",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4900,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-28T08:40:12Z",
+      "side": 1,
+      "message": "/BigInt",
+      "range": {
+        "startLine": 4900,
+        "startChar": 62,
+        "endLine": 4900,
+        "endChar": 63
+      },
+      "revId": "b85adbb3cd4df428a1d6fd8c874fd027500331d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "756aa761_e9560de0",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4917,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-28T08:40:12Z",
+      "side": 1,
+      "message": "Do I understand correctly that if we end up in this case then it\u0027s an out-of-bounds write (which currently does nothing but should throw)?\n\nIf yes, could you please add a comment mentioning this?",
+      "revId": "b85adbb3cd4df428a1d6fd8c874fd027500331d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aa66da9_8849eb96",
+        "filename": "test/mjsunit/es6/typedarray-keyedstore-tonumber.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-28T08:40:12Z",
+      "side": 1,
+      "message": "s/an //",
+      "range": {
+        "startLine": 17,
+        "startChar": 22,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "b85adbb3cd4df428a1d6fd8c874fd027500331d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96ca398e_94815b21",
+        "filename": "test/mjsunit/harmony/bigintarray-keyedstore-tonumber.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-28T08:40:12Z",
+      "side": 1,
+      "message": "Please change the \"-tonumber\" suffix to \"-tobigint\", as it\u0027s the ToBigInt operation that does the conversion.",
+      "revId": "b85adbb3cd4df428a1d6fd8c874fd027500331d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6017bc92_3420cc97",
+        "filename": "test/mjsunit/harmony/bigintarray-keyedstore-tonumber.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-28T08:40:12Z",
+      "side": 1,
+      "message": "s/an //",
+      "range": {
+        "startLine": 12,
+        "startChar": 22,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "b85adbb3cd4df428a1d6fd8c874fd027500331d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
