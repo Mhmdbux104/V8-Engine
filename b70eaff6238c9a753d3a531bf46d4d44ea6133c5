@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40f7eda8_13573fe6",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2328,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-28T11:03:57Z",
+      "side": 1,
+      "message": "This should assert in debug mode because *p contains a forwarding address instead of a map.\nYou can do Page::FromAddress(reinterpret_cast\u003cAddress\u003e(p));",
+      "range": {
+        "startLine": 2328,
+        "startChar": 39,
+        "endLine": 2328,
+        "endChar": 66
+      },
+      "revId": "b70eaff6238c9a753d3a531bf46d4d44ea6133c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffacfdcd_6fe10ffa",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2329,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-28T11:03:57Z",
+      "side": 1,
+      "message": "MemoryChunk has a FromHeapObject helper.\n\nMaybe we can add a similar helper to Page and use Page::FromHeapObject(string) here and in other places in this CL?",
+      "range": {
+        "startLine": 2329,
+        "startChar": 17,
+        "endLine": 2329,
+        "endChar": 34
+      },
+      "revId": "b70eaff6238c9a753d3a531bf46d4d44ea6133c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3175df30_91d1cbd0",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2187,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-28T11:03:57Z",
+      "side": 1,
+      "message": "This cast will assert if map_word is a forwarding address.",
+      "range": {
+        "startLine": 2187,
+        "startChar": 19,
+        "endLine": 2187,
+        "endChar": 31
+      },
+      "revId": "b70eaff6238c9a753d3a531bf46d4d44ea6133c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43628c1b_9492bbad",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2200,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-28T11:03:57Z",
+      "side": 1,
+      "message": "This code looks very similar to the code in heap.cc.\n\nLet\u0027s extract it into a helper function ProcessMovedExternalString(Page* old_page, Page* new_page) ?",
+      "range": {
+        "startLine": 2193,
+        "startChar": 6,
+        "endLine": 2200,
+        "endChar": 61
+      },
+      "revId": "b70eaff6238c9a753d3a531bf46d4d44ea6133c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
