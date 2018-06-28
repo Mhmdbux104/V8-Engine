@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c7c891cd_838f165b",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9161,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-06-28T15:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97319d7b_8ea7272e",
+      "range": {
+        "startLine": 9161,
+        "startChar": 52,
+        "endLine": 9161,
+        "endChar": 58
+      },
+      "revId": "b85adbb3cd4df428a1d6fd8c874fd027500331d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b49f3e0e_5eee54d6",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 3
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "63b350e9_4624fa26",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9165,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-06-28T15:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b49f3e0e_5eee54d6",
+      "revId": "b85adbb3cd4df428a1d6fd8c874fd027500331d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12abf15f_e454807f",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 3
@@ -53,6 +95,24 @@
       "writtenOn": "2018-06-28T08:40:12Z",
       "side": 1,
       "message": "I\u0027m wondering if we can\u0027t make PrepareValueForWriteToTypedArray handle the BIG* elements_kind as well, so that we just need this one line here.",
+      "revId": "b85adbb3cd4df428a1d6fd8c874fd027500331d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd0ec98a_011d9e1e",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9167,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-06-28T15:15:19Z",
+      "side": 1,
+      "message": "fair enough, done",
+      "parentUuid": "12abf15f_e454807f",
       "revId": "b85adbb3cd4df428a1d6fd8c874fd027500331d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -99,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "b1ff603d_07498d39",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4917,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-06-28T15:15:19Z",
+      "side": 1,
+      "message": "AFAIU, we end up here if LookupIterator finds an OOB element on a holder that is a JSTypedArray. \n\nI thought Toon\u0027s comment was sort of communicating this already, or do you think it should be clearer? I would only change one thing: my reading of the spec is that it actually doesn\u0027t matter if holder and receiver are the same or not, because if a typed array is encountered on the prototype in an element access, the rest of the prototype chain is ignored.",
+      "parentUuid": "756aa761_e9560de0",
+      "revId": "b85adbb3cd4df428a1d6fd8c874fd027500331d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7aa66da9_8849eb96",
         "filename": "test/mjsunit/es6/typedarray-keyedstore-tonumber.js",
         "patchSetId": 3
@@ -122,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "1621440c_6950ae15",
+        "filename": "test/mjsunit/es6/typedarray-keyedstore-tonumber.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-06-28T15:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aa66da9_8849eb96",
+      "range": {
+        "startLine": 17,
+        "startChar": 22,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "b85adbb3cd4df428a1d6fd8c874fd027500331d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96ca398e_94815b21",
         "filename": "test/mjsunit/harmony/bigintarray-keyedstore-tonumber.js",
         "patchSetId": 3
@@ -136,6 +238,24 @@
       "revId": "b85adbb3cd4df428a1d6fd8c874fd027500331d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cbd4d88_ef51375f",
+        "filename": "test/mjsunit/harmony/bigintarray-keyedstore-tonumber.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-06-28T15:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96ca398e_94815b21",
+      "revId": "b85adbb3cd4df428a1d6fd8c874fd027500331d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
