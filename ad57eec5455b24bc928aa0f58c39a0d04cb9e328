@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9375ebc9_15791301",
+        "filename": "src/arm/assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-06-28T17:55:41Z",
+      "side": 0,
+      "message": "Can this be removed from here now that it\u0027s also defined in src/arm/constants-arm.h?",
+      "revId": "ad57eec5455b24bc928aa0f58c39a0d04cb9e328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

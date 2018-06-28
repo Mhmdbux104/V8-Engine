@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a37866e0_8148a01b",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-06-28T17:55:41Z",
+      "side": 1,
+      "message": "kArmMaxCodeRange?",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "389ee316_2391112c",
+        "filename": "src/arm/constants-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-06-28T17:55:41Z",
+      "side": 1,
+      "message": "Could you replace the uses of kImm24Shift with kInstrSizeLog2? I think it\u0027s more descriptive of why we need to shift by 2/multiply with 4.",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "766b3bb7_33663909",
+        "filename": "src/arm/constants-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-06-28T17:55:41Z",
+      "side": 1,
+      "message": "Here and in the code you\u0027ve added below, the right shift will be implementation-defined when the 24-bit immediate is negative. You can consider changing this to use signed_bitextract_32 from src/utils.h instead.",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "313d7bde_f3867322",
+        "filename": "src/arm/constants-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-06-28T17:55:41Z",
+      "side": 1,
+      "message": "Can you change this to SImmed24Value() * kInstrSize?",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f9aca47_33e44c99",
+        "filename": "src/arm/constants-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-06-28T17:55:41Z",
+      "side": 1,
+      "message": "This can be DCHECK_EQ(branch_offset % kInstrSize, 0) instead which avoids introducing another mask.",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc34ae2d_1e19c287",
+        "filename": "src/arm/constants-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-06-28T17:55:41Z",
+      "side": 1,
+      "message": "As mentioned above, consider branch_offset / kInstrSize or branch_offset \u003e\u003e kInstrSizeLog2",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33b4dd8e_8554a5ea",
+        "filename": "src/arm/constants-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-06-28T17:55:41Z",
+      "side": 1,
+      "message": "Can you use 32 * MB?",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5d08738_abf185bc",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-06-28T17:55:41Z",
+      "side": 1,
+      "message": "Will this be different from options().isolate_independent_code? (Is there isolate independent code that is not builtins)?",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76489deb_ea5d2303",
+        "filename": "src/arm64/assembler-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-06-28T17:55:41Z",
+      "side": 1,
+      "message": "arm64 doesn\u0027t use this relocation mode, so do you need to update kApplyMask.",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19fdee38_fe4f9637",
+        "filename": "src/assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-06-28T17:55:41Z",
+      "side": 1,
+      "message": "Why the extra brackets here?",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
