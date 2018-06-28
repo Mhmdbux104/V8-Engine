@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a51d1b8a_52f49015",
+        "filename": "src/compiler/instruction-selector-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-28T13:01:41Z",
+      "side": 1,
+      "message": "Please inline this into the two use sites.",
+      "range": {
+        "startLine": 189,
+        "startChar": 13,
+        "endLine": 191,
+        "endChar": 52
+      },
+      "revId": "2686b95981bf8a438bb7e927ee150473e27495aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
