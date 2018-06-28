@@ -553,7 +553,7 @@ Handle<Code> Assembler::code_target_object_handle_at(Address pc) {
     DCHECK_EQ(instr->ImmPCOffset() % kInstructionSize, 0);
     DCHECK_LT(instr->ImmPCOffset() >> kInstructionSizeLog2,
               code_targets_.size());
-    return code_targets_[instr->ImmPCOffset() >> kInstructionSizeLog2];
+    return GetCodeTarget(instr->ImmPCOffset() >> kInstructionSizeLog2);
   }
 }
 
@@ -772,8 +772,6 @@ void RelocInfo::WipeOut() {
     Assembler::set_target_address_at(pc_, constant_pool_, kNullAddress);
   }
 }
-
-int32_t RelocInfo::builtin_index() const { UNREACHABLE(); }
 
 template <typename ObjectVisitor>
 void RelocInfo::Visit(ObjectVisitor* visitor) {

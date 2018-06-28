@@ -1550,6 +1550,10 @@ class Assembler : public AssemblerBase {
   // Move a 32-bit immediate into a register, potentially via the constant pool.
   void Move32BitImmediate(Register rd, const Operand& x, Condition cond = al);
 
+  //
+  V8_INLINE Handle<Code> relative_code_target_object_handle_at(
+      Address pc_) const;
+
  protected:
   int buffer_space() const { return reloc_info_writer.pos() - pc_; }
 

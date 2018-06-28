@@ -197,7 +197,8 @@ void TurboAssembler::Jump(Handle<Code> code, RelocInfo::Mode rmode,
     // Check that the code range allows relative jumps.
     DCHECK_LE(isolate()->heap()->memory_allocator()->code_range()->size(),
               kMaxPCRelativeCodeRange);
-    b(builtin_index << kImm24Shift, cond, RelocInfo::RELATIVE_CODE_TARGET);
+    int32_t code_target_index = GetCodeTargetIndex(code);
+    b(code_target_index << kImm24Shift, cond, RelocInfo::RELATIVE_CODE_TARGET);
     return;
   } else if (root_array_available_ && options().isolate_independent_code) {
     UseScratchRegisterScope temps(this);
@@ -315,7 +316,8 @@ void TurboAssembler::Call(Handle<Code> code, RelocInfo::Mode rmode,
     // Check that the code range allows relative jumps.
     DCHECK_LE(isolate()->heap()->memory_allocator()->code_range()->size(),
               kMaxPCRelativeCodeRange);
-    bl(builtin_index << kImm24Shift, cond, RelocInfo::RELATIVE_CODE_TARGET);
+    int32_t code_target_index = GetCodeTargetIndex(code);
+    bl(code_target_index << kImm24Shift, cond, RelocInfo::RELATIVE_CODE_TARGET);
     return;
   } else if (root_array_available_ && options().isolate_independent_code) {
     // Use ip directly instead of using UseScratchRegisterScope, as we do not

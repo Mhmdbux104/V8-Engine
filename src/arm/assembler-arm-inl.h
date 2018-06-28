@@ -104,9 +104,12 @@ HeapObject* RelocInfo::target_object() {
 }
 
 Handle<HeapObject> RelocInfo::target_object_handle(Assembler* origin) {
-  DCHECK(IsCodeTarget(rmode_) || rmode_ == EMBEDDED_OBJECT);
-  return Handle<HeapObject>(reinterpret_cast<HeapObject**>(
-      Assembler::target_address_at(pc_, constant_pool_)));
+  if (IsCodeTarget(rmode_) || rmode_ == EMBEDDED_OBJECT) {
+    return Handle<HeapObject>(reinterpret_cast<HeapObject**>(
+        Assembler::target_address_at(pc_, constant_pool_)));
+  }
+  DCHECK(IsRelativeCodeTarget(rmode_));
+  return origin->relative_code_target_object_handle_at(pc_);
 }
 
 void RelocInfo::set_target_object(Heap* heap, HeapObject* target,
@@ -174,10 +177,11 @@ void RelocInfo::WipeOut() {
   }
 }
 
-int32_t RelocInfo::builtin_index() const {
-  DCHECK(RelocInfo::IsRelativeCodeTarget(rmode_));
-  Instruction* branch = Instruction::At(pc_);
-  return branch->GetBranchOffset() >> kImm24Shift;
+Handle<Code> Assembler::relative_code_target_object_handle_at(
+    Address pc) const {
+  Instruction* branch = Instruction::At(pc);
+  int code_target_index = branch->GetBranchOffset() >> kImm24Shift;
+  return GetCodeTarget(code_target_index);
 }
 
 template <typename ObjectVisitor>

@@ -670,15 +670,16 @@ void Assembler::EnsureSpaceFor(int space_needed) {
 void Assembler::call(Handle<Code> target, RelocInfo::Mode rmode) {
   EnsureSpace ensure_space(this);
 
-  int32_t target_index = emit_code_target(target, rmode);
+  RecordRelocInfo(rmode);
+  int32_t target_index = GetCodeTargetIndex(target);
   brasl(r14, Operand(target_index));
 }
 
 void Assembler::call(CodeStub* stub) {
   EnsureSpace ensure_space(this);
   RequestHeapObject(HeapObjectRequest(stub));
-  int32_t target_index =
-      emit_code_target(Handle<Code>(), RelocInfo::CODE_TARGET);
+  RecordRelocInfo(rmode);
+  int32_t target_index = GetCodeTargetIndex(Handle<Code>());
   brasl(r14, Operand(target_index));
 }
 
@@ -686,7 +687,8 @@ void Assembler::jump(Handle<Code> target, RelocInfo::Mode rmode,
                      Condition cond) {
   EnsureSpace ensure_space(this);
 
-  int32_t target_index = emit_code_target(target, rmode);
+  RecordRelocInfo(rmode);
+  int32_t target_index = GetCodeTargetIndex(target);
   brcl(cond, Operand(target_index));
 }
 

@@ -243,8 +243,6 @@ void RelocInfo::WipeOut() {
   }
 }
 
-int32_t RelocInfo::builtin_index() const { UNREACHABLE(); }
-
 template <typename ObjectVisitor>
 void RelocInfo::Visit(ObjectVisitor* visitor) {
   RelocInfo::Mode mode = rmode();
