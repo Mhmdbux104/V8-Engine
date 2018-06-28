@@ -302,11 +302,22 @@ void Heap::UpdateAllocationsHash(uint32_t value) {
 
 void Heap::RegisterExternalString(String* string) {
   external_string_table_.AddString(string);
+  Page* page = Page::FromAddress(string->address());
+  ExternalString* ext_string = ExternalString::cast(string);
+  page->IncrementExternalBackingStoreBytes(
+      ExternalBackingStoreType::kExternalString,
+      ext_string->ExternalPayloadSize());
 }
 
 
 void Heap::FinalizeExternalString(String* string) {
   DCHECK(string->IsExternalString());
+  Page* page = Page::FromAddress(string->address());
+  ExternalString* ext_string = ExternalString::cast(string);
+  page->DecrementExternalBackingStoreBytes(
+      ExternalBackingStoreType::kExternalString,
+      ext_string->ExternalPayloadSize());
+
   v8::String::ExternalStringResourceBase** resource_addr =
       reinterpret_cast<v8::String::ExternalStringResourceBase**>(
           reinterpret_cast<byte*>(string) + ExternalString::kResourceOffset -
