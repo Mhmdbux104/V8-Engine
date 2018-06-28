@@ -46,6 +46,30 @@
       "revId": "4cca7fbdef0c519c9bc26a26b84b206dba30fe16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f63ed5b_35d9503a",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 13309,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-06-28T18:50:23Z",
+      "side": 1,
+      "message": "This specific test case is testing \"NewInstanceWithSideEffectType\", which I am keeping exposed.  It was a new method, so no signatures changed when it was added.  Please let me know if you\u0027d like me to remove it.",
+      "parentUuid": "eac6282f_1a3e2e60",
+      "range": {
+        "startLine": 13309,
+        "startChar": 17,
+        "endLine": 13309,
+        "endChar": 24
+      },
+      "revId": "4cca7fbdef0c519c9bc26a26b84b206dba30fe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
