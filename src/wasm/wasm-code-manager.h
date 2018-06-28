@@ -424,6 +424,11 @@ class V8_EXPORT_PRIVATE WasmCodeManager final {
   void SetModuleCodeSizeHistogram(Histogram* histogram) {
     module_code_size_mb_ = histogram;
   }
+
+  // Estimate the code space needed for this module.
+  static size_t EstimateNativeModuleCodeSize(const WasmModule* module);
+  // Estimate the total size needed for a {NativeModule} for the given module,
+  // excluding code and wire bytes.
   static size_t EstimateNativeModuleSize(const WasmModule* module);
 
  private:
