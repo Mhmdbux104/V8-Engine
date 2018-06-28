@@ -303,8 +303,7 @@ NativeModule::NativeModule(Isolate* isolate, bool can_request_more,
       use_trap_handler_(env.use_trap_handler) {
   DCHECK_EQ(module_.get(), env.module);
   DCHECK_NOT_NULL(module_);
-  VirtualMemory my_mem;
-  owned_code_space_.push_back(my_mem);
+  owned_code_space_.emplace_back();
   owned_code_space_.back().TakeControl(code_space);
   owned_code_.reserve(num_functions());
 
@@ -751,13 +750,41 @@ void WasmCodeManager::TryAllocate(size_t size, VirtualMemory* ret, void* hint) {
 }
 
 // static
-size_t WasmCodeManager::EstimateNativeModuleSize(const WasmModule* module) {
+size_t WasmCodeManager::EstimateNativeModuleCodeSize(const WasmModule* module) {
   constexpr size_t kCodeSizeMultiplier = 4;
+  constexpr size_t kCodeOverhead = 32;  // for prologue, stack check, ...
+
+  size_t estimate = 0;
+  for (auto& function : module->functions) {
+    estimate += kCodeOverhead + kCodeSizeMultiplier * function.code.length();
+  }
+
+  return estimate;
+}
+
+namespace {
+template <typename T>
+inline size_t VectorSize(const std::vector<T>& vector) {
+  return sizeof(T) * vector.size();
+}
+}  // namespace
+
+// static
+size_t WasmCodeManager::EstimateNativeModuleSize(const WasmModule* module) {
   constexpr size_t kImportSize = 32 * kPointerSize;
+
+  // TODO(wasm): include names table in size estimate
+  size_t wasm_module_estimate =
+      sizeof(WasmModule) + VectorSize(module->signatures) +
+      VectorSize(module->signature_ids) + VectorSize(module->functions) +
+      VectorSize(module->data_segments) + VectorSize(module->function_tables) +
+      VectorSize(module->import_table) + VectorSize(module->export_table) +
+      VectorSize(module->exceptions) + VectorSize(module->table_inits);
 
   uint32_t num_wasm_functions = module->num_declared_functions;
 
   size_t estimate =
+      wasm_module_estimate +
       AllocatePageSize() /* TODO(titzer): 1 page spot bonus */ +
       sizeof(NativeModule) +
       (sizeof(WasmCode*) * num_wasm_functions /* code table size */) +
@@ -766,15 +793,11 @@ size_t WasmCodeManager::EstimateNativeModuleSize(const WasmModule* module) {
       (JumpTableAssembler::kJumpTableSlotSize *
        num_wasm_functions /* jump table size */);
 
-  for (auto& function : module->functions) {
-    estimate += kCodeSizeMultiplier * function.code.length();
-  }
-
   return estimate;
 }
 
 std::unique_ptr<NativeModule> WasmCodeManager::NewNativeModule(
-    Isolate* isolate, size_t memory_estimate, bool can_request_more,
+    Isolate* isolate, size_t code_space_estimate, bool can_request_more,
     std::shared_ptr<const WasmModule> module, const ModuleEnv& env) {
   // TODO(titzer): we force a critical memory pressure notification
   // when the code space is almost exhausted, but only upon the next module
@@ -790,25 +813,26 @@ std::unique_ptr<NativeModule> WasmCodeManager::NewNativeModule(
         ->MemoryPressureNotification(MemoryPressureLevel::kCritical);
   }
 
-  VirtualMemory mem;
+  VirtualMemory code_space;
   // If the code must be contiguous, reserve enough address space up front.
-  size_t vmem_size = kRequiresCodeRange ? kMaxWasmCodeMemory : memory_estimate;
-  TryAllocate(vmem_size, &mem);
-  if (mem.IsReserved()) {
-    Address start = mem.address();
-    size_t size = mem.size();
-    Address end = mem.end();
-    std::unique_ptr<NativeModule> ret(new NativeModule(
-        isolate, can_request_more, &mem, this, std::move(module), env));
-    TRACE_HEAP("New NativeModule %p: Mem: %" PRIuPTR ",+%zu\n", this, start,
-               size);
-    AssignRanges(start, end, ret.get());
-    ++active_;
-    return ret;
+  size_t vmem_size =
+      kRequiresCodeRange ? kMaxWasmCodeMemory : code_space_estimate;
+  TryAllocate(vmem_size, &code_space);
+  if (!code_space.IsReserved()) {
+    V8::FatalProcessOutOfMemory(isolate, "WasmCodeManager::NewNativeModule");
+    UNREACHABLE();
   }
 
-  V8::FatalProcessOutOfMemory(isolate, "WasmCodeManager::NewNativeModule");
-  return nullptr;
+  Address start = code_space.address();
+  size_t size = code_space.size();
+  Address end = code_space.end();
+  std::unique_ptr<NativeModule> ret(new NativeModule(
+      isolate, can_request_more, &code_space, this, std::move(module), env));
+  TRACE_HEAP("New NativeModule %p: Mem: %" PRIuPTR ",+%zu\n", this, start,
+             size);
+  AssignRanges(start, end, ret.get());
+  ++active_;
+  return ret;
 }
 
 bool NativeModule::SetExecutable(bool executable) {

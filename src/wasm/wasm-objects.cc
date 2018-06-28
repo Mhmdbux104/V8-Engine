@@ -197,20 +197,20 @@ Handle<WasmModuleObject> WasmModuleObject::New(
   }
 
   // Create the {NativeModule}, and let the {WasmModuleObject} reference it.
+  size_t code_space_estimate =
+      wasm::WasmCodeManager::EstimateNativeModuleCodeSize(env.module);
   size_t native_memory_estimate =
-      isolate->wasm_engine()->code_manager()->EstimateNativeModuleSize(
-          env.module);
-  size_t memory_estimate =
-      EstimateWasmModuleSize(env.module) + native_memory_estimate;
+      code_space_estimate +
+      wasm::WasmCodeManager::EstimateNativeModuleSize(env.module) +
+      wire_bytes_len;
   auto native_module = isolate->wasm_engine()->code_manager()->NewNativeModule(
-      isolate, native_memory_estimate,
-      wasm::NativeModule::kCanAllocateMoreMemory, std::move(shared_module),
-      env);
+      isolate, code_space_estimate, wasm::NativeModule::kCanAllocateMoreMemory,
+      std::move(shared_module), env);
   native_module->set_wire_bytes(std::move(wire_bytes), wire_bytes_len);
   native_module->SetRuntimeStubs(isolate);
   Handle<Managed<wasm::NativeModule>> managed_native_module =
-      Managed<wasm::NativeModule>::FromUniquePtr(isolate, memory_estimate,
-                                                 std::move(native_module));
+      Managed<wasm::NativeModule>::FromUniquePtr(
+          isolate, native_memory_estimate, std::move(native_module));
   module_object->set_managed_native_module(*managed_native_module);
 
   return module_object;
