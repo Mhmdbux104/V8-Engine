@@ -16,6 +16,24 @@
       "revId": "5b3cc5ce05b022c97d0ffa62097d08a47d8b3d0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "084b04ae_384078d5",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1192025
+      },
+      "writtenOn": "2018-06-28T09:32:53Z",
+      "side": 1,
+      "message": "No, it doesn\u0027t need to be restricted to big endian.",
+      "parentUuid": "37ef0569_694da19a",
+      "revId": "5b3cc5ce05b022c97d0ffa62097d08a47d8b3d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
