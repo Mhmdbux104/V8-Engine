@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6cd01cd_9ab986d1",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-28T12:17:13Z",
+      "side": 1,
+      "message": "FromHeapObject",
+      "range": {
+        "startLine": 305,
+        "startChar": 21,
+        "endLine": 305,
+        "endChar": 32
+      },
+      "revId": "2b4d3e39b3f54394c528ab69f6f91b18ae78af56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30055d81_c335c7e0",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-06-28T12:17:13Z",
+      "side": 1,
+      "message": "FromHeapObject",
+      "range": {
+        "startLine": 315,
+        "startChar": 21,
+        "endLine": 315,
+        "endChar": 32
+      },
+      "revId": "2b4d3e39b3f54394c528ab69f6f91b18ae78af56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
