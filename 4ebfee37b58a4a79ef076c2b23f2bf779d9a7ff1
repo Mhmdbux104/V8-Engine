@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "80d8f79b_8e1efdf6",
+        "filename": "src/heap/item-parallel-job.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-06-28T12:23:34Z",
+      "side": 1,
+      "message": "What about a system with 4 big cores and 8 items? This seems to be a not very portable heuristic if I understand that correctly.",
+      "parentUuid": "085fc2cb_6d635d4a",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 36
+      },
+      "revId": "4ebfee37b58a4a79ef076c2b23f2bf779d9a7ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "839adafc_81b8362f",
         "filename": "src/heap/item-parallel-job.cc",
         "patchSetId": 1
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "Assuming that the majority of the items at the end are similarly trivial, this is already kind of what the load balancing algorithm is doing (every worker will loop the full list back to its starting position). With the proposed approach we also have a degenerate use case where a worker on a little core finishes its easy items quickly and has just enough time to go back to the beginning and pick a really hard work item before the main thread gets to it.\n\nThe fact that you\u0027re getting gains out of this CL potentially suggests that parallel evacuation is outright less efficient than single threaded on ARM.",
       "parentUuid": "28423f79_8d617bf7",
+      "revId": "4ebfee37b58a4a79ef076c2b23f2bf779d9a7ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e4010b6_ed854e7f",
+        "filename": "src/heap/item-parallel-job.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-06-28T12:23:34Z",
+      "side": 1,
+      "message": "On a system with multiple big cores you would like to balance the work evenly between the big cores.",
+      "parentUuid": "7b415c64_99bd6d8d",
       "revId": "4ebfee37b58a4a79ef076c2b23f2bf779d9a7ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
