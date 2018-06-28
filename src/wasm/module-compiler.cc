@@ -400,8 +400,8 @@ wasm::WasmCode* LazyCompileFunction(Isolate* isolate,
                     module_start + func->code.end_offset()};
 
   ErrorThrower thrower(isolate, "WasmLazyCompile");
-  WasmCompilationUnit unit(isolate, module_env, native_module, body, func_name,
-                           func_index);
+  WasmCompilationUnit unit(isolate->allocator(), module_env, native_module,
+                           body, func_name, func_index, isolate->counters());
   unit.ExecuteCompilation();
   wasm::WasmCode* wasm_code = unit.FinishCompilation(&thrower);
 
@@ -568,12 +568,12 @@ class CompilationUnitBuilder {
       Vector<const uint8_t> bytes, WasmName name,
       WasmCompilationUnit::CompilationMode mode) {
     return base::make_unique<WasmCompilationUnit>(
-        compilation_state_->isolate(), compilation_state_->module_env(),
-        native_module_,
+        compilation_state_->isolate()->allocator(),
+        compilation_state_->module_env(), native_module_,
         wasm::FunctionBody{function->sig, buffer_offset, bytes.begin(),
                            bytes.end()},
-        name, function->func_index, mode,
-        compilation_state_->isolate()->async_counters().get());
+        name, function->func_index,
+        compilation_state_->isolate()->async_counters().get(), mode);
   }
 
   NativeModule* native_module_;
@@ -751,8 +751,16 @@ void CompileSequentially(Isolate* isolate, NativeModule* native_module,
     if (func.imported) continue;  // Imports are compiled at instantiation time.
 
     // Compile the function.
-    wasm::WasmCode* code = WasmCompilationUnit::CompileWasmFunction(
-        native_module, thrower, isolate, wire_bytes, module_env, &func);
+    wasm::FunctionBody function_body{
+        func.sig, func.code.offset(), wire_bytes.start() + func.code.offset(),
+        wire_bytes.start() + func.code.end_offset()};
+
+    WasmCompilationUnit unit(
+        isolate->allocator(), module_env, native_module, function_body,
+        wire_bytes.GetNameOrNull(&func, module_env->module), func.func_index,
+        isolate->counters());
+    unit.ExecuteCompilation();
+    wasm::WasmCode* code = unit.FinishCompilation(thrower);
     if (code == nullptr) {
       TruncatedUserString<> name(wire_bytes.GetName(&func, module));
       thrower->CompileError("Compilation of #%d:%.*s failed.", i, name.length(),

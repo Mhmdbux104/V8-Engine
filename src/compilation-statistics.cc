@@ -45,7 +45,7 @@ void CompilationStatistics::RecordTotalStats(size_t source_size,
                                              const BasicStats& stats) {
   base::LockGuard<base::Mutex> guard(&record_mutex_);
 
-  source_size += source_size;
+  total_stats_.source_size_ += source_size;
   total_stats_.Accumulate(stats);
 }
 
