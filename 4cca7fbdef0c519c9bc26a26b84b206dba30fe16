@@ -22,6 +22,30 @@
       "revId": "4cca7fbdef0c519c9bc26a26b84b206dba30fe16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eac6282f_1a3e2e60",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 13309,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-28T05:49:47Z",
+      "side": 1,
+      "message": "Since we do not expose this functionality via public API, for the patch to float on Node.js I would be fine with just removing the tests.",
+      "parentUuid": "e9ddab37_263e4995",
+      "range": {
+        "startLine": 13309,
+        "startChar": 17,
+        "endLine": 13309,
+        "endChar": 24
+      },
+      "revId": "4cca7fbdef0c519c9bc26a26b84b206dba30fe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

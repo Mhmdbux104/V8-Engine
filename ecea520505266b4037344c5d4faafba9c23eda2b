@@ -22,6 +22,30 @@
       "revId": "ecea520505266b4037344c5d4faafba9c23eda2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "232abaec_b3e798a4",
+        "filename": "include/v8.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 5879,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-06-28T05:49:47Z",
+      "side": 0,
+      "message": "No. This would not break ABI. Enums are really just integer constants.",
+      "parentUuid": "6dd4ca05_07258afa",
+      "range": {
+        "startLine": 5879,
+        "startChar": 2,
+        "endLine": 5879,
+        "endChar": 18
+      },
+      "revId": "ecea520505266b4037344c5d4faafba9c23eda2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
