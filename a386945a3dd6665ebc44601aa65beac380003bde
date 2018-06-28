@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f4141e8_b8a2a0d7",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-28T13:54:24Z",
+      "side": 1,
+      "message": "Hmm. I think I prefer the estimate of the native module size to be where it was, with the definition of the native module, rather than in the code manager, since it doesn\u0027t really depend on the code manager at all.",
+      "revId": "a386945a3dd6665ebc44601aa65beac380003bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c150aff2_81952227",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-06-28T13:54:24Z",
+      "side": 1,
+      "message": "This should probably be part of the code size estimate, not the native module estimate.",
+      "revId": "a386945a3dd6665ebc44601aa65beac380003bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
