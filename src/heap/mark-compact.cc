@@ -2184,12 +2184,25 @@ class PointersUpdatingVisitor : public ObjectVisitor, public RootVisitor {
 static String* UpdateReferenceInExternalStringTableEntry(Heap* heap,
                                                          Object** p) {
   MapWord map_word = HeapObject::cast(*p)->map_word();
+  String* string = String::cast(*p);
 
   if (map_word.IsForwardingAddress()) {
-    return String::cast(map_word.ToForwardingAddress());
+    String* new_string = String::cast(map_word.ToForwardingAddress());
+
+    if (new_string->IsExternalString()) {
+      Page* page = Page::FromAddress(string->address());
+      Page* new_page = Page::FromAddress(new_string->address());
+      ExternalString* ext_string = ExternalString::cast(new_string);
+      int length = ext_string->ExternalPayloadSize();
+      page->DecrementExternalBackingStoreBytes(
+          ExternalBackingStoreType::kExternalString, length);
+      new_page->IncrementExternalBackingStoreBytes(
+          ExternalBackingStoreType::kExternalString, length);
+    }
+    return new_string;
   }
 
-  return String::cast(*p);
+  return string;
 }
 
 void MarkCompactCollector::EvacuatePrologue() {

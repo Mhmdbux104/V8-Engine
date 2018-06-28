@@ -2323,8 +2323,21 @@ String* Heap::UpdateNewSpaceReferenceInExternalStringTableEntry(Heap* heap,
   // String is still reachable.
   String* string = String::cast(first_word.ToForwardingAddress());
   if (string->IsThinString()) string = ThinString::cast(string)->actual();
+
+  if (string->IsExternalString()) {
+    Page* old_page = Page::FromAddress(String::cast(*p)->address());
+    Page* page = Page::FromAddress(string->address());
+    ExternalString* ext_string = ExternalString::cast(string);
+    int length = ext_string->ExternalPayloadSize();
+    old_page->DecrementExternalBackingStoreBytes(
+        ExternalBackingStoreType::kExternalString, length);
+    page->IncrementExternalBackingStoreBytes(
+        ExternalBackingStoreType::kExternalString, length);
+    return string;
+  }
+
   // Internalization can replace external strings with non-external strings.
-  return string->IsExternalString() ? string : nullptr;
+  return nullptr;
 }
 
 void Heap::ExternalStringTable::Verify() {
