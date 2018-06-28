@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ae441a9_201d6724",
+        "filename": "test/mjsunit/wasm/compiled-module-serialization.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-28T12:55:49Z",
+      "side": 1,
+      "message": "Learning a new thing every day. I didn\u0027t know the underscore here is a thing. I only knew the \"() \u003d\u003e expr\" arrow function syntax. JavaScript just keeps amazing me. :)",
+      "range": {
+        "startLine": 310,
+        "startChar": 27,
+        "endLine": 310,
+        "endChar": 32
+      },
+      "revId": "fdb7abae0dabfe9ea70a512943fcccaf90c773b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
