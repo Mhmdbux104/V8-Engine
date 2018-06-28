@@ -11,6 +11,8 @@ namespace v8 {
 namespace internal {
 
 ItemParallelJob::Task::Task(Isolate* isolate) : CancelableTask(isolate) {}
+ItemParallelJob::Task::Task(Isolate* isolate, bool items_have_complexity)
+    : CancelableTask(isolate), items_have_complexity_(items_have_complexity) {}
 
 ItemParallelJob::Task::~Task() {
   // The histogram is reset in RunInternal(). If it's still around it means
@@ -61,7 +63,7 @@ ItemParallelJob::~ItemParallelJob() {
 void ItemParallelJob::Run(std::shared_ptr<Counters> async_counters) {
   DCHECK_GT(tasks_.size(), 0);
   const size_t num_items = items_.size();
-  const size_t num_tasks = tasks_.size();
+  size_t num_tasks = tasks_.size();
 
   TRACE_EVENT_INSTANT2(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
                        "ItemParallelJob::Run", TRACE_EVENT_SCOPE_THREAD,
@@ -71,12 +73,37 @@ void ItemParallelJob::Run(std::shared_ptr<Counters> async_counters) {
   AsyncTimedHistogram gc_parallel_task_latency_histogram(
       async_counters->gc_parallel_task_latency(), async_counters);
 
+#if defined(V8_OS_ANDROID) || \
+    (defined(V8_OS_LINUX) &&  \
+     (defined(V8_TARGET_ARCH_ARM) || defined(V8_TARGET_ARCH_ARM64)))
+  if (tasks_[0]->items_have_complexity()) {
+    // If we're heterogeneous, and dealing with a small number of items, we can
+    // do better by not letting weaker cores handle an item, to reduce the
+    // period of time the renderer thread is waiting for little cores to
+    // complete the last item.
+    //
+    // Only limit items if there are fewer than twice the number of cores
+    // available in the system.
+    if (num_items <= (num_tasks * 2)) {
+      num_tasks = Max(1U, num_items / 2);
+    }
+
+    // Sort all work items by complexity, so that the renderer thread will get
+    // the most complex items, and to reduce the chance that workers scheduled
+    // onto little cores are left handling complex items.
+    std::sort(items_.begin(), items_.end(),
+              [](ItemParallelJob::Item* a, ItemParallelJob::Item* b) {
+                return a->GetComplexity() > b->GetComplexity();
+              });
+  }
+#endif
+
   // Some jobs have more tasks than items (when the items are mere coarse
   // grain tasks that generate work dynamically for a second phase which all
   // tasks participate in). Some jobs even have 0 items to preprocess but
   // still have multiple tasks.
   // TODO(gab): Figure out a cleaner scheme for this.
-  const size_t num_tasks_processing_items = Min(num_items, tasks_.size());
+  const size_t num_tasks_processing_items = Min(num_items, num_tasks);
 
   // In the event of an uneven workload, distribute an extra item to the first
   // |items_remainder| tasks.
