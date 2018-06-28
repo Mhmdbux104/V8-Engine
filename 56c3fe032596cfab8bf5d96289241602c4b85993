@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "93c7e31d_dbd92b11",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-28T13:22:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26ccdc32_fd04e207",
+      "range": {
+        "startLine": 364,
+        "startChar": 2,
+        "endLine": 364,
+        "endChar": 17
+      },
+      "revId": "56c3fe032596cfab8bf5d96289241602c4b85993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b82ab8b0_c01725d0",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "56c3fe032596cfab8bf5d96289241602c4b85993",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ed6a179_03a05726",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-28T13:22:34Z",
+      "side": 1,
+      "message": "We need two separate sizes anyway, because the native_memory_estimate is also used within the NativeModule as a hint of the amount of code space to allocate. I will cook up a separate CL to fix things there:\n1) include wire bytes\n2) only estimate code size for the pre-allocation of code space\n3) move all these estimates to some common place.",
+      "parentUuid": "b82ab8b0_c01725d0",
+      "range": {
+        "startLine": 205,
+        "startChar": 6,
+        "endLine": 205,
+        "endChar": 40
+      },
+      "revId": "56c3fe032596cfab8bf5d96289241602c4b85993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
