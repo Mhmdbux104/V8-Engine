@@ -195,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "eefe4b2c_d932ec5b",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4917,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-06-28T16:54:56Z",
+      "side": 1,
+      "message": "ok, I\u0027ve reworded it and added another mention about the missing neutered check in the OOB case",
+      "parentUuid": "2780f57b_6ed634b8",
+      "revId": "b85adbb3cd4df428a1d6fd8c874fd027500331d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7aa66da9_8849eb96",
         "filename": "test/mjsunit/es6/typedarray-keyedstore-tonumber.js",
         "patchSetId": 3
