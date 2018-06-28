@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26ccdc32_fd04e207",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-28T12:23:47Z",
+      "side": 1,
+      "message": "nit: As discussed offline, lets leave a TODO(wasm) here that this should eventually be made a unique_ptr so that sole ownership of the WasmModule gets transferred to the NativeModule when a new NativeModule is created.",
+      "range": {
+        "startLine": 364,
+        "startChar": 2,
+        "endLine": 364,
+        "endChar": 17
+      },
+      "revId": "56c3fe032596cfab8bf5d96289241602c4b85993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b82ab8b0_c01725d0",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-28T12:23:47Z",
+      "side": 1,
+      "message": "nit: Should we make this part of {EstimateNativeModuleSize} now?",
+      "range": {
+        "startLine": 205,
+        "startChar": 6,
+        "endLine": 205,
+        "endChar": 40
+      },
+      "revId": "56c3fe032596cfab8bf5d96289241602c4b85993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
