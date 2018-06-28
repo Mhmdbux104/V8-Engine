@@ -300,6 +300,33 @@ Type OperationTyper::ToNumber(Type type) {
   return ToNumberOrNumeric(Object::Conversion::kToNumber, type);
 }
 
+Type OperationTyper::ToNumberConvertBigInt(Type type) {
+  if (type.Is(Type::Number())) return type;
+  if (type.Is(Type::NullOrUndefined())) {
+    if (type.Is(Type::Null())) return cache_.kSingletonZero;
+    if (type.Is(Type::Undefined())) return Type::NaN();
+    return Type::Union(Type::NaN(), cache_.kSingletonZero, zone());
+  }
+  if (type.Is(Type::Boolean())) {
+    if (type.Is(singleton_false_)) return cache_.kSingletonZero;
+    if (type.Is(singleton_true_)) return cache_.kSingletonOne;
+    return cache_.kZeroOrOne;
+  }
+  if (type.Is(Type::NumberOrOddball())) {
+    if (type.Is(Type::NumberOrUndefined())) {
+      type = Type::Union(type, Type::NaN(), zone());
+    } else if (type.Is(Type::NullOrNumber())) {
+      type = Type::Union(type, cache_.kSingletonZero, zone());
+    } else if (type.Is(Type::BooleanOrNullOrNumber())) {
+      type = Type::Union(type, cache_.kZeroOrOne, zone());
+    } else {
+      type = Type::Union(type, cache_.kZeroOrOneOrNaN, zone());
+    }
+    return Type::Intersect(type, Type::Number(), zone());
+  }
+  return Type::Number();
+}
+
 Type OperationTyper::ToNumeric(Type type) {
   return ToNumberOrNumeric(Object::Conversion::kToNumeric, type);
 }
