@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9ddab37_263e4995",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 13309,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-06-28T01:36:17Z",
+      "side": 1,
+      "message": "Setting the map in this way is hacky, but it\u0027s the only way to create side-effect-free functions without the publicly exposed API.",
+      "range": {
+        "startLine": 13309,
+        "startChar": 17,
+        "endLine": 13309,
+        "endChar": 24
+      },
+      "revId": "4cca7fbdef0c519c9bc26a26b84b206dba30fe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

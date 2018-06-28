@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dd4ca05_07258afa",
+        "filename": "include/v8.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 5879,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-06-28T01:36:17Z",
+      "side": 0,
+      "message": "I\u0027m not 100% sure whether an extra enum field breaks ABI, so I revert this change just in case.",
+      "range": {
+        "startLine": 5879,
+        "startChar": 2,
+        "endLine": 5879,
+        "endChar": 18
+      },
+      "revId": "ecea520505266b4037344c5d4faafba9c23eda2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
