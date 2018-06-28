@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbdfedcc_e2278c34",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-06-28T08:29:46Z",
+      "side": 1,
+      "message": "nit: we prefix all v8 related configs with v8_, see others below. Maybe call it just like the gn flag?",
+      "range": {
+        "startLine": 595,
+        "startChar": 5,
+        "endLine": 595,
+        "endChar": 20
+      },
+      "revId": "9309a25da9008af0c6882a22728c0c78da28b376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
