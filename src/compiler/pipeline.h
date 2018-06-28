@@ -19,6 +19,7 @@ class OptimizedCompilationInfo;
 class OptimizedCompilationJob;
 class RegisterConfiguration;
 class JumpOptimizationInfo;
+class CompilationStatistics;
 
 namespace wasm {
 enum ModuleOrigin : uint8_t;
@@ -47,7 +48,8 @@ class Pipeline : public AllStatic {
 
   // Returns a new compilation job for the WebAssembly compilation info.
   static OptimizedCompilationJob* NewWasmCompilationJob(
-      OptimizedCompilationInfo* info, Isolate* isolate, MachineGraph* mcgraph,
+      AccountingAllocator* allocator, OptimizedCompilationInfo* info,
+      CompilationStatistics* compilation_statistics, MachineGraph* mcgraph,
       CallDescriptor* call_descriptor, SourcePositionTable* source_positions,
       NodeOriginTable* node_origins, WasmCompilationData* wasm_compilation_data,
       wasm::FunctionBody function_body, wasm::WasmModule* wasm_module,

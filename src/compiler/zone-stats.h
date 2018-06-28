@@ -70,6 +70,8 @@ class V8_EXPORT_PRIVATE ZoneStats final {
   size_t GetTotalAllocatedBytes() const;
   size_t GetCurrentAllocatedBytes() const;
 
+  AccountingAllocator* allocator() { return allocator_; }
+
  private:
   Zone* NewEmptyZone(const char* zone_name);
   void ReturnZone(Zone* zone);

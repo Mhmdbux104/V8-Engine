@@ -32,21 +32,22 @@ WasmCompilationUnit::GetDefaultCompilationMode() {
   return FLAG_liftoff ? CompilationMode::kLiftoff : CompilationMode::kTurbofan;
 }
 
-WasmCompilationUnit::WasmCompilationUnit(Isolate* isolate, ModuleEnv* env,
+WasmCompilationUnit::WasmCompilationUnit(AccountingAllocator* allocator,
+                                         ModuleEnv* env,
                                          wasm::NativeModule* native_module,
                                          wasm::FunctionBody body,
                                          wasm::WasmName name, int index,
-                                         CompilationMode mode,
-                                         Counters* counters, bool lower_simd)
-    : isolate_(isolate),
+                                         Counters* counters,
+                                         CompilationMode mode, bool lower_simd)
+    : allocator_(allocator),
       env_(env),
+      native_module_(native_module),
       func_body_(body),
       func_name_(name),
-      counters_(counters ? counters : isolate->counters()),
       func_index_(index),
-      native_module_(native_module),
-      lower_simd_(lower_simd),
-      mode_(mode) {
+      counters_(counters),
+      mode_(mode),
+      lower_simd_(lower_simd) {
   DCHECK_GE(index, env->module->num_imported_functions);
   DCHECK_LT(index, env->module->functions.size());
   // Always disable Liftoff for asm.js, for two reasons:
@@ -124,23 +125,6 @@ void WasmCompilationUnit::SwitchMode(CompilationMode new_mode) {
       return;
   }
   UNREACHABLE();
-}
-
-// static
-wasm::WasmCode* WasmCompilationUnit::CompileWasmFunction(
-    wasm::NativeModule* native_module, wasm::ErrorThrower* thrower,
-    Isolate* isolate, const wasm::ModuleWireBytes& wire_bytes, ModuleEnv* env,
-    const wasm::WasmFunction* function, CompilationMode mode) {
-  wasm::FunctionBody function_body{
-      function->sig, function->code.offset(),
-      wire_bytes.start() + function->code.offset(),
-      wire_bytes.start() + function->code.end_offset()};
-
-  WasmCompilationUnit unit(isolate, env, native_module, function_body,
-                           wire_bytes.GetNameOrNull(function, env->module),
-                           function->func_index, mode);
-  unit.ExecuteCompilation();
-  return unit.FinishCompilation(thrower);
 }
 
 }  // namespace wasm

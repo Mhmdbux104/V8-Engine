@@ -81,6 +81,8 @@ MacroAssembler::MacroAssembler(Isolate* isolate, const Options& options,
 static const int64_t kInvalidRootRegisterDelta = -1;
 
 int64_t TurboAssembler::RootRegisterDelta(ExternalReference other) {
+  // Use a delta from the roots register requires an isolate.
+  CHECK_NOT_NULL(isolate_);
   if (predictable_code_size() &&
       (other.address() < reinterpret_cast<Address>(isolate()) ||
        other.address() >= reinterpret_cast<Address>(isolate() + 1))) {

@@ -56,46 +56,38 @@ class WasmCompilationUnit final {
   enum class CompilationMode : uint8_t { kLiftoff, kTurbofan };
   static CompilationMode GetDefaultCompilationMode();
 
-  // If constructing from a background thread, pass in a Counters*, and ensure
-  // that the Counters live at least as long as this compilation unit (which
-  // typically means to hold a std::shared_ptr<Counters>).
-  // If no such pointer is passed, Isolate::counters() will be called. This is
-  // only allowed to happen on the foreground thread.
-  WasmCompilationUnit(Isolate*, ModuleEnv*, wasm::NativeModule*,
-                      wasm::FunctionBody, wasm::WasmName, int index,
+  WasmCompilationUnit(AccountingAllocator* allocator, ModuleEnv*,
+                      wasm::NativeModule*, wasm::FunctionBody, wasm::WasmName,
+                      int index, Counters*,
                       CompilationMode = GetDefaultCompilationMode(),
-                      Counters* = nullptr, bool lower_simd = false);
+                      bool lower_simd = false);
 
   ~WasmCompilationUnit();
 
   void ExecuteCompilation();
   wasm::WasmCode* FinishCompilation(wasm::ErrorThrower* thrower);
 
-  static wasm::WasmCode* CompileWasmFunction(
-      wasm::NativeModule* native_module, wasm::ErrorThrower* thrower,
-      Isolate* isolate, const wasm::ModuleWireBytes& wire_bytes, ModuleEnv* env,
-      const wasm::WasmFunction* function,
-      CompilationMode = GetDefaultCompilationMode());
-
   size_t memory_cost() const { return memory_cost_; }
   wasm::NativeModule* native_module() const { return native_module_; }
   CompilationMode mode() const { return mode_; }
+  Counters* counters() { return counters_; }
+  AccountingAllocator* allocator() { return allocator_; }
 
  private:
   friend class LiftoffCompilationUnit;
   friend class compiler::TurbofanWasmCompilationUnit;
 
-  Isolate* isolate_;
+  AccountingAllocator* allocator_;
   ModuleEnv* env_;
+  wasm::NativeModule* native_module_;
   wasm::FunctionBody func_body_;
   wasm::WasmName func_name_;
-  Counters* counters_;
   int func_index_;
-  size_t memory_cost_ = 0;
-  wasm::NativeModule* native_module_;
+  Counters* counters_;
+  CompilationMode mode_;
   // TODO(wasm): Put {lower_simd_} inside the {ModuleEnv}.
   bool lower_simd_;
-  CompilationMode mode_;
+  size_t memory_cost_ = 0;
   // LiftoffCompilationUnit, set if {mode_ == kLiftoff}.
   std::unique_ptr<LiftoffCompilationUnit> liftoff_unit_;
   // TurbofanWasmCompilationUnit, set if {mode_ == kTurbofan}.
