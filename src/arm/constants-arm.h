@@ -11,6 +11,7 @@
 #include "src/base/macros.h"
 #include "src/boxed-float.h"
 #include "src/globals.h"
+#include "src/utils.h"
 
 // ARM EABI is required.
 #if defined(__arm__) && !defined(__ARM_EABI__)
@@ -217,6 +218,9 @@ enum {
   kCoprocessorMask = 15 << 8,
   kOpCodeMask = 15 << 21,  // In data-processing instructions.
   kImm24Mask = (1 << 24) - 1,
+
+  kImm24Shift = 2,
+  kImm24ShiftMask = 3,
   kImm16Mask = (1 << 16) - 1,
   kImm8Mask = (1 << 8) - 1,
   kOff12Mask = (1 << 12) - 1,
@@ -468,6 +472,10 @@ class Instruction {
     kPCReadOffset = 8
   };
 
+  // Difference between address of current opcode and value read from pc
+  // register.
+  static constexpr int kPcLoadDelta = 8;
+
   // Helper macro to define static accessors.
   // We use the cast to char* trick to bypass the strict anti-aliasing rules.
   #define DECLARE_STATIC_TYPED_ACCESSOR(return_type, Name)                     \
@@ -632,6 +640,24 @@ class Instruction {
   inline int LinkValue() const { return Bit(24); }
   inline int SImmed24Value() const { return ((InstructionBits() << 8) >> 8); }
 
+  bool IsBranch() { return Bit(27) == 1 && Bit(25) == 1; }
+
+  int GetBranchOffset() {
+    DCHECK(IsBranch());
+    // Take the jump offset in the lower 24 bits, sign extend it and multiply it
+    // with 4 to get the offset in bytes.
+    return ((InstructionBits() & kImm24Mask) << 8) >> (8 - kImm24Shift);
+  }
+
+  void SetBranchOffset(int32_t branch_offset) {
+    DCHECK(IsBranch());
+    DCHECK_EQ(branch_offset & kImm24ShiftMask, 0);
+    int32_t new_imm24 = branch_offset >> kImm24Shift;
+    CHECK(is_int24(new_imm24));
+    SetInstructionBits((InstructionBits() & ~(kImm24Mask)) |
+                       (new_imm24 & kImm24Mask));
+  }
+
   // Fields used in Software interrupt instructions
   inline SoftwareInterruptCodes SvcValue() const {
     return static_cast<SoftwareInterruptCodes>(Bits(23, 0));
@@ -735,6 +761,7 @@ class VFPRegisters {
   static const char* names_[kNumVFPRegisters];
 };
 
+constexpr int kMaxPCRelativeCodeRange = 32 * 1024 * 1024;
 
 }  // namespace internal
 }  // namespace v8

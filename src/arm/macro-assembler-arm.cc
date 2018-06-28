@@ -188,26 +188,34 @@ void TurboAssembler::Jump(Handle<Code> code, RelocInfo::Mode rmode,
                           Condition cond) {
   DCHECK(RelocInfo::IsCodeTarget(rmode));
 #ifdef V8_EMBEDDED_BUILTINS
-  if (root_array_available_ && options().isolate_independent_code) {
+  int builtin_index = Builtins::kNoBuiltinId;
+  bool is_isolate_independent_builtin =
+      isolate()->builtins()->IsBuiltinHandle(code, &builtin_index) &&
+      Builtins::IsIsolateIndependent(builtin_index);
+  if (is_isolate_independent_builtin &&
+      IsAssemblingIsolateIndependentBuiltin()) {
+    // Check that the code range allows relative jumps.
+    DCHECK_LE(isolate()->heap()->memory_allocator()->code_range()->size(),
+              kMaxPCRelativeCodeRange);
+    b(builtin_index << kImm24Shift, cond, RelocInfo::RELATIVE_CODE_TARGET);
+    return;
+  } else if (root_array_available_ && options().isolate_independent_code) {
     UseScratchRegisterScope temps(this);
     Register scratch = temps.Acquire();
     IndirectLoadConstant(scratch, code);
     add(scratch, scratch, Operand(Code::kHeaderSize - kHeapObjectTag));
     Jump(scratch, cond);
     return;
-  } else if (options().inline_offheap_trampolines) {
-    int builtin_index = Builtins::kNoBuiltinId;
-    if (isolate()->builtins()->IsBuiltinHandle(code, &builtin_index) &&
-        Builtins::IsIsolateIndependent(builtin_index)) {
-      // Inline the trampoline.
-      EmbeddedData d = EmbeddedData::FromBlob();
-      Address entry = d.InstructionStartOfBuiltin(builtin_index);
-      // Use ip directly instead of using UseScratchRegisterScope, as we do not
-      // preserve scratch registers across calls.
-      mov(ip, Operand(entry, RelocInfo::OFF_HEAP_TARGET));
-      Jump(ip, cond);
-      return;
-    }
+  } else if (is_isolate_independent_builtin &&
+             options().inline_offheap_trampolines) {
+    // Inline the trampoline.
+    EmbeddedData d = EmbeddedData::FromBlob();
+    Address entry = d.InstructionStartOfBuiltin(builtin_index);
+    // Use ip directly instead of using UseScratchRegisterScope, as we do not
+    // preserve scratch registers across calls.
+    mov(ip, Operand(entry, RelocInfo::OFF_HEAP_TARGET));
+    Jump(ip, cond);
+    return;
   }
 #endif  // V8_EMBEDDED_BUILTINS
   // 'code' is always generated ARM code, never THUMB code
@@ -288,32 +296,45 @@ int TurboAssembler::CallSize(Handle<Code> code, RelocInfo::Mode rmode,
   return CallSize(code.address(), rmode, cond);
 }
 
+bool TurboAssembler::IsAssemblingIsolateIndependentBuiltin() const {
+  return maybe_builtin_index_ != Builtins::kNoBuiltinId &&
+         Builtins::IsIsolateIndependent(maybe_builtin_index_);
+}
+
 void TurboAssembler::Call(Handle<Code> code, RelocInfo::Mode rmode,
                           Condition cond, TargetAddressStorageMode mode,
                           bool check_constant_pool) {
   DCHECK(RelocInfo::IsCodeTarget(rmode));
 #ifdef V8_EMBEDDED_BUILTINS
-  if (root_array_available_ && options().isolate_independent_code) {
+  int builtin_index = Builtins::kNoBuiltinId;
+  bool is_isolate_independent_builtin =
+      isolate()->builtins()->IsBuiltinHandle(code, &builtin_index) &&
+      Builtins::IsIsolateIndependent(builtin_index);
+  if (is_isolate_independent_builtin &&
+      IsAssemblingIsolateIndependentBuiltin()) {
+    // Check that the code range allows relative jumps.
+    DCHECK_LE(isolate()->heap()->memory_allocator()->code_range()->size(),
+              kMaxPCRelativeCodeRange);
+    bl(builtin_index << kImm24Shift, cond, RelocInfo::RELATIVE_CODE_TARGET);
+    return;
+  } else if (root_array_available_ && options().isolate_independent_code) {
     // Use ip directly instead of using UseScratchRegisterScope, as we do not
     // preserve scratch registers across calls.
     IndirectLoadConstant(ip, code);
     add(ip, ip, Operand(Code::kHeaderSize - kHeapObjectTag));
     Call(ip, cond);
     return;
-  } else if (options().inline_offheap_trampolines) {
-    int builtin_index = Builtins::kNoBuiltinId;
-    if (isolate()->builtins()->IsBuiltinHandle(code, &builtin_index) &&
-        Builtins::IsIsolateIndependent(builtin_index)) {
-      // Inline the trampoline.
-      DCHECK(Builtins::IsBuiltinId(builtin_index));
-      EmbeddedData d = EmbeddedData::FromBlob();
-      Address entry = d.InstructionStartOfBuiltin(builtin_index);
-      // Use ip directly instead of using UseScratchRegisterScope, as we do not
-      // preserve scratch registers across calls.
-      mov(ip, Operand(entry, RelocInfo::OFF_HEAP_TARGET));
-      Call(ip, cond);
-      return;
-    }
+  } else if (is_isolate_independent_builtin &&
+             options().inline_offheap_trampolines) {
+    // Inline the trampoline.
+    DCHECK(Builtins::IsBuiltinId(builtin_index));
+    EmbeddedData d = EmbeddedData::FromBlob();
+    Address entry = d.InstructionStartOfBuiltin(builtin_index);
+    // Use ip directly instead of using UseScratchRegisterScope, as we do not
+    // preserve scratch registers across calls.
+    mov(ip, Operand(entry, RelocInfo::OFF_HEAP_TARGET));
+    Call(ip, cond);
+    return;
   }
 #endif  // V8_EMBEDDED_BUILTINS
   // 'code' is always generated ARM code, never THUMB code
