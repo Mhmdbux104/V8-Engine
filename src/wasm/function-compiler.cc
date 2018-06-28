@@ -136,9 +136,10 @@ wasm::WasmCode* WasmCompilationUnit::CompileWasmFunction(
       wire_bytes.start() + function->code.offset(),
       wire_bytes.start() + function->code.end_offset()};
 
-  WasmCompilationUnit unit(isolate, env, native_module, function_body,
-                           wire_bytes.GetNameOrNull(function, env->module),
-                           function->func_index, mode);
+  WasmCompilationUnit unit(
+      isolate, env, native_module, function_body,
+      wire_bytes.GetFunctionNameOrNull(function, env->module),
+      function->func_index, mode);
   unit.ExecuteCompilation();
   return unit.FinishCompilation(thrower);
 }

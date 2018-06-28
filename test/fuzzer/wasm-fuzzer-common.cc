@@ -139,7 +139,7 @@ std::ostream& operator<<(std::ostream& os, const PrintSig& print) {
 struct PrintName {
   WasmName name;
   PrintName(ModuleWireBytes wire_bytes, WireBytesRef ref)
-      : name(wire_bytes.GetNameOrNull(ref)) {}
+      : name(wire_bytes.GetFunctionNameOrNull(ref)) {}
 };
 std::ostream& operator<<(std::ostream& os, const PrintName& name) {
   return os.write(name.name.start(), name.name.size());

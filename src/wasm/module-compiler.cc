@@ -384,8 +384,8 @@ wasm::WasmCode* LazyCompileFunction(Isolate* isolate,
   {
     ModuleWireBytes wire_bytes(native_module->wire_bytes());
     WireBytesRef name_ref =
-        module_env->module->LookupName(wire_bytes, func_index);
-    func_name = wire_bytes.GetName(name_ref);
+        module_env->module->LookupFunctionName(wire_bytes, func_index);
+    func_name = wire_bytes.GetFunctionName(name_ref);
   }
 
   TRACE_LAZY("Compiling function '%.*s' (#%d).\n", func_name.length(),
@@ -621,7 +621,7 @@ void InitializeCompilationUnits(const std::vector<WasmFunction>& functions,
     Vector<const uint8_t> bytes(wire_bytes.start() + func->code.offset(),
                                 func->code.end_offset() - func->code.offset());
 
-    WasmName name = wire_bytes.GetName(func, wasm_module);
+    WasmName name = wire_bytes.GetFunctionName(func, wasm_module);
     DCHECK_NOT_NULL(native_module);
     builder.AddUnit(func, buffer_offset, bytes, name);
   }
@@ -753,7 +753,7 @@ void CompileSequentially(Isolate* isolate, NativeModule* native_module,
     wasm::WasmCode* code = WasmCompilationUnit::CompileWasmFunction(
         native_module, thrower, isolate, wire_bytes, module_env, &func);
     if (code == nullptr) {
-      TruncatedUserString<> name(wire_bytes.GetName(&func, module));
+      TruncatedUserString<> name(wire_bytes.GetFunctionName(&func, module));
       thrower->CompileError("Compilation of #%d:%.*s failed.", i, name.length(),
                             name.start());
       break;
@@ -777,7 +777,7 @@ void ValidateSequentially(Isolate* isolate, const ModuleWireBytes& wire_bytes,
         isolate->allocator(), module, body, module->origin,
         isolate->async_counters().get());
     if (result.failed()) {
-      TruncatedUserString<> name(wire_bytes.GetName(&func, module));
+      TruncatedUserString<> name(wire_bytes.GetFunctionName(&func, module));
       thrower->CompileError("Compiling function #%d:%.*s failed: %s @+%u", i,
                             name.length(), name.start(),
                             result.error_msg().c_str(), result.error_offset());
@@ -1998,7 +1998,7 @@ void InstanceBuilder::ProcessExports(Handle<WasmInstanceObject> instance) {
           MaybeHandle<String> func_name;
           if (is_asm_js) {
             // For modules arising from asm.js, honor the names section.
-            WireBytesRef func_name_ref = module_->LookupName(
+            WireBytesRef func_name_ref = module_->LookupFunctionName(
                 module_object_->native_module()->wire_bytes(),
                 function.func_index);
             func_name = WasmModuleObject::ExtractUtf8StringFromModuleBytes(
@@ -2183,8 +2183,8 @@ void InstanceBuilder::LoadTableSegments(Handle<WasmInstanceObject> instance) {
             MaybeHandle<String> func_name;
             if (module_->origin == kAsmJsOrigin) {
               // For modules arising from asm.js, honor the names section.
-              WireBytesRef func_name_ref =
-                  module_->LookupName(native_module->wire_bytes(), func_index);
+              WireBytesRef func_name_ref = module_->LookupFunctionName(
+                  native_module->wire_bytes(), func_index);
               func_name = WasmModuleObject::ExtractUtf8StringFromModuleBytes(
                               isolate_, module_object_, func_name_ref)
                               .ToHandleChecked();

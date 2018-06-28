@@ -1019,8 +1019,8 @@ class ModuleDecoderImpl : public Decoder {
   void VerifyFunctionBody(AccountingAllocator* allocator, uint32_t func_num,
                           const ModuleWireBytes& wire_bytes,
                           const WasmModule* module, WasmFunction* function) {
-    WasmFunctionName func_name(function,
-                               wire_bytes.GetNameOrNull(function, module));
+    WasmFunctionName func_name(
+        function, wire_bytes.GetFunctionNameOrNull(function, module));
     if (FLAG_trace_wasm_decoder || FLAG_trace_wasm_decode_time) {
       StdoutStream os;
       os << "Verifying wasm function " << func_name << std::endl;
