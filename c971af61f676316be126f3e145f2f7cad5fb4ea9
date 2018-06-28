@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31198834_a1f53485",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-06-28T07:01:18Z",
+      "side": 1,
+      "message": "nit: Remove, since it\u0027s also not needed in the mixin below. We\u0027d need it only if we ever have multibots with another os.",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 19
+      },
+      "revId": "c971af61f676316be126f3e145f2f7cad5fb4ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6222b265_d3fc9584",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-06-28T07:01:18Z",
+      "side": 1,
+      "message": "Can this still be overwritten when using try-multibot? I might soon add a trybot for the flake finder recipe that needs a higher timeout.",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 30
+      },
+      "revId": "c971af61f676316be126f3e145f2f7cad5fb4ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b797aad8_79a5127d",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 1901,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-06-28T07:01:18Z",
+      "side": 1,
+      "message": "Why not remove the timeout here and below?",
+      "range": {
+        "startLine": 1901,
+        "startChar": 6,
+        "endLine": 1901,
+        "endChar": 34
+      },
+      "revId": "c971af61f676316be126f3e145f2f7cad5fb4ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
