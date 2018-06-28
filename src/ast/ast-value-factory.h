@@ -125,6 +125,8 @@ class AstRawString final : public ZoneObject {
 #endif
 };
 
+using AstStringList = ZoneList<const AstRawString*>;
+
 class AstConsString final : public ZoneObject {
  public:
   AstConsString* AddString(Zone* zone, const AstRawString* s) {

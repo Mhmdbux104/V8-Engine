@@ -254,8 +254,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // `try{}catch(e){let e;}`,
   // which is an error even though the two 'e's are declared in different
   // scopes.
-  Declaration* CheckLexDeclarationsConflictingWith(
-      const ZoneList<const AstRawString*>& names);
+  Declaration* CheckLexDeclarationsConflictingWith(const AstStringList& names);
 
   // ---------------------------------------------------------------------------
   // Scope-specific info.
