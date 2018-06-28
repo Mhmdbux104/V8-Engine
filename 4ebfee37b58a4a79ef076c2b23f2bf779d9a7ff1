@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "292d8310_d687ada7",
+        "filename": "src/heap/item-parallel-job.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1190714
+      },
+      "writtenOn": "2018-06-28T15:20:46Z",
+      "side": 1,
+      "message": "Assuming you mean \"4 big cores and 4 little cores\", then I\u0027ve also tested this on a 2+2 system, and benefits were also seen there.\n\nIf you meant \"only 4 (big) cores\" i.e., homogeneous, then I agree that on a homogeneous system this will not work as well. If we could add a mechanism to Chrome to check \"is the system heterogeneous?\" and query that from v8, and only perform this sorting when the system is heterogeneous, that could help. What do you think of that?",
+      "parentUuid": "80d8f79b_8e1efdf6",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 36
+      },
+      "revId": "4ebfee37b58a4a79ef076c2b23f2bf779d9a7ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "839adafc_81b8362f",
         "filename": "src/heap/item-parallel-job.cc",
         "patchSetId": 1
@@ -138,6 +162,24 @@
       "side": 1,
       "message": "On a system with multiple big cores you would like to balance the work evenly between the big cores.",
       "parentUuid": "7b415c64_99bd6d8d",
+      "revId": "4ebfee37b58a4a79ef076c2b23f2bf779d9a7ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b3cf43f_fa13181b",
+        "filename": "src/heap/item-parallel-job.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1190714
+      },
+      "writtenOn": "2018-06-28T15:20:46Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s necessarily fair to say that parallel processing is less \u0027efficient\u0027 than single threaded on Arm, because I\u0027d argue that the task allocation algorithm is designed with homogeneous systems in mind, not heterogeneous ones. \n\nTo truly solve this, the algorithm needs to be aware of its diverse resources, and load balance appropriately. This would need the following changes:\n\n1. Mechanism to check if we\u0027re on a heterogeneous system.\n2. Mechanism to find out the topology of the system.\n3. Mechanism to post work to the TaskScheduler that should receive higher priority to be executed on a big core.\n4. Mechanism to post work to the TaskScheduler that should be executed on a little core if all \"big\" threads claimed by #3 are busy.\n5. A scheme for making sure the TaskScheduler threads are put on the cores users of the PostTask API expect them to. This can be done by:\n5a. Strict partitioning of TaskSchedulerForegroundWorker threads using cpuset cgroups - this will make #4 not strictly work, as work posted to little threads will be unable to execute on big, so this is not ideal.\n5b. Use of a mechanism like SchedTune (likely to reach the mainline kernel eventually as \u0027utilclamp\u0027[1]) where we \u0027boost\u0027 the utilisation history for TSFW threads equal to the number of big cores, and don\u0027t boost the utilisation history for the other TSFW threads. Work posted via mechanism #3 will be placed on the \u0027boosted\u0027 threads. This is also controlled via cgroups.\n\nIf we do this, then we can adjust the load balancing algorithm to distribute the most complex tasks across the \u0027big\u0027 worker threads, just as you suggest, Hannes, I agree there.\n\n[1] https://lwn.net/Articles/731910/",
+      "parentUuid": "3e4010b6_ed854e7f",
       "revId": "4ebfee37b58a4a79ef076c2b23f2bf779d9a7ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
