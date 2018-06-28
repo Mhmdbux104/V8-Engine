@@ -1,0 +1,412 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd4132da_f4a07e7a",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "These methods are unchanged cut \u0026 paste from below?",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05b9615c_2b81be14",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "Please add a named constant for this, a big comment explaining why it\u0027s restricted, and only do this on arm.",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86883b97_a6fabf9b",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "Would it be possible to call \n\n Heap::ConfigureHeap(kDefaultSize, kDefaultSize, kRestrictedCodeSpaceSizeForEmbeddedBuiltins)\n\nhere and leave the ResourceConstraint methods at their old location (below)?",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1043f755_e01c03ce",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "Wow, magic :) Please add a named constant for the shift size.",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a872c04_bced2a60",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "Suggestion: keep the DCHECK unchanged to stay consistent with the next else branch.",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79a247ed_38f75e27",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "Can we DCHECK the instruction here?",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23c9f52e_789cb645",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7670633b_8b178e0e",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "This is implied by the above, right? Also please use named shift constants above.",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ebbc2e5_233a48d5",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "Would it make sense to move these functions one level up into TurboAssembler? Feels a bit weird to have knowledge of builtins in the assembler.",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2414b265_e13d99d7",
+        "filename": "src/arm/assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "Leftover",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ac73b3b_9d04c95f",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "Suggestion for both here and below, we could reduce nesting by one:\n\n if (/* the long condition, should be extracted to a helper function */) {\n   // Note that this doesn\u0027t need root_array_available_, only\n   // isolate_indep_code.\n   // Generate pc-relative code.\n } else if (root_array_available_ \u0026\u0026 isolate_indep_code) {\n } else if (inline_offheap_tramps) {\n }",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86959805_8b9e6f92",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "Let\u0027s add a named constants and perhaps an explanation for this.",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e339286_702bedad",
+        "filename": "src/assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "Could this be handled like CODE_TARGET?",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "403123be_2d74890c",
+        "filename": "src/assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "Suggestion: FIRST_CODE_TARGET_MODE and rename IsCodeTargetKind to IsCodeTargetMode.",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cdcd6c7_1a3d203c",
+        "filename": "src/assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "I think if we reuse the normal code target mechanism (see the comment a couple of files further on), we can avoid adding this method.",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1d6b3d6_26f3cdb7",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "We can be even stricter: Builtins::IsIsolateIndependent(target-\u003ebuiltin_index())",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da09957e_db5bf56c",
+        "filename": "src/mips/assembler-mips-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "Nit: whitespace (if we keep this function)",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f4c1012_bc4ea740",
+        "filename": "src/mips/assembler-mips.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "Should this be RELATIVE_CODE_TARGET?",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "321290eb_6456df14",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14110,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "I wonder, do you think it would make sense to use the same mechanism as standard calls? I.e. store the code target in a list and write its index here during generation. See https://cs.chromium.org/chromium/src/v8/src/x64/assembler-x64-inl.h?l\u003d280\u0026rcl\u003d56b60a2ebac6c90c3989fb5ad0d9109d9c35ae76.\n\nIf the implementation becomes cleaner, I\u0027d prefer that. Otherwise I\u0027m fine with the current approach.",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e6a887b_e98a58b7",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14112,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "heap-\u003ebuiltin(builtin_index)",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbac42d3_5b1a5c18",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14303,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "Nit: Alpha-sort here and above.\n\nIf RELATIVE_CODE_TARGET is added here, then the check below (guarded by IsCodeTargetKind) will never see relative code targets. Let\u0027s handle RELATIVE_CODE_TARGETs like CODE_TARGETs, i.e. keep this list unchanged and add them to the static assertion below?",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f37c6fa_bdc367fe",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "Leftover",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c40e902c_b56f01e1",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "Please a short comment explaining what\u0027s special about x64/arm.",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "748bd250_26c06cb7",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-28T12:58:05Z",
+      "side": 1,
+      "message": "Just checking - this will be changed to ConfigureHeap(0, 0, 32) right?",
+      "revId": "29ad39b51e2ba055492c87cf9bbe1c2b9be22e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
