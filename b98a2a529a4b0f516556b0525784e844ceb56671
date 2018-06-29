@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "bda712a6_a904718f",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-29T16:01:32Z",
+      "side": 1,
+      "message": "nit: Can we add some DCHECK into this case that makes sure we are actually seeing a branch instruction opcode as expected?",
+      "range": {
+        "startLine": 354,
+        "startChar": 4,
+        "endLine": 354,
+        "endChar": 10
+      },
+      "revId": "b98a2a529a4b0f516556b0525784e844ceb56671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d7b2e44_0161c3aa",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-29T16:01:32Z",
+      "side": 1,
+      "message": "nit: Can we add some DCHECK into this case that makes sure we are actually seeing a branch instruction opcode as expected?",
+      "range": {
+        "startLine": 409,
+        "startChar": 4,
+        "endLine": 409,
+        "endChar": 10
+      },
+      "revId": "b98a2a529a4b0f516556b0525784e844ceb56671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc6769d7_b01ffefc",
         "filename": "src/arm/assembler-arm.h",
         "patchSetId": 6
@@ -19,6 +65,29 @@
     },
     {
       "key": {
+        "uuid": "6f0b4f05_83e22950",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-29T16:01:32Z",
+      "side": 1,
+      "message": "As discussed offline, lets try to move this predicate into the {Options} to not introduce additional dependencies on the Isolate into the TurboAssembler.",
+      "range": {
+        "startLine": 298,
+        "startChar": 5,
+        "endLine": 298,
+        "endChar": 42
+      },
+      "revId": "b98a2a529a4b0f516556b0525784e844ceb56671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae4fb15a_bfcef62e",
         "filename": "src/arm/macro-assembler-arm.cc",
         "patchSetId": 6
@@ -30,6 +99,29 @@
       "writtenOn": "2018-06-29T13:56:29Z",
       "side": 1,
       "message": "The comment can now be removed here and above",
+      "revId": "b98a2a529a4b0f516556b0525784e844ceb56671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "736905cd_07042aa1",
+        "filename": "src/assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-29T16:01:32Z",
+      "side": 1,
+      "message": "nit: I think it would be OK to not have the \"FIRST_CODE_TARGET_MODE\" enum and just rely in the fact that code targets are at the start. The predicate below would hence just be built using one comparison instead of two.",
+      "range": {
+        "startLine": 488,
+        "startChar": 4,
+        "endLine": 488,
+        "endChar": 41
+      },
       "revId": "b98a2a529a4b0f516556b0525784e844ceb56671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
