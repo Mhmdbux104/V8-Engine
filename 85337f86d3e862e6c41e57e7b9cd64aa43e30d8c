@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "124edf63_c4eeb435",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T17:02:39Z",
+      "side": 1,
+      "message": "This question is unrelated to your CL, but why is first_index a pointer?",
+      "range": {
+        "startLine": 169,
+        "startChar": 35,
+        "endLine": 169,
+        "endChar": 46
+      },
+      "revId": "85337f86d3e862e6c41e57e7b9cd64aa43e30d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63cfd9ea_d66ddf04",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T17:02:39Z",
+      "side": 1,
+      "message": "What is this accomplishing?",
+      "range": {
+        "startLine": 183,
+        "startChar": 8,
+        "endLine": 183,
+        "endChar": 26
+      },
+      "revId": "85337f86d3e862e6c41e57e7b9cd64aa43e30d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
