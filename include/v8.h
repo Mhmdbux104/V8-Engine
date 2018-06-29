@@ -7014,8 +7014,17 @@ class V8_EXPORT EmbedderHeapTracer {
    */
   virtual size_t NumberOfWrappersToTrace() { return 0; }
 
+  size_t ExternalMemory() { return external_memory_; }
+  void UpdateExternalMemory(size_t delta) { external_memory_ += delta; }
+
  protected:
   virtual ~EmbedderHeapTracer() = default;
+
+  /**
+   * Conservative estimate of the number of bytes currently reachable in the
+   * embedder.
+   */
+  size_t external_memory_;
 };
 
 /**
