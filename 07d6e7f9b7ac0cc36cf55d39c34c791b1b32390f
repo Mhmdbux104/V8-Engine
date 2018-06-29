@@ -121,6 +121,40 @@
     },
     {
       "key": {
+        "uuid": "3dd32039_b8ecdd9b",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-29T11:14:42Z",
+      "side": 1,
+      "message": "Suggestion: \u0027target_is_isolate_independent_builtin\u0027",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6979e2c2_3fd18b37",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-29T11:14:42Z",
+      "side": 1,
+      "message": "We should still check options().isolate_independent_code here.",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f5d08738_abf185bc",
         "filename": "src/arm/macro-assembler-arm.cc",
         "patchSetId": 3
@@ -132,6 +166,41 @@
       "writtenOn": "2018-06-28T17:55:41Z",
       "side": 1,
       "message": "Will this be different from options().isolate_independent_code? (Is there isolate independent code that is not builtins)?",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd15bf86_02cc7700",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-29T11:14:42Z",
+      "side": 1,
+      "message": "Currently, the granularity is different. \n\nisolate_independent_code is set while generating (all) builtins, while this function specifically checks whether the currently-generated builtin is known and should be isolate-independent.\n\nI agree the two are overloaded and isolate_independent_code could be made more precise instead. It\u0027s not completely trivial though \u0026 could be done in a follow-up. Perhaps leave a TODO?",
+      "parentUuid": "f5d08738_abf185bc",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69978c8b_3c26f73f",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-29T11:14:42Z",
+      "side": 1,
+      "message": "And here",
       "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -166,6 +235,23 @@
       "writtenOn": "2018-06-28T17:55:41Z",
       "side": 1,
       "message": "Why the extra brackets here?",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08dc537c_06694e65",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-29T11:14:42Z",
+      "side": 1,
+      "message": "Wdyt about ifdef\u0027ing this and using the constant from constants-arm.h?",
       "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
