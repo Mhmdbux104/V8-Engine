@@ -196,6 +196,8 @@ class TurboAssembler : public TurboAssemblerBase {
     }
   }
 
+  bool CanUsePCRelativeJumps() const;
+
   void Pop(Register dst) { pop(dst); }
 
   // Pop two registers. Pops rightmost register first (from lower address).
