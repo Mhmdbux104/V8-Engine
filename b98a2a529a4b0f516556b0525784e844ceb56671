@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc6769d7_b01ffefc",
+        "filename": "src/arm/assembler-arm.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-29T13:56:29Z",
+      "side": 1,
+      "message": "Missing: comment :)",
+      "revId": "b98a2a529a4b0f516556b0525784e844ceb56671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae4fb15a_bfcef62e",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-29T13:56:29Z",
+      "side": 1,
+      "message": "The comment can now be removed here and above",
+      "revId": "b98a2a529a4b0f516556b0525784e844ceb56671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
