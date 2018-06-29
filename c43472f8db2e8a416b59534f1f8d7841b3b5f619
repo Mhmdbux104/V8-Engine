@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54827409_b73c2c52",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-06-29T17:15:58Z",
+      "side": 1,
+      "message": "Nit: This can be combined with the case statement above.\n\nFOREACH_SIMD_1_OPERAND_2_PARAM_OPCODE(DECLARE_OPCODE_CASE)\nFOREACH_SIMD_MASK_OPERAND_OPCODE(DECLARE_OPCODE_CASE)\n  return {2, 1};",
+      "revId": "c43472f8db2e8a416b59534f1f8d7841b3b5f619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
