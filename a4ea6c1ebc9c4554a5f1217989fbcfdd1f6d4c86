@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "433f8901_bb45ddf4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-29T08:02:48Z",
+      "side": 1,
+      "message": "nit: I would find an index-based iteration slightly easier to read here. But that is mostly just taste, so no strong opinion. We can also leave it as is. Either way is fine with me.",
+      "range": {
+        "startLine": 615,
+        "startChar": 0,
+        "endLine": 618,
+        "endChar": 51
+      },
+      "revId": "a4ea6c1ebc9c4554a5f1217989fbcfdd1f6d4c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
