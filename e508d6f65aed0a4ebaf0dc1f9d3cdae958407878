@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d010bd8b_142523db",
+        "filename": "src/builtins/builtins-conversion-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-29T10:11:47Z",
+      "side": 1,
+      "message": "How about \"Like ToNumber but also converts BigInts.\"",
+      "revId": "e508d6f65aed0a4ebaf0dc1f9d3cdae958407878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faf0d91e_7b85624a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6879,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-29T10:11:47Z",
+      "side": 1,
+      "message": "It\u0027s preferable to refer to the spec via the url anchors, i.e. some suffix of https://tc39.github.io/ecma262/#sec-number-constructor. This is independent of versioning and section numbers, and unlikely to change.",
+      "revId": "e508d6f65aed0a4ebaf0dc1f9d3cdae958407878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76ab2d24_13397242",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6892,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-29T10:11:47Z",
+      "side": 1,
+      "message": "This is a no-op, isn\u0027t it?",
+      "revId": "e508d6f65aed0a4ebaf0dc1f9d3cdae958407878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d40273ef_0d37a7ce",
+        "filename": "src/compiler/loop-variable-optimizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-29T10:11:47Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we want to add this here. Jaro, what do you think?",
+      "revId": "e508d6f65aed0a4ebaf0dc1f9d3cdae958407878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69b32d11_cc1f34b1",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-29T10:11:47Z",
+      "side": 1,
+      "message": "It would be nice if we can avoid the code duplication.",
+      "revId": "e508d6f65aed0a4ebaf0dc1f9d3cdae958407878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "571b2580_32dd6ec4",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3917,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-06-29T10:11:47Z",
+      "side": 1,
+      "message": "That\u0027s the wrong one (also below). If possible, please add a test that fails with this implementation.",
+      "range": {
+        "startLine": 3917,
+        "startChar": 7,
+        "endLine": 3917,
+        "endChar": 22
+      },
+      "revId": "e508d6f65aed0a4ebaf0dc1f9d3cdae958407878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
