@@ -625,6 +625,30 @@ void TurboAssembler::LeaveFrame(StackFrame::Type type) {
   leave();
 }
 
+#ifdef V8_OS_WIN
+void TurboAssembler::AllocateStackFrame(Register bytes_scratch) {
+  // In windows, we cannot increment the stack size by more than one page
+  // (minimum page size is 4KB) without accessing at least one byte on the
+  // page. Check this:
+  // https://msdn.microsoft.com/en-us/library/aa227153(v=vs.60).aspx.
+  constexpr int kPageSize = 4 * 1024;
+  Label check_offset;
+  Label touch_next_page;
+  __ jmp(&check_offset);
+  __ bind(&touch_next_page);
+  __ sub(esp, Immediate(page_size));
+  // Just to touch the page, before we increment further.
+  __ mov(Operand(esp, 0), Immediate(0));
+  __ sub(bytes_scratch, Immediate(page_size));
+
+  __ bind(&check_offset);
+  __ cmp(bytes_scratch, page_size);
+  __ j(greater, &touch_next_page);
+
+  __ sub(esp, bytes_scratch);
+}
+#endif
+
 void MacroAssembler::EnterBuiltinFrame(Register context, Register target,
                                        Register argc) {
   Push(ebp);
