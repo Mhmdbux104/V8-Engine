@@ -229,6 +229,16 @@ class AssemblerBase : public Malloced {
   static const char* GetSpecialRegisterName(int code) { return "UNKNOWN"; }
 
  protected:
+  int AddCodeTarget(Handle<Code> target);
+  Handle<Code> GetCodeTarget(int code_target_index) const;
+  // Before we copy code into the code space, we cannot encode calls to code
+  // targets as we normally would, as the difference between the instruction's
+  // location in the temporary buffer and the call target is not guaranteed to
+  // fit in the offset field. We keep track of the code handles we encounter
+  // in calls in this vector, and encode the index of the code handle in the
+  // vector instead.
+  std::vector<Handle<Code>> code_targets_;
+
   // The buffer into which code and relocation info are generated. It could
   // either be owned by the assembler or be provided externally.
   byte* buffer_;
