@@ -2664,28 +2664,27 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
 
-#define I8x16_SPLAT(reg, scratch, v)      \
-  __ Move(reg, static_cast<uint32_t>(v)); \
-  __ Pxor(scratch, scratch);              \
-  __ Pshufb(reg, scratch)
+#define PACK4(v) ((v) << 24) | ((v) << 16) | ((v) << 8) | (v)
+#define I8x16_SPLAT(reg, v)                 \
+  __ Move(reg, uint32_t{PACK4((v)&0xFFU)}); \
+  __ Pshufd(reg, reg, 0);
 
     case kSSEI8x16Shl: {
-      DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
-      XMMRegister src = i.InputSimd128Register(0);
+      XMMRegister dst = i.OutputSimd128Register();
+      DCHECK_EQ(dst, i.InputSimd128Register(0));
       int8_t shift = i.InputInt8(1) & 0x7;
-      XMMRegister tmp = i.ToSimd128Register(instr->TempAt(0));
 
-      // src = AAaa ... AAaa
-      // tmp = 0F0F ... 0F0F (shift=4)
-      I8x16_SPLAT(tmp, kScratchDoubleReg, 0xFFU >> shift);
+      // dst = AAaa ... AAaa
+      // scratch = 0F0F ... 0F0F (shift=4)
+      I8x16_SPLAT(kScratchDoubleReg, 0xFFU >> shift);
 
-      // src = src & tmp
+      // dst = dst & scratch
       //    => 0A0a ... 0A0a
-      __ pand(src, tmp);
+      __ pand(dst, kScratchDoubleReg);
 
-      // src = src << shift
+      // dst = dst << shift
       //    => A0a0 ... A0a0 (shift=4)
-      __ pslld(src, shift);
+      __ pslld(dst, shift);
       break;
     }
     case kAVXI8x16Shl: {
@@ -2693,16 +2692,14 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       XMMRegister dst = i.OutputSimd128Register();
       XMMRegister src = i.InputSimd128Register(0);
       int8_t shift = i.InputInt8(1) & 0x7;
-      XMMRegister tmp =
-          dst != src ? dst : i.ToSimd128Register(instr->TempAt(0));
 
       // src = AAaa ... AAaa
-      // tmp = 0F0F ... 0F0F (shift=4)
-      I8x16_SPLAT(tmp, kScratchDoubleReg, 0xFFU >> shift);
+      // scratch = 0F0F ... 0F0F (shift=4)
+      I8x16_SPLAT(kScratchDoubleReg, 0xFFU >> shift);
 
-      // dst = src & tmp
+      // dst = src & scratch
       //    => 0A0a ... 0A0a
-      __ vpand(dst, src, tmp);
+      __ vpand(dst, src, kScratchDoubleReg);
 
       // dst = dst << shift
       //    => A0a0 ... A0a0 (shift=4)
@@ -2710,40 +2707,15 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kSSEI8x16ShrS: {
-      DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
-      XMMRegister src = i.InputSimd128Register(0);
+      XMMRegister dst = i.OutputSimd128Register();
+      DCHECK_EQ(dst, i.InputSimd128Register(0));
       int8_t shift = i.InputInt8(1) & 0x7;
-      XMMRegister tmp = i.ToSimd128Register(instr->TempAt(0));
-
-      // I16x8 view of I8x16
-      // src = AAaa AAaa ... AAaa AAaa
-
-      // tmp = aa00 aa00 ... aa00 aa00
-      __ movaps(tmp, src);
-      __ Move(kScratchDoubleReg, static_cast<uint32_t>(0xff00));
-      __ psllw(tmp, 8);
-
-      // src = I16x8ShrS(src, shift)
-      //    => SAAa SAAa ... SAAa SAAa (shift=4)
-      __ pshuflw(kScratchDoubleReg, kScratchDoubleReg, 0x0);
-      __ psraw(src, shift);
-
-      // tmp = I16x8ShrS(tmp, shift)
-      //    => Saa0 Saa0 ... Saa0 Saa0 (shift=4)
-      __ pshufd(kScratchDoubleReg, kScratchDoubleReg, 0x0);
-      __ psraw(tmp, shift);
-
-      // src = I16x8And(src, 0xff00)
-      //    => SA00 SA00 ... SA00 SA00
-      __ pand(src, kScratchDoubleReg);
-
-      // tmp = I16x8ShrU(tmp, 8)
-      //    => 00Sa 00Sa ... 00Sa 00Sa (shift=4)
-      __ psrlw(tmp, 8);
-
-      // src = I16x8Or(src, tmp)
-      //    => SASa SASa ... SASa SASa (shift=4)
-      __ por(src, tmp);
+      // Unpack the bytes into words, do arithmetic shifts, and repack.
+      __ punpckhbw(kScratchDoubleReg, dst);
+      __ punpcklbw(dst, dst);
+      __ psraw(kScratchDoubleReg, 8 + shift);
+      __ psraw(dst, 8 + shift);
+      __ packsswb(dst, kScratchDoubleReg);
       break;
     }
     case kAVXI8x16ShrS: {
@@ -2751,36 +2723,12 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       XMMRegister dst = i.OutputSimd128Register();
       XMMRegister src = i.InputSimd128Register(0);
       int8_t shift = i.InputInt8(1) & 0x7;
-      XMMRegister tmp = i.ToSimd128Register(instr->TempAt(0));
-
-      // I16x8 view of I8x16
-      // src = AAaa AAaa ... AAaa AAaa
-
-      // tmp = aa00 aa00 ... aa00 aa00
-      __ Move(kScratchDoubleReg, static_cast<uint32_t>(0xff00));
-      __ vpsllw(tmp, src, 8);
-
-      // dst = I16x8ShrS(src, shift)
-      //    => SAAa SAAa ... SAAa SAAa (shift=4)
-      __ vpshuflw(kScratchDoubleReg, kScratchDoubleReg, 0x0);
-      __ vpsraw(dst, src, shift);
-
-      // tmp = I16x8ShrS(tmp, shift)
-      //    => Saa0 Saa0 ... Saa0 Saa0 (shift=4)
-      __ vpshufd(kScratchDoubleReg, kScratchDoubleReg, 0x0);
-      __ vpsraw(tmp, tmp, shift);
-
-      // dst = I16x8And(dst, 0xff00)
-      //    => SA00 SA00 ... SA00 SA00
-      __ vpand(dst, dst, kScratchDoubleReg);
-
-      // tmp = I16x8ShrU(tmp, 8)
-      //    => 00Sa 00Sa ... 00Sa 00Sa (shift=4)
-      __ vpsrlw(tmp, tmp, 8);
-
-      // dst = I16x8Or(dst, tmp)
-      //    => SASa SASa ... SASa SASa (shift=4)
-      __ vpor(dst, dst, tmp);
+      // Unpack the bytes into words, do arithmetic shifts, and repack.
+      __ vpunpckhbw(kScratchDoubleReg, kScratchDoubleReg, src);
+      __ vpunpcklbw(dst, dst, src);
+      __ vpsraw(kScratchDoubleReg, kScratchDoubleReg, 8 + shift);
+      __ vpsraw(dst, dst, 8 + shift);
+      __ vpacksswb(dst, dst, kScratchDoubleReg);
       break;
     }
     case kSSEI8x16Add: {
@@ -3035,23 +2983,21 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kSSEI8x16ShrU: {
-      DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
-      XMMRegister src = i.InputSimd128Register(0);
+      XMMRegister dst = i.OutputSimd128Register();
+      DCHECK_EQ(dst, i.InputSimd128Register(0));
       int8_t shift = i.InputInt8(1) & 0x7;
-      XMMRegister tmp = i.ToSimd128Register(instr->TempAt(0));
 
-      // src = AAaa ... AAaa
-      // tmp = F0F0 ... F0F0 (shift=4)
+      // dst = AAaa ... AAaa
+      // scratch = F0F0 ... F0F0 (shift=4)
+      I8x16_SPLAT(kScratchDoubleReg, (0xFFU << shift) & 0xFFU);
 
-      I8x16_SPLAT(tmp, kScratchDoubleReg, 0xFFU << shift);  // needn't byte cast
-
-      // src = src & tmp
+      // dst = dst & scratch
       //    => A0a0 ... A0a0
-      __ pand(src, tmp);
+      __ pand(dst, kScratchDoubleReg);
 
-      // src = src >> shift
+      // dst = dst >> shift
       //    => 0A0a ... 0A0a (shift=4)
-      __ psrld(src, shift);
+      __ psrld(dst, shift);
       break;
     }
     case kAVXI8x16ShrU: {
@@ -3059,16 +3005,14 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       XMMRegister dst = i.OutputSimd128Register();
       XMMRegister src = i.InputSimd128Register(0);
       int8_t shift = i.InputInt8(1) & 0x7;
-      XMMRegister tmp =
-          dst != src ? dst : i.ToSimd128Register(instr->TempAt(0));
 
       // src = AAaa ... AAaa
-      // tmp = F0F0 ... F0F0 (shift=4)
-      I8x16_SPLAT(tmp, kScratchDoubleReg, 0xFFU << shift);
+      // scratch = F0F0 ... F0F0 (shift=4)
+      I8x16_SPLAT(kScratchDoubleReg, (0xFFU << shift) & 0xFFU);
 
-      // src = src & tmp
+      // dst = src & scratch
       //    => A0a0 ... A0a0
-      __ vpand(dst, src, tmp);
+      __ vpand(dst, src, kScratchDoubleReg);
 
       // dst = dst >> shift
       //    => 0A0a ... 0A0a (shift=4)
@@ -3076,9 +3020,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
 #undef I8x16_SPLAT
+#undef PACK4
     case kSSEI8x16MinU: {
-      DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
-      __ pminub(i.OutputSimd128Register(), i.InputOperand(1));
+      XMMRegister dst = i.OutputSimd128Register();
+      DCHECK_EQ(dst, i.InputSimd128Register(0));
+      __ pminub(dst, i.InputOperand(1));
       break;
     }
     case kAVXI8x16MinU: {
