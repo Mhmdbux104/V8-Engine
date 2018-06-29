@@ -447,8 +447,9 @@ class RelocInfo {
     // Please note the order is important (see IsRealRelocMode, IsGCRelocMode,
     // and IsShareableRelocMode predicates below).
 
-    CODE_TARGET,
-    EMBEDDED_OBJECT,  // LAST_GCED_ENUM
+    CODE_TARGET,           // FIRST_CODE_TARGET_MODE
+    RELATIVE_CODE_TARGET,  // LAST_CODE_TARGET_MODE
+    EMBEDDED_OBJECT,       // LAST_GCED_ENUM
 
     JS_TO_WASM_CALL,
     WASM_CALL,  // FIRST_SHAREABLE_RELOC_MODE
@@ -484,6 +485,8 @@ class RelocInfo {
     NUMBER_OF_MODES,
     NONE,  // never recorded value
 
+    FIRST_CODE_TARGET_MODE = CODE_TARGET,
+    LAST_CODE_TARGET_MODE = RELATIVE_CODE_TARGET,
     FIRST_REAL_RELOC_MODE = CODE_TARGET,
     LAST_REAL_RELOC_MODE = VENEER_POOL,
     LAST_GCED_ENUM = EMBEDDED_OBJECT,
@@ -511,6 +514,12 @@ class RelocInfo {
     return mode >= RelocInfo::FIRST_SHAREABLE_RELOC_MODE;
   }
   static inline bool IsCodeTarget(Mode mode) { return mode == CODE_TARGET; }
+  static inline bool IsCodeTargetMode(Mode mode) {
+    return FIRST_CODE_TARGET_MODE <= mode && mode <= LAST_CODE_TARGET_MODE;
+  }
+  static inline bool IsRelativeCodeTarget(Mode mode) {
+    return mode == RELATIVE_CODE_TARGET;
+  }
   static inline bool IsEmbeddedObject(Mode mode) {
     return mode == EMBEDDED_OBJECT;
   }
