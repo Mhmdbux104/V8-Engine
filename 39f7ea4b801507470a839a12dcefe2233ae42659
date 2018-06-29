@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdc47add_a9f78cd4",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7019,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-06-29T12:50:37Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 7019,
+        "startChar": 9,
+        "endLine": 7019,
+        "endChar": 23
+      },
+      "revId": "39f7ea4b801507470a839a12dcefe2233ae42659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37d890df_9f17de93",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7020,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-06-29T12:50:37Z",
+      "side": 1,
+      "message": "Since this is only adding up: where do we reset that number? How do we expect the embedder to use the update method? That should go into a comment.",
+      "range": {
+        "startLine": 7020,
+        "startChar": 7,
+        "endLine": 7020,
+        "endChar": 27
+      },
+      "revId": "39f7ea4b801507470a839a12dcefe2233ae42659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
