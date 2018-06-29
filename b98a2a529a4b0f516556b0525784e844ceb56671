@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c63bf8ec_140b37fe",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T17:03:59Z",
+      "side": 1,
+      "message": "GetBranchOffset does this.",
+      "parentUuid": "bda712a6_a904718f",
+      "range": {
+        "startLine": 354,
+        "startChar": 4,
+        "endLine": 354,
+        "endChar": 10
+      },
+      "revId": "b98a2a529a4b0f516556b0525784e844ceb56671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d7b2e44_0161c3aa",
         "filename": "src/arm/assembler-arm-inl.h",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9775af1e_ad3b2730",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T17:03:59Z",
+      "side": 1,
+      "message": "SetBrachOffset does this.",
+      "parentUuid": "5d7b2e44_0161c3aa",
+      "range": {
+        "startLine": 409,
+        "startChar": 4,
+        "endLine": 409,
+        "endChar": 10
+      },
+      "revId": "b98a2a529a4b0f516556b0525784e844ceb56671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc6769d7_b01ffefc",
         "filename": "src/arm/assembler-arm.h",
         "patchSetId": 6
@@ -62,6 +110,24 @@
       "revId": "b98a2a529a4b0f516556b0525784e844ceb56671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "493c046f_7204c260",
+        "filename": "src/arm/assembler-arm.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T17:03:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc6769d7_b01ffefc",
+      "revId": "b98a2a529a4b0f516556b0525784e844ceb56671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "d6401cfe_4380cd34",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T17:03:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f0b4f05_83e22950",
+      "range": {
+        "startLine": 298,
+        "startChar": 5,
+        "endLine": 298,
+        "endChar": 42
+      },
+      "revId": "b98a2a529a4b0f516556b0525784e844ceb56671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae4fb15a_bfcef62e",
         "filename": "src/arm/macro-assembler-arm.cc",
         "patchSetId": 6
@@ -102,6 +192,24 @@
       "revId": "b98a2a529a4b0f516556b0525784e844ceb56671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1555b15a_17189e61",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T17:03:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae4fb15a_bfcef62e",
+      "revId": "b98a2a529a4b0f516556b0525784e844ceb56671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -125,6 +233,30 @@
       "revId": "b98a2a529a4b0f516556b0525784e844ceb56671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "070c9639_02cbb243",
+        "filename": "src/assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T17:03:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "736905cd_07042aa1",
+      "range": {
+        "startLine": 488,
+        "startChar": 4,
+        "endLine": 488,
+        "endChar": 41
+      },
+      "revId": "b98a2a529a4b0f516556b0525784e844ceb56671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
