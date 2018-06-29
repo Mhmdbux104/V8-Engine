@@ -859,6 +859,8 @@ class Assembler : public AssemblerBase {
   void wasm_call(Address address, RelocInfo::Mode rmode);
 
   // Jumps
+  // unconditionoal jump relative to the current address
+  void jmp_rel(int offset);
   // unconditional jump to L
   void jmp(Label* L, Label::Distance distance = Label::kFar);
   void jmp(Address entry, RelocInfo::Mode rmode);
