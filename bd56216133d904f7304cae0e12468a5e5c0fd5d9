@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0f33b86_42687fed",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-06-29T13:11:03Z",
+      "side": 1,
+      "message": "I am confused about this label. AFAICT the labels are bound to the relative {pc_offset}. Since this label is used in the main assembler, but bound in the patching assembler, it feel like there is some problem with the displacement in cases where the {offset} argument to this method is non-zero.",
+      "range": {
+        "startLine": 164,
+        "startChar": 28,
+        "endLine": 164,
+        "endChar": 42
+      },
+      "revId": "bd56216133d904f7304cae0e12468a5e5c0fd5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
