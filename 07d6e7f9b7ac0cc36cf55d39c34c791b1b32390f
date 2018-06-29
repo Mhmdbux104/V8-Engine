@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b5fde845_aa040f43",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T13:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a37866e0_8148a01b",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "389ee316_2391112c",
         "filename": "src/arm/constants-arm.h",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e2c9c0e_906bc90f",
+        "filename": "src/arm/constants-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T13:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "389ee316_2391112c",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "aec990bd_e092bf68",
+        "filename": "src/arm/constants-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T13:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "766b3bb7_33663909",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "313d7bde_f3867322",
         "filename": "src/arm/constants-arm.h",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd550233_59f7abda",
+        "filename": "src/arm/constants-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T13:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "313d7bde_f3867322",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "ce7cc904_ebba626c",
+        "filename": "src/arm/constants-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T13:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f9aca47_33e44c99",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc34ae2d_1e19c287",
         "filename": "src/arm/constants-arm.h",
         "patchSetId": 3
@@ -101,6 +191,24 @@
       "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df252dd5_2a7d339a",
+        "filename": "src/arm/constants-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T13:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc34ae2d_1e19c287",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "032ca7a4_2f9be322",
+        "filename": "src/arm/constants-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T13:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33b4dd8e_8554a5ea",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dd32039_b8ecdd9b",
         "filename": "src/arm/macro-assembler-arm.cc",
         "patchSetId": 3
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "fabe4cd4_0ece7ce5",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T13:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dd32039_b8ecdd9b",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6979e2c2_3fd18b37",
         "filename": "src/arm/macro-assembler-arm.cc",
         "patchSetId": 3
@@ -152,6 +296,24 @@
       "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68e433ad_010e58db",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T13:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6979e2c2_3fd18b37",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -190,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "542d5569_3d184fa6",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T13:20:23Z",
+      "side": 1,
+      "message": "I added the check for isolate_independent_code in IsAssemblingIsolateIndependentBuiltin: If isolate_independent_code is not set, we are definitly not assembling isolate independent code.",
+      "parentUuid": "dd15bf86_02cc7700",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69978c8b_3c26f73f",
         "filename": "src/arm/macro-assembler-arm.cc",
         "patchSetId": 3
@@ -204,6 +384,24 @@
       "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afb0eb3a_82595933",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T13:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69978c8b_3c26f73f",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -224,6 +422,24 @@
     },
     {
       "key": {
+        "uuid": "80607439_afdb220c",
+        "filename": "src/arm64/assembler-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T13:20:23Z",
+      "side": 1,
+      "message": "You are right, I removed them from all platforms except ARM where we need it.",
+      "parentUuid": "76489deb_ea5d2303",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19fdee38_fe4f9637",
         "filename": "src/assembler.cc",
         "patchSetId": 3
@@ -241,6 +457,24 @@
     },
     {
       "key": {
+        "uuid": "edde5069_2daea94d",
+        "filename": "src/assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T13:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19fdee38_fe4f9637",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08dc537c_06694e65",
         "filename": "test/cctest/test-serialize.cc",
         "patchSetId": 3
@@ -255,6 +489,24 @@
       "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20a6321c_2ad96c6a",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-06-29T13:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08dc537c_06694e65",
+      "revId": "07d6e7f9b7ac0cc36cf55d39c34c791b1b32390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
