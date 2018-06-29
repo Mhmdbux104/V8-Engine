@@ -468,6 +468,10 @@ class Shell : public i::AllStatic {
   static void AddOSMethods(v8::Isolate* isolate,
                            Local<ObjectTemplate> os_template);
 
+  static MaybeLocal<Value> PrepareStackTraceCallback(Local<Context> context,
+                                                     Local<Value> error,
+                                                     Local<Value> stack);
+
   static const char* kPrompt;
   static ShellOptions options;
   static ArrayBuffer::Allocator* array_buffer_allocator;
