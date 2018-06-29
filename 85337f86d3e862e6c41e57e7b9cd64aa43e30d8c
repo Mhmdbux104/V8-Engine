@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "215341af_e5d4b495",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-06-29T17:45:00Z",
+      "side": 1,
+      "message": "Good question. I think the intention was to return the next unused input index. But there doesn\u0027t seem to be a point for arm64, I don\u0027t see any place where this is called directly. I think this might have been useful in the past, there are similar methods in some of the other backends where the pointer version is actually used.",
+      "parentUuid": "124edf63_c4eeb435",
+      "range": {
+        "startLine": 169,
+        "startChar": 35,
+        "endLine": 169,
+        "endChar": 46
+      },
+      "revId": "85337f86d3e862e6c41e57e7b9cd64aa43e30d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63cfd9ea_d66ddf04",
         "filename": "src/compiler/arm64/code-generator-arm64.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "85337f86d3e862e6c41e57e7b9cd64aa43e30d8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b36a1a23_fae47bf0",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-06-29T17:45:00Z",
+      "side": 1,
+      "message": "The intention of this was just to update the index to skip the input we just consumed, as in the other cases.",
+      "parentUuid": "63cfd9ea_d66ddf04",
+      "range": {
+        "startLine": 183,
+        "startChar": 8,
+        "endLine": 183,
+        "endChar": 26
+      },
+      "revId": "85337f86d3e862e6c41e57e7b9cd64aa43e30d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
