@@ -2520,6 +2520,7 @@ Isolate::Isolate()
       promise_hook_(nullptr),
       host_import_module_dynamically_callback_(nullptr),
       host_initialize_import_meta_object_callback_(nullptr),
+      prepare_stack_trace_callback_(nullptr),
       load_start_time_ms_(0),
       serializer_enabled_(false),
       has_fatal_error_(false),
@@ -3832,6 +3833,26 @@ Handle<JSObject> Isolate::RunHostInitializeImportMetaObjectCallback(
 void Isolate::SetHostInitializeImportMetaObjectCallback(
     HostInitializeImportMetaObjectCallback callback) {
   host_initialize_import_meta_object_callback_ = callback;
+}
+
+Handle<Object> Isolate::RunPrepareStackTraceCallback(Handle<Context> context,
+                                                     Handle<Object> error,
+                                                     Handle<Object> sites) {
+  v8::Local<v8::Context> api_context = Utils::ToLocal(context);
+  v8::MaybeLocal<v8::Value> result = prepare_stack_trace_callback_(
+      api_context, Utils::ToLocal(error), Utils::ToLocal(sites));
+  if (!result.IsEmpty()) {
+    return Utils::OpenHandle(*(result.ToLocalChecked()));
+  }
+  return Handle<Object>();
+}
+
+void Isolate::SetPrepareStackTraceCallback(PrepareStackTraceCallback callback) {
+  prepare_stack_trace_callback_ = callback;
+}
+
+bool Isolate::HasPrepareStackTraceCallback() const {
+  return prepare_stack_trace_callback_ != nullptr;
 }
 
 void Isolate::SetAtomicsWaitCallback(v8::Isolate::AtomicsWaitCallback callback,

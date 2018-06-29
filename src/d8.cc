@@ -2472,6 +2472,7 @@ void SourceGroup::ExecuteInThread() {
       Shell::HostImportModuleDynamically);
   isolate->SetHostInitializeImportMetaObjectCallback(
       Shell::HostInitializeImportMetaObject);
+  isolate->SetPrepareStackTraceCallback(Shell::PrepareStackTraceCallback);
   Shell::SetWaitUntilDone(isolate, false);
   D8Console console(isolate);
   debug::SetConsoleDelegate(isolate, &console);
@@ -3276,6 +3277,53 @@ void Shell::CleanupWorkers() {
   externalized_contents_.clear();
 }
 
+MaybeLocal<Value> Shell::PrepareStackTraceCallback(Local<Context> context,
+                                                   Local<Value> error,
+                                                   Local<Value> sites) {
+  Isolate* isolate = context->GetIsolate();
+  Local<Object> global = context->Global();
+
+  TryCatch try_catch(isolate);
+
+  Local<Value> error_function;
+  if (!global->Get(context, v8::String::NewFromUtf8(isolate, "Error"))
+           .ToLocal(&error_function) ||
+      !error_function->IsFunction()) {
+    if (try_catch.HasCaught()) {
+      try_catch.ReThrow();
+    }
+    return MaybeLocal<Value>();
+  }
+
+  Local<Value> prepare_stack_trace;
+  if (!error_function.As<Object>()
+           ->Get(context, v8::String::NewFromUtf8(isolate, "prepareStackTrace"))
+           .ToLocal(&prepare_stack_trace) ||
+      !prepare_stack_trace->IsFunction()) {
+    if (try_catch.HasCaught()) {
+      try_catch.ReThrow();
+    }
+    return MaybeLocal<Value>();
+  }
+
+  Local<Value> args[] = {
+      error, sites,
+  };
+
+  Local<Value> stack;
+  if (prepare_stack_trace.As<Function>()
+          ->Call(context, error_function, 2, args)
+          .ToLocal(&stack)) {
+    return stack;
+  }
+
+  if (try_catch.HasCaught()) {
+    try_catch.ReThrow();
+  }
+
+  return MaybeLocal<Value>();
+}
+
 int Shell::Main(int argc, char* argv[]) {
   std::ofstream trace_file;
   v8::base::EnsureConsoleOutput();
@@ -3355,6 +3403,8 @@ int Shell::Main(int argc, char* argv[]) {
       Shell::HostImportModuleDynamically);
   isolate->SetHostInitializeImportMetaObjectCallback(
       Shell::HostInitializeImportMetaObject);
+
+  isolate->SetPrepareStackTraceCallback(Shell::PrepareStackTraceCallback);
 
   D8Console console(isolate);
   {
