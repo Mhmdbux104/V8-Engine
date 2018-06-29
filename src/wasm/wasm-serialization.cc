@@ -240,6 +240,11 @@ NativeModuleSerializer::NativeModuleSerializer(Isolate* isolate,
   DCHECK_NOT_NULL(native_module_);
   // TODO(mtrofin): persist the export wrappers. Ideally, we'd only persist
   // the unique ones, i.e. the cache.
+  for (uint32_t i = native_module_->num_imported_functions();
+       i < native_module_->num_functions(); ++i) {
+    Address addr = native_module_->GetCallTargetForFunction(i);
+    wasm_targets_lookup_.insert(std::make_pair(addr, i));
+  }
   for (uint32_t i = 0; i < WasmCode::kRuntimeStubCount; ++i) {
     Address addr =
         native_module_->runtime_stub(static_cast<WasmCode::RuntimeStubId>(i))
@@ -328,7 +333,9 @@ void NativeModuleSerializer::WriteCode(const WasmCode* code, Writer* writer) {
     switch (mode) {
       case RelocInfo::WASM_CALL: {
         Address orig_target = orig_iter.rinfo()->wasm_call_address();
-        uint32_t tag = wasm_targets_lookup_[orig_target];
+        auto code_iter = wasm_targets_lookup_.find(orig_target);
+        DCHECK(code_iter != wasm_targets_lookup_.end());
+        uint32_t tag = code_iter->second;
         SetWasmCalleeTag(iter.rinfo(), tag);
       } break;
       case RelocInfo::WASM_STUB_CALL: {
