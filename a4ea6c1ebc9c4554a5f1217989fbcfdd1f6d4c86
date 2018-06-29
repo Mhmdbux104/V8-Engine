@@ -22,6 +22,30 @@
       "revId": "a4ea6c1ebc9c4554a5f1217989fbcfdd1f6d4c86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "341840b8_839db7a0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-06-29T08:40:16Z",
+      "side": 1,
+      "message": "Yes, I went back and forth with these lines :)\nI also tried an iterator-based version, but that was worse. I like the for-each style of this version. But I see how it adds complexity.\nWent back to simple integer based version.",
+      "parentUuid": "433f8901_bb45ddf4",
+      "range": {
+        "startLine": 615,
+        "startChar": 0,
+        "endLine": 618,
+        "endChar": 51
+      },
+      "revId": "a4ea6c1ebc9c4554a5f1217989fbcfdd1f6d4c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
