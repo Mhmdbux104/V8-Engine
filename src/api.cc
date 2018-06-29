@@ -567,6 +567,12 @@ SnapshotCreator::SnapshotCreator(Isolate* isolate,
   SnapshotCreatorData* data = new SnapshotCreatorData(isolate);
   data->isolate_ = isolate;
   i::Isolate* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
+#ifdef V8_TARGET_ARCH_ARM
+  // Set code range to 32 MB to allow relative jumps for builtins to builtin
+  // calls in the snapshot for arm.
+  constexpr size_t kArmMaxCodeRange = 32;
+  internal_isolate->heap()->ConfigureHeap(0, 0, kArmMaxCodeRange);
+#endif
   internal_isolate->set_array_buffer_allocator(&data->allocator_);
   internal_isolate->set_api_external_references(external_references);
   internal_isolate->enable_serializer();
