@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77ebb1fe_ea4f130a",
+        "filename": "src/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-29T11:40:00Z",
+      "side": 1,
+      "message": "Please preserve the comment for this function as well.",
+      "revId": "c7452b9e0cef7edafe6dd946acbd32bece761445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f8d46e8_5380c946",
+        "filename": "src/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-06-29T11:40:00Z",
+      "side": 1,
+      "message": "The comment needs a bit of tweaking to make sense in this platform-independent place. Not all platforms use pc-relative instructions.\n\nNit: Could code_targets_ be private?\nVery nit: newline before comment :)",
+      "revId": "c7452b9e0cef7edafe6dd946acbd32bece761445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
