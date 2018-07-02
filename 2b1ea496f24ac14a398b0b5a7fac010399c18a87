@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84fbd404_468b5d74",
+        "filename": "src/ia32/assembler-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-02T11:19:43Z",
+      "side": 1,
+      "message": "This will fire for the forwards branch you are emitting in the method prologue. I think this DCHECK should be moved down into {Assembler::jmp} where we can guarantee backwards jump direction.",
+      "range": {
+        "startLine": 1641,
+        "startChar": 2,
+        "endLine": 1641,
+        "endChar": 23
+      },
+      "revId": "2b1ea496f24ac14a398b0b5a7fac010399c18a87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d0f68f7_78da941a",
+        "filename": "src/ia32/assembler-ia32.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-02T11:19:43Z",
+      "side": 1,
+      "message": "nit: As discussed offline, lets move this method down a bit (so that it is not the first jump method people see) and also extend the comment to express that this is a method to be \"handled with care\". :)",
+      "range": {
+        "startLine": 862,
+        "startChar": 0,
+        "endLine": 863,
+        "endChar": 27
+      },
+      "revId": "2b1ea496f24ac14a398b0b5a7fac010399c18a87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
