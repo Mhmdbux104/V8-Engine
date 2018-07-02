@@ -143,9 +143,9 @@ void LiftoffAssembler::PatchPrepareStackFrame(int offset,
   constexpr int kAvailableSpace = 64;
   Assembler patching_assembler(Assembler::Options{}, buffer_ + offset,
                                kAvailableSpace);
-#if V8_OS_WIN
-  constexpr int kPageSize = 4 * 1024;
-  if (bytes > kPageSize) {
+//#if V8_OS_WIN
+//  constexpr int kPageSize = 4 * 1024;
+//  if (bytes > kPageSize) {
     // Generate OOL code (at the end of the function, where the current
     // assembler is pointing) to do the explicit stack limit check (see
     // https://docs.microsoft.com/en-us/previous-versions/visualstudio/
@@ -167,10 +167,10 @@ void LiftoffAssembler::PatchPrepareStackFrame(int offset,
     // kSubSpSize}).
     int func_start_offset = offset + liftoff::kSubSpSize - pc_offset();
     jmp_rel(func_start_offset);
-    return;
-  }
-#endif
-  patching_assembler.sub_sp_32(bytes);
+//    return;
+//  }
+//#endif
+//  patching_assembler.sub_sp_32(bytes);
   DCHECK_EQ(liftoff::kSubSpSize, patching_assembler.pc_offset());
 }
 
