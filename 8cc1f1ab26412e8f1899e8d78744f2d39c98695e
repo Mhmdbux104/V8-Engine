@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07695c4a_eeeab12b",
+        "filename": "src/js/intl.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-02T11:15:59Z",
+      "side": 1,
+      "message": "Doesn\u0027t IntlUnwrapReceiver do this check as well / could we remove the explicit check at callsites here and throw within the runtime function if the receiver is not a JSReceiver? It seems like that would simplify things.",
+      "revId": "8cc1f1ab26412e8f1899e8d78744f2d39c98695e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
