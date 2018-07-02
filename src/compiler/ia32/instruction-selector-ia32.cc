@@ -211,18 +211,24 @@ void VisitFloatUnop(InstructionSelector* selector, Node* node, Node* input,
 }
 
 void VisitRRISimd(InstructionSelector* selector, Node* node,
+                  ArchOpcode opcode) {
+  IA32OperandGenerator g(selector);
+  InstructionOperand operand0 = g.UseRegister(node->InputAt(0));
+  InstructionOperand operand1 =
+      g.UseImmediate(OpParameter<int32_t>(node->op()));
+  selector->Emit(opcode, g.DefineAsRegister(node), operand0, operand1);
+}
+
+void VisitRRISimd(InstructionSelector* selector, Node* node,
                   ArchOpcode avx_opcode, ArchOpcode sse_opcode) {
   IA32OperandGenerator g(selector);
   InstructionOperand operand0 = g.UseRegister(node->InputAt(0));
   InstructionOperand operand1 =
       g.UseImmediate(OpParameter<int32_t>(node->op()));
-  InstructionOperand temps[] = {g.TempSimd128Register()};
   if (selector->IsSupported(AVX)) {
-    selector->Emit(avx_opcode, g.DefineAsRegister(node), operand0, operand1,
-                   arraysize(temps), temps);
+    selector->Emit(avx_opcode, g.DefineAsRegister(node), operand0, operand1);
   } else {
-    selector->Emit(sse_opcode, g.DefineSameAsFirst(node), operand0, operand1,
-                   arraysize(temps), temps);
+    selector->Emit(sse_opcode, g.DefineSameAsFirst(node), operand0, operand1);
   }
 }
 
@@ -1854,28 +1860,25 @@ void InstructionSelector::VisitF32x4ExtractLane(Node* node) {
 }
 
 void InstructionSelector::VisitF32x4UConvertI32x4(Node* node) {
-  IA32OperandGenerator g(this);
-  InstructionOperand operand0 = g.UseRegister(node->InputAt(0));
-  if (IsSupported(AVX)) {
-    Emit(kAVXF32x4UConvertI32x4, g.DefineAsRegister(node), operand0);
-  } else {
-    Emit(kSSEF32x4UConvertI32x4, g.DefineSameAsFirst(node), operand0);
-  }
+  VisitRRISimd(this, node, kAVXF32x4UConvertI32x4, kSSEF32x4UConvertI32x4);
 }
 
-#define SIMD_I8X16_SHIFT_OPCODES(V) \
-  V(I8x16Shl)                       \
-  V(I8x16ShrS)                      \
+#define SIMD_I8X16_RIGHT_SHIFT_OPCODES(V) \
+  V(I8x16ShrS)                            \
   V(I8x16ShrU)
 
-#define VISIT_SIMD_I8X16_SHIFT(Op)                  \
+#define VISIT_SIMD_I8X16_RIGHT_SHIFT(Op)            \
   void InstructionSelector::Visit##Op(Node* node) { \
-    VisitRRISimd(this, node, kAVX##Op, kSSE##Op);   \
+    VisitRRISimd(this, node, kIA32##Op);            \
   }
 
-SIMD_I8X16_SHIFT_OPCODES(VISIT_SIMD_I8X16_SHIFT)
-#undef SIMD_I8X16_SHIFT_OPCODES
-#undef VISIT_SIMD_I8X16_SHIFT
+SIMD_I8X16_RIGHT_SHIFT_OPCODES(VISIT_SIMD_I8X16_RIGHT_SHIFT)
+#undef SIMD_I8X16_RIGHT_SHIFT_OPCODES
+#undef VISIT_SIMD_I8X16_RIGHT_SHIFT
+
+void InstructionSelector::VisitI8x16Shl(Node* node) {
+  VisitRRISimd(this, node, kAVXI8x16Shl, kSSEI8x16Shl);
+}
 
 void InstructionSelector::VisitI8x16Mul(Node* node) {
   IA32OperandGenerator g(this);
