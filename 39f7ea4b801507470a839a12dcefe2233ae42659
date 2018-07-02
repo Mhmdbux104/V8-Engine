@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "82db2bd5_e9a87698",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7019,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-02T10:27:33Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a virtual method that the Embedder (Blink) can override and provide its current estimate?\n\nNit about naming: how about EmbedderHeapSize() ?",
+      "parentUuid": "cdc47add_a9f78cd4",
+      "range": {
+        "startLine": 7019,
+        "startChar": 9,
+        "endLine": 7019,
+        "endChar": 23
+      },
+      "revId": "39f7ea4b801507470a839a12dcefe2233ae42659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "37d890df_9f17de93",
         "filename": "include/v8.h",
         "patchSetId": 3
