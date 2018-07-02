@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56bdceff_1c740e34",
+        "filename": "src/objects/intl-objects-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-02T09:21:34Z",
+      "side": 1,
+      "message": "Suggestion: `STATIC_ASSERT(kNumberFormat \u003d\u003d kFirstType)` or `kNumberFormat \u003d\u003d 0`\nSuggestion2: do these DCHECKs before the type cast, the cast result is unspecified if the value is OOB.",
+      "revId": "1b6191b7b92e6825a55d6e1393ea9ec07a5227bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aec8b4dd_0d900577",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-02T09:21:34Z",
+      "side": 1,
+      "message": "Out of curiosity, is there a reason this is 1 and not just the default 0?",
+      "revId": "1b6191b7b92e6825a55d6e1393ea9ec07a5227bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eef6b8c_6d40ce89",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-02T09:21:34Z",
+      "side": 1,
+      "message": "I\u0027d rename this kTypeCount (iiuc the last actual type is kLocale).",
+      "revId": "1b6191b7b92e6825a55d6e1393ea9ec07a5227bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21b2cabe_9e77b549",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-02T09:21:34Z",
+      "side": 1,
+      "message": "Nit: \u0027has the expected_type\u0027",
+      "revId": "1b6191b7b92e6825a55d6e1393ea9ec07a5227bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90e72b0c_a7403f54",
+        "filename": "test/cctest/test-intl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-02T09:21:34Z",
+      "side": 1,
+      "message": "A STATIC_ASSERT for first/last types could be useful here.",
+      "revId": "1b6191b7b92e6825a55d6e1393ea9ec07a5227bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
