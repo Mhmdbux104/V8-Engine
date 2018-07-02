@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "142db206_c6a2f5f2",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-07-02T11:47:49Z",
+      "side": 0,
+      "message": "Originally, I thought buildbot just allows to skip \"refs/heads\" prefix, so I added these configs, but in fact the logic is more complex as described in the description of this change.",
+      "revId": "dd13f3df4d5ed86c32c55865d686e3d2e3908ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
