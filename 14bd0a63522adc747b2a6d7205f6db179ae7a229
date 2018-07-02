@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d32f66b8_d0b9d242",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-02T07:49:58Z",
+      "side": 1,
+      "message": "nit (maybe): assert(IsNumber(e));",
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8043b0ea_2c8e29a9",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-02T07:49:58Z",
+      "side": 1,
+      "message": "Bug or intended? This macro always returns true.",
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52d1584a_383043cc",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-02T07:49:58Z",
+      "side": 1,
+      "message": "nit: I guess the TODO can be removed now?",
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b75abe47_f6d695fa",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-02T07:49:58Z",
+      "side": 1,
+      "message": "nit: \n\nassert(TaggedIsSmi(length));\nlet smi_length: Smi \u003d unsafe_cast\u003cSmi\u003e(length);",
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1980ce40_7830ae18",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-02T07:49:58Z",
+      "side": 1,
+      "message": "nit: Why the variable here?",
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f368ccc3_92b4ae0a",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-02T07:49:58Z",
+      "side": 1,
+      "message": "Maybe we could extract the slow-path into its own macro and/or split the slow-path up for better readability.",
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
