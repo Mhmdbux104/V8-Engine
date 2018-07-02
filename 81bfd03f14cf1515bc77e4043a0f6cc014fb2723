@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1abfe810_b5097775",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-02T17:18:50Z",
+      "side": 1,
+      "message": "question: I am confused about this new method. Could you elaborate on how this is intended to look in the end once RO_SPACE is embedded? If the ReadOnlyRoots is really process-wide then we should be able to access it without having an underlying HeapObject. Then this method shouldn\u0027t be a member method of HeapObject, but some static/global method.\n\nOn the other hand if embedding the RO_SPACE is optional (i.e. configurable with an option) then the non-embedded configuration would need a way to pass the Isolate to instantiate (or get access) the ReadOnlyRoots helper. Otherwise this method is essentially facing the same problems that {GetIsolate}/{GetHeap} face when it comes to RO_SPACE.\n\nI am most likely just missing something here. Could you elaborate?",
+      "range": {
+        "startLine": 991,
+        "startChar": 14,
+        "endLine": 991,
+        "endChar": 42
+      },
+      "revId": "81bfd03f14cf1515bc77e4043a0f6cc014fb2723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
