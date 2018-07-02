@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4809da2_690c1954",
+        "filename": "src/compiler.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-07-02T05:21:01Z",
+      "side": 1,
+      "message": "I like this!",
+      "range": {
+        "startLine": 1208,
+        "startChar": 9,
+        "endLine": 1208,
+        "endChar": 24
+      },
+      "revId": "381c01f1419fcea1565aab97bf980bf2f5609c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54e13a1d_7081c3c0",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-07-02T05:21:01Z",
+      "side": 1,
+      "message": "LessThan",
+      "range": {
+        "startLine": 540,
+        "startChar": 14,
+        "endLine": 540,
+        "endChar": 22
+      },
+      "revId": "381c01f1419fcea1565aab97bf980bf2f5609c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "759c0bd9_2aecea44",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-07-02T05:21:01Z",
+      "side": 1,
+      "message": "but if any",
+      "range": {
+        "startLine": 629,
+        "startChar": 42,
+        "endLine": 629,
+        "endChar": 49
+      },
+      "revId": "381c01f1419fcea1565aab97bf980bf2f5609c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c0365f8_c82d9fe6",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-07-02T05:21:01Z",
+      "side": 1,
+      "message": "its",
+      "range": {
+        "startLine": 629,
+        "startChar": 62,
+        "endLine": 629,
+        "endChar": 66
+      },
+      "revId": "381c01f1419fcea1565aab97bf980bf2f5609c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebf70eae_41c131d1",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-07-02T05:21:01Z",
+      "side": 1,
+      "message": "Can we move this to factory.cc and call it CloneScript?",
+      "range": {
+        "startLine": 697,
+        "startChar": 15,
+        "endLine": 697,
+        "endChar": 29
+      },
+      "revId": "381c01f1419fcea1565aab97bf980bf2f5609c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8b2a857_d4f21a3f",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-07-02T05:21:01Z",
+      "side": 1,
+      "message": "Do you really want to propagate this exception? Shouldn\u0027t we simply clear the pending exception?",
+      "range": {
+        "startLine": 752,
+        "startChar": 13,
+        "endLine": 752,
+        "endChar": 40
+      },
+      "revId": "381c01f1419fcea1565aab97bf980bf2f5609c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
