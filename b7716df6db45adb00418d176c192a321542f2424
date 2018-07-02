@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7938b756_df02fecb",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-02T17:43:29Z",
+      "side": 1,
+      "message": "I still love how the spec saves ink and paper by using short variable names.",
+      "revId": "b7716df6db45adb00418d176c192a321542f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
