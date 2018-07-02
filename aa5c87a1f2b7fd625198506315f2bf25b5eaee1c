@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "48721f3c_260188c6",
+        "filename": "src/compiler/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-07-02T10:34:12Z",
+      "side": 1,
+      "message": "This is only relevant to TF-generated code, not code generated directly by the MacroAssembler like JSEntryStub. CanAddressRelativeToRootsRegister will return true when the serializer is disabled and the call descriptor has the kCanUseRoots flag (which is true for JS functions, bytecode handlers and stubs). All TF-generated JS functions, stubs and bytecode handlers will be called after JSEntryStub has initialised the root register, and the root register is not allocatable. The check has also been used in the x64 selector for a while.\n\nEnabling IndirectLoadExternalReference globally wouldn\u0027t produce the same code - if we don\u0027t match the external reference with the load, it becomes a constant in the instruction sequence, dealt with the register allocator. When we encounter the load instruction, all we see is a register operand. All we could do at the MacroAssembler level would be to change the materialization of the external reference (sequence of movz, movk, movk) into an addition of the root register and an offset (https://cs.chromium.org/chromium/src/v8/src/arm64/macro-assembler-arm64.cc?rcl\u003d3664662e2fb80409102946f42f6a382736993e77\u0026l\u003d1883), but we can\u0027t do that as part of the LDR. Plus the external reference constant would still have been around for register allocation, complicating it unnecessarily.",
+      "parentUuid": "5ceaa7d2_870cdea4",
+      "revId": "aa5c87a1f2b7fd625198506315f2bf25b5eaee1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b244b53_54d4266a",
         "filename": "src/compiler/arm64/instruction-selector-arm64.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "aa5c87a1f2b7fd625198506315f2bf25b5eaee1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1fa9aac_9b38611e",
+        "filename": "src/compiler/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-07-02T10:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b244b53_54d4266a",
+      "revId": "aa5c87a1f2b7fd625198506315f2bf25b5eaee1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
