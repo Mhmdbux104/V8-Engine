@@ -16,6 +16,24 @@
       "revId": "8cc1f1ab26412e8f1899e8d78744f2d39c98695e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "516b7bc3_819ae39c",
+        "filename": "src/js/intl.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-02T11:28:57Z",
+      "side": 1,
+      "message": "Possibly but I\u0027m being very careful to follow the spec carefully here because I want to hand off parts of the porting this to other folks who aren\u0027t super familiar with V8. The spec specifies this IS_RECEIVER check to be done before the unwrapping.",
+      "parentUuid": "07695c4a_eeeab12b",
+      "revId": "8cc1f1ab26412e8f1899e8d78744f2d39c98695e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
