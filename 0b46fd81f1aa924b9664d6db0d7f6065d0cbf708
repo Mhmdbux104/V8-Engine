@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "877e56ac_00e1a7ec",
+        "filename": "src/log.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-02T17:46:06Z",
+      "side": 1,
+      "message": "something like EnsureScriptSource ?\nI think we have other places where we want to apply a similar pattern (trace maps), doing the checking here makes it a bit more contained I think.",
+      "parentUuid": "33a579a8_cd1b3b05",
+      "range": {
+        "startLine": 1608,
+        "startChar": 13,
+        "endLine": 1608,
+        "endChar": 25
+      },
+      "revId": "0b46fd81f1aa924b9664d6db0d7f6065d0cbf708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9e4c037_8667d26a",
         "filename": "src/log.h",
         "patchSetId": 3
