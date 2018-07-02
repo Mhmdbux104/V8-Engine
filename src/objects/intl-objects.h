@@ -12,6 +12,7 @@
 #include <set>
 #include <string>
 
+#include "src/contexts.h"
 #include "src/intl.h"
 #include "src/objects.h"
 #include "unicode/uversion.h"
@@ -71,9 +72,36 @@ class NumberFormat {
   // holds the pointer gets garbage collected.
   static void DeleteNumberFormat(const v8::WeakCallbackInfo<void>& data);
 
+  static MaybeHandle<JSObject> Unwrap(Isolate* isolate,
+                                      Handle<JSReceiver> receiver,
+                                      const char* method_name);
+
+  // ecm402/#sec-formatnumber
+  static MaybeHandle<Object> FormatNumber(Isolate* isolate,
+                                          Handle<JSObject> number_format_holder,
+                                          Handle<Object> value);
+
   // Layout description.
   static const int kDecimalFormat = JSObject::kHeaderSize;
-  static const int kSize = kDecimalFormat + kPointerSize;
+  static const int kBoundFormat = kDecimalFormat + kPointerSize;
+  static const int kSize = kBoundFormat + kPointerSize;
+
+  // NumberFormatContextSlot defines the context structure for the
+  // bound NumberFormat.prototype.format function.
+  enum ContextSlot {
+    // The number format instance that the function holding this
+    // context is bound to.
+    kNumberFormat = Context::MIN_CONTEXT_SLOTS,
+
+    kLength
+  };
+
+  // TODO(gsathya): Remove this and use regular accessors once
+  // NumberFormat is sub class of JSObject.
+  //
+  // This needs to be consistent with the above LayoutDescription.
+  static const int kDecimalFormatIndex = 0;
+  static const int kBoundFormatIndex = 1;
 
  private:
   NumberFormat();
@@ -163,17 +191,49 @@ class V8BreakIterator {
   V8BreakIterator();
 };
 
-class IntlUtil {
+class Intl {
  public:
+  enum class Type {
+    kNumberFormat = 1,
+    kCollator,
+    kDateTimeFormat,
+    kPluralRules,
+    kBreakIterator,
+    kLocale,
+
+    kLastType
+  };
+
+  inline static Intl::Type TypeFromInt(int type);
+  inline static Intl::Type TypeFromSmi(Smi* type);
+
+  // Checks if the given object of the expected_type based by looking
+  // up a private symbol on the object.
+  //
+  // TODO(gsathya): This should just be an instance type check once we
+  // move all the Intl objects to C++.
+  static bool IsObjectOfType(Isolate* isolate, Handle<Object> object,
+                             Intl::Type expected_type);
+
   // Gets the ICU locales for a given service. If there is a locale with a
   // script tag then the locales also include a locale without the script; eg,
   // pa_Guru_IN (language=Panjabi, script=Gurmukhi, country-India) would include
   // pa_IN.
   static std::set<std::string> GetAvailableLocales(const IcuService& service);
+
   // If locale has a script tag then return true and the locale without the
   // script else return false and an empty string
   static bool RemoveLocaleScriptTag(const std::string& icu_locale,
                                     std::string* locale_less_script);
+
+  // Returns the underlying Intl receiver for various methods which
+  // implement ECMA-402 v1 semantics for supporting initializing
+  // existing Intl objects.
+  static MaybeHandle<JSObject> UnwrapReceiver(
+      Isolate* isolate, Handle<JSReceiver> receiver,
+      Handle<JSFunction> constructor, Intl::Type type,
+      Handle<String> method_name /* TODO(gsathya): Make this char const* */,
+      bool check_legacy_constructor = false);
 };
 
 }  // namespace internal
