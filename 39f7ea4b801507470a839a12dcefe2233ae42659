@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "6b415e61_acf7ac1b",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7019,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-02T15:55:07Z",
+      "side": 1,
+      "message": "Actually,yes, we probably should only have a virtual getter.",
+      "parentUuid": "82db2bd5_e9a87698",
+      "range": {
+        "startLine": 7019,
+        "startChar": 9,
+        "endLine": 7019,
+        "endChar": 23
+      },
+      "revId": "39f7ea4b801507470a839a12dcefe2233ae42659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "37d890df_9f17de93",
         "filename": "include/v8.h",
         "patchSetId": 3
