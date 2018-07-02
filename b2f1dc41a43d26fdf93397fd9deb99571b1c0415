@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "886e7dfc_b59526b5",
+        "filename": "src/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-02T15:47:38Z",
+      "side": 1,
+      "message": "As discussed offline: this can be moved to the embedder side.",
+      "range": {
+        "startLine": 574,
+        "startChar": 2,
+        "endLine": 574,
+        "endChar": 66
+      },
+      "revId": "b2f1dc41a43d26fdf93397fd9deb99571b1c0415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "629893ae_01ff40e2",
         "filename": "src/builtins/setup-builtins-internal.cc",
         "patchSetId": 8
