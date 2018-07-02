@@ -986,7 +986,7 @@ void LiveEdit::PatchFunctionPositions(Handle<JSArray> shared_info_array,
   if (info->scope_info()->HasPositionInfo()) {
     info->scope_info()->SetPositionInfo(new_function_start, new_function_end);
   }
-  info->set_function_token_position(new_function_token_pos);
+  info->SetFunctionTokenPosition(new_function_token_pos);
 
   if (info->HasBytecodeArray()) {
     TranslateSourcePositionTable(
