@@ -22,6 +22,30 @@
       "revId": "81bfd03f14cf1515bc77e4043a0f6cc014fb2723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c049ec5a_4a8c5765",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-07-02T18:53:42Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t explain properly in the CL description.\n\nGetReadOnlyRoots is a stop-gap that marks calls that can be made safe when RO_SPACE is truly isolate-independent, because it only allows accesses to future isolate-independent objects\n\nIn the future, GetReadOnlyRoots().undefined_value() would become ReadOnlyRoots::undefined_value(). This will be a trivial transformation that can be done with tooling or even sed.\n\nIt also has the advantage that Leszek\u0027s automated tool doesn\u0027t see these and so won\u0027t try to transform them unnecessarily piping Isolate to parts of the code that don\u0027t need.\n\nHope that explanation helps!",
+      "parentUuid": "1abfe810_b5097775",
+      "range": {
+        "startLine": 991,
+        "startChar": 14,
+        "endLine": 991,
+        "endChar": 42
+      },
+      "revId": "81bfd03f14cf1515bc77e4043a0f6cc014fb2723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
