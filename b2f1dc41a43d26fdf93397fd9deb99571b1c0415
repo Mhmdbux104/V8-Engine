@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "629893ae_01ff40e2",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-02T06:59:58Z",
+      "side": 1,
+      "message": "This and below is where most builtins are generated. We\u0027d also need to pass through this option there.\n\nOnce we do, I think this more granular flag should replace \u0027isolate_independent_code\u0027.",
+      "revId": "b2f1dc41a43d26fdf93397fd9deb99571b1c0415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
