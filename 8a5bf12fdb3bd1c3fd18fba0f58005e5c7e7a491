@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd856706_cea93726",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2674,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-07-02T07:35:23Z",
+      "side": 1,
+      "message": "From my understanding, we are trying to keep only the \"leak\" bits from low bytes and use pxor to clear it. But current implementation seems to keep the wrong bits?\nFor example, if the src lane is \"abcdefghABCDEFGH\",and shift is 2, we want to get 000000AB00000000, but current implementation will generate 000000ab00000000",
+      "revId": "8a5bf12fdb3bd1c3fd18fba0f58005e5c7e7a491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff0f9da8_79b31713",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2686,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-07-02T07:35:23Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "8a5bf12fdb3bd1c3fd18fba0f58005e5c7e7a491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "813c8242_a29d655d",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2692,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-07-02T07:35:23Z",
+      "side": 1,
+      "message": "Unnecessary to force dst\u003dsrc. We can even merge SSEI8x16ShrS and AVXI8x16Shrs to IA32I8x16ShrS with macros.",
+      "revId": "8a5bf12fdb3bd1c3fd18fba0f58005e5c7e7a491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f4cbd24_fb55944b",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2974,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-07-02T07:35:23Z",
+      "side": 1,
+      "message": "Similar to line 2674.",
+      "revId": "8a5bf12fdb3bd1c3fd18fba0f58005e5c7e7a491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fffea95a_6ea7d1b0",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2986,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-07-02T07:35:23Z",
+      "side": 1,
+      "message": "Similar to line 2674.",
+      "revId": "8a5bf12fdb3bd1c3fd18fba0f58005e5c7e7a491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35878479_da13d5ff",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-07-02T07:35:23Z",
+      "side": 1,
+      "message": "Can be merged with VISIT_SIMD_SHIFT and VisitF32x4ExtractLane.",
+      "revId": "8a5bf12fdb3bd1c3fd18fba0f58005e5c7e7a491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
