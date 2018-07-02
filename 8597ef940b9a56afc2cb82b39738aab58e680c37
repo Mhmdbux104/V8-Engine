@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "759d3382_6c1c364c",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-02T12:15:29Z",
+      "side": 1,
+      "message": "Another approach I considered was just creating a new JSBoundFunction but this seems to follow the spec more closely.. Not sure which one is better.",
+      "revId": "8597ef940b9a56afc2cb82b39738aab58e680c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7f6caec_6e78c2e9",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 3
