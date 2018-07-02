@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "42014a3f_3e551661",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2674,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-07-02T21:07:28Z",
+      "side": 1,
+      "message": "You\u0027re correct as usual. The tests don\u0027t catch this because we splat the same value in each lane.\n\nI\u0027ve reworked this to use a mask to clear the unwanted bits. I also realized (Stack Overflow!) that small shifts can be coded as a sequence of paddb instructions. I\u0027ve changed the code gen to do that for shifts of 1, 2 or 3.",
+      "parentUuid": "cd856706_cea93726",
+      "revId": "8a5bf12fdb3bd1c3fd18fba0f58005e5c7e7a491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff0f9da8_79b31713",
         "filename": "src/compiler/ia32/code-generator-ia32.cc",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2018-07-02T07:35:23Z",
       "side": 1,
       "message": "Same as above.",
+      "revId": "8a5bf12fdb3bd1c3fd18fba0f58005e5c7e7a491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84db2864_5c4aa7c4",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2686,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-07-02T21:07:28Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "ff0f9da8_79b31713",
       "revId": "8a5bf12fdb3bd1c3fd18fba0f58005e5c7e7a491",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "31f6a951_165509b3",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2692,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-07-02T21:07:28Z",
+      "side": 1,
+      "message": "Merged the two ShrS opcodes into one.",
+      "parentUuid": "813c8242_a29d655d",
+      "revId": "8a5bf12fdb3bd1c3fd18fba0f58005e5c7e7a491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f4cbd24_fb55944b",
         "filename": "src/compiler/ia32/code-generator-ia32.cc",
         "patchSetId": 5
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "ff044e45_fbd5bf5f",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2974,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-07-02T21:07:28Z",
+      "side": 1,
+      "message": "Changed this to punpck the lanes so we can do a psrlw and ppack. These can also be merged into a single IA32 opcode.",
+      "parentUuid": "1f4cbd24_fb55944b",
+      "revId": "8a5bf12fdb3bd1c3fd18fba0f58005e5c7e7a491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fffea95a_6ea7d1b0",
         "filename": "src/compiler/ia32/code-generator-ia32.cc",
         "patchSetId": 5
@@ -81,6 +153,24 @@
       "writtenOn": "2018-07-02T07:35:23Z",
       "side": 1,
       "message": "Similar to line 2674.",
+      "revId": "8a5bf12fdb3bd1c3fd18fba0f58005e5c7e7a491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f07a0f98_80069d67",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2986,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-07-02T21:07:28Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "fffea95a_6ea7d1b0",
       "revId": "8a5bf12fdb3bd1c3fd18fba0f58005e5c7e7a491",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
