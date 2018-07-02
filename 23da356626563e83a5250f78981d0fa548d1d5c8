@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18adef0d_c244c4b8",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 1582,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-02T15:28:35Z",
+      "side": 1,
+      "message": "Please add a comment explaining why these two fields are not copied.",
+      "range": {
+        "startLine": 1582,
+        "startChar": 1,
+        "endLine": 1582,
+        "endChar": 51
+      },
+      "revId": "23da356626563e83a5250f78981d0fa548d1d5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b768aa9d_923ccc06",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 1590,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-02T15:28:35Z",
+      "side": 1,
+      "message": "Please comment why this differs from NewScriptWithId",
+      "range": {
+        "startLine": 1590,
+        "startChar": 3,
+        "endLine": 1590,
+        "endChar": 71
+      },
+      "revId": "23da356626563e83a5250f78981d0fa548d1d5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
