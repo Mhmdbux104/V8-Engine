@@ -220,6 +220,21 @@ void Scavenger::EvacuateObject(HeapObjectReference** slot, Map* map,
       EvacuateShortcutCandidate(map, reinterpret_cast<HeapObject**>(slot),
                                 reinterpret_cast<ConsString*>(source), size);
       break;
+    case kVisitJSArrayBuffer: {
+      JSArrayBuffer* old_buffer = reinterpret_cast<JSArrayBuffer*>(source);
+      EvacuateObjectDefault(map, slot, source, size);
+
+      if (!old_buffer->is_external()) {
+        MapWord map_word = old_buffer->map_word();
+        DCHECK(map_word.IsForwardingAddress());
+        JSArrayBuffer* new_buffer =
+            reinterpret_cast<JSArrayBuffer*>(map_word.ToForwardingAddress());
+
+        heap_->UnregisterArrayBuffer(old_buffer);
+        heap_->RegisterNewArrayBuffer(new_buffer);
+      }
+      break;
+    }
     default:
       EvacuateObjectDefault(map, slot, source, size);
       break;
