@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "863c3d32_548ac6dd",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-07-02T16:57:43Z",
+      "side": 0,
+      "message": "Careful removing this code. Did you fix the related bug? This was introduced because there were asserts in the debug builds about variables not being defined along all paths. It reminds me of the asserts that you are getting with your try jobs...",
+      "revId": "7da34b965090a298d65fbf610e28f65e061dd4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
