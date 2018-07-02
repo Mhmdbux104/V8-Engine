@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "845b2af6_a2c647a6",
+        "filename": "src/compiler.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-07-02T14:53:14Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "d4809da2_690c1954",
+      "range": {
+        "startLine": 1208,
+        "startChar": 9,
+        "endLine": 1208,
+        "endChar": 24
+      },
+      "revId": "381c01f1419fcea1565aab97bf980bf2f5609c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54e13a1d_7081c3c0",
         "filename": "src/debug/liveedit.cc",
         "patchSetId": 39
@@ -45,6 +69,30 @@
       "revId": "381c01f1419fcea1565aab97bf980bf2f5609c8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbde2e98_b68002e1",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-07-02T14:53:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54e13a1d_7081c3c0",
+      "range": {
+        "startLine": 540,
+        "startChar": 14,
+        "endLine": 540,
+        "endChar": 22
+      },
+      "revId": "381c01f1419fcea1565aab97bf980bf2f5609c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,54 @@
     },
     {
       "key": {
+        "uuid": "bcde9103_5cb3c784",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-07-02T14:53:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "759c0bd9_2aecea44",
+      "range": {
+        "startLine": 629,
+        "startChar": 42,
+        "endLine": 629,
+        "endChar": 49
+      },
+      "revId": "381c01f1419fcea1565aab97bf980bf2f5609c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92d9a0d1_2403e847",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-07-02T14:53:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c0365f8_c82d9fe6",
+      "range": {
+        "startLine": 629,
+        "startChar": 62,
+        "endLine": 629,
+        "endChar": 66
+      },
+      "revId": "381c01f1419fcea1565aab97bf980bf2f5609c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebf70eae_41c131d1",
         "filename": "src/debug/liveedit.cc",
         "patchSetId": 39
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "80cdf1c3_ff6004db",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-07-02T14:53:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf70eae_41c131d1",
+      "range": {
+        "startLine": 697,
+        "startChar": 15,
+        "endLine": 697,
+        "endChar": 29
+      },
+      "revId": "381c01f1419fcea1565aab97bf980bf2f5609c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8b2a857_d4f21a3f",
         "filename": "src/debug/liveedit.cc",
         "patchSetId": 39
@@ -137,6 +257,30 @@
       "revId": "381c01f1419fcea1565aab97bf980bf2f5609c8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7cba140_6d031fd5",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-07-02T14:53:14Z",
+      "side": 1,
+      "message": "I inherit this code from old LiveEdit impl. I need it to propagate exception to v8::TryCatch block created at line 738. Without this propogation this TryCatch does not get exception object that we need to get line and column.",
+      "parentUuid": "e8b2a857_d4f21a3f",
+      "range": {
+        "startLine": 752,
+        "startChar": 13,
+        "endLine": 752,
+        "endChar": 40
+      },
+      "revId": "381c01f1419fcea1565aab97bf980bf2f5609c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
