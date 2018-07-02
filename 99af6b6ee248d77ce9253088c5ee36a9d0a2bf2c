@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5edd15b1_c81db8b1",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-02T12:32:40Z",
+      "side": 1,
+      "message": "The constants in macros.py will also need to be updated, thanks :)",
+      "revId": "99af6b6ee248d77ce9253088c5ee36a9d0a2bf2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
