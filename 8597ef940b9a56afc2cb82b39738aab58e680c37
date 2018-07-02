@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7f6caec_6e78c2e9",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-02T12:10:37Z",
+      "side": 1,
+      "message": "This seems to create a \"prototype\" property on the JSFunction. Do you know why offhand?",
+      "revId": "8597ef940b9a56afc2cb82b39738aab58e680c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
