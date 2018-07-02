@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "771b93eb_78c5a6ac",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7019,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-07-02T10:27:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdc47add_a9f78cd4",
+      "range": {
+        "startLine": 7019,
+        "startChar": 9,
+        "endLine": 7019,
+        "endChar": 23
+      },
+      "revId": "39f7ea4b801507470a839a12dcefe2233ae42659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37d890df_9f17de93",
         "filename": "include/v8.h",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-06-29T12:50:37Z",
       "side": 1,
       "message": "Since this is only adding up: where do we reset that number? How do we expect the embedder to use the update method? That should go into a comment.",
+      "range": {
+        "startLine": 7020,
+        "startChar": 7,
+        "endLine": 7020,
+        "endChar": 27
+      },
+      "revId": "39f7ea4b801507470a839a12dcefe2233ae42659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "507c11b2_b583d916",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7020,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-07-02T10:27:06Z",
+      "side": 1,
+      "message": "The idea of this method is to be used exactly like the AdjustAmountOfExternalAllocatedMemory (which also uses a delta). Should I add a comment?",
+      "parentUuid": "37d890df_9f17de93",
       "range": {
         "startLine": 7020,
         "startChar": 7,
