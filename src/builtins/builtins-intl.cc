@@ -443,12 +443,8 @@ BUILTIN(NumberFormatPrototypeFormatToParts) {
   HandleScope handle_scope(isolate);
   CHECK_RECEIVER(JSObject, number_format_holder, method);
 
-  Handle<Symbol> marker = isolate->factory()->intl_initialized_marker_symbol();
-  Handle<Object> tag =
-      JSReceiver::GetDataProperty(number_format_holder, marker);
-  Handle<String> expected_tag =
-      isolate->factory()->NewStringFromStaticChars("numberformat");
-  if (!(tag->IsString() && String::cast(*tag)->Equals(*expected_tag))) {
+  if (!Intl::IsObjectOfType(isolate, number_format_holder,
+                            Intl::Type::kNumberFormat)) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate,
         NewTypeError(MessageTemplate::kIncompatibleMethodReceiver,
@@ -478,10 +474,8 @@ BUILTIN(DateTimeFormatPrototypeFormatToParts) {
   CHECK_RECEIVER(JSObject, date_format_holder, method);
   Factory* factory = isolate->factory();
 
-  Handle<Symbol> marker = factory->intl_initialized_marker_symbol();
-  Handle<Object> tag = JSReceiver::GetDataProperty(date_format_holder, marker);
-  Handle<String> expected_tag = factory->NewStringFromStaticChars("dateformat");
-  if (!(tag->IsString() && String::cast(*tag)->Equals(*expected_tag))) {
+  if (!Intl::IsObjectOfType(isolate, date_format_holder,
+                            Intl::Type::kDateTimeFormat)) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kIncompatibleMethodReceiver,
                               factory->NewStringFromAsciiChecked(method),
@@ -507,6 +501,93 @@ BUILTIN(DateTimeFormatPrototypeFormatToParts) {
   CHECK_NOT_NULL(date_format);
 
   return FormatDateToParts(isolate, date_format, date_value);
+}
+
+BUILTIN(NumberFormatPrototypeFormatNumber) {
+  const char* const method = "get Intl.NumberFormat.prototype.format";
+  HandleScope scope(isolate);
+
+  // 1. Let nf be the this value.
+  // 2. If Type(nf) is not Object, throw a TypeError exception.
+  CHECK_RECEIVER(JSReceiver, receiver, method);
+
+  // 3. Let nf be ? UnwrapNumberFormat(nf).
+  Handle<JSObject> number_format_holder;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, number_format_holder,
+      NumberFormat::Unwrap(isolate, receiver, method));
+
+  DCHECK(Intl::IsObjectOfType(isolate, number_format_holder,
+                              Intl::Type::kNumberFormat));
+
+  Handle<Object> bound_format = Handle<Object>(
+      number_format_holder->GetEmbedderField(NumberFormat::kBoundFormatIndex),
+      isolate);
+
+  // 4. If nf.[[BoundFormat]] is undefined, then
+  if (bound_format->IsUndefined(isolate)) {
+    Handle<Context> native_context =
+        Handle<Context>(isolate->context()->native_context(), isolate);
+
+    Handle<Context> context = isolate->factory()->NewBuiltinContext(
+        native_context, NumberFormat::ContextSlot::kLength);
+
+    // 4. b. Set F.[[NumberFormat]] to nf.
+    context->set(NumberFormat::ContextSlot::kNumberFormat,
+                 *number_format_holder);
+
+    Handle<SharedFunctionInfo> info = Handle<SharedFunctionInfo>(
+        native_context->number_format_internal_format_number_shared_fun(),
+        isolate);
+
+    // 4. a. Let F be a new built-in function object as defined in
+    // Number Format Functions (11.1.4).
+    Handle<JSFunction> new_bound_format_function =
+        isolate->factory()->NewFunctionFromSharedFunctionInfo(info, context);
+
+    // 4. c. Set nf.[[BoundFormat]] to F.
+    number_format_holder->SetEmbedderField(NumberFormat::kBoundFormatIndex,
+                                           *new_bound_format_function);
+
+    // 5. Return nf.[[BoundFormat]].
+    return *new_bound_format_function;
+  }
+
+  DCHECK(bound_format->IsJSFunction());
+  // 5. Return nf.[[BoundFormat]].
+  return *bound_format;
+}
+
+BUILTIN(NumberFormatInternalFormatNumber) {
+  HandleScope scope(isolate);
+
+  Handle<Context> context = Handle<Context>(isolate->context(), isolate);
+
+  // 1. Let nf be F.[[NumberFormat]].
+  Handle<JSObject> number_format_holder = Handle<JSObject>(
+      JSObject::cast(context->get(NumberFormat::ContextSlot::kNumberFormat)),
+      isolate);
+
+  // 2. Assert: Type(nf) is Object and nf has an
+  //    [[InitializedNumberFormat]] internal slot.
+  DCHECK(Intl::IsObjectOfType(isolate, number_format_holder,
+                              Intl::Type::kNumberFormat));
+
+  // 3. If value is not provided, let value be undefined.
+  Handle<Object> value = args.atOrUndefined(isolate, 1);
+
+  // 4. Let x be ? ToNumber(value).
+  Handle<Object> number;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, number, Object::ToNumber(value));
+
+  // Spec treats -0 as 0.
+  if (number->IsMinusZero()) {
+    number = Handle<Smi>(Smi::FromInt(0), isolate);
+  }
+
+  // Return FormatNumber(nf, x).
+  RETURN_RESULT_OR_FAILURE(isolate, NumberFormat::FormatNumber(
+                                        isolate, number_format_holder, number));
 }
 
 // Intl.Locale implementation
