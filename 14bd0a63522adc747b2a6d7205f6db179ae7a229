@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "74eabd48_0ced5eac",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-03T11:45:54Z",
+      "side": 1,
+      "message": "What is the meaning of \"I\" here? I think it is fair to use overloading here and just call it ExtractFixedArray.",
+      "range": {
+        "startLine": 6,
+        "startChar": 25,
+        "endLine": 6,
+        "endChar": 26
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d32f66b8_d0b9d242",
         "filename": "src/builtins/array.tq",
         "patchSetId": 10
@@ -13,6 +36,24 @@
       "writtenOn": "2018-07-02T07:49:58Z",
       "side": 1,
       "message": "nit (maybe): assert(IsNumber(e));",
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6a2d68b_eb67f5a8",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-03T11:45:54Z",
+      "side": 1,
+      "message": "unsafe_cast should contain this assertion.",
+      "parentUuid": "d32f66b8_d0b9d242",
       "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -36,6 +77,29 @@
     },
     {
       "key": {
+        "uuid": "a4834448_aee14b47",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-03T11:45:54Z",
+      "side": 1,
+      "message": "It\u0027s not always a FixedDoubleArray, right?",
+      "range": {
+        "startLine": 80,
+        "startChar": 41,
+        "endLine": 80,
+        "endChar": 57
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "52d1584a_383043cc",
         "filename": "src/builtins/array.tq",
         "patchSetId": 10
@@ -47,6 +111,52 @@
       "writtenOn": "2018-07-02T07:49:58Z",
       "side": 1,
       "message": "nit: I guess the TODO can be removed now?",
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "933e0a4e_bf532761",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-03T11:45:54Z",
+      "side": 1,
+      "message": "unsafe_cast\u003cHeapObject\u003e",
+      "range": {
+        "startLine": 150,
+        "startChar": 39,
+        "endLine": 150,
+        "endChar": 67
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8a9f6f4_783db640",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-03T11:45:54Z",
+      "side": 1,
+      "message": "I guess we should add a direct conversion from ElementsKind to Smi.",
+      "range": {
+        "startLine": 163,
+        "startChar": 6,
+        "endLine": 163,
+        "endChar": 66
+      },
       "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +197,29 @@
     },
     {
       "key": {
+        "uuid": "fafde6f9_eb0df9c4",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-03T11:45:54Z",
+      "side": 1,
+      "message": "start",
+      "range": {
+        "startLine": 298,
+        "startChar": 51,
+        "endLine": 298,
+        "endChar": 63
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f368ccc3_92b4ae0a",
         "filename": "src/builtins/array.tq",
         "patchSetId": 10
@@ -98,6 +231,190 @@
       "writtenOn": "2018-07-02T07:49:58Z",
       "side": 1,
       "message": "Maybe we could extract the slow-path into its own macro and/or split the slow-path up for better readability.",
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed2277cf_9715710e",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-03T11:45:54Z",
+      "side": 1,
+      "message": "I guess it\u0027s better to change the type of kEmptyFixedArray.",
+      "range": {
+        "startLine": 349,
+        "startChar": 30,
+        "endLine": 349,
+        "endChar": 53
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd548bfd_4386af64",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-03T11:45:54Z",
+      "side": 1,
+      "message": "How are we sure this is not out-of-bounds?",
+      "range": {
+        "startLine": 369,
+        "startChar": 35,
+        "endLine": 369,
+        "endChar": 61
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da52c449_4d7b8f43",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-03T11:45:54Z",
+      "side": 1,
+      "message": "k++;",
+      "range": {
+        "startLine": 404,
+        "startChar": 10,
+        "endLine": 404,
+        "endChar": 20
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "971bcce0_6ff4035a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-03T11:45:54Z",
+      "side": 1,
+      "message": "As mentioned before, we could just expose a conversion to Smi here, as this is all we need.",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 1
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fde9622_ae7e2d45",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-03T11:45:54Z",
+      "side": 1,
+      "message": "How about AllowDoubleElements?",
+      "range": {
+        "startLine": 618,
+        "startChar": 6,
+        "endLine": 618,
+        "endChar": 26
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b22437c7_ba3200c8",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-03T11:45:54Z",
+      "side": 1,
+      "message": "This name is confusing. How about AllowNonNumberElements?",
+      "range": {
+        "startLine": 626,
+        "startChar": 6,
+        "endLine": 626,
+        "endChar": 24
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9fde692_cfd7eeb5",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-03T11:45:54Z",
+      "side": 1,
+      "message": "Is this unreachable code now? Could we delete it instead?",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 25
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c956343_a7810cc3",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1434,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-03T11:45:54Z",
+      "side": 1,
+      "message": "TNode\u003cInt32T\u003e",
+      "range": {
+        "startLine": 1434,
+        "startChar": 41,
+        "endLine": 1434,
+        "endChar": 46
+      },
       "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
