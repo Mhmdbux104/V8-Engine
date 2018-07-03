@@ -336,13 +336,15 @@ void LiftoffAssembler::CacheState::Split(const CacheState& source) {
   *this = source;
 }
 
+// static
+const Assembler::Options LiftoffAssembler::DefaultLiftoffOptions() {
+  return Assembler::Options{};
+}
+
 // TODO(clemensh): Provide a reasonably sized buffer, based on wasm function
 // size.
-// TODO(mstarzinger): The Isolate is not passed to the base class constructor
-// and only used to derive the default options. Remove the Isolate entirely.
-LiftoffAssembler::LiftoffAssembler(Isolate* isolate)
-    : TurboAssembler(nullptr, Assembler::DefaultOptions(isolate), nullptr, 0,
-                     CodeObjectRequired::kNo) {
+LiftoffAssembler::LiftoffAssembler(const Assembler::Options& options)
+    : TurboAssembler(nullptr, options, nullptr, 0, CodeObjectRequired::kNo) {
   set_trap_on_abort(true);  // Avoid calls to Abort.
 }
 

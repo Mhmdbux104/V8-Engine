@@ -247,7 +247,11 @@ class LiftoffAssembler : public TurboAssembler {
     CacheState(const CacheState&) = delete;
   };
 
-  explicit LiftoffAssembler(Isolate* isolate);
+  static const Assembler::Options DefaultLiftoffOptions();
+
+  explicit LiftoffAssembler(
+      const Assembler::Options& options = DefaultLiftoffOptions());
+
   ~LiftoffAssembler();
 
   LiftoffRegister PopToRegister(LiftoffRegList pinned = {});
