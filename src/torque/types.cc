@@ -248,6 +248,23 @@ bool operator<(const Type& a, const Type& b) {
   return a.MangledName() < b.MangledName();
 }
 
+std::string VisitResult::lvalue() const { return std::string("*") + value_; }
+
+std::string VisitResult::rvalue() const {
+  if (declarable_) {
+    if ((*declarable_)->IsConstant() || (*declarable_)->IsParameter()) {
+      return value_;
+    }
+    if (!Value::cast(*declarable_)->type()->IsConstexpr()) {
+      if ((*declarable_)->IsVariable()) {
+        return std::string("(*") + value_ + ").value()";
+      }
+    }
+    return std::string("*") + value_;
+  }
+  return value_;
+}
+
 }  // namespace torque
 }  // namespace internal
 }  // namespace v8
