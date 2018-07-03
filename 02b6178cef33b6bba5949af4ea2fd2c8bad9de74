@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebfce6d1_9c832ad9",
+        "filename": "src/compiler/instruction.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-03T17:05:24Z",
+      "side": 0,
+      "message": "Aha :)",
+      "revId": "02b6178cef33b6bba5949af4ea2fd2c8bad9de74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
