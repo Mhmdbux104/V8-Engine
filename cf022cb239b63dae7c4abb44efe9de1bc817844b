@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "632c129c_c264c9f0",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-07-03T14:54:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abe8398c_31af7408",
+      "range": {
+        "startLine": 892,
+        "startChar": 55,
+        "endLine": 892,
+        "endChar": 70
+      },
+      "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc8b7661_f2df82f2",
         "filename": "src/builtins/builtins-proxy-gen.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "28d85ffe_618a772c",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-07-03T14:54:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc8b7661_f2df82f2",
+      "range": {
+        "startLine": 485,
+        "startChar": 8,
+        "endLine": 485,
+        "endChar": 34
+      },
+      "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c846d06_0c0048e2",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 1
@@ -62,6 +110,24 @@
       "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b68424c_bd6f5ed4",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-07-03T14:54:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c846d06_0c0048e2",
+      "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "35bc545f_4058b7d0",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-07-03T14:54:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e44f6942_ff4a128f",
+      "range": {
+        "startLine": 537,
+        "startChar": 10,
+        "endLine": 537,
+        "endChar": 48
+      },
+      "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81e3cc50_3a741918",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 1
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "bade0510_b36707ed",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-07-03T14:54:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81e3cc50_3a741918",
+      "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ece50c24_a83a58d0",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 1
@@ -116,6 +224,30 @@
       "writtenOn": "2018-07-03T13:15:47Z",
       "side": 1,
       "message": "SmiConstant(static_cast\u003cint\u003e(OnNonExistent::kThrowReferenceError))",
+      "range": {
+        "startLine": 2209,
+        "startChar": 19,
+        "endLine": 2209,
+        "endChar": 33
+      },
+      "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f692048_9634d46d",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2209,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-07-03T14:54:55Z",
+      "side": 1,
+      "message": "The correct behaviour here is to return undefined. Otherwise we introduce the following errors:\ntest/mjsunit/es6/proxies-get.js:17: ReferenceError: nothing is not defined\ntest/mjsunit/regress/regress-crbug-603463.js:6: ReferenceError: undefined is not defined",
+      "parentUuid": "ece50c24_a83a58d0",
       "range": {
         "startLine": 2209,
         "startChar": 19,
@@ -145,6 +277,24 @@
     },
     {
       "key": {
+        "uuid": "1f2f7e42_1195bed1",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-07-03T14:54:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1160c1fd_c0f4cb0a",
+      "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30888e7d_39066b9b",
         "filename": "src/objects.h",
         "patchSetId": 1
@@ -168,6 +318,30 @@
     },
     {
       "key": {
+        "uuid": "235af3ba_2b3d7a43",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-07-03T14:54:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30888e7d_39066b9b",
+      "range": {
+        "startLine": 1472,
+        "startChar": 34,
+        "endLine": 1472,
+        "endChar": 63
+      },
+      "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6997467d_8e6ce4a1",
         "filename": "src/runtime/runtime-proxy.cc",
         "patchSetId": 1
@@ -179,6 +353,24 @@
       "writtenOn": "2018-07-03T13:15:47Z",
       "side": 1,
       "message": "I think all you should here is to pass along throw_on_missing to GetProperty.",
+      "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2564d42f_8a78698e",
+        "filename": "src/runtime/runtime-proxy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-07-03T14:54:55Z",
+      "side": 1,
+      "message": "Partially done.\nLeft the check for ret.is_null, otherwise we have a crash when we try to call ToHandleChecked().",
+      "parentUuid": "6997467d_8e6ce4a1",
       "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
