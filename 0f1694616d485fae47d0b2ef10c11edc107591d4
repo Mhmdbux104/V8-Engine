@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "f74adab6_39fee7ff",
+        "filename": "src/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2523,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2018-07-03T15:42:42Z",
+      "side": 1,
+      "message": "no other members seem to be intialised like that",
+      "parentUuid": "dea5cf05_28916c06",
+      "revId": "0f1694616d485fae47d0b2ef10c11edc107591d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4553a39d_9defa7ab",
         "filename": "src/isolate.h",
         "patchSetId": 9
