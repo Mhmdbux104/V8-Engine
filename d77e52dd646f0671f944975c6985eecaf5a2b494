@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c373b8ad_6b8ef59f",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2789,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-03T16:11:37Z",
+      "side": 1,
+      "message": "Please add a comment for this function.\n\nIs there more descriptive name for it? e.g. DisposeIfNotNeeded?",
+      "range": {
+        "startLine": 2789,
+        "startChar": 17,
+        "endLine": 2789,
+        "endChar": 28
+      },
+      "revId": "d77e52dd646f0671f944975c6985eecaf5a2b494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43133b3f_85715182",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6295,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-03T16:11:37Z",
+      "side": 1,
+      "message": "As discussed offline, we shouldn\u0027t expose implementation via API.\n\nCould you please mark this as deprecated and create a new class in api.cc?",
+      "range": {
+        "startLine": 6295,
+        "startChar": 0,
+        "endLine": 6295,
+        "endChar": 49
+      },
+      "revId": "d77e52dd646f0671f944975c6985eecaf5a2b494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
