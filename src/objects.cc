@@ -1010,7 +1010,8 @@ Maybe<bool> JSReceiver::HasOwnProperty(Handle<JSReceiver> object,
 }
 
 // static
-MaybeHandle<Object> Object::GetProperty(LookupIterator* it) {
+MaybeHandle<Object> Object::GetProperty(LookupIterator* it,
+                                        bool throw_on_missing) {
   for (; it->IsFound(); it->Next()) {
     switch (it->state()) {
       case LookupIterator::NOT_FOUND:
@@ -1043,6 +1044,13 @@ MaybeHandle<Object> Object::GetProperty(LookupIterator* it) {
       case LookupIterator::DATA:
         return it->GetDataValue();
     }
+  }
+
+  if (throw_on_missing) {
+    return MaybeHandle<Object>(
+        it->isolate()->Throw(*it->isolate()->factory()->NewReferenceError(
+            MessageTemplate::kNotDefined, it->name())),
+        it->isolate());
   }
   return it->isolate()->factory()->undefined_value();
 }

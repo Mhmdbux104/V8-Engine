@@ -516,6 +516,13 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
     VARIABLE(var_index, MachineType::PointerRepresentation());
     VARIABLE(var_unique, MachineRepresentation::kTagged);
 
+    VARIABLE(var_throw_reference_on_missing, MachineRepresentation::kTagged);
+    if (on_nonexistent == OnNonExistent::kThrowReferenceError) {
+      var_throw_reference_on_missing.Bind(SmiConstant(1));
+    } else {
+      var_throw_reference_on_missing.Bind(SmiConstant(0));
+    }
+
     Label if_index(this), if_unique_name(this),
         to_name_failed(this, Label::kDeferred);
 
@@ -526,7 +533,8 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
       BIND(&if_unique_name);
       exit_point->ReturnCallStub(
           Builtins::CallableFor(isolate(), Builtins::kProxyGetProperty),
-          p->context, holder, var_unique.value(), p->receiver);
+          p->context, holder, var_unique.value(), p->receiver,
+          var_throw_reference_on_missing.value());
 
       BIND(&if_index);
       // TODO(mslekova): introduce TryToName that doesn't try to compute
@@ -535,12 +543,14 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
 
       BIND(&to_name_failed);
       exit_point->ReturnCallRuntime(Runtime::kGetPropertyWithReceiver,
-                                    p->context, holder, p->name, p->receiver);
+                                    p->context, holder, p->name, p->receiver,
+                                    var_throw_reference_on_missing.value());
 
     } else {
       exit_point->ReturnCallStub(
           Builtins::CallableFor(isolate(), Builtins::kProxyGetProperty),
-          p->context, holder, p->name, p->receiver);
+          p->context, holder, p->name, p->receiver,
+          var_throw_reference_on_missing.value());
     }
   }
 
@@ -2196,7 +2206,7 @@ void AccessorAssembler::GenericPropertyLoad(Node* receiver, Node* receiver_map,
     direct_exit.ReturnCallStub(
         Builtins::CallableFor(isolate(), Builtins::kProxyGetProperty),
         p->context, receiver /*holder is the same as receiver*/, p->name,
-        receiver);
+        receiver, SmiConstant(0));
   }
 }
 

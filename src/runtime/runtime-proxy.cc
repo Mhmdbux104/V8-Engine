@@ -41,10 +41,11 @@ RUNTIME_FUNCTION(Runtime_JSProxyGetTarget) {
 RUNTIME_FUNCTION(Runtime_GetPropertyWithReceiver) {
   HandleScope scope(isolate);
 
-  DCHECK_EQ(3, args.length());
+  DCHECK_EQ(4, args.length());
   CONVERT_ARG_HANDLE_CHECKED(JSReceiver, holder, 0);
   CONVERT_ARG_HANDLE_CHECKED(Object, key, 1);
   CONVERT_ARG_HANDLE_CHECKED(Object, receiver, 2);
+  CONVERT_ARG_HANDLE_CHECKED(Smi, throw_on_missing, 3);
 
   bool success = false;
   LookupIterator it = LookupIterator::PropertyOrElement(isolate, receiver, key,
@@ -53,7 +54,14 @@ RUNTIME_FUNCTION(Runtime_GetPropertyWithReceiver) {
     DCHECK(isolate->has_pending_exception());
     return isolate->heap()->exception();
   }
-  RETURN_RESULT_OR_FAILURE(isolate, Object::GetProperty(&it));
+
+  bool should_throw = !it.IsFound() && throw_on_missing->value() == 1;
+  MaybeHandle<Object> ret = Object::GetProperty(&it, should_throw);
+  if (ret.is_null()) {
+    DCHECK((isolate)->has_pending_exception());
+    return isolate->heap()->exception();
+  }
+  return *(ret.ToHandleChecked());
 }
 
 RUNTIME_FUNCTION(Runtime_SetPropertyWithReceiver) {
