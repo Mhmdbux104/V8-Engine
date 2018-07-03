@@ -12,6 +12,9 @@
 
 namespace v8 {
 namespace internal {
+
+class CompilationDependencies;
+
 namespace compiler {
 
 enum class OddballType : uint8_t {
@@ -99,6 +102,8 @@ class ObjectRef {
   bool IsSmi() const;
   int AsSmi() const;
 
+  bool is_identical_to(const ObjectRef& other) const;
+
 #define HEAP_IS_METHOD_DECL(Name) bool Is##Name() const;
   HEAP_BROKER_KIND_LIST(HEAP_IS_METHOD_DECL)
 #undef HEAP_IS_METHOD_DECL
@@ -158,8 +163,16 @@ class JSObjectRef : public HeapObjectRef {
 class JSFunctionRef : public JSObjectRef {
  public:
   explicit JSFunctionRef(Handle<Object> object);
+
   bool HasBuiltinFunctionId() const;
   BuiltinFunctionId GetBuiltinFunctionId() const;
+  bool IsConstructor() const;
+  bool has_initial_map() const;
+  MapRef initial_map(const JSHeapBroker* broker) const;
+
+  MapRef GetAndAssumeInitialMap(const JSHeapBroker* broker,
+                                CompilationDependencies* dependencies) const;
+  int GetInstanceSizeAndAssumeSlackTracking() const;
 };
 
 class JSRegExpRef : public JSObjectRef {
@@ -247,9 +260,14 @@ class MapRef : public HeapObjectRef {
   InstanceType instance_type() const;
   int GetInObjectProperties() const;
   int NumberOfOwnDescriptors() const;
+
   PropertyDetails GetPropertyDetails(int i) const;
   NameRef GetPropertyKey(const JSHeapBroker* broker, int i) const;
   FieldIndex GetFieldIndexFor(int i) const;
+  int GetInObjectPropertyOffset(int index) const;
+
+  bool is_dictionary_map() const;
+  ObjectRef constructor_or_backpointer(const JSHeapBroker* broker) const;
 
   bool IsJSArrayMap() const;
   bool IsFixedCowArrayMap(const JSHeapBroker* broker) const;
