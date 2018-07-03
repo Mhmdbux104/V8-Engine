@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f206bc27_0c6d758f",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3401,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-03T13:33:28Z",
+      "side": 1,
+      "message": "Should we move this out of this function? These checks work for old generation, but the function is called for the young generation too.",
+      "range": {
+        "startLine": 3400,
+        "startChar": 7,
+        "endLine": 3401,
+        "endChar": 58
+      },
+      "revId": "9cdc0131e7056453881471b439f8a23473785040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "210dcb8f_2621a80e",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3430,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-03T13:33:28Z",
+      "side": 1,
+      "message": "Do we need this for young generation?",
+      "range": {
+        "startLine": 3428,
+        "startChar": 2,
+        "endLine": 3430,
+        "endChar": 48
+      },
+      "revId": "9cdc0131e7056453881471b439f8a23473785040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3aa35b9_e5404390",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-03T13:33:28Z",
+      "side": 1,
+      "message": "Super-nit: should be called OldGeneration and YoungGeneration.\n\nAlso, if you feel like cleaning this up, consider replacing bool with enum.",
+      "range": {
+        "startLine": 423,
+        "startChar": 7,
+        "endLine": 423,
+        "endChar": 27
+      },
+      "revId": "9cdc0131e7056453881471b439f8a23473785040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
