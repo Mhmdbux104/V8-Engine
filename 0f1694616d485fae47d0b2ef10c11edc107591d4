@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "fc5e6d6b_c8769b1a",
+        "filename": "include/v8.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 6502,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-03T11:58:48Z",
+      "side": 1,
+      "message": "Should this be in debug-interface.h instead?",
+      "revId": "0f1694616d485fae47d0b2ef10c11edc107591d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dec6c2e_ab5e6354",
+        "filename": "include/v8.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 6509,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-03T11:58:48Z",
+      "side": 1,
+      "message": "Local\u003cArray\u003e sites?\n\nMore generally, passing sites as an array of CallSite objects seems a bit cumbersome; CallSite objects store the frame array and current index in private symbols, and then go through C++ builtins [0] to access user-visible infos (e.g. filename, line number, etc.).\n\nI could imagine a better API that provides these without the detour through pseudo-JS getter functions (see [1]).\n\n[0] https://cs.chromium.org/chromium/src/v8/src/bootstrapper.cc?l\u003d4264\u0026rcl\u003d91a410dd50a2e4059f2ab37c249319ff256b9785\n[1] https://cs.chromium.org/chromium/src/v8/src/builtins/builtins-callsite.cc?l\u003d48\u0026rcl\u003d91a410dd50a2e4059f2ab37c249319ff256b9785",
+      "revId": "0f1694616d485fae47d0b2ef10c11edc107591d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dea5cf05_28916c06",
+        "filename": "src/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2523,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-03T11:58:48Z",
+      "side": 1,
+      "message": "Nit: Slight preference for `prepare_stack_trace_callback_ \u003d nullptr` in isolate.h.",
+      "revId": "0f1694616d485fae47d0b2ef10c11edc107591d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4553a39d_9defa7ab",
+        "filename": "src/isolate.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-03T11:58:48Z",
+      "side": 1,
+      "message": "Handle\u003cJSArray\u003e",
+      "revId": "0f1694616d485fae47d0b2ef10c11edc107591d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83b800e0_89695d7d",
         "filename": "src/messages.cc",
         "patchSetId": 9
@@ -19,6 +87,40 @@
         "endLine": 952,
         "endChar": 62
       },
+      "revId": "0f1694616d485fae47d0b2ef10c11edc107591d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "597ad013_d3e73075",
+        "filename": "src/messages.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-03T11:58:48Z",
+      "side": 1,
+      "message": "Please DCHECK(!error_context.is_null() \u0026\u0026 error_context-\u003eIsNativeContext())",
+      "revId": "0f1694616d485fae47d0b2ef10c11edc107591d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "312bbe95_e6b1172e",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8913,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-03T11:58:48Z",
+      "side": 1,
+      "message": "Please add a test where the given callback throws an exception.",
       "revId": "0f1694616d485fae47d0b2ef10c11edc107591d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
