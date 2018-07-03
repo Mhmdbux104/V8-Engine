@@ -16,6 +16,24 @@
       "revId": "b3ae90b04c3e9a8a4da7e78b17b404fde3a13bdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c09893da_1c71e8b5",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-03T12:05:08Z",
+      "side": 1,
+      "message": "Done. You are right, I don\u0027t see a need for configuring the {LiftoffAssembler} from the outside in the near future, hence removed the argument as suggested. But I do think we want a place to control the options being used for the {LiftoffAssembler} statically, hence I kept a {DefaultLiftoffOptions} function, but put it into an anonymous namespace in the cc-file.",
+      "parentUuid": "203f7402_fabe5217",
+      "revId": "b3ae90b04c3e9a8a4da7e78b17b404fde3a13bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
