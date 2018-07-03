@@ -94,6 +94,30 @@
       "revId": "81bfd03f14cf1515bc77e4043a0f6cc014fb2723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5af37b54_6c07fc33",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-03T09:00:17Z",
+      "side": 1,
+      "message": "To be clear, we might not be able to get rid of this. It\u0027s possible, maybe likely, that we\u0027ll end up in a situation where we need to have a configuration that doesn\u0027t have Isolate-shared RO space (no-snap builds, possibly Node because of string rehashing). For those cases, there won\u0027t be a global RO space, which means we\u0027ll need some way of getting to the heap to access that heap\u0027s RO space.\n\nAccessing it via HeapObject thus allows both scenarios -- either HeapObject-\u003eHeap isn\u0027t safe because objects can be shared, but then RO space can be accessed via a global; or RO space isn\u0027t shared, but then HeapObject-\u003eHeap is fine.",
+      "parentUuid": "9e90d5f5_6b112dd7",
+      "range": {
+        "startLine": 991,
+        "startChar": 14,
+        "endLine": 991,
+        "endChar": 42
+      },
+      "revId": "81bfd03f14cf1515bc77e4043a0f6cc014fb2723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
