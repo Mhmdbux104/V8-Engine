@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee9caaf3_7fad3783",
+        "filename": "test/mjsunit/regress/regress-crbug-849024.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-03T13:20:26Z",
+      "side": 1,
+      "message": "Couldn\u0027t this simply be eval(\"bla\") again?",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "cbe59de20a9dd98742e45a1b1bad97280f23fdc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
