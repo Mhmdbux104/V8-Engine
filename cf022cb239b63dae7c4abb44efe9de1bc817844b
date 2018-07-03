@@ -374,6 +374,24 @@
       "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0753d03_db807af3",
+        "filename": "src/runtime/runtime-proxy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-03T15:11:26Z",
+      "side": 1,
+      "message": "Why don\u0027t you keep the RETURN_RESULT_OR_FAILURE?",
+      "parentUuid": "2564d42f_8a78698e",
+      "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

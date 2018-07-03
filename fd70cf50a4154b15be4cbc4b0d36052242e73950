@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d58ed637_a3bd4620",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2207,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-03T15:11:26Z",
+      "side": 1,
+      "message": "My gut feeling is that the value we should use here is determined by the IC kind, just like in the other place. Is it possible that this code gets run in our case? We\u0027d have to tweak the example such that the IC becomes generic.",
+      "revId": "fd70cf50a4154b15be4cbc4b0d36052242e73950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c4c520a_cc6cb50c",
+        "filename": "src/objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-03T15:11:26Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s keep the two ComparisonResult things grouped together.",
+      "revId": "fd70cf50a4154b15be4cbc4b0d36052242e73950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b9deb2a_f6aac1a0",
+        "filename": "src/runtime/runtime-proxy.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-03T15:11:26Z",
+      "side": 1,
+      "message": "Nit: on_non_existent",
+      "range": {
+        "startLine": 48,
+        "startChar": 34,
+        "endLine": 48,
+        "endChar": 50
+      },
+      "revId": "fd70cf50a4154b15be4cbc4b0d36052242e73950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
