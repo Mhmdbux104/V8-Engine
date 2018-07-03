@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abe8398c_31af7408",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-03T13:15:47Z",
+      "side": 1,
+      "message": "I think we should use the existing enum OnNonExistent from accessor-assembler.h instead of Smi/bool. So call this kOnNonExistent here.",
+      "range": {
+        "startLine": 892,
+        "startChar": 55,
+        "endLine": 892,
+        "endChar": 70
+      },
+      "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc8b7661_f2df82f2",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-03T13:15:47Z",
+      "side": 1,
+      "message": "And name this accordingly.",
+      "range": {
+        "startLine": 485,
+        "startChar": 8,
+        "endLine": 485,
+        "endChar": 34
+      },
+      "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c846d06_0c0048e2",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-03T13:15:47Z",
+      "side": 1,
+      "message": "And this whole block can be removed. (There\u0027s no need for a CSA variable anyways, as we statically know what we want.)",
+      "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e44f6942_ff4a128f",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-03T13:15:47Z",
+      "side": 1,
+      "message": "This should become SmiConstant(static_cast\u003cint\u003e(on_nonexistent)).",
+      "range": {
+        "startLine": 537,
+        "startChar": 10,
+        "endLine": 537,
+        "endChar": 48
+      },
+      "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81e3cc50_3a741918",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-03T13:15:47Z",
+      "side": 1,
+      "message": "Please also add a test that exercises this path.",
+      "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ece50c24_a83a58d0",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2209,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-03T13:15:47Z",
+      "side": 1,
+      "message": "SmiConstant(static_cast\u003cint\u003e(OnNonExistent::kThrowReferenceError))",
+      "range": {
+        "startLine": 2209,
+        "startChar": 19,
+        "endLine": 2209,
+        "endChar": 33
+      },
+      "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1160c1fd_c0f4cb0a",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-03T13:15:47Z",
+      "side": 1,
+      "message": "We want to return an empty MaybeHandle when we throw an exception. You should be able to write\n\n    THROW_NEW_ERROR(isolate,\n                    NewReferenceError(...),\n                    Object);",
+      "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30888e7d_39066b9b",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-03T13:15:47Z",
+      "side": 1,
+      "message": "OnNonExistent on_nonexistent \u003d OnNoNExistent::kReturnUndefined\n\nYou\u0027ll have to move the definition of OnNonExistent to objects.h.",
+      "range": {
+        "startLine": 1472,
+        "startChar": 34,
+        "endLine": 1472,
+        "endChar": 63
+      },
+      "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6997467d_8e6ce4a1",
+        "filename": "src/runtime/runtime-proxy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-03T13:15:47Z",
+      "side": 1,
+      "message": "I think all you should here is to pass along throw_on_missing to GetProperty.",
+      "revId": "cf022cb239b63dae7c4abb44efe9de1bc817844b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
