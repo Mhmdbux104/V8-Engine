@@ -104,6 +104,23 @@
     },
     {
       "key": {
+        "uuid": "38919d08_539410d0",
+        "filename": "src/snapshot/references.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-03T13:15:32Z",
+      "side": 1,
+      "message": "I was wondering what this is, checked now and it seems unused. I think we could remove it and kDummyValue.\n\n(Duplicating comment from earlier PS.)",
+      "revId": "83abdb846906dcfad1dd003ac3bc62dadd3f6249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "208dc4b3_895c8f13",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 5
