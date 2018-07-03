@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00d41e0f_76429914",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-03T12:49:54Z",
+      "side": 0,
+      "message": "Why is removing this correct?",
+      "range": {
+        "startLine": 1450,
+        "startChar": 10,
+        "endLine": 1450,
+        "endChar": 32
+      },
+      "revId": "8e39af62df89e13c4bcbc0f6a013bdad9f5189eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a53e37c6_47aa222c",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-03T12:49:54Z",
+      "side": 0,
+      "message": "Why is removing this correct?",
+      "range": {
+        "startLine": 1725,
+        "startChar": 4,
+        "endLine": 1725,
+        "endChar": 26
+      },
+      "revId": "8e39af62df89e13c4bcbc0f6a013bdad9f5189eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
