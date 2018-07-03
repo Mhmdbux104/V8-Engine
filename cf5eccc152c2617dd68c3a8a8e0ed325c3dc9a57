@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ffb17b1_ffdd383c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-03T13:51:26Z",
+      "side": 1,
+      "message": "New-lines seem broken.",
+      "range": {
+        "startLine": 10,
+        "startChar": 100,
+        "endLine": 10,
+        "endChar": 101
+      },
+      "revId": "cf5eccc152c2617dd68c3a8a8e0ed325c3dc9a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
