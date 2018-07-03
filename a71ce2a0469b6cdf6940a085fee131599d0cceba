@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "4aa22c2a_e6a82b4a",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-07-03T20:02:14Z",
+      "side": 1,
+      "message": "Discussed this offline. Andrii proposed to break (...|...) into two separate refs fields, which is indeed more readable. With re why it will fail the validator: the literal \".\" is encoded as \"\\.\" in the regexp, hence does not match.",
+      "parentUuid": "f0564bf1_b33521c8",
+      "range": {
+        "startLine": 579,
+        "startChar": 27,
+        "endLine": 579,
+        "endChar": 28
+      },
+      "revId": "a71ce2a0469b6cdf6940a085fee131599d0cceba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfb8ba14_2c1861e0",
         "filename": "luci-milo.cfg",
         "patchSetId": 3
