@@ -118,6 +118,30 @@
       "revId": "81bfd03f14cf1515bc77e4043a0f6cc014fb2723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bea85ef_a986824a",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-07-03T09:07:44Z",
+      "side": 1,
+      "message": "Indeed, I glossed over that point. It\u0027s also possible that we can allow objects to shared between isolates within the same process by creating a new RO_SPACE snapshot. Even with nosnap builds, RO_SPACE could be constructed first and then shared between all isolates, which would mean we could use a global variable in all scenarios.\n\nThe only sticking point is whether it\u0027s acceptable to have shared hashes between isolates within the same process on the server side. If not then we would have to go with Leszek\u0027s suggestion above.",
+      "parentUuid": "5af37b54_6c07fc33",
+      "range": {
+        "startLine": 991,
+        "startChar": 14,
+        "endLine": 991,
+        "endChar": 42
+      },
+      "revId": "81bfd03f14cf1515bc77e4043a0f6cc014fb2723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
