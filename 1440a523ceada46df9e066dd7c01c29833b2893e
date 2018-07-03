@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed25a158_8aa2f413",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-07-03T14:50:55Z",
+      "side": 1,
+      "message": "I think it\u0027s not good to use the scratch register outside the UseScratchRegisterScope. I think it would be better to just duplicate the emission of the {Poke} instruction. In that case you don\u0027t need the {scratch} variable, so the code gets barely longer.",
+      "revId": "1440a523ceada46df9e066dd7c01c29833b2893e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
