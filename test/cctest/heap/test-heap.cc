@@ -5461,8 +5461,9 @@ TEST(Regress631969) {
   }
 
   {
-    StaticOneByteResource external_string("12345678901234");
-    s3->MakeExternal(&external_string);
+    StaticOneByteResource* external_string =
+        new StaticOneByteResource("12345678901234");
+    s3->MakeExternal(external_string);
     CcTest::CollectGarbage(OLD_SPACE);
   }
 }

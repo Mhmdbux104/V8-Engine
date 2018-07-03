@@ -2786,6 +2786,7 @@ class V8_EXPORT String : public Name {
      * control how allocated external string resources are disposed.
      */
     virtual void Dispose() { delete this; }
+    virtual bool DisposeOnGC() { return true; }
 
     // Disallow copying and assigning.
     ExternalStringResourceBase(const ExternalStringResourceBase&) = delete;
@@ -6299,6 +6300,7 @@ class V8_EXPORT ExternalOneByteStringResourceImpl
       : data_(data), length_(length) {}
   const char* data() const { return data_; }
   size_t length() const { return length_; }
+  virtual bool DisposeOnGC() { return false; }
 
  private:
   const char* data_;
