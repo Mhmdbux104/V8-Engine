@@ -91,6 +91,7 @@ template <FixedArrayVisitationMode fixed_array_mode,
 int MarkingVisitor<fixed_array_mode, retaining_path_mode, MarkingState>::
     VisitEphemeronHashTable(Map* map, EphemeronHashTable* table) {
   collector_->AddEphemeronHashTable(table);
+  collector_->AddEncounteredTable(table);
 
   if (V8_LIKELY(FLAG_optimize_ephemerons)) {
     for (int i = 0; i < table->Capacity(); i++) {
