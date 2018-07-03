@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9d9d542b_9fb9e374",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3486,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-07-03T21:37:38Z",
+      "side": 1,
+      "message": "These are pretty confusing names!\n\nThe S8 means 8 bit lanes, and the xN means reversing in groups of N. So S8x8 means reversing the two 8 byte halves {7 6 5 4 3 2 1 0 15 14 13 12 11 10 9 8}, and so on. I\u0027m open to CLs renaming these - though it\u0027s a bit tedious since the nomenclature is used on other ports.",
+      "parentUuid": "c641a5ba_3d91f388",
+      "revId": "e8844e4490955086a06f1924c6be27dc2ec96cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b1133f6_e1dc8a38",
         "filename": "src/compiler/ia32/code-generator-ia32.cc",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "19246cda_96f7a6a0",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3508,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-07-03T21:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b1133f6_e1dc8a38",
+      "revId": "e8844e4490955086a06f1924c6be27dc2ec96cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73840b5f_18e4f7d0",
         "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2018-07-03T08:00:19Z",
       "side": 1,
       "message": "SSE needs DefineSameAsFirst, so src0 should be a register.\n  src0_needs_reg \u003d !use_avx || arch_shuffle-\u003esrc0_needs_reg;",
+      "revId": "e8844e4490955086a06f1924c6be27dc2ec96cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8428b373_842e0089",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2244,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-07-03T21:37:38Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "73840b5f_18e4f7d0",
       "revId": "e8844e4490955086a06f1924c6be27dc2ec96cc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
