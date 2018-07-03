@@ -15620,6 +15620,8 @@ class OneByteVectorResource : public v8::String::ExternalOneByteStringResource {
   virtual ~OneByteVectorResource() {}
   virtual size_t length() const { return data_.length(); }
   virtual const char* data() const { return data_.start(); }
+  virtual bool DisposeOnGC() { return false; }
+
  private:
   i::Vector<const char> data_;
 };
@@ -15632,6 +15634,8 @@ class UC16VectorResource : public v8::String::ExternalStringResource {
   virtual ~UC16VectorResource() {}
   virtual size_t length() const { return data_.length(); }
   virtual const i::uc16* data() const { return data_.start(); }
+  virtual bool DisposeOnGC() { return false; }
+
  private:
   i::Vector<const i::uc16> data_;
 };
@@ -15671,18 +15675,17 @@ THREADED_TEST(MorphCompositeStringTest) {
     LocalContext env;
     i::Factory* factory = CcTest::i_isolate()->factory();
     v8::HandleScope scope(env->GetIsolate());
-    OneByteVectorResource one_byte_resource(
+    OneByteVectorResource* one_byte_resource = new OneByteVectorResource(
         i::Vector<const char>(c_string, i::StrLength(c_string)));
-    UC16VectorResource uc16_resource(
-        i::Vector<const uint16_t>(two_byte_string,
-                                  i::StrLength(c_string)));
+    UC16VectorResource* uc16_resource = new UC16VectorResource(
+        i::Vector<const uint16_t>(two_byte_string, i::StrLength(c_string)));
 
-    Local<String> lhs(
-        v8::Utils::ToLocal(factory->NewExternalStringFromOneByte(
-                                        &one_byte_resource).ToHandleChecked()));
-    Local<String> rhs(
-        v8::Utils::ToLocal(factory->NewExternalStringFromOneByte(
-                                        &one_byte_resource).ToHandleChecked()));
+    Local<String> lhs(v8::Utils::ToLocal(
+        factory->NewExternalStringFromOneByte(one_byte_resource)
+            .ToHandleChecked()));
+    Local<String> rhs(v8::Utils::ToLocal(
+        factory->NewExternalStringFromOneByte(one_byte_resource)
+            .ToHandleChecked()));
 
     CHECK(env->Global()->Set(env.local(), v8_str("lhs"), lhs).FromJust());
     CHECK(env->Global()->Set(env.local(), v8_str("rhs"), rhs).FromJust());
@@ -15695,10 +15698,10 @@ THREADED_TEST(MorphCompositeStringTest) {
     CHECK(lhs->IsOneByte());
     CHECK(rhs->IsOneByte());
 
-    MorphAString(*v8::Utils::OpenHandle(*lhs), &one_byte_resource,
-                 &uc16_resource);
-    MorphAString(*v8::Utils::OpenHandle(*rhs), &one_byte_resource,
-                 &uc16_resource);
+    MorphAString(*v8::Utils::OpenHandle(*lhs), one_byte_resource,
+                 uc16_resource);
+    MorphAString(*v8::Utils::OpenHandle(*rhs), one_byte_resource,
+                 uc16_resource);
 
     // This should UTF-8 without flattening, since everything is ASCII.
     Local<String> cons =
@@ -20248,9 +20251,9 @@ THREADED_TEST(TwoByteStringInOneByteCons) {
   i::String::WriteToFlat(*flat_string, uc16_buffer, 0, length);
   uc16_buffer[length] = 0;
 
-  TestResource resource(uc16_buffer);
+  TestResource* resource = new TestResource(uc16_buffer);
 
-  flat_string->MakeExternal(&resource);
+  flat_string->MakeExternal(resource);
 
   CHECK(flat_string->IsTwoByteRepresentation());
 

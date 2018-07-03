@@ -1795,20 +1795,22 @@ TEST(CodeSerializerExternalString) {
   v8::HandleScope scope(CcTest::isolate());
 
   // Obtain external internalized one-byte string.
-  SerializerOneByteResource one_byte_resource("one_byte", 8);
+  SerializerOneByteResource* one_byte_resource =
+      new SerializerOneByteResource("one_byte", 8);
   Handle<String> one_byte_string =
       isolate->factory()->NewStringFromAsciiChecked("one_byte");
   one_byte_string = isolate->factory()->InternalizeString(one_byte_string);
-  one_byte_string->MakeExternal(&one_byte_resource);
+  one_byte_string->MakeExternal(one_byte_resource);
   CHECK(one_byte_string->IsExternalOneByteString());
   CHECK(one_byte_string->IsInternalizedString());
 
   // Obtain external internalized two-byte string.
-  SerializerTwoByteResource two_byte_resource("two_byte", 8);
+  SerializerTwoByteResource* two_byte_resource =
+      new SerializerTwoByteResource("two_byte", 8);
   Handle<String> two_byte_string =
       isolate->factory()->NewStringFromAsciiChecked("two_byte");
   two_byte_string = isolate->factory()->InternalizeString(two_byte_string);
-  two_byte_string->MakeExternal(&two_byte_resource);
+  two_byte_string->MakeExternal(two_byte_resource);
   CHECK(two_byte_string->IsExternalTwoByteString());
   CHECK(two_byte_string->IsInternalizedString());
 
@@ -1862,10 +1864,10 @@ TEST(CodeSerializerLargeExternalString) {
       ConstructSource(STATIC_CHAR_VECTOR(""), STATIC_CHAR_VECTOR("abcdef"),
                       STATIC_CHAR_VECTOR(""), 999999);
   Handle<String> name = f->NewStringFromOneByte(string).ToHandleChecked();
-  SerializerOneByteResource one_byte_resource(
+  SerializerOneByteResource* one_byte_resource = new SerializerOneByteResource(
       reinterpret_cast<const char*>(string.start()), string.length());
   name = f->InternalizeString(name);
-  name->MakeExternal(&one_byte_resource);
+  name->MakeExternal(one_byte_resource);
   CHECK(name->IsExternalOneByteString());
   CHECK(name->IsInternalizedString());
   CHECK(isolate->heap()->InSpace(*name, LO_SPACE));
@@ -1921,9 +1923,10 @@ TEST(CodeSerializerExternalScriptName) {
   Handle<String> source_string =
       f->NewStringFromUtf8(CStrVector(source)).ToHandleChecked();
 
-  const SerializerOneByteResource one_byte_resource("one_byte", 8);
+  const SerializerOneByteResource* one_byte_resource =
+      new SerializerOneByteResource("one_byte", 8);
   Handle<String> name =
-      f->NewExternalStringFromOneByte(&one_byte_resource).ToHandleChecked();
+      f->NewExternalStringFromOneByte(one_byte_resource).ToHandleChecked();
   CHECK(name->IsExternalOneByteString());
   CHECK(!name->IsInternalizedString());
 

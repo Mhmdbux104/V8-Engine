@@ -1233,10 +1233,10 @@ TEST(SliceFromExternal) {
   CcTest::InitializeVM();
   Factory* factory = CcTest::i_isolate()->factory();
   v8::HandleScope scope(CcTest::isolate());
-  OneByteVectorResource resource(
+  OneByteVectorResource* resource = new OneByteVectorResource(
       i::Vector<const char>("abcdefghijklmnopqrstuvwxyz", 26));
   Handle<String> string =
-      factory->NewExternalStringFromOneByte(&resource).ToHandleChecked();
+      factory->NewExternalStringFromOneByte(resource).ToHandleChecked();
   CHECK(string->IsExternalString());
   Handle<String> slice = factory->NewSubString(string, 1, 25);
   CHECK(slice->IsSlicedString());

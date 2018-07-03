@@ -311,9 +311,10 @@ void TestCharacterStreams(const char* one_byte_source, unsigned length,
     for (unsigned i = 0; i < length; i++) {
       uc16_buffer[i] = static_cast<i::uc16>(one_byte_source[i]);
     }
-    TestExternalResource resource(uc16_buffer.get(), length);
+    TestExternalResource* resource =
+        new TestExternalResource(uc16_buffer.get(), length);
     i::Handle<i::String> uc16_string(
-        factory->NewExternalStringFromTwoByte(&resource).ToHandleChecked());
+        factory->NewExternalStringFromTwoByte(resource).ToHandleChecked());
     std::unique_ptr<i::Utf16CharacterStream> uc16_stream(
         i::ScannerStream::For(uc16_string, start, end));
     TestCharacterStream(one_byte_source, uc16_stream.get(), length, start, end);
@@ -325,9 +326,10 @@ void TestCharacterStreams(const char* one_byte_source, unsigned length,
   i::Handle<i::String> one_byte_string =
       factory->NewStringFromOneByte(one_byte_vector).ToHandleChecked();
   {
-    TestExternalOneByteResource one_byte_resource(one_byte_source, length);
+    TestExternalOneByteResource* one_byte_resource =
+        new TestExternalOneByteResource(one_byte_source, length);
     i::Handle<i::String> ext_one_byte_string(
-        factory->NewExternalStringFromOneByte(&one_byte_resource)
+        factory->NewExternalStringFromOneByte(one_byte_resource)
             .ToHandleChecked());
     std::unique_ptr<i::Utf16CharacterStream> one_byte_stream(
         i::ScannerStream::For(ext_one_byte_string, start, end));

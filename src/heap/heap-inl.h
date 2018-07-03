@@ -317,7 +317,7 @@ void Heap::FinalizeExternalString(String* string) {
           kHeapObjectTag);
 
   // Dispose of the C++ object if it has not already been disposed.
-  if (*resource_addr != nullptr) {
+  if (*resource_addr != nullptr && (*resource_addr)->DisposeOnGC()) {
     (*resource_addr)->Dispose();
     *resource_addr = nullptr;
   }
