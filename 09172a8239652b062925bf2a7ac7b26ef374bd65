@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07ba1057_36476211",
+        "filename": "src/s390/assembler-s390.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-03T10:48:07Z",
+      "side": 1,
+      "message": "nit: The old version used to DCHECK(RelocInfo::IsCodeTarget(rmode)) here.",
+      "range": {
+        "startLine": 671,
+        "startChar": 2,
+        "endLine": 671,
+        "endChar": 24
+      },
+      "revId": "09172a8239652b062925bf2a7ac7b26ef374bd65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69d7c512_3567b61c",
+        "filename": "src/s390/assembler-s390.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-03T10:48:07Z",
+      "side": 1,
+      "message": "nit: The old version used to DCHECK(RelocInfo::IsCodeTarget(rmode)) here.",
+      "range": {
+        "startLine": 688,
+        "startChar": 2,
+        "endLine": 688,
+        "endChar": 24
+      },
+      "revId": "09172a8239652b062925bf2a7ac7b26ef374bd65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42704189_1daa5890",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-03T10:48:07Z",
+      "side": 1,
+      "message": "nit: The old version used to DCHECK(RelocInfo::IsCodeTarget(rmode))",
+      "range": {
+        "startLine": 993,
+        "startChar": 2,
+        "endLine": 993,
+        "endChar": 25
+      },
+      "revId": "09172a8239652b062925bf2a7ac7b26ef374bd65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59495436_10792240",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1437,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-03T10:48:07Z",
+      "side": 1,
+      "message": "nit: The old version used to DCHECK(RelocInfo::IsCodeTarget(rmode))",
+      "range": {
+        "startLine": 1437,
+        "startChar": 2,
+        "endLine": 1437,
+        "endChar": 25
+      },
+      "revId": "09172a8239652b062925bf2a7ac7b26ef374bd65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db1a5fe6_0a1ca4b8",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-03T10:48:07Z",
+      "side": 1,
+      "message": "nit: The old version used to DCHECK(RelocInfo::IsCodeTarget(rmode))",
+      "range": {
+        "startLine": 1503,
+        "startChar": 2,
+        "endLine": 1503,
+        "endChar": 25
+      },
+      "revId": "09172a8239652b062925bf2a7ac7b26ef374bd65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
