@@ -960,16 +960,22 @@ void LiftoffStackSlots::Construct() {
       case LiftoffAssembler::VarState::KIntConst: {
         switch (slot.src_.type()) {
           case kWasmI32: {
-            UseScratchRegisterScope temps(asm_);
-            Register scratch = temps.AcquireW();
-            asm_->Mov(scratch, slot.src_.i32_const());
+            Register scratch = wzr;
+            if (slot.src_.i32_const() != 0) {
+              UseScratchRegisterScope temps(asm_);
+              scratch = temps.AcquireW();
+              asm_->Mov(scratch, slot.src_.i32_const());
+            }
             asm_->Poke(scratch, poke_offset);
             break;
           }
           case kWasmI64: {
-            UseScratchRegisterScope temps(asm_);
-            Register scratch = temps.AcquireX();
-            asm_->Mov(scratch, int64_t{slot.src_.i32_const()});
+            Register scratch = xzr;
+            if (slot.src_.i32_const() != 0) {
+              UseScratchRegisterScope temps(asm_);
+              scratch = temps.AcquireX();
+              asm_->Mov(scratch, int64_t{slot.src_.i32_const()});
+            }
             asm_->Poke(scratch, poke_offset);
             break;
           }
