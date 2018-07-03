@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0d56086_21c0dfec",
+        "filename": "src/torque/file-visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-03T12:50:39Z",
+      "side": 0,
+      "message": "Drive-by fix: These ended up duplicated after I moved them to declarations.h.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 58
+      },
+      "revId": "81186ff41d24219f8308ed86a3305918f0243785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
