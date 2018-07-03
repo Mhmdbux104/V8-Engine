@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c25b40dd_af3b103a",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-07-03T12:23:40Z",
+      "side": 1,
+      "message": "This will still fetch about 565 refs atm. Even with just 6.9, we have 275 refs already. We don\u0027t strictly need 6.8 as there are more than 200 commits on 6.9 alone, so the users won\u0027t see any 6.8 commits unless they manually specify a higher limit. OTH, it would be necessary to have two refs for some time after next canary is created as 6.10 won\u0027t have enough commits to fill the console. Hopefully, we won\u0027t hit Gitiles quotas with this, otherwise we may need to bump those quotas or implement the cron/ds-caching solution.",
+      "revId": "3b30c51b39b280e59292d919db6544a03f58ae70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
