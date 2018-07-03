@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bccd0cf4_3132e637",
+        "filename": "src/snapshot/builtin-serializer-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-03T13:13:57Z",
+      "side": 1,
+      "message": "Nice cleanup! I think we could simplify here now and rename \n\n virtual_chunk_size_ -\u003e allocated_bytes_\n virtual_chunk_offset_ -\u003e next_builtin_reference_index_\n\nAnd increment by one instead of by kObjectAlignment. Doesn\u0027t have to be in this CL though, as you like.",
+      "revId": "83abdb846906dcfad1dd003ac3bc62dadd3f6249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ced12481_4108bad3",
+        "filename": "src/snapshot/default-serializer-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-03T13:13:57Z",
+      "side": 1,
+      "message": "Wdyt about \u0027ChunkSizeOfSpace\u0027?",
+      "revId": "83abdb846906dcfad1dd003ac3bc62dadd3f6249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3b56197_f34d9d38",
+        "filename": "src/snapshot/default-serializer-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-03T13:13:57Z",
+      "side": 1,
+      "message": "Should this check against TargetChunkSize?",
+      "revId": "83abdb846906dcfad1dd003ac3bc62dadd3f6249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf01ffd5_9f6a68f2",
+        "filename": "src/snapshot/default-serializer-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-03T13:13:57Z",
+      "side": 1,
+      "message": "Not sure I understand the second part of this comment. Each chunk must still be \u003c\u003d TargetChunkSize(space), right?",
+      "revId": "83abdb846906dcfad1dd003ac3bc62dadd3f6249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bd2e089_69fa9b27",
+        "filename": "src/snapshot/default-serializer-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-03T13:13:57Z",
+      "side": 1,
+      "message": "Maybe a DCHECK(new_chunk_size \u003c TargetChunkSize(space)) to be safe.",
+      "revId": "83abdb846906dcfad1dd003ac3bc62dadd3f6249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98dddc4e_8995f1df",
+        "filename": "src/snapshot/references.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-03T13:13:57Z",
+      "side": 1,
+      "message": "Could be helpful later: STATIC_ASSERT(kSpecialValueSpace \u003c (1 \u003c\u003c kSpaceTagSize).",
+      "revId": "83abdb846906dcfad1dd003ac3bc62dadd3f6249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "208dc4b3_895c8f13",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-03T13:13:57Z",
+      "side": 1,
+      "message": "Nit: BackRefMapIndex / BackRefLargeObjectIndex below.",
+      "revId": "83abdb846906dcfad1dd003ac3bc62dadd3f6249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
