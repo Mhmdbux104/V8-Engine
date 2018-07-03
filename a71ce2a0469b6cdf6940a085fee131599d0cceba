@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfb8ba14_2c1861e0",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-07-03T12:27:19Z",
+      "side": 1,
+      "message": "I wish there was a way to have comments that stick to last patchset :-). PTAL at https://chromium-review.googlesource.com/c/v8/v8/+/1124455/1/luci-milo.cfg#1649.",
+      "revId": "a71ce2a0469b6cdf6940a085fee131599d0cceba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
