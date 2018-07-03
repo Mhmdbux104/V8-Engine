@@ -16,6 +16,24 @@
       "revId": "c9e8a4efaa3c59e85e7efd5f6e2d3996ab92a949",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d993ff8_2236dff3",
+        "filename": "test/mjsunit/regress/regress-crbug-859809.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-03T13:35:17Z",
+      "side": 1,
+      "message": "Done, wanted to maximize the number of cmp fn calls (for TimSort), but it triggers on the first gc() anyway.",
+      "parentUuid": "ca30b055_ca8d231f",
+      "revId": "c9e8a4efaa3c59e85e7efd5f6e2d3996ab92a949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
