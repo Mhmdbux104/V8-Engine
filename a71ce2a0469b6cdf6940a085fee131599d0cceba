@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "f0564bf1_b33521c8",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-07-03T19:52:47Z",
+      "side": 1,
+      "message": "Why would my version fail to go through validator?\n\nAs for readability, your config - as you wish :)",
+      "parentUuid": "e1df1b50_5244e4d1",
+      "range": {
+        "startLine": 579,
+        "startChar": 27,
+        "endLine": 579,
+        "endChar": 28
+      },
+      "revId": "a71ce2a0469b6cdf6940a085fee131599d0cceba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfb8ba14_2c1861e0",
         "filename": "luci-milo.cfg",
         "patchSetId": 3
