@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "4c421ec7_fe0ff520",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-07-03T13:02:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8f7d410c_52d64d1d",
+      "range": {
+        "startLine": 529,
+        "startChar": 2,
+        "endLine": 529,
+        "endChar": 76
+      },
+      "revId": "93a40bdbcae49734e07d2fc9d058e9b102f7adbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7278df3b_eb9d6882",
         "filename": "src/parsing/scanner.cc",
         "patchSetId": 2
@@ -59,6 +83,30 @@
       "writtenOn": "2018-07-03T12:49:54Z",
       "side": 1,
       "message": "What\u0027s the magic -1 here?",
+      "range": {
+        "startLine": 1719,
+        "startChar": 46,
+        "endLine": 1719,
+        "endChar": 48
+      },
+      "revId": "93a40bdbcae49734e07d2fc9d058e9b102f7adbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "998395fd_722f845f",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1719,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-07-03T13:02:11Z",
+      "side": 1,
+      "message": "It subsumes the c \u003c 0 check. That just tells us that ScanIdentifierUnicodeEscape failed.",
+      "parentUuid": "7278df3b_eb9d6882",
       "range": {
         "startLine": 1719,
         "startChar": 46,
@@ -91,6 +139,30 @@
       "revId": "93a40bdbcae49734e07d2fc9d058e9b102f7adbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90bb00b7_9c4169c0",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1743,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-07-03T13:02:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "00cde3ce_d9bd5fdb",
+      "range": {
+        "startLine": 1739,
+        "startChar": 6,
+        "endLine": 1743,
+        "endChar": 30
+      },
+      "revId": "93a40bdbcae49734e07d2fc9d058e9b102f7adbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
