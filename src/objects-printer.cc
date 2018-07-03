@@ -13,13 +13,14 @@
 #include "src/instruction-stream.h"
 #include "src/interpreter/bytecodes.h"
 #include "src/objects-inl.h"
-#include "src/objects/debug-objects-inl.h"
-#ifdef V8_INTL_SUPPORT
-#include "src/objects/js-locale-inl.h"
-#endif  // V8_INTL_SUPPORT
 #include "src/objects/arguments-inl.h"
+#include "src/objects/debug-objects-inl.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/js-collection-inl.h"
+#ifdef V8_INTL_SUPPORT
+#include "src/objects/js-list-format-inl.h"
+#include "src/objects/js-locale-inl.h"
+#endif  // V8_INTL_SUPPORT
 #include "src/objects/js-regexp-inl.h"
 #include "src/objects/js-regexp-string-iterator-inl.h"
 #include "src/objects/microtask-inl.h"
@@ -278,6 +279,9 @@ void HeapObject::HeapObjectPrint(Isolate* isolate,
       JSDataView::cast(this)->JSDataViewPrint(isolate, os);
       break;
 #ifdef V8_INTL_SUPPORT
+    case JS_INTL_LIST_FORMAT_TYPE:
+      JSListFormat::cast(this)->JSListFormatPrint(isolate, os);
+      break;
     case JS_INTL_LOCALE_TYPE:
       JSLocale::cast(this)->JSLocalePrint(os);
       break;
@@ -1922,6 +1926,16 @@ void Script::ScriptPrint(std::ostream& os) {  // NOLINT
 }
 
 #ifdef V8_INTL_SUPPORT
+void JSListFormat::JSListFormatPrint(Isolate* isolate,
+                                     std::ostream& os) {  // NOLINT
+  JSObjectPrintHeader(isolate, os, this, "JSListFormat");
+  os << "\n - locale: " << Brief(locale());
+  os << "\n - style: " << Brief(Smi::FromInt(style()));
+  os << "\n - type: " << Brief(Smi::FromInt(type()));
+  os << "\n - formatter: " << Brief(formatter());
+  JSObjectPrintBody(isolate, os, this);
+}
+
 void JSLocale::JSLocalePrint(std::ostream& os) {  // NOLINT
   HeapObject::PrintHeader(os, "JSLocale");
   os << "\n - language: " << Brief(language());
