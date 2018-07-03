@@ -469,6 +469,7 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
     explicit MarkingWorklist(Heap* heap) {}
 
     void Push(HeapObject* object) {
+      DCHECK(!object->IsFiller());
       bool success = shared_.Push(kMainThread, object);
       USE(success);
       DCHECK(success);
