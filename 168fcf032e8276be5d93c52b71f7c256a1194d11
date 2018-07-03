@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a106be8f_68881a52",
+        "filename": "src/runtime/runtime-proxy.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-03T16:11:02Z",
+      "side": 1,
+      "message": "Please remove the comment.",
+      "revId": "168fcf032e8276be5d93c52b71f7c256a1194d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
