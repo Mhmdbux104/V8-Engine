@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83b800e0_89695d7d",
+        "filename": "src/messages.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-07-03T10:50:10Z",
+      "side": 1,
+      "message": "Could you refactor this so that we only check !in_recursion once?",
+      "range": {
+        "startLine": 952,
+        "startChar": 49,
+        "endLine": 952,
+        "endChar": 62
+      },
+      "revId": "0f1694616d485fae47d0b2ef10c11edc107591d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
