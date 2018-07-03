@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "e1df1b50_5244e4d1",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-07-03T19:50:42Z",
+      "side": 1,
+      "message": "\u003e\u003e what you need is  6\\\\.(8|9)\\\\.\\\\d+\nYes, this would also work, but it is harder to update when new canary branch is created, since one would have to replace it with (7\\\\.0|6\\\\.9). Current variant just requires changing numbers and not the structure. Unfortunately both variants would fail to go through validator, so we\u0027ll need dependent CL to land first.\n\n\u003e\u003e and it\u0027s also IMO more readable.\nThat\u0027s subjective. I prefer the current variant. :-)",
+      "parentUuid": "4533ba31_ccc77455",
+      "range": {
+        "startLine": 579,
+        "startChar": 27,
+        "endLine": 579,
+        "endChar": 28
+      },
+      "revId": "a71ce2a0469b6cdf6940a085fee131599d0cceba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfb8ba14_2c1861e0",
         "filename": "luci-milo.cfg",
         "patchSetId": 3
