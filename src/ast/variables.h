@@ -216,6 +216,7 @@ class Variable final : public ZoneObject {
   Variable** next() { return &next_; }
   friend List;
 };
+
 }  // namespace internal
 }  // namespace v8
 
