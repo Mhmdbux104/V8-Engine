@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "520c29f8_4ea21385",
+        "filename": "src/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2523,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-04T08:17:23Z",
+      "side": 1,
+      "message": "Quite a few are, see https://cs.chromium.org/chromium/src/v8/src/isolate.h?l\u003d1663\u0026rcl\u003dfe51067f43e7208d06977d5036726360a4539d7b.",
+      "parentUuid": "f74adab6_39fee7ff",
+      "revId": "0f1694616d485fae47d0b2ef10c11edc107591d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4553a39d_9defa7ab",
         "filename": "src/isolate.h",
         "patchSetId": 9

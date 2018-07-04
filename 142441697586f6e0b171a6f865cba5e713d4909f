@@ -34,6 +34,24 @@
       "revId": "142441697586f6e0b171a6f865cba5e713d4909f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7104fe6_bb837588",
+        "filename": "src/messages.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-04T08:17:23Z",
+      "side": 0,
+      "message": "Hmm yes I suppose, if you take the old one to mean \u0027JS prepareStackTrace usage\u0027. I don\u0027t think it\u0027s worth a new one at this point.",
+      "parentUuid": "792b8da6_2cfe0519",
+      "revId": "142441697586f6e0b171a6f865cba5e713d4909f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
