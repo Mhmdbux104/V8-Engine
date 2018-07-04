@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "32992152_5a40463b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2948,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-04T12:37:10Z",
+      "side": 1,
+      "message": "I think it\u0027s just due to historical reasons. I did some digging in git history recently, and this started out as just a runtime flag. Later someone added the compile-time flag because of slow bots (this unintentionally broke slow dchecks in snapshotted code on all bots for years). The last bit of this story is that machenbach@ recently made the compile-time flag imply the runtime flag.\n\nIMO the runtime flag should just be removed.",
+      "parentUuid": "b0445766_ca644a54",
+      "revId": "10f1b1b51743a30cacd3fe0d67aae84db2f1b25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2f506ba_74cc4c35",
         "filename": "src/heap/heap.cc",
         "patchSetId": 2
