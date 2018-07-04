@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2f506ba_74cc4c35",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2956,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-04T09:38:35Z",
+      "side": 1,
+      "message": "Iterating the whole heap on each left trimming operation seems very slow.",
+      "range": {
+        "startLine": 2951,
+        "startChar": 2,
+        "endLine": 2956,
+        "endChar": 0
+      },
+      "revId": "10f1b1b51743a30cacd3fe0d67aae84db2f1b25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
