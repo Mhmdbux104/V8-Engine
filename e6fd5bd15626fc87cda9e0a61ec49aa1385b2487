@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29396564_e768254b",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-07-04T13:58:36Z",
+      "side": 1,
+      "message": "Here and below, this is not necessary. SmiConstant can be created from enums.",
+      "range": {
+        "startLine": 530,
+        "startChar": 22,
+        "endLine": 530,
+        "endChar": 38
+      },
+      "revId": "e6fd5bd15626fc87cda9e0a61ec49aa1385b2487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f51c010_e7225e08",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-07-04T13:58:36Z",
+      "side": 1,
+      "message": "Why is this assert here?\n\nAnyway, both values are compile-time values. Maybe we should not generate this case at all for kThrowReferenceError case or should we just always pass kReturnUndefined to the runtime function below?",
+      "revId": "e6fd5bd15626fc87cda9e0a61ec49aa1385b2487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
