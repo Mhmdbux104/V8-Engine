@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a320a605_4f28a662",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2789,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-04T09:04:52Z",
+      "side": 1,
+      "message": "Not needed anymore",
+      "range": {
+        "startLine": 2789,
+        "startChar": 3,
+        "endLine": 2789,
+        "endChar": 47
+      },
+      "revId": "3f0b9a959f910decb3ee339430023abe2ca21798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f90895b6_546681a4",
+        "filename": "src/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-04T09:04:52Z",
+      "side": 1,
+      "message": "Let\u0027s put it into an anonymous namespace to highlight that this is a local class.",
+      "range": {
+        "startLine": 946,
+        "startChar": 0,
+        "endLine": 946,
+        "endChar": 50
+      },
+      "revId": "3f0b9a959f910decb3ee339430023abe2ca21798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6924ca1_c3b05acb",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 15749,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-04T09:04:52Z",
+      "side": 1,
+      "message": "Can we ask directly\n\nif (ilhs-\u003eExternalOneByteString()) {}\nelse if (ilhs-\u003eExternalTwoByteString()) {} ?",
+      "range": {
+        "startLine": 15749,
+        "startChar": 8,
+        "endLine": 15749,
+        "endChar": 33
+      },
+      "revId": "3f0b9a959f910decb3ee339430023abe2ca21798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

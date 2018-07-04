@@ -93,6 +93,30 @@
       "revId": "d77e52dd646f0671f944975c6985eecaf5a2b494",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c42bf0d2_00018c09",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6295,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-04T09:04:52Z",
+      "side": 1,
+      "message": "I think this should work:\nV8_DEPRECATE_SOON(\"Implementation detail\", class ... {}; );\n\nHow about ExtensionResource for the new class?",
+      "parentUuid": "062af5bf_6ca59963",
+      "range": {
+        "startLine": 6295,
+        "startChar": 0,
+        "endLine": 6295,
+        "endChar": 49
+      },
+      "revId": "d77e52dd646f0671f944975c6985eecaf5a2b494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
