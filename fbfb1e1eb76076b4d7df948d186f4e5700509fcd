@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e26cb27_6edcadbb",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-04T13:44:38Z",
+      "side": 1,
+      "message": "I was briefly confused by this name... it\u0027s a range from \"pos\" to the end of the string, right? To a Range function I\u0027d expect to pass \"start\" and \"end\".",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "fbfb1e1eb76076b4d7df948d186f4e5700509fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ddcfb8c_1fef2d96",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-04T13:44:38Z",
+      "side": 1,
+      "message": "Can you add a comment for this? Which position is this? The logical start position of the first byte of raw_data?",
+      "range": {
+        "startLine": 119,
+        "startChar": 17,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "fbfb1e1eb76076b4d7df948d186f4e5700509fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a2514a6_122cb1c4",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-04T13:44:38Z",
+      "side": 1,
+      "message": "How does this tell us whether the there are lonely bytes at the start or at the end or both?",
+      "range": {
+        "startLine": 121,
+        "startChar": 17,
+        "endLine": 121,
+        "endChar": 30
+      },
+      "revId": "fbfb1e1eb76076b4d7df948d186f4e5700509fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3bfb1e3_fbe05c61",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-04T13:44:38Z",
+      "side": 1,
+      "message": "Nit: I don\u0027t think it\u0027s needed to have a dummy return after UNREACHABLE(); any more. (Here and elsewhere.)",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 10
+      },
+      "revId": "fbfb1e1eb76076b4d7df948d186f4e5700509fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c27e6cd_9e716a9b",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-04T13:44:38Z",
+      "side": 1,
+      "message": "How about doing emplace_back (ofc insignificant for perf, but why not!) (Here and elsewhere)",
+      "range": {
+        "startLine": 194,
+        "startChar": 12,
+        "endLine": 194,
+        "endChar": 21
+      },
+      "revId": "fbfb1e1eb76076b4d7df948d186f4e5700509fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e004ef5e_21214f7b",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-04T13:44:38Z",
+      "side": 1,
+      "message": "Wat, I don\u0027t get at all how lonely_start gets converted to lonely_offset which is then used in lonely_end...",
+      "range": {
+        "startLine": 194,
+        "startChar": 47,
+        "endLine": 194,
+        "endChar": 59
+      },
+      "revId": "fbfb1e1eb76076b4d7df948d186f4e5700509fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c92ea6a3_7a6a66ca",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-04T13:44:38Z",
+      "side": 1,
+      "message": "Can you add a short comment about this class?",
+      "range": {
+        "startLine": 203,
+        "startChar": 6,
+        "endLine": 203,
+        "endChar": 29
+      },
+      "revId": "fbfb1e1eb76076b4d7df948d186f4e5700509fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91512695_fcd1a535",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-04T13:44:38Z",
+      "side": 1,
+      "message": "Can you add a short comment about this class?",
+      "range": {
+        "startLine": 244,
+        "startChar": 6,
+        "endLine": 244,
+        "endChar": 31
+      },
+      "revId": "fbfb1e1eb76076b4d7df948d186f4e5700509fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea3d5c6e_1e81631e",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-04T13:44:38Z",
+      "side": 1,
+      "message": "Umm, if these ifs are not true, we don\u0027t do anything? Shouldn\u0027t we CopyCharsUnsigned also in that case? (How come this passes the tests?)",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 1
+      },
+      "revId": "fbfb1e1eb76076b4d7df948d186f4e5700509fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
