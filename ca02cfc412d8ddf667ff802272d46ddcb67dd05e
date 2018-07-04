@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09fcaee3_2e2a407a",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-04T13:55:00Z",
+      "side": 1,
+      "message": "Would it make sense to get coverage for 0 early on and then increase it?",
+      "range": {
+        "startLine": 707,
+        "startChar": 42,
+        "endLine": 707,
+        "endChar": 44
+      },
+      "revId": "ca02cfc412d8ddf667ff802272d46ddcb67dd05e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95ccb567_4feaf61a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-04T13:55:00Z",
+      "side": 1,
+      "message": "DCHECK that  weak_objects_.current_ephemerons is empty?",
+      "range": {
+        "startLine": 1557,
+        "startChar": 1,
+        "endLine": 1557,
+        "endChar": 34
+      },
+      "revId": "ca02cfc412d8ddf667ff802272d46ddcb67dd05e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54a072b4_38e05285",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-04T13:55:00Z",
+      "side": 1,
+      "message": "Does IsWhite(value) imply IsWhite(key)?",
+      "range": {
+        "startLine": 1562,
+        "startChar": 8,
+        "endLine": 1563,
+        "endChar": 60
+      },
+      "revId": "ca02cfc412d8ddf667ff802272d46ddcb67dd05e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1af604d5_9d340ebe",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1570,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-04T13:55:00Z",
+      "side": 1,
+      "message": "Note sure if this is necessary (we are clearing it for subsequent iterations anyway).",
+      "range": {
+        "startLine": 1569,
+        "startChar": 3,
+        "endLine": 1570,
+        "endChar": 49
+      },
+      "revId": "ca02cfc412d8ddf667ff802272d46ddcb67dd05e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "404a7289_751046cc",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1591,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-04T13:55:00Z",
+      "side": 1,
+      "message": "Is it sufficient to check the value color here?",
+      "range": {
+        "startLine": 1590,
+        "startChar": 10,
+        "endLine": 1591,
+        "endChar": 62
+      },
+      "revId": "ca02cfc412d8ddf667ff802272d46ddcb67dd05e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8075f62_1c98ce9e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1614,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-04T13:55:00Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be the same as for the default algorithm?\nIn particular heap()-\u003elocal_embedder_heap_tracer()-\u003eNumberOfWrappersToTrace() \u003e 0",
+      "range": {
+        "startLine": 1614,
+        "startChar": 17,
+        "endLine": 1614,
+        "endChar": 48
+      },
+      "revId": "ca02cfc412d8ddf667ff802272d46ddcb67dd05e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a66ca64_bdb79623",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-04T13:55:00Z",
+      "side": 1,
+      "message": "We can also ephemeron_marking_.newly_discovered.clear() here\nHow about early return on to avoid duplicate checks?\nif (ephemeron_marking_.newly_discovered_overflowed) return",
+      "range": {
+        "startLine": 682,
+        "startChar": 6,
+        "endLine": 682,
+        "endChar": 60
+      },
+      "revId": "ca02cfc412d8ddf667ff802272d46ddcb67dd05e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "419815d8_5da8269f",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-04T13:55:00Z",
+      "side": 1,
+      "message": "How about adding a template parameter to ProcessMarkingWorklist with the default value?\n\nenum class EphemeronProcessingMode { kDefault, kTrackNewlyDiscoveredObject}\n\ntemplate \u003cEphemeronProcessingMode mode\u003e\nProcessMarkingWorklist\n\nPlease feel free to change / adjust names as you like.",
+      "range": {
+        "startLine": 759,
+        "startChar": 1,
+        "endLine": 759,
+        "endChar": 41
+      },
+      "revId": "ca02cfc412d8ddf667ff802272d46ddcb67dd05e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6955912d_841074a4",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-04T13:55:00Z",
+      "side": 1,
+      "message": "Nit: worklist",
+      "range": {
+        "startLine": 782,
+        "startChar": 52,
+        "endLine": 782,
+        "endChar": 57
+      },
+      "revId": "ca02cfc412d8ddf667ff802272d46ddcb67dd05e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
