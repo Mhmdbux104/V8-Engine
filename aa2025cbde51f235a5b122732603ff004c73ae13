@@ -16,6 +16,24 @@
       "revId": "aa2025cbde51f235a5b122732603ff004c73ae13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57153d89_f1b59cc6",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 18036,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-07-04T14:33:39Z",
+      "side": 1,
+      "message": "Answered offline.",
+      "parentUuid": "f5bc4139_b6fda815",
+      "revId": "aa2025cbde51f235a5b122732603ff004c73ae13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
