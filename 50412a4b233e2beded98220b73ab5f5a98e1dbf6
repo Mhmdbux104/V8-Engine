@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0bc7d37a_0e7b8dad",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-07-04T11:20:16Z",
+      "side": 1,
+      "message": "This particular console will be gone after migration. But we will have to bump the ref on the \"official\" console below. I might implement a solution that doesn\u0027t require it, but currently it\u0027s quite complex to do so. You can see my efforts here: https://crrev.com/c/1122985. That CL adds gs-caching, but a follow-up CL will also need to add fetching refs in a cron.",
+      "parentUuid": "4ce6e2f4_713b58e5",
+      "range": {
+        "startLine": 579,
+        "startChar": 27,
+        "endLine": 579,
+        "endChar": 40
+      },
+      "revId": "50412a4b233e2beded98220b73ab5f5a98e1dbf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62eb2f17_166b7a46",
         "filename": "luci-milo.cfg",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "50412a4b233e2beded98220b73ab5f5a98e1dbf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bcfa430_55d3fcea",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-07-04T11:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62eb2f17_166b7a46",
+      "range": {
+        "startLine": 1642,
+        "startChar": 12,
+        "endLine": 1642,
+        "endChar": 22
+      },
+      "revId": "50412a4b233e2beded98220b73ab5f5a98e1dbf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
