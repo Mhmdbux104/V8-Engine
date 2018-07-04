@@ -3088,6 +3088,9 @@ VisitorId Map::GetVisitorId(Map* map) {
     case WASM_INSTANCE_TYPE:
       return kVisitWasmInstanceObject;
 
+    case UNCOMPILED_DATA_WITH_SCOPE_TYPE:
+      return kVisitUncompiledDataWithScope;
+
     case JS_OBJECT_TYPE:
     case JS_ERROR_TYPE:
     case JS_ARGUMENTS_TYPE:
@@ -3137,6 +3140,7 @@ VisitorId Map::GetVisitorId(Map* map) {
     case HEAP_NUMBER_TYPE:
     case MUTABLE_HEAP_NUMBER_TYPE:
     case FEEDBACK_METADATA_TYPE:
+    case UNCOMPILED_DATA_WITHOUT_SCOPE_TYPE:
       return kVisitDataObject;
 
     case BIGINT_TYPE:
@@ -3422,6 +3426,20 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {  // NOLINT
 
     TYPED_ARRAYS(TYPED_ARRAY_SHORT_PRINT)
 #undef TYPED_ARRAY_SHORT_PRINT
+
+    case UNCOMPILED_DATA_WITHOUT_SCOPE_TYPE: {
+      UncompiledDataWithoutScope* data = UncompiledDataWithoutScope::cast(this);
+      os << "<UncompiledDataWithoutScope (" << data->start_position() << ", "
+         << data->end_position() << ")]>";
+      break;
+    }
+
+    case UNCOMPILED_DATA_WITH_SCOPE_TYPE: {
+      UncompiledDataWithScope* data = UncompiledDataWithScope::cast(this);
+      os << "<UncompiledDataWithScope (" << data->start_position() << ", "
+         << data->end_position() << ")>";
+      break;
+    }
 
     case SHARED_FUNCTION_INFO_TYPE: {
       SharedFunctionInfo* shared = SharedFunctionInfo::cast(this);
@@ -13704,8 +13722,8 @@ void SharedFunctionInfo::SetScript(Handle<SharedFunctionInfo> shared,
   if (shared->script() == *script_object) return;
   Isolate* isolate = shared->GetIsolate();
 
-  if (reset_preparsed_scope_data && shared->HasPreParsedScopeData()) {
-    shared->ClearPreParsedScopeData();
+  if (reset_preparsed_scope_data && shared->HasUncompiledDataWithScope()) {
+    SharedFunctionInfo::FlushCompiled(isolate, shared);
   }
 
   // Add shared function info to new script's list. If a collection occurs,
@@ -13990,15 +14008,17 @@ void SharedFunctionInfo::DisableOptimization(BailoutReason reason) {
 void SharedFunctionInfo::InitFromFunctionLiteral(
     Handle<SharedFunctionInfo> shared_info, FunctionLiteral* lit,
     bool is_toplevel) {
+  Isolate* isolate = shared_info->GetIsolate();
+  bool needs_position_info = true;
+
   // When adding fields here, make sure DeclarationScope::AnalyzePartially is
   // updated accordingly.
   shared_info->set_internal_formal_parameter_count(lit->parameter_count());
   shared_info->set_function_token_position(lit->function_token_position());
-  shared_info->set_raw_start_position(lit->start_position());
-  shared_info->set_raw_end_position(lit->end_position());
   if (shared_info->scope_info()->HasPositionInfo()) {
     shared_info->scope_info()->SetPositionInfo(lit->start_position(),
                                                lit->end_position());
+    needs_position_info = false;
   }
   shared_info->set_is_declaration(lit->is_declaration());
   shared_info->set_is_named_expression(lit->is_named_expression());
@@ -14035,6 +14055,12 @@ void SharedFunctionInfo::InitFromFunctionLiteral(
     shared_info->set_has_duplicate_parameters(lit->has_duplicate_parameters());
     shared_info->SetExpectedNofPropertiesFromEstimate(lit);
     DCHECK_NULL(lit->produced_preparsed_scope_data());
+    if (lit->ShouldEagerCompile()) {
+      // If we're about to eager compile, we'll have the function literal
+      // available, so there's no need to wastefully allocate an uncompiled
+      // data.
+      needs_position_info = false;
+    }
   } else {
     // Set an invalid length for lazy functions. This way we can set the correct
     // value after compiling, but avoid overwriting values set manually by the
@@ -14044,14 +14070,22 @@ void SharedFunctionInfo::InitFromFunctionLiteral(
       ProducedPreParsedScopeData* scope_data =
           lit->produced_preparsed_scope_data();
       if (scope_data != nullptr) {
-        MaybeHandle<PreParsedScopeData> maybe_data =
-            scope_data->Serialize(shared_info->GetIsolate());
-        if (!maybe_data.is_null()) {
-          Handle<PreParsedScopeData> data = maybe_data.ToHandleChecked();
-          shared_info->set_preparsed_scope_data(*data);
+        Handle<PreParsedScopeData> pre_parsed_scope_data;
+        if (scope_data->Serialize(shared_info->GetIsolate())
+                .ToHandle(&pre_parsed_scope_data)) {
+          shared_info->set_uncompiled_data(
+              *isolate->factory()->NewUncompiledDataWithScope(
+                  lit->start_position(), lit->end_position(),
+                  pre_parsed_scope_data));
+          needs_position_info = false;
         }
       }
     }
+  }
+  if (needs_position_info) {
+    shared_info->set_uncompiled_data(
+        *isolate->factory()->NewUncompiledDataWithoutScope(
+            lit->start_position(), lit->end_position()));
   }
 }
 

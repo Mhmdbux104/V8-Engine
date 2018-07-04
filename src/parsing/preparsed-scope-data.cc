@@ -24,19 +24,21 @@ class VariableMaybeAssignedField : public BitField8<bool, 0, 1> {};
 class VariableContextAllocatedField
     : public BitField8<bool, VariableMaybeAssignedField::kNext, 1> {};
 
-const int kMagicValue = 0xC0DE0DE;
 
 #ifdef DEBUG
+const int kMagicValue = 0xC0DE0DE;
+
 const size_t kUint32Size = 5;
 const size_t kUint8Size = 2;
 const size_t kQuarterMarker = 0;
+const size_t kPlaceholderSize = kUint32Size;
+const size_t kSkippableFunctionDataSize = 4 * kUint32Size + 1 * kUint8Size;
 #else
 const size_t kUint32Size = 4;
 const size_t kUint8Size = 1;
+const size_t kPlaceholderSize = 0;
+const size_t kSkippableFunctionDataSize = 3 * kUint32Size + 1 * kUint8Size;
 #endif
-
-const int kPlaceholderSize = kUint32Size;
-const int kSkippableFunctionDataSize = 4 * kUint32Size + 1 * kUint8Size;
 
 class LanguageField : public BitField8<LanguageMode, 0, 1> {};
 class UsesSuperField : public BitField8<bool, LanguageField::kNext, 1> {};
@@ -101,19 +103,19 @@ void ProducedPreParsedScopeData::ByteData::WriteUint32(uint32_t data) {
   free_quarters_in_last_byte_ = 0;
 }
 
+#ifdef DEBUG
 void ProducedPreParsedScopeData::ByteData::OverwriteFirstUint32(uint32_t data) {
   auto it = backing_store_.begin();
-#ifdef DEBUG
   // Check that that position already holds an item of the expected size.
   DCHECK_GE(backing_store_.size(), kUint32Size);
   DCHECK_EQ(*it, kUint32Size);
   ++it;
-#endif
   const uint8_t* d = reinterpret_cast<uint8_t*>(&data);
   for (size_t i = 0; i < 4; ++i) {
     *it++ = *d++;
   }
 }
+#endif
 
 void ProducedPreParsedScopeData::ByteData::WriteUint8(uint8_t data) {
 #ifdef DEBUG
@@ -166,8 +168,10 @@ ProducedPreParsedScopeData::ProducedPreParsedScopeData(
   if (parent != nullptr) {
     parent->data_for_inner_functions_.push_back(this);
   }
+#ifdef DEBUG
   // Reserve space for scope_data_start, written later:
   byte_data_->WriteUint32(0);
+#endif
 }
 
 // Create a ProducedPreParsedScopeData which is just a proxy for a previous
@@ -227,7 +231,9 @@ void ProducedPreParsedScopeData::AddSkippableFunction(
     return;
   }
 
+#ifdef DEBUG
   byte_data_->WriteUint32(start_position);
+#endif
   byte_data_->WriteUint32(end_position);
   byte_data_->WriteUint32(num_parameters);
   byte_data_->WriteUint32(num_inner_functions);
@@ -259,6 +265,7 @@ void ProducedPreParsedScopeData::SaveScopeAllocationData(
     return;
   }
 
+#ifdef DEBUG
   byte_data_->OverwriteFirstUint32(scope_data_start);
 
   // For a data integrity check, write a value between data about skipped inner
@@ -266,6 +273,7 @@ void ProducedPreParsedScopeData::SaveScopeAllocationData(
   byte_data_->WriteUint32(kMagicValue);
   byte_data_->WriteUint32(scope->start_position());
   byte_data_->WriteUint32(scope->end_position());
+#endif
 
   SaveDataForScope(scope);
 }
@@ -496,9 +504,11 @@ void ConsumedPreParsedScopeData::SetData(Isolate* isolate,
   int scope_data_start = scope_data_->ReadUint32();
   scope_data_->SetPosition(scope_data_start);
   DCHECK_EQ(scope_data_->ReadUint32(), kMagicValue);
-#endif
   // The first data item is scope_data_start. Skip over it.
   scope_data_->SetPosition(kPlaceholderSize);
+#else
+  scope_data_->SetPosition(0);
+#endif
 }
 
 ProducedPreParsedScopeData*
@@ -510,8 +520,10 @@ ConsumedPreParsedScopeData::GetDataForSkippableFunction(
   // start position as a sanity check.
   ByteData::ReadingScope reading_scope(this);
   CHECK_GE(scope_data_->RemainingBytes(), kSkippableFunctionDataSize);
+#ifdef DEBUG
   int start_position_from_data = scope_data_->ReadUint32();
   CHECK_EQ(start_position, start_position_from_data);
+#endif
 
   *end_position = scope_data_->ReadUint32();
   DCHECK_GT(*end_position, start_position);
@@ -544,6 +556,7 @@ void ConsumedPreParsedScopeData::RestoreScopeAllocationData(
 
   ByteData::ReadingScope reading_scope(this);
 
+#ifdef DEBUG
   int magic_value_from_data = scope_data_->ReadUint32();
   // Check that we've consumed all inner function data.
   CHECK_EQ(magic_value_from_data, kMagicValue);
@@ -552,6 +565,7 @@ void ConsumedPreParsedScopeData::RestoreScopeAllocationData(
   int end_position_from_data = scope_data_->ReadUint32();
   CHECK_EQ(start_position_from_data, scope->start_position());
   CHECK_EQ(end_position_from_data, scope->end_position());
+#endif
 
   RestoreData(scope);
 
