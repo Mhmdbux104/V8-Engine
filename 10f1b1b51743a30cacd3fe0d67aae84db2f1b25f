@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b0445766_ca644a54",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2948,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-04T12:22:30Z",
+      "side": 1,
+      "message": "Ahh, we have both ENABLE_SLOW_DCHECKS and FLAG_enable_slow_asserts (which is true by default), I was a bit confused about this... so the use case is that you might want to build with ENABLE_SLOW_DCHECKS and then run *without* them by passing the --no flag? Hmm okay...",
+      "parentUuid": "7b51bc93_3f6d1e2a",
+      "revId": "10f1b1b51743a30cacd3fe0d67aae84db2f1b25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2f506ba_74cc4c35",
         "filename": "src/heap/heap.cc",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "10f1b1b51743a30cacd3fe0d67aae84db2f1b25f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db1c4122_4929abd2",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2956,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-04T12:22:30Z",
+      "side": 1,
+      "message": "As discussed, removed this, replaced with IterateRoots.",
+      "parentUuid": "f2f506ba_74cc4c35",
+      "range": {
+        "startLine": 2951,
+        "startChar": 2,
+        "endLine": 2956,
+        "endChar": 0
+      },
+      "revId": "10f1b1b51743a30cacd3fe0d67aae84db2f1b25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
