@@ -1326,6 +1326,7 @@ namespace internal {
   CPP(DateTimeFormatPrototypeFormatToParts)                      \
   /* ecma402 #sec-intl-list-format-constructor */                \
   CPP(ListFormatConstructor)                                     \
+  CPP(ListFormatPrototypeResolvedOptions)                        \
   /* ecma402 #new proposal */                                    \
   CPP(LocaleConstructor)                                         \
   CPP(LocalePrototypeLanguage)                                   \
