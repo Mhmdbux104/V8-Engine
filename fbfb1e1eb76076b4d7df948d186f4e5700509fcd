@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "8a656ba1_2996c21d",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-07-04T14:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ddcfb8c_1fef2d96",
+      "range": {
+        "startLine": 119,
+        "startChar": 17,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "fbfb1e1eb76076b4d7df948d186f4e5700509fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a2514a6_122cb1c4",
         "filename": "src/parsing/scanner-character-streams.cc",
         "patchSetId": 5
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "1b458bbe_578ef97a",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-07-04T14:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a2514a6_122cb1c4",
+      "range": {
+        "startLine": 121,
+        "startChar": 17,
+        "endLine": 121,
+        "endChar": 30
+      },
+      "revId": "fbfb1e1eb76076b4d7df948d186f4e5700509fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3bfb1e3_fbe05c61",
         "filename": "src/parsing/scanner-character-streams.cc",
         "patchSetId": 5
@@ -91,6 +139,30 @@
       "revId": "fbfb1e1eb76076b4d7df948d186f4e5700509fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad568c06_44634e0b",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-07-04T14:40:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c3bfb1e3_fbe05c61",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 10
+      },
+      "revId": "fbfb1e1eb76076b4d7df948d186f4e5700509fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -137,6 +209,54 @@
       "revId": "fbfb1e1eb76076b4d7df948d186f4e5700509fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92520e36_92ae1682",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-07-04T14:40:10Z",
+      "side": 1,
+      "message": "lonely_end means that there\u0027s an extra byte at the end\nlonely_start means that there\u0027s an extra byte at the front.\nIf the previous chunk has a lonely_end, the next chunk (ignoring the added intermediate chunk) has a lonely_start. We can calculate whether we have a lonely_end by checking that the length of the chunk is uneven; but we need to not take into account a possible lonely_start. Blah. :P",
+      "parentUuid": "e004ef5e_21214f7b",
+      "range": {
+        "startLine": 194,
+        "startChar": 47,
+        "endLine": 194,
+        "endChar": 59
+      },
+      "revId": "fbfb1e1eb76076b4d7df948d186f4e5700509fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63ab8e93_95899f1a",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-07-04T14:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c27e6cd_9e716a9b",
+      "range": {
+        "startLine": 194,
+        "startChar": 12,
+        "endLine": 194,
+        "endChar": 21
+      },
+      "revId": "fbfb1e1eb76076b4d7df948d186f4e5700509fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +317,30 @@
       "writtenOn": "2018-07-04T13:44:38Z",
       "side": 1,
       "message": "Umm, if these ifs are not true, we don\u0027t do anything? Shouldn\u0027t we CopyCharsUnsigned also in that case? (How come this passes the tests?)",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 1
+      },
+      "revId": "fbfb1e1eb76076b4d7df948d186f4e5700509fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d991b8fd_ccf5ea02",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-07-04T14:40:10Z",
+      "side": 1,
+      "message": "This enables buffering of unaligned chars into an aligned buffer, which is only necessary on MIPS.",
+      "parentUuid": "ea3d5c6e_1e81631e",
       "range": {
         "startLine": 263,
         "startChar": 0,
