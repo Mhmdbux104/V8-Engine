@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6eaedfe4_a533c94c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2202,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-07-04T08:57:07Z",
+      "side": 1,
+      "message": "nit: I think it would be better to move this DCHECK one line up, right after the assignment of {native_context_}.",
+      "revId": "e1177ae4e384843bd74fb8c2f6ef586794aa41b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
