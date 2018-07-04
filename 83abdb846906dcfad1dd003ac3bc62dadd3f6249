@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "d86693ed_a2261213",
+        "filename": "src/snapshot/default-serializer-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-04T10:52:12Z",
+      "side": 1,
+      "message": "Ah I see, \u0027target\u0027 didn\u0027t have that connotation for me at all. In this context the name makes sense though.. Perhaps a comment would help?",
+      "parentUuid": "6ebb5493_8821c39e",
+      "revId": "83abdb846906dcfad1dd003ac3bc62dadd3f6249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3b56197_f34d9d38",
         "filename": "src/snapshot/default-serializer-allocator.cc",
         "patchSetId": 5
@@ -86,6 +104,24 @@
       "revId": "83abdb846906dcfad1dd003ac3bc62dadd3f6249",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2a75338_e8a620fb",
+        "filename": "src/snapshot/default-serializer-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-04T10:52:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a58b01a0_79ba71b8",
+      "revId": "83abdb846906dcfad1dd003ac3bc62dadd3f6249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -124,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "ca9346ab_bf1fd128",
+        "filename": "src/snapshot/default-serializer-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-04T10:52:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a4dee7cc_3adeacb7",
+      "revId": "83abdb846906dcfad1dd003ac3bc62dadd3f6249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bd2e089_69fa9b27",
         "filename": "src/snapshot/default-serializer-allocator.cc",
         "patchSetId": 5
@@ -153,6 +207,24 @@
       "side": 1,
       "message": "Again, this is not possible.\n\nPreviously, we can be sure that every object must fit into the page (otherwise they would have been allocated to the LO_SPACE). Now, objects that are smaller than the target chunk size can be put into a chunk that stays within the target size. There are objects though that are already larger than the target chunk size on their own, but still smaller than the page size.",
       "parentUuid": "5bd2e089_69fa9b27",
+      "revId": "83abdb846906dcfad1dd003ac3bc62dadd3f6249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d47eace_ecf37507",
+        "filename": "src/snapshot/default-serializer-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-04T10:52:12Z",
+      "side": 1,
+      "message": "Ack, thanks. I think a comment for \u0027TargetChunkSize\u0027 would make this a bit clearer :)",
+      "parentUuid": "6706495e_c93f019b",
       "revId": "83abdb846906dcfad1dd003ac3bc62dadd3f6249",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
