@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <algorithm>
+
 #include "src/torque/implementation-visitor.h"
 #include "src/torque/parameter-difference.h"
 
