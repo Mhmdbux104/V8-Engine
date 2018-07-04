@@ -22,6 +22,30 @@
       "revId": "6887cf3130669cde90411909afc6b184238579b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b423b617_db7acb50",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-07-04T12:50:11Z",
+      "side": 1,
+      "message": "Interesting point. My take is that this is just declaring a way of accessing common objects and doesn\u0027t really do anything to manipulate the heap itself. Also in the future the read-only roots won\u0027t necessarily be part of the V8 heap at all since they\u0027ll be embedded in the binary.\n\nI\u0027m open to moving it to heap/ if people feel it\u0027s misplaced at the top-level.",
+      "parentUuid": "d6d02c8e_0efe0d6a",
+      "range": {
+        "startLine": 632,
+        "startChar": 25,
+        "endLine": 632,
+        "endChar": 38
+      },
+      "revId": "6887cf3130669cde90411909afc6b184238579b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
