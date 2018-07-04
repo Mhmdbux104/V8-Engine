@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "168fbd1b_e3e5b6a6",
+        "filename": "src/async-hooks-wrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-07-04T14:58:32Z",
+      "side": 1,
+      "message": "Not part of this CL, but at some point we should move everything that belongs to d8 into its own folder. It\u0027s not obvious that this file is only used for d8.",
+      "range": {
+        "startLine": 5,
+        "startChar": 14,
+        "endLine": 5,
+        "endChar": 35
+      },
+      "revId": "6af173ec2841302a8e9126322377d23edd598602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
