@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "fb23342b_e6e7e231",
+        "filename": "include/v8.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 6509,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2018-07-04T04:46:40Z",
+      "side": 1,
+      "message": "it seems like there\u0027s already v8::StackTrace and v8::StackFrame? i suppose i should try to use those here instead?",
+      "parentUuid": "9dec6c2e_ab5e6354",
+      "revId": "0f1694616d485fae47d0b2ef10c11edc107591d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dea5cf05_28916c06",
         "filename": "src/isolate.cc",
         "patchSetId": 9
