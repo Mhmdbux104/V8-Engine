@@ -70,6 +70,52 @@
     },
     {
       "key": {
+        "uuid": "78df0bd7_0d93e2c7",
+        "filename": "src/js/intl.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-04T22:51:39Z",
+      "side": 1,
+      "message": "I guess you have to keep this for now because it\u0027s used for\ntoLocaleString() at \n\nhttps://cs.chromium.org/chromium/src/v8/src/js/intl.js?rcl\u003d0f8873e863140ce0aaaa9b9c707a5f013dfa1e3a\u0026l\u003d2150",
+      "range": {
+        "startLine": 1457,
+        "startChar": 0,
+        "endLine": 1458,
+        "endChar": 0
+      },
+      "revId": "b7716df6db45adb00418d176c192a321542f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c48e040_4965e9bb",
+        "filename": "src/js/intl.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-04T22:51:39Z",
+      "side": 1,
+      "message": "%InternalNumberFormat also converts to NUMBER. So, I guess we don\u0027t need this. \nNegative 0 -\u003e positive 0 is done elsewhere in C++, isn\u0027t it?",
+      "range": {
+        "startLine": 1459,
+        "startChar": 2,
+        "endLine": 1459,
+        "endChar": 36
+      },
+      "revId": "b7716df6db45adb00418d176c192a321542f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a2b49a4_7bbf3cdf",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 4
