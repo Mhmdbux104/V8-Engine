@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ce6e2f4_713b58e5",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-04T08:03:43Z",
+      "side": 1,
+      "message": "Hmm ok. So we also have to regularly bump this now...",
+      "range": {
+        "startLine": 579,
+        "startChar": 27,
+        "endLine": 579,
+        "endChar": 40
+      },
+      "revId": "50412a4b233e2beded98220b73ab5f5a98e1dbf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62eb2f17_166b7a46",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-04T08:03:43Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 1642,
+        "startChar": 12,
+        "endLine": 1642,
+        "endChar": 22
+      },
+      "revId": "50412a4b233e2beded98220b73ab5f5a98e1dbf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
