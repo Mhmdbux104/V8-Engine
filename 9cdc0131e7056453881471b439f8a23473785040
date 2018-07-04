@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3cc9abbc_84962b23",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3401,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-07-04T09:02:01Z",
+      "side": 1,
+      "message": "Done. I left a todo for the NewLargeObject space to add a heap growing strategy there.",
+      "parentUuid": "f206bc27_0c6d758f",
+      "range": {
+        "startLine": 3400,
+        "startChar": 7,
+        "endLine": 3401,
+        "endChar": 58
+      },
+      "revId": "9cdc0131e7056453881471b439f8a23473785040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "210dcb8f_2621a80e",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-07-03T13:33:28Z",
       "side": 1,
       "message": "Do we need this for young generation?",
+      "range": {
+        "startLine": 3428,
+        "startChar": 2,
+        "endLine": 3430,
+        "endChar": 48
+      },
+      "revId": "9cdc0131e7056453881471b439f8a23473785040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ed4d63d_45ff10f1",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3430,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-07-04T09:02:01Z",
+      "side": 1,
+      "message": "Not sure, I kept it to be more conservative but we can remove it. The current growing strategy is based on the old generation so it may make more sense to only call it for old generation allocations.",
+      "parentUuid": "210dcb8f_2621a80e",
       "range": {
         "startLine": 3428,
         "startChar": 2,
@@ -68,6 +116,30 @@
       "revId": "9cdc0131e7056453881471b439f8a23473785040",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cae16d89_45b2047a",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-07-04T09:02:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3aa35b9_e5404390",
+      "range": {
+        "startLine": 423,
+        "startChar": 7,
+        "endLine": 423,
+        "endChar": 27
+      },
+      "revId": "9cdc0131e7056453881471b439f8a23473785040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
