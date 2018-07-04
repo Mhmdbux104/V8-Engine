@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c70e947_064f8f4a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-04T15:34:06Z",
+      "side": 1,
+      "message": "As discussed offline, please use the list of ephemerons here.",
+      "range": {
+        "startLine": 1639,
+        "startChar": 0,
+        "endLine": 1639,
+        "endChar": 54
+      },
+      "revId": "96dbfada788167463f6bc3ea26e0e39ae7429d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
