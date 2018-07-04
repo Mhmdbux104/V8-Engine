@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc5ecc6a_6d198a92",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-04T20:03:34Z",
+      "side": 1,
+      "message": "How about:\nstd::string result \u003d \"(*\" + value() + \")\";\nif (!type()-\u003eIsConstexpr()) result +\u003d \".value()\";\nreturn result;",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 66
+      },
+      "revId": "452d26d0ab81bd36bf3f00ba7a3612527d014745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce615b2d_8ec60c57",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-04T20:03:34Z",
+      "side": 1,
+      "message": "nit: This can be written    \nVisitResult{value-\u003etype(), value-\u003evalue(), value}\nor\nVisitResult(value-\u003etype(), value-\u003evalue(), value).",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 62
+      },
+      "revId": "452d26d0ab81bd36bf3f00ba7a3612527d014745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af18d459_04f9cad5",
+        "filename": "src/torque/types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-04T20:03:34Z",
+      "side": 1,
+      "message": "Could this be\nvalue_(declarable-\u003evalue())\n? Then we could drop the second argument from this constructor, saving a lot of repetition at the callsites.",
+      "range": {
+        "startLine": 300,
+        "startChar": 21,
+        "endLine": 300,
+        "endChar": 34
+      },
+      "revId": "452d26d0ab81bd36bf3f00ba7a3612527d014745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
