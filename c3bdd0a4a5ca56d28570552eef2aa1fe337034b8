@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4039739d_3fcfa24a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6772,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-04T12:34:03Z",
+      "side": 1,
+      "message": "Could you put this into a separate function?",
+      "range": {
+        "startLine": 6762,
+        "startChar": 0,
+        "endLine": 6772,
+        "endChar": 5
+      },
+      "revId": "c3bdd0a4a5ca56d28570552eef2aa1fe337034b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
