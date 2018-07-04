@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6d02c8e_0efe0d6a",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-04T12:36:38Z",
+      "side": 1,
+      "message": "A complete side track comment (not about this CL): would roots.h belong to heap? Is it not in heap/ so that it can be included from the outside? (Maybe we need to relax the rule that only heap/heap.h can be included, if the other alternative is to have heap stuff in src/ ?)",
+      "range": {
+        "startLine": 632,
+        "startChar": 25,
+        "endLine": 632,
+        "endChar": 38
+      },
+      "revId": "6887cf3130669cde90411909afc6b184238579b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
