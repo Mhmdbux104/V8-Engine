@@ -16,6 +16,91 @@
       "revId": "b7716df6db45adb00418d176c192a321542f2424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e80d464e_7a437b1d",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-04T14:55:37Z",
+      "side": 1,
+      "message": "invert the condition and do an early return.",
+      "revId": "b7716df6db45adb00418d176c192a321542f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "764c9ac9_6d602634",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-04T14:55:37Z",
+      "side": 1,
+      "message": "How are you sure you have an embedder field available?",
+      "revId": "b7716df6db45adb00418d176c192a321542f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81a76a67_ea0ea59e",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-04T14:55:37Z",
+      "side": 1,
+      "message": "Smi::kZero",
+      "revId": "b7716df6db45adb00418d176c192a321542f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a2b49a4_7bbf3cdf",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-04T14:55:37Z",
+      "side": 1,
+      "message": "From what I see {value} is always a number, so you can change its type directly to double avoiding the unnecessary handle.",
+      "revId": "b7716df6db45adb00418d176c192a321542f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6efff2ec_34b82671",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-04T14:55:37Z",
+      "side": 1,
+      "message": "Please use the new field declaration (see JSFunction)",
+      "revId": "b7716df6db45adb00418d176c192a321542f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
