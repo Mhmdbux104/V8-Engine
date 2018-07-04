@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72fb2d7e_0236ac8a",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-04T07:24:29Z",
+      "side": 1,
+      "message": "FYI hablich: Maybe we need to update the \"how to branch\" docu about how we need to update the infra branches. Because now we need to change these lines.",
+      "range": {
+        "startLine": 187,
+        "startChar": 11,
+        "endLine": 187,
+        "endChar": 25
+      },
+      "revId": "dd13f3df4d5ed86c32c55865d686e3d2e3908ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2701250b_4ff272c6",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-04T07:24:29Z",
+      "side": 1,
+      "message": "Should be branch-heads. Also below.",
+      "range": {
+        "startLine": 187,
+        "startChar": 16,
+        "endLine": 187,
+        "endChar": 21
+      },
+      "revId": "dd13f3df4d5ed86c32c55865d686e3d2e3908ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
