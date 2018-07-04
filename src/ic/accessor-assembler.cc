@@ -526,7 +526,8 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
       BIND(&if_unique_name);
       exit_point->ReturnCallStub(
           Builtins::CallableFor(isolate(), Builtins::kProxyGetProperty),
-          p->context, holder, var_unique.value(), p->receiver);
+          p->context, holder, var_unique.value(), p->receiver,
+          SmiConstant(static_cast<int>(on_nonexistent)));
 
       BIND(&if_index);
       // TODO(mslekova): introduce TryToName that doesn't try to compute
@@ -534,13 +535,19 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
       Goto(&to_name_failed);
 
       BIND(&to_name_failed);
-      exit_point->ReturnCallRuntime(Runtime::kGetPropertyWithReceiver,
-                                    p->context, holder, p->name, p->receiver);
+      CSA_ASSERT(this,
+                 SmiNotEqual(SmiConstant(static_cast<int>(on_nonexistent)),
+                             SmiConstant(static_cast<int>(
+                                 OnNonExistent::kThrowReferenceError))));
+      exit_point->ReturnCallRuntime(
+          Runtime::kGetPropertyWithReceiver, p->context, holder, p->name,
+          p->receiver, SmiConstant(static_cast<int>(on_nonexistent)));
 
     } else {
       exit_point->ReturnCallStub(
           Builtins::CallableFor(isolate(), Builtins::kProxyGetProperty),
-          p->context, holder, p->name, p->receiver);
+          p->context, holder, p->name, p->receiver,
+          SmiConstant(static_cast<int>(on_nonexistent)));
     }
   }
 
@@ -2196,7 +2203,8 @@ void AccessorAssembler::GenericPropertyLoad(Node* receiver, Node* receiver_map,
     direct_exit.ReturnCallStub(
         Builtins::CallableFor(isolate(), Builtins::kProxyGetProperty),
         p->context, receiver /*holder is the same as receiver*/, p->name,
-        receiver);
+        receiver,
+        SmiConstant(static_cast<int>(OnNonExistent::kReturnUndefined)));
   }
 }
 
