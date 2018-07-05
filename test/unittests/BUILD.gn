@@ -183,6 +183,7 @@ v8_source_set("unittests_sources") {
     "object-unittest.cc",
     "parser/ast-value-unittest.cc",
     "parser/preparser-unittest.cc",
+    "region-allocator-unittest.cc",
     "register-configuration-unittest.cc",
     "run-all-unittests.cc",
     "source-position-table-unittest.cc",
