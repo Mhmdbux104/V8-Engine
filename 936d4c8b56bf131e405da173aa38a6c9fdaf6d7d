@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e75f2b36_ad7f214f",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-05T18:57:43Z",
+      "side": 1,
+      "message": "Do you know the compile performance of the bots? Is it comparable to the buildbot version? Or does it suffer from cold caches due to increased pool size?",
+      "range": {
+        "startLine": 1410,
+        "startChar": 2,
+        "endLine": 1410,
+        "endChar": 25
+      },
+      "revId": "936d4c8b56bf131e405da173aa38a6c9fdaf6d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
