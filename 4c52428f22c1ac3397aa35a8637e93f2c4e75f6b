@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51dbabfc_ea04c0d1",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-07-05T13:27:06Z",
+      "side": 1,
+      "message": "Would it make sense to also move outer_scope_info in here? I know it\u0027s already overlapping with something else and won\u0027t save anything; but it\u0027s only there for uncompiled functions. Afterwards we have scope_info that points to outer_scope_info as well (plus I don\u0027t think we read it anymore?)",
+      "revId": "4c52428f22c1ac3397aa35a8637e93f2c4e75f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
