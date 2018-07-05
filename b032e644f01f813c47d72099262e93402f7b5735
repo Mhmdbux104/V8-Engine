@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "be865de7_56d8c0ce",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-05T11:09:02Z",
+      "side": 1,
+      "message": "I\u0027d also prefer to have the function name here tell clearly that it\u0027s about clearing the preparsedscopedata...",
+      "parentUuid": "45919de7_6eef1b06",
+      "range": {
+        "startLine": 1067,
+        "startChar": 26,
+        "endLine": 1067,
+        "endChar": 39
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e8f70309_238904d0",
         "filename": "src/objects.cc",
         "patchSetId": 5
@@ -129,6 +153,29 @@
         "startChar": 4,
         "endLine": 14067,
         "endChar": 36
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba5d4b29_2e33b028",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-05T11:09:02Z",
+      "side": 1,
+      "message": "Why no kNoSourcePosition here? (And below)",
+      "range": {
+        "startLine": 257,
+        "startChar": 4,
+        "endLine": 257,
+        "endChar": 13
       },
       "revId": "b032e644f01f813c47d72099262e93402f7b5735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -253,6 +300,53 @@
     },
     {
       "key": {
+        "uuid": "09c5c6ea_a9300f04",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-05T11:09:02Z",
+      "side": 1,
+      "message": "NewUncompiledDataWithoutScope call below...",
+      "parentUuid": "3acb054e_dca92b4f",
+      "range": {
+        "startLine": 689,
+        "startChar": 3,
+        "endLine": 689,
+        "endChar": 9
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e78875a_3c8f4596",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-05T11:09:02Z",
+      "side": 1,
+      "message": "(Not related to this CL since you\u0027re not changing this, but I\u0027m commenting on it anyway :) )\n\nI have problems understanding this name... what does FlushCompiled mean?\n\nReading the comment, the \"Flush\" here means \"clear\" or \"discard\", right? But but... \"Flush\" in the context of I/O means that you move the data forward and clear it, not that you just clear it. Would it make sense to rename this to \"ClearCompiled\" or \"DiscardCompiled\" or such?\n\n(This would also solve the clear vs flush naming comment from rmcilroy)",
+      "range": {
+        "startLine": 690,
+        "startChar": 25,
+        "endLine": 690,
+        "endChar": 38
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ce51839_6fbff98a",
         "filename": "src/objects/shared-function-info.h",
         "patchSetId": 5
@@ -316,6 +410,53 @@
         "startChar": 6,
         "endLine": 74,
         "endChar": 29
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "095146cc_b434db2b",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-05T11:09:02Z",
+      "side": 1,
+      "message": "Yeah, I was thinking the same, since here \"Scope\" could be misunderstood to refer to the \"Scope\" object somehow. (Even though it ofc can\u0027t refer to that particular object, but it\u0027s unclear what \"Scope\" here means, e.g., if it has anything to do with ScopeInfo.)\n\nCan you add a comment explaining when we use UncompiledDataWithoutScope and when UncompiledDataWithScope? Do we use UncompiledDataWithoutScope only for leaf functions, or do we also used it when we have the bailout case? If the former is true, then it could be UncompiledLeafFunctionData and the other one UncompiledFunctionData. (Fearing that it\u0027s not this simple...)\n\nThe names are getting long, but strictly speaking \"Uncompiled\" -\u003e \"UncompiledFunction\" would be correct.. but I don\u0027t insist calling it UncompiledFunctionDataWithPreparsedScopeData. :P",
+      "parentUuid": "e7378e4d_22f6489e",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 29
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8382c520_4cf4f01d",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-05T11:09:02Z",
+      "side": 1,
+      "message": "Hmm... I actually had these as CHECKS for a reason (an overzealous reason maybe but a reason anyway :) ), I\u0027d rather get crash reports when the data doesn\u0027t match what we expect than to silently fail. As we add new language features, it\u0027s plausible that the data producing / consuming gets out of sync!\n\nIs there any way to keep some parts of these sanity checks in release mode too?",
+      "range": {
+        "startLine": 566,
+        "startChar": 2,
+        "endLine": 566,
+        "endChar": 10
       },
       "revId": "b032e644f01f813c47d72099262e93402f7b5735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

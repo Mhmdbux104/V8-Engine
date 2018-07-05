@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67b35e7e_5a57a374",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-05T11:09:02Z",
+      "side": 0,
+      "message": "Umm. I\u0027m surprised by this code :) It\u0027s a bit indirect to reason that the function is compiled if the data is *not* something. Can we check instead that the data *is* something?",
+      "range": {
+        "startLine": 390,
+        "startChar": 9,
+        "endLine": 390,
+        "endChar": 39
+      },
+      "revId": "23e021a87a09f66bbd7194457d20bf23b835eb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
