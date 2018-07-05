@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8726d407_abce2a96",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-05T11:37:49Z",
+      "side": 1,
+      "message": "Hm, can\u0027t you just create the {NativeModule}, and then call the new {New} method?",
+      "revId": "429b4c095f60b71048308cc98df4a3ce21220eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14832c2d_56303dd6",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-05T11:37:49Z",
+      "side": 1,
+      "message": "I think one line of comment per {New} method helps to understand which is used when.",
+      "revId": "429b4c095f60b71048308cc98df4a3ce21220eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
