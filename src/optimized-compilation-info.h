@@ -290,7 +290,7 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
 
   AbstractCode::Kind code_kind_;
   uint32_t stub_key_;
-  int32_t builtin_index_;
+  int32_t builtin_index_ = kInvalidBuiltinFunctionId;
 
   Handle<SharedFunctionInfo> shared_info_;
 
