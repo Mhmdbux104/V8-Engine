@@ -743,6 +743,30 @@
       "revId": "b032e644f01f813c47d72099262e93402f7b5735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7e90c38_59d81dfb",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-05T12:53:38Z",
+      "side": 1,
+      "message": "As discussed online, agreed to:\n1) split this into a separate CL\n2) keep the function start position check, get rid of the rest",
+      "parentUuid": "2b566777_8e09df6f",
+      "range": {
+        "startLine": 566,
+        "startChar": 2,
+        "endLine": 566,
+        "endChar": 10
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
