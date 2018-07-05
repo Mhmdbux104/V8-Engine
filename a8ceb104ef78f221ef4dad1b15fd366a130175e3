@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c085c8ae_f413e518",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1853,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-05T09:03:23Z",
+      "side": 1,
+      "message": "nit: Don\u0027t we need to call {LiftoffAssembler::AbortCompilation} here now to make sure we are not leaking memory?",
+      "range": {
+        "startLine": 1853,
+        "startChar": 11,
+        "endLine": 1853,
+        "endChar": 16
+      },
+      "revId": "a8ceb104ef78f221ef4dad1b15fd366a130175e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cf81d16_ada1a0e5",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1855,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-05T09:03:23Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 1855,
+        "startChar": 31,
+        "endLine": 1855,
+        "endChar": 36
+      },
+      "revId": "a8ceb104ef78f221ef4dad1b15fd366a130175e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
