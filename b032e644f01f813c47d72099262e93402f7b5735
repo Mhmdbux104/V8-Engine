@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66762b3a_ae5e77d9",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-05T10:05:51Z",
+      "side": 1,
+      "message": "It seems strange to use FlushCompiled to clear the PreParsedScopeData. How about just keeping ClearPreParsedScopeData with some DCHECK to ensure there isn\u0027t compiled code?",
+      "range": {
+        "startLine": 1067,
+        "startChar": 26,
+        "endLine": 1067,
+        "endChar": 39
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8f70309_238904d0",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3440,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-05T10:05:51Z",
+      "side": 1,
+      "message": "print scope pointer too?",
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bca8060b_eb6d5768",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 13734,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-05T10:05:51Z",
+      "side": 1,
+      "message": "ditto re ClearPreParsedScopeData",
+      "range": {
+        "startLine": 13734,
+        "startChar": 24,
+        "endLine": 13734,
+        "endChar": 37
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbd314b0_d669f857",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 14067,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-05T10:05:51Z",
+      "side": 1,
+      "message": "I\u0027d prefer this to be somewhat more explicit - i.e., via a parameter passed by the caller which is going to be creating the function literal.",
+      "range": {
+        "startLine": 14067,
+        "startChar": 4,
+        "endLine": 14067,
+        "endChar": 36
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80dfacf1_8e131347",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-05T10:05:51Z",
+      "side": 1,
+      "message": "nit - any reason to make this static?",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 9
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a91c7c67_953154d0",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-05T10:05:51Z",
+      "side": 1,
+      "message": "I\u0027m not sure you can just replace the map, you would also need to replace the pointer to the PreparsedScope data with a filler object to keep the heap correct. I\"m not sure it\u0027s worth it given presumably this only happens for liveedit?",
+      "range": {
+        "startLine": 295,
+        "startChar": 4,
+        "endLine": 295,
+        "endChar": 43
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3acb054e_dca92b4f",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-05T10:05:51Z",
+      "side": 1,
+      "message": "nit - any reason for this to be static?",
+      "range": {
+        "startLine": 689,
+        "startChar": 3,
+        "endLine": 689,
+        "endChar": 9
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ce51839_6fbff98a",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-05T10:05:51Z",
+      "side": 1,
+      "message": "Can these be moved to UncompiledDataWithoutScope since UncompiledData is just an abstract base class that should never be instanciated itself.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 62
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7378e4d_22f6489e",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-05T10:05:51Z",
+      "side": 1,
+      "message": "As discussed, I think we should have something like UncompiledDataWithPreparsedScope to make it clear this specifies whether we have preparsed scope data, not whether the function actually requires scope data or not.",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 29
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
