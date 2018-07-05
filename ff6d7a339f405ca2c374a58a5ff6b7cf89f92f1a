@@ -22,6 +22,30 @@
       "revId": "ff6d7a339f405ca2c374a58a5ff6b7cf89f92f1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d467d3e_1dcf7809",
+        "filename": "src/wasm/baseline/liftoff-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-05T14:29:57Z",
+      "side": 1,
+      "message": "In fact, all of the includes can be removed :)\nWe just need three forward declarations.",
+      "parentUuid": "2662a0e0_4331e05a",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "ff6d7a339f405ca2c374a58a5ff6b7cf89f92f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
