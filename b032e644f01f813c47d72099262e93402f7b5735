@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "66fcfa1a_83058ece",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-05T10:15:07Z",
+      "side": 1,
+      "message": "The reason is that FlushCompiled has logic to allocate a new UncompiledDataWithoutScope to replace the old one.\n\nThat said, I did want to implement trimming of UncompiledDataWithScope to UncompiledDataWithoutScope, so this might be the right place to do it.",
+      "parentUuid": "66762b3a_ae5e77d9",
+      "range": {
+        "startLine": 1067,
+        "startChar": 26,
+        "endLine": 1067,
+        "endChar": 39
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e8f70309_238904d0",
         "filename": "src/objects.cc",
         "patchSetId": 5
@@ -111,6 +135,30 @@
     },
     {
       "key": {
+        "uuid": "93d60a46_f23d9471",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-05T10:15:07Z",
+      "side": 1,
+      "message": "Yes, the allocation below.",
+      "parentUuid": "80dfacf1_8e131347",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 9
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a91c7c67_953154d0",
         "filename": "src/objects/shared-function-info-inl.h",
         "patchSetId": 5
@@ -122,6 +170,30 @@
       "writtenOn": "2018-07-05T10:05:51Z",
       "side": 1,
       "message": "I\u0027m not sure you can just replace the map, you would also need to replace the pointer to the PreparsedScope data with a filler object to keep the heap correct. I\"m not sure it\u0027s worth it given presumably this only happens for liveedit?",
+      "range": {
+        "startLine": 295,
+        "startChar": 4,
+        "endLine": 295,
+        "endChar": 43
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a8fcb28_7b1c8241",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-05T10:15:07Z",
+      "side": 1,
+      "message": "I can replace the map and resize the object -- it\u0027s only really worth it to avoid the allocation and thus allow this to be a non-static, non-Handle method.",
+      "parentUuid": "a91c7c67_953154d0",
       "range": {
         "startLine": 295,
         "startChar": 4,
@@ -168,6 +240,30 @@
       "writtenOn": "2018-07-05T10:05:51Z",
       "side": 1,
       "message": "Can these be moved to UncompiledDataWithoutScope since UncompiledData is just an abstract base class that should never be instanciated itself.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 62
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "add735ce_a85ee912",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-05T10:15:07Z",
+      "side": 1,
+      "message": "They are here so that both UncompiledDataWithScope and UncompiledDataWithoutScope have start and end positions, otherwise I\u0027d have to duplicate these fields -- plus if I want to be able to trim UDWithScope to UDWithoutScope, the fields need to match up.",
+      "parentUuid": "2ce51839_6fbff98a",
       "range": {
         "startLine": 46,
         "startChar": 0,
