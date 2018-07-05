@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "45919de7_6eef1b06",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-05T10:32:13Z",
+      "side": 1,
+      "message": "Right, but FlushCompiled could call ClearPreParsedScopeData itself and so both could perform this logic.",
+      "parentUuid": "66fcfa1a_83058ece",
+      "range": {
+        "startLine": 1067,
+        "startChar": 26,
+        "endLine": 1067,
+        "endChar": 39
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e8f70309_238904d0",
         "filename": "src/objects.cc",
         "patchSetId": 5
