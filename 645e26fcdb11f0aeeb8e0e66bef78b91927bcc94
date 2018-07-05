@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bcec8ff_2372fc04",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-05T11:56:39Z",
+      "side": 1,
+      "message": "This is now out of date",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 181,
+        "endChar": 53
+      },
+      "revId": "645e26fcdb11f0aeeb8e0e66bef78b91927bcc94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
