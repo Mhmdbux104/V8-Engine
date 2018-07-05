@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "64333da8_b6a8a1d5",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7019,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-07-05T16:48:09Z",
+      "side": 1,
+      "message": "Virtual, done. Regarding the name, using Heap in the name implies that an Embedder has a heap. Does this make sense?",
+      "parentUuid": "6b415e61_acf7ac1b",
+      "range": {
+        "startLine": 7019,
+        "startChar": 9,
+        "endLine": 7019,
+        "endChar": 23
+      },
+      "revId": "39f7ea4b801507470a839a12dcefe2233ae42659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "37d890df_9f17de93",
         "filename": "include/v8.h",
         "patchSetId": 3
