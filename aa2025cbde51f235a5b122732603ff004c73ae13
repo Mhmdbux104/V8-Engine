@@ -34,6 +34,24 @@
       "revId": "aa2025cbde51f235a5b122732603ff004c73ae13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "237cb2bf_1a09ff8e",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 18036,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-07-05T08:44:31Z",
+      "side": 1,
+      "message": "Leaving the information here as well: The promise is still rejected, but the user doesn\u0027t get any signal that the call to resolve was silently ignored.",
+      "parentUuid": "57153d89_f1b59cc6",
+      "revId": "aa2025cbde51f235a5b122732603ff004c73ae13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
