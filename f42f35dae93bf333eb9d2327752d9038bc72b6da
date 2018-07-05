@@ -46,6 +46,30 @@
       "revId": "f42f35dae93bf333eb9d2327752d9038bc72b6da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8acf2133_4b362b51",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-05T11:11:39Z",
+      "side": 1,
+      "message": "Cool. I like removing this include _a lot_. Thanks!",
+      "parentUuid": "4f94cf74_2de1a3b5",
+      "range": {
+        "startLine": 321,
+        "startChar": 6,
+        "endLine": 321,
+        "endChar": 27
+      },
+      "revId": "f42f35dae93bf333eb9d2327752d9038bc72b6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
