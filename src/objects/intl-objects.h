@@ -206,6 +206,13 @@ class Intl {
       Handle<JSFunction> constructor, Intl::Type type,
       Handle<String> method_name /* TODO(gsathya): Make this char const* */,
       bool check_legacy_constructor = false);
+
+  // Returns an InternalArray where all locales are canonicalized and
+  // duplicates removed.
+  //
+  // Throws on locales that are not well formed BCP47 tags.
+  static MaybeHandle<Object> CanonicalizeLocaleList(Isolate* isolate,
+                                                    Handle<Object> locales);
 };
 
 }  // namespace internal

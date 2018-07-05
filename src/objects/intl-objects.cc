@@ -1237,5 +1237,19 @@ MaybeHandle<JSReceiver> Intl::UnwrapReceiver(Isolate* isolate,
   return Handle<JSReceiver>::cast(new_receiver);
 }
 
+// TODO(bstell): Port this to C++ instead of calling out to JS.
+MaybeHandle<Object> Intl::CanonicalizeLocaleList(Isolate* isolate,
+                                                 Handle<Object> locales) {
+  Handle<JSFunction> canonicalize_locale_list =
+      handle(isolate->context()->native_context()->canonicalize_locale_list(),
+             isolate);
+  Handle<Object> canonicalized_locales;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, canonicalized_locales,
+      Execution::Call(isolate, canonicalize_locale_list, locales, 0, nullptr),
+      Object);
+  return canonicalized_locales;
+}
+
 }  // namespace internal
 }  // namespace v8

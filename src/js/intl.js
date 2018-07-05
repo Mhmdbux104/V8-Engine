@@ -834,6 +834,10 @@ function canonicalizeLocaleList(locales) {
   return seen;
 }
 
+%InstallToContext([
+  "canonicalize_locale_list", canonicalizeLocaleList
+]);
+
 function initializeLocaleList(locales) {
   return freezeArray(canonicalizeLocaleList(locales));
 }
