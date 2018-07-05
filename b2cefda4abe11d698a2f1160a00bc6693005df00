@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cee14a7d_a2037dcd",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-07-05T08:54:47Z",
+      "side": 1,
+      "message": "I wonder if we would save significant binary size if we only had one runtime function that takes an additional param.",
+      "range": {
+        "startLine": 393,
+        "startChar": 4,
+        "endLine": 394,
+        "endChar": 38
+      },
+      "revId": "b2cefda4abe11d698a2f1160a00bc6693005df00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
