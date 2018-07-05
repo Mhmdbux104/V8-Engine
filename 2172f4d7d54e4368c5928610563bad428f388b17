@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5d043ec_fa31e0b4",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-05T15:58:14Z",
+      "side": 1,
+      "message": "let\u0027s stick with full names: len \u003d\u003e length, here and below",
+      "revId": "2172f4d7d54e4368c5928610563bad428f388b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca199a24_1df8deee",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-05T15:58:14Z",
+      "side": 1,
+      "message": "you can use NumberToString directly here since you\u0027re sure new_length is a number.",
+      "revId": "2172f4d7d54e4368c5928610563bad428f388b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
