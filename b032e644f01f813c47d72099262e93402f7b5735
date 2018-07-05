@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "a96c4f7d_523e5dd9",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-05T12:40:15Z",
+      "side": 1,
+      "message": "Making FlushCompiled call ClearPreParsedScopeData makes this much neater, done",
+      "parentUuid": "be865de7_56d8c0ce",
+      "range": {
+        "startLine": 1067,
+        "startChar": 26,
+        "endLine": 1067,
+        "endChar": 39
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8f70309_238904d0",
         "filename": "src/objects.cc",
         "patchSetId": 5
@@ -111,6 +135,24 @@
       "revId": "b032e644f01f813c47d72099262e93402f7b5735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19a07a9c_e486f6fb",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3440,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-05T12:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8f70309_238904d0",
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -137,6 +179,30 @@
     },
     {
       "key": {
+        "uuid": "42f107ed_b38310b5",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 13734,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-05T12:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bca8060b_eb6d5768",
+      "range": {
+        "startLine": 13734,
+        "startChar": 24,
+        "endLine": 13734,
+        "endChar": 37
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cbd314b0_d669f857",
         "filename": "src/objects.cc",
         "patchSetId": 5
@@ -160,6 +226,30 @@
     },
     {
       "key": {
+        "uuid": "27cbc7a2_787bc96b",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 14067,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-05T12:40:15Z",
+      "side": 1,
+      "message": "Hm, I\u0027d like that too but I think I have to punt on it -- this is called by Compiler::GetSharedFunctionInfo which doesn\u0027t necessarily know if it\u0027s getting it for an eager compilation or not. Ideally we\u0027d have two sources of SFI creation (top level and nested in the bytecode generator), which would also allow us to get rid of function_literal_id (which is used by Compiler::GetSharedFunctionInfo), but that\u0027s a while away.\n\nAdded a TODO instead.",
+      "parentUuid": "cbd314b0_d669f857",
+      "range": {
+        "startLine": 14067,
+        "startChar": 4,
+        "endLine": 14067,
+        "endChar": 36
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba5d4b29_2e33b028",
         "filename": "src/objects/shared-function-info-inl.h",
         "patchSetId": 5
@@ -180,6 +270,30 @@
       "revId": "b032e644f01f813c47d72099262e93402f7b5735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3c08ff1_95a34105",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-05T12:40:15Z",
+      "side": 1,
+      "message": "That\u0027s what I had originally, but seems we expect builtins to have position 0 ¯\\_(ツ)_/¯",
+      "parentUuid": "ba5d4b29_2e33b028",
+      "range": {
+        "startLine": 257,
+        "startChar": 4,
+        "endLine": 257,
+        "endChar": 13
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -230,6 +344,30 @@
     },
     {
       "key": {
+        "uuid": "b2e933c3_4467a71f",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-05T12:40:15Z",
+      "side": 1,
+      "message": "But I got rid of it :)",
+      "parentUuid": "93d60a46_f23d9471",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 9
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a91c7c67_953154d0",
         "filename": "src/objects/shared-function-info-inl.h",
         "patchSetId": 5
@@ -274,6 +412,30 @@
       "revId": "b032e644f01f813c47d72099262e93402f7b5735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0546b10_44267d35",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-05T12:40:15Z",
+      "side": 1,
+      "message": "Done, via ClearParsedScopeData.",
+      "parentUuid": "6a8fcb28_7b1c8241",
+      "range": {
+        "startLine": 295,
+        "startChar": 4,
+        "endLine": 295,
+        "endChar": 43
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -324,6 +486,30 @@
     },
     {
       "key": {
+        "uuid": "d3b5ca0d_2c8b9695",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-05T12:40:15Z",
+      "side": 1,
+      "message": "Right, exactly.",
+      "parentUuid": "09c5c6ea_a9300f04",
+      "range": {
+        "startLine": 689,
+        "startChar": 3,
+        "endLine": 689,
+        "endChar": 9
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e78875a_3c8f4596",
         "filename": "src/objects/shared-function-info-inl.h",
         "patchSetId": 5
@@ -344,6 +530,30 @@
       "revId": "b032e644f01f813c47d72099262e93402f7b5735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72af337f_85ec0d53",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-05T12:40:15Z",
+      "side": 1,
+      "message": "Good point about I/O flush, I\u0027m happy to rename to DiscardCompiled.",
+      "parentUuid": "5e78875a_3c8f4596",
+      "range": {
+        "startLine": 690,
+        "startChar": 25,
+        "endLine": 690,
+        "endChar": 38
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -394,6 +604,30 @@
     },
     {
       "key": {
+        "uuid": "3230d457_b6432a1f",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-05T12:40:15Z",
+      "side": 1,
+      "message": "See trimming code in ClearPreParsedScopeData",
+      "parentUuid": "add735ce_a85ee912",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 62
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7378e4d_22f6489e",
         "filename": "src/objects/shared-function-info.h",
         "patchSetId": 5
@@ -441,6 +675,30 @@
     },
     {
       "key": {
+        "uuid": "a9de46b6_37441093",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-05T12:40:15Z",
+      "side": 1,
+      "message": "I\u0027ve renamed to UncompiledDataWith[out]PreParsedScope -- \"Leaf\" wasn\u0027t quite right sadly.",
+      "parentUuid": "095146cc_b434db2b",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 29
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8382c520_4cf4f01d",
         "filename": "src/parsing/preparsed-scope-data.cc",
         "patchSetId": 5
@@ -452,6 +710,30 @@
       "writtenOn": "2018-07-05T11:09:02Z",
       "side": 1,
       "message": "Hmm... I actually had these as CHECKS for a reason (an overzealous reason maybe but a reason anyway :) ), I\u0027d rather get crash reports when the data doesn\u0027t match what we expect than to silently fail. As we add new language features, it\u0027s plausible that the data producing / consuming gets out of sync!\n\nIs there any way to keep some parts of these sanity checks in release mode too?",
+      "range": {
+        "startLine": 566,
+        "startChar": 2,
+        "endLine": 566,
+        "endChar": 10
+      },
+      "revId": "b032e644f01f813c47d72099262e93402f7b5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b566777_8e09df6f",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-05T12:40:15Z",
+      "side": 1,
+      "message": "We can if you feel strongly about them, but they\u0027re reasonably expensive from a memory standpoint. Given that skippable *function* data is fixed size, I\u0027d expect it to stay relatively consistent even with new language features -- the only thing I\u0027d be afraid of is the order falling out of sync, but my impression is that the read and write of function order is sufficiently close in SkipFunction that it\u0027d be hard for them to unsync.\n\nSo I was seeing this more as \"promoting\" these CHECKs to DCHECKs now that they\u0027ve been in the wild sufficiently long, with the assumption that any new language change issues will get caught by debug tests.\n\nBut, you\u0027re a better judge than I of how fragile these are, so as I say, happy to revert as long as we\u0027re happy with the memory penalty. WDYT?",
+      "parentUuid": "8382c520_4cf4f01d",
       "range": {
         "startLine": 566,
         "startChar": 2,

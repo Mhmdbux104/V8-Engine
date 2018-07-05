@@ -22,6 +22,30 @@
       "revId": "23e021a87a09f66bbd7194457d20bf23b835eb3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92952542_ecd76339",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-05T12:40:15Z",
+      "side": 0,
+      "message": "The real reason is that it\u0027s fewer checks -- there\u0027s a whole bunch of stuff (builtins, wasm, api calls...) that counts as compiled, while there\u0027s only really these two that don\u0027t -- and the Builtins::kCompileLazy one we might be able to remove if I can figure out a good way of doing so for eager literals. Anyway, is_compiled \u003d\u003d !IsUncompiledData feels sufficiently reasonable to me, though I understand that it\u0027s somewhat awkward.",
+      "parentUuid": "67b35e7e_5a57a374",
+      "range": {
+        "startLine": 390,
+        "startChar": 9,
+        "endLine": 390,
+        "endChar": 39
+      },
+      "revId": "23e021a87a09f66bbd7194457d20bf23b835eb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
