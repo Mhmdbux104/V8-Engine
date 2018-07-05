@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "049f8266_4f785e9e",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-05T13:33:18Z",
+      "side": 1,
+      "message": "Do we actually need this? Isn\u0027t 0 the default position anyway?",
+      "revId": "7bacb6955184f627d2fda9373c3584713d026c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ee32754_f4602daa",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-05T13:33:18Z",
+      "side": 1,
+      "message": "For style consistency, these should be DCHECKs now (like in the surrounding code, whenever there\u0027s a #ifdef DEBUG, the checks inside are DCHECKs.",
+      "range": {
+        "startLine": 561,
+        "startChar": 2,
+        "endLine": 561,
+        "endChar": 10
+      },
+      "revId": "7bacb6955184f627d2fda9373c3584713d026c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
