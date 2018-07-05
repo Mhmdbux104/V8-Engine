@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "140406d1_f97a604e",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-05T19:12:42Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we also update accounting in set_resource?",
+      "range": {
+        "startLine": 950,
+        "startChar": 21,
+        "endLine": 950,
+        "endChar": 41
+      },
+      "revId": "f8ddacbf97b2bb8cbf4864153c50050c0e03041c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
