@@ -22,6 +22,30 @@
       "revId": "c5c4b588f18900a6c9659690a71b0affcf7bc33a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d555b01_c1cbf908",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5389,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-07-05T17:23:01Z",
+      "side": 0,
+      "message": "The real string will be finalized and will decrement the amount of external string memory. If we don\u0027t skip thin strings, we would be finalizing twice, and decrementing twice for the same memory.",
+      "parentUuid": "d8642211_f11918ef",
+      "range": {
+        "startLine": 5389,
+        "startChar": 14,
+        "endLine": 5389,
+        "endChar": 30
+      },
+      "revId": "c5c4b588f18900a6c9659690a71b0affcf7bc33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
