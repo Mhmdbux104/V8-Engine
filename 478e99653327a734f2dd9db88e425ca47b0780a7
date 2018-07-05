@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "176ff794_7a0864ed",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-05T13:57:57Z",
+      "side": 0,
+      "message": "Nit: whitespace leftover",
+      "revId": "478e99653327a734f2dd9db88e425ca47b0780a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

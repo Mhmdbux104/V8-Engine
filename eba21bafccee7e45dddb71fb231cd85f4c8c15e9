@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e5f729b_ec28462d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-05T13:57:57Z",
+      "side": 1,
+      "message": "This is no longer true, is it?",
+      "revId": "eba21bafccee7e45dddb71fb231cd85f4c8c15e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "804b3278_b7fdcc09",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-05T13:57:57Z",
+      "side": 1,
+      "message": "Nit: i::",
+      "revId": "eba21bafccee7e45dddb71fb231cd85f4c8c15e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e283a3b_137fe072",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-05T13:57:57Z",
+      "side": 1,
+      "message": "x64, arm and arm64",
+      "revId": "eba21bafccee7e45dddb71fb231cd85f4c8c15e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cff3718e_472ba1e1",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-05T13:57:57Z",
+      "side": 1,
+      "message": "Hmm the constant is in bytes while the function expects MB, right? If the constant isn\u0027t used elsewhere, please change it to MB (and also use it in mksnapshot.cc).",
+      "revId": "eba21bafccee7e45dddb71fb231cd85f4c8c15e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
