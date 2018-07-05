@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f47bfb9e_f54fd779",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-05T09:24:57Z",
+      "side": 1,
+      "message": "The class is actually dead AFAICT. Could we just remove it? Or this CL in preparation of something else that starts to use this class?",
+      "range": {
+        "startLine": 321,
+        "startChar": 6,
+        "endLine": 321,
+        "endChar": 27
+      },
+      "revId": "f42f35dae93bf333eb9d2327752d9038bc72b6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
