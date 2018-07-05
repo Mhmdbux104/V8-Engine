@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d147a5f_91fc150a",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-07-05T13:38:17Z",
+      "side": 1,
+      "message": "Does even length really guarantee that we do not split inside a surrogate pair?",
+      "range": {
+        "startLine": 1484,
+        "startChar": 74,
+        "endLine": 1484,
+        "endChar": 78
+      },
+      "revId": "36bdf605534ead160e02a2ef84ff0e9663c1576b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
