@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5c16f3e_179258ac",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-05T17:00:00Z",
+      "side": 1,
+      "message": "nit: merge into line 314.",
+      "range": {
+        "startLine": 311,
+        "startChar": 8,
+        "endLine": 311,
+        "endChar": 12
+      },
+      "revId": "22a9e537e0cd104cc674700422f0364c5d673f9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc1b833d_10c0d62f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2346,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-05T17:00:00Z",
+      "side": 1,
+      "message": "nit: You can do ExternalString::cast(new_string) here and avoid the DCHECK on 2314 as you can change the type of the parameter string on ProcessMovedExternalString.",
+      "range": {
+        "startLine": 2346,
+        "startChar": 42,
+        "endLine": 2346,
+        "endChar": 52
+      },
+      "revId": "22a9e537e0cd104cc674700422f0364c5d673f9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
