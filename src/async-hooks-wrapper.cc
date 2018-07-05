@@ -74,7 +74,13 @@ Local<Object> AsyncHooks::CreateHook(
 
   AsyncHooksWrap* wrap = new AsyncHooksWrap(isolate);
 
-  CHECK(args[0]->IsObject());
+  if (args.Length() != 1 || !args[0]->IsObject()) {
+    isolate->ThrowException(
+        String::NewFromUtf8(isolate, "Invalid arguments passed to createHook",
+                            NewStringType::kNormal)
+            .ToLocalChecked());
+    return Local<Object>();
+  }
 
   Local<Object> fn_obj = args[0].As<Object>();
 
