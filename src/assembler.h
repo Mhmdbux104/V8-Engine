@@ -137,38 +137,38 @@ class HeapObjectRequest {
 
 enum class CodeObjectRequired { kNo, kYes };
 
+struct AssemblerOptions {
+  // Recording reloc info and for external references and off-heap targets is
+  // needed whenever code is serialized, e.g. into the snapshot or as a WASM
+  // module. This flag allows this reloc info to be disabled for code that
+  // will not survive process destruction.
+  bool record_reloc_info_for_serialization = true;
+  // Enables access to exrefs by computing a delta from the root array.
+  // Only valid if code will not survive the process.
+  bool enable_root_array_delta_access = false;
+  // Enables specific assembler sequences only used for the simulator.
+  bool enable_simulator_code = false;
+  // Enables use of isolate-independent constants, indirected through the
+  // root array.
+  // (macro assembler feature).
+  bool isolate_independent_code = false;
+  // Enables the use of isolate-independent builtins through an off-heap
+  // trampoline. (macro assembler feature).
+  bool inline_offheap_trampolines = false;
+  // On some platforms, all code is within a given range in the process,
+  // and the start of this range is configured here.
+  Address code_range_start = 0;
+
+  static AssemblerOptions Default(
+      Isolate* isolate, bool explicitly_support_serialization = false);
+};
+
 class AssemblerBase : public Malloced {
  public:
-  struct Options {
-    // Recording reloc info and for external references and off-heap targets is
-    // needed whenever code is serialized, e.g. into the snapshot or as a WASM
-    // module. This flag allows this reloc info to be disabled for code that
-    // will not survive process destruction.
-    bool record_reloc_info_for_serialization = true;
-    // Enables access to exrefs by computing a delta from the root array.
-    // Only valid if code will not survive the process.
-    bool enable_root_array_delta_access = false;
-    // Enables specific assembler sequences only used for the simulator.
-    bool enable_simulator_code = false;
-    // Enables use of isolate-independent constants, indirected through the
-    // root array.
-    // (macro assembler feature).
-    bool isolate_independent_code = false;
-    // Enables the use of isolate-independent builtins through an off-heap
-    // trampoline. (macro assembler feature).
-    bool inline_offheap_trampolines = false;
-    // On some platforms, all code is within a given range in the process,
-    // and the start of this range is configured here.
-    Address code_range_start = 0;
-  };
-
-  static Options DefaultOptions(Isolate* isolate,
-                                bool explicitly_support_serialization = false);
-
-  AssemblerBase(const Options& options, void* buffer, int buffer_size);
+  AssemblerBase(const AssemblerOptions& options, void* buffer, int buffer_size);
   virtual ~AssemblerBase();
 
-  const Options& options() const { return options_; }
+  const AssemblerOptions& options() const { return options_; }
 
   bool emit_debug_code() const { return emit_debug_code_; }
   void set_emit_debug_code(bool value) { emit_debug_code_ = value; }
@@ -207,18 +207,18 @@ class AssemblerBase : public Malloced {
 
   // Overwrite a host NaN with a quiet target NaN.  Used by mksnapshot for
   // cross-snapshotting.
-  static void QuietNaN(HeapObject* nan) { }
+  static void QuietNaN(HeapObject* nan) {}
 
   int pc_offset() const { return static_cast<int>(pc_ - buffer_); }
 
   // This function is called when code generation is aborted, so that
   // the assembler could clean up internal data structures.
-  virtual void AbortedCodeGeneration() { }
+  virtual void AbortedCodeGeneration() {}
 
   // Debugging
   void Print(Isolate* isolate);
 
-  static const int kMinimalBufferSize = 4*KB;
+  static const int kMinimalBufferSize = 4 * KB;
 
   static void FlushICache(void* start, size_t size);
   static void FlushICache(Address start, size_t size) {
@@ -246,7 +246,8 @@ class AssemblerBase : public Malloced {
   int buffer_size_;
   bool own_buffer_;
   std::forward_list<HeapObjectRequest> heap_object_requests_;
-  // The program counter, which points into the buffer above and moves forward.
+  // The program counter, which points into the buffer above and moves
+  // forward.
   // TODO(jkummerow): This should probably have type {Address}.
   byte* pc_;
 
@@ -259,29 +260,30 @@ class AssemblerBase : public Malloced {
     }
   }
 
-  // {RequestHeapObject} records the need for a future heap number allocation or
-  // code stub generation. After code assembly, each platform's
+  // {RequestHeapObject} records the need for a future heap number allocation
+  // or code stub generation. After code assembly, each platform's
   // {Assembler::AllocateAndInstallRequestedHeapObjects} will allocate these
-  // objects and place them where they are expected (determined by the pc offset
-  // associated with each request).
+  // objects and place them where they are expected (determined by the pc
+  // offset associated with each request).
   void RequestHeapObject(HeapObjectRequest request);
 
  private:
   // Before we copy code into the code space, we sometimes cannot encode
-  // call/jump code targets as we normally would, as the difference between the
-  // instruction's location in the temporary buffer and the call target is not
-  // guaranteed to fit in the instruction's offset field. We keep track of the
-  // code handles we encounter in calls in this vector, and encode the index of
-  // the code handle in the vector instead.
+  // call/jump code targets as we normally would, as the difference between
+  // the instruction's location in the temporary buffer and the call target is
+  // not guaranteed to fit in the instruction's offset field. We keep track of
+  // the code handles we encounter in calls in this vector, and encode the
+  // index of the code handle in the vector instead.
   std::vector<Handle<Code>> code_targets_;
 
-  const Options options_;
+  const AssemblerOptions options_;
   uint64_t enabled_cpu_features_;
   bool emit_debug_code_;
   bool predictable_code_size_;
 
-  // Indicates whether the constant pool can be accessed, which is only possible
-  // if the pp register points to the current code object's constant pool.
+  // Indicates whether the constant pool can be accessed, which is only
+  // possible if the pp register points to the current code object's constant
+  // pool.
   bool constant_pool_available_;
 
   JumpOptimizationInfo* jump_optimization_info_;
