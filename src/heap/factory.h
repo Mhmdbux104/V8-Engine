@@ -52,6 +52,8 @@ class RegExpMatchInfo;
 class ScriptContextTable;
 class StoreHandler;
 class TemplateObjectDescription;
+class UncompiledDataWithoutScope;
+class UncompiledDataWithScope;
 class WasmExportedFunctionData;
 struct SourceRange;
 template <typename T>
@@ -722,6 +724,12 @@ class V8_EXPORT_PRIVATE Factory {
   Handle<ModuleInfo> NewModuleInfo();
 
   Handle<PreParsedScopeData> NewPreParsedScopeData();
+
+  Handle<UncompiledDataWithoutScope> NewUncompiledDataWithoutScope(
+      int32_t start_position, int32_t end_position);
+
+  Handle<UncompiledDataWithScope> NewUncompiledDataWithScope(
+      int32_t start_position, int32_t end_position, Handle<PreParsedScopeData>);
 
   // Create an External object for V8's external API.
   Handle<JSObject> NewExternal(void* value);
