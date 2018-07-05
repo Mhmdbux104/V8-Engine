@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "4426a2f9_a88f4a7c",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-05T09:16:29Z",
+      "side": 1,
+      "message": "I think you have to create a bound function.\nCan you add a check that the format function\u0027s .name is correct? If it\u0027s bound if should be prefixed with \u0027bound\u0027.",
+      "revId": "b7716df6db45adb00418d176c192a321542f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "764c9ac9_6d602634",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 4
