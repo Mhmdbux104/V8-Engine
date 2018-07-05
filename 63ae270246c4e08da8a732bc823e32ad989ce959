@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45411012_f826bef6",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-05T09:12:35Z",
+      "side": 1,
+      "message": "I\u0027m all in for early returns",
+      "revId": "63ae270246c4e08da8a732bc823e32ad989ce959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd7d57e5_89094ed2",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-05T09:12:35Z",
+      "side": 1,
+      "message": "How can {key} null, we defined as constants above :)",
+      "revId": "63ae270246c4e08da8a732bc823e32ad989ce959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
