@@ -16,6 +16,24 @@
       "revId": "74417dfba91987dc4a5ac2fb8bd3e5d54194e44a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29440bc7_7e3a0e92",
+        "filename": "src/js/intl.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-05T13:29:07Z",
+      "side": 1,
+      "message": "Yassss that\u0027s definitely a positive side effect 👍",
+      "parentUuid": "70ec2fbe_03341803",
+      "revId": "74417dfba91987dc4a5ac2fb8bd3e5d54194e44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
