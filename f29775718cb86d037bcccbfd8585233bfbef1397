@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e7dce34_26b5af97",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-05T12:50:07Z",
+      "side": 1,
+      "message": "nit: You could std::move here, to avoid one ref-count increment and decrement.",
+      "range": {
+        "startLine": 228,
+        "startChar": 49,
+        "endLine": 228,
+        "endChar": 62
+      },
+      "revId": "f29775718cb86d037bcccbfd8585233bfbef1397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
