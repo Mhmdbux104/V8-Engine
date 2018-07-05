@@ -16,6 +16,24 @@
       "revId": "4c52428f22c1ac3397aa35a8637e93f2c4e75f6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4421ccca_55fcd0ca",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-05T13:29:20Z",
+      "side": 1,
+      "message": "That would actually end up costing us a word (on uncompiled functions), since we\u0027d still need the field on SFI to exist (for feedback metadata), but would be adding a field here.\n\nFunction literal id and potentially inferred name, on the other hand, are in my near future plans :)",
+      "parentUuid": "51dbabfc_ea04c0d1",
+      "revId": "4c52428f22c1ac3397aa35a8637e93f2c4e75f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
