@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ff356c3_a5c129bb",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-05T13:57:29Z",
+      "side": 1,
+      "message": "I think you have the native_context accessors directly available on the isolate:\n\n  Handle\u003c..\u003e .._function \u003d isolate-\u003eresolve_locale();",
+      "revId": "a25e7f94927b318215e916e9d632186135db333c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e9029f0_19dbedfe",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-05T13:57:29Z",
+      "side": 1,
+      "message": "can you quickly ping leszek what the proper way is now? I think I confused myself :P",
+      "revId": "a25e7f94927b318215e916e9d632186135db333c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
