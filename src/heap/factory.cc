@@ -947,6 +947,7 @@ Handle<StringClass> Factory::InternalizeExternalString(Handle<String> string) {
   external_string->set_length(cast_string->length());
   external_string->set_hash_field(cast_string->hash_field());
   external_string->set_resource(nullptr);
+  isolate()->heap()->UpdateExternalString(*string, cast_string->length(), 0);
   isolate()->heap()->RegisterExternalString(*external_string);
   return external_string;
 }

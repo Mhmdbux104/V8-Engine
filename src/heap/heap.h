@@ -674,6 +674,9 @@ class Heap {
     external_memory_concurrently_freed_ = 0;
   }
 
+  void ProcessMovedExternalString(Page* old_page, Page* new_page,
+                                  String* string);
+
   void CompactFixedArraysOfWeakCells();
 
   void AddRetainedMap(Handle<Map> map);
@@ -1104,6 +1107,11 @@ class Heap {
   // Registers an external string.
   inline void RegisterExternalString(String* string);
 
+  // Called when a string's resource is changed. The size of the payload is sent
+  // as argument of the method.
+  inline void UpdateExternalString(String* string, size_t old_payload,
+                                   size_t new_payload);
+
   // Finalizes an external string by deleting the associated external
   // data and clearing the resource pointer.
   inline void FinalizeExternalString(String* string);
@@ -1496,6 +1504,8 @@ class Heap {
 
     // Registers an external string.
     inline void AddString(String* string);
+
+    bool Contains(HeapObject* obj);
 
     void IterateAll(RootVisitor* v);
     void IterateNewSpaceStrings(RootVisitor* v);
