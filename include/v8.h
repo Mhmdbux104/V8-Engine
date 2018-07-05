@@ -6961,6 +6961,8 @@ class V8_EXPORT EmbedderHeapTracer {
     ForceCompletionAction force_completion;
   };
 
+  explicit EmbedderHeapTracer() : external_memory_(0) {}
+
   /**
    * Called by v8 to register internal fields of found wrappers.
    *
@@ -7014,8 +7016,17 @@ class V8_EXPORT EmbedderHeapTracer {
    */
   virtual size_t NumberOfWrappersToTrace() { return 0; }
 
+  virtual size_t ExternalMemory() const { return external_memory_; }
+  void UpdateExternalMemory(size_t delta) { external_memory_ += delta; }
+
  protected:
   virtual ~EmbedderHeapTracer() = default;
+
+  /**
+   * Conservative estimate of the number of bytes currently reachable in the
+   * embedder.
+   */
+  size_t external_memory_;
 };
 
 /**
