@@ -46,6 +46,30 @@
       "revId": "c5c4b588f18900a6c9659690a71b0affcf7bc33a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27a2f1a9_537fb2b0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5389,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-05T17:57:04Z",
+      "side": 0,
+      "message": "So, the real string is also part of the table?",
+      "parentUuid": "1d555b01_c1cbf908",
+      "range": {
+        "startLine": 5389,
+        "startChar": 14,
+        "endLine": 5389,
+        "endChar": 30
+      },
+      "revId": "c5c4b588f18900a6c9659690a71b0affcf7bc33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
