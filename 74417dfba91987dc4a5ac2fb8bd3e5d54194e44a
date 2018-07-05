@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70ec2fbe_03341803",
+        "filename": "src/js/intl.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-05T13:27:05Z",
+      "side": 1,
+      "message": "You will get dictionary properties, if that\u0027s intended :)",
+      "revId": "74417dfba91987dc4a5ac2fb8bd3e5d54194e44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
