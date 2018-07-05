@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99f2525a_6b073801",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-05T10:52:05Z",
+      "side": 1,
+      "message": "Shorter: prototype_const.oddball_type(js_heap_broker())",
+      "range": {
+        "startLine": 1398,
+        "startChar": 14,
+        "endLine": 1398,
+        "endChar": 68
+      },
+      "revId": "c58655eb19558b17c84b9c5da0d2b3d6cc6d28b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
