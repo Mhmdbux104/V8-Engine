@@ -172,31 +172,37 @@ enum DispatchTableElements : int {
   kDispatchTableNumElements
 };
 
+Handle<WasmModuleObject> NewWasmModuleObject(Isolate* isolate,
+                                             Handle<FixedArray> export_wrappers,
+                                             Handle<Script> script) {
+  Handle<WasmModuleObject> result = Handle<WasmModuleObject>::cast(
+      isolate->factory()->NewJSObject(isolate->wasm_module_constructor()));
+  result->set_export_wrappers(*export_wrappers);
+  if (script->type() == Script::TYPE_WASM) {
+    script->set_wasm_module_object(*result);
+  }
+  result->set_script(*script);
+  result->set_weak_instance_list(
+      ReadOnlyRoots(isolate).empty_weak_array_list());
+  return result;
+}
+
 }  // namespace
 
+// static
 Handle<WasmModuleObject> WasmModuleObject::New(
     Isolate* isolate, Handle<FixedArray> export_wrappers,
     std::shared_ptr<const wasm::WasmModule> shared_module, wasm::ModuleEnv& env,
     OwnedVector<const uint8_t> wire_bytes, Handle<Script> script,
     Handle<ByteArray> asm_js_offset_table) {
-  DCHECK_EQ(shared_module.get(), env.module);
-  // Now create the {WasmModuleObject}.
-  Handle<JSFunction> module_cons(
-      isolate->native_context()->wasm_module_constructor(), isolate);
-  auto module_object = Handle<WasmModuleObject>::cast(
-      isolate->factory()->NewJSObject(module_cons));
-  module_object->set_export_wrappers(*export_wrappers);
-  if (script->type() == Script::TYPE_WASM) {
-    script->set_wasm_module_object(*module_object);
-  }
-  module_object->set_script(*script);
-  module_object->set_weak_instance_list(
-      ReadOnlyRoots(isolate).empty_weak_array_list());
+  Handle<WasmModuleObject> module_object =
+      NewWasmModuleObject(isolate, export_wrappers, script);
   if (!asm_js_offset_table.is_null()) {
     module_object->set_asm_js_offset_table(*asm_js_offset_table);
   }
 
-  // Create the {NativeModule}, and let the {WasmModuleObject} reference it.
+  // Create a new {NativeModule}, and let the {WasmModuleObject} reference it.
+  DCHECK_EQ(shared_module.get(), env.module);
   size_t native_memory_estimate =
       isolate->wasm_engine()->code_manager()->EstimateNativeModuleSize(
           env.module);
@@ -212,7 +218,27 @@ Handle<WasmModuleObject> WasmModuleObject::New(
       Managed<wasm::NativeModule>::FromUniquePtr(isolate, memory_estimate,
                                                  std::move(native_module));
   module_object->set_managed_native_module(*managed_native_module);
+  return module_object;
+}
 
+// static
+Handle<WasmModuleObject> WasmModuleObject::New(
+    Isolate* isolate, Handle<FixedArray> export_wrappers,
+    std::shared_ptr<wasm::NativeModule> native_module, Handle<Script> script) {
+  Handle<WasmModuleObject> module_object =
+      NewWasmModuleObject(isolate, export_wrappers, script);
+
+  // Use the given shared {NativeModule}, but increase its reference count by
+  // allocating a new {Managed<T>} that the {WasmModuleObject} references.
+  size_t native_memory_estimate =
+      isolate->wasm_engine()->code_manager()->EstimateNativeModuleSize(
+          native_module->module());
+  size_t memory_estimate =
+      EstimateWasmModuleSize(native_module->module()) + native_memory_estimate;
+  Handle<Managed<wasm::NativeModule>> managed_native_module =
+      Managed<wasm::NativeModule>::FromSharedPtr(isolate, memory_estimate,
+                                                 native_module);
+  module_object->set_managed_native_module(*managed_native_module);
   return module_object;
 }
 

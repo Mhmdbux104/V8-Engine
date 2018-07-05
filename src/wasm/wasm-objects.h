@@ -137,6 +137,9 @@ class WasmModuleObject : public JSObject {
       std::shared_ptr<const wasm::WasmModule> module, wasm::ModuleEnv& env,
       OwnedVector<const uint8_t> wire_bytes, Handle<Script> script,
       Handle<ByteArray> asm_js_offset_table);
+  static Handle<WasmModuleObject> New(
+      Isolate* isolate, Handle<FixedArray> export_wrappers,
+      std::shared_ptr<wasm::NativeModule> native_module, Handle<Script> script);
 
   // Set a breakpoint on the given byte position inside the given module.
   // This will affect all live and future instances of the module.
