@@ -960,7 +960,6 @@ void PipelineCompilationJob::RegisterWeakObjectsInOptimizedCode(
 }
 
 namespace {
-
 AssemblerOptions WasmAssemblerOptions(Isolate* isolate) {
   AssemblerOptions options = AssemblerOptions::Default(isolate);
   options.record_reloc_info_for_serialization = true;

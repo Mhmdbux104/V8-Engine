@@ -388,7 +388,17 @@ int main(int argc, char** argv) {
 
     v8::StartupData blob;
     {
-      v8::SnapshotCreator snapshot_creator;
+      v8::Isolate* isolate = v8::Isolate::Allocate();
+#ifdef V8_TARGET_ARCH_ARM
+      if (v8::internal::FLAG_embedded_builtins) {
+        // Set code range to 32 MB to allow relative jumps for builtins to
+        // builtin calls in the snapshot for arm.
+        constexpr size_t kArmMaxCodeRange = 32;
+        i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+        i_isolate->heap()->ConfigureHeap(0, 0, kArmMaxCodeRange);
+      }
+#endif
+      v8::SnapshotCreator snapshot_creator(isolate);
       if (i::FLAG_embedded_builtins) {
         // This process is a bit tricky since we might go on to make a second
         // snapshot if a warmup script is passed. In that case, create the first
