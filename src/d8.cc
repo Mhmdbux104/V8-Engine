@@ -484,7 +484,8 @@ base::OnceType Shell::quit_once_ = V8_ONCE_INIT;
 class DummySourceStream : public v8::ScriptCompiler::ExternalSourceStream {
  public:
   explicit DummySourceStream(Local<String> source) : done_(false) {
-    source_length_ = source->Utf8Length();
+    i::Isolate* isolate = Utils::OpenHandle(*source)->GetIsolate();
+    source_length_ = source->Utf8Length(reinterpret_cast<Isolate*>(isolate));
     source_buffer_.reset(new uint8_t[source_length_]);
     source->WriteUtf8(reinterpret_cast<char*>(source_buffer_.get()),
                       source_length_);

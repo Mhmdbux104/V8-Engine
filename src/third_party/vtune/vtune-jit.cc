@@ -182,7 +182,11 @@ void VTUNEJITInterface::event_handler(const v8::JitCodeEvent* event) {
           if ((*script->GetScriptName())->IsString()) {
             Local<String> script_name =
                 Local<String>::Cast(script->GetScriptName());
-            temp_file_name = new char[script_name->Utf8Length() + 1];
+            internal::Isolate* isolate =
+                Utils::OpenHandle(*script_name)->GetIsolate();
+            temp_file_name = new char[script_name->Utf8Length(
+                                          reinterpret_cast<Isolate*>(isolate)) +
+                                      1];
             script_name->WriteUtf8(temp_file_name);
             jmethod.source_file_name = temp_file_name;
           }
