@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfadf59b_a79f5197",
+        "filename": "test/cctest/test-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-05T11:05:39Z",
+      "side": 1,
+      "message": "CHECK_NULL",
+      "revId": "c96ffa9a959d22f4fa22e5c50354b5bff579ef9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c34efba_a963954e",
+        "filename": "test/cctest/test-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-05T11:05:39Z",
+      "side": 1,
+      "message": "i::ReadOnlyRoots(isolate).false_value()",
+      "revId": "c96ffa9a959d22f4fa22e5c50354b5bff579ef9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a94e6ec6_0b12a151",
+        "filename": "test/cctest/test-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-05T11:05:39Z",
+      "side": 1,
+      "message": "Why not just (here and below): \n\n  Object::SetProperty(options, key, i::ReadOnlyRoots(isolate).false_value(), LanguageMode::kStrict)\n      .Assert()",
+      "revId": "c96ffa9a959d22f4fa22e5c50354b5bff579ef9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
