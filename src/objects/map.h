@@ -746,6 +746,11 @@ class Map : public HeapObject {
   static MaybeHandle<Map> TryGetObjectCreateMap(Isolate* isolate,
                                                 Handle<HeapObject> prototype);
 
+  // Get a Map which is suitable for the ObjectClone operation (containing only
+  // enumerable data properties). The resulting map is then associated with
+  // generated CloneObjectIC handlers.
+  static Handle<Map> GetMapForObjectClone(Isolate* isolate, Handle<Map> map);
+
   // Computes a hash value for this map, to be used in HashTables and such.
   int Hash();
 

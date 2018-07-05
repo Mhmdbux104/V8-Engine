@@ -753,7 +753,6 @@ bool NormalizedMapCache::IsNormalizedMapCache(Isolate* isolate,
 #endif
   return true;
 }
-
 }  // namespace internal
 }  // namespace v8
 
