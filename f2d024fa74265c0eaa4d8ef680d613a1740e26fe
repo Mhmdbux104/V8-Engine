@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4aa74b2_29ab51e2",
+        "filename": "test/cctest/wasm/test-wasm-shared-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-05T08:53:46Z",
+      "side": 1,
+      "message": "2018",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "f2d024fa74265c0eaa4d8ef680d613a1740e26fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f830dbe0_6a57e6e7",
+        "filename": "test/cctest/wasm/test-wasm-shared-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-05T08:53:46Z",
+      "side": 1,
+      "message": "Nit: the style guide sais (and I agree to that):\nIn new code, using is preferable to typedef, because it provides a more consistent syntax with the rest of C++ and works with templates.",
+      "revId": "f2d024fa74265c0eaa4d8ef680d613a1740e26fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcd2fe5b_1201afa2",
+        "filename": "test/cctest/wasm/test-wasm-shared-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-05T08:53:46Z",
+      "side": 1,
+      "message": "Can this eventually be based on a TransferrableModule? Should be leave a TODO here?",
+      "revId": "f2d024fa74265c0eaa4d8ef680d613a1740e26fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59d10b7a_6abd5c93",
+        "filename": "test/cctest/wasm/test-wasm-shared-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-05T08:53:46Z",
+      "side": 1,
+      "message": "The Zone should be held in a unique_ptr.",
+      "revId": "f2d024fa74265c0eaa4d8ef680d613a1740e26fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a30a4ba_3741b364",
+        "filename": "test/cctest/wasm/test-wasm-shared-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-05T08:53:46Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 209,
+        "startChar": 22,
+        "endLine": 209,
+        "endChar": 25
+      },
+      "revId": "f2d024fa74265c0eaa4d8ef680d613a1740e26fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
