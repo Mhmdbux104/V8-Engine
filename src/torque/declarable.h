@@ -117,14 +117,7 @@ class Variable : public Value {
   DECLARE_DECLARABLE_BOILERPLATE(Variable, variable);
   bool IsConst() const override { return false; }
   std::string value() const override { return value_; }
-  std::string RValue() const override {
-    if (!IsDefined()) {
-      ReportError("Reading uninitialized variable.");
-    }
-    std::string result = "(*" + value() + ")";
-    if (!type()->IsConstexpr()) result += ".value()";
-    return result;
-  }
+  std::string RValue() const override;
   void Define() {
     if (defined_ && type()->IsConstexpr()) {
       ReportError("Cannot re-define a constexpr variable.");

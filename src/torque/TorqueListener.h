@@ -142,6 +142,11 @@ class TorqueListener : public antlr4::tree::ParseTreeListener {
   virtual void exitPrimaryExpression(
       TorqueParser::PrimaryExpressionContext* ctx) = 0;
 
+  virtual void enterStructInitialization(
+      TorqueParser::StructInitializationContext* ctx) = 0;
+  virtual void exitStructInitialization(
+      TorqueParser::StructInitializationContext* ctx) = 0;
+
   virtual void enterForInitialization(
       TorqueParser::ForInitializationContext* ctx) = 0;
   virtual void exitForInitialization(
@@ -248,6 +253,16 @@ class TorqueListener : public antlr4::tree::ParseTreeListener {
   virtual void enterHelperBody(TorqueParser::HelperBodyContext* ctx) = 0;
   virtual void exitHelperBody(TorqueParser::HelperBodyContext* ctx) = 0;
 
+  virtual void enterFieldDeclaration(
+      TorqueParser::FieldDeclarationContext* ctx) = 0;
+  virtual void exitFieldDeclaration(
+      TorqueParser::FieldDeclarationContext* ctx) = 0;
+
+  virtual void enterFieldListDeclaration(
+      TorqueParser::FieldListDeclarationContext* ctx) = 0;
+  virtual void exitFieldListDeclaration(
+      TorqueParser::FieldListDeclarationContext* ctx) = 0;
+
   virtual void enterExtendsDeclaration(
       TorqueParser::ExtendsDeclarationContext* ctx) = 0;
   virtual void exitExtendsDeclaration(
@@ -305,6 +320,11 @@ class TorqueListener : public antlr4::tree::ParseTreeListener {
       TorqueParser::ExternConstDeclarationContext* ctx) = 0;
   virtual void exitExternConstDeclaration(
       TorqueParser::ExternConstDeclarationContext* ctx) = 0;
+
+  virtual void enterStructDeclaration(
+      TorqueParser::StructDeclarationContext* ctx) = 0;
+  virtual void exitStructDeclaration(
+      TorqueParser::StructDeclarationContext* ctx) = 0;
 
   virtual void enterDeclaration(TorqueParser::DeclarationContext* ctx) = 0;
   virtual void exitDeclaration(TorqueParser::DeclarationContext* ctx) = 0;

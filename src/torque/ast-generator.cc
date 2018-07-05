@@ -725,6 +725,18 @@ antlrcpp::Any AstGenerator::visitLogicalORExpression(
   return right->accept(this);
 }
 
+antlrcpp::Any AstGenerator::visitStructInitialization(
+    TorqueParser::StructInitializationContext* context) {
+  std::vector<Expression*> expressions;
+  for (auto& e : context->expression()) {
+    expressions.push_back(e->accept(this).as<Expression*>());
+  }
+  return implicit_cast<Expression*>(
+      RegisterNode(new StructInitializationExpression{
+          Pos(context), context->IDENTIFIER()->getSymbol()->getText(),
+          expressions}));
+}
+
 antlrcpp::Any AstGenerator::visitConditionalExpression(
     TorqueParser::ConditionalExpressionContext* context) {
   if (auto* condition = context->conditionalExpression()) {
@@ -754,6 +766,22 @@ antlrcpp::Any AstGenerator::visitDiagnosticStatement(
     return implicit_cast<Statement*>(
         RegisterNode(new DebugStatement{Pos(context), "debug", false}));
   }
+}
+
+antlrcpp::Any AstGenerator::visitStructDeclaration(
+    TorqueParser::StructDeclarationContext* context) {
+  StructDeclaration* struct_declaration = RegisterNode(new StructDeclaration{
+      Pos(context), context->IDENTIFIER()->getSymbol()->getText()});
+
+  for (auto* fieldDeclaration :
+       context->fieldListDeclaration()->fieldDeclaration()) {
+    FieldNameAndType field = {
+        fieldDeclaration->IDENTIFIER()->getSymbol()->getText(),
+        GetType(fieldDeclaration->type())};
+    struct_declaration->fields.push_back(field);
+  }
+
+  return implicit_cast<Declaration*>(struct_declaration);
 }
 
 void AstGenerator::visitSourceFile(SourceFileContext* context) {

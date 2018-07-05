@@ -95,6 +95,15 @@ Builtin* DeclarationVisitor::BuiltinDeclarationCommon(
     }
   }
 
+  if (signature.return_type->IsStructType()) {
+    std::stringstream stream;
+    stream << "builtins (in this case" << decl->name
+           << ") cannot return structs (in this case "
+           << static_cast<const StructType*>(signature.return_type)->name()
+           << ")";
+    ReportError(stream.str());
+  }
+
   std::string generated_name = GetGeneratedCallableName(
       decl->name, declarations()->GetCurrentSpecializationTypeNamesVector());
   return declarations()->DeclareBuiltin(generated_name, kind, external,
@@ -114,6 +123,15 @@ void DeclarationVisitor::Visit(ExternalRuntimeDeclaration* decl,
     std::stringstream stream;
     stream << "first parameter to runtime " << decl->name
            << " is not a context but should be";
+    ReportError(stream.str());
+  }
+
+  if (signature.return_type->IsStructType()) {
+    std::stringstream stream;
+    stream << "runtime functions (in this case" << decl->name
+           << ") cannot return structs (in this case "
+           << static_cast<const StructType*>(signature.return_type)->name()
+           << ")";
     ReportError(stream.str());
   }
 
@@ -158,8 +176,8 @@ void DeclarationVisitor::Visit(TorqueMacroDeclaration* decl,
   DeclareSignature(signature);
   Variable* return_variable = nullptr;
   if (!signature.return_type->IsVoidOrNever()) {
-    return_variable = declarations()->DeclareVariable(kReturnValueVariable,
-                                                      signature.return_type);
+    return_variable =
+        DeclareVariable(kReturnValueVariable, signature.return_type);
   }
 
   PushControlSplit();
@@ -245,13 +263,40 @@ void DeclarationVisitor::Visit(ReturnStatement* stmt) {
   }
 }
 
+Variable* DeclarationVisitor::DeclareVariable(const std::string& name,
+                                              const Type* type) {
+  Variable* result = declarations()->DeclareVariable(name, type);
+  if (type->IsStructType()) {
+    const StructType* struct_type = StructType::cast(type);
+    for (auto& field : struct_type->fields()) {
+      std::string field_var_name = name + "." + field.name;
+      DeclareVariable(field_var_name, field.type);
+    }
+  }
+  return result;
+}
+
+Parameter* DeclarationVisitor::DeclareParameter(const std::string& name,
+                                                const Type* type) {
+  Parameter* result = declarations()->DeclareParameter(
+      name, GetParameterVariableFromName(name), type);
+  if (type->IsStructType()) {
+    const StructType* struct_type = StructType::cast(type);
+    for (auto& field : struct_type->fields()) {
+      std::string field_var_name = name + "." + field.name;
+      DeclareParameter(field_var_name, field.type);
+    }
+  }
+  return result;
+}
+
 void DeclarationVisitor::Visit(VarDeclarationStatement* stmt) {
   std::string variable_name = stmt->name;
   const Type* type = declarations()->GetType(stmt->type);
   if (type->IsConstexpr()) {
     ReportError("cannot declare variable with constexpr type");
   }
-  declarations()->DeclareVariable(variable_name, type);
+  DeclareVariable(variable_name, type);
   if (global_context_.verbose()) {
     std::cout << "declared variable " << variable_name << " with type " << *type
               << "\n";
@@ -263,6 +308,15 @@ void DeclarationVisitor::Visit(VarDeclarationStatement* stmt) {
                 << CurrentPositionAsString() << "\n";
     }
   }
+}
+
+void DeclarationVisitor::Visit(StructDeclaration* decl) {
+  std::vector<NameAndType> fields;
+  for (auto& field : decl->fields) {
+    const Type* field_type = declarations()->GetType(field.type);
+    fields.push_back({field.name, field_type});
+  }
+  declarations()->DeclareStruct(CurrentModule(), decl->name, fields);
 }
 
 void DeclarationVisitor::Visit(LogicalOrExpression* expr) {
@@ -381,7 +435,7 @@ void DeclarationVisitor::Visit(TryLabelStatement* stmt) {
 
         size_t i = 0;
         for (auto p : block->parameters.names) {
-          shared_label->AddVariable(declarations()->DeclareVariable(
+          shared_label->AddVariable(DeclareVariable(
               p, declarations()->GetType(block->parameters.types[i])));
           ++i;
         }
@@ -522,8 +576,7 @@ void DeclarationVisitor::DeclareSignature(const Signature& signature) {
   for (auto name : signature.parameter_names) {
     const Type* t(*type_iterator++);
     if (name.size() != 0) {
-      declarations()->DeclareParameter(name, GetParameterVariableFromName(name),
-                                       t);
+      DeclareParameter(name, t);
     }
   }
   for (auto& label : signature.labels) {
@@ -532,8 +585,7 @@ void DeclarationVisitor::DeclareSignature(const Signature& signature) {
     size_t i = 0;
     for (auto var_type : label_params) {
       std::string var_name = label.name + std::to_string(i++);
-      new_label->AddVariable(
-          declarations()->DeclareVariable(var_name, var_type));
+      new_label->AddVariable(DeclareVariable(var_name, var_type));
     }
   }
 }
