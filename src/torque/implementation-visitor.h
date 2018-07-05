@@ -37,35 +37,32 @@ class ImplementationVisitor : public FileVisitor {
   const Type* Visit(Statement* stmt);
   void Visit(Declaration* decl);
 
+  VisitResult Visit(StructInitializationExpression* decl);
+
   LocationReference GetLocationReference(LocationExpression* location);
   LocationReference GetLocationReference(IdentifierExpression* expr) {
     return LocationReference(declarations()->LookupValue(expr->name), {}, {});
   }
-  LocationReference GetLocationReference(FieldAccessExpression* expr) {
-    return LocationReference({}, Visit(expr->object), {});
-  }
+  LocationReference GetLocationReference(FieldAccessExpression* expr);
   LocationReference GetLocationReference(ElementAccessExpression* expr) {
     return LocationReference({}, Visit(expr->array), Visit(expr->index));
   }
 
+  bool RValueStruct(std::ostream& o, const Value* var, bool first = true);
+  std::string RValueStruct(const Value* var);
+
+  VisitResult GenerateFetchFromLocation(LocationReference reference) {
+    const Value* value = reference.value;
+    return VisitResult(value->type(), value);
+  }
   VisitResult GenerateFetchFromLocation(LocationExpression* location,
                                         LocationReference reference);
   VisitResult GenerateFetchFromLocation(IdentifierExpression* expr,
                                         LocationReference reference) {
-    Value* value = reference.value;
-    if (value->IsVariable() && !Variable::cast(value)->IsDefined()) {
-      std::stringstream s;
-      s << "\"" << value->name() << "\" is used before it is defined";
-      ReportError(s.str());
-    }
-    return VisitResult(value->type(), value);
+    return GenerateFetchFromLocation(reference);
   }
   VisitResult GenerateFetchFromLocation(FieldAccessExpression* expr,
-                                        LocationReference reference) {
-    Arguments arguments;
-    arguments.parameters = {reference.base};
-    return GenerateCall(std::string(".") + expr->field, arguments);
-  }
+                                        LocationReference reference);
   VisitResult GenerateFetchFromLocation(ElementAccessExpression* expr,
                                         LocationReference reference) {
     Arguments arguments;
@@ -93,6 +90,7 @@ class ImplementationVisitor : public FileVisitor {
   void Visit(TypeDeclaration* decl) {}
   void Visit(TypeAliasDeclaration* decl) {}
   void Visit(ExternConstDeclaration* decl) {}
+  void Visit(StructDeclaration* decl);
   void Visit(StandardDeclaration* decl);
   void Visit(GenericDeclaration* decl) {}
   void Visit(SpecializationDeclaration* decl);
@@ -173,7 +171,18 @@ class ImplementationVisitor : public FileVisitor {
     ImplementationVisitor* visitor_;
   };
 
+  std::string RValueFlushed(VisitResult result) {
+    if (result.declarable()) {
+      if (result.type()->IsStructType()) {
+        return RValueStruct(Variable::cast(*result.declarable()));
+      }
+    }
+    return result.RValueX();
+  }
+
   Callable* LookupCall(const std::string& name, const Arguments& arguments);
+
+  bool GenerateChangedVarFromControlSplit(const Variable* v, bool first = true);
 
   void GenerateChangedVarsFromControlSplit(AstNode* node);
 
@@ -186,6 +195,8 @@ class ImplementationVisitor : public FileVisitor {
   void GenerateAssignToLocation(LocationExpression* location,
                                 const LocationReference& reference,
                                 VisitResult assignment_value);
+
+  void GenerateVariableDeclaration(const Variable* var);
 
   Variable* GenerateVariableDeclaration(
       AstNode* node, const std::string& name,

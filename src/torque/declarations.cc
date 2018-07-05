@@ -212,6 +212,12 @@ void Declarations::DeclareType(const std::string& name, const Type* type) {
   Declare(name, std::unique_ptr<TypeAlias>(result));
 }
 
+void Declarations::DeclareStruct(Module* module, const std::string& name,
+                                 const std::vector<NameAndType>& fields) {
+  StructType* new_type = new StructType(module, name, fields);
+  DeclareType(name, new_type);
+}
+
 Label* Declarations::DeclareLabel(const std::string& name) {
   CheckAlreadyDeclared(name, "label");
   Label* result = new Label(name);
@@ -277,7 +283,15 @@ RuntimeFunction* Declarations::DeclareRuntimeFunction(
 
 Variable* Declarations::DeclareVariable(const std::string& var,
                                         const Type* type) {
-  std::string name(var + std::to_string(GetNextUniqueDeclarationNumber()));
+  std::string name;
+  for (auto c : var) {
+    if (c == '.') {
+      name += '_';
+    } else {
+      name += c;
+    }
+  }
+  name += std::to_string(GetNextUniqueDeclarationNumber());
   CheckAlreadyDeclared(var, "variable");
   Variable* result = new Variable(var, name, type);
   Declare(var, std::unique_ptr<Declarable>(result));

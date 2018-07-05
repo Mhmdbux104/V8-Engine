@@ -146,6 +146,11 @@ class TorqueBaseListener : public TorqueListener {
   void exitPrimaryExpression(
       TorqueParser::PrimaryExpressionContext* /*ctx*/) override {}
 
+  void enterStructInitialization(
+      TorqueParser::StructInitializationContext* /*ctx*/) override {}
+  void exitStructInitialization(
+      TorqueParser::StructInitializationContext* /*ctx*/) override {}
+
   void enterForInitialization(
       TorqueParser::ForInitializationContext* /*ctx*/) override {}
   void exitForInitialization(
@@ -263,6 +268,16 @@ class TorqueBaseListener : public TorqueListener {
   void enterHelperBody(TorqueParser::HelperBodyContext* /*ctx*/) override {}
   void exitHelperBody(TorqueParser::HelperBodyContext* /*ctx*/) override {}
 
+  void enterFieldDeclaration(
+      TorqueParser::FieldDeclarationContext* /*ctx*/) override {}
+  void exitFieldDeclaration(
+      TorqueParser::FieldDeclarationContext* /*ctx*/) override {}
+
+  void enterFieldListDeclaration(
+      TorqueParser::FieldListDeclarationContext* /*ctx*/) override {}
+  void exitFieldListDeclaration(
+      TorqueParser::FieldListDeclarationContext* /*ctx*/) override {}
+
   void enterExtendsDeclaration(
       TorqueParser::ExtendsDeclarationContext* /*ctx*/) override {}
   void exitExtendsDeclaration(
@@ -322,6 +337,11 @@ class TorqueBaseListener : public TorqueListener {
       TorqueParser::ExternConstDeclarationContext* /*ctx*/) override {}
   void exitExternConstDeclaration(
       TorqueParser::ExternConstDeclarationContext* /*ctx*/) override {}
+
+  void enterStructDeclaration(
+      TorqueParser::StructDeclarationContext* /*ctx*/) override {}
+  void exitStructDeclaration(
+      TorqueParser::StructDeclarationContext* /*ctx*/) override {}
 
   void enterDeclaration(TorqueParser::DeclarationContext* /*ctx*/) override {}
   void exitDeclaration(TorqueParser::DeclarationContext* /*ctx*/) override {}

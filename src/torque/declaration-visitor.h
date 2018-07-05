@@ -114,6 +114,9 @@ class DeclarationVisitor : public FileVisitor {
         decl->name, declarations()->GetType(decl->type), decl->literal);
   }
 
+  void Visit(StructDeclaration* decl);
+
+  void Visit(StructInitializationExpression* decl) {}
   void Visit(LogicalOrExpression* expr);
   void Visit(LogicalAndExpression* expr);
   void DeclareExpressionForBranch(Expression* node);
@@ -153,6 +156,9 @@ class DeclarationVisitor : public FileVisitor {
     live_and_changed.live = declarations()->GetLiveVariables();
     live_and_changed_variables_.push_back(live_and_changed);
   }
+
+  Variable* DeclareVariable(const std::string& name, const Type* type);
+  Parameter* DeclareParameter(const std::string& name, const Type* type);
 
   std::set<const Variable*> PopControlSplit() {
     auto result = live_and_changed_variables_.back().changed;

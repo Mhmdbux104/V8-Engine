@@ -153,6 +153,11 @@ class TorqueBaseVisitor : public TorqueVisitor {
     return visitChildren(ctx);
   }
 
+  antlrcpp::Any visitStructInitialization(
+      TorqueParser::StructInitializationContext* ctx) override {
+    return visitChildren(ctx);
+  }
+
   antlrcpp::Any visitForInitialization(
       TorqueParser::ForInitializationContext* ctx) override {
     return visitChildren(ctx);
@@ -281,6 +286,16 @@ class TorqueBaseVisitor : public TorqueVisitor {
     return visitChildren(ctx);
   }
 
+  antlrcpp::Any visitFieldDeclaration(
+      TorqueParser::FieldDeclarationContext* ctx) override {
+    return visitChildren(ctx);
+  }
+
+  antlrcpp::Any visitFieldListDeclaration(
+      TorqueParser::FieldListDeclarationContext* ctx) override {
+    return visitChildren(ctx);
+  }
+
   antlrcpp::Any visitExtendsDeclaration(
       TorqueParser::ExtendsDeclarationContext* ctx) override {
     return visitChildren(ctx);
@@ -338,6 +353,11 @@ class TorqueBaseVisitor : public TorqueVisitor {
 
   antlrcpp::Any visitExternConstDeclaration(
       TorqueParser::ExternConstDeclarationContext* ctx) override {
+    return visitChildren(ctx);
+  }
+
+  antlrcpp::Any visitStructDeclaration(
+      TorqueParser::StructDeclarationContext* ctx) override {
     return visitChildren(ctx);
   }
 

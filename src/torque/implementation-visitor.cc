@@ -27,8 +27,6 @@ VisitResult ImplementationVisitor::Visit(Expression* expr) {
 
 const Type* ImplementationVisitor::Visit(Statement* stmt) {
   CurrentSourcePosition::Scope scope(stmt->pos);
-  GenerateIndent();
-  source_out() << "// " << CurrentPositionAsString() << "\n";
   switch (stmt->kind) {
 #define ENUM_ITEM(name)        \
   case AstNode::Kind::k##name: \
@@ -164,6 +162,17 @@ void ImplementationVisitor::Visit(ModuleDeclaration* decl) {
   module_ = saved_module;
 }
 
+void ImplementationVisitor::Visit(StructDeclaration* decl) {
+  header_out() << "  typedef struct " << decl->name << " {\n";
+  const StructType* struct_type =
+      static_cast<const StructType*>(declarations()->LookupType(decl->name));
+  for (auto& field : struct_type->fields()) {
+    header_out() << "    " << field.type->GetGeneratedTypeName();
+    header_out() << " " << field.name << ";\n";
+  }
+  header_out() << "  } " << decl->name << ";\n";
+}
+
 void ImplementationVisitor::Visit(TorqueMacroDeclaration* decl,
                                   const Signature& sig, Statement* body) {
   Signature signature = MakeSignature(decl->signature.get());
@@ -222,7 +231,7 @@ void ImplementationVisitor::Visit(TorqueMacroDeclaration* decl,
     if (result_var != nullptr) {
       GenerateIndent();
       source_out() << "return "
-                   << VisitResult(result_var->type(), result_var).RValue()
+                   << RValueFlushed(VisitResult(result_var->type(), result_var))
                    << ";" << std::endl;
     }
     source_out() << "}" << std::endl << std::endl;
@@ -310,7 +319,7 @@ VisitResult ImplementationVisitor::Visit(ConditionalExpression* expr) {
     source_out() << "" << std::endl;
     left = Visit(expr->if_true);
     GenerateIndent();
-    source_out() << "return " << left.RValue() << ";" << std::endl;
+    source_out() << "return " << RValueFlushed(left) << ";" << std::endl;
   }
   source_out() << ";" << std::endl;
   GenerateIndent();
@@ -320,7 +329,7 @@ VisitResult ImplementationVisitor::Visit(ConditionalExpression* expr) {
     source_out() << "" << std::endl;
     right = Visit(expr->if_false);
     GenerateIndent();
-    source_out() << "return " << right.RValue() << ";" << std::endl;
+    source_out() << "return " << RValueFlushed(right) << ";" << std::endl;
   }
   source_out() << ";" << std::endl;
 
@@ -372,7 +381,7 @@ VisitResult ImplementationVisitor::Visit(LogicalOrExpression* expr) {
     if (left_result.type()->IsBool()) {
       Label* true_label = declarations()->LookupLabel(kTrueLabelName);
       GenerateIndent();
-      source_out() << "GotoIf(" << left_result.RValue() << ", "
+      source_out() << "GotoIf(" << RValueFlushed(left_result) << ", "
                    << true_label->generated() << ");" << std::endl;
     } else if (!left_result.type()->IsConstexprBool()) {
       GenerateLabelBind(false_label);
@@ -387,9 +396,9 @@ VisitResult ImplementationVisitor::Visit(LogicalOrExpression* expr) {
     ReportError(stream.str());
   }
   if (left_result.type()->IsConstexprBool()) {
-    return VisitResult(left_result.type(), std::string("(") +
-                                               left_result.RValue() + " || " +
-                                               right_result.RValue() + ")");
+    return VisitResult(left_result.type(),
+                       std::string("(") + RValueFlushed(left_result) + " || " +
+                           RValueFlushed(right_result) + ")");
   } else {
     return right_result;
   }
@@ -405,7 +414,7 @@ VisitResult ImplementationVisitor::Visit(LogicalAndExpression* expr) {
     if (left_result.type()->IsBool()) {
       Label* false_label = declarations()->LookupLabel(kFalseLabelName);
       GenerateIndent();
-      source_out() << "GotoIfNot(" << left_result.RValue() << ", "
+      source_out() << "GotoIfNot(" << RValueFlushed(left_result) << ", "
                    << false_label->generated() << ");" << std::endl;
     } else if (!left_result.type()->IsConstexprBool()) {
       GenerateLabelBind(true_label);
@@ -420,9 +429,9 @@ VisitResult ImplementationVisitor::Visit(LogicalAndExpression* expr) {
     ReportError(stream.str());
   }
   if (left_result.type()->IsConstexprBool()) {
-    return VisitResult(left_result.type(), std::string("(") +
-                                               left_result.RValue() + " && " +
-                                               right_result.RValue() + ")");
+    return VisitResult(left_result.type(),
+                       std::string("(") + RValueFlushed(left_result) + " && " +
+                           RValueFlushed(right_result) + ")");
   } else {
     return right_result;
   }
@@ -566,7 +575,7 @@ const Type* ImplementationVisitor::Visit(IfStatement* stmt) {
     const Type* right_result = TypeOracle::GetVoidType();
     {
       GenerateIndent();
-      source_out() << "if ((" << expression_result.RValue() << ")) ";
+      source_out() << "if ((" << RValueFlushed(expression_result) << ")) ";
       ScopedIndent indent(this, false);
       source_out() << std::endl;
       left_result = Visit(stmt->if_true);
@@ -782,11 +791,11 @@ const Type* ImplementationVisitor::Visit(ReturnStatement* stmt) {
     } else if (current_callable->IsBuiltin()) {
       if (Builtin::cast(current_callable)->IsVarArgsJavaScript()) {
         GenerateIndent();
-        source_out() << "arguments->PopAndReturn(" << return_result.RValue()
-                     << ");" << std::endl;
+        source_out() << "arguments->PopAndReturn("
+                     << RValueFlushed(return_result) << ");" << std::endl;
       } else {
         GenerateIndent();
-        source_out() << "Return(" << return_result.RValue() << ");"
+        source_out() << "Return(" << RValueFlushed(return_result) << ");"
                      << std::endl;
       }
     } else {
@@ -1039,8 +1048,13 @@ void ImplementationVisitor::GenerateMacroFunctionDeclaration(
   // macro name is also qualified.
   std::string return_type_name(
       macro->signature().return_type->GetGeneratedTypeName());
-  if (macro_prefix != "" && (return_type_name.length() > 5) &&
-      (return_type_name.substr(0, 5) == "TNode")) {
+  if (macro->signature().return_type->IsStructType()) {
+    o << GetDSLAssemblerName(
+             static_cast<const StructType*>(macro->signature().return_type)
+                 ->module())
+      << "::";
+  } else if (macro_prefix != "" && (return_type_name.length() > 5) &&
+             (return_type_name.substr(0, 5) == "TNode")) {
     o << "compiler::";
   }
   o << return_type_name;
@@ -1189,6 +1203,26 @@ Callable* ImplementationVisitor::LookupCall(const std::string& name,
   return result;
 }
 
+bool ImplementationVisitor::GenerateChangedVarFromControlSplit(
+    const Variable* v, bool first) {
+  const Type* type = v->type();
+  if (type->IsConstexpr()) return first;
+  if (type->IsStructType()) {
+    const StructType* struct_type = StructType::cast(type);
+    for (auto& field : struct_type->fields()) {
+      std::string field_var_name = v->name() + "." + field.name;
+      first = GenerateChangedVarFromControlSplit(
+          Variable::cast(declarations()->LookupValue(field_var_name)), first);
+    }
+  } else {
+    if (!first) {
+      source_out() << ", ";
+    }
+    source_out() << v->value();
+  }
+  return false;
+}
+
 void ImplementationVisitor::GenerateChangedVarsFromControlSplit(AstNode* node) {
   const std::set<const Variable*>& changed_vars =
       global_context_.GetControlSplitChangedVariables(
@@ -1196,13 +1230,7 @@ void ImplementationVisitor::GenerateChangedVarsFromControlSplit(AstNode* node) {
   source_out() << "{";
   bool first = true;
   for (auto v : changed_vars) {
-    if (v->type()->IsConstexpr()) continue;
-    if (first) {
-      first = false;
-    } else {
-      source_out() << ", ";
-    }
-    source_out() << v->value();
+    first = GenerateChangedVarFromControlSplit(v, first);
   }
   source_out() << "}";
 }
@@ -1223,10 +1251,45 @@ const Type* ImplementationVisitor::GetCommonType(const Type* left,
 
 VisitResult ImplementationVisitor::GenerateCopy(const VisitResult& to_copy) {
   std::string temp = GenerateNewTempVariable(to_copy.type());
-  source_out() << to_copy.RValue() << ";" << std::endl;
+  source_out() << RValueFlushed(to_copy) << ";" << std::endl;
   GenerateIndent();
   source_out() << "USE(" << temp << ");" << std::endl;
   return VisitResult(to_copy.type(), temp);
+}
+
+VisitResult ImplementationVisitor::Visit(StructInitializationExpression* decl) {
+  const Type* raw_type = declarations()->LookupType(decl->name);
+  if (!raw_type->IsStructType()) {
+    std::stringstream s;
+    s << decl->name << " is not a struct but used like one ";
+    ReportError(s.str());
+  }
+  const StructType* struct_type = static_cast<const StructType*>(raw_type);
+  if (struct_type->fields().size() != decl->expressions.size()) {
+    std::stringstream s;
+    s << "initializer count mismatch for struct " << decl->name << " (expected "
+      << struct_type->fields().size() << ", found " << decl->expressions.size()
+      << ")";
+    ReportError(s.str());
+  }
+  std::vector<VisitResult> expression_results;
+  for (auto& field : struct_type->fields()) {
+    VisitResult value = Visit(decl->expressions[expression_results.size()]);
+    value = GenerateImplicitConvert(field.type, value);
+    expression_results.push_back(value);
+  }
+  std::string result_var_name = GenerateNewTempVariable(struct_type);
+  source_out() << "{";
+  PrintCommaSeparatedList(
+      source_out(), expression_results, [&](const VisitResult& result) {
+        if (result.declarable() && result.type()->IsStructType()) {
+          return RValueStruct(*result.declarable());
+        } else {
+          return result.value();
+        }
+      });
+  source_out() << "};\n";
+  return VisitResult(struct_type, result_var_name);
 }
 
 LocationReference ImplementationVisitor::GetLocationReference(
@@ -1243,6 +1306,53 @@ LocationReference ImplementationVisitor::GetLocationReference(
     default:
       UNREACHABLE();
   }
+}
+
+LocationReference ImplementationVisitor::GetLocationReference(
+    FieldAccessExpression* expr) {
+  VisitResult result = Visit(expr->object);
+  if (result.type()->IsStructType()) {
+    if (result.declarable()) {
+      return LocationReference(
+          declarations()->LookupValue((*result.declarable())->name() + "." +
+                                      expr->field),
+          {}, {});
+
+    } else {
+      return LocationReference(
+          nullptr,
+          VisitResult(result.type(), result.value() + "." + expr->field), {});
+    }
+  }
+  return LocationReference(nullptr, result, {});
+}
+
+bool ImplementationVisitor::RValueStruct(std::ostream& o, const Value* var,
+                                         bool first) {
+  const Type* type = var->type();
+  if (!first) o << ", ";
+  if (type->IsStructType()) {
+    const StructType* struct_type = static_cast<const StructType*>(type);
+    o << struct_type->name() << "{";
+    for (auto& field : struct_type->fields()) {
+      std::string field_declaration = var->name() + "." + field.name;
+      Variable* field_variable =
+          Variable::cast(declarations()->LookupValue(field_declaration));
+      first = RValueStruct(o, field_variable, first);
+    }
+    o << "}";
+  } else {
+    o << VisitResult{var->type(), var}.RValueX();
+  }
+  return false;
+}
+
+std::string ImplementationVisitor::RValueStruct(const Value* var) {
+  std::stringstream s;
+
+  DCHECK(var->type()->IsStructType());
+  RValueStruct(s, var);
+  return s.str();
 }
 
 VisitResult ImplementationVisitor::GenerateFetchFromLocation(
@@ -1262,27 +1372,63 @@ VisitResult ImplementationVisitor::GenerateFetchFromLocation(
   }
 }
 
+VisitResult ImplementationVisitor::GenerateFetchFromLocation(
+    FieldAccessExpression* expr, LocationReference reference) {
+  if (reference.value != nullptr) {
+    return GenerateFetchFromLocation(reference);
+  } else {
+    Arguments arguments;
+    arguments.parameters = {reference.base};
+    return GenerateCall(std::string(".") + expr->field, arguments);
+  }
+}
+
 void ImplementationVisitor::GenerateAssignToVariable(Variable* var,
                                                      VisitResult value) {
-  VisitResult casted_value = GenerateImplicitConvert(var->type(), value);
-  GenerateIndent();
-  VisitResult variable_result = {var->type(), var};
-  source_out() << variable_result.LValue() << " = " << casted_value.RValue()
-               << ";\n";
+  if (var->IsConst()) {
+    std::stringstream s;
+    s << "\"" << var->name()
+      << "\" is declared const (maybe implicitly) and cannot be assigned to";
+    ReportError(s.str());
+  }
   var->Define();
+  if (var->type()->IsStructType()) {
+    if (value.type() != var->type()) {
+      std::stringstream s;
+      s << "incompatable assignment from type " << *value.type() << " to "
+        << *var->type();
+      ReportError(s.str());
+    }
+    const StructType* struct_type = StructType::cast(var->type());
+    for (auto& field : struct_type->fields()) {
+      std::string field_declaration = var->name() + "." + field.name;
+      Variable* field_variable =
+          Variable::cast(declarations()->LookupValue(field_declaration));
+      if (value.declarable() && (*value.declarable())->IsVariable()) {
+        Variable* source_field = Variable::cast(declarations()->LookupValue(
+            Variable::cast((*value.declarable()))->name() + "." + field.name));
+        GenerateAssignToVariable(
+            field_variable, VisitResult{source_field->type(), source_field});
+      } else {
+        GenerateAssignToVariable(field_variable,
+                                 VisitResult{field_variable->type(),
+                                             value.value() + "." + field.name});
+      }
+    }
+  } else {
+    VisitResult casted_value = GenerateImplicitConvert(var->type(), value);
+    GenerateIndent();
+    VisitResult var_value = {var->type(), var};
+    source_out() << var_value.LValue() << " = " << RValueFlushed(casted_value)
+                 << ";" << std::endl;
+  }
 }
 
 void ImplementationVisitor::GenerateAssignToLocation(
     LocationExpression* location, const LocationReference& reference,
     VisitResult assignment_value) {
-  if (IdentifierExpression::cast(location)) {
+  if (reference.value != nullptr) {
     Value* value = reference.value;
-    if (value->IsConst()) {
-      std::stringstream s;
-      s << "\"" << value->name()
-        << "\" is declared const (maybe implicitly) and cannot be assigned to";
-      ReportError(s.str());
-    }
     Variable* var = Variable::cast(value);
     GenerateAssignToVariable(var, assignment_value);
   } else if (auto access = FieldAccessExpression::cast(location)) {
@@ -1292,6 +1438,33 @@ void ImplementationVisitor::GenerateAssignToLocation(
     DCHECK_NOT_NULL(ElementAccessExpression::cast(location));
     GenerateCall("[]=",
                  {{reference.base, reference.index, assignment_value}, {}});
+  }
+}
+
+void ImplementationVisitor::GenerateVariableDeclaration(const Variable* var) {
+  const Type* var_type = var->type();
+  if (var_type->IsStructType()) {
+    const StructType* struct_type = StructType::cast(var_type);
+    for (auto& field : struct_type->fields()) {
+      GenerateVariableDeclaration(Variable::cast(
+          declarations()->LookupValue(var->name() + "." + field.name)));
+    }
+  } else {
+    std::string value = var->value();
+    GenerateIndent();
+    if (var_type->IsConstexpr()) {
+      source_out() << var_type->GetGeneratedTypeName();
+      source_out() << " " << value << "_impl;" << std::endl;
+    } else {
+      source_out() << "TVARIABLE(";
+      source_out() << var_type->GetGeneratedTNodeTypeName();
+      source_out() << ", " << value << "_impl);" << std::endl;
+    }
+    GenerateIndent();
+    source_out() << "auto " << value << " = &" << value << "_impl;"
+                 << std::endl;
+    GenerateIndent();
+    source_out() << "USE(" << value << ");" << std::endl;
   }
 }
 
@@ -1313,21 +1486,7 @@ Variable* ImplementationVisitor::GenerateVariableDeclaration(
         node, declarations()->GetCurrentSpecializationTypeNamesVector(),
         variable);
   }
-
-  GenerateIndent();
-  if (variable->type()->IsConstexpr()) {
-    source_out() << variable->type()->GetGeneratedTypeName();
-    source_out() << " " << variable->value() << "_impl;" << std::endl;
-  } else {
-    source_out() << "TVARIABLE(";
-    source_out() << variable->type()->GetGeneratedTNodeTypeName();
-    source_out() << ", " << variable->value() << "_impl);" << std::endl;
-  }
-  GenerateIndent();
-  source_out() << "auto " << variable->value() << " = &" << variable->value()
-               << "_impl;" << std::endl;
-  GenerateIndent();
-  source_out() << "USE(" << variable->value() << ");" << std::endl;
+  GenerateVariableDeclaration(variable);
   if (initialization) {
     GenerateAssignToVariable(variable, *initialization);
   }
@@ -1397,7 +1556,7 @@ VisitResult ImplementationVisitor::GeneratePointerCall(
     const Type* to_type = type->parameter_types()[current];
     VisitResult result =
         GenerateImplicitConvert(to_type, arguments.parameters[current]);
-    variables.push_back(result.RValue());
+    variables.push_back(RValueFlushed(result));
   }
 
   std::string result_variable_name;
@@ -1405,10 +1564,15 @@ VisitResult ImplementationVisitor::GeneratePointerCall(
   if (no_result) {
     GenerateIndent();
   } else {
-    result_variable_name = GenerateNewTempVariable(type->return_type());
-    source_out() << "UncheckedCast<";
-    source_out() << type->return_type()->GetGeneratedTNodeTypeName();
-    source_out() << ">(";
+    const Type* return_type = type->return_type();
+    result_variable_name = GenerateNewTempVariable(return_type);
+    if (return_type->IsStructType()) {
+      source_out() << "(";
+    } else {
+      source_out() << "UncheckedCast<";
+      source_out() << type->return_type()->GetGeneratedTNodeTypeName();
+      source_out() << ">(";
+    }
   }
 
   Builtin* example_builtin =
@@ -1426,7 +1590,7 @@ VisitResult ImplementationVisitor::GeneratePointerCall(
   }
   source_out() << "Builtins::CallableFor(isolate(), Builtins::k"
                << example_builtin->name() << ").descriptor(), "
-               << callee_result.RValue() << ", ";
+               << RValueFlushed(callee_result) << ", ";
 
   size_t total_parameters = 0;
   for (size_t i = 0; i < arguments.parameters.size(); ++i) {
@@ -1465,7 +1629,7 @@ VisitResult ImplementationVisitor::GenerateCall(
                               : callable->signature().types()[current];
     VisitResult result =
         GenerateImplicitConvert(to_type, arguments.parameters[current]);
-    variables.push_back(result.RValue());
+    variables.push_back(RValueFlushed(result));
   }
 
   std::string result_variable_name;
@@ -1474,9 +1638,13 @@ VisitResult ImplementationVisitor::GenerateCall(
   } else {
     result_variable_name = GenerateNewTempVariable(result_type);
     if (!result_type->IsConstexpr()) {
-      source_out() << "UncheckedCast<";
-      source_out() << result_type->GetGeneratedTNodeTypeName();
-      source_out() << ">(";
+      if (result_type->IsStructType()) {
+        source_out() << "(";
+      } else {
+        source_out() << "UncheckedCast<";
+        source_out() << result_type->GetGeneratedTNodeTypeName();
+        source_out() << ">(";
+      }
     }
   }
   if (callable->IsBuiltin()) {
@@ -1629,7 +1797,7 @@ VisitResult ImplementationVisitor::Visit(CallExpression* expr,
   }
   if (!result.type()->IsVoidOrNever()) {
     GenerateIndent();
-    source_out() << "USE(" << result.RValue() << ");" << std::endl;
+    source_out() << "USE(" << RValueFlushed(result) << ");" << std::endl;
   }
   if (is_tailcall) {
     result = {TypeOracle::GetNeverType(), ""};
@@ -1661,7 +1829,7 @@ void ImplementationVisitor::GenerateBranch(const VisitResult& condition,
                                            Label* true_label,
                                            Label* false_label) {
   GenerateIndent();
-  source_out() << "Branch(" << condition.RValue() << ", "
+  source_out() << "Branch(" << RValueFlushed(condition) << ", "
                << true_label->generated() << ", " << false_label->generated()
                << ");" << std::endl;
 }

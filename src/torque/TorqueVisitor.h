@@ -103,6 +103,9 @@ class TorqueVisitor : public antlr4::tree::AbstractParseTreeVisitor {
   virtual antlrcpp::Any visitPrimaryExpression(
       TorqueParser::PrimaryExpressionContext* context) = 0;
 
+  virtual antlrcpp::Any visitStructInitialization(
+      TorqueParser::StructInitializationContext* context) = 0;
+
   virtual antlrcpp::Any visitForInitialization(
       TorqueParser::ForInitializationContext* context) = 0;
 
@@ -183,6 +186,12 @@ class TorqueVisitor : public antlr4::tree::AbstractParseTreeVisitor {
   virtual antlrcpp::Any visitHelperBody(
       TorqueParser::HelperBodyContext* context) = 0;
 
+  virtual antlrcpp::Any visitFieldDeclaration(
+      TorqueParser::FieldDeclarationContext* context) = 0;
+
+  virtual antlrcpp::Any visitFieldListDeclaration(
+      TorqueParser::FieldListDeclarationContext* context) = 0;
+
   virtual antlrcpp::Any visitExtendsDeclaration(
       TorqueParser::ExtendsDeclarationContext* context) = 0;
 
@@ -218,6 +227,9 @@ class TorqueVisitor : public antlr4::tree::AbstractParseTreeVisitor {
 
   virtual antlrcpp::Any visitExternConstDeclaration(
       TorqueParser::ExternConstDeclarationContext* context) = 0;
+
+  virtual antlrcpp::Any visitStructDeclaration(
+      TorqueParser::StructDeclarationContext* context) = 0;
 
   virtual antlrcpp::Any visitDeclaration(
       TorqueParser::DeclarationContext* context) = 0;

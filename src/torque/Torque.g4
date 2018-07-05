@@ -206,6 +206,7 @@ assignment
 
 assignmentExpression
         : primaryExpression
+        | structInitialization
         | assignment;
 
 primaryExpression
@@ -213,6 +214,8 @@ primaryExpression
         | DECIMAL_LITERAL
         | STRING_LITERAL
         | ('(' expression ')');
+
+structInitialization : IDENTIFIER '{' expression? (',' expression)* '}';
 
 forInitialization : variableDeclarationWithInitialization?;
 forLoop: FOR '(' forInitialization ';' expression ';' assignment ')' statementBlock;
@@ -265,6 +268,9 @@ statementBlock
 
 helperBody : statementScope;
 
+fieldDeclaration: IDENTIFIER ':' type ';';
+fieldListDeclaration: fieldDeclaration*;
+
 extendsDeclaration: 'extends' IDENTIFIER;
 generatesDeclaration: 'generates' STRING_LITERAL;
 constexprDeclaration: 'constexpr' STRING_LITERAL;
@@ -278,9 +284,11 @@ builtinDeclaration : JAVASCRIPT? BUILTIN IDENTIFIER optionalGenericTypeList para
 genericSpecialization: IDENTIFIER genericSpecializationTypeList parameterList optionalType optionalLabelList helperBody;
 macroDeclaration : ('operator' STRING_LITERAL)? MACRO IDENTIFIER optionalGenericTypeList parameterList optionalType optionalLabelList (helperBody | ';');
 externConstDeclaration : 'const' IDENTIFIER ':' type generatesDeclaration ';';
+structDeclaration : 'struct' IDENTIFIER '{' fieldListDeclaration '}' ';';
 
 declaration
-        : typeDeclaration
+        : structDeclaration
+        | typeDeclaration
         | typeAliasDeclaration
         | builtinDeclaration
         | genericSpecialization
