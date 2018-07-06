@@ -6,6 +6,7 @@
 
 #include "src/ast/ast.h"
 #include "src/ast/scopes.h"
+#include "src/callable.h"
 #include "src/compiler/access-builder.h"
 #include "src/compiler/compiler-source-position-table.h"
 #include "src/compiler/linkage.h"
@@ -2982,6 +2983,27 @@ void BytecodeGraphBuilder::VisitExtraWide() {
 void BytecodeGraphBuilder::VisitIllegal() {
   // Not emitted in valid bytecode.
   UNREACHABLE();
+}
+
+void BytecodeGraphBuilder::VisitCloneObject() {
+  // FIXME: Introduce a proper operator
+  Node* source =
+      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
+  Node* flags = jsgraph()->Constant(bytecode_iterator().GetFlagOperand(1));
+  Node* slot = jsgraph()->Constant(bytecode_iterator().GetIndexOperand(2));
+  Node* vector = jsgraph()->Constant(feedback_vector());
+
+  Callable callable =
+      Builtins::CallableFor(isolate(), Builtins::kCloneObjectIC);
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(), 0, CallDescriptor::kNoFlags,
+      Operator::kNoProperties);
+  Node* stub_code = jsgraph()->HeapConstant(callable.code());
+
+  auto op = common()->Call(call_descriptor);
+  Node* call = NewNode(op, stub_code, source, flags, slot, vector,
+                       environment()->Context());
+  environment()->BindAccumulator(call);
 }
 
 void BytecodeGraphBuilder::SwitchToMergeEnvironment(int current_offset) {
