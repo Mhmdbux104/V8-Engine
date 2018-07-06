@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "139259e4_9a23803f",
+        "filename": "test/mjsunit/es9/object-spread-basic.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-06T01:00:00Z",
+      "side": 1,
+      "message": "apparently the previous implementation (or an earlier version of the spec) didn\u0027t honour the `ToObject(source)` bit.\n\nDo we want to continue not honouring the spec (like, is that a behaviour people asked for?)",
+      "revId": "9a57a078883c052ea2e438a9ddf4b593c27fc822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
