@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d746d628_e9a93c26",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-06T18:27:24Z",
+      "side": 1,
+      "message": "so, in the generic lowering case, you never want to do things like `if (inputType.Is(Type::UndefinedOrNull())) { replace with IrOpcode::kJSCreateEmptyObjectLiteral; }` right? Because you\u0027d want to do that in a different phase?\n\nIf I wanted to add something like that in typed lowering or create lowering, would it be OK to ignore the maps stored in type feedback (which could cause resulting objects to have a non-matching map...), or is that out of the question for cases like that?",
+      "revId": "656102ec4bff245f404903aa294aec655893a7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
