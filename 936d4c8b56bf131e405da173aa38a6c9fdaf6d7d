@@ -22,6 +22,30 @@
       "revId": "936d4c8b56bf131e405da173aa38a6c9fdaf6d7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e053edac_170b9465",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-07-06T08:46:32Z",
+      "side": 1,
+      "message": "Theoretically, it will be worse due to lack of cache affinity atm. OTH, depending on how frequently caches get evicted due to lack of space, we may still have them on all bots.",
+      "parentUuid": "e75f2b36_ad7f214f",
+      "range": {
+        "startLine": 1410,
+        "startChar": 2,
+        "endLine": 1410,
+        "endChar": 25
+      },
+      "revId": "936d4c8b56bf131e405da173aa38a6c9fdaf6d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
