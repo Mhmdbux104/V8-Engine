@@ -34,6 +34,24 @@
       "revId": "31ac1acb85358b4cb1054b376f3cad7110cdd835",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89723202_4c9880e2",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-06T12:43:17Z",
+      "side": 1,
+      "message": "Ack, thanks :)",
+      "parentUuid": "a8a4eeac_09d26840",
+      "revId": "31ac1acb85358b4cb1054b376f3cad7110cdd835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
