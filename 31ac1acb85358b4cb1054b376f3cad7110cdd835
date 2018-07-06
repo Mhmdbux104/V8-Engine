@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "585a4888_c662ac58",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-06T12:32:45Z",
+      "side": 1,
+      "message": "The comment sequence is a bit confusing now that the structure from before is lost.",
+      "revId": "31ac1acb85358b4cb1054b376f3cad7110cdd835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
