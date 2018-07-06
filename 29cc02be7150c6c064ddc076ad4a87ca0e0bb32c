@@ -102,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "88f7e376_e42c23b5",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-06T12:31:04Z",
+      "side": 1,
+      "message": "You should be able to default it with \"std::unique_ptr\u003cZone\u003e owned \u003d {}\".",
+      "parentUuid": "01eca831_818c3a7d",
+      "revId": "29cc02be7150c6c064ddc076ad4a87ca0e0bb32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fddd6551_1f8d0568",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 3
