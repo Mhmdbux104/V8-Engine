@@ -238,10 +238,10 @@ Map* TransitionsAccessor::SearchSpecial(Symbol* name) {
 bool TransitionsAccessor::IsSpecialTransition(Isolate* isolate, Name* name) {
   if (!name->IsSymbol()) return false;
   ReadOnlyRoots roots(isolate);
-  return name == roots.nonextensible_symbol() ||
-         name == roots.sealed_symbol() || name == roots.frozen_symbol() ||
-         name == roots.elements_transition_symbol() ||
-         name == roots.strict_function_transition_symbol();
+  return name == *roots.nonextensible_symbol() ||
+         name == *roots.sealed_symbol() || name == *roots.frozen_symbol() ||
+         name == *roots.elements_transition_symbol() ||
+         name == *roots.strict_function_transition_symbol();
 }
 
 MaybeHandle<Map> TransitionsAccessor::FindTransitionToDataProperty(

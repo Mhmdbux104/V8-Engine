@@ -1862,6 +1862,8 @@ const char* V8HeapExplorer::GetStrongGcSubrootName(Object* object) {
 #define NAME_ENTRY(name) strong_gc_subroot_names_.SetTag(heap_->name(), #name);
 #define RO_NAME_ENTRY(name) \
   strong_gc_subroot_names_.SetTag(roots.name(), #name);
+#define RO_HANDLE_ENTRY(name) \
+  strong_gc_subroot_names_.SetTag(*roots.name(), #name);
 #define ROOT_NAME(type, name, camel_name) NAME_ENTRY(name)
     STRONG_MUTABLE_ROOT_LIST(ROOT_NAME)
 #undef ROOT_NAME
@@ -1881,7 +1883,7 @@ const char* V8HeapExplorer::GetStrongGcSubrootName(Object* object) {
 #define STRING_NAME(name, str) RO_NAME_ENTRY(name)
     INTERNALIZED_STRING_LIST(STRING_NAME)
 #undef STRING_NAME
-#define SYMBOL_NAME(name) RO_NAME_ENTRY(name)
+#define SYMBOL_NAME(name) RO_HANDLE_ENTRY(name)
     PRIVATE_SYMBOL_LIST(SYMBOL_NAME)
 #undef SYMBOL_NAME
 #define SYMBOL_NAME(name, description) RO_NAME_ENTRY(name)
@@ -1894,6 +1896,7 @@ const char* V8HeapExplorer::GetStrongGcSubrootName(Object* object) {
 #undef ACCESSOR_NAME
 #undef NAME_ENTRY
 #undef RO_NAME_ENTRY
+#undef RO_HANDLE_ENTRY(name)
     CHECK(!strong_gc_subroot_names_.is_empty());
   }
   return strong_gc_subroot_names_.GetTag(object);

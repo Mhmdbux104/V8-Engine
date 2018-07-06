@@ -641,7 +641,7 @@ Object* Map::GetBackPointer() const {
 Map* Map::ElementsTransitionMap() {
   DisallowHeapAllocation no_gc;
   return TransitionsAccessor(GetIsolate(), this, &no_gc)
-      .SearchSpecial(GetReadOnlyRoots().elements_transition_symbol());
+      .SearchSpecial(*GetReadOnlyRoots().elements_transition_symbol());
 }
 
 Object* Map::prototype_info() const {

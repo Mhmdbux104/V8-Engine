@@ -2249,16 +2249,16 @@ void TransitionsAccessor::PrintOneTransition(Isolate* isolate, std::ostream& os,
 #endif
   os << ": ";
   Heap* heap = isolate->heap();
-  if (key == ReadOnlyRoots(heap).nonextensible_symbol()) {
+  if (key == *ReadOnlyRoots(heap).nonextensible_symbol()) {
     os << "(transition to non-extensible)";
-  } else if (key == ReadOnlyRoots(heap).sealed_symbol()) {
+  } else if (key == *ReadOnlyRoots(heap).sealed_symbol()) {
     os << "(transition to sealed)";
-  } else if (key == ReadOnlyRoots(heap).frozen_symbol()) {
+  } else if (key == *ReadOnlyRoots(heap).frozen_symbol()) {
     os << "(transition to frozen)";
-  } else if (key == ReadOnlyRoots(heap).elements_transition_symbol()) {
+  } else if (key == *ReadOnlyRoots(heap).elements_transition_symbol()) {
     os << "(transition to " << ElementsKindToString(target->elements_kind())
        << ")";
-  } else if (key == ReadOnlyRoots(heap).strict_function_transition_symbol()) {
+  } else if (key == *ReadOnlyRoots(heap).strict_function_transition_symbol()) {
     os << " (transition to strict function)";
   } else {
     DCHECK(!IsSpecialTransition(heap->isolate(), key));
@@ -2321,15 +2321,16 @@ void TransitionsAccessor::PrintTransitionTree(std::ostream& os, int level,
     os << std::left << std::setw(50) << ss.str() << ": ";
 
     Heap* heap = isolate_->heap();
-    if (key == ReadOnlyRoots(heap).nonextensible_symbol()) {
+    if (key == *ReadOnlyRoots(heap).nonextensible_symbol()) {
       os << "to non-extensible";
-    } else if (key == ReadOnlyRoots(heap).sealed_symbol()) {
+    } else if (key == *ReadOnlyRoots(heap).sealed_symbol()) {
       os << "to sealed ";
-    } else if (key == ReadOnlyRoots(heap).frozen_symbol()) {
+    } else if (key == *ReadOnlyRoots(heap).frozen_symbol()) {
       os << "to frozen";
-    } else if (key == ReadOnlyRoots(heap).elements_transition_symbol()) {
+    } else if (key == *ReadOnlyRoots(heap).elements_transition_symbol()) {
       os << "to " << ElementsKindToString(target->elements_kind());
-    } else if (key == ReadOnlyRoots(heap).strict_function_transition_symbol()) {
+    } else if (key ==
+               *ReadOnlyRoots(heap).strict_function_transition_symbol()) {
       os << "to strict function";
     } else {
 #ifdef OBJECT_PRINT
