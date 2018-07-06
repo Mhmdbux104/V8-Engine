@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7832767_c66ac8c2",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-06T22:29:26Z",
+      "side": 1,
+      "message": "I filed a FR ᅟ( https://unicode-org.atlassian.net/browse/ICU-20009 ). Can you add a reference\nto the ICU bug here?",
+      "range": {
+        "startLine": 1149,
+        "startChar": 6,
+        "endLine": 1152,
+        "endChar": 41
+      },
+      "revId": "d20e8e5d06b554c6ad2129d75ff7c20352f68e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
