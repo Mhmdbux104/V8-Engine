@@ -16,6 +16,24 @@
       "revId": "be2084eea76854310e94d66ef316165125d39eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "598151e6_180f2e01",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-07-06T11:08:24Z",
+      "side": 1,
+      "message": "It probably should be, but for now something writes to it so it can\u0027t be.\n\nIt\u0027s likely the write is actually a No-op (or could be done eagerly before sealing the space) but I haven\u0027t gotten around to tracking it down yet.",
+      "parentUuid": "fd25d159_85aa11aa",
+      "revId": "be2084eea76854310e94d66ef316165125d39eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
