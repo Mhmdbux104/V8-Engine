@@ -34,6 +34,12 @@ class ArrayBufferTracker : public AllStatic {
   inline static void RegisterNew(Heap* heap, JSArrayBuffer* buffer);
   inline static void Unregister(Heap* heap, JSArrayBuffer* buffer);
 
+  // Move a JSArrayBuffer by removing it from the page of |old_buffer| and
+  // registering it on the page of |new_buffer|. Takes the lock for the old page
+  // and then the new page (separately).
+  inline static void Move(Heap* heap, JSArrayBuffer* old_buffer,
+                          JSArrayBuffer* new_buffer);
+
   // Identifies all backing store pointers for dead JSArrayBuffers in new space.
   // Does not take any locks and can only be called during Scavenge.
   static void PrepareToFreeDeadInNewSpace(Heap* heap);
