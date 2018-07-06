@@ -81,6 +81,10 @@ class TestIsolate : public Isolate {
     i::Isolate* isolate = new TestIsolate(kEnableSerializer, kGenerateHeap);
     v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
     v8::Isolate::Scope isolate_scope(v8_isolate);
+#ifdef V8_TARGET_ARCH_ARM
+    // Set code range to 32 MB to allow relative jumps for arm builtins.
+    isolate->heap()->ConfigureHeap(0, 0, kMaxPCRelativeCodeRangeInMB);
+#endif  // V8_TARGET_ARCH_ARM
     isolate->Init(nullptr);
     isolate->heap()->read_only_space()->ClearStringPaddingIfNeeded();
     return v8_isolate;

@@ -9,6 +9,8 @@
 namespace v8 {
 namespace internal {
 
+// TODO(sigurds): Change this value once we use relative jumps.
+constexpr int kMaxPCRelativeCodeRangeInMB = 0;
 
 // -----------------------------------------------------------------------------
 // Registers.
