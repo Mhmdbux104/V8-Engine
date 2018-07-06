@@ -30,9 +30,10 @@ STRONG_READ_ONLY_ROOT_LIST(ROOT_ACCESSOR)
 INTERNALIZED_STRING_LIST(STRING_ACCESSOR)
 #undef STRING_ACCESSOR
 
-#define SYMBOL_ACCESSOR(name)                                     \
-  Symbol* ReadOnlyRoots::name() {                                 \
-    return Symbol::cast(heap_->roots_[Heap::k##name##RootIndex]); \
+#define SYMBOL_ACCESSOR(name)                                          \
+  Handle<Symbol> ReadOnlyRoots::name() {                               \
+    return Handle<Symbol>(                                             \
+        bit_cast<Symbol**>(&heap_->roots_[Heap::k##name##RootIndex])); \
   }
 PRIVATE_SYMBOL_LIST(SYMBOL_ACCESSOR)
 #undef SYMBOL_ACCESSOR

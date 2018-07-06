@@ -15943,7 +15943,7 @@ bool JSObject::WasConstructedFromApiFunction() {
 const char* Symbol::PrivateSymbolToName(Isolate* isolate) const {
   ReadOnlyRoots roots(isolate);
 #define SYMBOL_CHECK_AND_PRINT(name) \
-  if (this == roots.name()) return #name;
+  if (this == *roots.name()) return #name;
   PRIVATE_SYMBOL_LIST(SYMBOL_CHECK_AND_PRINT)
 #undef SYMBOL_CHECK_AND_PRINT
   return "UNKNOWN";

@@ -178,7 +178,7 @@ void CodeSerializer::SerializeObject(HeapObject* obj, HowToCode how_to_code,
     // included as a part of custom snapshot. (see debug::Script::IsEmbedded())
     Object* context_data = script_obj->context_data();
     if (context_data != roots.undefined_value() &&
-        context_data != roots.uninitialized_symbol()) {
+        context_data != *roots.uninitialized_symbol()) {
       script_obj->set_context_data(roots.undefined_value());
     }
     // We don't want to serialize host options to avoid serializing unnecessary
