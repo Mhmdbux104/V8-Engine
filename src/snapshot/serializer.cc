@@ -889,6 +889,26 @@ void Serializer<AllocatorT>::ObjectSerializer::VisitOffHeapTarget(
   bytes_processed_so_far_ += rinfo->target_address_size();
 }
 
+template <class AllocatorT>
+void Serializer<AllocatorT>::ObjectSerializer::VisitRelativeCodeTarget(
+    Code* host, RelocInfo* rinfo) {
+  DCHECK(FLAG_embedded_builtins);
+  {
+    STATIC_ASSERT(EmbeddedData::kTableSize == Builtins::builtin_count);
+    CHECK(Builtins::IsIsolateIndependentBuiltin(host));
+    Address addr = rinfo->target_off_heap_target();
+    CHECK_NE(kNullAddress, addr);
+    CHECK_NOT_NULL(
+        InstructionStream::TryLookupCode(serializer_->isolate(), addr));
+  }
+
+  int skip = SkipTo(rinfo->target_address_address());
+  sink_->Put(kRelativeCodeTarget, "RelativeCodeTarget");
+  sink_->PutInt(skip, "SkipB4RelativeCodeTarget");
+  sink_->PutInt(host->builtin_index(), "builtin index");
+  bytes_processed_so_far_ += rinfo->target_address_size();
+}
+
 namespace {
 class CompareRelocInfo {
  public:
