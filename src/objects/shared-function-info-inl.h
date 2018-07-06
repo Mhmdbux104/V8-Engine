@@ -732,10 +732,9 @@ void SharedFunctionInfo::DiscardCompiled(
     // Create a new UncompiledData, without pre-parsed scope, and update the
     // function data to point to it. Use the raw function data setter to avoid
     // validity checks, since we're performing the unusual task of decompiling.
-    Handle<UncompiledData> data =
-        isolate->factory()->NewUncompiledDataWithoutPreParsedScope(
-            start_position, end_position);
-    shared_info->set_function_data(*data);
+    shared_info->set_function_data(
+        *isolate->factory()->NewUncompiledDataWithoutPreParsedScope(
+            start_position, end_position));
   }
 }
 

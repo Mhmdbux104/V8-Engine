@@ -12,14 +12,14 @@ import sys
 GCMOLE_PATH = os.path.dirname(os.path.abspath(__file__))
 CLANG_BIN = os.path.join(GCMOLE_PATH, 'gcmole-tools', 'bin')
 CLANG_PLUGINS = os.path.join(GCMOLE_PATH, 'gcmole-tools')
-LUA = "lua"#os.path.join(GCMOLE_PATH, 'gcmole-tools', 'lua52')
+LUA = os.path.join(GCMOLE_PATH, 'gcmole-tools', 'lua52')
 DRIVER = os.path.join(GCMOLE_PATH, 'gcmole.lua')
 BASE_PATH = os.path.dirname(os.path.dirname(GCMOLE_PATH))
 
 assert len(sys.argv) == 2
 
-if not os.path.isfile("out/x64.release/gen/torque-generated/builtin-definitions-from-dsl.h"):
-  print "Expected generated headers in out/x64.release/gen."
+if not os.path.isfile("out/Release/gen/torque-generated/builtin-definitions-from-dsl.h"):
+  print "Expected generated headers in out/Release/gen."
   print "Either build v8 in out/Release or change gcmole.lua:115"
   sys.exit(-1)
 

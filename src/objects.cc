@@ -14071,11 +14071,10 @@ void SharedFunctionInfo::InitFromFunctionLiteral(
         Handle<PreParsedScopeData> pre_parsed_scope_data;
         if (scope_data->Serialize(shared_info->GetIsolate())
                 .ToHandle(&pre_parsed_scope_data)) {
-          Handle<UncompiledData> data =
-              isolate->factory()->NewUncompiledDataWithPreParsedScope(
+          shared_info->set_uncompiled_data(
+              *isolate->factory()->NewUncompiledDataWithPreParsedScope(
                   lit->start_position(), lit->end_position(),
-                  pre_parsed_scope_data);
-          shared_info->set_uncompiled_data(*data);
+                  pre_parsed_scope_data));
           needs_position_info = false;
         }
       }
