@@ -16,6 +16,24 @@
       "revId": "9a57a078883c052ea2e438a9ddf4b593c27fc822",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0245a17e_a692cccd",
+        "filename": "test/mjsunit/es9/object-spread-basic.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-06T04:57:30Z",
+      "side": 1,
+      "message": "well, I guess I just misread the spec, so :( My bad",
+      "parentUuid": "139259e4_9a23803f",
+      "revId": "9a57a078883c052ea2e438a9ddf4b593c27fc822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
