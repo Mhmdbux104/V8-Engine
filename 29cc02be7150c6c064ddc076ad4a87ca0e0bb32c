@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb13014d_26d85c01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-06T11:49:35Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 6
+      },
+      "revId": "29cc02be7150c6c064ddc076ad4a87ca0e0bb32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cb5cab2_34ecf72c",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-06T11:49:35Z",
+      "side": 1,
+      "message": "nit: Use \"WasmModule() \u003d default\".",
+      "revId": "29cc02be7150c6c064ddc076ad4a87ca0e0bb32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3973685_8ecfb91e",
+        "filename": "test/cctest/wasm/test-wasm-shared-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-06T11:49:35Z",
+      "side": 1,
+      "message": "I am not sure what this is supposed to check. Since {module} is not assigned yet, the count must be zero. But to understand this, you have to know the semantics of {use_count} on an empty {shared_ptr}.\nPlease either remove this check or add a short comment explaining what it checks.",
+      "revId": "29cc02be7150c6c064ddc076ad4a87ca0e0bb32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
