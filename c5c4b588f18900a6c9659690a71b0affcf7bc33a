@@ -70,6 +70,30 @@
       "revId": "c5c4b588f18900a6c9659690a71b0affcf7bc33a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2ae4b06_b40ad043",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5389,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-07-06T07:21:49Z",
+      "side": 0,
+      "message": "That is correct. When you internalize an external string, we have two versions of the same string in the external string table (actually, upon GC we discard thin strings to avoid this).",
+      "parentUuid": "27a2f1a9_537fb2b0",
+      "range": {
+        "startLine": 5389,
+        "startChar": 14,
+        "endLine": 5389,
+        "endChar": 30
+      },
+      "revId": "c5c4b588f18900a6c9659690a71b0affcf7bc33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

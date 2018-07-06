@@ -22,6 +22,30 @@
       "revId": "f8ddacbf97b2bb8cbf4864153c50050c0e03041c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16b448ab_ac425dcf",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-07-06T07:21:49Z",
+      "side": 1,
+      "message": "We could move UpdateExternalString into set_resource but we would have to coordinate the RegisterExternalString with set_resource to avoid updating twice. The UpdateExternalString is a replacement for RegisterExternalString when we are morphing a string or internalizing it.",
+      "parentUuid": "140406d1_f97a604e",
+      "range": {
+        "startLine": 950,
+        "startChar": 21,
+        "endLine": 950,
+        "endChar": 41
+      },
+      "revId": "f8ddacbf97b2bb8cbf4864153c50050c0e03041c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
