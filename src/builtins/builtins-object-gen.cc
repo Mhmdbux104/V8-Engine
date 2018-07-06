@@ -19,7 +19,7 @@ namespace internal {
 
 typedef compiler::Node Node;
 template <class T>
-using TNode = CodeStubAssembler::TNode<T>;
+using TobiNode = CodeStubAssembler::TobiNode<T>;
 
 class ObjectBuiltinsAssembler : public CodeStubAssembler {
  public:
@@ -28,9 +28,9 @@ class ObjectBuiltinsAssembler : public CodeStubAssembler {
 
  protected:
   void ReturnToStringFormat(Node* context, Node* string);
-  void AddToDictionaryIf(TNode<BoolT> condition,
-                         TNode<NameDictionary> name_dictionary,
-                         Handle<Name> name, TNode<Object> value,
+  void AddToDictionaryIf(TobiNode<BoolT> condition,
+                         TobiNode<NameDictionary> name_dictionary,
+                         Handle<Name> name, TobiNode<Object> value,
                          Label* bailout);
   Node* FromPropertyDescriptor(Node* context, Node* desc);
   Node* FromPropertyDetails(Node* context, Node* raw_value, Node* details,
@@ -41,17 +41,16 @@ class ObjectBuiltinsAssembler : public CodeStubAssembler {
                                 Node* enumerable, Node* configurable);
   Node* GetAccessorOrUndefined(Node* accessor, Label* if_bailout);
 
-  Node* IsSpecialReceiverMap(SloppyTNode<Map> map);
+  Node* IsSpecialReceiverMap(SloppyTobiNode<Map> map);
 
-  TNode<Word32T> IsStringWrapperElementsKind(TNode<Map> map);
+  TobiNode<Word32T> IsStringWrapperElementsKind(TobiNode<Map> map);
 
   // Checks that |map| has only simple properties, returns bitfield3.
-  TNode<Uint32T> EnsureOnlyHasSimpleProperties(TNode<Map> map,
-                                               TNode<Int32T> instance_type,
-                                               Label* bailout);
+  TobiNode<Uint32T> EnsureOnlyHasSimpleProperties(
+      TobiNode<Map> map, TobiNode<Int32T> instance_type, Label* bailout);
 
-  void ObjectAssignFast(TNode<Context> context, TNode<JSReceiver> to,
-                        TNode<Object> from, Label* slow);
+  void ObjectAssignFast(TobiNode<Context> context, TobiNode<JSReceiver> to,
+                        TobiNode<Object> from, Label* slow);
 };
 
 class ObjectEntriesValuesBuiltinsAssembler : public ObjectBuiltinsAssembler {
@@ -63,31 +62,32 @@ class ObjectEntriesValuesBuiltinsAssembler : public ObjectBuiltinsAssembler {
  protected:
   enum CollectType { kEntries, kValues };
 
-  TNode<BoolT> IsPropertyEnumerable(TNode<Uint32T> details);
+  TobiNode<BoolT> IsPropertyEnumerable(TobiNode<Uint32T> details);
 
-  TNode<BoolT> IsPropertyKindAccessor(TNode<Uint32T> kind);
+  TobiNode<BoolT> IsPropertyKindAccessor(TobiNode<Uint32T> kind);
 
-  TNode<BoolT> IsPropertyKindData(TNode<Uint32T> kind);
+  TobiNode<BoolT> IsPropertyKindData(TobiNode<Uint32T> kind);
 
-  TNode<Uint32T> HasHiddenPrototype(TNode<Map> map);
+  TobiNode<Uint32T> HasHiddenPrototype(TobiNode<Map> map);
 
-  TNode<Uint32T> LoadPropertyKind(TNode<Uint32T> details) {
+  TobiNode<Uint32T> LoadPropertyKind(TobiNode<Uint32T> details) {
     return DecodeWord32<PropertyDetails::KindField>(details);
   }
 
-  void GetOwnValuesOrEntries(TNode<Context> context, TNode<Object> maybe_object,
+  void GetOwnValuesOrEntries(TobiNode<Context> context,
+                             TobiNode<Object> maybe_object,
                              CollectType collect_type);
 
-  void GotoIfMapHasSlowProperties(TNode<Map> map, Label* if_slow);
+  void GotoIfMapHasSlowProperties(TobiNode<Map> map, Label* if_slow);
 
-  TNode<JSArray> FastGetOwnValuesOrEntries(
-      TNode<Context> context, TNode<JSObject> object,
+  TobiNode<JSArray> FastGetOwnValuesOrEntries(
+      TobiNode<Context> context, TobiNode<JSObject> object,
       Label* if_call_runtime_with_fast_path, Label* if_no_properties,
       CollectType collect_type);
 
-  TNode<JSArray> FinalizeValuesOrEntriesJSArray(
-      TNode<Context> context, TNode<FixedArray> values_or_entries,
-      TNode<IntPtrT> size, TNode<Map> array_map, Label* if_empty);
+  TobiNode<JSArray> FinalizeValuesOrEntriesJSArray(
+      TobiNode<Context> context, TobiNode<FixedArray> values_or_entries,
+      TobiNode<IntPtrT> size, TobiNode<Map> array_map, Label* if_empty);
 };
 
 void ObjectBuiltinsAssembler::ReturnToStringFormat(Node* context,
@@ -151,9 +151,9 @@ Node* ObjectBuiltinsAssembler::ConstructDataDescriptor(Node* context,
   return js_desc;
 }
 
-Node* ObjectBuiltinsAssembler::IsSpecialReceiverMap(SloppyTNode<Map> map) {
+Node* ObjectBuiltinsAssembler::IsSpecialReceiverMap(SloppyTobiNode<Map> map) {
   CSA_SLOW_ASSERT(this, IsMap(map));
-  TNode<BoolT> is_special =
+  TobiNode<BoolT> is_special =
       IsSpecialReceiverInstanceType(LoadMapInstanceType(map));
   uint32_t mask =
       Map::HasNamedInterceptorBit::kMask | Map::IsAccessCheckNeededBit::kMask;
@@ -165,57 +165,57 @@ Node* ObjectBuiltinsAssembler::IsSpecialReceiverMap(SloppyTNode<Map> map) {
   return is_special;
 }
 
-TNode<Word32T> ObjectBuiltinsAssembler::IsStringWrapperElementsKind(
-    TNode<Map> map) {
+TobiNode<Word32T> ObjectBuiltinsAssembler::IsStringWrapperElementsKind(
+    TobiNode<Map> map) {
   Node* kind = LoadMapElementsKind(map);
   return Word32Or(
       Word32Equal(kind, Int32Constant(FAST_STRING_WRAPPER_ELEMENTS)),
       Word32Equal(kind, Int32Constant(SLOW_STRING_WRAPPER_ELEMENTS)));
 }
 
-TNode<BoolT> ObjectEntriesValuesBuiltinsAssembler::IsPropertyEnumerable(
-    TNode<Uint32T> details) {
-  TNode<Uint32T> attributes =
+TobiNode<BoolT> ObjectEntriesValuesBuiltinsAssembler::IsPropertyEnumerable(
+    TobiNode<Uint32T> details) {
+  TobiNode<Uint32T> attributes =
       DecodeWord32<PropertyDetails::AttributesField>(details);
   return IsNotSetWord32(attributes, PropertyAttributes::DONT_ENUM);
 }
 
-TNode<BoolT> ObjectEntriesValuesBuiltinsAssembler::IsPropertyKindAccessor(
-    TNode<Uint32T> kind) {
+TobiNode<BoolT> ObjectEntriesValuesBuiltinsAssembler::IsPropertyKindAccessor(
+    TobiNode<Uint32T> kind) {
   return Word32Equal(kind, Int32Constant(PropertyKind::kAccessor));
 }
 
-TNode<BoolT> ObjectEntriesValuesBuiltinsAssembler::IsPropertyKindData(
-    TNode<Uint32T> kind) {
+TobiNode<BoolT> ObjectEntriesValuesBuiltinsAssembler::IsPropertyKindData(
+    TobiNode<Uint32T> kind) {
   return Word32Equal(kind, Int32Constant(PropertyKind::kData));
 }
 
-TNode<Uint32T> ObjectEntriesValuesBuiltinsAssembler::HasHiddenPrototype(
-    TNode<Map> map) {
-  TNode<Uint32T> bit_field3 = LoadMapBitField3(map);
+TobiNode<Uint32T> ObjectEntriesValuesBuiltinsAssembler::HasHiddenPrototype(
+    TobiNode<Map> map) {
+  TobiNode<Uint32T> bit_field3 = LoadMapBitField3(map);
   return DecodeWord32<Map::HasHiddenPrototypeBit>(bit_field3);
 }
 
 void ObjectEntriesValuesBuiltinsAssembler::GetOwnValuesOrEntries(
-    TNode<Context> context, TNode<Object> maybe_object,
+    TobiNode<Context> context, TobiNode<Object> maybe_object,
     CollectType collect_type) {
-  TNode<JSReceiver> receiver = ToObject(context, maybe_object);
+  TobiNode<JSReceiver> receiver = ToObject(context, maybe_object);
 
   Label if_call_runtime_with_fast_path(this, Label::kDeferred),
       if_call_runtime(this, Label::kDeferred),
       if_no_properties(this, Label::kDeferred);
 
-  TNode<Map> map = LoadMap(receiver);
+  TobiNode<Map> map = LoadMap(receiver);
   GotoIfNot(IsJSObjectMap(map), &if_call_runtime);
   GotoIfMapHasSlowProperties(map, &if_call_runtime);
 
-  TNode<JSObject> object = CAST(receiver);
-  TNode<FixedArrayBase> elements = LoadElements(object);
+  TobiNode<JSObject> object = CAST(receiver);
+  TobiNode<FixedArrayBase> elements = LoadElements(object);
   // If the object has elements, we treat it as slow case.
   // So, we go to runtime call.
   GotoIfNot(IsEmptyFixedArray(elements), &if_call_runtime_with_fast_path);
 
-  TNode<JSArray> result = FastGetOwnValuesOrEntries(
+  TobiNode<JSArray> result = FastGetOwnValuesOrEntries(
       context, object, &if_call_runtime_with_fast_path, &if_no_properties,
       collect_type);
   Return(result);
@@ -255,28 +255,29 @@ void ObjectEntriesValuesBuiltinsAssembler::GetOwnValuesOrEntries(
 }
 
 void ObjectEntriesValuesBuiltinsAssembler::GotoIfMapHasSlowProperties(
-    TNode<Map> map, Label* if_slow) {
+    TobiNode<Map> map, Label* if_slow) {
   GotoIf(IsStringWrapperElementsKind(map), if_slow);
   GotoIf(IsSpecialReceiverMap(map), if_slow);
   GotoIf(HasHiddenPrototype(map), if_slow);
   GotoIf(IsDictionaryMap(map), if_slow);
 }
 
-TNode<JSArray> ObjectEntriesValuesBuiltinsAssembler::FastGetOwnValuesOrEntries(
-    TNode<Context> context, TNode<JSObject> object,
+TobiNode<JSArray>
+ObjectEntriesValuesBuiltinsAssembler::FastGetOwnValuesOrEntries(
+    TobiNode<Context> context, TobiNode<JSObject> object,
     Label* if_call_runtime_with_fast_path, Label* if_no_properties,
     CollectType collect_type) {
-  TNode<Context> native_context = LoadNativeContext(context);
-  TNode<Map> array_map =
+  TobiNode<Context> native_context = LoadNativeContext(context);
+  TobiNode<Map> array_map =
       LoadJSArrayElementsMap(PACKED_ELEMENTS, native_context);
-  TNode<Map> map = LoadMap(object);
-  TNode<Uint32T> bit_field3 = LoadMapBitField3(map);
+  TobiNode<Map> map = LoadMap(object);
+  TobiNode<Uint32T> bit_field3 = LoadMapBitField3(map);
 
   Label if_has_enum_cache(this), if_not_has_enum_cache(this),
       collect_entries(this);
-  TNode<IntPtrT> object_enum_length =
+  TobiNode<IntPtrT> object_enum_length =
       Signed(DecodeWordFromWord32<Map::EnumLengthBits>(bit_field3));
-  TNode<BoolT> has_enum_cache = WordNotEqual(
+  TobiNode<BoolT> has_enum_cache = WordNotEqual(
       object_enum_length, IntPtrConstant(kInvalidEnumCacheSentinel));
 
   // In case, we found enum_cache in object,
@@ -292,7 +293,7 @@ TNode<JSArray> ObjectEntriesValuesBuiltinsAssembler::FastGetOwnValuesOrEntries(
   BIND(&if_has_enum_cache);
   {
     GotoIf(WordEqual(object_enum_length, IntPtrConstant(0)), if_no_properties);
-    TNode<FixedArray> values_or_entries = AllocateFixedArray(
+    TobiNode<FixedArray> values_or_entries = AllocateFixedArray(
         PACKED_ELEMENTS, object_enum_length, kAllowLargeObjectAllocation);
 
     // If in case we have enum_cache,
@@ -309,7 +310,7 @@ TNode<JSArray> ObjectEntriesValuesBuiltinsAssembler::FastGetOwnValuesOrEntries(
     TVARIABLE(IntPtrT, var_descriptor_number, IntPtrConstant(0));
     Variable* vars[] = {&var_descriptor_number, &var_result_index};
     // Let desc be ? O.[[GetOwnProperty]](key).
-    TNode<DescriptorArray> descriptors = LoadMapDescriptors(map);
+    TobiNode<DescriptorArray> descriptors = LoadMapDescriptors(map);
     Label loop(this, 2, vars), after_loop(this), next_descriptor(this);
     Branch(IntPtrEqual(var_descriptor_number.value(), object_enum_length),
            &after_loop, &loop);
@@ -322,16 +323,16 @@ TNode<JSArray> ObjectEntriesValuesBuiltinsAssembler::FastGetOwnValuesOrEntries(
       // Currently, we will not invoke getters,
       // so, map will not be changed.
       CSA_ASSERT(this, WordEqual(map, LoadMap(object)));
-      TNode<Uint32T> descriptor_index = TNode<Uint32T>::UncheckedCast(
+      TobiNode<Uint32T> descriptor_index = TobiNode<Uint32T>::UncheckedCast(
           TruncateIntPtrToInt32(var_descriptor_number.value()));
       Node* next_key = GetKey(descriptors, descriptor_index);
 
       // Skip Symbols.
       GotoIf(IsSymbol(next_key), &next_descriptor);
 
-      TNode<Uint32T> details = TNode<Uint32T>::UncheckedCast(
+      TobiNode<Uint32T> details = TobiNode<Uint32T>::UncheckedCast(
           DescriptorArrayGetDetails(descriptors, descriptor_index));
-      TNode<Uint32T> kind = LoadPropertyKind(details);
+      TobiNode<Uint32T> kind = LoadPropertyKind(details);
 
       // If property is accessor, we escape fast path and call runtime.
       GotoIf(IsPropertyKindAccessor(kind), if_call_runtime_with_fast_path);
@@ -342,7 +343,7 @@ TNode<JSArray> ObjectEntriesValuesBuiltinsAssembler::FastGetOwnValuesOrEntries(
       GotoIfNot(IsPropertyEnumerable(details), &next_descriptor);
 
       TVARIABLE(Object, var_property_value, UndefinedConstant());
-      TNode<IntPtrT> descriptor_name_index = ToKeyIndex<DescriptorArray>(
+      TobiNode<IntPtrT> descriptor_name_index = ToKeyIndex<DescriptorArray>(
           Unsigned(TruncateIntPtrToInt32(var_descriptor_number.value())));
 
       // Let value be ? Get(O, key).
@@ -351,7 +352,7 @@ TNode<JSArray> ObjectEntriesValuesBuiltinsAssembler::FastGetOwnValuesOrEntries(
                                  &var_property_value);
 
       // If kind is "value", append value to properties.
-      TNode<Object> value = var_property_value.value();
+      TobiNode<Object> value = var_property_value.value();
 
       if (collect_type == CollectType::kEntries) {
         // Let entry be CreateArrayFromList(« key, value »).
@@ -362,7 +363,7 @@ TNode<JSArray> ObjectEntriesValuesBuiltinsAssembler::FastGetOwnValuesOrEntries(
             IntPtrConstant(2));
         StoreFixedArrayElement(elements, 0, next_key, SKIP_WRITE_BARRIER);
         StoreFixedArrayElement(elements, 1, value, SKIP_WRITE_BARRIER);
-        value = TNode<JSArray>::UncheckedCast(array);
+        value = TobiNode<JSArray>::UncheckedCast(array);
       }
 
       StoreFixedArrayElement(values_or_entries, var_result_index.value(),
@@ -384,27 +385,27 @@ TNode<JSArray> ObjectEntriesValuesBuiltinsAssembler::FastGetOwnValuesOrEntries(
   }
 }
 
-TNode<JSArray>
+TobiNode<JSArray>
 ObjectEntriesValuesBuiltinsAssembler::FinalizeValuesOrEntriesJSArray(
-    TNode<Context> context, TNode<FixedArray> result, TNode<IntPtrT> size,
-    TNode<Map> array_map, Label* if_empty) {
+    TobiNode<Context> context, TobiNode<FixedArray> result,
+    TobiNode<IntPtrT> size, TobiNode<Map> array_map, Label* if_empty) {
   CSA_ASSERT(this, IsJSArrayMap(array_map));
 
   GotoIf(IntPtrEqual(size, IntPtrConstant(0)), if_empty);
   Node* array = AllocateUninitializedJSArrayWithoutElements(
       array_map, SmiTag(size), nullptr);
   StoreObjectField(array, JSArray::kElementsOffset, result);
-  return TNode<JSArray>::UncheckedCast(array);
+  return TobiNode<JSArray>::UncheckedCast(array);
 }
 
 TF_BUILTIN(ObjectPrototypeToLocaleString, CodeStubAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
 
   Label if_null_or_undefined(this, Label::kDeferred);
   GotoIf(IsNullOrUndefined(receiver), &if_null_or_undefined);
 
-  TNode<Object> method =
+  TobiNode<Object> method =
       GetProperty(context, receiver, factory()->toString_string());
   Return(CallJS(CodeFactory::Call(isolate()), context, method, receiver));
 
@@ -428,7 +429,7 @@ TF_BUILTIN(ObjectPrototypeHasOwnProperty, ObjectBuiltinsAssembler) {
   BIND(&if_objectisnotsmi);
 
   Node* map = LoadMap(object);
-  TNode<Int32T> instance_type = LoadMapInstanceType(map);
+  TobiNode<Int32T> instance_type = LoadMapInstanceType(map);
 
   {
     VARIABLE(var_index, MachineType::PointerRepresentation());
@@ -484,15 +485,15 @@ TF_BUILTIN(ObjectPrototypeHasOwnProperty, ObjectBuiltinsAssembler) {
 
 // ES #sec-object.assign
 TF_BUILTIN(ObjectAssign, ObjectBuiltinsAssembler) {
-  TNode<IntPtrT> argc =
+  TobiNode<IntPtrT> argc =
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
   CodeStubArguments args(this, argc);
 
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> target = args.GetOptionalArgumentValue(0);
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> target = args.GetOptionalArgumentValue(0);
 
   // 1. Let to be ? ToObject(target).
-  TNode<JSReceiver> to = ToObject(context, target);
+  TobiNode<JSReceiver> to = ToObject(context, target);
 
   Label done(this);
   // 2. If only one argument was passed, return to.
@@ -503,7 +504,7 @@ TF_BUILTIN(ObjectAssign, ObjectBuiltinsAssembler) {
   // 4. For each element nextSource of sources, in ascending index order,
   args.ForEach(
       [=](Node* next_source_) {
-        TNode<Object> next_source = CAST(next_source_);
+        TobiNode<Object> next_source = CAST(next_source_);
         Label slow(this), cont(this);
         ObjectAssignFast(context, to, next_source, &slow);
         Goto(&cont);
@@ -523,11 +524,11 @@ TF_BUILTIN(ObjectAssign, ObjectBuiltinsAssembler) {
   args.PopAndReturn(to);
 }
 
-TNode<Uint32T> ObjectBuiltinsAssembler::EnsureOnlyHasSimpleProperties(
-    TNode<Map> map, TNode<Int32T> instance_type, Label* bailout) {
+TobiNode<Uint32T> ObjectBuiltinsAssembler::EnsureOnlyHasSimpleProperties(
+    TobiNode<Map> map, TobiNode<Int32T> instance_type, Label* bailout) {
   GotoIf(IsCustomElementsReceiverInstanceType(instance_type), bailout);
 
-  TNode<Uint32T> bit_field3 = LoadMapBitField3(map);
+  TobiNode<Uint32T> bit_field3 = LoadMapBitField3(map);
   GotoIf(IsSetWord32(bit_field3, Map::IsDictionaryMapBit::kMask |
                                      Map::HasHiddenPrototypeBit::kMask),
          bailout);
@@ -536,17 +537,17 @@ TNode<Uint32T> ObjectBuiltinsAssembler::EnsureOnlyHasSimpleProperties(
 }
 
 // This function mimics what FastAssign() function does for C++ implementation.
-void ObjectBuiltinsAssembler::ObjectAssignFast(TNode<Context> context,
-                                               TNode<JSReceiver> to,
-                                               TNode<Object> from,
+void ObjectBuiltinsAssembler::ObjectAssignFast(TobiNode<Context> context,
+                                               TobiNode<JSReceiver> to,
+                                               TobiNode<Object> from,
                                                Label* slow) {
   Label done(this);
 
   // Non-empty strings are the only non-JSReceivers that need to be handled
   // explicitly by Object.assign.
   GotoIf(TaggedIsSmi(from), &done);
-  TNode<Map> from_map = LoadMap(CAST(from));
-  TNode<Int32T> from_instance_type = LoadMapInstanceType(from_map);
+  TobiNode<Map> from_map = LoadMap(CAST(from));
+  TobiNode<Int32T> from_instance_type = LoadMapInstanceType(from_map);
   {
     Label cont(this);
     GotoIf(IsJSReceiverInstanceType(from_instance_type), &cont);
@@ -561,18 +562,18 @@ void ObjectBuiltinsAssembler::ObjectAssignFast(TNode<Context> context,
   // If the target is deprecated, the object will be updated on first store. If
   // the source for that store equals the target, this will invalidate the
   // cached representation of the source. Handle this case in runtime.
-  TNode<Map> to_map = LoadMap(to);
+  TobiNode<Map> to_map = LoadMap(to);
   GotoIf(IsDeprecatedMap(to_map), slow);
-  TNode<BoolT> to_is_simple_receiver = IsSimpleObjectMap(to_map);
+  TobiNode<BoolT> to_is_simple_receiver = IsSimpleObjectMap(to_map);
 
   GotoIfNot(IsJSObjectInstanceType(from_instance_type), slow);
-  TNode<Uint32T> from_bit_field3 =
+  TobiNode<Uint32T> from_bit_field3 =
       EnsureOnlyHasSimpleProperties(from_map, from_instance_type, slow);
 
   GotoIfNot(IsEmptyFixedArray(LoadElements(CAST(from))), slow);
 
-  TNode<DescriptorArray> from_descriptors = LoadMapDescriptors(from_map);
-  TNode<Uint32T> nof_descriptors =
+  TobiNode<DescriptorArray> from_descriptors = LoadMapDescriptors(from_map);
+  TobiNode<Uint32T> nof_descriptors =
       DecodeWord32<Map::NumberOfOwnDescriptorsBits>(from_bit_field3);
 
   TVARIABLE(BoolT, var_stable, Int32TrueConstant());
@@ -580,8 +581,8 @@ void ObjectBuiltinsAssembler::ObjectAssignFast(TNode<Context> context,
 
   DescriptorArrayForEach(
       list, Unsigned(Int32Constant(0)), nof_descriptors,
-      [=, &var_stable](TNode<UintPtrT> descriptor_key_index) {
-        TNode<Name> next_key = CAST(
+      [=, &var_stable](TobiNode<UintPtrT> descriptor_key_index) {
+        TobiNode<Name> next_key = CAST(
             LoadWeakFixedArrayElement(from_descriptors, descriptor_key_index));
 
         TVARIABLE(Object, var_value, SmiConstant(0));
@@ -620,8 +621,9 @@ void ObjectBuiltinsAssembler::ObjectAssignFast(TNode<Context> context,
 
           BIND(&if_found_fast);
           {
-            TNode<DescriptorArray> descriptors = CAST(var_meta_storage.value());
-            TNode<IntPtrT> name_index = var_entry.value();
+            TobiNode<DescriptorArray> descriptors =
+                CAST(var_meta_storage.value());
+            TobiNode<IntPtrT> name_index = var_entry.value();
 
             // Skip non-enumerable properties.
             var_details = LoadDetailsByKeyIndex(descriptors, name_index);
@@ -639,7 +641,7 @@ void ObjectBuiltinsAssembler::ObjectAssignFast(TNode<Context> context,
             Node* dictionary = var_meta_storage.value();
             Node* entry = var_entry.value();
 
-            TNode<Uint32T> details =
+            TobiNode<Uint32T> details =
                 LoadDetailsByKeyIndex<NameDictionary>(dictionary, entry);
             // Skip non-enumerable properties.
             GotoIf(
@@ -882,18 +884,18 @@ TF_BUILTIN(ObjectGetOwnPropertyNames, ObjectBuiltinsAssembler) {
 }
 
 TF_BUILTIN(ObjectValues, ObjectEntriesValuesBuiltinsAssembler) {
-  TNode<JSObject> object =
-      TNode<JSObject>::UncheckedCast(Parameter(Descriptor::kObject));
-  TNode<Context> context =
-      TNode<Context>::UncheckedCast(Parameter(Descriptor::kContext));
+  TobiNode<JSObject> object =
+      TobiNode<JSObject>::UncheckedCast(Parameter(Descriptor::kObject));
+  TobiNode<Context> context =
+      TobiNode<Context>::UncheckedCast(Parameter(Descriptor::kContext));
   GetOwnValuesOrEntries(context, object, CollectType::kValues);
 }
 
 TF_BUILTIN(ObjectEntries, ObjectEntriesValuesBuiltinsAssembler) {
-  TNode<JSObject> object =
-      TNode<JSObject>::UncheckedCast(Parameter(Descriptor::kObject));
-  TNode<Context> context =
-      TNode<Context>::UncheckedCast(Parameter(Descriptor::kContext));
+  TobiNode<JSObject> object =
+      TobiNode<JSObject>::UncheckedCast(Parameter(Descriptor::kObject));
+  TobiNode<Context> context =
+      TobiNode<Context>::UncheckedCast(Parameter(Descriptor::kContext));
   GetOwnValuesOrEntries(context, object, CollectType::kEntries);
 }
 
@@ -1096,7 +1098,7 @@ TF_BUILTIN(ObjectPrototypeToString, ObjectBuiltinsAssembler) {
     // as the exception is observable.
     Node* receiver_is_array =
         CallRuntime(Runtime::kArrayIsArray, context, receiver);
-    TNode<String> builtin_tag = Select<String>(
+    TobiNode<String> builtin_tag = Select<String>(
         IsTrue(receiver_is_array),
         [=] { return CAST(LoadRoot(Heap::kArray_stringRootIndex)); },
         [=] {
@@ -1267,7 +1269,7 @@ TF_BUILTIN(CreateObjectWithoutProperties, ObjectBuiltinsAssembler) {
     Comment("Try loading the prototype info");
     Node* prototype_info =
         LoadMapPrototypeInfo(LoadMap(prototype), &call_runtime);
-    TNode<MaybeObject> maybe_map = LoadMaybeWeakObjectField(
+    TobiNode<MaybeObject> maybe_map = LoadMaybeWeakObjectField(
         prototype_info, PrototypeInfo::kObjectCreateMapOffset);
     GotoIf(IsStrongReferenceTo(maybe_map, UndefinedConstant()), &call_runtime);
     map.Bind(ToWeakHeapObject(maybe_map, &call_runtime));
@@ -1362,7 +1364,7 @@ TF_BUILTIN(ObjectCreate, ObjectBuiltinsAssembler) {
       Node* prototype_info =
           LoadMapPrototypeInfo(LoadMap(prototype), &call_runtime);
       Comment("Load ObjectCreateMap from PrototypeInfo");
-      TNode<MaybeObject> maybe_map = LoadMaybeWeakObjectField(
+      TobiNode<MaybeObject> maybe_map = LoadMaybeWeakObjectField(
           prototype_info, PrototypeInfo::kObjectCreateMapOffset);
       GotoIf(IsStrongReferenceTo(maybe_map, UndefinedConstant()),
              &call_runtime);
@@ -1528,7 +1530,7 @@ TF_BUILTIN(ObjectGetOwnPropertyDescriptor, ObjectBuiltinsAssembler) {
       call_runtime(this, Label::kDeferred),
       return_undefined(this, Label::kDeferred), if_notunique_name(this);
   Node* map = LoadMap(object);
-  TNode<Int32T> instance_type = LoadMapInstanceType(map);
+  TobiNode<Int32T> instance_type = LoadMapInstanceType(map);
   GotoIf(IsSpecialReceiverInstanceType(instance_type), &call_runtime);
   {
     VARIABLE(var_index, MachineType::PointerRepresentation(),
@@ -1601,8 +1603,8 @@ TF_BUILTIN(ObjectGetOwnPropertyDescriptor, ObjectBuiltinsAssembler) {
 }
 
 void ObjectBuiltinsAssembler::AddToDictionaryIf(
-    TNode<BoolT> condition, TNode<NameDictionary> name_dictionary,
-    Handle<Name> name, TNode<Object> value, Label* bailout) {
+    TobiNode<BoolT> condition, TobiNode<NameDictionary> name_dictionary,
+    Handle<Name> name, TobiNode<Object> value, Label* bailout) {
   Label done(this);
   GotoIfNot(condition, &done);
 
@@ -1662,13 +1664,13 @@ Node* ObjectBuiltinsAssembler::FromPropertyDescriptor(Node* context,
         native_context, Context::SLOW_OBJECT_WITH_OBJECT_PROTOTYPE_MAP);
     // We want to preallocate the slots for value, writable, get, set,
     // enumerable and configurable - a total of 6
-    TNode<NameDictionary> properties = AllocateNameDictionary(6);
+    TobiNode<NameDictionary> properties = AllocateNameDictionary(6);
     Node* js_desc = AllocateJSObjectFromMap(map, properties);
 
     Label bailout(this, Label::kDeferred);
 
     Factory* factory = isolate()->factory();
-    TNode<Object> value =
+    TobiNode<Object> value =
         LoadObjectField(desc, PropertyDescriptorObject::kValueOffset);
     AddToDictionaryIf(IsNotTheHole(value), properties, factory->value_string(),
                       value, &bailout);
@@ -1679,11 +1681,11 @@ Node* ObjectBuiltinsAssembler::FromPropertyDescriptor(Node* context,
             IsSetWord32<PropertyDescriptorObject::IsWritableBit>(flags)),
         &bailout);
 
-    TNode<Object> get =
+    TobiNode<Object> get =
         LoadObjectField(desc, PropertyDescriptorObject::kGetOffset);
     AddToDictionaryIf(IsNotTheHole(get), properties, factory->get_string(), get,
                       &bailout);
-    TNode<Object> set =
+    TobiNode<Object> set =
         LoadObjectField(desc, PropertyDescriptorObject::kSetOffset);
     AddToDictionaryIf(IsNotTheHole(set), properties, factory->set_string(), set,
                       &bailout);

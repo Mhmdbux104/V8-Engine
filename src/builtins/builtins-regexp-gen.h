@@ -20,18 +20,22 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
                           Label* const if_ismodified);
 
   // Create and initialize a RegExp object.
-  TNode<Object> RegExpCreate(TNode<Context> context,
-                             TNode<Context> native_context,
-                             TNode<Object> regexp_string, TNode<String> flags);
+  TobiNode<Object> RegExpCreate(TobiNode<Context> context,
+                                TobiNode<Context> native_context,
+                                TobiNode<Object> regexp_string,
+                                TobiNode<String> flags);
 
-  TNode<Object> RegExpCreate(TNode<Context> context, TNode<Map> initial_map,
-                             TNode<Object> regexp_string, TNode<String> flags);
+  TobiNode<Object> RegExpCreate(TobiNode<Context> context,
+                                TobiNode<Map> initial_map,
+                                TobiNode<Object> regexp_string,
+                                TobiNode<String> flags);
 
-  TNode<Object> MatchAllIterator(TNode<Context> context,
-                                 TNode<Context> native_context,
-                                 TNode<Object> regexp, TNode<String> string,
-                                 TNode<BoolT> is_fast_regexp,
-                                 char const* method_name);
+  TobiNode<Object> MatchAllIterator(TobiNode<Context> context,
+                                    TobiNode<Context> native_context,
+                                    TobiNode<Object> regexp,
+                                    TobiNode<String> string,
+                                    TobiNode<BoolT> is_fast_regexp,
+                                    char const* method_name);
 
  protected:
   // Allocate a RegExpResult with the given length (the number of captures,
@@ -41,7 +45,7 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
   Node* AllocateRegExpResult(Node* context, Node* length, Node* index,
                              Node* input);
 
-  TNode<Object> FastLoadLastIndex(Node* regexp);
+  TobiNode<Object> FastLoadLastIndex(Node* regexp);
   Node* SlowLoadLastIndex(Node* context, Node* regexp);
   Node* LoadLastIndex(Node* context, Node* regexp, bool is_fastpath);
 
@@ -64,7 +68,7 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
 
   Node* ConstructNewResultFromMatchInfo(Node* const context, Node* const regexp,
                                         Node* const match_info,
-                                        TNode<String> const string);
+                                        TobiNode<String> const string);
 
   Node* RegExpPrototypeExecBodyWithoutResult(Node* const context,
                                              Node* const regexp,
@@ -72,15 +76,16 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
                                              Label* if_didnotmatch,
                                              const bool is_fastpath);
   Node* RegExpPrototypeExecBody(Node* const context, Node* const regexp,
-                                TNode<String> string, const bool is_fastpath);
+                                TobiNode<String> string,
+                                const bool is_fastpath);
 
   Node* ThrowIfNotJSReceiver(Node* context, Node* maybe_receiver,
                              MessageTemplate::Template msg_template,
                              char const* method_name);
 
   // Analogous to BranchIfFastRegExp, for use in asserts.
-  TNode<BoolT> IsFastRegExp(SloppyTNode<Context> context,
-                            SloppyTNode<Object> object);
+  TobiNode<BoolT> IsFastRegExp(SloppyTobiNode<Context> context,
+                               SloppyTobiNode<Object> object);
 
   void BranchIfFastRegExp(Node* const context, Node* const object,
                           Label* const if_isunmodified,
@@ -89,8 +94,8 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
   // Performs fast path checks on the given object itself, but omits prototype
   // checks.
   Node* IsFastRegExpNoPrototype(Node* const context, Node* const object);
-  TNode<BoolT> IsFastRegExpWithOriginalExec(TNode<Context> context,
-                                            TNode<JSRegExp> object);
+  TobiNode<BoolT> IsFastRegExpWithOriginalExec(TobiNode<Context> context,
+                                               TobiNode<JSRegExp> object);
   Node* IsFastRegExpNoPrototype(Node* const context, Node* const object,
                                 Node* const map);
 
@@ -118,7 +123,7 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
                            Node* const is_unicode, bool is_fastpath);
 
   void RegExpPrototypeMatchBody(Node* const context, Node* const regexp,
-                                TNode<String> const string,
+                                TobiNode<String> const string,
                                 const bool is_fastpath);
 
   void RegExpPrototypeSearchBodyFast(Node* const context, Node* const regexp,
@@ -127,14 +132,14 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
                                      Node* const string);
 
   void RegExpPrototypeSplitBody(Node* const context, Node* const regexp,
-                                TNode<String> const string,
-                                TNode<Smi> const limit);
+                                TobiNode<String> const string,
+                                TobiNode<Smi> const limit);
 
   Node* ReplaceGlobalCallableFastPath(Node* context, Node* regexp, Node* string,
                                       Node* replace_callable);
   Node* ReplaceSimpleStringFastPath(Node* context, Node* regexp,
-                                    TNode<String> string,
-                                    TNode<String> replace_string);
+                                    TobiNode<String> string,
+                                    TobiNode<String> replace_string);
 };
 
 }  // namespace internal

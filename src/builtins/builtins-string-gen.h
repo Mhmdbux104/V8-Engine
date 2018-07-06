@@ -21,14 +21,14 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
                         Node* replace_string);
   void StringEqual_Core(Node* context, Node* lhs, Node* lhs_instance_type,
                         Node* rhs, Node* rhs_instance_type,
-                        TNode<IntPtrT> length, Label* if_equal,
+                        TobiNode<IntPtrT> length, Label* if_equal,
                         Label* if_not_equal, Label* if_indirect);
 
  protected:
   void StringEqual_Loop(Node* lhs, Node* lhs_instance_type,
                         MachineType lhs_type, Node* rhs,
                         Node* rhs_instance_type, MachineType rhs_type,
-                        TNode<IntPtrT> length, Label* if_equal,
+                        TobiNode<IntPtrT> length, Label* if_equal,
                         Label* if_not_equal);
   Node* DirectStringData(Node* string, Node* string_instance_type);
 
@@ -53,38 +53,39 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
   void GenerateStringRelationalComparison(Node* context, Node* left,
                                           Node* right, Operation op);
 
-  TNode<Smi> ToSmiBetweenZeroAnd(SloppyTNode<Context> context,
-                                 SloppyTNode<Object> value,
-                                 SloppyTNode<Smi> limit);
+  TobiNode<Smi> ToSmiBetweenZeroAnd(SloppyTobiNode<Context> context,
+                                    SloppyTobiNode<Object> value,
+                                    SloppyTobiNode<Smi> limit);
 
-  typedef std::function<TNode<Object>(
-      TNode<String> receiver, TNode<IntPtrT> length, TNode<IntPtrT> index)>
+  typedef std::function<TobiNode<Object>(TobiNode<String> receiver,
+                                         TobiNode<IntPtrT> length,
+                                         TobiNode<IntPtrT> index)>
       StringAtAccessor;
 
-  void GenerateStringAt(const char* method_name, TNode<Context> context,
-                        Node* receiver, TNode<Object> maybe_position,
-                        TNode<Object> default_return,
+  void GenerateStringAt(const char* method_name, TobiNode<Context> context,
+                        Node* receiver, TobiNode<Object> maybe_position,
+                        TobiNode<Object> default_return,
                         StringAtAccessor accessor);
 
-  TNode<Int32T> LoadSurrogatePairAt(SloppyTNode<String> string,
-                                    SloppyTNode<IntPtrT> length,
-                                    SloppyTNode<IntPtrT> index,
-                                    UnicodeEncoding encoding);
+  TobiNode<Int32T> LoadSurrogatePairAt(SloppyTobiNode<String> string,
+                                       SloppyTobiNode<IntPtrT> length,
+                                       SloppyTobiNode<IntPtrT> index,
+                                       UnicodeEncoding encoding);
 
   void StringIndexOf(Node* const subject_string, Node* const search_string,
                      Node* const position, std::function<void(Node*)> f_return);
 
-  TNode<Smi> IndexOfDollarChar(Node* const context, Node* const string);
+  TobiNode<Smi> IndexOfDollarChar(Node* const context, Node* const string);
 
-  TNode<JSArray> StringToArray(TNode<Context> context,
-                               TNode<String> subject_string,
-                               TNode<Smi> subject_length,
-                               TNode<Number> limit_number);
+  TobiNode<JSArray> StringToArray(TobiNode<Context> context,
+                                  TobiNode<String> subject_string,
+                                  TobiNode<Smi> subject_length,
+                                  TobiNode<Number> limit_number);
 
   void RequireObjectCoercible(Node* const context, Node* const value,
                               const char* method_name);
 
-  TNode<BoolT> SmiIsNegative(TNode<Smi> value) {
+  TobiNode<BoolT> SmiIsNegative(TobiNode<Smi> value) {
     return SmiLessThan(value, SmiConstant(0));
   }
 
@@ -120,8 +121,8 @@ class StringIncludesIndexOfAssembler : public StringBuiltinsAssembler {
  protected:
   enum SearchVariant { kIncludes, kIndexOf };
 
-  void Generate(SearchVariant variant, TNode<IntPtrT> argc,
-                TNode<Context> context);
+  void Generate(SearchVariant variant, TobiNode<IntPtrT> argc,
+                TobiNode<Context> context);
 };
 
 class StringTrimAssembler : public StringBuiltinsAssembler {
@@ -133,8 +134,8 @@ class StringTrimAssembler : public StringBuiltinsAssembler {
                                            Label* const if_not_whitespace);
 
  protected:
-  void Generate(String::TrimMode mode, const char* method, TNode<IntPtrT> argc,
-                TNode<Context> context);
+  void Generate(String::TrimMode mode, const char* method,
+                TobiNode<IntPtrT> argc, TobiNode<Context> context);
 
   void ScanForNonWhiteSpaceOrLineTerminator(Node* const string_data,
                                             Node* const string_data_offset,

@@ -69,30 +69,32 @@ class ArrayBuiltinsAssembler : public BaseBuiltinsFromDSLAssembler {
   void NullPostLoopAction();
 
   // TODO(szuend): Remove once overload resolution is fixed in Torque.
-  TNode<Object> LoadFixedArrayElementInt(TNode<FixedArray> array, int index) {
+  TobiNode<Object> LoadFixedArrayElementInt(TobiNode<FixedArray> array,
+                                            int index) {
     return LoadFixedArrayElement(array, index);
   }
-  Node* StoreFixedArrayElementInt(TNode<FixedArray> array, int index,
-                                  TNode<Object> value) {
+  Node* StoreFixedArrayElementInt(TobiNode<FixedArray> array, int index,
+                                  TobiNode<Object> value) {
     return StoreFixedArrayElement(array, index, value);
   }
 
  protected:
-  TNode<Context> context() { return context_; }
-  TNode<Object> receiver() { return receiver_; }
-  TNode<IntPtrT> argc() { return argc_; }
-  TNode<JSReceiver> o() { return o_; }
-  TNode<Number> len() { return len_; }
+  TobiNode<Context> context() { return context_; }
+  TobiNode<Object> receiver() { return receiver_; }
+  TobiNode<IntPtrT> argc() { return argc_; }
+  TobiNode<JSReceiver> o() { return o_; }
+  TobiNode<Number> len() { return len_; }
   Node* callbackfn() { return callbackfn_; }
   Node* this_arg() { return this_arg_; }
-  TNode<Number> k() { return CAST(k_.value()); }
+  TobiNode<Number> k() { return CAST(k_.value()); }
   Node* a() { return a_.value(); }
 
   void ReturnFromBuiltin(Node* value);
 
-  void InitIteratingArrayBuiltinBody(TNode<Context> context,
-                                     TNode<Object> receiver, Node* callbackfn,
-                                     Node* this_arg, TNode<IntPtrT> argc);
+  void InitIteratingArrayBuiltinBody(TobiNode<Context> context,
+                                     TobiNode<Object> receiver,
+                                     Node* callbackfn, Node* this_arg,
+                                     TobiNode<IntPtrT> argc);
 
   void GenerateIteratingArrayBuiltinBody(
       const char* name, const BuiltinResultGenerator& generator,
@@ -101,9 +103,9 @@ class ArrayBuiltinsAssembler : public BaseBuiltinsFromDSLAssembler {
       MissingPropertyMode missing_property_mode,
       ForEachDirection direction = ForEachDirection::kForward);
   void InitIteratingArrayBuiltinLoopContinuation(
-      TNode<Context> context, TNode<Object> receiver, Node* callbackfn,
-      Node* this_arg, Node* a, TNode<JSReceiver> o, Node* initial_k,
-      TNode<Number> len, Node* to);
+      TobiNode<Context> context, TobiNode<Object> receiver, Node* callbackfn,
+      Node* this_arg, Node* a, TobiNode<JSReceiver> o, Node* initial_k,
+      TobiNode<Number> len, Node* to);
 
   void GenerateIteratingTypedArrayBuiltinBody(
       const char* name, const BuiltinResultGenerator& generator,
@@ -116,24 +118,24 @@ class ArrayBuiltinsAssembler : public BaseBuiltinsFromDSLAssembler {
       ForEachDirection direction = ForEachDirection::kForward);
 
   void TailCallArrayConstructorStub(
-      const Callable& callable, TNode<Context> context,
-      TNode<JSFunction> target, TNode<HeapObject> allocation_site_or_undefined,
-      TNode<Int32T> argc);
+      const Callable& callable, TobiNode<Context> context,
+      TobiNode<JSFunction> target,
+      TobiNode<HeapObject> allocation_site_or_undefined, TobiNode<Int32T> argc);
 
   void GenerateDispatchToArrayStub(
-      TNode<Context> context, TNode<JSFunction> target, TNode<Int32T> argc,
-      AllocationSiteOverrideMode mode,
-      TNode<AllocationSite> allocation_site = TNode<AllocationSite>());
+      TobiNode<Context> context, TobiNode<JSFunction> target,
+      TobiNode<Int32T> argc, AllocationSiteOverrideMode mode,
+      TobiNode<AllocationSite> allocation_site = TobiNode<AllocationSite>());
 
   void CreateArrayDispatchNoArgument(
-      TNode<Context> context, TNode<JSFunction> target, TNode<Int32T> argc,
-      AllocationSiteOverrideMode mode,
-      TNode<AllocationSite> allocation_site = TNode<AllocationSite>());
+      TobiNode<Context> context, TobiNode<JSFunction> target,
+      TobiNode<Int32T> argc, AllocationSiteOverrideMode mode,
+      TobiNode<AllocationSite> allocation_site = TobiNode<AllocationSite>());
 
   void CreateArrayDispatchSingleArgument(
-      TNode<Context> context, TNode<JSFunction> target, TNode<Int32T> argc,
-      AllocationSiteOverrideMode mode,
-      TNode<AllocationSite> allocation_site = TNode<AllocationSite>());
+      TobiNode<Context> context, TobiNode<JSFunction> target,
+      TobiNode<Int32T> argc, AllocationSiteOverrideMode mode,
+      TobiNode<AllocationSite> allocation_site = TobiNode<AllocationSite>());
 
   void GenerateConstructor(Node* context, Node* array_function, Node* array_map,
                            Node* array_size, Node* allocation_site,
@@ -143,9 +145,9 @@ class ArrayBuiltinsAssembler : public BaseBuiltinsFromDSLAssembler {
   void GenerateArraySingleArgumentConstructor(ElementsKind kind,
                                               AllocationSiteOverrideMode mode);
   void GenerateArrayNArgumentsConstructor(
-      TNode<Context> context, TNode<JSFunction> target,
-      TNode<Object> new_target, TNode<Int32T> argc,
-      TNode<HeapObject> maybe_allocation_site);
+      TobiNode<Context> context, TobiNode<JSFunction> target,
+      TobiNode<Object> new_target, TobiNode<Int32T> argc,
+      TobiNode<HeapObject> maybe_allocation_site);
 
   void GenerateInternalArrayNoArgumentConstructor(ElementsKind kind);
   void GenerateInternalArraySingleArgumentConstructor(ElementsKind kind);
@@ -156,14 +158,14 @@ class ArrayBuiltinsAssembler : public BaseBuiltinsFromDSLAssembler {
   void VisitAllTypedArrayElements(Node* array_buffer,
                                   const CallResultProcessor& processor,
                                   Label* detached, ForEachDirection direction,
-                                  TNode<JSTypedArray> typed_array);
+                                  TobiNode<JSTypedArray> typed_array);
 
   void VisitAllFastElementsOneKind(ElementsKind kind,
                                    const CallResultProcessor& processor,
                                    Label* array_changed, ParameterMode mode,
                                    ForEachDirection direction,
                                    MissingPropertyMode missing_property_mode,
-                                   TNode<Smi> length);
+                                   TobiNode<Smi> length);
 
   void HandleFastElements(const CallResultProcessor& processor,
                           const PostLoopAction& action, Label* slow,
@@ -176,15 +178,15 @@ class ArrayBuiltinsAssembler : public BaseBuiltinsFromDSLAssembler {
   void GenerateArraySpeciesCreate();
 
   // Perform ArraySpeciesCreate (ES6 #sec-arrayspeciescreate).
-  void GenerateArraySpeciesCreate(TNode<Number> len);
+  void GenerateArraySpeciesCreate(TobiNode<Number> len);
 
   Node* callbackfn_ = nullptr;
-  TNode<JSReceiver> o_;
+  TobiNode<JSReceiver> o_;
   Node* this_arg_ = nullptr;
-  TNode<Number> len_;
-  TNode<Context> context_;
-  TNode<Object> receiver_;
-  TNode<IntPtrT> argc_;
+  TobiNode<Number> len_;
+  TobiNode<Context> context_;
+  TobiNode<Object> receiver_;
+  TobiNode<IntPtrT> argc_;
   Node* fast_typed_array_target_ = nullptr;
   const char* name_ = nullptr;
   Variable k_;

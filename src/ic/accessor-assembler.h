@@ -20,9 +20,9 @@ class AccessorAssembler : public CodeStubAssembler {
  public:
   using Node = compiler::Node;
   template <class T>
-  using TNode = compiler::TNode<T>;
+  using TobiNode = compiler::TobiNode<T>;
   template <class T>
-  using SloppyTNode = compiler::SloppyTNode<T>;
+  using SloppyTobiNode = compiler::SloppyTobiNode<T>;
 
   explicit AccessorAssembler(compiler::CodeAssemblerState* state)
       : CodeStubAssembler(state) {}
@@ -77,7 +77,7 @@ class AccessorAssembler : public CodeStubAssembler {
     Node* holder;
   };
 
-  void LoadGlobalIC(TNode<FeedbackVector> vector, Node* slot,
+  void LoadGlobalIC(TobiNode<FeedbackVector> vector, Node* slot,
                     const LazyNode<Context>& lazy_context,
                     const LazyNode<Name>& lazy_name, TypeofMode typeof_mode,
                     ExitPoint* exit_point,
@@ -88,25 +88,25 @@ class AccessorAssembler : public CodeStubAssembler {
   void LoadIC_BytecodeHandler(const LoadICParameters* p, ExitPoint* exit_point);
 
   // Loads dataX field from the DataHandler object.
-  TNode<MaybeObject> LoadHandlerDataField(SloppyTNode<DataHandler> handler,
-                                          int data_index);
+  TobiNode<MaybeObject> LoadHandlerDataField(
+      SloppyTobiNode<DataHandler> handler, int data_index);
 
  protected:
   struct StoreICParameters : public LoadICParameters {
     StoreICParameters(Node* context, Node* receiver, Node* name,
-                      SloppyTNode<Object> value, Node* slot, Node* vector)
+                      SloppyTobiNode<Object> value, Node* slot, Node* vector)
         : LoadICParameters(context, receiver, name, slot, vector),
           value(value) {}
-    SloppyTNode<Object> value;
+    SloppyTobiNode<Object> value;
   };
 
   enum class ICMode { kNonGlobalIC, kGlobalIC };
   enum ElementSupport { kOnlyProperties, kSupportElements };
   void HandleStoreICHandlerCase(
-      const StoreICParameters* p, TNode<MaybeObject> handler, Label* miss,
+      const StoreICParameters* p, TobiNode<MaybeObject> handler, Label* miss,
       ICMode ic_mode, ElementSupport support_elements = kOnlyProperties);
   void HandleStoreICTransitionMapHandlerCase(const StoreICParameters* p,
-                                             TNode<Map> transition_map,
+                                             TobiNode<Map> transition_map,
                                              Label* miss,
                                              bool validate_transition_handler);
 
@@ -123,7 +123,7 @@ class AccessorAssembler : public CodeStubAssembler {
                                          Label* slow,
                                          bool do_transitioning_store);
 
-  void CheckFieldType(TNode<DescriptorArray> descriptors, Node* name_index,
+  void CheckFieldType(TobiNode<DescriptorArray> descriptors, Node* name_index,
                       Node* representation, Node* value, Label* bailout);
 
  private:
@@ -133,13 +133,13 @@ class AccessorAssembler : public CodeStubAssembler {
   // logic not inlined into Ignition bytecode handlers.
   void LoadIC(const LoadICParameters* p);
   void LoadIC_Noninlined(const LoadICParameters* p, Node* receiver_map,
-                         TNode<HeapObject> feedback,
+                         TobiNode<HeapObject> feedback,
                          TVariable<MaybeObject>* var_handler, Label* if_handler,
                          Label* miss, ExitPoint* exit_point);
 
-  TNode<Object> LoadDescriptorValue(Node* map, Node* descriptor);
-  TNode<MaybeObject> LoadDescriptorValueOrFieldType(Node* map,
-                                                    Node* descriptor);
+  TobiNode<Object> LoadDescriptorValue(Node* map, Node* descriptor);
+  TobiNode<MaybeObject> LoadDescriptorValueOrFieldType(Node* map,
+                                                       Node* descriptor);
 
   void LoadIC_Uninitialized(const LoadICParameters* p);
 
@@ -156,11 +156,13 @@ class AccessorAssembler : public CodeStubAssembler {
   // IC dispatcher behavior.
 
   // Checks monomorphic case. Returns {feedback} entry of the vector.
-  TNode<MaybeObject> TryMonomorphicCase(Node* slot, Node* vector,
-                                        Node* receiver_map, Label* if_handler,
-                                        TVariable<MaybeObject>* var_handler,
-                                        Label* if_miss);
-  void HandlePolymorphicCase(Node* receiver_map, TNode<WeakFixedArray> feedback,
+  TobiNode<MaybeObject> TryMonomorphicCase(Node* slot, Node* vector,
+                                           Node* receiver_map,
+                                           Label* if_handler,
+                                           TVariable<MaybeObject>* var_handler,
+                                           Label* if_miss);
+  void HandlePolymorphicCase(Node* receiver_map,
+                             TobiNode<WeakFixedArray> feedback,
                              Label* if_handler,
                              TVariable<MaybeObject>* var_handler,
                              Label* if_miss, int min_feedback_capacity);
@@ -168,7 +170,7 @@ class AccessorAssembler : public CodeStubAssembler {
   // LoadIC implementation.
   enum class OnNonExistent { kThrowReferenceError, kReturnUndefined };
   void HandleLoadICHandlerCase(
-      const LoadICParameters* p, TNode<Object> handler, Label* miss,
+      const LoadICParameters* p, TobiNode<Object> handler, Label* miss,
       ExitPoint* exit_point, ICMode ic_mode = ICMode::kNonGlobalIC,
       OnNonExistent on_nonexistent = OnNonExistent::kReturnUndefined,
       ElementSupport support_elements = kOnlyProperties);
@@ -194,12 +196,12 @@ class AccessorAssembler : public CodeStubAssembler {
   // LoadGlobalIC implementation.
 
   void LoadGlobalIC_TryPropertyCellCase(
-      TNode<FeedbackVector> vector, Node* slot,
+      TobiNode<FeedbackVector> vector, Node* slot,
       const LazyNode<Context>& lazy_context, ExitPoint* exit_point,
       Label* try_handler, Label* miss,
       ParameterMode slot_mode = SMI_PARAMETERS);
 
-  void LoadGlobalIC_TryHandlerCase(TNode<FeedbackVector> vector, Node* slot,
+  void LoadGlobalIC_TryHandlerCase(TobiNode<FeedbackVector> vector, Node* slot,
                                    const LazyNode<Context>& lazy_context,
                                    const LazyNode<Name>& lazy_name,
                                    TypeofMode typeof_mode,
@@ -209,7 +211,7 @@ class AccessorAssembler : public CodeStubAssembler {
   // StoreIC implementation.
 
   void HandleStoreICProtoHandler(const StoreICParameters* p,
-                                 TNode<StoreHandler> handler, Label* miss,
+                                 TobiNode<StoreHandler> handler, Label* miss,
                                  ICMode ic_mode,
                                  ElementSupport support_elements);
   void HandleStoreICSmiHandlerCase(Node* handler_word, Node* holder,
@@ -231,12 +233,12 @@ class AccessorAssembler : public CodeStubAssembler {
   // KeyedLoadIC_Generic implementation.
 
   void GenericElementLoad(Node* receiver, Node* receiver_map,
-                          SloppyTNode<Int32T> instance_type, Node* index,
+                          SloppyTobiNode<Int32T> instance_type, Node* index,
                           Label* slow);
 
   enum UseStubCache { kUseStubCache, kDontUseStubCache };
   void GenericPropertyLoad(Node* receiver, Node* receiver_map,
-                           SloppyTNode<Int32T> instance_type,
+                           SloppyTobiNode<Int32T> instance_type,
                            const LoadICParameters* p, Label* slow,
                            UseStubCache use_stub_cache = kUseStubCache);
 
@@ -270,12 +272,12 @@ class AccessorAssembler : public CodeStubAssembler {
                                    Node* intptr_index,
                                    Node* is_jsarray_condition, Label* miss);
   void EmitElementLoad(Node* object, Node* elements, Node* elements_kind,
-                       SloppyTNode<IntPtrT> key, Node* is_jsarray_condition,
+                       SloppyTobiNode<IntPtrT> key, Node* is_jsarray_condition,
                        Label* if_hole, Label* rebox_double,
                        Variable* var_double_value,
                        Label* unimplemented_elements_kind, Label* out_of_bounds,
                        Label* miss, ExitPoint* exit_point);
-  void NameDictionaryNegativeLookup(Node* object, SloppyTNode<Name> name,
+  void NameDictionaryNegativeLookup(Node* object, SloppyTobiNode<Name> name,
                                     Label* miss);
 
   // Stub cache access helpers.

@@ -73,9 +73,9 @@ bool Type::IsAbstractName(const std::string& name) const {
   return AbstractType::cast(this)->name() == name;
 }
 
-std::string AbstractType::GetGeneratedTNodeTypeName() const {
+std::string AbstractType::GetGeneratedTobiNodeTypeName() const {
   std::string result = GetGeneratedTypeName();
-  DCHECK_EQ(result.substr(0, 6), "TNode<");
+  DCHECK_EQ(result.substr(0, 6), "TobiNode<");
   result = result.substr(6, result.length() - 7);
   return result;
 }
@@ -125,11 +125,11 @@ std::string UnionType::MangledName() const {
   return result.str();
 }
 
-std::string UnionType::GetGeneratedTNodeTypeName() const {
+std::string UnionType::GetGeneratedTobiNodeTypeName() const {
   if (types_.size() <= 3) {
     std::set<std::string> members;
     for (const Type* t : types_) {
-      members.insert(t->GetGeneratedTNodeTypeName());
+      members.insert(t->GetGeneratedTobiNodeTypeName());
     }
     if (members == std::set<std::string>{"Smi", "HeapNumber"}) {
       return "Number";
@@ -138,7 +138,7 @@ std::string UnionType::GetGeneratedTNodeTypeName() const {
       return "Numeric";
     }
   }
-  return parent()->GetGeneratedTNodeTypeName();
+  return parent()->GetGeneratedTobiNodeTypeName();
 }
 
 const Type* UnionType::NonConstexprVersion() const {

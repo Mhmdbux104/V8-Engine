@@ -16,9 +16,9 @@ namespace internal {
 
 using compiler::Node;
 template <class T>
-using TNode = compiler::TNode<T>;
+using TobiNode = compiler::TobiNode<T>;
 template <class T>
-using SloppyTNode = compiler::SloppyTNode<T>;
+using SloppyTobiNode = compiler::SloppyTobiNode<T>;
 
 CodeStubAssembler::CodeStubAssembler(compiler::CodeAssemblerState* state)
     : compiler::CodeAssembler(state) {
@@ -159,7 +159,7 @@ void CodeStubAssembler::Check(const NodeGenerator& condition_body,
         extra_node4_name, extra_node5, extra_node5_name);
 }
 
-Node* CodeStubAssembler::SelectImpl(TNode<BoolT> condition,
+Node* CodeStubAssembler::SelectImpl(TobiNode<BoolT> condition,
                                     const NodeGenerator& true_body,
                                     const NodeGenerator& false_body,
                                     MachineRepresentation rep) {
@@ -182,36 +182,35 @@ Node* CodeStubAssembler::SelectImpl(TNode<BoolT> condition,
   return value.value();
 }
 
-TNode<Int32T> CodeStubAssembler::SelectInt32Constant(
-    SloppyTNode<BoolT> condition, int true_value, int false_value) {
+TobiNode<Int32T> CodeStubAssembler::SelectInt32Constant(
+    SloppyTobiNode<BoolT> condition, int true_value, int false_value) {
   return SelectConstant<Int32T>(condition, Int32Constant(true_value),
                                 Int32Constant(false_value));
 }
 
-TNode<IntPtrT> CodeStubAssembler::SelectIntPtrConstant(
-    SloppyTNode<BoolT> condition, int true_value, int false_value) {
+TobiNode<IntPtrT> CodeStubAssembler::SelectIntPtrConstant(
+    SloppyTobiNode<BoolT> condition, int true_value, int false_value) {
   return SelectConstant<IntPtrT>(condition, IntPtrConstant(true_value),
                                  IntPtrConstant(false_value));
 }
 
-TNode<Oddball> CodeStubAssembler::SelectBooleanConstant(
-    SloppyTNode<BoolT> condition) {
+TobiNode<Oddball> CodeStubAssembler::SelectBooleanConstant(
+    SloppyTobiNode<BoolT> condition) {
   return SelectConstant<Oddball>(condition, TrueConstant(), FalseConstant());
 }
 
-TNode<Smi> CodeStubAssembler::SelectSmiConstant(SloppyTNode<BoolT> condition,
-                                                Smi* true_value,
-                                                Smi* false_value) {
+TobiNode<Smi> CodeStubAssembler::SelectSmiConstant(
+    SloppyTobiNode<BoolT> condition, Smi* true_value, Smi* false_value) {
   return SelectConstant<Smi>(condition, SmiConstant(true_value),
                              SmiConstant(false_value));
 }
 
-TNode<Object> CodeStubAssembler::NoContextConstant() {
+TobiNode<Object> CodeStubAssembler::NoContextConstant() {
   return SmiConstant(Context::kNoContext);
 }
 
 #define HEAP_CONSTANT_ACCESSOR(rootIndexName, rootAccessorName, name) \
-  compiler::TNode<std::remove_reference<decltype(                     \
+  compiler::TobiNode<std::remove_reference<decltype(                  \
       *std::declval<Heap>().rootAccessorName())>::type>               \
       CodeStubAssembler::name##Constant() {                           \
     return UncheckedCast<std::remove_reference<decltype(              \
@@ -222,7 +221,7 @@ HEAP_MUTABLE_IMMOVABLE_OBJECT_LIST(HEAP_CONSTANT_ACCESSOR);
 #undef HEAP_CONSTANT_ACCESSOR
 
 #define HEAP_CONSTANT_ACCESSOR(rootIndexName, rootAccessorName, name) \
-  compiler::TNode<std::remove_reference<decltype(                     \
+  compiler::TobiNode<std::remove_reference<decltype(                  \
       *std::declval<ReadOnlyRoots>().rootAccessorName())>::type>      \
       CodeStubAssembler::name##Constant() {                           \
     return UncheckedCast<std::remove_reference<decltype(              \
@@ -233,18 +232,18 @@ HEAP_IMMUTABLE_IMMOVABLE_OBJECT_LIST(HEAP_CONSTANT_ACCESSOR);
 #undef HEAP_CONSTANT_ACCESSOR
 
 #define HEAP_CONSTANT_TEST(rootIndexName, rootAccessorName, name) \
-  compiler::TNode<BoolT> CodeStubAssembler::Is##name(             \
-      SloppyTNode<Object> value) {                                \
+  compiler::TobiNode<BoolT> CodeStubAssembler::Is##name(          \
+      SloppyTobiNode<Object> value) {                             \
     return WordEqual(value, name##Constant());                    \
   }                                                               \
-  compiler::TNode<BoolT> CodeStubAssembler::IsNot##name(          \
-      SloppyTNode<Object> value) {                                \
+  compiler::TobiNode<BoolT> CodeStubAssembler::IsNot##name(       \
+      SloppyTobiNode<Object> value) {                             \
     return WordNotEqual(value, name##Constant());                 \
   }
 HEAP_IMMOVABLE_OBJECT_LIST(HEAP_CONSTANT_TEST);
 #undef HEAP_CONSTANT_TEST
 
-TNode<Int32T> CodeStubAssembler::HashSeed() {
+TobiNode<Int32T> CodeStubAssembler::HashSeed() {
   return LoadAndUntagToWord32Root(Heap::kHashSeedRootIndex);
 }
 
@@ -294,8 +293,8 @@ bool CodeStubAssembler::TryGetIntPtrOrSmiConstantValue(Node* maybe_constant,
   return false;
 }
 
-TNode<IntPtrT> CodeStubAssembler::IntPtrRoundUpToPowerOfTwo32(
-    TNode<IntPtrT> value) {
+TobiNode<IntPtrT> CodeStubAssembler::IntPtrRoundUpToPowerOfTwo32(
+    TobiNode<IntPtrT> value) {
   Comment("IntPtrRoundUpToPowerOfTwo32");
   CSA_ASSERT(this, UintPtrLessThanOrEqual(value, IntPtrConstant(0x80000000u)));
   value = Signed(IntPtrSub(value, IntPtrConstant(1)));
@@ -313,7 +312,8 @@ Node* CodeStubAssembler::MatchesParameterMode(Node* value, ParameterMode mode) {
   }
 }
 
-TNode<BoolT> CodeStubAssembler::WordIsPowerOfTwo(SloppyTNode<IntPtrT> value) {
+TobiNode<BoolT> CodeStubAssembler::WordIsPowerOfTwo(
+    SloppyTobiNode<IntPtrT> value) {
   // value && !(value & (value - 1))
   return WordEqual(
       Select<IntPtrT>(
@@ -323,7 +323,7 @@ TNode<BoolT> CodeStubAssembler::WordIsPowerOfTwo(SloppyTNode<IntPtrT> value) {
       IntPtrConstant(0));
 }
 
-TNode<Float64T> CodeStubAssembler::Float64Round(SloppyTNode<Float64T> x) {
+TobiNode<Float64T> CodeStubAssembler::Float64Round(SloppyTobiNode<Float64T> x) {
   Node* one = Float64Constant(1.0);
   Node* one_half = Float64Constant(0.5);
 
@@ -338,10 +338,10 @@ TNode<Float64T> CodeStubAssembler::Float64Round(SloppyTNode<Float64T> x) {
   Goto(&return_x);
 
   BIND(&return_x);
-  return TNode<Float64T>::UncheckedCast(var_x.value());
+  return TobiNode<Float64T>::UncheckedCast(var_x.value());
 }
 
-TNode<Float64T> CodeStubAssembler::Float64Ceil(SloppyTNode<Float64T> x) {
+TobiNode<Float64T> CodeStubAssembler::Float64Ceil(SloppyTobiNode<Float64T> x) {
   if (IsFloat64RoundUpSupported()) {
     return Float64RoundUp(x);
   }
@@ -390,10 +390,10 @@ TNode<Float64T> CodeStubAssembler::Float64Ceil(SloppyTNode<Float64T> x) {
   Goto(&return_x);
 
   BIND(&return_x);
-  return TNode<Float64T>::UncheckedCast(var_x.value());
+  return TobiNode<Float64T>::UncheckedCast(var_x.value());
 }
 
-TNode<Float64T> CodeStubAssembler::Float64Floor(SloppyTNode<Float64T> x) {
+TobiNode<Float64T> CodeStubAssembler::Float64Floor(SloppyTobiNode<Float64T> x) {
   if (IsFloat64RoundDownSupported()) {
     return Float64RoundDown(x);
   }
@@ -442,10 +442,11 @@ TNode<Float64T> CodeStubAssembler::Float64Floor(SloppyTNode<Float64T> x) {
   Goto(&return_x);
 
   BIND(&return_x);
-  return TNode<Float64T>::UncheckedCast(var_x.value());
+  return TobiNode<Float64T>::UncheckedCast(var_x.value());
 }
 
-TNode<Float64T> CodeStubAssembler::Float64RoundToEven(SloppyTNode<Float64T> x) {
+TobiNode<Float64T> CodeStubAssembler::Float64RoundToEven(
+    SloppyTobiNode<Float64T> x) {
   if (IsFloat64RoundTiesEvenSupported()) {
     return Float64RoundTiesEven(x);
   }
@@ -473,10 +474,10 @@ TNode<Float64T> CodeStubAssembler::Float64RoundToEven(SloppyTNode<Float64T> x) {
   Goto(&done);
 
   BIND(&done);
-  return TNode<Float64T>::UncheckedCast(var_result.value());
+  return TobiNode<Float64T>::UncheckedCast(var_result.value());
 }
 
-TNode<Float64T> CodeStubAssembler::Float64Trunc(SloppyTNode<Float64T> x) {
+TobiNode<Float64T> CodeStubAssembler::Float64Trunc(SloppyTobiNode<Float64T> x) {
   if (IsFloat64RoundTruncateSupported()) {
     return Float64RoundTruncate(x);
   }
@@ -534,13 +535,13 @@ TNode<Float64T> CodeStubAssembler::Float64Trunc(SloppyTNode<Float64T> x) {
   Goto(&return_x);
 
   BIND(&return_x);
-  return TNode<Float64T>::UncheckedCast(var_x.value());
+  return TobiNode<Float64T>::UncheckedCast(var_x.value());
 }
 
-TNode<BoolT> CodeStubAssembler::IsValidSmi(TNode<Smi> smi) {
+TobiNode<BoolT> CodeStubAssembler::IsValidSmi(TobiNode<Smi> smi) {
   if (SmiValuesAre31Bits() && kPointerSize == kInt64Size) {
     // Check that the Smi value is properly sign-extended.
-    TNode<IntPtrT> value = Signed(BitcastTaggedToWord(smi));
+    TobiNode<IntPtrT> value = Signed(BitcastTaggedToWord(smi));
     return WordEqual(value, ChangeInt32ToIntPtr(TruncateIntPtrToInt32(value)));
   }
   return Int32TrueConstant();
@@ -550,9 +551,9 @@ Node* CodeStubAssembler::SmiShiftBitsConstant() {
   return IntPtrConstant(kSmiShiftSize + kSmiTagSize);
 }
 
-TNode<Smi> CodeStubAssembler::SmiFromInt32(SloppyTNode<Int32T> value) {
-  TNode<IntPtrT> value_intptr = ChangeInt32ToIntPtr(value);
-  TNode<Smi> smi =
+TobiNode<Smi> CodeStubAssembler::SmiFromInt32(SloppyTobiNode<Int32T> value) {
+  TobiNode<IntPtrT> value_intptr = ChangeInt32ToIntPtr(value);
+  TobiNode<Smi> smi =
       BitcastWordToTaggedSigned(WordShl(value_intptr, SmiShiftBitsConstant()));
 #if V8_COMPRESS_POINTERS
   CSA_ASSERT(this, IsValidSmi(smi));
@@ -560,7 +561,7 @@ TNode<Smi> CodeStubAssembler::SmiFromInt32(SloppyTNode<Int32T> value) {
   return smi;
 }
 
-TNode<BoolT> CodeStubAssembler::IsValidPositiveSmi(TNode<IntPtrT> value) {
+TobiNode<BoolT> CodeStubAssembler::IsValidPositiveSmi(TobiNode<IntPtrT> value) {
   intptr_t constant_value;
   if (ToIntPtrConstant(value, constant_value)) {
     return (static_cast<uintptr_t>(constant_value) <=
@@ -572,12 +573,12 @@ TNode<BoolT> CodeStubAssembler::IsValidPositiveSmi(TNode<IntPtrT> value) {
   return UintPtrLessThanOrEqual(value, IntPtrConstant(Smi::kMaxValue));
 }
 
-TNode<Smi> CodeStubAssembler::SmiTag(SloppyTNode<IntPtrT> value) {
+TobiNode<Smi> CodeStubAssembler::SmiTag(SloppyTobiNode<IntPtrT> value) {
   int32_t constant_value;
   if (ToInt32Constant(value, constant_value) && Smi::IsValid(constant_value)) {
     return SmiConstant(constant_value);
   }
-  TNode<Smi> smi =
+  TobiNode<Smi> smi =
       BitcastWordToTaggedSigned(WordShl(value, SmiShiftBitsConstant()));
 #if V8_COMPRESS_POINTERS
   CSA_ASSERT(this, IsValidSmi(smi));
@@ -585,7 +586,7 @@ TNode<Smi> CodeStubAssembler::SmiTag(SloppyTNode<IntPtrT> value) {
   return smi;
 }
 
-TNode<IntPtrT> CodeStubAssembler::SmiUntag(SloppyTNode<Smi> value) {
+TobiNode<IntPtrT> CodeStubAssembler::SmiUntag(SloppyTobiNode<Smi> value) {
 #if V8_COMPRESS_POINTERS
   CSA_ASSERT(this, IsValidSmi(value));
 #endif
@@ -596,67 +597,67 @@ TNode<IntPtrT> CodeStubAssembler::SmiUntag(SloppyTNode<Smi> value) {
   return Signed(WordSar(BitcastTaggedToWord(value), SmiShiftBitsConstant()));
 }
 
-TNode<Int32T> CodeStubAssembler::SmiToInt32(SloppyTNode<Smi> value) {
-  TNode<IntPtrT> result = SmiUntag(value);
+TobiNode<Int32T> CodeStubAssembler::SmiToInt32(SloppyTobiNode<Smi> value) {
+  TobiNode<IntPtrT> result = SmiUntag(value);
   return TruncateIntPtrToInt32(result);
 }
 
-TNode<Float64T> CodeStubAssembler::SmiToFloat64(SloppyTNode<Smi> value) {
+TobiNode<Float64T> CodeStubAssembler::SmiToFloat64(SloppyTobiNode<Smi> value) {
   return ChangeInt32ToFloat64(SmiToInt32(value));
 }
 
-TNode<Smi> CodeStubAssembler::SmiMax(TNode<Smi> a, TNode<Smi> b) {
+TobiNode<Smi> CodeStubAssembler::SmiMax(TobiNode<Smi> a, TobiNode<Smi> b) {
   return SelectConstant<Smi>(SmiLessThan(a, b), b, a);
 }
 
-TNode<Smi> CodeStubAssembler::SmiMin(TNode<Smi> a, TNode<Smi> b) {
+TobiNode<Smi> CodeStubAssembler::SmiMin(TobiNode<Smi> a, TobiNode<Smi> b) {
   return SelectConstant<Smi>(SmiLessThan(a, b), a, b);
 }
 
-TNode<Smi> CodeStubAssembler::TrySmiAdd(TNode<Smi> lhs, TNode<Smi> rhs,
-                                        Label* if_overflow) {
+TobiNode<Smi> CodeStubAssembler::TrySmiAdd(TobiNode<Smi> lhs, TobiNode<Smi> rhs,
+                                           Label* if_overflow) {
   if (SmiValuesAre32Bits()) {
-    TNode<PairT<IntPtrT, BoolT>> pair = IntPtrAddWithOverflow(
+    TobiNode<PairT<IntPtrT, BoolT>> pair = IntPtrAddWithOverflow(
         BitcastTaggedToWord(lhs), BitcastTaggedToWord(rhs));
-    TNode<BoolT> overflow = Projection<1>(pair);
+    TobiNode<BoolT> overflow = Projection<1>(pair);
     GotoIf(overflow, if_overflow);
-    TNode<IntPtrT> result = Projection<0>(pair);
+    TobiNode<IntPtrT> result = Projection<0>(pair);
     return BitcastWordToTaggedSigned(result);
   } else {
     DCHECK(SmiValuesAre31Bits());
-    TNode<PairT<Int32T, BoolT>> pair =
+    TobiNode<PairT<Int32T, BoolT>> pair =
         Int32AddWithOverflow(TruncateIntPtrToInt32(BitcastTaggedToWord(lhs)),
                              TruncateIntPtrToInt32(BitcastTaggedToWord(rhs)));
-    TNode<BoolT> overflow = Projection<1>(pair);
+    TobiNode<BoolT> overflow = Projection<1>(pair);
     GotoIf(overflow, if_overflow);
-    TNode<Int32T> result = Projection<0>(pair);
+    TobiNode<Int32T> result = Projection<0>(pair);
     return BitcastWordToTaggedSigned(ChangeInt32ToIntPtr(result));
   }
 }
 
-TNode<Smi> CodeStubAssembler::TrySmiSub(TNode<Smi> lhs, TNode<Smi> rhs,
-                                        Label* if_overflow) {
+TobiNode<Smi> CodeStubAssembler::TrySmiSub(TobiNode<Smi> lhs, TobiNode<Smi> rhs,
+                                           Label* if_overflow) {
   if (SmiValuesAre32Bits()) {
-    TNode<PairT<IntPtrT, BoolT>> pair = IntPtrSubWithOverflow(
+    TobiNode<PairT<IntPtrT, BoolT>> pair = IntPtrSubWithOverflow(
         BitcastTaggedToWord(lhs), BitcastTaggedToWord(rhs));
-    TNode<BoolT> overflow = Projection<1>(pair);
+    TobiNode<BoolT> overflow = Projection<1>(pair);
     GotoIf(overflow, if_overflow);
-    TNode<IntPtrT> result = Projection<0>(pair);
+    TobiNode<IntPtrT> result = Projection<0>(pair);
     return BitcastWordToTaggedSigned(result);
   } else {
     DCHECK(SmiValuesAre31Bits());
-    TNode<PairT<Int32T, BoolT>> pair =
+    TobiNode<PairT<Int32T, BoolT>> pair =
         Int32SubWithOverflow(TruncateIntPtrToInt32(BitcastTaggedToWord(lhs)),
                              TruncateIntPtrToInt32(BitcastTaggedToWord(rhs)));
-    TNode<BoolT> overflow = Projection<1>(pair);
+    TobiNode<BoolT> overflow = Projection<1>(pair);
     GotoIf(overflow, if_overflow);
-    TNode<Int32T> result = Projection<0>(pair);
+    TobiNode<Int32T> result = Projection<0>(pair);
     return BitcastWordToTaggedSigned(ChangeInt32ToIntPtr(result));
   }
 }
 
-TNode<Object> CodeStubAssembler::NumberMax(SloppyTNode<Object> a,
-                                           SloppyTNode<Object> b) {
+TobiNode<Object> CodeStubAssembler::NumberMax(SloppyTobiNode<Object> a,
+                                              SloppyTobiNode<Object> b) {
   // TODO(danno): This could be optimized by specifically handling smi cases.
   VARIABLE(result, MachineRepresentation::kTagged);
   Label done(this), greater_than_equal_a(this), greater_than_equal_b(this);
@@ -671,11 +672,11 @@ TNode<Object> CodeStubAssembler::NumberMax(SloppyTNode<Object> a,
   result.Bind(b);
   Goto(&done);
   BIND(&done);
-  return TNode<Object>::UncheckedCast(result.value());
+  return TobiNode<Object>::UncheckedCast(result.value());
 }
 
-TNode<Object> CodeStubAssembler::NumberMin(SloppyTNode<Object> a,
-                                           SloppyTNode<Object> b) {
+TobiNode<Object> CodeStubAssembler::NumberMin(SloppyTobiNode<Object> a,
+                                              SloppyTobiNode<Object> b) {
   // TODO(danno): This could be optimized by specifically handling smi cases.
   VARIABLE(result, MachineRepresentation::kTagged);
   Label done(this), greater_than_equal_a(this), greater_than_equal_b(this);
@@ -690,16 +691,17 @@ TNode<Object> CodeStubAssembler::NumberMin(SloppyTNode<Object> a,
   result.Bind(a);
   Goto(&done);
   BIND(&done);
-  return TNode<Object>::UncheckedCast(result.value());
+  return TobiNode<Object>::UncheckedCast(result.value());
 }
 
-TNode<IntPtrT> CodeStubAssembler::ConvertToRelativeIndex(
-    TNode<Context> context, TNode<Object> index, TNode<IntPtrT> length) {
+TobiNode<IntPtrT> CodeStubAssembler::ConvertToRelativeIndex(
+    TobiNode<Context> context, TobiNode<Object> index,
+    TobiNode<IntPtrT> length) {
   TVARIABLE(IntPtrT, result);
 
-  TNode<Number> const index_int =
+  TobiNode<Number> const index_int =
       ToInteger_Inline(context, index, CodeStubAssembler::kTruncateMinusZero);
-  TNode<IntPtrT> zero = IntPtrConstant(0);
+  TobiNode<IntPtrT> zero = IntPtrConstant(0);
 
   Label done(this);
   Label if_issmi(this), if_isheapnumber(this, Label::kDeferred);
@@ -707,7 +709,7 @@ TNode<IntPtrT> CodeStubAssembler::ConvertToRelativeIndex(
 
   BIND(&if_issmi);
   {
-    TNode<Smi> const index_smi = CAST(index_int);
+    TobiNode<Smi> const index_smi = CAST(index_int);
     result = Select<IntPtrT>(
         IntPtrLessThan(SmiUntag(index_smi), zero),
         [=] { return IntPtrMax(IntPtrAdd(length, SmiUntag(index_smi)), zero); },
@@ -720,9 +722,9 @@ TNode<IntPtrT> CodeStubAssembler::ConvertToRelativeIndex(
     // If {index} is a heap number, it is definitely out of bounds. If it is
     // negative, {index} = max({length} + {index}),0) = 0'. If it is positive,
     // set {index} to {length}.
-    TNode<HeapNumber> const index_hn = CAST(index_int);
-    TNode<Float64T> const float_zero = Float64Constant(0.);
-    TNode<Float64T> const index_float = LoadHeapNumberValue(index_hn);
+    TobiNode<HeapNumber> const index_hn = CAST(index_int);
+    TobiNode<Float64T> const float_zero = Float64Constant(0.);
+    TobiNode<Float64T> const index_float = LoadHeapNumberValue(index_hn);
     result = SelectConstant<IntPtrT>(Float64LessThan(index_float, float_zero),
                                      zero, length);
     Goto(&done);
@@ -731,15 +733,15 @@ TNode<IntPtrT> CodeStubAssembler::ConvertToRelativeIndex(
   return result.value();
 }
 
-TNode<Number> CodeStubAssembler::SmiMod(TNode<Smi> a, TNode<Smi> b) {
+TobiNode<Number> CodeStubAssembler::SmiMod(TobiNode<Smi> a, TobiNode<Smi> b) {
   TVARIABLE(Number, var_result);
   Label return_result(this, &var_result),
       return_minuszero(this, Label::kDeferred),
       return_nan(this, Label::kDeferred);
 
   // Untag {a} and {b}.
-  TNode<Int32T> int_a = SmiToInt32(a);
-  TNode<Int32T> int_b = SmiToInt32(b);
+  TobiNode<Int32T> int_a = SmiToInt32(a);
+  TobiNode<Int32T> int_b = SmiToInt32(b);
 
   // Return NaN if {b} is zero.
   GotoIf(Word32Equal(int_b, Int32Constant(0)), &return_nan);
@@ -752,7 +754,7 @@ TNode<Number> CodeStubAssembler::SmiMod(TNode<Smi> a, TNode<Smi> b) {
   BIND(&if_aisnotnegative);
   {
     // Fast case, don't need to check any other edge cases.
-    TNode<Int32T> r = Int32Mod(int_a, int_b);
+    TobiNode<Int32T> r = Int32Mod(int_a, int_b);
     var_result = SmiFromInt32(r);
     Goto(&return_result);
   }
@@ -770,7 +772,7 @@ TNode<Number> CodeStubAssembler::SmiMod(TNode<Smi> a, TNode<Smi> b) {
     }
 
     // Perform the integer modulus operation.
-    TNode<Int32T> r = Int32Mod(int_a, int_b);
+    TobiNode<Int32T> r = Int32Mod(int_a, int_b);
 
     // Check if {r} is zero, and if so return -0, because we have to
     // take the sign of the left hand side {a}, which is negative.
@@ -794,7 +796,7 @@ TNode<Number> CodeStubAssembler::SmiMod(TNode<Smi> a, TNode<Smi> b) {
   return var_result.value();
 }
 
-TNode<Number> CodeStubAssembler::SmiMul(TNode<Smi> a, TNode<Smi> b) {
+TobiNode<Number> CodeStubAssembler::SmiMul(TobiNode<Smi> a, TobiNode<Smi> b) {
   TVARIABLE(Number, var_result);
   VARIABLE(var_lhs_float64, MachineRepresentation::kFloat64);
   VARIABLE(var_rhs_float64, MachineRepresentation::kFloat64);
@@ -854,8 +856,9 @@ TNode<Number> CodeStubAssembler::SmiMul(TNode<Smi> a, TNode<Smi> b) {
   return var_result.value();
 }
 
-TNode<Smi> CodeStubAssembler::TrySmiDiv(TNode<Smi> dividend, TNode<Smi> divisor,
-                                        Label* bailout) {
+TobiNode<Smi> CodeStubAssembler::TrySmiDiv(TobiNode<Smi> dividend,
+                                           TobiNode<Smi> divisor,
+                                           Label* bailout) {
   // Both {a} and {b} are Smis. Bailout to floating point division if {divisor}
   // is zero.
   GotoIf(WordEqual(divisor, SmiConstant(0)), bailout);
@@ -873,8 +876,8 @@ TNode<Smi> CodeStubAssembler::TrySmiDiv(TNode<Smi> dividend, TNode<Smi> divisor,
   }
   BIND(&dividend_is_not_zero);
 
-  TNode<Int32T> untagged_divisor = SmiToInt32(divisor);
-  TNode<Int32T> untagged_dividend = SmiToInt32(dividend);
+  TobiNode<Int32T> untagged_divisor = SmiToInt32(divisor);
+  TobiNode<Int32T> untagged_dividend = SmiToInt32(dividend);
 
   // Do floating point division if {dividend} is kMinInt (or kMinInt - 1
   // if the Smi size is 31) and {divisor} is -1.
@@ -892,8 +895,10 @@ TNode<Smi> CodeStubAssembler::TrySmiDiv(TNode<Smi> dividend, TNode<Smi> divisor,
   }
   BIND(&divisor_is_not_minus_one);
 
-  TNode<Int32T> untagged_result = Int32Div(untagged_dividend, untagged_divisor);
-  TNode<Int32T> truncated = Signed(Int32Mul(untagged_result, untagged_divisor));
+  TobiNode<Int32T> untagged_result =
+      Int32Div(untagged_dividend, untagged_divisor);
+  TobiNode<Int32T> truncated =
+      Signed(Int32Mul(untagged_result, untagged_divisor));
 
   // Do floating point division if the remainder is not 0.
   GotoIf(Word32NotEqual(untagged_dividend, truncated), bailout);
@@ -901,38 +906,40 @@ TNode<Smi> CodeStubAssembler::TrySmiDiv(TNode<Smi> dividend, TNode<Smi> divisor,
   return SmiFromInt32(untagged_result);
 }
 
-TNode<Int32T> CodeStubAssembler::TruncateIntPtrToInt32(
-    SloppyTNode<IntPtrT> value) {
+TobiNode<Int32T> CodeStubAssembler::TruncateIntPtrToInt32(
+    SloppyTobiNode<IntPtrT> value) {
   if (Is64()) {
     return TruncateInt64ToInt32(ReinterpretCast<Int64T>(value));
   }
   return ReinterpretCast<Int32T>(value);
 }
 
-TNode<BoolT> CodeStubAssembler::TaggedIsSmi(SloppyTNode<Object> a) {
+TobiNode<BoolT> CodeStubAssembler::TaggedIsSmi(SloppyTobiNode<Object> a) {
   return WordEqual(WordAnd(BitcastTaggedToWord(a), IntPtrConstant(kSmiTagMask)),
                    IntPtrConstant(0));
 }
 
-TNode<BoolT> CodeStubAssembler::TaggedIsSmi(TNode<MaybeObject> a) {
+TobiNode<BoolT> CodeStubAssembler::TaggedIsSmi(TobiNode<MaybeObject> a) {
   return WordEqual(
       WordAnd(BitcastMaybeObjectToWord(a), IntPtrConstant(kSmiTagMask)),
       IntPtrConstant(0));
 }
 
-TNode<BoolT> CodeStubAssembler::TaggedIsNotSmi(SloppyTNode<Object> a) {
+TobiNode<BoolT> CodeStubAssembler::TaggedIsNotSmi(SloppyTobiNode<Object> a) {
   return WordNotEqual(
       WordAnd(BitcastTaggedToWord(a), IntPtrConstant(kSmiTagMask)),
       IntPtrConstant(0));
 }
 
-TNode<BoolT> CodeStubAssembler::TaggedIsPositiveSmi(SloppyTNode<Object> a) {
+TobiNode<BoolT> CodeStubAssembler::TaggedIsPositiveSmi(
+    SloppyTobiNode<Object> a) {
   return WordEqual(WordAnd(BitcastTaggedToWord(a),
                            IntPtrConstant(kSmiTagMask | kSmiSignMask)),
                    IntPtrConstant(0));
 }
 
-TNode<BoolT> CodeStubAssembler::WordIsWordAligned(SloppyTNode<WordT> word) {
+TobiNode<BoolT> CodeStubAssembler::WordIsWordAligned(
+    SloppyTobiNode<WordT> word) {
   return WordEqual(IntPtrConstant(0),
                    WordAnd(word, IntPtrConstant(kPointerSize - 1)));
 }
@@ -945,8 +952,8 @@ void CodeStubAssembler::Bind(Label* label, AssemblerDebugInfo debug_info) {
 void CodeStubAssembler::Bind(Label* label) { CodeAssembler::Bind(label); }
 #endif  // DEBUG
 
-TNode<Float64T> CodeStubAssembler::LoadDoubleWithHoleCheck(
-    TNode<FixedDoubleArray> array, TNode<Smi> index, Label* if_hole) {
+TobiNode<Float64T> CodeStubAssembler::LoadDoubleWithHoleCheck(
+    TobiNode<FixedDoubleArray> array, TobiNode<Smi> index, Label* if_hole) {
   return LoadFixedDoubleArrayElement(array, index, MachineType::Float64(), 0,
                                      SMI_PARAMETERS, if_hole);
 }
@@ -968,7 +975,8 @@ void CodeStubAssembler::BranchIfPrototypesHaveNoElements(
     Node* prototype = LoadMapPrototype(map);
     GotoIf(IsNull(prototype), definitely_no_elements);
     Node* prototype_map = LoadMap(prototype);
-    TNode<Int32T> prototype_instance_type = LoadMapInstanceType(prototype_map);
+    TobiNode<Int32T> prototype_instance_type =
+        LoadMapInstanceType(prototype_map);
 
     // Pessimistically assume elements if a Proxy, Special API Object,
     // or JSValue wrapper is found on the prototype chain. After this
@@ -1006,8 +1014,8 @@ void CodeStubAssembler::BranchIfJSReceiver(Node* object, Label* if_true,
   Branch(IsJSReceiver(object), if_true, if_false);
 }
 
-TNode<BoolT> CodeStubAssembler::IsFastJSArray(SloppyTNode<Object> object,
-                                              SloppyTNode<Context> context) {
+TobiNode<BoolT> CodeStubAssembler::IsFastJSArray(
+    SloppyTobiNode<Object> object, SloppyTobiNode<Context> context) {
   Label if_true(this), if_false(this, Label::kDeferred), exit(this);
   BranchIfFastJSArray(object, context, &if_true, &if_false);
   TVARIABLE(BoolT, var_result);
@@ -1025,9 +1033,9 @@ TNode<BoolT> CodeStubAssembler::IsFastJSArray(SloppyTNode<Object> object,
   return var_result.value();
 }
 
-TNode<BoolT> CodeStubAssembler::IsFastJSArrayWithNoCustomIteration(
-    TNode<Object> object, TNode<Context> context,
-    TNode<Context> native_context) {
+TobiNode<BoolT> CodeStubAssembler::IsFastJSArrayWithNoCustomIteration(
+    TobiNode<Object> object, TobiNode<Context> context,
+    TobiNode<Context> native_context) {
   Label if_false(this, Label::kDeferred), if_fast(this), exit(this);
   TVARIABLE(BoolT, var_result);
   GotoIfForceSlowPath(&if_false);
@@ -1091,7 +1099,7 @@ void CodeStubAssembler::GotoIfForceSlowPath(Label* if_true) {
 
 Node* CodeStubAssembler::AllocateRaw(Node* size_in_bytes, AllocationFlags flags,
                                      Node* top_address, Node* limit_address) {
-  // TODO(jgruber, chromium:848672): TNodeify AllocateRaw.
+  // TODO(jgruber, chromium:848672): TobiNodeify AllocateRaw.
   // TODO(jgruber, chromium:848672): Call FatalProcessOutOfMemory if this fails.
   {
     intptr_t constant_value;
@@ -1348,7 +1356,7 @@ Node* CodeStubAssembler::LoadFromParentFrame(int offset, MachineType rep) {
   return Load(rep, frame_pointer, IntPtrConstant(offset));
 }
 
-TNode<JSFunction> CodeStubAssembler::LoadTargetFromFrame() {
+TobiNode<JSFunction> CodeStubAssembler::LoadTargetFromFrame() {
   DCHECK(IsJSFunctionCall());
   return CAST(LoadFromFrame(StandardFrameConstants::kFunctionOffset,
                             MachineType::TaggedPointer()));
@@ -1359,21 +1367,21 @@ Node* CodeStubAssembler::LoadBufferObject(Node* buffer, int offset,
   return Load(rep, buffer, IntPtrConstant(offset));
 }
 
-Node* CodeStubAssembler::LoadObjectField(SloppyTNode<HeapObject> object,
+Node* CodeStubAssembler::LoadObjectField(SloppyTobiNode<HeapObject> object,
                                          int offset, MachineType rep) {
   CSA_ASSERT(this, IsStrongHeapObject(object));
   return Load(rep, object, IntPtrConstant(offset - kHeapObjectTag));
 }
 
-Node* CodeStubAssembler::LoadObjectField(SloppyTNode<HeapObject> object,
-                                         SloppyTNode<IntPtrT> offset,
+Node* CodeStubAssembler::LoadObjectField(SloppyTobiNode<HeapObject> object,
+                                         SloppyTobiNode<IntPtrT> offset,
                                          MachineType rep) {
   CSA_ASSERT(this, IsStrongHeapObject(object));
   return Load(rep, object, IntPtrSub(offset, IntPtrConstant(kHeapObjectTag)));
 }
 
-TNode<IntPtrT> CodeStubAssembler::LoadAndUntagObjectField(
-    SloppyTNode<HeapObject> object, int offset) {
+TobiNode<IntPtrT> CodeStubAssembler::LoadAndUntagObjectField(
+    SloppyTobiNode<HeapObject> object, int offset) {
   if (SmiValuesAre32Bits()) {
 #if V8_TARGET_LITTLE_ENDIAN
     offset += kPointerSize / 2;
@@ -1386,8 +1394,8 @@ TNode<IntPtrT> CodeStubAssembler::LoadAndUntagObjectField(
   }
 }
 
-TNode<Int32T> CodeStubAssembler::LoadAndUntagToWord32ObjectField(Node* object,
-                                                                 int offset) {
+TobiNode<Int32T> CodeStubAssembler::LoadAndUntagToWord32ObjectField(
+    Node* object, int offset) {
   if (SmiValuesAre32Bits()) {
 #if V8_TARGET_LITTLE_ENDIAN
     offset += kPointerSize / 2;
@@ -1400,7 +1408,7 @@ TNode<Int32T> CodeStubAssembler::LoadAndUntagToWord32ObjectField(Node* object,
   }
 }
 
-TNode<IntPtrT> CodeStubAssembler::LoadAndUntagSmi(Node* base, int index) {
+TobiNode<IntPtrT> CodeStubAssembler::LoadAndUntagSmi(Node* base, int index) {
   if (SmiValuesAre32Bits()) {
 #if V8_TARGET_LITTLE_ENDIAN
     index += kPointerSize / 2;
@@ -1413,7 +1421,7 @@ TNode<IntPtrT> CodeStubAssembler::LoadAndUntagSmi(Node* base, int index) {
   }
 }
 
-TNode<Int32T> CodeStubAssembler::LoadAndUntagToWord32Root(
+TobiNode<Int32T> CodeStubAssembler::LoadAndUntagToWord32Root(
     Heap::RootListIndex root_index) {
   Node* roots_array_start =
       ExternalConstant(ExternalReference::roots_array_start(isolate()));
@@ -1448,161 +1456,165 @@ Node* CodeStubAssembler::StoreAndTagSmi(Node* base, int offset, Node* value) {
   }
 }
 
-TNode<Float64T> CodeStubAssembler::LoadHeapNumberValue(
-    SloppyTNode<HeapNumber> object) {
-  return TNode<Float64T>::UncheckedCast(LoadObjectField(
+TobiNode<Float64T> CodeStubAssembler::LoadHeapNumberValue(
+    SloppyTobiNode<HeapNumber> object) {
+  return TobiNode<Float64T>::UncheckedCast(LoadObjectField(
       object, HeapNumber::kValueOffset, MachineType::Float64()));
 }
 
-TNode<Map> CodeStubAssembler::LoadMap(SloppyTNode<HeapObject> object) {
+TobiNode<Map> CodeStubAssembler::LoadMap(SloppyTobiNode<HeapObject> object) {
   return UncheckedCast<Map>(LoadObjectField(object, HeapObject::kMapOffset));
 }
 
-TNode<Int32T> CodeStubAssembler::LoadInstanceType(
-    SloppyTNode<HeapObject> object) {
+TobiNode<Int32T> CodeStubAssembler::LoadInstanceType(
+    SloppyTobiNode<HeapObject> object) {
   return LoadMapInstanceType(LoadMap(object));
 }
 
-TNode<BoolT> CodeStubAssembler::HasInstanceType(SloppyTNode<HeapObject> object,
-                                                InstanceType instance_type) {
+TobiNode<BoolT> CodeStubAssembler::HasInstanceType(
+    SloppyTobiNode<HeapObject> object, InstanceType instance_type) {
   return InstanceTypeEqual(LoadInstanceType(object), instance_type);
 }
 
-TNode<BoolT> CodeStubAssembler::DoesntHaveInstanceType(
-    SloppyTNode<HeapObject> object, InstanceType instance_type) {
+TobiNode<BoolT> CodeStubAssembler::DoesntHaveInstanceType(
+    SloppyTobiNode<HeapObject> object, InstanceType instance_type) {
   return Word32NotEqual(LoadInstanceType(object), Int32Constant(instance_type));
 }
 
-TNode<BoolT> CodeStubAssembler::TaggedDoesntHaveInstanceType(
-    SloppyTNode<HeapObject> any_tagged, InstanceType type) {
+TobiNode<BoolT> CodeStubAssembler::TaggedDoesntHaveInstanceType(
+    SloppyTobiNode<HeapObject> any_tagged, InstanceType type) {
   /* return Phi <TaggedIsSmi(val), DoesntHaveInstanceType(val, type)> */
-  TNode<BoolT> tagged_is_smi = TaggedIsSmi(any_tagged);
+  TobiNode<BoolT> tagged_is_smi = TaggedIsSmi(any_tagged);
   return Select<BoolT>(
       tagged_is_smi, [=]() { return tagged_is_smi; },
       [=]() { return DoesntHaveInstanceType(any_tagged, type); });
 }
 
-TNode<HeapObject> CodeStubAssembler::LoadFastProperties(
-    SloppyTNode<JSObject> object) {
+TobiNode<HeapObject> CodeStubAssembler::LoadFastProperties(
+    SloppyTobiNode<JSObject> object) {
   CSA_SLOW_ASSERT(this, Word32Not(IsDictionaryMap(LoadMap(object))));
-  TNode<Object> properties =
+  TobiNode<Object> properties =
       LoadObjectField(object, JSObject::kPropertiesOrHashOffset);
   return Select<HeapObject>(TaggedIsSmi(properties),
                             [=] { return EmptyFixedArrayConstant(); },
                             [=] { return CAST(properties); });
 }
 
-TNode<HeapObject> CodeStubAssembler::LoadSlowProperties(
-    SloppyTNode<JSObject> object) {
+TobiNode<HeapObject> CodeStubAssembler::LoadSlowProperties(
+    SloppyTobiNode<JSObject> object) {
   CSA_SLOW_ASSERT(this, IsDictionaryMap(LoadMap(object)));
-  TNode<Object> properties =
+  TobiNode<Object> properties =
       LoadObjectField(object, JSObject::kPropertiesOrHashOffset);
   return Select<HeapObject>(TaggedIsSmi(properties),
                             [=] { return EmptyPropertyDictionaryConstant(); },
                             [=] { return CAST(properties); });
 }
 
-TNode<FixedArrayBase> CodeStubAssembler::LoadElements(
-    SloppyTNode<JSObject> object) {
+TobiNode<FixedArrayBase> CodeStubAssembler::LoadElements(
+    SloppyTobiNode<JSObject> object) {
   return CAST(LoadObjectField(object, JSObject::kElementsOffset));
 }
 
-TNode<Number> CodeStubAssembler::LoadJSArrayLength(SloppyTNode<JSArray> array) {
+TobiNode<Number> CodeStubAssembler::LoadJSArrayLength(
+    SloppyTobiNode<JSArray> array) {
   CSA_ASSERT(this, IsJSArray(array));
   return CAST(LoadObjectField(array, JSArray::kLengthOffset));
 }
 
-TNode<Smi> CodeStubAssembler::LoadFastJSArrayLength(
-    SloppyTNode<JSArray> array) {
-  TNode<Object> length = LoadJSArrayLength(array);
+TobiNode<Smi> CodeStubAssembler::LoadFastJSArrayLength(
+    SloppyTobiNode<JSArray> array) {
+  TobiNode<Object> length = LoadJSArrayLength(array);
   CSA_ASSERT(this, IsFastElementsKind(LoadElementsKind(array)));
   // JSArray length is always a positive Smi for fast arrays.
   CSA_SLOW_ASSERT(this, TaggedIsPositiveSmi(length));
   return UncheckedCast<Smi>(length);
 }
 
-TNode<Smi> CodeStubAssembler::LoadFixedArrayBaseLength(
-    SloppyTNode<FixedArrayBase> array) {
+TobiNode<Smi> CodeStubAssembler::LoadFixedArrayBaseLength(
+    SloppyTobiNode<FixedArrayBase> array) {
   CSA_SLOW_ASSERT(this, IsNotWeakFixedArraySubclass(array));
   return CAST(LoadObjectField(array, FixedArrayBase::kLengthOffset));
 }
 
-TNode<IntPtrT> CodeStubAssembler::LoadAndUntagFixedArrayBaseLength(
-    SloppyTNode<FixedArrayBase> array) {
+TobiNode<IntPtrT> CodeStubAssembler::LoadAndUntagFixedArrayBaseLength(
+    SloppyTobiNode<FixedArrayBase> array) {
   return LoadAndUntagObjectField(array, FixedArrayBase::kLengthOffset);
 }
 
-TNode<IntPtrT> CodeStubAssembler::LoadFeedbackVectorLength(
-    TNode<FeedbackVector> vector) {
+TobiNode<IntPtrT> CodeStubAssembler::LoadFeedbackVectorLength(
+    TobiNode<FeedbackVector> vector) {
   return ChangeInt32ToIntPtr(
       LoadObjectField<Int32T>(vector, FeedbackVector::kLengthOffset));
 }
 
-TNode<Smi> CodeStubAssembler::LoadWeakFixedArrayLength(
-    TNode<WeakFixedArray> array) {
+TobiNode<Smi> CodeStubAssembler::LoadWeakFixedArrayLength(
+    TobiNode<WeakFixedArray> array) {
   return CAST(LoadObjectField(array, WeakFixedArray::kLengthOffset));
 }
 
-TNode<IntPtrT> CodeStubAssembler::LoadAndUntagWeakFixedArrayLength(
-    SloppyTNode<WeakFixedArray> array) {
+TobiNode<IntPtrT> CodeStubAssembler::LoadAndUntagWeakFixedArrayLength(
+    SloppyTobiNode<WeakFixedArray> array) {
   return LoadAndUntagObjectField(array, WeakFixedArray::kLengthOffset);
 }
 
-TNode<Smi> CodeStubAssembler::LoadTypedArrayLength(
-    TNode<JSTypedArray> typed_array) {
+TobiNode<Smi> CodeStubAssembler::LoadTypedArrayLength(
+    TobiNode<JSTypedArray> typed_array) {
   return CAST(LoadObjectField(typed_array, JSTypedArray::kLengthOffset));
 }
 
-TNode<Int32T> CodeStubAssembler::LoadMapBitField(SloppyTNode<Map> map) {
+TobiNode<Int32T> CodeStubAssembler::LoadMapBitField(SloppyTobiNode<Map> map) {
   CSA_SLOW_ASSERT(this, IsMap(map));
   return UncheckedCast<Int32T>(
       LoadObjectField(map, Map::kBitFieldOffset, MachineType::Uint8()));
 }
 
-TNode<Int32T> CodeStubAssembler::LoadMapBitField2(SloppyTNode<Map> map) {
+TobiNode<Int32T> CodeStubAssembler::LoadMapBitField2(SloppyTobiNode<Map> map) {
   CSA_SLOW_ASSERT(this, IsMap(map));
   return UncheckedCast<Int32T>(
       LoadObjectField(map, Map::kBitField2Offset, MachineType::Uint8()));
 }
 
-TNode<Uint32T> CodeStubAssembler::LoadMapBitField3(SloppyTNode<Map> map) {
+TobiNode<Uint32T> CodeStubAssembler::LoadMapBitField3(SloppyTobiNode<Map> map) {
   CSA_SLOW_ASSERT(this, IsMap(map));
   return UncheckedCast<Uint32T>(
       LoadObjectField(map, Map::kBitField3Offset, MachineType::Uint32()));
 }
 
-TNode<Int32T> CodeStubAssembler::LoadMapInstanceType(SloppyTNode<Map> map) {
+TobiNode<Int32T> CodeStubAssembler::LoadMapInstanceType(
+    SloppyTobiNode<Map> map) {
   return UncheckedCast<Int32T>(
       LoadObjectField(map, Map::kInstanceTypeOffset, MachineType::Uint16()));
 }
 
-TNode<Int32T> CodeStubAssembler::LoadMapElementsKind(SloppyTNode<Map> map) {
+TobiNode<Int32T> CodeStubAssembler::LoadMapElementsKind(
+    SloppyTobiNode<Map> map) {
   CSA_SLOW_ASSERT(this, IsMap(map));
   Node* bit_field2 = LoadMapBitField2(map);
   return Signed(DecodeWord32<Map::ElementsKindBits>(bit_field2));
 }
 
-TNode<Int32T> CodeStubAssembler::LoadElementsKind(
-    SloppyTNode<HeapObject> object) {
+TobiNode<Int32T> CodeStubAssembler::LoadElementsKind(
+    SloppyTobiNode<HeapObject> object) {
   return LoadMapElementsKind(LoadMap(object));
 }
 
-TNode<DescriptorArray> CodeStubAssembler::LoadMapDescriptors(
-    SloppyTNode<Map> map) {
+TobiNode<DescriptorArray> CodeStubAssembler::LoadMapDescriptors(
+    SloppyTobiNode<Map> map) {
   CSA_SLOW_ASSERT(this, IsMap(map));
   return CAST(LoadObjectField(map, Map::kDescriptorsOffset));
 }
 
-TNode<HeapObject> CodeStubAssembler::LoadMapPrototype(SloppyTNode<Map> map) {
+TobiNode<HeapObject> CodeStubAssembler::LoadMapPrototype(
+    SloppyTobiNode<Map> map) {
   CSA_SLOW_ASSERT(this, IsMap(map));
   return CAST(LoadObjectField(map, Map::kPrototypeOffset));
 }
 
-TNode<PrototypeInfo> CodeStubAssembler::LoadMapPrototypeInfo(
-    SloppyTNode<Map> map, Label* if_no_proto_info) {
+TobiNode<PrototypeInfo> CodeStubAssembler::LoadMapPrototypeInfo(
+    SloppyTobiNode<Map> map, Label* if_no_proto_info) {
   Label if_strong_heap_object(this);
   CSA_ASSERT(this, IsMap(map));
-  TNode<MaybeObject> maybe_prototype_info =
+  TobiNode<MaybeObject> maybe_prototype_info =
       LoadMaybeWeakObjectField(map, Map::kTransitionsOrPrototypeInfoOffset);
   TVARIABLE(Object, prototype_info);
   DispatchMaybeObject(maybe_prototype_info, if_no_proto_info, if_no_proto_info,
@@ -1616,15 +1628,15 @@ TNode<PrototypeInfo> CodeStubAssembler::LoadMapPrototypeInfo(
   return CAST(prototype_info.value());
 }
 
-TNode<IntPtrT> CodeStubAssembler::LoadMapInstanceSizeInWords(
-    SloppyTNode<Map> map) {
+TobiNode<IntPtrT> CodeStubAssembler::LoadMapInstanceSizeInWords(
+    SloppyTobiNode<Map> map) {
   CSA_SLOW_ASSERT(this, IsMap(map));
   return ChangeInt32ToIntPtr(LoadObjectField(
       map, Map::kInstanceSizeInWordsOffset, MachineType::Uint8()));
 }
 
-TNode<IntPtrT> CodeStubAssembler::LoadMapInobjectPropertiesStartInWords(
-    SloppyTNode<Map> map) {
+TobiNode<IntPtrT> CodeStubAssembler::LoadMapInobjectPropertiesStartInWords(
+    SloppyTobiNode<Map> map) {
   CSA_SLOW_ASSERT(this, IsMap(map));
   // See Map::GetInObjectPropertiesStartInWords() for details.
   CSA_ASSERT(this, IsJSObjectMap(map));
@@ -1633,8 +1645,8 @@ TNode<IntPtrT> CodeStubAssembler::LoadMapInobjectPropertiesStartInWords(
       MachineType::Uint8()));
 }
 
-TNode<IntPtrT> CodeStubAssembler::LoadMapConstructorFunctionIndex(
-    SloppyTNode<Map> map) {
+TobiNode<IntPtrT> CodeStubAssembler::LoadMapConstructorFunctionIndex(
+    SloppyTobiNode<Map> map) {
   CSA_SLOW_ASSERT(this, IsMap(map));
   // See Map::GetConstructorFunctionIndex() for details.
   CSA_ASSERT(this, IsPrimitiveInstanceType(LoadMapInstanceType(map)));
@@ -1643,7 +1655,8 @@ TNode<IntPtrT> CodeStubAssembler::LoadMapConstructorFunctionIndex(
       MachineType::Uint8()));
 }
 
-TNode<Object> CodeStubAssembler::LoadMapConstructor(SloppyTNode<Map> map) {
+TobiNode<Object> CodeStubAssembler::LoadMapConstructor(
+    SloppyTobiNode<Map> map) {
   CSA_SLOW_ASSERT(this, IsMap(map));
   TVARIABLE(Object, result,
             LoadObjectField(map, Map::kConstructorOrBackPointerOffset));
@@ -1664,33 +1677,34 @@ TNode<Object> CodeStubAssembler::LoadMapConstructor(SloppyTNode<Map> map) {
   return result.value();
 }
 
-Node* CodeStubAssembler::LoadMapEnumLength(SloppyTNode<Map> map) {
+Node* CodeStubAssembler::LoadMapEnumLength(SloppyTobiNode<Map> map) {
   CSA_SLOW_ASSERT(this, IsMap(map));
   Node* bit_field3 = LoadMapBitField3(map);
   return DecodeWordFromWord32<Map::EnumLengthBits>(bit_field3);
 }
 
-TNode<Object> CodeStubAssembler::LoadMapBackPointer(SloppyTNode<Map> map) {
-  TNode<HeapObject> object =
+TobiNode<Object> CodeStubAssembler::LoadMapBackPointer(
+    SloppyTobiNode<Map> map) {
+  TobiNode<HeapObject> object =
       CAST(LoadObjectField(map, Map::kConstructorOrBackPointerOffset));
   return Select<Object>(IsMap(object), [=] { return object; },
                         [=] { return UndefinedConstant(); });
 }
 
-TNode<IntPtrT> CodeStubAssembler::LoadJSReceiverIdentityHash(
-    SloppyTNode<Object> receiver, Label* if_no_hash) {
+TobiNode<IntPtrT> CodeStubAssembler::LoadJSReceiverIdentityHash(
+    SloppyTobiNode<Object> receiver, Label* if_no_hash) {
   TVARIABLE(IntPtrT, var_hash);
   Label done(this), if_smi(this), if_property_array(this),
       if_property_dictionary(this), if_fixed_array(this);
 
-  TNode<Object> properties_or_hash =
-      LoadObjectField(TNode<HeapObject>::UncheckedCast(receiver),
+  TobiNode<Object> properties_or_hash =
+      LoadObjectField(TobiNode<HeapObject>::UncheckedCast(receiver),
                       JSReceiver::kPropertiesOrHashOffset);
   GotoIf(TaggedIsSmi(properties_or_hash), &if_smi);
 
-  TNode<HeapObject> properties =
-      TNode<HeapObject>::UncheckedCast(properties_or_hash);
-  TNode<Int32T> properties_instance_type = LoadInstanceType(properties);
+  TobiNode<HeapObject> properties =
+      TobiNode<HeapObject>::UncheckedCast(properties_or_hash);
+  TobiNode<Int32T> properties_instance_type = LoadInstanceType(properties);
 
   GotoIf(InstanceTypeEqual(properties_instance_type, PROPERTY_ARRAY_TYPE),
          &if_property_array);
@@ -1705,15 +1719,15 @@ TNode<IntPtrT> CodeStubAssembler::LoadJSReceiverIdentityHash(
 
   BIND(&if_smi);
   {
-    var_hash = SmiUntag(TNode<Smi>::UncheckedCast(properties_or_hash));
+    var_hash = SmiUntag(TobiNode<Smi>::UncheckedCast(properties_or_hash));
     Goto(&done);
   }
 
   BIND(&if_property_array);
   {
-    TNode<IntPtrT> length_and_hash = LoadAndUntagObjectField(
+    TobiNode<IntPtrT> length_and_hash = LoadAndUntagObjectField(
         properties, PropertyArray::kLengthAndHashOffset);
-    var_hash = TNode<IntPtrT>::UncheckedCast(
+    var_hash = TobiNode<IntPtrT>::UncheckedCast(
         DecodeWord<PropertyArray::HashField>(length_and_hash));
     Goto(&done);
   }
@@ -1734,14 +1748,15 @@ TNode<IntPtrT> CodeStubAssembler::LoadJSReceiverIdentityHash(
   return var_hash.value();
 }
 
-TNode<Uint32T> CodeStubAssembler::LoadNameHashField(SloppyTNode<Name> name) {
+TobiNode<Uint32T> CodeStubAssembler::LoadNameHashField(
+    SloppyTobiNode<Name> name) {
   CSA_ASSERT(this, IsName(name));
   return LoadObjectField<Uint32T>(name, Name::kHashFieldOffset);
 }
 
-TNode<Uint32T> CodeStubAssembler::LoadNameHash(SloppyTNode<Name> name,
-                                               Label* if_hash_not_computed) {
-  TNode<Uint32T> hash_field = LoadNameHashField(name);
+TobiNode<Uint32T> CodeStubAssembler::LoadNameHash(SloppyTobiNode<Name> name,
+                                                  Label* if_hash_not_computed) {
+  TobiNode<Uint32T> hash_field = LoadNameHashField(name);
   if (if_hash_not_computed != nullptr) {
     GotoIf(IsSetWord32(hash_field, Name::kHashNotComputedMask),
            if_hash_not_computed);
@@ -1749,13 +1764,13 @@ TNode<Uint32T> CodeStubAssembler::LoadNameHash(SloppyTNode<Name> name,
   return Unsigned(Word32Shr(hash_field, Int32Constant(Name::kHashShift)));
 }
 
-TNode<IntPtrT> CodeStubAssembler::LoadStringLengthAsWord(
-    SloppyTNode<String> object) {
+TobiNode<IntPtrT> CodeStubAssembler::LoadStringLengthAsWord(
+    SloppyTobiNode<String> object) {
   return SmiUntag(LoadStringLengthAsSmi(object));
 }
 
-TNode<Smi> CodeStubAssembler::LoadStringLengthAsSmi(
-    SloppyTNode<String> object) {
+TobiNode<Smi> CodeStubAssembler::LoadStringLengthAsSmi(
+    SloppyTobiNode<String> object) {
   CSA_ASSERT(this, IsString(object));
   return CAST(LoadObjectField(object, String::kLengthOffset,
                               MachineType::TaggedPointer()));
@@ -1776,24 +1791,24 @@ Node* CodeStubAssembler::LoadJSValueValue(Node* object) {
   return LoadObjectField(object, JSValue::kValueOffset);
 }
 
-TNode<Object> CodeStubAssembler::LoadWeakCellValueUnchecked(
-    SloppyTNode<HeapObject> weak_cell) {
+TobiNode<Object> CodeStubAssembler::LoadWeakCellValueUnchecked(
+    SloppyTobiNode<HeapObject> weak_cell) {
   CSA_ASSERT(this, IsStrongHeapObject(weak_cell));
   // TODO(ishell): fix callers.
   return LoadObjectField(weak_cell, WeakCell::kValueOffset);
 }
 
-TNode<Object> CodeStubAssembler::LoadWeakCellValue(
-    SloppyTNode<WeakCell> weak_cell, Label* if_cleared) {
+TobiNode<Object> CodeStubAssembler::LoadWeakCellValue(
+    SloppyTobiNode<WeakCell> weak_cell, Label* if_cleared) {
   CSA_ASSERT(this, IsWeakCell(weak_cell));
-  TNode<Object> value = LoadWeakCellValueUnchecked(weak_cell);
+  TobiNode<Object> value = LoadWeakCellValueUnchecked(weak_cell);
   if (if_cleared != nullptr) {
     GotoIf(WordEqual(value, IntPtrConstant(0)), if_cleared);
   }
   return value;
 }
 
-void CodeStubAssembler::DispatchMaybeObject(TNode<MaybeObject> maybe_object,
+void CodeStubAssembler::DispatchMaybeObject(TobiNode<MaybeObject> maybe_object,
                                             Label* if_smi, Label* if_cleared,
                                             Label* if_weak, Label* if_strong,
                                             TVariable<Object>* extracted) {
@@ -1825,78 +1840,79 @@ void CodeStubAssembler::DispatchMaybeObject(TNode<MaybeObject> maybe_object,
   Goto(if_strong);
 }
 
-TNode<BoolT> CodeStubAssembler::IsStrongHeapObject(TNode<MaybeObject> value) {
+TobiNode<BoolT> CodeStubAssembler::IsStrongHeapObject(
+    TobiNode<MaybeObject> value) {
   return WordEqual(WordAnd(BitcastMaybeObjectToWord(value),
                            IntPtrConstant(kHeapObjectTagMask)),
                    IntPtrConstant(kHeapObjectTag));
 }
 
-TNode<HeapObject> CodeStubAssembler::ToStrongHeapObject(
-    TNode<MaybeObject> value, Label* if_not_strong) {
+TobiNode<HeapObject> CodeStubAssembler::ToStrongHeapObject(
+    TobiNode<MaybeObject> value, Label* if_not_strong) {
   GotoIfNot(IsStrongHeapObject(value), if_not_strong);
   return CAST(value);
 }
 
-TNode<BoolT> CodeStubAssembler::IsWeakOrClearedHeapObject(
-    TNode<MaybeObject> value) {
+TobiNode<BoolT> CodeStubAssembler::IsWeakOrClearedHeapObject(
+    TobiNode<MaybeObject> value) {
   return WordEqual(WordAnd(BitcastMaybeObjectToWord(value),
                            IntPtrConstant(kHeapObjectTagMask)),
                    IntPtrConstant(kWeakHeapObjectTag));
 }
 
-TNode<BoolT> CodeStubAssembler::IsClearedWeakHeapObject(
-    TNode<MaybeObject> value) {
+TobiNode<BoolT> CodeStubAssembler::IsClearedWeakHeapObject(
+    TobiNode<MaybeObject> value) {
   return WordEqual(BitcastMaybeObjectToWord(value),
                    IntPtrConstant(kClearedWeakHeapObject));
 }
 
-TNode<BoolT> CodeStubAssembler::IsNotClearedWeakHeapObject(
-    TNode<MaybeObject> value) {
+TobiNode<BoolT> CodeStubAssembler::IsNotClearedWeakHeapObject(
+    TobiNode<MaybeObject> value) {
   return WordNotEqual(BitcastMaybeObjectToWord(value),
                       IntPtrConstant(kClearedWeakHeapObject));
 }
 
-TNode<HeapObject> CodeStubAssembler::ToWeakHeapObject(
-    TNode<MaybeObject> value) {
+TobiNode<HeapObject> CodeStubAssembler::ToWeakHeapObject(
+    TobiNode<MaybeObject> value) {
   CSA_ASSERT(this, IsWeakOrClearedHeapObject(value));
   CSA_ASSERT(this, IsNotClearedWeakHeapObject(value));
   return UncheckedCast<HeapObject>(BitcastWordToTagged(WordAnd(
       BitcastMaybeObjectToWord(value), IntPtrConstant(~kWeakHeapObjectMask))));
 }
 
-TNode<HeapObject> CodeStubAssembler::ToWeakHeapObject(TNode<MaybeObject> value,
-                                                      Label* if_cleared) {
+TobiNode<HeapObject> CodeStubAssembler::ToWeakHeapObject(
+    TobiNode<MaybeObject> value, Label* if_cleared) {
   GotoIf(IsClearedWeakHeapObject(value), if_cleared);
   return ToWeakHeapObject(value);
 }
 
-TNode<BoolT> CodeStubAssembler::IsWeakReferenceTo(TNode<MaybeObject> object,
-                                                  TNode<Object> value) {
+TobiNode<BoolT> CodeStubAssembler::IsWeakReferenceTo(
+    TobiNode<MaybeObject> object, TobiNode<Object> value) {
   return WordEqual(WordAnd(BitcastMaybeObjectToWord(object),
                            IntPtrConstant(~kWeakHeapObjectMask)),
                    BitcastTaggedToWord(value));
 }
 
-TNode<BoolT> CodeStubAssembler::IsStrongReferenceTo(TNode<MaybeObject> object,
-                                                    TNode<Object> value) {
+TobiNode<BoolT> CodeStubAssembler::IsStrongReferenceTo(
+    TobiNode<MaybeObject> object, TobiNode<Object> value) {
   return WordEqual(BitcastMaybeObjectToWord(object),
                    BitcastTaggedToWord(value));
 }
 
-TNode<BoolT> CodeStubAssembler::IsNotWeakReferenceTo(TNode<MaybeObject> object,
-                                                     TNode<Object> value) {
+TobiNode<BoolT> CodeStubAssembler::IsNotWeakReferenceTo(
+    TobiNode<MaybeObject> object, TobiNode<Object> value) {
   return WordNotEqual(WordAnd(BitcastMaybeObjectToWord(object),
                               IntPtrConstant(~kWeakHeapObjectMask)),
                       BitcastTaggedToWord(value));
 }
 
-TNode<MaybeObject> CodeStubAssembler::MakeWeak(TNode<HeapObject> value) {
+TobiNode<MaybeObject> CodeStubAssembler::MakeWeak(TobiNode<HeapObject> value) {
   return ReinterpretCast<MaybeObject>(BitcastWordToTagged(
       WordOr(BitcastTaggedToWord(value), IntPtrConstant(kWeakHeapObjectTag))));
 }
 
-TNode<MaybeObject> CodeStubAssembler::LoadArrayElement(
-    SloppyTNode<HeapObject> array, int array_header_size, Node* index_node,
+TobiNode<MaybeObject> CodeStubAssembler::LoadArrayElement(
+    SloppyTobiNode<HeapObject> array, int array_header_size, Node* index_node,
     int additional_offset, ParameterMode parameter_mode,
     LoadSensitivity needs_poisoning) {
   CSA_ASSERT(this, IntPtrGreaterThanOrEqual(
@@ -1904,8 +1920,8 @@ TNode<MaybeObject> CodeStubAssembler::LoadArrayElement(
                        IntPtrConstant(0)));
   DCHECK_EQ(additional_offset % kPointerSize, 0);
   int32_t header_size = array_header_size + additional_offset - kHeapObjectTag;
-  TNode<IntPtrT> offset = ElementOffsetFromIndex(index_node, HOLEY_ELEMENTS,
-                                                 parameter_mode, header_size);
+  TobiNode<IntPtrT> offset = ElementOffsetFromIndex(
+      index_node, HOLEY_ELEMENTS, parameter_mode, header_size);
   STATIC_ASSERT(FixedArrayBase::kLengthOffset == WeakFixedArray::kLengthOffset);
   STATIC_ASSERT(FixedArrayBase::kLengthOffset ==
                 PropertyArray::kLengthAndHashOffset);
@@ -1918,9 +1934,9 @@ TNode<MaybeObject> CodeStubAssembler::LoadArrayElement(
           Select<IntPtrT>(
               IsPropertyArray(array),
               [=] {
-                TNode<IntPtrT> length_and_hash = LoadAndUntagObjectField(
+                TobiNode<IntPtrT> length_and_hash = LoadAndUntagObjectField(
                     array, PropertyArray::kLengthAndHashOffset);
-                return TNode<IntPtrT>::UncheckedCast(
+                return TobiNode<IntPtrT>::UncheckedCast(
                     DecodeWord<PropertyArray::LengthField>(length_and_hash));
               },
               [=] {
@@ -1932,8 +1948,8 @@ TNode<MaybeObject> CodeStubAssembler::LoadArrayElement(
       Load(MachineType::AnyTagged(), array, offset, needs_poisoning));
 }
 
-TNode<Object> CodeStubAssembler::LoadFixedArrayElement(
-    SloppyTNode<HeapObject> object, Node* index_node, int additional_offset,
+TobiNode<Object> CodeStubAssembler::LoadFixedArrayElement(
+    SloppyTobiNode<HeapObject> object, Node* index_node, int additional_offset,
     ParameterMode parameter_mode, LoadSensitivity needs_poisoning) {
   // This function is currently used for non-FixedArrays (e.g., PropertyArrays)
   // and thus the reasonable assert IsFixedArraySubclass(object) is
@@ -1941,14 +1957,14 @@ TNode<Object> CodeStubAssembler::LoadFixedArrayElement(
   CSA_SLOW_ASSERT(
       this, Word32Or(IsFixedArraySubclass(object), IsPropertyArray(object)));
   CSA_ASSERT(this, IsNotWeakFixedArraySubclass(object));
-  TNode<MaybeObject> element =
+  TobiNode<MaybeObject> element =
       LoadArrayElement(object, FixedArray::kHeaderSize, index_node,
                        additional_offset, parameter_mode, needs_poisoning);
   return CAST(element);
 }
 
-TNode<Object> CodeStubAssembler::LoadPropertyArrayElement(
-    SloppyTNode<PropertyArray> object, SloppyTNode<IntPtrT> index) {
+TobiNode<Object> CodeStubAssembler::LoadPropertyArrayElement(
+    SloppyTobiNode<PropertyArray> object, SloppyTobiNode<IntPtrT> index) {
   int additional_offset = 0;
   ParameterMode parameter_mode = INTPTR_PARAMETERS;
   LoadSensitivity needs_poisoning = LoadSensitivity::kSafe;
@@ -1959,8 +1975,8 @@ TNode<Object> CodeStubAssembler::LoadPropertyArrayElement(
                                needs_poisoning));
 }
 
-TNode<RawPtrT> CodeStubAssembler::LoadFixedTypedArrayBackingStore(
-    TNode<FixedTypedArrayBase> typed_array) {
+TobiNode<RawPtrT> CodeStubAssembler::LoadFixedTypedArrayBackingStore(
+    TobiNode<FixedTypedArrayBase> typed_array) {
   // Backing store = external_pointer + base_pointer.
   Node* external_pointer =
       LoadObjectField(typed_array, FixedTypedArrayBase::kExternalPointerOffset,
@@ -1976,7 +1992,7 @@ Node* CodeStubAssembler::LoadFixedBigInt64ArrayElementAsTagged(
   TVARIABLE(BigInt, var_result);
   Label done(this), if_zero(this);
   if (Is64()) {
-    TNode<IntPtrT> value = UncheckedCast<IntPtrT>(
+    TobiNode<IntPtrT> value = UncheckedCast<IntPtrT>(
         Load(MachineType::IntPtr(), data_pointer, offset));
     Label if_positive(this), if_negative(this);
     GotoIf(IntPtrEqual(value, IntPtrConstant(0)), &if_zero);
@@ -2088,7 +2104,7 @@ Node* CodeStubAssembler::LoadFixedBigUint64ArrayElementAsTagged(
   TVARIABLE(BigInt, var_result);
   Label if_zero(this), done(this);
   if (Is64()) {
-    TNode<UintPtrT> value = UncheckedCast<UintPtrT>(
+    TobiNode<UintPtrT> value = UncheckedCast<UintPtrT>(
         Load(MachineType::UintPtr(), data_pointer, offset));
     GotoIf(IntPtrEqual(value, IntPtrConstant(0)), &if_zero);
     var_result = AllocateBigInt(IntPtrConstant(1));
@@ -2099,15 +2115,15 @@ Node* CodeStubAssembler::LoadFixedBigUint64ArrayElementAsTagged(
     Label high_zero(this);
 
 #if defined(V8_TARGET_BIG_ENDIAN)
-    TNode<UintPtrT> high = UncheckedCast<UintPtrT>(
+    TobiNode<UintPtrT> high = UncheckedCast<UintPtrT>(
         Load(MachineType::UintPtr(), data_pointer, offset));
-    TNode<UintPtrT> low = UncheckedCast<UintPtrT>(
+    TobiNode<UintPtrT> low = UncheckedCast<UintPtrT>(
         Load(MachineType::UintPtr(), data_pointer,
              Int32Add(offset, Int32Constant(kPointerSize))));
 #else
-    TNode<UintPtrT> low = UncheckedCast<UintPtrT>(
+    TobiNode<UintPtrT> low = UncheckedCast<UintPtrT>(
         Load(MachineType::UintPtr(), data_pointer, offset));
-    TNode<UintPtrT> high = UncheckedCast<UintPtrT>(
+    TobiNode<UintPtrT> high = UncheckedCast<UintPtrT>(
         Load(MachineType::UintPtr(), data_pointer,
              Int32Add(offset, Int32Constant(kPointerSize))));
 #endif
@@ -2169,10 +2185,10 @@ Node* CodeStubAssembler::LoadFixedTypedArrayElementAsTagged(
 }
 
 void CodeStubAssembler::StoreFixedTypedArrayElementFromTagged(
-    TNode<Context> context, TNode<FixedTypedArrayBase> elements,
-    TNode<Object> index_node, TNode<Object> value, ElementsKind elements_kind,
-    ParameterMode parameter_mode) {
-  TNode<RawPtrT> data_pointer = LoadFixedTypedArrayBackingStore(elements);
+    TobiNode<Context> context, TobiNode<FixedTypedArrayBase> elements,
+    TobiNode<Object> index_node, TobiNode<Object> value,
+    ElementsKind elements_kind, ParameterMode parameter_mode) {
+  TobiNode<RawPtrT> data_pointer = LoadFixedTypedArrayBackingStore(elements);
   switch (elements_kind) {
     case UINT8_ELEMENTS:
     case UINT8_CLAMPED_ELEMENTS:
@@ -2198,7 +2214,7 @@ void CodeStubAssembler::StoreFixedTypedArrayElementFromTagged(
       break;
     case BIGUINT64_ELEMENTS:
     case BIGINT64_ELEMENTS: {
-      TNode<IntPtrT> offset =
+      TobiNode<IntPtrT> offset =
           ElementOffsetFromIndex(index_node, elements_kind, parameter_mode, 0);
       EmitBigTypedArrayElementStore(elements, data_pointer, offset,
                                     CAST(value));
@@ -2209,7 +2225,7 @@ void CodeStubAssembler::StoreFixedTypedArrayElementFromTagged(
   }
 }
 
-TNode<MaybeObject> CodeStubAssembler::LoadFeedbackVectorSlot(
+TobiNode<MaybeObject> CodeStubAssembler::LoadFeedbackVectorSlot(
     Node* object, Node* slot_index_node, int additional_offset,
     ParameterMode parameter_mode) {
   CSA_SLOW_ASSERT(this, IsFeedbackVector(object));
@@ -2225,8 +2241,8 @@ TNode<MaybeObject> CodeStubAssembler::LoadFeedbackVectorSlot(
       Load(MachineType::AnyTagged(), object, offset));
 }
 
-TNode<Int32T> CodeStubAssembler::LoadAndUntagToWord32ArrayElement(
-    SloppyTNode<HeapObject> object, int array_header_size, Node* index_node,
+TobiNode<Int32T> CodeStubAssembler::LoadAndUntagToWord32ArrayElement(
+    SloppyTobiNode<HeapObject> object, int array_header_size, Node* index_node,
     int additional_offset, ParameterMode parameter_mode) {
   CSA_SLOW_ASSERT(this, MatchesParameterMode(index_node, parameter_mode));
   DCHECK_EQ(additional_offset % kPointerSize, 0);
@@ -2253,8 +2269,8 @@ TNode<Int32T> CodeStubAssembler::LoadAndUntagToWord32ArrayElement(
   }
 }
 
-TNode<Int32T> CodeStubAssembler::LoadAndUntagToWord32FixedArrayElement(
-    SloppyTNode<HeapObject> object, Node* index_node, int additional_offset,
+TobiNode<Int32T> CodeStubAssembler::LoadAndUntagToWord32FixedArrayElement(
+    SloppyTobiNode<HeapObject> object, Node* index_node, int additional_offset,
     ParameterMode parameter_mode) {
   CSA_SLOW_ASSERT(this, IsFixedArraySubclass(object));
   return LoadAndUntagToWord32ArrayElement(object, FixedArray::kHeaderSize,
@@ -2262,15 +2278,15 @@ TNode<Int32T> CodeStubAssembler::LoadAndUntagToWord32FixedArrayElement(
                                           parameter_mode);
 }
 
-TNode<MaybeObject> CodeStubAssembler::LoadWeakFixedArrayElement(
-    TNode<WeakFixedArray> object, Node* index, int additional_offset,
+TobiNode<MaybeObject> CodeStubAssembler::LoadWeakFixedArrayElement(
+    TobiNode<WeakFixedArray> object, Node* index, int additional_offset,
     ParameterMode parameter_mode, LoadSensitivity needs_poisoning) {
   return LoadArrayElement(object, WeakFixedArray::kHeaderSize, index,
                           additional_offset, parameter_mode, needs_poisoning);
 }
 
-TNode<Float64T> CodeStubAssembler::LoadFixedDoubleArrayElement(
-    SloppyTNode<FixedDoubleArray> object, Node* index_node,
+TobiNode<Float64T> CodeStubAssembler::LoadFixedDoubleArrayElement(
+    SloppyTobiNode<FixedDoubleArray> object, Node* index_node,
     MachineType machine_type, int additional_offset,
     ParameterMode parameter_mode, Label* if_hole) {
   CSA_ASSERT(this, IsFixedDoubleArray(object));
@@ -2278,7 +2294,7 @@ TNode<Float64T> CodeStubAssembler::LoadFixedDoubleArrayElement(
   CSA_SLOW_ASSERT(this, MatchesParameterMode(index_node, parameter_mode));
   int32_t header_size =
       FixedDoubleArray::kHeaderSize + additional_offset - kHeapObjectTag;
-  TNode<IntPtrT> offset = ElementOffsetFromIndex(
+  TobiNode<IntPtrT> offset = ElementOffsetFromIndex(
       index_node, HOLEY_DOUBLE_ELEMENTS, parameter_mode, header_size);
   CSA_ASSERT(this, IsOffsetInBounds(
                        offset, LoadAndUntagFixedArrayBaseLength(object),
@@ -2286,8 +2302,8 @@ TNode<Float64T> CodeStubAssembler::LoadFixedDoubleArrayElement(
   return LoadDoubleWithHoleCheck(object, offset, if_hole, machine_type);
 }
 
-TNode<Float64T> CodeStubAssembler::LoadDoubleWithHoleCheck(
-    SloppyTNode<Object> base, SloppyTNode<IntPtrT> offset, Label* if_hole,
+TobiNode<Float64T> CodeStubAssembler::LoadDoubleWithHoleCheck(
+    SloppyTobiNode<Object> base, SloppyTobiNode<IntPtrT> offset, Label* if_hole,
     MachineType machine_type) {
   if (if_hole) {
     // TODO(ishell): Compare only the upper part for the hole once the
@@ -2306,36 +2322,36 @@ TNode<Float64T> CodeStubAssembler::LoadDoubleWithHoleCheck(
   }
   if (machine_type.IsNone()) {
     // This means the actual value is not needed.
-    return TNode<Float64T>();
+    return TobiNode<Float64T>();
   }
   return UncheckedCast<Float64T>(Load(machine_type, base, offset));
 }
 
-TNode<Object> CodeStubAssembler::LoadContextElement(
-    SloppyTNode<Context> context, int slot_index) {
+TobiNode<Object> CodeStubAssembler::LoadContextElement(
+    SloppyTobiNode<Context> context, int slot_index) {
   int offset = Context::SlotOffset(slot_index);
   return UncheckedCast<Object>(
       Load(MachineType::AnyTagged(), context, IntPtrConstant(offset)));
 }
 
-TNode<Object> CodeStubAssembler::LoadContextElement(
-    SloppyTNode<Context> context, SloppyTNode<IntPtrT> slot_index) {
+TobiNode<Object> CodeStubAssembler::LoadContextElement(
+    SloppyTobiNode<Context> context, SloppyTobiNode<IntPtrT> slot_index) {
   Node* offset =
       IntPtrAdd(TimesPointerSize(slot_index),
                 IntPtrConstant(Context::kHeaderSize - kHeapObjectTag));
   return UncheckedCast<Object>(Load(MachineType::AnyTagged(), context, offset));
 }
 
-void CodeStubAssembler::StoreContextElement(SloppyTNode<Context> context,
+void CodeStubAssembler::StoreContextElement(SloppyTobiNode<Context> context,
                                             int slot_index,
-                                            SloppyTNode<Object> value) {
+                                            SloppyTobiNode<Object> value) {
   int offset = Context::SlotOffset(slot_index);
   Store(context, IntPtrConstant(offset), value);
 }
 
-void CodeStubAssembler::StoreContextElement(SloppyTNode<Context> context,
-                                            SloppyTNode<IntPtrT> slot_index,
-                                            SloppyTNode<Object> value) {
+void CodeStubAssembler::StoreContextElement(SloppyTobiNode<Context> context,
+                                            SloppyTobiNode<IntPtrT> slot_index,
+                                            SloppyTobiNode<Object> value) {
   Node* offset =
       IntPtrAdd(TimesPointerSize(slot_index),
                 IntPtrConstant(Context::kHeaderSize - kHeapObjectTag));
@@ -2343,20 +2359,21 @@ void CodeStubAssembler::StoreContextElement(SloppyTNode<Context> context,
 }
 
 void CodeStubAssembler::StoreContextElementNoWriteBarrier(
-    SloppyTNode<Context> context, int slot_index, SloppyTNode<Object> value) {
+    SloppyTobiNode<Context> context, int slot_index,
+    SloppyTobiNode<Object> value) {
   int offset = Context::SlotOffset(slot_index);
   StoreNoWriteBarrier(MachineRepresentation::kTagged, context,
                       IntPtrConstant(offset), value);
 }
 
-TNode<Context> CodeStubAssembler::LoadNativeContext(
-    SloppyTNode<Context> context) {
+TobiNode<Context> CodeStubAssembler::LoadNativeContext(
+    SloppyTobiNode<Context> context) {
   return UncheckedCast<Context>(
       LoadContextElement(context, Context::NATIVE_CONTEXT_INDEX));
 }
 
-TNode<Context> CodeStubAssembler::LoadModuleContext(
-    SloppyTNode<Context> context) {
+TobiNode<Context> CodeStubAssembler::LoadModuleContext(
+    SloppyTobiNode<Context> context) {
   Node* module_map = LoadRoot(Heap::kModuleContextMapRootIndex);
   Variable cur_context(this, MachineRepresentation::kTaggedPointer);
   cur_context.Bind(context);
@@ -2382,8 +2399,8 @@ TNode<Context> CodeStubAssembler::LoadModuleContext(
   return UncheckedCast<Context>(cur_context.value());
 }
 
-TNode<Map> CodeStubAssembler::LoadJSArrayElementsMap(
-    SloppyTNode<Int32T> kind, SloppyTNode<Context> native_context) {
+TobiNode<Map> CodeStubAssembler::LoadJSArrayElementsMap(
+    SloppyTobiNode<Int32T> kind, SloppyTobiNode<Context> native_context) {
   CSA_ASSERT(this, IsFastElementsKind(kind));
   CSA_ASSERT(this, IsNativeContext(native_context));
   Node* offset = IntPtrAdd(IntPtrConstant(Context::FIRST_JS_ARRAY_MAP_SLOT),
@@ -2391,8 +2408,8 @@ TNode<Map> CodeStubAssembler::LoadJSArrayElementsMap(
   return UncheckedCast<Map>(LoadContextElement(native_context, offset));
 }
 
-TNode<Map> CodeStubAssembler::LoadJSArrayElementsMap(
-    ElementsKind kind, SloppyTNode<Context> native_context) {
+TobiNode<Map> CodeStubAssembler::LoadJSArrayElementsMap(
+    ElementsKind kind, SloppyTobiNode<Context> native_context) {
   CSA_ASSERT(this, IsNativeContext(native_context));
   return UncheckedCast<Map>(
       LoadContextElement(native_context, Context::ArrayMapIndex(kind)));
@@ -2440,21 +2457,20 @@ Node* CodeStubAssembler::LoadSharedFunctionInfoBytecodeArray(Node* shared) {
   return var_result.value();
 }
 
-void CodeStubAssembler::StoreObjectByteNoWriteBarrier(TNode<HeapObject> object,
-                                                      int offset,
-                                                      TNode<Word32T> value) {
+void CodeStubAssembler::StoreObjectByteNoWriteBarrier(
+    TobiNode<HeapObject> object, int offset, TobiNode<Word32T> value) {
   StoreNoWriteBarrier(MachineRepresentation::kWord8, object,
                       IntPtrConstant(offset - kHeapObjectTag), value);
 }
 
-void CodeStubAssembler::StoreHeapNumberValue(SloppyTNode<HeapNumber> object,
-                                             SloppyTNode<Float64T> value) {
+void CodeStubAssembler::StoreHeapNumberValue(SloppyTobiNode<HeapNumber> object,
+                                             SloppyTobiNode<Float64T> value) {
   StoreObjectFieldNoWriteBarrier(object, HeapNumber::kValueOffset, value,
                                  MachineRepresentation::kFloat64);
 }
 
 void CodeStubAssembler::StoreMutableHeapNumberValue(
-    SloppyTNode<MutableHeapNumber> object, SloppyTNode<Float64T> value) {
+    SloppyTobiNode<MutableHeapNumber> object, SloppyTobiNode<Float64T> value) {
   StoreObjectFieldNoWriteBarrier(object, MutableHeapNumber::kValueOffset, value,
                                  MachineRepresentation::kFloat64);
 }
@@ -2518,13 +2534,13 @@ Node* CodeStubAssembler::StoreObjectFieldRoot(Node* object, int offset,
   }
 }
 
-Node* CodeStubAssembler::StoreJSArrayLength(TNode<JSArray> array,
-                                            TNode<Smi> length) {
+Node* CodeStubAssembler::StoreJSArrayLength(TobiNode<JSArray> array,
+                                            TobiNode<Smi> length) {
   return StoreObjectFieldNoWriteBarrier(array, JSArray::kLengthOffset, length);
 }
 
-Node* CodeStubAssembler::StoreElements(TNode<Object> object,
-                                       TNode<FixedArrayBase> elements) {
+Node* CodeStubAssembler::StoreElements(TobiNode<Object> object,
+                                       TobiNode<FixedArrayBase> elements) {
   return StoreObjectField(object, JSObject::kElementsOffset, elements);
 }
 
@@ -2556,9 +2572,9 @@ Node* CodeStubAssembler::StoreFixedArrayElement(Node* object, Node* index_node,
           Select<IntPtrT>(
               IsPropertyArray(object),
               [=] {
-                TNode<IntPtrT> length_and_hash = LoadAndUntagObjectField(
+                TobiNode<IntPtrT> length_and_hash = LoadAndUntagObjectField(
                     object, PropertyArray::kLengthAndHashOffset);
-                return TNode<IntPtrT>::UncheckedCast(
+                return TobiNode<IntPtrT>::UncheckedCast(
                     DecodeWord<PropertyArray::LengthField>(length_and_hash));
               },
               [=] {
@@ -2615,7 +2631,7 @@ Node* CodeStubAssembler::StoreFeedbackVectorSlot(Node* object,
   }
 }
 
-void CodeStubAssembler::EnsureArrayLengthWritable(TNode<Map> map,
+void CodeStubAssembler::EnsureArrayLengthWritable(TobiNode<Map> map,
                                                   Label* bailout) {
   // Don't support arrays in dictionary named property mode.
   GotoIf(IsDictionaryMap(map), bailout);
@@ -2623,24 +2639,24 @@ void CodeStubAssembler::EnsureArrayLengthWritable(TNode<Map> map,
   // Check whether the length property is writable. The length property is the
   // only default named property on arrays. It's nonconfigurable, hence is
   // guaranteed to stay the first property.
-  TNode<DescriptorArray> descriptors = LoadMapDescriptors(map);
+  TobiNode<DescriptorArray> descriptors = LoadMapDescriptors(map);
 
   int length_index = JSArray::kLengthDescriptorIndex;
 #ifdef DEBUG
-  TNode<Name> maybe_length = CAST(LoadWeakFixedArrayElement(
+  TobiNode<Name> maybe_length = CAST(LoadWeakFixedArrayElement(
       descriptors, DescriptorArray::ToKeyIndex(length_index)));
   CSA_ASSERT(this,
              WordEqual(maybe_length, LoadRoot(Heap::klength_stringRootIndex)));
 #endif
 
-  TNode<Uint32T> details = LoadDetailsByKeyIndex(
+  TobiNode<Uint32T> details = LoadDetailsByKeyIndex(
       descriptors, IntPtrConstant(DescriptorArray::ToKeyIndex(length_index)));
   GotoIf(IsSetWord32(details, PropertyDetails::kAttributesReadOnlyMask),
          bailout);
 }
 
-TNode<Int32T> CodeStubAssembler::EnsureArrayPushable(TNode<Map> map,
-                                                     Label* bailout) {
+TobiNode<Int32T> CodeStubAssembler::EnsureArrayPushable(TobiNode<Map> map,
+                                                        Label* bailout) {
   // Disallow pushing onto prototypes. It might be the JSArray prototype.
   // Disallow pushing onto non-extensible objects.
   Comment("Disallow pushing onto prototypes");
@@ -2652,7 +2668,7 @@ TNode<Int32T> CodeStubAssembler::EnsureArrayPushable(TNode<Map> map,
 
   EnsureArrayLengthWritable(map, bailout);
 
-  TNode<Uint32T> kind = DecodeWord32<Map::ElementsKindBits>(bit_field2);
+  TobiNode<Uint32T> kind = DecodeWord32<Map::ElementsKindBits>(bit_field2);
   return Signed(kind);
 }
 
@@ -2674,11 +2690,9 @@ void CodeStubAssembler::PossiblyGrowElementsCapacity(
   BIND(&fits);
 }
 
-TNode<Smi> CodeStubAssembler::BuildAppendJSArray(ElementsKind kind,
-                                                 SloppyTNode<JSArray> array,
-                                                 CodeStubArguments* args,
-                                                 TVariable<IntPtrT>* arg_index,
-                                                 Label* bailout) {
+TobiNode<Smi> CodeStubAssembler::BuildAppendJSArray(
+    ElementsKind kind, SloppyTobiNode<JSArray> array, CodeStubArguments* args,
+    TVariable<IntPtrT>* arg_index, Label* bailout) {
   CSA_SLOW_ASSERT(this, IsJSArray(array));
   Comment("BuildAppendJSArray: %s", ElementsKindToString(kind));
   Label pre_bailout(this);
@@ -2690,7 +2704,7 @@ TNode<Smi> CodeStubAssembler::BuildAppendJSArray(ElementsKind kind,
   VARIABLE(var_elements, MachineRepresentation::kTagged, LoadElements(array));
 
   // Resize the capacity of the fixed array if it doesn't fit.
-  TNode<IntPtrT> first = arg_index->value();
+  TobiNode<IntPtrT> first = arg_index->value();
   Node* growth = IntPtrToParameter(
       IntPtrSub(UncheckedCast<IntPtrT>(args->GetLength(INTPTR_PARAMETERS)),
                 first),
@@ -2711,7 +2725,7 @@ TNode<Smi> CodeStubAssembler::BuildAppendJSArray(ElementsKind kind,
       },
       first, nullptr);
   {
-    TNode<Smi> length = ParameterToTagged(var_length.value(), mode);
+    TobiNode<Smi> length = ParameterToTagged(var_length.value(), mode);
     var_tagged_length = length;
     StoreObjectFieldNoWriteBarrier(array, JSArray::kLengthOffset, length);
     Goto(&success);
@@ -2719,7 +2733,7 @@ TNode<Smi> CodeStubAssembler::BuildAppendJSArray(ElementsKind kind,
 
   BIND(&pre_bailout);
   {
-    TNode<Smi> length = ParameterToTagged(var_length.value(), mode);
+    TobiNode<Smi> length = ParameterToTagged(var_length.value(), mode);
     var_tagged_length = length;
     Node* diff = SmiSub(length, LoadFastJSArrayLength(array));
     StoreObjectFieldNoWriteBarrier(array, JSArray::kLengthOffset, length);
@@ -2793,78 +2807,81 @@ Node* CodeStubAssembler::StoreCellValue(Node* cell, Node* value,
   }
 }
 
-TNode<HeapNumber> CodeStubAssembler::AllocateHeapNumber() {
+TobiNode<HeapNumber> CodeStubAssembler::AllocateHeapNumber() {
   Node* result = Allocate(HeapNumber::kSize, kNone);
   Heap::RootListIndex heap_map_index = Heap::kHeapNumberMapRootIndex;
   StoreMapNoWriteBarrier(result, heap_map_index);
   return UncheckedCast<HeapNumber>(result);
 }
 
-TNode<HeapNumber> CodeStubAssembler::AllocateHeapNumberWithValue(
-    SloppyTNode<Float64T> value) {
-  TNode<HeapNumber> result = AllocateHeapNumber();
+TobiNode<HeapNumber> CodeStubAssembler::AllocateHeapNumberWithValue(
+    SloppyTobiNode<Float64T> value) {
+  TobiNode<HeapNumber> result = AllocateHeapNumber();
   StoreHeapNumberValue(result, value);
   return result;
 }
 
-TNode<MutableHeapNumber> CodeStubAssembler::AllocateMutableHeapNumber() {
+TobiNode<MutableHeapNumber> CodeStubAssembler::AllocateMutableHeapNumber() {
   Node* result = Allocate(MutableHeapNumber::kSize, kNone);
   Heap::RootListIndex heap_map_index = Heap::kMutableHeapNumberMapRootIndex;
   StoreMapNoWriteBarrier(result, heap_map_index);
   return UncheckedCast<MutableHeapNumber>(result);
 }
 
-TNode<MutableHeapNumber> CodeStubAssembler::AllocateMutableHeapNumberWithValue(
-    SloppyTNode<Float64T> value) {
-  TNode<MutableHeapNumber> result = AllocateMutableHeapNumber();
+TobiNode<MutableHeapNumber>
+CodeStubAssembler::AllocateMutableHeapNumberWithValue(
+    SloppyTobiNode<Float64T> value) {
+  TobiNode<MutableHeapNumber> result = AllocateMutableHeapNumber();
   StoreMutableHeapNumberValue(result, value);
   return result;
 }
 
-TNode<BigInt> CodeStubAssembler::AllocateBigInt(TNode<IntPtrT> length) {
-  TNode<BigInt> result = AllocateRawBigInt(length);
+TobiNode<BigInt> CodeStubAssembler::AllocateBigInt(TobiNode<IntPtrT> length) {
+  TobiNode<BigInt> result = AllocateRawBigInt(length);
   StoreBigIntBitfield(result, WordShl(length, BigInt::LengthBits::kShift));
   return result;
 }
 
-TNode<BigInt> CodeStubAssembler::AllocateRawBigInt(TNode<IntPtrT> length) {
+TobiNode<BigInt> CodeStubAssembler::AllocateRawBigInt(
+    TobiNode<IntPtrT> length) {
   // This is currently used only for 64-bit wide BigInts. If more general
   // applicability is required, a large-object check must be added.
   CSA_ASSERT(this, UintPtrLessThan(length, IntPtrConstant(3)));
 
-  TNode<IntPtrT> size = IntPtrAdd(IntPtrConstant(BigInt::kHeaderSize),
-                                  Signed(WordShl(length, kPointerSizeLog2)));
+  TobiNode<IntPtrT> size = IntPtrAdd(IntPtrConstant(BigInt::kHeaderSize),
+                                     Signed(WordShl(length, kPointerSizeLog2)));
   Node* raw_result = Allocate(size, kNone);
   StoreMapNoWriteBarrier(raw_result, Heap::kBigIntMapRootIndex);
   return UncheckedCast<BigInt>(raw_result);
 }
 
-void CodeStubAssembler::StoreBigIntBitfield(TNode<BigInt> bigint,
-                                            TNode<WordT> bitfield) {
+void CodeStubAssembler::StoreBigIntBitfield(TobiNode<BigInt> bigint,
+                                            TobiNode<WordT> bitfield) {
   StoreObjectFieldNoWriteBarrier(bigint, BigInt::kBitfieldOffset, bitfield,
                                  MachineType::PointerRepresentation());
 }
 
-void CodeStubAssembler::StoreBigIntDigit(TNode<BigInt> bigint, int digit_index,
-                                         TNode<UintPtrT> digit) {
+void CodeStubAssembler::StoreBigIntDigit(TobiNode<BigInt> bigint,
+                                         int digit_index,
+                                         TobiNode<UintPtrT> digit) {
   StoreObjectFieldNoWriteBarrier(
       bigint, BigInt::kDigitsOffset + digit_index * kPointerSize, digit,
       UintPtrT::kMachineRepresentation);
 }
 
-TNode<WordT> CodeStubAssembler::LoadBigIntBitfield(TNode<BigInt> bigint) {
+TobiNode<WordT> CodeStubAssembler::LoadBigIntBitfield(TobiNode<BigInt> bigint) {
   return UncheckedCast<WordT>(
       LoadObjectField(bigint, BigInt::kBitfieldOffset, MachineType::UintPtr()));
 }
 
-TNode<UintPtrT> CodeStubAssembler::LoadBigIntDigit(TNode<BigInt> bigint,
-                                                   int digit_index) {
+TobiNode<UintPtrT> CodeStubAssembler::LoadBigIntDigit(TobiNode<BigInt> bigint,
+                                                      int digit_index) {
   return UncheckedCast<UintPtrT>(LoadObjectField(
       bigint, BigInt::kDigitsOffset + digit_index * kPointerSize,
       MachineType::UintPtr()));
 }
 
-TNode<String> CodeStubAssembler::AllocateSeqOneByteString(
+TobiNode<String> CodeStubAssembler::AllocateSeqOneByteString(
     int length, AllocationFlags flags) {
   Comment("AllocateSeqOneByteString");
   if (length == 0) {
@@ -2882,14 +2899,15 @@ TNode<String> CodeStubAssembler::AllocateSeqOneByteString(
   return CAST(result);
 }
 
-TNode<BoolT> CodeStubAssembler::IsZeroOrContext(SloppyTNode<Object> object) {
+TobiNode<BoolT> CodeStubAssembler::IsZeroOrContext(
+    SloppyTobiNode<Object> object) {
   return Select<BoolT>(WordEqual(object, SmiConstant(0)),
                        [=] { return Int32TrueConstant(); },
                        [=] { return IsContext(CAST(object)); });
 }
 
-TNode<String> CodeStubAssembler::AllocateSeqOneByteString(
-    Node* context, TNode<Smi> length, AllocationFlags flags) {
+TobiNode<String> CodeStubAssembler::AllocateSeqOneByteString(
+    Node* context, TobiNode<Smi> length, AllocationFlags flags) {
   Comment("AllocateSeqOneByteString");
   CSA_SLOW_ASSERT(this, IsZeroOrContext(context));
   VARIABLE(var_result, MachineRepresentation::kTagged);
@@ -2940,7 +2958,7 @@ TNode<String> CodeStubAssembler::AllocateSeqOneByteString(
   return CAST(var_result.value());
 }
 
-TNode<String> CodeStubAssembler::AllocateSeqTwoByteString(
+TobiNode<String> CodeStubAssembler::AllocateSeqTwoByteString(
     int length, AllocationFlags flags) {
   Comment("AllocateSeqTwoByteString");
   if (length == 0) {
@@ -2958,8 +2976,8 @@ TNode<String> CodeStubAssembler::AllocateSeqTwoByteString(
   return CAST(result);
 }
 
-TNode<String> CodeStubAssembler::AllocateSeqTwoByteString(
-    Node* context, TNode<Smi> length, AllocationFlags flags) {
+TobiNode<String> CodeStubAssembler::AllocateSeqTwoByteString(
+    Node* context, TobiNode<Smi> length, AllocationFlags flags) {
   CSA_SLOW_ASSERT(this, IsZeroOrContext(context));
   Comment("AllocateSeqTwoByteString");
   VARIABLE(var_result, MachineRepresentation::kTagged);
@@ -3010,9 +3028,9 @@ TNode<String> CodeStubAssembler::AllocateSeqTwoByteString(
   return CAST(var_result.value());
 }
 
-TNode<String> CodeStubAssembler::AllocateSlicedString(
-    Heap::RootListIndex map_root_index, TNode<Smi> length, TNode<String> parent,
-    TNode<Smi> offset) {
+TobiNode<String> CodeStubAssembler::AllocateSlicedString(
+    Heap::RootListIndex map_root_index, TobiNode<Smi> length,
+    TobiNode<String> parent, TobiNode<Smi> offset) {
   DCHECK(map_root_index == Heap::kSlicedOneByteStringMapRootIndex ||
          map_root_index == Heap::kSlicedStringMapRootIndex);
   Node* result = Allocate(SlicedString::kSize);
@@ -3030,21 +3048,21 @@ TNode<String> CodeStubAssembler::AllocateSlicedString(
   return CAST(result);
 }
 
-TNode<String> CodeStubAssembler::AllocateSlicedOneByteString(
-    TNode<Smi> length, TNode<String> parent, TNode<Smi> offset) {
+TobiNode<String> CodeStubAssembler::AllocateSlicedOneByteString(
+    TobiNode<Smi> length, TobiNode<String> parent, TobiNode<Smi> offset) {
   return AllocateSlicedString(Heap::kSlicedOneByteStringMapRootIndex, length,
                               parent, offset);
 }
 
-TNode<String> CodeStubAssembler::AllocateSlicedTwoByteString(
-    TNode<Smi> length, TNode<String> parent, TNode<Smi> offset) {
+TobiNode<String> CodeStubAssembler::AllocateSlicedTwoByteString(
+    TobiNode<Smi> length, TobiNode<String> parent, TobiNode<Smi> offset) {
   return AllocateSlicedString(Heap::kSlicedStringMapRootIndex, length, parent,
                               offset);
 }
 
-TNode<String> CodeStubAssembler::AllocateConsString(
-    Heap::RootListIndex map_root_index, TNode<Smi> length, TNode<String> first,
-    TNode<String> second, AllocationFlags flags) {
+TobiNode<String> CodeStubAssembler::AllocateConsString(
+    Heap::RootListIndex map_root_index, TobiNode<Smi> length,
+    TobiNode<String> first, TobiNode<String> second, AllocationFlags flags) {
   DCHECK(map_root_index == Heap::kConsOneByteStringMapRootIndex ||
          map_root_index == Heap::kConsStringMapRootIndex);
   Node* result = Allocate(ConsString::kSize, flags);
@@ -3068,24 +3086,25 @@ TNode<String> CodeStubAssembler::AllocateConsString(
   return CAST(result);
 }
 
-TNode<String> CodeStubAssembler::AllocateOneByteConsString(
-    TNode<Smi> length, TNode<String> first, TNode<String> second,
+TobiNode<String> CodeStubAssembler::AllocateOneByteConsString(
+    TobiNode<Smi> length, TobiNode<String> first, TobiNode<String> second,
     AllocationFlags flags) {
   return AllocateConsString(Heap::kConsOneByteStringMapRootIndex, length, first,
                             second, flags);
 }
 
-TNode<String> CodeStubAssembler::AllocateTwoByteConsString(
-    TNode<Smi> length, TNode<String> first, TNode<String> second,
+TobiNode<String> CodeStubAssembler::AllocateTwoByteConsString(
+    TobiNode<Smi> length, TobiNode<String> first, TobiNode<String> second,
     AllocationFlags flags) {
   return AllocateConsString(Heap::kConsStringMapRootIndex, length, first,
                             second, flags);
 }
 
-TNode<String> CodeStubAssembler::NewConsString(Node* context, TNode<Smi> length,
-                                               TNode<String> left,
-                                               TNode<String> right,
-                                               AllocationFlags flags) {
+TobiNode<String> CodeStubAssembler::NewConsString(Node* context,
+                                                  TobiNode<Smi> length,
+                                                  TobiNode<String> left,
+                                                  TobiNode<String> right,
+                                                  AllocationFlags flags) {
   CSA_ASSERT(this, IsContext(context));
   // Added string can be a cons string.
   Comment("Allocating ConsString");
@@ -3137,26 +3156,26 @@ TNode<String> CodeStubAssembler::NewConsString(Node* context, TNode<Smi> length,
   return result.value();
 }
 
-TNode<NameDictionary> CodeStubAssembler::AllocateNameDictionary(
+TobiNode<NameDictionary> CodeStubAssembler::AllocateNameDictionary(
     int at_least_space_for) {
   return AllocateNameDictionary(IntPtrConstant(at_least_space_for));
 }
 
-TNode<NameDictionary> CodeStubAssembler::AllocateNameDictionary(
-    TNode<IntPtrT> at_least_space_for) {
+TobiNode<NameDictionary> CodeStubAssembler::AllocateNameDictionary(
+    TobiNode<IntPtrT> at_least_space_for) {
   CSA_ASSERT(this, UintPtrLessThanOrEqual(
                        at_least_space_for,
                        IntPtrConstant(NameDictionary::kMaxCapacity)));
-  TNode<IntPtrT> capacity = HashTableComputeCapacity(at_least_space_for);
+  TobiNode<IntPtrT> capacity = HashTableComputeCapacity(at_least_space_for);
   return AllocateNameDictionaryWithCapacity(capacity);
 }
 
-TNode<NameDictionary> CodeStubAssembler::AllocateNameDictionaryWithCapacity(
-    TNode<IntPtrT> capacity) {
+TobiNode<NameDictionary> CodeStubAssembler::AllocateNameDictionaryWithCapacity(
+    TobiNode<IntPtrT> capacity) {
   CSA_ASSERT(this, WordIsPowerOfTwo(capacity));
   CSA_ASSERT(this, IntPtrGreaterThan(capacity, IntPtrConstant(0)));
-  TNode<IntPtrT> length = EntryToIndex<NameDictionary>(capacity);
-  TNode<WordT> store_size = IntPtrAdd(
+  TobiNode<IntPtrT> length = EntryToIndex<NameDictionary>(capacity);
+  TobiNode<WordT> store_size = IntPtrAdd(
       TimesPointerSize(length), IntPtrConstant(NameDictionary::kHeaderSize));
 
   Node* result = AllocateInNewSpace(store_size);
@@ -3167,7 +3186,7 @@ TNode<NameDictionary> CodeStubAssembler::AllocateNameDictionaryWithCapacity(
   StoreObjectFieldNoWriteBarrier(result, FixedArray::kLengthOffset,
                                  SmiFromIntPtr(length));
   // Initialized HashTable fields.
-  TNode<Smi> zero = SmiConstant(0);
+  TobiNode<Smi> zero = SmiConstant(0);
   StoreFixedArrayElement(result, NameDictionary::kNumberOfElementsIndex, zero,
                          SKIP_WRITE_BARRIER);
   StoreFixedArrayElement(result, NameDictionary::kNumberOfDeletedElementsIndex,
@@ -3175,7 +3194,7 @@ TNode<NameDictionary> CodeStubAssembler::AllocateNameDictionaryWithCapacity(
   StoreFixedArrayElement(result, NameDictionary::kCapacityIndex,
                          SmiTag(capacity), SKIP_WRITE_BARRIER);
   // Initialize Dictionary fields.
-  TNode<HeapObject> filler = UndefinedConstant();
+  TobiNode<HeapObject> filler = UndefinedConstant();
   StoreFixedArrayElement(result, NameDictionary::kNextEnumerationIndexIndex,
                          SmiConstant(PropertyDetails::kInitialIndex),
                          SKIP_WRITE_BARRIER);
@@ -3184,28 +3203,29 @@ TNode<NameDictionary> CodeStubAssembler::AllocateNameDictionaryWithCapacity(
                          SKIP_WRITE_BARRIER);
 
   // Initialize NameDictionary elements.
-  TNode<WordT> result_word = BitcastTaggedToWord(result);
-  TNode<WordT> start_address = IntPtrAdd(
+  TobiNode<WordT> result_word = BitcastTaggedToWord(result);
+  TobiNode<WordT> start_address = IntPtrAdd(
       result_word, IntPtrConstant(NameDictionary::OffsetOfElementAt(
                                       NameDictionary::kElementsStartIndex) -
                                   kHeapObjectTag));
-  TNode<WordT> end_address = IntPtrAdd(
+  TobiNode<WordT> end_address = IntPtrAdd(
       result_word, IntPtrSub(store_size, IntPtrConstant(kHeapObjectTag)));
   StoreFieldsNoWriteBarrier(start_address, end_address, filler);
   return CAST(result);
 }
 
-TNode<NameDictionary> CodeStubAssembler::CopyNameDictionary(
-    TNode<NameDictionary> dictionary, Label* large_object_fallback) {
+TobiNode<NameDictionary> CodeStubAssembler::CopyNameDictionary(
+    TobiNode<NameDictionary> dictionary, Label* large_object_fallback) {
   Comment("Copy boilerplate property dict");
-  TNode<IntPtrT> capacity = SmiUntag(GetCapacity<NameDictionary>(dictionary));
+  TobiNode<IntPtrT> capacity =
+      SmiUntag(GetCapacity<NameDictionary>(dictionary));
   CSA_ASSERT(this, IntPtrGreaterThanOrEqual(capacity, IntPtrConstant(0)));
   GotoIf(UintPtrGreaterThan(
              capacity, IntPtrConstant(NameDictionary::kMaxRegularCapacity)),
          large_object_fallback);
-  TNode<NameDictionary> properties =
+  TobiNode<NameDictionary> properties =
       AllocateNameDictionaryWithCapacity(capacity);
-  TNode<IntPtrT> length = SmiUntag(LoadFixedArrayBaseLength(dictionary));
+  TobiNode<IntPtrT> length = SmiUntag(LoadFixedArrayBaseLength(dictionary));
   CopyFixedArrayElements(PACKED_ELEMENTS, dictionary, properties, length,
                          SKIP_WRITE_BARRIER, INTPTR_PARAMETERS);
   return properties;
@@ -3226,10 +3246,10 @@ Node* CodeStubAssembler::AllocateOrderedHashTable() {
 
   // Allocate the table and add the proper map.
   const ElementsKind elements_kind = HOLEY_ELEMENTS;
-  TNode<IntPtrT> length_intptr = IntPtrConstant(kFixedArrayLength);
-  TNode<Map> fixed_array_map = CAST(LoadRoot(
+  TobiNode<IntPtrT> length_intptr = IntPtrConstant(kFixedArrayLength);
+  TobiNode<Map> fixed_array_map = CAST(LoadRoot(
       static_cast<Heap::RootListIndex>(CollectionType::GetMapRootIndex())));
-  TNode<FixedArray> table =
+  TobiNode<FixedArray> table =
       AllocateFixedArray(elements_kind, length_intptr,
                          kAllowLargeObjectAllocation, fixed_array_map);
 
@@ -3243,7 +3263,7 @@ Node* CodeStubAssembler::AllocateOrderedHashTable() {
                          SmiConstant(kBucketCount), barrier_mode);
 
   // Fill the buckets with kNotFound.
-  TNode<Smi> not_found = SmiConstant(CollectionType::kNotFound);
+  TobiNode<Smi> not_found = SmiConstant(CollectionType::kNotFound);
   STATIC_ASSERT(CollectionType::kHashTableStartIndex ==
                 CollectionType::kNumberOfBucketsIndex + 1);
   STATIC_ASSERT((CollectionType::kHashTableStartIndex + kBucketCount) ==
@@ -3267,32 +3287,32 @@ template Node* CodeStubAssembler::AllocateOrderedHashTable<OrderedHashMap>();
 template Node* CodeStubAssembler::AllocateOrderedHashTable<OrderedHashSet>();
 
 template <typename CollectionType>
-TNode<CollectionType> CodeStubAssembler::AllocateSmallOrderedHashTable(
-    TNode<IntPtrT> capacity) {
+TobiNode<CollectionType> CodeStubAssembler::AllocateSmallOrderedHashTable(
+    TobiNode<IntPtrT> capacity) {
   CSA_ASSERT(this, WordIsPowerOfTwo(capacity));
   CSA_ASSERT(this, IntPtrLessThan(
                        capacity, IntPtrConstant(CollectionType::kMaxCapacity)));
 
-  TNode<IntPtrT> data_table_start_offset =
+  TobiNode<IntPtrT> data_table_start_offset =
       IntPtrConstant(CollectionType::kDataTableStartOffset);
 
-  TNode<IntPtrT> data_table_size = IntPtrMul(
+  TobiNode<IntPtrT> data_table_size = IntPtrMul(
       capacity, IntPtrConstant(CollectionType::kEntrySize * kPointerSize));
 
-  TNode<Int32T> hash_table_size =
+  TobiNode<Int32T> hash_table_size =
       Int32Div(TruncateIntPtrToInt32(capacity),
                Int32Constant(CollectionType::kLoadFactor));
 
-  TNode<IntPtrT> hash_table_start_offset =
+  TobiNode<IntPtrT> hash_table_start_offset =
       IntPtrAdd(data_table_start_offset, data_table_size);
 
-  TNode<IntPtrT> hash_table_and_chain_table_size =
+  TobiNode<IntPtrT> hash_table_and_chain_table_size =
       IntPtrAdd(ChangeInt32ToIntPtr(hash_table_size), capacity);
 
-  TNode<IntPtrT> total_size =
+  TobiNode<IntPtrT> total_size =
       IntPtrAdd(hash_table_start_offset, hash_table_and_chain_table_size);
 
-  TNode<IntPtrT> total_size_word_aligned =
+  TobiNode<IntPtrT> total_size_word_aligned =
       IntPtrAdd(total_size, IntPtrConstant(kPointerSize - 1));
   total_size_word_aligned = ChangeInt32ToIntPtr(
       Int32Div(TruncateIntPtrToInt32(total_size_word_aligned),
@@ -3301,11 +3321,12 @@ TNode<CollectionType> CodeStubAssembler::AllocateSmallOrderedHashTable(
       UncheckedCast<IntPtrT>(TimesPointerSize(total_size_word_aligned));
 
   // Allocate the table and add the proper map.
-  TNode<Map> small_ordered_hash_map = CAST(LoadRoot(
+  TobiNode<Map> small_ordered_hash_map = CAST(LoadRoot(
       static_cast<Heap::RootListIndex>(CollectionType::GetMapRootIndex())));
-  TNode<Object> table_obj = CAST(AllocateInNewSpace(total_size_word_aligned));
+  TobiNode<Object> table_obj =
+      CAST(AllocateInNewSpace(total_size_word_aligned));
   StoreMapNoWriteBarrier(table_obj, small_ordered_hash_map);
-  TNode<CollectionType> table = UncheckedCast<CollectionType>(table_obj);
+  TobiNode<CollectionType> table = UncheckedCast<CollectionType>(table_obj);
 
   // Initialize the SmallOrderedHashTable fields.
   StoreObjectByteNoWriteBarrier(
@@ -3316,9 +3337,9 @@ TNode<CollectionType> CodeStubAssembler::AllocateSmallOrderedHashTable(
   StoreObjectByteNoWriteBarrier(
       table, CollectionType::kNumberOfDeletedElementsOffset, Int32Constant(0));
 
-  TNode<IntPtrT> table_address =
+  TobiNode<IntPtrT> table_address =
       IntPtrSub(BitcastTaggedToWord(table), IntPtrConstant(kHeapObjectTag));
-  TNode<IntPtrT> hash_table_start_address =
+  TobiNode<IntPtrT> hash_table_start_address =
       IntPtrAdd(table_address, hash_table_start_offset);
 
   // Initialize the HashTable part.
@@ -3329,10 +3350,10 @@ TNode<CollectionType> CodeStubAssembler::AllocateSmallOrderedHashTable(
                  hash_table_and_chain_table_size);
 
   // Initialize the DataTable part.
-  TNode<HeapObject> filler = TheHoleConstant();
-  TNode<WordT> data_table_start_address =
+  TobiNode<HeapObject> filler = TheHoleConstant();
+  TobiNode<WordT> data_table_start_address =
       IntPtrAdd(table_address, data_table_start_offset);
-  TNode<WordT> data_table_end_address =
+  TobiNode<WordT> data_table_end_address =
       IntPtrAdd(data_table_start_address, data_table_size);
   StoreFieldsNoWriteBarrier(data_table_start_address, data_table_end_address,
                             filler);
@@ -3340,12 +3361,12 @@ TNode<CollectionType> CodeStubAssembler::AllocateSmallOrderedHashTable(
   return table;
 }
 
-template TNode<SmallOrderedHashMap>
+template TobiNode<SmallOrderedHashMap>
 CodeStubAssembler::AllocateSmallOrderedHashTable<SmallOrderedHashMap>(
-    TNode<IntPtrT> capacity);
-template TNode<SmallOrderedHashSet>
+    TobiNode<IntPtrT> capacity);
+template TobiNode<SmallOrderedHashSet>
 CodeStubAssembler::AllocateSmallOrderedHashTable<SmallOrderedHashSet>(
-    TNode<IntPtrT> capacity);
+    TobiNode<IntPtrT> capacity);
 
 template <typename CollectionType>
 void CodeStubAssembler::FindOrderedHashTableEntry(
@@ -3625,7 +3646,7 @@ CodeStubAssembler::AllocateUninitializedJSArrayWithElements(
                                  : Heap::kFixedArrayMapRootIndex;
   DCHECK(Heap::RootIsImmortalImmovable(elements_map_index));
   StoreMapNoWriteBarrier(elements, elements_map_index);
-  TNode<Smi> capacity_smi = ParameterToTagged(capacity, capacity_mode);
+  TobiNode<Smi> capacity_smi = ParameterToTagged(capacity, capacity_mode);
   CSA_ASSERT(this, SmiGreaterThan(capacity_smi, SmiConstant(0)));
   StoreObjectFieldNoWriteBarrier(elements, FixedArray::kLengthOffset,
                                  capacity_smi);
@@ -3764,14 +3785,15 @@ Node* CodeStubAssembler::CloneFastJSArray(Node* context, Node* array,
   return result;
 }
 
-TNode<FixedArray> CodeStubAssembler::AllocateFixedArray(
+TobiNode<FixedArray> CodeStubAssembler::AllocateFixedArray(
     ElementsKind kind, Node* capacity, ParameterMode mode,
-    AllocationFlags flags, SloppyTNode<Map> fixed_array_map) {
+    AllocationFlags flags, SloppyTobiNode<Map> fixed_array_map) {
   Comment("AllocateFixedArray");
   CSA_SLOW_ASSERT(this, MatchesParameterMode(capacity, mode));
   CSA_ASSERT(this, IntPtrOrSmiGreaterThan(capacity,
                                           IntPtrOrSmiConstant(0, mode), mode));
-  TNode<IntPtrT> total_size = GetFixedArrayAllocationSize(capacity, kind, mode);
+  TobiNode<IntPtrT> total_size =
+      GetFixedArrayAllocationSize(capacity, kind, mode);
 
   if (IsDoubleElementsKind(kind)) flags |= kDoubleAlignment;
   // Allocate both array and elements object, and initialize the JSArray.
@@ -3800,7 +3822,7 @@ TNode<FixedArray> CodeStubAssembler::AllocateFixedArray(
   return UncheckedCast<FixedArray>(array);
 }
 
-TNode<FixedArray> CodeStubAssembler::ExtractFixedArray(
+TobiNode<FixedArray> CodeStubAssembler::ExtractFixedArray(
     Node* fixed_array, Node* first, Node* count, Node* capacity,
     ExtractFixedArrayFlags extract_flags, ParameterMode parameter_mode) {
   VARIABLE(var_result, MachineRepresentation::kTagged);
@@ -4173,10 +4195,10 @@ void CodeStubAssembler::CopyFixedArrayElements(
   Comment("] CopyFixedArrayElements");
 }
 
-TNode<FixedArray> CodeStubAssembler::ConvertFixedArrayBaseToFixedArray(
-    TNode<FixedArrayBase> base, Label* cast_fail) {
+TobiNode<FixedArray> CodeStubAssembler::ConvertFixedArrayBaseToFixedArray(
+    TobiNode<FixedArrayBase> base, Label* cast_fail) {
   Label fixed_array(this);
-  TNode<Map> map = LoadMap(base);
+  TobiNode<Map> map = LoadMap(base);
   GotoIf(WordEqual(map, LoadRoot(Heap::kFixedArrayMapRootIndex)), &fixed_array);
   GotoIf(WordNotEqual(map, LoadRoot(Heap::kFixedCOWArrayMapRootIndex)),
          cast_fail);
@@ -4216,9 +4238,9 @@ void CodeStubAssembler::CopyPropertyArrayValues(Node* from_array,
 }
 
 void CodeStubAssembler::CopyStringCharacters(Node* from_string, Node* to_string,
-                                             TNode<IntPtrT> from_index,
-                                             TNode<IntPtrT> to_index,
-                                             TNode<IntPtrT> character_count,
+                                             TobiNode<IntPtrT> from_index,
+                                             TobiNode<IntPtrT> to_index,
+                                             TobiNode<IntPtrT> character_count,
                                              String::Encoding from_encoding,
                                              String::Encoding to_encoding) {
   // Cannot assert IsString(from_string) and IsString(to_string) here because
@@ -4391,11 +4413,11 @@ void CodeStubAssembler::InitializeAllocationMemento(Node* base,
   StoreObjectFieldNoWriteBarrier(
       memento, AllocationMemento::kAllocationSiteOffset, allocation_site);
   if (FLAG_allocation_site_pretenuring) {
-    TNode<Int32T> count = UncheckedCast<Int32T>(LoadObjectField(
+    TobiNode<Int32T> count = UncheckedCast<Int32T>(LoadObjectField(
         allocation_site, AllocationSite::kPretenureCreateCountOffset,
         MachineType::Int32()));
 
-    TNode<Int32T> incremented_count = Int32Add(count, Int32Constant(1));
+    TobiNode<Int32T> incremented_count = Int32Add(count, Int32Constant(1));
     StoreObjectFieldNoWriteBarrier(
         allocation_site, AllocationSite::kPretenureCreateCountOffset,
         incremented_count, MachineRepresentation::kWord32);
@@ -4580,10 +4602,10 @@ Node* CodeStubAssembler::TruncateHeapNumberValueToWord32(Node* object) {
   return TruncateFloat64ToWord32(value);
 }
 
-TNode<Number> CodeStubAssembler::ChangeFloat64ToTagged(
-    SloppyTNode<Float64T> value) {
-  TNode<Int32T> value32 = RoundFloat64ToInt32(value);
-  TNode<Float64T> value64 = ChangeInt32ToFloat64(value32);
+TobiNode<Number> CodeStubAssembler::ChangeFloat64ToTagged(
+    SloppyTobiNode<Float64T> value) {
+  TobiNode<Int32T> value32 = RoundFloat64ToInt32(value);
+  TobiNode<Float64T> value64 = ChangeInt32ToFloat64(value32);
 
   Label if_valueisint32(this), if_valueisheapnumber(this), if_join(this);
 
@@ -4603,20 +4625,21 @@ TNode<Number> CodeStubAssembler::ChangeFloat64ToTagged(
   BIND(&if_valueisint32);
   {
     if (SmiValuesAre32Bits()) {
-      TNode<Smi> result = SmiTag(ChangeInt32ToIntPtr(value32));
+      TobiNode<Smi> result = SmiTag(ChangeInt32ToIntPtr(value32));
       var_result = result;
       Goto(&if_join);
     } else {
       DCHECK(SmiValuesAre31Bits());
-      TNode<PairT<Int32T, BoolT>> pair = Int32AddWithOverflow(value32, value32);
-      TNode<BoolT> overflow = Projection<1>(pair);
+      TobiNode<PairT<Int32T, BoolT>> pair =
+          Int32AddWithOverflow(value32, value32);
+      TobiNode<BoolT> overflow = Projection<1>(pair);
       Label if_overflow(this, Label::kDeferred), if_notoverflow(this);
       Branch(overflow, &if_overflow, &if_notoverflow);
       BIND(&if_overflow);
       Goto(&if_valueisheapnumber);
       BIND(&if_notoverflow);
       {
-        TNode<Smi> result =
+        TobiNode<Smi> result =
             BitcastWordToTaggedSigned(ChangeInt32ToIntPtr(Projection<0>(pair)));
         var_result = result;
         Goto(&if_join);
@@ -4632,30 +4655,30 @@ TNode<Number> CodeStubAssembler::ChangeFloat64ToTagged(
   return var_result.value();
 }
 
-TNode<Number> CodeStubAssembler::ChangeInt32ToTagged(
-    SloppyTNode<Int32T> value) {
+TobiNode<Number> CodeStubAssembler::ChangeInt32ToTagged(
+    SloppyTobiNode<Int32T> value) {
   if (SmiValuesAre32Bits()) {
     return SmiTag(ChangeInt32ToIntPtr(value));
   }
   DCHECK(SmiValuesAre31Bits());
   TVARIABLE(Number, var_result);
-  TNode<PairT<Int32T, BoolT>> pair = Int32AddWithOverflow(value, value);
-  TNode<BoolT> overflow = Projection<1>(pair);
+  TobiNode<PairT<Int32T, BoolT>> pair = Int32AddWithOverflow(value, value);
+  TobiNode<BoolT> overflow = Projection<1>(pair);
   Label if_overflow(this, Label::kDeferred), if_notoverflow(this),
       if_join(this);
   Branch(overflow, &if_overflow, &if_notoverflow);
   BIND(&if_overflow);
   {
-    TNode<Float64T> value64 = ChangeInt32ToFloat64(value);
-    TNode<HeapNumber> result = AllocateHeapNumberWithValue(value64);
+    TobiNode<Float64T> value64 = ChangeInt32ToFloat64(value);
+    TobiNode<HeapNumber> result = AllocateHeapNumberWithValue(value64);
     var_result = result;
   }
   Goto(&if_join);
   BIND(&if_notoverflow);
   {
-    TNode<IntPtrT> almost_tagged_value =
+    TobiNode<IntPtrT> almost_tagged_value =
         ChangeInt32ToIntPtr(Projection<0>(pair));
-    TNode<Smi> result;
+    TobiNode<Smi> result;
     result = BitcastWordToTaggedSigned(almost_tagged_value);
     var_result = result;
   }
@@ -4664,8 +4687,8 @@ TNode<Number> CodeStubAssembler::ChangeInt32ToTagged(
   return var_result.value();
 }
 
-TNode<Number> CodeStubAssembler::ChangeUint32ToTagged(
-    SloppyTNode<Uint32T> value) {
+TobiNode<Number> CodeStubAssembler::ChangeUint32ToTagged(
+    SloppyTobiNode<Uint32T> value) {
   Label if_overflow(this, Label::kDeferred), if_not_overflow(this),
       if_join(this);
   TVARIABLE(Number, var_result);
@@ -4683,12 +4706,12 @@ TNode<Number> CodeStubAssembler::ChangeUint32ToTagged(
       // If tagging {value} results in an overflow, we need to use a HeapNumber
       // to represent it.
       // TODO(tebbi): This overflow can never happen.
-      TNode<PairT<Int32T, BoolT>> pair = Int32AddWithOverflow(
+      TobiNode<PairT<Int32T, BoolT>> pair = Int32AddWithOverflow(
           UncheckedCast<Int32T>(value), UncheckedCast<Int32T>(value));
-      TNode<BoolT> overflow = Projection<1>(pair);
+      TobiNode<BoolT> overflow = Projection<1>(pair);
       GotoIf(overflow, &if_overflow);
 
-      TNode<IntPtrT> almost_tagged_value =
+      TobiNode<IntPtrT> almost_tagged_value =
           ChangeInt32ToIntPtr(Projection<0>(pair));
       var_result = BitcastWordToTaggedSigned(almost_tagged_value);
     }
@@ -4697,7 +4720,7 @@ TNode<Number> CodeStubAssembler::ChangeUint32ToTagged(
 
   BIND(&if_overflow);
   {
-    TNode<Float64T> float64_value = ChangeUint32ToFloat64(value);
+    TobiNode<Float64T> float64_value = ChangeUint32ToFloat64(value);
     var_result = AllocateHeapNumberWithValue(float64_value);
   }
   Goto(&if_join);
@@ -4706,8 +4729,8 @@ TNode<Number> CodeStubAssembler::ChangeUint32ToTagged(
   return var_result.value();
 }
 
-TNode<String> CodeStubAssembler::ToThisString(Node* context, Node* value,
-                                              char const* method_name) {
+TobiNode<String> CodeStubAssembler::ToThisString(Node* context, Node* value,
+                                                 char const* method_name) {
   VARIABLE(var_value, MachineRepresentation::kTagged, value);
 
   // Check if the {value} is a Smi or a HeapObject.
@@ -4750,9 +4773,10 @@ TNode<String> CodeStubAssembler::ToThisString(Node* context, Node* value,
   return CAST(var_value.value());
 }
 
-TNode<Float64T> CodeStubAssembler::ChangeNumberToFloat64(
-    SloppyTNode<Number> value) {
-  // TODO(tebbi): Remove assert once argument is TNode instead of SloppyTNode.
+TobiNode<Float64T> CodeStubAssembler::ChangeNumberToFloat64(
+    SloppyTobiNode<Number> value) {
+  // TODO(tebbi): Remove assert once argument is TobiNode instead of
+  // SloppyTobiNode.
   CSA_SLOW_ASSERT(this, IsNumber(value));
   TVARIABLE(Float64T, result);
   Label smi(this);
@@ -4771,18 +4795,18 @@ TNode<Float64T> CodeStubAssembler::ChangeNumberToFloat64(
   return result.value();
 }
 
-TNode<UintPtrT> CodeStubAssembler::ChangeNonnegativeNumberToUintPtr(
-    TNode<Number> value) {
+TobiNode<UintPtrT> CodeStubAssembler::ChangeNonnegativeNumberToUintPtr(
+    TobiNode<Number> value) {
   TVARIABLE(UintPtrT, result);
   Label smi(this), done(this, &result);
   GotoIf(TaggedIsSmi(value), &smi);
 
-  TNode<HeapNumber> value_hn = CAST(value);
+  TobiNode<HeapNumber> value_hn = CAST(value);
   result = ChangeFloat64ToUintPtr(LoadHeapNumberValue(value_hn));
   Goto(&done);
 
   BIND(&smi);
-  TNode<Smi> value_smi = CAST(value);
+  TobiNode<Smi> value_smi = CAST(value);
   CSA_SLOW_ASSERT(this, SmiLessThan(SmiConstant(-1), value_smi));
   result = UncheckedCast<UintPtrT>(SmiToIntPtr(value_smi));
   Goto(&done);
@@ -4791,7 +4815,7 @@ TNode<UintPtrT> CodeStubAssembler::ChangeNonnegativeNumberToUintPtr(
   return result.value();
 }
 
-SloppyTNode<WordT> CodeStubAssembler::TimesPointerSize(Node* value) {
+SloppyTobiNode<WordT> CodeStubAssembler::TimesPointerSize(Node* value) {
   return WordShl(value, IntPtrConstant(kPointerSizeLog2));
 }
 
@@ -4969,81 +4993,81 @@ void CodeStubAssembler::ThrowTypeError(Node* context,
   Unreachable();
 }
 
-TNode<BoolT> CodeStubAssembler::InstanceTypeEqual(
-    SloppyTNode<Int32T> instance_type, int type) {
+TobiNode<BoolT> CodeStubAssembler::InstanceTypeEqual(
+    SloppyTobiNode<Int32T> instance_type, int type) {
   return Word32Equal(instance_type, Int32Constant(type));
 }
 
-TNode<BoolT> CodeStubAssembler::IsDictionaryMap(SloppyTNode<Map> map) {
+TobiNode<BoolT> CodeStubAssembler::IsDictionaryMap(SloppyTobiNode<Map> map) {
   CSA_SLOW_ASSERT(this, IsMap(map));
   Node* bit_field3 = LoadMapBitField3(map);
   return IsSetWord32<Map::IsDictionaryMapBit>(bit_field3);
 }
 
-TNode<BoolT> CodeStubAssembler::IsExtensibleMap(SloppyTNode<Map> map) {
+TobiNode<BoolT> CodeStubAssembler::IsExtensibleMap(SloppyTobiNode<Map> map) {
   CSA_ASSERT(this, IsMap(map));
   return IsSetWord32<Map::IsExtensibleBit>(LoadMapBitField2(map));
 }
 
-TNode<BoolT> CodeStubAssembler::IsCallableMap(SloppyTNode<Map> map) {
+TobiNode<BoolT> CodeStubAssembler::IsCallableMap(SloppyTobiNode<Map> map) {
   CSA_ASSERT(this, IsMap(map));
   return IsSetWord32<Map::IsCallableBit>(LoadMapBitField(map));
 }
 
-TNode<BoolT> CodeStubAssembler::IsDeprecatedMap(SloppyTNode<Map> map) {
+TobiNode<BoolT> CodeStubAssembler::IsDeprecatedMap(SloppyTobiNode<Map> map) {
   CSA_ASSERT(this, IsMap(map));
   return IsSetWord32<Map::IsDeprecatedBit>(LoadMapBitField3(map));
 }
 
-TNode<BoolT> CodeStubAssembler::IsUndetectableMap(SloppyTNode<Map> map) {
+TobiNode<BoolT> CodeStubAssembler::IsUndetectableMap(SloppyTobiNode<Map> map) {
   CSA_ASSERT(this, IsMap(map));
   return IsSetWord32<Map::IsUndetectableBit>(LoadMapBitField(map));
 }
 
-TNode<BoolT> CodeStubAssembler::IsNoElementsProtectorCellInvalid() {
+TobiNode<BoolT> CodeStubAssembler::IsNoElementsProtectorCellInvalid() {
   Node* invalid = SmiConstant(Isolate::kProtectorInvalid);
   Node* cell = LoadRoot(Heap::kNoElementsProtectorRootIndex);
   Node* cell_value = LoadObjectField(cell, PropertyCell::kValueOffset);
   return WordEqual(cell_value, invalid);
 }
 
-TNode<BoolT> CodeStubAssembler::IsPromiseResolveProtectorCellInvalid() {
+TobiNode<BoolT> CodeStubAssembler::IsPromiseResolveProtectorCellInvalid() {
   Node* invalid = SmiConstant(Isolate::kProtectorInvalid);
   Node* cell = LoadRoot(Heap::kPromiseResolveProtectorRootIndex);
   Node* cell_value = LoadObjectField(cell, Cell::kValueOffset);
   return WordEqual(cell_value, invalid);
 }
 
-TNode<BoolT> CodeStubAssembler::IsPromiseThenProtectorCellInvalid() {
+TobiNode<BoolT> CodeStubAssembler::IsPromiseThenProtectorCellInvalid() {
   Node* invalid = SmiConstant(Isolate::kProtectorInvalid);
   Node* cell = LoadRoot(Heap::kPromiseThenProtectorRootIndex);
   Node* cell_value = LoadObjectField(cell, PropertyCell::kValueOffset);
   return WordEqual(cell_value, invalid);
 }
 
-TNode<BoolT> CodeStubAssembler::IsArraySpeciesProtectorCellInvalid() {
+TobiNode<BoolT> CodeStubAssembler::IsArraySpeciesProtectorCellInvalid() {
   Node* invalid = SmiConstant(Isolate::kProtectorInvalid);
   Node* cell = LoadRoot(Heap::kArraySpeciesProtectorRootIndex);
   Node* cell_value = LoadObjectField(cell, PropertyCell::kValueOffset);
   return WordEqual(cell_value, invalid);
 }
 
-TNode<BoolT> CodeStubAssembler::IsTypedArraySpeciesProtectorCellInvalid() {
+TobiNode<BoolT> CodeStubAssembler::IsTypedArraySpeciesProtectorCellInvalid() {
   Node* invalid = SmiConstant(Isolate::kProtectorInvalid);
   Node* cell = LoadRoot(Heap::kTypedArraySpeciesProtectorRootIndex);
   Node* cell_value = LoadObjectField(cell, PropertyCell::kValueOffset);
   return WordEqual(cell_value, invalid);
 }
 
-TNode<BoolT> CodeStubAssembler::IsPromiseSpeciesProtectorCellInvalid() {
+TobiNode<BoolT> CodeStubAssembler::IsPromiseSpeciesProtectorCellInvalid() {
   Node* invalid = SmiConstant(Isolate::kProtectorInvalid);
   Node* cell = LoadRoot(Heap::kPromiseSpeciesProtectorRootIndex);
   Node* cell_value = LoadObjectField(cell, PropertyCell::kValueOffset);
   return WordEqual(cell_value, invalid);
 }
 
-TNode<BoolT> CodeStubAssembler::IsPrototypeInitialArrayPrototype(
-    SloppyTNode<Context> context, SloppyTNode<Map> map) {
+TobiNode<BoolT> CodeStubAssembler::IsPrototypeInitialArrayPrototype(
+    SloppyTobiNode<Context> context, SloppyTobiNode<Map> map) {
   Node* const native_context = LoadNativeContext(context);
   Node* const initial_array_prototype = LoadContextElement(
       native_context, Context::INITIAL_ARRAY_PROTOTYPE_INDEX);
@@ -5051,19 +5075,19 @@ TNode<BoolT> CodeStubAssembler::IsPrototypeInitialArrayPrototype(
   return WordEqual(proto, initial_array_prototype);
 }
 
-TNode<BoolT> CodeStubAssembler::IsPrototypeTypedArrayPrototype(
-    SloppyTNode<Context> context, SloppyTNode<Map> map) {
-  TNode<Context> const native_context = LoadNativeContext(context);
-  TNode<Object> const typed_array_prototype =
+TobiNode<BoolT> CodeStubAssembler::IsPrototypeTypedArrayPrototype(
+    SloppyTobiNode<Context> context, SloppyTobiNode<Map> map) {
+  TobiNode<Context> const native_context = LoadNativeContext(context);
+  TobiNode<Object> const typed_array_prototype =
       LoadContextElement(native_context, Context::TYPED_ARRAY_PROTOTYPE_INDEX);
-  TNode<HeapObject> proto = LoadMapPrototype(map);
-  TNode<HeapObject> proto_of_proto = Select<HeapObject>(
+  TobiNode<HeapObject> proto = LoadMapPrototype(map);
+  TobiNode<HeapObject> proto_of_proto = Select<HeapObject>(
       IsJSObject(proto), [=] { return LoadMapPrototype(LoadMap(proto)); },
       [=] { return NullConstant(); });
   return WordEqual(proto_of_proto, typed_array_prototype);
 }
 
-TNode<BoolT> CodeStubAssembler::TaggedIsCallable(TNode<Object> object) {
+TobiNode<BoolT> CodeStubAssembler::TaggedIsCallable(TobiNode<Object> object) {
   return Select<BoolT>(
       TaggedIsSmi(object), [=] { return Int32FalseConstant(); },
       [=] {
@@ -5071,78 +5095,80 @@ TNode<BoolT> CodeStubAssembler::TaggedIsCallable(TNode<Object> object) {
       });
 }
 
-TNode<BoolT> CodeStubAssembler::IsCallable(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsCallable(
+    SloppyTobiNode<HeapObject> object) {
   return IsCallableMap(LoadMap(object));
 }
 
-TNode<BoolT> CodeStubAssembler::IsCell(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsCell(SloppyTobiNode<HeapObject> object) {
   return WordEqual(LoadMap(object), LoadRoot(Heap::kCellMapRootIndex));
 }
 
-TNode<BoolT> CodeStubAssembler::IsCode(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsCode(SloppyTobiNode<HeapObject> object) {
   return HasInstanceType(object, CODE_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsConstructorMap(SloppyTNode<Map> map) {
+TobiNode<BoolT> CodeStubAssembler::IsConstructorMap(SloppyTobiNode<Map> map) {
   CSA_ASSERT(this, IsMap(map));
   return IsSetWord32<Map::IsConstructorBit>(LoadMapBitField(map));
 }
 
-TNode<BoolT> CodeStubAssembler::IsConstructor(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsConstructor(
+    SloppyTobiNode<HeapObject> object) {
   return IsConstructorMap(LoadMap(object));
 }
 
-TNode<BoolT> CodeStubAssembler::IsFunctionWithPrototypeSlotMap(
-    SloppyTNode<Map> map) {
+TobiNode<BoolT> CodeStubAssembler::IsFunctionWithPrototypeSlotMap(
+    SloppyTobiNode<Map> map) {
   CSA_ASSERT(this, IsMap(map));
   return IsSetWord32<Map::HasPrototypeSlotBit>(LoadMapBitField(map));
 }
 
-TNode<BoolT> CodeStubAssembler::IsSpecialReceiverInstanceType(
-    TNode<Int32T> instance_type) {
+TobiNode<BoolT> CodeStubAssembler::IsSpecialReceiverInstanceType(
+    TobiNode<Int32T> instance_type) {
   STATIC_ASSERT(JS_GLOBAL_OBJECT_TYPE <= LAST_SPECIAL_RECEIVER_TYPE);
   return Int32LessThanOrEqual(instance_type,
                               Int32Constant(LAST_SPECIAL_RECEIVER_TYPE));
 }
 
-TNode<BoolT> CodeStubAssembler::IsCustomElementsReceiverInstanceType(
-    TNode<Int32T> instance_type) {
+TobiNode<BoolT> CodeStubAssembler::IsCustomElementsReceiverInstanceType(
+    TobiNode<Int32T> instance_type) {
   return Int32LessThanOrEqual(instance_type,
                               Int32Constant(LAST_CUSTOM_ELEMENTS_RECEIVER));
 }
 
-TNode<BoolT> CodeStubAssembler::IsStringInstanceType(
-    SloppyTNode<Int32T> instance_type) {
+TobiNode<BoolT> CodeStubAssembler::IsStringInstanceType(
+    SloppyTobiNode<Int32T> instance_type) {
   STATIC_ASSERT(INTERNALIZED_STRING_TYPE == FIRST_TYPE);
   return Int32LessThan(instance_type, Int32Constant(FIRST_NONSTRING_TYPE));
 }
 
-TNode<BoolT> CodeStubAssembler::IsOneByteStringInstanceType(
-    SloppyTNode<Int32T> instance_type) {
+TobiNode<BoolT> CodeStubAssembler::IsOneByteStringInstanceType(
+    SloppyTobiNode<Int32T> instance_type) {
   CSA_ASSERT(this, IsStringInstanceType(instance_type));
   return Word32Equal(
       Word32And(instance_type, Int32Constant(kStringEncodingMask)),
       Int32Constant(kOneByteStringTag));
 }
 
-TNode<BoolT> CodeStubAssembler::IsSequentialStringInstanceType(
-    SloppyTNode<Int32T> instance_type) {
+TobiNode<BoolT> CodeStubAssembler::IsSequentialStringInstanceType(
+    SloppyTobiNode<Int32T> instance_type) {
   CSA_ASSERT(this, IsStringInstanceType(instance_type));
   return Word32Equal(
       Word32And(instance_type, Int32Constant(kStringRepresentationMask)),
       Int32Constant(kSeqStringTag));
 }
 
-TNode<BoolT> CodeStubAssembler::IsConsStringInstanceType(
-    SloppyTNode<Int32T> instance_type) {
+TobiNode<BoolT> CodeStubAssembler::IsConsStringInstanceType(
+    SloppyTobiNode<Int32T> instance_type) {
   CSA_ASSERT(this, IsStringInstanceType(instance_type));
   return Word32Equal(
       Word32And(instance_type, Int32Constant(kStringRepresentationMask)),
       Int32Constant(kConsStringTag));
 }
 
-TNode<BoolT> CodeStubAssembler::IsIndirectStringInstanceType(
-    SloppyTNode<Int32T> instance_type) {
+TobiNode<BoolT> CodeStubAssembler::IsIndirectStringInstanceType(
+    SloppyTobiNode<Int32T> instance_type) {
   CSA_ASSERT(this, IsStringInstanceType(instance_type));
   STATIC_ASSERT(kIsIndirectStringMask == 0x1);
   STATIC_ASSERT(kIsIndirectStringTag == 0x1);
@@ -5150,137 +5176,146 @@ TNode<BoolT> CodeStubAssembler::IsIndirectStringInstanceType(
       Word32And(instance_type, Int32Constant(kIsIndirectStringMask)));
 }
 
-TNode<BoolT> CodeStubAssembler::IsExternalStringInstanceType(
-    SloppyTNode<Int32T> instance_type) {
+TobiNode<BoolT> CodeStubAssembler::IsExternalStringInstanceType(
+    SloppyTobiNode<Int32T> instance_type) {
   CSA_ASSERT(this, IsStringInstanceType(instance_type));
   return Word32Equal(
       Word32And(instance_type, Int32Constant(kStringRepresentationMask)),
       Int32Constant(kExternalStringTag));
 }
 
-TNode<BoolT> CodeStubAssembler::IsShortExternalStringInstanceType(
-    SloppyTNode<Int32T> instance_type) {
+TobiNode<BoolT> CodeStubAssembler::IsShortExternalStringInstanceType(
+    SloppyTobiNode<Int32T> instance_type) {
   CSA_ASSERT(this, IsStringInstanceType(instance_type));
   STATIC_ASSERT(kShortExternalStringTag != 0);
   return IsSetWord32(instance_type, kShortExternalStringMask);
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSReceiverInstanceType(
-    SloppyTNode<Int32T> instance_type) {
+TobiNode<BoolT> CodeStubAssembler::IsJSReceiverInstanceType(
+    SloppyTobiNode<Int32T> instance_type) {
   STATIC_ASSERT(LAST_JS_RECEIVER_TYPE == LAST_TYPE);
   return Int32GreaterThanOrEqual(instance_type,
                                  Int32Constant(FIRST_JS_RECEIVER_TYPE));
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSReceiverMap(SloppyTNode<Map> map) {
+TobiNode<BoolT> CodeStubAssembler::IsJSReceiverMap(SloppyTobiNode<Map> map) {
   return IsJSReceiverInstanceType(LoadMapInstanceType(map));
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSReceiver(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsJSReceiver(
+    SloppyTobiNode<HeapObject> object) {
   return IsJSReceiverMap(LoadMap(object));
 }
 
-TNode<BoolT> CodeStubAssembler::IsNullOrJSReceiver(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsNullOrJSReceiver(
+    SloppyTobiNode<HeapObject> object) {
   return UncheckedCast<BoolT>(Word32Or(IsJSReceiver(object), IsNull(object)));
 }
 
-TNode<BoolT> CodeStubAssembler::IsNullOrUndefined(SloppyTNode<Object> value) {
+TobiNode<BoolT> CodeStubAssembler::IsNullOrUndefined(
+    SloppyTobiNode<Object> value) {
   return UncheckedCast<BoolT>(Word32Or(IsUndefined(value), IsNull(value)));
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSGlobalProxyInstanceType(
-    SloppyTNode<Int32T> instance_type) {
+TobiNode<BoolT> CodeStubAssembler::IsJSGlobalProxyInstanceType(
+    SloppyTobiNode<Int32T> instance_type) {
   return InstanceTypeEqual(instance_type, JS_GLOBAL_PROXY_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSObjectInstanceType(
-    SloppyTNode<Int32T> instance_type) {
+TobiNode<BoolT> CodeStubAssembler::IsJSObjectInstanceType(
+    SloppyTobiNode<Int32T> instance_type) {
   STATIC_ASSERT(LAST_JS_OBJECT_TYPE == LAST_TYPE);
   return Int32GreaterThanOrEqual(instance_type,
                                  Int32Constant(FIRST_JS_OBJECT_TYPE));
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSObjectMap(SloppyTNode<Map> map) {
+TobiNode<BoolT> CodeStubAssembler::IsJSObjectMap(SloppyTobiNode<Map> map) {
   CSA_ASSERT(this, IsMap(map));
   return IsJSObjectInstanceType(LoadMapInstanceType(map));
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSObject(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsJSObject(
+    SloppyTobiNode<HeapObject> object) {
   return IsJSObjectMap(LoadMap(object));
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSPromiseMap(SloppyTNode<Map> map) {
+TobiNode<BoolT> CodeStubAssembler::IsJSPromiseMap(SloppyTobiNode<Map> map) {
   CSA_ASSERT(this, IsMap(map));
   return InstanceTypeEqual(LoadMapInstanceType(map), JS_PROMISE_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSPromise(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsJSPromise(
+    SloppyTobiNode<HeapObject> object) {
   return IsJSPromiseMap(LoadMap(object));
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSProxy(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsJSProxy(
+    SloppyTobiNode<HeapObject> object) {
   return HasInstanceType(object, JS_PROXY_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSGlobalProxy(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsJSGlobalProxy(
+    SloppyTobiNode<HeapObject> object) {
   return HasInstanceType(object, JS_GLOBAL_PROXY_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsMap(SloppyTNode<HeapObject> map) {
+TobiNode<BoolT> CodeStubAssembler::IsMap(SloppyTobiNode<HeapObject> map) {
   return IsMetaMap(LoadMap(map));
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSValueInstanceType(
-    SloppyTNode<Int32T> instance_type) {
+TobiNode<BoolT> CodeStubAssembler::IsJSValueInstanceType(
+    SloppyTobiNode<Int32T> instance_type) {
   return InstanceTypeEqual(instance_type, JS_VALUE_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSValue(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsJSValue(
+    SloppyTobiNode<HeapObject> object) {
   return IsJSValueMap(LoadMap(object));
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSValueMap(SloppyTNode<Map> map) {
+TobiNode<BoolT> CodeStubAssembler::IsJSValueMap(SloppyTobiNode<Map> map) {
   return IsJSValueInstanceType(LoadMapInstanceType(map));
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSArrayInstanceType(
-    SloppyTNode<Int32T> instance_type) {
+TobiNode<BoolT> CodeStubAssembler::IsJSArrayInstanceType(
+    SloppyTobiNode<Int32T> instance_type) {
   return InstanceTypeEqual(instance_type, JS_ARRAY_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSArray(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsJSArray(
+    SloppyTobiNode<HeapObject> object) {
   return IsJSArrayMap(LoadMap(object));
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSArrayMap(SloppyTNode<Map> map) {
+TobiNode<BoolT> CodeStubAssembler::IsJSArrayMap(SloppyTobiNode<Map> map) {
   return IsJSArrayInstanceType(LoadMapInstanceType(map));
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSArrayIterator(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsJSArrayIterator(
+    SloppyTobiNode<HeapObject> object) {
   return HasInstanceType(object, JS_ARRAY_ITERATOR_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSAsyncGeneratorObject(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsJSAsyncGeneratorObject(
+    SloppyTobiNode<HeapObject> object) {
   return HasInstanceType(object, JS_ASYNC_GENERATOR_OBJECT_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsContext(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsContext(
+    SloppyTobiNode<HeapObject> object) {
   Node* instance_type = LoadInstanceType(object);
   return UncheckedCast<BoolT>(Word32And(
       Int32GreaterThanOrEqual(instance_type, Int32Constant(FIRST_CONTEXT_TYPE)),
       Int32LessThanOrEqual(instance_type, Int32Constant(LAST_CONTEXT_TYPE))));
 }
 
-TNode<BoolT> CodeStubAssembler::IsFixedArray(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsFixedArray(
+    SloppyTobiNode<HeapObject> object) {
   return HasInstanceType(object, FIXED_ARRAY_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsFixedArraySubclass(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsFixedArraySubclass(
+    SloppyTobiNode<HeapObject> object) {
   Node* instance_type = LoadInstanceType(object);
   return UncheckedCast<BoolT>(
       Word32And(Int32GreaterThanOrEqual(instance_type,
@@ -5289,8 +5324,8 @@ TNode<BoolT> CodeStubAssembler::IsFixedArraySubclass(
                                      Int32Constant(LAST_FIXED_ARRAY_TYPE))));
 }
 
-TNode<BoolT> CodeStubAssembler::IsNotWeakFixedArraySubclass(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsNotWeakFixedArraySubclass(
+    SloppyTobiNode<HeapObject> object) {
   Node* instance_type = LoadInstanceType(object);
   return UncheckedCast<BoolT>(Word32Or(
       Int32LessThan(instance_type, Int32Constant(FIRST_WEAK_FIXED_ARRAY_TYPE)),
@@ -5298,13 +5333,13 @@ TNode<BoolT> CodeStubAssembler::IsNotWeakFixedArraySubclass(
                        Int32Constant(LAST_WEAK_FIXED_ARRAY_TYPE))));
 }
 
-TNode<BoolT> CodeStubAssembler::IsPromiseCapability(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsPromiseCapability(
+    SloppyTobiNode<HeapObject> object) {
   return HasInstanceType(object, PROMISE_CAPABILITY_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsPropertyArray(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsPropertyArray(
+    SloppyTobiNode<HeapObject> object) {
   return HasInstanceType(object, PROPERTY_ARRAY_TYPE);
 }
 
@@ -5317,14 +5352,14 @@ TNode<BoolT> CodeStubAssembler::IsPropertyArray(
 // source array is empty.
 // TODO(jgruber): It might we worth creating an empty_double_array constant to
 // simplify this case.
-TNode<BoolT> CodeStubAssembler::IsFixedArrayWithKindOrEmpty(
-    SloppyTNode<HeapObject> object, ElementsKind kind) {
+TobiNode<BoolT> CodeStubAssembler::IsFixedArrayWithKindOrEmpty(
+    SloppyTobiNode<HeapObject> object, ElementsKind kind) {
   Label out(this);
   TVARIABLE(BoolT, var_result, Int32TrueConstant());
 
   GotoIf(IsFixedArrayWithKind(object, kind), &out);
 
-  TNode<Smi> const length = LoadFixedArrayBaseLength(CAST(object));
+  TobiNode<Smi> const length = LoadFixedArrayBaseLength(CAST(object));
   GotoIf(SmiEqual(length, SmiConstant(0)), &out);
 
   var_result = Int32FalseConstant();
@@ -5334,8 +5369,8 @@ TNode<BoolT> CodeStubAssembler::IsFixedArrayWithKindOrEmpty(
   return var_result.value();
 }
 
-TNode<BoolT> CodeStubAssembler::IsFixedArrayWithKind(
-    SloppyTNode<HeapObject> object, ElementsKind kind) {
+TobiNode<BoolT> CodeStubAssembler::IsFixedArrayWithKind(
+    SloppyTobiNode<HeapObject> object, ElementsKind kind) {
   if (IsDoubleElementsKind(kind)) {
     return IsFixedDoubleArray(object);
   } else {
@@ -5344,113 +5379,121 @@ TNode<BoolT> CodeStubAssembler::IsFixedArrayWithKind(
   }
 }
 
-TNode<BoolT> CodeStubAssembler::IsWeakCell(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsWeakCell(
+    SloppyTobiNode<HeapObject> object) {
   CSA_ASSERT(this, IsStrongHeapObject(object));
   return IsWeakCellMap(LoadMap(object));
 }
 
-TNode<BoolT> CodeStubAssembler::IsBoolean(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsBoolean(
+    SloppyTobiNode<HeapObject> object) {
   return IsBooleanMap(LoadMap(object));
 }
 
-TNode<BoolT> CodeStubAssembler::IsPropertyCell(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsPropertyCell(
+    SloppyTobiNode<HeapObject> object) {
   return IsPropertyCellMap(LoadMap(object));
 }
 
-TNode<BoolT> CodeStubAssembler::IsAccessorInfo(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsAccessorInfo(
+    SloppyTobiNode<HeapObject> object) {
   return IsAccessorInfoMap(LoadMap(object));
 }
 
-TNode<BoolT> CodeStubAssembler::IsAccessorPair(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsAccessorPair(
+    SloppyTobiNode<HeapObject> object) {
   return IsAccessorPairMap(LoadMap(object));
 }
 
-TNode<BoolT> CodeStubAssembler::IsAllocationSite(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsAllocationSite(
+    SloppyTobiNode<HeapObject> object) {
   return IsAllocationSiteInstanceType(LoadInstanceType(object));
 }
 
-TNode<BoolT> CodeStubAssembler::IsAnyHeapNumber(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsAnyHeapNumber(
+    SloppyTobiNode<HeapObject> object) {
   return UncheckedCast<BoolT>(
       Word32Or(IsMutableHeapNumber(object), IsHeapNumber(object)));
 }
 
-TNode<BoolT> CodeStubAssembler::IsHeapNumber(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsHeapNumber(
+    SloppyTobiNode<HeapObject> object) {
   return IsHeapNumberMap(LoadMap(object));
 }
 
-TNode<BoolT> CodeStubAssembler::IsMutableHeapNumber(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsMutableHeapNumber(
+    SloppyTobiNode<HeapObject> object) {
   return IsMutableHeapNumberMap(LoadMap(object));
 }
 
-TNode<BoolT> CodeStubAssembler::IsFeedbackCell(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsFeedbackCell(
+    SloppyTobiNode<HeapObject> object) {
   return HasInstanceType(object, FEEDBACK_CELL_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsFeedbackVector(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsFeedbackVector(
+    SloppyTobiNode<HeapObject> object) {
   return IsFeedbackVectorMap(LoadMap(object));
 }
 
-TNode<BoolT> CodeStubAssembler::IsName(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsName(SloppyTobiNode<HeapObject> object) {
   return Int32LessThanOrEqual(LoadInstanceType(object),
                               Int32Constant(LAST_NAME_TYPE));
 }
 
-TNode<BoolT> CodeStubAssembler::IsString(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsString(SloppyTobiNode<HeapObject> object) {
   return IsStringInstanceType(LoadInstanceType(object));
 }
 
-TNode<BoolT> CodeStubAssembler::IsSymbolInstanceType(
-    SloppyTNode<Int32T> instance_type) {
+TobiNode<BoolT> CodeStubAssembler::IsSymbolInstanceType(
+    SloppyTobiNode<Int32T> instance_type) {
   return InstanceTypeEqual(instance_type, SYMBOL_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsSymbol(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsSymbol(SloppyTobiNode<HeapObject> object) {
   return IsSymbolMap(LoadMap(object));
 }
 
-TNode<BoolT> CodeStubAssembler::IsBigIntInstanceType(
-    SloppyTNode<Int32T> instance_type) {
+TobiNode<BoolT> CodeStubAssembler::IsBigIntInstanceType(
+    SloppyTobiNode<Int32T> instance_type) {
   return InstanceTypeEqual(instance_type, BIGINT_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsBigInt(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsBigInt(SloppyTobiNode<HeapObject> object) {
   return IsBigIntInstanceType(LoadInstanceType(object));
 }
 
-TNode<BoolT> CodeStubAssembler::IsPrimitiveInstanceType(
-    SloppyTNode<Int32T> instance_type) {
+TobiNode<BoolT> CodeStubAssembler::IsPrimitiveInstanceType(
+    SloppyTobiNode<Int32T> instance_type) {
   return Int32LessThanOrEqual(instance_type,
                               Int32Constant(LAST_PRIMITIVE_TYPE));
 }
 
-TNode<BoolT> CodeStubAssembler::IsPrivateSymbol(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsPrivateSymbol(
+    SloppyTobiNode<HeapObject> object) {
   return Select<BoolT>(
       IsSymbol(object),
       [=] {
-        TNode<Symbol> symbol = CAST(object);
-        TNode<Int32T> flags =
+        TobiNode<Symbol> symbol = CAST(object);
+        TobiNode<Int32T> flags =
             SmiToInt32(LoadObjectField<Smi>(symbol, Symbol::kFlagsOffset));
         return IsSetWord32(flags, 1 << Symbol::kPrivateBit);
       },
       [=] { return Int32FalseConstant(); });
 }
 
-TNode<BoolT> CodeStubAssembler::IsNativeContext(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsNativeContext(
+    SloppyTobiNode<HeapObject> object) {
   return WordEqual(LoadMap(object), LoadRoot(Heap::kNativeContextMapRootIndex));
 }
 
-TNode<BoolT> CodeStubAssembler::IsFixedDoubleArray(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsFixedDoubleArray(
+    SloppyTobiNode<HeapObject> object) {
   return WordEqual(LoadMap(object), FixedDoubleArrayMapConstant());
 }
 
-TNode<BoolT> CodeStubAssembler::IsHashTable(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsHashTable(
+    SloppyTobiNode<HeapObject> object) {
   Node* instance_type = LoadInstanceType(object);
   return UncheckedCast<BoolT>(
       Word32And(Int32GreaterThanOrEqual(instance_type,
@@ -5459,65 +5502,67 @@ TNode<BoolT> CodeStubAssembler::IsHashTable(SloppyTNode<HeapObject> object) {
                                      Int32Constant(LAST_HASH_TABLE_TYPE))));
 }
 
-TNode<BoolT> CodeStubAssembler::IsEphemeronHashTable(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsEphemeronHashTable(
+    SloppyTobiNode<HeapObject> object) {
   return HasInstanceType(object, EPHEMERON_HASH_TABLE_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsNameDictionary(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsNameDictionary(
+    SloppyTobiNode<HeapObject> object) {
   return HasInstanceType(object, NAME_DICTIONARY_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsGlobalDictionary(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsGlobalDictionary(
+    SloppyTobiNode<HeapObject> object) {
   return HasInstanceType(object, GLOBAL_DICTIONARY_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsNumberDictionary(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsNumberDictionary(
+    SloppyTobiNode<HeapObject> object) {
   return HasInstanceType(object, NUMBER_DICTIONARY_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSGeneratorObject(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsJSGeneratorObject(
+    SloppyTobiNode<HeapObject> object) {
   return HasInstanceType(object, JS_GENERATOR_OBJECT_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSFunctionInstanceType(
-    SloppyTNode<Int32T> instance_type) {
+TobiNode<BoolT> CodeStubAssembler::IsJSFunctionInstanceType(
+    SloppyTobiNode<Int32T> instance_type) {
   return InstanceTypeEqual(instance_type, JS_FUNCTION_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsAllocationSiteInstanceType(
-    SloppyTNode<Int32T> instance_type) {
+TobiNode<BoolT> CodeStubAssembler::IsAllocationSiteInstanceType(
+    SloppyTobiNode<Int32T> instance_type) {
   return InstanceTypeEqual(instance_type, ALLOCATION_SITE_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSFunction(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsJSFunction(
+    SloppyTobiNode<HeapObject> object) {
   return IsJSFunctionMap(LoadMap(object));
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSFunctionMap(SloppyTNode<Map> map) {
+TobiNode<BoolT> CodeStubAssembler::IsJSFunctionMap(SloppyTobiNode<Map> map) {
   return IsJSFunctionInstanceType(LoadMapInstanceType(map));
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSTypedArray(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsJSTypedArray(
+    SloppyTobiNode<HeapObject> object) {
   return HasInstanceType(object, JS_TYPED_ARRAY_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSArrayBuffer(
-    SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsJSArrayBuffer(
+    SloppyTobiNode<HeapObject> object) {
   return HasInstanceType(object, JS_ARRAY_BUFFER_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSDataView(TNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsJSDataView(TobiNode<HeapObject> object) {
   return HasInstanceType(object, JS_DATA_VIEW_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsFixedTypedArray(
-    SloppyTNode<HeapObject> object) {
-  TNode<Int32T> instance_type = LoadInstanceType(object);
+TobiNode<BoolT> CodeStubAssembler::IsFixedTypedArray(
+    SloppyTobiNode<HeapObject> object) {
+  TobiNode<Int32T> instance_type = LoadInstanceType(object);
   return UncheckedCast<BoolT>(Word32And(
       Int32GreaterThanOrEqual(instance_type,
                               Int32Constant(FIRST_FIXED_TYPED_ARRAY_TYPE)),
@@ -5525,16 +5570,17 @@ TNode<BoolT> CodeStubAssembler::IsFixedTypedArray(
                            Int32Constant(LAST_FIXED_TYPED_ARRAY_TYPE))));
 }
 
-TNode<BoolT> CodeStubAssembler::IsJSRegExp(SloppyTNode<HeapObject> object) {
+TobiNode<BoolT> CodeStubAssembler::IsJSRegExp(
+    SloppyTobiNode<HeapObject> object) {
   return HasInstanceType(object, JS_REGEXP_TYPE);
 }
 
-TNode<BoolT> CodeStubAssembler::IsNumber(SloppyTNode<Object> object) {
+TobiNode<BoolT> CodeStubAssembler::IsNumber(SloppyTobiNode<Object> object) {
   return Select<BoolT>(TaggedIsSmi(object), [=] { return Int32TrueConstant(); },
                        [=] { return IsHeapNumber(CAST(object)); });
 }
 
-TNode<BoolT> CodeStubAssembler::IsNumeric(SloppyTNode<Object> object) {
+TobiNode<BoolT> CodeStubAssembler::IsNumeric(SloppyTobiNode<Object> object) {
   return Select<BoolT>(
       TaggedIsSmi(object), [=] { return Int32TrueConstant(); },
       [=] {
@@ -5543,16 +5589,17 @@ TNode<BoolT> CodeStubAssembler::IsNumeric(SloppyTNode<Object> object) {
       });
 }
 
-TNode<BoolT> CodeStubAssembler::IsNumberNormalized(SloppyTNode<Number> number) {
+TobiNode<BoolT> CodeStubAssembler::IsNumberNormalized(
+    SloppyTobiNode<Number> number) {
   TVARIABLE(BoolT, var_result, Int32TrueConstant());
   Label out(this);
 
   GotoIf(TaggedIsSmi(number), &out);
 
-  TNode<Float64T> value = LoadHeapNumberValue(CAST(number));
-  TNode<Float64T> smi_min =
+  TobiNode<Float64T> value = LoadHeapNumberValue(CAST(number));
+  TobiNode<Float64T> smi_min =
       Float64Constant(static_cast<double>(Smi::kMinValue));
-  TNode<Float64T> smi_max =
+  TobiNode<Float64T> smi_max =
       Float64Constant(static_cast<double>(Smi::kMaxValue));
 
   GotoIf(Float64LessThan(value, smi_min), &out);
@@ -5566,33 +5613,35 @@ TNode<BoolT> CodeStubAssembler::IsNumberNormalized(SloppyTNode<Number> number) {
   return var_result.value();
 }
 
-TNode<BoolT> CodeStubAssembler::IsNumberPositive(SloppyTNode<Number> number) {
+TobiNode<BoolT> CodeStubAssembler::IsNumberPositive(
+    SloppyTobiNode<Number> number) {
   return Select<BoolT>(TaggedIsSmi(number),
                        [=] { return TaggedIsPositiveSmi(number); },
                        [=] { return IsHeapNumberPositive(CAST(number)); });
 }
 
-// TODO(cbruni): Use TNode<HeapNumber> instead of custom name.
-TNode<BoolT> CodeStubAssembler::IsHeapNumberPositive(TNode<HeapNumber> number) {
-  TNode<Float64T> value = LoadHeapNumberValue(number);
-  TNode<Float64T> float_zero = Float64Constant(0.);
+// TODO(cbruni): Use TobiNode<HeapNumber> instead of custom name.
+TobiNode<BoolT> CodeStubAssembler::IsHeapNumberPositive(
+    TobiNode<HeapNumber> number) {
+  TobiNode<Float64T> value = LoadHeapNumberValue(number);
+  TobiNode<Float64T> float_zero = Float64Constant(0.);
   return Float64GreaterThanOrEqual(value, float_zero);
 }
 
-TNode<BoolT> CodeStubAssembler::IsNumberNonNegativeSafeInteger(
-    TNode<Number> number) {
+TobiNode<BoolT> CodeStubAssembler::IsNumberNonNegativeSafeInteger(
+    TobiNode<Number> number) {
   return Select<BoolT>(
       // TODO(cbruni): Introduce TaggedIsNonNegateSmi to avoid confusion.
       TaggedIsSmi(number), [=] { return TaggedIsPositiveSmi(number); },
       [=] {
-        TNode<HeapNumber> heap_number = CAST(number);
+        TobiNode<HeapNumber> heap_number = CAST(number);
         return Select<BoolT>(IsInteger(heap_number),
                              [=] { return IsHeapNumberPositive(heap_number); },
                              [=] { return Int32FalseConstant(); });
       });
 }
 
-TNode<BoolT> CodeStubAssembler::IsSafeInteger(TNode<Object> number) {
+TobiNode<BoolT> CodeStubAssembler::IsSafeInteger(TobiNode<Object> number) {
   return Select<BoolT>(
       TaggedIsSmi(number), [=] { return Int32TrueConstant(); },
       [=] {
@@ -5603,11 +5652,11 @@ TNode<BoolT> CodeStubAssembler::IsSafeInteger(TNode<Object> number) {
       });
 }
 
-TNode<BoolT> CodeStubAssembler::IsSafeInteger(TNode<HeapNumber> number) {
+TobiNode<BoolT> CodeStubAssembler::IsSafeInteger(TobiNode<HeapNumber> number) {
   // Load the actual value of {number}.
-  TNode<Float64T> number_value = LoadHeapNumberValue(number);
+  TobiNode<Float64T> number_value = LoadHeapNumberValue(number);
   // Truncate the value of {number} to an integer (or an infinity).
-  TNode<Float64T> integer = Float64Trunc(number_value);
+  TobiNode<Float64T> integer = Float64Trunc(number_value);
 
   return Select<BoolT>(
       // Check if {number}s value matches the integer (ruling out the
@@ -5621,7 +5670,7 @@ TNode<BoolT> CodeStubAssembler::IsSafeInteger(TNode<HeapNumber> number) {
       [=] { return Int32FalseConstant(); });
 }
 
-TNode<BoolT> CodeStubAssembler::IsInteger(TNode<Object> number) {
+TobiNode<BoolT> CodeStubAssembler::IsInteger(TobiNode<Object> number) {
   return Select<BoolT>(
       TaggedIsSmi(number), [=] { return Int32TrueConstant(); },
       [=] {
@@ -5632,27 +5681,28 @@ TNode<BoolT> CodeStubAssembler::IsInteger(TNode<Object> number) {
       });
 }
 
-TNode<BoolT> CodeStubAssembler::IsInteger(TNode<HeapNumber> number) {
-  TNode<Float64T> number_value = LoadHeapNumberValue(number);
+TobiNode<BoolT> CodeStubAssembler::IsInteger(TobiNode<HeapNumber> number) {
+  TobiNode<Float64T> number_value = LoadHeapNumberValue(number);
   // Truncate the value of {number} to an integer (or an infinity).
-  TNode<Float64T> integer = Float64Trunc(number_value);
+  TobiNode<Float64T> integer = Float64Trunc(number_value);
   // Check if {number}s value matches the integer (ruling out the infinities).
   return Float64Equal(Float64Sub(number_value, integer), Float64Constant(0.0));
 }
 
-TNode<BoolT> CodeStubAssembler::IsHeapNumberUint32(TNode<HeapNumber> number) {
+TobiNode<BoolT> CodeStubAssembler::IsHeapNumberUint32(
+    TobiNode<HeapNumber> number) {
   // Check that the HeapNumber is a valid uint32
   return Select<BoolT>(
       IsHeapNumberPositive(number),
       [=] {
-        TNode<Float64T> value = LoadHeapNumberValue(number);
-        TNode<Uint32T> int_value = ChangeFloat64ToUint32(value);
+        TobiNode<Float64T> value = LoadHeapNumberValue(number);
+        TobiNode<Uint32T> int_value = ChangeFloat64ToUint32(value);
         return Float64Equal(value, ChangeUint32ToFloat64(int_value));
       },
       [=] { return Int32FalseConstant(); });
 }
 
-TNode<BoolT> CodeStubAssembler::IsNumberArrayIndex(TNode<Number> number) {
+TobiNode<BoolT> CodeStubAssembler::IsNumberArrayIndex(TobiNode<Number> number) {
   return Select<BoolT>(TaggedIsSmi(number),
                        [=] { return TaggedIsPositiveSmi(number); },
                        [=] { return IsHeapNumberUint32(CAST(number)); });
@@ -5667,8 +5717,8 @@ Node* CodeStubAssembler::FixedArraySizeDoesntFitInNewSpace(Node* element_count,
       element_count, IntPtrOrSmiConstant(max_newspace_elements, mode), mode);
 }
 
-TNode<Int32T> CodeStubAssembler::StringCharCodeAt(SloppyTNode<String> string,
-                                                  SloppyTNode<IntPtrT> index) {
+TobiNode<Int32T> CodeStubAssembler::StringCharCodeAt(
+    SloppyTobiNode<String> string, SloppyTobiNode<IntPtrT> index) {
   CSA_ASSERT(this, IsString(string));
 
   CSA_ASSERT(this, IntPtrGreaterThanOrEqual(index, IntPtrConstant(0)));
@@ -5717,7 +5767,8 @@ TNode<Int32T> CodeStubAssembler::StringCharCodeAt(SloppyTNode<String> string,
   return var_result.value();
 }
 
-TNode<String> CodeStubAssembler::StringFromSingleCharCode(TNode<Int32T> code) {
+TobiNode<String> CodeStubAssembler::StringFromSingleCharCode(
+    TobiNode<Int32T> code) {
   VARIABLE(var_result, MachineRepresentation::kTagged);
 
   // Check if the {code} is a one-byte char code.
@@ -5779,9 +5830,9 @@ TNode<String> CodeStubAssembler::StringFromSingleCharCode(TNode<Int32T> code) {
 // given character range using CopyStringCharacters.
 // |from_string| must be a sequential string.
 // 0 <= |from_index| <= |from_index| + |character_count| < from_string.length.
-TNode<String> CodeStubAssembler::AllocAndCopyStringCharacters(
-    Node* from, Node* from_instance_type, TNode<IntPtrT> from_index,
-    TNode<Smi> character_count) {
+TobiNode<String> CodeStubAssembler::AllocAndCopyStringCharacters(
+    Node* from, Node* from_instance_type, TobiNode<IntPtrT> from_index,
+    TobiNode<Smi> character_count) {
   Label end(this), one_byte_sequential(this), two_byte_sequential(this);
   TVARIABLE(String, var_result);
 
@@ -5791,7 +5842,7 @@ TNode<String> CodeStubAssembler::AllocAndCopyStringCharacters(
   // The subject string is a sequential one-byte string.
   BIND(&one_byte_sequential);
   {
-    TNode<String> result =
+    TobiNode<String> result =
         AllocateSeqOneByteString(NoContextConstant(), character_count);
     CopyStringCharacters(from, result, from_index, IntPtrConstant(0),
                          SmiUntag(character_count), String::ONE_BYTE_ENCODING,
@@ -5803,7 +5854,7 @@ TNode<String> CodeStubAssembler::AllocAndCopyStringCharacters(
   // The subject string is a sequential two-byte string.
   BIND(&two_byte_sequential);
   {
-    TNode<String> result =
+    TobiNode<String> result =
         AllocateSeqTwoByteString(NoContextConstant(), character_count);
     CopyStringCharacters(from, result, from_index, IntPtrConstant(0),
                          SmiUntag(character_count), String::TWO_BYTE_ENCODING,
@@ -5816,15 +5867,15 @@ TNode<String> CodeStubAssembler::AllocAndCopyStringCharacters(
   return var_result.value();
 }
 
-TNode<String> CodeStubAssembler::SubString(TNode<String> string,
-                                           TNode<IntPtrT> from,
-                                           TNode<IntPtrT> to) {
+TobiNode<String> CodeStubAssembler::SubString(TobiNode<String> string,
+                                              TobiNode<IntPtrT> from,
+                                              TobiNode<IntPtrT> to) {
   TVARIABLE(String, var_result);
   ToDirectStringAssembler to_direct(state(), string);
   Label end(this), runtime(this);
 
-  TNode<IntPtrT> const substr_length = IntPtrSub(to, from);
-  TNode<IntPtrT> const string_length = LoadStringLengthAsWord(string);
+  TobiNode<IntPtrT> const substr_length = IntPtrSub(to, from);
+  TobiNode<IntPtrT> const string_length = LoadStringLengthAsWord(string);
 
   // Begin dispatching based on substring length.
 
@@ -5842,8 +5893,8 @@ TNode<String> CodeStubAssembler::SubString(TNode<String> string,
   // Deal with different string types: update the index if necessary
   // and extract the underlying string.
 
-  TNode<String> direct_string = to_direct.TryToDirect(&runtime);
-  TNode<IntPtrT> offset = IntPtrAdd(from, to_direct.offset());
+  TobiNode<String> direct_string = to_direct.TryToDirect(&runtime);
+  TobiNode<IntPtrT> offset = IntPtrAdd(from, to_direct.offset());
   Node* const instance_type = to_direct.instance_type();
 
   // The subject string can only be external or sequential string of either
@@ -5914,7 +5965,7 @@ TNode<String> CodeStubAssembler::SubString(TNode<String> string,
   // Substrings of length 1 are generated through CharCodeAt and FromCharCode.
   BIND(&single_char);
   {
-    TNode<Int32T> char_code = StringCharCodeAt(string, from);
+    TobiNode<Int32T> char_code = StringCharCodeAt(string, from);
     var_result = StringFromSingleCharCode(char_code);
     Goto(&end);
   }
@@ -5965,7 +6016,7 @@ ToDirectStringAssembler::ToDirectStringAssembler(
   var_is_external_.Bind(Int32Constant(0));
 }
 
-TNode<String> ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
+TobiNode<String> ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
   VariableList vars({&var_string_, &var_offset_, &var_instance_type_}, zone());
   Label dispatch(this, vars);
   Label if_iscons(this);
@@ -6108,8 +6159,8 @@ void CodeStubAssembler::BranchIfCanDerefIndirectString(Node* string,
   Goto(cannot_deref);
 }
 
-Node* CodeStubAssembler::DerefIndirectString(TNode<String> string,
-                                             TNode<Int32T> instance_type,
+Node* CodeStubAssembler::DerefIndirectString(TobiNode<String> string,
+                                             TobiNode<Int32T> instance_type,
                                              Label* cannot_deref) {
   Label deref(this);
   BranchIfCanDerefIndirectString(string, instance_type, &deref, cannot_deref);
@@ -6176,28 +6227,29 @@ void CodeStubAssembler::MaybeDerefIndirectStrings(Variable* var_left,
   // Fall through if neither string was an indirect string.
 }
 
-TNode<String> CodeStubAssembler::StringAdd(Node* context, TNode<String> left,
-                                           TNode<String> right,
-                                           AllocationFlags flags) {
+TobiNode<String> CodeStubAssembler::StringAdd(Node* context,
+                                              TobiNode<String> left,
+                                              TobiNode<String> right,
+                                              AllocationFlags flags) {
   TVARIABLE(String, result);
   Label check_right(this), runtime(this, Label::kDeferred), cons(this),
       done(this, &result), done_native(this, &result);
   Counters* counters = isolate()->counters();
 
-  TNode<Smi> left_length = LoadStringLengthAsSmi(left);
+  TobiNode<Smi> left_length = LoadStringLengthAsSmi(left);
   GotoIf(SmiNotEqual(SmiConstant(0), left_length), &check_right);
   result = right;
   Goto(&done_native);
 
   BIND(&check_right);
-  TNode<Smi> right_length = LoadStringLengthAsSmi(right);
+  TobiNode<Smi> right_length = LoadStringLengthAsSmi(right);
   GotoIf(SmiNotEqual(SmiConstant(0), right_length), &cons);
   result = left;
   Goto(&done_native);
 
   BIND(&cons);
   {
-    TNode<Smi> new_length = SmiAdd(left_length, right_length);
+    TobiNode<Smi> new_length = SmiAdd(left_length, right_length);
 
     // If new length is greater than String::kMaxLength, goto runtime to
     // throw. Note: we also need to invalidate the string length protector, so
@@ -6232,8 +6284,8 @@ TNode<String> CodeStubAssembler::StringAdd(Node* context, TNode<String> left,
     GotoIf(IsSetWord32(xored_instance_types, kStringEncodingMask), &runtime);
     GotoIf(IsSetWord32(ored_instance_types, kStringRepresentationMask), &slow);
 
-    TNode<IntPtrT> word_left_length = SmiUntag(left_length);
-    TNode<IntPtrT> word_right_length = SmiUntag(right_length);
+    TobiNode<IntPtrT> word_left_length = SmiUntag(left_length);
+    TobiNode<IntPtrT> word_right_length = SmiUntag(right_length);
 
     Label two_byte(this);
     GotoIf(Word32Equal(Word32And(ored_instance_types,
@@ -6289,8 +6341,8 @@ TNode<String> CodeStubAssembler::StringAdd(Node* context, TNode<String> left,
   return result.value();
 }
 
-TNode<String> CodeStubAssembler::StringFromSingleCodePoint(
-    TNode<Int32T> codepoint, UnicodeEncoding encoding) {
+TobiNode<String> CodeStubAssembler::StringFromSingleCodePoint(
+    TobiNode<Int32T> codepoint, UnicodeEncoding encoding) {
   VARIABLE(var_result, MachineRepresentation::kTagged, EmptyStringConstant());
 
   Label if_isword16(this), if_isword32(this), return_result(this);
@@ -6340,14 +6392,14 @@ TNode<String> CodeStubAssembler::StringFromSingleCodePoint(
   return CAST(var_result.value());
 }
 
-TNode<Number> CodeStubAssembler::StringToNumber(TNode<String> input) {
+TobiNode<Number> CodeStubAssembler::StringToNumber(TobiNode<String> input) {
   Label runtime(this, Label::kDeferred);
   Label end(this);
 
   TVARIABLE(Number, var_result);
 
   // Check if string has a cached array index.
-  TNode<Uint32T> hash = LoadNameHashField(input);
+  TobiNode<Uint32T> hash = LoadNameHashField(input);
   GotoIf(IsSetWord32(hash, Name::kDoesNotContainCachedArrayIndexMask),
          &runtime);
 
@@ -6366,7 +6418,7 @@ TNode<Number> CodeStubAssembler::StringToNumber(TNode<String> input) {
   return var_result.value();
 }
 
-TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input) {
+TobiNode<String> CodeStubAssembler::NumberToString(TobiNode<Number> input) {
   TVARIABLE(String, result);
   Label runtime(this, Label::kDeferred), smi(this), done(this, &result);
 
@@ -6378,21 +6430,21 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input) {
   // TODO(ishell): cleanup mask handling.
   Node* mask =
       BitcastTaggedToWord(LoadFixedArrayBaseLength(number_string_cache));
-  TNode<IntPtrT> one = IntPtrConstant(1);
+  TobiNode<IntPtrT> one = IntPtrConstant(1);
   mask = IntPtrSub(mask, one);
 
   GotoIf(TaggedIsSmi(input), &smi);
 
-  TNode<HeapNumber> heap_number_input = CAST(input);
+  TobiNode<HeapNumber> heap_number_input = CAST(input);
 
   // Make a hash from the two 32-bit values of the double.
-  TNode<Int32T> low =
+  TobiNode<Int32T> low =
       LoadObjectField<Int32T>(heap_number_input, HeapNumber::kValueOffset);
-  TNode<Int32T> high = LoadObjectField<Int32T>(
+  TobiNode<Int32T> high = LoadObjectField<Int32T>(
       heap_number_input, HeapNumber::kValueOffset + kIntSize);
-  TNode<Word32T> hash = Word32Xor(low, high);
-  TNode<WordT> word_hash = WordShl(ChangeInt32ToIntPtr(hash), one);
-  TNode<WordT> index =
+  TobiNode<Word32T> hash = Word32Xor(low, high);
+  TobiNode<WordT> word_hash = WordShl(ChangeInt32ToIntPtr(hash), one);
+  TobiNode<WordT> index =
       WordAnd(word_hash, WordSar(mask, SmiShiftBitsConstant()));
 
   // Cache entry's key must be a heap number
@@ -6442,8 +6494,8 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input) {
   return result.value();
 }
 
-TNode<Name> CodeStubAssembler::ToName(SloppyTNode<Context> context,
-                                      SloppyTNode<Object> value) {
+TobiNode<Name> CodeStubAssembler::ToName(SloppyTobiNode<Context> context,
+                                         SloppyTobiNode<Object> value) {
   Label end(this);
   TVARIABLE(Name, var_result);
 
@@ -6451,7 +6503,7 @@ TNode<Name> CodeStubAssembler::ToName(SloppyTNode<Context> context,
   GotoIf(TaggedIsSmi(value), &is_number);
 
   Label not_name(this);
-  TNode<Int32T> value_instance_type = LoadInstanceType(CAST(value));
+  TobiNode<Int32T> value_instance_type = LoadInstanceType(CAST(value));
   STATIC_ASSERT(FIRST_NAME_TYPE == FIRST_TYPE);
   GotoIf(Int32GreaterThan(value_instance_type, Int32Constant(LAST_NAME_TYPE)),
          &not_name);
@@ -6520,7 +6572,7 @@ Node* CodeStubAssembler::NonNumberToNumberOrNumeric(
     BIND(&if_inputisstring);
     {
       // The {input} is a String, use the fast stub to convert it to a Number.
-      TNode<String> string_input = CAST(input);
+      TobiNode<String> string_input = CAST(input);
       var_result.Bind(StringToNumber(string_input));
       Goto(&end);
     }
@@ -6603,23 +6655,23 @@ Node* CodeStubAssembler::NonNumberToNumberOrNumeric(
   return var_result.value();
 }
 
-TNode<Number> CodeStubAssembler::NonNumberToNumber(
-    SloppyTNode<Context> context, SloppyTNode<HeapObject> input,
+TobiNode<Number> CodeStubAssembler::NonNumberToNumber(
+    SloppyTobiNode<Context> context, SloppyTobiNode<HeapObject> input,
     BigIntHandling bigint_handling) {
   return CAST(NonNumberToNumberOrNumeric(
       context, input, Object::Conversion::kToNumber, bigint_handling));
 }
 
-TNode<Numeric> CodeStubAssembler::NonNumberToNumeric(
-    SloppyTNode<Context> context, SloppyTNode<HeapObject> input) {
+TobiNode<Numeric> CodeStubAssembler::NonNumberToNumeric(
+    SloppyTobiNode<Context> context, SloppyTobiNode<HeapObject> input) {
   Node* result = NonNumberToNumberOrNumeric(context, input,
                                             Object::Conversion::kToNumeric);
   CSA_SLOW_ASSERT(this, IsNumeric(result));
   return UncheckedCast<Numeric>(result);
 }
 
-TNode<Number> CodeStubAssembler::ToNumber_Inline(SloppyTNode<Context> context,
-                                                 SloppyTNode<Object> input) {
+TobiNode<Number> CodeStubAssembler::ToNumber_Inline(
+    SloppyTobiNode<Context> context, SloppyTobiNode<Object> input) {
   TVARIABLE(Number, var_result);
   Label end(this), not_smi(this, Label::kDeferred);
 
@@ -6642,25 +6694,25 @@ TNode<Number> CodeStubAssembler::ToNumber_Inline(SloppyTNode<Context> context,
   return var_result.value();
 }
 
-TNode<Number> CodeStubAssembler::ToNumber(SloppyTNode<Context> context,
-                                          SloppyTNode<Object> input,
-                                          BigIntHandling bigint_handling) {
+TobiNode<Number> CodeStubAssembler::ToNumber(SloppyTobiNode<Context> context,
+                                             SloppyTobiNode<Object> input,
+                                             BigIntHandling bigint_handling) {
   TVARIABLE(Number, var_result);
   Label end(this);
 
   Label not_smi(this, Label::kDeferred);
   GotoIfNot(TaggedIsSmi(input), &not_smi);
-  TNode<Smi> input_smi = CAST(input);
+  TobiNode<Smi> input_smi = CAST(input);
   var_result = input_smi;
   Goto(&end);
 
   BIND(&not_smi);
   {
     Label not_heap_number(this, Label::kDeferred);
-    TNode<HeapObject> input_ho = CAST(input);
+    TobiNode<HeapObject> input_ho = CAST(input);
     GotoIfNot(IsHeapNumber(input_ho), &not_heap_number);
 
-    TNode<HeapNumber> input_hn = CAST(input_ho);
+    TobiNode<HeapNumber> input_hn = CAST(input_ho);
     var_result = input_hn;
     Goto(&end);
 
@@ -6675,8 +6727,8 @@ TNode<Number> CodeStubAssembler::ToNumber(SloppyTNode<Context> context,
   return var_result.value();
 }
 
-TNode<BigInt> CodeStubAssembler::ToBigInt(SloppyTNode<Context> context,
-                                          SloppyTNode<Object> input) {
+TobiNode<BigInt> CodeStubAssembler::ToBigInt(SloppyTobiNode<Context> context,
+                                             SloppyTobiNode<Object> input) {
   TVARIABLE(BigInt, var_result);
   Label if_bigint(this), done(this), if_throw(this);
 
@@ -6745,8 +6797,8 @@ void CodeStubAssembler::TaggedToNumeric(Node* context, Node* value, Label* done,
 }
 
 // ES#sec-touint32
-TNode<Number> CodeStubAssembler::ToUint32(SloppyTNode<Context> context,
-                                          SloppyTNode<Object> input) {
+TobiNode<Number> CodeStubAssembler::ToUint32(SloppyTobiNode<Context> context,
+                                             SloppyTobiNode<Object> input) {
   Node* const float_zero = Float64Constant(0.0);
   Node* const float_two_32 = Float64Constant(static_cast<double>(1ULL << 32));
 
@@ -6847,15 +6899,15 @@ TNode<Number> CodeStubAssembler::ToUint32(SloppyTNode<Context> context,
   return CAST(var_result.value());
 }
 
-TNode<String> CodeStubAssembler::ToString(SloppyTNode<Context> context,
-                                          SloppyTNode<Object> input) {
+TobiNode<String> CodeStubAssembler::ToString(SloppyTobiNode<Context> context,
+                                             SloppyTobiNode<Object> input) {
   Label is_number(this);
   Label runtime(this, Label::kDeferred), done(this);
   VARIABLE(result, MachineRepresentation::kTagged);
   GotoIf(TaggedIsSmi(input), &is_number);
 
-  TNode<Map> input_map = LoadMap(CAST(input));
-  TNode<Int32T> input_instance_type = LoadMapInstanceType(input_map);
+  TobiNode<Map> input_map = LoadMap(CAST(input));
+  TobiNode<Int32T> input_instance_type = LoadMapInstanceType(input_map);
 
   result.Bind(input);
   GotoIf(IsStringInstanceType(input_instance_type), &done);
@@ -6864,7 +6916,7 @@ TNode<String> CodeStubAssembler::ToString(SloppyTNode<Context> context,
   Branch(IsHeapNumberMap(input_map), &is_number, &not_heap_number);
 
   BIND(&is_number);
-  TNode<Number> number_input = CAST(input);
+  TobiNode<Number> number_input = CAST(input);
   result.Bind(NumberToString(number_input));
   Goto(&done);
 
@@ -6885,8 +6937,8 @@ TNode<String> CodeStubAssembler::ToString(SloppyTNode<Context> context,
   return CAST(result.value());
 }
 
-TNode<String> CodeStubAssembler::ToString_Inline(SloppyTNode<Context> context,
-                                                 SloppyTNode<Object> input) {
+TobiNode<String> CodeStubAssembler::ToString_Inline(
+    SloppyTobiNode<Context> context, SloppyTobiNode<Object> input) {
   VARIABLE(var_result, MachineRepresentation::kTagged, input);
   Label stub_call(this, Label::kDeferred), out(this);
 
@@ -6926,14 +6978,14 @@ Node* CodeStubAssembler::JSReceiverToPrimitive(Node* context, Node* input) {
   return result.value();
 }
 
-TNode<JSReceiver> CodeStubAssembler::ToObject(SloppyTNode<Context> context,
-                                              SloppyTNode<Object> input) {
+TobiNode<JSReceiver> CodeStubAssembler::ToObject(
+    SloppyTobiNode<Context> context, SloppyTobiNode<Object> input) {
   return CAST(CallBuiltin(Builtins::kToObject, context, input));
 }
 
-TNode<Smi> CodeStubAssembler::ToSmiIndex(TNode<Object> input,
-                                         TNode<Context> context,
-                                         Label* range_error) {
+TobiNode<Smi> CodeStubAssembler::ToSmiIndex(TobiNode<Object> input,
+                                            TobiNode<Context> context,
+                                            Label* range_error) {
   TVARIABLE(Smi, result);
   Label check_undefined(this), return_zero(this), defined(this),
       negative_check(this), done(this);
@@ -6946,7 +6998,7 @@ TNode<Smi> CodeStubAssembler::ToSmiIndex(TNode<Object> input,
   Branch(IsUndefined(input), &return_zero, &defined);
 
   BIND(&defined);
-  TNode<Number> integer_input =
+  TobiNode<Number> integer_input =
       CAST(CallBuiltin(Builtins::kToInteger_TruncateMinusZero, context, input));
   GotoIfNot(TaggedIsSmi(integer_input), range_error);
   result = CAST(integer_input);
@@ -6963,9 +7015,9 @@ TNode<Smi> CodeStubAssembler::ToSmiIndex(TNode<Object> input,
   return result.value();
 }
 
-TNode<Smi> CodeStubAssembler::ToSmiLength(TNode<Object> input,
-                                          TNode<Context> context,
-                                          Label* range_error) {
+TobiNode<Smi> CodeStubAssembler::ToSmiLength(TobiNode<Object> input,
+                                             TobiNode<Context> context,
+                                             Label* range_error) {
   TVARIABLE(Smi, result);
   Label to_integer(this), negative_check(this),
       heap_number_negative_check(this), return_zero(this), done(this);
@@ -6976,7 +7028,7 @@ TNode<Smi> CodeStubAssembler::ToSmiLength(TNode<Object> input,
 
   BIND(&to_integer);
   {
-    TNode<Number> integer_input = CAST(
+    TobiNode<Number> integer_input = CAST(
         CallBuiltin(Builtins::kToInteger_TruncateMinusZero, context, input));
     GotoIfNot(TaggedIsSmi(integer_input), &heap_number_negative_check);
     result = CAST(integer_input);
@@ -6984,7 +7036,7 @@ TNode<Smi> CodeStubAssembler::ToSmiLength(TNode<Object> input,
 
     // integer_input can still be a negative HeapNumber here.
     BIND(&heap_number_negative_check);
-    TNode<HeapNumber> heap_number_input = CAST(integer_input);
+    TobiNode<HeapNumber> heap_number_input = CAST(integer_input);
     Branch(IsTrue(CallBuiltin(Builtins::kLessThan, context, heap_number_input,
                               SmiConstant(0))),
            &return_zero, range_error);
@@ -7001,16 +7053,16 @@ TNode<Smi> CodeStubAssembler::ToSmiLength(TNode<Object> input,
   return result.value();
 }
 
-TNode<Number> CodeStubAssembler::ToLength_Inline(SloppyTNode<Context> context,
-                                                 SloppyTNode<Object> input) {
-  TNode<Smi> smi_zero = SmiConstant(0);
+TobiNode<Number> CodeStubAssembler::ToLength_Inline(
+    SloppyTobiNode<Context> context, SloppyTobiNode<Object> input) {
+  TobiNode<Smi> smi_zero = SmiConstant(0);
   return Select<Number>(
       TaggedIsSmi(input), [=] { return SmiMax(CAST(input), smi_zero); },
       [=] { return CAST(CallBuiltin(Builtins::kToLength, context, input)); });
 }
 
-TNode<Number> CodeStubAssembler::ToInteger_Inline(
-    SloppyTNode<Context> context, SloppyTNode<Object> input,
+TobiNode<Number> CodeStubAssembler::ToInteger_Inline(
+    SloppyTobiNode<Context> context, SloppyTobiNode<Object> input,
     ToIntegerTruncationMode mode) {
   Builtins::Name builtin = (mode == kNoTruncation)
                                ? Builtins::kToInteger
@@ -7020,9 +7072,9 @@ TNode<Number> CodeStubAssembler::ToInteger_Inline(
       [=] { return CAST(CallBuiltin(builtin, context, input)); });
 }
 
-TNode<Number> CodeStubAssembler::ToInteger(SloppyTNode<Context> context,
-                                           SloppyTNode<Object> input,
-                                           ToIntegerTruncationMode mode) {
+TobiNode<Number> CodeStubAssembler::ToInteger(SloppyTobiNode<Context> context,
+                                              SloppyTobiNode<Object> input,
+                                              ToIntegerTruncationMode mode) {
   // We might need to loop once for ToNumber conversion.
   TVARIABLE(Object, var_arg, input);
   Label loop(this, &var_arg), out(this);
@@ -7033,7 +7085,7 @@ TNode<Number> CodeStubAssembler::ToInteger(SloppyTNode<Context> context,
     Label return_zero(this, Label::kDeferred);
 
     // Load the current {arg} value.
-    TNode<Object> arg = var_arg.value();
+    TobiNode<Object> arg = var_arg.value();
 
     // Check if {arg} is a Smi.
     GotoIf(TaggedIsSmi(arg), &out);
@@ -7046,7 +7098,7 @@ TNode<Number> CodeStubAssembler::ToInteger(SloppyTNode<Context> context,
 
     BIND(&if_argisheapnumber);
     {
-      TNode<HeapNumber> arg_hn = CAST(arg);
+      TobiNode<HeapNumber> arg_hn = CAST(arg);
       // Load the floating-point value of {arg}.
       Node* arg_value = LoadHeapNumberValue(arg_hn);
 
@@ -7054,7 +7106,7 @@ TNode<Number> CodeStubAssembler::ToInteger(SloppyTNode<Context> context,
       GotoIfNot(Float64Equal(arg_value, arg_value), &return_zero);
 
       // Truncate {arg} towards zero.
-      TNode<Float64T> value = Float64Trunc(arg_value);
+      TobiNode<Float64T> value = Float64Trunc(arg_value);
 
       if (mode == kTruncateMinusZero) {
         // Truncate -0.0 to 0.
@@ -7085,23 +7137,25 @@ TNode<Number> CodeStubAssembler::ToInteger(SloppyTNode<Context> context,
   return CAST(var_arg.value());
 }
 
-TNode<Uint32T> CodeStubAssembler::DecodeWord32(SloppyTNode<Word32T> word32,
-                                               uint32_t shift, uint32_t mask) {
+TobiNode<Uint32T> CodeStubAssembler::DecodeWord32(
+    SloppyTobiNode<Word32T> word32, uint32_t shift, uint32_t mask) {
   return UncheckedCast<Uint32T>(Word32Shr(
       Word32And(word32, Int32Constant(mask)), static_cast<int>(shift)));
 }
 
-TNode<UintPtrT> CodeStubAssembler::DecodeWord(SloppyTNode<WordT> word,
-                                              uint32_t shift, uint32_t mask) {
+TobiNode<UintPtrT> CodeStubAssembler::DecodeWord(SloppyTobiNode<WordT> word,
+                                                 uint32_t shift,
+                                                 uint32_t mask) {
   return Unsigned(
       WordShr(WordAnd(word, IntPtrConstant(mask)), static_cast<int>(shift)));
 }
 
-TNode<WordT> CodeStubAssembler::UpdateWord(TNode<WordT> word,
-                                           TNode<WordT> value, uint32_t shift,
-                                           uint32_t mask) {
-  TNode<WordT> encoded_value = WordShl(value, static_cast<int>(shift));
-  TNode<IntPtrT> inverted_mask = IntPtrConstant(~static_cast<intptr_t>(mask));
+TobiNode<WordT> CodeStubAssembler::UpdateWord(TobiNode<WordT> word,
+                                              TobiNode<WordT> value,
+                                              uint32_t shift, uint32_t mask) {
+  TobiNode<WordT> encoded_value = WordShl(value, static_cast<int>(shift));
+  TobiNode<IntPtrT> inverted_mask =
+      IntPtrConstant(~static_cast<intptr_t>(mask));
   // Ensure the {value} fits fully in the mask.
   CSA_ASSERT(this, WordEqual(WordAnd(encoded_value, inverted_mask),
                              IntPtrConstant(0)));
@@ -7236,16 +7290,16 @@ void CodeStubAssembler::TryInternalizeString(
 }
 
 template <typename Dictionary>
-TNode<IntPtrT> CodeStubAssembler::EntryToIndex(TNode<IntPtrT> entry,
-                                               int field_index) {
-  TNode<IntPtrT> entry_index =
+TobiNode<IntPtrT> CodeStubAssembler::EntryToIndex(TobiNode<IntPtrT> entry,
+                                                  int field_index) {
+  TobiNode<IntPtrT> entry_index =
       IntPtrMul(entry, IntPtrConstant(Dictionary::kEntrySize));
   return IntPtrAdd(entry_index, IntPtrConstant(Dictionary::kElementsStartIndex +
                                                field_index));
 }
 
-TNode<Uint32T> CodeStubAssembler::LoadDetailsByKeyIndex(
-    TNode<DescriptorArray> container, TNode<IntPtrT> key_index) {
+TobiNode<Uint32T> CodeStubAssembler::LoadDetailsByKeyIndex(
+    TobiNode<DescriptorArray> container, TobiNode<IntPtrT> key_index) {
   const int kKeyToDetailsOffset =
       (DescriptorArray::kEntryDetailsIndex - DescriptorArray::kEntryKeyIndex) *
       kPointerSize;
@@ -7253,8 +7307,8 @@ TNode<Uint32T> CodeStubAssembler::LoadDetailsByKeyIndex(
       container, WeakFixedArray::kHeaderSize, key_index, kKeyToDetailsOffset));
 }
 
-TNode<Object> CodeStubAssembler::LoadValueByKeyIndex(
-    TNode<DescriptorArray> container, TNode<IntPtrT> key_index) {
+TobiNode<Object> CodeStubAssembler::LoadValueByKeyIndex(
+    TobiNode<DescriptorArray> container, TobiNode<IntPtrT> key_index) {
   const int kKeyToValueOffset =
       (DescriptorArray::kEntryValueIndex - DescriptorArray::kEntryKeyIndex) *
       kPointerSize;
@@ -7262,31 +7316,31 @@ TNode<Object> CodeStubAssembler::LoadValueByKeyIndex(
       LoadWeakFixedArrayElement(container, key_index, kKeyToValueOffset));
 }
 
-TNode<MaybeObject> CodeStubAssembler::LoadFieldTypeByKeyIndex(
-    TNode<DescriptorArray> container, TNode<IntPtrT> key_index) {
+TobiNode<MaybeObject> CodeStubAssembler::LoadFieldTypeByKeyIndex(
+    TobiNode<DescriptorArray> container, TobiNode<IntPtrT> key_index) {
   const int kKeyToValueOffset =
       (DescriptorArray::kEntryValueIndex - DescriptorArray::kEntryKeyIndex) *
       kPointerSize;
   return LoadWeakFixedArrayElement(container, key_index, kKeyToValueOffset);
 }
 
-template TNode<IntPtrT> CodeStubAssembler::EntryToIndex<NameDictionary>(
-    TNode<IntPtrT>, int);
-template TNode<IntPtrT> CodeStubAssembler::EntryToIndex<GlobalDictionary>(
-    TNode<IntPtrT>, int);
-template TNode<IntPtrT> CodeStubAssembler::EntryToIndex<NumberDictionary>(
-    TNode<IntPtrT>, int);
+template TobiNode<IntPtrT> CodeStubAssembler::EntryToIndex<NameDictionary>(
+    TobiNode<IntPtrT>, int);
+template TobiNode<IntPtrT> CodeStubAssembler::EntryToIndex<GlobalDictionary>(
+    TobiNode<IntPtrT>, int);
+template TobiNode<IntPtrT> CodeStubAssembler::EntryToIndex<NumberDictionary>(
+    TobiNode<IntPtrT>, int);
 
 // This must be kept in sync with HashTableBase::ComputeCapacity().
-TNode<IntPtrT> CodeStubAssembler::HashTableComputeCapacity(
-    TNode<IntPtrT> at_least_space_for) {
-  TNode<IntPtrT> capacity = IntPtrRoundUpToPowerOfTwo32(
+TobiNode<IntPtrT> CodeStubAssembler::HashTableComputeCapacity(
+    TobiNode<IntPtrT> at_least_space_for) {
+  TobiNode<IntPtrT> capacity = IntPtrRoundUpToPowerOfTwo32(
       IntPtrAdd(at_least_space_for, WordShr(at_least_space_for, 1)));
   return IntPtrMax(capacity, IntPtrConstant(HashTableBase::kMinCapacity));
 }
 
-TNode<IntPtrT> CodeStubAssembler::IntPtrMax(SloppyTNode<IntPtrT> left,
-                                            SloppyTNode<IntPtrT> right) {
+TobiNode<IntPtrT> CodeStubAssembler::IntPtrMax(SloppyTobiNode<IntPtrT> left,
+                                               SloppyTobiNode<IntPtrT> right) {
   intptr_t left_constant;
   intptr_t right_constant;
   if (ToIntPtrConstant(left, left_constant) &&
@@ -7297,8 +7351,8 @@ TNode<IntPtrT> CodeStubAssembler::IntPtrMax(SloppyTNode<IntPtrT> left,
                                  right);
 }
 
-TNode<IntPtrT> CodeStubAssembler::IntPtrMin(SloppyTNode<IntPtrT> left,
-                                            SloppyTNode<IntPtrT> right) {
+TobiNode<IntPtrT> CodeStubAssembler::IntPtrMin(SloppyTobiNode<IntPtrT> left,
+                                               SloppyTobiNode<IntPtrT> right) {
   intptr_t left_constant;
   intptr_t right_constant;
   if (ToIntPtrConstant(left, left_constant) &&
@@ -7310,24 +7364,24 @@ TNode<IntPtrT> CodeStubAssembler::IntPtrMin(SloppyTNode<IntPtrT> left,
 }
 
 template <>
-TNode<HeapObject> CodeStubAssembler::LoadName<NameDictionary>(
-    TNode<HeapObject> key) {
+TobiNode<HeapObject> CodeStubAssembler::LoadName<NameDictionary>(
+    TobiNode<HeapObject> key) {
   CSA_ASSERT(this, Word32Or(IsTheHole(key), IsName(key)));
   return key;
 }
 
 template <>
-TNode<HeapObject> CodeStubAssembler::LoadName<GlobalDictionary>(
-    TNode<HeapObject> key) {
-  TNode<PropertyCell> property_cell = CAST(key);
+TobiNode<HeapObject> CodeStubAssembler::LoadName<GlobalDictionary>(
+    TobiNode<HeapObject> key) {
+  TobiNode<PropertyCell> property_cell = CAST(key);
   return CAST(LoadObjectField(property_cell, PropertyCell::kNameOffset));
 }
 
 template <typename Dictionary>
 void CodeStubAssembler::NameDictionaryLookup(
-    TNode<Dictionary> dictionary, TNode<Name> unique_name, Label* if_found,
-    TVariable<IntPtrT>* var_name_index, Label* if_not_found, int inlined_probes,
-    LookupMode mode) {
+    TobiNode<Dictionary> dictionary, TobiNode<Name> unique_name,
+    Label* if_found, TVariable<IntPtrT>* var_name_index, Label* if_not_found,
+    int inlined_probes, LookupMode mode) {
   static_assert(std::is_same<Dictionary, NameDictionary>::value ||
                     std::is_same<Dictionary, GlobalDictionary>::value,
                 "Unexpected NameDictionary");
@@ -7336,20 +7390,21 @@ void CodeStubAssembler::NameDictionaryLookup(
                  inlined_probes == 0 && if_found == nullptr);
   Comment("NameDictionaryLookup");
 
-  TNode<IntPtrT> capacity = SmiUntag(GetCapacity<Dictionary>(dictionary));
-  TNode<WordT> mask = IntPtrSub(capacity, IntPtrConstant(1));
-  TNode<WordT> hash = ChangeUint32ToWord(LoadNameHash(unique_name));
+  TobiNode<IntPtrT> capacity = SmiUntag(GetCapacity<Dictionary>(dictionary));
+  TobiNode<WordT> mask = IntPtrSub(capacity, IntPtrConstant(1));
+  TobiNode<WordT> hash = ChangeUint32ToWord(LoadNameHash(unique_name));
 
   // See Dictionary::FirstProbe().
-  TNode<IntPtrT> count = IntPtrConstant(0);
-  TNode<IntPtrT> entry = Signed(WordAnd(hash, mask));
+  TobiNode<IntPtrT> count = IntPtrConstant(0);
+  TobiNode<IntPtrT> entry = Signed(WordAnd(hash, mask));
   Node* undefined = UndefinedConstant();
 
   for (int i = 0; i < inlined_probes; i++) {
-    TNode<IntPtrT> index = EntryToIndex<Dictionary>(entry);
+    TobiNode<IntPtrT> index = EntryToIndex<Dictionary>(entry);
     *var_name_index = index;
 
-    TNode<HeapObject> current = CAST(LoadFixedArrayElement(dictionary, index));
+    TobiNode<HeapObject> current =
+        CAST(LoadFixedArrayElement(dictionary, index));
     GotoIf(WordEqual(current, undefined), if_not_found);
     current = LoadName<Dictionary>(current);
     GotoIf(WordEqual(current, unique_name), if_found);
@@ -7370,12 +7425,13 @@ void CodeStubAssembler::NameDictionaryLookup(
   Goto(&loop);
   BIND(&loop);
   {
-    TNode<IntPtrT> entry = var_entry.value();
+    TobiNode<IntPtrT> entry = var_entry.value();
 
-    TNode<IntPtrT> index = EntryToIndex<Dictionary>(entry);
+    TobiNode<IntPtrT> index = EntryToIndex<Dictionary>(entry);
     *var_name_index = index;
 
-    TNode<HeapObject> current = CAST(LoadFixedArrayElement(dictionary, index));
+    TobiNode<HeapObject> current =
+        CAST(LoadFixedArrayElement(dictionary, index));
     GotoIf(WordEqual(current, undefined), if_not_found);
     if (mode == kFindExisting) {
       current = LoadName<Dictionary>(current);
@@ -7396,11 +7452,11 @@ void CodeStubAssembler::NameDictionaryLookup(
 
 // Instantiate template methods to workaround GCC compilation issue.
 template void CodeStubAssembler::NameDictionaryLookup<NameDictionary>(
-    TNode<NameDictionary>, TNode<Name>, Label*, TVariable<IntPtrT>*, Label*,
-    int, LookupMode);
+    TobiNode<NameDictionary>, TobiNode<Name>, Label*, TVariable<IntPtrT>*,
+    Label*, int, LookupMode);
 template void CodeStubAssembler::NameDictionaryLookup<GlobalDictionary>(
-    TNode<GlobalDictionary>, TNode<Name>, Label*, TVariable<IntPtrT>*, Label*,
-    int, LookupMode);
+    TobiNode<GlobalDictionary>, TobiNode<Name>, Label*, TVariable<IntPtrT>*,
+    Label*, int, LookupMode);
 
 Node* CodeStubAssembler::ComputeIntegerHash(Node* key) {
   return ComputeIntegerHash(key, IntPtrConstant(kZeroHashSeed));
@@ -7421,23 +7477,24 @@ Node* CodeStubAssembler::ComputeIntegerHash(Node* key, Node* seed) {
 }
 
 void CodeStubAssembler::NumberDictionaryLookup(
-    TNode<NumberDictionary> dictionary, TNode<IntPtrT> intptr_index,
+    TobiNode<NumberDictionary> dictionary, TobiNode<IntPtrT> intptr_index,
     Label* if_found, TVariable<IntPtrT>* var_entry, Label* if_not_found) {
   CSA_ASSERT(this, IsNumberDictionary(dictionary));
   DCHECK_EQ(MachineType::PointerRepresentation(), var_entry->rep());
   Comment("NumberDictionaryLookup");
 
-  TNode<IntPtrT> capacity = SmiUntag(GetCapacity<NumberDictionary>(dictionary));
-  TNode<WordT> mask = IntPtrSub(capacity, IntPtrConstant(1));
+  TobiNode<IntPtrT> capacity =
+      SmiUntag(GetCapacity<NumberDictionary>(dictionary));
+  TobiNode<WordT> mask = IntPtrSub(capacity, IntPtrConstant(1));
 
-  TNode<Int32T> int32_seed = HashSeed();
-  TNode<WordT> hash =
+  TobiNode<Int32T> int32_seed = HashSeed();
+  TobiNode<WordT> hash =
       ChangeUint32ToWord(ComputeIntegerHash(intptr_index, int32_seed));
   Node* key_as_float64 = RoundIntPtrToFloat64(intptr_index);
 
   // See Dictionary::FirstProbe().
-  TNode<IntPtrT> count = IntPtrConstant(0);
-  TNode<IntPtrT> entry = Signed(WordAnd(hash, mask));
+  TobiNode<IntPtrT> count = IntPtrConstant(0);
+  TobiNode<IntPtrT> entry = Signed(WordAnd(hash, mask));
 
   Node* undefined = UndefinedConstant();
   Node* the_hole = TheHoleConstant();
@@ -7449,9 +7506,9 @@ void CodeStubAssembler::NumberDictionaryLookup(
   Goto(&loop);
   BIND(&loop);
   {
-    TNode<IntPtrT> entry = var_entry->value();
+    TobiNode<IntPtrT> entry = var_entry->value();
 
-    TNode<IntPtrT> index = EntryToIndex<NumberDictionary>(entry);
+    TobiNode<IntPtrT> index = EntryToIndex<NumberDictionary>(entry);
     Node* current = LoadFixedArrayElement(dictionary, index);
     GotoIf(WordEqual(current, undefined), if_not_found);
     Label next_probe(this);
@@ -7483,8 +7540,8 @@ void CodeStubAssembler::NumberDictionaryLookup(
   }
 }
 
-TNode<Object> CodeStubAssembler::BasicLoadNumberDictionaryElement(
-    TNode<NumberDictionary> dictionary, TNode<IntPtrT> intptr_index,
+TobiNode<Object> CodeStubAssembler::BasicLoadNumberDictionaryElement(
+    TobiNode<NumberDictionary> dictionary, TobiNode<IntPtrT> intptr_index,
     Label* not_data, Label* if_hole) {
   TVARIABLE(IntPtrT, var_entry);
   Label if_found(this);
@@ -7493,10 +7550,10 @@ TNode<Object> CodeStubAssembler::BasicLoadNumberDictionaryElement(
   BIND(&if_found);
 
   // Check that the value is a data property.
-  TNode<IntPtrT> index = EntryToIndex<NumberDictionary>(var_entry.value());
-  TNode<Uint32T> details =
+  TobiNode<IntPtrT> index = EntryToIndex<NumberDictionary>(var_entry.value());
+  TobiNode<Uint32T> details =
       LoadDetailsByKeyIndex<NumberDictionary>(dictionary, index);
-  TNode<Uint32T> kind = DecodeWord32<PropertyDetails::KindField>(details);
+  TobiNode<Uint32T> kind = DecodeWord32<PropertyDetails::KindField>(details);
   // TODO(jkummerow): Support accessors without missing?
   GotoIfNot(Word32Equal(kind, Int32Constant(kData)), not_data);
   // Finally, load the value.
@@ -7504,8 +7561,8 @@ TNode<Object> CodeStubAssembler::BasicLoadNumberDictionaryElement(
 }
 
 void CodeStubAssembler::BasicStoreNumberDictionaryElement(
-    TNode<NumberDictionary> dictionary, TNode<IntPtrT> intptr_index,
-    TNode<Object> value, Label* not_data, Label* if_hole, Label* read_only) {
+    TobiNode<NumberDictionary> dictionary, TobiNode<IntPtrT> intptr_index,
+    TobiNode<Object> value, Label* not_data, Label* if_hole, Label* read_only) {
   TVARIABLE(IntPtrT, var_entry);
   Label if_found(this);
   NumberDictionaryLookup(dictionary, intptr_index, &if_found, &var_entry,
@@ -7513,10 +7570,10 @@ void CodeStubAssembler::BasicStoreNumberDictionaryElement(
   BIND(&if_found);
 
   // Check that the value is a data property.
-  TNode<IntPtrT> index = EntryToIndex<NumberDictionary>(var_entry.value());
-  TNode<Uint32T> details =
+  TobiNode<IntPtrT> index = EntryToIndex<NumberDictionary>(var_entry.value());
+  TobiNode<Uint32T> details =
       LoadDetailsByKeyIndex<NumberDictionary>(dictionary, index);
-  TNode<Uint32T> kind = DecodeWord32<PropertyDetails::KindField>(details);
+  TobiNode<Uint32T> kind = DecodeWord32<PropertyDetails::KindField>(details);
   // TODO(jkummerow): Support accessors without missing?
   GotoIfNot(Word32Equal(kind, Int32Constant(kData)), not_data);
 
@@ -7529,15 +7586,15 @@ void CodeStubAssembler::BasicStoreNumberDictionaryElement(
 }
 
 template <class Dictionary>
-void CodeStubAssembler::FindInsertionEntry(TNode<Dictionary> dictionary,
-                                           TNode<Name> key,
+void CodeStubAssembler::FindInsertionEntry(TobiNode<Dictionary> dictionary,
+                                           TobiNode<Name> key,
                                            TVariable<IntPtrT>* var_key_index) {
   UNREACHABLE();
 }
 
 template <>
 void CodeStubAssembler::FindInsertionEntry<NameDictionary>(
-    TNode<NameDictionary> dictionary, TNode<Name> key,
+    TobiNode<NameDictionary> dictionary, TobiNode<Name> key,
     TVariable<IntPtrT>* var_key_index) {
   Label done(this);
   NameDictionaryLookup<NameDictionary>(dictionary, key, nullptr, var_key_index,
@@ -7546,17 +7603,17 @@ void CodeStubAssembler::FindInsertionEntry<NameDictionary>(
 }
 
 template <class Dictionary>
-void CodeStubAssembler::InsertEntry(TNode<Dictionary> dictionary,
-                                    TNode<Name> key, TNode<Object> value,
-                                    TNode<IntPtrT> index,
-                                    TNode<Smi> enum_index) {
+void CodeStubAssembler::InsertEntry(TobiNode<Dictionary> dictionary,
+                                    TobiNode<Name> key, TobiNode<Object> value,
+                                    TobiNode<IntPtrT> index,
+                                    TobiNode<Smi> enum_index) {
   UNREACHABLE();  // Use specializations instead.
 }
 
 template <>
 void CodeStubAssembler::InsertEntry<NameDictionary>(
-    TNode<NameDictionary> dictionary, TNode<Name> name, TNode<Object> value,
-    TNode<IntPtrT> index, TNode<Smi> enum_index) {
+    TobiNode<NameDictionary> dictionary, TobiNode<Name> name,
+    TobiNode<Object> value, TobiNode<IntPtrT> index, TobiNode<Smi> enum_index) {
   // Store name and value.
   StoreFixedArrayElement(dictionary, index, name);
   StoreValueByKeyIndex<NameDictionary>(dictionary, index, value);
@@ -7572,7 +7629,7 @@ void CodeStubAssembler::InsertEntry<NameDictionary>(
   // Private names must be marked non-enumerable.
   Label not_private(this, &var_details);
   GotoIfNot(IsPrivateSymbol(name), &not_private);
-  TNode<Smi> dont_enum =
+  TobiNode<Smi> dont_enum =
       SmiShl(SmiConstant(DONT_ENUM), PropertyDetails::AttributesField::kShift);
   var_details = SmiOr(var_details.value(), dont_enum);
   Goto(&not_private);
@@ -7585,32 +7642,33 @@ void CodeStubAssembler::InsertEntry<NameDictionary>(
 
 template <>
 void CodeStubAssembler::InsertEntry<GlobalDictionary>(
-    TNode<GlobalDictionary> dictionary, TNode<Name> key, TNode<Object> value,
-    TNode<IntPtrT> index, TNode<Smi> enum_index) {
+    TobiNode<GlobalDictionary> dictionary, TobiNode<Name> key,
+    TobiNode<Object> value, TobiNode<IntPtrT> index, TobiNode<Smi> enum_index) {
   UNIMPLEMENTED();
 }
 
 template <class Dictionary>
-void CodeStubAssembler::Add(TNode<Dictionary> dictionary, TNode<Name> key,
-                            TNode<Object> value, Label* bailout) {
+void CodeStubAssembler::Add(TobiNode<Dictionary> dictionary, TobiNode<Name> key,
+                            TobiNode<Object> value, Label* bailout) {
   CSA_ASSERT(this, Word32BinaryNot(IsEmptyPropertyDictionary(dictionary)));
-  TNode<Smi> capacity = GetCapacity<Dictionary>(dictionary);
-  TNode<Smi> nof = GetNumberOfElements<Dictionary>(dictionary);
-  TNode<Smi> new_nof = SmiAdd(nof, SmiConstant(1));
+  TobiNode<Smi> capacity = GetCapacity<Dictionary>(dictionary);
+  TobiNode<Smi> nof = GetNumberOfElements<Dictionary>(dictionary);
+  TobiNode<Smi> new_nof = SmiAdd(nof, SmiConstant(1));
   // Require 33% to still be free after adding additional_elements.
   // Computing "x + (x >> 1)" on a Smi x does not return a valid Smi!
   // But that's OK here because it's only used for a comparison.
-  TNode<Smi> required_capacity_pseudo_smi = SmiAdd(new_nof, SmiShr(new_nof, 1));
+  TobiNode<Smi> required_capacity_pseudo_smi =
+      SmiAdd(new_nof, SmiShr(new_nof, 1));
   GotoIf(SmiBelow(capacity, required_capacity_pseudo_smi), bailout);
   // Require rehashing if more than 50% of free elements are deleted elements.
-  TNode<Smi> deleted = GetNumberOfDeletedElements<Dictionary>(dictionary);
+  TobiNode<Smi> deleted = GetNumberOfDeletedElements<Dictionary>(dictionary);
   CSA_ASSERT(this, SmiAbove(capacity, new_nof));
-  TNode<Smi> half_of_free_elements = SmiShr(SmiSub(capacity, new_nof), 1);
+  TobiNode<Smi> half_of_free_elements = SmiShr(SmiSub(capacity, new_nof), 1);
   GotoIf(SmiAbove(deleted, half_of_free_elements), bailout);
 
-  TNode<Smi> enum_index = GetNextEnumerationIndex<Dictionary>(dictionary);
-  TNode<Smi> new_enum_index = SmiAdd(enum_index, SmiConstant(1));
-  TNode<Smi> max_enum_index =
+  TobiNode<Smi> enum_index = GetNextEnumerationIndex<Dictionary>(dictionary);
+  TobiNode<Smi> new_enum_index = SmiAdd(enum_index, SmiConstant(1));
+  TobiNode<Smi> max_enum_index =
       SmiConstant(PropertyDetails::DictionaryStorageField::kMax);
   GotoIf(SmiAbove(new_enum_index, max_enum_index), bailout);
 
@@ -7626,14 +7684,14 @@ void CodeStubAssembler::Add(TNode<Dictionary> dictionary, TNode<Name> key,
                           enum_index);
 }
 
-template void CodeStubAssembler::Add<NameDictionary>(TNode<NameDictionary>,
-                                                     TNode<Name>, TNode<Object>,
-                                                     Label*);
+template void CodeStubAssembler::Add<NameDictionary>(TobiNode<NameDictionary>,
+                                                     TobiNode<Name>,
+                                                     TobiNode<Object>, Label*);
 
 template <typename Array>
-void CodeStubAssembler::LookupLinear(TNode<Name> unique_name,
-                                     TNode<Array> array,
-                                     TNode<Uint32T> number_of_valid_entries,
+void CodeStubAssembler::LookupLinear(TobiNode<Name> unique_name,
+                                     TobiNode<Array> array,
+                                     TobiNode<Uint32T> number_of_valid_entries,
                                      Label* if_found,
                                      TVariable<IntPtrT>* var_name_index,
                                      Label* if_not_found) {
@@ -7641,17 +7699,17 @@ void CodeStubAssembler::LookupLinear(TNode<Name> unique_name,
                     std::is_base_of<WeakFixedArray, Array>::value,
                 "T must be a descendant of FixedArray or a WeakFixedArray");
   Comment("LookupLinear");
-  TNode<IntPtrT> first_inclusive = IntPtrConstant(Array::ToKeyIndex(0));
-  TNode<IntPtrT> factor = IntPtrConstant(Array::kEntrySize);
-  TNode<IntPtrT> last_exclusive = IntPtrAdd(
+  TobiNode<IntPtrT> first_inclusive = IntPtrConstant(Array::ToKeyIndex(0));
+  TobiNode<IntPtrT> factor = IntPtrConstant(Array::kEntrySize);
+  TobiNode<IntPtrT> last_exclusive = IntPtrAdd(
       first_inclusive,
       IntPtrMul(ChangeInt32ToIntPtr(number_of_valid_entries), factor));
 
   BuildFastLoop(last_exclusive, first_inclusive,
-                [=](SloppyTNode<IntPtrT> name_index) {
-                  TNode<MaybeObject> element =
+                [=](SloppyTobiNode<IntPtrT> name_index) {
+                  TobiNode<MaybeObject> element =
                       LoadArrayElement(array, Array::kHeaderSize, name_index);
-                  TNode<Name> candidate_name = CAST(element);
+                  TobiNode<Name> candidate_name = CAST(element);
                   *var_name_index = name_index;
                   GotoIf(WordEqual(candidate_name, unique_name), if_found);
                 },
@@ -7660,17 +7718,17 @@ void CodeStubAssembler::LookupLinear(TNode<Name> unique_name,
 }
 
 template <>
-TNode<Uint32T> CodeStubAssembler::NumberOfEntries<DescriptorArray>(
-    TNode<DescriptorArray> descriptors) {
+TobiNode<Uint32T> CodeStubAssembler::NumberOfEntries<DescriptorArray>(
+    TobiNode<DescriptorArray> descriptors) {
   return Unsigned(LoadAndUntagToWord32ArrayElement(
       descriptors, WeakFixedArray::kHeaderSize,
       IntPtrConstant(DescriptorArray::kDescriptorLengthIndex)));
 }
 
 template <>
-TNode<Uint32T> CodeStubAssembler::NumberOfEntries<TransitionArray>(
-    TNode<TransitionArray> transitions) {
-  TNode<IntPtrT> length = LoadAndUntagWeakFixedArrayLength(transitions);
+TobiNode<Uint32T> CodeStubAssembler::NumberOfEntries<TransitionArray>(
+    TobiNode<TransitionArray> transitions) {
+  TobiNode<IntPtrT> length = LoadAndUntagWeakFixedArrayLength(transitions);
   return Select<Uint32T>(
       UintPtrLessThan(length, IntPtrConstant(TransitionArray::kFirstIndex)),
       [=] { return Unsigned(Int32Constant(0)); },
@@ -7682,58 +7740,61 @@ TNode<Uint32T> CodeStubAssembler::NumberOfEntries<TransitionArray>(
 }
 
 template <typename Array>
-TNode<IntPtrT> CodeStubAssembler::EntryIndexToIndex(
-    TNode<Uint32T> entry_index) {
-  TNode<Int32T> entry_size = Int32Constant(Array::kEntrySize);
-  TNode<Word32T> index = Int32Mul(entry_index, entry_size);
+TobiNode<IntPtrT> CodeStubAssembler::EntryIndexToIndex(
+    TobiNode<Uint32T> entry_index) {
+  TobiNode<Int32T> entry_size = Int32Constant(Array::kEntrySize);
+  TobiNode<Word32T> index = Int32Mul(entry_index, entry_size);
   return ChangeInt32ToIntPtr(index);
 }
 
 template <typename Array>
-TNode<IntPtrT> CodeStubAssembler::ToKeyIndex(TNode<Uint32T> entry_index) {
+TobiNode<IntPtrT> CodeStubAssembler::ToKeyIndex(TobiNode<Uint32T> entry_index) {
   return IntPtrAdd(IntPtrConstant(Array::ToKeyIndex(0)),
                    EntryIndexToIndex<Array>(entry_index));
 }
 
-template TNode<IntPtrT> CodeStubAssembler::ToKeyIndex<DescriptorArray>(
-    TNode<Uint32T>);
-template TNode<IntPtrT> CodeStubAssembler::ToKeyIndex<TransitionArray>(
-    TNode<Uint32T>);
+template TobiNode<IntPtrT> CodeStubAssembler::ToKeyIndex<DescriptorArray>(
+    TobiNode<Uint32T>);
+template TobiNode<IntPtrT> CodeStubAssembler::ToKeyIndex<TransitionArray>(
+    TobiNode<Uint32T>);
 
 template <>
-TNode<Uint32T> CodeStubAssembler::GetSortedKeyIndex<DescriptorArray>(
-    TNode<DescriptorArray> descriptors, TNode<Uint32T> descriptor_number) {
-  TNode<Uint32T> details =
+TobiNode<Uint32T> CodeStubAssembler::GetSortedKeyIndex<DescriptorArray>(
+    TobiNode<DescriptorArray> descriptors,
+    TobiNode<Uint32T> descriptor_number) {
+  TobiNode<Uint32T> details =
       DescriptorArrayGetDetails(descriptors, descriptor_number);
   return DecodeWord32<PropertyDetails::DescriptorPointer>(details);
 }
 
 template <>
-TNode<Uint32T> CodeStubAssembler::GetSortedKeyIndex<TransitionArray>(
-    TNode<TransitionArray> transitions, TNode<Uint32T> transition_number) {
+TobiNode<Uint32T> CodeStubAssembler::GetSortedKeyIndex<TransitionArray>(
+    TobiNode<TransitionArray> transitions,
+    TobiNode<Uint32T> transition_number) {
   return transition_number;
 }
 
 template <typename Array>
-TNode<Name> CodeStubAssembler::GetKey(TNode<Array> array,
-                                      TNode<Uint32T> entry_index) {
+TobiNode<Name> CodeStubAssembler::GetKey(TobiNode<Array> array,
+                                         TobiNode<Uint32T> entry_index) {
   static_assert(std::is_base_of<FixedArray, Array>::value ||
                     std::is_base_of<WeakFixedArray, Array>::value,
                 "T must be a descendant of FixedArray or a TransitionArray");
   const int key_offset = Array::ToKeyIndex(0) * kPointerSize;
-  TNode<MaybeObject> element =
+  TobiNode<MaybeObject> element =
       LoadArrayElement(array, Array::kHeaderSize,
                        EntryIndexToIndex<Array>(entry_index), key_offset);
   return CAST(element);
 }
 
-template TNode<Name> CodeStubAssembler::GetKey<DescriptorArray>(
-    TNode<DescriptorArray>, TNode<Uint32T>);
-template TNode<Name> CodeStubAssembler::GetKey<TransitionArray>(
-    TNode<TransitionArray>, TNode<Uint32T>);
+template TobiNode<Name> CodeStubAssembler::GetKey<DescriptorArray>(
+    TobiNode<DescriptorArray>, TobiNode<Uint32T>);
+template TobiNode<Name> CodeStubAssembler::GetKey<TransitionArray>(
+    TobiNode<TransitionArray>, TobiNode<Uint32T>);
 
-TNode<Uint32T> CodeStubAssembler::DescriptorArrayGetDetails(
-    TNode<DescriptorArray> descriptors, TNode<Uint32T> descriptor_number) {
+TobiNode<Uint32T> CodeStubAssembler::DescriptorArrayGetDetails(
+    TobiNode<DescriptorArray> descriptors,
+    TobiNode<Uint32T> descriptor_number) {
   const int details_offset = DescriptorArray::ToDetailsIndex(0) * kPointerSize;
   return Unsigned(LoadAndUntagToWord32ArrayElement(
       descriptors, WeakFixedArray::kHeaderSize,
@@ -7741,18 +7802,18 @@ TNode<Uint32T> CodeStubAssembler::DescriptorArrayGetDetails(
 }
 
 template <typename Array>
-void CodeStubAssembler::LookupBinary(TNode<Name> unique_name,
-                                     TNode<Array> array,
-                                     TNode<Uint32T> number_of_valid_entries,
+void CodeStubAssembler::LookupBinary(TobiNode<Name> unique_name,
+                                     TobiNode<Array> array,
+                                     TobiNode<Uint32T> number_of_valid_entries,
                                      Label* if_found,
                                      TVariable<IntPtrT>* var_name_index,
                                      Label* if_not_found) {
   Comment("LookupBinary");
   TVARIABLE(Uint32T, var_low, Unsigned(Int32Constant(0)));
-  TNode<Uint32T> limit =
+  TobiNode<Uint32T> limit =
       Unsigned(Int32Sub(NumberOfEntries<Array>(array), Int32Constant(1)));
   TVARIABLE(Uint32T, var_high, limit);
-  TNode<Uint32T> hash = LoadNameHashField(unique_name);
+  TobiNode<Uint32T> hash = LoadNameHashField(unique_name);
   CSA_ASSERT(this, Word32NotEqual(hash, Int32Constant(0)));
 
   // Assume non-empty array.
@@ -7763,14 +7824,14 @@ void CodeStubAssembler::LookupBinary(TNode<Name> unique_name,
   BIND(&binary_loop);
   {
     // mid = low + (high - low) / 2 (to avoid overflow in "(low + high) / 2").
-    TNode<Uint32T> mid = Unsigned(
+    TobiNode<Uint32T> mid = Unsigned(
         Int32Add(var_low.value(),
                  Word32Shr(Int32Sub(var_high.value(), var_low.value()), 1)));
     // mid_name = array->GetSortedKey(mid).
-    TNode<Uint32T> sorted_key_index = GetSortedKeyIndex<Array>(array, mid);
-    TNode<Name> mid_name = GetKey<Array>(array, sorted_key_index);
+    TobiNode<Uint32T> sorted_key_index = GetSortedKeyIndex<Array>(array, mid);
+    TobiNode<Name> mid_name = GetKey<Array>(array, sorted_key_index);
 
-    TNode<Uint32T> mid_hash = LoadNameHashField(mid_name);
+    TobiNode<Uint32T> mid_hash = LoadNameHashField(mid_name);
 
     Label mid_greater(this), mid_less(this), merge(this);
     Branch(Uint32GreaterThanOrEqual(mid_hash, hash), &mid_greater, &mid_less);
@@ -7794,10 +7855,10 @@ void CodeStubAssembler::LookupBinary(TNode<Name> unique_name,
   {
     GotoIf(Int32GreaterThan(var_low.value(), limit), if_not_found);
 
-    TNode<Uint32T> sort_index =
+    TobiNode<Uint32T> sort_index =
         GetSortedKeyIndex<Array>(array, var_low.value());
-    TNode<Name> current_name = GetKey<Array>(array, sort_index);
-    TNode<Uint32T> current_hash = LoadNameHashField(current_name);
+    TobiNode<Name> current_name = GetKey<Array>(array, sort_index);
+    TobiNode<Uint32T> current_hash = LoadNameHashField(current_name);
     GotoIf(Word32NotEqual(current_hash, hash), if_not_found);
     Label next(this);
     GotoIf(WordNotEqual(current_name, unique_name), &next);
@@ -7813,20 +7874,21 @@ void CodeStubAssembler::LookupBinary(TNode<Name> unique_name,
 }
 
 void CodeStubAssembler::DescriptorArrayForEach(
-    VariableList& variable_list, TNode<Uint32T> start_descriptor,
-    TNode<Uint32T> end_descriptor, const ForEachDescriptorBodyFunction& body) {
-  TNode<IntPtrT> start_index =
+    VariableList& variable_list, TobiNode<Uint32T> start_descriptor,
+    TobiNode<Uint32T> end_descriptor,
+    const ForEachDescriptorBodyFunction& body) {
+  TobiNode<IntPtrT> start_index =
       IntPtrAdd(IntPtrConstant(DescriptorArray::ToKeyIndex(0)),
                 EntryIndexToIndex<DescriptorArray>(start_descriptor));
 
-  TNode<IntPtrT> end_index =
+  TobiNode<IntPtrT> end_index =
       IntPtrAdd(IntPtrConstant(DescriptorArray::ToKeyIndex(0)),
                 EntryIndexToIndex<DescriptorArray>(end_descriptor));
 
   BuildFastLoop(variable_list, start_index, end_index,
                 [=](Node* index) {
-                  TNode<UintPtrT> descriptor_key_index =
-                      TNode<UintPtrT>::UncheckedCast(index);
+                  TobiNode<UintPtrT> descriptor_key_index =
+                      TobiNode<UintPtrT>::UncheckedCast(index);
                   body(descriptor_key_index);
                 },
                 DescriptorArray::kEntrySize, INTPTR_PARAMETERS,
@@ -7834,28 +7896,32 @@ void CodeStubAssembler::DescriptorArrayForEach(
 }
 
 void CodeStubAssembler::DescriptorLookup(
-    SloppyTNode<Name> unique_name, SloppyTNode<DescriptorArray> descriptors,
-    SloppyTNode<Uint32T> bitfield3, Label* if_found,
+    SloppyTobiNode<Name> unique_name,
+    SloppyTobiNode<DescriptorArray> descriptors,
+    SloppyTobiNode<Uint32T> bitfield3, Label* if_found,
     TVariable<IntPtrT>* var_name_index, Label* if_not_found) {
   Comment("DescriptorArrayLookup");
-  TNode<Uint32T> nof = DecodeWord32<Map::NumberOfOwnDescriptorsBits>(bitfield3);
+  TobiNode<Uint32T> nof =
+      DecodeWord32<Map::NumberOfOwnDescriptorsBits>(bitfield3);
   Lookup<DescriptorArray>(unique_name, descriptors, nof, if_found,
                           var_name_index, if_not_found);
 }
 
 void CodeStubAssembler::TransitionLookup(
-    SloppyTNode<Name> unique_name, SloppyTNode<TransitionArray> transitions,
-    Label* if_found, TVariable<IntPtrT>* var_name_index, Label* if_not_found) {
+    SloppyTobiNode<Name> unique_name,
+    SloppyTobiNode<TransitionArray> transitions, Label* if_found,
+    TVariable<IntPtrT>* var_name_index, Label* if_not_found) {
   Comment("TransitionArrayLookup");
-  TNode<Uint32T> number_of_valid_transitions =
+  TobiNode<Uint32T> number_of_valid_transitions =
       NumberOfEntries<TransitionArray>(transitions);
   Lookup<TransitionArray>(unique_name, transitions, number_of_valid_transitions,
                           if_found, var_name_index, if_not_found);
 }
 
 template <typename Array>
-void CodeStubAssembler::Lookup(TNode<Name> unique_name, TNode<Array> array,
-                               TNode<Uint32T> number_of_valid_entries,
+void CodeStubAssembler::Lookup(TobiNode<Name> unique_name,
+                               TobiNode<Array> array,
+                               TobiNode<Uint32T> number_of_valid_entries,
                                Label* if_found,
                                TVariable<IntPtrT>* var_name_index,
                                Label* if_not_found) {
@@ -7881,7 +7947,7 @@ void CodeStubAssembler::Lookup(TNode<Name> unique_name, TNode<Array> array,
   }
 }
 
-TNode<BoolT> CodeStubAssembler::IsSimpleObjectMap(TNode<Map> map) {
+TobiNode<BoolT> CodeStubAssembler::IsSimpleObjectMap(TobiNode<Map> map) {
   uint32_t mask =
       Map::HasNamedInterceptorBit::kMask | Map::IsAccessCheckNeededBit::kMask;
   // !IsSpecialReceiverType && !IsNamedInterceptor && !IsAccessCheckNeeded
@@ -7892,19 +7958,19 @@ TNode<BoolT> CodeStubAssembler::IsSimpleObjectMap(TNode<Map> map) {
 }
 
 void CodeStubAssembler::TryLookupPropertyInSimpleObject(
-    TNode<JSObject> object, TNode<Map> map, TNode<Name> unique_name,
+    TobiNode<JSObject> object, TobiNode<Map> map, TobiNode<Name> unique_name,
     Label* if_found_fast, Label* if_found_dict,
     TVariable<HeapObject>* var_meta_storage, TVariable<IntPtrT>* var_name_index,
     Label* if_not_found) {
   CSA_ASSERT(this, IsSimpleObjectMap(map));
 
-  TNode<Uint32T> bit_field3 = LoadMapBitField3(map);
+  TobiNode<Uint32T> bit_field3 = LoadMapBitField3(map);
   Label if_isfastmap(this), if_isslowmap(this);
   Branch(IsSetWord32<Map::IsDictionaryMapBit>(bit_field3), &if_isslowmap,
          &if_isfastmap);
   BIND(&if_isfastmap);
   {
-    TNode<DescriptorArray> descriptors = LoadMapDescriptors(map);
+    TobiNode<DescriptorArray> descriptors = LoadMapDescriptors(map);
     *var_meta_storage = descriptors;
 
     DescriptorLookup(unique_name, descriptors, bit_field3, if_found_fast,
@@ -7912,7 +7978,7 @@ void CodeStubAssembler::TryLookupPropertyInSimpleObject(
   }
   BIND(&if_isslowmap);
   {
-    TNode<NameDictionary> dictionary = CAST(LoadSlowProperties(object));
+    TobiNode<NameDictionary> dictionary = CAST(LoadSlowProperties(object));
     *var_meta_storage = dictionary;
 
     NameDictionaryLookup<NameDictionary>(dictionary, unique_name, if_found_dict,
@@ -7921,8 +7987,8 @@ void CodeStubAssembler::TryLookupPropertyInSimpleObject(
 }
 
 void CodeStubAssembler::TryLookupProperty(
-    SloppyTNode<JSObject> object, SloppyTNode<Map> map,
-    SloppyTNode<Int32T> instance_type, SloppyTNode<Name> unique_name,
+    SloppyTobiNode<JSObject> object, SloppyTobiNode<Map> map,
+    SloppyTobiNode<Int32T> instance_type, SloppyTobiNode<Name> unique_name,
     Label* if_found_fast, Label* if_found_dict, Label* if_found_global,
     TVariable<HeapObject>* var_meta_storage, TVariable<IntPtrT>* var_name_index,
     Label* if_not_found, Label* if_bailout) {
@@ -7940,12 +8006,12 @@ void CodeStubAssembler::TryLookupProperty(
               if_bailout);
 
     // Handle interceptors and access checks in runtime.
-    TNode<Int32T> bit_field = LoadMapBitField(map);
+    TobiNode<Int32T> bit_field = LoadMapBitField(map);
     int mask =
         Map::HasNamedInterceptorBit::kMask | Map::IsAccessCheckNeededBit::kMask;
     GotoIf(IsSetWord32(bit_field, mask), if_bailout);
 
-    TNode<GlobalDictionary> dictionary = CAST(LoadSlowProperties(object));
+    TobiNode<GlobalDictionary> dictionary = CAST(LoadSlowProperties(object));
     *var_meta_storage = dictionary;
 
     NameDictionaryLookup<GlobalDictionary>(
@@ -7991,7 +8057,7 @@ Node* CodeStubAssembler::GetMethod(Node* context, Node* object,
 }
 
 void CodeStubAssembler::LoadPropertyFromFastObject(
-    Node* object, Node* map, TNode<DescriptorArray> descriptors,
+    Node* object, Node* map, TobiNode<DescriptorArray> descriptors,
     Node* name_index, Variable* var_details, Variable* var_value) {
   DCHECK_EQ(MachineRepresentation::kWord32, var_details->rep());
   DCHECK_EQ(MachineRepresentation::kTagged, var_value->rep());
@@ -8005,7 +8071,7 @@ void CodeStubAssembler::LoadPropertyFromFastObject(
 }
 
 void CodeStubAssembler::LoadPropertyFromFastObject(
-    Node* object, Node* map, TNode<DescriptorArray> descriptors,
+    Node* object, Node* map, TobiNode<DescriptorArray> descriptors,
     Node* name_index, Node* details, Variable* var_value) {
   Comment("[ LoadPropertyFromFastObject");
 
@@ -8137,7 +8203,7 @@ void CodeStubAssembler::LoadPropertyFromGlobalDictionary(Node* dictionary,
 // |value| is the property backing store's contents, which is either a value
 // or an accessor pair, as specified by |details|.
 // Returns either the original value, or the result of the getter call.
-TNode<Object> CodeStubAssembler::CallGetterIfAccessor(
+TobiNode<Object> CodeStubAssembler::CallGetterIfAccessor(
     Node* value, Node* details, Node* context, Node* receiver,
     Label* if_bailout, GetOwnPropertyMode mode) {
   VARIABLE(var_value, MachineRepresentation::kTagged, value);
@@ -8273,7 +8339,7 @@ void CodeStubAssembler::TryGetOwnProperty(
                     &var_entry, if_not_found, if_bailout);
   BIND(&if_found_fast);
   {
-    TNode<DescriptorArray> descriptors = CAST(var_meta_storage.value());
+    TobiNode<DescriptorArray> descriptors = CAST(var_meta_storage.value());
     Node* name_index = var_entry.value();
 
     LoadPropertyFromFastObject(object, map, descriptors, name_index,
@@ -8311,8 +8377,8 @@ void CodeStubAssembler::TryGetOwnProperty(
 }
 
 void CodeStubAssembler::TryLookupElement(Node* object, Node* map,
-                                         SloppyTNode<Int32T> instance_type,
-                                         SloppyTNode<IntPtrT> intptr_index,
+                                         SloppyTobiNode<Int32T> instance_type,
+                                         SloppyTobiNode<IntPtrT> intptr_index,
                                          Label* if_found, Label* if_absent,
                                          Label* if_not_found,
                                          Label* if_bailout) {
@@ -8406,7 +8472,7 @@ void CodeStubAssembler::TryLookupElement(Node* object, Node* map,
     GotoIf(IntPtrLessThan(intptr_index, IntPtrConstant(0)), if_bailout);
 
     TVARIABLE(IntPtrT, var_entry);
-    TNode<NumberDictionary> elements = CAST(LoadElements(object));
+    TobiNode<NumberDictionary> elements = CAST(LoadElements(object));
     NumberDictionaryLookup(elements, intptr_index, if_found, &var_entry,
                            if_not_found);
   }
@@ -8445,7 +8511,7 @@ void CodeStubAssembler::TryLookupElement(Node* object, Node* map,
   }
 }
 
-void CodeStubAssembler::BranchIfMaybeSpecialIndex(TNode<String> name_string,
+void CodeStubAssembler::BranchIfMaybeSpecialIndex(TobiNode<String> name_string,
                                                   Label* if_maybe_special_index,
                                                   Label* if_not_special_index) {
   // TODO(cwhan.tunz): Implement fast cases more.
@@ -8453,14 +8519,15 @@ void CodeStubAssembler::BranchIfMaybeSpecialIndex(TNode<String> name_string,
   // If a name is empty or too long, it's not a special index
   // Max length of canonical double: -X.XXXXXXXXXXXXXXXXX-eXXX
   const int kBufferSize = 24;
-  TNode<Smi> string_length = LoadStringLengthAsSmi(name_string);
+  TobiNode<Smi> string_length = LoadStringLengthAsSmi(name_string);
   GotoIf(SmiEqual(string_length, SmiConstant(0)), if_not_special_index);
   GotoIf(SmiGreaterThan(string_length, SmiConstant(kBufferSize)),
          if_not_special_index);
 
   // If the first character of name is not a digit or '-', or we can't match it
   // to Infinity or NaN, then this is not a special index.
-  TNode<Int32T> first_char = StringCharCodeAt(name_string, IntPtrConstant(0));
+  TobiNode<Int32T> first_char =
+      StringCharCodeAt(name_string, IntPtrConstant(0));
   // If the name starts with '-', it can be a negative index.
   GotoIf(Word32Equal(first_char, Int32Constant('-')), if_maybe_special_index);
   // If the name starts with 'I', it can be "Infinity".
@@ -8602,7 +8669,7 @@ Node* CodeStubAssembler::HasInPrototypeChain(Node* context, Node* object,
     // Check if we can determine the prototype directly from the {object_map}.
     Label if_objectisdirect(this), if_objectisspecial(this, Label::kDeferred);
     Node* object_map = var_object_map.value();
-    TNode<Int32T> object_instance_type = LoadMapInstanceType(object_map);
+    TobiNode<Int32T> object_instance_type = LoadMapInstanceType(object_map);
     Branch(IsSpecialReceiverInstanceType(object_instance_type),
            &if_objectisspecial, &if_objectisdirect);
     BIND(&if_objectisspecial);
@@ -8718,10 +8785,10 @@ Node* CodeStubAssembler::OrdinaryHasInstance(Node* context, Node* callable,
   return var_result.value();
 }
 
-TNode<IntPtrT> CodeStubAssembler::ElementOffsetFromIndex(Node* index_node,
-                                                         ElementsKind kind,
-                                                         ParameterMode mode,
-                                                         int base_size) {
+TobiNode<IntPtrT> CodeStubAssembler::ElementOffsetFromIndex(Node* index_node,
+                                                            ElementsKind kind,
+                                                            ParameterMode mode,
+                                                            int base_size) {
   CSA_SLOW_ASSERT(this, MatchesParameterMode(index_node, mode));
   int element_size_shift = ElementsKindToShiftSize(kind);
   int element_size = 1 << element_size_shift;
@@ -8742,7 +8809,7 @@ TNode<IntPtrT> CodeStubAssembler::ElementOffsetFromIndex(Node* index_node,
     return IntPtrConstant(base_size + element_size * index);
   }
 
-  TNode<WordT> shifted_index =
+  TobiNode<WordT> shifted_index =
       (element_size_shift == 0)
           ? UncheckedCast<WordT>(index_node)
           : ((element_size_shift > 0)
@@ -8751,23 +8818,22 @@ TNode<IntPtrT> CodeStubAssembler::ElementOffsetFromIndex(Node* index_node,
   return IntPtrAdd(IntPtrConstant(base_size), Signed(shifted_index));
 }
 
-TNode<BoolT> CodeStubAssembler::IsOffsetInBounds(SloppyTNode<IntPtrT> offset,
-                                                 SloppyTNode<IntPtrT> length,
-                                                 int header_size,
-                                                 ElementsKind kind) {
+TobiNode<BoolT> CodeStubAssembler::IsOffsetInBounds(
+    SloppyTobiNode<IntPtrT> offset, SloppyTobiNode<IntPtrT> length,
+    int header_size, ElementsKind kind) {
   // Make sure we point to the last field.
   int element_size = 1 << ElementsKindToShiftSize(kind);
   int correction = header_size - kHeapObjectTag - element_size;
-  TNode<IntPtrT> last_offset =
+  TobiNode<IntPtrT> last_offset =
       ElementOffsetFromIndex(length, kind, INTPTR_PARAMETERS, correction);
   return IntPtrLessThanOrEqual(offset, last_offset);
 }
 
-TNode<FeedbackVector> CodeStubAssembler::LoadFeedbackVector(
-    SloppyTNode<JSFunction> closure, Label* if_undefined) {
-  TNode<FeedbackCell> feedback_cell =
+TobiNode<FeedbackVector> CodeStubAssembler::LoadFeedbackVector(
+    SloppyTobiNode<JSFunction> closure, Label* if_undefined) {
+  TobiNode<FeedbackCell> feedback_cell =
       CAST(LoadObjectField(closure, JSFunction::kFeedbackCellOffset));
-  TNode<Object> maybe_vector =
+  TobiNode<Object> maybe_vector =
       LoadObjectField(feedback_cell, FeedbackCell::kValueOffset);
   if (if_undefined) {
     GotoIf(IsUndefined(maybe_vector), if_undefined);
@@ -8775,8 +8841,8 @@ TNode<FeedbackVector> CodeStubAssembler::LoadFeedbackVector(
   return CAST(maybe_vector);
 }
 
-TNode<FeedbackVector> CodeStubAssembler::LoadFeedbackVectorForStub() {
-  TNode<JSFunction> function =
+TobiNode<FeedbackVector> CodeStubAssembler::LoadFeedbackVectorForStub() {
+  TobiNode<JSFunction> function =
       CAST(LoadFromParentFrame(JavaScriptFrameConstants::kFunctionOffset));
   return LoadFeedbackVector(function);
 }
@@ -8786,10 +8852,10 @@ void CodeStubAssembler::UpdateFeedback(Node* feedback, Node* feedback_vector,
   // This method is used for binary op and compare feedback. These
   // vector nodes are initialized with a smi 0, so we can simply OR
   // our new feedback in place.
-  TNode<MaybeObject> feedback_element =
+  TobiNode<MaybeObject> feedback_element =
       LoadFeedbackVectorSlot(feedback_vector, slot_id);
-  TNode<Smi> previous_feedback = CAST(feedback_element);
-  TNode<Smi> combined_feedback = SmiOr(previous_feedback, CAST(feedback));
+  TobiNode<Smi> previous_feedback = CAST(feedback_element);
+  TobiNode<Smi> combined_feedback = SmiOr(previous_feedback, CAST(feedback));
   Label end(this);
 
   GotoIf(SmiEqual(previous_feedback, combined_feedback), &end);
@@ -8804,8 +8870,8 @@ void CodeStubAssembler::UpdateFeedback(Node* feedback, Node* feedback_vector,
 }
 
 void CodeStubAssembler::ReportFeedbackUpdate(
-    SloppyTNode<FeedbackVector> feedback_vector, SloppyTNode<IntPtrT> slot_id,
-    const char* reason) {
+    SloppyTobiNode<FeedbackVector> feedback_vector,
+    SloppyTobiNode<IntPtrT> slot_id, const char* reason) {
   // Reset profiler ticks.
   StoreObjectFieldNoWriteBarrier(
       feedback_vector, FeedbackVector::kProfilerTicksOffset, Int32Constant(0),
@@ -8858,22 +8924,23 @@ void CodeStubAssembler::CheckForAssociatedProtector(Node* name,
   // Fall through if no case matched.
 }
 
-TNode<Map> CodeStubAssembler::LoadReceiverMap(SloppyTNode<Object> receiver) {
+TobiNode<Map> CodeStubAssembler::LoadReceiverMap(
+    SloppyTobiNode<Object> receiver) {
   return Select<Map>(
       TaggedIsSmi(receiver),
       [=] { return CAST(LoadRoot(Heap::kHeapNumberMapRootIndex)); },
       [=] { return LoadMap(UncheckedCast<HeapObject>(receiver)); });
 }
 
-TNode<IntPtrT> CodeStubAssembler::TryToIntptr(Node* key, Label* miss) {
+TobiNode<IntPtrT> CodeStubAssembler::TryToIntptr(Node* key, Label* miss) {
   TVARIABLE(IntPtrT, var_intptr_key);
   Label done(this, &var_intptr_key), key_is_smi(this);
   GotoIf(TaggedIsSmi(key), &key_is_smi);
   // Try to convert a heap number to a Smi.
   GotoIfNot(IsHeapNumber(key), miss);
   {
-    TNode<Float64T> value = LoadHeapNumberValue(key);
-    TNode<Int32T> int_value = RoundFloat64ToInt32(value);
+    TobiNode<Float64T> value = LoadHeapNumberValue(key);
+    TobiNode<Int32T> int_value = RoundFloat64ToInt32(value);
     GotoIfNot(Float64Equal(value, ChangeInt32ToFloat64(int_value)), miss);
     var_intptr_key = ChangeInt32ToIntPtr(int_value);
     Goto(&done);
@@ -8985,13 +9052,13 @@ Node* CodeStubAssembler::EmitKeyedSloppyArguments(Node* receiver, Node* key,
   return var_result.value();
 }
 
-TNode<Context> CodeStubAssembler::LoadScriptContext(
-    TNode<Context> context, TNode<IntPtrT> context_index) {
-  TNode<Context> native_context = LoadNativeContext(context);
-  TNode<ScriptContextTable> script_context_table = CAST(
+TobiNode<Context> CodeStubAssembler::LoadScriptContext(
+    TobiNode<Context> context, TobiNode<IntPtrT> context_index) {
+  TobiNode<Context> native_context = LoadNativeContext(context);
+  TobiNode<ScriptContextTable> script_context_table = CAST(
       LoadContextElement(native_context, Context::SCRIPT_CONTEXT_TABLE_INDEX));
 
-  TNode<Context> script_context = CAST(LoadFixedArrayElement(
+  TobiNode<Context> script_context = CAST(LoadFixedArrayElement(
       script_context_table, context_index,
       ScriptContextTable::kFirstContextSlotIndex * kPointerSize));
   return script_context;
@@ -9077,7 +9144,8 @@ Node* CodeStubAssembler::Float64ToUint8Clamped(Node* float64_value) {
 }
 
 Node* CodeStubAssembler::PrepareValueForWriteToTypedArray(
-    TNode<Object> input, ElementsKind elements_kind, TNode<Context> context) {
+    TobiNode<Object> input, ElementsKind elements_kind,
+    TobiNode<Context> context) {
   DCHECK(IsFixedTypedArrayElementsKind(elements_kind));
 
   MachineRepresentation rep;
@@ -9166,28 +9234,28 @@ Node* CodeStubAssembler::PrepareValueForWriteToTypedArray(
 }
 
 void CodeStubAssembler::EmitBigTypedArrayElementStore(
-    TNode<JSTypedArray> object, TNode<FixedTypedArrayBase> elements,
-    TNode<IntPtrT> intptr_key, TNode<Object> value, TNode<Context> context,
-    Label* opt_if_neutered) {
+    TobiNode<JSTypedArray> object, TobiNode<FixedTypedArrayBase> elements,
+    TobiNode<IntPtrT> intptr_key, TobiNode<Object> value,
+    TobiNode<Context> context, Label* opt_if_neutered) {
   if (opt_if_neutered != nullptr) {
     // Check if buffer has been neutered.
     Node* buffer = LoadObjectField(object, JSArrayBufferView::kBufferOffset);
     GotoIf(IsDetachedBuffer(buffer), opt_if_neutered);
   }
 
-  TNode<BigInt> bigint_value = ToBigInt(context, value);
-  TNode<RawPtrT> backing_store = LoadFixedTypedArrayBackingStore(elements);
-  TNode<IntPtrT> offset = ElementOffsetFromIndex(intptr_key, BIGINT64_ELEMENTS,
-                                                 INTPTR_PARAMETERS, 0);
+  TobiNode<BigInt> bigint_value = ToBigInt(context, value);
+  TobiNode<RawPtrT> backing_store = LoadFixedTypedArrayBackingStore(elements);
+  TobiNode<IntPtrT> offset = ElementOffsetFromIndex(
+      intptr_key, BIGINT64_ELEMENTS, INTPTR_PARAMETERS, 0);
   EmitBigTypedArrayElementStore(elements, backing_store, offset, bigint_value);
 }
 
 void CodeStubAssembler::EmitBigTypedArrayElementStore(
-    TNode<FixedTypedArrayBase> elements, TNode<RawPtrT> backing_store,
-    TNode<IntPtrT> offset, TNode<BigInt> bigint_value) {
-  TNode<WordT> bitfield = LoadBigIntBitfield(bigint_value);
-  TNode<UintPtrT> length = DecodeWord<BigIntBase::LengthBits>(bitfield);
-  TNode<UintPtrT> sign = DecodeWord<BigIntBase::SignBits>(bitfield);
+    TobiNode<FixedTypedArrayBase> elements, TobiNode<RawPtrT> backing_store,
+    TobiNode<IntPtrT> offset, TobiNode<BigInt> bigint_value) {
+  TobiNode<WordT> bitfield = LoadBigIntBitfield(bigint_value);
+  TobiNode<UintPtrT> length = DecodeWord<BigIntBase::LengthBits>(bitfield);
+  TobiNode<UintPtrT> sign = DecodeWord<BigIntBase::SignBits>(bitfield);
   TVARIABLE(UintPtrT, var_low, Unsigned(IntPtrConstant(0)));
   // Only used on 32-bit platforms.
   TVARIABLE(UintPtrT, var_high, Unsigned(IntPtrConstant(0)));
@@ -9257,7 +9325,7 @@ void CodeStubAssembler::EmitElementStore(Node* object, Node* key, Node* value,
 
   // TODO(ishell): introduce TryToIntPtrOrSmi() and use OptimalParameterMode().
   ParameterMode parameter_mode = INTPTR_PARAMETERS;
-  TNode<IntPtrT> intptr_key = TryToIntptr(key, bailout);
+  TobiNode<IntPtrT> intptr_key = TryToIntptr(key, bailout);
 
   if (IsFixedTypedArrayElementsKind(elements_kind)) {
     Label done(this);
@@ -9291,11 +9359,11 @@ void CodeStubAssembler::EmitElementStore(Node* object, Node* key, Node* value,
 
     if (elements_kind == BIGINT64_ELEMENTS ||
         elements_kind == BIGUINT64_ELEMENTS) {
-      TNode<BigInt> bigint_value = UncheckedCast<BigInt>(value);
+      TobiNode<BigInt> bigint_value = UncheckedCast<BigInt>(value);
 
-      TNode<RawPtrT> backing_store =
+      TobiNode<RawPtrT> backing_store =
           LoadFixedTypedArrayBackingStore(CAST(elements));
-      TNode<IntPtrT> offset = ElementOffsetFromIndex(
+      TobiNode<IntPtrT> offset = ElementOffsetFromIndex(
           intptr_key, BIGINT64_ELEMENTS, INTPTR_PARAMETERS, 0);
       EmitBigTypedArrayElementStore(CAST(elements), backing_store, offset,
                                     bigint_value);
@@ -9473,17 +9541,17 @@ void CodeStubAssembler::TrapAllocationMemento(Node* object,
   Label no_memento_found(this);
   Label top_check(this), map_check(this);
 
-  TNode<ExternalReference> new_space_top_address = ExternalConstant(
+  TobiNode<ExternalReference> new_space_top_address = ExternalConstant(
       ExternalReference::new_space_allocation_top_address(isolate()));
   const int kMementoMapOffset = JSArray::kSize;
   const int kMementoLastWordOffset =
       kMementoMapOffset + AllocationMemento::kSize - kPointerSize;
 
   // Bail out if the object is not in new space.
-  TNode<IntPtrT> object_word = BitcastTaggedToWord(object);
-  TNode<IntPtrT> object_page = PageFromAddress(object_word);
+  TobiNode<IntPtrT> object_word = BitcastTaggedToWord(object);
+  TobiNode<IntPtrT> object_page = PageFromAddress(object_word);
   {
-    TNode<IntPtrT> page_flags =
+    TobiNode<IntPtrT> page_flags =
         UncheckedCast<IntPtrT>(Load(MachineType::IntPtr(), object_page,
                                     IntPtrConstant(Page::kFlagsOffset)));
     GotoIf(WordEqual(WordAnd(page_flags,
@@ -9492,13 +9560,13 @@ void CodeStubAssembler::TrapAllocationMemento(Node* object,
            &no_memento_found);
   }
 
-  TNode<IntPtrT> memento_last_word = IntPtrAdd(
+  TobiNode<IntPtrT> memento_last_word = IntPtrAdd(
       object_word, IntPtrConstant(kMementoLastWordOffset - kHeapObjectTag));
-  TNode<IntPtrT> memento_last_word_page = PageFromAddress(memento_last_word);
+  TobiNode<IntPtrT> memento_last_word_page = PageFromAddress(memento_last_word);
 
-  TNode<IntPtrT> new_space_top = UncheckedCast<IntPtrT>(
+  TobiNode<IntPtrT> new_space_top = UncheckedCast<IntPtrT>(
       Load(MachineType::Pointer(), new_space_top_address));
-  TNode<IntPtrT> new_space_top_page = PageFromAddress(new_space_top);
+  TobiNode<IntPtrT> new_space_top_page = PageFromAddress(new_space_top);
 
   // If the object is in new space, we need to check whether respective
   // potential memento object is on the same page as the current top.
@@ -9521,7 +9589,7 @@ void CodeStubAssembler::TrapAllocationMemento(Node* object,
   // Memento map check.
   BIND(&map_check);
   {
-    TNode<Object> memento_map = LoadObjectField(object, kMementoMapOffset);
+    TobiNode<Object> memento_map = LoadObjectField(object, kMementoMapOffset);
     Branch(
         WordEqual(memento_map, LoadRoot(Heap::kAllocationMementoMapRootIndex)),
         memento_found, &no_memento_found);
@@ -9530,24 +9598,26 @@ void CodeStubAssembler::TrapAllocationMemento(Node* object,
   Comment("] TrapAllocationMemento");
 }
 
-TNode<IntPtrT> CodeStubAssembler::PageFromAddress(TNode<IntPtrT> address) {
+TobiNode<IntPtrT> CodeStubAssembler::PageFromAddress(
+    TobiNode<IntPtrT> address) {
   return WordAnd(address, IntPtrConstant(~Page::kPageAlignmentMask));
 }
 
-TNode<AllocationSite> CodeStubAssembler::CreateAllocationSiteInFeedbackVector(
-    SloppyTNode<FeedbackVector> feedback_vector, TNode<Smi> slot) {
-  TNode<IntPtrT> size = IntPtrConstant(AllocationSite::kSizeWithWeakNext);
+TobiNode<AllocationSite>
+CodeStubAssembler::CreateAllocationSiteInFeedbackVector(
+    SloppyTobiNode<FeedbackVector> feedback_vector, TobiNode<Smi> slot) {
+  TobiNode<IntPtrT> size = IntPtrConstant(AllocationSite::kSizeWithWeakNext);
   Node* site = Allocate(size, CodeStubAssembler::kPretenured);
   StoreMapNoWriteBarrier(site, Heap::kAllocationSiteWithWeakNextMapRootIndex);
   // Should match AllocationSite::Initialize.
-  TNode<WordT> field = UpdateWord<AllocationSite::ElementsKindBits>(
+  TobiNode<WordT> field = UpdateWord<AllocationSite::ElementsKindBits>(
       IntPtrConstant(0), IntPtrConstant(GetInitialFastElementsKind()));
   StoreObjectFieldNoWriteBarrier(
       site, AllocationSite::kTransitionInfoOrBoilerplateOffset,
       SmiTag(Signed(field)));
 
   // Unlike literals, constructed arrays don't have nested sites
-  TNode<Smi> zero = SmiConstant(0);
+  TobiNode<Smi> zero = SmiConstant(0);
   StoreObjectFieldNoWriteBarrier(site, AllocationSite::kNestedSiteOffset, zero);
 
   // Pretenuring calculation field.
@@ -9565,9 +9635,9 @@ TNode<AllocationSite> CodeStubAssembler::CreateAllocationSiteInFeedbackVector(
                        Heap::kEmptyFixedArrayRootIndex);
 
   // Link the object to the allocation site list
-  TNode<ExternalReference> site_list = ExternalConstant(
+  TobiNode<ExternalReference> site_list = ExternalConstant(
       ExternalReference::allocation_sites_list_address(isolate()));
-  TNode<Object> next_site = CAST(LoadBufferObject(site_list, 0));
+  TobiNode<Object> next_site = CAST(LoadBufferObject(site_list, 0));
 
   // TODO(mvstanton): This is a store to a weak pointer, which we may want to
   // mark as such in order to skip the write barrier, once we have a unified
@@ -9582,37 +9652,37 @@ TNode<AllocationSite> CodeStubAssembler::CreateAllocationSiteInFeedbackVector(
   return CAST(site);
 }
 
-TNode<MaybeObject> CodeStubAssembler::StoreWeakReferenceInFeedbackVector(
-    SloppyTNode<FeedbackVector> feedback_vector, SloppyTNode<IntPtrT> slot,
-    TNode<HeapObject> value) {
-  TNode<MaybeObject> weak_value = MakeWeak(value);
+TobiNode<MaybeObject> CodeStubAssembler::StoreWeakReferenceInFeedbackVector(
+    SloppyTobiNode<FeedbackVector> feedback_vector,
+    SloppyTobiNode<IntPtrT> slot, TobiNode<HeapObject> value) {
+  TobiNode<MaybeObject> weak_value = MakeWeak(value);
   StoreFeedbackVectorSlot(feedback_vector, slot, weak_value);
   return weak_value;
 }
 
-TNode<BoolT> CodeStubAssembler::NotHasBoilerplate(
-    TNode<Object> maybe_literal_site) {
+TobiNode<BoolT> CodeStubAssembler::NotHasBoilerplate(
+    TobiNode<Object> maybe_literal_site) {
   return TaggedIsSmi(maybe_literal_site);
 }
 
-TNode<Smi> CodeStubAssembler::LoadTransitionInfo(
-    TNode<AllocationSite> allocation_site) {
-  TNode<Smi> transition_info = CAST(LoadObjectField(
+TobiNode<Smi> CodeStubAssembler::LoadTransitionInfo(
+    TobiNode<AllocationSite> allocation_site) {
+  TobiNode<Smi> transition_info = CAST(LoadObjectField(
       allocation_site, AllocationSite::kTransitionInfoOrBoilerplateOffset));
   return transition_info;
 }
 
-TNode<JSObject> CodeStubAssembler::LoadBoilerplate(
-    TNode<AllocationSite> allocation_site) {
-  TNode<JSObject> boilerplate = CAST(LoadObjectField(
+TobiNode<JSObject> CodeStubAssembler::LoadBoilerplate(
+    TobiNode<AllocationSite> allocation_site) {
+  TobiNode<JSObject> boilerplate = CAST(LoadObjectField(
       allocation_site, AllocationSite::kTransitionInfoOrBoilerplateOffset));
   return boilerplate;
 }
 
-TNode<Int32T> CodeStubAssembler::LoadElementsKind(
-    TNode<AllocationSite> allocation_site) {
-  TNode<Smi> transition_info = LoadTransitionInfo(allocation_site);
-  TNode<Int32T> elements_kind =
+TobiNode<Int32T> CodeStubAssembler::LoadElementsKind(
+    TobiNode<AllocationSite> allocation_site) {
+  TobiNode<Smi> transition_info = LoadTransitionInfo(allocation_site);
+  TobiNode<Int32T> elements_kind =
       Signed(DecodeWord32<AllocationSite::ElementsKindBits>(
           SmiToInt32(transition_info)));
   CSA_ASSERT(this, IsFastElementsKind(elements_kind));
@@ -9749,12 +9819,12 @@ void CodeStubAssembler::BranchIfNumberRelationalComparison(
 
   BIND(&if_left_smi);
   {
-    TNode<Smi> smi_left = CAST(left);
+    TobiNode<Smi> smi_left = CAST(left);
 
     Label if_right_not_smi(this);
     GotoIfNot(TaggedIsSmi(right), &if_right_not_smi);
     {
-      TNode<Smi> smi_right = CAST(right);
+      TobiNode<Smi> smi_right = CAST(right);
 
       // Both {left} and {right} are Smi, so just perform a fast Smi comparison.
       switch (op) {
@@ -9887,7 +9957,7 @@ Node* CodeStubAssembler::RelationalComparison(Operation op, Node* left,
 
     BIND(&if_left_smi);
     {
-      TNode<Smi> smi_left = CAST(left);
+      TobiNode<Smi> smi_left = CAST(left);
       Label if_right_smi(this), if_right_heapnumber(this),
           if_right_bigint(this, Label::kDeferred),
           if_right_not_numeric(this, Label::kDeferred);
@@ -9900,7 +9970,7 @@ Node* CodeStubAssembler::RelationalComparison(Operation op, Node* left,
 
       BIND(&if_right_smi);
       {
-        TNode<Smi> smi_right = CAST(right);
+        TobiNode<Smi> smi_right = CAST(right);
         CombineFeedback(var_type_feedback,
                         CompareOperationFeedback::kSignedSmall);
         switch (op) {
@@ -10280,9 +10350,9 @@ Node* CodeStubAssembler::RelationalComparison(Operation op, Node* left,
   return var_result.value();
 }
 
-TNode<Smi> CodeStubAssembler::CollectFeedbackForString(
-    SloppyTNode<Int32T> instance_type) {
-  TNode<Smi> feedback = SelectSmiConstant(
+TobiNode<Smi> CodeStubAssembler::CollectFeedbackForString(
+    SloppyTobiNode<Int32T> instance_type) {
+  TobiNode<Smi> feedback = SelectSmiConstant(
       Word32Equal(
           Word32And(instance_type, Int32Constant(kIsNotInternalizedMask)),
           Int32Constant(kInternalizedTag)),
@@ -10879,9 +10949,9 @@ Node* CodeStubAssembler::StrictEqual(Node* lhs, Node* rhs,
             BIND(&if_rhsisstring);
             {
               if (var_type_feedback != nullptr) {
-                TNode<Smi> lhs_feedback =
+                TobiNode<Smi> lhs_feedback =
                     CollectFeedbackForString(lhs_instance_type);
-                TNode<Smi> rhs_feedback =
+                TobiNode<Smi> rhs_feedback =
                     CollectFeedbackForString(rhs_instance_type);
                 var_type_feedback->Bind(SmiOr(lhs_feedback, rhs_feedback));
               }
@@ -11140,10 +11210,9 @@ void CodeStubAssembler::BranchIfSameValue(Node* lhs, Node* rhs, Label* if_true,
   }
 }
 
-TNode<Oddball> CodeStubAssembler::HasProperty(SloppyTNode<HeapObject> object,
-                                              SloppyTNode<Object> key,
-                                              SloppyTNode<Context> context,
-                                              HasPropertyLookupMode mode) {
+TobiNode<Oddball> CodeStubAssembler::HasProperty(
+    SloppyTobiNode<HeapObject> object, SloppyTobiNode<Object> key,
+    SloppyTobiNode<Context> context, HasPropertyLookupMode mode) {
   Label call_runtime(this, Label::kDeferred), return_true(this),
       return_false(this), end(this), if_proxy(this, Label::kDeferred);
 
@@ -11172,7 +11241,7 @@ TNode<Oddball> CodeStubAssembler::HasProperty(SloppyTNode<HeapObject> object,
 
   BIND(&if_proxy);
   {
-    TNode<Name> name = ToName(context, key);
+    TobiNode<Name> name = ToName(context, key);
     switch (mode) {
       case kHasProperty:
         GotoIf(IsPrivateSymbol(name), &return_false);
@@ -11306,14 +11375,15 @@ Node* CodeStubAssembler::Typeof(Node* value) {
   return result_var.value();
 }
 
-TNode<Object> CodeStubAssembler::GetSuperConstructor(
-    SloppyTNode<Context> context, SloppyTNode<JSFunction> active_function) {
+TobiNode<Object> CodeStubAssembler::GetSuperConstructor(
+    SloppyTobiNode<Context> context,
+    SloppyTobiNode<JSFunction> active_function) {
   Label is_not_constructor(this, Label::kDeferred), out(this);
   TVARIABLE(Object, result);
 
-  TNode<Map> map = LoadMap(active_function);
-  TNode<Object> prototype = LoadMapPrototype(map);
-  TNode<Map> prototype_map = LoadMap(CAST(prototype));
+  TobiNode<Map> map = LoadMap(active_function);
+  TobiNode<Object> prototype = LoadMapPrototype(map);
+  TobiNode<Map> prototype_map = LoadMap(CAST(prototype));
   GotoIfNot(IsConstructorMap(prototype_map), &is_not_constructor);
 
   result = prototype;
@@ -11330,14 +11400,14 @@ TNode<Object> CodeStubAssembler::GetSuperConstructor(
   return result.value();
 }
 
-TNode<Object> CodeStubAssembler::SpeciesConstructor(
-    SloppyTNode<Context> context, SloppyTNode<Object> object,
-    SloppyTNode<Object> default_constructor) {
+TobiNode<Object> CodeStubAssembler::SpeciesConstructor(
+    SloppyTobiNode<Context> context, SloppyTobiNode<Object> object,
+    SloppyTobiNode<Object> default_constructor) {
   Isolate* isolate = this->isolate();
   TVARIABLE(Object, var_result, default_constructor);
 
   // 2. Let C be ? Get(O, "constructor").
-  TNode<Object> constructor =
+  TobiNode<Object> constructor =
       GetProperty(context, object, isolate->factory()->constructor_string());
 
   // 3. If C is undefined, return defaultConstructor.
@@ -11349,7 +11419,7 @@ TNode<Object> CodeStubAssembler::SpeciesConstructor(
                        MessageTemplate::kConstructorNotReceiver);
 
   // 5. Let S be ? Get(C, @@species).
-  TNode<Object> species =
+  TobiNode<Object> species =
       GetProperty(context, constructor, isolate->factory()->species_symbol());
 
   // 6. If S is either undefined or null, return defaultConstructor.
@@ -11457,7 +11527,7 @@ Node* CodeStubAssembler::InstanceOf(Node* object, Node* callable,
   return var_result.value();
 }
 
-TNode<Number> CodeStubAssembler::NumberInc(SloppyTNode<Number> value) {
+TobiNode<Number> CodeStubAssembler::NumberInc(SloppyTobiNode<Number> value) {
   TVARIABLE(Number, var_result);
   TVARIABLE(Float64T, var_finc_value);
   Label if_issmi(this), if_isnotsmi(this), do_finc(this), end(this);
@@ -11466,8 +11536,8 @@ TNode<Number> CodeStubAssembler::NumberInc(SloppyTNode<Number> value) {
   BIND(&if_issmi);
   {
     Label if_overflow(this);
-    TNode<Smi> smi_value = CAST(value);
-    TNode<Smi> one = SmiConstant(1);
+    TobiNode<Smi> smi_value = CAST(value);
+    TobiNode<Smi> one = SmiConstant(1);
     var_result = TrySmiAdd(smi_value, one, &if_overflow);
     Goto(&end);
 
@@ -11480,7 +11550,7 @@ TNode<Number> CodeStubAssembler::NumberInc(SloppyTNode<Number> value) {
 
   BIND(&if_isnotsmi);
   {
-    TNode<HeapNumber> heap_number_value = CAST(value);
+    TobiNode<HeapNumber> heap_number_value = CAST(value);
 
     // Load the HeapNumber value.
     var_finc_value = LoadHeapNumberValue(heap_number_value);
@@ -11489,9 +11559,9 @@ TNode<Number> CodeStubAssembler::NumberInc(SloppyTNode<Number> value) {
 
   BIND(&do_finc);
   {
-    TNode<Float64T> finc_value = var_finc_value.value();
-    TNode<Float64T> one = Float64Constant(1.0);
-    TNode<Float64T> finc_result = Float64Add(finc_value, one);
+    TobiNode<Float64T> finc_value = var_finc_value.value();
+    TobiNode<Float64T> one = Float64Constant(1.0);
+    TobiNode<Float64T> finc_result = Float64Add(finc_value, one);
     var_result = AllocateHeapNumberWithValue(finc_result);
     Goto(&end);
   }
@@ -11500,7 +11570,7 @@ TNode<Number> CodeStubAssembler::NumberInc(SloppyTNode<Number> value) {
   return var_result.value();
 }
 
-TNode<Number> CodeStubAssembler::NumberDec(SloppyTNode<Number> value) {
+TobiNode<Number> CodeStubAssembler::NumberDec(SloppyTobiNode<Number> value) {
   TVARIABLE(Number, var_result);
   TVARIABLE(Float64T, var_fdec_value);
   Label if_issmi(this), if_isnotsmi(this), do_fdec(this), end(this);
@@ -11508,8 +11578,8 @@ TNode<Number> CodeStubAssembler::NumberDec(SloppyTNode<Number> value) {
 
   BIND(&if_issmi);
   {
-    TNode<Smi> smi_value = CAST(value);
-    TNode<Smi> one = SmiConstant(1);
+    TobiNode<Smi> smi_value = CAST(value);
+    TobiNode<Smi> one = SmiConstant(1);
     Label if_overflow(this);
     var_result = TrySmiSub(smi_value, one, &if_overflow);
     Goto(&end);
@@ -11523,7 +11593,7 @@ TNode<Number> CodeStubAssembler::NumberDec(SloppyTNode<Number> value) {
 
   BIND(&if_isnotsmi);
   {
-    TNode<HeapNumber> heap_number_value = CAST(value);
+    TobiNode<HeapNumber> heap_number_value = CAST(value);
 
     // Load the HeapNumber value.
     var_fdec_value = LoadHeapNumberValue(heap_number_value);
@@ -11532,9 +11602,9 @@ TNode<Number> CodeStubAssembler::NumberDec(SloppyTNode<Number> value) {
 
   BIND(&do_fdec);
   {
-    TNode<Float64T> fdec_value = var_fdec_value.value();
-    TNode<Float64T> minus_one = Float64Constant(-1.0);
-    TNode<Float64T> fdec_result = Float64Add(fdec_value, minus_one);
+    TobiNode<Float64T> fdec_value = var_fdec_value.value();
+    TobiNode<Float64T> minus_one = Float64Constant(-1.0);
+    TobiNode<Float64T> fdec_result = Float64Add(fdec_value, minus_one);
     var_result = AllocateHeapNumberWithValue(fdec_result);
     Goto(&end);
   }
@@ -11543,8 +11613,8 @@ TNode<Number> CodeStubAssembler::NumberDec(SloppyTNode<Number> value) {
   return var_result.value();
 }
 
-TNode<Number> CodeStubAssembler::NumberAdd(SloppyTNode<Number> a,
-                                           SloppyTNode<Number> b) {
+TobiNode<Number> CodeStubAssembler::NumberAdd(SloppyTobiNode<Number> a,
+                                              SloppyTobiNode<Number> b) {
   TVARIABLE(Number, var_result);
   Label float_add(this, Label::kDeferred), end(this);
   GotoIf(TaggedIsNotSmi(a), &float_add);
@@ -11565,8 +11635,8 @@ TNode<Number> CodeStubAssembler::NumberAdd(SloppyTNode<Number> a,
   return var_result.value();
 }
 
-TNode<Number> CodeStubAssembler::NumberSub(SloppyTNode<Number> a,
-                                           SloppyTNode<Number> b) {
+TobiNode<Number> CodeStubAssembler::NumberSub(SloppyTobiNode<Number> a,
+                                              SloppyTobiNode<Number> b) {
   TVARIABLE(Number, var_result);
   Label float_sub(this, Label::kDeferred), end(this);
   GotoIf(TaggedIsNotSmi(a), &float_sub);
@@ -11599,8 +11669,8 @@ void CodeStubAssembler::GotoIfNumber(Node* input, Label* is_number) {
   GotoIf(IsHeapNumber(input), is_number);
 }
 
-TNode<Number> CodeStubAssembler::BitwiseOp(Node* left32, Node* right32,
-                                           Operation bitwise_op) {
+TobiNode<Number> CodeStubAssembler::BitwiseOp(Node* left32, Node* right32,
+                                              Operation bitwise_op) {
   switch (bitwise_op) {
     case Operation::kBitwiseAnd:
       return ChangeInt32ToTagged(Signed(Word32And(left32, right32)));
@@ -11630,10 +11700,10 @@ TNode<Number> CodeStubAssembler::BitwiseOp(Node* left32, Node* right32,
 }
 
 // ES #sec-createarrayiterator
-TNode<JSArrayIterator> CodeStubAssembler::CreateArrayIterator(
-    TNode<Context> context, TNode<Object> object, IterationKind kind) {
-  TNode<Context> native_context = LoadNativeContext(context);
-  TNode<Map> iterator_map = CAST(LoadContextElement(
+TobiNode<JSArrayIterator> CodeStubAssembler::CreateArrayIterator(
+    TobiNode<Context> context, TobiNode<Object> object, IterationKind kind) {
+  TobiNode<Context> native_context = LoadNativeContext(context);
+  TobiNode<Map> iterator_map = CAST(LoadContextElement(
       native_context, Context::INITIAL_ARRAY_ITERATOR_MAP_INDEX));
   Node* iterator = Allocate(JSArrayIterator::kSize);
   StoreMapNoWriteBarrier(iterator, iterator_map);
@@ -11703,9 +11773,9 @@ Node* CodeStubAssembler::AllocateJSIteratorResultForEntry(Node* context,
   return result;
 }
 
-Node* CodeStubAssembler::ArraySpeciesCreate(TNode<Context> context,
-                                            TNode<Object> o,
-                                            TNode<Number> len) {
+Node* CodeStubAssembler::ArraySpeciesCreate(TobiNode<Context> context,
+                                            TobiNode<Object> o,
+                                            TobiNode<Number> len) {
   Node* constructor =
       CallRuntime(Runtime::kArraySpeciesConstructor, context, o);
   return ConstructJS(CodeFactory::Construct(isolate()), context, constructor,
@@ -11720,14 +11790,14 @@ Node* CodeStubAssembler::IsDetachedBuffer(Node* buffer) {
   return IsSetWord32<JSArrayBuffer::WasNeutered>(buffer_bit_field);
 }
 
-TNode<JSArrayBuffer> CodeStubAssembler::LoadArrayBufferViewBuffer(
-    TNode<JSArrayBufferView> array_buffer_view) {
+TobiNode<JSArrayBuffer> CodeStubAssembler::LoadArrayBufferViewBuffer(
+    TobiNode<JSArrayBufferView> array_buffer_view) {
   return LoadObjectField<JSArrayBuffer>(array_buffer_view,
                                         JSArrayBufferView::kBufferOffset);
 }
 
-TNode<RawPtrT> CodeStubAssembler::LoadArrayBufferBackingStore(
-    TNode<JSArrayBuffer> array_buffer) {
+TobiNode<RawPtrT> CodeStubAssembler::LoadArrayBufferBackingStore(
+    TobiNode<JSArrayBuffer> array_buffer) {
   return LoadObjectField<RawPtrT>(array_buffer,
                                   JSArrayBuffer::kBackingStoreOffset);
 }
@@ -11748,21 +11818,21 @@ CodeStubArguments::CodeStubArguments(
       assembler_->IntPtrAdd(fp_, offset));
 }
 
-TNode<Object> CodeStubArguments::GetReceiver() const {
+TobiNode<Object> CodeStubArguments::GetReceiver() const {
   DCHECK_EQ(receiver_mode_, ReceiverMode::kHasReceiver);
   return assembler_->UncheckedCast<Object>(
       assembler_->Load(MachineType::AnyTagged(), arguments_,
                        assembler_->IntPtrConstant(kPointerSize)));
 }
 
-void CodeStubArguments::SetReceiver(TNode<Object> object) const {
+void CodeStubArguments::SetReceiver(TobiNode<Object> object) const {
   DCHECK_EQ(receiver_mode_, ReceiverMode::kHasReceiver);
   assembler_->StoreNoWriteBarrier(MachineRepresentation::kTagged, arguments_,
                                   assembler_->IntPtrConstant(kPointerSize),
                                   object);
 }
 
-TNode<RawPtr<Object>> CodeStubArguments::AtIndexPtr(
+TobiNode<RawPtr<Object>> CodeStubArguments::AtIndexPtr(
     Node* index, CodeStubAssembler::ParameterMode mode) const {
   typedef compiler::Node Node;
   Node* negated_index = assembler_->IntPtrOrSmiSub(
@@ -11773,7 +11843,7 @@ TNode<RawPtr<Object>> CodeStubArguments::AtIndexPtr(
       assembler_->UncheckedCast<IntPtrT>(arguments_), offset));
 }
 
-TNode<Object> CodeStubArguments::AtIndex(
+TobiNode<Object> CodeStubArguments::AtIndex(
     Node* index, CodeStubAssembler::ParameterMode mode) const {
   DCHECK_EQ(argc_mode_, mode);
   CSA_ASSERT(assembler_,
@@ -11782,12 +11852,12 @@ TNode<Object> CodeStubArguments::AtIndex(
       assembler_->Load(MachineType::AnyTagged(), AtIndexPtr(index, mode)));
 }
 
-TNode<Object> CodeStubArguments::AtIndex(int index) const {
+TobiNode<Object> CodeStubArguments::AtIndex(int index) const {
   return AtIndex(assembler_->IntPtrConstant(index));
 }
 
-TNode<Object> CodeStubArguments::GetOptionalArgumentValue(
-    int index, TNode<Object> default_value) {
+TobiNode<Object> CodeStubArguments::GetOptionalArgumentValue(
+    int index, TobiNode<Object> default_value) {
   CodeStubAssembler::TVariable<Object> result(assembler_);
   CodeStubAssembler::Label argument_missing(assembler_),
       argument_done(assembler_, &result);
@@ -11807,8 +11877,8 @@ TNode<Object> CodeStubArguments::GetOptionalArgumentValue(
   return result.value();
 }
 
-TNode<Object> CodeStubArguments::GetOptionalArgumentValue(
-    TNode<IntPtrT> index, TNode<Object> default_value) {
+TobiNode<Object> CodeStubArguments::GetOptionalArgumentValue(
+    TobiNode<IntPtrT> index, TobiNode<Object> default_value) {
   CodeStubAssembler::TVariable<Object> result(assembler_);
   CodeStubAssembler::Label argument_missing(assembler_),
       argument_done(assembler_, &result);
@@ -11875,8 +11945,8 @@ Node* CodeStubAssembler::IsFastElementsKind(Node* elements_kind) {
                                Int32Constant(LAST_FAST_ELEMENTS_KIND));
 }
 
-TNode<BoolT> CodeStubAssembler::IsDoubleElementsKind(
-    TNode<Int32T> elements_kind) {
+TobiNode<BoolT> CodeStubAssembler::IsDoubleElementsKind(
+    TobiNode<Int32T> elements_kind) {
   STATIC_ASSERT(FIRST_ELEMENTS_KIND == FIRST_FAST_ELEMENTS_KIND);
   STATIC_ASSERT((PACKED_DOUBLE_ELEMENTS & 1) == 0);
   STATIC_ASSERT(PACKED_DOUBLE_ELEMENTS + 1 == HOLEY_DOUBLE_ELEMENTS);
@@ -11942,14 +12012,14 @@ Node* CodeStubAssembler::IsPromiseHookEnabledOrHasAsyncEventDelegate() {
   return Word32NotEqual(promise_hook_or_async_event_delegate, Int32Constant(0));
 }
 
-TNode<Code> CodeStubAssembler::LoadBuiltin(TNode<Smi> builtin_id) {
+TobiNode<Code> CodeStubAssembler::LoadBuiltin(TobiNode<Smi> builtin_id) {
   CSA_ASSERT(this, SmiGreaterThanOrEqual(builtin_id, SmiConstant(0)));
   CSA_ASSERT(this,
              SmiLessThan(builtin_id, SmiConstant(Builtins::builtin_count)));
 
   int const kSmiShiftBits = kSmiShiftSize + kSmiTagSize;
   int index_shift = kPointerSizeLog2 - kSmiShiftBits;
-  TNode<WordT> table_index =
+  TobiNode<WordT> table_index =
       index_shift >= 0 ? WordShl(BitcastTaggedToWord(builtin_id), index_shift)
                        : WordSar(BitcastTaggedToWord(builtin_id), -index_shift);
 
@@ -11959,9 +12029,9 @@ TNode<Code> CodeStubAssembler::LoadBuiltin(TNode<Smi> builtin_id) {
            table_index));
 }
 
-TNode<Code> CodeStubAssembler::GetSharedFunctionInfoCode(
-    SloppyTNode<SharedFunctionInfo> shared_info, Label* if_compile_lazy) {
-  TNode<Object> sfi_data =
+TobiNode<Code> CodeStubAssembler::GetSharedFunctionInfoCode(
+    SloppyTobiNode<SharedFunctionInfo> shared_info, Label* if_compile_lazy) {
+  TobiNode<Object> sfi_data =
       LoadObjectField(shared_info, SharedFunctionInfo::kFunctionDataOffset);
 
   TVARIABLE(Code, sfi_code);
@@ -11980,7 +12050,7 @@ TNode<Code> CodeStubAssembler::GetSharedFunctionInfoCode(
 
   // Switch on data's instance type.
   BIND(&check_instance_type);
-  TNode<Int32T> data_type = LoadInstanceType(CAST(sfi_data));
+  TobiNode<Int32T> data_type = LoadInstanceType(CAST(sfi_data));
 
   int32_t case_values[] = {BYTECODE_ARRAY_TYPE,
                            WASM_EXPORTED_FUNCTION_DATA_TYPE, FIXED_ARRAY_TYPE,
@@ -12161,12 +12231,13 @@ Node* CodeStubAssembler::CheckEnumCache(Node* receiver, Label* if_empty,
   return receiver_map;
 }
 
-TNode<IntPtrT> CodeStubAssembler::GetArgumentsLength(CodeStubArguments* args) {
+TobiNode<IntPtrT> CodeStubAssembler::GetArgumentsLength(
+    CodeStubArguments* args) {
   return args->GetLength();
 }
 
-TNode<Object> CodeStubAssembler::GetArgumentValue(CodeStubArguments* args,
-                                                  TNode<IntPtrT> index) {
+TobiNode<Object> CodeStubAssembler::GetArgumentValue(CodeStubArguments* args,
+                                                     TobiNode<IntPtrT> index) {
   return args->GetOptionalArgumentValue(index);
 }
 
@@ -12189,18 +12260,18 @@ void CodeStubAssembler::Print(const char* prefix, Node* tagged_value) {
   CallRuntime(Runtime::kDebugPrint, NoContextConstant(), tagged_value);
 }
 
-void CodeStubAssembler::PerformStackCheck(TNode<Context> context) {
+void CodeStubAssembler::PerformStackCheck(TobiNode<Context> context) {
   Label ok(this), stack_check_interrupt(this, Label::kDeferred);
 
   // The instruction sequence below is carefully crafted to hit our pattern
   // matcher for stack checks within instruction selection.
   // See StackCheckMatcher::Matched and JSGenericLowering::LowerJSStackCheck.
 
-  TNode<UintPtrT> sp = UncheckedCast<UintPtrT>(LoadStackPointer());
-  TNode<UintPtrT> stack_limit = UncheckedCast<UintPtrT>(Load(
+  TobiNode<UintPtrT> sp = UncheckedCast<UintPtrT>(LoadStackPointer());
+  TobiNode<UintPtrT> stack_limit = UncheckedCast<UintPtrT>(Load(
       MachineType::Pointer(),
       ExternalConstant(ExternalReference::address_of_stack_limit(isolate()))));
-  TNode<BoolT> sp_within_limit = UintPtrLessThan(stack_limit, sp);
+  TobiNode<BoolT> sp_within_limit = UintPtrLessThan(stack_limit, sp);
 
   Branch(sp_within_limit, &ok, &stack_check_interrupt);
 

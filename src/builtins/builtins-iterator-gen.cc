@@ -64,8 +64,8 @@ IteratorRecord IteratorBuiltinsAssembler::GetIterator(Node* context,
     Node* const next = GetProperty(context, iterator, factory()->next_string());
     GotoIfException(next, if_exception, exception);
 
-    return IteratorRecord{TNode<JSReceiver>::UncheckedCast(iterator),
-                          TNode<Object>::UncheckedCast(next)};
+    return IteratorRecord{TobiNode<JSReceiver>::UncheckedCast(iterator),
+                          TobiNode<Object>::UncheckedCast(next)};
   }
 }
 

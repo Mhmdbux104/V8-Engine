@@ -17,18 +17,19 @@ class LazyBuiltinsAssembler : public CodeStubAssembler {
   explicit LazyBuiltinsAssembler(compiler::CodeAssemblerState* state)
       : CodeStubAssembler(state) {}
 
-  void GenerateTailCallToJSCode(TNode<Code> code, TNode<JSFunction> function);
+  void GenerateTailCallToJSCode(TobiNode<Code> code,
+                                TobiNode<JSFunction> function);
 
   void GenerateTailCallToReturnedCode(Runtime::FunctionId function_id,
-                                      TNode<JSFunction> function);
-  void TailCallRuntimeIfMarkerEquals(TNode<Smi> marker,
+                                      TobiNode<JSFunction> function);
+  void TailCallRuntimeIfMarkerEquals(TobiNode<Smi> marker,
                                      OptimizationMarker expected_marker,
                                      Runtime::FunctionId function_id,
-                                     TNode<JSFunction> function);
+                                     TobiNode<JSFunction> function);
 
-  void MaybeTailCallOptimizedCodeSlot(TNode<JSFunction> function,
-                                      TNode<FeedbackVector> feedback_vector);
-  void CompileLazy(TNode<JSFunction> function);
+  void MaybeTailCallOptimizedCodeSlot(TobiNode<JSFunction> function,
+                                      TobiNode<FeedbackVector> feedback_vector);
+  void CompileLazy(TobiNode<JSFunction> function);
 };
 
 }  // namespace internal

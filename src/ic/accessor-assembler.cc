@@ -19,18 +19,18 @@ namespace internal {
 using compiler::CodeAssemblerState;
 using compiler::Node;
 template <typename T>
-using TNode = compiler::TNode<T>;
+using TobiNode = compiler::TobiNode<T>;
 template <typename T>
-using SloppyTNode = compiler::SloppyTNode<T>;
+using SloppyTobiNode = compiler::SloppyTobiNode<T>;
 
 //////////////////// Private helpers.
 
 // Loads dataX field from the DataHandler object.
-TNode<MaybeObject> AccessorAssembler::LoadHandlerDataField(
-    SloppyTNode<DataHandler> handler, int data_index) {
+TobiNode<MaybeObject> AccessorAssembler::LoadHandlerDataField(
+    SloppyTobiNode<DataHandler> handler, int data_index) {
 #ifdef DEBUG
-  TNode<Map> handler_map = LoadMap(handler);
-  TNode<Int32T> instance_type = LoadMapInstanceType(handler_map);
+  TobiNode<Map> handler_map = LoadMap(handler);
+  TobiNode<Int32T> instance_type = LoadMapInstanceType(handler_map);
 #endif
   CSA_ASSERT(this,
              Word32Or(InstanceTypeEqual(instance_type, LOAD_HANDLER_TYPE),
@@ -61,7 +61,7 @@ TNode<MaybeObject> AccessorAssembler::LoadHandlerDataField(
   return LoadMaybeWeakObjectField(handler, offset);
 }
 
-TNode<MaybeObject> AccessorAssembler::TryMonomorphicCase(
+TobiNode<MaybeObject> AccessorAssembler::TryMonomorphicCase(
     Node* slot, Node* vector, Node* receiver_map, Label* if_handler,
     TVariable<MaybeObject>* var_handler, Label* if_miss) {
   Comment("TryMonomorphicCase");
@@ -75,7 +75,7 @@ TNode<MaybeObject> AccessorAssembler::TryMonomorphicCase(
   // into ElementOffsetFromIndex() allows it to be folded into a single
   // [base, index, offset] indirect memory access on x64.
   Node* offset = ElementOffsetFromIndex(slot, HOLEY_ELEMENTS, SMI_PARAMETERS);
-  TNode<MaybeObject> feedback = ReinterpretCast<MaybeObject>(
+  TobiNode<MaybeObject> feedback = ReinterpretCast<MaybeObject>(
       Load(MachineType::AnyTagged(), vector,
            IntPtrAdd(offset, IntPtrConstant(header_size))));
 
@@ -83,7 +83,7 @@ TNode<MaybeObject> AccessorAssembler::TryMonomorphicCase(
   // if we have a weak reference in feedback.
   GotoIf(IsNotWeakReferenceTo(feedback, CAST(receiver_map)), if_miss);
 
-  TNode<MaybeObject> handler = UncheckedCast<MaybeObject>(
+  TobiNode<MaybeObject> handler = UncheckedCast<MaybeObject>(
       Load(MachineType::AnyTagged(), vector,
            IntPtrAdd(offset, IntPtrConstant(header_size + kPointerSize))));
 
@@ -93,7 +93,7 @@ TNode<MaybeObject> AccessorAssembler::TryMonomorphicCase(
 }
 
 void AccessorAssembler::HandlePolymorphicCase(
-    Node* receiver_map, TNode<WeakFixedArray> feedback, Label* if_handler,
+    Node* receiver_map, TobiNode<WeakFixedArray> feedback, Label* if_handler,
     TVariable<MaybeObject>* var_handler, Label* if_miss,
     int min_feedback_capacity) {
   Comment("HandlePolymorphicCase");
@@ -125,14 +125,14 @@ void AccessorAssembler::HandlePolymorphicCase(
     }
 
     Label next_entry(this);
-    TNode<MaybeObject> maybe_cached_map =
+    TobiNode<MaybeObject> maybe_cached_map =
         LoadWeakFixedArrayElement(feedback, map_index);
     CSA_ASSERT(this, IsWeakOrClearedHeapObject(maybe_cached_map));
     GotoIf(IsNotWeakReferenceTo(maybe_cached_map, CAST(receiver_map)),
            &next_entry);
 
     // Found, now call handler.
-    TNode<MaybeObject> handler =
+    TobiNode<MaybeObject> handler =
         LoadWeakFixedArrayElement(feedback, handler_index);
     *var_handler = handler;
     Goto(if_handler);
@@ -149,14 +149,14 @@ void AccessorAssembler::HandlePolymorphicCase(
       start_index, end_index,
       [this, receiver_map, feedback, if_handler, var_handler](Node* index) {
         Label next_entry(this);
-        TNode<MaybeObject> maybe_cached_map =
+        TobiNode<MaybeObject> maybe_cached_map =
             LoadWeakFixedArrayElement(feedback, index);
         CSA_ASSERT(this, IsWeakOrClearedHeapObject(maybe_cached_map));
         GotoIf(IsNotWeakReferenceTo(maybe_cached_map, CAST(receiver_map)),
                &next_entry);
 
         // Found, now call handler.
-        TNode<MaybeObject> handler =
+        TobiNode<MaybeObject> handler =
             LoadWeakFixedArrayElement(feedback, index, kPointerSize);
         *var_handler = handler;
         Goto(if_handler);
@@ -169,7 +169,7 @@ void AccessorAssembler::HandlePolymorphicCase(
 }
 
 void AccessorAssembler::HandleLoadICHandlerCase(
-    const LoadICParameters* p, TNode<Object> handler, Label* miss,
+    const LoadICParameters* p, TobiNode<Object> handler, Label* miss,
     ExitPoint* exit_point, ICMode ic_mode, OnNonExistent on_nonexistent,
     ElementSupport support_elements) {
   Comment("have_handler");
@@ -250,14 +250,14 @@ void AccessorAssembler::HandleLoadField(Node* holder, Node* handler_word,
   }
 }
 
-TNode<Object> AccessorAssembler::LoadDescriptorValue(Node* map,
-                                                     Node* descriptor) {
+TobiNode<Object> AccessorAssembler::LoadDescriptorValue(Node* map,
+                                                        Node* descriptor) {
   return CAST(LoadDescriptorValueOrFieldType(map, descriptor));
 }
 
-TNode<MaybeObject> AccessorAssembler::LoadDescriptorValueOrFieldType(
+TobiNode<MaybeObject> AccessorAssembler::LoadDescriptorValueOrFieldType(
     Node* map, Node* descriptor) {
-  TNode<DescriptorArray> descriptors = LoadMapDescriptors(map);
+  TobiNode<DescriptorArray> descriptors = LoadMapDescriptors(map);
   Node* scaled_descriptor =
       IntPtrMul(descriptor, IntPtrConstant(DescriptorArray::kEntrySize));
   Node* value_index = IntPtrAdd(
@@ -350,8 +350,8 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
       Node* intptr_index = TryToIntptr(p->name, miss);
       Node* length = LoadStringLengthAsWord(holder);
       GotoIf(UintPtrGreaterThanOrEqual(intptr_index, length), &if_oob);
-      TNode<Int32T> code = StringCharCodeAt(holder, intptr_index);
-      TNode<String> result = StringFromSingleCharCode(code);
+      TobiNode<Int32T> code = StringCharCodeAt(holder, intptr_index);
+      TobiNode<String> result = StringFromSingleCharCode(code);
       Return(result);
 
       BIND(&if_oob);
@@ -430,7 +430,7 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
   BIND(&normal);
   {
     Comment("load_normal");
-    TNode<NameDictionary> properties = CAST(LoadSlowProperties(holder));
+    TobiNode<NameDictionary> properties = CAST(LoadSlowProperties(holder));
     TVARIABLE(IntPtrT, var_name_index);
     Label found(this, &var_name_index);
     NameDictionaryLookup<NameDictionary>(properties, CAST(p->name), &found,
@@ -479,7 +479,7 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
 
     // Context is stored either in data2 or data3 field depending on whether
     // the access check is enabled for this handler or not.
-    TNode<Object> context_cell = Select<Object>(
+    TobiNode<Object> context_cell = Select<Object>(
         IsSetWord<LoadHandler::DoAccessCheckOnReceiverBits>(handler_word),
         [=] { return CAST(LoadHandlerDataField(handler, 3)); },
         [=] { return CAST(LoadHandlerDataField(handler, 2)); });
@@ -666,7 +666,7 @@ Node* AccessorAssembler::HandleProtoHandler(
 
       BIND(&if_do_access_check);
       {
-        TNode<WeakCell> data2 = CAST(LoadHandlerDataField(handler, 2));
+        TobiNode<WeakCell> data2 = CAST(LoadHandlerDataField(handler, 2));
         Node* expected_native_context = LoadWeakCellValue(data2, miss);
         EmitAccessCheck(expected_native_context, p->context, p->receiver, &done,
                         miss);
@@ -681,7 +681,7 @@ Node* AccessorAssembler::HandleProtoHandler(
         CSA_ASSERT(this, Word32BinaryNot(HasInstanceType(
                              p->receiver, JS_GLOBAL_OBJECT_TYPE)));
 
-        TNode<NameDictionary> properties =
+        TobiNode<NameDictionary> properties =
             CAST(LoadSlowProperties(p->receiver));
         TVARIABLE(IntPtrT, var_name_index);
         Label found(this, &var_name_index);
@@ -727,7 +727,7 @@ void AccessorAssembler::HandleLoadICProtoHandler(
       },
       miss, ic_mode);
 
-  TNode<Object> maybe_holder_cell = CAST(LoadHandlerDataField(handler, 1));
+  TobiNode<Object> maybe_holder_cell = CAST(LoadHandlerDataField(handler, 1));
 
   Label load_from_cached_holder(this), done(this);
 
@@ -792,7 +792,7 @@ void AccessorAssembler::HandleStoreICNativeDataProperty(
 }
 
 void AccessorAssembler::HandleStoreICHandlerCase(
-    const StoreICParameters* p, TNode<MaybeObject> handler, Label* miss,
+    const StoreICParameters* p, TobiNode<MaybeObject> handler, Label* miss,
     ICMode ic_mode, ElementSupport support_elements) {
   Label if_smi_handler(this), if_nonsmi_handler(this);
   Label if_proto_handler(this), if_element_handler(this), call_handler(this),
@@ -821,7 +821,7 @@ void AccessorAssembler::HandleStoreICHandlerCase(
            &if_proxy);
     CSA_ASSERT(this,
                WordEqual(handler_kind, IntPtrConstant(StoreHandler::kNormal)));
-    TNode<NameDictionary> properties = CAST(LoadSlowProperties(holder));
+    TobiNode<NameDictionary> properties = CAST(LoadSlowProperties(holder));
 
     TVARIABLE(IntPtrT, var_name_index);
     Label dictionary_found(this, &var_name_index);
@@ -871,8 +871,8 @@ void AccessorAssembler::HandleStoreICHandlerCase(
   BIND(&if_nonsmi_handler);
   {
     GotoIf(IsWeakOrClearedHeapObject(handler), &store_transition_or_global);
-    TNode<HeapObject> strong_handler = CAST(handler);
-    TNode<Map> handler_map = LoadMap(strong_handler);
+    TobiNode<HeapObject> strong_handler = CAST(handler);
+    TobiNode<Map> handler_map = LoadMap(strong_handler);
     Branch(IsCodeMap(handler_map), &call_handler, &if_proto_handler);
 
     BIND(&if_proto_handler);
@@ -894,21 +894,21 @@ void AccessorAssembler::HandleStoreICHandlerCase(
   {
     // Load value or miss if the {handler} weak cell is cleared.
     CSA_ASSERT(this, IsWeakOrClearedHeapObject(handler));
-    TNode<HeapObject> map_or_property_cell = ToWeakHeapObject(handler, miss);
+    TobiNode<HeapObject> map_or_property_cell = ToWeakHeapObject(handler, miss);
 
     Label store_global(this), store_transition(this);
     Branch(IsMap(map_or_property_cell), &store_transition, &store_global);
 
     BIND(&store_global);
     {
-      TNode<PropertyCell> property_cell = CAST(map_or_property_cell);
+      TobiNode<PropertyCell> property_cell = CAST(map_or_property_cell);
       ExitPoint direct_exit(this);
       StoreGlobalIC_PropertyCellCase(property_cell, p->value, &direct_exit,
                                      miss);
     }
     BIND(&store_transition);
     {
-      TNode<Map> map = CAST(map_or_property_cell);
+      TobiNode<Map> map = CAST(map_or_property_cell);
       HandleStoreICTransitionMapHandlerCase(p, map, miss, false);
       Return(p->value);
     }
@@ -916,23 +916,23 @@ void AccessorAssembler::HandleStoreICHandlerCase(
 }
 
 void AccessorAssembler::HandleStoreICTransitionMapHandlerCase(
-    const StoreICParameters* p, TNode<Map> transition_map, Label* miss,
+    const StoreICParameters* p, TobiNode<Map> transition_map, Label* miss,
     bool validate_transition_handler) {
   Node* maybe_validity_cell =
       LoadObjectField(transition_map, Map::kPrototypeValidityCellOffset);
   CheckPrototypeValidityCell(maybe_validity_cell, miss);
 
-  TNode<Uint32T> bitfield3 = LoadMapBitField3(transition_map);
+  TobiNode<Uint32T> bitfield3 = LoadMapBitField3(transition_map);
   CSA_ASSERT(this, IsClearWord32<Map::IsDictionaryMapBit>(bitfield3));
   GotoIf(IsSetWord32<Map::IsDeprecatedBit>(bitfield3), miss);
 
   // Load last descriptor details.
   Node* nof = DecodeWordFromWord32<Map::NumberOfOwnDescriptorsBits>(bitfield3);
   CSA_ASSERT(this, WordNotEqual(nof, IntPtrConstant(0)));
-  TNode<DescriptorArray> descriptors = LoadMapDescriptors(transition_map);
+  TobiNode<DescriptorArray> descriptors = LoadMapDescriptors(transition_map);
 
   Node* factor = IntPtrConstant(DescriptorArray::kEntrySize);
-  TNode<IntPtrT> last_key_index = UncheckedCast<IntPtrT>(IntPtrAdd(
+  TobiNode<IntPtrT> last_key_index = UncheckedCast<IntPtrT>(IntPtrAdd(
       IntPtrConstant(DescriptorArray::ToKeyIndex(-1)), IntPtrMul(nof, factor)));
   if (validate_transition_handler) {
     Node* key = LoadWeakFixedArrayElement(descriptors, last_key_index);
@@ -969,7 +969,7 @@ void AccessorAssembler::HandleStoreICTransitionMapHandlerCase(
                                     true);
 }
 
-void AccessorAssembler::CheckFieldType(TNode<DescriptorArray> descriptors,
+void AccessorAssembler::CheckFieldType(TobiNode<DescriptorArray> descriptors,
                                        Node* name_index, Node* representation,
                                        Node* value, Label* bailout) {
   Label r_smi(this), r_double(this), r_heapobject(this), all_fine(this);
@@ -1007,7 +1007,7 @@ void AccessorAssembler::CheckFieldType(TNode<DescriptorArray> descriptors,
   BIND(&r_heapobject);
   {
     GotoIf(TaggedIsSmi(value), bailout);
-    TNode<MaybeObject> field_type = LoadFieldTypeByKeyIndex(
+    TobiNode<MaybeObject> field_type = LoadFieldTypeByKeyIndex(
         descriptors, UncheckedCast<IntPtrT>(name_index));
     intptr_t kNoneType = reinterpret_cast<intptr_t>(FieldType::None());
     intptr_t kAnyType = reinterpret_cast<intptr_t>(FieldType::Any());
@@ -1023,7 +1023,7 @@ void AccessorAssembler::CheckFieldType(TNode<DescriptorArray> descriptors,
            &all_fine);
     // Cleared weak references count as FieldType::None, which can't hold any
     // value.
-    TNode<Map> field_type_map = CAST(ToWeakHeapObject(field_type, bailout));
+    TobiNode<Map> field_type_map = CAST(ToWeakHeapObject(field_type, bailout));
     // FieldType::Class(...) performs a map check.
     Branch(WordEqual(LoadMap(value), field_type_map), &all_fine, bailout);
   }
@@ -1210,7 +1210,7 @@ void AccessorAssembler::HandleStoreAccessor(const StoreICParameters* p,
 }
 
 void AccessorAssembler::HandleStoreICProtoHandler(
-    const StoreICParameters* p, TNode<StoreHandler> handler, Label* miss,
+    const StoreICParameters* p, TobiNode<StoreHandler> handler, Label* miss,
     ICMode ic_mode, ElementSupport support_elements) {
   Comment("HandleStoreICProtoHandler");
 
@@ -1230,9 +1230,9 @@ void AccessorAssembler::HandleStoreICProtoHandler(
 
       BIND(&if_transitioning_element_store);
       {
-        TNode<MaybeObject> maybe_transition_map =
+        TobiNode<MaybeObject> maybe_transition_map =
             LoadHandlerDataField(handler, 1);
-        TNode<Map> transition_map =
+        TobiNode<Map> transition_map =
             CAST(ToWeakHeapObject(maybe_transition_map, miss));
 
         GotoIf(IsDeprecatedMap(transition_map), miss);
@@ -1273,7 +1273,7 @@ void AccessorAssembler::HandleStoreICProtoHandler(
     GotoIf(WordEqual(handler_kind, IntPtrConstant(StoreHandler::kNormal)),
            &if_add_normal);
 
-    TNode<WeakCell> holder_cell = CAST(LoadHandlerDataField(handler, 1));
+    TobiNode<WeakCell> holder_cell = CAST(LoadHandlerDataField(handler, 1));
     Node* holder = LoadWeakCellValue(holder_cell, miss);
 
     GotoIf(WordEqual(handler_kind, IntPtrConstant(StoreHandler::kGlobalProxy)),
@@ -1304,10 +1304,11 @@ void AccessorAssembler::HandleStoreICProtoHandler(
       // case is covered above by LookupOnReceiver bit handling of the smi
       // handler.
       Label slow(this);
-      TNode<Map> receiver_map = LoadMap(p->receiver);
+      TobiNode<Map> receiver_map = LoadMap(p->receiver);
       InvalidateValidityCellIfPrototype(receiver_map);
 
-      TNode<NameDictionary> properties = CAST(LoadSlowProperties(p->receiver));
+      TobiNode<NameDictionary> properties =
+          CAST(LoadSlowProperties(p->receiver));
       Add<NameDictionary>(properties, CAST(p->name), p->value, &slow);
       Return(p->value);
 
@@ -1330,7 +1331,7 @@ void AccessorAssembler::HandleStoreICProtoHandler(
 
       // Context is stored either in data2 or data3 field depending on whether
       // the access check is enabled for this handler or not.
-      TNode<Object> context_cell = Select<Object>(
+      TobiNode<Object> context_cell = Select<Object>(
           IsSetWord<LoadHandler::DoAccessCheckOnReceiverBits>(handler_word),
           [=] { return CAST(LoadHandlerDataField(handler, 3)); },
           [=] { return CAST(LoadHandlerDataField(handler, 2)); });
@@ -1526,7 +1527,7 @@ Node* AccessorAssembler::PrepareValueForStore(Node* handler_word, Node* holder,
              &done);
     }
     Node* descriptor = DecodeWord<StoreHandler::DescriptorBits>(handler_word);
-    TNode<MaybeObject> maybe_field_type =
+    TobiNode<MaybeObject> maybe_field_type =
         LoadDescriptorValueOrFieldType(LoadMap(holder), descriptor);
 
     GotoIf(TaggedIsSmi(maybe_field_type), &done);
@@ -1718,7 +1719,7 @@ void AccessorAssembler::EmitFastElementsBoundsCheck(Node* object,
 
 void AccessorAssembler::EmitElementLoad(
     Node* object, Node* elements, Node* elements_kind,
-    SloppyTNode<IntPtrT> intptr_index, Node* is_jsarray_condition,
+    SloppyTobiNode<IntPtrT> intptr_index, Node* is_jsarray_condition,
     Label* if_hole, Label* rebox_double, Variable* var_double_value,
     Label* unimplemented_elements_kind, Label* out_of_bounds, Label* miss,
     ExitPoint* exit_point) {
@@ -1799,7 +1800,7 @@ void AccessorAssembler::EmitElementLoad(
     Comment("dictionary elements");
     GotoIf(IntPtrLessThan(intptr_index, IntPtrConstant(0)), out_of_bounds);
 
-    TNode<Object> value = BasicLoadNumberDictionaryElement(
+    TobiNode<Object> value = BasicLoadNumberDictionaryElement(
         CAST(elements), intptr_index, miss, if_hole);
     exit_point->Return(value);
   }
@@ -1910,10 +1911,10 @@ void AccessorAssembler::EmitElementLoad(
 }
 
 void AccessorAssembler::NameDictionaryNegativeLookup(Node* object,
-                                                     SloppyTNode<Name> name,
+                                                     SloppyTobiNode<Name> name,
                                                      Label* miss) {
   CSA_ASSERT(this, IsDictionaryMap(LoadMap(object)));
-  TNode<NameDictionary> properties = CAST(LoadSlowProperties(object));
+  TobiNode<NameDictionary> properties = CAST(LoadSlowProperties(object));
   // Ensure the property does not exist in a dictionary-mode object.
   TVARIABLE(IntPtrT, var_name_index);
   Label done(this);
@@ -1926,7 +1927,7 @@ void AccessorAssembler::BranchIfStrictMode(Node* vector, Node* slot,
                                            Label* if_strict) {
   Node* sfi =
       LoadObjectField(vector, FeedbackVector::kSharedFunctionInfoOffset);
-  TNode<FeedbackMetadata> metadata = CAST(LoadObjectField(
+  TobiNode<FeedbackMetadata> metadata = CAST(LoadObjectField(
       sfi, SharedFunctionInfo::kOuterScopeInfoOrFeedbackMetadataOffset));
   Node* slot_int = SmiToInt32(slot);
 
@@ -1986,7 +1987,7 @@ void AccessorAssembler::InvalidateValidityCellIfPrototype(Node* map,
 }
 
 void AccessorAssembler::GenericElementLoad(Node* receiver, Node* receiver_map,
-                                           SloppyTNode<Int32T> instance_type,
+                                           SloppyTobiNode<Int32T> instance_type,
                                            Node* index, Label* slow) {
   Comment("integer index");
 
@@ -2047,11 +2048,9 @@ void AccessorAssembler::GenericElementLoad(Node* receiver, Node* receiver_map,
   }
 }
 
-void AccessorAssembler::GenericPropertyLoad(Node* receiver, Node* receiver_map,
-                                            SloppyTNode<Int32T> instance_type,
-                                            const LoadICParameters* p,
-                                            Label* slow,
-                                            UseStubCache use_stub_cache) {
+void AccessorAssembler::GenericPropertyLoad(
+    Node* receiver, Node* receiver_map, SloppyTobiNode<Int32T> instance_type,
+    const LoadICParameters* p, Label* slow, UseStubCache use_stub_cache) {
   ExitPoint direct_exit(this);
 
   Comment("key is unique name");
@@ -2071,7 +2070,7 @@ void AccessorAssembler::GenericPropertyLoad(Node* receiver, Node* receiver_map,
 
   // Try looking up the property on the receiver; if unsuccessful, look
   // for a handler in the stub cache.
-  TNode<DescriptorArray> descriptors = LoadMapDescriptors(receiver_map);
+  TobiNode<DescriptorArray> descriptors = LoadMapDescriptors(receiver_map);
 
   Label if_descriptor_found(this), stub_cache(this);
   TVARIABLE(IntPtrT, var_name_index);
@@ -2119,7 +2118,7 @@ void AccessorAssembler::GenericPropertyLoad(Node* receiver, Node* receiver_map,
 
     TVARIABLE(IntPtrT, var_name_index);
     Label dictionary_found(this, &var_name_index);
-    TNode<NameDictionary> properties = CAST(LoadSlowProperties(receiver));
+    TobiNode<NameDictionary> properties = CAST(LoadSlowProperties(receiver));
     NameDictionaryLookup<NameDictionary>(properties, CAST(p->name),
                                          &dictionary_found, &var_name_index,
                                          &lookup_prototype_chain);
@@ -2275,7 +2274,7 @@ void AccessorAssembler::TryProbeStubCacheTable(
 
   DCHECK_EQ(kPointerSize, stub_cache->value_reference(table).address() -
                               stub_cache->key_reference(table).address());
-  TNode<MaybeObject> handler = ReinterpretCast<MaybeObject>(
+  TobiNode<MaybeObject> handler = ReinterpretCast<MaybeObject>(
       Load(MachineType::TaggedPointer(), key_base,
            IntPtrAdd(entry_offset, IntPtrConstant(kPointerSize))));
 
@@ -2343,7 +2342,7 @@ void AccessorAssembler::LoadIC_BytecodeHandler(const LoadICParameters* p,
     TVARIABLE(MaybeObject, var_handler);
     Label try_polymorphic(this), if_handler(this, &var_handler);
 
-    TNode<MaybeObject> feedback =
+    TobiNode<MaybeObject> feedback =
         TryMonomorphicCase(p->slot, p->vector, recv_map, &if_handler,
                            &var_handler, &try_polymorphic);
 
@@ -2352,7 +2351,8 @@ void AccessorAssembler::LoadIC_BytecodeHandler(const LoadICParameters* p,
 
     BIND(&try_polymorphic);
     {
-      TNode<HeapObject> strong_feedback = ToStrongHeapObject(feedback, &miss);
+      TobiNode<HeapObject> strong_feedback =
+          ToStrongHeapObject(feedback, &miss);
       GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)), &stub_call);
       HandlePolymorphicCase(recv_map, CAST(strong_feedback), &if_handler,
                             &var_handler, &miss, 2);
@@ -2393,14 +2393,14 @@ void AccessorAssembler::LoadIC(const LoadICParameters* p) {
   GotoIf(IsDeprecatedMap(receiver_map), &miss);
 
   // Check monomorphic case.
-  TNode<MaybeObject> feedback =
+  TobiNode<MaybeObject> feedback =
       TryMonomorphicCase(p->slot, p->vector, receiver_map, &if_handler,
                          &var_handler, &try_polymorphic);
   BIND(&if_handler);
   HandleLoadICHandlerCase(p, CAST(var_handler.value()), &miss, &direct_exit);
 
   BIND(&try_polymorphic);
-  TNode<HeapObject> strong_feedback = ToStrongHeapObject(feedback, &miss);
+  TobiNode<HeapObject> strong_feedback = ToStrongHeapObject(feedback, &miss);
   {
     // Check polymorphic case.
     Comment("LoadIC_try_polymorphic");
@@ -2422,7 +2422,7 @@ void AccessorAssembler::LoadIC(const LoadICParameters* p) {
 
 void AccessorAssembler::LoadIC_Noninlined(const LoadICParameters* p,
                                           Node* receiver_map,
-                                          TNode<HeapObject> feedback,
+                                          TobiNode<HeapObject> feedback,
                                           TVariable<MaybeObject>* var_handler,
                                           Label* if_handler, Label* miss,
                                           ExitPoint* exit_point) {
@@ -2504,12 +2504,10 @@ void AccessorAssembler::LoadIC_Uninitialized(const LoadICParameters* p) {
   }
 }
 
-void AccessorAssembler::LoadGlobalIC(TNode<FeedbackVector> vector, Node* slot,
-                                     const LazyNode<Context>& lazy_context,
-                                     const LazyNode<Name>& lazy_name,
-                                     TypeofMode typeof_mode,
-                                     ExitPoint* exit_point,
-                                     ParameterMode slot_mode) {
+void AccessorAssembler::LoadGlobalIC(
+    TobiNode<FeedbackVector> vector, Node* slot,
+    const LazyNode<Context>& lazy_context, const LazyNode<Name>& lazy_name,
+    TypeofMode typeof_mode, ExitPoint* exit_point, ParameterMode slot_mode) {
   Label try_handler(this, Label::kDeferred), miss(this, Label::kDeferred);
   LoadGlobalIC_TryPropertyCellCase(vector, slot, lazy_context, exit_point,
                                    &try_handler, &miss, slot_mode);
@@ -2521,21 +2519,21 @@ void AccessorAssembler::LoadGlobalIC(TNode<FeedbackVector> vector, Node* slot,
   BIND(&miss);
   {
     Comment("LoadGlobalIC_MissCase");
-    TNode<Context> context = lazy_context();
-    TNode<Name> name = lazy_name();
+    TobiNode<Context> context = lazy_context();
+    TobiNode<Name> name = lazy_name();
     exit_point->ReturnCallRuntime(Runtime::kLoadGlobalIC_Miss, context, name,
                                   ParameterToTagged(slot, slot_mode), vector);
   }
 }
 
 void AccessorAssembler::LoadGlobalIC_TryPropertyCellCase(
-    TNode<FeedbackVector> vector, Node* slot,
+    TobiNode<FeedbackVector> vector, Node* slot,
     const LazyNode<Context>& lazy_context, ExitPoint* exit_point,
     Label* try_handler, Label* miss, ParameterMode slot_mode) {
   Comment("LoadGlobalIC_TryPropertyCellCase");
 
   Label if_lexical_var(this), if_property_cell(this);
-  TNode<MaybeObject> maybe_weak_ref =
+  TobiNode<MaybeObject> maybe_weak_ref =
       LoadFeedbackVectorSlot(vector, slot, 0, slot_mode);
   Branch(TaggedIsSmi(maybe_weak_ref), &if_lexical_var, &if_property_cell);
 
@@ -2543,9 +2541,9 @@ void AccessorAssembler::LoadGlobalIC_TryPropertyCellCase(
   {
     // Load value or try handler case if the weak reference is cleared.
     CSA_ASSERT(this, IsWeakOrClearedHeapObject(maybe_weak_ref));
-    TNode<PropertyCell> property_cell =
+    TobiNode<PropertyCell> property_cell =
         CAST(ToWeakHeapObject(maybe_weak_ref, try_handler));
-    TNode<Object> value =
+    TobiNode<Object> value =
         LoadObjectField(property_cell, PropertyCell::kValueOffset);
     GotoIf(WordEqual(value, TheHoleConstant()), miss);
     exit_point->Return(value);
@@ -2554,20 +2552,21 @@ void AccessorAssembler::LoadGlobalIC_TryPropertyCellCase(
   BIND(&if_lexical_var);
   {
     Comment("Load lexical variable");
-    TNode<IntPtrT> lexical_handler = SmiUntag(CAST(maybe_weak_ref));
-    TNode<IntPtrT> context_index =
+    TobiNode<IntPtrT> lexical_handler = SmiUntag(CAST(maybe_weak_ref));
+    TobiNode<IntPtrT> context_index =
         Signed(DecodeWord<FeedbackNexus::ContextIndexBits>(lexical_handler));
-    TNode<IntPtrT> slot_index =
+    TobiNode<IntPtrT> slot_index =
         Signed(DecodeWord<FeedbackNexus::SlotIndexBits>(lexical_handler));
-    TNode<Context> context = lazy_context();
-    TNode<Context> script_context = LoadScriptContext(context, context_index);
-    TNode<Object> result = LoadContextElement(script_context, slot_index);
+    TobiNode<Context> context = lazy_context();
+    TobiNode<Context> script_context =
+        LoadScriptContext(context, context_index);
+    TobiNode<Object> result = LoadContextElement(script_context, slot_index);
     exit_point->Return(result);
   }
 }
 
 void AccessorAssembler::LoadGlobalIC_TryHandlerCase(
-    TNode<FeedbackVector> vector, Node* slot,
+    TobiNode<FeedbackVector> vector, Node* slot,
     const LazyNode<Context>& lazy_context, const LazyNode<Name>& lazy_name,
     TypeofMode typeof_mode, ExitPoint* exit_point, Label* miss,
     ParameterMode slot_mode) {
@@ -2575,9 +2574,9 @@ void AccessorAssembler::LoadGlobalIC_TryHandlerCase(
 
   Label call_handler(this), non_smi(this);
 
-  TNode<MaybeObject> feedback_element =
+  TobiNode<MaybeObject> feedback_element =
       LoadFeedbackVectorSlot(vector, slot, kPointerSize, slot_mode);
-  TNode<Object> handler = CAST(feedback_element);
+  TobiNode<Object> handler = CAST(feedback_element);
   GotoIf(WordEqual(handler, LoadRoot(Heap::kuninitialized_symbolRootIndex)),
          miss);
 
@@ -2585,9 +2584,9 @@ void AccessorAssembler::LoadGlobalIC_TryHandlerCase(
                                      ? OnNonExistent::kThrowReferenceError
                                      : OnNonExistent::kReturnUndefined;
 
-  TNode<Context> context = lazy_context();
-  TNode<Context> native_context = LoadNativeContext(context);
-  TNode<JSGlobalProxy> receiver =
+  TobiNode<Context> context = lazy_context();
+  TobiNode<Context> native_context = LoadNativeContext(context);
+  TobiNode<JSGlobalProxy> receiver =
       CAST(LoadContextElement(native_context, Context::GLOBAL_PROXY_INDEX));
   Node* holder = LoadContextElement(native_context, Context::EXTENSION_INDEX);
 
@@ -2611,7 +2610,7 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p) {
   GotoIf(IsDeprecatedMap(receiver_map), &miss);
 
   // Check monomorphic case.
-  TNode<MaybeObject> feedback =
+  TobiNode<MaybeObject> feedback =
       TryMonomorphicCase(p->slot, p->vector, receiver_map, &if_handler,
                          &var_handler, &try_polymorphic);
   BIND(&if_handler);
@@ -2622,7 +2621,7 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p) {
   }
 
   BIND(&try_polymorphic);
-  TNode<HeapObject> strong_feedback = ToStrongHeapObject(feedback, &miss);
+  TobiNode<HeapObject> strong_feedback = ToStrongHeapObject(feedback, &miss);
   {
     // Check polymorphic case.
     Comment("KeyedLoadIC_try_polymorphic");
@@ -2780,9 +2779,9 @@ void AccessorAssembler::KeyedLoadICPolymorphicName(const LoadICParameters* p) {
                                        vector, slot, 0, SMI_PARAMETERS))));
 
   // Check if we have a matching handler for the {receiver_map}.
-  TNode<MaybeObject> feedback_element =
+  TobiNode<MaybeObject> feedback_element =
       LoadFeedbackVectorSlot(vector, slot, kPointerSize, SMI_PARAMETERS);
-  TNode<WeakFixedArray> array = CAST(feedback_element);
+  TobiNode<WeakFixedArray> array = CAST(feedback_element);
   HandlePolymorphicCase(receiver_map, array, &if_handler, &var_handler, &miss,
                         1);
 
@@ -2816,7 +2815,7 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
   GotoIf(IsDeprecatedMap(receiver_map), &miss);
 
   // Check monomorphic case.
-  TNode<MaybeObject> feedback =
+  TobiNode<MaybeObject> feedback =
       TryMonomorphicCase(p->slot, p->vector, receiver_map, &if_handler,
                          &var_handler, &try_polymorphic);
   BIND(&if_handler);
@@ -2827,7 +2826,7 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
   }
 
   BIND(&try_polymorphic);
-  TNode<HeapObject> strong_feedback = ToStrongHeapObject(feedback, &miss);
+  TobiNode<HeapObject> strong_feedback = ToStrongHeapObject(feedback, &miss);
   {
     // Check polymorphic case.
     Comment("StoreIC_try_polymorphic");
@@ -2864,7 +2863,7 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
 
 void AccessorAssembler::StoreGlobalIC(const StoreICParameters* pp) {
   Label if_lexical_var(this), if_property_cell(this);
-  TNode<MaybeObject> maybe_weak_ref =
+  TobiNode<MaybeObject> maybe_weak_ref =
       LoadFeedbackVectorSlot(pp->vector, pp->slot, 0, SMI_PARAMETERS);
   Branch(TaggedIsSmi(maybe_weak_ref), &if_lexical_var, &if_property_cell);
 
@@ -2872,7 +2871,7 @@ void AccessorAssembler::StoreGlobalIC(const StoreICParameters* pp) {
   {
     Label try_handler(this), miss(this, Label::kDeferred);
     CSA_ASSERT(this, IsWeakOrClearedHeapObject(maybe_weak_ref));
-    TNode<PropertyCell> property_cell =
+    TobiNode<PropertyCell> property_cell =
         CAST(ToWeakHeapObject(maybe_weak_ref, &try_handler));
 
     ExitPoint direct_exit(this);
@@ -2882,7 +2881,7 @@ void AccessorAssembler::StoreGlobalIC(const StoreICParameters* pp) {
     BIND(&try_handler);
     {
       Comment("StoreGlobalIC_try_handler");
-      TNode<MaybeObject> handler = LoadFeedbackVectorSlot(
+      TobiNode<MaybeObject> handler = LoadFeedbackVectorSlot(
           pp->vector, pp->slot, kPointerSize, SMI_PARAMETERS);
 
       GotoIf(WordEqual(handler, LoadRoot(Heap::kuninitialized_symbolRootIndex)),
@@ -2907,12 +2906,12 @@ void AccessorAssembler::StoreGlobalIC(const StoreICParameters* pp) {
   BIND(&if_lexical_var);
   {
     Comment("Store lexical variable");
-    TNode<IntPtrT> lexical_handler = SmiUntag(CAST(maybe_weak_ref));
-    TNode<IntPtrT> context_index =
+    TobiNode<IntPtrT> lexical_handler = SmiUntag(CAST(maybe_weak_ref));
+    TobiNode<IntPtrT> context_index =
         Signed(DecodeWord<FeedbackNexus::ContextIndexBits>(lexical_handler));
-    TNode<IntPtrT> slot_index =
+    TobiNode<IntPtrT> slot_index =
         Signed(DecodeWord<FeedbackNexus::SlotIndexBits>(lexical_handler));
-    TNode<Context> script_context =
+    TobiNode<Context> script_context =
         LoadScriptContext(CAST(pp->context), context_index);
     StoreContextElement(script_context, slot_index, pp->value);
     Return(pp->value);
@@ -2997,7 +2996,7 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
     GotoIf(IsDeprecatedMap(receiver_map), &miss);
 
     // Check monomorphic case.
-    TNode<MaybeObject> feedback =
+    TobiNode<MaybeObject> feedback =
         TryMonomorphicCase(p->slot, p->vector, receiver_map, &if_handler,
                            &var_handler, &try_polymorphic);
     BIND(&if_handler);
@@ -3008,7 +3007,7 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
     }
 
     BIND(&try_polymorphic);
-    TNode<HeapObject> strong_feedback = ToStrongHeapObject(feedback, &miss);
+    TobiNode<HeapObject> strong_feedback = ToStrongHeapObject(feedback, &miss);
     {
       // CheckPolymorphic case.
       Comment("KeyedStoreIC_try_polymorphic");
@@ -3036,9 +3035,9 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
       GotoIfNot(WordEqual(strong_feedback, p->name), &miss);
       // If the name comparison succeeded, we know we have a feedback vector
       // with at least one map/handler pair.
-      TNode<MaybeObject> feedback_element = LoadFeedbackVectorSlot(
+      TobiNode<MaybeObject> feedback_element = LoadFeedbackVectorSlot(
           p->vector, p->slot, kPointerSize, SMI_PARAMETERS);
-      TNode<WeakFixedArray> array = CAST(feedback_element);
+      TobiNode<WeakFixedArray> array = CAST(feedback_element);
       HandlePolymorphicCase(receiver_map, array, &if_handler, &var_handler,
                             &miss, 1);
     }
@@ -3062,7 +3061,7 @@ void AccessorAssembler::StoreInArrayLiteralIC(const StoreICParameters* p) {
 
     Node* array_map = LoadReceiverMap(p->receiver);
     GotoIf(IsDeprecatedMap(array_map), &miss);
-    TNode<MaybeObject> feedback =
+    TobiNode<MaybeObject> feedback =
         TryMonomorphicCase(p->slot, p->vector, array_map, &if_handler,
                            &var_handler, &try_polymorphic);
 
@@ -3071,7 +3070,7 @@ void AccessorAssembler::StoreInArrayLiteralIC(const StoreICParameters* p) {
       Comment("StoreInArrayLiteralIC_if_handler");
       // This is a stripped-down version of HandleStoreICHandlerCase.
 
-      TNode<HeapObject> handler = CAST(var_handler.value());
+      TobiNode<HeapObject> handler = CAST(var_handler.value());
       Label if_transitioning_element_store(this);
       GotoIfNot(IsCode(handler), &if_transitioning_element_store);
       TailCallStub(StoreWithVectorDescriptor{}, CAST(handler), CAST(p->context),
@@ -3079,9 +3078,9 @@ void AccessorAssembler::StoreInArrayLiteralIC(const StoreICParameters* p) {
 
       BIND(&if_transitioning_element_store);
       {
-        TNode<MaybeObject> maybe_transition_map =
+        TobiNode<MaybeObject> maybe_transition_map =
             LoadHandlerDataField(CAST(handler), 1);
-        TNode<Map> transition_map =
+        TobiNode<Map> transition_map =
             CAST(ToWeakHeapObject(maybe_transition_map, &miss));
         GotoIf(IsDeprecatedMap(transition_map), &miss);
         Node* code = LoadObjectField(handler, StoreHandler::kSmiHandlerOffset);
@@ -3092,7 +3091,7 @@ void AccessorAssembler::StoreInArrayLiteralIC(const StoreICParameters* p) {
     }
 
     BIND(&try_polymorphic);
-    TNode<HeapObject> strong_feedback = ToStrongHeapObject(feedback, &miss);
+    TobiNode<HeapObject> strong_feedback = ToStrongHeapObject(feedback, &miss);
     {
       Comment("StoreInArrayLiteralIC_try_polymorphic");
       GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)),
@@ -3156,9 +3155,9 @@ void AccessorAssembler::GenerateLoadIC_Noninlined() {
   Label if_handler(this, &var_handler), miss(this, Label::kDeferred);
 
   Node* receiver_map = LoadReceiverMap(receiver);
-  TNode<MaybeObject> feedback_element =
+  TobiNode<MaybeObject> feedback_element =
       LoadFeedbackVectorSlot(vector, slot, 0, SMI_PARAMETERS);
-  TNode<HeapObject> feedback = CAST(feedback_element);
+  TobiNode<HeapObject> feedback = CAST(feedback_element);
 
   LoadICParameters p(context, receiver, name, slot, vector);
   LoadIC_Noninlined(&p, receiver_map, feedback, &var_handler, &if_handler,

@@ -18,15 +18,15 @@ class MathBuiltinsAssembler : public CodeStubAssembler {
   Node* MathPow(Node* context, Node* base, Node* exponent);
 
  protected:
-  void MathRoundingOperation(
-      Node* context, Node* x,
-      TNode<Float64T> (CodeStubAssembler::*float64op)(SloppyTNode<Float64T>));
-  void MathUnaryOperation(
-      Node* context, Node* x,
-      TNode<Float64T> (CodeStubAssembler::*float64op)(SloppyTNode<Float64T>));
+  void MathRoundingOperation(Node* context, Node* x,
+                             TobiNode<Float64T> (CodeStubAssembler::*float64op)(
+                                 SloppyTobiNode<Float64T>));
+  void MathUnaryOperation(Node* context, Node* x,
+                          TobiNode<Float64T> (CodeStubAssembler::*float64op)(
+                              SloppyTobiNode<Float64T>));
   void MathMaxMin(Node* context, Node* argc,
-                  TNode<Float64T> (CodeStubAssembler::*float64op)(
-                      SloppyTNode<Float64T>, SloppyTNode<Float64T>),
+                  TobiNode<Float64T> (CodeStubAssembler::*float64op)(
+                      SloppyTobiNode<Float64T>, SloppyTobiNode<Float64T>),
                   double default_val);
 };
 

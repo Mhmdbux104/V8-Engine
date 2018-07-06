@@ -73,7 +73,7 @@ Node* ProxiesCodeStubAssembler::AllocateJSArrayForCodeStubArguments(
   // Do not use AllocateJSArray since {elements} might end up in LOS.
   VARIABLE(elements, MachineRepresentation::kTagged);
 
-  TNode<Smi> length = ParameterToTagged(argc, mode);
+  TobiNode<Smi> length = ParameterToTagged(argc, mode);
   GotoIf(SmiEqual(length, SmiConstant(0)), &if_empty_array);
   {
     Label if_large_object(this, Label::kDeferred);
@@ -544,7 +544,7 @@ TF_BUILTIN(ProxySetProperty, ProxiesCodeStubAssembler) {
   Node* name = Parameter(Descriptor::kName);
   Node* value = Parameter(Descriptor::kValue);
   Node* receiver = Parameter(Descriptor::kReceiverValue);
-  TNode<Smi> language_mode = CAST(Parameter(Descriptor::kLanguageMode));
+  TobiNode<Smi> language_mode = CAST(Parameter(Descriptor::kLanguageMode));
 
   CSA_ASSERT(this, IsJSProxy(proxy));
 

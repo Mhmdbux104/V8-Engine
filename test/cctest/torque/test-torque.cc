@@ -135,7 +135,7 @@ TEST(TestFunctionPointers) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   TestBuiltinsFromDSLAssembler m(asm_tester.state());
   {
-    TNode<Context> context =
+    TobiNode<Context> context =
         m.UncheckedCast<Context>(m.Parameter(kNumParams + 2));
     m.Return(m.TestFunctionPointers(context));
   }
@@ -149,7 +149,7 @@ TEST(TestTernaryOperator) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   TestBuiltinsFromDSLAssembler m(asm_tester.state());
   {
-    TNode<Smi> arg = m.UncheckedCast<Smi>(m.Parameter(0));
+    TobiNode<Smi> arg = m.UncheckedCast<Smi>(m.Parameter(0));
     m.Return(m.TestTernaryOperator(arg));
   }
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);

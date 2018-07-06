@@ -15,125 +15,136 @@ class TypedArrayBuiltinsAssembler : public BaseBuiltinsFromDSLAssembler {
   explicit TypedArrayBuiltinsAssembler(compiler::CodeAssemblerState* state)
       : BaseBuiltinsFromDSLAssembler(state) {}
 
-  TNode<JSTypedArray> SpeciesCreateByLength(TNode<Context> context,
-                                            TNode<JSTypedArray> exemplar,
-                                            TNode<Smi> len,
-                                            const char* method_name);
+  TobiNode<JSTypedArray> SpeciesCreateByLength(TobiNode<Context> context,
+                                               TobiNode<JSTypedArray> exemplar,
+                                               TobiNode<Smi> len,
+                                               const char* method_name);
 
  protected:
   void GenerateTypedArrayPrototypeGetter(Node* context, Node* receiver,
                                          const char* method_name,
                                          int object_offset);
-  void GenerateTypedArrayPrototypeIterationMethod(TNode<Context> context,
-                                                  TNode<Object> receiver,
+  void GenerateTypedArrayPrototypeIterationMethod(TobiNode<Context> context,
+                                                  TobiNode<Object> receiver,
                                                   const char* method_name,
                                                   IterationKind iteration_kind);
 
-  void ConstructByLength(TNode<Context> context, TNode<JSTypedArray> holder,
-                         TNode<Object> length, TNode<Smi> element_size);
-  void ConstructByArrayBuffer(TNode<Context> context,
-                              TNode<JSTypedArray> holder,
-                              TNode<JSArrayBuffer> buffer,
-                              TNode<Object> byte_offset, TNode<Object> length,
-                              TNode<Smi> element_size);
-  void ConstructByTypedArray(TNode<Context> context, TNode<JSTypedArray> holder,
-                             TNode<JSTypedArray> typed_array,
-                             TNode<Smi> element_size);
-  void ConstructByArrayLike(TNode<Context> context, TNode<JSTypedArray> holder,
-                            TNode<HeapObject> array_like,
-                            TNode<Object> initial_length,
-                            TNode<Smi> element_size,
-                            TNode<JSReceiver> buffer_constructor);
-  void ConstructByIterable(TNode<Context> context, TNode<JSTypedArray> holder,
-                           TNode<JSReceiver> iterable,
-                           TNode<JSReceiver> iterator_fn,
-                           TNode<Smi> element_size);
+  void ConstructByLength(TobiNode<Context> context,
+                         TobiNode<JSTypedArray> holder, TobiNode<Object> length,
+                         TobiNode<Smi> element_size);
+  void ConstructByArrayBuffer(TobiNode<Context> context,
+                              TobiNode<JSTypedArray> holder,
+                              TobiNode<JSArrayBuffer> buffer,
+                              TobiNode<Object> byte_offset,
+                              TobiNode<Object> length,
+                              TobiNode<Smi> element_size);
+  void ConstructByTypedArray(TobiNode<Context> context,
+                             TobiNode<JSTypedArray> holder,
+                             TobiNode<JSTypedArray> typed_array,
+                             TobiNode<Smi> element_size);
+  void ConstructByArrayLike(TobiNode<Context> context,
+                            TobiNode<JSTypedArray> holder,
+                            TobiNode<HeapObject> array_like,
+                            TobiNode<Object> initial_length,
+                            TobiNode<Smi> element_size,
+                            TobiNode<JSReceiver> buffer_constructor);
+  void ConstructByIterable(TobiNode<Context> context,
+                           TobiNode<JSTypedArray> holder,
+                           TobiNode<JSReceiver> iterable,
+                           TobiNode<JSReceiver> iterator_fn,
+                           TobiNode<Smi> element_size);
 
-  void SetupTypedArray(TNode<JSTypedArray> holder, TNode<Smi> length,
-                       TNode<Number> byte_offset, TNode<Number> byte_length);
-  void AttachBuffer(TNode<JSTypedArray> holder, TNode<JSArrayBuffer> buffer,
-                    TNode<Map> map, TNode<Smi> length,
-                    TNode<Number> byte_offset);
+  void SetupTypedArray(TobiNode<JSTypedArray> holder, TobiNode<Smi> length,
+                       TobiNode<Number> byte_offset,
+                       TobiNode<Number> byte_length);
+  void AttachBuffer(TobiNode<JSTypedArray> holder,
+                    TobiNode<JSArrayBuffer> buffer, TobiNode<Map> map,
+                    TobiNode<Smi> length, TobiNode<Number> byte_offset);
 
-  void IterableToListSlowPath(TNode<Context> context, TNode<Object> iterable,
-                              TNode<Object> iterator_fn,
+  void IterableToListSlowPath(TobiNode<Context> context,
+                              TobiNode<Object> iterable,
+                              TobiNode<Object> iterator_fn,
                               Variable* created_list);
 
-  TNode<Map> LoadMapForType(TNode<JSTypedArray> array);
-  TNode<UintPtrT> CalculateExternalPointer(TNode<UintPtrT> backing_store,
-                                           TNode<Number> byte_offset);
+  TobiNode<Map> LoadMapForType(TobiNode<JSTypedArray> array);
+  TobiNode<UintPtrT> CalculateExternalPointer(TobiNode<UintPtrT> backing_store,
+                                              TobiNode<Number> byte_offset);
   Node* LoadDataPtr(Node* typed_array);
-  TNode<BoolT> ByteLengthIsValid(TNode<Number> byte_length);
+  TobiNode<BoolT> ByteLengthIsValid(TobiNode<Number> byte_length);
 
   // Returns true if kind is either UINT8_ELEMENTS or UINT8_CLAMPED_ELEMENTS.
-  TNode<Word32T> IsUint8ElementsKind(TNode<Word32T> kind);
+  TobiNode<Word32T> IsUint8ElementsKind(TobiNode<Word32T> kind);
 
   // Returns true if kind is either BIGINT64_ELEMENTS or BIGUINT64_ELEMENTS.
-  TNode<Word32T> IsBigInt64ElementsKind(TNode<Word32T> kind);
+  TobiNode<Word32T> IsBigInt64ElementsKind(TobiNode<Word32T> kind);
 
   // Returns the byte size of an element for a TypedArray elements kind.
-  TNode<IntPtrT> GetTypedArrayElementSize(TNode<Word32T> elements_kind);
+  TobiNode<IntPtrT> GetTypedArrayElementSize(TobiNode<Word32T> elements_kind);
 
-  TNode<JSArrayBuffer> LoadTypedArrayBuffer(TNode<JSTypedArray> typed_array) {
+  TobiNode<JSArrayBuffer> LoadTypedArrayBuffer(
+      TobiNode<JSTypedArray> typed_array) {
     return LoadObjectField<JSArrayBuffer>(typed_array,
                                           JSTypedArray::kBufferOffset);
   }
 
-  TNode<Object> GetDefaultConstructor(TNode<Context> context,
-                                      TNode<JSTypedArray> exemplar);
+  TobiNode<Object> GetDefaultConstructor(TobiNode<Context> context,
+                                         TobiNode<JSTypedArray> exemplar);
 
-  TNode<Object> TypedArraySpeciesConstructor(TNode<Context> context,
-                                             TNode<JSTypedArray> exemplar);
+  TobiNode<Object> TypedArraySpeciesConstructor(
+      TobiNode<Context> context, TobiNode<JSTypedArray> exemplar);
 
-  TNode<JSTypedArray> SpeciesCreateByArrayBuffer(TNode<Context> context,
-                                                 TNode<JSTypedArray> exemplar,
-                                                 TNode<JSArrayBuffer> buffer,
-                                                 TNode<Number> byte_offset,
-                                                 TNode<Smi> len,
-                                                 const char* method_name);
+  TobiNode<JSTypedArray> SpeciesCreateByArrayBuffer(
+      TobiNode<Context> context, TobiNode<JSTypedArray> exemplar,
+      TobiNode<JSArrayBuffer> buffer, TobiNode<Number> byte_offset,
+      TobiNode<Smi> len, const char* method_name);
 
-  TNode<JSTypedArray> CreateByLength(TNode<Context> context,
-                                     TNode<Object> constructor, TNode<Smi> len,
-                                     const char* method_name);
+  TobiNode<JSTypedArray> CreateByLength(TobiNode<Context> context,
+                                        TobiNode<Object> constructor,
+                                        TobiNode<Smi> len,
+                                        const char* method_name);
 
-  TNode<JSArrayBuffer> GetBuffer(TNode<Context> context,
-                                 TNode<JSTypedArray> array);
+  TobiNode<JSArrayBuffer> GetBuffer(TobiNode<Context> context,
+                                    TobiNode<JSTypedArray> array);
 
-  TNode<JSTypedArray> ValidateTypedArray(TNode<Context> context,
-                                         TNode<Object> obj,
-                                         const char* method_name);
+  TobiNode<JSTypedArray> ValidateTypedArray(TobiNode<Context> context,
+                                            TobiNode<Object> obj,
+                                            const char* method_name);
 
   // Fast path for setting a TypedArray (source) onto another TypedArray
   // (target) at an element offset.
-  void SetTypedArraySource(TNode<Context> context, TNode<JSTypedArray> source,
-                           TNode<JSTypedArray> target, TNode<IntPtrT> offset,
-                           Label* call_runtime, Label* if_source_too_large);
+  void SetTypedArraySource(TobiNode<Context> context,
+                           TobiNode<JSTypedArray> source,
+                           TobiNode<JSTypedArray> target,
+                           TobiNode<IntPtrT> offset, Label* call_runtime,
+                           Label* if_source_too_large);
 
-  void SetJSArraySource(TNode<Context> context, TNode<JSArray> source,
-                        TNode<JSTypedArray> target, TNode<IntPtrT> offset,
+  void SetJSArraySource(TobiNode<Context> context, TobiNode<JSArray> source,
+                        TobiNode<JSTypedArray> target, TobiNode<IntPtrT> offset,
                         Label* call_runtime, Label* if_source_too_large);
 
-  void CallCMemmove(TNode<IntPtrT> dest_ptr, TNode<IntPtrT> src_ptr,
-                    TNode<IntPtrT> byte_length);
+  void CallCMemmove(TobiNode<IntPtrT> dest_ptr, TobiNode<IntPtrT> src_ptr,
+                    TobiNode<IntPtrT> byte_length);
 
   void CallCCopyFastNumberJSArrayElementsToTypedArray(
-      TNode<Context> context, TNode<JSArray> source, TNode<JSTypedArray> dest,
-      TNode<IntPtrT> source_length, TNode<IntPtrT> offset);
+      TobiNode<Context> context, TobiNode<JSArray> source,
+      TobiNode<JSTypedArray> dest, TobiNode<IntPtrT> source_length,
+      TobiNode<IntPtrT> offset);
 
-  void CallCCopyTypedArrayElementsToTypedArray(TNode<JSTypedArray> source,
-                                               TNode<JSTypedArray> dest,
-                                               TNode<IntPtrT> source_length,
-                                               TNode<IntPtrT> offset);
+  void CallCCopyTypedArrayElementsToTypedArray(TobiNode<JSTypedArray> source,
+                                               TobiNode<JSTypedArray> dest,
+                                               TobiNode<IntPtrT> source_length,
+                                               TobiNode<IntPtrT> offset);
 
-  void CallCCopyTypedArrayElementsSlice(TNode<JSTypedArray> source,
-                                        TNode<JSTypedArray> dest,
-                                        TNode<IntPtrT> start,
-                                        TNode<IntPtrT> end);
+  void CallCCopyTypedArrayElementsSlice(TobiNode<JSTypedArray> source,
+                                        TobiNode<JSTypedArray> dest,
+                                        TobiNode<IntPtrT> start,
+                                        TobiNode<IntPtrT> end);
 
   typedef std::function<void(ElementsKind, int, int)> TypedArraySwitchCase;
 
   void DispatchTypedArrayByElementsKind(
-      TNode<Word32T> elements_kind, const TypedArraySwitchCase& case_function);
+      TobiNode<Word32T> elements_kind,
+      const TypedArraySwitchCase& case_function);
 };
 
 }  // namespace internal

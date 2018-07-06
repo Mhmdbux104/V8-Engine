@@ -17,7 +17,7 @@ namespace v8 {
 namespace internal {
 
 template <typename T>
-using TNode = compiler::TNode<T>;
+using TobiNode = compiler::TobiNode<T>;
 
 // -----------------------------------------------------------------------------
 // Interrupt and stack checks.
@@ -75,8 +75,8 @@ TF_BUILTIN(GrowFastSmiOrObjectElements, CodeStubAssembler) {
 
 TF_BUILTIN(NewArgumentsElements, CodeStubAssembler) {
   Node* frame = Parameter(Descriptor::kFrame);
-  TNode<IntPtrT> length = SmiToIntPtr(Parameter(Descriptor::kLength));
-  TNode<IntPtrT> mapped_count =
+  TobiNode<IntPtrT> length = SmiToIntPtr(Parameter(Descriptor::kLength));
+  TobiNode<IntPtrT> mapped_count =
       SmiToIntPtr(Parameter(Descriptor::kMappedCount));
 
   // Check if we can allocate in new space.
@@ -105,7 +105,7 @@ TF_BUILTIN(NewArgumentsElements, CodeStubAssembler) {
       // The elements might be used to back mapped arguments. In that case fill
       // the mapped elements (i.e. the first {mapped_count}) with the hole, but
       // make sure not to overshoot the {length} if some arguments are missing.
-      TNode<IntPtrT> number_of_holes = IntPtrMin(mapped_count, length);
+      TobiNode<IntPtrT> number_of_holes = IntPtrMin(mapped_count, length);
       Node* the_hole = TheHoleConstant();
 
       // Fill the first elements up to {number_of_holes} with the hole.
@@ -176,25 +176,25 @@ TF_BUILTIN(ReturnReceiver, CodeStubAssembler) {
 
 TF_BUILTIN(DebugBreakTrampoline, CodeStubAssembler) {
   Label tailcall_to_shared(this);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
-  TNode<Int32T> arg_count =
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
+  TobiNode<Int32T> arg_count =
       UncheckedCast<Int32T>(Parameter(Descriptor::kJSActualArgumentsCount));
-  TNode<JSFunction> function = CAST(Parameter(Descriptor::kJSTarget));
+  TobiNode<JSFunction> function = CAST(Parameter(Descriptor::kJSTarget));
 
   // Check break-at-entry flag on the debug info.
-  TNode<SharedFunctionInfo> shared =
+  TobiNode<SharedFunctionInfo> shared =
       CAST(LoadObjectField(function, JSFunction::kSharedFunctionInfoOffset));
-  TNode<Object> maybe_heap_object_or_smi = LoadObjectField(
+  TobiNode<Object> maybe_heap_object_or_smi = LoadObjectField(
       shared, SharedFunctionInfo::kFunctionIdentifierOrDebugInfoOffset);
-  TNode<HeapObject> maybe_debug_info =
+  TobiNode<HeapObject> maybe_debug_info =
       TaggedToHeapObject(maybe_heap_object_or_smi, &tailcall_to_shared);
   GotoIfNot(HasInstanceType(maybe_debug_info, InstanceType::DEBUG_INFO_TYPE),
             &tailcall_to_shared);
 
   {
-    TNode<DebugInfo> debug_info = CAST(maybe_debug_info);
-    TNode<Smi> flags =
+    TobiNode<DebugInfo> debug_info = CAST(maybe_debug_info);
+    TobiNode<Smi> flags =
         CAST(LoadObjectField(debug_info, DebugInfo::kFlagsOffset));
     GotoIfNot(SmiToInt32(SmiAnd(flags, SmiConstant(DebugInfo::kBreakAtEntry))),
               &tailcall_to_shared);
@@ -205,7 +205,7 @@ TF_BUILTIN(DebugBreakTrampoline, CodeStubAssembler) {
 
   BIND(&tailcall_to_shared);
   // Tail call into code object on the SharedFunctionInfo.
-  TNode<Code> code = GetSharedFunctionInfoCode(shared);
+  TobiNode<Code> code = GetSharedFunctionInfoCode(shared);
   TailCallJSCode(code, context, function, new_target, arg_count);
 }
 
@@ -482,9 +482,9 @@ class DeletePropertyBaseAssembler : public AccessorAssembler {
   explicit DeletePropertyBaseAssembler(compiler::CodeAssemblerState* state)
       : AccessorAssembler(state) {}
 
-  void DeleteDictionaryProperty(TNode<Object> receiver,
-                                TNode<NameDictionary> properties,
-                                TNode<Name> name, TNode<Context> context,
+  void DeleteDictionaryProperty(TobiNode<Object> receiver,
+                                TobiNode<NameDictionary> properties,
+                                TobiNode<Name> name, TobiNode<Context> context,
                                 Label* dont_delete, Label* notfound) {
     TVARIABLE(IntPtrT, var_name_index);
     Label dictionary_found(this, &var_name_index);
@@ -492,13 +492,13 @@ class DeletePropertyBaseAssembler : public AccessorAssembler {
                                          &var_name_index, notfound);
 
     BIND(&dictionary_found);
-    TNode<IntPtrT> key_index = var_name_index.value();
-    TNode<Uint32T> details =
+    TobiNode<IntPtrT> key_index = var_name_index.value();
+    TobiNode<Uint32T> details =
         LoadDetailsByKeyIndex<NameDictionary>(properties, key_index);
     GotoIf(IsSetWord32(details, PropertyDetails::kAttributesDontDeleteMask),
            dont_delete);
     // Overwrite the entry itself (see NameDictionary::SetEntry).
-    TNode<HeapObject> filler = TheHoleConstant();
+    TobiNode<HeapObject> filler = TheHoleConstant();
     DCHECK(Heap::RootIsImmortalImmovable(Heap::kTheHoleValueRootIndex));
     StoreFixedArrayElement(properties, key_index, filler, SKIP_WRITE_BARRIER);
     StoreValueByKeyIndex<NameDictionary>(properties, key_index, filler,
@@ -507,17 +507,17 @@ class DeletePropertyBaseAssembler : public AccessorAssembler {
                                            SmiConstant(0));
 
     // Update bookkeeping information (see NameDictionary::ElementRemoved).
-    TNode<Smi> nof = GetNumberOfElements<NameDictionary>(properties);
-    TNode<Smi> new_nof = SmiSub(nof, SmiConstant(1));
+    TobiNode<Smi> nof = GetNumberOfElements<NameDictionary>(properties);
+    TobiNode<Smi> new_nof = SmiSub(nof, SmiConstant(1));
     SetNumberOfElements<NameDictionary>(properties, new_nof);
-    TNode<Smi> num_deleted =
+    TobiNode<Smi> num_deleted =
         GetNumberOfDeletedElements<NameDictionary>(properties);
-    TNode<Smi> new_deleted = SmiAdd(num_deleted, SmiConstant(1));
+    TobiNode<Smi> new_deleted = SmiAdd(num_deleted, SmiConstant(1));
     SetNumberOfDeletedElements<NameDictionary>(properties, new_deleted);
 
     // Shrink the dictionary if necessary (see NameDictionary::Shrink).
     Label shrinking_done(this);
-    TNode<Smi> capacity = GetCapacity<NameDictionary>(properties);
+    TobiNode<Smi> capacity = GetCapacity<NameDictionary>(properties);
     GotoIf(SmiGreaterThan(new_nof, SmiShr(capacity, 2)), &shrinking_done);
     GotoIf(SmiLessThan(new_nof, SmiConstant(16)), &shrinking_done);
     CallRuntime(Runtime::kShrinkPropertyDictionary, context, receiver);
@@ -529,10 +529,10 @@ class DeletePropertyBaseAssembler : public AccessorAssembler {
 };
 
 TF_BUILTIN(DeleteProperty, DeletePropertyBaseAssembler) {
-  TNode<Object> receiver = CAST(Parameter(Descriptor::kObject));
-  TNode<Object> key = CAST(Parameter(Descriptor::kKey));
-  TNode<Smi> language_mode = CAST(Parameter(Descriptor::kLanguageMode));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> receiver = CAST(Parameter(Descriptor::kObject));
+  TobiNode<Object> key = CAST(Parameter(Descriptor::kKey));
+  TobiNode<Smi> language_mode = CAST(Parameter(Descriptor::kLanguageMode));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   VARIABLE(var_index, MachineType::PointerRepresentation());
   VARIABLE(var_unique, MachineRepresentation::kTagged, key);
@@ -540,8 +540,8 @@ TF_BUILTIN(DeleteProperty, DeletePropertyBaseAssembler) {
       if_notfound(this), slow(this);
 
   GotoIf(TaggedIsSmi(receiver), &slow);
-  TNode<Map> receiver_map = LoadMap(CAST(receiver));
-  TNode<Int32T> instance_type = LoadMapInstanceType(receiver_map);
+  TobiNode<Map> receiver_map = LoadMap(CAST(receiver));
+  TobiNode<Int32T> instance_type = LoadMapInstanceType(receiver_map);
   GotoIf(IsCustomElementsReceiverInstanceType(instance_type), &slow);
   TryToName(key, &if_index, &var_index, &if_unique_name, &var_unique, &slow,
             &if_notunique);
@@ -555,7 +555,7 @@ TF_BUILTIN(DeleteProperty, DeletePropertyBaseAssembler) {
   BIND(&if_unique_name);
   {
     Comment("key is unique name");
-    TNode<Name> unique = CAST(var_unique.value());
+    TobiNode<Name> unique = CAST(var_unique.value());
     CheckForAssociatedProtector(unique, &slow);
 
     Label dictionary(this), dont_delete(this);
@@ -569,7 +569,7 @@ TF_BUILTIN(DeleteProperty, DeletePropertyBaseAssembler) {
     {
       InvalidateValidityCellIfPrototype(receiver_map);
 
-      TNode<NameDictionary> properties =
+      TobiNode<NameDictionary> properties =
           CAST(LoadSlowProperties(CAST(receiver)));
       DeleteDictionaryProperty(receiver, properties, unique, context,
                                &dont_delete, &if_notfound);
@@ -625,7 +625,8 @@ TF_BUILTIN(ForInFilter, CodeStubAssembler) {
   CSA_ASSERT(this, IsString(key));
 
   Label if_true(this), if_false(this);
-  TNode<Oddball> result = HasProperty(object, key, context, kForInHasProperty);
+  TobiNode<Oddball> result =
+      HasProperty(object, key, context, kForInHasProperty);
   Branch(IsTrue(result), &if_true, &if_false);
 
   BIND(&if_true);
@@ -654,24 +655,24 @@ class InternalBuiltinsAssembler : public CodeStubAssembler {
   explicit InternalBuiltinsAssembler(compiler::CodeAssemblerState* state)
       : CodeStubAssembler(state) {}
 
-  TNode<IntPtrT> GetPendingMicrotaskCount();
-  void SetPendingMicrotaskCount(TNode<IntPtrT> count);
+  TobiNode<IntPtrT> GetPendingMicrotaskCount();
+  void SetPendingMicrotaskCount(TobiNode<IntPtrT> count);
 
-  TNode<FixedArray> GetMicrotaskQueue();
-  void SetMicrotaskQueue(TNode<FixedArray> queue);
+  TobiNode<FixedArray> GetMicrotaskQueue();
+  void SetMicrotaskQueue(TobiNode<FixedArray> queue);
 
-  TNode<Context> GetCurrentContext();
-  void SetCurrentContext(TNode<Context> context);
+  TobiNode<Context> GetCurrentContext();
+  void SetCurrentContext(TobiNode<Context> context);
 
-  void EnterMicrotaskContext(TNode<Context> context);
+  void EnterMicrotaskContext(TobiNode<Context> context);
   void LeaveMicrotaskContext();
 
-  void RunPromiseHook(Runtime::FunctionId id, TNode<Context> context,
-                      SloppyTNode<HeapObject> promise_or_capability);
+  void RunPromiseHook(Runtime::FunctionId id, TobiNode<Context> context,
+                      SloppyTobiNode<HeapObject> promise_or_capability);
 
-  TNode<Object> GetPendingException() {
+  TobiNode<Object> GetPendingException() {
     auto ref = ExternalReference::Create(kPendingExceptionAddress, isolate());
-    return TNode<Object>::UncheckedCast(
+    return TobiNode<Object>::UncheckedCast(
         Load(MachineType::AnyTagged(), ExternalConstant(ref)));
   }
   void ClearPendingException() {
@@ -680,9 +681,9 @@ class InternalBuiltinsAssembler : public CodeStubAssembler {
                         TheHoleConstant());
   }
 
-  TNode<Object> GetScheduledException() {
+  TobiNode<Object> GetScheduledException() {
     auto ref = ExternalReference::scheduled_exception_address(isolate());
-    return TNode<Object>::UncheckedCast(
+    return TobiNode<Object>::UncheckedCast(
         Load(MachineType::AnyTagged(), ExternalConstant(ref)));
   }
   void ClearScheduledException() {
@@ -699,9 +700,9 @@ class InternalBuiltinsAssembler : public CodeStubAssembler {
 template <typename Descriptor>
 void InternalBuiltinsAssembler::GenerateAdaptorWithExitFrameType(
     Builtins::ExitFrameType exit_frame_type) {
-  TNode<JSFunction> target = CAST(Parameter(Descriptor::kTarget));
-  TNode<Object> new_target = CAST(Parameter(Descriptor::kNewTarget));
-  TNode<WordT> c_function =
+  TobiNode<JSFunction> target = CAST(Parameter(Descriptor::kTarget));
+  TobiNode<Object> new_target = CAST(Parameter(Descriptor::kNewTarget));
+  TobiNode<WordT> c_function =
       UncheckedCast<WordT>(Parameter(Descriptor::kCFunction));
 
   // The logic contained here is mirrored for TurboFan inlining in
@@ -711,18 +712,18 @@ void InternalBuiltinsAssembler::GenerateAdaptorWithExitFrameType(
   // ConstructStubs implemented in C++ will be run in the context of the caller
   // instead of the callee, due to the way that [[Construct]] is defined for
   // ordinary functions).
-  TNode<Context> context =
+  TobiNode<Context> context =
       CAST(LoadObjectField(target, JSFunction::kContextOffset));
 
   // Update arguments count for CEntry to contain the number of arguments
   // including the receiver and the extra arguments.
-  TNode<Int32T> argc =
+  TobiNode<Int32T> argc =
       UncheckedCast<Int32T>(Parameter(Descriptor::kActualArgumentsCount));
   argc = Int32Add(
       argc,
       Int32Constant(BuiltinExitFrameConstants::kNumExtraArgsWithReceiver));
 
-  TNode<Code> code = HeapConstant(
+  TobiNode<Code> code = HeapConstant(
       CodeFactory::CEntry(isolate(), 1, kDontSaveFPRegs, kArgvOnStack,
                           exit_frame_type == Builtins::BUILTIN_EXIT));
 
@@ -745,10 +746,10 @@ TF_BUILTIN(AdaptorWithBuiltinExitFrame, InternalBuiltinsAssembler) {
   GenerateAdaptorWithExitFrameType<Descriptor>(Builtins::BUILTIN_EXIT);
 }
 
-TNode<IntPtrT> InternalBuiltinsAssembler::GetPendingMicrotaskCount() {
+TobiNode<IntPtrT> InternalBuiltinsAssembler::GetPendingMicrotaskCount() {
   auto ref = ExternalReference::pending_microtask_count_address(isolate());
   if (kIntSize == 8) {
-    return TNode<IntPtrT>::UncheckedCast(
+    return TobiNode<IntPtrT>::UncheckedCast(
         Load(MachineType::Int64(), ExternalConstant(ref)));
   } else {
     Node* const value = Load(MachineType::Int32(), ExternalConstant(ref));
@@ -756,42 +757,43 @@ TNode<IntPtrT> InternalBuiltinsAssembler::GetPendingMicrotaskCount() {
   }
 }
 
-void InternalBuiltinsAssembler::SetPendingMicrotaskCount(TNode<IntPtrT> count) {
+void InternalBuiltinsAssembler::SetPendingMicrotaskCount(
+    TobiNode<IntPtrT> count) {
   auto ref = ExternalReference::pending_microtask_count_address(isolate());
   auto rep = kIntSize == 8 ? MachineRepresentation::kWord64
                            : MachineRepresentation::kWord32;
   if (kIntSize == 4 && kPointerSize == 8) {
     Node* const truncated_count =
-        TruncateInt64ToInt32(TNode<Int64T>::UncheckedCast(count));
+        TruncateInt64ToInt32(TobiNode<Int64T>::UncheckedCast(count));
     StoreNoWriteBarrier(rep, ExternalConstant(ref), truncated_count);
   } else {
     StoreNoWriteBarrier(rep, ExternalConstant(ref), count);
   }
 }
 
-TNode<FixedArray> InternalBuiltinsAssembler::GetMicrotaskQueue() {
-  return TNode<FixedArray>::UncheckedCast(
+TobiNode<FixedArray> InternalBuiltinsAssembler::GetMicrotaskQueue() {
+  return TobiNode<FixedArray>::UncheckedCast(
       LoadRoot(Heap::kMicrotaskQueueRootIndex));
 }
 
-void InternalBuiltinsAssembler::SetMicrotaskQueue(TNode<FixedArray> queue) {
+void InternalBuiltinsAssembler::SetMicrotaskQueue(TobiNode<FixedArray> queue) {
   StoreRoot(Heap::kMicrotaskQueueRootIndex, queue);
 }
 
-TNode<Context> InternalBuiltinsAssembler::GetCurrentContext() {
+TobiNode<Context> InternalBuiltinsAssembler::GetCurrentContext() {
   auto ref = ExternalReference::Create(kContextAddress, isolate());
-  return TNode<Context>::UncheckedCast(
+  return TobiNode<Context>::UncheckedCast(
       Load(MachineType::AnyTagged(), ExternalConstant(ref)));
 }
 
-void InternalBuiltinsAssembler::SetCurrentContext(TNode<Context> context) {
+void InternalBuiltinsAssembler::SetCurrentContext(TobiNode<Context> context) {
   auto ref = ExternalReference::Create(kContextAddress, isolate());
   StoreNoWriteBarrier(MachineRepresentation::kTagged, ExternalConstant(ref),
                       context);
 }
 
 void InternalBuiltinsAssembler::EnterMicrotaskContext(
-    TNode<Context> microtask_context) {
+    TobiNode<Context> microtask_context) {
   auto ref = ExternalReference::handle_scope_implementer_address(isolate());
   Node* const hsi = Load(MachineType::Pointer(), ExternalConstant(ref));
   StoreNoWriteBarrier(
@@ -840,8 +842,8 @@ void InternalBuiltinsAssembler::LeaveMicrotaskContext() {
 }
 
 void InternalBuiltinsAssembler::RunPromiseHook(
-    Runtime::FunctionId id, TNode<Context> context,
-    SloppyTNode<HeapObject> promise_or_capability) {
+    Runtime::FunctionId id, TobiNode<Context> context,
+    SloppyTobiNode<HeapObject> promise_or_capability) {
   Label hook(this, Label::kDeferred), done_hook(this);
   GotoIf(IsDebugActive(), &hook);
   Branch(IsPromiseHookEnabledOrHasAsyncEventDelegate(), &hook, &done_hook);
@@ -864,10 +866,10 @@ void InternalBuiltinsAssembler::RunPromiseHook(
 TF_BUILTIN(EnqueueMicrotask, InternalBuiltinsAssembler) {
   Node* microtask = Parameter(Descriptor::kMicrotask);
 
-  TNode<IntPtrT> num_tasks = GetPendingMicrotaskCount();
-  TNode<IntPtrT> new_num_tasks = IntPtrAdd(num_tasks, IntPtrConstant(1));
-  TNode<FixedArray> queue = GetMicrotaskQueue();
-  TNode<IntPtrT> queue_length = LoadAndUntagFixedArrayBaseLength(queue);
+  TobiNode<IntPtrT> num_tasks = GetPendingMicrotaskCount();
+  TobiNode<IntPtrT> new_num_tasks = IntPtrAdd(num_tasks, IntPtrConstant(1));
+  TobiNode<FixedArray> queue = GetMicrotaskQueue();
+  TobiNode<IntPtrT> queue_length = LoadAndUntagFixedArrayBaseLength(queue);
 
   Label if_append(this), if_grow(this), done(this);
   Branch(WordEqual(num_tasks, queue_length), &if_grow, &if_append);
@@ -879,7 +881,7 @@ TF_BUILTIN(EnqueueMicrotask, InternalBuiltinsAssembler) {
     // we also know that we don't need any write barriers for setting
     // up the new queue object).
     Label if_newspace(this), if_lospace(this, Label::kDeferred);
-    TNode<IntPtrT> new_queue_length =
+    TobiNode<IntPtrT> new_queue_length =
         IntPtrMax(IntPtrConstant(8), IntPtrAdd(num_tasks, num_tasks));
     Branch(IntPtrLessThanOrEqual(new_queue_length,
                                  IntPtrConstant(FixedArray::kMaxRegularLength)),
@@ -889,7 +891,7 @@ TF_BUILTIN(EnqueueMicrotask, InternalBuiltinsAssembler) {
     {
       // This is the likely case where the new queue fits into new space,
       // and thus we don't need any write barriers for initializing it.
-      TNode<FixedArray> new_queue =
+      TobiNode<FixedArray> new_queue =
           AllocateFixedArray(PACKED_ELEMENTS, new_queue_length);
       CopyFixedArrayElements(PACKED_ELEMENTS, queue, new_queue, num_tasks,
                              SKIP_WRITE_BARRIER);
@@ -904,7 +906,7 @@ TF_BUILTIN(EnqueueMicrotask, InternalBuiltinsAssembler) {
     BIND(&if_lospace);
     {
       // The fallback case where the new queue ends up in large object space.
-      TNode<FixedArray> new_queue = AllocateFixedArray(
+      TobiNode<FixedArray> new_queue = AllocateFixedArray(
           PACKED_ELEMENTS, new_queue_length, INTPTR_PARAMETERS,
           AllocationFlag::kAllowLargeObjectAllocation);
       CopyFixedArrayElements(PACKED_ELEMENTS, queue, new_queue, num_tasks);
@@ -929,7 +931,7 @@ TF_BUILTIN(EnqueueMicrotask, InternalBuiltinsAssembler) {
 
 TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
   // Load the current context from the isolate.
-  TNode<Context> current_context = GetCurrentContext();
+  TobiNode<Context> current_context = GetCurrentContext();
 
   Label init_queue_loop(this);
   Goto(&init_queue_loop);
@@ -938,10 +940,10 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
     TVARIABLE(IntPtrT, index, IntPtrConstant(0));
     Label loop(this, &index), loop_next(this);
 
-    TNode<IntPtrT> num_tasks = GetPendingMicrotaskCount();
+    TobiNode<IntPtrT> num_tasks = GetPendingMicrotaskCount();
     ReturnIf(IntPtrEqual(num_tasks, IntPtrConstant(0)), UndefinedConstant());
 
-    TNode<FixedArray> queue = GetMicrotaskQueue();
+    TobiNode<FixedArray> queue = GetMicrotaskQueue();
 
     CSA_ASSERT(this, IntPtrGreaterThanOrEqual(
                          LoadAndUntagFixedArrayBaseLength(queue), num_tasks));
@@ -953,14 +955,14 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
     Goto(&loop);
     BIND(&loop);
     {
-      TNode<HeapObject> microtask =
+      TobiNode<HeapObject> microtask =
           CAST(LoadFixedArrayElement(queue, index.value()));
       index = IntPtrAdd(index.value(), IntPtrConstant(1));
 
       CSA_ASSERT(this, TaggedIsNotSmi(microtask));
 
-      TNode<Map> microtask_map = LoadMap(microtask);
-      TNode<Int32T> microtask_type = LoadMapInstanceType(microtask_map);
+      TobiNode<Map> microtask_map = LoadMap(microtask);
+      TobiNode<Int32T> microtask_type = LoadMapInstanceType(microtask_map);
 
       VARIABLE(var_exception, MachineRepresentation::kTagged,
                TheHoleConstant());
@@ -985,15 +987,15 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
       BIND(&is_callable);
       {
         // Enter the context of the {microtask}.
-        TNode<Context> microtask_context =
+        TobiNode<Context> microtask_context =
             LoadObjectField<Context>(microtask, CallableTask::kContextOffset);
-        TNode<Context> native_context = LoadNativeContext(microtask_context);
+        TobiNode<Context> native_context = LoadNativeContext(microtask_context);
 
         CSA_ASSERT(this, IsNativeContext(native_context));
         EnterMicrotaskContext(microtask_context);
         SetCurrentContext(native_context);
 
-        TNode<JSReceiver> callable = LoadObjectField<JSReceiver>(
+        TobiNode<JSReceiver> callable = LoadObjectField<JSReceiver>(
             microtask, CallableTask::kCallableOffset);
         Node* const result = CallJS(
             CodeFactory::Call(isolate(), ConvertReceiverMode::kNullOrUndefined),
@@ -1031,9 +1033,9 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
       BIND(&is_promise_resolve_thenable_job);
       {
         // Enter the context of the {microtask}.
-        TNode<Context> microtask_context = LoadObjectField<Context>(
+        TobiNode<Context> microtask_context = LoadObjectField<Context>(
             microtask, PromiseResolveThenableJobTask::kContextOffset);
-        TNode<Context> native_context = LoadNativeContext(microtask_context);
+        TobiNode<Context> native_context = LoadNativeContext(microtask_context);
         CSA_ASSERT(this, IsNativeContext(native_context));
         EnterMicrotaskContext(microtask_context);
         SetCurrentContext(native_context);
@@ -1057,9 +1059,9 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
       BIND(&is_promise_fulfill_reaction_job);
       {
         // Enter the context of the {microtask}.
-        TNode<Context> microtask_context = LoadObjectField<Context>(
+        TobiNode<Context> microtask_context = LoadObjectField<Context>(
             microtask, PromiseReactionJobTask::kContextOffset);
-        TNode<Context> native_context = LoadNativeContext(microtask_context);
+        TobiNode<Context> native_context = LoadNativeContext(microtask_context);
         CSA_ASSERT(this, IsNativeContext(native_context));
         EnterMicrotaskContext(microtask_context);
         SetCurrentContext(native_context);
@@ -1092,9 +1094,9 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
       BIND(&is_promise_reject_reaction_job);
       {
         // Enter the context of the {microtask}.
-        TNode<Context> microtask_context = LoadObjectField<Context>(
+        TobiNode<Context> microtask_context = LoadObjectField<Context>(
             microtask, PromiseReactionJobTask::kContextOffset);
-        TNode<Context> native_context = LoadNativeContext(microtask_context);
+        TobiNode<Context> native_context = LoadNativeContext(microtask_context);
         CSA_ASSERT(this, IsNativeContext(native_context));
         EnterMicrotaskContext(microtask_context);
         SetCurrentContext(native_context);
@@ -1144,7 +1146,7 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
 }
 
 TF_BUILTIN(AllocateInNewSpace, CodeStubAssembler) {
-  TNode<Int32T> requested_size =
+  TobiNode<Int32T> requested_size =
       UncheckedCast<Int32T>(Parameter(Descriptor::kRequestedSize));
 
   TailCallRuntime(Runtime::kAllocateInNewSpace, NoContextConstant(),
@@ -1152,7 +1154,7 @@ TF_BUILTIN(AllocateInNewSpace, CodeStubAssembler) {
 }
 
 TF_BUILTIN(AllocateInOldSpace, CodeStubAssembler) {
-  TNode<Int32T> requested_size =
+  TobiNode<Int32T> requested_size =
       UncheckedCast<Int32T>(Parameter(Descriptor::kRequestedSize));
 
   int flags = AllocateTargetSpace::encode(OLD_SPACE);
@@ -1161,12 +1163,12 @@ TF_BUILTIN(AllocateInOldSpace, CodeStubAssembler) {
 }
 
 TF_BUILTIN(Abort, CodeStubAssembler) {
-  TNode<Smi> message_id = CAST(Parameter(Descriptor::kMessageOrMessageId));
+  TobiNode<Smi> message_id = CAST(Parameter(Descriptor::kMessageOrMessageId));
   TailCallRuntime(Runtime::kAbort, NoContextConstant(), message_id);
 }
 
 TF_BUILTIN(AbortJS, CodeStubAssembler) {
-  TNode<String> message = CAST(Parameter(Descriptor::kMessageOrMessageId));
+  TobiNode<String> message = CAST(Parameter(Descriptor::kMessageOrMessageId));
   TailCallRuntime(Runtime::kAbortJS, NoContextConstant(), message);
 }
 

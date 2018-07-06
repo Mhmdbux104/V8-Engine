@@ -15,19 +15,22 @@ class CallOrConstructBuiltinsAssembler : public CodeStubAssembler {
   explicit CallOrConstructBuiltinsAssembler(compiler::CodeAssemblerState* state)
       : CodeStubAssembler(state) {}
 
-  void CallOrConstructWithArrayLike(TNode<Object> target,
-                                    SloppyTNode<Object> new_target,
-                                    TNode<Object> arguments_list,
-                                    TNode<Context> context);
-  void CallOrConstructDoubleVarargs(TNode<Object> target,
-                                    SloppyTNode<Object> new_target,
-                                    TNode<FixedDoubleArray> elements,
-                                    TNode<Int32T> length,
-                                    TNode<Int32T> args_count,
-                                    TNode<Context> context, TNode<Int32T> kind);
-  void CallOrConstructWithSpread(TNode<Object> target, TNode<Object> new_target,
-                                 TNode<Object> spread, TNode<Int32T> args_count,
-                                 TNode<Context> context);
+  void CallOrConstructWithArrayLike(TobiNode<Object> target,
+                                    SloppyTobiNode<Object> new_target,
+                                    TobiNode<Object> arguments_list,
+                                    TobiNode<Context> context);
+  void CallOrConstructDoubleVarargs(TobiNode<Object> target,
+                                    SloppyTobiNode<Object> new_target,
+                                    TobiNode<FixedDoubleArray> elements,
+                                    TobiNode<Int32T> length,
+                                    TobiNode<Int32T> args_count,
+                                    TobiNode<Context> context,
+                                    TobiNode<Int32T> kind);
+  void CallOrConstructWithSpread(TobiNode<Object> target,
+                                 TobiNode<Object> new_target,
+                                 TobiNode<Object> spread,
+                                 TobiNode<Int32T> args_count,
+                                 TobiNode<Context> context);
 };
 
 }  // namespace internal

@@ -87,7 +87,7 @@ class Type : public TypeBase {
   }
   bool IsVoidOrNever() const { return IsVoid() || IsNever(); }
   virtual std::string GetGeneratedTypeName() const = 0;
-  virtual std::string GetGeneratedTNodeTypeName() const = 0;
+  virtual std::string GetGeneratedTobiNodeTypeName() const = 0;
   virtual bool IsConstexpr() const = 0;
   virtual const Type* NonConstexprVersion() const = 0;
   static const Type* CommonSupertype(const Type* a, const Type* b);
@@ -118,7 +118,7 @@ class AbstractType final : public Type {
   std::string ToExplicitString() const override { return name(); }
   std::string MangledName() const override { return "AT" + name(); }
   std::string GetGeneratedTypeName() const override { return generated_type_; }
-  std::string GetGeneratedTNodeTypeName() const override;
+  std::string GetGeneratedTobiNodeTypeName() const override;
   bool IsConstexpr() const override {
     return name().substr(0, strlen(CONSTEXPR_TYPE_PREFIX)) ==
            CONSTEXPR_TYPE_PREFIX;
@@ -156,8 +156,8 @@ class FunctionPointerType final : public Type {
   std::string GetGeneratedTypeName() const override {
     return parent()->GetGeneratedTypeName();
   }
-  std::string GetGeneratedTNodeTypeName() const override {
-    return parent()->GetGeneratedTNodeTypeName();
+  std::string GetGeneratedTobiNodeTypeName() const override {
+    return parent()->GetGeneratedTobiNodeTypeName();
   }
   bool IsConstexpr() const override {
     DCHECK(!parent()->IsConstexpr());
@@ -205,9 +205,9 @@ class UnionType final : public Type {
   std::string ToExplicitString() const override;
   std::string MangledName() const override;
   std::string GetGeneratedTypeName() const override {
-    return "TNode<" + GetGeneratedTNodeTypeName() + ">";
+    return "TobiNode<" + GetGeneratedTobiNodeTypeName() + ">";
   }
-  std::string GetGeneratedTNodeTypeName() const override;
+  std::string GetGeneratedTobiNodeTypeName() const override;
 
   bool IsConstexpr() const override {
     DCHECK_EQ(false, parent()->IsConstexpr());

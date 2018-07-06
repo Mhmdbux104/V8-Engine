@@ -62,8 +62,8 @@ void Builtins::Generate_CallFunctionForwardVarargs(MacroAssembler* masm) {
 }
 
 void CallOrConstructBuiltinsAssembler::CallOrConstructWithArrayLike(
-    TNode<Object> target, SloppyTNode<Object> new_target,
-    TNode<Object> arguments_list, TNode<Context> context) {
+    TobiNode<Object> target, SloppyTobiNode<Object> new_target,
+    TobiNode<Object> arguments_list, TobiNode<Context> context) {
   Label if_done(this), if_arguments(this), if_array(this),
       if_holey_array(this, Label::kDeferred),
       if_runtime(this, Label::kDeferred);
@@ -112,14 +112,14 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructWithArrayLike(
 
   GotoIf(TaggedIsSmi(arguments_list), &if_runtime);
 
-  TNode<Map> arguments_list_map = LoadMap(CAST(arguments_list));
-  TNode<Context> native_context = LoadNativeContext(context);
+  TobiNode<Map> arguments_list_map = LoadMap(CAST(arguments_list));
+  TobiNode<Context> native_context = LoadNativeContext(context);
 
   // Check if {arguments_list} is an (unmodified) arguments object.
-  TNode<Map> sloppy_arguments_map = CAST(
+  TobiNode<Map> sloppy_arguments_map = CAST(
       LoadContextElement(native_context, Context::SLOPPY_ARGUMENTS_MAP_INDEX));
   GotoIf(WordEqual(arguments_list_map, sloppy_arguments_map), &if_arguments);
-  TNode<Map> strict_arguments_map = CAST(
+  TobiNode<Map> strict_arguments_map = CAST(
       LoadContextElement(native_context, Context::STRICT_ARGUMENTS_MAP_INDEX));
   GotoIf(WordEqual(arguments_list_map, strict_arguments_map), &if_arguments);
 
@@ -144,7 +144,7 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructWithArrayLike(
     STATIC_ASSERT(HOLEY_DOUBLE_ELEMENTS == 5);
     STATIC_ASSERT(LAST_FAST_ELEMENTS_KIND == HOLEY_DOUBLE_ELEMENTS);
 
-    TNode<Int32T> kind = LoadMapElementsKind(arguments_list_map);
+    TobiNode<Int32T> kind = LoadMapElementsKind(arguments_list_map);
 
     GotoIf(Int32GreaterThan(kind, Int32Constant(LAST_FAST_ELEMENTS_KIND)),
            &if_runtime);
@@ -162,12 +162,12 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructWithArrayLike(
 
   BIND(&if_arguments);
   {
-    TNode<JSArgumentsObject> js_arguments = CAST(arguments_list);
+    TobiNode<JSArgumentsObject> js_arguments = CAST(arguments_list);
     // Try to extract the elements from an JSArgumentsObject.
-    TNode<Object> length =
+    TobiNode<Object> length =
         LoadObjectField(js_arguments, JSArgumentsObject::kLengthOffset);
-    TNode<FixedArrayBase> elements = LoadElements(js_arguments);
-    TNode<Smi> elements_length = LoadFixedArrayBaseLength(elements);
+    TobiNode<FixedArrayBase> elements = LoadElements(js_arguments);
+    TobiNode<Smi> elements_length = LoadFixedArrayBaseLength(elements);
     GotoIfNot(WordEqual(length, elements_length), &if_runtime);
     var_elements = elements;
     var_length = SmiToInt32(CAST(length));
@@ -189,9 +189,10 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructWithArrayLike(
   BIND(&if_done);
   {
     Label if_not_double(this), if_double(this);
-    TNode<Int32T> args_count = Int32Constant(0);  // args already on the stack
+    TobiNode<Int32T> args_count =
+        Int32Constant(0);  // args already on the stack
 
-    TNode<Int32T> length = var_length.value();
+    TobiNode<Int32T> length = var_length.value();
     {
       Label normalize_done(this);
       GotoIfNot(Word32Equal(length, Int32Constant(0)), &normalize_done);
@@ -204,7 +205,7 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructWithArrayLike(
       BIND(&normalize_done);
     }
 
-    TNode<FixedArrayBase> elements = var_elements.value();
+    TobiNode<FixedArrayBase> elements = var_elements.value();
     Branch(IsFixedDoubleArray(elements), &if_double, &if_not_double);
 
     BIND(&if_not_double);
@@ -234,18 +235,19 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructWithArrayLike(
 // boxed as HeapNumbers, then tail calls CallVarargs/ConstructVarargs depending
 // on whether {new_target} was passed.
 void CallOrConstructBuiltinsAssembler::CallOrConstructDoubleVarargs(
-    TNode<Object> target, SloppyTNode<Object> new_target,
-    TNode<FixedDoubleArray> elements, TNode<Int32T> length,
-    TNode<Int32T> args_count, TNode<Context> context, TNode<Int32T> kind) {
+    TobiNode<Object> target, SloppyTobiNode<Object> new_target,
+    TobiNode<FixedDoubleArray> elements, TobiNode<Int32T> length,
+    TobiNode<Int32T> args_count, TobiNode<Context> context,
+    TobiNode<Int32T> kind) {
   Label if_holey_double(this), if_packed_double(this), if_done(this);
 
   const ElementsKind new_kind = PACKED_ELEMENTS;
   const WriteBarrierMode barrier_mode = UPDATE_WRITE_BARRIER;
-  TNode<IntPtrT> intptr_length = ChangeInt32ToIntPtr(length);
+  TobiNode<IntPtrT> intptr_length = ChangeInt32ToIntPtr(length);
   CSA_ASSERT(this, WordNotEqual(intptr_length, IntPtrConstant(0)));
 
   // Allocate a new FixedArray of Objects.
-  TNode<FixedArray> new_elements = AllocateFixedArray(
+  TobiNode<FixedArray> new_elements = AllocateFixedArray(
       new_kind, intptr_length, CodeStubAssembler::kAllowLargeObjectAllocation);
   Branch(Word32Equal(kind, Int32Constant(HOLEY_DOUBLE_ELEMENTS)),
          &if_holey_double, &if_packed_double);
@@ -281,8 +283,9 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructDoubleVarargs(
 }
 
 void CallOrConstructBuiltinsAssembler::CallOrConstructWithSpread(
-    TNode<Object> target, TNode<Object> new_target, TNode<Object> spread,
-    TNode<Int32T> args_count, TNode<Context> context) {
+    TobiNode<Object> target, TobiNode<Object> new_target,
+    TobiNode<Object> spread, TobiNode<Int32T> args_count,
+    TobiNode<Context> context) {
   Label if_smiorobject(this), if_double(this),
       if_generic(this, Label::kDeferred);
 
@@ -291,9 +294,9 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructWithSpread(
   TVARIABLE(Int32T, var_elements_kind);
 
   GotoIf(TaggedIsSmi(spread), &if_generic);
-  TNode<Map> spread_map = LoadMap(CAST(spread));
+  TobiNode<Map> spread_map = LoadMap(CAST(spread));
   GotoIfNot(IsJSArrayMap(spread_map), &if_generic);
-  TNode<JSArray> spread_array = CAST(spread);
+  TobiNode<JSArray> spread_array = CAST(spread);
 
   // Check that we have the original Array.prototype.
   GotoIfNot(IsPrototypeInitialArrayPrototype(context, spread_map), &if_generic);
@@ -303,14 +306,14 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructWithSpread(
 
   // Check that the Array.prototype hasn't been modified in a way that would
   // affect iteration.
-  TNode<PropertyCell> protector_cell =
+  TobiNode<PropertyCell> protector_cell =
       CAST(LoadRoot(Heap::kArrayIteratorProtectorRootIndex));
   GotoIf(WordEqual(LoadObjectField(protector_cell, PropertyCell::kValueOffset),
                    SmiConstant(Isolate::kProtectorInvalid)),
          &if_generic);
   {
     // The fast-path accesses the {spread} elements directly.
-    TNode<Int32T> spread_kind = LoadMapElementsKind(spread_map);
+    TobiNode<Int32T> spread_kind = LoadMapElementsKind(spread_map);
     var_elements_kind = spread_kind;
     var_length =
         LoadAndUntagToWord32ObjectField(spread_array, JSArray::kLengthOffset);
@@ -327,10 +330,10 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructWithSpread(
   BIND(&if_generic);
   {
     Label if_iterator_fn_not_callable(this, Label::kDeferred);
-    TNode<Object> iterator_fn =
+    TobiNode<Object> iterator_fn =
         GetProperty(context, spread, IteratorSymbolConstant());
     GotoIfNot(TaggedIsCallable(iterator_fn), &if_iterator_fn_not_callable);
-    TNode<JSArray> list = CAST(
+    TobiNode<JSArray> list = CAST(
         CallBuiltin(Builtins::kIterableToList, context, spread, iterator_fn));
     var_length = LoadAndUntagToWord32ObjectField(list, JSArray::kLengthOffset);
 
@@ -346,8 +349,8 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructWithSpread(
 
   BIND(&if_smiorobject);
   {
-    TNode<FixedArrayBase> elements = var_elements.value();
-    TNode<Int32T> length = var_length.value();
+    TobiNode<FixedArrayBase> elements = var_elements.value();
+    TobiNode<Int32T> length = var_length.value();
 
     if (new_target == nullptr) {
       Callable callable = CodeFactory::CallVarargs(isolate());
@@ -369,20 +372,20 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructWithSpread(
 }
 
 TF_BUILTIN(CallWithArrayLike, CallOrConstructBuiltinsAssembler) {
-  TNode<Object> target = CAST(Parameter(Descriptor::kTarget));
-  SloppyTNode<Object> new_target = nullptr;
-  TNode<Object> arguments_list = CAST(Parameter(Descriptor::kArgumentsList));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> target = CAST(Parameter(Descriptor::kTarget));
+  SloppyTobiNode<Object> new_target = nullptr;
+  TobiNode<Object> arguments_list = CAST(Parameter(Descriptor::kArgumentsList));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
   CallOrConstructWithArrayLike(target, new_target, arguments_list, context);
 }
 
 TF_BUILTIN(CallWithSpread, CallOrConstructBuiltinsAssembler) {
-  TNode<Object> target = CAST(Parameter(Descriptor::kTarget));
-  SloppyTNode<Object> new_target = nullptr;
-  TNode<Object> spread = CAST(Parameter(Descriptor::kSpread));
-  TNode<Int32T> args_count =
+  TobiNode<Object> target = CAST(Parameter(Descriptor::kTarget));
+  SloppyTobiNode<Object> new_target = nullptr;
+  TobiNode<Object> spread = CAST(Parameter(Descriptor::kSpread));
+  TobiNode<Int32T> args_count =
       UncheckedCast<Int32T>(Parameter(Descriptor::kArgumentsCount));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
   CallOrConstructWithSpread(target, new_target, spread, args_count, context);
 }
 
