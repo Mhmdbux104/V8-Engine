@@ -16,6 +16,24 @@
       "revId": "31ac1acb85358b4cb1054b376f3cad7110cdd835",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8a4eeac_09d26840",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-07-06T12:40:10Z",
+      "side": 1,
+      "message": "yeah that\u0027s fair. (Previously it was just wrong due to the missing not).\n\nI think it should be better now.",
+      "parentUuid": "585a4888_c662ac58",
+      "revId": "31ac1acb85358b4cb1054b376f3cad7110cdd835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
