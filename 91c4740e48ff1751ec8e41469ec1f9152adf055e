@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "55083863_f6f84caf",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-06T20:47:00Z",
+      "side": 1,
+      "message": "The idea was to do minimal changes in the functions that I have not converted to use broker yet.",
+      "parentUuid": "63665a2d_9a8e6159",
+      "revId": "91c4740e48ff1751ec8e41469ec1f9152adf055e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0204e263_9db95c93",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "91c4740e48ff1751ec8e41469ec1f9152adf055e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07583227_3c1334aa",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-06T20:47:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0204e263_9db95c93",
+      "range": {
+        "startLine": 585,
+        "startChar": 9,
+        "endLine": 586,
+        "endChar": 74
+      },
+      "revId": "91c4740e48ff1751ec8e41469ec1f9152adf055e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
