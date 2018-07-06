@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3dd82f9_51afddf5",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-06T13:39:15Z",
+      "side": 1,
+      "message": "nit: I think there is nothing actionable left here, should we remove the \"TODO()\" prefix of this comment and just leave the body of the TODO here as an explanation?",
+      "range": {
+        "startLine": 376,
+        "startChar": 6,
+        "endLine": 376,
+        "endChar": 22
+      },
+      "revId": "cadf7f23c52221764a278d25b86666039b83456f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "968c84b3_cf0cd911",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-06T13:39:15Z",
+      "side": 1,
+      "message": "nit: It seems that this cache flushing is dead code by now because all call-sites pass WasmCode::kNoFlushICache, shall we remove it (and the parameter)?",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 391,
+        "endChar": 3
+      },
+      "revId": "cadf7f23c52221764a278d25b86666039b83456f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
