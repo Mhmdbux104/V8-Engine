@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c2c297f_7a1b8b1f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2626,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-06T13:19:53Z",
+      "side": 1,
+      "message": "nit: Let\u0027s use {*effect_} and {*control_}, same would apply to the above version of the method.",
+      "range": {
+        "startLine": 2625,
+        "startChar": 36,
+        "endLine": 2626,
+        "endChar": 33
+      },
+      "revId": "d7654da6a25023c363b76a5a203282fa165e85c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b33cb18a_39d00fac",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-06T13:19:53Z",
+      "side": 1,
+      "message": "nit: s/the given wasm function/a wasm function with the given signature/",
+      "range": {
+        "startLine": 117,
+        "startChar": 33,
+        "endLine": 117,
+        "endChar": 42
+      },
+      "revId": "d7654da6a25023c363b76a5a203282fa165e85c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43216a90_bec265be",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-06T13:19:53Z",
+      "side": 1,
+      "message": "nit: I am really scared of these implicit bool to int conversion. Can we be explicit and write {is_import ? 1 : 0} instead?",
+      "range": {
+        "startLine": 180,
+        "startChar": 25,
+        "endLine": 180,
+        "endChar": 34
+      },
+      "revId": "d7654da6a25023c363b76a5a203282fa165e85c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
