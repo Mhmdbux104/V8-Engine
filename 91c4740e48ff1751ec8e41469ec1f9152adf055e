@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63665a2d_9a8e6159",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-06T14:35:16Z",
+      "side": 1,
+      "message": "How about moving the MapRef construction here, out of the loop? (Also in the other functions.)",
+      "revId": "91c4740e48ff1751ec8e41469ec1f9152adf055e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0204e263_9db95c93",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-06T14:35:16Z",
+      "side": 1,
+      "message": "I think you can simplify this to get(index)-\u003eAsMap() or something like that.",
+      "range": {
+        "startLine": 585,
+        "startChar": 9,
+        "endLine": 586,
+        "endChar": 74
+      },
+      "revId": "91c4740e48ff1751ec8e41469ec1f9152adf055e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
