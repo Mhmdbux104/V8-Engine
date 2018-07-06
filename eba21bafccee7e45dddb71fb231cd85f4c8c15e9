@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1d5b4991_1c282962",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-06T09:00:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e5f729b_ec28462d",
+      "revId": "eba21bafccee7e45dddb71fb231cd85f4c8c15e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61c135c6_18031849",
         "filename": "src/builtins/setup-builtins-internal.cc",
         "patchSetId": 10
@@ -39,6 +57,30 @@
       "revId": "eba21bafccee7e45dddb71fb231cd85f4c8c15e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfec161a_5db48513",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-06T09:00:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61c135c6_18031849",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "eba21bafccee7e45dddb71fb231cd85f4c8c15e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "78e10af4_145b173b",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-06T09:00:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4145fbc1_7abf198c",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 76,
+        "endChar": 33
+      },
+      "revId": "eba21bafccee7e45dddb71fb231cd85f4c8c15e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63486792_edafa249",
         "filename": "src/snapshot/mksnapshot.cc",
         "patchSetId": 10
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "dce2e22e_50fbe41b",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-06T09:00:38Z",
+      "side": 1,
+      "message": "I\u0027ll let the try-bots decide. I don\u0027t see a reason why 32MB should not be enough for every platform.",
+      "parentUuid": "63486792_edafa249",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 392,
+        "endChar": 25
+      },
+      "revId": "eba21bafccee7e45dddb71fb231cd85f4c8c15e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "804b3278_b7fdcc09",
         "filename": "src/snapshot/mksnapshot.cc",
         "patchSetId": 10
@@ -102,6 +192,24 @@
       "revId": "eba21bafccee7e45dddb71fb231cd85f4c8c15e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8bf3c0f_baba0a07",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-06T09:00:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "804b3278_b7fdcc09",
+      "revId": "eba21bafccee7e45dddb71fb231cd85f4c8c15e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "121559b1_2a2384a4",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-06T09:00:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e283a3b_137fe072",
+      "revId": "eba21bafccee7e45dddb71fb231cd85f4c8c15e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cff3718e_472ba1e1",
         "filename": "test/cctest/test-serialize.cc",
         "patchSetId": 10
@@ -136,6 +262,24 @@
       "revId": "eba21bafccee7e45dddb71fb231cd85f4c8c15e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd90ac7c_c903bc46",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-06T09:00:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cff3718e_472ba1e1",
+      "revId": "eba21bafccee7e45dddb71fb231cd85f4c8c15e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
