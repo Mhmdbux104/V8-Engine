@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f3fb85d1_5c5e32a5",
+        "filename": "test/mjsunit/compiler/dataview-get.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-07-06T09:02:32Z",
+      "side": 1,
+      "message": "Cool, I didn\u0027t know about that function!",
+      "parentUuid": "5084947b_69848127",
+      "range": {
+        "startLine": 117,
+        "startChar": 9,
+        "endLine": 117,
+        "endChar": 27
+      },
+      "revId": "2a88f39e0f834e07c1eede7fed7dd32fe2d6fe76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "731ca781_becb92ad",
         "filename": "test/mjsunit/compiler/dataview-get.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "2a88f39e0f834e07c1eede7fed7dd32fe2d6fe76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4543773e_b1ea02e9",
+        "filename": "test/mjsunit/compiler/dataview-get.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-07-06T09:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "731ca781_becb92ad",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 27
+      },
+      "revId": "2a88f39e0f834e07c1eede7fed7dd32fe2d6fe76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
