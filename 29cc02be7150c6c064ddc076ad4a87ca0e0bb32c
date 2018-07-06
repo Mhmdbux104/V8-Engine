@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bdd44bd8_79d424af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-06T12:29:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb13014d_26d85c01",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 6
+      },
+      "revId": "29cc02be7150c6c064ddc076ad4a87ca0e0bb32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cb5cab2_34ecf72c",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 3
@@ -60,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "01eca831_818c3a7d",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-06T12:29:08Z",
+      "side": 1,
+      "message": "Done. Not sure how the second constructor could be defaulted though.",
+      "parentUuid": "9355238b_750640d1",
+      "revId": "29cc02be7150c6c064ddc076ad4a87ca0e0bb32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fddd6551_1f8d0568",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 3
@@ -77,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "3bde9793_6e8f9601",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-06T12:29:08Z",
+      "side": 1,
+      "message": "Done. I am not aware of any difference for \"explicit\" with regard to class or struct. It might just be that our linter catches these issues just for classes. Added the \"explicit\".",
+      "parentUuid": "fddd6551_1f8d0568",
+      "revId": "29cc02be7150c6c064ddc076ad4a87ca0e0bb32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3973685_8ecfb91e",
         "filename": "test/cctest/wasm/test-wasm-shared-engine.cc",
         "patchSetId": 3
@@ -91,6 +151,24 @@
       "revId": "29cc02be7150c6c064ddc076ad4a87ca0e0bb32c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7f478e9_98811b44",
+        "filename": "test/cctest/wasm/test-wasm-shared-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-06T12:29:08Z",
+      "side": 1,
+      "message": "Done. Removed the check. I just added it for symmetry to establish a baseline for the test before the methods under test are being called.",
+      "parentUuid": "e3973685_8ecfb91e",
+      "revId": "29cc02be7150c6c064ddc076ad4a87ca0e0bb32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
