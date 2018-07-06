@@ -183,15 +183,13 @@ TEST(SharedEngineRunImported) {
     CHECK_EQ(2, module.use_count());
   }
   CHECK_EQ(1, module.use_count());
-  // TODO(mstarzinger): Tearing down the first Isolate still invalidates the
-  // compilation state and hence breaks tear down of the second Isolate.
-  // {
-  //   SharedEngineIsolate isolate(&engine);
-  //   HandleScope scope(isolate.isolate());
-  //   Handle<WasmInstanceObject> instance = isolate.ImportInstance(module);
-  //   CHECK_EQ(23, isolate.Run(instance));
-  //   CHECK_EQ(2, module.use_count());
-  // }
+  {
+    SharedEngineIsolate isolate(&engine);
+    HandleScope scope(isolate.isolate());
+    Handle<WasmInstanceObject> instance = isolate.ImportInstance(module);
+    CHECK_EQ(23, isolate.Run(instance));
+    CHECK_EQ(2, module.use_count());
+  }
   CHECK_EQ(1, module.use_count());
 }
 
