@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "12052d78_2647ba2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-06T22:54:23Z",
+      "side": 1,
+      "message": "Add \u0027Test: \u0027 line.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 12
+      },
+      "revId": "d20e8e5d06b554c6ad2129d75ff7c20352f68e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7832767_c66ac8c2",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 6
