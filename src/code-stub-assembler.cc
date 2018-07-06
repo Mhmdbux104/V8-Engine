@@ -223,10 +223,10 @@ HEAP_MUTABLE_IMMOVABLE_OBJECT_LIST(HEAP_CONSTANT_ACCESSOR);
 
 #define HEAP_CONSTANT_ACCESSOR(rootIndexName, rootAccessorName, name) \
   compiler::TNode<std::remove_reference<decltype(                     \
-      *std::declval<ReadOnlyRoots>().rootAccessorName())>::type>      \
+      **std::declval<ReadOnlyRoots>().rootAccessorName())>::type>     \
       CodeStubAssembler::name##Constant() {                           \
     return UncheckedCast<std::remove_reference<decltype(              \
-        *std::declval<ReadOnlyRoots>().rootAccessorName())>::type>(   \
+        **std::declval<ReadOnlyRoots>().rootAccessorName())>::type>(  \
         LoadRoot(Heap::k##rootIndexName##RootIndex));                 \
   }
 HEAP_IMMUTABLE_IMMOVABLE_OBJECT_LIST(HEAP_CONSTANT_ACCESSOR);

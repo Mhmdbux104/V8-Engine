@@ -274,10 +274,11 @@ class V8_EXPORT_PRIVATE LookupIterator final BASE_EMBEDDED {
     // This list must be kept in sync with
     // CodeStubAssembler::CheckForAssociatedProtector!
     ReadOnlyRoots roots(heap());
-    if (*name_ == roots.is_concat_spreadable_symbol() ||
-        *name_ == roots.constructor_string() || *name_ == roots.next_string() ||
-        *name_ == roots.species_symbol() || *name_ == roots.iterator_symbol() ||
-        *name_ == roots.resolve_string() || *name_ == roots.then_string()) {
+    if (*name_ == *roots.is_concat_spreadable_symbol() ||
+        *name_ == *roots.constructor_string() ||
+        *name_ == *roots.next_string() || *name_ == *roots.species_symbol() ||
+        *name_ == *roots.iterator_symbol() ||
+        *name_ == *roots.resolve_string() || *name_ == *roots.then_string()) {
       InternalUpdateProtector();
     }
   }

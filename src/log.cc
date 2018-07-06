@@ -1505,7 +1505,7 @@ void Logger::SuspectReadEvent(Name* name, Object* obj) {
   Log::MessageBuilder msg(log_);
   String* class_name = obj->IsJSObject()
                            ? JSObject::cast(obj)->class_name()
-                           : ReadOnlyRoots(isolate_).empty_string();
+                           : *ReadOnlyRoots(isolate_).empty_string();
   msg << "suspect-read" << kNext << class_name << kNext << name;
   msg.WriteToLogFile();
 }
@@ -2220,7 +2220,7 @@ void ExistingCodeLogger::LogExistingFunction(
     } else {
       CALL_CODE_EVENT_HANDLER(CodeCreateEvent(
           Logger::ToNativeByScript(tag, *script), *code, *shared,
-          ReadOnlyRoots(isolate_).empty_string(), line_num, column_num))
+          *ReadOnlyRoots(isolate_).empty_string(), line_num, column_num))
     }
   } else if (shared->IsApiFunction()) {
     // API function.
@@ -2237,7 +2237,7 @@ void ExistingCodeLogger::LogExistingFunction(
     }
   } else {
     CALL_CODE_EVENT_HANDLER(CodeCreateEvent(
-        tag, *code, *shared, ReadOnlyRoots(isolate_).empty_string()))
+        tag, *code, *shared, *ReadOnlyRoots(isolate_).empty_string()))
   }
 }
 

@@ -42,13 +42,13 @@ class MockArrayBufferAllocator : public v8::ArrayBuffer::Allocator {
 };
 
 #define RO_ROOT_LIST_CASE(type, name, camel_name) \
-  if (n == NULL && o == roots.name()) n = #camel_name;
+  if (n == NULL && o == *roots.name()) n = #camel_name;
 #define ROOT_LIST_CASE(type, name, camel_name) \
   if (n == NULL && o == space->heap()->name()) n = #camel_name;
 #define STRUCT_LIST_CASE(upper_name, camel_name, name) \
-  if (n == NULL && o == roots.name##_map()) n = #camel_name "Map";
+  if (n == NULL && o == *roots.name##_map()) n = #camel_name "Map";
 #define ALLOCATION_SITE_LIST_CASE(upper_name, camel_name, size, name) \
-  if (n == NULL && o == roots.name##_map()) n = #camel_name "Map";
+  if (n == NULL && o == *roots.name##_map()) n = #camel_name "Map";
 static void DumpMaps(i::PagedSpace* space) {
   i::HeapObjectIterator it(space);
   i::ReadOnlyRoots roots(space->heap());
@@ -104,7 +104,7 @@ static int DumpHeapConstants(const char* argv0) {
     // Dump the KNOWN_OBJECTS table to the console.
     i::PrintF("\n# List of known V8 objects.\n");
 #define RO_ROOT_LIST_CASE(type, name, camel_name) \
-  if (n == NULL && o == roots.name()) {           \
+  if (n == NULL && o == *roots.name()) {          \
     n = #camel_name;                              \
     i = i::Heap::k##camel_name##RootIndex;        \
   }

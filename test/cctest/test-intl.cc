@@ -183,7 +183,7 @@ TEST(GetBoolOption) {
   {
     v8::internal::LookupIterator it(options, key);
     Handle<Object> false_value =
-        handle(i::ReadOnlyRoots(isolate).false_value(), isolate);
+        handle(*i::ReadOnlyRoots(isolate).false_value(), isolate);
     Object::SetProperty(options, key, false_value, LanguageMode::kStrict)
         .Assert();
     bool result = false;
@@ -196,7 +196,7 @@ TEST(GetBoolOption) {
   {
     v8::internal::LookupIterator it(options, key);
     Handle<Object> true_value =
-        handle(i::ReadOnlyRoots(isolate).true_value(), isolate);
+        handle(*i::ReadOnlyRoots(isolate).true_value(), isolate);
     Object::SetProperty(options, key, true_value, LanguageMode::kStrict)
         .Assert();
     bool result = false;
