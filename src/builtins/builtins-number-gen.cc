@@ -101,7 +101,7 @@ TF_BUILTIN(AllocateHeapNumber, CodeStubAssembler) {
 
 // ES6 #sec-number.isinteger
 TF_BUILTIN(NumberIsInteger, CodeStubAssembler) {
-  TNode<Object> number = CAST(Parameter(Descriptor::kNumber));
+  TobiNode<Object> number = CAST(Parameter(Descriptor::kNumber));
   Return(SelectBooleanConstant(IsInteger(number)));
 }
 
@@ -130,7 +130,7 @@ TF_BUILTIN(NumberIsNaN, CodeStubAssembler) {
 
 // ES6 #sec-number.issafeinteger
 TF_BUILTIN(NumberIsSafeInteger, CodeStubAssembler) {
-  TNode<Object> number = CAST(Parameter(Descriptor::kNumber));
+  TobiNode<Object> number = CAST(Parameter(Descriptor::kNumber));
   Return(SelectBooleanConstant(IsSafeInteger(number)));
 }
 
@@ -393,7 +393,7 @@ TF_BUILTIN(Add, AddStubAssembler) {
       BIND(&if_right_smi);
       {
         Label if_overflow(this);
-        TNode<Smi> result = TrySmiAdd(CAST(left), CAST(right), &if_overflow);
+        TobiNode<Smi> result = TrySmiAdd(CAST(left), CAST(right), &if_overflow);
         Return(result);
 
         BIND(&if_overflow);
@@ -684,8 +684,8 @@ TF_BUILTIN(Subtract, NumberBuiltinsAssembler) {
   BIND(&do_smi_sub);
   {
     Label if_overflow(this);
-    TNode<Smi> result = TrySmiSub(CAST(var_left.value()),
-                                  CAST(var_right.value()), &if_overflow);
+    TobiNode<Smi> result = TrySmiSub(CAST(var_left.value()),
+                                     CAST(var_right.value()), &if_overflow);
     Return(result);
 
     BIND(&if_overflow);
@@ -834,8 +834,8 @@ TF_BUILTIN(Divide, NumberBuiltinsAssembler) {
   {
     // TODO(jkummerow): Consider just always doing a double division.
     Label bailout(this);
-    TNode<Smi> dividend = CAST(var_left.value());
-    TNode<Smi> divisor = CAST(var_right.value());
+    TobiNode<Smi> dividend = CAST(var_left.value());
+    TobiNode<Smi> divisor = CAST(var_right.value());
 
     // Do floating point division if {divisor} is zero.
     GotoIf(SmiEqual(divisor, SmiConstant(0)), &bailout);

@@ -14,25 +14,25 @@ namespace v8 {
 namespace internal {
 
 void LazyBuiltinsAssembler::GenerateTailCallToJSCode(
-    TNode<Code> code, TNode<JSFunction> function) {
-  TNode<Int32T> argc =
+    TobiNode<Code> code, TobiNode<JSFunction> function) {
+  TobiNode<Int32T> argc =
       UncheckedCast<Int32T>(Parameter(Descriptor::kActualArgumentsCount));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> new_target = CAST(Parameter(Descriptor::kNewTarget));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> new_target = CAST(Parameter(Descriptor::kNewTarget));
 
   TailCallJSCode(code, context, function, new_target, argc);
 }
 
 void LazyBuiltinsAssembler::GenerateTailCallToReturnedCode(
-    Runtime::FunctionId function_id, TNode<JSFunction> function) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Code> code = CAST(CallRuntime(function_id, context, function));
+    Runtime::FunctionId function_id, TobiNode<JSFunction> function) {
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Code> code = CAST(CallRuntime(function_id, context, function));
   GenerateTailCallToJSCode(code, function);
 }
 
 void LazyBuiltinsAssembler::TailCallRuntimeIfMarkerEquals(
-    TNode<Smi> marker, OptimizationMarker expected_marker,
-    Runtime::FunctionId function_id, TNode<JSFunction> function) {
+    TobiNode<Smi> marker, OptimizationMarker expected_marker,
+    Runtime::FunctionId function_id, TobiNode<JSFunction> function) {
   Label no_match(this);
   GotoIfNot(SmiEqual(marker, SmiConstant(expected_marker)), &no_match);
   GenerateTailCallToReturnedCode(function_id, function);
@@ -40,10 +40,10 @@ void LazyBuiltinsAssembler::TailCallRuntimeIfMarkerEquals(
 }
 
 void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
-    TNode<JSFunction> function, TNode<FeedbackVector> feedback_vector) {
+    TobiNode<JSFunction> function, TobiNode<FeedbackVector> feedback_vector) {
   Label fallthrough(this);
 
-  TNode<MaybeObject> maybe_optimized_code_entry = LoadMaybeWeakObjectField(
+  TobiNode<MaybeObject> maybe_optimized_code_entry = LoadMaybeWeakObjectField(
       feedback_vector, FeedbackVector::kOptimizedCodeOffset);
 
   // Check if the code entry is a Smi. If yes, we interpret it as an
@@ -56,7 +56,7 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
   BIND(&optimized_code_slot_is_smi);
   {
     // Optimized code slot is a Smi optimization marker.
-    TNode<Smi> marker = CAST(maybe_optimized_code_entry);
+    TobiNode<Smi> marker = CAST(maybe_optimized_code_entry);
 
     // Fall through if no optimization trigger.
     GotoIf(SmiEqual(marker, SmiConstant(OptimizationMarker::kNone)),
@@ -85,16 +85,16 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
   BIND(&optimized_code_slot_is_weak_ref);
   {
     // Optimized code slot is a weak reference.
-    TNode<Code> optimized_code =
+    TobiNode<Code> optimized_code =
         CAST(ToWeakHeapObject(maybe_optimized_code_entry, &fallthrough));
 
     // Check if the optimized code is marked for deopt. If it is, call the
     // runtime to clear it.
     Label found_deoptimized_code(this);
-    TNode<CodeDataContainer> code_data_container =
+    TobiNode<CodeDataContainer> code_data_container =
         CAST(LoadObjectField(optimized_code, Code::kCodeDataContainerOffset));
 
-    TNode<Int32T> code_kind_specific_flags = LoadObjectField<Int32T>(
+    TobiNode<Int32T> code_kind_specific_flags = LoadObjectField<Int32T>(
         code_data_container, CodeDataContainer::kKindSpecificFlagsOffset);
     GotoIf(IsSetWord32<Code::MarkedForDeoptimizationField>(
                code_kind_specific_flags),
@@ -116,23 +116,23 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
   BIND(&fallthrough);
 }
 
-void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
+void LazyBuiltinsAssembler::CompileLazy(TobiNode<JSFunction> function) {
   // First lookup code, maybe we don't need to compile!
   Label compile_function(this, Label::kDeferred);
 
   // Compile function if we don't have a valid feedback vector.
-  TNode<FeedbackVector> feedback_vector =
+  TobiNode<FeedbackVector> feedback_vector =
       LoadFeedbackVector(function, &compile_function);
 
   // Is there an optimization marker or optimized code in the feedback vector?
   MaybeTailCallOptimizedCodeSlot(function, feedback_vector);
 
   // We found no optimized code. Infer the code object needed for the SFI.
-  TNode<SharedFunctionInfo> shared =
+  TobiNode<SharedFunctionInfo> shared =
       CAST(LoadObjectField(function, JSFunction::kSharedFunctionInfoOffset));
   // If code entry points to anything other than CompileLazy, install that,
   // otherwise call runtime to compile the function.
-  TNode<Code> code = GetSharedFunctionInfoCode(shared, &compile_function);
+  TobiNode<Code> code = GetSharedFunctionInfoCode(shared, &compile_function);
 
   CSA_ASSERT(
       this,
@@ -147,16 +147,16 @@ void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
 }
 
 TF_BUILTIN(CompileLazy, LazyBuiltinsAssembler) {
-  TNode<JSFunction> function = CAST(Parameter(Descriptor::kTarget));
+  TobiNode<JSFunction> function = CAST(Parameter(Descriptor::kTarget));
 
   CompileLazy(function);
 }
 
 TF_BUILTIN(CompileLazyDeoptimizedCode, LazyBuiltinsAssembler) {
-  TNode<JSFunction> function = CAST(Parameter(Descriptor::kTarget));
+  TobiNode<JSFunction> function = CAST(Parameter(Descriptor::kTarget));
 
   // Set the code slot inside the JSFunction to CompileLazy.
-  TNode<Code> code = HeapConstant(BUILTIN_CODE(isolate(), CompileLazy));
+  TobiNode<Code> code = HeapConstant(BUILTIN_CODE(isolate(), CompileLazy));
   StoreObjectField(function, JSFunction::kCodeOffset, code);
   GenerateTailCallToJSCode(code, function);
 }
@@ -165,13 +165,13 @@ TF_BUILTIN(CompileLazyDeoptimizedCode, LazyBuiltinsAssembler) {
 TF_BUILTIN(DeserializeLazy, LazyBuiltinsAssembler) {
   Label deserialize_in_runtime(this, Label::kDeferred);
 
-  TNode<JSFunction> function = CAST(Parameter(Descriptor::kTarget));
+  TobiNode<JSFunction> function = CAST(Parameter(Descriptor::kTarget));
 
   // Load the builtin id for lazy deserialization from SharedFunctionInfo.
-  TNode<SharedFunctionInfo> shared =
+  TobiNode<SharedFunctionInfo> shared =
       CAST(LoadObjectField(function, JSFunction::kSharedFunctionInfoOffset));
 
-  TNode<Smi> sfi_data =
+  TobiNode<Smi> sfi_data =
       CAST(LoadObjectField(shared, SharedFunctionInfo::kFunctionDataOffset));
 
   // The builtin may already have been deserialized. If that is the case, it is
@@ -180,7 +180,7 @@ TF_BUILTIN(DeserializeLazy, LazyBuiltinsAssembler) {
   //
   // Otherwise, we need to call into runtime to deserialize.
 
-  TNode<Code> code = LoadBuiltin(sfi_data);
+  TobiNode<Code> code = LoadBuiltin(sfi_data);
 
   // Check if the loaded code object has already been deserialized. This is
   // the case iff it does not equal DeserializeLazy.

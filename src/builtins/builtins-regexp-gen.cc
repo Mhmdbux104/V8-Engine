@@ -22,7 +22,7 @@ namespace internal {
 
 using compiler::Node;
 template <class T>
-using TNode = compiler::TNode<T>;
+using TobiNode = compiler::TobiNode<T>;
 
 // -----------------------------------------------------------------------------
 // ES6 section 21.2 RegExp Objects
@@ -35,7 +35,7 @@ Node* RegExpBuiltinsAssembler::AllocateRegExpResult(Node* context, Node* length,
   CSA_ASSERT(this, IsString(input));
 
 #ifdef DEBUG
-  TNode<Smi> const max_length =
+  TobiNode<Smi> const max_length =
       SmiConstant(JSArray::kInitialMaxFastElementArray);
   CSA_ASSERT(this, SmiLessThanOrEqual(CAST(length), max_length));
 #endif  // DEBUG
@@ -92,29 +92,28 @@ Node* RegExpBuiltinsAssembler::AllocateRegExpResult(Node* context, Node* length,
   return result;
 }
 
-TNode<Object> RegExpBuiltinsAssembler::RegExpCreate(
-    TNode<Context> context, TNode<Context> native_context,
-    TNode<Object> maybe_string, TNode<String> flags) {
-  TNode<JSFunction> regexp_function =
+TobiNode<Object> RegExpBuiltinsAssembler::RegExpCreate(
+    TobiNode<Context> context, TobiNode<Context> native_context,
+    TobiNode<Object> maybe_string, TobiNode<String> flags) {
+  TobiNode<JSFunction> regexp_function =
       CAST(LoadContextElement(native_context, Context::REGEXP_FUNCTION_INDEX));
-  TNode<Map> initial_map = CAST(LoadObjectField(
+  TobiNode<Map> initial_map = CAST(LoadObjectField(
       regexp_function, JSFunction::kPrototypeOrInitialMapOffset));
   return RegExpCreate(context, initial_map, maybe_string, flags);
 }
 
-TNode<Object> RegExpBuiltinsAssembler::RegExpCreate(TNode<Context> context,
-                                                    TNode<Map> initial_map,
-                                                    TNode<Object> maybe_string,
-                                                    TNode<String> flags) {
-  TNode<String> pattern = Select<String>(
+TobiNode<Object> RegExpBuiltinsAssembler::RegExpCreate(
+    TobiNode<Context> context, TobiNode<Map> initial_map,
+    TobiNode<Object> maybe_string, TobiNode<String> flags) {
+  TobiNode<String> pattern = Select<String>(
       IsUndefined(maybe_string), [=] { return EmptyStringConstant(); },
       [=] { return ToString_Inline(context, maybe_string); });
-  TNode<Object> regexp = CAST(AllocateJSObjectFromMap(initial_map));
+  TobiNode<Object> regexp = CAST(AllocateJSObjectFromMap(initial_map));
   return CallRuntime(Runtime::kRegExpInitializeAndCompile, context, regexp,
                      pattern, flags);
 }
 
-TNode<Object> RegExpBuiltinsAssembler::FastLoadLastIndex(Node* regexp) {
+TobiNode<Object> RegExpBuiltinsAssembler::FastLoadLastIndex(Node* regexp) {
   // Load the in-object field.
   static const int field_offset =
       JSRegExp::kSize + JSRegExp::kLastIndexFieldIndex * kPointerSize;
@@ -162,15 +161,15 @@ void RegExpBuiltinsAssembler::StoreLastIndex(Node* context, Node* regexp,
 
 Node* RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
     Node* const context, Node* const regexp, Node* const match_info,
-    TNode<String> const string) {
+    TobiNode<String> const string) {
   CSA_ASSERT(this, IsFixedArrayMap(LoadMap(match_info)));
   CSA_ASSERT(this, IsJSRegExp(regexp));
 
   Label named_captures(this), out(this);
 
-  TNode<IntPtrT> num_indices = SmiUntag(CAST(LoadFixedArrayElement(
+  TobiNode<IntPtrT> num_indices = SmiUntag(CAST(LoadFixedArrayElement(
       match_info, RegExpMatchInfo::kNumberOfCapturesIndex)));
-  TNode<Smi> const num_results = SmiTag(WordShr(num_indices, 1));
+  TobiNode<Smi> const num_results = SmiTag(WordShr(num_indices, 1));
   Node* const start =
       LoadFixedArrayElement(match_info, RegExpMatchInfo::kFirstCaptureIndex);
   Node* const end = LoadFixedArrayElement(
@@ -179,7 +178,8 @@ Node* RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
   // Calculate the substring of the first match before creating the result array
   // to avoid an unnecessary write barrier storing the first result.
 
-  TNode<String> const first = SubString(string, SmiUntag(start), SmiUntag(end));
+  TobiNode<String> const first =
+      SubString(string, SmiUntag(start), SmiUntag(end));
 
   Node* const result =
       AllocateRegExpResult(context, num_results, start, string);
@@ -207,7 +207,7 @@ Node* RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
   {
     Node* const from_cursor = var_from_cursor.value();
     Node* const to_cursor = var_to_cursor.value();
-    TNode<Smi> const start =
+    TobiNode<Smi> const start =
         CAST(LoadFixedArrayElement(match_info, from_cursor));
 
     Label next_iter(this);
@@ -216,7 +216,7 @@ Node* RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
     Node* const from_cursor_plus1 = IntPtrAdd(from_cursor, IntPtrConstant(1));
     Node* const end = LoadFixedArrayElement(match_info, from_cursor_plus1);
 
-    TNode<String> const capture =
+    TobiNode<String> const capture =
         SubString(string, SmiUntag(start), SmiUntag(end));
     StoreFixedArrayElement(result_elements, to_cursor, capture);
     Goto(&next_iter);
@@ -246,7 +246,7 @@ Node* RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
 
     // The names fixed array associates names at even indices with a capture
     // index at odd indices.
-    TNode<Object> const maybe_names =
+    TobiNode<Object> const maybe_names =
         LoadFixedArrayElement(data, JSRegExp::kIrregexpCaptureNameMapIndex);
     GotoIf(WordEqual(maybe_names, SmiConstant(0)), &out);
 
@@ -265,8 +265,9 @@ Node* RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
 
     // One or more named captures exist, add a property for each one.
 
-    TNode<FixedArray> names = CAST(maybe_names);
-    TNode<IntPtrT> const names_length = LoadAndUntagFixedArrayBaseLength(names);
+    TobiNode<FixedArray> names = CAST(maybe_names);
+    TobiNode<IntPtrT> const names_length =
+        LoadAndUntagFixedArrayBaseLength(names);
     CSA_ASSERT(this, IntPtrGreaterThan(names_length, IntPtrConstant(0)));
 
     VARIABLE(var_i, MachineType::PointerRepresentation());
@@ -406,7 +407,7 @@ Node* RegExpBuiltinsAssembler::RegExpExecInternal(Node* const context,
 
     // Check (number_of_captures + 1) * 2 <= offsets vector size
     // Or              number_of_captures <= offsets vector size / 2 - 1
-    TNode<Smi> const capture_count =
+    TobiNode<Smi> const capture_count =
         CAST(LoadFixedArrayElement(data, JSRegExp::kIrregexpCaptureCountIndex));
 
     STATIC_ASSERT(Isolate::kJSRegexpStaticOffsetsVectorSize >= 2);
@@ -569,13 +570,13 @@ Node* RegExpBuiltinsAssembler::RegExpExecInternal(Node* const context,
     // Check that the last match info has space for the capture registers and
     // the additional information. Ensure no overflow in add.
     STATIC_ASSERT(FixedArray::kMaxLength < kMaxInt - FixedArray::kLengthOffset);
-    TNode<Smi> const available_slots =
+    TobiNode<Smi> const available_slots =
         SmiSub(LoadFixedArrayBaseLength(match_info),
                SmiConstant(RegExpMatchInfo::kLastMatchOverhead));
-    TNode<Smi> const capture_count =
+    TobiNode<Smi> const capture_count =
         CAST(LoadFixedArrayElement(data, JSRegExp::kIrregexpCaptureCountIndex));
     // Calculate number of register_count = (capture_count + 1) * 2.
-    TNode<Smi> const register_count =
+    TobiNode<Smi> const register_count =
         SmiShl(SmiAdd(capture_count, SmiConstant(1)), 1);
     GotoIf(SmiGreaterThan(register_count, available_slots), &runtime);
 
@@ -728,7 +729,7 @@ Node* RegExpBuiltinsAssembler::RegExpPrototypeExecBodyWithoutResult(
 
       Label if_isoob(this, Label::kDeferred);
       GotoIfNot(TaggedIsSmi(lastindex), &if_isoob);
-      TNode<Smi> const string_length = LoadStringLengthAsSmi(string);
+      TobiNode<Smi> const string_length = LoadStringLengthAsSmi(string);
       GotoIfNot(SmiLessThanOrEqual(CAST(lastindex), string_length), &if_isoob);
       Goto(&run_exec);
 
@@ -790,7 +791,7 @@ Node* RegExpBuiltinsAssembler::RegExpPrototypeExecBodyWithoutResult(
 // ES#sec-regexp.prototype.exec
 // RegExp.prototype.exec ( string )
 Node* RegExpBuiltinsAssembler::RegExpPrototypeExecBody(
-    Node* const context, Node* const regexp, TNode<String> const string,
+    Node* const context, Node* const regexp, TobiNode<String> const string,
     const bool is_fastpath) {
   VARIABLE(var_result, MachineRepresentation::kTagged);
 
@@ -877,8 +878,8 @@ Node* RegExpBuiltinsAssembler::IsFastRegExpNoPrototype(Node* const context,
 
 // We also return true if exec is undefined (and hence per spec)
 // the original {exec} will be used.
-TNode<BoolT> RegExpBuiltinsAssembler::IsFastRegExpWithOriginalExec(
-    TNode<Context> context, TNode<JSRegExp> object) {
+TobiNode<BoolT> RegExpBuiltinsAssembler::IsFastRegExpWithOriginalExec(
+    TobiNode<Context> context, TobiNode<JSRegExp> object) {
   CSA_ASSERT(this, TaggedIsNotSmi(object));
   Label out(this);
   Label check_last_index(this);
@@ -889,22 +890,22 @@ TNode<BoolT> RegExpBuiltinsAssembler::IsFastRegExpWithOriginalExec(
   GotoIfForceSlowPath(&out);
 #endif
 
-  TNode<BoolT> is_regexp = HasInstanceType(object, JS_REGEXP_TYPE);
+  TobiNode<BoolT> is_regexp = HasInstanceType(object, JS_REGEXP_TYPE);
 
   var_result = is_regexp;
   GotoIfNot(is_regexp, &out);
 
-  TNode<Context> native_context = LoadNativeContext(context);
-  TNode<Object> original_exec =
+  TobiNode<Context> native_context = LoadNativeContext(context);
+  TobiNode<Object> original_exec =
       LoadContextElement(native_context, Context::REGEXP_EXEC_FUNCTION_INDEX);
 
-  TNode<Object> regexp_exec =
+  TobiNode<Object> regexp_exec =
       GetProperty(context, object, isolate()->factory()->exec_string());
 
-  TNode<BoolT> has_initialexec = WordEqual(regexp_exec, original_exec);
+  TobiNode<BoolT> has_initialexec = WordEqual(regexp_exec, original_exec);
   var_result = has_initialexec;
   GotoIf(has_initialexec, &check_last_index);
-  TNode<BoolT> is_undefined = IsUndefined(regexp_exec);
+  TobiNode<BoolT> is_undefined = IsUndefined(regexp_exec);
   var_result = is_undefined;
   GotoIfNot(is_undefined, &out);
   Goto(&check_last_index);
@@ -912,7 +913,7 @@ TNode<BoolT> RegExpBuiltinsAssembler::IsFastRegExpWithOriginalExec(
   BIND(&check_last_index);
   // The smi check is required to omit ToLength(lastIndex) calls with possible
   // user-code execution on the fast path.
-  TNode<Object> last_index = FastLoadLastIndex(object);
+  TobiNode<Object> last_index = FastLoadLastIndex(object);
   var_result = TaggedIsPositiveSmi(last_index);
   Goto(&out);
 
@@ -974,8 +975,8 @@ void RegExpBuiltinsAssembler::BranchIfFastRegExp(Node* const context,
                      if_ismodified);
 }
 
-TNode<BoolT> RegExpBuiltinsAssembler::IsFastRegExp(SloppyTNode<Context> context,
-                                                   SloppyTNode<Object> object) {
+TobiNode<BoolT> RegExpBuiltinsAssembler::IsFastRegExp(
+    SloppyTobiNode<Context> context, SloppyTobiNode<Object> object) {
   Label yup(this), nope(this), out(this);
   TVARIABLE(BoolT, var_result);
 
@@ -1011,7 +1012,7 @@ void RegExpBuiltinsAssembler::BranchIfFastRegExpResult(Node* const context,
 // Slow path stub for RegExpPrototypeExec to decrease code size.
 TF_BUILTIN(RegExpPrototypeExecSlow, RegExpBuiltinsAssembler) {
   Node* const regexp = Parameter(Descriptor::kReceiver);
-  TNode<String> const string = CAST(Parameter(Descriptor::kString));
+  TobiNode<String> const string = CAST(Parameter(Descriptor::kString));
   Node* const context = Parameter(Descriptor::kContext);
 
   Return(RegExpPrototypeExecBody(context, regexp, string, false));
@@ -1047,7 +1048,7 @@ TF_BUILTIN(RegExpExecAtom, RegExpBuiltinsAssembler) {
       LoadFixedArrayElement(data, JSRegExp::kAtomPatternIndex);
   CSA_ASSERT(this, IsString(needle_string));
 
-  TNode<Smi> const match_from =
+  TobiNode<Smi> const match_from =
       CAST(CallBuiltin(Builtins::kStringIndexOf, context, subject_string,
                        needle_string, last_index));
 
@@ -1063,7 +1064,7 @@ TF_BUILTIN(RegExpExecAtom, RegExpBuiltinsAssembler) {
     const int kNumRegisters = 2;
     STATIC_ASSERT(RegExpMatchInfo::kInitialCaptureIndices >= kNumRegisters);
 
-    TNode<Smi> const match_to =
+    TobiNode<Smi> const match_to =
         SmiAdd(match_from, LoadStringLengthAsSmi(needle_string));
 
     StoreFixedArrayElement(match_info, RegExpMatchInfo::kNumberOfCapturesIndex,
@@ -1097,7 +1098,7 @@ TF_BUILTIN(RegExpPrototypeExec, RegExpBuiltinsAssembler) {
   Node* const receiver = maybe_receiver;
 
   // Convert {maybe_string} to a String.
-  TNode<String> const string = ToString_Inline(context, maybe_string);
+  TobiNode<String> const string = ToString_Inline(context, maybe_string);
 
   Label if_isfastpath(this), if_isslowpath(this);
   Branch(IsFastRegExpNoPrototype(context, receiver), &if_isfastpath,
@@ -1123,7 +1124,7 @@ Node* RegExpBuiltinsAssembler::FlagsGetter(Node* const context,
                                            bool is_fastpath) {
   Isolate* isolate = this->isolate();
 
-  TNode<IntPtrT> const int_one = IntPtrConstant(1);
+  TobiNode<IntPtrT> const int_one = IntPtrConstant(1);
   TVARIABLE(Smi, var_length, SmiConstant(0));
   TVARIABLE(IntPtrT, var_flags);
 
@@ -1258,12 +1259,12 @@ Node* RegExpBuiltinsAssembler::RegExpInitialize(Node* const context,
   CSA_ASSERT(this, IsJSRegExp(regexp));
 
   // Normalize pattern.
-  TNode<Object> const pattern = Select<Object>(
+  TobiNode<Object> const pattern = Select<Object>(
       IsUndefined(maybe_pattern), [=] { return EmptyStringConstant(); },
       [=] { return ToString_Inline(context, maybe_pattern); });
 
   // Normalize flags.
-  TNode<Object> const flags = Select<Object>(
+  TobiNode<Object> const flags = Select<Object>(
       IsUndefined(maybe_flags), [=] { return EmptyStringConstant(); },
       [=] { return ToString_Inline(context, maybe_flags); });
 
@@ -1523,9 +1524,9 @@ TF_BUILTIN(RegExpPrototypeSourceGetter, RegExpBuiltinsAssembler) {
 // Fast-path implementation for flag checks on an unmodified JSRegExp instance.
 Node* RegExpBuiltinsAssembler::FastFlagGetter(Node* const regexp,
                                               JSRegExp::Flag flag) {
-  TNode<Smi> const flags =
+  TobiNode<Smi> const flags =
       CAST(LoadObjectField(regexp, JSRegExp::kFlagsOffset));
-  TNode<Smi> const mask = SmiConstant(flag);
+  TobiNode<Smi> const mask = SmiConstant(flag);
   return SmiToInt32(SmiAnd(flags, mask));
 }
 
@@ -1759,7 +1760,7 @@ TF_BUILTIN(RegExpPrototypeTest, RegExpBuiltinsAssembler) {
   Node* const receiver = maybe_receiver;
 
   // Convert {maybe_string} to a String.
-  TNode<String> const string = ToString_Inline(context, maybe_string);
+  TobiNode<String> const string = ToString_Inline(context, maybe_string);
 
   Label fast_path(this), slow_path(this);
   BranchIfFastRegExp(context, receiver, &fast_path, &slow_path);
@@ -1787,9 +1788,9 @@ TF_BUILTIN(RegExpPrototypeTest, RegExpBuiltinsAssembler) {
 }
 
 TF_BUILTIN(RegExpPrototypeTestFast, RegExpBuiltinsAssembler) {
-  TNode<JSRegExp> const regexp = CAST(Parameter(Descriptor::kReceiver));
-  TNode<String> const string = CAST(Parameter(Descriptor::kString));
-  TNode<Context> const context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<JSRegExp> const regexp = CAST(Parameter(Descriptor::kReceiver));
+  TobiNode<String> const string = CAST(Parameter(Descriptor::kString));
+  TobiNode<Context> const context = CAST(Parameter(Descriptor::kContext));
   Label if_didnotmatch(this);
   CSA_ASSERT(this, IsFastRegExpWithOriginalExec(context, regexp));
   RegExpPrototypeExecBodyWithoutResult(context, regexp, string, &if_didnotmatch,
@@ -1836,8 +1837,8 @@ Node* RegExpBuiltinsAssembler::AdvanceStringIndex(Node* const string,
 
   BIND(&if_isunicode);
   {
-    TNode<IntPtrT> const string_length = LoadStringLengthAsWord(string);
-    TNode<IntPtrT> untagged_plus_one = SmiUntag(index_plus_one);
+    TobiNode<IntPtrT> const string_length = LoadStringLengthAsWord(string);
+    TobiNode<IntPtrT> untagged_plus_one = SmiUntag(index_plus_one);
     GotoIfNot(IntPtrLessThan(untagged_plus_one, string_length), &out);
 
     Node* const lead = StringCharCodeAt(string, SmiUntag(index));
@@ -1863,7 +1864,7 @@ Node* RegExpBuiltinsAssembler::AdvanceStringIndex(Node* const string,
 
 void RegExpBuiltinsAssembler::RegExpPrototypeMatchBody(Node* const context,
                                                        Node* const regexp,
-                                                       TNode<String> string,
+                                                       TobiNode<String> string,
                                                        const bool is_fastpath) {
   if (is_fastpath) CSA_ASSERT(this, IsFastRegExp(context, regexp));
 
@@ -1951,7 +1952,7 @@ void RegExpBuiltinsAssembler::RegExpPrototypeMatchBody(Node* const context,
 
         // Advance last index if the match is the empty string.
 
-        TNode<Smi> const match_length = LoadStringLengthAsSmi(match);
+        TobiNode<Smi> const match_length = LoadStringLengthAsSmi(match);
         GotoIfNot(SmiEqual(match_length, SmiConstant(0)), &loop);
 
         Node* last_index = LoadLastIndex(context, regexp, is_fastpath);
@@ -2002,7 +2003,7 @@ TF_BUILTIN(RegExpPrototypeMatch, RegExpBuiltinsAssembler) {
   Node* const receiver = maybe_receiver;
 
   // Convert {maybe_string} to a String.
-  TNode<String> const string = ToString_Inline(context, maybe_string);
+  TobiNode<String> const string = ToString_Inline(context, maybe_string);
 
   Label fast_path(this), slow_path(this);
   BranchIfFastRegExp(context, receiver, &fast_path, &slow_path);
@@ -2016,10 +2017,10 @@ TF_BUILTIN(RegExpPrototypeMatch, RegExpBuiltinsAssembler) {
   RegExpPrototypeMatchBody(context, receiver, string, false);
 }
 
-TNode<Object> RegExpBuiltinsAssembler::MatchAllIterator(
-    TNode<Context> context, TNode<Context> native_context,
-    TNode<Object> maybe_regexp, TNode<String> string,
-    TNode<BoolT> is_fast_regexp, char const* method_name) {
+TobiNode<Object> RegExpBuiltinsAssembler::MatchAllIterator(
+    TobiNode<Context> context, TobiNode<Context> native_context,
+    TobiNode<Object> maybe_regexp, TobiNode<String> string,
+    TobiNode<BoolT> is_fast_regexp, char const* method_name) {
   Label create_iterator(this), if_fast_regexp(this),
       if_slow_regexp(this, Label::kDeferred), if_not_regexp(this);
 
@@ -2037,10 +2038,10 @@ TNode<Object> RegExpBuiltinsAssembler::MatchAllIterator(
   BIND(&if_fast_regexp);
   {
     CSA_ASSERT(this, IsFastRegExp(context, maybe_regexp));
-    TNode<JSRegExp> fast_regexp = CAST(maybe_regexp);
-    TNode<Object> source =
+    TobiNode<JSRegExp> fast_regexp = CAST(maybe_regexp);
+    TobiNode<Object> source =
         LoadObjectField(fast_regexp, JSRegExp::kSourceOffset);
-    TNode<String> flags = CAST(FlagsGetter(context, fast_regexp, true));
+    TobiNode<String> flags = CAST(FlagsGetter(context, fast_regexp, true));
 
     // c. Let matcher be ? Construct(C, « R, flags »).
     var_matcher = RegExpCreate(context, native_context, source, flags);
@@ -2062,15 +2063,15 @@ TNode<Object> RegExpBuiltinsAssembler::MatchAllIterator(
   BIND(&if_slow_regexp);
   {
     // a. Let C be ? SpeciesConstructor(R, %RegExp%).
-    TNode<Object> regexp_fun =
+    TobiNode<Object> regexp_fun =
         LoadContextElement(native_context, Context::REGEXP_FUNCTION_INDEX);
-    TNode<Object> species_constructor =
+    TobiNode<Object> species_constructor =
         SpeciesConstructor(native_context, maybe_regexp, regexp_fun);
 
     // b. Let flags be ? ToString(? Get(R, "flags")).
-    TNode<Object> flags = GetProperty(context, maybe_regexp,
-                                      isolate()->factory()->flags_string());
-    TNode<String> flags_string = ToString_Inline(context, flags);
+    TobiNode<Object> flags = GetProperty(context, maybe_regexp,
+                                         isolate()->factory()->flags_string());
+    TobiNode<String> flags_string = ToString_Inline(context, flags);
 
     // c. Let matcher be ? Construct(C, « R, flags »).
     var_matcher =
@@ -2086,7 +2087,7 @@ TNode<Object> RegExpBuiltinsAssembler::MatchAllIterator(
         SlowFlagGetter(context, var_matcher.value(), JSRegExp::kUnicode));
 
     // f. Let lastIndex be ? ToLength(? Get(R, "lastIndex")).
-    TNode<Number> last_index = UncheckedCast<Number>(
+    TobiNode<Number> last_index = UncheckedCast<Number>(
         ToLength_Inline(context, SlowLoadLastIndex(context, maybe_regexp)));
 
     // g. Perform ? Set(matcher, "lastIndex", lastIndex, true).
@@ -2110,7 +2111,7 @@ TNode<Object> RegExpBuiltinsAssembler::MatchAllIterator(
 
 #ifdef DEBUG
     // Assert: ! Get(matcher, "lastIndex") is 0.
-    TNode<Object> last_index =
+    TobiNode<Object> last_index =
         CAST(LoadLastIndex(context, var_matcher.value(), false));
     CSA_ASSERT(this, WordEqual(SmiConstant(0), last_index));
 #endif  // DEBUG
@@ -2120,14 +2121,14 @@ TNode<Object> RegExpBuiltinsAssembler::MatchAllIterator(
   // 4. Return ! CreateRegExpStringIterator(matcher, S, global, fullUnicode).
   BIND(&create_iterator);
   {
-    TNode<Map> map = CAST(LoadContextElement(
+    TobiNode<Map> map = CAST(LoadContextElement(
         native_context,
         Context::INITIAL_REGEXP_STRING_ITERATOR_PROTOTYPE_MAP_INDEX));
 
     // 4. Let iterator be ObjectCreate(%RegExpStringIteratorPrototype%, «
     // [[IteratingRegExp]], [[IteratedString]], [[Global]], [[Unicode]],
     // [[Done]] »).
-    TNode<Object> iterator = CAST(Allocate(JSRegExpStringIterator::kSize));
+    TobiNode<Object> iterator = CAST(Allocate(JSRegExpStringIterator::kSize));
     StoreMapNoWriteBarrier(iterator, map);
     StoreObjectFieldRoot(iterator,
                          JSRegExpStringIterator::kPropertiesOrHashOffset,
@@ -2146,8 +2147,8 @@ TNode<Object> RegExpBuiltinsAssembler::MatchAllIterator(
 
 #ifdef DEBUG
     // Verify global and unicode can be bitwise shifted without masking.
-    TNode<Int32T> zero = Int32Constant(0);
-    TNode<Int32T> one = Int32Constant(1);
+    TobiNode<Int32T> zero = Int32Constant(0);
+    TobiNode<Int32T> one = Int32Constant(1);
     CSA_ASSERT(this, Word32Or(Word32Equal(var_global.value(), zero),
                               Word32Equal(var_global.value(), one)));
     CSA_ASSERT(this, Word32Or(Word32Equal(var_unicode.value(), zero),
@@ -2157,12 +2158,12 @@ TNode<Object> RegExpBuiltinsAssembler::MatchAllIterator(
     // 7. Set iterator.[[Global]] to global.
     // 8. Set iterator.[[Unicode]] to fullUnicode.
     // 9. Set iterator.[[Done]] to false.
-    TNode<Word32T> global_flag = Word32Shl(
+    TobiNode<Word32T> global_flag = Word32Shl(
         var_global.value(), Int32Constant(JSRegExpStringIterator::kGlobalBit));
-    TNode<Word32T> unicode_flag =
+    TobiNode<Word32T> unicode_flag =
         Word32Shl(var_unicode.value(),
                   Int32Constant(JSRegExpStringIterator::kUnicodeBit));
-    TNode<Word32T> iterator_flags = Word32Or(global_flag, unicode_flag);
+    TobiNode<Word32T> iterator_flags = Word32Or(global_flag, unicode_flag);
     StoreObjectFieldNoWriteBarrier(iterator,
                                    JSRegExpStringIterator::kFlagsOffset,
                                    SmiFromInt32(Signed(iterator_flags)));
@@ -2174,10 +2175,10 @@ TNode<Object> RegExpBuiltinsAssembler::MatchAllIterator(
 // https://tc39.github.io/proposal-string-matchall/
 // RegExp.prototype [ @@matchAll ] ( string )
 TF_BUILTIN(RegExpPrototypeMatchAll, RegExpBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Context> native_context = LoadNativeContext(context);
-  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
-  TNode<Object> string = CAST(Parameter(Descriptor::kString));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> native_context = LoadNativeContext(context);
+  TobiNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
+  TobiNode<Object> string = CAST(Parameter(Descriptor::kString));
 
   // 1. Let R be the this value.
   // 2. If Type(R) is not Object, throw a TypeError exception.
@@ -2196,7 +2197,7 @@ TF_BUILTIN(RegExpPrototypeMatchAll, RegExpBuiltinsAssembler) {
 // 2) pattern is a string
 TF_BUILTIN(RegExpMatchFast, RegExpBuiltinsAssembler) {
   Node* const receiver = Parameter(Descriptor::kReceiver);
-  TNode<String> const string = CAST(Parameter(Descriptor::kPattern));
+  TobiNode<String> const string = CAST(Parameter(Descriptor::kPattern));
   Node* const context = Parameter(Descriptor::kContext);
 
   RegExpPrototypeMatchBody(context, receiver, string, true);
@@ -2318,7 +2319,7 @@ TF_BUILTIN(RegExpPrototypeSearch, RegExpBuiltinsAssembler) {
   Node* const receiver = maybe_receiver;
 
   // Convert {maybe_string} to a String.
-  TNode<String> const string = ToString_Inline(context, maybe_string);
+  TobiNode<String> const string = ToString_Inline(context, maybe_string);
 
   Label fast_path(this), slow_path(this);
   BranchIfFastRegExp(context, receiver, &fast_path, &slow_path);
@@ -2345,16 +2346,15 @@ TF_BUILTIN(RegExpSearchFast, RegExpBuiltinsAssembler) {
 
 // Generates the fast path for @@split. {regexp} is an unmodified, non-sticky
 // JSRegExp, {string} is a String, and {limit} is a Smi.
-void RegExpBuiltinsAssembler::RegExpPrototypeSplitBody(Node* const context,
-                                                       Node* const regexp,
-                                                       TNode<String> string,
-                                                       TNode<Smi> const limit) {
+void RegExpBuiltinsAssembler::RegExpPrototypeSplitBody(
+    Node* const context, Node* const regexp, TobiNode<String> string,
+    TobiNode<Smi> const limit) {
   CSA_ASSERT(this, IsFastRegExp(context, regexp));
   CSA_ASSERT(this, Word32BinaryNot(FastFlagGetter(regexp, JSRegExp::kSticky)));
 
-  TNode<Smi> const smi_zero = SmiConstant(0);
-  TNode<IntPtrT> const int_zero = IntPtrConstant(0);
-  TNode<IntPtrT> const int_limit = SmiUntag(limit);
+  TobiNode<Smi> const smi_zero = SmiConstant(0);
+  TobiNode<IntPtrT> const int_zero = IntPtrConstant(0);
+  TobiNode<IntPtrT> const int_limit = SmiUntag(limit);
 
   const ElementsKind kind = PACKED_ELEMENTS;
   const ParameterMode mode = CodeStubAssembler::INTPTR_PARAMETERS;
@@ -2372,7 +2372,7 @@ void RegExpBuiltinsAssembler::RegExpPrototypeSplitBody(Node* const context,
     BIND(&next);
   }
 
-  TNode<Smi> const string_length = LoadStringLengthAsSmi(string);
+  TobiNode<Smi> const string_length = LoadStringLengthAsSmi(string);
 
   // If passed the empty {string}, return either an empty array or a singleton
   // array depending on whether the {regexp} matches.
@@ -2425,8 +2425,8 @@ void RegExpBuiltinsAssembler::RegExpPrototypeSplitBody(Node* const context,
 
   BIND(&loop);
   {
-    TNode<Smi> const next_search_from = var_next_search_from.value();
-    TNode<Smi> const last_matched_until = var_last_matched_until.value();
+    TobiNode<Smi> const next_search_from = var_next_search_from.value();
+    TobiNode<Smi> const last_matched_until = var_last_matched_until.value();
 
     // We're done if we've reached the end of the string.
     {
@@ -2451,7 +2451,7 @@ void RegExpBuiltinsAssembler::RegExpPrototypeSplitBody(Node* const context,
       BIND(&next);
     }
 
-    TNode<Smi> const match_from = CAST(LoadFixedArrayElement(
+    TobiNode<Smi> const match_from = CAST(LoadFixedArrayElement(
         match_indices, RegExpMatchInfo::kFirstCaptureIndex));
 
     // We're done if the match starts beyond the string.
@@ -2461,7 +2461,7 @@ void RegExpBuiltinsAssembler::RegExpPrototypeSplitBody(Node* const context,
       BIND(&next);
     }
 
-    TNode<Smi> const match_to = CAST(LoadFixedArrayElement(
+    TobiNode<Smi> const match_to = CAST(LoadFixedArrayElement(
         match_indices, RegExpMatchInfo::kFirstCaptureIndex + 1));
 
     // Advance index and continue if the match is empty.
@@ -2482,8 +2482,8 @@ void RegExpBuiltinsAssembler::RegExpPrototypeSplitBody(Node* const context,
 
     // A valid match was found, add the new substring to the array.
     {
-      TNode<Smi> const from = last_matched_until;
-      TNode<Smi> const to = match_from;
+      TobiNode<Smi> const from = last_matched_until;
+      TobiNode<Smi> const to = match_from;
       array.Push(SubString(string, SmiUntag(from), SmiUntag(to)));
       GotoIf(WordEqual(array.length(), int_limit), &out);
     }
@@ -2510,7 +2510,7 @@ void RegExpBuiltinsAssembler::RegExpPrototypeSplitBody(Node* const context,
         Node* const from = LoadFixedArrayElement(
             match_indices, reg,
             RegExpMatchInfo::kFirstCaptureIndex * kPointerSize, mode);
-        TNode<Smi> const to = CAST(LoadFixedArrayElement(
+        TobiNode<Smi> const to = CAST(LoadFixedArrayElement(
             match_indices, reg,
             (RegExpMatchInfo::kFirstCaptureIndex + 1) * kPointerSize, mode));
 
@@ -2579,7 +2579,7 @@ void RegExpBuiltinsAssembler::RegExpPrototypeSplitBody(Node* const context,
 // Helper that skips a few initial checks.
 TF_BUILTIN(RegExpSplit, RegExpBuiltinsAssembler) {
   Node* const regexp = Parameter(Descriptor::kRegExp);
-  TNode<String> const string = CAST(Parameter(Descriptor::kString));
+  TobiNode<String> const string = CAST(Parameter(Descriptor::kString));
   Node* const maybe_limit = Parameter(Descriptor::kLimit);
   Node* const context = Parameter(Descriptor::kContext);
 
@@ -2653,7 +2653,7 @@ TF_BUILTIN(RegExpPrototypeSplit, RegExpBuiltinsAssembler) {
   Node* const receiver = maybe_receiver;
 
   // Convert {maybe_string} to a String.
-  TNode<String> const string = ToString_Inline(context, maybe_string);
+  TobiNode<String> const string = ToString_Inline(context, maybe_string);
 
   Label stub(this), runtime(this, Label::kDeferred);
   BranchIfFastRegExp(context, receiver, &stub, &runtime);
@@ -2679,9 +2679,9 @@ Node* RegExpBuiltinsAssembler::ReplaceGlobalCallableFastPath(
   Isolate* const isolate = this->isolate();
 
   Node* const undefined = UndefinedConstant();
-  TNode<IntPtrT> const int_zero = IntPtrConstant(0);
-  TNode<IntPtrT> const int_one = IntPtrConstant(1);
-  TNode<Smi> const smi_zero = SmiConstant(0);
+  TobiNode<IntPtrT> const int_zero = IntPtrConstant(0);
+  TobiNode<IntPtrT> const int_one = IntPtrConstant(1);
+  TobiNode<Smi> const smi_zero = SmiConstant(0);
 
   Node* const native_context = LoadNativeContext(context);
 
@@ -2696,8 +2696,8 @@ Node* RegExpBuiltinsAssembler::ReplaceGlobalCallableFastPath(
   {
     ElementsKind kind = PACKED_ELEMENTS;
     Node* const array_map = LoadJSArrayElementsMap(kind, native_context);
-    TNode<IntPtrT> const capacity = IntPtrConstant(16);
-    TNode<Smi> const length = smi_zero;
+    TobiNode<IntPtrT> const capacity = IntPtrConstant(16);
+    TobiNode<Smi> const length = smi_zero;
     Node* const allocation_site = nullptr;
     ParameterMode capacity_mode = CodeStubAssembler::INTPTR_PARAMETERS;
 
@@ -2726,7 +2726,7 @@ Node* RegExpBuiltinsAssembler::ReplaceGlobalCallableFastPath(
   Node* const res_elems = LoadElements(res);
   CSA_ASSERT(this, HasInstanceType(res_elems, FIXED_ARRAY_TYPE));
 
-  TNode<Smi> const num_capture_registers = CAST(LoadFixedArrayElement(
+  TobiNode<Smi> const num_capture_registers = CAST(LoadFixedArrayElement(
       last_match_info, RegExpMatchInfo::kNumberOfCapturesIndex));
 
   Label if_hasexplicitcaptures(this), if_noexplicitcaptures(this),
@@ -2745,7 +2745,7 @@ Node* RegExpBuiltinsAssembler::ReplaceGlobalCallableFastPath(
 
     TVARIABLE(Smi, var_match_start, smi_zero);
 
-    TNode<IntPtrT> const end = SmiUntag(res_length);
+    TobiNode<IntPtrT> const end = SmiUntag(res_length);
     TVARIABLE(IntPtrT, var_i, int_zero);
 
     Variable* vars[] = {&var_i, &var_match_start};
@@ -2762,7 +2762,7 @@ Node* RegExpBuiltinsAssembler::ReplaceGlobalCallableFastPath(
 
       BIND(&if_issmi);
       {
-        TNode<Smi> smi_elem = CAST(elem);
+        TobiNode<Smi> smi_elem = CAST(elem);
         // Integers represent slices of the original string.
         Label if_isnegativeorzero(this), if_ispositive(this);
         BranchIfSmiLessThanOrEqual(smi_elem, smi_zero, &if_isnegativeorzero,
@@ -2770,8 +2770,8 @@ Node* RegExpBuiltinsAssembler::ReplaceGlobalCallableFastPath(
 
         BIND(&if_ispositive);
         {
-          TNode<IntPtrT> int_elem = SmiUntag(smi_elem);
-          TNode<IntPtrT> new_match_start =
+          TobiNode<IntPtrT> int_elem = SmiUntag(smi_elem);
+          TobiNode<IntPtrT> new_match_start =
               Signed(IntPtrAdd(WordShr(int_elem, IntPtrConstant(11)),
                                WordAnd(int_elem, IntPtrConstant(0x7FF))));
           var_match_start = SmiTag(new_match_start);
@@ -2782,7 +2782,7 @@ Node* RegExpBuiltinsAssembler::ReplaceGlobalCallableFastPath(
         {
           var_i = IntPtrAdd(var_i.value(), int_one);
 
-          TNode<Smi> const next_elem =
+          TobiNode<Smi> const next_elem =
               CAST(LoadFixedArrayElement(res_elems, var_i.value()));
 
           var_match_start = SmiSub(next_elem, smi_elem);
@@ -2795,16 +2795,16 @@ Node* RegExpBuiltinsAssembler::ReplaceGlobalCallableFastPath(
         CSA_ASSERT(this, IsString(elem));
 
         Callable call_callable = CodeFactory::Call(isolate);
-        TNode<Smi> match_start = var_match_start.value();
+        TobiNode<Smi> match_start = var_match_start.value();
         Node* const replacement_obj =
             CallJS(call_callable, context, replace_callable, undefined, elem,
                    match_start, string);
 
-        TNode<String> const replacement_str =
+        TobiNode<String> const replacement_str =
             ToString_Inline(context, replacement_obj);
         StoreFixedArrayElement(res_elems, var_i.value(), replacement_str);
 
-        TNode<Smi> const elem_length = LoadStringLengthAsSmi(elem);
+        TobiNode<Smi> const elem_length = LoadStringLengthAsSmi(elem);
         var_match_start = SmiAdd(match_start, elem_length);
 
         Goto(&loop_epilogue);
@@ -2851,7 +2851,7 @@ Node* RegExpBuiltinsAssembler::ReplaceGlobalCallableFastPath(
                     // Overwrite the i'th element in the results with the string
                     // we got back from the callback function.
 
-                    TNode<String> const replacement_str =
+                    TobiNode<String> const replacement_str =
                         ToString_Inline(context, replacement_obj);
                     StoreFixedArrayElement(res_elems, index, replacement_str);
 
@@ -2877,8 +2877,8 @@ Node* RegExpBuiltinsAssembler::ReplaceGlobalCallableFastPath(
 }
 
 Node* RegExpBuiltinsAssembler::ReplaceSimpleStringFastPath(
-    Node* context, Node* regexp, TNode<String> string,
-    TNode<String> replace_string) {
+    Node* context, Node* regexp, TobiNode<String> string,
+    TobiNode<String> replace_string) {
   // The fast path is reached only if {receiver} is an unmodified
   // JSRegExp instance, {replace_value} is non-callable, and
   // ToString({replace_value}) does not contain '$', i.e. we're doing a simple
@@ -2886,7 +2886,7 @@ Node* RegExpBuiltinsAssembler::ReplaceSimpleStringFastPath(
 
   CSA_ASSERT(this, IsFastRegExp(context, regexp));
 
-  TNode<Smi> const smi_zero = SmiConstant(0);
+  TobiNode<Smi> const smi_zero = SmiConstant(0);
   const bool kIsFastPath = true;
 
   TVARIABLE(String, var_result, EmptyStringConstant());
@@ -2912,13 +2912,14 @@ Node* RegExpBuiltinsAssembler::ReplaceSimpleStringFastPath(
 
     // Successful match.
     {
-      TNode<Smi> const match_start = CAST(LoadFixedArrayElement(
+      TobiNode<Smi> const match_start = CAST(LoadFixedArrayElement(
           var_match_indices.value(), RegExpMatchInfo::kFirstCaptureIndex));
-      TNode<Smi> const match_end = CAST(LoadFixedArrayElement(
+      TobiNode<Smi> const match_end = CAST(LoadFixedArrayElement(
           var_match_indices.value(), RegExpMatchInfo::kFirstCaptureIndex + 1));
 
       Label if_replaceisempty(this), if_replaceisnotempty(this);
-      TNode<Smi> const replace_length = LoadStringLengthAsSmi(replace_string);
+      TobiNode<Smi> const replace_length =
+          LoadStringLengthAsSmi(replace_string);
       Branch(SmiEqual(replace_length, smi_zero), &if_replaceisempty,
              &if_replaceisnotempty);
 
@@ -2926,7 +2927,7 @@ Node* RegExpBuiltinsAssembler::ReplaceSimpleStringFastPath(
       {
         // TODO(jgruber): We could skip many of the checks that using SubString
         // here entails.
-        TNode<String> const first_part =
+        TobiNode<String> const first_part =
             SubString(string, SmiUntag(var_last_match_end.value()),
                       SmiUntag(match_start));
         var_result = StringAdd(context, var_result.value(), first_part);
@@ -2935,10 +2936,10 @@ Node* RegExpBuiltinsAssembler::ReplaceSimpleStringFastPath(
 
       BIND(&if_replaceisnotempty);
       {
-        TNode<String> const first_part =
+        TobiNode<String> const first_part =
             SubString(string, SmiUntag(var_last_match_end.value()),
                       SmiUntag(match_start));
-        TNode<String> result =
+        TobiNode<String> result =
             StringAdd(context, var_result.value(), first_part);
         var_result = StringAdd(context, result, replace_string);
         Goto(&loop_end);
@@ -2963,8 +2964,8 @@ Node* RegExpBuiltinsAssembler::ReplaceSimpleStringFastPath(
 
   BIND(&if_nofurthermatches);
   {
-    TNode<Smi> const string_length = LoadStringLengthAsSmi(string);
-    TNode<String> const last_part = SubString(
+    TobiNode<Smi> const string_length = LoadStringLengthAsSmi(string);
+    TobiNode<String> const last_part = SubString(
         string, SmiUntag(var_last_match_end.value()), SmiUntag(string_length));
     var_result = StringAdd(context, var_result.value(), last_part);
     Goto(&out);
@@ -2977,7 +2978,7 @@ Node* RegExpBuiltinsAssembler::ReplaceSimpleStringFastPath(
 // Helper that skips a few initial checks.
 TF_BUILTIN(RegExpReplace, RegExpBuiltinsAssembler) {
   Node* const regexp = Parameter(Descriptor::kRegExp);
-  TNode<String> const string = CAST(Parameter(Descriptor::kString));
+  TobiNode<String> const string = CAST(Parameter(Descriptor::kString));
   Node* const replace_value = Parameter(Descriptor::kReplaceValue);
   Node* const context = Parameter(Descriptor::kContext);
 
@@ -2994,7 +2995,7 @@ TF_BUILTIN(RegExpReplace, RegExpBuiltinsAssembler) {
   // 3. Does ToString({replace_value}) contain '$'?
   BIND(&checkreplacestring);
   {
-    TNode<String> const replace_string =
+    TobiNode<String> const replace_string =
         ToString_Inline(context, replace_value);
 
     // ToString(replaceValue) could potentially change the shape of the RegExp
@@ -3006,9 +3007,9 @@ TF_BUILTIN(RegExpReplace, RegExpBuiltinsAssembler) {
       BIND(&next);
     }
 
-    TNode<String> const dollar_string = HeapConstant(
+    TobiNode<String> const dollar_string = HeapConstant(
         isolate()->factory()->LookupSingleCharacterStringFromCode('$'));
-    TNode<Smi> const dollar_ix =
+    TobiNode<Smi> const dollar_ix =
         CAST(CallBuiltin(Builtins::kStringIndexOf, context, replace_string,
                          dollar_string, SmiConstant(0)));
     GotoIfNot(SmiEqual(dollar_ix, SmiConstant(-1)), &runtime);
@@ -3081,7 +3082,7 @@ TF_BUILTIN(RegExpPrototypeReplace, RegExpBuiltinsAssembler) {
   Node* const receiver = maybe_receiver;
 
   // Convert {maybe_string} to a String.
-  TNode<String> const string = ToString_Inline(context, maybe_string);
+  TobiNode<String> const string = ToString_Inline(context, maybe_string);
 
   // Fast-path checks: 1. Is the {receiver} an unmodified JSRegExp instance?
   Label stub(this), runtime(this, Label::kDeferred);
@@ -3099,8 +3100,8 @@ TF_BUILTIN(RegExpPrototypeReplace, RegExpBuiltinsAssembler) {
 // Simple string matching functionality for internal use which does not modify
 // the last match info.
 TF_BUILTIN(RegExpInternalMatch, RegExpBuiltinsAssembler) {
-  TNode<JSRegExp> const regexp = CAST(Parameter(Descriptor::kRegExp));
-  TNode<String> const string = CAST(Parameter(Descriptor::kString));
+  TobiNode<JSRegExp> const regexp = CAST(Parameter(Descriptor::kRegExp));
+  TobiNode<String> const string = CAST(Parameter(Descriptor::kString));
   Node* const context = Parameter(Descriptor::kContext);
 
   Node* const smi_zero = SmiConstant(0);
@@ -3128,27 +3129,27 @@ class RegExpStringIteratorAssembler : public RegExpBuiltinsAssembler {
       : RegExpBuiltinsAssembler(state) {}
 
  protected:
-  TNode<Smi> LoadFlags(TNode<HeapObject> iterator) {
+  TobiNode<Smi> LoadFlags(TobiNode<HeapObject> iterator) {
     return LoadObjectField<Smi>(iterator, JSRegExpStringIterator::kFlagsOffset);
   }
 
-  TNode<BoolT> HasDoneFlag(TNode<Smi> flags) {
+  TobiNode<BoolT> HasDoneFlag(TobiNode<Smi> flags) {
     return UncheckedCast<BoolT>(
         IsSetSmi(flags, 1 << JSRegExpStringIterator::kDoneBit));
   }
 
-  TNode<BoolT> HasGlobalFlag(TNode<Smi> flags) {
+  TobiNode<BoolT> HasGlobalFlag(TobiNode<Smi> flags) {
     return UncheckedCast<BoolT>(
         IsSetSmi(flags, 1 << JSRegExpStringIterator::kGlobalBit));
   }
 
-  TNode<BoolT> HasUnicodeFlag(TNode<Smi> flags) {
+  TobiNode<BoolT> HasUnicodeFlag(TobiNode<Smi> flags) {
     return UncheckedCast<BoolT>(
         IsSetSmi(flags, 1 << JSRegExpStringIterator::kUnicodeBit));
   }
 
-  void SetDoneFlag(TNode<HeapObject> iterator, TNode<Smi> flags) {
-    TNode<Smi> new_flags =
+  void SetDoneFlag(TobiNode<HeapObject> iterator, TobiNode<Smi> flags) {
+    TobiNode<Smi> new_flags =
         SmiOr(flags, SmiConstant(1 << JSRegExpStringIterator::kDoneBit));
     StoreObjectFieldNoWriteBarrier(
         iterator, JSRegExpStringIterator::kFlagsOffset, new_flags);
@@ -3158,8 +3159,8 @@ class RegExpStringIteratorAssembler : public RegExpBuiltinsAssembler {
 // https://tc39.github.io/proposal-string-matchall/
 // %RegExpStringIteratorPrototype%.next ( )
 TF_BUILTIN(RegExpStringIteratorPrototypeNext, RegExpStringIteratorAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> maybe_receiver = CAST(Parameter(Descriptor::kReceiver));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> maybe_receiver = CAST(Parameter(Descriptor::kReceiver));
 
   Label if_match(this), if_no_match(this, Label::kDeferred),
       return_empty_done_result(this, Label::kDeferred),
@@ -3168,7 +3169,7 @@ TF_BUILTIN(RegExpStringIteratorPrototypeNext, RegExpStringIteratorAssembler) {
   // 1. Let O be the this value.
   // 2. If Type(O) is not Object, throw a TypeError exception.
   GotoIf(TaggedIsSmi(maybe_receiver), &throw_bad_receiver);
-  TNode<HeapObject> receiver = CAST(maybe_receiver);
+  TobiNode<HeapObject> receiver = CAST(maybe_receiver);
   GotoIfNot(IsJSReceiver(receiver), &throw_bad_receiver);
 
   // 3. If O does not have all of the internal slots of a RegExp String Iterator
@@ -3179,15 +3180,15 @@ TF_BUILTIN(RegExpStringIteratorPrototypeNext, RegExpStringIteratorAssembler) {
 
   // 4. If O.[[Done]] is true, then
   //   a. Return ! CreateIterResultObject(undefined, true).
-  TNode<Smi> flags = LoadFlags(receiver);
+  TobiNode<Smi> flags = LoadFlags(receiver);
   GotoIf(HasDoneFlag(flags), &return_empty_done_result);
 
   // 5. Let R be O.[[IteratingRegExp]].
-  TNode<Object> iterating_regexp =
+  TobiNode<Object> iterating_regexp =
       LoadObjectField(receiver, JSRegExpStringIterator::kIteratingRegExpOffset);
 
   // 6. Let S be O.[[IteratedString]].
-  TNode<String> iterating_string = CAST(
+  TobiNode<String> iterating_string = CAST(
       LoadObjectField(receiver, JSRegExpStringIterator::kIteratedStringOffset));
 
   // 7. Let global be O.[[Global]].
@@ -3204,8 +3205,9 @@ TF_BUILTIN(RegExpStringIteratorPrototypeNext, RegExpStringIteratorAssembler) {
     BranchIfFastRegExp(context, iterating_regexp, &if_fast, &if_slow);
     BIND(&if_fast);
     {
-      TNode<Object> indices_or_null = CAST(RegExpPrototypeExecBodyWithoutResult(
-          context, iterating_regexp, iterating_string, &if_no_match, true));
+      TobiNode<Object> indices_or_null =
+          CAST(RegExpPrototypeExecBodyWithoutResult(
+              context, iterating_regexp, iterating_string, &if_no_match, true));
       var_match = CAST(ConstructNewResultFromMatchInfo(
           context, iterating_regexp, indices_or_null, iterating_string));
       var_is_fast_regexp = Int32TrueConstant();
@@ -3251,9 +3253,9 @@ TF_BUILTIN(RegExpStringIteratorPrototypeNext, RegExpStringIteratorAssembler) {
         CSA_ASSERT(this,
                    SmiNotEqual(LoadFastJSArrayLength(CAST(var_match.value())),
                                SmiConstant(0)));
-        TNode<FixedArrayBase> result_fixed_array =
+        TobiNode<FixedArrayBase> result_fixed_array =
             LoadElements(CAST(var_match.value()));
-        TNode<String> match_str =
+        TobiNode<String> match_str =
             CAST(LoadFixedArrayElement(result_fixed_array, 0));
 
         // When iterating_regexp is fast, we assume it stays fast even after
@@ -3262,11 +3264,11 @@ TF_BUILTIN(RegExpStringIteratorPrototypeNext, RegExpStringIteratorAssembler) {
         GotoIfNot(IsEmptyString(match_str), &return_result);
 
         // 1. Let thisIndex be ? ToLength(? Get(R, "lastIndex")).
-        TNode<Smi> this_index = CAST(FastLoadLastIndex(iterating_regexp));
+        TobiNode<Smi> this_index = CAST(FastLoadLastIndex(iterating_regexp));
         CSA_ASSERT(this, TaggedIsSmi(this_index));
 
         // 2. Let nextIndex be ! AdvanceStringIndex(S, thisIndex, fullUnicode).
-        TNode<Smi> next_index = CAST(AdvanceStringIndex(
+        TobiNode<Smi> next_index = CAST(AdvanceStringIndex(
             iterating_string, this_index, HasUnicodeFlag(flags), true));
         CSA_ASSERT(this, TaggedIsSmi(next_index));
 
@@ -3279,18 +3281,18 @@ TF_BUILTIN(RegExpStringIteratorPrototypeNext, RegExpStringIteratorAssembler) {
       BIND(&if_slow);
       {
         // i. Let matchStr be ? ToString(? Get(match, "0")).
-        TNode<String> match_str = ToString_Inline(
+        TobiNode<String> match_str = ToString_Inline(
             context, GetProperty(context, var_match.value(), SmiConstant(0)));
 
         GotoIfNot(IsEmptyString(match_str), &return_result);
 
         // 1. Let thisIndex be ? ToLength(? Get(R, "lastIndex")).
-        TNode<Object> last_index =
+        TobiNode<Object> last_index =
             CAST(SlowLoadLastIndex(context, iterating_regexp));
-        TNode<Number> this_index = ToLength_Inline(context, last_index);
+        TobiNode<Number> this_index = ToLength_Inline(context, last_index);
 
         // 2. Let nextIndex be ! AdvanceStringIndex(S, thisIndex, fullUnicode).
-        TNode<Object> next_index = CAST(AdvanceStringIndex(
+        TobiNode<Object> next_index = CAST(AdvanceStringIndex(
             iterating_string, this_index, HasUnicodeFlag(flags), false));
 
         // 3. Perform ? Set(R, "lastIndex", nextIndex, true).

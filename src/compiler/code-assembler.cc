@@ -32,14 +32,14 @@ constexpr MachineType MachineTypeOf<Object>::value;
 
 namespace compiler {
 
-static_assert(std::is_convertible<TNode<Number>, TNode<Object>>::value,
+static_assert(std::is_convertible<TobiNode<Number>, TobiNode<Object>>::value,
               "test subtyping");
-static_assert(std::is_convertible<TNode<UnionT<Smi, HeapNumber>>,
-                                  TNode<UnionT<Smi, HeapObject>>>::value,
+static_assert(std::is_convertible<TobiNode<UnionT<Smi, HeapNumber>>,
+                                  TobiNode<UnionT<Smi, HeapObject>>>::value,
               "test subtyping");
-static_assert(
-    !std::is_convertible<TNode<UnionT<Smi, HeapObject>>, TNode<Number>>::value,
-    "test subtyping");
+static_assert(!std::is_convertible<TobiNode<UnionT<Smi, HeapObject>>,
+                                   TobiNode<Number>>::value,
+              "test subtyping");
 
 CodeAssemblerState::CodeAssemblerState(
     Isolate* isolate, Zone* zone, const CallInterfaceDescriptor& descriptor,
@@ -245,19 +245,19 @@ void CodeAssembler::GenerateCheckMaybeObjectIsObject(Node* node,
 }
 #endif
 
-TNode<Int32T> CodeAssembler::Int32Constant(int32_t value) {
+TobiNode<Int32T> CodeAssembler::Int32Constant(int32_t value) {
   return UncheckedCast<Int32T>(raw_assembler()->Int32Constant(value));
 }
 
-TNode<Int64T> CodeAssembler::Int64Constant(int64_t value) {
+TobiNode<Int64T> CodeAssembler::Int64Constant(int64_t value) {
   return UncheckedCast<Int64T>(raw_assembler()->Int64Constant(value));
 }
 
-TNode<IntPtrT> CodeAssembler::IntPtrConstant(intptr_t value) {
+TobiNode<IntPtrT> CodeAssembler::IntPtrConstant(intptr_t value) {
   return UncheckedCast<IntPtrT>(raw_assembler()->IntPtrConstant(value));
 }
 
-TNode<Number> CodeAssembler::NumberConstant(double value) {
+TobiNode<Number> CodeAssembler::NumberConstant(double value) {
   int smi_value;
   if (DoubleToSmiInteger(value, &smi_value)) {
     return UncheckedCast<Number>(SmiConstant(smi_value));
@@ -271,41 +271,41 @@ TNode<Number> CodeAssembler::NumberConstant(double value) {
   }
 }
 
-TNode<Smi> CodeAssembler::SmiConstant(Smi* value) {
+TobiNode<Smi> CodeAssembler::SmiConstant(Smi* value) {
   return UncheckedCast<Smi>(
       BitcastWordToTaggedSigned(IntPtrConstant(bit_cast<intptr_t>(value))));
 }
 
-TNode<Smi> CodeAssembler::SmiConstant(int value) {
+TobiNode<Smi> CodeAssembler::SmiConstant(int value) {
   return SmiConstant(Smi::FromInt(value));
 }
 
-TNode<HeapObject> CodeAssembler::UntypedHeapConstant(
+TobiNode<HeapObject> CodeAssembler::UntypedHeapConstant(
     Handle<HeapObject> object) {
   return UncheckedCast<HeapObject>(raw_assembler()->HeapConstant(object));
 }
 
-TNode<String> CodeAssembler::StringConstant(const char* str) {
+TobiNode<String> CodeAssembler::StringConstant(const char* str) {
   Handle<String> internalized_string =
       factory()->InternalizeOneByteString(OneByteVector(str));
   return UncheckedCast<String>(HeapConstant(internalized_string));
 }
 
-TNode<Oddball> CodeAssembler::BooleanConstant(bool value) {
+TobiNode<Oddball> CodeAssembler::BooleanConstant(bool value) {
   return UncheckedCast<Oddball>(raw_assembler()->BooleanConstant(value));
 }
 
-TNode<ExternalReference> CodeAssembler::ExternalConstant(
+TobiNode<ExternalReference> CodeAssembler::ExternalConstant(
     ExternalReference address) {
   return UncheckedCast<ExternalReference>(
       raw_assembler()->ExternalConstant(address));
 }
 
-TNode<Float64T> CodeAssembler::Float64Constant(double value) {
+TobiNode<Float64T> CodeAssembler::Float64Constant(double value) {
   return UncheckedCast<Float64T>(raw_assembler()->Float64Constant(value));
 }
 
-TNode<HeapNumber> CodeAssembler::NaNConstant() {
+TobiNode<HeapNumber> CodeAssembler::NaNConstant() {
   return UncheckedCast<HeapNumber>(LoadRoot(Heap::kNanValueRootIndex));
 }
 
@@ -361,12 +361,12 @@ bool CodeAssembler::ToIntPtrConstant(Node* node, intptr_t& out_value) {
   return m.HasValue();
 }
 
-bool CodeAssembler::IsUndefinedConstant(TNode<Object> node) {
+bool CodeAssembler::IsUndefinedConstant(TobiNode<Object> node) {
   compiler::HeapObjectMatcher m(node);
   return m.Is(isolate()->factory()->undefined_value());
 }
 
-bool CodeAssembler::IsNullConstant(TNode<Object> node) {
+bool CodeAssembler::IsNullConstant(TobiNode<Object> node) {
   compiler::HeapObjectMatcher m(node);
   return m.Is(isolate()->factory()->null_value());
 }
@@ -381,25 +381,25 @@ bool CodeAssembler::IsJSFunctionCall() const {
   return call_descriptor->IsJSFunctionCall();
 }
 
-TNode<Context> CodeAssembler::GetJSContextParameter() {
+TobiNode<Context> CodeAssembler::GetJSContextParameter() {
   auto call_descriptor = raw_assembler()->call_descriptor();
   DCHECK(call_descriptor->IsJSFunctionCall());
   return CAST(Parameter(Linkage::GetJSCallContextParamIndex(
       static_cast<int>(call_descriptor->JSParameterCount()))));
 }
 
-void CodeAssembler::Return(SloppyTNode<Object> value) {
+void CodeAssembler::Return(SloppyTobiNode<Object> value) {
   return raw_assembler()->Return(value);
 }
 
-void CodeAssembler::Return(SloppyTNode<Object> value1,
-                           SloppyTNode<Object> value2) {
+void CodeAssembler::Return(SloppyTobiNode<Object> value1,
+                           SloppyTobiNode<Object> value2) {
   return raw_assembler()->Return(value1, value2);
 }
 
-void CodeAssembler::Return(SloppyTNode<Object> value1,
-                           SloppyTNode<Object> value2,
-                           SloppyTNode<Object> value3) {
+void CodeAssembler::Return(SloppyTobiNode<Object> value1,
+                           SloppyTobiNode<Object> value2,
+                           SloppyTobiNode<Object> value3) {
   return raw_assembler()->Return(value1, value2, value3);
 }
 
@@ -471,26 +471,27 @@ Node* CodeAssembler::LoadStackPointer() {
   return raw_assembler()->LoadStackPointer();
 }
 
-TNode<Object> CodeAssembler::TaggedPoisonOnSpeculation(
-    SloppyTNode<Object> value) {
+TobiNode<Object> CodeAssembler::TaggedPoisonOnSpeculation(
+    SloppyTobiNode<Object> value) {
   return UncheckedCast<Object>(
       raw_assembler()->TaggedPoisonOnSpeculation(value));
 }
 
-TNode<WordT> CodeAssembler::WordPoisonOnSpeculation(SloppyTNode<WordT> value) {
+TobiNode<WordT> CodeAssembler::WordPoisonOnSpeculation(
+    SloppyTobiNode<WordT> value) {
   return UncheckedCast<WordT>(raw_assembler()->WordPoisonOnSpeculation(value));
 }
 
 #define DEFINE_CODE_ASSEMBLER_BINARY_OP(name, ResType, Arg1Type, Arg2Type) \
-  TNode<ResType> CodeAssembler::name(SloppyTNode<Arg1Type> a,              \
-                                     SloppyTNode<Arg2Type> b) {            \
+  TobiNode<ResType> CodeAssembler::name(SloppyTobiNode<Arg1Type> a,        \
+                                        SloppyTobiNode<Arg2Type> b) {      \
     return UncheckedCast<ResType>(raw_assembler()->name(a, b));            \
   }
 CODE_ASSEMBLER_BINARY_OP_LIST(DEFINE_CODE_ASSEMBLER_BINARY_OP)
 #undef DEFINE_CODE_ASSEMBLER_BINARY_OP
 
-TNode<WordT> CodeAssembler::IntPtrAdd(SloppyTNode<WordT> left,
-                                      SloppyTNode<WordT> right) {
+TobiNode<WordT> CodeAssembler::IntPtrAdd(SloppyTobiNode<WordT> left,
+                                         SloppyTobiNode<WordT> right) {
   intptr_t left_constant;
   bool is_left_constant = ToIntPtrConstant(left, left_constant);
   intptr_t right_constant;
@@ -510,8 +511,8 @@ TNode<WordT> CodeAssembler::IntPtrAdd(SloppyTNode<WordT> left,
   return UncheckedCast<WordT>(raw_assembler()->IntPtrAdd(left, right));
 }
 
-TNode<WordT> CodeAssembler::IntPtrSub(SloppyTNode<WordT> left,
-                                      SloppyTNode<WordT> right) {
+TobiNode<WordT> CodeAssembler::IntPtrSub(SloppyTobiNode<WordT> left,
+                                         SloppyTobiNode<WordT> right) {
   intptr_t left_constant;
   bool is_left_constant = ToIntPtrConstant(left, left_constant);
   intptr_t right_constant;
@@ -528,8 +529,8 @@ TNode<WordT> CodeAssembler::IntPtrSub(SloppyTNode<WordT> left,
   return UncheckedCast<IntPtrT>(raw_assembler()->IntPtrSub(left, right));
 }
 
-TNode<WordT> CodeAssembler::IntPtrMul(SloppyTNode<WordT> left,
-                                      SloppyTNode<WordT> right) {
+TobiNode<WordT> CodeAssembler::IntPtrMul(SloppyTobiNode<WordT> left,
+                                         SloppyTobiNode<WordT> right) {
   intptr_t left_constant;
   bool is_left_constant = ToIntPtrConstant(left, left_constant);
   intptr_t right_constant;
@@ -549,24 +550,25 @@ TNode<WordT> CodeAssembler::IntPtrMul(SloppyTNode<WordT> left,
   return UncheckedCast<IntPtrT>(raw_assembler()->IntPtrMul(left, right));
 }
 
-TNode<WordT> CodeAssembler::WordShl(SloppyTNode<WordT> value, int shift) {
+TobiNode<WordT> CodeAssembler::WordShl(SloppyTobiNode<WordT> value, int shift) {
   return (shift != 0) ? WordShl(value, IntPtrConstant(shift)) : value;
 }
 
-TNode<WordT> CodeAssembler::WordShr(SloppyTNode<WordT> value, int shift) {
+TobiNode<WordT> CodeAssembler::WordShr(SloppyTobiNode<WordT> value, int shift) {
   return (shift != 0) ? WordShr(value, IntPtrConstant(shift)) : value;
 }
 
-TNode<WordT> CodeAssembler::WordSar(SloppyTNode<WordT> value, int shift) {
+TobiNode<WordT> CodeAssembler::WordSar(SloppyTobiNode<WordT> value, int shift) {
   return (shift != 0) ? WordSar(value, IntPtrConstant(shift)) : value;
 }
 
-TNode<Word32T> CodeAssembler::Word32Shr(SloppyTNode<Word32T> value, int shift) {
+TobiNode<Word32T> CodeAssembler::Word32Shr(SloppyTobiNode<Word32T> value,
+                                           int shift) {
   return (shift != 0) ? Word32Shr(value, Int32Constant(shift)) : value;
 }
 
-TNode<WordT> CodeAssembler::WordOr(SloppyTNode<WordT> left,
-                                   SloppyTNode<WordT> right) {
+TobiNode<WordT> CodeAssembler::WordOr(SloppyTobiNode<WordT> left,
+                                      SloppyTobiNode<WordT> right) {
   intptr_t left_constant;
   bool is_left_constant = ToIntPtrConstant(left, left_constant);
   intptr_t right_constant;
@@ -586,8 +588,8 @@ TNode<WordT> CodeAssembler::WordOr(SloppyTNode<WordT> left,
   return UncheckedCast<WordT>(raw_assembler()->WordOr(left, right));
 }
 
-TNode<WordT> CodeAssembler::WordAnd(SloppyTNode<WordT> left,
-                                    SloppyTNode<WordT> right) {
+TobiNode<WordT> CodeAssembler::WordAnd(SloppyTobiNode<WordT> left,
+                                       SloppyTobiNode<WordT> right) {
   intptr_t left_constant;
   bool is_left_constant = ToIntPtrConstant(left, left_constant);
   intptr_t right_constant;
@@ -600,8 +602,8 @@ TNode<WordT> CodeAssembler::WordAnd(SloppyTNode<WordT> left,
   return UncheckedCast<WordT>(raw_assembler()->WordAnd(left, right));
 }
 
-TNode<WordT> CodeAssembler::WordXor(SloppyTNode<WordT> left,
-                                    SloppyTNode<WordT> right) {
+TobiNode<WordT> CodeAssembler::WordXor(SloppyTobiNode<WordT> left,
+                                       SloppyTobiNode<WordT> right) {
   intptr_t left_constant;
   bool is_left_constant = ToIntPtrConstant(left, left_constant);
   intptr_t right_constant;
@@ -614,8 +616,8 @@ TNode<WordT> CodeAssembler::WordXor(SloppyTNode<WordT> left,
   return UncheckedCast<WordT>(raw_assembler()->WordXor(left, right));
 }
 
-TNode<WordT> CodeAssembler::WordShl(SloppyTNode<WordT> left,
-                                    SloppyTNode<IntegralT> right) {
+TobiNode<WordT> CodeAssembler::WordShl(SloppyTobiNode<WordT> left,
+                                       SloppyTobiNode<IntegralT> right) {
   intptr_t left_constant;
   bool is_left_constant = ToIntPtrConstant(left, left_constant);
   intptr_t right_constant;
@@ -632,8 +634,8 @@ TNode<WordT> CodeAssembler::WordShl(SloppyTNode<WordT> left,
   return UncheckedCast<WordT>(raw_assembler()->WordShl(left, right));
 }
 
-TNode<WordT> CodeAssembler::WordShr(SloppyTNode<WordT> left,
-                                    SloppyTNode<IntegralT> right) {
+TobiNode<WordT> CodeAssembler::WordShr(SloppyTobiNode<WordT> left,
+                                       SloppyTobiNode<IntegralT> right) {
   intptr_t left_constant;
   bool is_left_constant = ToIntPtrConstant(left, left_constant);
   intptr_t right_constant;
@@ -651,8 +653,8 @@ TNode<WordT> CodeAssembler::WordShr(SloppyTNode<WordT> left,
   return UncheckedCast<WordT>(raw_assembler()->WordShr(left, right));
 }
 
-TNode<WordT> CodeAssembler::WordSar(SloppyTNode<WordT> left,
-                                    SloppyTNode<IntegralT> right) {
+TobiNode<WordT> CodeAssembler::WordSar(SloppyTobiNode<WordT> left,
+                                       SloppyTobiNode<IntegralT> right) {
   intptr_t left_constant;
   bool is_left_constant = ToIntPtrConstant(left, left_constant);
   intptr_t right_constant;
@@ -669,8 +671,8 @@ TNode<WordT> CodeAssembler::WordSar(SloppyTNode<WordT> left,
   return UncheckedCast<WordT>(raw_assembler()->WordSar(left, right));
 }
 
-TNode<Word32T> CodeAssembler::Word32Or(SloppyTNode<Word32T> left,
-                                       SloppyTNode<Word32T> right) {
+TobiNode<Word32T> CodeAssembler::Word32Or(SloppyTobiNode<Word32T> left,
+                                          SloppyTobiNode<Word32T> right) {
   int32_t left_constant;
   bool is_left_constant = ToInt32Constant(left, left_constant);
   int32_t right_constant;
@@ -690,8 +692,8 @@ TNode<Word32T> CodeAssembler::Word32Or(SloppyTNode<Word32T> left,
   return UncheckedCast<Word32T>(raw_assembler()->Word32Or(left, right));
 }
 
-TNode<Word32T> CodeAssembler::Word32And(SloppyTNode<Word32T> left,
-                                        SloppyTNode<Word32T> right) {
+TobiNode<Word32T> CodeAssembler::Word32And(SloppyTobiNode<Word32T> left,
+                                           SloppyTobiNode<Word32T> right) {
   int32_t left_constant;
   bool is_left_constant = ToInt32Constant(left, left_constant);
   int32_t right_constant;
@@ -704,8 +706,8 @@ TNode<Word32T> CodeAssembler::Word32And(SloppyTNode<Word32T> left,
   return UncheckedCast<Word32T>(raw_assembler()->Word32And(left, right));
 }
 
-TNode<Word32T> CodeAssembler::Word32Xor(SloppyTNode<Word32T> left,
-                                        SloppyTNode<Word32T> right) {
+TobiNode<Word32T> CodeAssembler::Word32Xor(SloppyTobiNode<Word32T> left,
+                                           SloppyTobiNode<Word32T> right) {
   int32_t left_constant;
   bool is_left_constant = ToInt32Constant(left, left_constant);
   int32_t right_constant;
@@ -718,8 +720,8 @@ TNode<Word32T> CodeAssembler::Word32Xor(SloppyTNode<Word32T> left,
   return UncheckedCast<Word32T>(raw_assembler()->Word32Xor(left, right));
 }
 
-TNode<Word32T> CodeAssembler::Word32Shl(SloppyTNode<Word32T> left,
-                                        SloppyTNode<Word32T> right) {
+TobiNode<Word32T> CodeAssembler::Word32Shl(SloppyTobiNode<Word32T> left,
+                                           SloppyTobiNode<Word32T> right) {
   int32_t left_constant;
   bool is_left_constant = ToInt32Constant(left, left_constant);
   int32_t right_constant;
@@ -736,8 +738,8 @@ TNode<Word32T> CodeAssembler::Word32Shl(SloppyTNode<Word32T> left,
   return UncheckedCast<Word32T>(raw_assembler()->Word32Shl(left, right));
 }
 
-TNode<Word32T> CodeAssembler::Word32Shr(SloppyTNode<Word32T> left,
-                                        SloppyTNode<Word32T> right) {
+TobiNode<Word32T> CodeAssembler::Word32Shr(SloppyTobiNode<Word32T> left,
+                                           SloppyTobiNode<Word32T> right) {
   int32_t left_constant;
   bool is_left_constant = ToInt32Constant(left, left_constant);
   int32_t right_constant;
@@ -755,8 +757,8 @@ TNode<Word32T> CodeAssembler::Word32Shr(SloppyTNode<Word32T> left,
   return UncheckedCast<Word32T>(raw_assembler()->Word32Shr(left, right));
 }
 
-TNode<Word32T> CodeAssembler::Word32Sar(SloppyTNode<Word32T> left,
-                                        SloppyTNode<Word32T> right) {
+TobiNode<Word32T> CodeAssembler::Word32Sar(SloppyTobiNode<Word32T> left,
+                                           SloppyTobiNode<Word32T> right) {
   int32_t left_constant;
   bool is_left_constant = ToInt32Constant(left, left_constant);
   int32_t right_constant;
@@ -773,8 +775,8 @@ TNode<Word32T> CodeAssembler::Word32Sar(SloppyTNode<Word32T> left,
   return UncheckedCast<Word32T>(raw_assembler()->Word32Sar(left, right));
 }
 
-TNode<Word64T> CodeAssembler::Word64Or(SloppyTNode<Word64T> left,
-                                       SloppyTNode<Word64T> right) {
+TobiNode<Word64T> CodeAssembler::Word64Or(SloppyTobiNode<Word64T> left,
+                                          SloppyTobiNode<Word64T> right) {
   int64_t left_constant;
   bool is_left_constant = ToInt64Constant(left, left_constant);
   int64_t right_constant;
@@ -794,8 +796,8 @@ TNode<Word64T> CodeAssembler::Word64Or(SloppyTNode<Word64T> left,
   return UncheckedCast<Word64T>(raw_assembler()->Word64Or(left, right));
 }
 
-TNode<Word64T> CodeAssembler::Word64And(SloppyTNode<Word64T> left,
-                                        SloppyTNode<Word64T> right) {
+TobiNode<Word64T> CodeAssembler::Word64And(SloppyTobiNode<Word64T> left,
+                                           SloppyTobiNode<Word64T> right) {
   int64_t left_constant;
   bool is_left_constant = ToInt64Constant(left, left_constant);
   int64_t right_constant;
@@ -808,8 +810,8 @@ TNode<Word64T> CodeAssembler::Word64And(SloppyTNode<Word64T> left,
   return UncheckedCast<Word64T>(raw_assembler()->Word64And(left, right));
 }
 
-TNode<Word64T> CodeAssembler::Word64Xor(SloppyTNode<Word64T> left,
-                                        SloppyTNode<Word64T> right) {
+TobiNode<Word64T> CodeAssembler::Word64Xor(SloppyTobiNode<Word64T> left,
+                                           SloppyTobiNode<Word64T> right) {
   int64_t left_constant;
   bool is_left_constant = ToInt64Constant(left, left_constant);
   int64_t right_constant;
@@ -822,8 +824,8 @@ TNode<Word64T> CodeAssembler::Word64Xor(SloppyTNode<Word64T> left,
   return UncheckedCast<Word64T>(raw_assembler()->Word64Xor(left, right));
 }
 
-TNode<Word64T> CodeAssembler::Word64Shl(SloppyTNode<Word64T> left,
-                                        SloppyTNode<Word64T> right) {
+TobiNode<Word64T> CodeAssembler::Word64Shl(SloppyTobiNode<Word64T> left,
+                                           SloppyTobiNode<Word64T> right) {
   int64_t left_constant;
   bool is_left_constant = ToInt64Constant(left, left_constant);
   int64_t right_constant;
@@ -840,8 +842,8 @@ TNode<Word64T> CodeAssembler::Word64Shl(SloppyTNode<Word64T> left,
   return UncheckedCast<Word64T>(raw_assembler()->Word64Shl(left, right));
 }
 
-TNode<Word64T> CodeAssembler::Word64Shr(SloppyTNode<Word64T> left,
-                                        SloppyTNode<Word64T> right) {
+TobiNode<Word64T> CodeAssembler::Word64Shr(SloppyTobiNode<Word64T> left,
+                                           SloppyTobiNode<Word64T> right) {
   int64_t left_constant;
   bool is_left_constant = ToInt64Constant(left, left_constant);
   int64_t right_constant;
@@ -859,8 +861,8 @@ TNode<Word64T> CodeAssembler::Word64Shr(SloppyTNode<Word64T> left,
   return UncheckedCast<Word64T>(raw_assembler()->Word64Shr(left, right));
 }
 
-TNode<Word64T> CodeAssembler::Word64Sar(SloppyTNode<Word64T> left,
-                                        SloppyTNode<Word64T> right) {
+TobiNode<Word64T> CodeAssembler::Word64Sar(SloppyTobiNode<Word64T> left,
+                                           SloppyTobiNode<Word64T> right) {
   int64_t left_constant;
   bool is_left_constant = ToInt64Constant(left, left_constant);
   int64_t right_constant;
@@ -878,8 +880,8 @@ TNode<Word64T> CodeAssembler::Word64Sar(SloppyTNode<Word64T> left,
 }
 
 #define CODE_ASSEMBLER_COMPARE(Name, ArgT, VarT, ToConstant, op)     \
-  TNode<BoolT> CodeAssembler::Name(SloppyTNode<ArgT> left,           \
-                                   SloppyTNode<ArgT> right) {        \
+  TobiNode<BoolT> CodeAssembler::Name(SloppyTobiNode<ArgT> left,     \
+                                      SloppyTobiNode<ArgT> right) {  \
     VarT lhs, rhs;                                                   \
     if (ToConstant(left, lhs) && ToConstant(right, rhs)) {           \
       return BoolConstant(lhs op rhs);                               \
@@ -896,7 +898,8 @@ CODE_ASSEMBLER_COMPARE(Word64Equal, Word64T, int64_t, ToInt64Constant, ==)
 CODE_ASSEMBLER_COMPARE(Word64NotEqual, Word64T, int64_t, ToInt64Constant, !=)
 #undef CODE_ASSEMBLER_COMPARE
 
-TNode<UintPtrT> CodeAssembler::ChangeUint32ToWord(SloppyTNode<Word32T> value) {
+TobiNode<UintPtrT> CodeAssembler::ChangeUint32ToWord(
+    SloppyTobiNode<Word32T> value) {
   if (raw_assembler()->machine()->Is64()) {
     return UncheckedCast<UintPtrT>(
         raw_assembler()->ChangeUint32ToUint64(value));
@@ -904,15 +907,16 @@ TNode<UintPtrT> CodeAssembler::ChangeUint32ToWord(SloppyTNode<Word32T> value) {
   return ReinterpretCast<UintPtrT>(value);
 }
 
-TNode<IntPtrT> CodeAssembler::ChangeInt32ToIntPtr(SloppyTNode<Word32T> value) {
+TobiNode<IntPtrT> CodeAssembler::ChangeInt32ToIntPtr(
+    SloppyTobiNode<Word32T> value) {
   if (raw_assembler()->machine()->Is64()) {
     return ReinterpretCast<IntPtrT>(raw_assembler()->ChangeInt32ToInt64(value));
   }
   return ReinterpretCast<IntPtrT>(value);
 }
 
-TNode<UintPtrT> CodeAssembler::ChangeFloat64ToUintPtr(
-    SloppyTNode<Float64T> value) {
+TobiNode<UintPtrT> CodeAssembler::ChangeFloat64ToUintPtr(
+    SloppyTobiNode<Float64T> value) {
   if (raw_assembler()->machine()->Is64()) {
     return ReinterpretCast<UintPtrT>(
         raw_assembler()->ChangeFloat64ToUint64(value));
@@ -928,9 +932,9 @@ Node* CodeAssembler::RoundIntPtrToFloat64(Node* value) {
   return raw_assembler()->ChangeInt32ToFloat64(value);
 }
 
-#define DEFINE_CODE_ASSEMBLER_UNARY_OP(name, ResType, ArgType) \
-  TNode<ResType> CodeAssembler::name(SloppyTNode<ArgType> a) { \
-    return UncheckedCast<ResType>(raw_assembler()->name(a));   \
+#define DEFINE_CODE_ASSEMBLER_UNARY_OP(name, ResType, ArgType)       \
+  TobiNode<ResType> CodeAssembler::name(SloppyTobiNode<ArgType> a) { \
+    return UncheckedCast<ResType>(raw_assembler()->name(a));         \
   }
 CODE_ASSEMBLER_UNARY_OP_LIST(DEFINE_CODE_ASSEMBLER_UNARY_OP)
 #undef DEFINE_CODE_ASSEMBLER_UNARY_OP
@@ -949,7 +953,7 @@ Node* CodeAssembler::AtomicLoad(MachineType rep, Node* base, Node* offset) {
   return raw_assembler()->AtomicLoad(rep, base, offset);
 }
 
-TNode<Object> CodeAssembler::LoadRoot(Heap::RootListIndex root_index) {
+TobiNode<Object> CodeAssembler::LoadRoot(Heap::RootListIndex root_index) {
   if (isolate()->heap()->RootCanBeTreatedAsConstant(root_index)) {
     Handle<Object> root = isolate()->heap()->root_handle(root_index);
     if (root->IsSmi()) {
@@ -1079,18 +1083,18 @@ class NodeArray {
 };
 }  // namespace
 
-TNode<Object> CodeAssembler::CallRuntimeImpl(
-    Runtime::FunctionId function, TNode<Object> context,
-    std::initializer_list<TNode<Object>> args) {
+TobiNode<Object> CodeAssembler::CallRuntimeImpl(
+    Runtime::FunctionId function, TobiNode<Object> context,
+    std::initializer_list<TobiNode<Object>> args) {
   int result_size = Runtime::FunctionForId(function)->result_size;
-  TNode<Code> centry =
+  TobiNode<Code> centry =
       HeapConstant(CodeFactory::RuntimeCEntry(isolate(), result_size));
   return CallRuntimeWithCEntryImpl(function, centry, context, args);
 }
 
-TNode<Object> CodeAssembler::CallRuntimeWithCEntryImpl(
-    Runtime::FunctionId function, TNode<Code> centry, TNode<Object> context,
-    std::initializer_list<TNode<Object>> args) {
+TobiNode<Object> CodeAssembler::CallRuntimeWithCEntryImpl(
+    Runtime::FunctionId function, TobiNode<Code> centry,
+    TobiNode<Object> context, std::initializer_list<TobiNode<Object>> args) {
   constexpr size_t kMaxNumArgs = 6;
   DCHECK_GE(kMaxNumArgs, args.size());
   int argc = static_cast<int>(args.size());
@@ -1116,17 +1120,17 @@ TNode<Object> CodeAssembler::CallRuntimeWithCEntryImpl(
 }
 
 void CodeAssembler::TailCallRuntimeImpl(
-    Runtime::FunctionId function, TNode<Int32T> arity, TNode<Object> context,
-    std::initializer_list<TNode<Object>> args) {
+    Runtime::FunctionId function, TobiNode<Int32T> arity,
+    TobiNode<Object> context, std::initializer_list<TobiNode<Object>> args) {
   int result_size = Runtime::FunctionForId(function)->result_size;
-  TNode<Code> centry =
+  TobiNode<Code> centry =
       HeapConstant(CodeFactory::RuntimeCEntry(isolate(), result_size));
   return TailCallRuntimeWithCEntryImpl(function, arity, centry, context, args);
 }
 
 void CodeAssembler::TailCallRuntimeWithCEntryImpl(
-    Runtime::FunctionId function, TNode<Int32T> arity, TNode<Code> centry,
-    TNode<Object> context, std::initializer_list<TNode<Object>> args) {
+    Runtime::FunctionId function, TobiNode<Int32T> arity, TobiNode<Code> centry,
+    TobiNode<Object> context, std::initializer_list<TobiNode<Object>> args) {
   constexpr size_t kMaxNumArgs = 6;
   DCHECK_GE(kMaxNumArgs, args.size());
   int argc = static_cast<int>(args.size());
@@ -1171,7 +1175,8 @@ Node* CodeAssembler::CallStubN(const CallInterfaceDescriptor& descriptor,
 }
 
 void CodeAssembler::TailCallStubImpl(const CallInterfaceDescriptor& descriptor,
-                                     TNode<Code> target, TNode<Object> context,
+                                     TobiNode<Code> target,
+                                     TobiNode<Object> context,
                                      std::initializer_list<Node*> args) {
   constexpr size_t kMaxNumArgs = 11;
   DCHECK_GE(kMaxNumArgs, args.size());
@@ -1191,8 +1196,9 @@ void CodeAssembler::TailCallStubImpl(const CallInterfaceDescriptor& descriptor,
 }
 
 Node* CodeAssembler::CallStubRImpl(const CallInterfaceDescriptor& descriptor,
-                                   size_t result_size, SloppyTNode<Code> target,
-                                   SloppyTNode<Object> context,
+                                   size_t result_size,
+                                   SloppyTobiNode<Code> target,
+                                   SloppyTobiNode<Object> context,
                                    std::initializer_list<Node*> args) {
   constexpr size_t kMaxNumArgs = 10;
   DCHECK_GE(kMaxNumArgs, args.size());
@@ -1249,11 +1255,11 @@ template V8_EXPORT_PRIVATE Node* CodeAssembler::TailCallBytecodeDispatch(
     const CallInterfaceDescriptor& descriptor, Node* target, Node*, Node*,
     Node*, Node*);
 
-TNode<Object> CodeAssembler::TailCallJSCode(TNode<Code> code,
-                                            TNode<Context> context,
-                                            TNode<JSFunction> function,
-                                            TNode<Object> new_target,
-                                            TNode<Int32T> arg_count) {
+TobiNode<Object> CodeAssembler::TailCallJSCode(TobiNode<Code> code,
+                                               TobiNode<Context> context,
+                                               TobiNode<JSFunction> function,
+                                               TobiNode<Object> new_target,
+                                               TobiNode<Int32T> arg_count) {
   JSTrampolineDescriptor descriptor;
   auto call_descriptor = Linkage::GetStubCallDescriptor(
       zone(), descriptor, descriptor.GetStackParameterCount(),
@@ -1359,22 +1365,22 @@ void CodeAssembler::Goto(Label* label) {
   raw_assembler()->Goto(label->label_);
 }
 
-void CodeAssembler::GotoIf(SloppyTNode<IntegralT> condition,
+void CodeAssembler::GotoIf(SloppyTobiNode<IntegralT> condition,
                            Label* true_label) {
   Label false_label(this);
   Branch(condition, true_label, &false_label);
   Bind(&false_label);
 }
 
-void CodeAssembler::GotoIfNot(SloppyTNode<IntegralT> condition,
+void CodeAssembler::GotoIfNot(SloppyTobiNode<IntegralT> condition,
                               Label* false_label) {
   Label true_label(this);
   Branch(condition, &true_label, false_label);
   Bind(&true_label);
 }
 
-void CodeAssembler::Branch(SloppyTNode<IntegralT> condition, Label* true_label,
-                           Label* false_label) {
+void CodeAssembler::Branch(SloppyTobiNode<IntegralT> condition,
+                           Label* true_label, Label* false_label) {
   true_label->MergeVariables();
   false_label->MergeVariables();
   return raw_assembler()->Branch(condition, true_label->label_,

@@ -31,7 +31,7 @@ TF_BUILTIN(FastConsoleAssert, CodeStubAssembler) {
     // We are not using Parameter(Descriptor::kJSTarget) and loading the value
     // from the current frame here in order to reduce register pressure on the
     // fast path.
-    TNode<JSFunction> target = LoadTargetFromFrame();
+    TobiNode<JSFunction> target = LoadTargetFromFrame();
     TailCallBuiltin(Builtins::kConsoleAssert, context, target, new_target,
                     argc);
   }

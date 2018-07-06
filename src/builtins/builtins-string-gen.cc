@@ -16,7 +16,7 @@ namespace internal {
 
 typedef compiler::Node Node;
 template <class T>
-using TNode = compiler::TNode<T>;
+using TobiNode = compiler::TobiNode<T>;
 
 Node* StringBuiltinsAssembler::DirectStringData(Node* string,
                                                 Node* string_instance_type) {
@@ -130,8 +130,8 @@ void StringBuiltinsAssembler::GenerateStringEqual(Node* context, Node* left,
   Label if_equal(this), if_notequal(this), if_indirect(this, Label::kDeferred),
       restart(this, {&var_left, &var_right});
 
-  TNode<IntPtrT> lhs_length = LoadStringLengthAsWord(left);
-  TNode<IntPtrT> rhs_length = LoadStringLengthAsWord(right);
+  TobiNode<IntPtrT> lhs_length = LoadStringLengthAsWord(left);
+  TobiNode<IntPtrT> rhs_length = LoadStringLengthAsWord(right);
 
   // Strings with different lengths cannot be equal.
   GotoIf(WordNotEqual(lhs_length, rhs_length), &if_notequal);
@@ -165,7 +165,7 @@ void StringBuiltinsAssembler::GenerateStringEqual(Node* context, Node* left,
 
 void StringBuiltinsAssembler::StringEqual_Core(
     Node* context, Node* lhs, Node* lhs_instance_type, Node* rhs,
-    Node* rhs_instance_type, TNode<IntPtrT> length, Label* if_equal,
+    Node* rhs_instance_type, TobiNode<IntPtrT> length, Label* if_equal,
     Label* if_not_equal, Label* if_indirect) {
   CSA_ASSERT(this, IsString(lhs));
   CSA_ASSERT(this, IsString(rhs));
@@ -244,7 +244,7 @@ void StringBuiltinsAssembler::StringEqual_Core(
 
 void StringBuiltinsAssembler::StringEqual_Loop(
     Node* lhs, Node* lhs_instance_type, MachineType lhs_type, Node* rhs,
-    Node* rhs_instance_type, MachineType rhs_type, TNode<IntPtrT> length,
+    Node* rhs_instance_type, MachineType rhs_type, TobiNode<IntPtrT> length,
     Label* if_equal, Label* if_not_equal) {
   CSA_ASSERT(this, IsString(lhs));
   CSA_ASSERT(this, IsString(rhs));
@@ -348,24 +348,24 @@ TF_BUILTIN(StringAdd_ConvertRight_NotTenured, StringBuiltinsAssembler) {
 }
 
 void StringBuiltinsAssembler::GenerateStringAt(char const* method_name,
-                                               TNode<Context> context,
+                                               TobiNode<Context> context,
                                                Node* receiver,
-                                               TNode<Object> maybe_position,
-                                               TNode<Object> default_return,
+                                               TobiNode<Object> maybe_position,
+                                               TobiNode<Object> default_return,
                                                StringAtAccessor accessor) {
   // Check that {receiver} is coercible to Object and convert it to a String.
-  TNode<String> string = ToThisString(context, receiver, method_name);
+  TobiNode<String> string = ToThisString(context, receiver, method_name);
 
   // Convert the {position} to a Smi and check that it's in bounds of the
   // {string}.
   Label if_outofbounds(this, Label::kDeferred);
-  TNode<Number> position = ToInteger_Inline(
+  TobiNode<Number> position = ToInteger_Inline(
       context, maybe_position, CodeStubAssembler::kTruncateMinusZero);
   GotoIfNot(TaggedIsSmi(position), &if_outofbounds);
-  TNode<IntPtrT> index = SmiUntag(CAST(position));
-  TNode<IntPtrT> length = LoadStringLengthAsWord(string);
+  TobiNode<IntPtrT> index = SmiUntag(CAST(position));
+  TobiNode<IntPtrT> length = LoadStringLengthAsWord(string);
   GotoIfNot(UintPtrLessThan(index, length), &if_outofbounds);
-  TNode<Object> result = accessor(string, length, index);
+  TobiNode<Object> result = accessor(string, length, index);
   Return(result);
 
   BIND(&if_outofbounds);
@@ -415,18 +415,18 @@ void StringBuiltinsAssembler::GenerateStringRelationalComparison(Node* context,
   BIND(&if_bothonebyteseqstrings);
   {
     // Load the length of {lhs} and {rhs}.
-    TNode<IntPtrT> lhs_length = LoadStringLengthAsWord(lhs);
-    TNode<IntPtrT> rhs_length = LoadStringLengthAsWord(rhs);
+    TobiNode<IntPtrT> lhs_length = LoadStringLengthAsWord(lhs);
+    TobiNode<IntPtrT> rhs_length = LoadStringLengthAsWord(rhs);
 
     // Determine the minimum length.
-    TNode<IntPtrT> length = IntPtrMin(lhs_length, rhs_length);
+    TobiNode<IntPtrT> length = IntPtrMin(lhs_length, rhs_length);
 
     // Compute the effective offset of the first character.
-    TNode<IntPtrT> begin =
+    TobiNode<IntPtrT> begin =
         IntPtrConstant(SeqOneByteString::kHeaderSize - kHeapObjectTag);
 
     // Compute the first offset after the string from the length.
-    TNode<IntPtrT> end = IntPtrAdd(begin, length);
+    TobiNode<IntPtrT> end = IntPtrAdd(begin, length);
 
     // Loop over the {lhs} and {rhs} strings to see if they are equal.
     TVARIABLE(IntPtrT, var_offset, begin);
@@ -584,10 +584,10 @@ TF_BUILTIN(StringCharAt, StringBuiltinsAssembler) {
   Node* position = Parameter(Descriptor::kPosition);
 
   // Load the character code at the {position} from the {receiver}.
-  TNode<Int32T> code = StringCharCodeAt(receiver, position);
+  TobiNode<Int32T> code = StringCharCodeAt(receiver, position);
 
   // And return the single character string with only that {code}
-  TNode<String> result = StringFromSingleCharCode(code);
+  TobiNode<String> result = StringFromSingleCharCode(code);
   Return(result);
 }
 
@@ -595,13 +595,13 @@ TF_BUILTIN(StringCodePointAtUTF16, StringBuiltinsAssembler) {
   Node* receiver = Parameter(Descriptor::kReceiver);
   Node* position = Parameter(Descriptor::kPosition);
   // TODO(sigurds) Figure out if passing length as argument pays off.
-  TNode<IntPtrT> length = LoadStringLengthAsWord(receiver);
+  TobiNode<IntPtrT> length = LoadStringLengthAsWord(receiver);
   // Load the character code at the {position} from the {receiver}.
-  TNode<Int32T> code =
+  TobiNode<Int32T> code =
       LoadSurrogatePairAt(receiver, length, position, UnicodeEncoding::UTF16);
   // And return it as TaggedSigned value.
   // TODO(turbofan): Allow builtins to return values untagged.
-  TNode<Smi> result = SmiFromInt32(code);
+  TobiNode<Smi> result = SmiFromInt32(code);
   Return(result);
 }
 
@@ -610,13 +610,13 @@ TF_BUILTIN(StringCodePointAtUTF32, StringBuiltinsAssembler) {
   Node* position = Parameter(Descriptor::kPosition);
 
   // TODO(sigurds) Figure out if passing length as argument pays off.
-  TNode<IntPtrT> length = LoadStringLengthAsWord(receiver);
+  TobiNode<IntPtrT> length = LoadStringLengthAsWord(receiver);
   // Load the character code at the {position} from the {receiver}.
-  TNode<Int32T> code =
+  TobiNode<Int32T> code =
       LoadSurrogatePairAt(receiver, length, position, UnicodeEncoding::UTF32);
   // And return it as TaggedSigned value.
   // TODO(turbofan): Allow builtins to return values untagged.
-  TNode<Smi> result = SmiFromInt32(code);
+  TobiNode<Smi> result = SmiFromInt32(code);
   Return(result);
 }
 
@@ -627,12 +627,12 @@ TF_BUILTIN(StringCodePointAtUTF32, StringBuiltinsAssembler) {
 TF_BUILTIN(StringFromCharCode, CodeStubAssembler) {
   // TODO(ishell): use constants from Descriptor once the JSFunction linkage
   // arguments are reordered.
-  TNode<Int32T> argc =
+  TobiNode<Int32T> argc =
       UncheckedCast<Int32T>(Parameter(Descriptor::kJSActualArgumentsCount));
   Node* context = Parameter(Descriptor::kContext);
 
   CodeStubArguments arguments(this, ChangeInt32ToIntPtr(argc));
-  TNode<Smi> smi_argc = SmiTag(arguments.GetLength(INTPTR_PARAMETERS));
+  TobiNode<Smi> smi_argc = SmiTag(arguments.GetLength(INTPTR_PARAMETERS));
   // Check if we have exactly one argument (plus the implicit receiver), i.e.
   // if the parent frame is not an arguments adaptor frame.
   Label if_oneargument(this), if_notoneargument(this);
@@ -646,7 +646,7 @@ TF_BUILTIN(StringFromCharCode, CodeStubAssembler) {
     // string on the fly otherwise.
     Node* code = arguments.AtIndex(0);
     Node* code32 = TruncateTaggedToWord32(context, code);
-    TNode<Int32T> code16 =
+    TobiNode<Int32T> code16 =
         Signed(Word32And(code32, Int32Constant(String::kMaxUtf16CodeUnit)));
     Node* result = StringFromSingleCharCode(code16);
     arguments.PopAndReturn(result);
@@ -695,7 +695,7 @@ TF_BUILTIN(StringFromCharCode, CodeStubAssembler) {
 
     // Copy the characters that have already been put in the 8-bit string into
     // their corresponding positions in the new 16-bit string.
-    TNode<IntPtrT> zero = IntPtrConstant(0);
+    TobiNode<IntPtrT> zero = IntPtrConstant(0);
     CopyStringCharacters(one_byte_result, two_byte_result, zero, zero,
                          var_max_index.value(), String::ONE_BYTE_ENCODING,
                          String::TWO_BYTE_ENCODING);
@@ -735,29 +735,29 @@ TF_BUILTIN(StringFromCharCode, CodeStubAssembler) {
 
 // ES6 #sec-string.prototype.charat
 TF_BUILTIN(StringPrototypeCharAt, StringBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
   Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> maybe_position = CAST(Parameter(Descriptor::kPosition));
+  TobiNode<Object> maybe_position = CAST(Parameter(Descriptor::kPosition));
 
   GenerateStringAt("String.prototype.charAt", context, receiver, maybe_position,
                    EmptyStringConstant(),
-                   [this](TNode<String> string, TNode<IntPtrT> length,
-                          TNode<IntPtrT> index) {
-                     TNode<Int32T> code = StringCharCodeAt(string, index);
+                   [this](TobiNode<String> string, TobiNode<IntPtrT> length,
+                          TobiNode<IntPtrT> index) {
+                     TobiNode<Int32T> code = StringCharCodeAt(string, index);
                      return StringFromSingleCharCode(code);
                    });
 }
 
 // ES6 #sec-string.prototype.charcodeat
 TF_BUILTIN(StringPrototypeCharCodeAt, StringBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
   Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> maybe_position = CAST(Parameter(Descriptor::kPosition));
+  TobiNode<Object> maybe_position = CAST(Parameter(Descriptor::kPosition));
 
   GenerateStringAt("String.prototype.charCodeAt", context, receiver,
                    maybe_position, NanConstant(),
-                   [this](TNode<String> receiver, TNode<IntPtrT> length,
-                          TNode<IntPtrT> index) {
+                   [this](TobiNode<String> receiver, TobiNode<IntPtrT> length,
+                          TobiNode<IntPtrT> index) {
                      Node* value = StringCharCodeAt(receiver, index);
                      return SmiFromInt32(value);
                    });
@@ -765,14 +765,14 @@ TF_BUILTIN(StringPrototypeCharCodeAt, StringBuiltinsAssembler) {
 
 // ES6 #sec-string.prototype.codepointat
 TF_BUILTIN(StringPrototypeCodePointAt, StringBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
   Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> maybe_position = CAST(Parameter(Descriptor::kPosition));
+  TobiNode<Object> maybe_position = CAST(Parameter(Descriptor::kPosition));
 
   GenerateStringAt("String.prototype.codePointAt", context, receiver,
                    maybe_position, UndefinedConstant(),
-                   [this](TNode<String> receiver, TNode<IntPtrT> length,
-                          TNode<IntPtrT> index) {
+                   [this](TobiNode<String> receiver, TobiNode<IntPtrT> length,
+                          TobiNode<IntPtrT> index) {
                      // This is always a call to a builtin from Javascript,
                      // so we need to produce UTF32.
                      Node* value = LoadSurrogatePairAt(receiver, length, index,
@@ -815,10 +815,12 @@ void StringBuiltinsAssembler::StringIndexOf(
   CSA_ASSERT(this, IsString(search_string));
   CSA_ASSERT(this, TaggedIsSmi(position));
 
-  TNode<IntPtrT> const int_zero = IntPtrConstant(0);
-  TNode<IntPtrT> const search_length = LoadStringLengthAsWord(search_string);
-  TNode<IntPtrT> const subject_length = LoadStringLengthAsWord(subject_string);
-  TNode<IntPtrT> const start_position = IntPtrMax(SmiUntag(position), int_zero);
+  TobiNode<IntPtrT> const int_zero = IntPtrConstant(0);
+  TobiNode<IntPtrT> const search_length = LoadStringLengthAsWord(search_string);
+  TobiNode<IntPtrT> const subject_length =
+      LoadStringLengthAsWord(subject_string);
+  TobiNode<IntPtrT> const start_position =
+      IntPtrMax(SmiUntag(position), int_zero);
 
   Label zero_length_needle(this), return_minus_1(this);
   {
@@ -991,24 +993,24 @@ TF_BUILTIN(StringIndexOf, StringBuiltinsAssembler) {
 // ES6 String.prototype.includes(searchString [, position])
 // #sec-string.prototype.includes
 TF_BUILTIN(StringPrototypeIncludes, StringIncludesIndexOfAssembler) {
-  TNode<IntPtrT> argc =
+  TobiNode<IntPtrT> argc =
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
   Generate(kIncludes, argc, context);
 }
 
 // ES6 String.prototype.indexOf(searchString [, position])
 // #sec-string.prototype.indexof
 TF_BUILTIN(StringPrototypeIndexOf, StringIncludesIndexOfAssembler) {
-  TNode<IntPtrT> argc =
+  TobiNode<IntPtrT> argc =
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
   Generate(kIndexOf, argc, context);
 }
 
 void StringIncludesIndexOfAssembler::Generate(SearchVariant variant,
-                                              TNode<IntPtrT> argc,
-                                              TNode<Context> context) {
+                                              TobiNode<IntPtrT> argc,
+                                              TobiNode<Context> context) {
   CodeStubArguments arguments(this, argc);
   Node* const receiver = arguments.GetReceiver();
 
@@ -1159,13 +1161,13 @@ void StringBuiltinsAssembler::MaybeCallFunctionAtSymbol(
   BIND(&out);
 }
 
-TNode<Smi> StringBuiltinsAssembler::IndexOfDollarChar(Node* const context,
-                                                      Node* const string) {
+TobiNode<Smi> StringBuiltinsAssembler::IndexOfDollarChar(Node* const context,
+                                                         Node* const string) {
   CSA_ASSERT(this, IsString(string));
 
-  TNode<String> const dollar_string = HeapConstant(
+  TobiNode<String> const dollar_string = HeapConstant(
       isolate()->factory()->LookupSingleCharacterStringFromCode('$'));
-  TNode<Smi> const dollar_ix =
+  TobiNode<Smi> const dollar_ix =
       CAST(CallBuiltin(Builtins::kStringIndexOf, context, string, dollar_string,
                        SmiConstant(0)));
   return dollar_ix;
@@ -1190,7 +1192,7 @@ compiler::Node* StringBuiltinsAssembler::GetSubstitution(
   // TODO(jgruber): Possibly extend this in the future to handle more complex
   // cases without runtime calls.
 
-  TNode<Smi> const dollar_index = IndexOfDollarChar(context, replace_string);
+  TobiNode<Smi> const dollar_index = IndexOfDollarChar(context, replace_string);
   Branch(SmiIsNegative(dollar_index), &out, &runtime);
 
   BIND(&runtime);
@@ -1217,9 +1219,9 @@ TF_BUILTIN(StringPrototypeRepeat, StringBuiltinsAssembler) {
   Label invalid_count(this), invalid_string_length(this),
       return_emptystring(this);
 
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
   Node* const receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> count = CAST(Parameter(Descriptor::kCount));
+  TobiNode<Object> count = CAST(Parameter(Descriptor::kCount));
   Node* const string =
       ToThisString(context, receiver, "String.prototype.repeat");
   Node* const is_stringempty =
@@ -1238,7 +1240,7 @@ TF_BUILTIN(StringPrototypeRepeat, StringBuiltinsAssembler) {
     {
       // If count is a SMI, throw a RangeError if less than 0 or greater than
       // the maximum string length.
-      TNode<Smi> smi_count = CAST(var_count.value());
+      TobiNode<Smi> smi_count = CAST(var_count.value());
       GotoIf(SmiLessThan(smi_count, SmiConstant(0)), &invalid_count);
       GotoIf(SmiEqual(smi_count, SmiConstant(0)), &return_emptystring);
       GotoIf(is_stringempty, &return_emptystring);
@@ -1283,7 +1285,7 @@ TF_BUILTIN(StringPrototypeRepeat, StringBuiltinsAssembler) {
 TF_BUILTIN(StringRepeat, StringBuiltinsAssembler) {
   Node* const context = Parameter(Descriptor::kContext);
   Node* const string = Parameter(Descriptor::kString);
-  TNode<Smi> const count = CAST(Parameter(Descriptor::kCount));
+  TobiNode<Smi> const count = CAST(Parameter(Descriptor::kCount));
 
   CSA_ASSERT(this, IsString(string));
   CSA_ASSERT(this, Word32BinaryNot(IsEmptyString(string)));
@@ -1340,7 +1342,7 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
   Node* const replace = Parameter(Descriptor::kReplace);
   Node* const context = Parameter(Descriptor::kContext);
 
-  TNode<Smi> const smi_zero = SmiConstant(0);
+  TobiNode<Smi> const smi_zero = SmiConstant(0);
 
   RequireObjectCoercible(context, receiver, "String.prototype.replace");
 
@@ -1359,11 +1361,11 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
 
   // Convert {receiver} and {search} to strings.
 
-  TNode<String> const subject_string = ToString_Inline(context, receiver);
-  TNode<String> const search_string = ToString_Inline(context, search);
+  TobiNode<String> const subject_string = ToString_Inline(context, receiver);
+  TobiNode<String> const search_string = ToString_Inline(context, search);
 
-  TNode<Smi> const subject_length = LoadStringLengthAsSmi(subject_string);
-  TNode<Smi> const search_length = LoadStringLengthAsSmi(search_string);
+  TobiNode<Smi> const subject_length = LoadStringLengthAsSmi(subject_string);
+  TobiNode<Smi> const search_length = LoadStringLengthAsSmi(search_string);
 
   // Fast-path single-char {search}, long cons {receiver}, and simple string
   // {replace}.
@@ -1395,7 +1397,7 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
   // longer substrings - we can handle up to 8 chars (one-byte) / 4 chars
   // (2-byte).
 
-  TNode<Smi> const match_start_index =
+  TobiNode<Smi> const match_start_index =
       CAST(CallBuiltin(Builtins::kStringIndexOf, context, subject_string,
                        search_string, smi_zero));
 
@@ -1423,7 +1425,8 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
     BIND(&next);
   }
 
-  TNode<Smi> const match_end_index = SmiAdd(match_start_index, search_length);
+  TobiNode<Smi> const match_end_index =
+      SmiAdd(match_start_index, search_length);
 
   Callable stringadd_callable =
       CodeFactory::StringAdd(isolate(), STRING_ADD_CHECK_NONE, NOT_TENURED);
@@ -1494,8 +1497,8 @@ class StringMatchSearchAssembler : public StringBuiltinsAssembler {
   enum Variant { kMatch, kSearch };
 
   void Generate(Variant variant, const char* method_name,
-                TNode<Object> receiver, TNode<Object> maybe_regexp,
-                TNode<Context> context) {
+                TobiNode<Object> receiver, TobiNode<Object> maybe_regexp,
+                TobiNode<Context> context) {
     Label call_regexp_match_search(this);
 
     Builtins::Name builtin;
@@ -1522,13 +1525,13 @@ class StringMatchSearchAssembler : public StringBuiltinsAssembler {
     {
       RegExpBuiltinsAssembler regexp_asm(state());
 
-      TNode<String> receiver_string = ToString_Inline(context, receiver);
-      TNode<Context> native_context = LoadNativeContext(context);
-      TNode<HeapObject> regexp_function = CAST(
+      TobiNode<String> receiver_string = ToString_Inline(context, receiver);
+      TobiNode<Context> native_context = LoadNativeContext(context);
+      TobiNode<HeapObject> regexp_function = CAST(
           LoadContextElement(native_context, Context::REGEXP_FUNCTION_INDEX));
-      TNode<Map> initial_map = CAST(LoadObjectField(
+      TobiNode<Map> initial_map = CAST(LoadObjectField(
           regexp_function, JSFunction::kPrototypeOrInitialMapOffset));
-      TNode<Object> regexp = regexp_asm.RegExpCreate(
+      TobiNode<Object> regexp = regexp_asm.RegExpCreate(
           context, initial_map, maybe_regexp, EmptyStringConstant());
 
       Label fast_path(this), slow_path(this);
@@ -1540,7 +1543,7 @@ class StringMatchSearchAssembler : public StringBuiltinsAssembler {
 
       BIND(&slow_path);
       {
-        TNode<Object> maybe_func = GetProperty(context, regexp, symbol);
+        TobiNode<Object> maybe_func = GetProperty(context, regexp, symbol);
         Callable call_callable = CodeFactory::Call(isolate());
         Return(CallJS(call_callable, context, maybe_func, regexp,
                       receiver_string));
@@ -1551,9 +1554,9 @@ class StringMatchSearchAssembler : public StringBuiltinsAssembler {
 
 // ES6 #sec-string.prototype.match
 TF_BUILTIN(StringPrototypeMatch, StringMatchSearchAssembler) {
-  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
-  TNode<Object> maybe_regexp = CAST(Parameter(Descriptor::kRegexp));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
+  TobiNode<Object> maybe_regexp = CAST(Parameter(Descriptor::kRegexp));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   Generate(kMatch, "String.prototype.match", receiver, maybe_regexp, context);
 }
@@ -1562,10 +1565,10 @@ TF_BUILTIN(StringPrototypeMatch, StringMatchSearchAssembler) {
 TF_BUILTIN(StringPrototypeMatchAll, StringBuiltinsAssembler) {
   char const* method_name = "String.prototype.matchAll";
 
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> maybe_regexp = CAST(Parameter(Descriptor::kRegexp));
-  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
-  TNode<Context> native_context = LoadNativeContext(context);
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> maybe_regexp = CAST(Parameter(Descriptor::kRegexp));
+  TobiNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
+  TobiNode<Context> native_context = LoadNativeContext(context);
 
   // 1. Let O be ? RequireObjectCoercible(this value).
   RequireObjectCoercible(context, receiver, method_name);
@@ -1608,7 +1611,7 @@ TF_BUILTIN(StringPrototypeMatchAll, StringBuiltinsAssembler) {
   {
     // 3. Return ? MatchAllIterator(regexp, O).
     RegExpBuiltinsAssembler regexp_asm(state());
-    TNode<Object> iterator = regexp_asm.MatchAllIterator(
+    TobiNode<Object> iterator = regexp_asm.MatchAllIterator(
         context, native_context, maybe_regexp, var_receiver_string.value(),
         var_is_fast_regexp.value(), method_name);
     Return(iterator);
@@ -1623,12 +1626,12 @@ class StringPadAssembler : public StringBuiltinsAssembler {
  protected:
   enum Variant { kStart, kEnd };
 
-  void Generate(Variant variant, const char* method_name, TNode<IntPtrT> argc,
-                TNode<Context> context) {
+  void Generate(Variant variant, const char* method_name,
+                TobiNode<IntPtrT> argc, TobiNode<Context> context) {
     CodeStubArguments arguments(this, argc);
     Node* const receiver = arguments.GetReceiver();
     Node* const receiver_string = ToThisString(context, receiver, method_name);
-    TNode<Smi> const string_length = LoadStringLengthAsSmi(receiver_string);
+    TobiNode<Smi> const string_length = LoadStringLengthAsSmi(receiver_string);
 
     TVARIABLE(String, var_fill_string, StringConstant(" "));
     TVARIABLE(IntPtrT, var_fill_length, IntPtrConstant(1));
@@ -1638,13 +1641,13 @@ class StringPadAssembler : public StringBuiltinsAssembler {
     // If no max_length was provided, return the string.
     GotoIf(IntPtrEqual(argc, IntPtrConstant(0)), &dont_pad);
 
-    TNode<Number> const max_length =
+    TobiNode<Number> const max_length =
         ToLength_Inline(context, arguments.AtIndex(0));
     CSA_ASSERT(this, IsNumberNormalized(max_length));
 
     // Throw if max_length is not a smi or greater than the max string length.
     GotoIfNot(TaggedIsSmi(max_length), &invalid_string_length);
-    TNode<Smi> smi_max_length = CAST(max_length);
+    TobiNode<Smi> smi_max_length = CAST(max_length);
     GotoIfNot(
         SmiLessThanOrEqual(smi_max_length, SmiConstant(String::kMaxLength)),
         &invalid_string_length);
@@ -1673,7 +1676,7 @@ class StringPadAssembler : public StringBuiltinsAssembler {
 
       Callable stringadd_callable =
           CodeFactory::StringAdd(isolate(), STRING_ADD_CHECK_NONE, NOT_TENURED);
-      TNode<Smi> const pad_length = SmiSub(smi_max_length, string_length);
+      TobiNode<Smi> const pad_length = SmiSub(smi_max_length, string_length);
 
       VARIABLE(var_pad, MachineRepresentation::kTagged);
 
@@ -1692,12 +1695,12 @@ class StringPadAssembler : public StringBuiltinsAssembler {
       }
       BIND(&multi_char_fill);
       {
-        TNode<Int32T> const fill_length_word32 =
+        TobiNode<Int32T> const fill_length_word32 =
             TruncateIntPtrToInt32(var_fill_length.value());
-        TNode<Int32T> const pad_length_word32 = SmiToInt32(pad_length);
-        TNode<Int32T> const repetitions_word32 =
+        TobiNode<Int32T> const pad_length_word32 = SmiToInt32(pad_length);
+        TobiNode<Int32T> const repetitions_word32 =
             Int32Div(pad_length_word32, fill_length_word32);
-        TNode<Int32T> const remaining_word32 =
+        TobiNode<Int32T> const remaining_word32 =
             Int32Mod(pad_length_word32, fill_length_word32);
 
         var_pad.Bind(CallBuiltin(Builtins::kStringRepeat, context,
@@ -1734,26 +1737,26 @@ class StringPadAssembler : public StringBuiltinsAssembler {
 };
 
 TF_BUILTIN(StringPrototypePadEnd, StringPadAssembler) {
-  TNode<IntPtrT> argc =
+  TobiNode<IntPtrT> argc =
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   Generate(kEnd, "String.prototype.padEnd", argc, context);
 }
 
 TF_BUILTIN(StringPrototypePadStart, StringPadAssembler) {
-  TNode<IntPtrT> argc =
+  TobiNode<IntPtrT> argc =
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   Generate(kStart, "String.prototype.padStart", argc, context);
 }
 
 // ES6 #sec-string.prototype.search
 TF_BUILTIN(StringPrototypeSearch, StringMatchSearchAssembler) {
-  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
-  TNode<Object> maybe_regexp = CAST(Parameter(Descriptor::kRegexp));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
+  TobiNode<Object> maybe_regexp = CAST(Parameter(Descriptor::kRegexp));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
   Generate(kSearch, "String.prototype.search", receiver, maybe_regexp, context);
 }
 
@@ -1769,19 +1772,19 @@ TF_BUILTIN(StringPrototypeSlice, StringBuiltinsAssembler) {
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
   CodeStubArguments args(this, argc);
   Node* const receiver = args.GetReceiver();
-  TNode<Object> start = args.GetOptionalArgumentValue(kStart);
-  TNode<Object> end = args.GetOptionalArgumentValue(kEnd);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> start = args.GetOptionalArgumentValue(kStart);
+  TobiNode<Object> end = args.GetOptionalArgumentValue(kEnd);
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   // 1. Let O be ? RequireObjectCoercible(this value).
   RequireObjectCoercible(context, receiver, "String.prototype.slice");
 
   // 2. Let S be ? ToString(O).
-  TNode<String> const subject_string =
+  TobiNode<String> const subject_string =
       CAST(CallBuiltin(Builtins::kToString, context, receiver));
 
   // 3. Let len be the number of elements in S.
-  TNode<IntPtrT> const length = LoadStringLengthAsWord(subject_string);
+  TobiNode<IntPtrT> const length = LoadStringLengthAsWord(subject_string);
 
   // Convert {start} to a relative index.
   var_start = ConvertToRelativeIndex(context, start, length);
@@ -1799,7 +1802,7 @@ TF_BUILTIN(StringPrototypeSlice, StringBuiltinsAssembler) {
   {
     GotoIf(IntPtrLessThanOrEqual(var_end.value(), var_start.value()),
            &return_emptystring);
-    TNode<String> const result =
+    TobiNode<String> const result =
         SubString(subject_string, var_start.value(), var_end.value());
     args.PopAndReturn(result);
   }
@@ -1808,35 +1811,36 @@ TF_BUILTIN(StringPrototypeSlice, StringBuiltinsAssembler) {
   args.PopAndReturn(EmptyStringConstant());
 }
 
-TNode<JSArray> StringBuiltinsAssembler::StringToArray(
-    TNode<Context> context, TNode<String> subject_string,
-    TNode<Smi> subject_length, TNode<Number> limit_number) {
+TobiNode<JSArray> StringBuiltinsAssembler::StringToArray(
+    TobiNode<Context> context, TobiNode<String> subject_string,
+    TobiNode<Smi> subject_length, TobiNode<Number> limit_number) {
   CSA_ASSERT(this, SmiGreaterThan(subject_length, SmiConstant(0)));
 
   Label done(this), call_runtime(this, Label::kDeferred),
       fill_thehole_and_call_runtime(this, Label::kDeferred);
   TVARIABLE(JSArray, result_array);
 
-  TNode<Int32T> instance_type = LoadInstanceType(subject_string);
+  TobiNode<Int32T> instance_type = LoadInstanceType(subject_string);
   GotoIfNot(IsOneByteStringInstanceType(instance_type), &call_runtime);
 
   // Try to use cached one byte characters.
   {
-    TNode<Smi> length_smi =
+    TobiNode<Smi> length_smi =
         Select<Smi>(TaggedIsSmi(limit_number),
                     [=] { return SmiMin(CAST(limit_number), subject_length); },
                     [=] { return subject_length; });
-    TNode<IntPtrT> length = SmiToIntPtr(length_smi);
+    TobiNode<IntPtrT> length = SmiToIntPtr(length_smi);
 
     ToDirectStringAssembler to_direct(state(), subject_string);
     to_direct.TryToDirect(&call_runtime);
-    TNode<FixedArray> elements = AllocateFixedArray(
+    TobiNode<FixedArray> elements = AllocateFixedArray(
         PACKED_ELEMENTS, length, AllocationFlag::kAllowLargeObjectAllocation);
     // Don't allocate anything while {string_data} is live!
-    TNode<RawPtrT> string_data = UncheckedCast<RawPtrT>(
+    TobiNode<RawPtrT> string_data = UncheckedCast<RawPtrT>(
         to_direct.PointerToData(&fill_thehole_and_call_runtime));
-    TNode<IntPtrT> string_data_offset = to_direct.offset();
-    TNode<Object> cache = LoadRoot(Heap::kSingleCharacterStringCacheRootIndex);
+    TobiNode<IntPtrT> string_data_offset = to_direct.offset();
+    TobiNode<Object> cache =
+        LoadRoot(Heap::kSingleCharacterStringCacheRootIndex);
 
     BuildFastLoop(
         IntPtrConstant(0), length,
@@ -1845,11 +1849,12 @@ TNode<JSArray> StringBuiltinsAssembler::StringToArray(
           // and use that to guard ToDirectStringAssembler.PointerToData().
           CSA_ASSERT(this, WordEqual(to_direct.PointerToData(&call_runtime),
                                      string_data));
-          TNode<Int32T> char_code =
+          TobiNode<Int32T> char_code =
               UncheckedCast<Int32T>(Load(MachineType::Uint8(), string_data,
                                          IntPtrAdd(index, string_data_offset)));
           Node* code_index = ChangeUint32ToWord(char_code);
-          TNode<Object> entry = LoadFixedArrayElement(CAST(cache), code_index);
+          TobiNode<Object> entry =
+              LoadFixedArrayElement(CAST(cache), code_index);
 
           // If we cannot find a char in the cache, fill the hole for the fixed
           // array, and call runtime.
@@ -1859,7 +1864,7 @@ TNode<JSArray> StringBuiltinsAssembler::StringToArray(
         },
         1, ParameterMode::INTPTR_PARAMETERS, IndexAdvanceMode::kPost);
 
-    TNode<Map> array_map = LoadJSArrayElementsMap(PACKED_ELEMENTS, context);
+    TobiNode<Map> array_map = LoadJSArrayElementsMap(PACKED_ELEMENTS, context);
     result_array = CAST(
         AllocateUninitializedJSArrayWithoutElements(array_map, length_smi));
     StoreObjectField(result_array.value(), JSObject::kElementsOffset, elements);
@@ -1896,9 +1901,9 @@ TF_BUILTIN(StringPrototypeSplit, StringBuiltinsAssembler) {
   Node* const receiver = args.GetReceiver();
   Node* const separator = args.GetOptionalArgumentValue(kSeparatorArg);
   Node* const limit = args.GetOptionalArgumentValue(kLimitArg);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
-  TNode<Smi> smi_zero = SmiConstant(0);
+  TobiNode<Smi> smi_zero = SmiConstant(0);
 
   RequireObjectCoercible(context, receiver, "String.prototype.split");
 
@@ -1918,8 +1923,8 @@ TF_BUILTIN(StringPrototypeSplit, StringBuiltinsAssembler) {
 
   // String and integer conversions.
 
-  TNode<String> subject_string = ToString_Inline(context, receiver);
-  TNode<Number> limit_number = Select<Number>(
+  TobiNode<String> subject_string = ToString_Inline(context, receiver);
+  TobiNode<Number> limit_number = Select<Number>(
       IsUndefined(limit), [=] { return NumberConstant(kMaxUInt32); },
       [=] { return ToUint32(context, limit); });
   Node* const separator_string = ToString_Inline(context, separator);
@@ -1958,7 +1963,7 @@ TF_BUILTIN(StringPrototypeSplit, StringBuiltinsAssembler) {
     GotoIfNot(SmiEqual(LoadStringLengthAsSmi(separator_string), smi_zero),
               &next);
 
-    TNode<Smi> subject_length = LoadStringLengthAsSmi(subject_string);
+    TobiNode<Smi> subject_length = LoadStringLengthAsSmi(subject_string);
     GotoIf(SmiEqual(subject_length, smi_zero), &return_empty_array);
 
     args.PopAndReturn(
@@ -1996,22 +2001,22 @@ TF_BUILTIN(StringPrototypeSubstr, StringBuiltinsAssembler) {
   CodeStubArguments args(this, argc);
 
   Node* const receiver = args.GetReceiver();
-  TNode<Object> start = args.GetOptionalArgumentValue(kStartArg);
-  TNode<Object> length = args.GetOptionalArgumentValue(kLengthArg);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> start = args.GetOptionalArgumentValue(kStartArg);
+  TobiNode<Object> length = args.GetOptionalArgumentValue(kLengthArg);
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   Label out(this);
 
   TVARIABLE(IntPtrT, var_start);
   TVARIABLE(Number, var_length);
 
-  TNode<IntPtrT> const zero = IntPtrConstant(0);
+  TobiNode<IntPtrT> const zero = IntPtrConstant(0);
 
   // Check that {receiver} is coercible to Object and convert it to a String.
-  TNode<String> const string =
+  TobiNode<String> const string =
       ToThisString(context, receiver, "String.prototype.substr");
 
-  TNode<IntPtrT> const string_length = LoadStringLengthAsWord(string);
+  TobiNode<IntPtrT> const string_length = LoadStringLengthAsWord(string);
 
   // Convert {start} to a relative index.
   var_start = ConvertToRelativeIndex(context, start, string_length);
@@ -2040,9 +2045,9 @@ TF_BUILTIN(StringPrototypeSubstr, StringBuiltinsAssembler) {
   // Set {length} to min(max({length}, 0), {string_length} - {start}
   BIND(&if_issmi);
   {
-    TNode<IntPtrT> const positive_length =
+    TobiNode<IntPtrT> const positive_length =
         IntPtrMax(SmiUntag(CAST(var_length.value())), zero);
-    TNode<IntPtrT> const minimal_length =
+    TobiNode<IntPtrT> const minimal_length =
         IntPtrSub(string_length, var_start.value());
     var_result_length = IntPtrMin(positive_length, minimal_length);
 
@@ -2059,8 +2064,8 @@ TF_BUILTIN(StringPrototypeSubstr, StringBuiltinsAssembler) {
     CSA_ASSERT(this, IsHeapNumber(CAST(var_length.value())));
 
     Label if_isnegative(this), if_ispositive(this);
-    TNode<Float64T> const float_zero = Float64Constant(0.);
-    TNode<Float64T> const length_float =
+    TobiNode<Float64T> const float_zero = Float64Constant(0.);
+    TobiNode<Float64T> const length_float =
         LoadHeapNumberValue(CAST(var_length.value()));
     Branch(Float64LessThan(length_float, float_zero), &if_isnegative,
            &if_ispositive);
@@ -2078,19 +2083,19 @@ TF_BUILTIN(StringPrototypeSubstr, StringBuiltinsAssembler) {
 
   BIND(&out);
   {
-    TNode<IntPtrT> const end =
+    TobiNode<IntPtrT> const end =
         IntPtrAdd(var_start.value(), var_result_length.value());
     args.PopAndReturn(SubString(string, var_start.value(), end));
   }
 }
 
-TNode<Smi> StringBuiltinsAssembler::ToSmiBetweenZeroAnd(
-    SloppyTNode<Context> context, SloppyTNode<Object> value,
-    SloppyTNode<Smi> limit) {
+TobiNode<Smi> StringBuiltinsAssembler::ToSmiBetweenZeroAnd(
+    SloppyTobiNode<Context> context, SloppyTobiNode<Object> value,
+    SloppyTobiNode<Smi> limit) {
   Label out(this);
   TVARIABLE(Smi, var_result);
 
-  TNode<Number> const value_int =
+  TobiNode<Number> const value_int =
       ToInteger_Inline(context, value, CodeStubAssembler::kTruncateMinusZero);
 
   Label if_issmi(this), if_isnotsmi(this, Label::kDeferred);
@@ -2098,7 +2103,7 @@ TNode<Smi> StringBuiltinsAssembler::ToSmiBetweenZeroAnd(
 
   BIND(&if_issmi);
   {
-    TNode<Smi> value_smi = CAST(value_int);
+    TobiNode<Smi> value_smi = CAST(value_int);
     Label if_isinbounds(this), if_isoutofbounds(this, Label::kDeferred);
     Branch(SmiAbove(value_smi, limit), &if_isoutofbounds, &if_isinbounds);
 
@@ -2110,7 +2115,7 @@ TNode<Smi> StringBuiltinsAssembler::ToSmiBetweenZeroAnd(
 
     BIND(&if_isoutofbounds);
     {
-      TNode<Smi> const zero = SmiConstant(0);
+      TobiNode<Smi> const zero = SmiConstant(0);
       var_result =
           SelectConstant<Smi>(SmiLessThan(value_smi, zero), zero, limit);
       Goto(&out);
@@ -2120,11 +2125,11 @@ TNode<Smi> StringBuiltinsAssembler::ToSmiBetweenZeroAnd(
   BIND(&if_isnotsmi);
   {
     // {value} is a heap number - in this case, it is definitely out of bounds.
-    TNode<HeapNumber> value_int_hn = CAST(value_int);
+    TobiNode<HeapNumber> value_int_hn = CAST(value_int);
 
-    TNode<Float64T> const float_zero = Float64Constant(0.);
-    TNode<Smi> const smi_zero = SmiConstant(0);
-    TNode<Float64T> const value_float = LoadHeapNumberValue(value_int_hn);
+    TobiNode<Float64T> const float_zero = Float64Constant(0.);
+    TobiNode<Smi> const smi_zero = SmiConstant(0);
+    TobiNode<Float64T> const value_float = LoadHeapNumberValue(value_int_hn);
     var_result = SelectConstant<Smi>(Float64LessThan(value_float, float_zero),
                                      smi_zero, limit);
     Goto(&out);
@@ -2135,9 +2140,9 @@ TNode<Smi> StringBuiltinsAssembler::ToSmiBetweenZeroAnd(
 }
 
 TF_BUILTIN(StringSubstring, CodeStubAssembler) {
-  TNode<String> string = CAST(Parameter(Descriptor::kString));
-  TNode<IntPtrT> from = UncheckedCast<IntPtrT>(Parameter(Descriptor::kFrom));
-  TNode<IntPtrT> to = UncheckedCast<IntPtrT>(Parameter(Descriptor::kTo));
+  TobiNode<String> string = CAST(Parameter(Descriptor::kString));
+  TobiNode<IntPtrT> from = UncheckedCast<IntPtrT>(Parameter(Descriptor::kFrom));
+  TobiNode<IntPtrT> to = UncheckedCast<IntPtrT>(Parameter(Descriptor::kTo));
 
   Return(SubString(string, from, to));
 }
@@ -2162,10 +2167,10 @@ TF_BUILTIN(StringPrototypeSubstring, StringBuiltinsAssembler) {
   TVARIABLE(Smi, var_end);
 
   // Check that {receiver} is coercible to Object and convert it to a String.
-  TNode<String> const string =
+  TobiNode<String> const string =
       ToThisString(context, receiver, "String.prototype.substring");
 
-  TNode<Smi> const length = LoadStringLengthAsSmi(string);
+  TobiNode<Smi> const length = LoadStringLengthAsSmi(string);
 
   // Conversion and bounds-checks for {start}.
   var_start = ToSmiBetweenZeroAnd(context, start, length);
@@ -2183,7 +2188,7 @@ TF_BUILTIN(StringPrototypeSubstring, StringBuiltinsAssembler) {
 
     BIND(&if_endislessthanstart);
     {
-      TNode<Smi> const tmp = var_end.value();
+      TobiNode<Smi> const tmp = var_end.value();
       var_end = var_start.value();
       var_start = tmp;
       Goto(&out);
@@ -2199,42 +2204,43 @@ TF_BUILTIN(StringPrototypeSubstring, StringBuiltinsAssembler) {
 
 // ES6 #sec-string.prototype.trim
 TF_BUILTIN(StringPrototypeTrim, StringTrimAssembler) {
-  TNode<IntPtrT> argc =
+  TobiNode<IntPtrT> argc =
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   Generate(String::kTrim, "String.prototype.trim", argc, context);
 }
 
 // https://github.com/tc39/proposal-string-left-right-trim
 TF_BUILTIN(StringPrototypeTrimStart, StringTrimAssembler) {
-  TNode<IntPtrT> argc =
+  TobiNode<IntPtrT> argc =
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   Generate(String::kTrimStart, "String.prototype.trimLeft", argc, context);
 }
 
 // https://github.com/tc39/proposal-string-left-right-trim
 TF_BUILTIN(StringPrototypeTrimEnd, StringTrimAssembler) {
-  TNode<IntPtrT> argc =
+  TobiNode<IntPtrT> argc =
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   Generate(String::kTrimEnd, "String.prototype.trimRight", argc, context);
 }
 
 void StringTrimAssembler::Generate(String::TrimMode mode,
-                                   const char* method_name, TNode<IntPtrT> argc,
-                                   TNode<Context> context) {
+                                   const char* method_name,
+                                   TobiNode<IntPtrT> argc,
+                                   TobiNode<Context> context) {
   Label return_emptystring(this), if_runtime(this);
 
   CodeStubArguments arguments(this, argc);
   Node* const receiver = arguments.GetReceiver();
 
   // Check that {receiver} is coercible to Object and convert it to a String.
-  TNode<String> const string = ToThisString(context, receiver, method_name);
-  TNode<IntPtrT> const string_length = LoadStringLengthAsWord(string);
+  TobiNode<String> const string = ToThisString(context, receiver, method_name);
+  TobiNode<IntPtrT> const string_length = LoadStringLengthAsWord(string);
 
   ToDirectStringAssembler to_direct(state(), string);
   to_direct.TryToDirect(&if_runtime);
@@ -2413,9 +2419,9 @@ TF_BUILTIN(StringPrototypeIterator, CodeStubAssembler) {
 
 // Return the |word32| codepoint at {index}. Supports SeqStrings and
 // ExternalStrings.
-TNode<Int32T> StringBuiltinsAssembler::LoadSurrogatePairAt(
-    SloppyTNode<String> string, SloppyTNode<IntPtrT> length,
-    SloppyTNode<IntPtrT> index, UnicodeEncoding encoding) {
+TobiNode<Int32T> StringBuiltinsAssembler::LoadSurrogatePairAt(
+    SloppyTobiNode<String> string, SloppyTobiNode<IntPtrT> length,
+    SloppyTobiNode<IntPtrT> index, UnicodeEncoding encoding) {
   Label handle_surrogate_pair(this), return_result(this);
   TVARIABLE(Int32T, var_result);
   TVARIABLE(Int32T, var_trail);
@@ -2425,7 +2431,7 @@ TNode<Int32T> StringBuiltinsAssembler::LoadSurrogatePairAt(
   GotoIf(Word32NotEqual(Word32And(var_result.value(), Int32Constant(0xFC00)),
                         Int32Constant(0xD800)),
          &return_result);
-  TNode<IntPtrT> next_index = IntPtrAdd(index, IntPtrConstant(1));
+  TobiNode<IntPtrT> next_index = IntPtrAdd(index, IntPtrConstant(1));
 
   GotoIfNot(IntPtrLessThan(next_index, length), &return_result);
   var_trail = StringCharCodeAt(string, next_index);
@@ -2435,8 +2441,8 @@ TNode<Int32T> StringBuiltinsAssembler::LoadSurrogatePairAt(
 
   BIND(&handle_surrogate_pair);
   {
-    TNode<Int32T> lead = var_result.value();
-    TNode<Int32T> trail = var_trail.value();
+    TobiNode<Int32T> lead = var_result.value();
+    TobiNode<Int32T> trail = var_trail.value();
 
     // Check that this path is only taken if a surrogate pair is found
     CSA_SLOW_ASSERT(this,
@@ -2460,7 +2466,7 @@ TNode<Int32T> StringBuiltinsAssembler::LoadSurrogatePairAt(
       case UnicodeEncoding::UTF32: {
         // Convert UTF16 surrogate pair into |word32| code point, encoded as
         // UTF32.
-        TNode<Int32T> surrogate_offset =
+        TobiNode<Int32T> surrogate_offset =
             Int32Constant(0x10000 - (0xD800 << 10) - 0xDC00);
 
         // (lead << 10) + trail + SURROGATE_OFFSET
@@ -2495,19 +2501,20 @@ TF_BUILTIN(StringIteratorPrototypeNext, StringBuiltinsAssembler) {
       &throw_bad_receiver);
 
   Node* string = LoadObjectField(iterator, JSStringIterator::kStringOffset);
-  TNode<IntPtrT> position = SmiUntag(
+  TobiNode<IntPtrT> position = SmiUntag(
       CAST(LoadObjectField(iterator, JSStringIterator::kNextIndexOffset)));
-  TNode<IntPtrT> length = LoadStringLengthAsWord(string);
+  TobiNode<IntPtrT> length = LoadStringLengthAsWord(string);
 
   Branch(IntPtrLessThan(position, length), &next_codepoint, &return_result);
 
   BIND(&next_codepoint);
   {
     UnicodeEncoding encoding = UnicodeEncoding::UTF16;
-    TNode<Int32T> ch = LoadSurrogatePairAt(string, length, position, encoding);
-    TNode<String> value = StringFromSingleCodePoint(ch, encoding);
+    TobiNode<Int32T> ch =
+        LoadSurrogatePairAt(string, length, position, encoding);
+    TobiNode<String> value = StringFromSingleCodePoint(ch, encoding);
     var_value.Bind(value);
-    TNode<IntPtrT> length = LoadStringLengthAsWord(value);
+    TobiNode<IntPtrT> length = LoadStringLengthAsWord(value);
     StoreObjectFieldNoWriteBarrier(iterator, JSStringIterator::kNextIndexOffset,
                                    SmiTag(Signed(IntPtrAdd(position, length))));
     var_done.Bind(FalseConstant());

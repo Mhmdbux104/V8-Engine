@@ -11,7 +11,7 @@ namespace v8 {
 namespace internal {
 
 template <class T>
-using TNode = compiler::TNode<T>;
+using TobiNode = compiler::TobiNode<T>;
 
 // Utility class implementing a growable fixed array through CSA.
 class GrowableFixedArray : public CodeStubAssembler {
@@ -26,23 +26,23 @@ class GrowableFixedArray : public CodeStubAssembler {
     var_length_ = IntPtrConstant(0);
   }
 
-  TNode<IntPtrT> length() const { return var_length_.value(); }
+  TobiNode<IntPtrT> length() const { return var_length_.value(); }
 
   TVariable<FixedArray>* var_array() { return &var_array_; }
   TVariable<IntPtrT>* var_length() { return &var_length_; }
   TVariable<IntPtrT>* var_capacity() { return &var_capacity_; }
 
-  void Push(TNode<Object> const value);
+  void Push(TobiNode<Object> const value);
 
-  TNode<JSArray> ToJSArray(TNode<Context> const context);
+  TobiNode<JSArray> ToJSArray(TobiNode<Context> const context);
 
  private:
-  TNode<IntPtrT> NewCapacity(TNode<IntPtrT> current_capacity);
+  TobiNode<IntPtrT> NewCapacity(TobiNode<IntPtrT> current_capacity);
 
   // Creates a new array with {new_capacity} and copies the first
   // {element_count} elements from the current array.
-  TNode<FixedArray> ResizeFixedArray(TNode<IntPtrT> const element_count,
-                                     TNode<IntPtrT> const new_capacity);
+  TobiNode<FixedArray> ResizeFixedArray(TobiNode<IntPtrT> const element_count,
+                                        TobiNode<IntPtrT> const new_capacity);
 
  private:
   TVariable<FixedArray> var_array_;

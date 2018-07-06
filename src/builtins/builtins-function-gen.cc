@@ -45,11 +45,11 @@ TF_BUILTIN(FastFunctionPrototypeBind, CodeStubAssembler) {
   // AccessorInfo objects. In that case, their value can be recomputed even if
   // the actual value on the object changes.
   Comment("Check descriptor array length");
-  TNode<DescriptorArray> descriptors = LoadMapDescriptors(receiver_map);
+  TobiNode<DescriptorArray> descriptors = LoadMapDescriptors(receiver_map);
   // Minimum descriptor array length required for fast path.
   const int min_descriptors_length = DescriptorArray::LengthFor(Max(
       JSFunction::kLengthDescriptorIndex, JSFunction::kNameDescriptorIndex));
-  TNode<Smi> descriptors_length = LoadWeakFixedArrayLength(descriptors);
+  TobiNode<Smi> descriptors_length = LoadWeakFixedArrayLength(descriptors);
   GotoIf(SmiLessThanOrEqual(descriptors_length,
                             SmiConstant(min_descriptors_length)),
          &slow);
@@ -60,27 +60,27 @@ TF_BUILTIN(FastFunctionPrototypeBind, CodeStubAssembler) {
   Comment("Check name and length properties");
   {
     const int length_index = JSFunction::kLengthDescriptorIndex;
-    TNode<Name> maybe_length = CAST(LoadWeakFixedArrayElement(
+    TobiNode<Name> maybe_length = CAST(LoadWeakFixedArrayElement(
         descriptors, DescriptorArray::ToKeyIndex(length_index)));
     GotoIf(WordNotEqual(maybe_length, LoadRoot(Heap::klength_stringRootIndex)),
            &slow);
 
-    TNode<Object> maybe_length_accessor = CAST(LoadWeakFixedArrayElement(
+    TobiNode<Object> maybe_length_accessor = CAST(LoadWeakFixedArrayElement(
         descriptors, DescriptorArray::ToValueIndex(length_index)));
     GotoIf(TaggedIsSmi(maybe_length_accessor), &slow);
     Node* length_value_map = LoadMap(CAST(maybe_length_accessor));
     GotoIfNot(IsAccessorInfoMap(length_value_map), &slow);
 
     const int name_index = JSFunction::kNameDescriptorIndex;
-    TNode<Name> maybe_name = CAST(LoadWeakFixedArrayElement(
+    TobiNode<Name> maybe_name = CAST(LoadWeakFixedArrayElement(
         descriptors, DescriptorArray::ToKeyIndex(name_index)));
     GotoIf(WordNotEqual(maybe_name, LoadRoot(Heap::kname_stringRootIndex)),
            &slow);
 
-    TNode<Object> maybe_name_accessor = CAST(LoadWeakFixedArrayElement(
+    TobiNode<Object> maybe_name_accessor = CAST(LoadWeakFixedArrayElement(
         descriptors, DescriptorArray::ToValueIndex(name_index)));
     GotoIf(TaggedIsSmi(maybe_name_accessor), &slow);
-    TNode<Map> name_value_map = LoadMap(CAST(maybe_name_accessor));
+    TobiNode<Map> name_value_map = LoadMap(CAST(maybe_name_accessor));
     GotoIfNot(IsAccessorInfoMap(name_value_map), &slow);
   }
 
@@ -121,7 +121,7 @@ TF_BUILTIN(FastFunctionPrototypeBind, CodeStubAssembler) {
     Label empty_arguments(this);
     Label arguments_done(this, &argument_array);
     GotoIf(Uint32LessThanOrEqual(argc, Int32Constant(1)), &empty_arguments);
-    TNode<IntPtrT> elements_length =
+    TobiNode<IntPtrT> elements_length =
         Signed(ChangeUint32ToWord(Unsigned(Int32Sub(argc, Int32Constant(1)))));
     Node* elements = AllocateFixedArray(PACKED_ELEMENTS, elements_length,
                                         kAllowLargeObjectAllocation);
@@ -188,7 +188,7 @@ TF_BUILTIN(FastFunctionPrototypeBind, CodeStubAssembler) {
     // We are not using Parameter(Descriptor::kJSTarget) and loading the value
     // from the current frame here in order to reduce register pressure on the
     // fast path.
-    TNode<JSFunction> target = LoadTargetFromFrame();
+    TobiNode<JSFunction> target = LoadTargetFromFrame();
     TailCallBuiltin(Builtins::kFunctionPrototypeBind, context, target,
                     new_target, argc);
   }

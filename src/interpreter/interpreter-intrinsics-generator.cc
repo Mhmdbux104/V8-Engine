@@ -21,7 +21,7 @@ namespace interpreter {
 
 using compiler::Node;
 template <typename T>
-using TNode = compiler::TNode<T>;
+using TobiNode = compiler::TobiNode<T>;
 
 class IntrinsicsGenerator {
  public:
@@ -134,7 +134,7 @@ Node* IntrinsicsGenerator::CompareInstanceType(Node* object, int type,
 }
 
 Node* IntrinsicsGenerator::IsInstanceType(Node* input, int type) {
-  TNode<Oddball> result = __ Select<Oddball>(
+  TobiNode<Oddball> result = __ Select<Oddball>(
       __ TaggedIsSmi(input), [=] { return __ FalseConstant(); },
       [=] {
         return __ SelectBooleanConstant(
@@ -146,7 +146,7 @@ Node* IntrinsicsGenerator::IsInstanceType(Node* input, int type) {
 Node* IntrinsicsGenerator::IsJSReceiver(
     const InterpreterAssembler::RegListNodePair& args, Node* context) {
   Node* input = __ LoadRegisterFromRegisterList(args, 0);
-  TNode<Oddball> result = __ Select<Oddball>(
+  TobiNode<Oddball> result = __ Select<Oddball>(
       __ TaggedIsSmi(input), [=] { return __ FalseConstant(); },
       [=] { return __ SelectBooleanConstant(__ IsJSReceiver(input)); });
   return result;

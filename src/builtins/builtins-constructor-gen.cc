@@ -36,20 +36,20 @@ void Builtins::Generate_ConstructFunctionForwardVarargs(MacroAssembler* masm) {
 }
 
 TF_BUILTIN(ConstructWithArrayLike, CallOrConstructBuiltinsAssembler) {
-  TNode<Object> target = CAST(Parameter(Descriptor::kTarget));
-  SloppyTNode<Object> new_target = CAST(Parameter(Descriptor::kNewTarget));
-  TNode<Object> arguments_list = CAST(Parameter(Descriptor::kArgumentsList));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> target = CAST(Parameter(Descriptor::kTarget));
+  SloppyTobiNode<Object> new_target = CAST(Parameter(Descriptor::kNewTarget));
+  TobiNode<Object> arguments_list = CAST(Parameter(Descriptor::kArgumentsList));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
   CallOrConstructWithArrayLike(target, new_target, arguments_list, context);
 }
 
 TF_BUILTIN(ConstructWithSpread, CallOrConstructBuiltinsAssembler) {
-  TNode<Object> target = CAST(Parameter(Descriptor::kTarget));
-  SloppyTNode<Object> new_target = CAST(Parameter(Descriptor::kNewTarget));
-  TNode<Object> spread = CAST(Parameter(Descriptor::kSpread));
-  TNode<Int32T> args_count =
+  TobiNode<Object> target = CAST(Parameter(Descriptor::kTarget));
+  SloppyTobiNode<Object> new_target = CAST(Parameter(Descriptor::kNewTarget));
+  TobiNode<Object> spread = CAST(Parameter(Descriptor::kSpread));
+  TobiNode<Int32T> args_count =
       UncheckedCast<Int32T>(Parameter(Descriptor::kActualArgumentsCount));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
   CallOrConstructWithSpread(target, new_target, spread, args_count, context);
 }
 
@@ -298,7 +298,7 @@ Node* ConstructorBuiltinsAssembler::EmitCreateRegExpLiteral(
   Label call_runtime(this, Label::kDeferred), end(this);
 
   VARIABLE(result, MachineRepresentation::kTagged);
-  TNode<Object> literal_site =
+  TobiNode<Object> literal_site =
       CAST(LoadFeedbackVectorSlot(feedback_vector, slot, 0, INTPTR_PARAMETERS));
   GotoIf(NotHasBoilerplate(literal_site), &call_runtime);
   {
@@ -343,12 +343,12 @@ Node* ConstructorBuiltinsAssembler::EmitCreateShallowArrayLiteral(
       return_result(this);
   VARIABLE(result, MachineRepresentation::kTagged);
 
-  TNode<Object> maybe_allocation_site =
+  TobiNode<Object> maybe_allocation_site =
       CAST(LoadFeedbackVectorSlot(feedback_vector, slot, 0, INTPTR_PARAMETERS));
   GotoIf(NotHasBoilerplate(maybe_allocation_site), call_runtime);
 
-  TNode<AllocationSite> allocation_site = CAST(maybe_allocation_site);
-  TNode<JSArray> boilerplate = CAST(LoadBoilerplate(allocation_site));
+  TobiNode<AllocationSite> allocation_site = CAST(maybe_allocation_site);
+  TobiNode<JSArray> boilerplate = CAST(LoadBoilerplate(allocation_site));
 
   ParameterMode mode = OptimalParameterMode();
   if (allocation_site_mode == TRACK_ALLOCATION_SITE) {
@@ -382,7 +382,7 @@ Node* ConstructorBuiltinsAssembler::EmitCreateEmptyArrayLiteral(
     Node* feedback_vector, Node* slot, Node* context) {
   // Array literals always have a valid AllocationSite to properly track
   // elements transitions.
-  TNode<Object> maybe_allocation_site =
+  TobiNode<Object> maybe_allocation_site =
       CAST(LoadFeedbackVectorSlot(feedback_vector, slot, 0, INTPTR_PARAMETERS));
   TVARIABLE(AllocationSite, allocation_site);
 
@@ -402,8 +402,8 @@ Node* ConstructorBuiltinsAssembler::EmitCreateEmptyArrayLiteral(
   }
 
   BIND(&create_empty_array);
-  TNode<Int32T> kind = LoadElementsKind(allocation_site.value());
-  TNode<Context> native_context = LoadNativeContext(context);
+  TobiNode<Int32T> kind = LoadElementsKind(allocation_site.value());
+  TobiNode<Context> native_context = LoadNativeContext(context);
   Comment("LoadJSArrayElementsMap");
   Node* array_map = LoadJSArrayElementsMap(kind, native_context);
   Node* zero = SmiConstant(0);
@@ -428,13 +428,13 @@ TF_BUILTIN(CreateEmptyArrayLiteral, ConstructorBuiltinsAssembler) {
 
 Node* ConstructorBuiltinsAssembler::EmitCreateShallowObjectLiteral(
     Node* feedback_vector, Node* slot, Label* call_runtime) {
-  TNode<Object> maybe_allocation_site =
+  TobiNode<Object> maybe_allocation_site =
       CAST(LoadFeedbackVectorSlot(feedback_vector, slot, 0, INTPTR_PARAMETERS));
   GotoIf(NotHasBoilerplate(maybe_allocation_site), call_runtime);
 
-  TNode<AllocationSite> allocation_site = CAST(maybe_allocation_site);
-  TNode<JSObject> boilerplate = LoadBoilerplate(allocation_site);
-  TNode<Map> boilerplate_map = LoadMap(boilerplate);
+  TobiNode<AllocationSite> allocation_site = CAST(maybe_allocation_site);
+  TobiNode<JSObject> boilerplate = LoadBoilerplate(allocation_site);
+  TobiNode<Map> boilerplate_map = LoadMap(boilerplate);
   CSA_ASSERT(this, IsJSObjectMap(boilerplate_map));
 
   VARIABLE(var_properties, MachineRepresentation::kTagged);
@@ -640,7 +640,7 @@ TF_BUILTIN(ObjectConstructor, ConstructorBuiltinsAssembler) {
   Label if_subclass(this, Label::kDeferred), if_notsubclass(this),
       return_result(this);
   GotoIf(IsUndefined(new_target), &if_notsubclass);
-  TNode<JSFunction> target = CAST(Parameter(Descriptor::kJSTarget));
+  TobiNode<JSFunction> target = CAST(Parameter(Descriptor::kJSTarget));
   Branch(WordEqual(new_target, target), &if_notsubclass, &if_subclass);
 
   BIND(&if_subclass);
@@ -721,7 +721,7 @@ TF_BUILTIN(NumberConstructor, ConstructorBuiltinsAssembler) {
       // We are not using Parameter(Descriptor::kJSTarget) and loading the value
       // from the current frame here in order to reduce register pressure on the
       // fast path.
-      TNode<JSFunction> target = LoadTargetFromFrame();
+      TobiNode<JSFunction> target = LoadTargetFromFrame();
       Node* result =
           CallBuiltin(Builtins::kFastNewObject, context, target, new_target);
       StoreObjectField(result, JSValue::kValueOffset, n_value);
@@ -737,7 +737,7 @@ TF_BUILTIN(StringConstructor, ConstructorBuiltinsAssembler) {
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
   CodeStubArguments args(this, argc);
 
-  TNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
+  TobiNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
 
   // 1. If no arguments were passed to this function invocation, let s be "".
   VARIABLE(var_s, MachineRepresentation::kTagged, EmptyStringConstant());
@@ -781,7 +781,7 @@ TF_BUILTIN(StringConstructor, ConstructorBuiltinsAssembler) {
       // We are not using Parameter(Descriptor::kJSTarget) and loading the value
       // from the current frame here in order to reduce register pressure on the
       // fast path.
-      TNode<JSFunction> target = LoadTargetFromFrame();
+      TobiNode<JSFunction> target = LoadTargetFromFrame();
 
       Node* result =
           CallBuiltin(Builtins::kFastNewObject, context, target, new_target);

@@ -126,9 +126,9 @@ void ImplementationVisitor::BeginModuleFile(Module* module) {
   header << std::endl;
   header << "  using Node = compiler::Node;" << std::endl;
   header << "  template <class T>" << std::endl;
-  header << "  using TNode = compiler::TNode<T>;" << std::endl;
+  header << "  using TobiNode = compiler::TobiNode<T>;" << std::endl;
   header << "  template <class T>" << std::endl;
-  header << "  using SloppyTNode = compiler::SloppyTNode<T>;" << std::endl
+  header << "  using SloppyTobiNode = compiler::SloppyTobiNode<T>;" << std::endl
          << std::endl;
 }
 
@@ -242,7 +242,7 @@ void ImplementationVisitor::Visit(TorqueBuiltinDeclaration* decl,
   const Value* val =
       declarations()->LookupValue(decl->signature->parameters.names[0]);
   GenerateIndent();
-  source_out() << "TNode<Context> " << val->value()
+  source_out() << "TobiNode<Context> " << val->value()
                << " = UncheckedCast<Context>(Parameter("
                << "Descriptor::kContext));" << std::endl;
   GenerateIndent();
@@ -265,7 +265,7 @@ void ImplementationVisitor::Visit(TorqueBuiltinDeclaration* decl,
     const Value* receiver =
         declarations()->LookupValue(decl->signature->parameters.names[1]);
     GenerateIndent();
-    source_out() << "TNode<Object> " << receiver->value()
+    source_out() << "TobiNode<Object> " << receiver->value()
                  << " = arguments_impl.GetReceiver();" << std::endl;
     GenerateIndent();
     source_out() << "auto arguments = &arguments_impl;" << std::endl;
@@ -708,7 +708,7 @@ const Type* ImplementationVisitor::Visit(AssertStatement* stmt) {
   if (do_check) {
     // CSA_ASSERT & co. are not used here on purpose for two reasons. First,
     // Torque allows and handles two types of expressions in the if protocol
-    // automagically, ones that return TNode<BoolT> and those that use the
+    // automagically, ones that return TobiNode<BoolT> and those that use the
     // BranchIf(..., Label* true, Label* false) idiom. Because the machinery to
     // handle this is embedded in the expression handling and to it's not
     // possible to make the decision to use CSA_ASSERT or CSA_ASSERT_BRANCH
@@ -1035,12 +1035,12 @@ void ImplementationVisitor::GenerateMacroFunctionDeclaration(
               << std::endl;
   }
 
-  // Quite a hack here. Make sure that TNode is namespace qualified if the
+  // Quite a hack here. Make sure that TobiNode is namespace qualified if the
   // macro name is also qualified.
   std::string return_type_name(
       macro->signature().return_type->GetGeneratedTypeName());
   if (macro_prefix != "" && (return_type_name.length() > 5) &&
-      (return_type_name.substr(0, 5) == "TNode")) {
+      (return_type_name.substr(0, 5) == "TobiNode")) {
     o << "compiler::";
   }
   o << return_type_name;
@@ -1070,7 +1070,7 @@ void ImplementationVisitor::GenerateMacroFunctionDeclaration(
     o << "Label* " << label->generated();
     for (Variable* var : label->GetParameters()) {
       std::string generated_type_name("TVariable<");
-      generated_type_name += var->type()->GetGeneratedTNodeTypeName();
+      generated_type_name += var->type()->GetGeneratedTobiNodeTypeName();
       generated_type_name += ">*";
       o << ", ";
       o << generated_type_name << " " << var->value();
@@ -1320,7 +1320,7 @@ Variable* ImplementationVisitor::GenerateVariableDeclaration(
     source_out() << " " << variable->value() << "_impl;" << std::endl;
   } else {
     source_out() << "TVARIABLE(";
-    source_out() << variable->type()->GetGeneratedTNodeTypeName();
+    source_out() << variable->type()->GetGeneratedTobiNodeTypeName();
     source_out() << ", " << variable->value() << "_impl);" << std::endl;
   }
   GenerateIndent();
@@ -1341,7 +1341,8 @@ void ImplementationVisitor::GenerateParameter(
   GenerateIndent();
   source_out() << val->type()->GetGeneratedTypeName() << " " << var << " = ";
 
-  source_out() << "UncheckedCast<" << val->type()->GetGeneratedTNodeTypeName()
+  source_out() << "UncheckedCast<"
+               << val->type()->GetGeneratedTobiNodeTypeName()
                << ">(Parameter(Descriptor::k" << CamelifyString(parameter_name)
                << "));" << std::endl;
   GenerateIndent();
@@ -1407,7 +1408,7 @@ VisitResult ImplementationVisitor::GeneratePointerCall(
   } else {
     result_variable_name = GenerateNewTempVariable(type->return_type());
     source_out() << "UncheckedCast<";
-    source_out() << type->return_type()->GetGeneratedTNodeTypeName();
+    source_out() << type->return_type()->GetGeneratedTobiNodeTypeName();
     source_out() << ">(";
   }
 
@@ -1475,7 +1476,7 @@ VisitResult ImplementationVisitor::GenerateCall(
     result_variable_name = GenerateNewTempVariable(result_type);
     if (!result_type->IsConstexpr()) {
       source_out() << "UncheckedCast<";
-      source_out() << result_type->GetGeneratedTNodeTypeName();
+      source_out() << result_type->GetGeneratedTobiNodeTypeName();
       source_out() << ">(";
     }
   }

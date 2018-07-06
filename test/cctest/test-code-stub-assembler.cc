@@ -593,8 +593,8 @@ void TestEntryToIndex() {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   CodeStubAssembler m(asm_tester.state());
   {
-    TNode<IntPtrT> entry = m.SmiUntag(m.Parameter(0));
-    TNode<IntPtrT> result = m.EntryToIndex<Dictionary>(entry);
+    TobiNode<IntPtrT> entry = m.SmiUntag(m.Parameter(0));
+    TobiNode<IntPtrT> result = m.EntryToIndex<Dictionary>(entry);
     m.Return(m.SmiTag(result));
   }
 
@@ -626,10 +626,10 @@ void TestNameDictionaryLookup() {
 
   enum Result { kFound, kNotFound };
   {
-    TNode<Dictionary> dictionary = m.CAST(m.Parameter(0));
-    TNode<Name> unique_name = m.CAST(m.Parameter(1));
-    TNode<Smi> expected_result = m.CAST(m.Parameter(2));
-    TNode<Object> expected_arg = m.CAST(m.Parameter(3));
+    TobiNode<Dictionary> dictionary = m.CAST(m.Parameter(0));
+    TobiNode<Name> unique_name = m.CAST(m.Parameter(1));
+    TobiNode<Smi> expected_result = m.CAST(m.Parameter(2));
+    TobiNode<Object> expected_arg = m.CAST(m.Parameter(3));
 
     Label passed(&m), failed(&m);
     Label if_found(&m), if_not_found(&m);
@@ -728,10 +728,10 @@ TEST(NumberDictionaryLookup) {
 
   enum Result { kFound, kNotFound };
   {
-    TNode<NumberDictionary> dictionary = m.CAST(m.Parameter(0));
-    TNode<IntPtrT> key = m.SmiUntag(m.Parameter(1));
-    TNode<Smi> expected_result = m.CAST(m.Parameter(2));
-    TNode<Object> expected_arg = m.CAST(m.Parameter(3));
+    TobiNode<NumberDictionary> dictionary = m.CAST(m.Parameter(0));
+    TobiNode<IntPtrT> key = m.SmiUntag(m.Parameter(1));
+    TobiNode<Smi> expected_result = m.CAST(m.Parameter(2));
+    TobiNode<Object> expected_arg = m.CAST(m.Parameter(3));
 
     Label passed(&m), failed(&m);
     Label if_found(&m), if_not_found(&m);
@@ -818,10 +818,10 @@ TEST(TransitionLookup) {
         : CodeStubAssembler(state) {}
 
     void Generate() {
-      TNode<TransitionArray> transitions = CAST(Parameter(0));
-      TNode<Name> name = CAST(Parameter(1));
-      TNode<Smi> expected_result = CAST(Parameter(2));
-      TNode<Object> expected_arg = CAST(Parameter(3));
+      TobiNode<TransitionArray> transitions = CAST(Parameter(0));
+      TobiNode<Name> name = CAST(Parameter(1));
+      TobiNode<Smi> expected_result = CAST(Parameter(2));
+      TobiNode<Object> expected_arg = CAST(Parameter(3));
 
       Label passed(this), failed(this);
       Label if_found(this), if_not_found(this);
@@ -1946,7 +1946,7 @@ TEST(ArgumentsWithSmiConstantIndices) {
   CHECK_EQ(*isolate->factory()->undefined_value(), *result);
 }
 
-TNode<Smi> NonConstantSmi(CodeStubAssembler* m, int value) {
+TobiNode<Smi> NonConstantSmi(CodeStubAssembler* m, int value) {
   // Generate a SMI with the given value and feed it through a Phi so it can't
   // be inferred to be constant.
   Variable var(m, MachineRepresentation::kTagged, m->SmiConstant(value));
@@ -2926,7 +2926,7 @@ TEST(IsNumberArrayIndex) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   {
     CodeStubAssembler m(asm_tester.state());
-    TNode<Number> number = m.CAST(m.Parameter(0));
+    TobiNode<Number> number = m.CAST(m.Parameter(0));
     m.Return(
         m.SmiFromInt32(m.UncheckedCast<Int32T>(m.IsNumberArrayIndex(number))));
   }
@@ -3322,7 +3322,7 @@ TEST(SmallOrderedHashMapAllocate) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   {
     CodeStubAssembler m(asm_tester.state());
-    TNode<Smi> capacity = m.CAST(m.Parameter(0));
+    TobiNode<Smi> capacity = m.CAST(m.Parameter(0));
     m.Return(m.AllocateSmallOrderedHashTable<SmallOrderedHashMap>(
         m.SmiToIntPtr(capacity)));
   }
@@ -3359,7 +3359,7 @@ TEST(SmallOrderedHashSetAllocate) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   {
     CodeStubAssembler m(asm_tester.state());
-    TNode<Smi> capacity = m.CAST(m.Parameter(0));
+    TobiNode<Smi> capacity = m.CAST(m.Parameter(0));
     m.Return(m.AllocateSmallOrderedHashTable<SmallOrderedHashSet>(
         m.SmiToIntPtr(capacity)));
   }

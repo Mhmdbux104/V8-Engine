@@ -16,7 +16,7 @@ namespace internal {
 
 using compiler::Node;
 template <class T>
-using TNode = compiler::TNode<T>;
+using TobiNode = compiler::TobiNode<T>;
 
 // This is needed for gc_mole which will compile this file without the full set
 // of GN defined macros.
@@ -27,11 +27,11 @@ using TNode = compiler::TNode<T>;
 // -----------------------------------------------------------------------------
 // ES6 section 22.2 TypedArray Objects
 
-TNode<Map> TypedArrayBuiltinsAssembler::LoadMapForType(
-    TNode<JSTypedArray> array) {
+TobiNode<Map> TypedArrayBuiltinsAssembler::LoadMapForType(
+    TobiNode<JSTypedArray> array) {
   TVARIABLE(Map, var_typed_map);
-  TNode<Map> array_map = LoadMap(array);
-  TNode<Int32T> elements_kind = LoadMapElementsKind(array_map);
+  TobiNode<Map> array_map = LoadMap(array);
+  TobiNode<Int32T> elements_kind = LoadMapElementsKind(array_map);
 
   DispatchTypedArrayByElementsKind(
       elements_kind,
@@ -51,8 +51,8 @@ TNode<Map> TypedArrayBuiltinsAssembler::LoadMapForType(
 // can't allocate an array bigger than our 32-bit arithmetic range anyway. 64
 // bit platforms could theoretically have an offset up to 2^35 - 1, so we may
 // need to convert the float heap number to an intptr.
-TNode<UintPtrT> TypedArrayBuiltinsAssembler::CalculateExternalPointer(
-    TNode<UintPtrT> backing_store, TNode<Number> byte_offset) {
+TobiNode<UintPtrT> TypedArrayBuiltinsAssembler::CalculateExternalPointer(
+    TobiNode<UintPtrT> backing_store, TobiNode<Number> byte_offset) {
   return Unsigned(
       IntPtrAdd(backing_store, ChangeNonnegativeNumberToUintPtr(byte_offset)));
 }
@@ -62,10 +62,9 @@ TNode<UintPtrT> TypedArrayBuiltinsAssembler::CalculateExternalPointer(
 //  - Set the byte_offset.
 //  - Set the byte_length.
 //  - Set EmbedderFields to 0.
-void TypedArrayBuiltinsAssembler::SetupTypedArray(TNode<JSTypedArray> holder,
-                                                  TNode<Smi> length,
-                                                  TNode<Number> byte_offset,
-                                                  TNode<Number> byte_length) {
+void TypedArrayBuiltinsAssembler::SetupTypedArray(
+    TobiNode<JSTypedArray> holder, TobiNode<Smi> length,
+    TobiNode<Number> byte_offset, TobiNode<Number> byte_length) {
   StoreObjectField(holder, JSTypedArray::kLengthOffset, length);
   StoreObjectField(holder, JSArrayBufferView::kByteOffsetOffset, byte_offset);
   StoreObjectField(holder, JSArrayBufferView::kByteLengthOffset, byte_length);
@@ -76,11 +75,11 @@ void TypedArrayBuiltinsAssembler::SetupTypedArray(TNode<JSTypedArray> holder,
 }
 
 // Attach an off-heap buffer to a TypedArray.
-void TypedArrayBuiltinsAssembler::AttachBuffer(TNode<JSTypedArray> holder,
-                                               TNode<JSArrayBuffer> buffer,
-                                               TNode<Map> map,
-                                               TNode<Smi> length,
-                                               TNode<Number> byte_offset) {
+void TypedArrayBuiltinsAssembler::AttachBuffer(TobiNode<JSTypedArray> holder,
+                                               TobiNode<JSArrayBuffer> buffer,
+                                               TobiNode<Map> map,
+                                               TobiNode<Smi> length,
+                                               TobiNode<Number> byte_offset) {
   StoreObjectField(holder, JSArrayBufferView::kBufferOffset, buffer);
 
   Node* elements = Allocate(FixedTypedArrayBase::kHeaderSize);
@@ -89,10 +88,10 @@ void TypedArrayBuiltinsAssembler::AttachBuffer(TNode<JSTypedArray> holder,
   StoreObjectFieldNoWriteBarrier(
       elements, FixedTypedArrayBase::kBasePointerOffset, SmiConstant(0));
 
-  TNode<UintPtrT> backing_store =
+  TobiNode<UintPtrT> backing_store =
       LoadObjectField<UintPtrT>(buffer, JSArrayBuffer::kBackingStoreOffset);
 
-  TNode<UintPtrT> external_pointer =
+  TobiNode<UintPtrT> external_pointer =
       CalculateExternalPointer(backing_store, byte_offset);
   StoreObjectFieldNoWriteBarrier(
       elements, FixedTypedArrayBase::kExternalPointerOffset, external_pointer,
@@ -102,16 +101,16 @@ void TypedArrayBuiltinsAssembler::AttachBuffer(TNode<JSTypedArray> holder,
 }
 
 TF_BUILTIN(TypedArrayInitializeWithBuffer, TypedArrayBuiltinsAssembler) {
-  TNode<JSTypedArray> holder = CAST(Parameter(Descriptor::kHolder));
-  TNode<Smi> length = CAST(Parameter(Descriptor::kLength));
-  TNode<JSArrayBuffer> buffer = CAST(Parameter(Descriptor::kBuffer));
-  TNode<Smi> element_size = CAST(Parameter(Descriptor::kElementSize));
-  TNode<Number> byte_offset = CAST(Parameter(Descriptor::kByteOffset));
+  TobiNode<JSTypedArray> holder = CAST(Parameter(Descriptor::kHolder));
+  TobiNode<Smi> length = CAST(Parameter(Descriptor::kLength));
+  TobiNode<JSArrayBuffer> buffer = CAST(Parameter(Descriptor::kBuffer));
+  TobiNode<Smi> element_size = CAST(Parameter(Descriptor::kElementSize));
+  TobiNode<Number> byte_offset = CAST(Parameter(Descriptor::kByteOffset));
 
-  TNode<Map> fixed_typed_map = LoadMapForType(holder);
+  TobiNode<Map> fixed_typed_map = LoadMapForType(holder);
 
   // SmiMul returns a heap number in case of Smi overflow.
-  TNode<Number> byte_length = SmiMul(length, element_size);
+  TobiNode<Number> byte_length = SmiMul(length, element_size);
 
   SetupTypedArray(holder, length, byte_offset, byte_length);
   AttachBuffer(holder, buffer, fixed_typed_map, length, byte_offset);
@@ -119,19 +118,19 @@ TF_BUILTIN(TypedArrayInitializeWithBuffer, TypedArrayBuiltinsAssembler) {
 }
 
 TF_BUILTIN(TypedArrayInitialize, TypedArrayBuiltinsAssembler) {
-  TNode<JSTypedArray> holder = CAST(Parameter(Descriptor::kHolder));
-  TNode<Smi> length = CAST(Parameter(Descriptor::kLength));
-  TNode<Smi> element_size = CAST(Parameter(Descriptor::kElementSize));
+  TobiNode<JSTypedArray> holder = CAST(Parameter(Descriptor::kHolder));
+  TobiNode<Smi> length = CAST(Parameter(Descriptor::kLength));
+  TobiNode<Smi> element_size = CAST(Parameter(Descriptor::kElementSize));
   Node* initialize = Parameter(Descriptor::kInitialize);
-  TNode<JSReceiver> buffer_constructor =
+  TobiNode<JSReceiver> buffer_constructor =
       CAST(Parameter(Descriptor::kBufferConstructor));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   CSA_ASSERT(this, TaggedIsPositiveSmi(length));
   CSA_ASSERT(this, TaggedIsPositiveSmi(element_size));
   CSA_ASSERT(this, IsBoolean(initialize));
 
-  TNode<Smi> byte_offset = SmiConstant(0);
+  TobiNode<Smi> byte_offset = SmiConstant(0);
 
   static const int32_t fta_base_data_offset =
       FixedTypedArrayBase::kDataOffset - kHeapObjectTag;
@@ -143,25 +142,25 @@ TF_BUILTIN(TypedArrayInitialize, TypedArrayBuiltinsAssembler) {
   TVARIABLE(IntPtrT, var_total_size);
 
   // SmiMul returns a heap number in case of Smi overflow.
-  TNode<Number> byte_length = SmiMul(length, element_size);
+  TobiNode<Number> byte_length = SmiMul(length, element_size);
 
   SetupTypedArray(holder, length, byte_offset, byte_length);
 
-  TNode<Map> fixed_typed_map = LoadMapForType(holder);
+  TobiNode<Map> fixed_typed_map = LoadMapForType(holder);
 
   // If target and new_target for the buffer differ, allocate off-heap.
-  TNode<JSFunction> default_constructor = CAST(LoadContextElement(
+  TobiNode<JSFunction> default_constructor = CAST(LoadContextElement(
       LoadNativeContext(context), Context::ARRAY_BUFFER_FUN_INDEX));
   GotoIfNot(WordEqual(buffer_constructor, default_constructor),
             &allocate_off_heap_custom_constructor);
 
   // For buffers with byte_length over the threshold, allocate off-heap.
   GotoIf(TaggedIsNotSmi(byte_length), &allocate_off_heap);
-  TNode<Smi> smi_byte_length = CAST(byte_length);
+  TobiNode<Smi> smi_byte_length = CAST(byte_length);
   GotoIf(SmiGreaterThan(smi_byte_length,
                         SmiConstant(V8_TYPED_ARRAY_MAX_SIZE_IN_HEAP)),
          &allocate_off_heap);
-  TNode<IntPtrT> word_byte_length = SmiToIntPtr(smi_byte_length);
+  TobiNode<IntPtrT> word_byte_length = SmiToIntPtr(smi_byte_length);
   Goto(&allocate_on_heap);
 
   BIND(&allocate_on_heap);
@@ -214,16 +213,16 @@ TF_BUILTIN(TypedArrayInitialize, TypedArrayBuiltinsAssembler) {
 
     // Fix alignment if needed.
     DCHECK_EQ(0, FixedTypedArrayBase::kHeaderSize & kObjectAlignmentMask);
-    TNode<IntPtrT> aligned_header_size =
+    TobiNode<IntPtrT> aligned_header_size =
         IntPtrConstant(FixedTypedArrayBase::kHeaderSize + kObjectAlignmentMask);
-    TNode<IntPtrT> size = IntPtrAdd(word_byte_length, aligned_header_size);
+    TobiNode<IntPtrT> size = IntPtrAdd(word_byte_length, aligned_header_size);
     var_total_size = WordAnd(size, IntPtrConstant(~kObjectAlignmentMask));
     Goto(&allocate_elements);
   }
 
   BIND(&aligned);
   {
-    TNode<IntPtrT> header_size =
+    TobiNode<IntPtrT> header_size =
         IntPtrConstant(FixedTypedArrayBase::kHeaderSize);
     var_total_size = IntPtrAdd(word_byte_length, header_size);
     Goto(&allocate_elements);
@@ -308,15 +307,14 @@ TF_BUILTIN(TypedArrayInitialize, TypedArrayBuiltinsAssembler) {
 }
 
 // ES6 #sec-typedarray-length
-void TypedArrayBuiltinsAssembler::ConstructByLength(TNode<Context> context,
-                                                    TNode<JSTypedArray> holder,
-                                                    TNode<Object> length,
-                                                    TNode<Smi> element_size) {
+void TypedArrayBuiltinsAssembler::ConstructByLength(
+    TobiNode<Context> context, TobiNode<JSTypedArray> holder,
+    TobiNode<Object> length, TobiNode<Smi> element_size) {
   CSA_ASSERT(this, TaggedIsPositiveSmi(element_size));
 
   Label invalid_length(this, Label::kDeferred), done(this);
 
-  TNode<Number> converted_length =
+  TobiNode<Number> converted_length =
       ToInteger_Inline(context, length, CodeStubAssembler::kTruncateMinusZero);
 
   // The maximum length of a TypedArray is MaxSmi().
@@ -324,11 +322,11 @@ void TypedArrayBuiltinsAssembler::ConstructByLength(TNode<Context> context,
   // representation (which uses Smis).
   GotoIf(TaggedIsNotSmi(converted_length), &invalid_length);
   // The goto above ensures that byte_length is a Smi.
-  TNode<Smi> smi_converted_length = CAST(converted_length);
+  TobiNode<Smi> smi_converted_length = CAST(converted_length);
   GotoIf(SmiLessThan(smi_converted_length, SmiConstant(0)), &invalid_length);
 
   Node* initialize = TrueConstant();
-  TNode<JSFunction> default_constructor = CAST(LoadContextElement(
+  TobiNode<JSFunction> default_constructor = CAST(LoadContextElement(
       LoadNativeContext(context), Context::ARRAY_BUFFER_FUN_INDEX));
   CallBuiltin(Builtins::kTypedArrayInitialize, context, holder,
               converted_length, element_size, initialize, default_constructor);
@@ -345,9 +343,9 @@ void TypedArrayBuiltinsAssembler::ConstructByLength(TNode<Context> context,
 
 // ES6 #sec-typedarray-buffer-byteoffset-length
 void TypedArrayBuiltinsAssembler::ConstructByArrayBuffer(
-    TNode<Context> context, TNode<JSTypedArray> holder,
-    TNode<JSArrayBuffer> buffer, TNode<Object> byte_offset,
-    TNode<Object> length, TNode<Smi> element_size) {
+    TobiNode<Context> context, TobiNode<JSTypedArray> holder,
+    TobiNode<JSArrayBuffer> buffer, TobiNode<Object> byte_offset,
+    TobiNode<Object> length, TobiNode<Smi> element_size) {
   CSA_ASSERT(this, TaggedIsPositiveSmi(element_size));
 
   VARIABLE(new_byte_length, MachineRepresentation::kTagged, SmiConstant(0));
@@ -370,10 +368,10 @@ void TypedArrayBuiltinsAssembler::ConstructByArrayBuffer(
   // Check that the offset is a multiple of the element size.
   BIND(&offset_is_smi);
   {
-    TNode<Smi> smi_offset = CAST(offset.value());
+    TobiNode<Smi> smi_offset = CAST(offset.value());
     GotoIf(SmiEqual(smi_offset, SmiConstant(0)), &check_length);
     GotoIf(SmiLessThan(smi_offset, SmiConstant(0)), &invalid_length);
-    TNode<Number> remainder = SmiMod(smi_offset, element_size);
+    TobiNode<Number> remainder = SmiMod(smi_offset, element_size);
     // TODO(ishell): remove <Object, Object>
     Branch(WordEqual<Object, Object>(remainder, SmiConstant(0)), &check_length,
            &start_offset_error);
@@ -417,7 +415,7 @@ void TypedArrayBuiltinsAssembler::ConstructByArrayBuffer(
 
   BIND(&length_defined);
   {
-    TNode<Smi> new_length = ToSmiIndex(length, context, &invalid_length);
+    TobiNode<Smi> new_length = ToSmiIndex(length, context, &invalid_length);
     GotoIf(IsDetachedBuffer(buffer), &detached_error);
     new_byte_length.Bind(SmiMul(new_length, element_size));
     // Reading the byte length must come after the ToIndex operation, which
@@ -435,10 +433,10 @@ void TypedArrayBuiltinsAssembler::ConstructByArrayBuffer(
 
   BIND(&call_init);
   {
-    TNode<Object> raw_length = CallBuiltin(
+    TobiNode<Object> raw_length = CallBuiltin(
         Builtins::kDivide, context, new_byte_length.value(), element_size);
     // Force the result into a Smi, or throw a range error if it doesn't fit.
-    TNode<Smi> new_length = ToSmiIndex(raw_length, context, &invalid_length);
+    TobiNode<Smi> new_length = ToSmiIndex(raw_length, context, &invalid_length);
 
     CallBuiltin(Builtins::kTypedArrayInitializeWithBuffer, context, holder,
                 new_length, buffer, element_size, offset.value());
@@ -480,11 +478,11 @@ void TypedArrayBuiltinsAssembler::ConstructByArrayBuffer(
 }
 
 void TypedArrayBuiltinsAssembler::ConstructByTypedArray(
-    TNode<Context> context, TNode<JSTypedArray> holder,
-    TNode<JSTypedArray> typed_array, TNode<Smi> element_size) {
+    TobiNode<Context> context, TobiNode<JSTypedArray> holder,
+    TobiNode<JSTypedArray> typed_array, TobiNode<Smi> element_size) {
   CSA_ASSERT(this, TaggedIsPositiveSmi(element_size));
 
-  TNode<JSFunction> const default_constructor = CAST(LoadContextElement(
+  TobiNode<JSFunction> const default_constructor = CAST(LoadContextElement(
       LoadNativeContext(context), Context::ARRAY_BUFFER_FUN_INDEX));
 
   Label construct(this), if_detached(this), if_notdetached(this),
@@ -492,7 +490,7 @@ void TypedArrayBuiltinsAssembler::ConstructByTypedArray(
       done(this);
   TVARIABLE(JSReceiver, buffer_constructor, default_constructor);
 
-  TNode<JSArrayBuffer> source_buffer = LoadObjectField<JSArrayBuffer>(
+  TobiNode<JSArrayBuffer> source_buffer = LoadObjectField<JSArrayBuffer>(
       typed_array, JSArrayBufferView::kBufferOffset);
   Branch(IsDetachedBuffer(source_buffer), &if_detached, &if_notdetached);
 
@@ -510,7 +508,7 @@ void TypedArrayBuiltinsAssembler::ConstructByTypedArray(
   // array use the ArrayBuffer constructor, not the species constructor. See
   // https://tc39.github.io/ecma262/#sec-typedarray-typedarray.
   BIND(&check_for_sab);
-  TNode<Uint32T> bitfield =
+  TobiNode<Uint32T> bitfield =
       LoadObjectField<Uint32T>(source_buffer, JSArrayBuffer::kBitFieldOffset);
   Branch(IsSetWord32<JSArrayBuffer::IsShared>(bitfield), &construct,
          &if_buffernotshared);
@@ -542,20 +540,20 @@ Node* TypedArrayBuiltinsAssembler::LoadDataPtr(Node* typed_array) {
   return LoadFixedTypedArrayBackingStore(CAST(elements));
 }
 
-TNode<BoolT> TypedArrayBuiltinsAssembler::ByteLengthIsValid(
-    TNode<Number> byte_length) {
+TobiNode<BoolT> TypedArrayBuiltinsAssembler::ByteLengthIsValid(
+    TobiNode<Number> byte_length) {
   Label smi(this), done(this);
   TVARIABLE(BoolT, is_valid);
   GotoIf(TaggedIsSmi(byte_length), &smi);
 
-  TNode<Float64T> float_value = LoadHeapNumberValue(CAST(byte_length));
-  TNode<Float64T> max_byte_length_double =
+  TobiNode<Float64T> float_value = LoadHeapNumberValue(CAST(byte_length));
+  TobiNode<Float64T> max_byte_length_double =
       Float64Constant(FixedTypedArrayBase::kMaxByteLength);
   is_valid = Float64LessThanOrEqual(float_value, max_byte_length_double);
   Goto(&done);
 
   BIND(&smi);
-  TNode<IntPtrT> max_byte_length =
+  TobiNode<IntPtrT> max_byte_length =
       IntPtrConstant(FixedTypedArrayBase::kMaxByteLength);
   is_valid =
       UintPtrLessThanOrEqual(SmiUntag(CAST(byte_length)), max_byte_length);
@@ -566,14 +564,14 @@ TNode<BoolT> TypedArrayBuiltinsAssembler::ByteLengthIsValid(
 }
 
 void TypedArrayBuiltinsAssembler::ConstructByArrayLike(
-    TNode<Context> context, TNode<JSTypedArray> holder,
-    TNode<HeapObject> array_like, TNode<Object> initial_length,
-    TNode<Smi> element_size, TNode<JSReceiver> buffer_constructor) {
+    TobiNode<Context> context, TobiNode<JSTypedArray> holder,
+    TobiNode<HeapObject> array_like, TobiNode<Object> initial_length,
+    TobiNode<Smi> element_size, TobiNode<JSReceiver> buffer_constructor) {
   Label invalid_length(this, Label::kDeferred), fill(this), fast_copy(this),
       detached_check(this), done(this), detached_error(this, Label::kDeferred);
 
   // The caller has looked up length on array_like, which is observable.
-  TNode<Smi> length = ToSmiLength(initial_length, context, &invalid_length);
+  TobiNode<Smi> length = ToSmiLength(initial_length, context, &invalid_length);
 
   Node* initialize = FalseConstant();
   CallBuiltin(Builtins::kTypedArrayInitialize, context, holder, length,
@@ -590,8 +588,8 @@ void TypedArrayBuiltinsAssembler::ConstructByArrayLike(
 
   BIND(&fill);
   GotoIf(SmiEqual(length, SmiConstant(0)), &done);
-  TNode<Int32T> holder_kind = LoadElementsKind(holder);
-  TNode<Int32T> source_kind = LoadElementsKind(array_like);
+  TobiNode<Int32T> holder_kind = LoadElementsKind(holder);
+  TobiNode<Int32T> source_kind = LoadElementsKind(array_like);
   GotoIf(Word32Equal(holder_kind, source_kind), &fast_copy);
 
   // Copy using the elements accessor.
@@ -611,9 +609,9 @@ void TypedArrayBuiltinsAssembler::ConstructByArrayLike(
                                      array_like, JSTypedArray::kBufferOffset)),
                                  Int32Constant(0)));
 
-    TNode<Number> byte_length = SmiMul(length, element_size);
+    TobiNode<Number> byte_length = SmiMul(length, element_size);
     CSA_ASSERT(this, ByteLengthIsValid(byte_length));
-    TNode<UintPtrT> byte_length_intptr =
+    TobiNode<UintPtrT> byte_length_intptr =
         ChangeNonnegativeNumberToUintPtr(byte_length);
     CSA_ASSERT(this, UintPtrLessThanOrEqual(
                          byte_length_intptr,
@@ -639,36 +637,36 @@ void TypedArrayBuiltinsAssembler::ConstructByArrayLike(
 }
 
 void TypedArrayBuiltinsAssembler::ConstructByIterable(
-    TNode<Context> context, TNode<JSTypedArray> holder,
-    TNode<JSReceiver> iterable, TNode<JSReceiver> iterator_fn,
-    TNode<Smi> element_size) {
+    TobiNode<Context> context, TobiNode<JSTypedArray> holder,
+    TobiNode<JSReceiver> iterable, TobiNode<JSReceiver> iterator_fn,
+    TobiNode<Smi> element_size) {
   Label fast_path(this), slow_path(this), done(this);
   CSA_ASSERT(this, IsCallable(iterator_fn));
 
-  TNode<JSArray> array_like = CAST(
+  TobiNode<JSArray> array_like = CAST(
       CallBuiltin(Builtins::kIterableToList, context, iterable, iterator_fn));
-  TNode<Object> initial_length = LoadJSArrayLength(array_like);
+  TobiNode<Object> initial_length = LoadJSArrayLength(array_like);
 
-  TNode<JSFunction> default_constructor = CAST(LoadContextElement(
+  TobiNode<JSFunction> default_constructor = CAST(LoadContextElement(
       LoadNativeContext(context), Context::ARRAY_BUFFER_FUN_INDEX));
   ConstructByArrayLike(context, holder, array_like, initial_length,
                        element_size, default_constructor);
 }
 
 TF_BUILTIN(TypedArrayBaseConstructor, TypedArrayBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
   ThrowTypeError(context, MessageTemplate::kConstructAbstractClass,
                  "TypedArray");
 }
 
 // ES #sec-typedarray-constructors
 TF_BUILTIN(CreateTypedArray, TypedArrayBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<JSFunction> target = CAST(Parameter(Descriptor::kTarget));
-  TNode<JSReceiver> new_target = CAST(Parameter(Descriptor::kNewTarget));
-  TNode<Object> arg1 = CAST(Parameter(Descriptor::kArg1));
-  TNode<Object> arg2 = CAST(Parameter(Descriptor::kArg2));
-  TNode<Object> arg3 = CAST(Parameter(Descriptor::kArg3));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<JSFunction> target = CAST(Parameter(Descriptor::kTarget));
+  TobiNode<JSReceiver> new_target = CAST(Parameter(Descriptor::kNewTarget));
+  TobiNode<Object> arg1 = CAST(Parameter(Descriptor::kArg1));
+  TobiNode<Object> arg2 = CAST(Parameter(Descriptor::kArg2));
+  TobiNode<Object> arg3 = CAST(Parameter(Descriptor::kArg3));
 
   CSA_ASSERT(this, IsConstructor(target));
   CSA_ASSERT(this, IsJSReceiver(new_target));
@@ -677,14 +675,14 @@ TF_BUILTIN(CreateTypedArray, TypedArrayBuiltinsAssembler) {
       if_arg1isreceiver(this), if_arg1isnumber(this), return_result(this);
 
   ConstructorBuiltinsAssembler constructor_assembler(this->state());
-  TNode<JSTypedArray> result = CAST(
+  TobiNode<JSTypedArray> result = CAST(
       constructor_assembler.EmitFastNewObject(context, target, new_target));
 
-  TNode<Smi> element_size =
+  TobiNode<Smi> element_size =
       SmiTag(GetTypedArrayElementSize(LoadElementsKind(result)));
 
   GotoIf(TaggedIsSmi(arg1), &if_arg1isnumber);
-  TNode<HeapObject> arg1_heap_object = UncheckedCast<HeapObject>(arg1);
+  TobiNode<HeapObject> arg1_heap_object = UncheckedCast<HeapObject>(arg1);
   GotoIf(IsJSArrayBuffer(arg1_heap_object), &if_arg1isbuffer);
   GotoIf(IsJSTypedArray(arg1_heap_object), &if_arg1istypedarray);
   GotoIf(IsJSReceiver(arg1_heap_object), &if_arg1isreceiver);
@@ -701,7 +699,7 @@ TF_BUILTIN(CreateTypedArray, TypedArrayBuiltinsAssembler) {
   // https://tc39.github.io/ecma262/#sec-typedarray-typedarray
   BIND(&if_arg1istypedarray);
   {
-    TNode<JSTypedArray> typed_array = CAST(arg1_heap_object);
+    TobiNode<JSTypedArray> typed_array = CAST(arg1_heap_object);
     ConstructByTypedArray(context, result, typed_array, element_size);
     Goto(&return_result);
   }
@@ -711,7 +709,7 @@ TF_BUILTIN(CreateTypedArray, TypedArrayBuiltinsAssembler) {
   {
     Label if_iteratorundefined(this), if_iteratornotcallable(this);
     // Get iterator symbol
-    TNode<Object> iteratorFn = CAST(GetMethod(
+    TobiNode<Object> iteratorFn = CAST(GetMethod(
         context, arg1_heap_object, isolate()->factory()->iterator_symbol(),
         &if_iteratorundefined));
     GotoIf(TaggedIsSmi(iteratorFn), &if_iteratornotcallable);
@@ -723,11 +721,11 @@ TF_BUILTIN(CreateTypedArray, TypedArrayBuiltinsAssembler) {
 
     BIND(&if_iteratorundefined);
     {
-      TNode<HeapObject> array_like = arg1_heap_object;
-      TNode<Object> initial_length =
+      TobiNode<HeapObject> array_like = arg1_heap_object;
+      TobiNode<Object> initial_length =
           GetProperty(context, arg1, LengthStringConstant());
 
-      TNode<JSFunction> default_constructor = CAST(LoadContextElement(
+      TobiNode<JSFunction> default_constructor = CAST(LoadContextElement(
           LoadNativeContext(context), Context::ARRAY_BUFFER_FUN_INDEX));
       ConstructByArrayLike(context, result, array_like, initial_length,
                            element_size, default_constructor);
@@ -758,9 +756,9 @@ TF_BUILTIN(TypedArrayConstructorLazyDeoptContinuation,
 
 // ES #sec-typedarray-constructors
 TF_BUILTIN(TypedArrayConstructor, TypedArrayBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<JSFunction> target = CAST(Parameter(Descriptor::kJSTarget));
-  TNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<JSFunction> target = CAST(Parameter(Descriptor::kJSTarget));
+  TobiNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
   Node* argc =
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
   CodeStubArguments args(this, argc);
@@ -780,7 +778,7 @@ TF_BUILTIN(TypedArrayConstructor, TypedArrayBuiltinsAssembler) {
 
   BIND(&throwtypeerror);
   {
-    TNode<String> name =
+    TobiNode<String> name =
         CAST(CallRuntime(Runtime::kGetFunctionName, context, target));
     ThrowTypeError(context, MessageTemplate::kConstructorNotFunction, name);
   }
@@ -842,20 +840,20 @@ TF_BUILTIN(TypedArrayPrototypeLength, TypedArrayBuiltinsAssembler) {
                                     JSTypedArray::kLengthOffset);
 }
 
-TNode<Word32T> TypedArrayBuiltinsAssembler::IsUint8ElementsKind(
-    TNode<Word32T> kind) {
+TobiNode<Word32T> TypedArrayBuiltinsAssembler::IsUint8ElementsKind(
+    TobiNode<Word32T> kind) {
   return Word32Or(Word32Equal(kind, Int32Constant(UINT8_ELEMENTS)),
                   Word32Equal(kind, Int32Constant(UINT8_CLAMPED_ELEMENTS)));
 }
 
-TNode<Word32T> TypedArrayBuiltinsAssembler::IsBigInt64ElementsKind(
-    TNode<Word32T> kind) {
+TobiNode<Word32T> TypedArrayBuiltinsAssembler::IsBigInt64ElementsKind(
+    TobiNode<Word32T> kind) {
   return Word32Or(Word32Equal(kind, Int32Constant(BIGINT64_ELEMENTS)),
                   Word32Equal(kind, Int32Constant(BIGUINT64_ELEMENTS)));
 }
 
-TNode<IntPtrT> TypedArrayBuiltinsAssembler::GetTypedArrayElementSize(
-    TNode<Word32T> elements_kind) {
+TobiNode<IntPtrT> TypedArrayBuiltinsAssembler::GetTypedArrayElementSize(
+    TobiNode<Word32T> elements_kind) {
   TVARIABLE(IntPtrT, element_size);
 
   DispatchTypedArrayByElementsKind(
@@ -867,10 +865,10 @@ TNode<IntPtrT> TypedArrayBuiltinsAssembler::GetTypedArrayElementSize(
   return element_size.value();
 }
 
-TNode<Object> TypedArrayBuiltinsAssembler::GetDefaultConstructor(
-    TNode<Context> context, TNode<JSTypedArray> exemplar) {
+TobiNode<Object> TypedArrayBuiltinsAssembler::GetDefaultConstructor(
+    TobiNode<Context> context, TobiNode<JSTypedArray> exemplar) {
   TVARIABLE(IntPtrT, context_slot);
-  TNode<Word32T> elements_kind = LoadElementsKind(exemplar);
+  TobiNode<Word32T> elements_kind = LoadElementsKind(exemplar);
 
   DispatchTypedArrayByElementsKind(
       elements_kind,
@@ -881,14 +879,15 @@ TNode<Object> TypedArrayBuiltinsAssembler::GetDefaultConstructor(
   return LoadContextElement(LoadNativeContext(context), context_slot.value());
 }
 
-TNode<Object> TypedArrayBuiltinsAssembler::TypedArraySpeciesConstructor(
-    TNode<Context> context, TNode<JSTypedArray> exemplar) {
+TobiNode<Object> TypedArrayBuiltinsAssembler::TypedArraySpeciesConstructor(
+    TobiNode<Context> context, TobiNode<JSTypedArray> exemplar) {
   TVARIABLE(Object, var_constructor);
   Label slow(this), done(this);
 
   // Let defaultConstructor be the intrinsic object listed in column one of
   // Table 52 for exemplar.[[TypedArrayName]].
-  TNode<Object> default_constructor = GetDefaultConstructor(context, exemplar);
+  TobiNode<Object> default_constructor =
+      GetDefaultConstructor(context, exemplar);
 
   var_constructor = default_constructor;
   Node* map = LoadMap(exemplar);
@@ -903,15 +902,16 @@ TNode<Object> TypedArrayBuiltinsAssembler::TypedArraySpeciesConstructor(
   return var_constructor.value();
 }
 
-TNode<JSTypedArray> TypedArrayBuiltinsAssembler::SpeciesCreateByArrayBuffer(
-    TNode<Context> context, TNode<JSTypedArray> exemplar,
-    TNode<JSArrayBuffer> buffer, TNode<Number> byte_offset, TNode<Smi> len,
-    const char* method_name) {
+TobiNode<JSTypedArray> TypedArrayBuiltinsAssembler::SpeciesCreateByArrayBuffer(
+    TobiNode<Context> context, TobiNode<JSTypedArray> exemplar,
+    TobiNode<JSArrayBuffer> buffer, TobiNode<Number> byte_offset,
+    TobiNode<Smi> len, const char* method_name) {
   // Let constructor be ? SpeciesConstructor(exemplar, defaultConstructor).
-  TNode<Object> constructor = TypedArraySpeciesConstructor(context, exemplar);
+  TobiNode<Object> constructor =
+      TypedArraySpeciesConstructor(context, exemplar);
 
   // Let newTypedArray be ? Construct(constructor, argumentList).
-  TNode<Object> new_object =
+  TobiNode<Object> new_object =
       CAST(ConstructJS(CodeFactory::Construct(isolate()), context, constructor,
                        buffer, byte_offset, len));
 
@@ -919,32 +919,32 @@ TNode<JSTypedArray> TypedArrayBuiltinsAssembler::SpeciesCreateByArrayBuffer(
   return ValidateTypedArray(context, new_object, method_name);
 }
 
-TNode<JSTypedArray> TypedArrayBuiltinsAssembler::SpeciesCreateByLength(
-    TNode<Context> context, TNode<JSTypedArray> exemplar, TNode<Smi> len,
-    const char* method_name) {
+TobiNode<JSTypedArray> TypedArrayBuiltinsAssembler::SpeciesCreateByLength(
+    TobiNode<Context> context, TobiNode<JSTypedArray> exemplar,
+    TobiNode<Smi> len, const char* method_name) {
   CSA_ASSERT(this, TaggedIsPositiveSmi(len));
 
   // Let constructor be ? SpeciesConstructor(exemplar, defaultConstructor).
-  TNode<HeapObject> constructor =
+  TobiNode<HeapObject> constructor =
       CAST(TypedArraySpeciesConstructor(context, exemplar));
   return CreateByLength(context, constructor, len, method_name);
 }
 
-TNode<JSTypedArray> TypedArrayBuiltinsAssembler::CreateByLength(
-    TNode<Context> context, TNode<Object> constructor, TNode<Smi> len,
+TobiNode<JSTypedArray> TypedArrayBuiltinsAssembler::CreateByLength(
+    TobiNode<Context> context, TobiNode<Object> constructor, TobiNode<Smi> len,
     const char* method_name) {
   // Let newTypedArray be ? Construct(constructor, argumentList).
-  TNode<Object> new_object = CAST(ConstructJS(CodeFactory::Construct(isolate()),
-                                              context, constructor, len));
+  TobiNode<Object> new_object = CAST(ConstructJS(
+      CodeFactory::Construct(isolate()), context, constructor, len));
 
   // Perform ? ValidateTypedArray(newTypedArray).
-  TNode<JSTypedArray> new_typed_array =
+  TobiNode<JSTypedArray> new_typed_array =
       ValidateTypedArray(context, new_object, method_name);
 
   // If newTypedArray.[[ArrayLength]] < argumentList[0], throw a TypeError
   // exception.
   Label if_length_is_not_short(this);
-  TNode<Smi> new_length = LoadTypedArrayLength(new_typed_array);
+  TobiNode<Smi> new_length = LoadTypedArrayLength(new_typed_array);
   GotoIfNot(SmiLessThan(new_length, len), &if_length_is_not_short);
   ThrowTypeError(context, MessageTemplate::kTypedArrayTooShort);
 
@@ -952,14 +952,14 @@ TNode<JSTypedArray> TypedArrayBuiltinsAssembler::CreateByLength(
   return new_typed_array;
 }
 
-TNode<JSArrayBuffer> TypedArrayBuiltinsAssembler::GetBuffer(
-    TNode<Context> context, TNode<JSTypedArray> array) {
+TobiNode<JSArrayBuffer> TypedArrayBuiltinsAssembler::GetBuffer(
+    TobiNode<Context> context, TobiNode<JSTypedArray> array) {
   Label call_runtime(this), done(this);
   TVARIABLE(Object, var_result);
 
-  TNode<Object> buffer = LoadObjectField(array, JSTypedArray::kBufferOffset);
+  TobiNode<Object> buffer = LoadObjectField(array, JSTypedArray::kBufferOffset);
   GotoIf(IsDetachedBuffer(buffer), &call_runtime);
-  TNode<UintPtrT> backing_store = LoadObjectField<UintPtrT>(
+  TobiNode<UintPtrT> backing_store = LoadObjectField<UintPtrT>(
       CAST(buffer), JSArrayBuffer::kBackingStoreOffset);
   GotoIf(WordEqual(backing_store, IntPtrConstant(0)), &call_runtime);
   var_result = buffer;
@@ -975,15 +975,15 @@ TNode<JSArrayBuffer> TypedArrayBuiltinsAssembler::GetBuffer(
   return CAST(var_result.value());
 }
 
-TNode<JSTypedArray> TypedArrayBuiltinsAssembler::ValidateTypedArray(
-    TNode<Context> context, TNode<Object> obj, const char* method_name) {
+TobiNode<JSTypedArray> TypedArrayBuiltinsAssembler::ValidateTypedArray(
+    TobiNode<Context> context, TobiNode<Object> obj, const char* method_name) {
   Label validation_done(this);
 
   // If it is not a typed array, throw
   ThrowIfNotInstanceType(context, obj, JS_TYPED_ARRAY_TYPE, method_name);
 
   // If the typed array's buffer is detached, throw
-  TNode<Object> buffer =
+  TobiNode<Object> buffer =
       LoadObjectField(CAST(obj), JSTypedArray::kBufferOffset);
   GotoIfNot(IsDetachedBuffer(buffer), &validation_done);
   ThrowTypeError(context, MessageTemplate::kDetachedOperation, method_name);
@@ -993,9 +993,9 @@ TNode<JSTypedArray> TypedArrayBuiltinsAssembler::ValidateTypedArray(
 }
 
 void TypedArrayBuiltinsAssembler::SetTypedArraySource(
-    TNode<Context> context, TNode<JSTypedArray> source,
-    TNode<JSTypedArray> target, TNode<IntPtrT> offset, Label* call_runtime,
-    Label* if_source_too_large) {
+    TobiNode<Context> context, TobiNode<JSTypedArray> source,
+    TobiNode<JSTypedArray> target, TobiNode<IntPtrT> offset,
+    Label* call_runtime, Label* if_source_too_large) {
   CSA_ASSERT(this, Word32BinaryNot(IsDetachedBuffer(
                        LoadObjectField(source, JSTypedArray::kBufferOffset))));
   CSA_ASSERT(this, Word32BinaryNot(IsDetachedBuffer(
@@ -1006,28 +1006,31 @@ void TypedArrayBuiltinsAssembler::SetTypedArraySource(
 
   // Check for possible range errors.
 
-  TNode<IntPtrT> source_length = SmiUntag(LoadTypedArrayLength(source));
-  TNode<IntPtrT> target_length = SmiUntag(LoadTypedArrayLength(target));
-  TNode<IntPtrT> required_target_length = IntPtrAdd(source_length, offset);
+  TobiNode<IntPtrT> source_length = SmiUntag(LoadTypedArrayLength(source));
+  TobiNode<IntPtrT> target_length = SmiUntag(LoadTypedArrayLength(target));
+  TobiNode<IntPtrT> required_target_length = IntPtrAdd(source_length, offset);
 
   GotoIf(IntPtrGreaterThan(required_target_length, target_length),
          if_source_too_large);
 
   // Grab pointers and byte lengths we need later on.
 
-  TNode<IntPtrT> target_data_ptr = UncheckedCast<IntPtrT>(LoadDataPtr(target));
-  TNode<IntPtrT> source_data_ptr = UncheckedCast<IntPtrT>(LoadDataPtr(source));
+  TobiNode<IntPtrT> target_data_ptr =
+      UncheckedCast<IntPtrT>(LoadDataPtr(target));
+  TobiNode<IntPtrT> source_data_ptr =
+      UncheckedCast<IntPtrT>(LoadDataPtr(source));
 
-  TNode<Word32T> source_el_kind = LoadElementsKind(source);
-  TNode<Word32T> target_el_kind = LoadElementsKind(target);
+  TobiNode<Word32T> source_el_kind = LoadElementsKind(source);
+  TobiNode<Word32T> target_el_kind = LoadElementsKind(target);
 
-  TNode<IntPtrT> source_el_size = GetTypedArrayElementSize(source_el_kind);
-  TNode<IntPtrT> target_el_size = GetTypedArrayElementSize(target_el_kind);
+  TobiNode<IntPtrT> source_el_size = GetTypedArrayElementSize(source_el_kind);
+  TobiNode<IntPtrT> target_el_size = GetTypedArrayElementSize(target_el_kind);
 
   // A note on byte lengths: both source- and target byte lengths must be valid,
   // i.e. it must be possible to allocate an array of the given length. That
   // means we're safe from overflows in the following multiplication.
-  TNode<IntPtrT> source_byte_length = IntPtrMul(source_length, source_el_size);
+  TobiNode<IntPtrT> source_byte_length =
+      IntPtrMul(source_length, source_el_size);
   CSA_ASSERT(this,
              UintPtrGreaterThanOrEqual(source_byte_length, IntPtrConstant(0)));
 
@@ -1041,7 +1044,7 @@ void TypedArrayBuiltinsAssembler::SetTypedArraySource(
 
   BIND(&call_memmove);
   {
-    TNode<IntPtrT> target_start =
+    TobiNode<IntPtrT> target_start =
         IntPtrAdd(target_data_ptr, IntPtrMul(offset, target_el_size));
     CallCMemmove(target_start, source_data_ptr, source_byte_length);
     Goto(&out);
@@ -1057,7 +1060,7 @@ void TypedArrayBuiltinsAssembler::SetTypedArraySource(
                           IsBigInt64ElementsKind(target_el_kind)),
            &exception);
 
-    TNode<IntPtrT> source_length = SmiUntag(LoadTypedArrayLength(source));
+    TobiNode<IntPtrT> source_length = SmiUntag(LoadTypedArrayLength(source));
     CallCCopyTypedArrayElementsToTypedArray(source, target, source_length,
                                             offset);
     Goto(&out);
@@ -1070,15 +1073,16 @@ void TypedArrayBuiltinsAssembler::SetTypedArraySource(
 }
 
 void TypedArrayBuiltinsAssembler::SetJSArraySource(
-    TNode<Context> context, TNode<JSArray> source, TNode<JSTypedArray> target,
-    TNode<IntPtrT> offset, Label* call_runtime, Label* if_source_too_large) {
+    TobiNode<Context> context, TobiNode<JSArray> source,
+    TobiNode<JSTypedArray> target, TobiNode<IntPtrT> offset,
+    Label* call_runtime, Label* if_source_too_large) {
   CSA_ASSERT(this, IsFastJSArray(source, context));
   CSA_ASSERT(this, IntPtrGreaterThanOrEqual(offset, IntPtrConstant(0)));
   CSA_ASSERT(this,
              IntPtrLessThanOrEqual(offset, IntPtrConstant(Smi::kMaxValue)));
 
-  TNode<IntPtrT> source_length = SmiUntag(LoadFastJSArrayLength(source));
-  TNode<IntPtrT> target_length = SmiUntag(LoadTypedArrayLength(target));
+  TobiNode<IntPtrT> source_length = SmiUntag(LoadFastJSArrayLength(source));
+  TobiNode<IntPtrT> target_length = SmiUntag(LoadTypedArrayLength(target));
 
   // Maybe out of bounds?
   GotoIf(IntPtrGreaterThan(IntPtrAdd(source_length, offset), target_length),
@@ -1100,7 +1104,7 @@ void TypedArrayBuiltinsAssembler::SetJSArraySource(
     };
     STATIC_ASSERT(arraysize(values) == arraysize(labels));
 
-    TNode<Int32T> source_elements_kind = LoadElementsKind(source);
+    TobiNode<Int32T> source_elements_kind = LoadElementsKind(source);
     Switch(source_elements_kind, call_runtime, values, labels,
            arraysize(values));
   }
@@ -1113,10 +1117,10 @@ void TypedArrayBuiltinsAssembler::SetJSArraySource(
   BIND(&out);
 }
 
-void TypedArrayBuiltinsAssembler::CallCMemmove(TNode<IntPtrT> dest_ptr,
-                                               TNode<IntPtrT> src_ptr,
-                                               TNode<IntPtrT> byte_length) {
-  TNode<ExternalReference> memmove =
+void TypedArrayBuiltinsAssembler::CallCMemmove(TobiNode<IntPtrT> dest_ptr,
+                                               TobiNode<IntPtrT> src_ptr,
+                                               TobiNode<IntPtrT> byte_length) {
+  TobiNode<ExternalReference> memmove =
       ExternalConstant(ExternalReference::libc_memmove_function());
   CallCFunction3(MachineType::AnyTagged(), MachineType::Pointer(),
                  MachineType::Pointer(), MachineType::UintPtr(), memmove,
@@ -1124,13 +1128,12 @@ void TypedArrayBuiltinsAssembler::CallCMemmove(TNode<IntPtrT> dest_ptr,
 }
 
 void TypedArrayBuiltinsAssembler::
-    CallCCopyFastNumberJSArrayElementsToTypedArray(TNode<Context> context,
-                                                   TNode<JSArray> source,
-                                                   TNode<JSTypedArray> dest,
-                                                   TNode<IntPtrT> source_length,
-                                                   TNode<IntPtrT> offset) {
+    CallCCopyFastNumberJSArrayElementsToTypedArray(
+        TobiNode<Context> context, TobiNode<JSArray> source,
+        TobiNode<JSTypedArray> dest, TobiNode<IntPtrT> source_length,
+        TobiNode<IntPtrT> offset) {
   CSA_ASSERT(this, Word32Not(IsBigInt64ElementsKind(LoadElementsKind(dest))));
-  TNode<ExternalReference> f = ExternalConstant(
+  TobiNode<ExternalReference> f = ExternalConstant(
       ExternalReference::copy_fast_number_jsarray_elements_to_typed_array());
   CallCFunction5(MachineType::AnyTagged(), MachineType::AnyTagged(),
                  MachineType::AnyTagged(), MachineType::AnyTagged(),
@@ -1139,9 +1142,9 @@ void TypedArrayBuiltinsAssembler::
 }
 
 void TypedArrayBuiltinsAssembler::CallCCopyTypedArrayElementsToTypedArray(
-    TNode<JSTypedArray> source, TNode<JSTypedArray> dest,
-    TNode<IntPtrT> source_length, TNode<IntPtrT> offset) {
-  TNode<ExternalReference> f = ExternalConstant(
+    TobiNode<JSTypedArray> source, TobiNode<JSTypedArray> dest,
+    TobiNode<IntPtrT> source_length, TobiNode<IntPtrT> offset) {
+  TobiNode<ExternalReference> f = ExternalConstant(
       ExternalReference::copy_typed_array_elements_to_typed_array());
   CallCFunction4(MachineType::AnyTagged(), MachineType::AnyTagged(),
                  MachineType::AnyTagged(), MachineType::UintPtr(),
@@ -1150,9 +1153,9 @@ void TypedArrayBuiltinsAssembler::CallCCopyTypedArrayElementsToTypedArray(
 }
 
 void TypedArrayBuiltinsAssembler::CallCCopyTypedArrayElementsSlice(
-    TNode<JSTypedArray> source, TNode<JSTypedArray> dest, TNode<IntPtrT> start,
-    TNode<IntPtrT> end) {
-  TNode<ExternalReference> f =
+    TobiNode<JSTypedArray> source, TobiNode<JSTypedArray> dest,
+    TobiNode<IntPtrT> start, TobiNode<IntPtrT> end) {
+  TobiNode<ExternalReference> f =
       ExternalConstant(ExternalReference::copy_typed_array_elements_slice());
   CallCFunction4(MachineType::AnyTagged(), MachineType::AnyTagged(),
                  MachineType::AnyTagged(), MachineType::UintPtr(),
@@ -1160,7 +1163,8 @@ void TypedArrayBuiltinsAssembler::CallCCopyTypedArrayElementsSlice(
 }
 
 void TypedArrayBuiltinsAssembler::DispatchTypedArrayByElementsKind(
-    TNode<Word32T> elements_kind, const TypedArraySwitchCase& case_function) {
+    TobiNode<Word32T> elements_kind,
+    const TypedArraySwitchCase& case_function) {
   Label next(this), if_unknown_type(this, Label::kDeferred);
 
   int32_t elements_kinds[] = {
@@ -1201,7 +1205,7 @@ void TypedArrayBuiltinsAssembler::DispatchTypedArrayByElementsKind(
 
 // ES #sec-get-%typedarray%.prototype.set
 TF_BUILTIN(TypedArrayPrototypeSet, TypedArrayBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
   CodeStubArguments args(
       this,
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount)));
@@ -1213,13 +1217,13 @@ TF_BUILTIN(TypedArrayPrototypeSet, TypedArrayBuiltinsAssembler) {
       if_receiver_is_not_typedarray(this, Label::kDeferred);
 
   // Check the receiver is a typed array.
-  TNode<Object> receiver = args.GetReceiver();
+  TobiNode<Object> receiver = args.GetReceiver();
   GotoIf(TaggedIsSmi(receiver), &if_receiver_is_not_typedarray);
   GotoIfNot(IsJSTypedArray(CAST(receiver)), &if_receiver_is_not_typedarray);
 
   // Normalize offset argument (using ToInteger) and handle heap number cases.
-  TNode<Object> offset = args.GetOptionalArgumentValue(1, SmiConstant(0));
-  TNode<Number> offset_num =
+  TobiNode<Object> offset = args.GetOptionalArgumentValue(1, SmiConstant(0));
+  TobiNode<Number> offset_num =
       ToInteger_Inline(context, offset, kTruncateMinusZero);
 
   // Since ToInteger always returns a Smi if the given value is within Smi
@@ -1230,16 +1234,16 @@ TF_BUILTIN(TypedArrayPrototypeSet, TypedArrayBuiltinsAssembler) {
   // to check for detached buffers and call the observable ToObject/ToLength
   // operations first.
   GotoIfNot(TaggedIsPositiveSmi(offset_num), &if_offset_is_out_of_bounds);
-  TNode<Smi> offset_smi = CAST(offset_num);
+  TobiNode<Smi> offset_smi = CAST(offset_num);
 
   // Check the receiver is not neutered.
-  TNode<Object> receiver_buffer =
+  TobiNode<Object> receiver_buffer =
       LoadObjectField(CAST(receiver), JSTypedArray::kBufferOffset);
   GotoIf(IsDetachedBuffer(receiver_buffer), &if_typed_array_is_neutered);
 
   // Check the source argument is valid and whether a fast path can be taken.
   Label call_runtime(this);
-  TNode<Object> source = args.GetOptionalArgumentValue(0);
+  TobiNode<Object> source = args.GetOptionalArgumentValue(0);
   GotoIf(TaggedIsSmi(source), &call_runtime);
   GotoIf(IsJSTypedArray(CAST(source)), &if_source_is_typed_array);
   BranchIfFastJSArray(source, context, &if_source_is_fast_jsarray,
@@ -1249,7 +1253,7 @@ TF_BUILTIN(TypedArrayPrototypeSet, TypedArrayBuiltinsAssembler) {
   BIND(&if_source_is_typed_array);
   {
     // Check the source argument is not neutered.
-    TNode<Object> source_buffer =
+    TobiNode<Object> source_buffer =
         LoadObjectField(CAST(source), JSTypedArray::kBufferOffset);
     GotoIf(IsDetachedBuffer(source_buffer), &if_typed_array_is_neutered);
 
@@ -1292,27 +1296,27 @@ TF_BUILTIN(TypedArrayPrototypeSlice, TypedArrayBuiltinsAssembler) {
       if_typed_array_is_neutered(this, Label::kDeferred),
       if_bigint_mixed_types(this, Label::kDeferred);
 
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
   CodeStubArguments args(
       this,
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount)));
 
-  TNode<Object> receiver = args.GetReceiver();
-  TNode<JSTypedArray> source =
+  TobiNode<Object> receiver = args.GetReceiver();
+  TobiNode<JSTypedArray> source =
       ValidateTypedArray(context, receiver, method_name);
 
-  TNode<Smi> source_length = LoadTypedArrayLength(source);
+  TobiNode<Smi> source_length = LoadTypedArrayLength(source);
 
   // Convert start offset argument to integer, and calculate relative offset.
-  TNode<Object> start = args.GetOptionalArgumentValue(0, SmiConstant(0));
-  TNode<Smi> start_index =
+  TobiNode<Object> start = args.GetOptionalArgumentValue(0, SmiConstant(0));
+  TobiNode<Smi> start_index =
       SmiTag(ConvertToRelativeIndex(context, start, SmiUntag(source_length)));
 
   // Convert end offset argument to integer, and calculate relative offset.
   // If end offset is not given or undefined is given, set source_length to
   // "end_index".
-  TNode<Object> end = args.GetOptionalArgumentValue(1, UndefinedConstant());
-  TNode<Smi> end_index =
+  TobiNode<Object> end = args.GetOptionalArgumentValue(1, UndefinedConstant());
+  TobiNode<Smi> end_index =
       Select<Smi>(IsUndefined(end), [=] { return source_length; },
                   [=] {
                     return SmiTag(ConvertToRelativeIndex(
@@ -1320,8 +1324,8 @@ TF_BUILTIN(TypedArrayPrototypeSlice, TypedArrayBuiltinsAssembler) {
                   });
 
   // Create a result array by invoking TypedArraySpeciesCreate.
-  TNode<Smi> count = SmiMax(SmiSub(end_index, start_index), SmiConstant(0));
-  TNode<JSTypedArray> result_array =
+  TobiNode<Smi> count = SmiMax(SmiSub(end_index, start_index), SmiConstant(0));
+  TobiNode<JSTypedArray> result_array =
       SpeciesCreateByLength(context, source, count, method_name);
 
   // If count is zero, return early.
@@ -1333,7 +1337,7 @@ TF_BUILTIN(TypedArrayPrototypeSlice, TypedArrayBuiltinsAssembler) {
   // result array is neutered or not since TypedArraySpeciesCreate checked it.
   CSA_ASSERT(this, Word32BinaryNot(IsDetachedBuffer(LoadObjectField(
                        result_array, JSTypedArray::kBufferOffset))));
-  TNode<Object> receiver_buffer =
+  TobiNode<Object> receiver_buffer =
       LoadObjectField(CAST(receiver), JSTypedArray::kBufferOffset);
   GotoIf(IsDetachedBuffer(receiver_buffer), &if_typed_array_is_neutered);
 
@@ -1341,11 +1345,11 @@ TF_BUILTIN(TypedArrayPrototypeSlice, TypedArrayBuiltinsAssembler) {
   // buffer with the source because of custom species constructor.
   // If the types of source and result array are the same and they are not
   // sharing the same buffer, use memmove.
-  TNode<Word32T> source_el_kind = LoadElementsKind(source);
-  TNode<Word32T> target_el_kind = LoadElementsKind(result_array);
+  TobiNode<Word32T> source_el_kind = LoadElementsKind(source);
+  TobiNode<Word32T> target_el_kind = LoadElementsKind(result_array);
   GotoIfNot(Word32Equal(source_el_kind, target_el_kind), &call_c);
 
-  TNode<Object> target_buffer =
+  TobiNode<Object> target_buffer =
       LoadObjectField(result_array, JSTypedArray::kBufferOffset);
   Branch(WordEqual(receiver_buffer, target_buffer), &call_c, &call_memmove);
 
@@ -1353,30 +1357,31 @@ TF_BUILTIN(TypedArrayPrototypeSlice, TypedArrayBuiltinsAssembler) {
   {
     GotoIfForceSlowPath(&call_c);
 
-    TNode<IntPtrT> target_data_ptr =
+    TobiNode<IntPtrT> target_data_ptr =
         UncheckedCast<IntPtrT>(LoadDataPtr(result_array));
-    TNode<IntPtrT> source_data_ptr =
+    TobiNode<IntPtrT> source_data_ptr =
         UncheckedCast<IntPtrT>(LoadDataPtr(source));
 
-    TNode<IntPtrT> source_el_size = GetTypedArrayElementSize(source_el_kind);
-    TNode<IntPtrT> source_start_bytes =
+    TobiNode<IntPtrT> source_el_size = GetTypedArrayElementSize(source_el_kind);
+    TobiNode<IntPtrT> source_start_bytes =
         IntPtrMul(SmiToIntPtr(start_index), source_el_size);
-    TNode<IntPtrT> source_start =
+    TobiNode<IntPtrT> source_start =
         IntPtrAdd(source_data_ptr, source_start_bytes);
 
-    TNode<IntPtrT> count_bytes = IntPtrMul(SmiToIntPtr(count), source_el_size);
+    TobiNode<IntPtrT> count_bytes =
+        IntPtrMul(SmiToIntPtr(count), source_el_size);
 
 #ifdef DEBUG
     Label done(this), to_intptr_failed(this, Label::kDeferred);
-    TNode<IntPtrT> target_byte_length = TryToIntptr(
+    TobiNode<IntPtrT> target_byte_length = TryToIntptr(
         LoadObjectField<Number>(result_array, JSTypedArray::kByteLengthOffset),
         &to_intptr_failed);
     CSA_ASSERT(this, IntPtrLessThanOrEqual(count_bytes, target_byte_length));
 
-    TNode<IntPtrT> source_byte_length = TryToIntptr(
+    TobiNode<IntPtrT> source_byte_length = TryToIntptr(
         LoadObjectField<Number>(source, JSTypedArray::kByteLengthOffset),
         &to_intptr_failed);
-    TNode<IntPtrT> source_size_in_bytes =
+    TobiNode<IntPtrT> source_size_in_bytes =
         IntPtrSub(source_byte_length, source_start_bytes);
     CSA_ASSERT(this, IntPtrLessThanOrEqual(count_bytes, source_size_in_bytes));
     Goto(&done);
@@ -1417,7 +1422,7 @@ TF_BUILTIN(TypedArrayPrototypeSubArray, TypedArrayBuiltinsAssembler) {
   TVARIABLE(Smi, var_begin);
   TVARIABLE(Smi, var_end);
 
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
   CodeStubArguments args(
       this,
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount)));
@@ -1425,24 +1430,24 @@ TF_BUILTIN(TypedArrayPrototypeSubArray, TypedArrayBuiltinsAssembler) {
   // 1. Let O be the this value.
   // 3. If O does not have a [[TypedArrayName]] internal slot, throw a TypeError
   // exception.
-  TNode<Object> receiver = args.GetReceiver();
+  TobiNode<Object> receiver = args.GetReceiver();
   ThrowIfNotInstanceType(context, receiver, JS_TYPED_ARRAY_TYPE, method_name);
 
-  TNode<JSTypedArray> source = CAST(receiver);
+  TobiNode<JSTypedArray> source = CAST(receiver);
 
   // 5. Let buffer be O.[[ViewedArrayBuffer]].
-  TNode<JSArrayBuffer> buffer = GetBuffer(context, source);
+  TobiNode<JSArrayBuffer> buffer = GetBuffer(context, source);
   // 6. Let srcLength be O.[[ArrayLength]].
-  TNode<Smi> source_length = LoadTypedArrayLength(source);
+  TobiNode<Smi> source_length = LoadTypedArrayLength(source);
 
   // 7. Let relativeBegin be ? ToInteger(begin).
   // 8. If relativeBegin < 0, let beginIndex be max((srcLength + relativeBegin),
   // 0); else let beginIndex be min(relativeBegin, srcLength).
-  TNode<Object> begin = args.GetOptionalArgumentValue(0, SmiConstant(0));
+  TobiNode<Object> begin = args.GetOptionalArgumentValue(0, SmiConstant(0));
   var_begin =
       SmiTag(ConvertToRelativeIndex(context, begin, SmiUntag(source_length)));
 
-  TNode<Object> end = args.GetOptionalArgumentValue(1, UndefinedConstant());
+  TobiNode<Object> end = args.GetOptionalArgumentValue(1, UndefinedConstant());
   // 9. If end is undefined, let relativeEnd be srcLength;
   var_end = source_length;
   GotoIf(IsUndefined(end), &offset_done);
@@ -1457,22 +1462,23 @@ TF_BUILTIN(TypedArrayPrototypeSubArray, TypedArrayBuiltinsAssembler) {
   BIND(&offset_done);
 
   // 11. Let newLength be max(endIndex - beginIndex, 0).
-  TNode<Smi> new_length =
+  TobiNode<Smi> new_length =
       SmiMax(SmiSub(var_end.value(), var_begin.value()), SmiConstant(0));
 
   // 12. Let constructorName be the String value of O.[[TypedArrayName]].
   // 13. Let elementSize be the Number value of the Element Size value specified
   // in Table 52 for constructorName.
-  TNode<Word32T> element_kind = LoadElementsKind(source);
-  TNode<IntPtrT> element_size = GetTypedArrayElementSize(element_kind);
+  TobiNode<Word32T> element_kind = LoadElementsKind(source);
+  TobiNode<IntPtrT> element_size = GetTypedArrayElementSize(element_kind);
 
   // 14. Let srcByteOffset be O.[[ByteOffset]].
-  TNode<Number> source_byte_offset =
+  TobiNode<Number> source_byte_offset =
       LoadObjectField<Number>(source, JSTypedArray::kByteOffsetOffset);
 
   // 15. Let beginByteOffset be srcByteOffset + beginIndex × elementSize.
-  TNode<Number> offset = SmiMul(var_begin.value(), SmiFromIntPtr(element_size));
-  TNode<Number> begin_byte_offset = NumberAdd(source_byte_offset, offset);
+  TobiNode<Number> offset =
+      SmiMul(var_begin.value(), SmiFromIntPtr(element_size));
+  TobiNode<Number> begin_byte_offset = NumberAdd(source_byte_offset, offset);
 
   // 16. Let argumentsList be « buffer, beginByteOffset, newLength ».
   // 17. Return ? TypedArraySpeciesCreate(O, argumentsList).
@@ -1524,15 +1530,15 @@ TF_BUILTIN(TypedArrayPrototypeToStringTag, TypedArrayBuiltinsAssembler) {
 }
 
 void TypedArrayBuiltinsAssembler::GenerateTypedArrayPrototypeIterationMethod(
-    TNode<Context> context, TNode<Object> receiver, const char* method_name,
-    IterationKind kind) {
+    TobiNode<Context> context, TobiNode<Object> receiver,
+    const char* method_name, IterationKind kind) {
   Label throw_bad_receiver(this, Label::kDeferred);
 
   GotoIf(TaggedIsSmi(receiver), &throw_bad_receiver);
   GotoIfNot(IsJSTypedArray(CAST(receiver)), &throw_bad_receiver);
 
   // Check if the {receiver}'s JSArrayBuffer was neutered.
-  TNode<JSArrayBuffer> receiver_buffer = LoadObjectField<JSArrayBuffer>(
+  TobiNode<JSArrayBuffer> receiver_buffer = LoadObjectField<JSArrayBuffer>(
       CAST(receiver), JSTypedArray::kBufferOffset);
   Label if_receiverisneutered(this, Label::kDeferred);
   GotoIf(IsDetachedBuffer(receiver_buffer), &if_receiverisneutered);
@@ -1548,8 +1554,8 @@ void TypedArrayBuiltinsAssembler::GenerateTypedArrayPrototypeIterationMethod(
 
 // ES #sec-%typedarray%.prototype.values
 TF_BUILTIN(TypedArrayPrototypeValues, TypedArrayBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
   GenerateTypedArrayPrototypeIterationMethod(context, receiver,
                                              "%TypedArray%.prototype.values()",
                                              IterationKind::kValues);
@@ -1557,8 +1563,8 @@ TF_BUILTIN(TypedArrayPrototypeValues, TypedArrayBuiltinsAssembler) {
 
 // ES #sec-%typedarray%.prototype.entries
 TF_BUILTIN(TypedArrayPrototypeEntries, TypedArrayBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
   GenerateTypedArrayPrototypeIterationMethod(context, receiver,
                                              "%TypedArray%.prototype.entries()",
                                              IterationKind::kEntries);
@@ -1566,18 +1572,18 @@ TF_BUILTIN(TypedArrayPrototypeEntries, TypedArrayBuiltinsAssembler) {
 
 // ES #sec-%typedarray%.prototype.keys
 TF_BUILTIN(TypedArrayPrototypeKeys, TypedArrayBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
   GenerateTypedArrayPrototypeIterationMethod(
       context, receiver, "%TypedArray%.prototype.keys()", IterationKind::kKeys);
 }
 
 // ES6 #sec-%typedarray%.of
 TF_BUILTIN(TypedArrayOf, TypedArrayBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   // 1. Let len be the actual number of arguments passed to this function.
-  TNode<IntPtrT> length = ChangeInt32ToIntPtr(
+  TobiNode<IntPtrT> length = ChangeInt32ToIntPtr(
       UncheckedCast<Int32T>(Parameter(Descriptor::kJSActualArgumentsCount)));
   // 2. Let items be the List of arguments passed to this function.
   CodeStubArguments args(this, length, nullptr, INTPTR_PARAMETERS,
@@ -1588,15 +1594,15 @@ TF_BUILTIN(TypedArrayOf, TypedArrayBuiltinsAssembler) {
 
   // 3. Let C be the this value.
   // 4. If IsConstructor(C) is false, throw a TypeError exception.
-  TNode<Object> receiver = args.GetReceiver();
+  TobiNode<Object> receiver = args.GetReceiver();
   GotoIf(TaggedIsSmi(receiver), &if_not_constructor);
   GotoIfNot(IsConstructor(CAST(receiver)), &if_not_constructor);
 
   // 5. Let newObj be ? TypedArrayCreate(C, len).
-  TNode<JSTypedArray> new_typed_array =
+  TobiNode<JSTypedArray> new_typed_array =
       CreateByLength(context, receiver, SmiTag(length), "%TypedArray%.of");
 
-  TNode<Word32T> elements_kind = LoadElementsKind(new_typed_array);
+  TobiNode<Word32T> elements_kind = LoadElementsKind(new_typed_array);
 
   // 6. Let k be 0.
   // 7. Repeat, while k < len
@@ -1607,13 +1613,13 @@ TF_BUILTIN(TypedArrayOf, TypedArrayBuiltinsAssembler) {
   DispatchTypedArrayByElementsKind(
       elements_kind,
       [&](ElementsKind kind, int size, int typed_array_fun_index) {
-        TNode<FixedTypedArrayBase> elements =
+        TobiNode<FixedTypedArrayBase> elements =
             CAST(LoadElements(new_typed_array));
         BuildFastLoop(
             IntPtrConstant(0), length,
             [&](Node* index) {
-              TNode<Object> item = args.AtIndex(index, INTPTR_PARAMETERS);
-              TNode<IntPtrT> intptr_index = UncheckedCast<IntPtrT>(index);
+              TobiNode<Object> item = args.AtIndex(index, INTPTR_PARAMETERS);
+              TobiNode<IntPtrT> intptr_index = UncheckedCast<IntPtrT>(index);
               if (kind == BIGINT64_ELEMENTS || kind == BIGUINT64_ELEMENTS) {
                 EmitBigTypedArrayElementStore(new_typed_array, elements,
                                               intptr_index, item, context,
@@ -1630,7 +1636,7 @@ TF_BUILTIN(TypedArrayOf, TypedArrayBuiltinsAssembler) {
 
                 // GC may move backing store in ToNumber, thus load backing
                 // store everytime in this loop.
-                TNode<RawPtrT> backing_store =
+                TobiNode<RawPtrT> backing_store =
                     LoadFixedTypedArrayBackingStore(elements);
                 StoreElement(backing_store, kind, index, value,
                              INTPTR_PARAMETERS);
@@ -1651,8 +1657,8 @@ TF_BUILTIN(TypedArrayOf, TypedArrayBuiltinsAssembler) {
 }
 
 void TypedArrayBuiltinsAssembler::IterableToListSlowPath(
-    TNode<Context> context, TNode<Object> iterable, TNode<Object> iterator_fn,
-    Variable* created_list) {
+    TobiNode<Context> context, TobiNode<Object> iterable,
+    TobiNode<Object> iterator_fn, Variable* created_list) {
   IteratorBuiltinsAssembler iterator_assembler(state());
 
   // 1. Let iteratorRecord be ? GetIterator(items, method).
@@ -1671,11 +1677,11 @@ void TypedArrayBuiltinsAssembler::IterableToListSlowPath(
   BIND(&loop_start);
   {
     //  a. Set next to ? IteratorStep(iteratorRecord).
-    TNode<Object> next = CAST(
+    TobiNode<Object> next = CAST(
         iterator_assembler.IteratorStep(context, iterator_record, &loop_end));
     //  b. If next is not false, then
     //   i. Let nextValue be ? IteratorValue(next).
-    TNode<Object> next_value =
+    TobiNode<Object> next_value =
         CAST(iterator_assembler.IteratorValue(context, next));
     //   ii. Append nextValue to the end of the List values.
     values.Push(next_value);
@@ -1684,16 +1690,16 @@ void TypedArrayBuiltinsAssembler::IterableToListSlowPath(
   BIND(&loop_end);
 
   // 5. Return values.
-  TNode<JSArray> js_array_values = values.ToJSArray(context);
+  TobiNode<JSArray> js_array_values = values.ToJSArray(context);
   created_list->Bind(js_array_values);
 }
 
 // This builtin always returns a new JSArray and is thus safe to use even in the
 // presence of code that may call back into user-JS.
 TF_BUILTIN(IterableToList, TypedArrayBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> iterable = CAST(Parameter(Descriptor::kIterable));
-  TNode<Object> iterator_fn = CAST(Parameter(Descriptor::kIteratorFn));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> iterable = CAST(Parameter(Descriptor::kIterable));
+  TobiNode<Object> iterator_fn = CAST(Parameter(Descriptor::kIteratorFn));
 
   Label fast_path(this), slow_path(this), done(this);
 
@@ -1708,8 +1714,8 @@ TF_BUILTIN(IterableToList, TypedArrayBuiltinsAssembler) {
 
   BIND(&fast_path);
   {
-    TNode<JSArray> input_array = CAST(iterable);
-    TNode<JSArray> new_array = CAST(CloneFastJSArray(context, input_array));
+    TobiNode<JSArray> input_array = CAST(iterable);
+    TobiNode<JSArray> new_array = CAST(CloneFastJSArray(context, input_array));
     created_list = new_array;
     Goto(&done);
   }
@@ -1726,7 +1732,7 @@ TF_BUILTIN(IterableToList, TypedArrayBuiltinsAssembler) {
 
 // ES6 #sec-%typedarray%.from
 TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   Label check_iterator(this), from_array_like(this), fast_path(this),
       slow_path(this), create_typed_array(this),
@@ -1738,19 +1744,19 @@ TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
   CodeStubArguments args(
       this,
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount)));
-  TNode<Object> source = args.GetOptionalArgumentValue(0);
+  TobiNode<Object> source = args.GetOptionalArgumentValue(0);
 
   // 5. If thisArg is present, let T be thisArg; else let T be undefined.
-  TNode<Object> this_arg = args.GetOptionalArgumentValue(2);
+  TobiNode<Object> this_arg = args.GetOptionalArgumentValue(2);
 
   // 1. Let C be the this value.
   // 2. If IsConstructor(C) is false, throw a TypeError exception.
-  TNode<Object> receiver = args.GetReceiver();
+  TobiNode<Object> receiver = args.GetReceiver();
   GotoIf(TaggedIsSmi(receiver), &if_not_constructor);
   GotoIfNot(IsConstructor(CAST(receiver)), &if_not_constructor);
 
   // 3. If mapfn is present and mapfn is not undefined, then
-  TNode<Object> map_fn = args.GetOptionalArgumentValue(1);
+  TobiNode<Object> map_fn = args.GetOptionalArgumentValue(1);
   TVARIABLE(BoolT, mapping, Int32FalseConstant());
   GotoIf(IsUndefined(map_fn), &check_iterator);
 
@@ -1777,7 +1783,7 @@ TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
   BIND(&check_iterator);
   {
     // 6. Let usingIterator be ? GetMethod(source, @@iterator).
-    TNode<Object> iterator_fn =
+    TobiNode<Object> iterator_fn =
         CAST(GetMethod(context, source, isolate()->factory()->iterator_symbol(),
                        &from_array_like));
     GotoIf(TaggedIsSmi(iterator_fn), &if_iterator_fn_not_callable);
@@ -1788,12 +1794,12 @@ TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
     // 7. If usingIterator is not undefined, then
     //  a. Let values be ? IterableToList(source, usingIterator).
     //  b. Let len be the number of elements in values.
-    TNode<JSArray> values = CAST(
+    TobiNode<JSArray> values = CAST(
         CallBuiltin(Builtins::kIterableToList, context, source, iterator_fn));
 
     // This is not a spec'd limit, so it doesn't particularly matter when we
     // throw the range error for typed array length > MaxSmi.
-    TNode<Object> raw_length = LoadJSArrayLength(values);
+    TobiNode<Object> raw_length = LoadJSArrayLength(values);
     GotoIfNot(TaggedIsSmi(raw_length), &if_length_not_smi);
 
     final_length = CAST(raw_length);
@@ -1811,7 +1817,7 @@ TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
     final_source = source;
 
     // 10. Let len be ? ToLength(? Get(arrayLike, "length")).
-    TNode<Object> raw_length =
+    TobiNode<Object> raw_length =
         GetProperty(context, final_source.value(), LengthStringConstant());
     final_length = ToSmiLength(raw_length, context, &if_length_not_smi);
     Goto(&create_typed_array);
@@ -1846,21 +1852,22 @@ TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
   }
 
   BIND(&slow_path);
-  TNode<Word32T> elements_kind = LoadElementsKind(target_obj.value());
+  TobiNode<Word32T> elements_kind = LoadElementsKind(target_obj.value());
 
   // 7e/13 : Copy the elements
-  TNode<FixedTypedArrayBase> elements = CAST(LoadElements(target_obj.value()));
+  TobiNode<FixedTypedArrayBase> elements =
+      CAST(LoadElements(target_obj.value()));
   BuildFastLoop(
       SmiConstant(0), final_length.value(),
       [&](Node* index) {
-        TNode<Object> const k_value =
+        TobiNode<Object> const k_value =
             GetProperty(context, final_source.value(), index);
 
-        TNode<Object> const mapped_value =
+        TobiNode<Object> const mapped_value =
             CAST(CallJS(CodeFactory::Call(isolate()), context, map_fn, this_arg,
                         k_value, index));
 
-        TNode<IntPtrT> intptr_index = SmiUntag(index);
+        TobiNode<IntPtrT> intptr_index = SmiUntag(index);
         DispatchTypedArrayByElementsKind(
             elements_kind,
             [&](ElementsKind kind, int size, int typed_array_fun_index) {
@@ -1880,7 +1887,7 @@ TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
 
                 // GC may move backing store in map_fn, thus load backing
                 // store in each iteration of this loop.
-                TNode<RawPtrT> backing_store =
+                TobiNode<RawPtrT> backing_store =
                     LoadFixedTypedArrayBackingStore(elements);
                 StoreElement(backing_store, kind, index, final_value,
                              SMI_PARAMETERS);
@@ -1909,7 +1916,7 @@ TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
 TF_BUILTIN(TypedArrayPrototypeFilter, TypedArrayBuiltinsAssembler) {
   const char* method_name = "%TypedArray%.prototype.filter";
 
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
   CodeStubArguments args(
       this,
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount)));
@@ -1919,24 +1926,24 @@ TF_BUILTIN(TypedArrayPrototypeFilter, TypedArrayBuiltinsAssembler) {
 
   // 1. Let O be the this value.
   // 2. Perform ? ValidateTypedArray(O).
-  TNode<Object> receiver = args.GetReceiver();
-  TNode<JSTypedArray> source =
+  TobiNode<Object> receiver = args.GetReceiver();
+  TobiNode<JSTypedArray> source =
       ValidateTypedArray(context, receiver, method_name);
 
   // 3. Let len be O.[[ArrayLength]].
-  TNode<Smi> length = LoadTypedArrayLength(source);
+  TobiNode<Smi> length = LoadTypedArrayLength(source);
 
   // 4. If IsCallable(callbackfn) is false, throw a TypeError exception.
-  TNode<Object> callbackfn = args.GetOptionalArgumentValue(0);
+  TobiNode<Object> callbackfn = args.GetOptionalArgumentValue(0);
   GotoIf(TaggedIsSmi(callbackfn), &if_callback_not_callable);
   GotoIfNot(IsCallable(CAST(callbackfn)), &if_callback_not_callable);
 
   // 5. If thisArg is present, let T be thisArg; else let T be undefined.
-  TNode<Object> this_arg = args.GetOptionalArgumentValue(1);
+  TobiNode<Object> this_arg = args.GetOptionalArgumentValue(1);
 
-  TNode<JSArrayBuffer> source_buffer =
+  TobiNode<JSArrayBuffer> source_buffer =
       LoadObjectField<JSArrayBuffer>(source, JSArrayBufferView::kBufferOffset);
-  TNode<Word32T> elements_kind = LoadElementsKind(source);
+  TobiNode<Word32T> elements_kind = LoadElementsKind(source);
   GrowableFixedArray values(state());
   VariableList vars(
       {values.var_array(), values.var_length(), values.var_capacity()}, zone());
@@ -1956,7 +1963,7 @@ TF_BUILTIN(TypedArrayPrototypeFilter, TypedArrayBuiltinsAssembler) {
         DispatchTypedArrayByElementsKind(
             elements_kind,
             [&](ElementsKind kind, int size, int typed_array_fun_index) {
-              TNode<IntPtrT> backing_store =
+              TobiNode<IntPtrT> backing_store =
                   UncheckedCast<IntPtrT>(LoadDataPtr(source));
               value = CAST(LoadFixedTypedArrayElementAsTagged(
                   backing_store, index, kind, ParameterMode::SMI_PARAMETERS));
@@ -1981,11 +1988,11 @@ TF_BUILTIN(TypedArrayPrototypeFilter, TypedArrayBuiltinsAssembler) {
       },
       1, ParameterMode::SMI_PARAMETERS, IndexAdvanceMode::kPost);
 
-  TNode<JSArray> values_array = values.ToJSArray(context);
-  TNode<Smi> captured = LoadFastJSArrayLength(values_array);
+  TobiNode<JSArray> values_array = values.ToJSArray(context);
+  TobiNode<Smi> captured = LoadFastJSArrayLength(values_array);
 
   // 10. Let A be ? TypedArraySpeciesCreate(O, captured).
-  TNode<JSTypedArray> result_array =
+  TobiNode<JSTypedArray> result_array =
       SpeciesCreateByLength(context, source, captured, method_name);
 
   // 11. Let n be 0.

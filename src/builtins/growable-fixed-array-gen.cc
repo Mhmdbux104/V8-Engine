@@ -9,9 +9,9 @@
 namespace v8 {
 namespace internal {
 
-void GrowableFixedArray::Push(TNode<Object> const value) {
-  TNode<IntPtrT> const length = var_length_.value();
-  TNode<IntPtrT> const capacity = var_capacity_.value();
+void GrowableFixedArray::Push(TobiNode<Object> const value) {
+  TobiNode<IntPtrT> const length = var_length_.value();
+  TobiNode<IntPtrT> const capacity = var_capacity_.value();
 
   Label grow(this), store(this);
   Branch(IntPtrEqual(capacity, length), &grow, &store);
@@ -26,25 +26,26 @@ void GrowableFixedArray::Push(TNode<Object> const value) {
 
   BIND(&store);
   {
-    TNode<FixedArray> const array = var_array_.value();
+    TobiNode<FixedArray> const array = var_array_.value();
     StoreFixedArrayElement(array, length, value);
 
     var_length_ = IntPtrAdd(length, IntPtrConstant(1));
   }
 }
 
-TNode<JSArray> GrowableFixedArray::ToJSArray(TNode<Context> const context) {
+TobiNode<JSArray> GrowableFixedArray::ToJSArray(
+    TobiNode<Context> const context) {
   const ElementsKind kind = PACKED_ELEMENTS;
 
-  TNode<Context> const native_context = LoadNativeContext(context);
-  TNode<Map> const array_map = LoadJSArrayElementsMap(kind, native_context);
+  TobiNode<Context> const native_context = LoadNativeContext(context);
+  TobiNode<Map> const array_map = LoadJSArrayElementsMap(kind, native_context);
 
   // Shrink to fit if necessary.
   {
     Label next(this);
 
-    TNode<IntPtrT> const length = var_length_.value();
-    TNode<IntPtrT> const capacity = var_capacity_.value();
+    TobiNode<IntPtrT> const length = var_length_.value();
+    TobiNode<IntPtrT> const capacity = var_capacity_.value();
 
     GotoIf(WordEqual(length, capacity), &next);
 
@@ -55,8 +56,8 @@ TNode<JSArray> GrowableFixedArray::ToJSArray(TNode<Context> const context) {
     BIND(&next);
   }
 
-  TNode<Smi> const result_length = SmiTag(length());
-  TNode<JSArray> const result =
+  TobiNode<Smi> const result_length = SmiTag(length());
+  TobiNode<JSArray> const result =
       CAST(AllocateUninitializedJSArrayWithoutElements(array_map, result_length,
                                                        nullptr));
 
@@ -65,32 +66,33 @@ TNode<JSArray> GrowableFixedArray::ToJSArray(TNode<Context> const context) {
   return result;
 }
 
-TNode<IntPtrT> GrowableFixedArray::NewCapacity(
-    TNode<IntPtrT> current_capacity) {
+TobiNode<IntPtrT> GrowableFixedArray::NewCapacity(
+    TobiNode<IntPtrT> current_capacity) {
   CSA_ASSERT(this,
              IntPtrGreaterThanOrEqual(current_capacity, IntPtrConstant(0)));
 
   // Growth rate is analog to JSObject::NewElementsCapacity:
   // new_capacity = (current_capacity + (current_capacity >> 1)) + 16.
 
-  TNode<IntPtrT> const new_capacity =
+  TobiNode<IntPtrT> const new_capacity =
       IntPtrAdd(IntPtrAdd(current_capacity, WordShr(current_capacity, 1)),
                 IntPtrConstant(16));
 
   return new_capacity;
 }
 
-TNode<FixedArray> GrowableFixedArray::ResizeFixedArray(
-    TNode<IntPtrT> const element_count, TNode<IntPtrT> const new_capacity) {
+TobiNode<FixedArray> GrowableFixedArray::ResizeFixedArray(
+    TobiNode<IntPtrT> const element_count,
+    TobiNode<IntPtrT> const new_capacity) {
   CSA_ASSERT(this, IntPtrGreaterThanOrEqual(element_count, IntPtrConstant(0)));
   CSA_ASSERT(this, IntPtrGreaterThanOrEqual(new_capacity, IntPtrConstant(0)));
   CSA_ASSERT(this, IntPtrGreaterThanOrEqual(new_capacity, element_count));
 
-  TNode<FixedArray> const from_array = var_array_.value();
+  TobiNode<FixedArray> const from_array = var_array_.value();
 
   CodeStubAssembler::ExtractFixedArrayFlags flags;
   flags |= CodeStubAssembler::ExtractFixedArrayFlag::kFixedArrays;
-  TNode<FixedArray> to_array = ExtractFixedArray(
+  TobiNode<FixedArray> to_array = ExtractFixedArray(
       from_array, nullptr, element_count, new_capacity, flags);
 
   return to_array;

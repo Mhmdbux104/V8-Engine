@@ -24,7 +24,7 @@ namespace interpreter {
 using compiler::CodeAssemblerState;
 using compiler::Node;
 template <class T>
-using TNode = compiler::TNode<T>;
+using TobiNode = compiler::TobiNode<T>;
 
 InterpreterAssembler::InterpreterAssembler(CodeAssemblerState* state,
                                            Bytecode bytecode,
@@ -669,8 +669,9 @@ Node* InterpreterAssembler::LoadAndUntagConstantPoolEntryAtOperandIndex(
   return SmiUntag(LoadConstantPoolEntryAtOperandIndex(operand_index));
 }
 
-TNode<FeedbackVector> InterpreterAssembler::LoadFeedbackVector() {
-  TNode<JSFunction> function = CAST(LoadRegister(Register::function_closure()));
+TobiNode<FeedbackVector> InterpreterAssembler::LoadFeedbackVector() {
+  TobiNode<JSFunction> function =
+      CAST(LoadRegister(Register::function_closure()));
   return CodeStubAssembler::LoadFeedbackVector(function);
 }
 
@@ -705,7 +706,7 @@ void InterpreterAssembler::CallEpilogue() {
 void InterpreterAssembler::IncrementCallCount(Node* feedback_vector,
                                               Node* slot_id) {
   Comment("increment call count");
-  TNode<Smi> call_count =
+  TobiNode<Smi> call_count =
       CAST(LoadFeedbackVectorSlot(feedback_vector, slot_id, kPointerSize));
   // The lowest {FeedbackNexus::CallCountField::kShift} bits of the call
   // count are used as flags. To increment the call count by 1 we hence
@@ -723,10 +724,10 @@ void InterpreterAssembler::CollectCallableFeedback(Node* target, Node* context,
   Label extra_checks(this, Label::kDeferred), done(this);
 
   // Check if we have monomorphic {target} feedback already.
-  TNode<MaybeObject> feedback =
+  TobiNode<MaybeObject> feedback =
       LoadFeedbackVectorSlot(feedback_vector, slot_id);
   Comment("check if monomorphic");
-  TNode<BoolT> is_monomorphic = IsWeakReferenceTo(feedback, CAST(target));
+  TobiNode<BoolT> is_monomorphic = IsWeakReferenceTo(feedback, CAST(target));
   GotoIf(is_monomorphic, &done);
 
   // Check if it is a megamorphic {target}.
@@ -931,7 +932,7 @@ Node* InterpreterAssembler::Construct(Node* target, Node* context,
   IncrementCallCount(feedback_vector, slot_id);
 
   // Check if we have monomorphic {new_target} feedback already.
-  TNode<MaybeObject> feedback =
+  TobiNode<MaybeObject> feedback =
       LoadFeedbackVectorSlot(feedback_vector, slot_id);
   Branch(IsWeakReferenceTo(feedback, CAST(new_target)), &construct,
          &extra_checks);
@@ -959,7 +960,7 @@ Node* InterpreterAssembler::Construct(Node* target, Node* context,
     {
       // Check if it is an AllocationSite.
       Comment("check if allocation site");
-      TNode<HeapObject> strong_feedback = CAST(feedback);
+      TobiNode<HeapObject> strong_feedback = CAST(feedback);
       GotoIfNot(IsAllocationSite(strong_feedback), &check_initialized);
 
       // Make sure that {target} and {new_target} are the Array constructor.
@@ -1111,7 +1112,7 @@ Node* InterpreterAssembler::ConstructWithSpread(Node* target, Node* context,
   IncrementCallCount(feedback_vector, slot_id);
 
   // Check if we have monomorphic {new_target} feedback already.
-  TNode<MaybeObject> feedback =
+  TobiNode<MaybeObject> feedback =
       LoadFeedbackVectorSlot(feedback_vector, slot_id);
   Branch(IsWeakReferenceTo(feedback, CAST(new_target)), &construct,
          &extra_checks);

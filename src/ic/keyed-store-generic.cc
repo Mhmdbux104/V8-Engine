@@ -18,7 +18,7 @@ namespace internal {
 
 using Node = compiler::Node;
 template <class T>
-using TNode = compiler::TNode<T>;
+using TobiNode = compiler::TobiNode<T>;
 
 class KeyedStoreGenericAssembler : public AccessorAssembler {
  public:
@@ -31,9 +31,10 @@ class KeyedStoreGenericAssembler : public AccessorAssembler {
 
   // Generates code for [[Set]] operation, the |unique_name| is supposed to be
   // unique otherwise this code will always go to runtime.
-  void SetProperty(TNode<Context> context, TNode<JSReceiver> receiver,
-                   TNode<BoolT> is_simple_receiver, TNode<Name> unique_name,
-                   TNode<Object> value, LanguageMode language_mode);
+  void SetProperty(TobiNode<Context> context, TobiNode<JSReceiver> receiver,
+                   TobiNode<BoolT> is_simple_receiver,
+                   TobiNode<Name> unique_name, TobiNode<Object> value,
+                   LanguageMode language_mode);
 
  private:
   enum UpdateLength {
@@ -50,14 +51,14 @@ class KeyedStoreGenericAssembler : public AccessorAssembler {
 
   // If language mode is not provided it is deduced from the feedback slot's
   // kind.
-  void EmitGenericPropertyStore(TNode<JSReceiver> receiver,
-                                TNode<Map> receiver_map,
+  void EmitGenericPropertyStore(TobiNode<JSReceiver> receiver,
+                                TobiNode<Map> receiver_map,
                                 const StoreICParameters* p,
                                 ExitPoint* exit_point, Label* slow,
                                 Maybe<LanguageMode> maybe_language_mode);
 
-  void EmitGenericPropertyStore(SloppyTNode<JSReceiver> receiver,
-                                SloppyTNode<Map> receiver_map,
+  void EmitGenericPropertyStore(SloppyTobiNode<JSReceiver> receiver,
+                                SloppyTobiNode<Map> receiver_map,
                                 const StoreICParameters* p, Label* slow) {
     ExitPoint direct_exit(this);
     EmitGenericPropertyStore(receiver, receiver_map, p, &direct_exit, slow,
@@ -111,9 +112,9 @@ void StoreICUninitializedGenerator::Generate(
 }
 
 void KeyedStoreGenericGenerator::SetProperty(
-    compiler::CodeAssemblerState* state, TNode<Context> context,
-    TNode<JSReceiver> receiver, TNode<BoolT> is_simple_receiver,
-    TNode<Name> name, TNode<Object> value, LanguageMode language_mode) {
+    compiler::CodeAssemblerState* state, TobiNode<Context> context,
+    TobiNode<JSReceiver> receiver, TobiNode<BoolT> is_simple_receiver,
+    TobiNode<Name> name, TobiNode<Object> value, LanguageMode language_mode) {
   KeyedStoreGenericAssembler assembler(state);
   assembler.SetProperty(context, receiver, is_simple_receiver, name, value,
                         language_mode);
@@ -133,7 +134,7 @@ void KeyedStoreGenericAssembler::BranchIfPrototypesHaveNonFastElements(
     GotoIf(IsNull(prototype), only_fast_elements);
     Node* prototype_map = LoadMap(prototype);
     var_map.Bind(prototype_map);
-    TNode<Int32T> instance_type = LoadMapInstanceType(prototype_map);
+    TobiNode<Int32T> instance_type = LoadMapInstanceType(prototype_map);
     GotoIf(IsCustomElementsReceiverInstanceType(instance_type),
            non_fast_elements);
     Node* elements_kind = LoadMapElementsKind(prototype_map);
@@ -261,8 +262,8 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
     GotoIf(IsDictionaryMap(receiver_map), slow);
     // The length property is non-configurable, so it's guaranteed to always
     // be the first property.
-    TNode<DescriptorArray> descriptors = LoadMapDescriptors(receiver_map);
-    TNode<Uint32T> details = LoadDetailsByKeyIndex(
+    TobiNode<DescriptorArray> descriptors = LoadMapDescriptors(receiver_map);
+    TobiNode<Uint32T> details = LoadDetailsByKeyIndex(
         descriptors, IntPtrConstant(DescriptorArray::ToKeyIndex(0)));
     GotoIf(IsSetWord32(details, PropertyDetails::kAttributesReadOnlyMask),
            slow);
@@ -573,8 +574,8 @@ void KeyedStoreGenericAssembler::LookupPropertyOnPrototypeChain(
                         &var_entry, &next_proto, bailout);
       BIND(&found_fast);
       {
-        TNode<DescriptorArray> descriptors = CAST(var_meta_storage.value());
-        TNode<IntPtrT> name_index = var_entry.value();
+        TobiNode<DescriptorArray> descriptors = CAST(var_meta_storage.value());
+        TobiNode<IntPtrT> name_index = var_entry.value();
         Node* details = LoadDetailsByKeyIndex(descriptors, name_index);
         JumpIfDataProperty(details, &ok_to_write, readonly);
 
@@ -635,7 +636,7 @@ void KeyedStoreGenericAssembler::LookupPropertyOnPrototypeChain(
 }
 
 void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
-    TNode<JSReceiver> receiver, TNode<Map> receiver_map,
+    TobiNode<JSReceiver> receiver, TobiNode<Map> receiver_map,
     const StoreICParameters* p, ExitPoint* exit_point, Label* slow,
     Maybe<LanguageMode> maybe_language_mode) {
   CSA_ASSERT(this, IsSimpleObjectMap(receiver_map));
@@ -650,7 +651,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
   BIND(&fast_properties);
   {
     Comment("fast property store");
-    TNode<DescriptorArray> descriptors = LoadMapDescriptors(receiver_map);
+    TobiNode<DescriptorArray> descriptors = LoadMapDescriptors(receiver_map);
     Label descriptor_found(this), lookup_transition(this);
     TVARIABLE(IntPtrT, var_name_index);
     DescriptorLookup(p->name, descriptors, bitfield3, &descriptor_found,
@@ -658,7 +659,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
 
     BIND(&descriptor_found);
     {
-      TNode<IntPtrT> name_index = var_name_index.value();
+      TobiNode<IntPtrT> name_index = var_name_index.value();
       Node* details = LoadDetailsByKeyIndex(descriptors, name_index);
       Label data_property(this);
       JumpIfDataProperty(details, &data_property, &readonly);
@@ -686,7 +687,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
       TVARIABLE(Map, var_transition_map);
       Label simple_transition(this), transition_array(this),
           found_handler_candidate(this);
-      TNode<MaybeObject> maybe_handler = LoadMaybeWeakObjectField(
+      TobiNode<MaybeObject> maybe_handler = LoadMaybeWeakObjectField(
           receiver_map, Map::kTransitionsOrPrototypeInfoOffset);
 
       // SMI -> slow
@@ -705,13 +706,13 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
 
       BIND(&transition_array);
       {
-        TNode<Map> maybe_handler_map =
+        TobiNode<Map> maybe_handler_map =
             LoadMap(CAST(var_transition_map_or_array.value()));
         GotoIfNot(IsTransitionArrayMap(maybe_handler_map), slow);
 
         TVARIABLE(IntPtrT, var_name_index);
         Label if_found_candidate(this);
-        TNode<TransitionArray> transitions =
+        TobiNode<TransitionArray> transitions =
             CAST(var_transition_map_or_array.value());
         TransitionLookup(p->name, transitions, &if_found_candidate,
                          &var_name_index, slow);
@@ -759,14 +760,15 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
 
     TVARIABLE(IntPtrT, var_name_index);
     Label dictionary_found(this, &var_name_index), not_found(this);
-    TNode<NameDictionary> properties = CAST(LoadSlowProperties(CAST(receiver)));
+    TobiNode<NameDictionary> properties =
+        CAST(LoadSlowProperties(CAST(receiver)));
     NameDictionaryLookup<NameDictionary>(properties, CAST(p->name),
                                          &dictionary_found, &var_name_index,
                                          &not_found);
     BIND(&dictionary_found);
     {
       Label overwrite(this);
-      TNode<Uint32T> details = LoadDetailsByKeyIndex<NameDictionary>(
+      TobiNode<Uint32T> details = LoadDetailsByKeyIndex<NameDictionary>(
           properties, var_name_index.value());
       JumpIfDataProperty(details, &overwrite, &readonly);
 
@@ -897,7 +899,7 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric() {
 
   GotoIf(TaggedIsSmi(receiver), &slow);
   Node* receiver_map = LoadMap(receiver);
-  TNode<Int32T> instance_type = LoadMapInstanceType(receiver_map);
+  TobiNode<Int32T> instance_type = LoadMapInstanceType(receiver_map);
   // Receivers requiring non-standard element accesses (interceptors, access
   // checks, strings and string wrappers, proxies) are handled in the runtime.
   GotoIf(IsCustomElementsReceiverInstanceType(instance_type), &slow);
@@ -959,7 +961,7 @@ void KeyedStoreGenericAssembler::StoreIC_Uninitialized() {
 
   GotoIf(TaggedIsSmi(receiver), &miss);
   Node* receiver_map = LoadMap(receiver);
-  TNode<Int32T> instance_type = LoadMapInstanceType(receiver_map);
+  TobiNode<Int32T> instance_type = LoadMapInstanceType(receiver_map);
   // Receivers requiring non-standard element accesses (interceptors, access
   // checks, strings and string wrappers, proxies) are handled in the runtime.
   GotoIf(IsSpecialReceiverInstanceType(instance_type), &miss);
@@ -983,11 +985,11 @@ void KeyedStoreGenericAssembler::StoreIC_Uninitialized() {
   }
 }
 
-void KeyedStoreGenericAssembler::SetProperty(TNode<Context> context,
-                                             TNode<JSReceiver> receiver,
-                                             TNode<BoolT> is_simple_receiver,
-                                             TNode<Name> unique_name,
-                                             TNode<Object> value,
+void KeyedStoreGenericAssembler::SetProperty(TobiNode<Context> context,
+                                             TobiNode<JSReceiver> receiver,
+                                             TobiNode<BoolT> is_simple_receiver,
+                                             TobiNode<Name> unique_name,
+                                             TobiNode<Object> value,
                                              LanguageMode language_mode) {
   StoreICParameters p(context, receiver, unique_name, value, nullptr, nullptr);
 

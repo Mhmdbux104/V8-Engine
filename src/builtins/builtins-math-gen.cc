@@ -62,7 +62,8 @@ TF_BUILTIN(MathAbs, CodeStubAssembler) {
         BIND(&if_xisnotpositive);
         {
           // Try to negate the {x} value.
-          TNode<Smi> result = TrySmiSub(SmiConstant(0), CAST(x), &if_overflow);
+          TobiNode<Smi> result =
+              TrySmiSub(SmiConstant(0), CAST(x), &if_overflow);
           Return(result);
         }
       }
@@ -97,7 +98,8 @@ TF_BUILTIN(MathAbs, CodeStubAssembler) {
 
 void MathBuiltinsAssembler::MathRoundingOperation(
     Node* context, Node* x,
-    TNode<Float64T> (CodeStubAssembler::*float64op)(SloppyTNode<Float64T>)) {
+    TobiNode<Float64T> (CodeStubAssembler::*float64op)(
+        SloppyTobiNode<Float64T>)) {
   // We might need to loop once for ToNumber conversion.
   VARIABLE(var_x, MachineRepresentation::kTagged, x);
   Label loop(this, &var_x);
@@ -143,7 +145,8 @@ void MathBuiltinsAssembler::MathRoundingOperation(
 
 void MathBuiltinsAssembler::MathUnaryOperation(
     Node* context, Node* x,
-    TNode<Float64T> (CodeStubAssembler::*float64op)(SloppyTNode<Float64T>)) {
+    TobiNode<Float64T> (CodeStubAssembler::*float64op)(
+        SloppyTobiNode<Float64T>)) {
   Node* x_value = TruncateTaggedToFloat64(context, x);
   Node* value = (this->*float64op)(x_value);
   Node* result = AllocateHeapNumberWithValue(value);
@@ -152,8 +155,8 @@ void MathBuiltinsAssembler::MathUnaryOperation(
 
 void MathBuiltinsAssembler::MathMaxMin(
     Node* context, Node* argc,
-    TNode<Float64T> (CodeStubAssembler::*float64op)(SloppyTNode<Float64T>,
-                                                    SloppyTNode<Float64T>),
+    TobiNode<Float64T> (CodeStubAssembler::*float64op)(
+        SloppyTobiNode<Float64T>, SloppyTobiNode<Float64T>),
     double default_val) {
   CodeStubArguments arguments(this, ChangeInt32ToIntPtr(argc));
   argc = arguments.GetLength(INTPTR_PARAMETERS);
@@ -418,7 +421,7 @@ TF_BUILTIN(MathRandom, CodeStubAssembler) {
 
   // Compute next index by decrement.
   BIND(&if_cached);
-  TNode<Smi> new_smi_index = SmiSub(smi_index.value(), SmiConstant(1));
+  TobiNode<Smi> new_smi_index = SmiSub(smi_index.value(), SmiConstant(1));
   StoreContextElement(native_context, Context::MATH_RANDOM_INDEX_INDEX,
                       new_smi_index);
 

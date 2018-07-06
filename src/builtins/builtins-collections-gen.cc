@@ -15,7 +15,7 @@ namespace internal {
 
 using compiler::Node;
 template <class T>
-using TNode = compiler::TNode<T>;
+using TobiNode = compiler::TobiNode<T>;
 template <class T>
 using TVariable = compiler::TypedCodeAssemblerVariable<T>;
 
@@ -31,75 +31,77 @@ class BaseCollectionsAssembler : public CodeStubAssembler {
 
   // Adds an entry to a collection.  For Maps, properly handles extracting the
   // key and value from the entry (see LoadKeyValue()).
-  void AddConstructorEntry(Variant variant, TNode<Context> context,
-                           TNode<Object> collection, TNode<Object> add_function,
-                           TNode<Object> key_value,
+  void AddConstructorEntry(Variant variant, TobiNode<Context> context,
+                           TobiNode<Object> collection,
+                           TobiNode<Object> add_function,
+                           TobiNode<Object> key_value,
                            Label* if_may_have_side_effects = nullptr,
                            Label* if_exception = nullptr,
                            TVariable<Object>* var_exception = nullptr);
 
   // Adds constructor entries to a collection.  Choosing a fast path when
   // possible.
-  void AddConstructorEntries(Variant variant, TNode<Context> context,
-                             TNode<Context> native_context,
-                             TNode<Object> collection,
-                             TNode<Object> initial_entries);
+  void AddConstructorEntries(Variant variant, TobiNode<Context> context,
+                             TobiNode<Context> native_context,
+                             TobiNode<Object> collection,
+                             TobiNode<Object> initial_entries);
 
   // Fast path for adding constructor entries.  Assumes the entries are a fast
   // JS array (see CodeStubAssembler::BranchIfFastJSArray()).
   void AddConstructorEntriesFromFastJSArray(Variant variant,
-                                            TNode<Context> context,
-                                            TNode<Context> native_context,
-                                            TNode<Object> collection,
-                                            TNode<JSArray> fast_jsarray,
+                                            TobiNode<Context> context,
+                                            TobiNode<Context> native_context,
+                                            TobiNode<Object> collection,
+                                            TobiNode<JSArray> fast_jsarray,
                                             Label* if_may_have_side_effects);
 
   // Adds constructor entries to a collection using the iterator protocol.
   void AddConstructorEntriesFromIterable(Variant variant,
-                                         TNode<Context> context,
-                                         TNode<Context> native_context,
-                                         TNode<Object> collection,
-                                         TNode<Object> iterable);
+                                         TobiNode<Context> context,
+                                         TobiNode<Context> native_context,
+                                         TobiNode<Object> collection,
+                                         TobiNode<Object> iterable);
 
   // Constructs a collection instance. Choosing a fast path when possible.
-  TNode<Object> AllocateJSCollection(TNode<Context> context,
-                                     TNode<JSFunction> constructor,
-                                     TNode<Object> new_target);
+  TobiNode<Object> AllocateJSCollection(TobiNode<Context> context,
+                                        TobiNode<JSFunction> constructor,
+                                        TobiNode<Object> new_target);
 
   // Fast path for constructing a collection instance if the constructor
   // function has not been modified.
-  TNode<Object> AllocateJSCollectionFast(TNode<HeapObject> constructor);
+  TobiNode<Object> AllocateJSCollectionFast(TobiNode<HeapObject> constructor);
 
   // Fallback for constructing a collection instance if the constructor function
   // has been modified.
-  TNode<Object> AllocateJSCollectionSlow(TNode<Context> context,
-                                         TNode<JSFunction> constructor,
-                                         TNode<Object> new_target);
+  TobiNode<Object> AllocateJSCollectionSlow(TobiNode<Context> context,
+                                            TobiNode<JSFunction> constructor,
+                                            TobiNode<Object> new_target);
 
   // Allocates the backing store for a collection.
-  virtual TNode<Object> AllocateTable(Variant variant, TNode<Context> context,
-                                      TNode<IntPtrT> at_least_space_for) = 0;
+  virtual TobiNode<Object> AllocateTable(
+      Variant variant, TobiNode<Context> context,
+      TobiNode<IntPtrT> at_least_space_for) = 0;
 
   // Main entry point for a collection constructor builtin.
   void GenerateConstructor(Variant variant,
                            Handle<String> constructor_function_name,
-                           TNode<Object> new_target, TNode<IntPtrT> argc,
-                           TNode<Context> context);
+                           TobiNode<Object> new_target, TobiNode<IntPtrT> argc,
+                           TobiNode<Context> context);
 
   // Retrieves the collection function that adds an entry. `set` for Maps and
   // `add` for Sets.
-  TNode<Object> GetAddFunction(Variant variant, TNode<Context> context,
-                               TNode<Object> collection);
+  TobiNode<Object> GetAddFunction(Variant variant, TobiNode<Context> context,
+                                  TobiNode<Object> collection);
 
   // Retrieves the collection constructor function.
-  TNode<JSFunction> GetConstructor(Variant variant,
-                                   TNode<Context> native_context);
+  TobiNode<JSFunction> GetConstructor(Variant variant,
+                                      TobiNode<Context> native_context);
 
   // Retrieves the initial collection function that adds an entry. Should only
   // be called when it is certain that a collection prototype's map hasn't been
   // changed.
-  TNode<JSFunction> GetInitialAddFunction(Variant variant,
-                                          TNode<Context> native_context);
+  TobiNode<JSFunction> GetInitialAddFunction(Variant variant,
+                                             TobiNode<Context> native_context);
 
   // Retrieves the offset to access the backing table from the collection.
   int GetTableOffset(Variant variant);
@@ -107,29 +109,29 @@ class BaseCollectionsAssembler : public CodeStubAssembler {
   // Estimates the number of entries the collection will have after adding the
   // entries passed in the constructor. AllocateTable() can use this to avoid
   // the time of growing/rehashing when adding the constructor entries.
-  TNode<IntPtrT> EstimatedInitialSize(TNode<Object> initial_entries,
-                                      TNode<BoolT> is_fast_jsarray);
+  TobiNode<IntPtrT> EstimatedInitialSize(TobiNode<Object> initial_entries,
+                                         TobiNode<BoolT> is_fast_jsarray);
 
   void GotoIfNotJSReceiver(Node* const obj, Label* if_not_receiver);
 
   // Determines whether the collection's prototype has been modified.
-  TNode<BoolT> HasInitialCollectionPrototype(Variant variant,
-                                             TNode<Context> native_context,
-                                             TNode<Object> collection);
+  TobiNode<BoolT> HasInitialCollectionPrototype(
+      Variant variant, TobiNode<Context> native_context,
+      TobiNode<Object> collection);
 
   // Loads an element from a fixed array.  If the element is the hole, returns
   // `undefined`.
-  TNode<Object> LoadAndNormalizeFixedArrayElement(TNode<HeapObject> elements,
-                                                  TNode<IntPtrT> index);
+  TobiNode<Object> LoadAndNormalizeFixedArrayElement(
+      TobiNode<HeapObject> elements, TobiNode<IntPtrT> index);
 
   // Loads an element from a fixed double array.  If the element is the hole,
   // returns `undefined`.
-  TNode<Object> LoadAndNormalizeFixedDoubleArrayElement(
-      TNode<HeapObject> elements, TNode<IntPtrT> index);
+  TobiNode<Object> LoadAndNormalizeFixedDoubleArrayElement(
+      TobiNode<HeapObject> elements, TobiNode<IntPtrT> index);
 
   // Loads key and value variables with the first and second elements of an
   // array.  If the array lacks 2 elements, undefined is used.
-  void LoadKeyValue(TNode<Context> context, TNode<Object> maybe_array,
+  void LoadKeyValue(TobiNode<Context> context, TobiNode<Object> maybe_array,
                     TVariable<Object>* key, TVariable<Object>* value,
                     Label* if_may_have_side_effects = nullptr,
                     Label* if_exception = nullptr,
@@ -137,8 +139,8 @@ class BaseCollectionsAssembler : public CodeStubAssembler {
 };
 
 void BaseCollectionsAssembler::AddConstructorEntry(
-    Variant variant, TNode<Context> context, TNode<Object> collection,
-    TNode<Object> add_function, TNode<Object> key_value,
+    Variant variant, TobiNode<Context> context, TobiNode<Object> collection,
+    TobiNode<Object> add_function, TobiNode<Object> key_value,
     Label* if_may_have_side_effects, Label* if_exception,
     TVariable<Object>* var_exception) {
   CSA_ASSERT(this, Word32BinaryNot(IsTheHole(key_value)));
@@ -161,19 +163,21 @@ void BaseCollectionsAssembler::AddConstructorEntry(
 }
 
 void BaseCollectionsAssembler::AddConstructorEntries(
-    Variant variant, TNode<Context> context, TNode<Context> native_context,
-    TNode<Object> collection, TNode<Object> initial_entries) {
+    Variant variant, TobiNode<Context> context,
+    TobiNode<Context> native_context, TobiNode<Object> collection,
+    TobiNode<Object> initial_entries) {
   TVARIABLE(BoolT, use_fast_loop,
             IsFastJSArrayWithNoCustomIteration(initial_entries, context,
                                                native_context));
-  TNode<IntPtrT> at_least_space_for =
+  TobiNode<IntPtrT> at_least_space_for =
       EstimatedInitialSize(initial_entries, use_fast_loop.value());
   Label allocate_table(this, &use_fast_loop), exit(this), fast_loop(this),
       slow_loop(this, Label::kDeferred);
   Goto(&allocate_table);
   BIND(&allocate_table);
   {
-    TNode<Object> table = AllocateTable(variant, context, at_least_space_for);
+    TobiNode<Object> table =
+        AllocateTable(variant, context, at_least_space_for);
     StoreObjectField(collection, GetTableOffset(variant), table);
     GotoIf(IsNullOrUndefined(initial_entries), &exit);
     GotoIfNot(
@@ -183,12 +187,13 @@ void BaseCollectionsAssembler::AddConstructorEntries(
   }
   BIND(&fast_loop);
   {
-    TNode<JSArray> initial_entries_jsarray =
+    TobiNode<JSArray> initial_entries_jsarray =
         UncheckedCast<JSArray>(initial_entries);
 #if DEBUG
     CSA_ASSERT(this, IsFastJSArrayWithNoCustomIteration(
                          initial_entries_jsarray, context, native_context));
-    TNode<Map> original_initial_entries_map = LoadMap(initial_entries_jsarray);
+    TobiNode<Map> original_initial_entries_map =
+        LoadMap(initial_entries_jsarray);
 #endif
 
     Label if_may_have_side_effects(this, Label::kDeferred);
@@ -219,25 +224,26 @@ void BaseCollectionsAssembler::AddConstructorEntries(
 }
 
 void BaseCollectionsAssembler::AddConstructorEntriesFromFastJSArray(
-    Variant variant, TNode<Context> context, TNode<Context> native_context,
-    TNode<Object> collection, TNode<JSArray> fast_jsarray,
-    Label* if_may_have_side_effects) {
-  TNode<FixedArrayBase> elements = LoadElements(fast_jsarray);
-  TNode<Int32T> elements_kind = LoadElementsKind(fast_jsarray);
-  TNode<JSFunction> add_func = GetInitialAddFunction(variant, native_context);
+    Variant variant, TobiNode<Context> context,
+    TobiNode<Context> native_context, TobiNode<Object> collection,
+    TobiNode<JSArray> fast_jsarray, Label* if_may_have_side_effects) {
+  TobiNode<FixedArrayBase> elements = LoadElements(fast_jsarray);
+  TobiNode<Int32T> elements_kind = LoadElementsKind(fast_jsarray);
+  TobiNode<JSFunction> add_func =
+      GetInitialAddFunction(variant, native_context);
   CSA_ASSERT(
       this,
       WordEqual(GetAddFunction(variant, native_context, collection), add_func));
   CSA_ASSERT(this, IsFastJSArrayWithNoCustomIteration(fast_jsarray, context,
                                                       native_context));
-  TNode<IntPtrT> length = SmiUntag(LoadFastJSArrayLength(fast_jsarray));
+  TobiNode<IntPtrT> length = SmiUntag(LoadFastJSArrayLength(fast_jsarray));
   CSA_ASSERT(this, IntPtrGreaterThanOrEqual(length, IntPtrConstant(0)));
   CSA_ASSERT(
       this, HasInitialCollectionPrototype(variant, native_context, collection));
 
 #if DEBUG
-  TNode<Map> original_collection_map = LoadMap(CAST(collection));
-  TNode<Map> original_fast_js_array_map = LoadMap(fast_jsarray);
+  TobiNode<Map> original_collection_map = LoadMap(CAST(collection));
+  TobiNode<Map> original_fast_js_array_map = LoadMap(fast_jsarray);
 #endif
   Label exit(this), if_doubles(this), if_smiorobjects(this);
   GotoIf(IntPtrEqual(length, IntPtrConstant(0)), &exit);
@@ -246,7 +252,7 @@ void BaseCollectionsAssembler::AddConstructorEntriesFromFastJSArray(
   BIND(&if_smiorobjects);
   {
     auto set_entry = [&](Node* index) {
-      TNode<Object> element = LoadAndNormalizeFixedArrayElement(
+      TobiNode<Object> element = LoadAndNormalizeFixedArrayElement(
           elements, UncheckedCast<IntPtrT>(index));
       AddConstructorEntry(variant, context, collection, add_func, element,
                           if_may_have_side_effects);
@@ -266,14 +272,14 @@ void BaseCollectionsAssembler::AddConstructorEntriesFromFastJSArray(
     // so a FixedDoubleArray can never succeed.
     if (variant == kMap || variant == kWeakMap) {
       CSA_ASSERT(this, IntPtrGreaterThan(length, IntPtrConstant(0)));
-      TNode<Object> element =
+      TobiNode<Object> element =
           LoadAndNormalizeFixedDoubleArrayElement(elements, IntPtrConstant(0));
       ThrowTypeError(context, MessageTemplate::kIteratorValueNotAnObject,
                      element);
     } else {
       DCHECK(variant == kSet || variant == kWeakSet);
       auto set_entry = [&](Node* index) {
-        TNode<Object> entry = LoadAndNormalizeFixedDoubleArrayElement(
+        TobiNode<Object> entry = LoadAndNormalizeFixedDoubleArrayElement(
             elements, UncheckedCast<IntPtrT>(index));
         AddConstructorEntry(variant, context, collection, add_func, entry);
       };
@@ -292,27 +298,28 @@ void BaseCollectionsAssembler::AddConstructorEntriesFromFastJSArray(
 }
 
 void BaseCollectionsAssembler::AddConstructorEntriesFromIterable(
-    Variant variant, TNode<Context> context, TNode<Context> native_context,
-    TNode<Object> collection, TNode<Object> iterable) {
+    Variant variant, TobiNode<Context> context,
+    TobiNode<Context> native_context, TobiNode<Object> collection,
+    TobiNode<Object> iterable) {
   Label exit(this), loop(this), if_exception(this, Label::kDeferred);
   CSA_ASSERT(this, Word32BinaryNot(IsNullOrUndefined(iterable)));
 
-  TNode<Object> add_func = GetAddFunction(variant, context, collection);
+  TobiNode<Object> add_func = GetAddFunction(variant, context, collection);
   IteratorBuiltinsAssembler iterator_assembler(this->state());
   IteratorRecord iterator = iterator_assembler.GetIterator(context, iterable);
 
   CSA_ASSERT(this, Word32BinaryNot(IsUndefined(iterator.object)));
 
-  TNode<Object> fast_iterator_result_map =
+  TobiNode<Object> fast_iterator_result_map =
       LoadContextElement(native_context, Context::ITERATOR_RESULT_MAP_INDEX);
   TVARIABLE(Object, var_exception);
 
   Goto(&loop);
   BIND(&loop);
   {
-    TNode<Object> next = CAST(iterator_assembler.IteratorStep(
+    TobiNode<Object> next = CAST(iterator_assembler.IteratorStep(
         context, iterator, &exit, fast_iterator_result_map));
-    TNode<Object> next_value = CAST(iterator_assembler.IteratorValue(
+    TobiNode<Object> next_value = CAST(iterator_assembler.IteratorValue(
         context, next, fast_iterator_result_map));
     AddConstructorEntry(variant, context, collection, add_func, next_value,
                         nullptr, &if_exception, &var_exception);
@@ -326,10 +333,10 @@ void BaseCollectionsAssembler::AddConstructorEntriesFromIterable(
   BIND(&exit);
 }
 
-TNode<Object> BaseCollectionsAssembler::AllocateJSCollection(
-    TNode<Context> context, TNode<JSFunction> constructor,
-    TNode<Object> new_target) {
-  TNode<BoolT> is_target_unmodified = WordEqual(constructor, new_target);
+TobiNode<Object> BaseCollectionsAssembler::AllocateJSCollection(
+    TobiNode<Context> context, TobiNode<JSFunction> constructor,
+    TobiNode<Object> new_target) {
+  TobiNode<BoolT> is_target_unmodified = WordEqual(constructor, new_target);
 
   return Select<Object>(is_target_unmodified,
                         [=] { return AllocateJSCollectionFast(constructor); },
@@ -339,17 +346,17 @@ TNode<Object> BaseCollectionsAssembler::AllocateJSCollection(
                         });
 }
 
-TNode<Object> BaseCollectionsAssembler::AllocateJSCollectionFast(
-    TNode<HeapObject> constructor) {
+TobiNode<Object> BaseCollectionsAssembler::AllocateJSCollectionFast(
+    TobiNode<HeapObject> constructor) {
   CSA_ASSERT(this, IsConstructorMap(LoadMap(constructor)));
-  TNode<Object> initial_map =
+  TobiNode<Object> initial_map =
       LoadObjectField(constructor, JSFunction::kPrototypeOrInitialMapOffset);
   return CAST(AllocateJSObjectFromMap(initial_map));
 }
 
-TNode<Object> BaseCollectionsAssembler::AllocateJSCollectionSlow(
-    TNode<Context> context, TNode<JSFunction> constructor,
-    TNode<Object> new_target) {
+TobiNode<Object> BaseCollectionsAssembler::AllocateJSCollectionSlow(
+    TobiNode<Context> context, TobiNode<JSFunction> constructor,
+    TobiNode<Object> new_target) {
   ConstructorBuiltinsAssembler constructor_assembler(this->state());
   return CAST(constructor_assembler.EmitFastNewObject(context, constructor,
                                                       new_target));
@@ -357,16 +364,17 @@ TNode<Object> BaseCollectionsAssembler::AllocateJSCollectionSlow(
 
 void BaseCollectionsAssembler::GenerateConstructor(
     Variant variant, Handle<String> constructor_function_name,
-    TNode<Object> new_target, TNode<IntPtrT> argc, TNode<Context> context) {
+    TobiNode<Object> new_target, TobiNode<IntPtrT> argc,
+    TobiNode<Context> context) {
   const int kIterableArg = 0;
   CodeStubArguments args(this, argc);
-  TNode<Object> iterable = args.GetOptionalArgumentValue(kIterableArg);
+  TobiNode<Object> iterable = args.GetOptionalArgumentValue(kIterableArg);
 
   Label if_undefined(this, Label::kDeferred);
   GotoIf(IsUndefined(new_target), &if_undefined);
 
-  TNode<Context> native_context = LoadNativeContext(context);
-  TNode<Object> collection = AllocateJSCollection(
+  TobiNode<Context> native_context = LoadNativeContext(context);
+  TobiNode<Object> collection = AllocateJSCollection(
       context, GetConstructor(variant, native_context), new_target);
 
   AddConstructorEntries(variant, context, native_context, collection, iterable);
@@ -377,12 +385,12 @@ void BaseCollectionsAssembler::GenerateConstructor(
                  HeapConstant(constructor_function_name));
 }
 
-TNode<Object> BaseCollectionsAssembler::GetAddFunction(
-    Variant variant, TNode<Context> context, TNode<Object> collection) {
+TobiNode<Object> BaseCollectionsAssembler::GetAddFunction(
+    Variant variant, TobiNode<Context> context, TobiNode<Object> collection) {
   Handle<String> add_func_name = (variant == kMap || variant == kWeakMap)
                                      ? isolate()->factory()->set_string()
                                      : isolate()->factory()->add_string();
-  TNode<Object> add_func = GetProperty(context, collection, add_func_name);
+  TobiNode<Object> add_func = GetProperty(context, collection, add_func_name);
 
   Label exit(this), if_notcallable(this, Label::kDeferred);
   GotoIf(TaggedIsSmi(add_func), &if_notcallable);
@@ -397,8 +405,8 @@ TNode<Object> BaseCollectionsAssembler::GetAddFunction(
   return add_func;
 }
 
-TNode<JSFunction> BaseCollectionsAssembler::GetConstructor(
-    Variant variant, TNode<Context> native_context) {
+TobiNode<JSFunction> BaseCollectionsAssembler::GetConstructor(
+    Variant variant, TobiNode<Context> native_context) {
   int index;
   switch (variant) {
     case kMap:
@@ -417,8 +425,8 @@ TNode<JSFunction> BaseCollectionsAssembler::GetConstructor(
   return CAST(LoadContextElement(native_context, index));
 }
 
-TNode<JSFunction> BaseCollectionsAssembler::GetInitialAddFunction(
-    Variant variant, TNode<Context> native_context) {
+TobiNode<JSFunction> BaseCollectionsAssembler::GetInitialAddFunction(
+    Variant variant, TobiNode<Context> native_context) {
   int index;
   switch (variant) {
     case kMap:
@@ -451,8 +459,8 @@ int BaseCollectionsAssembler::GetTableOffset(Variant variant) {
   UNREACHABLE();
 }
 
-TNode<IntPtrT> BaseCollectionsAssembler::EstimatedInitialSize(
-    TNode<Object> initial_entries, TNode<BoolT> is_fast_jsarray) {
+TobiNode<IntPtrT> BaseCollectionsAssembler::EstimatedInitialSize(
+    TobiNode<Object> initial_entries, TobiNode<BoolT> is_fast_jsarray) {
   return Select<IntPtrT>(
       is_fast_jsarray,
       [=] { return SmiUntag(LoadFastJSArrayLength(CAST(initial_entries))); },
@@ -465,8 +473,9 @@ void BaseCollectionsAssembler::GotoIfNotJSReceiver(Node* const obj,
   GotoIfNot(IsJSReceiver(obj), if_not_receiver);
 }
 
-TNode<BoolT> BaseCollectionsAssembler::HasInitialCollectionPrototype(
-    Variant variant, TNode<Context> native_context, TNode<Object> collection) {
+TobiNode<BoolT> BaseCollectionsAssembler::HasInitialCollectionPrototype(
+    Variant variant, TobiNode<Context> native_context,
+    TobiNode<Object> collection) {
   int initial_prototype_index;
   switch (variant) {
     case kMap:
@@ -482,26 +491,27 @@ TNode<BoolT> BaseCollectionsAssembler::HasInitialCollectionPrototype(
       initial_prototype_index = Context::INITIAL_WEAKSET_PROTOTYPE_MAP_INDEX;
       break;
   }
-  TNode<Map> initial_prototype_map =
+  TobiNode<Map> initial_prototype_map =
       CAST(LoadContextElement(native_context, initial_prototype_index));
-  TNode<Map> collection_proto_map =
+  TobiNode<Map> collection_proto_map =
       LoadMap(LoadMapPrototype(LoadMap(CAST(collection))));
 
   return WordEqual(collection_proto_map, initial_prototype_map);
 }
 
-TNode<Object> BaseCollectionsAssembler::LoadAndNormalizeFixedArrayElement(
-    TNode<HeapObject> elements, TNode<IntPtrT> index) {
-  TNode<Object> element = LoadFixedArrayElement(elements, index);
+TobiNode<Object> BaseCollectionsAssembler::LoadAndNormalizeFixedArrayElement(
+    TobiNode<HeapObject> elements, TobiNode<IntPtrT> index) {
+  TobiNode<Object> element = LoadFixedArrayElement(elements, index);
   return Select<Object>(IsTheHole(element), [=] { return UndefinedConstant(); },
                         [=] { return element; });
 }
 
-TNode<Object> BaseCollectionsAssembler::LoadAndNormalizeFixedDoubleArrayElement(
-    TNode<HeapObject> elements, TNode<IntPtrT> index) {
+TobiNode<Object>
+BaseCollectionsAssembler::LoadAndNormalizeFixedDoubleArrayElement(
+    TobiNode<HeapObject> elements, TobiNode<IntPtrT> index) {
   TVARIABLE(Object, entry);
   Label if_hole(this, Label::kDeferred), next(this);
-  TNode<Float64T> element =
+  TobiNode<Float64T> element =
       LoadFixedDoubleArrayElement(CAST(elements), index, MachineType::Float64(),
                                   0, INTPTR_PARAMETERS, &if_hole);
   {  // not hole
@@ -517,20 +527,23 @@ TNode<Object> BaseCollectionsAssembler::LoadAndNormalizeFixedDoubleArrayElement(
   return entry.value();
 }
 
-void BaseCollectionsAssembler::LoadKeyValue(
-    TNode<Context> context, TNode<Object> maybe_array, TVariable<Object>* key,
-    TVariable<Object>* value, Label* if_may_have_side_effects,
-    Label* if_exception, TVariable<Object>* var_exception) {
+void BaseCollectionsAssembler::LoadKeyValue(TobiNode<Context> context,
+                                            TobiNode<Object> maybe_array,
+                                            TVariable<Object>* key,
+                                            TVariable<Object>* value,
+                                            Label* if_may_have_side_effects,
+                                            Label* if_exception,
+                                            TVariable<Object>* var_exception) {
   CSA_ASSERT(this, Word32BinaryNot(IsTheHole(maybe_array)));
 
   Label exit(this), if_fast(this), if_slow(this, Label::kDeferred);
   BranchIfFastJSArray(maybe_array, context, &if_fast, &if_slow);
   BIND(&if_fast);
   {
-    TNode<JSArray> array = CAST(maybe_array);
-    TNode<Smi> length = LoadFastJSArrayLength(array);
-    TNode<FixedArrayBase> elements = LoadElements(array);
-    TNode<Int32T> elements_kind = LoadElementsKind(array);
+    TobiNode<JSArray> array = CAST(maybe_array);
+    TobiNode<Smi> length = LoadFastJSArrayLength(array);
+    TobiNode<FixedArrayBase> elements = LoadElements(array);
+    TobiNode<Int32T> elements_kind = LoadElementsKind(array);
 
     Label if_smiorobjects(this), if_doubles(this);
     Branch(IsFastSmiOrTaggedElementsKind(elements_kind), &if_smiorobjects,
@@ -625,8 +638,8 @@ class CollectionsBuiltinsAssembler : public BaseCollectionsAssembler {
   template <typename IteratorType>
   Node* AllocateJSCollectionIterator(Node* context, int map_index,
                                      Node* collection);
-  TNode<Object> AllocateTable(Variant variant, TNode<Context> context,
-                              TNode<IntPtrT> at_least_space_for);
+  TobiNode<Object> AllocateTable(Variant variant, TobiNode<Context> context,
+                                 TobiNode<IntPtrT> at_least_space_for);
   Node* GetHash(Node* const key);
   Node* CallGetHashRaw(Node* const key);
   Node* CallGetOrCreateHashRaw(Node* const key);
@@ -736,29 +749,29 @@ Node* CollectionsBuiltinsAssembler::AllocateJSCollectionIterator(
   return iterator;
 }
 
-TNode<Object> CollectionsBuiltinsAssembler::AllocateTable(
-    Variant variant, TNode<Context> context,
-    TNode<IntPtrT> at_least_space_for) {
+TobiNode<Object> CollectionsBuiltinsAssembler::AllocateTable(
+    Variant variant, TobiNode<Context> context,
+    TobiNode<IntPtrT> at_least_space_for) {
   return CAST((variant == kMap || variant == kWeakMap)
                   ? AllocateOrderedHashTable<OrderedHashMap>()
                   : AllocateOrderedHashTable<OrderedHashSet>());
 }
 
 TF_BUILTIN(MapConstructor, CollectionsBuiltinsAssembler) {
-  TNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
-  TNode<IntPtrT> argc =
+  TobiNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
+  TobiNode<IntPtrT> argc =
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   GenerateConstructor(kMap, isolate()->factory()->Map_string(), new_target,
                       argc, context);
 }
 
 TF_BUILTIN(SetConstructor, CollectionsBuiltinsAssembler) {
-  TNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
-  TNode<IntPtrT> argc =
+  TobiNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
+  TobiNode<IntPtrT> argc =
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   GenerateConstructor(kSet, isolate()->factory()->Set_string(), new_target,
                       argc, context);
@@ -997,8 +1010,8 @@ void CollectionsBuiltinsAssembler::SameValueZeroHeapNumber(Node* key_float,
 }
 
 TF_BUILTIN(OrderedHashTableHealIndex, CollectionsBuiltinsAssembler) {
-  TNode<HeapObject> table = CAST(Parameter(Descriptor::kTable));
-  TNode<Smi> index = CAST(Parameter(Descriptor::kIndex));
+  TobiNode<HeapObject> table = CAST(Parameter(Descriptor::kTable));
+  TobiNode<Smi> index = CAST(Parameter(Descriptor::kIndex));
   Label return_index(this), return_zero(this);
 
   // Check if we need to update the {index}.
@@ -1019,7 +1032,7 @@ TF_BUILTIN(OrderedHashTableHealIndex, CollectionsBuiltinsAssembler) {
   {
     Node* i = var_i.value();
     GotoIfNot(IntPtrLessThan(i, number_of_deleted_elements), &return_index);
-    TNode<Smi> removed_index = CAST(LoadFixedArrayElement(
+    TobiNode<Smi> removed_index = CAST(LoadFixedArrayElement(
         table, i, OrderedHashTableBase::kRemovedHolesIndex * kPointerSize));
     GotoIf(SmiGreaterThanOrEqual(removed_index, index), &return_index);
     Decrement(&var_index, 1, SMI_PARAMETERS);
@@ -1132,7 +1145,7 @@ TF_BUILTIN(MapPrototypeGet, CollectionsBuiltinsAssembler) {
   ThrowIfNotInstanceType(context, receiver, JS_MAP_TYPE, "Map.prototype.get");
 
   Node* const table = LoadObjectField(receiver, JSMap::kTableOffset);
-  TNode<Smi> index = CAST(
+  TobiNode<Smi> index = CAST(
       CallBuiltin(Builtins::kFindOrderedHashMapEntry, context, table, key));
 
   Label if_found(this), if_not_found(this);
@@ -1157,7 +1170,7 @@ TF_BUILTIN(MapPrototypeHas, CollectionsBuiltinsAssembler) {
   ThrowIfNotInstanceType(context, receiver, JS_MAP_TYPE, "Map.prototype.has");
 
   Node* const table = LoadObjectField(receiver, JSMap::kTableOffset);
-  TNode<Smi> index = CAST(
+  TobiNode<Smi> index = CAST(
       CallBuiltin(Builtins::kFindOrderedHashMapEntry, context, table, key));
 
   Label if_found(this), if_not_found(this);
@@ -1294,7 +1307,7 @@ void CollectionsBuiltinsAssembler::StoreOrderedHashMapNewEntry(
                          OrderedHashMap::kHashTableStartIndex * kPointerSize);
 
   // Bump the elements count.
-  TNode<Smi> const number_of_elements =
+  TobiNode<Smi> const number_of_elements =
       CAST(LoadObjectField(table, OrderedHashMap::kNumberOfElementsOffset));
   StoreObjectFieldNoWriteBarrier(table, OrderedHashMap::kNumberOfElementsOffset,
                                  SmiAdd(number_of_elements, SmiConstant(1)));
@@ -1332,19 +1345,19 @@ TF_BUILTIN(MapPrototypeDelete, CollectionsBuiltinsAssembler) {
                                          OrderedHashMap::kValueOffset));
 
   // Decrement the number of elements, increment the number of deleted elements.
-  TNode<Smi> const number_of_elements = SmiSub(
+  TobiNode<Smi> const number_of_elements = SmiSub(
       CAST(LoadObjectField(table, OrderedHashMap::kNumberOfElementsOffset)),
       SmiConstant(1));
   StoreObjectFieldNoWriteBarrier(table, OrderedHashMap::kNumberOfElementsOffset,
                                  number_of_elements);
-  TNode<Smi> const number_of_deleted =
+  TobiNode<Smi> const number_of_deleted =
       SmiAdd(CAST(LoadObjectField(
                  table, OrderedHashMap::kNumberOfDeletedElementsOffset)),
              SmiConstant(1));
   StoreObjectFieldNoWriteBarrier(
       table, OrderedHashMap::kNumberOfDeletedElementsOffset, number_of_deleted);
 
-  TNode<Smi> const number_of_buckets =
+  TobiNode<Smi> const number_of_buckets =
       CAST(LoadFixedArrayElement(table, OrderedHashMap::kNumberOfBucketsIndex));
 
   // If there fewer elements than #buckets / 2, shrink the table.
@@ -1457,7 +1470,7 @@ void CollectionsBuiltinsAssembler::StoreOrderedHashSetNewEntry(
                          OrderedHashSet::kHashTableStartIndex * kPointerSize);
 
   // Bump the elements count.
-  TNode<Smi> const number_of_elements =
+  TobiNode<Smi> const number_of_elements =
       CAST(LoadObjectField(table, OrderedHashSet::kNumberOfElementsOffset));
   StoreObjectFieldNoWriteBarrier(table, OrderedHashSet::kNumberOfElementsOffset,
                                  SmiAdd(number_of_elements, SmiConstant(1)));
@@ -1491,19 +1504,19 @@ TF_BUILTIN(SetPrototypeDelete, CollectionsBuiltinsAssembler) {
                          kPointerSize * OrderedHashSet::kHashTableStartIndex);
 
   // Decrement the number of elements, increment the number of deleted elements.
-  TNode<Smi> const number_of_elements = SmiSub(
+  TobiNode<Smi> const number_of_elements = SmiSub(
       CAST(LoadObjectField(table, OrderedHashSet::kNumberOfElementsOffset)),
       SmiConstant(1));
   StoreObjectFieldNoWriteBarrier(table, OrderedHashSet::kNumberOfElementsOffset,
                                  number_of_elements);
-  TNode<Smi> const number_of_deleted =
+  TobiNode<Smi> const number_of_deleted =
       SmiAdd(CAST(LoadObjectField(
                  table, OrderedHashSet::kNumberOfDeletedElementsOffset)),
              SmiConstant(1));
   StoreObjectFieldNoWriteBarrier(
       table, OrderedHashSet::kNumberOfDeletedElementsOffset, number_of_deleted);
 
-  TNode<Smi> const number_of_buckets =
+  TobiNode<Smi> const number_of_buckets =
       CAST(LoadFixedArrayElement(table, OrderedHashSet::kNumberOfBucketsIndex));
 
   // If there fewer elements than #buckets / 2, shrink the table.
@@ -1968,64 +1981,69 @@ class WeakCollectionsBuiltinsAssembler : public BaseCollectionsAssembler {
       : BaseCollectionsAssembler(state) {}
 
  protected:
-  void AddEntry(TNode<HeapObject> table, TNode<IntPtrT> key_index,
-                TNode<Object> key, TNode<Object> value,
-                TNode<IntPtrT> number_of_elements);
+  void AddEntry(TobiNode<HeapObject> table, TobiNode<IntPtrT> key_index,
+                TobiNode<Object> key, TobiNode<Object> value,
+                TobiNode<IntPtrT> number_of_elements);
 
-  TNode<Object> AllocateTable(Variant variant, TNode<Context> context,
-                              TNode<IntPtrT> at_least_space_for);
+  TobiNode<Object> AllocateTable(Variant variant, TobiNode<Context> context,
+                                 TobiNode<IntPtrT> at_least_space_for);
 
   // Generates and sets the identity for a JSRececiver.
-  TNode<Smi> CreateIdentityHash(TNode<Object> receiver);
-  TNode<IntPtrT> EntryMask(TNode<IntPtrT> capacity);
+  TobiNode<Smi> CreateIdentityHash(TobiNode<Object> receiver);
+  TobiNode<IntPtrT> EntryMask(TobiNode<IntPtrT> capacity);
 
   // Builds code that finds the EphemeronHashTable entry for a {key} using the
   // comparison code generated by {key_compare}. The key index is returned if
   // the {key} is found.
-  typedef std::function<void(TNode<Object> entry_key, Label* if_same)>
+  typedef std::function<void(TobiNode<Object> entry_key, Label* if_same)>
       KeyComparator;
-  TNode<IntPtrT> FindKeyIndex(TNode<HeapObject> table, TNode<IntPtrT> key_hash,
-                              TNode<IntPtrT> entry_mask,
-                              const KeyComparator& key_compare);
+  TobiNode<IntPtrT> FindKeyIndex(TobiNode<HeapObject> table,
+                                 TobiNode<IntPtrT> key_hash,
+                                 TobiNode<IntPtrT> entry_mask,
+                                 const KeyComparator& key_compare);
 
   // Builds code that finds an EphemeronHashTable entry available for a new
   // entry.
-  TNode<IntPtrT> FindKeyIndexForInsertion(TNode<HeapObject> table,
-                                          TNode<IntPtrT> key_hash,
-                                          TNode<IntPtrT> entry_mask);
+  TobiNode<IntPtrT> FindKeyIndexForInsertion(TobiNode<HeapObject> table,
+                                             TobiNode<IntPtrT> key_hash,
+                                             TobiNode<IntPtrT> entry_mask);
 
   // Builds code that finds the EphemeronHashTable entry with key that matches
   // {key} and returns the entry's key index. If {key} cannot be found, jumps to
   // {if_not_found}.
-  TNode<IntPtrT> FindKeyIndexForKey(TNode<HeapObject> table, TNode<Object> key,
-                                    TNode<IntPtrT> hash,
-                                    TNode<IntPtrT> entry_mask,
-                                    Label* if_not_found);
+  TobiNode<IntPtrT> FindKeyIndexForKey(TobiNode<HeapObject> table,
+                                       TobiNode<Object> key,
+                                       TobiNode<IntPtrT> hash,
+                                       TobiNode<IntPtrT> entry_mask,
+                                       Label* if_not_found);
 
-  TNode<Word32T> InsufficientCapacityToAdd(TNode<IntPtrT> capacity,
-                                           TNode<IntPtrT> number_of_elements,
-                                           TNode<IntPtrT> number_of_deleted);
-  TNode<IntPtrT> KeyIndexFromEntry(TNode<IntPtrT> entry);
+  TobiNode<Word32T> InsufficientCapacityToAdd(
+      TobiNode<IntPtrT> capacity, TobiNode<IntPtrT> number_of_elements,
+      TobiNode<IntPtrT> number_of_deleted);
+  TobiNode<IntPtrT> KeyIndexFromEntry(TobiNode<IntPtrT> entry);
 
-  TNode<IntPtrT> LoadNumberOfElements(TNode<HeapObject> table, int offset);
-  TNode<IntPtrT> LoadNumberOfDeleted(TNode<HeapObject> table, int offset = 0);
-  TNode<HeapObject> LoadTable(SloppyTNode<HeapObject> collection);
-  TNode<IntPtrT> LoadTableCapacity(TNode<HeapObject> table);
+  TobiNode<IntPtrT> LoadNumberOfElements(TobiNode<HeapObject> table,
+                                         int offset);
+  TobiNode<IntPtrT> LoadNumberOfDeleted(TobiNode<HeapObject> table,
+                                        int offset = 0);
+  TobiNode<HeapObject> LoadTable(SloppyTobiNode<HeapObject> collection);
+  TobiNode<IntPtrT> LoadTableCapacity(TobiNode<HeapObject> table);
 
-  void RemoveEntry(TNode<HeapObject> table, TNode<IntPtrT> key_index,
-                   TNode<IntPtrT> number_of_elements);
-  TNode<BoolT> ShouldRehash(TNode<IntPtrT> number_of_elements,
-                            TNode<IntPtrT> number_of_deleted);
-  TNode<Word32T> ShouldShrink(TNode<IntPtrT> capacity,
-                              TNode<IntPtrT> number_of_elements);
-  TNode<IntPtrT> ValueIndexFromKeyIndex(TNode<IntPtrT> key_index);
+  void RemoveEntry(TobiNode<HeapObject> table, TobiNode<IntPtrT> key_index,
+                   TobiNode<IntPtrT> number_of_elements);
+  TobiNode<BoolT> ShouldRehash(TobiNode<IntPtrT> number_of_elements,
+                               TobiNode<IntPtrT> number_of_deleted);
+  TobiNode<Word32T> ShouldShrink(TobiNode<IntPtrT> capacity,
+                                 TobiNode<IntPtrT> number_of_elements);
+  TobiNode<IntPtrT> ValueIndexFromKeyIndex(TobiNode<IntPtrT> key_index);
 };
 
 void WeakCollectionsBuiltinsAssembler::AddEntry(
-    TNode<HeapObject> table, TNode<IntPtrT> key_index, TNode<Object> key,
-    TNode<Object> value, TNode<IntPtrT> number_of_elements) {
+    TobiNode<HeapObject> table, TobiNode<IntPtrT> key_index,
+    TobiNode<Object> key, TobiNode<Object> value,
+    TobiNode<IntPtrT> number_of_elements) {
   // See EphemeronHashTable::AddEntry().
-  TNode<IntPtrT> value_index = ValueIndexFromKeyIndex(key_index);
+  TobiNode<IntPtrT> value_index = ValueIndexFromKeyIndex(key_index);
   StoreFixedArrayElement(table, key_index, key);
   StoreFixedArrayElement(table, value_index, value);
 
@@ -2034,17 +2052,17 @@ void WeakCollectionsBuiltinsAssembler::AddEntry(
                          SmiFromIntPtr(number_of_elements), SKIP_WRITE_BARRIER);
 }
 
-TNode<Object> WeakCollectionsBuiltinsAssembler::AllocateTable(
-    Variant variant, TNode<Context> context,
-    TNode<IntPtrT> at_least_space_for) {
+TobiNode<Object> WeakCollectionsBuiltinsAssembler::AllocateTable(
+    Variant variant, TobiNode<Context> context,
+    TobiNode<IntPtrT> at_least_space_for) {
   // See HashTable::New().
   CSA_ASSERT(this,
              IntPtrLessThanOrEqual(IntPtrConstant(0), at_least_space_for));
-  TNode<IntPtrT> capacity = HashTableComputeCapacity(at_least_space_for);
+  TobiNode<IntPtrT> capacity = HashTableComputeCapacity(at_least_space_for);
 
   // See HashTable::NewInternal().
-  TNode<IntPtrT> length = KeyIndexFromEntry(capacity);
-  TNode<FixedArray> table =
+  TobiNode<IntPtrT> length = KeyIndexFromEntry(capacity);
+  TobiNode<FixedArray> table =
       AllocateFixedArray(HOLEY_ELEMENTS, length, kAllowLargeObjectAllocation);
 
   Heap::RootListIndex map_root_index = static_cast<Heap::RootListIndex>(
@@ -2058,17 +2076,17 @@ TNode<Object> WeakCollectionsBuiltinsAssembler::AllocateTable(
   StoreFixedArrayElement(table, EphemeronHashTable::kCapacityIndex,
                          SmiFromIntPtr(capacity), SKIP_WRITE_BARRIER);
 
-  TNode<IntPtrT> start = KeyIndexFromEntry(IntPtrConstant(0));
+  TobiNode<IntPtrT> start = KeyIndexFromEntry(IntPtrConstant(0));
   FillFixedArrayWithValue(HOLEY_ELEMENTS, table, start, length,
                           Heap::kUndefinedValueRootIndex);
   return table;
 }
 
-TNode<Smi> WeakCollectionsBuiltinsAssembler::CreateIdentityHash(
-    TNode<Object> key) {
-  TNode<ExternalReference> function_addr = ExternalConstant(
+TobiNode<Smi> WeakCollectionsBuiltinsAssembler::CreateIdentityHash(
+    TobiNode<Object> key) {
+  TobiNode<ExternalReference> function_addr = ExternalConstant(
       ExternalReference::jsreceiver_create_identity_hash(isolate()));
-  TNode<ExternalReference> isolate_ptr =
+  TobiNode<ExternalReference> isolate_ptr =
       ExternalConstant(ExternalReference::isolate_address(isolate()));
 
   MachineType type_ptr = MachineType::Pointer();
@@ -2078,14 +2096,14 @@ TNode<Smi> WeakCollectionsBuiltinsAssembler::CreateIdentityHash(
                              isolate_ptr, key));
 }
 
-TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::EntryMask(
-    TNode<IntPtrT> capacity) {
+TobiNode<IntPtrT> WeakCollectionsBuiltinsAssembler::EntryMask(
+    TobiNode<IntPtrT> capacity) {
   return IntPtrSub(capacity, IntPtrConstant(1));
 }
 
-TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::FindKeyIndex(
-    TNode<HeapObject> table, TNode<IntPtrT> key_hash, TNode<IntPtrT> entry_mask,
-    const KeyComparator& key_compare) {
+TobiNode<IntPtrT> WeakCollectionsBuiltinsAssembler::FindKeyIndex(
+    TobiNode<HeapObject> table, TobiNode<IntPtrT> key_hash,
+    TobiNode<IntPtrT> entry_mask, const KeyComparator& key_compare) {
   // See HashTable::FirstProbe().
   TVARIABLE(IntPtrT, var_entry, WordAnd(key_hash, entry_mask));
   TVARIABLE(IntPtrT, var_count, IntPtrConstant(0));
@@ -2094,10 +2112,10 @@ TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::FindKeyIndex(
   Label loop(this, arraysize(loop_vars), loop_vars), if_found(this);
   Goto(&loop);
   BIND(&loop);
-  TNode<IntPtrT> key_index;
+  TobiNode<IntPtrT> key_index;
   {
     key_index = KeyIndexFromEntry(var_entry.value());
-    TNode<Object> entry_key = LoadFixedArrayElement(table, key_index);
+    TobiNode<Object> entry_key = LoadFixedArrayElement(table, key_index);
 
     key_compare(entry_key, &if_found);
 
@@ -2112,22 +2130,22 @@ TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::FindKeyIndex(
   return key_index;
 }
 
-TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::FindKeyIndexForInsertion(
-    TNode<HeapObject> table, TNode<IntPtrT> key_hash,
-    TNode<IntPtrT> entry_mask) {
+TobiNode<IntPtrT> WeakCollectionsBuiltinsAssembler::FindKeyIndexForInsertion(
+    TobiNode<HeapObject> table, TobiNode<IntPtrT> key_hash,
+    TobiNode<IntPtrT> entry_mask) {
   // See HashTable::FindInsertionEntry().
-  auto is_not_live = [&](TNode<Object> entry_key, Label* if_found) {
+  auto is_not_live = [&](TobiNode<Object> entry_key, Label* if_found) {
     // This is the the negative form BaseShape::IsLive().
     GotoIf(Word32Or(IsTheHole(entry_key), IsUndefined(entry_key)), if_found);
   };
   return FindKeyIndex(table, key_hash, entry_mask, is_not_live);
 }
 
-TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::FindKeyIndexForKey(
-    TNode<HeapObject> table, TNode<Object> key, TNode<IntPtrT> hash,
-    TNode<IntPtrT> entry_mask, Label* if_not_found) {
+TobiNode<IntPtrT> WeakCollectionsBuiltinsAssembler::FindKeyIndexForKey(
+    TobiNode<HeapObject> table, TobiNode<Object> key, TobiNode<IntPtrT> hash,
+    TobiNode<IntPtrT> entry_mask, Label* if_not_found) {
   // See HashTable::FindEntry().
-  auto match_key_or_exit_on_empty = [&](TNode<Object> entry_key,
+  auto match_key_or_exit_on_empty = [&](TobiNode<Object> entry_key,
                                         Label* if_same) {
     GotoIf(IsUndefined(entry_key), if_not_found);
     GotoIf(WordEqual(entry_key, key), if_same);
@@ -2135,8 +2153,8 @@ TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::FindKeyIndexForKey(
   return FindKeyIndex(table, hash, entry_mask, match_key_or_exit_on_empty);
 }
 
-TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::KeyIndexFromEntry(
-    TNode<IntPtrT> entry) {
+TobiNode<IntPtrT> WeakCollectionsBuiltinsAssembler::KeyIndexFromEntry(
+    TobiNode<IntPtrT> entry) {
   // See HashTable::KeyAt().
   // (entry * kEntrySize) + kElementsStartIndex + kEntryKeyIndex
   return IntPtrAdd(
@@ -2145,41 +2163,41 @@ TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::KeyIndexFromEntry(
                      EphemeronHashTable::kEntryKeyIndex));
 }
 
-TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::LoadNumberOfElements(
-    TNode<HeapObject> table, int offset) {
-  TNode<IntPtrT> number_of_elements = SmiUntag(CAST(LoadFixedArrayElement(
+TobiNode<IntPtrT> WeakCollectionsBuiltinsAssembler::LoadNumberOfElements(
+    TobiNode<HeapObject> table, int offset) {
+  TobiNode<IntPtrT> number_of_elements = SmiUntag(CAST(LoadFixedArrayElement(
       table, EphemeronHashTable::kNumberOfElementsIndex)));
   return IntPtrAdd(number_of_elements, IntPtrConstant(offset));
 }
 
-TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::LoadNumberOfDeleted(
-    TNode<HeapObject> table, int offset) {
-  TNode<IntPtrT> number_of_deleted = SmiUntag(CAST(LoadFixedArrayElement(
+TobiNode<IntPtrT> WeakCollectionsBuiltinsAssembler::LoadNumberOfDeleted(
+    TobiNode<HeapObject> table, int offset) {
+  TobiNode<IntPtrT> number_of_deleted = SmiUntag(CAST(LoadFixedArrayElement(
       table, EphemeronHashTable::kNumberOfDeletedElementsIndex)));
   return IntPtrAdd(number_of_deleted, IntPtrConstant(offset));
 }
 
-TNode<HeapObject> WeakCollectionsBuiltinsAssembler::LoadTable(
-    SloppyTNode<HeapObject> collection) {
+TobiNode<HeapObject> WeakCollectionsBuiltinsAssembler::LoadTable(
+    SloppyTobiNode<HeapObject> collection) {
   return CAST(LoadObjectField(collection, JSWeakCollection::kTableOffset));
 }
 
-TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::LoadTableCapacity(
-    TNode<HeapObject> table) {
+TobiNode<IntPtrT> WeakCollectionsBuiltinsAssembler::LoadTableCapacity(
+    TobiNode<HeapObject> table) {
   return SmiUntag(
       CAST(LoadFixedArrayElement(table, EphemeronHashTable::kCapacityIndex)));
 }
 
-TNode<Word32T> WeakCollectionsBuiltinsAssembler::InsufficientCapacityToAdd(
-    TNode<IntPtrT> capacity, TNode<IntPtrT> number_of_elements,
-    TNode<IntPtrT> number_of_deleted) {
+TobiNode<Word32T> WeakCollectionsBuiltinsAssembler::InsufficientCapacityToAdd(
+    TobiNode<IntPtrT> capacity, TobiNode<IntPtrT> number_of_elements,
+    TobiNode<IntPtrT> number_of_deleted) {
   // This is the negative form of HashTable::HasSufficientCapacityToAdd().
   // Return true if:
   //   - more than 50% of the available space are deleted elements
   //   - less than 50% will be available
-  TNode<IntPtrT> available = IntPtrSub(capacity, number_of_elements);
-  TNode<IntPtrT> half_available = WordShr(available, 1);
-  TNode<IntPtrT> needed_available = WordShr(number_of_elements, 1);
+  TobiNode<IntPtrT> available = IntPtrSub(capacity, number_of_elements);
+  TobiNode<IntPtrT> half_available = WordShr(available, 1);
+  TobiNode<IntPtrT> needed_available = WordShr(number_of_elements, 1);
   return Word32Or(
       // deleted > half
       IntPtrGreaterThan(number_of_deleted, half_available),
@@ -2189,15 +2207,15 @@ TNode<Word32T> WeakCollectionsBuiltinsAssembler::InsufficientCapacityToAdd(
 }
 
 void WeakCollectionsBuiltinsAssembler::RemoveEntry(
-    TNode<HeapObject> table, TNode<IntPtrT> key_index,
-    TNode<IntPtrT> number_of_elements) {
+    TobiNode<HeapObject> table, TobiNode<IntPtrT> key_index,
+    TobiNode<IntPtrT> number_of_elements) {
   // See EphemeronHashTable::RemoveEntry().
-  TNode<IntPtrT> value_index = ValueIndexFromKeyIndex(key_index);
+  TobiNode<IntPtrT> value_index = ValueIndexFromKeyIndex(key_index);
   StoreFixedArrayElement(table, key_index, TheHoleConstant());
   StoreFixedArrayElement(table, value_index, TheHoleConstant());
 
   // See HashTableBase::ElementRemoved().
-  TNode<IntPtrT> number_of_deleted = LoadNumberOfDeleted(table, 1);
+  TobiNode<IntPtrT> number_of_deleted = LoadNumberOfDeleted(table, 1);
   StoreFixedArrayElement(table, EphemeronHashTable::kNumberOfElementsIndex,
                          SmiFromIntPtr(number_of_elements), SKIP_WRITE_BARRIER);
   StoreFixedArrayElement(table,
@@ -2205,17 +2223,17 @@ void WeakCollectionsBuiltinsAssembler::RemoveEntry(
                          SmiFromIntPtr(number_of_deleted), SKIP_WRITE_BARRIER);
 }
 
-TNode<BoolT> WeakCollectionsBuiltinsAssembler::ShouldRehash(
-    TNode<IntPtrT> number_of_elements, TNode<IntPtrT> number_of_deleted) {
+TobiNode<BoolT> WeakCollectionsBuiltinsAssembler::ShouldRehash(
+    TobiNode<IntPtrT> number_of_elements, TobiNode<IntPtrT> number_of_deleted) {
   // Rehash if more than 33% of the entries are deleted.
   return IntPtrGreaterThanOrEqual(WordShl(number_of_deleted, 1),
                                   number_of_elements);
 }
 
-TNode<Word32T> WeakCollectionsBuiltinsAssembler::ShouldShrink(
-    TNode<IntPtrT> capacity, TNode<IntPtrT> number_of_elements) {
+TobiNode<Word32T> WeakCollectionsBuiltinsAssembler::ShouldShrink(
+    TobiNode<IntPtrT> capacity, TobiNode<IntPtrT> number_of_elements) {
   // See HashTable::Shrink().
-  TNode<IntPtrT> quarter_capacity = WordShr(capacity, 2);
+  TobiNode<IntPtrT> quarter_capacity = WordShr(capacity, 2);
   return Word32And(
       // Shrink to fit the number of elements if only a quarter of the
       // capacity is filled with elements.
@@ -2228,44 +2246,44 @@ TNode<Word32T> WeakCollectionsBuiltinsAssembler::ShouldShrink(
       IntPtrGreaterThanOrEqual(number_of_elements, IntPtrConstant(16)));
 }
 
-TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::ValueIndexFromKeyIndex(
-    TNode<IntPtrT> key_index) {
+TobiNode<IntPtrT> WeakCollectionsBuiltinsAssembler::ValueIndexFromKeyIndex(
+    TobiNode<IntPtrT> key_index) {
   return IntPtrAdd(key_index,
                    IntPtrConstant(EphemeronHashTableShape::kEntryValueIndex -
                                   EphemeronHashTable::kEntryKeyIndex));
 }
 
 TF_BUILTIN(WeakMapConstructor, WeakCollectionsBuiltinsAssembler) {
-  TNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
-  TNode<IntPtrT> argc =
+  TobiNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
+  TobiNode<IntPtrT> argc =
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   GenerateConstructor(kWeakMap, isolate()->factory()->WeakMap_string(),
                       new_target, argc, context);
 }
 
 TF_BUILTIN(WeakSetConstructor, WeakCollectionsBuiltinsAssembler) {
-  TNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
-  TNode<IntPtrT> argc =
+  TobiNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
+  TobiNode<IntPtrT> argc =
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   GenerateConstructor(kWeakSet, isolate()->factory()->WeakSet_string(),
                       new_target, argc, context);
 }
 
 TF_BUILTIN(WeakMapLookupHashIndex, WeakCollectionsBuiltinsAssembler) {
-  TNode<HeapObject> table = CAST(Parameter(Descriptor::kTable));
-  TNode<Object> key = CAST(Parameter(Descriptor::kKey));
+  TobiNode<HeapObject> table = CAST(Parameter(Descriptor::kTable));
+  TobiNode<Object> key = CAST(Parameter(Descriptor::kKey));
 
   Label if_not_found(this);
 
   GotoIfNotJSReceiver(key, &if_not_found);
 
-  TNode<IntPtrT> hash = LoadJSReceiverIdentityHash(key, &if_not_found);
-  TNode<IntPtrT> capacity = LoadTableCapacity(table);
-  TNode<IntPtrT> key_index =
+  TobiNode<IntPtrT> hash = LoadJSReceiverIdentityHash(key, &if_not_found);
+  TobiNode<IntPtrT> capacity = LoadTableCapacity(table);
+  TobiNode<IntPtrT> key_index =
       FindKeyIndexForKey(table, key, hash, EntryMask(capacity), &if_not_found);
   Return(SmiTag(ValueIndexFromKeyIndex(key_index)));
 
@@ -2320,20 +2338,20 @@ TF_BUILTIN(WeakMapHas, WeakCollectionsBuiltinsAssembler) {
 // Helper that removes the entry with a given key from the backing store
 // (EphemeronHashTable) of a WeakMap or WeakSet.
 TF_BUILTIN(WeakCollectionDelete, WeakCollectionsBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<HeapObject> collection = CAST(Parameter(Descriptor::kCollection));
-  TNode<Object> key = CAST(Parameter(Descriptor::kKey));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<HeapObject> collection = CAST(Parameter(Descriptor::kCollection));
+  TobiNode<Object> key = CAST(Parameter(Descriptor::kKey));
 
   Label call_runtime(this), if_not_found(this);
 
   GotoIfNotJSReceiver(key, &if_not_found);
 
-  TNode<IntPtrT> hash = LoadJSReceiverIdentityHash(key, &if_not_found);
-  TNode<HeapObject> table = LoadTable(collection);
-  TNode<IntPtrT> capacity = LoadTableCapacity(table);
-  TNode<IntPtrT> key_index =
+  TobiNode<IntPtrT> hash = LoadJSReceiverIdentityHash(key, &if_not_found);
+  TobiNode<HeapObject> table = LoadTable(collection);
+  TobiNode<IntPtrT> capacity = LoadTableCapacity(table);
+  TobiNode<IntPtrT> key_index =
       FindKeyIndexForKey(table, key, hash, EntryMask(capacity), &if_not_found);
-  TNode<IntPtrT> number_of_elements = LoadNumberOfElements(table, -1);
+  TobiNode<IntPtrT> number_of_elements = LoadNumberOfElements(table, -1);
   GotoIf(ShouldShrink(capacity, number_of_elements), &call_runtime);
 
   RemoveEntry(table, key_index, number_of_elements);
@@ -2350,22 +2368,22 @@ TF_BUILTIN(WeakCollectionDelete, WeakCollectionsBuiltinsAssembler) {
 // Helper that sets the key and value to the backing store (EphemeronHashTable)
 // of a WeakMap or WeakSet.
 TF_BUILTIN(WeakCollectionSet, WeakCollectionsBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<HeapObject> collection = CAST(Parameter(Descriptor::kCollection));
-  TNode<JSReceiver> key = CAST(Parameter(Descriptor::kKey));
-  TNode<Object> value = CAST(Parameter(Descriptor::kValue));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<HeapObject> collection = CAST(Parameter(Descriptor::kCollection));
+  TobiNode<JSReceiver> key = CAST(Parameter(Descriptor::kKey));
+  TobiNode<Object> value = CAST(Parameter(Descriptor::kValue));
 
   CSA_ASSERT(this, IsJSReceiver(key));
 
   Label call_runtime(this), if_no_hash(this), if_not_found(this);
 
-  TNode<HeapObject> table = LoadTable(collection);
-  TNode<IntPtrT> capacity = LoadTableCapacity(table);
-  TNode<IntPtrT> entry_mask = EntryMask(capacity);
+  TobiNode<HeapObject> table = LoadTable(collection);
+  TobiNode<IntPtrT> capacity = LoadTableCapacity(table);
+  TobiNode<IntPtrT> entry_mask = EntryMask(capacity);
 
   TVARIABLE(IntPtrT, var_hash, LoadJSReceiverIdentityHash(key, &if_no_hash));
-  TNode<IntPtrT> key_index = FindKeyIndexForKey(table, key, var_hash.value(),
-                                                entry_mask, &if_not_found);
+  TobiNode<IntPtrT> key_index = FindKeyIndexForKey(table, key, var_hash.value(),
+                                                   entry_mask, &if_not_found);
 
   StoreFixedArrayElement(table, ValueIndexFromKeyIndex(key_index), value);
   Return(collection);
@@ -2377,8 +2395,8 @@ TF_BUILTIN(WeakCollectionSet, WeakCollectionsBuiltinsAssembler) {
   }
   BIND(&if_not_found);
   {
-    TNode<IntPtrT> number_of_deleted = LoadNumberOfDeleted(table);
-    TNode<IntPtrT> number_of_elements = LoadNumberOfElements(table, 1);
+    TobiNode<IntPtrT> number_of_deleted = LoadNumberOfDeleted(table);
+    TobiNode<IntPtrT> number_of_elements = LoadNumberOfElements(table, 1);
 
     // TODO(pwong): Port HashTable's Rehash() and EnsureCapacity() to CSA.
     GotoIf(Word32Or(ShouldRehash(number_of_elements, number_of_deleted),
@@ -2386,7 +2404,7 @@ TF_BUILTIN(WeakCollectionSet, WeakCollectionsBuiltinsAssembler) {
                                               number_of_deleted)),
            &call_runtime);
 
-    TNode<IntPtrT> insertion_key_index =
+    TobiNode<IntPtrT> insertion_key_index =
         FindKeyIndexForInsertion(table, var_hash.value(), entry_mask);
     AddEntry(table, insertion_key_index, key, value, number_of_elements);
     Return(collection);
@@ -2400,9 +2418,9 @@ TF_BUILTIN(WeakCollectionSet, WeakCollectionsBuiltinsAssembler) {
 }
 
 TF_BUILTIN(WeakMapPrototypeDelete, CodeStubAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
-  TNode<Object> key = CAST(Parameter(Descriptor::kKey));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
+  TobiNode<Object> key = CAST(Parameter(Descriptor::kKey));
 
   ThrowIfNotInstanceType(context, receiver, JS_WEAK_MAP_TYPE,
                          "WeakMap.prototype.delete");
@@ -2411,10 +2429,10 @@ TF_BUILTIN(WeakMapPrototypeDelete, CodeStubAssembler) {
 }
 
 TF_BUILTIN(WeakMapPrototypeSet, WeakCollectionsBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
-  TNode<Object> key = CAST(Parameter(Descriptor::kKey));
-  TNode<Object> value = CAST(Parameter(Descriptor::kValue));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
+  TobiNode<Object> key = CAST(Parameter(Descriptor::kKey));
+  TobiNode<Object> value = CAST(Parameter(Descriptor::kValue));
 
   ThrowIfNotInstanceType(context, receiver, JS_WEAK_MAP_TYPE,
                          "WeakMap.prototype.set");
@@ -2430,9 +2448,9 @@ TF_BUILTIN(WeakMapPrototypeSet, WeakCollectionsBuiltinsAssembler) {
 }
 
 TF_BUILTIN(WeakSetPrototypeAdd, WeakCollectionsBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
-  TNode<Object> value = CAST(Parameter(Descriptor::kValue));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
+  TobiNode<Object> value = CAST(Parameter(Descriptor::kValue));
 
   ThrowIfNotInstanceType(context, receiver, JS_WEAK_SET_TYPE,
                          "WeakSet.prototype.add");
@@ -2448,9 +2466,9 @@ TF_BUILTIN(WeakSetPrototypeAdd, WeakCollectionsBuiltinsAssembler) {
 }
 
 TF_BUILTIN(WeakSetPrototypeDelete, CodeStubAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
-  TNode<Object> value = CAST(Parameter(Descriptor::kValue));
+  TobiNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TobiNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
+  TobiNode<Object> value = CAST(Parameter(Descriptor::kValue));
 
   ThrowIfNotInstanceType(context, receiver, JS_WEAK_SET_TYPE,
                          "WeakSet.prototype.delete");
