@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "97ca56be_898b3030",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2626,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-06T14:28:28Z",
+      "side": 1,
+      "message": "As discussed offline: Let\u0027s do this in a separate CL. Currently, the new code follows the same pattern as the existing method.",
+      "parentUuid": "1c2c297f_7a1b8b1f",
+      "range": {
+        "startLine": 2625,
+        "startChar": 36,
+        "endLine": 2626,
+        "endChar": 33
+      },
+      "revId": "d7654da6a25023c363b76a5a203282fa165e85c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b33cb18a_39d00fac",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "29cac72f_6ef9f646",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-06T14:28:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b33cb18a_39d00fac",
+      "range": {
+        "startLine": 117,
+        "startChar": 33,
+        "endLine": 117,
+        "endChar": 42
+      },
+      "revId": "d7654da6a25023c363b76a5a203282fa165e85c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43216a90_bec265be",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "d7654da6a25023c363b76a5a203282fa165e85c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0278e32_a83ecab7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-06T14:28:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43216a90_bec265be",
+      "range": {
+        "startLine": 180,
+        "startChar": 25,
+        "endLine": 180,
+        "endChar": 34
+      },
+      "revId": "d7654da6a25023c363b76a5a203282fa165e85c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
