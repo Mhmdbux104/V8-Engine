@@ -444,7 +444,7 @@ AllocationMemento* Heap::FindAllocationMemento(Map* map, HeapObject* object) {
   // below (memento_address == top) ensures that this is safe. Mark the word as
   // initialized to silence MemorySanitizer warnings.
   MSAN_MEMORY_IS_INITIALIZED(&candidate_map, sizeof(candidate_map));
-  if (candidate_map != ReadOnlyRoots(this).allocation_memento_map()) {
+  if (candidate_map != *ReadOnlyRoots(this).allocation_memento_map()) {
     return nullptr;
   }
 
@@ -530,7 +530,7 @@ void Heap::ExternalStringTable::AddString(String* string) {
 
 Oddball* Heap::ToBoolean(bool condition) {
   ReadOnlyRoots roots(this);
-  return condition ? roots.true_value() : roots.false_value();
+  return condition ? *roots.true_value() : *roots.false_value();
 }
 
 uint32_t Heap::HashSeed() {

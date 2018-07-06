@@ -211,7 +211,7 @@ HEAP_OBJECT_TYPE_LIST(IS_TYPE_FUNCTION_DEF)
     return Is##Type(ReadOnlyRoots(isolate->heap()));             \
   }                                                              \
   bool Object::Is##Type(ReadOnlyRoots roots) const {             \
-    return this == roots.Value();                                \
+    return this == *roots.Value();                               \
   }                                                              \
   bool Object::Is##Type() const {                                \
     return IsHeapObject() && HeapObject::cast(this)->Is##Type(); \
@@ -272,7 +272,7 @@ bool HeapObject::IsCallable() const { return map()->is_callable(); }
 bool HeapObject::IsConstructor() const { return map()->is_constructor(); }
 
 bool HeapObject::IsModuleInfo() const {
-  return map() == GetReadOnlyRoots().module_info_map();
+  return map() == *GetReadOnlyRoots().module_info_map();
 }
 
 bool HeapObject::IsTemplateInfo() const {
@@ -398,8 +398,8 @@ bool HeapObject::IsEnumCache() const { return IsTuple2(); }
 bool HeapObject::IsFrameArray() const { return IsFixedArrayExact(); }
 
 bool HeapObject::IsArrayList() const {
-  return map() == GetReadOnlyRoots().array_list_map() ||
-         this == GetReadOnlyRoots().empty_fixed_array();
+  return map() == *GetReadOnlyRoots().array_list_map() ||
+         this == *GetReadOnlyRoots().empty_fixed_array();
 }
 
 bool HeapObject::IsRegExpMatchInfo() const { return IsFixedArrayExact(); }
@@ -925,10 +925,10 @@ bool JSObject::PrototypeHasNoElements(Isolate* isolate, JSObject* object) {
   DisallowHeapAllocation no_gc;
   HeapObject* prototype = HeapObject::cast(object->map()->prototype());
   ReadOnlyRoots roots(isolate);
-  HeapObject* null = roots.null_value();
-  HeapObject* empty_fixed_array = roots.empty_fixed_array();
+  HeapObject* null = *roots.null_value();
+  HeapObject* empty_fixed_array = *roots.empty_fixed_array();
   HeapObject* empty_slow_element_dictionary =
-      roots.empty_slow_element_dictionary();
+      *roots.empty_slow_element_dictionary();
   while (prototype != null) {
     Map* map = prototype->map();
     if (map->IsCustomElementsReceiverMap()) return false;
@@ -1146,7 +1146,7 @@ FixedArrayBase* JSObject::elements() const {
 }
 
 bool AllocationSite::HasWeakNext() const {
-  return map() == GetReadOnlyRoots().allocation_site_map();
+  return map() == *GetReadOnlyRoots().allocation_site_map();
 }
 
 void AllocationSite::Initialize() {
@@ -1156,7 +1156,7 @@ void AllocationSite::Initialize() {
   set_pretenure_data(0);
   set_pretenure_create_count(0);
   set_dependent_code(
-      DependentCode::cast(GetReadOnlyRoots().empty_fixed_array()),
+      DependentCode::cast(*GetReadOnlyRoots().empty_fixed_array()),
       SKIP_WRITE_BARRIER);
 }
 
@@ -1314,7 +1314,7 @@ void JSObject::EnsureCanContainElements(Handle<JSObject> object,
     DCHECK(mode != ALLOW_COPIED_DOUBLE_ELEMENTS);
     bool is_holey = IsHoleyElementsKind(current_kind);
     if (current_kind == HOLEY_ELEMENTS) return;
-    Object* the_hole = object->GetReadOnlyRoots().the_hole_value();
+    Object* the_hole = *object->GetReadOnlyRoots().the_hole_value();
     for (uint32_t i = 0; i < count; ++i) {
       Object* current = *objects++;
       if (current == the_hole) {
@@ -1349,9 +1349,9 @@ void JSObject::EnsureCanContainElements(Handle<JSObject> object,
                                         uint32_t length,
                                         EnsureElementsMode mode) {
   ReadOnlyRoots roots = object->GetReadOnlyRoots();
-  if (elements->map() != roots.fixed_double_array_map()) {
-    DCHECK(elements->map() == roots.fixed_array_map() ||
-           elements->map() == roots.fixed_cow_array_map());
+  if (elements->map() != *roots.fixed_double_array_map()) {
+    DCHECK(elements->map() == *roots.fixed_array_map() ||
+           elements->map() == *roots.fixed_cow_array_map());
     if (mode == ALLOW_COPIED_DOUBLE_ELEMENTS) {
       mode = DONT_ALLOW_DOUBLE_ELEMENTS;
     }
@@ -1383,11 +1383,11 @@ void JSObject::SetMapAndElements(Handle<JSObject> object,
                                  Handle<FixedArrayBase> value) {
   JSObject::MigrateToMap(object, new_map);
   DCHECK((object->map()->has_fast_smi_or_object_elements() ||
-          (*value == object->GetReadOnlyRoots().empty_fixed_array()) ||
+          (*value == *object->GetReadOnlyRoots().empty_fixed_array()) ||
           object->map()->has_fast_string_wrapper_elements()) ==
-         (value->map() == object->GetReadOnlyRoots().fixed_array_map() ||
-          value->map() == object->GetReadOnlyRoots().fixed_cow_array_map()));
-  DCHECK((*value == object->GetReadOnlyRoots().empty_fixed_array()) ||
+         (value->map() == *object->GetReadOnlyRoots().fixed_array_map() ||
+          value->map() == *object->GetReadOnlyRoots().fixed_cow_array_map()));
+  DCHECK((*value == *object->GetReadOnlyRoots().empty_fixed_array()) ||
          (object->map()->has_fast_double_elements() ==
           value->IsFixedDoubleArray()));
   object->set_elements(*value);
@@ -1467,7 +1467,7 @@ void WeakCell::clear() {
   // Either the garbage collector is clearing the cell or we are simply
   // initializing the root empty weak cell.
   DCHECK(Heap::FromWritableHeapObject(this)->gc_state() == Heap::MARK_COMPACT ||
-         this == GetReadOnlyRoots().empty_weak_cell());
+         this == *GetReadOnlyRoots().empty_weak_cell());
   WRITE_FIELD(this, kValueOffset, Smi::kZero);
 }
 
@@ -1705,7 +1705,7 @@ void JSObject::InitializeBody(Map* map, int start_offset,
 }
 
 void Struct::InitializeBody(int object_size) {
-  Object* value = GetReadOnlyRoots().undefined_value();
+  Object* value = *GetReadOnlyRoots().undefined_value();
   for (int offset = kHeaderSize; offset < object_size; offset += kPointerSize) {
     WRITE_FIELD(this, offset, value);
   }
@@ -2751,11 +2751,11 @@ ElementsKind JSObject::GetElementsKind() {
   if (ElementsAreSafeToExamine()) {
     Map* map = fixed_array->map();
     if (IsSmiOrObjectElementsKind(kind)) {
-      DCHECK(map == GetReadOnlyRoots().fixed_array_map() ||
-             map == GetReadOnlyRoots().fixed_cow_array_map());
+      DCHECK(map == *GetReadOnlyRoots().fixed_array_map() ||
+             map == *GetReadOnlyRoots().fixed_cow_array_map());
     } else if (IsDoubleElementsKind(kind)) {
       DCHECK(fixed_array->IsFixedDoubleArray() ||
-             fixed_array == GetReadOnlyRoots().empty_fixed_array());
+             fixed_array == *GetReadOnlyRoots().empty_fixed_array());
     } else if (kind == DICTIONARY_ELEMENTS) {
       DCHECK(fixed_array->IsFixedArray());
       DCHECK(fixed_array->IsDictionary());
@@ -2971,13 +2971,13 @@ MaybeHandle<Object> Object::GetPropertyOrElement(Handle<Object> receiver,
 void JSReceiver::initialize_properties() {
   Heap* heap = GetHeap();
   ReadOnlyRoots roots(heap);
-  DCHECK(!heap->InNewSpace(roots.empty_fixed_array()));
+  DCHECK(!heap->InNewSpace(*roots.empty_fixed_array()));
   DCHECK(!heap->InNewSpace(heap->empty_property_dictionary()));
   if (map()->is_dictionary_map()) {
     WRITE_FIELD(this, kPropertiesOrHashOffset,
                 heap->empty_property_dictionary());
   } else {
-    WRITE_FIELD(this, kPropertiesOrHashOffset, roots.empty_fixed_array());
+    WRITE_FIELD(this, kPropertiesOrHashOffset, *roots.empty_fixed_array());
   }
 }
 
@@ -3006,8 +3006,8 @@ PropertyArray* JSReceiver::property_array() const {
   DCHECK(HasFastProperties());
 
   Object* prop = raw_properties_or_hash();
-  if (prop->IsSmi() || prop == GetReadOnlyRoots().empty_fixed_array()) {
-    return GetReadOnlyRoots().empty_property_array();
+  if (prop->IsSmi() || prop == *GetReadOnlyRoots().empty_fixed_array()) {
+    return *GetReadOnlyRoots().empty_property_array();
   }
 
   return PropertyArray::cast(prop);
@@ -3137,7 +3137,7 @@ bool AccessorPair::IsJSAccessor(Object* obj) {
 
 template <typename Derived, typename Shape>
 void Dictionary<Derived, Shape>::ClearEntry(int entry) {
-  Object* the_hole = this->GetReadOnlyRoots().the_hole_value();
+  Object* the_hole = *this->GetReadOnlyRoots().the_hole_value();
   PropertyDetails details = PropertyDetails::Empty();
   Derived::cast(this)->SetEntry(entry, the_hole, the_hole, details);
 }
@@ -3176,8 +3176,8 @@ PropertyCell* GlobalDictionary::CellAt(int entry) {
 
 bool GlobalDictionaryShape::IsLive(Isolate* isolate, Object* k) {
   ReadOnlyRoots roots(isolate);
-  DCHECK_NE(roots.the_hole_value(), k);
-  return k != roots.undefined_value();
+  DCHECK_NE(*roots.the_hole_value(), k);
+  return k != *roots.undefined_value();
 }
 
 bool GlobalDictionaryShape::IsKey(Isolate* isolate, Object* k) {
