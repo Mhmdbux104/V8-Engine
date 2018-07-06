@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5084947b_69848127",
+        "filename": "test/mjsunit/compiler/dataview-get.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-06T08:23:26Z",
+      "side": 1,
+      "message": "suggestion: We could use Math.fround(Math.E) here.",
+      "range": {
+        "startLine": 117,
+        "startChar": 9,
+        "endLine": 117,
+        "endChar": 27
+      },
+      "revId": "2a88f39e0f834e07c1eede7fed7dd32fe2d6fe76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "731ca781_becb92ad",
+        "filename": "test/mjsunit/compiler/dataview-get.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-06T08:23:26Z",
+      "side": 1,
+      "message": "suggestion: Lets also check that readFloat32(21) and readFloat64(17) throw, just to check that we get the boundary conditions right for all types/sizes.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 27
+      },
+      "revId": "2a88f39e0f834e07c1eede7fed7dd32fe2d6fe76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
