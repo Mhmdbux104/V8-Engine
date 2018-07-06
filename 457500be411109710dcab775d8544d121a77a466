@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15996c2c_da1df63b",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7043,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-06T08:12:15Z",
+      "side": 1,
+      "message": "I am avoding \"const\" on purpose here as maybe some implementations may have non-const side-effects of emptiness checks.",
+      "range": {
+        "startLine": 7043,
+        "startChar": 15,
+        "endLine": 7043,
+        "endChar": 28
+      },
+      "revId": "457500be411109710dcab775d8544d121a77a466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
