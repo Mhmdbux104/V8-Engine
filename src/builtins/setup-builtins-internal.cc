@@ -13,6 +13,7 @@
 #include "src/isolate.h"
 #include "src/objects-inl.h"
 #include "src/objects/shared-function-info.h"
+#include "src/snapshot/snapshot.h"
 
 namespace v8 {
 namespace internal {
@@ -33,6 +34,12 @@ void PostBuildProfileAndTracing(Isolate* isolate, Code* code,
     code->PrintBuiltinCode(isolate, name);
   }
 #endif
+}
+
+bool WeHaveEmbeddedCodeForBuiltin(int builtin_index) {
+  if (Isolate::CurrentEmbeddedBlob() == nullptr) return false;
+  EmbeddedData d = EmbeddedData::FromBlob();
+  return d.ContainsBuiltin(builtin_index);
 }
 
 typedef void (*MacroAssemblerGenerator)(MacroAssembler*);
@@ -60,8 +67,14 @@ Handle<Code> BuildPlaceholder(Isolate* isolate, int32_t builtin_index) {
 
 Code* BuildWithMacroAssembler(Isolate* isolate, int32_t builtin_index,
                               MacroAssemblerGenerator generator,
-                              const char* s_name) {
+                              const char* name) {
   HandleScope scope(isolate);
+  if (WeHaveEmbeddedCodeForBuiltin(builtin_index)) {
+    Handle<Code> code =
+        isolate->factory()->NewOffHeapTrampolineFor(builtin_index);
+    PostBuildProfileAndTracing(isolate, *code, name);
+    return *code;
+  }
   // Canonicalize handles, so that we can share constant pool entries pointing
   // to code targets without dereferencing their handles.
   CanonicalHandleScope canonical(isolate);
@@ -75,7 +88,7 @@ Code* BuildWithMacroAssembler(Isolate* isolate, int32_t builtin_index,
   masm.GetCode(isolate, &desc);
   Handle<Code> code = isolate->factory()->NewCode(
       desc, Code::BUILTIN, masm.CodeObject(), builtin_index);
-  PostBuildProfileAndTracing(isolate, *code, s_name);
+  PostBuildProfileAndTracing(isolate, *code, name);
   return *code;
 }
 
@@ -83,6 +96,12 @@ Code* BuildAdaptor(Isolate* isolate, int32_t builtin_index,
                    Address builtin_address,
                    Builtins::ExitFrameType exit_frame_type, const char* name) {
   HandleScope scope(isolate);
+  if (WeHaveEmbeddedCodeForBuiltin(builtin_index)) {
+    Handle<Code> code =
+        isolate->factory()->NewOffHeapTrampolineFor(builtin_index);
+    PostBuildProfileAndTracing(isolate, *code, name);
+    return *code;
+  }
   // Canonicalize handles, so that we can share constant pool entries pointing
   // to code targets without dereferencing their handles.
   CanonicalHandleScope canonical(isolate);
@@ -105,6 +124,12 @@ Code* BuildWithCodeStubAssemblerJS(Isolate* isolate, int32_t builtin_index,
                                    CodeAssemblerGenerator generator, int argc,
                                    const char* name) {
   HandleScope scope(isolate);
+  if (WeHaveEmbeddedCodeForBuiltin(builtin_index)) {
+    Handle<Code> code =
+        isolate->factory()->NewOffHeapTrampolineFor(builtin_index);
+    PostBuildProfileAndTracing(isolate, *code, name);
+    return *code;
+  }
   // Canonicalize handles, so that we can share constant pool entries pointing
   // to code targets without dereferencing their handles.
   CanonicalHandleScope canonical(isolate);
@@ -131,6 +156,12 @@ Code* BuildWithCodeStubAssemblerCS(Isolate* isolate, int32_t builtin_index,
                                    CallDescriptors::Key interface_descriptor,
                                    const char* name, int result_size) {
   HandleScope scope(isolate);
+  if (WeHaveEmbeddedCodeForBuiltin(builtin_index)) {
+    Handle<Code> code =
+        isolate->factory()->NewOffHeapTrampolineFor(builtin_index);
+    PostBuildProfileAndTracing(isolate, *code, name);
+    return *code;
+  }
   // Canonicalize handles, so that we can share constant pool entries pointing
   // to code targets without dereferencing their handles.
   CanonicalHandleScope canonical(isolate);

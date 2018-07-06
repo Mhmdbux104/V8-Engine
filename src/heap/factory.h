@@ -761,9 +761,8 @@ class V8_EXPORT_PRIVATE Factory {
   Handle<Code> NewCodeForDeserialization(uint32_t size);
 
   // Allocates a new code object and initializes it as the trampoline to the
-  // given off-heap entry point.
-  Handle<Code> NewOffHeapTrampolineFor(Handle<Code> code,
-                                       Address off_heap_entry);
+  // given off-heap builtin.
+  Handle<Code> NewOffHeapTrampolineFor(int builtin_index);
 
   Handle<Code> CopyCode(Handle<Code> code);
 

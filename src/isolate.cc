@@ -2868,15 +2868,10 @@ void CreateOffHeapTrampolines(Isolate* isolate) {
   HandleScope scope(isolate);
   Builtins* builtins = isolate->builtins();
 
-  EmbeddedData d = EmbeddedData::FromBlob();
-
-  CodeSpaceMemoryModificationScope code_allocation(isolate->heap());
   for (int i = 0; i < Builtins::builtin_count; i++) {
     if (!Builtins::IsIsolateIndependent(i)) continue;
 
-    Address instruction_start = d.InstructionStartOfBuiltin(i);
-    Handle<Code> trampoline = isolate->factory()->NewOffHeapTrampolineFor(
-        builtins->builtin_handle(i), instruction_start);
+    Handle<Code> trampoline = isolate->factory()->NewOffHeapTrampolineFor(i);
 
     // Note that references to the old, on-heap code objects may still exist on
     // the heap. This is fine for the sake of serialization, as serialization
@@ -2909,6 +2904,7 @@ void Isolate::PrepareEmbeddedBlobForSerialization() {
   uint32_t size;
   InstructionStream::CreateOffHeapInstructionStream(this, &data, &size);
   SetEmbeddedBlob(const_cast<const uint8_t*>(data), size);
+  // TODO(jgruber,sigurds): Don't serialize trampolines into the snapshot.
   CreateOffHeapTrampolines(this);
 }
 
@@ -3014,19 +3010,17 @@ bool Isolate::Init(StartupDeserializer* des) {
 
   bootstrapper_->Initialize(create_heap_objects);
 
-  if (FLAG_embedded_builtins) {
-    if (create_heap_objects && serializer_enabled()) {
-      builtins_constants_table_builder_ =
-          new BuiltinsConstantsTableBuilder(this);
-    }
+  const bool should_generate_embedded_builtins =
+      FLAG_embedded_builtins && create_heap_objects && serializer_enabled() &&
+      embedded_blob() == nullptr;
+  if (should_generate_embedded_builtins) {
+    builtins_constants_table_builder_ = new BuiltinsConstantsTableBuilder(this);
   }
   setup_delegate_->SetupBuiltins(this);
-  if (FLAG_embedded_builtins) {
-    if (create_heap_objects && serializer_enabled()) {
-      builtins_constants_table_builder_->Finalize();
-      delete builtins_constants_table_builder_;
-      builtins_constants_table_builder_ = nullptr;
-    }
+  if (should_generate_embedded_builtins) {
+    builtins_constants_table_builder_->Finalize();
+    delete builtins_constants_table_builder_;
+    builtins_constants_table_builder_ = nullptr;
   }
 
   if (create_heap_objects) heap_.CreateFixedStubs();

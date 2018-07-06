@@ -28,6 +28,7 @@
 #include "src/objects/module-inl.h"
 #include "src/objects/promise-inl.h"
 #include "src/objects/scope-info.h"
+#include "src/snapshot/snapshot.h"
 #include "src/unicode-cache.h"
 #include "src/unicode-decoder.h"
 
@@ -2626,32 +2627,31 @@ Handle<Code> Factory::NewCodeForDeserialization(uint32_t size) {
   return handle(Code::cast(result), isolate());
 }
 
-Handle<Code> Factory::NewOffHeapTrampolineFor(Handle<Code> code,
-                                              Address off_heap_entry) {
+Handle<Code> Factory::NewOffHeapTrampolineFor(int builtin_index) {
   CHECK(isolate()->serializer_enabled());
   CHECK_NOT_NULL(isolate()->embedded_blob());
   CHECK_NE(0, isolate()->embedded_blob_size());
-  CHECK(Builtins::IsIsolateIndependentBuiltin(*code));
+  CHECK(Builtins::IsIsolateIndependent(builtin_index));
 
+  EmbeddedData d = EmbeddedData::FromBlob();
+  Address off_heap_entry = d.InstructionStartOfBuiltin(builtin_index);
+
+  CodeSpaceMemoryModificationScope code_allocation(isolate()->heap());
   Handle<Code> result =
       Builtins::GenerateOffHeapTrampolineFor(isolate(), off_heap_entry);
 
   // The trampoline code object must inherit specific flags from the original
   // builtin (e.g. the safepoint-table offset). We set them manually here.
 
-  const bool set_is_off_heap_trampoline = true;
-  const int stack_slots = code->has_safepoint_info() ? code->stack_slots() : 0;
-  result->initialize_flags(code->kind(), code->has_unwinding_info(),
-                           code->is_turbofanned(), stack_slots,
-                           set_is_off_heap_trampoline);
-  result->set_builtin_index(code->builtin_index());
-  result->set_handler_table_offset(code->handler_table_offset());
+  const struct EmbeddedData::Metadata* md = d.MetadataOfBuiltin(builtin_index);
+
+  result->set_flags(md->flags | Code::IsOffHeapTrampoline::encode(true));
+  result->set_builtin_index(builtin_index);
+  result->set_handler_table_offset(md->handler_table_offset);
   result->code_data_container()->set_kind_specific_flags(
-      code->code_data_container()->kind_specific_flags());
-  result->set_constant_pool_offset(code->constant_pool_offset());
-  if (code->has_safepoint_info()) {
-    result->set_safepoint_table_offset(code->safepoint_table_offset());
-  }
+      md->kind_specific_flags);
+  result->set_constant_pool_offset(md->constant_pool_offset);
+  result->set_safepoint_table_offset(md->safepoint_table_offset);
 
   return result;
 }

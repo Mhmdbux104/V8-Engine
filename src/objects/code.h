@@ -63,6 +63,9 @@ class Code : public HeapObject {
   inline int raw_instruction_size() const;
   inline void set_raw_instruction_size(int value);
 
+  // [flags]: Raw access to the flags bitfield.
+  DECL_INT_ACCESSORS(flags);
+
   // Returns the size of the native instructions, including embedded
   // data such as the safepoints table. For off-heap code objects
   // this may from instruction_size in that this will return the size of the
