@@ -238,10 +238,10 @@ Map* TransitionsAccessor::SearchSpecial(Symbol* name) {
 bool TransitionsAccessor::IsSpecialTransition(Isolate* isolate, Name* name) {
   if (!name->IsSymbol()) return false;
   ReadOnlyRoots roots(isolate);
-  return name == roots.nonextensible_symbol() ||
-         name == roots.sealed_symbol() || name == roots.frozen_symbol() ||
-         name == roots.elements_transition_symbol() ||
-         name == roots.strict_function_transition_symbol();
+  return name == *roots.nonextensible_symbol() ||
+         name == *roots.sealed_symbol() || name == *roots.frozen_symbol() ||
+         name == *roots.elements_transition_symbol() ||
+         name == *roots.strict_function_transition_symbol();
 }
 
 MaybeHandle<Map> TransitionsAccessor::FindTransitionToDataProperty(
@@ -413,7 +413,7 @@ Handle<Map> TransitionsAccessor::GetPrototypeTransition(
 WeakFixedArray* TransitionsAccessor::GetPrototypeTransitions() {
   if (encoding() != kFullTransitionArray ||
       !transitions()->HasPrototypeTransitions()) {
-    return ReadOnlyRoots(isolate_).empty_weak_fixed_array();
+    return *ReadOnlyRoots(isolate_).empty_weak_fixed_array();
   }
   return transitions()->GetPrototypeTransitions();
 }
@@ -443,7 +443,7 @@ int TransitionsAccessor::NumberOfTransitions() {
 void TransitionArray::Zap(Isolate* isolate) {
   MemsetPointer(
       data_start() + kPrototypeTransitionsIndex,
-      MaybeObject::FromObject(ReadOnlyRoots(isolate).the_hole_value()),
+      MaybeObject::FromObject(*ReadOnlyRoots(isolate).the_hole_value()),
       length() - kPrototypeTransitionsIndex);
   SetNumberOfTransitions(0);
 }

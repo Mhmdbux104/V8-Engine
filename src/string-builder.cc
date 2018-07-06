@@ -53,7 +53,7 @@ IncrementalStringBuilder::IncrementalStringBuilder(Isolate* isolate)
       current_index_(0) {
   // Create an accumulator handle starting with the empty string.
   accumulator_ =
-      Handle<String>::New(ReadOnlyRoots(isolate).empty_string(), isolate);
+      Handle<String>::New(*ReadOnlyRoots(isolate).empty_string(), isolate);
   current_part_ =
       factory()->NewRawOneByteString(part_length_).ToHandleChecked();
 }
