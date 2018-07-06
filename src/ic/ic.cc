@@ -8,6 +8,7 @@
 #include "src/api-arguments-inl.h"
 #include "src/api.h"
 #include "src/arguments.h"
+#include "src/ast/ast.h"
 #include "src/base/bits.h"
 #include "src/conversions.h"
 #include "src/execution.h"
@@ -2450,6 +2451,139 @@ RUNTIME_FUNCTION(Runtime_ElementsTransitionAndStoreIC_Miss) {
   }
 }
 
+static MaybeHandle<JSObject> CloneObjectSlowCase(Isolate* isolate,
+                                                 Handle<HeapObject> source,
+                                                 int flags) {
+  Handle<JSObject> new_object;
+  if (flags & ObjectLiteral::kHasNullPrototype) {
+    // FIXME: If the state is megamorphic, create a slow object, since it won't
+    // be cached anyways.
+    new_object = isolate->factory()->NewJSObjectWithNullProto();
+  } else {
+    Handle<JSFunction> constructor =
+        handle(isolate->native_context()->object_function(), isolate);
+    new_object = isolate->factory()->NewJSObject(constructor);
+  }
+
+  if (source->IsJSReceiver()) {
+    MAYBE_RETURN(JSReceiver::SetOrCopyDataProperties(isolate, new_object,
+                                                     source, nullptr, false),
+                 MaybeHandle<JSObject>());
+  }
+
+  return new_object;
+}
+
+RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(4, args.length());
+  Handle<HeapObject> source = args.at<HeapObject>(0);
+  int flags = args.smi_at(1);
+  FeedbackSlot slot = FeedbackVector::ToSlot(args.smi_at(2));
+  Handle<FeedbackVector> vector = args.at<FeedbackVector>(3);
+
+  Handle<JSObject> new_object;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, new_object, CloneObjectSlowCase(isolate, source, flags));
+
+  // Update IC state:
+  FeedbackNexus nexus(vector, slot);
+  Handle<Map> source_map(source->map(), isolate);
+  auto elements_kind = source_map->elements_kind();
+
+  DCHECK(IsCloneObjectKind(nexus.kind()));
+  InlineCacheState state = nexus.ic_state();
+  Handle<Map> result_map(new_object->map(), isolate);
+  Handle<HeapObject> feedback;
+  {
+    HeapObject* feedback_heapobject = nullptr;
+    nexus.GetFeedback()->ToWeakHeapObject(&feedback_heapobject);
+    feedback = handle(feedback_heapobject, isolate);
+  }
+
+  // Size of entries in WeakFixedArray (a weak source map and a weak result map)
+  static const int kEntrySize = 2;
+  static const int kArraySize = IC::kMaxPolymorphicMapCount * kEntrySize;
+
+  if (source->IsNullOrUndefined() ||
+      (source_map->OnlyHasSimpleProperties() &&
+       (elements_kind <= LAST_FAST_ELEMENTS_KIND ||
+        elements_kind >= FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND))) {
+    // Only take the fast path if elements can be copied directly
+    switch (state) {
+      case UNINITIALIZED:
+        // Cache the first map seen which meets the fast case requirements
+        nexus.SetFeedback(*source_map);
+        nexus.SetFeedbackExtra(*result_map);
+        break;
+      case MONOMORPHIC:
+        // Continue in monomorphic mode, or switch to polymorphic
+        DCHECK(feedback->IsMap());
+        if (IsClearedWeakHeapObject(nexus.GetFeedback()) ||
+            IsClearedWeakHeapObject(nexus.GetFeedbackExtra())) {
+          nexus.SetFeedback(*source_map);
+          nexus.SetFeedbackExtra(*result_map);
+          break;
+        }
+
+        if (*source_map != *feedback) {
+          auto array = nexus.EnsureArrayOfSize(kArraySize);
+          array->Set(0, HeapObjectReference::Weak(*source_map));
+          array->Set(1, MaybeObject::FromObject(*result_map));
+          nexus.SetFeedbackExtra(HeapObjectReference::ClearedValue());
+          break;
+        }
+        break;
+      case POLYMORPHIC: {
+        // Switch to megamorphic if too many cases occur, otherwise add a new
+        // cached fast map.
+        DCHECK(feedback->IsWeakFixedArray());
+        Handle<WeakFixedArray> array = Handle<WeakFixedArray>::cast(feedback);
+        int i = 0;
+        MaybeObject* undefined =
+            MaybeObject::FromObject(ReadOnlyRoots(isolate).undefined_value());
+        for (; i < array->length(); i += kEntrySize) {
+          MaybeObject* feedback = array->Get(i);
+          if (feedback == undefined || feedback->IsClearedWeakHeapObject() ||
+              array->Get(i + 1)->IsClearedWeakHeapObject()) {
+            array->Set(i, HeapObjectReference::Weak(*source_map));
+            array->Set(i + 1, MaybeObject::FromObject(*result_map));
+            break;
+          }
+        }
+
+        if (i >= array->length()) {
+          MaybeObject* sentinel = MaybeObject::FromObject(
+              *FeedbackVector::MegamorphicSentinel(isolate));
+          nexus.SetFeedback(sentinel, SKIP_WRITE_BARRIER);
+        }
+        break;
+      }
+
+      default:
+        UNREACHABLE();
+        break;
+    }
+  } else {
+    // If we see an object where the fast case can't be taken, switch to always
+    // take the slow case.
+    MaybeObject* sentinel =
+        MaybeObject::FromObject(*FeedbackVector::MegamorphicSentinel(isolate));
+    nexus.SetFeedback(sentinel, SKIP_WRITE_BARRIER);
+    nexus.SetFeedbackExtra(HeapObjectReference::ClearedValue());
+  }
+
+  return *new_object;
+}
+
+RUNTIME_FUNCTION(Runtime_CloneObjectIC_Slow) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  Handle<JSReceiver> source = args.at<JSReceiver>(0);
+  int flags = args.smi_at(1);
+  RETURN_RESULT_OR_FAILURE(isolate,
+                           CloneObjectSlowCase(isolate, source, flags));
+}
 
 RUNTIME_FUNCTION(Runtime_StoreCallbackProperty) {
   Handle<JSObject> receiver = args.at<JSObject>(0);
