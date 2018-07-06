@@ -3377,5 +3377,125 @@ void AccessorAssembler::GenerateStoreInArrayLiteralIC() {
   StoreInArrayLiteralIC(&p);
 }
 
+void AccessorAssembler::GenerateCloneObjectIC() {
+  typedef CloneObjectWithVectorDescriptor Descriptor;
+  Node* source = Parameter(Descriptor::kSource);
+  Node* flags = Parameter(Descriptor::kFlags);
+  Node* slot = Parameter(Descriptor::kSlot);
+  Node* vector = Parameter(Descriptor::kVector);
+  Node* context = Parameter(Descriptor::kContext);
+  Label miss(this, Label::kDeferred);
+  {
+    TVARIABLE(MaybeObject, var_handler);
+
+    Label if_handler(this, &var_handler),
+        try_polymorphic(this, Label::kDeferred),
+        try_megamorphic(this, Label::kDeferred);
+
+    Node* source_map = LoadReceiverMap(source);
+    GotoIf(IsDeprecatedMap(source_map), &miss);
+    TNode<MaybeObject> feedback = TryMonomorphicCase(
+        slot, vector, source_map, &if_handler, &var_handler, &try_polymorphic);
+
+    BIND(&if_handler);
+    {
+      Comment("CloneObjectIC_if_handler");
+
+      // Handlers for the CloneObjectIC stub are weak references to the Map of
+      // a result object.
+      TNode<Map> result_map = CAST(var_handler.value());
+
+      // The IC fast case should only be taken if the result map has the same
+      // elements kind as the source map.
+      CSA_SLOW_ASSERT(this, Word32Equal(LoadMapElementsKind(source_map),
+                                        LoadMapElementsKind(result_map)));
+      TNode<FixedArrayBase> source_elements = LoadElements(source);
+
+      auto flags = ExtractFixedArrayFlag::kAllFixedArraysDontCopyCOW;
+      TNode<FixedArrayBase> elements =
+          CAST(CloneFixedArray(source_elements, flags));
+
+      // Copy the PropertyArray backing store. The source PropertyArray must be
+      // either an Smi, or a PropertyArray.
+      // FIXME: Make a CSA macro for this
+      TNode<Object> source_properties =
+          LoadObjectField(source, JSObject::kPropertiesOrHashOffset);
+      TVARIABLE(Object, var_properties, EmptyPropertyArrayConstant());
+      {
+        Label did_clone_properties(this);
+        GotoIf(TaggedIsSmi(source_properties), &did_clone_properties);
+
+        // This IC requires that the source object has fast properties
+        CSA_SLOW_ASSERT(this, IsPropertyArray(CAST(source_properties)));
+        TNode<IntPtrT> length = LoadPropertyArrayLength(
+            UncheckedCast<PropertyArray>(source_properties));
+        GotoIf(IntPtrEqual(length, IntPtrConstant(0)), &did_clone_properties);
+
+        auto mode = INTPTR_PARAMETERS;
+        var_properties = CAST(AllocatePropertyArray(length, mode));
+        CopyPropertyArrayValues(source_properties, var_properties.value(),
+                                length, SKIP_WRITE_BARRIER, mode);
+
+        Goto(&did_clone_properties);
+        BIND(&did_clone_properties);
+      }
+
+      TNode<JSObject> object = UncheckedCast<JSObject>(AllocateJSObjectFromMap(
+          result_map, var_properties.value(), elements));
+
+      // Lastly, clone any in-object properties.
+      auto start_index = LoadMapInobjectPropertiesStartInWords(source_map);
+      auto count = LoadMapInstanceSizeInWords(source_map);
+      auto field_offset_difference = TimesPointerSize(IntPtrSub(
+          LoadMapInobjectPropertiesStartInWords(result_map), start_index));
+
+      BuildFastLoop(start_index, count,
+                    [=](Node* field_index) {
+                      Node* field_offset = TimesPointerSize(field_index);
+                      Node* field = LoadObjectField(source, field_offset);
+                      Node* result_offset =
+                          IntPtrAdd(field_offset, field_offset_difference);
+                      StoreObjectFieldNoWriteBarrier(object, result_offset,
+                                                     field);
+                    },
+                    1, INTPTR_PARAMETERS, IndexAdvanceMode::kPost);
+
+      Return(object);
+    }
+
+    BIND(&try_polymorphic);
+    TNode<HeapObject> strong_feedback = ToStrongHeapObject(feedback, &miss);
+    {
+      Comment("CloneObjectIC_try_polymorphic");
+      GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)),
+                &try_megamorphic);
+      HandlePolymorphicCase(source_map, CAST(strong_feedback), &if_handler,
+                            &var_handler, &miss, 2);
+    }
+
+    BIND(&try_megamorphic);
+    {
+      Comment("CloneObjectIC_try_megamorphic");
+      CSA_ASSERT(
+          this,
+          Word32Or(WordEqual(strong_feedback,
+                             LoadRoot(Heap::kuninitialized_symbolRootIndex)),
+                   WordEqual(strong_feedback,
+                             LoadRoot(Heap::kmegamorphic_symbolRootIndex))));
+      GotoIfNot(WordEqual(strong_feedback,
+                          LoadRoot(Heap::kmegamorphic_symbolRootIndex)),
+                &miss);
+      TailCallRuntime(Runtime::kCloneObjectIC_Slow, context, source, flags);
+    }
+  }
+
+  BIND(&miss);
+  {
+    Comment("CloneObjectIC_miss");
+    TailCallRuntime(Runtime::kCloneObjectIC_Miss, context, source, flags, slot,
+                    vector);
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
