@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2743d741_a2fa154b",
+        "filename": "src/arm64/constants-arm64.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-06T09:10:14Z",
+      "side": 1,
+      "message": "AFAIK we do this already, and leaving 0 as the default value is fine: https://crrev.com/c/1126249",
+      "revId": "b6eb4512e6c1848cd9b3cf2a355e23d346dfc44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2594e4c4_8b71d530",
+        "filename": "src/x64/constants-x64.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-06T09:10:14Z",
+      "side": 1,
+      "message": "We already use pc-relative jumps on x64.",
+      "revId": "b6eb4512e6c1848cd9b3cf2a355e23d346dfc44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
