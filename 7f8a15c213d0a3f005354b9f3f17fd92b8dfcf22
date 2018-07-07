@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d70f8201_2dcd4255",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-07T01:07:46Z",
+      "side": 1,
+      "message": "[Intl] Implement Intl.RelativeTimeFormat part 2/4\n\nAdds resolvedOptions().",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "7f8a15c213d0a3f005354b9f3f17fd92b8dfcf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0f7c683_e8b2abce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-07T01:07:46Z",
+      "side": 1,
+      "message": "As with other CLs, let\u0027s get rid of these lines.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "7f8a15c213d0a3f005354b9f3f17fd92b8dfcf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d44452b9_43328f88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-07T01:07:46Z",
+      "side": 1,
+      "message": "Perhaps, you don\u0027t need this because gerrit shows its parent.",
+      "revId": "7f8a15c213d0a3f005354b9f3f17fd92b8dfcf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f7a3d8b_440e5ed1",
+        "filename": "test/intl/relative-time-format/resolved-options.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-07T01:07:46Z",
+      "side": 1,
+      "message": "Can you add cases with the following:\n\nlocales \u003d [\u0027ar\u0027, \u0027en\u0027] \u003d\u003e\u003e resolvedLocale \u003d \u0027ar\u0027\n\nlocale \u003d [\u0027i-default\u0027, \u0027ar\u0027] \u003d\u003d\u003e resolvedLocale \u003d \u0027ar\u0027\n\noptions \u003d {numeric: \u0027auto\u0027, style: \u0027short\u0027} :  check numeric and style \n\noptions \u003d {numeric: \u0027auto\u0027} : check style in addition to numeric\noptions \u003d {style: \u0027...\u0027} : check numeric in addition to numeric.\n\n\nBesides, add a separate JS file to check the default locale. \n\nSee https://cs.chromium.org/chromium/src/v8/test/mjsunit/icu-date-lord-howe.js?type\u003dcs\u0026q\u003dfile:v8+file:js$+env.*variable.*LC\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d6  for an example of using environment variables. Note that this test has to be disabled on Windows in test262.status. \n\nLC_ALL\u003dfr-CA\nassertEquals(\n    \u0027fr-CA\u0027,\n    (new Intl.RelativeTimeFormat()).resolvedOptions().locale);\n\nassertEquals(\n    \u0027fr-CA\u0027,\n    (new Intl.RelativeTimeFormat([], {style: \u0027short\u0027, numeric: \u0027long\u0027)).resolvedOptions().locale);",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 66
+      },
+      "revId": "7f8a15c213d0a3f005354b9f3f17fd92b8dfcf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
