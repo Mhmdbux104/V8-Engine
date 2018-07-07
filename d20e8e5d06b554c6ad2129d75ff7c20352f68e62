@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bd020a41_f8af59b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-07T15:41:31Z",
+      "side": 1,
+      "message": "sorry. How to write such line? Is there a spec for that line? or just free text. What I should put in there?",
+      "parentUuid": "12052d78_2647ba2f",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 12
+      },
+      "revId": "d20e8e5d06b554c6ad2129d75ff7c20352f68e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7832767_c66ac8c2",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "d20e8e5d06b554c6ad2129d75ff7c20352f68e62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16eb7f1a_7b23d99c",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-07T15:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7832767_c66ac8c2",
+      "range": {
+        "startLine": 1149,
+        "startChar": 6,
+        "endLine": 1152,
+        "endChar": 41
+      },
+      "revId": "d20e8e5d06b554c6ad2129d75ff7c20352f68e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
