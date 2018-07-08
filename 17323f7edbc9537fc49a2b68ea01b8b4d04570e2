@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43c2a7c7_c6e9a51b",
+        "filename": "test/intl/relative-time-format/format-en.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-08T06:04:33Z",
+      "side": 1,
+      "message": "Zero-padding is the result of the current spec requiring the minIntDigit of the NF to be 2. \n\nI raised an issue at https://github.com/tc39/proposal-intl-relative-time/issues/80 .",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "17323f7edbc9537fc49a2b68ea01b8b4d04570e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
