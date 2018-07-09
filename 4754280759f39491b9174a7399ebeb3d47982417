@@ -16,6 +16,24 @@
       "revId": "4754280759f39491b9174a7399ebeb3d47982417",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c314fadc_d3b9a516",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-07-09T18:15:12Z",
+      "side": 1,
+      "message": "Awesome catch, thanks.",
+      "parentUuid": "58127a02_b12dd6f0",
+      "revId": "4754280759f39491b9174a7399ebeb3d47982417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
