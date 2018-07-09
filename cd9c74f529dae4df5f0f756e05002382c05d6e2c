@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08b6bc70_7d3d5c91",
+        "filename": "src/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 17055,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-09T16:32:42Z",
+      "side": 1,
+      "message": "This wouldn\u0027t be needed if SetResource accounted the old payload too.",
+      "range": {
+        "startLine": 17054,
+        "startChar": 3,
+        "endLine": 17055,
+        "endChar": 68
+      },
+      "revId": "cd9c74f529dae4df5f0f756e05002382c05d6e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a96ca45_4a758039",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-09T16:32:42Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we account the length of the old payload here (or assert that it is null)?",
+      "range": {
+        "startLine": 580,
+        "startChar": 61,
+        "endLine": 580,
+        "endChar": 62
+      },
+      "revId": "cd9c74f529dae4df5f0f756e05002382c05d6e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
