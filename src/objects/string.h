@@ -752,6 +752,8 @@ class ExternalOneByteString : public ExternalString {
   // The underlying resource.
   inline const Resource* resource();
   inline void set_resource(const Resource* buffer);
+  // Used only during serialization.
+  inline void set_resource_no_mem_update(const Resource* buffer);
 
   // Update the pointer cache to the external character array.
   // The cached pointer is always valid, as the external character array does =
@@ -785,6 +787,8 @@ class ExternalTwoByteString : public ExternalString {
   // The underlying string resource.
   inline const Resource* resource();
   inline void set_resource(const Resource* buffer);
+  // Used only during serialization.
+  inline void set_resource_no_mem_update(const Resource* buffer);
 
   // Update the pointer cache to the external character array.
   // The cached pointer is always valid, as the external character array does =

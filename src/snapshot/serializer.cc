@@ -520,10 +520,10 @@ void Serializer<AllocatorT>::ObjectSerializer::SerializeExternalString() {
         reinterpret_cast<const NativesExternalStringResource*>(
             string->resource());
     // Replace the resource field with the type and index of the native source.
-    string->set_resource(resource->EncodeForSerialization());
+    string->set_resource_no_mem_update(resource->EncodeForSerialization());
     SerializeObject();
     // Restore the resource field.
-    string->set_resource(resource);
+    string->set_resource_no_mem_update(resource);
   }
 }
 

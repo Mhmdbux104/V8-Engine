@@ -576,6 +576,18 @@ void ExternalOneByteString::update_data_cache() {
 void ExternalOneByteString::set_resource(
     const ExternalOneByteString::Resource* resource) {
   DCHECK(IsAligned(reinterpret_cast<intptr_t>(resource), kPointerSize));
+  const Resource** resource_addr =
+      reinterpret_cast<const Resource**>(FIELD_ADDR(this, kResourceOffset));
+  size_t new_payload = resource == nullptr ? 0 : resource->length();
+  if (new_payload > 0) GetHeap()->UpdateExternalString(this, 0, new_payload);
+
+  *resource_addr = resource;
+  if (resource != nullptr) update_data_cache();
+}
+
+void ExternalOneByteString::set_resource_no_mem_update(
+    const ExternalOneByteString::Resource* resource) {
+  DCHECK(IsAligned(reinterpret_cast<intptr_t>(resource), kPointerSize));
   *reinterpret_cast<const Resource**>(FIELD_ADDR(this, kResourceOffset)) =
       resource;
   if (resource != nullptr) update_data_cache();
@@ -602,6 +614,17 @@ void ExternalTwoByteString::update_data_cache() {
 }
 
 void ExternalTwoByteString::set_resource(
+    const ExternalTwoByteString::Resource* resource) {
+  const Resource** resource_addr =
+      reinterpret_cast<const Resource**>(FIELD_ADDR(this, kResourceOffset));
+  size_t new_payload = resource == nullptr ? 0 : resource->length() * 2;
+  if (new_payload > 0) GetHeap()->UpdateExternalString(this, 0, new_payload);
+
+  *resource_addr = resource;
+  if (resource != nullptr) update_data_cache();
+}
+
+void ExternalTwoByteString::set_resource_no_mem_update(
     const ExternalTwoByteString::Resource* resource) {
   *reinterpret_cast<const Resource**>(FIELD_ADDR(this, kResourceOffset)) =
       resource;
