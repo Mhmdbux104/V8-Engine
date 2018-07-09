@@ -1753,6 +1753,33 @@ class DictionaryElementsAccessor
     return true;
   }
 
+  static Object* FillImpl(Isolate* isolate, Handle<JSObject> receiver,
+                          Handle<Object> obj_value, uint32_t start,
+                          uint32_t end) {
+    DCHECK(receiver->HasDictionaryElements());
+    Handle<NumberDictionary> dictionary(receiver->element_dictionary(),
+                                        isolate);
+
+    int min_capacity = end - start;
+    if (min_capacity > dictionary->Capacity()) {
+      dictionary = NumberDictionary::EnsureCapacity(
+          dictionary, dictionary->Capacity() - min_capacity);
+      receiver->set_elements(*dictionary);
+    }
+
+    for (uint32_t index = start; index < end; ++index) {
+      int entry = dictionary->FindEntry(isolate, index);
+      if (entry != NumberDictionary::kNotFound) {
+        dictionary->ValueAtPut(entry, *obj_value);
+      } else {
+        // new_capacity parameter is ignored.
+        DictionaryElementsAccessor::AddImpl(receiver, index, obj_value, NONE,
+                                            0);
+      }
+    }
+    return *receiver;
+  }
+
   static Maybe<bool> IncludesValueImpl(Isolate* isolate,
                                        Handle<JSObject> receiver,
                                        Handle<Object> value,
@@ -2301,6 +2328,31 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     if (hole_start != hole_end) {
       dst_elms->FillWithHoles(hole_start, hole_end);
     }
+  }
+
+  static Object* FillImpl(Isolate* isolate, Handle<JSObject> receiver,
+                          Handle<Object> obj_value, uint32_t start,
+                          uint32_t end) {
+    // Ensure indexes are within array bounds
+    DCHECK_LE(0, start);
+    DCHECK_LE(start, end);
+
+    // The first time we add a new element, AddImpl will grow the fixed
+    // array and we should be fine after that.
+    uint32_t min_capacity =
+        std::max(start + (end - start),
+                 Subclass::GetCapacityImpl(*receiver, receiver->elements()));
+
+    for (uint32_t index = start; index < end; ++index) {
+      uint32_t entry = Subclass::GetEntryForIndexImpl(
+          isolate, *receiver, receiver->elements(), index, ALL_PROPERTIES);
+      if (entry != kMaxUInt32) {
+        Subclass::SetImpl(receiver, entry, *obj_value);
+      } else {
+        Subclass::AddImpl(receiver, index, obj_value, NONE, min_capacity);
+      }
+    }
+    return *receiver;
   }
 
   static Maybe<bool> IncludesValueImpl(Isolate* isolate,
