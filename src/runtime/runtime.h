@@ -489,6 +489,7 @@ namespace internal {
   F(GetOptimizationStatus, -1, 1)             \
   F(GetUndetectable, 0, 1)                    \
   F(GetWasmRecoveredTrapCount, 0, 1)          \
+  F(GetExtrasBindingObject, 0, 1)             \
   F(GlobalPrint, 1, 1)                        \
   F(HasDictionaryElements, 1, 1)              \
   F(HasDoubleElements, 1, 1)                  \

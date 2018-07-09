@@ -309,8 +309,9 @@ BUILTIN(ObjectPrototypeSetProto) {
 
 namespace {
 
-Object* GetOwnPropertyKeys(Isolate* isolate, BuiltinArguments args,
-                           PropertyFilter filter) {
+Object* GetOwnPropertyKeys(
+    Isolate* isolate, BuiltinArguments args, PropertyFilter filter,
+    GetKeysConversion keys_conversion = GetKeysConversion::kConvertToString) {
   HandleScope scope(isolate);
   Handle<Object> object = args.atOrUndefined(isolate, 1);
   Handle<JSReceiver> receiver;
@@ -329,6 +330,11 @@ Object* GetOwnPropertyKeys(Isolate* isolate, BuiltinArguments args,
 // ES6 section 19.1.2.8 Object.getOwnPropertySymbols ( O )
 BUILTIN(ObjectGetOwnPropertySymbols) {
   return GetOwnPropertyKeys(isolate, args, SKIP_STRINGS);
+}
+
+// V8 Extras: v8.getOwnNonElementPropertyKeys ( O )
+BUILTIN(ObjectGetOwnNonElementPropertyKeys) {
+  return GetOwnPropertyKeys(isolate, args, ENUMERABLE_NON_ELEMENTS);
 }
 
 // ES6 section 19.1.2.11 Object.isExtensible ( O )

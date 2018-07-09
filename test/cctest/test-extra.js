@@ -65,6 +65,10 @@
     return v8.resolvePromise(promise, resolution);
   }
 
+  binding.testGetOwnNonElementPropertyKeys = function(object) {
+    return v8.getOwnNonElementPropertyKeys(object);
+  }
+
   binding.testExtraCanUseUtils = function() {
     const fulfilledPromise = v8.createPromise();
     v8.resolvePromise(
