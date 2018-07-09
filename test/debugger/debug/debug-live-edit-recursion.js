@@ -7,6 +7,7 @@
 Debug = debug.Debug;
 
 function test(i) {
+  print(i);
   if (i == 3) {
     return (function* gen() { yield test(i - 1); })().next().value;
   } else if (i > 1) {
@@ -21,8 +22,10 @@ let patch = null, exception = null;
 
 Debug.setListener(listener);
 patch = ['return 5', 'return 3'];
+print("patch 1")
 assertEquals(3, test(2)); // no running generator
 patch = ['return 3', 'return -1'];
+print("patch 2")
 assertEquals(3, test(3)); // there is running generator
 assertEquals(exception,
     'LiveEdit failed: BLOCKED_BY_FUNCTION_BELOW_NON_DROPPABLE_FRAME');
