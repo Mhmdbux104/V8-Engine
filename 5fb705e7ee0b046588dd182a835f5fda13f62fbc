@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "0bcd7bdc_b974f1f4",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-09T16:41:02Z",
+      "side": 1,
+      "message": "Following the input spec conversion first, then check whether you can do the fast-path and only if that one fails default to the generic case.\n\nAlso note that most probably you do want to bail out in elements.cc when you encounter a setter for dict-elements.\nIncludesValue has somehow",
+      "revId": "5fb705e7ee0b046588dd182a835f5fda13f62fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a44b969f_ee26ceb6",
         "filename": "src/builtins/builtins-array.cc",
         "patchSetId": 1
@@ -13,6 +30,23 @@
       "writtenOn": "2018-07-09T14:24:54Z",
       "side": 1,
       "message": "What do I have to check for here so that we can use the fast-path at all?",
+      "revId": "5fb705e7ee0b046588dd182a835f5fda13f62fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89e14c91_910c64b4",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-09T16:41:02Z",
+      "side": 1,
+      "message": "Please deduplicate the arguments extraction and validation.",
       "revId": "5fb705e7ee0b046588dd182a835f5fda13f62fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
