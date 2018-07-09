@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7f436df0_38d064b7",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3606,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-09T15:56:44Z",
+      "side": 1,
+      "message": "Hmm, probably I shouldn\u0027t do RecordPatternError here. Actually, maybe I shouldn\u0027t do any of this here. Confused. I\u0027ll try to deconfuse myself... I\u0027ll ping this if I manage to do that..",
+      "parentUuid": "f1008e14_468baff4",
+      "revId": "3fbe3d74120861ba796b7fe0d97612a87c516f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c450d308_ca81082e",
         "filename": "test/mjsunit/regress/regress-852765.js",
         "patchSetId": 1
