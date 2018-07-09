@@ -3742,6 +3742,20 @@ void Isolate::FireCallCompletedCallback() {
 
 void Isolate::PromiseHookStateUpdated() {
   bool is_active = promise_hook_ || async_event_delegate_;
+
+  Object* context = heap()->native_contexts_list();
+  while (!context->IsUndefined(this)) {
+    Context* current_context = Context::cast(context);
+    if (current_context->promise_hook_init_fun()->IsCallable() ||
+        current_context->promise_hook_resolve_fun()->IsCallable() ||
+        current_context->promise_hook_before_fun()->IsCallable() ||
+        current_context->promise_hook_after_fun()->IsCallable()) {
+      is_active = true;
+      break;
+    }
+    context = current_context->next_context_link();
+  }
+
   if (is_active && IsPromiseHookProtectorIntact()) {
     HandleScope scope(this);
     InvalidatePromiseHookProtector();
@@ -3854,9 +3868,16 @@ void Isolate::SetPromiseHook(PromiseHook hook) {
 void Isolate::RunPromiseHook(PromiseHookType type, Handle<JSPromise> promise,
                              Handle<Object> parent) {
   RunPromiseHookForAsyncEventDelegate(type, promise);
-  if (promise_hook_ == nullptr) return;
-  promise_hook_(type, v8::Utils::PromiseToLocal(promise),
-                v8::Utils::ToLocal(parent));
+  if (promise_hook_ != nullptr) {
+    promise_hook_(type, v8::Utils::PromiseToLocal(promise),
+                  v8::Utils::ToLocal(parent));
+  }
+  Handle<HeapObject> hook(native_context()->GetPromiseHook(type), this);
+  if (hook->IsCallable()) {
+    Handle<Object> args[] = {parent};
+    // TODO(mslekova): Propagate the exceptions
+    USE(Execution::Call(this, hook, promise, arraysize(args), args));
+  }
 }
 
 void Isolate::RunPromiseHookForAsyncEventDelegate(PromiseHookType type,
