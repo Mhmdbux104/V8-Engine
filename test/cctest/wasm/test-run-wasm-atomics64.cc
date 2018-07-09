@@ -32,22 +32,22 @@ void RunU64BinOp(WasmExecutionMode execution_mode, WasmOpcode wasm_op,
   }
 }
 
-WASM_COMPILED_EXEC_TEST(I64AtomicAdd) {
+WASM_EXEC_TEST(I64AtomicAdd) {
   RunU64BinOp(execution_mode, kExprI64AtomicAdd, Add);
 }
-WASM_COMPILED_EXEC_TEST(I64AtomicSub) {
+WASM_EXEC_TEST(I64AtomicSub) {
   RunU64BinOp(execution_mode, kExprI64AtomicSub, Sub);
 }
-WASM_COMPILED_EXEC_TEST(I64AtomicAnd) {
+WASM_EXEC_TEST(I64AtomicAnd) {
   RunU64BinOp(execution_mode, kExprI64AtomicAnd, And);
 }
-WASM_COMPILED_EXEC_TEST(I64AtomicOr) {
+WASM_EXEC_TEST(I64AtomicOr) {
   RunU64BinOp(execution_mode, kExprI64AtomicOr, Or);
 }
-WASM_COMPILED_EXEC_TEST(I64AtomicXor) {
+WASM_EXEC_TEST(I64AtomicXor) {
   RunU64BinOp(execution_mode, kExprI64AtomicXor, Xor);
 }
-WASM_COMPILED_EXEC_TEST(I64AtomicExchange) {
+WASM_EXEC_TEST(I64AtomicExchange) {
   RunU64BinOp(execution_mode, kExprI64AtomicExchange, Exchange);
 }
 
