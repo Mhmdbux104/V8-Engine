@@ -34,6 +34,24 @@
       "revId": "656102ec4bff245f404903aa294aec655893a7b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eca6c1e0_63873c1e",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-09T11:02:02Z",
+      "side": 1,
+      "message": "I see, makes sense about generic lowering.\n\nRight, if the input is guaranteed to be undefined/null, and the object literal doesn’t have a __proto__ field, I thought it could make sense to lower to CreateEmptyObjectLiteral, but it’s possible the resulting object map could be wrong, which would make that invalid. Either way, I think inlining the stub can happen in a separate patch.",
+      "parentUuid": "0282963d_3c11660c",
+      "revId": "656102ec4bff245f404903aa294aec655893a7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
