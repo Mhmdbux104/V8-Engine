@@ -1,0 +1,278 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b734a779_2cc12267",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-09T15:03:25Z",
+      "side": 1,
+      "message": "foo-inl.h always includes foo.h already",
+      "revId": "3c72c5fce347980784d53b3f770af29cb9808cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "085659ee_84b4a9af",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-09T15:03:25Z",
+      "side": 1,
+      "message": "These two should be on HeapObjectRef just like the original ones.",
+      "revId": "3c72c5fce347980784d53b3f770af29cb9808cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ff2d9f1_3ff08081",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-09T15:03:25Z",
+      "side": 1,
+      "message": "Please leave this as it is.",
+      "range": {
+        "startLine": 174,
+        "startChar": 32,
+        "endLine": 174,
+        "endChar": 42
+      },
+      "revId": "3c72c5fce347980784d53b3f770af29cb9808cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f9e3111_01104f0e",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-09T15:03:25Z",
+      "side": 1,
+      "message": "It seems that the type of that field on JSFunction is unnecessarily weaker (JSObject). You could change it in a separate CL .",
+      "revId": "3c72c5fce347980784d53b3f770af29cb9808cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87dfd049_52ab38a7",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-09T15:03:25Z",
+      "side": 1,
+      "message": "This is not used anywhere, please remove. We also already have an OddballType that suffices for now (see heap broker header).",
+      "revId": "3c72c5fce347980784d53b3f770af29cb9808cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d1a0291_32c86b52",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-09T15:03:25Z",
+      "side": 1,
+      "message": "This accesses the heap. You should do something like ObjectRef(m.right().Value()).IsString().\n\nYou can add a Ref() method to HeapObjectMatcher to make this look more pretty.",
+      "range": {
+        "startLine": 96,
+        "startChar": 34,
+        "endLine": 96,
+        "endChar": 63
+      },
+      "revId": "3c72c5fce347980784d53b3f770af29cb9808cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf617e9c_095cec1a",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-09T15:03:25Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 100,
+        "startChar": 33,
+        "endLine": 100,
+        "endChar": 61
+      },
+      "revId": "3c72c5fce347980784d53b3f770af29cb9808cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f12b77d_d1f6e9a2",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-09T15:03:25Z",
+      "side": 1,
+      "message": "Please put a TODO here. Instead of doing the allocation here, we will need to use some kind of placeholder and perform the actual allocation at the end when we\u0027re back on the main thread.",
+      "revId": "3c72c5fce347980784d53b3f770af29cb9808cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b98bee4a_a0145202",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-09T15:03:25Z",
+      "side": 1,
+      "message": "This assumes m.HasValue() is true, which you haven\u0027t checked yet.",
+      "range": {
+        "startLine": 740,
+        "startChar": 24,
+        "endLine": 740,
+        "endChar": 31
+      },
+      "revId": "3c72c5fce347980784d53b3f770af29cb9808cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ea016e6_4789dec0",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-09T15:03:25Z",
+      "side": 1,
+      "message": "This is a heap access. Should be m.Ref().IsString() if you introduce a Ref() method as suggested above.",
+      "range": {
+        "startLine": 741,
+        "startChar": 34,
+        "endLine": 741,
+        "endChar": 55
+      },
+      "revId": "3c72c5fce347980784d53b3f770af29cb9808cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8156e1c_58baa96e",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-09T15:03:25Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 980,
+        "startChar": 24,
+        "endLine": 980,
+        "endChar": 45
+      },
+      "revId": "3c72c5fce347980784d53b3f770af29cb9808cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7869e61b_af0321ad",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-09T15:03:25Z",
+      "side": 1,
+      "message": "Nit: ... shared \u003d ...",
+      "revId": "3c72c5fce347980784d53b3f770af29cb9808cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9263706a_12d3566a",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1584,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-09T15:03:25Z",
+      "side": 1,
+      "message": "You could use ObjectRef or HeapObjectRef instead, and drop the CodeRef class. I\u0027m not sure that we\u0027ll need it.",
+      "revId": "3c72c5fce347980784d53b3f770af29cb9808cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5563af3e_543bcdce",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-09T15:03:25Z",
+      "side": 1,
+      "message": "Here you\u0027re dereferencing a handle and creating a new one.\nYou should just do: JSFunctionRef function \u003d ...Ref().AsJSFunction();",
+      "revId": "3c72c5fce347980784d53b3f770af29cb9808cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
