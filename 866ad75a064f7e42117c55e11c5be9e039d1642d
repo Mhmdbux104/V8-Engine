@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32b8ebe1_109d31f0",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-09T06:44:24Z",
+      "side": 1,
+      "message": "Maybe src/base/ is better suited?",
+      "range": {
+        "startLine": 2274,
+        "startChar": 9,
+        "endLine": 2274,
+        "endChar": 15
+      },
+      "revId": "866ad75a064f7e42117c55e11c5be9e039d1642d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adc2f1ff_2bc8fdae",
+        "filename": "src/region-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-09T06:44:24Z",
+      "side": 1,
+      "message": "nit: s/size/memory_region_size/ ?",
+      "range": {
+        "startLine": 15,
+        "startChar": 21,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "866ad75a064f7e42117c55e11c5be9e039d1642d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b288032f_b78dbdd2",
+        "filename": "src/region-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-09T06:44:24Z",
+      "side": 1,
+      "message": "constexpr",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 5
+      },
+      "revId": "866ad75a064f7e42117c55e11c5be9e039d1642d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efc1f50d_05d456a0",
+        "filename": "src/region-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-09T06:44:24Z",
+      "side": 1,
+      "message": "constexpr",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 5
+      },
+      "revId": "866ad75a064f7e42117c55e11c5be9e039d1642d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ce8885e_5516e194",
+        "filename": "src/region-allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-09T06:44:24Z",
+      "side": 1,
+      "message": "nit: decl order (move above)",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 8
+      },
+      "revId": "866ad75a064f7e42117c55e11c5be9e039d1642d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed30129a_38c5b2b3",
+        "filename": "src/region-allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-09T06:44:24Z",
+      "side": 1,
+      "message": "This is missing the |alignment| parameter? Left over? In general, fewer public facing methods would be better.\n\nE.g., can we merge the size_t* and the size_t version?",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 24
+      },
+      "revId": "866ad75a064f7e42117c55e11c5be9e039d1642d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "471154e8_13360eb9",
+        "filename": "src/region-allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-09T06:44:24Z",
+      "side": 1,
+      "message": "nit: Possible to move to private section, or even just forward declare? Should be an implementation detail, no?",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 7
+      },
+      "revId": "866ad75a064f7e42117c55e11c5be9e039d1642d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e457c306_6d668303",
+        "filename": "src/region-allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-09T06:44:24Z",
+      "side": 1,
+      "message": "nit: decl order (move before statics)",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 14
+      },
+      "revId": "866ad75a064f7e42117c55e11c5be9e039d1642d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d832a74_43a5556b",
+        "filename": "src/region-allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-09T06:44:24Z",
+      "side": 1,
+      "message": "I guess this could also be std::set? Do we care about the slight memory overhead here? Would also decrease FreeRegion from O(n) to O(1).",
+      "range": {
+        "startLine": 122,
+        "startChar": 8,
+        "endLine": 122,
+        "endChar": 12
+      },
+      "revId": "866ad75a064f7e42117c55e11c5be9e039d1642d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
