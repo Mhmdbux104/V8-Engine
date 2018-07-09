@@ -19,7 +19,7 @@ namespace internal {
 int AddToSetAndGetHash(Isolate* isolate, Handle<JSObject> obj,
                        bool has_fast_properties) {
   CHECK_EQ(has_fast_properties, obj->HasFastProperties());
-  CHECK_EQ(ReadOnlyRoots(isolate).undefined_value(), obj->GetHash());
+  CHECK_EQ(*ReadOnlyRoots(isolate).undefined_value(), obj->GetHash());
   Handle<OrderedHashSet> set = isolate->factory()->NewOrderedHashSet();
   OrderedHashSet::Add(isolate, set, obj);
   CHECK_EQ(has_fast_properties, obj->HasFastProperties());
@@ -62,7 +62,7 @@ TEST(AddHashCodeToFastObjectWithInObjectProperties) {
   CompileRun(source);
 
   Handle<JSObject> obj = GetGlobal<JSObject>("x");
-  CHECK_EQ(ReadOnlyRoots(isolate).empty_fixed_array(),
+  CHECK_EQ(*ReadOnlyRoots(isolate).empty_fixed_array(),
            obj->raw_properties_or_hash());
 
   int hash = AddToSetAndGetHash(isolate, obj, true);

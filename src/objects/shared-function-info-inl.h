@@ -69,13 +69,13 @@ bool SharedFunctionInfo::HasSharedName() const {
 }
 
 String* SharedFunctionInfo::Name() const {
-  if (!HasSharedName()) return GetReadOnlyRoots().empty_string();
+  if (!HasSharedName()) return *GetReadOnlyRoots().empty_string();
   Object* value = name_or_scope_info();
   if (value->IsScopeInfo()) {
     if (ScopeInfo::cast(value)->HasFunctionName()) {
       return String::cast(ScopeInfo::cast(value)->FunctionName());
     }
-    return GetReadOnlyRoots().empty_string();
+    return *GetReadOnlyRoots().empty_string();
   }
   return String::cast(value);
 }
@@ -670,7 +670,7 @@ String* SharedFunctionInfo::inferred_name() {
     return String::cast(function_identifier());
   }
   DCHECK(function_identifier()->IsUndefined() || HasBuiltinFunctionId());
-  return GetReadOnlyRoots().empty_string();
+  return *GetReadOnlyRoots().empty_string();
 }
 
 void SharedFunctionInfo::set_inferred_name(String* inferred_name) {
@@ -713,7 +713,7 @@ void SharedFunctionInfo::DiscardCompiled(
     if (shared_info->scope_info()->HasOuterScopeInfo()) {
       outer_scope_info = shared_info->scope_info()->OuterScopeInfo();
     } else {
-      outer_scope_info = ReadOnlyRoots(isolate).the_hole_value();
+      outer_scope_info = *ReadOnlyRoots(isolate).the_hole_value();
     }
     // Raw setter to avoid validity checks, since we're performing the unusual
     // task of decompiling.
