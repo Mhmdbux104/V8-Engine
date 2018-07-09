@@ -32,7 +32,6 @@ enum PropertyAttributes {
   // a non-existent property.
 };
 
-
 enum PropertyFilter {
   ALL_PROPERTIES = 0,
   ONLY_WRITABLE = 1,
@@ -41,7 +40,9 @@ enum PropertyFilter {
   SKIP_STRINGS = 8,
   SKIP_SYMBOLS = 16,
   ONLY_ALL_CAN_READ = 32,
+  SKIP_ELEMENTS = 64,
   ENUMERABLE_STRINGS = ONLY_ENUMERABLE | SKIP_SYMBOLS,
+  ENUMERABLE_NON_ELEMENTS = ONLY_ENUMERABLE | SKIP_SYMBOLS | SKIP_ELEMENTS,
 };
 // Enable fast comparisons of PropertyAttributes against PropertyFilters.
 STATIC_ASSERT(ALL_PROPERTIES == static_cast<PropertyFilter>(NONE));
