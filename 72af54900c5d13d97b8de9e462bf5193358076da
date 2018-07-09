@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cbae66e9_dbc1a4a3",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-07-09T13:53:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f11a6962_0e430e13",
+      "range": {
+        "startLine": 579,
+        "startChar": 1,
+        "endLine": 585,
+        "endChar": 47
+      },
+      "revId": "72af54900c5d13d97b8de9e462bf5193358076da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "668b217b_1af286cc",
         "filename": "src/objects/string.h",
         "patchSetId": 9
