@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a85cb5dd_4f2dc74f",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-09T15:08:39Z",
+      "side": 1,
+      "message": "Not sure if we want an AllowHeapAccess as well, so I chose the simplest definition for now.",
+      "revId": "5933b86f16677927d0b71af99fba1c6874a41151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
