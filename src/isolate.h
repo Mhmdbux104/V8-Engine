@@ -1400,6 +1400,8 @@ class Isolate : private HiddenFactory {
 
   void SetIdle(bool is_idle);
 
+  void PromiseHookStateUpdated();
+
  protected:
   Isolate();
   bool IsArrayOrObjectOrStringPrototype(Object* object);
@@ -1506,7 +1508,6 @@ class Isolate : private HiddenFactory {
 
   void SetTerminationOnExternalTryCatch();
 
-  void PromiseHookStateUpdated();
   void RunPromiseHookForAsyncEventDelegate(PromiseHookType type,
                                            Handle<JSPromise> promise);
 
