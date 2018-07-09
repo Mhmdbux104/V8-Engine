@@ -142,6 +142,107 @@ V8_WARN_UNUSED_RESULT static Object* CallJsIntrinsic(
       Execution::Call(isolate, function, args.receiver(), argc, argv.start()));
 }
 
+V8_WARN_UNUSED_RESULT Maybe<double> GetStartIndex(Isolate* isolate,
+                                                  double length,
+                                                  Handle<Object> start) {
+  // 3. Let relativeStart be ? ToInteger(start).
+  Handle<Object> relative_start_obj;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, relative_start_obj,
+                                   Object::ToInteger(isolate, start),
+                                   Nothing<double>());
+  double relative_start = relative_start_obj->Number();
+
+  // 4. If relativeStart < 0, let k be max((len + relativeStart), 0);
+  //    else let k be min(relativeStart, len).
+  if (relative_start < 0) {
+    return Just(std::max<double>(length + relative_start, 0));
+  }
+
+  return Just(std::min<double>(relative_start, length));
+}
+
+V8_WARN_UNUSED_RESULT Maybe<double> GetEndIndex(Isolate* isolate, double length,
+                                                Handle<Object> end) {
+  // 5. If end is undefined, let relativeEnd be len;
+  //    else let relativeEnd be ? ToInteger(end).
+  double relative_end = length;
+  if (!end->IsUndefined()) {
+    Handle<Object> relative_end_obj;
+    ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, relative_end_obj,
+                                     Object::ToInteger(isolate, end),
+                                     Nothing<double>());
+    relative_end = relative_end_obj->Number();
+  }
+
+  // 6. If relativeEnd < 0, let final be max((len + relativeEnd), 0);
+  //    else let final be min(relativeEnd, len).
+  if (relative_end < 0) {
+    return Just(std::max<double>(length + relative_end, 0));
+  }
+
+  return Just(std::min<double>(relative_end, length));
+}
+
+V8_WARN_UNUSED_RESULT Object* GenericArrayFill(Isolate* isolate,
+                                               BuiltinArguments* args) {
+  Handle<Object> value = args->atOrUndefined(isolate, 1);
+  Handle<Object> start = args->atOrUndefined(isolate, 2);
+  Handle<Object> end = args->atOrUndefined(isolate, 3);
+
+  // 1. Let O be ? ToObject(this value).
+  Handle<JSReceiver> receiver;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, receiver, Object::ToObject(isolate, args->receiver()));
+
+  // 2. Let len be ? ToLength(? Get(O, "length")).
+  Handle<Object> raw_length_number;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, raw_length_number,
+      Object::GetLengthFromArrayLike(isolate, receiver));
+  double length = raw_length_number->Number();
+
+  Maybe<double> start_index = GetStartIndex(isolate, length, start);
+  MAYBE_RETURN(start_index, ReadOnlyRoots(isolate).exception());
+  double k = start_index.FromJust();
+
+  Maybe<double> end_index = GetEndIndex(isolate, length, end);
+  MAYBE_RETURN(end_index, ReadOnlyRoots(isolate).exception());
+  double final = end_index.FromJust();
+
+  // 7. Repeat, while k < final.
+  while (k < final) {
+    // a. Let Pk be ! ToString(k).
+    Handle<String> index =
+        isolate->factory()->NumberToString(isolate->factory()->NewNumber(k));
+
+    // b. Perform ? Set(O, Pk, value, true).
+    RETURN_FAILURE_ON_EXCEPTION(
+        isolate, Object::SetPropertyOrElement(receiver, index, value,
+                                              LanguageMode::kStrict));
+
+    // c. Increase k by 1.
+    ++k;
+  }
+
+  // 8. Return O.
+  return *receiver;
+}
+}  // namespace
+
+BUILTIN(ArrayPrototypeFill) {
+  HandleScope scope(isolate);
+
+  if (isolate->debug_execution_mode() == DebugInfo::kSideEffects) {
+    if (!isolate->debug()->PerformSideEffectCheckForObject(args.receiver())) {
+      return ReadOnlyRoots(isolate).exception();
+    }
+  }
+
+  // TODO(szuend): Implement "fast-path" here.
+  return GenericArrayFill(isolate, &args);
+}
+
+namespace {
 V8_WARN_UNUSED_RESULT Object* GenericArrayPush(Isolate* isolate,
                                                BuiltinArguments* args) {
   // 1. Let O be ? ToObject(this value).
