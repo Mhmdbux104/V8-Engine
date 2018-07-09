@@ -241,6 +241,15 @@ void WeakFixedArray::Set(int index, MaybeObject* value, WriteBarrierMode mode) {
   CONDITIONAL_WEAK_WRITE_BARRIER(GetHeap(), this, offset, value, mode);
 }
 
+void WeakFixedArray::NoWriteBarrierSet(WeakFixedArray* array, int index,
+                                       MaybeObject* value) {
+  DCHECK_GE(index, 0);
+  DCHECK_LT(index, array->length());
+  DCHECK(!array->GetHeap()->InNewSpace(value));
+  int offset = OffsetOfElementAt(index);
+  RELAXED_WRITE_FIELD(array, offset, value);
+}
+
 MaybeObject** WeakFixedArray::data_start() {
   return HeapObject::RawMaybeWeakField(this, kHeaderSize);
 }

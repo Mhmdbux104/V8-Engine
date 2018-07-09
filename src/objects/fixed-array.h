@@ -265,6 +265,10 @@ class WeakFixedArray : public HeapObject {
   // Setter with explicit barrier mode.
   inline void Set(int index, MaybeObject* value, WriteBarrierMode mode);
 
+  // Can only be used for storing old space objects or smis.
+  static inline void NoWriteBarrierSet(WeakFixedArray* array, int index,
+                                       MaybeObject* value);
+
   static constexpr int SizeFor(int length) {
     return kHeaderSize + length * kPointerSize;
   }
