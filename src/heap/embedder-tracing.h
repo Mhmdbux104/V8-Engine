@@ -21,6 +21,8 @@ class V8_EXPORT_PRIVATE LocalEmbedderHeapTracer final {
   LocalEmbedderHeapTracer()
       : remote_tracer_(nullptr), num_v8_marking_worklist_was_empty_(0) {}
 
+  ~LocalEmbedderHeapTracer() { remote_tracer_->SetIsolate(nullptr); }
+
   void SetRemoteTracer(EmbedderHeapTracer* tracer) { remote_tracer_ = tracer; }
   bool InUse() { return remote_tracer_ != nullptr; }
 
