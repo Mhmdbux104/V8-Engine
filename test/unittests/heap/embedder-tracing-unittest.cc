@@ -3,11 +3,15 @@
 // found in the LICENSE file.
 
 #include "src/heap/embedder-tracing.h"
+#include "test/unittests/test-utils.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace v8 {
 namespace internal {
+
+using LocalEmbedderHeapTracerWithIsolate = TestWithIsolate;
+
 namespace heap {
 
 using testing::StrictMock;
@@ -38,14 +42,14 @@ class MockEmbedderHeapTracer : public EmbedderHeapTracer {
 };
 
 TEST(LocalEmbedderHeapTracer, InUse) {
-  LocalEmbedderHeapTracer local_tracer;
+  LocalEmbedderHeapTracer local_tracer(nullptr);
   MockEmbedderHeapTracer mock_remote_tracer;
   local_tracer.SetRemoteTracer(&mock_remote_tracer);
   EXPECT_TRUE(local_tracer.InUse());
 }
 
 TEST(LocalEmbedderHeapTracer, NoRemoteTracer) {
-  LocalEmbedderHeapTracer local_tracer;
+  LocalEmbedderHeapTracer local_tracer(nullptr);
   // We should be able to call all functions without a remote tracer being
   // attached.
   EXPECT_FALSE(local_tracer.InUse());
@@ -59,7 +63,7 @@ TEST(LocalEmbedderHeapTracer, NoRemoteTracer) {
 }
 
 TEST(LocalEmbedderHeapTracer, TracePrologueForwards) {
-  LocalEmbedderHeapTracer local_tracer;
+  LocalEmbedderHeapTracer local_tracer(nullptr);
   StrictMock<MockEmbedderHeapTracer> remote_tracer;
   local_tracer.SetRemoteTracer(&remote_tracer);
   EXPECT_CALL(remote_tracer, TracePrologue());
@@ -67,7 +71,7 @@ TEST(LocalEmbedderHeapTracer, TracePrologueForwards) {
 }
 
 TEST(LocalEmbedderHeapTracer, TraceEpilogueForwards) {
-  LocalEmbedderHeapTracer local_tracer;
+  LocalEmbedderHeapTracer local_tracer(nullptr);
   StrictMock<MockEmbedderHeapTracer> remote_tracer;
   local_tracer.SetRemoteTracer(&remote_tracer);
   EXPECT_CALL(remote_tracer, TraceEpilogue());
@@ -75,7 +79,7 @@ TEST(LocalEmbedderHeapTracer, TraceEpilogueForwards) {
 }
 
 TEST(LocalEmbedderHeapTracer, AbortTracingForwards) {
-  LocalEmbedderHeapTracer local_tracer;
+  LocalEmbedderHeapTracer local_tracer(nullptr);
   StrictMock<MockEmbedderHeapTracer> remote_tracer;
   local_tracer.SetRemoteTracer(&remote_tracer);
   EXPECT_CALL(remote_tracer, AbortTracing());
@@ -83,7 +87,7 @@ TEST(LocalEmbedderHeapTracer, AbortTracingForwards) {
 }
 
 TEST(LocalEmbedderHeapTracer, AbortTracingClearsCachedWrappers) {
-  LocalEmbedderHeapTracer local_tracer;
+  LocalEmbedderHeapTracer local_tracer(nullptr);
   StrictMock<MockEmbedderHeapTracer> remote_tracer;
   local_tracer.SetRemoteTracer(&remote_tracer);
   local_tracer.AddWrapperToTrace(CreateWrapperInfo());
@@ -93,7 +97,7 @@ TEST(LocalEmbedderHeapTracer, AbortTracingClearsCachedWrappers) {
 }
 
 TEST(LocalEmbedderHeapTracer, EnterFinalPauseForwards) {
-  LocalEmbedderHeapTracer local_tracer;
+  LocalEmbedderHeapTracer local_tracer(nullptr);
   StrictMock<MockEmbedderHeapTracer> remote_tracer;
   local_tracer.SetRemoteTracer(&remote_tracer);
   EXPECT_CALL(remote_tracer, EnterFinalPause());
@@ -101,7 +105,7 @@ TEST(LocalEmbedderHeapTracer, EnterFinalPauseForwards) {
 }
 
 TEST(LocalEmbedderHeapTracer, IsRemoteTracingDoneIncludesRemote) {
-  LocalEmbedderHeapTracer local_tracer;
+  LocalEmbedderHeapTracer local_tracer(nullptr);
   StrictMock<MockEmbedderHeapTracer> remote_tracer;
   local_tracer.SetRemoteTracer(&remote_tracer);
   EXPECT_CALL(remote_tracer, IsTracingDone());
@@ -109,14 +113,14 @@ TEST(LocalEmbedderHeapTracer, IsRemoteTracingDoneIncludesRemote) {
 }
 
 TEST(LocalEmbedderHeapTracer, NumberOfCachedWrappersToTraceExcludesRemote) {
-  LocalEmbedderHeapTracer local_tracer;
+  LocalEmbedderHeapTracer local_tracer(nullptr);
   StrictMock<MockEmbedderHeapTracer> remote_tracer;
   local_tracer.SetRemoteTracer(&remote_tracer);
   local_tracer.NumberOfCachedWrappersToTrace();
 }
 
 TEST(LocalEmbedderHeapTracer, RegisterWrappersWithRemoteTracer) {
-  LocalEmbedderHeapTracer local_tracer;
+  LocalEmbedderHeapTracer local_tracer(nullptr);
   StrictMock<MockEmbedderHeapTracer> remote_tracer;
   local_tracer.SetRemoteTracer(&remote_tracer);
   local_tracer.AddWrapperToTrace(CreateWrapperInfo());
@@ -129,7 +133,7 @@ TEST(LocalEmbedderHeapTracer, RegisterWrappersWithRemoteTracer) {
 }
 
 TEST(LocalEmbedderHeapTracer, TraceFinishes) {
-  LocalEmbedderHeapTracer local_tracer;
+  LocalEmbedderHeapTracer local_tracer(nullptr);
   StrictMock<MockEmbedderHeapTracer> remote_tracer;
   local_tracer.SetRemoteTracer(&remote_tracer);
   local_tracer.AddWrapperToTrace(CreateWrapperInfo());
@@ -144,7 +148,7 @@ TEST(LocalEmbedderHeapTracer, TraceFinishes) {
 }
 
 TEST(LocalEmbedderHeapTracer, TraceDoesNotFinish) {
-  LocalEmbedderHeapTracer local_tracer;
+  LocalEmbedderHeapTracer local_tracer(nullptr);
   StrictMock<MockEmbedderHeapTracer> remote_tracer;
   local_tracer.SetRemoteTracer(&remote_tracer);
   local_tracer.AddWrapperToTrace(CreateWrapperInfo());
@@ -156,6 +160,23 @@ TEST(LocalEmbedderHeapTracer, TraceDoesNotFinish) {
       0, EmbedderHeapTracer::AdvanceTracingActions(
              EmbedderHeapTracer::ForceCompletionAction::FORCE_COMPLETION)));
   EXPECT_EQ(0u, local_tracer.NumberOfCachedWrappersToTrace());
+}
+
+TEST_F(LocalEmbedderHeapTracerWithIsolate, SetRemoteTracerSetsIsolate) {
+  StrictMock<MockEmbedderHeapTracer> remote_tracer;
+  LocalEmbedderHeapTracer local_tracer(isolate());
+  local_tracer.SetRemoteTracer(&remote_tracer);
+  EXPECT_EQ(isolate(), reinterpret_cast<Isolate*>(remote_tracer.isolate()));
+}
+
+TEST_F(LocalEmbedderHeapTracerWithIsolate, DestructorClearsIsolate) {
+  StrictMock<MockEmbedderHeapTracer> remote_tracer;
+  {
+    LocalEmbedderHeapTracer local_tracer(isolate());
+    local_tracer.SetRemoteTracer(&remote_tracer);
+    EXPECT_EQ(isolate(), reinterpret_cast<Isolate*>(remote_tracer.isolate()));
+  }
+  EXPECT_EQ(nullptr, remote_tracer.isolate());
 }
 
 }  // namespace heap
