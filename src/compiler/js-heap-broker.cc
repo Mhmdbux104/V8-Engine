@@ -6,6 +6,8 @@
 #include "src/compiler/compilation-dependencies.h"
 #include "src/objects-inl.h"
 #include "src/objects/js-regexp-inl.h"
+#include "src/objects/module-inl.h"
+#include "src/objects/module.h"
 
 namespace v8 {
 namespace internal {
@@ -22,7 +24,7 @@ MapRef HeapObjectRef::map(const JSHeapBroker* broker) const {
   return MapRef(handle(object<HeapObject>()->map(), broker->isolate()));
 }
 
-JSFunctionRef::JSFunctionRef(Handle<Object> object) : JSObjectRef(object) {
+JSFunctionRef::JSFunctionRef(Handle<HeapObject> object) : JSObjectRef(object) {
   AllowHandleDereference handle_dereference;
   DCHECK(object->IsJSFunction());
 }
@@ -205,6 +207,20 @@ bool JSFunctionRef::has_initial_map() const {
 MapRef JSFunctionRef::initial_map(const JSHeapBroker* broker) const {
   AllowHandleDereference allow_handle_dereference;
   return MapRef(handle(object<JSFunction>()->initial_map(), broker->isolate()));
+}
+
+SharedFunctionInfoRef JSFunctionRef::shared(const JSHeapBroker* broker) const {
+  AllowHandleAllocation handle_allocation;
+  AllowHandleDereference allow_handle_dereference;
+  return SharedFunctionInfoRef(
+      handle(object<JSFunction>()->shared(), broker->isolate()));
+}
+
+JSGlobalProxyRef JSFunctionRef::global_proxy(const JSHeapBroker* broker) const {
+  AllowHandleAllocation handle_allocation;
+  AllowHandleDereference allow_handle_dereference;
+  return JSGlobalProxyRef(
+      handle(object<JSFunction>()->global_proxy(), broker->isolate()));
 }
 
 NameRef::NameRef(Handle<Object> object) : HeapObjectRef(object) {
@@ -508,6 +524,16 @@ uint16_t StringRef::GetFirstChar() {
   return object<String>()->Get(0);
 }
 
+bool StringRef::IsSeqString() const {
+  AllowHandleDereference allow_handle_dereference;
+  return object<String>()->IsSeqString();
+}
+
+bool StringRef::IsExternalString() const {
+  AllowHandleDereference allow_handle_dereference;
+  return object<String>()->IsExternalString();
+}
+
 ObjectRef JSRegExpRef::raw_properties_or_hash(
     const JSHeapBroker* broker) const {
   AllowHandleAllocation handle_allocation;
@@ -584,6 +610,41 @@ int SharedFunctionInfoRef::function_map_index() const {
 bool SharedFunctionInfoRef::has_duplicate_parameters() const {
   AllowHandleDereference allow_handle_dereference;
   return object<SharedFunctionInfo>()->has_duplicate_parameters();
+}
+
+FunctionKind SharedFunctionInfoRef::kind() const {
+  AllowHandleDereference allow_handle_dereference;
+  return object<SharedFunctionInfo>()->kind();
+}
+
+LanguageMode SharedFunctionInfoRef::language_mode() {
+  AllowHandleDereference allow_handle_dereference;
+  return object<SharedFunctionInfo>()->language_mode();
+}
+
+bool SharedFunctionInfoRef::native() const {
+  AllowHandleDereference allow_handle_dereference;
+  return object<SharedFunctionInfo>()->native();
+}
+
+bool SharedFunctionInfoRef::HasBreakInfo() const {
+  AllowHandleDereference allow_handle_dereference;
+  return object<SharedFunctionInfo>()->HasBreakInfo();
+}
+
+bool SharedFunctionInfoRef::HasBuiltinId() const {
+  AllowHandleDereference allow_handle_dereference;
+  return object<SharedFunctionInfo>()->HasBuiltinId();
+}
+
+int SharedFunctionInfoRef::builtin_id() const {
+  AllowHandleDereference allow_handle_dereference;
+  return object<SharedFunctionInfo>()->builtin_id();
+}
+
+bool SharedFunctionInfoRef::construct_as_builtin() const {
+  AllowHandleDereference allow_handle_dereference;
+  return object<SharedFunctionInfo>()->construct_as_builtin();
 }
 
 MapRef NativeContextRef::fast_aliased_arguments_map(
@@ -672,6 +733,14 @@ MapRef NativeContextRef::GetFunctionMapFromIndex(const JSHeapBroker* broker,
   DCHECK_LE(index, Context::LAST_FUNCTION_MAP_INDEX);
   DCHECK_GE(index, Context::FIRST_FUNCTION_MAP_INDEX);
   return get(broker, index).AsMap();
+}
+
+CellRef ModuleRef::GetCell(const JSHeapBroker* broker, int cell_index) {
+  AllowHandleAllocation handle_allocation;
+  AllowHandleDereference allow_handle_dereference;
+
+  return CellRef(
+      handle(object<Module>()->GetCell(cell_index), broker->isolate()));
 }
 
 }  // namespace compiler

@@ -74,7 +74,12 @@ class HeapObjectType {
   V(ScriptContextTable)          \
   V(SharedFunctionInfo)          \
   V(Map)                         \
-  V(String)
+  V(String)                      \
+  V(Oddball)                     \
+  V(Module)                      \
+  V(Cell)                        \
+  V(JSGlobalProxy)               \
+  V(Code)
 
 #define HEAP_BROKER_KIND_LIST(V) \
   HEAP_BROKER_DATA_LIST(V)       \
@@ -166,7 +171,7 @@ class JSObjectRef : public HeapObjectRef {
 
 class JSFunctionRef : public JSObjectRef {
  public:
-  explicit JSFunctionRef(Handle<Object> object);
+  explicit JSFunctionRef(Handle<HeapObject> object);
 
   bool HasBuiltinFunctionId() const;
   BuiltinFunctionId GetBuiltinFunctionId() const;
@@ -177,6 +182,8 @@ class JSFunctionRef : public JSObjectRef {
   MapRef DependOnInitialMap(const JSHeapBroker* broker,
                             CompilationDependencies* dependencies) const;
   int GetInstanceSizeWithFinishedSlackTracking() const;
+  SharedFunctionInfoRef shared(const JSHeapBroker* broker) const;
+  JSGlobalProxyRef global_proxy(const JSHeapBroker* broker) const;
 };
 
 class JSRegExpRef : public JSObjectRef {
@@ -343,6 +350,13 @@ class SharedFunctionInfoRef : public HeapObjectRef {
   int internal_formal_parameter_count() const;
   bool has_duplicate_parameters() const;
   int function_map_index() const;
+  FunctionKind kind() const;
+  LanguageMode language_mode();
+  bool native() const;
+  bool HasBreakInfo() const;
+  bool HasBuiltinId() const;
+  int builtin_id() const;
+  bool construct_as_builtin() const;
 };
 
 class StringRef : public NameRef {
@@ -351,6 +365,35 @@ class StringRef : public NameRef {
 
   int length() const;
   uint16_t GetFirstChar();
+  bool IsSeqString() const;
+  bool IsExternalString() const;
+};
+
+class OddballRef : public HeapObjectRef {
+ public:
+  explicit OddballRef(Handle<Object> object) : HeapObjectRef(object) {}
+};
+
+class ModuleRef : public HeapObjectRef {
+ public:
+  explicit ModuleRef(Handle<Object> object) : HeapObjectRef(object) {}
+
+  CellRef GetCell(const JSHeapBroker* broker, int cell_index);
+};
+
+class CellRef : public HeapObjectRef {
+ public:
+  explicit CellRef(Handle<Object> object) : HeapObjectRef(object) {}
+};
+
+class JSGlobalProxyRef : public JSObjectRef {
+ public:
+  explicit JSGlobalProxyRef(Handle<Object> object) : JSObjectRef(object) {}
+};
+
+class CodeRef : public HeapObjectRef {
+ public:
+  explicit CodeRef(Handle<Object> object) : HeapObjectRef(object) {}
 };
 
 }  // namespace compiler
