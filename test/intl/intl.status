@@ -35,4 +35,10 @@
   '*': [SKIP],
 }],  # variant == no_wasm_traps
 
+['system == windows', {
+  # noi18n cannot turn on ICU backend for Date
+  'relative-time-format/default-locale-fr-CA': [PASS, ['no_i18n == True', SKIP]],
+  'relative-time-format/default-locale-pt-BR': [PASS, ['no_i18n == True', SKIP]],
+}],  # system == windows'
+
 ]
