@@ -81,8 +81,8 @@ int HashTable<Derived, Shape>::FindEntry(Isolate* isolate, Key key,
   uint32_t count = 1;
   // EnsureCapacity will guarantee the hash table is never full.
   ReadOnlyRoots roots(isolate);
-  Object* undefined = roots.undefined_value();
-  Object* the_hole = roots.the_hole_value();
+  Object* undefined = *roots.undefined_value();
+  Object* the_hole = *roots.the_hole_value();
   USE(the_hole);
   while (true) {
     Object* element = KeyAt(entry);
@@ -119,7 +119,7 @@ bool BaseShape<KeyT>::IsKey(Isolate* isolate, Object* key) {
 template <typename KeyT>
 bool BaseShape<KeyT>::IsLive(Isolate* isolate, Object* k) {
   ReadOnlyRoots roots(isolate);
-  return k != roots.the_hole_value() && k != roots.undefined_value();
+  return k != *roots.the_hole_value() && k != *roots.undefined_value();
 }
 
 template <typename Derived, typename Shape>

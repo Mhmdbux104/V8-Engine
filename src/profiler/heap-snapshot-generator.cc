@@ -919,7 +919,7 @@ void V8HeapExplorer::ExtractJSObjectReferences(
   ExtractInternalReferences(js_obj, entry);
   PrototypeIterator iter(heap_->isolate(), js_obj);
   ReadOnlyRoots roots(heap_);
-  SetPropertyReference(obj, entry, roots.proto_string(), iter.GetCurrent());
+  SetPropertyReference(obj, entry, *roots.proto_string(), iter.GetCurrent());
   if (obj->IsJSBoundFunction()) {
     JSBoundFunction* js_fun = JSBoundFunction::cast(obj);
     TagObject(js_fun->bound_arguments(), "(bound arguments)");
@@ -941,11 +941,11 @@ void V8HeapExplorer::ExtractJSObjectReferences(
       Object* proto_or_map = js_fun->prototype_or_initial_map();
       if (!proto_or_map->IsTheHole(heap_->isolate())) {
         if (!proto_or_map->IsMap()) {
-          SetPropertyReference(obj, entry, roots.prototype_string(),
+          SetPropertyReference(obj, entry, *roots.prototype_string(),
                                proto_or_map, nullptr,
                                JSFunction::kPrototypeOrInitialMapOffset);
         } else {
-          SetPropertyReference(obj, entry, roots.prototype_string(),
+          SetPropertyReference(obj, entry, *roots.prototype_string(),
                                js_fun->prototype());
           SetInternalReference(obj, entry, "initial_map", proto_or_map,
                                JSFunction::kPrototypeOrInitialMapOffset);
@@ -1183,7 +1183,7 @@ void V8HeapExplorer::ExtractSharedFunctionInfoReferences(
   HeapObject* obj = shared;
   String* shared_name = shared->DebugName();
   const char* name = nullptr;
-  if (shared_name != ReadOnlyRoots(heap_).empty_string()) {
+  if (shared_name != *ReadOnlyRoots(heap_).empty_string()) {
     name = names_->GetName(shared_name);
     TagObject(shared->GetCode(), names_->GetFormatted("(code for %s)", name));
   } else {
@@ -1514,7 +1514,7 @@ void V8HeapExplorer::ExtractInternalReferences(JSObject* js_obj, int entry) {
 
 String* V8HeapExplorer::GetConstructorName(JSObject* object) {
   Isolate* isolate = object->GetIsolate();
-  if (object->IsJSFunction()) return ReadOnlyRoots(isolate).closure_string();
+  if (object->IsJSFunction()) return *ReadOnlyRoots(isolate).closure_string();
   DisallowHeapAllocation no_gc;
   HandleScope scope(isolate);
   return *JSReceiver::GetConstructorName(handle(object, isolate));
@@ -1611,16 +1611,16 @@ bool V8HeapExplorer::IterateAndExtractReferences(SnapshotFiller* filler) {
 bool V8HeapExplorer::IsEssentialObject(Object* object) {
   ReadOnlyRoots roots(heap_);
   return object->IsHeapObject() && !object->IsOddball() &&
-         object != roots.empty_byte_array() &&
-         object != roots.empty_fixed_array() &&
-         object != roots.empty_weak_fixed_array() &&
-         object != roots.empty_descriptor_array() &&
-         object != roots.fixed_array_map() && object != roots.cell_map() &&
-         object != roots.global_property_cell_map() &&
-         object != roots.shared_function_info_map() &&
-         object != roots.free_space_map() &&
-         object != roots.one_pointer_filler_map() &&
-         object != roots.two_pointer_filler_map();
+         object != *roots.empty_byte_array() &&
+         object != *roots.empty_fixed_array() &&
+         object != *roots.empty_weak_fixed_array() &&
+         object != *roots.empty_descriptor_array() &&
+         object != *roots.fixed_array_map() && object != *roots.cell_map() &&
+         object != *roots.global_property_cell_map() &&
+         object != *roots.shared_function_info_map() &&
+         object != *roots.free_space_map() &&
+         object != *roots.one_pointer_filler_map() &&
+         object != *roots.two_pointer_filler_map();
 }
 
 bool V8HeapExplorer::IsEssentialHiddenReference(Object* parent,
@@ -1861,7 +1861,7 @@ const char* V8HeapExplorer::GetStrongGcSubrootName(Object* object) {
   if (strong_gc_subroot_names_.is_empty()) {
 #define NAME_ENTRY(name) strong_gc_subroot_names_.SetTag(heap_->name(), #name);
 #define RO_NAME_ENTRY(name) \
-  strong_gc_subroot_names_.SetTag(roots.name(), #name);
+  strong_gc_subroot_names_.SetTag(*roots.name(), #name);
 #define ROOT_NAME(type, name, camel_name) NAME_ENTRY(name)
     STRONG_MUTABLE_ROOT_LIST(ROOT_NAME)
 #undef ROOT_NAME
