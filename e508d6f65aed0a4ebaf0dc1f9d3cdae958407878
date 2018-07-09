@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0be3a5e4_c39334ca",
+        "filename": "src/builtins/builtins-conversion-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-09T07:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d010bd8b_142523db",
+      "revId": "e508d6f65aed0a4ebaf0dc1f9d3cdae958407878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faf0d91e_7b85624a",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "e508d6f65aed0a4ebaf0dc1f9d3cdae958407878",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "246fb5f7_dcff9ec0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6879,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-09T07:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faf0d91e_7b85624a",
+      "revId": "e508d6f65aed0a4ebaf0dc1f9d3cdae958407878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1ed9f5ce_2cbfbd71",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6892,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-09T07:45:05Z",
+      "side": 1,
+      "message": "No, it removes the first two arguments.",
+      "parentUuid": "76ab2d24_13397242",
+      "revId": "e508d6f65aed0a4ebaf0dc1f9d3cdae958407878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d40273ef_0d37a7ce",
         "filename": "src/compiler/loop-variable-optimizer.cc",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2018-06-29T10:11:47Z",
       "side": 1,
       "message": "I\u0027m not sure if we want to add this here. Jaro, what do you think?",
+      "revId": "e508d6f65aed0a4ebaf0dc1f9d3cdae958407878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1d91362_96d9e09d",
+        "filename": "src/compiler/loop-variable-optimizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-09T07:45:05Z",
+      "side": 1,
+      "message": "I\u0027m unsure, I fear we introduce an unintuitive cliff if we don\u0027t handle it here.",
+      "parentUuid": "d40273ef_0d37a7ce",
       "revId": "e508d6f65aed0a4ebaf0dc1f9d3cdae958407878",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "7b13a5c3_214b0f5d",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-09T07:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69b32d11_cc1f34b1",
+      "revId": "e508d6f65aed0a4ebaf0dc1f9d3cdae958407878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "571b2580_32dd6ec4",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 2
@@ -107,6 +197,30 @@
       "revId": "e508d6f65aed0a4ebaf0dc1f9d3cdae958407878",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a3590f7_2f941540",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3917,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-09T07:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "571b2580_32dd6ec4",
+      "range": {
+        "startLine": 3917,
+        "startChar": 7,
+        "endLine": 3917,
+        "endChar": 22
+      },
+      "revId": "e508d6f65aed0a4ebaf0dc1f9d3cdae958407878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
