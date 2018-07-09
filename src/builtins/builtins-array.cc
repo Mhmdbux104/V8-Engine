@@ -83,7 +83,8 @@ V8_WARN_UNUSED_RESULT
 inline bool EnsureJSArrayWithWritableFastElements(Isolate* isolate,
                                                   Handle<Object> receiver,
                                                   BuiltinArguments* args,
-                                                  int first_added_arg) {
+                                                  int first_added_arg,
+                                                  int num_arguments) {
   if (!receiver->IsJSArray()) return false;
   Handle<JSArray> array = Handle<JSArray>::cast(receiver);
   ElementsKind origin_kind = array->GetElementsKind();
@@ -108,7 +109,8 @@ inline bool EnsureJSArrayWithWritableFastElements(Isolate* isolate,
   ElementsKind target_kind = origin_kind;
   {
     DisallowHeapAllocation no_gc;
-    for (int i = first_added_arg; i < args_length; i++) {
+    int last_arg = std::min(first_added_arg + num_arguments, args_length);
+    for (int i = first_added_arg; i < last_arg; i++) {
       Object* arg = (*args)[i];
       if (arg->IsHeapObject()) {
         if (arg->IsHeapNumber()) {
@@ -238,8 +240,75 @@ BUILTIN(ArrayPrototypeFill) {
     }
   }
 
-  // TODO(szuend): Implement "fast-path" here.
-  return GenericArrayFill(isolate, &args);
+  Handle<Object> receiver = args.receiver();
+  Handle<Object> value = args.atOrUndefined(isolate, 1);
+
+  if (receiver->IsJSProxy() || !receiver->IsJSObject()) {
+    return GenericArrayFill(isolate, &args);
+  }
+
+  Handle<JSObject> object = Handle<JSObject>::cast(receiver);
+  if (object->HasDictionaryElements() &&
+      object->element_dictionary()->requires_slow_elements()) {
+    return GenericArrayFill(isolate, &args);
+  }
+
+  double length;
+
+  if (receiver->IsJSArray()) {
+    if (!EnsureJSArrayWithWritableFastElements(isolate, receiver, &args, 1,
+                                               1)) {
+      return GenericArrayFill(isolate, &args);
+    }
+
+    Handle<JSArray> array = Handle<JSArray>::cast(receiver);
+
+    // If no argument was provided, we fill the array with 'undefined'.
+    // EnsureJSArrayWith... does not handle that case so we do it here.
+    if (args.length() == 1 && array->GetElementsKind() != PACKED_ELEMENTS) {
+      // Use a short-lived HandleScope to avoid creating several copies of the
+      // elements handle which would cause issues when left-trimming later-on.
+      HandleScope scope(isolate);
+      JSObject::TransitionElementsKind(array, PACKED_ELEMENTS);
+    }
+
+    // Make sure COW arrays are copied.
+    if (array->HasSmiOrObjectElements() ||
+        array->HasFastStringWrapperElements()) {
+      JSObject::EnsureWritableFastElements(array);
+    }
+
+    length = array->length()->Number();
+  } else {
+    // Get the length using the generic way.
+    Handle<Object> raw_length_number;
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, raw_length_number,
+        Object::GetLengthFromArrayLike(isolate, receiver));
+    length = raw_length_number->Number();
+  }
+
+  Maybe<double> start_index =
+      GetStartIndex(isolate, length, args.atOrUndefined(isolate, 2));
+  MAYBE_RETURN(start_index, ReadOnlyRoots(isolate).exception());
+  uint32_t start = static_cast<uint32_t>(start_index.FromJust());
+
+  Maybe<double> end_index =
+      GetEndIndex(isolate, length, args.atOrUndefined(isolate, 3));
+  MAYBE_RETURN(end_index, ReadOnlyRoots(isolate).exception());
+  uint32_t end = static_cast<uint32_t>(end_index.FromJust());
+
+  if (start >= end) return *object;
+
+  // Ensure indexes are within array bounds
+  DCHECK_LE(0, start);
+  DCHECK_LE(start, end);
+  DCHECK_LE(end, length);
+
+  ElementsAccessor* accessor = object->GetElementsAccessor();
+  accessor->Fill(isolate, object, value, start, end);
+
+  return *object;
 }
 
 namespace {
@@ -311,7 +380,8 @@ V8_WARN_UNUSED_RESULT Object* GenericArrayPush(Isolate* isolate,
 BUILTIN(ArrayPush) {
   HandleScope scope(isolate);
   Handle<Object> receiver = args.receiver();
-  if (!EnsureJSArrayWithWritableFastElements(isolate, receiver, &args, 1)) {
+  if (!EnsureJSArrayWithWritableFastElements(isolate, receiver, &args, 1,
+                                             args.length())) {
     return GenericArrayPush(isolate, &args);
   }
 
@@ -393,7 +463,8 @@ V8_WARN_UNUSED_RESULT Object* GenericArrayPop(Isolate* isolate,
 BUILTIN(ArrayPop) {
   HandleScope scope(isolate);
   Handle<Object> receiver = args.receiver();
-  if (!EnsureJSArrayWithWritableFastElements(isolate, receiver, nullptr, 0)) {
+  if (!EnsureJSArrayWithWritableFastElements(isolate, receiver, nullptr, 0,
+                                             0)) {
     return GenericArrayPop(isolate, &args);
   }
   Handle<JSArray> array = Handle<JSArray>::cast(receiver);
@@ -424,7 +495,8 @@ BUILTIN(ArrayShift) {
   HandleScope scope(isolate);
   Heap* heap = isolate->heap();
   Handle<Object> receiver = args.receiver();
-  if (!EnsureJSArrayWithWritableFastElements(isolate, receiver, nullptr, 0) ||
+  if (!EnsureJSArrayWithWritableFastElements(isolate, receiver, nullptr, 0,
+                                             0) ||
       !IsJSArrayFastElementMovingAllowed(isolate, JSArray::cast(*receiver))) {
     return CallJsIntrinsic(isolate, isolate->array_shift(), args);
   }
@@ -444,7 +516,8 @@ BUILTIN(ArrayShift) {
 BUILTIN(ArrayUnshift) {
   HandleScope scope(isolate);
   Handle<Object> receiver = args.receiver();
-  if (!EnsureJSArrayWithWritableFastElements(isolate, receiver, &args, 1)) {
+  if (!EnsureJSArrayWithWritableFastElements(isolate, receiver, &args, 1,
+                                             args.length())) {
     return CallJsIntrinsic(isolate, isolate->array_unshift(), args);
   }
   Handle<JSArray> array = Handle<JSArray>::cast(receiver);
@@ -467,7 +540,8 @@ BUILTIN(ArraySplice) {
   HandleScope scope(isolate);
   Handle<Object> receiver = args.receiver();
   if (V8_UNLIKELY(
-          !EnsureJSArrayWithWritableFastElements(isolate, receiver, &args, 3) ||
+          !EnsureJSArrayWithWritableFastElements(isolate, receiver, &args, 3,
+                                                 args.length()) ||
           // If this is a subclass of Array, then call out to JS.
           !Handle<JSArray>::cast(receiver)->HasArrayPrototype(isolate) ||
           // If anything with @@species has been messed with, call out to JS.
