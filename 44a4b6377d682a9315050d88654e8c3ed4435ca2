@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f4b1a96f_a4684c45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-07-09T12:47:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddef14f9_218cf732",
+      "range": {
+        "startLine": 11,
+        "startChar": 35,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "44a4b6377d682a9315050d88654e8c3ed4435ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "315da167_ac410788",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "44a4b6377d682a9315050d88654e8c3ed4435ca2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7dcd27a_cf8aa09f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6873,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-07-09T12:47:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "315da167_ac410788",
+      "range": {
+        "startLine": 6873,
+        "startChar": 35,
+        "endLine": 6873,
+        "endChar": 39
+      },
+      "revId": "44a4b6377d682a9315050d88654e8c3ed4435ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fae948c5_ddfde738",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6932,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-07-09T12:47:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaf754a3_65a6f575",
+      "range": {
+        "startLine": 6932,
+        "startChar": 27,
+        "endLine": 6932,
+        "endChar": 31
+      },
+      "revId": "44a4b6377d682a9315050d88654e8c3ed4435ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6dde15b8_0f42f4f2",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "82e24d52_013183f1",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2671,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-07-09T12:47:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dde15b8_0f42f4f2",
+      "range": {
+        "startLine": 2669,
+        "startChar": 0,
+        "endLine": 2671,
+        "endChar": 40
+      },
+      "revId": "44a4b6377d682a9315050d88654e8c3ed4435ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cecca0c_33f901f7",
         "filename": "test/mjsunit/compiler/dataview-set.js",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "44a4b6377d682a9315050d88654e8c3ed4435ca2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b96235c0_8f72f52a",
+        "filename": "test/mjsunit/compiler/dataview-set.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1284072
+      },
+      "writtenOn": "2018-07-09T12:47:00Z",
+      "side": 1,
+      "message": "That\u0027s a good idea, I thought about merging the two Reduction methods in the call reducer but they\u0027re a bit too different and the resulting code would\u0027ve been a bit clunky, so we might as well add more checks here.",
+      "parentUuid": "4cecca0c_33f901f7",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 1
+      },
+      "revId": "44a4b6377d682a9315050d88654e8c3ed4435ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
