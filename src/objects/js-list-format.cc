@@ -163,9 +163,7 @@ MaybeHandle<JSListFormat> JSListFormat::InitializeListFormat(
       JSObject::GetDataProperty(r, factory->locale_string());
   Handle<String> locale;
   ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, locale,
-      Object::ToString(isolate, locale_obj),
-      JSListFormat);
+      isolate, locale, Object::ToString(isolate, locale_obj), JSListFormat);
 
   // 18. Set listFormat.[[Locale]] to the value of r.[[Locale]].
   list_format_holder->set_locale(*locale);
@@ -175,24 +173,6 @@ MaybeHandle<JSListFormat> JSListFormat::InitializeListFormat(
   UErrorCode status = U_ZERO_ERROR;
   icu::ListFormatter* formatter = icu::ListFormatter::createInstance(
       icu_locale, GetIcuStyleString(style_enum, type_enum), status);
-  // If cannot create a narrow list format, fallback to short list format.
-  if (style_enum == Style::NARROW) {
-    if (formatter == nullptr || U_FAILURE(status)) {
-      status = U_ZERO_ERROR;
-      style_enum = Style::SHORT;
-      formatter = icu::ListFormatter::createInstance(
-          icu_locale, GetIcuStyleString(style_enum, type_enum), status);
-    }
-  }
-  // If cannot create a short list format, fallback to long list format.
-  if (style_enum == Style::SHORT) {
-    if (formatter == nullptr || U_FAILURE(status)) {
-      status = U_ZERO_ERROR;
-      style_enum = Style::LONG;
-      formatter = icu::ListFormatter::createInstance(
-          icu_locale, GetIcuStyleString(style_enum, type_enum), status);
-    }
-  }
   if (formatter == nullptr || U_FAILURE(status)) {
     THROW_NEW_ERROR(isolate,
                     NewRangeError(MessageTemplate::kLocaleBadParameters),
