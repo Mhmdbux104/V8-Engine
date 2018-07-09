@@ -48,9 +48,10 @@ void JSArray::SetContent(Handle<JSArray> array,
                            ALLOW_COPIED_DOUBLE_ELEMENTS);
 
   DCHECK(
-      (storage->map() == array->GetReadOnlyRoots().fixed_double_array_map() &&
+      (storage->map() == *array->GetReadOnlyRoots().fixed_double_array_map() &&
        IsDoubleElementsKind(array->GetElementsKind())) ||
-      ((storage->map() != array->GetReadOnlyRoots().fixed_double_array_map()) &&
+      ((storage->map() !=
+        *array->GetReadOnlyRoots().fixed_double_array_map()) &&
        (IsObjectElementsKind(array->GetElementsKind()) ||
         (IsSmiElementsKind(array->GetElementsKind()) &&
          Handle<FixedArray>::cast(storage)->ContainsOnlySmisOrHoles()))));

@@ -2782,8 +2782,8 @@ TEST(code_relative_offset) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
   // Initialize a code object that will contain the code.
-  Handle<HeapObject> code_object(ReadOnlyRoots(isolate).self_reference_marker(),
-                                 isolate);
+  Handle<HeapObject> code_object(
+      *ReadOnlyRoots(isolate).self_reference_marker(), isolate);
 
   Assembler assm(AssemblerOptions{}, nullptr, 0);
 

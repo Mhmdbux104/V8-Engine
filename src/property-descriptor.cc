@@ -84,19 +84,19 @@ bool ToPropertyDescriptorFastPath(Isolate* isolate, Handle<JSReceiver> obj,
       }
     }
     ReadOnlyRoots roots(isolate);
-    if (key == roots.enumerable_string()) {
+    if (key == *roots.enumerable_string()) {
       desc->set_enumerable(value->BooleanValue(isolate));
-    } else if (key == roots.configurable_string()) {
+    } else if (key == *roots.configurable_string()) {
       desc->set_configurable(value->BooleanValue(isolate));
-    } else if (key == roots.value_string()) {
+    } else if (key == *roots.value_string()) {
       desc->set_value(value);
-    } else if (key == roots.writable_string()) {
+    } else if (key == *roots.writable_string()) {
       desc->set_writable(value->BooleanValue(isolate));
-    } else if (key == roots.get_string()) {
+    } else if (key == *roots.get_string()) {
       // Bail out to slow path to throw an exception if necessary.
       if (!value->IsCallable()) return false;
       desc->set_get(value);
-    } else if (key == roots.set_string()) {
+    } else if (key == *roots.set_string()) {
       // Bail out to slow path to throw an exception if necessary.
       if (!value->IsCallable()) return false;
       desc->set_set(value);
@@ -361,11 +361,11 @@ Handle<PropertyDescriptorObject> PropertyDescriptor::ToPropertyDescriptorObject(
   obj->set(PropertyDescriptorObject::kFlagsIndex, Smi::FromInt(flags));
 
   obj->set(PropertyDescriptorObject::kValueIndex,
-           has_value() ? *value_ : ReadOnlyRoots(isolate).the_hole_value());
+           has_value() ? *value_ : *ReadOnlyRoots(isolate).the_hole_value());
   obj->set(PropertyDescriptorObject::kGetIndex,
-           has_get() ? *get_ : ReadOnlyRoots(isolate).the_hole_value());
+           has_get() ? *get_ : *ReadOnlyRoots(isolate).the_hole_value());
   obj->set(PropertyDescriptorObject::kSetIndex,
-           has_set() ? *set_ : ReadOnlyRoots(isolate).the_hole_value());
+           has_set() ? *set_ : *ReadOnlyRoots(isolate).the_hole_value());
 
   return obj;
 }

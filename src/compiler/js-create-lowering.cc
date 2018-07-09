@@ -996,7 +996,7 @@ Reduction JSCreateLowering::ReduceJSCreateClosure(Node* node) {
   // seen more than one instantiation, this simplifies the generated code and
   // also serves as a heuristic of which allocation sites benefit from it.
   if (!feedback_cell.map(js_heap_broker())
-           .equals(MapRef(factory()->many_closures_cell_map()))) {
+           .equals(MapRef(ReadOnlyRoots(isolate()).many_closures_cell_map()))) {
     return NoChange();
   }
 
@@ -1397,7 +1397,7 @@ Reduction JSCreateLowering::ReduceJSCreateObject(Node* node) {
     DCHECK_EQ(prototype_const.type(js_heap_broker()).oddball_type(),
               OddballType::kNull);
     // Allocated an empty NameDictionary as backing store for the properties.
-    Handle<Map> map(ReadOnlyRoots(isolate()).name_dictionary_map(), isolate());
+    Handle<Map> map(*ReadOnlyRoots(isolate()).name_dictionary_map(), isolate());
     int capacity =
         NameDictionary::ComputeCapacity(NameDictionary::kInitialCapacity);
     DCHECK(base::bits::IsPowerOfTwo(capacity));

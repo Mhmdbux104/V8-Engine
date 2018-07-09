@@ -84,7 +84,7 @@ RUNTIME_FUNCTION_RETURN_PAIR(Runtime_DebugBreakOnBytecode) {
                                                                 operand_scale);
 
   if (side_effect_check_failed) {
-    return MakePair(ReadOnlyRoots(isolate).exception(),
+    return MakePair(*ReadOnlyRoots(isolate).exception(),
                     Smi::FromInt(static_cast<uint8_t>(bytecode)));
   }
   Object* interrupt_object = isolate->stack_guard()->HandleInterrupts();
@@ -110,7 +110,7 @@ RUNTIME_FUNCTION(Runtime_DebugBreakAtEntry) {
   DCHECK_EQ(*function, it.frame()->function());
   isolate->debug()->Break(it.frame(), function);
 
-  return ReadOnlyRoots(isolate).undefined_value();
+  return *ReadOnlyRoots(isolate).undefined_value();
 }
 
 RUNTIME_FUNCTION(Runtime_HandleDebuggerStatement) {
@@ -128,7 +128,7 @@ RUNTIME_FUNCTION(Runtime_ScheduleBreak) {
   isolate->RequestInterrupt(
       [](v8::Isolate* isolate, void*) { v8::debug::BreakRightNow(isolate); },
       nullptr);
-  return ReadOnlyRoots(isolate).undefined_value();
+  return *ReadOnlyRoots(isolate).undefined_value();
 }
 
 template <class IteratorType>
@@ -246,7 +246,7 @@ MaybeHandle<JSArray> Runtime::GetInternalProperties(Isolate* isolate,
     result->set(1, *status_str);
 
     Handle<Object> value_obj(promise->status() == Promise::kPending
-                                 ? ReadOnlyRoots(isolate).undefined_value()
+                                 ? *ReadOnlyRoots(isolate).undefined_value()
                                  : promise->result(),
                              isolate);
     Handle<String> promise_value =
@@ -314,7 +314,7 @@ RUNTIME_FUNCTION(Runtime_GetGeneratorScopeDetails) {
   DCHECK_EQ(2, args.length());
 
   if (!args[0]->IsJSGeneratorObject()) {
-    return ReadOnlyRoots(isolate).undefined_value();
+    return *ReadOnlyRoots(isolate).undefined_value();
   }
 
   // Check arguments.
@@ -323,7 +323,7 @@ RUNTIME_FUNCTION(Runtime_GetGeneratorScopeDetails) {
 
   // Only inspect suspended generator scopes.
   if (!gen->is_suspended()) {
-    return ReadOnlyRoots(isolate).undefined_value();
+    return *ReadOnlyRoots(isolate).undefined_value();
   }
 
   // Find the requested scope.
@@ -333,7 +333,7 @@ RUNTIME_FUNCTION(Runtime_GetGeneratorScopeDetails) {
     n++;
   }
   if (it.Done()) {
-    return ReadOnlyRoots(isolate).undefined_value();
+    return *ReadOnlyRoots(isolate).undefined_value();
   }
 
   return *it.MaterializeScopeDetails();
@@ -382,7 +382,7 @@ RUNTIME_FUNCTION(Runtime_GetBreakLocations) {
   Handle<Object> break_locations =
       Debug::GetSourceBreakLocations(isolate, shared);
   if (break_locations->IsUndefined(isolate)) {
-    return ReadOnlyRoots(isolate).undefined_value();
+    return *ReadOnlyRoots(isolate).undefined_value();
   }
   // Return array as JS array
   return *isolate->factory()->NewJSArrayWithElements(
@@ -408,7 +408,7 @@ RUNTIME_FUNCTION(Runtime_ClearStepping) {
   DCHECK_EQ(0, args.length());
   CHECK(isolate->debug()->is_active());
   isolate->debug()->ClearStepping();
-  return ReadOnlyRoots(isolate).undefined_value();
+  return *ReadOnlyRoots(isolate).undefined_value();
 }
 
 RUNTIME_FUNCTION(Runtime_DebugGetLoadedScriptIds) {
@@ -441,7 +441,7 @@ RUNTIME_FUNCTION(Runtime_FunctionGetInferredName) {
   if (f->IsJSFunction()) {
     return JSFunction::cast(f)->shared()->inferred_name();
   }
-  return ReadOnlyRoots(isolate).empty_string();
+  return *ReadOnlyRoots(isolate).empty_string();
 }
 
 
@@ -452,7 +452,7 @@ RUNTIME_FUNCTION(Runtime_CollectGarbage) {
   DCHECK_EQ(1, args.length());
   isolate->heap()->CollectAllGarbage(Heap::kAbortIncrementalMarkingMask,
                                      GarbageCollectionReason::kRuntime);
-  return ReadOnlyRoots(isolate).undefined_value();
+  return *ReadOnlyRoots(isolate).undefined_value();
 }
 
 
@@ -611,10 +611,10 @@ RUNTIME_FUNCTION(Runtime_DebugOnFunctionCall) {
     }
     if (isolate->debug_execution_mode() == DebugInfo::kSideEffects &&
         !isolate->debug()->PerformSideEffectCheck(fun, receiver)) {
-      return ReadOnlyRoots(isolate).exception();
+      return *ReadOnlyRoots(isolate).exception();
     }
   }
-  return ReadOnlyRoots(isolate).undefined_value();
+  return *ReadOnlyRoots(isolate).undefined_value();
 }
 
 // Set one shot breakpoints for the suspended generator object.
@@ -622,7 +622,7 @@ RUNTIME_FUNCTION(Runtime_DebugPrepareStepInSuspendedGenerator) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   isolate->debug()->PrepareStepInSuspendedGenerator();
-  return ReadOnlyRoots(isolate).undefined_value();
+  return *ReadOnlyRoots(isolate).undefined_value();
 }
 
 RUNTIME_FUNCTION(Runtime_DebugPushPromise) {
@@ -630,7 +630,7 @@ RUNTIME_FUNCTION(Runtime_DebugPushPromise) {
   HandleScope scope(isolate);
   CONVERT_ARG_HANDLE_CHECKED(JSObject, promise, 0);
   isolate->PushPromise(promise);
-  return ReadOnlyRoots(isolate).undefined_value();
+  return *ReadOnlyRoots(isolate).undefined_value();
 }
 
 
@@ -638,7 +638,7 @@ RUNTIME_FUNCTION(Runtime_DebugPopPromise) {
   DCHECK_EQ(0, args.length());
   SealHandleScope shs(isolate);
   isolate->PopPromise();
-  return ReadOnlyRoots(isolate).undefined_value();
+  return *ReadOnlyRoots(isolate).undefined_value();
 }
 
 RUNTIME_FUNCTION(Runtime_DebugIsActive) {
@@ -720,7 +720,7 @@ RUNTIME_FUNCTION(Runtime_DebugTogglePreciseCoverage) {
   CONVERT_BOOLEAN_ARG_CHECKED(enable, 0);
   Coverage::SelectMode(isolate, enable ? debug::Coverage::kPreciseCount
                                        : debug::Coverage::kBestEffort);
-  return ReadOnlyRoots(isolate).undefined_value();
+  return *ReadOnlyRoots(isolate).undefined_value();
 }
 
 RUNTIME_FUNCTION(Runtime_DebugToggleBlockCoverage) {
@@ -728,7 +728,7 @@ RUNTIME_FUNCTION(Runtime_DebugToggleBlockCoverage) {
   CONVERT_BOOLEAN_ARG_CHECKED(enable, 0);
   Coverage::SelectMode(isolate, enable ? debug::Coverage::kBlockCount
                                        : debug::Coverage::kBestEffort);
-  return ReadOnlyRoots(isolate).undefined_value();
+  return *ReadOnlyRoots(isolate).undefined_value();
 }
 
 RUNTIME_FUNCTION(Runtime_IncBlockCounter) {
@@ -748,7 +748,7 @@ RUNTIME_FUNCTION(Runtime_IncBlockCounter) {
     coverage_info->IncrementBlockCount(coverage_array_slot_index);
   }
 
-  return ReadOnlyRoots(isolate).undefined_value();
+  return *ReadOnlyRoots(isolate).undefined_value();
 }
 
 RUNTIME_FUNCTION(Runtime_DebugAsyncFunctionSuspended) {
@@ -756,7 +756,7 @@ RUNTIME_FUNCTION(Runtime_DebugAsyncFunctionSuspended) {
   HandleScope scope(isolate);
   CONVERT_ARG_HANDLE_CHECKED(JSPromise, promise, 0);
   isolate->OnAsyncFunctionStateChanged(promise, debug::kAsyncFunctionSuspended);
-  return ReadOnlyRoots(isolate).undefined_value();
+  return *ReadOnlyRoots(isolate).undefined_value();
 }
 
 RUNTIME_FUNCTION(Runtime_DebugAsyncFunctionFinished) {
@@ -769,7 +769,7 @@ RUNTIME_FUNCTION(Runtime_DebugAsyncFunctionFinished) {
     isolate->OnAsyncFunctionStateChanged(promise,
                                          debug::kAsyncFunctionFinished);
   }
-  return ReadOnlyRoots(isolate).undefined_value();
+  return *ReadOnlyRoots(isolate).undefined_value();
 }
 
 RUNTIME_FUNCTION(Runtime_LiveEditPatchScript) {
@@ -806,9 +806,9 @@ RUNTIME_FUNCTION(Runtime_LiveEditPatchScript) {
       return isolate->Throw(*isolate->factory()->NewStringFromAsciiChecked(
           "LiveEdit failed: FRAME_RESTART_IS_NOT_SUPPORTED"));
     case v8::debug::LiveEditResult::OK:
-      return ReadOnlyRoots(isolate).undefined_value();
+      return *ReadOnlyRoots(isolate).undefined_value();
   }
-  return ReadOnlyRoots(isolate).undefined_value();
+  return *ReadOnlyRoots(isolate).undefined_value();
 }
 }  // namespace internal
 }  // namespace v8

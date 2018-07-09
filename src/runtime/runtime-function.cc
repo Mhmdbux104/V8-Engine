@@ -38,7 +38,7 @@ RUNTIME_FUNCTION(Runtime_FunctionGetScriptSource) {
         Handle<JSFunction>::cast(function)->shared()->script(), isolate);
     if (script->IsScript()) return Handle<Script>::cast(script)->source();
   }
-  return ReadOnlyRoots(isolate).undefined_value();
+  return *ReadOnlyRoots(isolate).undefined_value();
 }
 
 RUNTIME_FUNCTION(Runtime_FunctionGetScriptId) {
@@ -65,7 +65,7 @@ RUNTIME_FUNCTION(Runtime_FunctionGetSourceCode) {
         Handle<JSFunction>::cast(function)->shared(), isolate);
     return *SharedFunctionInfo::GetSourceCode(shared);
   }
-  return ReadOnlyRoots(isolate).undefined_value();
+  return *ReadOnlyRoots(isolate).undefined_value();
 }
 
 
@@ -100,7 +100,7 @@ RUNTIME_FUNCTION(Runtime_SetCode) {
 
   if (!source->is_compiled() &&
       !Compiler::Compile(source, Compiler::KEEP_EXCEPTION)) {
-    return ReadOnlyRoots(isolate).exception();
+    return *ReadOnlyRoots(isolate).exception();
   }
 
   // Set the function data, scope info, formal parameter count, and the length
@@ -161,7 +161,7 @@ RUNTIME_FUNCTION(Runtime_SetNativeFlag) {
     JSFunction* func = JSFunction::cast(object);
     func->shared()->set_native(true);
   }
-  return ReadOnlyRoots(isolate).undefined_value();
+  return *ReadOnlyRoots(isolate).undefined_value();
 }
 
 

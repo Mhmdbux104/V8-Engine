@@ -91,22 +91,22 @@ HeapObjectType JSHeapBroker::HeapObjectTypeFromMap(Map* map) const {
   OddballType oddball_type = OddballType::kNone;
   if (map->instance_type() == ODDBALL_TYPE) {
     ReadOnlyRoots roots(isolate_);
-    if (map == roots.undefined_map()) {
+    if (map == *roots.undefined_map()) {
       oddball_type = OddballType::kUndefined;
-    } else if (map == roots.null_map()) {
+    } else if (map == *roots.null_map()) {
       oddball_type = OddballType::kNull;
-    } else if (map == roots.boolean_map()) {
+    } else if (map == *roots.boolean_map()) {
       oddball_type = OddballType::kBoolean;
-    } else if (map == roots.the_hole_map()) {
+    } else if (map == *roots.the_hole_map()) {
       oddball_type = OddballType::kHole;
-    } else if (map == roots.uninitialized_map()) {
+    } else if (map == *roots.uninitialized_map()) {
       oddball_type = OddballType::kUninitialized;
     } else {
       oddball_type = OddballType::kOther;
-      DCHECK(map == roots.termination_exception_map() ||
-             map == roots.arguments_marker_map() ||
-             map == roots.optimized_out_map() ||
-             map == roots.stale_register_map());
+      DCHECK(map == *roots.termination_exception_map() ||
+             map == *roots.arguments_marker_map() ||
+             map == *roots.optimized_out_map() ||
+             map == *roots.stale_register_map());
     }
   }
   HeapObjectType::Flags flags(0);
@@ -294,7 +294,7 @@ bool IsFastLiteralHelper(Handle<JSObject> boilerplate, int max_depth,
   Isolate* const isolate = boilerplate->GetIsolate();
   Handle<FixedArrayBase> elements(boilerplate->elements(), isolate);
   if (elements->length() > 0 &&
-      elements->map() != ReadOnlyRoots(isolate).fixed_cow_array_map()) {
+      elements->map() != *ReadOnlyRoots(isolate).fixed_cow_array_map()) {
     if (boilerplate->HasSmiOrObjectElements()) {
       Handle<FixedArray> fast_elements = Handle<FixedArray>::cast(elements);
       int length = elements->length();
@@ -453,7 +453,7 @@ bool MapRef::IsInobjectSlackTrackingInProgress() const {
 bool MapRef::IsFixedCowArrayMap(const JSHeapBroker* broker) const {
   AllowHandleDereference allow_handle_dereference;
   return *object<Map>() ==
-         ReadOnlyRoots(broker->isolate()).fixed_cow_array_map();
+         *ReadOnlyRoots(broker->isolate()).fixed_cow_array_map();
 }
 
 bool MapRef::has_prototype_slot() const {
