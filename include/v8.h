@@ -7065,14 +7065,26 @@ class V8_EXPORT EmbedderHeapTracer {
    */
   virtual void AbortTracing() = 0;
 
+  /*
+   * Called by the embedder to request immediate finalization of the currently
+   * running garbage collection.
+   *
+   * Is a no-op when no garbage collection is currently running.
+   */
+  void FinalizeTracing();
+
   /**
    * Returns the number of wrappers that are still to be traced by the embedder.
    */
   V8_DEPRECATE_SOON("Use IsTracingDone",
                     virtual size_t NumberOfWrappersToTrace() { return 0; });
 
+  void SetIsolate(v8::Isolate* isolate) { isolate_ = isolate; }
+
  protected:
   virtual ~EmbedderHeapTracer() = default;
+
+  v8::Isolate* isolate_ = nullptr;
 };
 
 /**

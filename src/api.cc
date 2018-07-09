@@ -8279,6 +8279,7 @@ void Isolate::RemoveGCEpilogueCallback(GCCallback callback) {
 void Isolate::SetEmbedderHeapTracer(EmbedderHeapTracer* tracer) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->heap()->SetEmbedderHeapTracer(tracer);
+  tracer->SetIsolate(this);
 }
 
 void Isolate::SetGetExternallyAllocatedMemoryInBytesCallback(
@@ -10636,6 +10637,16 @@ void Testing::DeoptimizeAll(Isolate* isolate) {
   i::Deoptimizer::DeoptimizeAll(i_isolate);
 }
 
+void EmbedderHeapTracer::FinalizeTracing() {
+  if (isolate_) {
+    i::Isolate* isolate = reinterpret_cast<i::Isolate*>(isolate_);
+    if (isolate->heap()->incremental_marking()->IsMarking()) {
+      isolate->heap()->CollectAllGarbage(
+          i::Heap::kNoGCFlags, i::GarbageCollectionReason::kExternalFinalize,
+          kNoGCCallbackFlags);
+    }
+  }
+}
 
 namespace internal {
 
