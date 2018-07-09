@@ -45,6 +45,30 @@
       "revId": "72af54900c5d13d97b8de9e462bf5193358076da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20f62c02_90d5593f",
+        "filename": "src/objects/string.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-07-09T13:53:02Z",
+      "side": 1,
+      "message": "We need to become friends with a lot of places: Factory (4 methods),  String (1 method), MigrateExternalStringResource, Deserialized (1 method).",
+      "parentUuid": "668b217b_1af286cc",
+      "range": {
+        "startLine": 789,
+        "startChar": 2,
+        "endLine": 789,
+        "endChar": 51
+      },
+      "revId": "72af54900c5d13d97b8de9e462bf5193358076da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
