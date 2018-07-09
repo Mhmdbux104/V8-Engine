@@ -211,6 +211,57 @@ Map* Context::GetInitialJSArrayMap(ElementsKind kind) const {
   return Map::cast(initial_js_array_map);
 }
 
+HeapObject* Context::GetPromiseHook(PromiseHookType type) const {
+  DCHECK(IsNativeContext());
+
+  switch (type) {
+    case PromiseHookType::kInit: {
+      return promise_hook_init_fun();
+    }
+    case PromiseHookType::kResolve: {
+      return promise_hook_resolve_fun();
+    }
+    case PromiseHookType::kBefore: {
+      return promise_hook_before_fun();
+    }
+    case PromiseHookType::kAfter: {
+      return promise_hook_after_fun();
+    }
+  }
+
+  UNREACHABLE();
+}
+
+void Context::SetPromiseHook(PromiseHookType type, HeapObject* hook) {
+  DCHECK(IsNativeContext());
+  DCHECK(hook->IsUndefined() || hook->IsCallable());
+
+  switch (type) {
+    case PromiseHookType::kInit: {
+      set_promise_hook_init_fun(hook);
+      GetIsolate()->PromiseHookStateUpdated();
+      return;
+    }
+    case PromiseHookType::kResolve: {
+      set_promise_hook_resolve_fun(hook);
+      GetIsolate()->PromiseHookStateUpdated();
+      return;
+    }
+    case PromiseHookType::kBefore: {
+      set_promise_hook_before_fun(hook);
+      GetIsolate()->PromiseHookStateUpdated();
+      return;
+    }
+    case PromiseHookType::kAfter: {
+      set_promise_hook_after_fun(hook);
+      GetIsolate()->PromiseHookStateUpdated();
+      return;
+    }
+  }
+
+  UNREACHABLE();
+}
+
 }  // namespace internal
 }  // namespace v8
 
