@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "228a7f06_36e559e6",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10639,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-09T14:53:11Z",
+      "side": 1,
+      "message": "Since the lifetime is tied to LocalEmbedderHeapTracer, we could also forward the call to some method there. LMK what you think.",
+      "range": {
+        "startLine": 10639,
+        "startChar": 25,
+        "endLine": 10639,
+        "endChar": 40
+      },
+      "revId": "f264ac98634c9f36e72173d0e934ab1cb49bf7dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf6ca523_dd930348",
+        "filename": "test/unittests/heap/embedder-tracing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-09T14:53:11Z",
+      "side": 1,
+      "message": "WDYT?",
+      "revId": "f264ac98634c9f36e72173d0e934ab1cb49bf7dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
