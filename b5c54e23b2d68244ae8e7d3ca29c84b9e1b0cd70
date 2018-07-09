@@ -16,6 +16,47 @@
       "revId": "b5c54e23b2d68244ae8e7d3ca29c84b9e1b0cd70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38153922_161f0e1f",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-09T11:31:20Z",
+      "side": 1,
+      "message": "This is mostly mirroring the name that the map class exposes.",
+      "parentUuid": "0c172e8e_d4d01367",
+      "revId": "b5c54e23b2d68244ae8e7d3ca29c84b9e1b0cd70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fca3ad80_259e3fe1",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-09T11:31:20Z",
+      "side": 1,
+      "message": "As discussed offline, we will only need the first character, so it might be better to offer just that.",
+      "range": {
+        "startLine": 353,
+        "startChar": 2,
+        "endLine": 353,
+        "endChar": 26
+      },
+      "revId": "b5c54e23b2d68244ae8e7d3ca29c84b9e1b0cd70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
