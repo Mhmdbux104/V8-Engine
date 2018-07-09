@@ -331,6 +331,11 @@ BUILTIN(ObjectGetOwnPropertySymbols) {
   return GetOwnPropertyKeys(isolate, args, SKIP_STRINGS);
 }
 
+// V8 Extras: v8.getOwnNonElementPropertyKeys ( O )
+BUILTIN(ObjectGetOwnNonElementPropertyKeys) {
+  return GetOwnPropertyKeys(isolate, args, ENUMERABLE_NON_ELEMENTS);
+}
+
 // ES6 section 19.1.2.11 Object.isExtensible ( O )
 BUILTIN(ObjectIsExtensible) {
   HandleScope scope(isolate);

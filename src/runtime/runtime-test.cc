@@ -1075,5 +1075,14 @@ RUNTIME_FUNCTION(Runtime_WasmMemoryHasFullGuardRegion) {
   return isolate->heap()->ToBoolean(memory->has_full_guard_region(isolate));
 }
 
+RUNTIME_FUNCTION(Runtime_GetExtrasBindingObject) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+  Local<v8::Context> ctx = v8_isolate->GetCurrentContext();
+  Local<v8::Object> extras = ctx->GetExtrasBindingObject();
+  return *Utils::OpenHandle(*extras);
+}
+
 }  // namespace internal
 }  // namespace v8

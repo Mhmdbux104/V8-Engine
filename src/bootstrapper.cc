@@ -4688,6 +4688,15 @@ bool Genesis::InstallNatives(GlobalContextType context_type) {
   InstallFunction(isolate(), extras_utils, isolate()->is_promise(),
                   factory()->NewStringFromAsciiChecked("isPromise"));
 
+  // v8.getOwnNonElementPropertyKeys(obj)
+  Handle<JSFunction> get_own_non_element_property_keys = SimpleCreateFunction(
+      isolate(), factory()->empty_string(),
+      Builtins::kObjectGetOwnNonElementPropertyKeys, 1, true);
+  get_own_non_element_property_keys->shared()->set_native(false);
+  InstallFunction(
+      isolate(), extras_utils, get_own_non_element_property_keys,
+      factory()->NewStringFromAsciiChecked("getOwnNonElementPropertyKeys"));
+
   int builtin_index = Natives::GetDebuggerCount();
   // Only run prologue.js at this point.
   DCHECK_EQ(builtin_index, Natives::GetIndex("prologue"));
