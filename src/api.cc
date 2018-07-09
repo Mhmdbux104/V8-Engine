@@ -1343,6 +1343,30 @@ void Context::SetAlignedPointerInEmbedderData(int index, void* value) {
   DCHECK_EQ(value, GetAlignedPointerFromEmbedderData(index));
 }
 
+// --- Promise hooks ---
+
+Local<Value> Context::GetPromiseHook(PromiseHookType type) {
+  i::Handle<i::Context> context = Utils::OpenHandle(this);
+  CHECK(context->IsNativeContext());
+
+  i::Handle<i::Object> result(context->GetPromiseHook(type),
+                              context->GetIsolate());
+  return Utils::ToLocal(result);
+}
+
+void Context::SetPromiseHook(PromiseHookType type, Local<Value> hook) {
+  const char* location = "v8::Context::SetPromiseHook()";
+  i::Handle<i::Context> context = Utils::OpenHandle(this);
+  CHECK(context->IsNativeContext());
+
+  i::Handle<i::Object> unwrapped = Utils::OpenHandle(*hook);
+  if (!Utils::ApiCheck(unwrapped->IsCallable() || unwrapped->IsUndefined(),
+                       location, "Hook should be function or undefined")) {
+    return;
+  }
+
+  context->SetPromiseHook(type, i::HeapObject::cast(*unwrapped));
+}
 
 // --- T e m p l a t e ---
 

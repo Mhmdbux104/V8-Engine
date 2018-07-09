@@ -682,6 +682,17 @@ RUNTIME_FUNCTION(Runtime_SetForceSlowPath) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
+RUNTIME_FUNCTION(Runtime_SetPromiseHook) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  CONVERT_INT32_ARG_CHECKED(type, 0);
+  CONVERT_ARG_HANDLE_CHECKED(HeapObject, hook, 1);
+
+  isolate->native_context()->SetPromiseHook(static_cast<PromiseHookType>(type),
+                                            *hook);
+  return *hook;
+}
+
 RUNTIME_FUNCTION(Runtime_Abort) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());

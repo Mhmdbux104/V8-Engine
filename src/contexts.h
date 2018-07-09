@@ -251,6 +251,11 @@ enum ContextLookupFlags {
     promise_capability_default_reject_shared_fun)                              \
   V(PROMISE_CAPABILITY_DEFAULT_RESOLVE_SHARED_FUN_INDEX, SharedFunctionInfo,   \
     promise_capability_default_resolve_shared_fun)                             \
+  /* Keep the order of the next 4 in sync with v8::PromiseHookType */          \
+  V(PROMISE_HOOK_INIT_FUN_INDEX, HeapObject, promise_hook_init_fun)            \
+  V(PROMISE_HOOK_RESOLVE_FUN_INDEX, HeapObject, promise_hook_resolve_fun)      \
+  V(PROMISE_HOOK_BEFORE_FUN_INDEX, HeapObject, promise_hook_before_fun)        \
+  V(PROMISE_HOOK_AFTER_FUN_INDEX, HeapObject, promise_hook_after_fun)          \
   V(PROMISE_THEN_FINALLY_SHARED_FUN, SharedFunctionInfo,                       \
     promise_then_finally_shared_fun)                                           \
   V(PROMISE_CATCH_FINALLY_SHARED_FUN, SharedFunctionInfo,                      \
@@ -612,6 +617,9 @@ class Context : public FixedArray, public NeverReadOnlySpaceObject {
   }
 
   inline Map* GetInitialJSArrayMap(ElementsKind kind) const;
+
+  inline HeapObject* GetPromiseHook(PromiseHookType type) const;
+  inline void SetPromiseHook(PromiseHookType type, HeapObject* hook);
 
   static const int kSize = kHeaderSize + NATIVE_CONTEXT_SLOTS * kPointerSize;
   static const int kNotFound = -1;

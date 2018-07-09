@@ -9098,6 +9098,19 @@ class V8_EXPORT Context {
   void SetAlignedPointerInEmbedderData(int index, void* value);
 
   /**
+   * Returns the Function or undefined that is currently set
+   * for the given promise hook type.
+   */
+  Local<Value> GetPromiseHook(PromiseHookType type);
+
+  /**
+   * Sets the hook to use for the given promise hook type, where
+   * hook has to be Function or undefined.
+   * If you pass undefined, the hook gets cleared.
+   */
+  void SetPromiseHook(PromiseHookType type, Local<Value> hook);
+
+  /**
    * Control whether code generation from strings is allowed. Calling
    * this method with false will disable 'eval' and the 'Function'
    * constructor for code running in this context. If 'eval' or the

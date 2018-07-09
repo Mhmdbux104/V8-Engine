@@ -527,6 +527,7 @@ namespace internal {
   F(SetAllocationTimeout, -1 /* 2 || 3 */, 1) \
   F(SetFlags, 1, 1)                           \
   F(SetForceSlowPath, 1, 1)                   \
+  F(SetPromiseHook, 2, 1)                     \
   F(SetWasmCompileControls, 2, 1)             \
   F(SetWasmInstantiateControls, 0, 1)         \
   F(ArraySpeciesProtector, 0, 1)              \
