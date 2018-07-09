@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f82dcf1c_c6bef26e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-09T12:33:51Z",
+      "side": 1,
+      "message": "nit: s/new/few/",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "0d0581c354b2295313f443684050aa3dd9addfe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baf1458b_21613a68",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4148,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-09T12:33:51Z",
+      "side": 1,
+      "message": "nit: Could still box here is tagging on 32-bit architectures (where we only have 31-bit SMIs) fails. That\u0027s the {branch_ovf} stuff below. Also note that there are plans for moving towards a model where even 64-bit architectures will have 31-bit SMIs as far as I recall.",
+      "range": {
+        "startLine": 4148,
+        "startChar": 27,
+        "endLine": 4148,
+        "endChar": 30
+      },
+      "revId": "0d0581c354b2295313f443684050aa3dd9addfe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
