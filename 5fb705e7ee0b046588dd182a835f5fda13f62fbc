@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a44b969f_ee26ceb6",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-09T14:24:54Z",
+      "side": 1,
+      "message": "What do I have to check for here so that we can use the fast-path at all?",
+      "revId": "5fb705e7ee0b046588dd182a835f5fda13f62fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
