@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2232490_1c3d1aec",
+        "filename": "src/log.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1554,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-09T11:44:04Z",
+      "side": 1,
+      "message": "When would the sfi not have a script when compiling? is this when we directly load the bytecode cache?",
+      "revId": "a2d3a64c0d392eef200bdfd8badc719a6be89a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4208b04_c72ec1ae",
+        "filename": "tools/parse-processor.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-09T11:44:04Z",
+      "side": 1,
+      "message": "use rest args?\n\nfunction timeStampMin(...timeStamps) {\n  const min \u003d Math.min(...timeStamps.filter(time \u003d\u003e time !\u003d -1));\n  if (Number.isNan(min) || min \u003c -1) throw \u0027Invalid timestamp\u0027;\n  return min;\n}",
+      "revId": "a2d3a64c0d392eef200bdfd8badc719a6be89a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e34e9206_7816be9f",
+        "filename": "tools/parse-processor.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-09T11:44:04Z",
+      "side": 1,
+      "message": "this.firstEventTimestamp \u003c\u003d 0 is more readable than a double negation or even\nthis.firstEventTimestamp \u003d Math.min(0, this.firstEventTimestamp)",
+      "range": {
+        "startLine": 122,
+        "startChar": 8,
+        "endLine": 122,
+        "endChar": 39
+      },
+      "revId": "a2d3a64c0d392eef200bdfd8badc719a6be89a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "979673ff_54bf77d5",
+        "filename": "tools/parse-processor.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-09T11:44:04Z",
+      "side": 1,
+      "message": "timestampMin will either return -1, 0 or positive numbers. \n\nSo this is only checking for -1 and 0 right? If it\u0027s 0 then we\u0027re good, so we only need this.firstParseEventTimestamp \u003d\u003d -1 right? Maybe you can simplify the check\n\nsame for below",
+      "revId": "a2d3a64c0d392eef200bdfd8badc719a6be89a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83add41e_c6c50708",
+        "filename": "tools/parse-processor.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-09T11:44:04Z",
+      "side": 1,
+      "message": "return funktions.find(f \u003d\u003e f.start \u003d\u003d start)",
+      "revId": "a2d3a64c0d392eef200bdfd8badc719a6be89a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2056990d_fe43bd7d",
+        "filename": "tools/parse-processor.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-09T11:44:04Z",
+      "side": 1,
+      "message": "return funktions.reverse().find(f \u003d\u003e f.containsPosition(position))",
+      "revId": "a2d3a64c0d392eef200bdfd8badc719a6be89a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7da90e5e_d7ba9978",
+        "filename": "tools/parse-processor.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-09T11:44:04Z",
+      "side": 1,
+      "message": "I think it\u0027s time to break this out into a switch statement",
+      "revId": "a2d3a64c0d392eef200bdfd8badc719a6be89a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
