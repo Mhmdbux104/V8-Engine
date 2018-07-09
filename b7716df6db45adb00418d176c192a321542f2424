@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9ec14393_ec39d030",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-09T04:39:16Z",
+      "side": 1,
+      "message": ":P",
+      "parentUuid": "7938b756_df02fecb",
+      "revId": "b7716df6db45adb00418d176c192a321542f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e80d464e_7a437b1d",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "b7716df6db45adb00418d176c192a321542f2424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb9503e2_46819017",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-09T04:39:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e80d464e_7a437b1d",
+      "revId": "b7716df6db45adb00418d176c192a321542f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "27d9dc46_93e22788",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-09T04:39:16Z",
+      "side": 1,
+      "message": "Nope, the Intl spec is weird ... this is just a builtin function with values on the context, not a Bound function",
+      "parentUuid": "4426a2f9_a88f4a7c",
+      "revId": "b7716df6db45adb00418d176c192a321542f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "764c9ac9_6d602634",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 4
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "22e136bf_b0480feb",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-09T04:39:16Z",
+      "side": 1,
+      "message": "The Unwrap above does the type checking (..through Intl::IsObjectOfType())",
+      "parentUuid": "764c9ac9_6d602634",
+      "revId": "b7716df6db45adb00418d176c192a321542f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81a76a67_ea0ea59e",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 4
@@ -84,6 +156,24 @@
       "revId": "b7716df6db45adb00418d176c192a321542f2424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ddbb5ee_56316945",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-09T04:39:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81a76a67_ea0ea59e",
+      "revId": "b7716df6db45adb00418d176c192a321542f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "c953556c_a2ce830c",
+        "filename": "src/js/intl.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-09T04:39:16Z",
+      "side": 1,
+      "message": "I think you misread.. I haven\u0027t deleted it exactly for this reason :)",
+      "parentUuid": "78df0bd7_0d93e2c7",
+      "range": {
+        "startLine": 1457,
+        "startChar": 0,
+        "endLine": 1458,
+        "endChar": 0
+      },
+      "revId": "b7716df6db45adb00418d176c192a321542f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c48e040_4965e9bb",
         "filename": "src/js/intl.js",
         "patchSetId": 4
@@ -133,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "f61e09e6_53552a53",
+        "filename": "src/js/intl.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-09T04:39:16Z",
+      "side": 1,
+      "message": "The number conversion in %InternalNumberFormat just does the same TO_NUMBER (which doesn\u0027t convert to +0), so we need this.\n\nI explicitly do a conversion in the Builtin(NumberFormatInternalFormatNumber):\n\n  // Spec treats -0 as 0.\n  if (number-\u003eIsMinusZero()) {\n    number \u003d Handle\u003cSmi\u003e(Smi::kZero, isolate);\n  }",
+      "parentUuid": "2c48e040_4965e9bb",
+      "range": {
+        "startLine": 1459,
+        "startChar": 2,
+        "endLine": 1459,
+        "endChar": 36
+      },
+      "revId": "b7716df6db45adb00418d176c192a321542f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a2b49a4_7bbf3cdf",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 4
@@ -150,6 +288,24 @@
     },
     {
       "key": {
+        "uuid": "1d0157e4_1fc3ca50",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-09T04:39:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a2b49a4_7bbf3cdf",
+      "revId": "b7716df6db45adb00418d176c192a321542f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6efff2ec_34b82671",
         "filename": "src/objects/intl-objects.h",
         "patchSetId": 4
@@ -164,6 +320,24 @@
       "revId": "b7716df6db45adb00418d176c192a321542f2424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f703889_456f6612",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-09T04:39:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6efff2ec_34b82671",
+      "revId": "b7716df6db45adb00418d176c192a321542f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
