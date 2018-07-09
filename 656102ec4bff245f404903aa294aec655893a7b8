@@ -16,6 +16,24 @@
       "revId": "656102ec4bff245f404903aa294aec655893a7b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0282963d_3c11660c",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-07-09T06:37:56Z",
+      "side": 1,
+      "message": "In JSGenericLowering, you don\u0027t have access to the types anymore, they have been wiped/invalidated. If you want to do type based optimization you need to do that in JSTypedLowering instead.\n\nI\u0027m not sure if that optimization is valid; the question here is whether CloneObject and CreateEmptyObjectLiteral use the same map for the case that the input is undefined to CloneObject?",
+      "parentUuid": "d746d628_e9a93c26",
+      "revId": "656102ec4bff245f404903aa294aec655893a7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
