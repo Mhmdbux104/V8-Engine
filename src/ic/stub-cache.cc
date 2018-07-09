@@ -118,7 +118,7 @@ MaybeObject* StubCache::Get(Name* name, Map* map) {
 void StubCache::Clear() {
   MaybeObject* empty = MaybeObject::FromObject(
       isolate_->builtins()->builtin(Builtins::kIllegal));
-  Name* empty_string = ReadOnlyRoots(isolate()).empty_string();
+  Name* empty_string = *ReadOnlyRoots(isolate()).empty_string();
   for (int i = 0; i < kPrimaryTableSize; i++) {
     primary_[i].key = empty_string;
     primary_[i].map = nullptr;
