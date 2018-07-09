@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41dbfcae_79b9419c",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-09T07:58:18Z",
+      "side": 1,
+      "message": "Please name this DependOnInitialMap, like the underlying function. I\u0027m also wondering if we shouldn\u0027t move it to the JSHeapBroker class (or even start brokerizing CompilationDependencies).",
+      "range": {
+        "startLine": 175,
+        "startChar": 9,
+        "endLine": 175,
+        "endChar": 31
+      },
+      "revId": "d7f422fa6880b1e70f51a0250f7a9b192347c9c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
