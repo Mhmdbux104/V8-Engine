@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83cc5698_74040bff",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4086,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-09T13:26:07Z",
+      "side": 1,
+      "message": "nit: I\u0027d vote to call this BuildTestHeapObject, because with weak fields there are now more tags, also technically \"tagged\" just means has a tag (either a smi-tag, a heap-object or a weak-heap-object-tag).",
+      "range": {
+        "startLine": 4086,
+        "startChar": 8,
+        "endLine": 4086,
+        "endChar": 23
+      },
+      "revId": "e6ee21c0db7b0b7b17d31d09898cbd8961567709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "186548bf_8d96f542",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4259,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-09T13:26:07Z",
+      "side": 1,
+      "message": "nit: Likewise s/tagged/heap_object/ throughout.",
+      "range": {
+        "startLine": 4259,
+        "startChar": 8,
+        "endLine": 4259,
+        "endChar": 14
+      },
+      "revId": "e6ee21c0db7b0b7b17d31d09898cbd8961567709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "262d9caf_6b7b051d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4295,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-09T13:26:07Z",
+      "side": 1,
+      "message": "nit: Lets move this down a couple of lines to where the {is_tagged} control-merge and value-phi are being created. Because of the below {BuildChangeSmiToFloat64} were effect-full then setting the effect to this effect-phi here would be bogus.",
+      "range": {
+        "startLine": 4294,
+        "startChar": 0,
+        "endLine": 4295,
+        "endChar": 77
+      },
+      "revId": "e6ee21c0db7b0b7b17d31d09898cbd8961567709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
