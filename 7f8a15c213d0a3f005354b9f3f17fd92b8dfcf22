@@ -109,6 +109,30 @@
       "revId": "7f8a15c213d0a3f005354b9f3f17fd92b8dfcf22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b40d3db_0c5f1126",
+        "filename": "test/intl/relative-time-format/resolved-options.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-09T19:07:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca70b730_765d3216",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 66
+      },
+      "revId": "7f8a15c213d0a3f005354b9f3f17fd92b8dfcf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
