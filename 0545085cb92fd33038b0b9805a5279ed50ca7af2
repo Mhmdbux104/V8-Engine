@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18a9d188_f49d8a18",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1514,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-07-10T21:49:22Z",
+      "side": 1,
+      "message": "Could you add a comment for why this fails to build? Linking the compiler issue if there is one would be good too.",
+      "revId": "0545085cb92fd33038b0b9805a5279ed50ca7af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
