@@ -1217,7 +1217,7 @@ TEST(InternalizeExternal) {
     CHECK(!i::Heap::InNewSpace(*string));
     CHECK_EQ(
         isolate->factory()->string_table()->LookupStringIfExists_NoAllocate(
-            *string),
+            isolate, *string),
         Smi::FromInt(ResultSentinel::kNotFound));
     factory->InternalizeName(string);
     CHECK(string->IsExternalString());
