@@ -13,6 +13,122 @@ module array {
       }
   }
 
+  macro SpliceExtractFixedArray(
+      a: FixedArray, first: Smi, count: Smi, capacity: Smi): FixedArray {
+    return unsafe_cast<FixedArray>(
+        ExtractFixedArray(a, first, count, capacity, kFixedArrays));
+  }
+  macro SpliceExtractFixedArray(
+      a: FixedDoubleArray, first: Smi, count: Smi,
+      capacity: Smi): FixedDoubleArray {
+    return unsafe_cast<FixedDoubleArray>(
+        ExtractFixedArray(a, first, count, capacity, kFixedDoubleArrays));
+  }
+
+  macro SpliceStoreElement(a: FixedDoubleArray, index: Smi, e: Object): void {
+    // Unsafe cast is safe because I've determined all arguments are numbers
+    // previously.
+    let floatValue: float64 = ChangeNumberToFloat64(unsafe_cast<Number>(e));
+    a[index] = floatValue;
+  }
+
+  macro SpliceStoreElement(a: FixedArray, index: Smi, e: Object): void {
+    a[index] = e;
+  }
+
+  macro SpliceCopyElement(
+      elements: FixedArray, newElements: FixedArray, from: Smi, to: Smi): void {
+    let e: Object = elements[from];
+    newElements[to] = e;
+  }
+
+  macro SpliceCopyElement(
+      elements: FixedDoubleArray, newElements: FixedDoubleArray, from: Smi,
+      to: Smi): void {
+    try {
+      let floatValue: float64 = LoadDoubleWithHoleCheck(elements, from)
+      otherwise FoundHole;
+      newElements[to] = floatValue;
+    }
+    label FoundHole {
+      StoreFixedDoubleArrayHoleSmi(newElements, to);
+    }
+  }
+
+  macro SpliceStoreHole(elements: FixedDoubleArray, k: Smi): void {
+    StoreFixedDoubleArrayHoleSmi(elements, k);
+  }
+
+  macro SpliceStoreHole(elements: FixedArray, k: Smi): void {
+    elements[k] = Hole;
+  }
+
+  macro SpliceExtractRequired<T : type>(
+      elementsMap: Map, lengthDelta: Smi): bool;
+  SpliceExtractRequired<FixedArray>(elementsMap: Map, lengthDelta: Smi): bool {
+    if (elementsMap == kCOWMap || lengthDelta > 0) {
+      return true;
+    }
+    return false;
+  }
+  SpliceExtractRequired<FixedDoubleArray>(
+      elementsMap: Map, lengthDelta: Smi): bool {
+    if (lengthDelta > 0) {
+      return true;
+    }
+    return false;
+  }
+
+  macro FastSplice<FixedArrayType : type>(
+      args: constexpr Arguments, a: JSArray, length: Smi, newLength: Smi,
+      lengthDelta: Smi, actualStart: Smi, insertCount: Smi,
+      actualDeleteCount: Smi): void labels Bailout {
+    let elements: FixedArrayType = unsafe_cast<FixedArrayType>(a.elements);
+    let elementsMap: Map = elements.map;
+
+    // If the spliced array is larger then the
+    // source array, then allocate a new FixedArrayType to hold the result.
+    let newElements: FixedArrayType = elements;
+
+    if (SpliceExtractRequired<FixedArrayType>(elementsMap, lengthDelta)) {
+      newElements =
+          SpliceExtractFixedArray(elements, 0, actualStart, newLength);
+      newElements.map = elementsMap;
+      a.elements = newElements;
+    }
+
+    // Copy over inserted elements.
+    let k: Smi = actualStart;
+    if (insertCount > 0) {
+      for (let e: Object of args [2: ]) {
+        SpliceStoreElement(newElements, k, e);
+        k++;
+      }
+    }
+
+    // Copy over elements after deleted elements.
+    let count: Smi = length - actualStart - actualDeleteCount;
+    while (count > 0) {
+      SpliceCopyElement(elements, newElements, k - lengthDelta, k);
+      k++;
+      count--;
+    }
+
+    // Fill rest of spliced FixedArray with the hole, but only if the
+    // destination FixedArray is the original array's, since otherwise the array
+    // is pre-filled with holes.
+    if (elements == newElements) {
+      let limit: Smi = elements.length;
+      while (k < limit) {
+        SpliceStoreHole(newElements, k);
+        k++;
+      }
+    }
+
+    // Update the array's length after all the FixedArray shuffling is done.
+    a.length = newLength;
+  }
+
   macro FastArraySplice(
       context: Context, args: constexpr Arguments, o: Object,
       originalLengthNumber: Number, actualStartNumber: Number, insertCount: Smi,
@@ -36,13 +152,25 @@ module array {
     let elementsKind: ElementsKind = EnsureArrayPushable(map) otherwise Bailout;
     if (!IsFastElementsKind(elementsKind)) goto Bailout;
 
-    // For now, only support non-double fast elements
-    if (!IsFastSmiOrTaggedElementsKind(elementsKind)) goto Bailout;
-
-    if (IsFastSmiElementsKind(elementsKind)) {
-      for (let e: Object of args [2: ]) {
-        if (TaggedIsNotSmi(e)) goto Bailout;
+    let oldElementsKind: ElementsKind = elementsKind;
+    for (let e: Object of args [2: ]) {
+      if (IsFastSmiElementsKind(elementsKind)) {
+        if (TaggedIsNotSmi(e)) {
+          let heapObject: HeapObject = unsafe_cast<HeapObject>(e);
+          elementsKind = IsHeapNumber(heapObject) ?
+              AllowDoubleElements(elementsKind) :
+              AllowNonNumberElements(elementsKind);
+        }
+      } else if (IsDoubleElementsKind(elementsKind)) {
+        if (!IsNumber(e)) {
+          elementsKind = AllowNonNumberElements(elementsKind);
+        }
       }
+    }
+
+    if (elementsKind != oldElementsKind) {
+      let smi_elements_kind: Smi = convert<Smi>(convert<int32>(elementsKind));
+      TransitionElementsKindWithKind(context, a, smi_elements_kind);
     }
 
     // Make sure that the length hasn't been changed by side-effect.
@@ -58,56 +186,310 @@ module array {
       return deletedResult;
     }
 
-    let elements: FixedArray = cast<FixedArray>(a.elements) otherwise Bailout;
-    let elementsMap: Map = elements.map;
-
-    // If the source is a COW array or the spliced array is larger then the
-    // source array, then allocate a new FixedArray to hold the result.
-    let newElements: FixedArray = elements;
-    if ((elementsMap == kCOWMap) || (lengthDelta > 0)) {
-      newElements = ExtractFixedArray(
-          elements, 0, actualStart, newLength, kAllFixedArrays);
-      newElements.map = elementsMap;
-      a.elements = newElements;
+    if (IsFastSmiOrTaggedElementsKind(elementsKind)) {
+      FastSplice<FixedArray>(
+          args, a, length, newLength, lengthDelta, actualStart, insertCount,
+          actualDeleteCount) otherwise Bailout;
+    } else {
+      FastSplice<FixedDoubleArray>(
+          args, a, length, newLength, lengthDelta, actualStart, insertCount,
+          actualDeleteCount) otherwise Bailout;
     }
-
-    // Double check that the array is still in fast elements mode
-    assert(IsFastSmiElementsKind(a.map.elements_kind));
-
-    // Copy over inserted elements.
-    let k: Smi = actualStart;
-    if (insertCount > 0) {
-      for (let e: Object of args [2: ]) {
-        newElements[k++] = e;
-      }
-    }
-
-    // Copy over elements after deleted elements.
-    let count: Smi = length - actualStart - actualDeleteCount;
-    while (count > 0) {
-      let e: Object = elements[k - lengthDelta];
-      newElements[k++] = e;
-      count--;
-    }
-
-    // Fill rest of spliced FixedArray with the hole, but only if the
-    // destination FixedArray is the original array's, since otherwise the array
-    // is pre-filled with holes.
-    if (elements == newElements) {
-      let limit: Smi = elements.length;
-      while (k < limit) {
-        newElements[k++] = Hole;
-      }
-    }
-
-    // Update the array's length after all the FixedArray shuffling is done.
-    a.length = newLength;
 
     return deletedResult;
   }
 
+  extern runtime HasComplexElements(Context, JSArray): Boolean;
+  extern runtime EstimateNumberOfElements(Context, JSArray): Number;
+  extern runtime GetArrayKeys(Context, Object, Object): Object;
+
+  macro UseSparseVariant(
+      context: Context, o: Object, length: Number, touched: Number): bool {
+    try {
+      let array: JSArray = cast<JSArray>(o) otherwise NotArray;
+      if (length < from_constexpr<Number>(1000)) {
+        return false;
+      }
+      if (HasComplexElements(context, array) == True) {
+        return false;
+      }
+      if (TaggedIsNotSmi(length)) {
+        return true;
+      }
+      // I know length is a smi at this point.
+      assert(TaggedIsSmi(length));
+      let smi_length: Smi = unsafe_cast<Smi>(length);
+      let elements_threshold: Smi = smi_length >>> 2;  // = length / 4.
+      let estimated_elements: Smi =
+          TaggedToSmi(EstimateNumberOfElements(context, array))
+      otherwise NotSmi;
+      if (estimated_elements < elements_threshold) {
+        if (touched > (estimated_elements >>> 2)) {
+          return true;
+        }
+      }
+    }
+    label NotArray {
+      return false;
+    }
+    label NotSmi {
+      // If we couldn't convert estimated elements to a smi, then it's very
+      // large. false is the correct return in that case.
+      return false;
+    }
+    return false;
+  }
+
+  // The indices array only has Numbers.
+  macro GetIndex(indices: FixedArray, k_index: Smi): Number {
+    assert(k_index < indices.length);
+    return unsafe_cast<Number>(indices[k_index]);
+  }
+
+  builtin CheckHasPropertyObject(
+      context: Context, o: Object, from: String): Boolean {
+    // HasPropertyObject has a rather (too) large inlining. Since it's used
+    // repeatedly, I've seperated that functionality out into it's own
+    // utility builtin.
+    return HasPropertyObject(o, from, context, kHasProperty);
+  }
+
+  macro CreateDeletedElementsArray(
+      context: Context, o: Object, actualStart: Number,
+      actualDeleteCount: Number): Object {
+    // 9. Let A be ? ArraySpeciesCreate(O, actualDeleteCount).
+    let a: Object = ArraySpeciesCreate(context, o, actualDeleteCount);
+
+    // 10. Let k be 0.
+    let k: Number = 0;
+
+    // 11. Repeat, while k < actualDeleteCount
+    while (k < actualDeleteCount) {
+      // a. Let from be ! ToString(actualStart + k).
+      let from: String = ToString_Inline(context, actualStart + k);
+
+      // b. Let fromPresent be ? HasProperty(O, from).
+      let fromPresent: Boolean = CheckHasPropertyObject(context, o, from);
+
+      // c. If fromPresent is true, then
+      if (fromPresent == True) {
+        // i. Let fromValue be ? Get(O, from).
+        let fromValue: Object = GetProperty(context, o, from);
+
+        // ii. Perform ? CreateDataPropertyOrThrow(A, ! ToString(k), fromValue).
+        CreateDataProperty(context, a, ToString_Inline(context, k), fromValue);
+      }
+
+      // d. Increment k by 1.
+      k++;
+    }
+
+    // 12. Perform ? Set(A, "length", actualDeleteCount, true).
+    SetProperty(context, a, 'length', actualDeleteCount, kStrict);
+    return a;
+  }
+
+  // HandleForwardCase implements step 15. "If itemCount < actualDeleteCount,
+  // then...""
+  macro HandleForwardCase(
+      context: Context, o: Object, len: Number, itemCount: Number,
+      actualStart: Number, actualDeleteCount: Number, use_sparse: bool,
+      indices: FixedArray): void {
+    // 15. If itemCount < actualDeleteCount, then
+    // a. Let k be actualStart.
+    let k_index: Smi = 0;
+    let k: Number = actualStart;
+
+    if (use_sparse) {
+      if (k_index < indices.length) {
+        k = GetIndex(indices, k_index);
+      } else {
+        // If there are no valid indices in the sparse case, then terminate the
+        // loop before we even get started.
+        k = len - actualDeleteCount;
+      }
+    }
+
+    // b. Repeat, while k < (len - actualDeleteCount)
+    while (k < (len - actualDeleteCount)) {
+      // i. Let from be ! ToString(k + actualDeleteCount).
+      let from: String = ToString_Inline(context, k + actualDeleteCount);
+      // ii. Let to be ! ToString(k + itemCount).
+      let to: String = ToString_Inline(context, k + itemCount);
+
+      // iii. Let fromPresent be ? HasProperty(O, from).
+      let fromPresent: Boolean = CheckHasPropertyObject(context, o, from);
+
+      // iv. If fromPresent is true, then
+      if (fromPresent == True) {
+        // 1. Let fromValue be ? Get(O, from).
+        let fromValue: Object = GetProperty(context, o, from);
+
+        // 2. Perform ? Set(O, to, fromValue, true).
+        SetProperty(context, o, to, fromValue, kStrict);
+
+        // v. Else fromPresent is false,
+      } else {
+        // 1. Perform ? DeletePropertyOrThrow(O, to).
+        DeleteProperty(context, o, to, kStrict);
+      }
+      // vi. Increase k by 1.
+      if (use_sparse) {
+        if (k_index < indices.length) {
+          k = GetIndex(indices, k_index);
+          k_index++;
+        } else {
+          // Cause the loop to terminate.
+          k = len - actualDeleteCount;
+        }
+      } else {
+        k = k + 1;
+      }
+    }
+
+    // c. Let k be len.
+    k = len;
+    // d. Repeat, while k > (len - actualDeleteCount + itemCount)
+    while (k > (len - actualDeleteCount + itemCount)) {
+      // i. Perform ? DeletePropertyOrThrow(O, ! ToString(k - 1)).
+      DeleteProperty(context, o, ToString_Inline(context, k - 1), kStrict);
+
+      // ii. Decrease k by 1.
+      k = k - 1;
+    }
+  }
+
+  // HandleBackwardCase implements step 16. "Else if itemCount >
+  // actualDeleteCount, then..."
+  macro HandleBackwardCase(
+      context: Context, o: Object, len: Number, itemCount: Number,
+      actualStart: Number, actualDeleteCount: Number, use_sparse: bool,
+      indices: FixedArray): void {
+    // 16. Else if itemCount > actualDeleteCount, then
+    // a. Let k be (len - actualDeleteCount).
+    let k_index: Smi = indices.length - 1;
+    let k: Number = len - actualDeleteCount;
+    if (use_sparse) {
+      // If the indices array is empty, then we should initialize k in a way
+      // that terminates the loop before starting, rather than trying to
+      // access non-existent keys.
+      if (k_index >= 0) {
+        k = GetIndex(indices, k_index);
+      } else {
+        k = actualStart;
+      }
+    }
+
+    // b. Repeat, while k > actualStart
+    while (k > actualStart) {
+      // i. Let from be ! ToString(k + actualDeleteCount - 1).
+      let from: String = ToString_Inline(context, k + actualDeleteCount - 1);
+
+      // ii. Let to be ! ToString(k + itemCount - 1).
+      let to: String = ToString_Inline(context, k + itemCount - 1);
+
+      // iii. Let fromPresent be ? HasProperty(O, from).
+      let fromPresent: Boolean = CheckHasPropertyObject(context, o, from);
+
+      // iv. If fromPresent is true, then
+      if (fromPresent == True) {
+        // 1. Let fromValue be ? Get(O, from).
+        let fromValue: Object = GetProperty(context, o, from);
+
+        // 2. Perform ? Set(O, to, fromValue, true).
+        SetProperty(context, o, to, fromValue, kStrict);
+
+        // v. Else fromPresent is false,
+      } else {
+        // 1. Perform ? DeletePropertyOrThrow(O, to).
+        DeleteProperty(context, o, to, kStrict);
+      }
+
+      // vi. Decrease k by 1.
+      if (use_sparse) {
+        if (k_index >= 0) {
+          k = GetIndex(indices, k_index);
+          k_index--;
+        } else {
+          // Terminate the loop.
+          k = actualStart;
+        }
+      } else {
+        k = k - 1;
+      }
+    }
+  }
+
+  macro SlowSplice(
+      context: Context, arguments: constexpr Arguments, o: Object, len: Number,
+      actualStart: Number, insertCount: Smi,
+      actualDeleteCount: Number): Object {
+    // Steps 9 through 12: creating the array of deleted elements.
+    let a: Object =
+        CreateDeletedElementsArray(context, o, actualStart, actualDeleteCount);
+
+    // 13. Let items be a List whose elements are, in left-to-right order,
+    //     the portion of the actual argument list starting with the third
+    //     argument. The list is empty if fewer than three arguments were
+    //     passed.
+    // 14. Let itemCount be the Number of elements in items.
+    let itemCount: Number = insertCount;
+
+    let affected: Number = len - actualStart - actualDeleteCount;
+    let use_sparse: bool = UseSparseVariant(context, o, len, affected);
+    let indices: FixedArray = kEmptyFixedArray;
+    if (use_sparse) {
+      try {
+        // Only use the sparse array mode if additional requirements are met
+        // around the nature of the indices returned from %GetArrayKeys().
+        let indices_array: JSArray =
+            TaggedToJSArray(GetArrayKeys(context, o, len)) otherwise NotArray;
+        indices = ConvertFixedArrayBaseToFixedArray(indices_array.elements)
+        otherwise NotArray;
+      }
+      label NotArray {
+        use_sparse = false;
+      }
+    }
+
+    // 15. If itemCount < actualDeleteCount, then
+    if (itemCount < actualDeleteCount) {
+      HandleForwardCase(
+          context, o, len, itemCount, actualStart, actualDeleteCount,
+          use_sparse, indices);
+      // 16. Else if itemCount > actualDeleteCount, then
+    } else if (itemCount > actualDeleteCount) {
+      HandleBackwardCase(
+          context, o, len, itemCount, actualStart, actualDeleteCount,
+          use_sparse, indices);
+    }
+
+    // 17. Let k be actualStart.
+    let k: Number = actualStart;
+
+    // 18. Repeat, while items is not empty
+    //   a. Remove the first element from items and let E be the value of that
+    //   element.
+    if (arguments.length > 2) {
+      for (let e: Object of arguments [2: ]) {
+        // b. Perform ? Set(O, ! ToString(k), E, true).
+        SetProperty(context, o, ToString_Inline(context, k), e, kStrict);
+
+        // c. Increase k by 1.
+        k = k + 1;
+      }
+    }
+
+    // 19. Perform ? Set(O, "length", len - actualDeleteCount + itemCount,
+    // true).
+    SetProperty(
+        context, o, 'length', len - actualDeleteCount + itemCount, kStrict);
+
+    return a;
+  }
+
   // https://tc39.github.io/ecma262/#sec-array.prototype.splice
-  javascript builtin ArraySpliceTorque(
+  javascript builtin ArraySplice(
       context: Context, receiver: Object, ...arguments): Object {
     // 1. Let O be ? ToObject(this value).
     let o: Object = ToObject(context, receiver);
@@ -153,8 +535,9 @@ module array {
 
     // 8. If len + insertCount - actualDeleteCount > 2^53-1, throw a
     //    Bailout exception.
-    if (len + insertCount - actualDeleteCount > kMaxSafeInteger) {
-      ThrowRangeError(context, kInvalidArrayLength);
+    let new_length: Number = len + insertCount - actualDeleteCount;
+    if (new_length > kMaxSafeInteger) {
+      ThrowTypeError(context, kInvalidArrayLength, start);
     }
 
     try {
@@ -166,144 +549,8 @@ module array {
     // If the fast case fails, just continue with the slow, correct,
     // spec-compliant case.
 
-    // 9. Let A be ? ArraySpeciesCreate(O, actualDeleteCount).
-    let a: Object = ArraySpeciesCreate(context, o, actualDeleteCount);
-
-    // 10. Let k be 0.
-    let k: Number = 0;
-
-    // 11. Repeat, while k < actualDeleteCount
-    while (k < actualDeleteCount) {
-      // a. Let from be ! ToString(actualStart + k).
-      let from: String = ToString_Inline(context, actualStart + k);
-
-      // b. Let fromPresent be ? HasProperty(O, from).
-      let fromPresent: Oddball =
-          HasPropertyObject(o, from, context, kHasProperty);
-
-      // c. If fromPresent is true, then
-      if (fromPresent == True) {
-        // i. Let fromValue be ? Get(O, from).
-        let fromValue: Object = GetProperty(context, o, from);
-
-        // ii. Perform ? CreateDataPropertyOrThrow(A, ! ToString(k), fromValue).
-        CreateDataProperty(context, a, ToString_Inline(context, k), fromValue);
-      }
-
-      // d. Increment k by 1.
-      k = k + 1;
-    }
-
-    // 12. Perform ? Set(A, "length", actualDeleteCount, true).
-    SetProperty(context, a, 'length', actualDeleteCount, kStrict);
-
-    // 13. Let items be a List whose elements are, in left-to-right order,
-    //     the portion of the actual argument list starting with the third
-    //     argument. The list is empty if fewer than three arguments were
-    //     passed.
-    // 14. Let itemCount be the Number of elements in items.
-    let itemCount: Number = insertCount;
-
-    // 15. If itemCount < actualDeleteCount, then
-    if (itemCount < actualDeleteCount) {
-      // a. Let k be actualStart.
-      let k: Number = actualStart;
-
-      // b. Repeat, while k < (len - actualDeleteCount)
-      while (k < (len - actualDeleteCount)) {
-        // i. Let from be ! ToString(k + actualDeleteCount).
-        let from: String = ToString_Inline(context, k + actualDeleteCount);
-        // ii. Let to be ! ToString(k + itemCount).
-        let to: String = ToString_Inline(context, k + itemCount);
-
-        // iii. Let fromPresent be ? HasProperty(O, from).
-        let fromPresent: Oddball =
-            HasPropertyObject(o, from, context, kHasProperty);
-
-        // iv. If fromPresent is true, then
-        if (fromPresent == True) {
-          // 1. Let fromValue be ? Get(O, from).
-          let fromValue: Object = GetProperty(context, o, from);
-
-          // 2. Perform ? Set(O, to, fromValue, true).
-          SetProperty(context, o, to, fromValue, kStrict);
-
-          // v. Else fromPresent is false,
-        } else {
-          // 1. Perform ? DeletePropertyOrThrow(O, to).
-          DeleteProperty(context, o, to, kStrict);
-        }
-        // vi. Increase k by 1.
-        k = k + 1;
-      }
-
-      // c. Let k be len.
-      k = len;
-      // d. Repeat, while k > (len - actualDeleteCount + itemCount)
-      while (k > (len - actualDeleteCount + itemCount)) {
-        // i. Perform ? DeletePropertyOrThrow(O, ! ToString(k - 1)).
-        DeleteProperty(context, o, ToString_Inline(context, k - 1), kStrict);
-
-        // ii. Decrease k by 1.
-        k = k - 1;
-      }
-      // 16. Else if itemCount > actualDeleteCount, then
-    } else if (itemCount > actualDeleteCount) {
-      // a. Let k be (len - actualDeleteCount).
-      let k: Number = len - actualDeleteCount;
-
-      // b. Repeat, while k > actualStart
-      while (k > actualStart) {
-        // i. Let from be ! ToString(k + actualDeleteCount - 1).
-        let from: String = ToString_Inline(context, k + actualDeleteCount - 1);
-
-        // ii. Let to be ! ToString(k + itemCount - 1).
-        let to: String = ToString_Inline(context, k + itemCount - 1);
-
-        // iii. Let fromPresent be ? HasProperty(O, from).
-        let fromPresent: Oddball =
-            HasPropertyObject(o, from, context, kHasProperty);
-
-        // iv. If fromPresent is true, then
-        if (fromPresent == True) {
-          // 1. Let fromValue be ? Get(O, from).
-          let fromValue: Object = GetProperty(context, o, from);
-
-          // 2. Perform ? Set(O, to, fromValue, true).
-          SetProperty(context, o, to, fromValue, kStrict);
-
-          // v. Else fromPresent is false,
-        } else {
-          // 1. Perform ? DeletePropertyOrThrow(O, to).
-          DeleteProperty(context, o, to, kStrict);
-        }
-
-        // vi. Decrease k by 1.
-        k = k - 1;
-      }
-    }
-
-    // 17. Let k be actualStart.
-    k = actualStart;
-
-    // 18. Repeat, while items is not empty
-    //   a. Remove the first element from items and let E be the value of that
-    //   element.
-    if (arguments.length > 2) {
-      for (let e: Object of arguments [2: ]) {
-        // b. Perform ? Set(O, ! ToString(k), E, true).
-        SetProperty(context, o, ToString_Inline(context, k), e, kStrict);
-
-        // c. Increase k by 1.
-        k = k + 1;
-      }
-    }
-
-    // 19. Perform ? Set(O, "length", len - actualDeleteCount + itemCount,
-    // true).
-    SetProperty(
-        context, o, 'length', len - actualDeleteCount + itemCount, kStrict);
-
-    return a;
+    return SlowSplice(
+        context, arguments, o, len, actualStart, insertCount,
+        actualDeleteCount);
   }
 }
