@@ -22,6 +22,30 @@
       "revId": "9cdff1ba1bcf0a21e3ec73b78f245fdd61067e66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eae245ea_95484ecf",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-10T14:06:57Z",
+      "side": 1,
+      "message": "That DCHECK would fail. We could set the \"adjusted jump table start\" to kNullAddress if no jump table exists. Would you prefer that?",
+      "parentUuid": "8926a608_6f7c692b",
+      "range": {
+        "startLine": 1266,
+        "startChar": 38,
+        "endLine": 1266,
+        "endChar": 56
+      },
+      "revId": "9cdff1ba1bcf0a21e3ec73b78f245fdd61067e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
