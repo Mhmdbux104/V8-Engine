@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9da24bcc_37c789eb",
+        "filename": "tools/parse-processor.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-10T09:50:37Z",
+      "side": 1,
+      "message": "this looks broken",
+      "revId": "5c30a82e823b2c6936bdfb363875dbcd8ab41304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
