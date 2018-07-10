@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "343498ae_7f980f02",
+        "filename": "test/intl/relative-time-format/resolved-options.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-10T11:35:59Z",
+      "side": 1,
+      "message": "Thanks, that makes sense to me. Should the RelativeTimeFormat spec be changed to remove the check for undefined in 5.c.? It seems useless to me.",
+      "parentUuid": "d60c1c77_7fd5bbcd",
+      "revId": "c731cebf2fe2ed00cd619727ac793ed9a94f6879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4401b40f_b5b06b88",
         "filename": "test/intl/relative-time-format/resolved-options.js",
         "patchSetId": 20
