@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba099738_8ffd5b9a",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-10T16:32:13Z",
+      "side": 1,
+      "message": "I\u0027d prefer not to duplicate this.",
+      "revId": "ca30158dc3360777107afef4bb0b76a1178b2452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaee7ab5_d0c8fd39",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-10T16:32:13Z",
+      "side": 1,
+      "message": "You\u0027re still claiming that it has a value (even that it\u0027s a String) in the previous line before checking that this is the case.\n\nHow about doing the following?\n\nHeapObjectMatcher m(value);\nNode* length \u003d (m.HasValue() \u0026\u0026 m.Ref().IsString())\n    ? jsgraph()-\u003eConstant(m.Ref().AsString().length())\n    : ...\nreturn length;",
+      "revId": "ca30158dc3360777107afef4bb0b76a1178b2452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24545688_07282673",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-10T16:32:13Z",
+      "side": 1,
+      "message": "StringRef input_value \u003d m.Ref().AsString();",
+      "revId": "ca30158dc3360777107afef4bb0b76a1178b2452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fda3332f_cf1363b6",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-10T16:32:13Z",
+      "side": 1,
+      "message": "You can instead check input_value.oddball_type() !\u003d kNone and remove the OddballRef class. We can discuss if we want to have that class but in this CL it\u0027s better not to add it because we don\u0027t need it yet and if indeed we add it then we should probably remove OddballType.",
+      "range": {
+        "startLine": 1006,
+        "startChar": 8,
+        "endLine": 1006,
+        "endChar": 31
+      },
+      "revId": "ca30158dc3360777107afef4bb0b76a1178b2452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dba0795c_5c9e03db",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-10T16:32:13Z",
+      "side": 1,
+      "message": "Ah, I missed this one today. This one we should be easy because there are only a handful of possible numbers.",
+      "revId": "ca30158dc3360777107afef4bb0b76a1178b2452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b83ad2cd_0ca67bca",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2291,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-10T16:32:13Z",
+      "side": 1,
+      "message": "Please use the new DisallowHeapAccess.",
+      "revId": "ca30158dc3360777107afef4bb0b76a1178b2452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d799193a_fce3aad9",
+        "filename": "src/compiler/node-matchers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-10T16:32:13Z",
+      "side": 1,
+      "message": "I don\u0027t think we need those, LeftRef() is not much shorter than left().Ref().",
+      "revId": "ca30158dc3360777107afef4bb0b76a1178b2452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
