@@ -10,6 +10,7 @@
 #include "src/builtins/builtins-utils.h"
 #include "src/builtins/builtins.h"
 #include "src/date.h"
+#include "src/elements.h"
 #include "src/intl.h"
 #include "src/objects-inl.h"
 #include "src/objects/intl-objects.h"
@@ -680,6 +681,41 @@ BUILTIN(RelativeTimeFormatPrototypeResolvedOptions) {
   CHECK_RECEIVER(JSRelativeTimeFormat, format_holder,
                  "Intl.RelativeTimeFormat.prototype.resolvedOptions");
   return *JSRelativeTimeFormat::ResolvedOptions(isolate, format_holder);
+}
+
+BUILTIN(RelativeTimeFormatSupportedLocalesOf) {
+  HandleScope scope(isolate);
+  Factory* factory = isolate->factory();
+  Handle<Object> input_locales = args.atOrUndefined(isolate, 1);
+  Handle<JSArray> result = factory->NewJSArray(0);
+  Handle<String> locale;
+  int length = 0;
+  std::set<std::string> available_locales =
+      Intl::GetAvailableLocales(IcuService::kRelativeDateTimeFormatter);
+  if (input_locales->IsString()) {
+    locale = Handle<String>::cast(input_locales);
+    std::string locale_str(locale->ToCString().get());
+    if (available_locales.find(locale_str) != available_locales.end()) {
+      JSObject::AddDataElement(result, length++, locale, NONE);
+    }
+  } else {
+    Maybe<bool> is_array = Object::IsArray(input_locales);
+    if (is_array.IsJust() && is_array.ToChecked()) {
+      Handle<JSArray> array = Handle<JSArray>::cast(input_locales);
+      int array_length = array->length()->Number();
+      for (int i = 0; i < array_length; i++) {
+        Handle<Object> item = array->GetElementsAccessor()->Get(array, i);
+        if (!item.is_null() && item->IsString()) {
+          locale = Handle<String>::cast(item);
+          std::string locale_str(locale->ToCString().get());
+          if (available_locales.find(locale_str) != available_locales.end()) {
+            JSObject::AddDataElement(result, length++, locale, NONE);
+          }
+        }
+      }
+    }
+  }
+  return *result;
 }
 
 // Locale getters.
