@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "94f7a3dd_1f47aaad",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3606,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-10T11:14:31Z",
+      "side": 1,
+      "message": "Here\u0027s a new try.\n\nTurns out ArrowFormalParametersUnexpectedToken is not needed, since we\u0027ll figure it later because of the recorded pattern error.\n\nBut I have no idea how to preserve the error messages wrt whether this is a destrucutring target or not!\n\nCurrent master:\n\n../foo391.js:29: SyntaxError: Invalid destructuring assignment target\n[import(foo)] \u003d [1];\n ^^^^^^^^^^^\nSyntaxError: Invalid destructuring assignment target\n\nBut if I do RecordPatternError with unexpected token, that will change:\n\n../foo391.js:29: SyntaxError: Unexpected token import\n[import(foo)] \u003d [1];\n ^^^^^^\nSyntaxError: Unexpected token import\n\nIs this OK? If not, is there any way to avoid this? :)",
+      "parentUuid": "7f436df0_38d064b7",
+      "revId": "3fbe3d74120861ba796b7fe0d97612a87c516f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c450d308_ca81082e",
         "filename": "test/mjsunit/regress/regress-852765.js",
         "patchSetId": 1
@@ -51,6 +69,24 @@
       "revId": "3fbe3d74120861ba796b7fe0d97612a87c516f5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62a96d6e_74f38f70",
+        "filename": "test/mjsunit/regress/regress-852765.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-10T11:14:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c450d308_ca81082e",
+      "revId": "3fbe3d74120861ba796b7fe0d97612a87c516f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
