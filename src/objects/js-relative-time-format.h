@@ -94,6 +94,9 @@ class JSRelativeTimeFormat : public JSObject {
   static const int kFormatterField = 3;
 
  private:
+  static Style getStyle(const char* str);
+  static Numeric getNumeric(const char* str);
+
   DISALLOW_IMPLICIT_CONSTRUCTORS(JSRelativeTimeFormat);
 };
 
