@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4a1cdfce_af4f345d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-07-10T07:57:31Z",
+      "side": 1,
+      "message": "I will add MIPS32 implementation as well in the later patches",
+      "parentUuid": "b767c44e_865bf905",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "f52967c558e3b9d4e2bd8cb784fd2095973e1a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "69e68a18_fc9d2caa",
         "filename": "src/mips64/assembler-mips64.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-07-09T17:47:52Z",
       "side": 1,
       "message": "It is not clear why is expression pos + 12 used here, maybe use a constant, a more suitable expression or add an explanation.",
+      "range": {
+        "startLine": 881,
+        "startChar": 32,
+        "endLine": 881,
+        "endChar": 40
+      },
+      "revId": "f52967c558e3b9d4e2bd8cb784fd2095973e1a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8166ec3f_19e7ccc4",
+        "filename": "src/mips64/assembler-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-07-10T07:57:31Z",
+      "side": 1,
+      "message": "Agree. This is still the first draft, I will fix it in the next",
+      "parentUuid": "69e68a18_fc9d2caa",
       "range": {
         "startLine": 881,
         "startChar": 32,
