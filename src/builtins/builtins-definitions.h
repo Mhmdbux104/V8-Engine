@@ -1347,7 +1347,9 @@ namespace internal {
   /* ecma402 #sec-intl-relativetimeformat-constructor */               \
   CPP(RelativeTimeFormatConstructor)                                   \
   /* ecma402 #sec-intl.relativetimeformat.prototype.resolvedoptions */ \
-  CPP(RelativeTimeFormatPrototypeResolvedOptions)
+  CPP(RelativeTimeFormatPrototypeResolvedOptions)                      \
+  /* ecma402 #sec-intl.relativetimeformat.supportedlocalesof */        \
+  CPP(RelativeTimeFormatSupportedLocalesOf)
 #else
 #define BUILTIN_LIST(CPP, API, TFJ, TFC, TFS, TFH, ASM)    \
   BUILTIN_LIST_BASE(CPP, API, TFJ, TFC, TFS, TFH, ASM)     \
