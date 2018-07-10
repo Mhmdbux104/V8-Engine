@@ -16,6 +16,24 @@
       "revId": "6d70c32a3f2fa4f342735b7fa3665e90b65aaf36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e497dc68_408aeef0",
+        "filename": "src/compiler/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3181,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-07-10T20:05:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56b24bca_0426fab4",
+      "revId": "6d70c32a3f2fa4f342735b7fa3665e90b65aaf36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
