@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f568c681_1ee27c4c",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 7071,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-10T12:21:03Z",
+      "side": 1,
+      "message": "Done. Rewrote as being within TracePrologue and TraceEpilogue. This avoids the term \"garbage collection\"",
+      "parentUuid": "774d3af0_51995e31",
+      "range": {
+        "startLine": 7071,
+        "startChar": 13,
+        "endLine": 7071,
+        "endChar": 20
+      },
+      "revId": "a10dd393528e757cf6281b2fa4c14e5cd607f272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a64cdd6_c23c7cc4",
         "filename": "src/api.cc",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5c9c0bba_ae9617dc",
+        "filename": "src/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 10642,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-10T12:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a64cdd6_c23c7cc4",
+      "range": {
+        "startLine": 10642,
+        "startChar": 49,
+        "endLine": 10642,
+        "endChar": 58
+      },
+      "revId": "a10dd393528e757cf6281b2fa4c14e5cd607f272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53bcbae3_79207fae",
         "filename": "src/heap/embedder-tracing.h",
         "patchSetId": 7
@@ -59,6 +107,30 @@
       "writtenOn": "2018-07-10T07:49:48Z",
       "side": 1,
       "message": "Nit:\nI guess this line is needed when tracer \u003d nullptr, to clear remote_tracer_-\u003eisolate_, no?\n\nCan you add !tracer to the if case to make this clear?",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "a10dd393528e757cf6281b2fa4c14e5cd607f272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15b8997c_848d5704",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-10T12:21:03Z",
+      "side": 1,
+      "message": "Not sure I fully understand: The line is needed so that clears out the isolate poiner of the previously managed EmbedderHeapTracer.\n\nIt\u0027s independent of whether the new tracer is nullptr or a newly managed EmbedderHeapTracer.",
+      "parentUuid": "53bcbae3_79207fae",
       "range": {
         "startLine": 31,
         "startChar": 8,
