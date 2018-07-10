@@ -28,3 +28,45 @@ assertArrayEquals(Object.freeze([1, 2, 3]).fill(0, 0, 0), [1, 2, 3]);
 assertThrows('Object.freeze([0]).fill()', TypeError);
 assertThrows('Array.prototype.fill.call(null)', TypeError);
 assertThrows('Array.prototype.fill.call(undefined)', TypeError);
+
+function TestFillObjectWithAccessors() {
+  const kLength = 5;
+
+  let get_log = [];
+  let set_log = [];
+
+  let object = {
+    length: kLength,
+    get 1() {
+      get_log.push("get 0");
+      return this.foo;
+    },
+
+    set 1(val) {
+      set_log.push("set 0 " + val);
+      this.foo = val;
+    }
+  };
+
+  Array.prototype.fill.call(object, 42);
+
+  assertArrayEquals([], get_log);
+  assertArrayEquals(["set 0 42"], set_log);
+
+  for (let i = 0; i < kLength; ++i) {
+    assertEquals(42, object[i]);
+  }
+}
+TestFillObjectWithAccessors();
+
+function TestFillObjectWithMaxNumberLength() {
+  let object = {};
+  object.length = 2 ** 53 - 1;
+
+  Array.prototype.fill.call(object, 42, 2 ** 53 - 4);
+
+  assertEquals(42, object[2 ** 53 - 4]);
+  assertEquals(42, object[2 ** 53 - 3]);
+  assertEquals(42, object[2 ** 53 - 2]);
+}
+TestFillObjectWithMaxNumberLength();
