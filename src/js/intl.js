@@ -655,6 +655,17 @@ function makeArray(input) {
   return array;
 }
 
+/* Clone JS array[] */
+function cloneArray(input) {
+  var array = [];
+  for (var i = 0; i < input.length; i++) {
+    if (IS_UNDEFINED(input[i])) {
+      array[i] = input[i];
+    }
+  }
+  return array;
+}
+
 /**
  * Returns an Object that contains all of supported locales for a given
  * service.
@@ -1201,8 +1212,7 @@ DEFINE_METHOD(
     }
 
     defineWECProperty(result, 'pluralCategories',
-                      this[resolvedSymbol].pluralCategories);
-
+        cloneArray(this[resolvedSymbol].pluralCategories));
     return result;
   }
 );
