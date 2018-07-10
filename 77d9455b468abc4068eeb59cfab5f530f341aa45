@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2a49edd_039fe986",
+        "filename": "tools/turbolizer/package-lock.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-10T16:45:51Z",
+      "side": 1,
+      "message": "?????????????????",
+      "revId": "77d9455b468abc4068eeb59cfab5f530f341aa45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2bef88e_f98d6df6",
+        "filename": "tools/turbolizer/src/graph-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-10T16:45:51Z",
+      "side": 1,
+      "message": "please keep the lines short (also in other files). you can have multiple import statements for the same file.",
+      "revId": "77d9455b468abc4068eeb59cfab5f530f341aa45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1f27157_c82c7aa2",
+        "filename": "tools/turbolizer/tsconfig.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-10T16:45:51Z",
+      "side": 1,
+      "message": "I\u0027m curious: why is this false now?",
+      "revId": "77d9455b468abc4068eeb59cfab5f530f341aa45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
