@@ -6,10 +6,14 @@
 #error Internationalization is expected to be enabled.
 #endif  // V8_INTL_SUPPORT
 
+#include <list>
+#include <memory>
+
 #include "src/builtins/builtins-intl.h"
 #include "src/builtins/builtins-utils.h"
 #include "src/builtins/builtins.h"
 #include "src/date.h"
+#include "src/elements.h"
 #include "src/intl.h"
 #include "src/objects-inl.h"
 #include "src/objects/intl-objects.h"
@@ -20,6 +24,7 @@
 #include "unicode/decimfmt.h"
 #include "unicode/fieldpos.h"
 #include "unicode/fpositer.h"
+#include "unicode/listformatter.h"
 #include "unicode/normalizer2.h"
 #include "unicode/numfmt.h"
 #include "unicode/smpdtfmt.h"
@@ -531,6 +536,159 @@ BUILTIN(ListFormatConstructor) {
       isolate,
       JSListFormat::InitializeListFormat(
           isolate, Handle<JSListFormat>::cast(result), locales, options));
+}
+
+namespace {
+// TODO(ftang) remove the following hack after icu::ListFormat support
+// FieldPosition.
+// This is a tempoary workaround until icu::ListFormat support FieldPosition
+// It is inefficient and won't work correctly on the edge case that the input
+// contains fraction of the list pattern.
+// For example the following under English will mark the "an" incorrectly
+// since the formatted is "a, b, and an".
+// listFormat.formatToParts(["a", "b", "an"])
+Object* GenerateListFormatParts(
+    Isolate* isolate, const icu::UnicodeString& formatted,
+    const std::list<const icu::UnicodeString> items) {
+  Factory* factory = isolate->factory();
+  int32_t estimate_size = int32_t(items.size()) * 2 + 1;
+  Handle<JSArray> array = factory->NewJSArray(estimate_size);
+  int32_t index = 0;
+  int32_t last_pos = 0;
+  for (auto it = items.begin(); it != items.end(); ++it) {
+    int32_t found = formatted.indexOf(*it, last_pos);
+    if (found < 0) {
+      return ReadOnlyRoots(isolate).undefined_value();
+    }
+    if (found > last_pos) {
+      if (!AddElement(array, index++, factory->literal_string(), formatted,
+                      last_pos, found, isolate)) {
+        return ReadOnlyRoots(isolate).undefined_value();
+      }
+    }
+    last_pos = found + it->length();
+    if (!AddElement(array, index++, factory->element_string(), formatted, found,
+                    last_pos, isolate)) {
+      return ReadOnlyRoots(isolate).undefined_value();
+    }
+  }
+  if (last_pos < formatted.length()) {
+    if (!AddElement(array, index++, factory->literal_string(), formatted,
+                    last_pos, formatted.length(), isolate)) {
+      return ReadOnlyRoots(isolate).undefined_value();
+    }
+  }
+  return *array;
+}
+
+size_t IterableToList(Isolate* isolate, Handle<Object> list_obj,
+                      std::list<const icu::UnicodeString>& items) {
+  items.clear();
+  // temp hack by assuming the input is an JS Array
+  Maybe<bool> is_array = Object::IsArray(list_obj);
+  if (is_array.IsJust() && is_array.ToChecked()) {
+    Handle<JSArray> array = Handle<JSArray>::cast(list_obj);
+    auto* accessor = array->GetElementsAccessor();
+    int32_t length = accessor->NumberOfElements(*array);
+    for (int32_t i = 0; i < length; i++) {
+      Handle<Object> item = accessor->Get(array, i);
+      if (!item.is_null()) {
+        Handle<String> string;
+        if (Object::ToString(isolate, item).ToHandle(&string)) {
+          DisallowHeapAllocation no_gc;
+          string = String::Flatten(isolate, string);
+          std::unique_ptr<uc16[]> sap;
+          items.push_back(icu::UnicodeString(
+              GetUCharBufferFromFlat(string->GetFlatContent(), &sap,
+                                     string->length()),
+              string->length()));
+        }
+      }
+    }
+  }
+  return items.size();
+}
+
+Object* ListFormatPrototypeFormatCommon(BuiltinArguments args, Isolate* isolate,
+                                        Handle<JSListFormat> format_holder,
+                                        bool to_parts) {
+  Factory* factory = isolate->factory();
+  Handle<Object> list_obj = args.atOrUndefined(isolate, 1);
+  // 4. If list is not provided or is undefined, then
+  if (list_obj->IsNullOrUndefined(isolate)) {
+    if (to_parts) {
+      //  a. Return an empty Array.
+      Handle<JSArray> empty_array = factory->NewJSArray(0);
+      return *empty_array;
+    } else {
+      //  a. Return an empty String.
+      return *factory->empty_string();
+    }
+  }
+
+  icu::ListFormatter* formatter =
+      JSListFormat::UnpackFormatter(isolate, format_holder);
+  if (formatter == nullptr) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kListFormatBadParameters));
+  }
+
+  // 5. Let x be ? IterableToList(list).
+  std::list<const icu::UnicodeString> items;
+  int32_t items_length = (int32_t)IterableToList(isolate, list_obj, items);
+  std::unique_ptr<icu::UnicodeString[]> array(
+      new icu::UnicodeString[items_length]);
+  int32_t i = 0;
+  auto pt = array.get();
+  for (auto it = items.begin(); it != items.end() && i < items_length;
+       ++it, ++i, ++pt) {
+    *pt = *it;
+  }
+
+  UErrorCode status = U_ZERO_ERROR;
+  icu::UnicodeString formatted;
+
+  formatter->format(array.get(), items_length, formatted, status);
+
+  if (U_FAILURE(status)) {
+    // Internal ICU error.
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+  if (to_parts) {
+    // TODO(ftang) replace with correct icu::ListFormat::format() code once it
+    // support FieldPosition.
+    // 6. Return ? FormatListToParts(lf, x).
+    return GenerateListFormatParts(isolate, formatted, items);
+  } else {
+    // 6. Return ? FormatList(lf, x).
+    RETURN_RESULT_OR_FAILURE(
+        isolate, factory->NewStringFromTwoByte(Vector<const uint16_t>(
+                     reinterpret_cast<const uint16_t*>(formatted.getBuffer()),
+                     formatted.length())));
+  }
+}
+}  // namespace
+
+BUILTIN(ListFormatPrototypeFormat) {
+  HandleScope scope(isolate);
+  // 1. Let lf be this value.
+  // 2. If Type(lf) is not Object, throw a TypeError exception.
+  // 3. If lf does not have an [[InitializedListFormat]] internal slot, throw a
+  // TypeError exception.
+  CHECK_RECEIVER(JSListFormat, format_holder,
+                 "Intl.ListFormat.prototype.format");
+  return ListFormatPrototypeFormatCommon(args, isolate, format_holder, false);
+}
+
+BUILTIN(ListFormatPrototypeFormatToParts) {
+  HandleScope scope(isolate);
+  // 1. Let lf be this value.
+  // 2. If Type(lf) is not Object, throw a TypeError exception.
+  // 3. If lf does not have an [[InitializedListFormat]] internal slot, throw a
+  // TypeError exception.
+  CHECK_RECEIVER(JSListFormat, format_holder,
+                 "Intl.ListFormat.prototype.formatToParts");
+  return ListFormatPrototypeFormatCommon(args, isolate, format_holder, true);
 }
 
 // Intl.Locale implementation
