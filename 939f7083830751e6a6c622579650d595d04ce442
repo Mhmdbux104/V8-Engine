@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a4fc3c6_51721de6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-10T00:00:38Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4001efd6_1ba81c3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-10T00:00:38Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 28,
+        "startChar": 42,
+        "endLine": 28,
+        "endChar": 51
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b47d8551_2446d8a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-10T00:00:38Z",
+      "side": 1,
+      "message": "s/element/object/",
+      "range": {
+        "startLine": 28,
+        "startChar": 68,
+        "endLine": 28,
+        "endChar": 75
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff138536_b0d1d939",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-10T00:00:38Z",
+      "side": 1,
+      "message": "nit: please maintain declaration order here, i.e. put this before kKindsNumber.",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 40
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84e9d203_01139f45",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3415,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-10T00:00:38Z",
+      "side": 1,
+      "message": "This is not enforced anywhere. In fact, result_map will always have HOLEY_ELEMENTS, so to maintain the assert here, you\u0027ll have to limit the fast path in ic.cc to elements_kind \u003d\u003d HOLEY_ELEMENTS.\nSince packed/holey smi/object elements are backingstore-compatible with HOLEY_ELEMENTS, you can be a little more permissive than that (see my comment below).",
+      "range": {
+        "startLine": 3414,
+        "startChar": 6,
+        "endLine": 3415,
+        "endChar": 41
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "831d3cd4_058f25d0",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3452,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-10T00:00:38Z",
+      "side": 1,
+      "message": "This seems fishy. You\u0027ll have to properly handle inobject properties, not just drop them when the counts are different. Please add tests. Example that currently doesn\u0027t work right:\n\n  function f(src) { return {...src}; }\n  function Foo() { this.foo \u003d \"foo\"; }\n  var src;\n  for (var i \u003d 0; i \u003c 10; i++) src \u003d new Foo();\n  src.bar \u003d \"bar\";\n  var target \u003d f(src);\n  print(JSON.stringify(target));\n  target \u003d f(src);\n  print(JSON.stringify(target));\n\nWhen the source has more inobject properties, you\u0027ll even get a crash:\n\n  function f(src) { return {...src}; }\n  function Foo() {\n    this.foo \u003d \"foo\";\n    this.p1 \u003d \"p1\";\n    this.p2 \u003d \"p2\";\n    this.p3 \u003d \"p3\";\n    this.p4 \u003d \"p4\";\n  }\n  var src;\n  for (var i \u003d 0; i \u003c 10; i++) src \u003d new Foo();\n  var target \u003d f(src);\n  print(JSON.stringify(target));\n  target \u003d f(src);\n  print(JSON.stringify(target));",
+      "range": {
+        "startLine": 3452,
+        "startChar": 9,
+        "endLine": 3452,
+        "endChar": 23
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e9de144_a3db09d6",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2500,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-10T00:00:38Z",
+      "side": 1,
+      "message": "Ignoring the return value here while relying on the inner workings of ToWeakHeapObject() doesn\u0027t seem like the best use of the MaybeObject API. Let\u0027s be more explicit, which also happens to be shorter:\n\nMaybeObject* maybe_feedback \u003d nexus.GetFeedback();\nHandle\u003cHeapObject\u003e feedback(\n    maybe_feedback-\u003eIsWeakHeapObject() ? maybe_feedback-\u003eGetHeapObject() : nullptr, \n    isolate);",
+      "range": {
+        "startLine": 2500,
+        "startChar": 25,
+        "endLine": 2500,
+        "endChar": 41
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90e038cd_ff4868df",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2504,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-10T00:00:38Z",
+      "side": 1,
+      "message": "nit: trailing punctuation for all comments please.",
+      "range": {
+        "startLine": 2504,
+        "startChar": 79,
+        "endLine": 2504,
+        "endChar": 80
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7bcb31d_0ae33006",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2510,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-10T00:00:38Z",
+      "side": 1,
+      "message": "Nope, this is only safe to do for IsSmiOrObjectElementsKind(elements_kind). Please add a test. Here\u0027s an example for DOUBLE_ELEMENTS causing a crash:\n\n  function f(src) { return {...src}; }\n  var src \u003d [1.5];\n  src[0] \u003d 1;\n  var target \u003d f(src);\n  print(target[0]);\n  src[0] \u003d 0.3;\n  target \u003d f(src);\n  print(target[0]);",
+      "range": {
+        "startLine": 2510,
+        "startChar": 22,
+        "endLine": 2510,
+        "endChar": 48
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b857167f_8791c445",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2522,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-10T00:00:38Z",
+      "side": 1,
+      "message": "I think for this to ever be true, you want to add HeapObjectReference::Weak() to the assignments in lines 2516 and 2524.",
+      "range": {
+        "startLine": 2522,
+        "startChar": 12,
+        "endLine": 2522,
+        "endChar": 56
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19b01a55_a1c6fd54",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2523,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-10T00:00:38Z",
+      "side": 1,
+      "message": "According to both the CL description and the implementation, the extra slot is a strong reference. So why this check?",
+      "range": {
+        "startLine": 2523,
+        "startChar": 12,
+        "endLine": 2523,
+        "endChar": 61
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f45638c_4567c3d1",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2530,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-10T00:00:38Z",
+      "side": 1,
+      "message": "please spell out the type.",
+      "range": {
+        "startLine": 2530,
+        "startChar": 10,
+        "endLine": 2530,
+        "endChar": 14
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "000d7533_0b344760",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2530,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-10T00:00:38Z",
+      "side": 1,
+      "message": "I\u0027d much prefer to grow the polymorphic array as needed, i.e. allocate 2 * kEntrySize slots here.",
+      "range": {
+        "startLine": 2530,
+        "startChar": 47,
+        "endLine": 2530,
+        "endChar": 57
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43a3e6ba_d1a9f119",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2531,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-10T00:00:38Z",
+      "side": 1,
+      "message": "Is this intentionally dropping the existing feedback? How about:\n\nSet(0, ...*feedback)\nSet(1, ...GetFeedbackExtra())\nSet(2, ...*source_map)\nSet(3, ...*result_map)",
+      "range": {
+        "startLine": 2531,
+        "startChar": 17,
+        "endLine": 2531,
+        "endChar": 22
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa70cd1b_94f88068",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2547,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-10T00:00:38Z",
+      "side": 1,
+      "message": "Please grow the array as needed, so that this will never be true. The \"case POLYMORPHIC:\" block should:\n(1) iterate over the existing array to count the non-cleared entries (you can copy them to a temporary array on the C++ heap if you wish, or keep them in the weak array).\n(2) if there are kMaxPolymorphicMapCount non-cleared entries, go to megamorphic mode.\n(3) otherwise use nexus.EnsureArrayOfSize(n + 1) to allocate an array for one more entry, and populate that array with the previous entries as well as the new source/result map pair.",
+      "range": {
+        "startLine": 2547,
+        "startChar": 14,
+        "endLine": 2547,
+        "endChar": 35
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f7a0ab1_749dfb59",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2548,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-10T00:00:38Z",
+      "side": 1,
+      "message": "AFAICS this can never be true, because the odd-indexed slots always contain strong references.",
+      "range": {
+        "startLine": 2548,
+        "startChar": 14,
+        "endLine": 2548,
+        "endChar": 58
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
