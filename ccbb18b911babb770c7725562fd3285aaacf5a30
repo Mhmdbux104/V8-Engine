@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fa78f80_af373075",
+        "filename": "src/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-10T11:05:15Z",
+      "side": 1,
+      "message": "Let\u0027s just use Subclass::GrowCapacity(...)",
+      "revId": "ccbb18b911babb770c7725562fd3285aaacf5a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28145b28_c3957f4d",
+        "filename": "src/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-10T11:05:15Z",
+      "side": 1,
+      "message": "Don\u0027t access the dictionary directly (that\u0027s the element.cc style):",
+      "revId": "ccbb18b911babb770c7725562fd3285aaacf5a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecdfd371_8b8bbd0b",
+        "filename": "src/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-10T11:05:15Z",
+      "side": 1,
+      "message": "- For consistency let\u0027s use Subclass::SetImpl(...)\n- You\u0027re completely ignoring setters here (see IncludesValuesImpl)",
+      "revId": "ccbb18b911babb770c7725562fd3285aaacf5a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d78c23bd_1d74f6f6",
+        "filename": "src/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2344,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-10T11:05:15Z",
+      "side": 1,
+      "message": "Subclass::GrowCapacity(...) and then directly use the SetImpl",
+      "revId": "ccbb18b911babb770c7725562fd3285aaacf5a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
