@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6148c436_e8c4b3ae",
+        "filename": "src/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-10T11:42:50Z",
+      "side": 1,
+      "message": "Cant call GrowCapacity because its not static. Used GrowCapacityAndConvertImpl.",
+      "parentUuid": "2fa78f80_af373075",
+      "revId": "ccbb18b911babb770c7725562fd3285aaacf5a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28145b28_c3957f4d",
         "filename": "src/elements.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "ccbb18b911babb770c7725562fd3285aaacf5a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "becd3a71_9872dcd5",
+        "filename": "src/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-10T11:42:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28145b28_c3957f4d",
+      "revId": "ccbb18b911babb770c7725562fd3285aaacf5a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f4f3daed_e82a4aae",
+        "filename": "src/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-10T11:42:50Z",
+      "side": 1,
+      "message": "Done. Assuming \"requires-slow-elements\" is set iff there are accessors on the dictionary, then we immediately jump to the slow path and never reach this.\n\nAdded DCHECK for \"requires-slow-elements\".",
+      "parentUuid": "ecdfd371_8b8bbd0b",
+      "revId": "ccbb18b911babb770c7725562fd3285aaacf5a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d78c23bd_1d74f6f6",
         "filename": "src/elements.cc",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "ccbb18b911babb770c7725562fd3285aaacf5a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62385ea3_b428bc81",
+        "filename": "src/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2344,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-10T11:42:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d78c23bd_1d74f6f6",
+      "revId": "ccbb18b911babb770c7725562fd3285aaacf5a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
