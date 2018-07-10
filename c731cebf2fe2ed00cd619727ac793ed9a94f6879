@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a49b5e0a_3d233957",
+        "filename": "test/intl/relative-time-format/resolved-options.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-10T04:52:52Z",
+      "side": 1,
+      "message": "// contains style and numeric key\nassertEquals(2, Object.getOwnPropertyNames(rtf.resolvedOptions()).length)\n\n// contains style, numeric and locale key\nassertEquals(3, Object.getOwnPropertyNames(new Intl.RelativeTimeFormat(\u0027en\u0027).resolvedOptions()).length)",
+      "revId": "c731cebf2fe2ed00cd619727ac793ed9a94f6879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4401b40f_b5b06b88",
+        "filename": "test/intl/relative-time-format/resolved-options.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-10T04:52:52Z",
+      "side": 1,
+      "message": "{\n  var receiver \u003d 1;\n  assertThrows(() \u003d\u003e \n     Intl.RelativeTimeFormat.prototype.resolvedOptions.call(receiver), TypeError);\n\n  receiver \u003d {};\n  assertThrows(() \u003d\u003e\n     Intl.RelativeTimeFormat.prototype.resolvedOptions.call(receiver), TypeError);\n}",
+      "revId": "c731cebf2fe2ed00cd619727ac793ed9a94f6879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
