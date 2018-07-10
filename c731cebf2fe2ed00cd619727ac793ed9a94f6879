@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "d60c1c77_7fd5bbcd",
+        "filename": "test/intl/relative-time-format/resolved-options.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-10T11:29:09Z",
+      "side": 1,
+      "message": "But read http://tc39.github.io/proposal-intl-relative-time/#sec-InitializeRelativeTimeFormat step 10.\n8. Let r be ResolveLocale(%RelativeTimeFormat%.[[AvailableLocales]], requestedLocales, opt, %RelativeTimeFormat%.[[RelevantExtensionKeys]], localeData).\n9. Let locale be r.[[Locale]].\n10. Set relativeTimeFormat.[[Locale]] to locale.\nThe Locale in internal slot is relativeTimeFormat.[[Locale]], which is set to r.[[Locale]] after resolved by ResolveLocale(). If requestedLocales is undefined, that value should be DefaultLocale(). (see step 3-4 of https://www.ecma-international.org/ecma-402/5.0/index.html#sec-lookupmatcher)",
+      "parentUuid": "7b26715b_532ddaf9",
+      "revId": "c731cebf2fe2ed00cd619727ac793ed9a94f6879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4401b40f_b5b06b88",
         "filename": "test/intl/relative-time-format/resolved-options.js",
         "patchSetId": 20
