@@ -27,7 +27,7 @@ namespace v8 {
 namespace internal {
 
 namespace {
-UDateRelativeDateTimeFormatterStyle getIcuStyle(
+static UDateRelativeDateTimeFormatterStyle getIcuStyle(
     JSRelativeTimeFormat::Style style) {
   switch (style) {
     case JSRelativeTimeFormat::Style::LONG:
@@ -41,14 +41,14 @@ UDateRelativeDateTimeFormatterStyle getIcuStyle(
   }
 }
 
-JSRelativeTimeFormat::Style getStyle(const char* str) {
+static JSRelativeTimeFormat::Style getStyle(const char* str) {
   if (strcmp(str, "long") == 0) return JSRelativeTimeFormat::Style::LONG;
   if (strcmp(str, "short") == 0) return JSRelativeTimeFormat::Style::SHORT;
   if (strcmp(str, "narrow") == 0) return JSRelativeTimeFormat::Style::NARROW;
   UNREACHABLE();
 }
 
-JSRelativeTimeFormat::Numeric getNumeric(const char* str) {
+static JSRelativeTimeFormat::Numeric getNumeric(const char* str) {
   if (strcmp(str, "auto") == 0) return JSRelativeTimeFormat::Numeric::AUTO;
   if (strcmp(str, "always") == 0) return JSRelativeTimeFormat::Numeric::ALWAYS;
   UNREACHABLE();
