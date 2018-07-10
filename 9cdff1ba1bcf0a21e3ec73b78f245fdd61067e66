@@ -46,6 +46,30 @@
       "revId": "9cdff1ba1bcf0a21e3ec73b78f245fdd61067e66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1804a4fd_9f184415",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-10T14:14:30Z",
+      "side": 1,
+      "message": "Ack. I was mostly worried about an ordering issue about cases where we create a WasmInstanceObject before actually allocating the jump table. But since you pointed out that this happens in the NativeModule constructor anyways, it would be hard to erroneously come up with such an ordering anyways. So I guess not adding a DCHECK is fine. Please disregard my comment. Sorry for the noise.",
+      "parentUuid": "eae245ea_95484ecf",
+      "range": {
+        "startLine": 1266,
+        "startChar": 38,
+        "endLine": 1266,
+        "endChar": 56
+      },
+      "revId": "9cdff1ba1bcf0a21e3ec73b78f245fdd61067e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
