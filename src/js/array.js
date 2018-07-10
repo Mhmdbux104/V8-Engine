@@ -347,17 +347,30 @@ DEFINE_METHOD(
   }
 );
 
-function InnerArrayToLocaleString(array, length) {
-  return Join(array, TO_LENGTH(length), ',', true);
+// ecma402 #sup-array.prototype.tolocalestring
+function InnerArrayToLocaleString(array, length, locales, options) {
+  var r = [];
+  var l = TO_LENGTH(length);
+  for (var i = 0; i < l; i++) {
+    if (!IS_NULL_OR_UNDEFINED(array[i])) {
+      r[i] = TO_STRING(array[i].toLocaleString(locales, options));
+    } else {
+      r[i] = "";
+    }
+  }
+  return Join(r, l, '', true);
 }
 
 
 DEFINE_METHOD(
   GlobalArray.prototype,
+  // ecma402 #sup-array.prototype.tolocalestring
   toLocaleString() {
     var array = TO_OBJECT(this);
     var arrayLen = array.length;
-    return InnerArrayToLocaleString(array, arrayLen);
+    var locales = arguments[0];
+    var options = arguments[1];
+    return InnerArrayToLocaleString(array, arrayLen, locales, options);
   }
 );
 
