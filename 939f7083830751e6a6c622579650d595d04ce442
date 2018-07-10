@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6200e58a_d122cd59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-10T16:01:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a4fc3c6_51721de6",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4001efd6_1ba81c3b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "5a2892f5_07be863e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-10T16:01:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b47d8551_2446d8a2",
+      "range": {
+        "startLine": 28,
+        "startChar": 68,
+        "endLine": 28,
+        "endChar": 75
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04aba881_40014329",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-10T16:01:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4001efd6_1ba81c3b",
+      "range": {
+        "startLine": 28,
+        "startChar": 42,
+        "endLine": 28,
+        "endChar": 51
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff138536_b0d1d939",
         "filename": "src/feedback-vector.cc",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "939f7083830751e6a6c622579650d595d04ce442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cfe678d_2275a0fa",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-10T16:01:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff138536_b0d1d939",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 40
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +224,30 @@
       "writtenOn": "2018-07-10T00:00:38Z",
       "side": 1,
       "message": "This seems fishy. You\u0027ll have to properly handle inobject properties, not just drop them when the counts are different. Please add tests. Example that currently doesn\u0027t work right:\n\n  function f(src) { return {...src}; }\n  function Foo() { this.foo \u003d \"foo\"; }\n  var src;\n  for (var i \u003d 0; i \u003c 10; i++) src \u003d new Foo();\n  src.bar \u003d \"bar\";\n  var target \u003d f(src);\n  print(JSON.stringify(target));\n  target \u003d f(src);\n  print(JSON.stringify(target));\n\nWhen the source has more inobject properties, you\u0027ll even get a crash:\n\n  function f(src) { return {...src}; }\n  function Foo() {\n    this.foo \u003d \"foo\";\n    this.p1 \u003d \"p1\";\n    this.p2 \u003d \"p2\";\n    this.p3 \u003d \"p3\";\n    this.p4 \u003d \"p4\";\n  }\n  var src;\n  for (var i \u003d 0; i \u003c 10; i++) src \u003d new Foo();\n  var target \u003d f(src);\n  print(JSON.stringify(target));\n  target \u003d f(src);\n  print(JSON.stringify(target));",
+      "range": {
+        "startLine": 3452,
+        "startChar": 9,
+        "endLine": 3452,
+        "endChar": 23
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adf6eefc_dd9e813d",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3452,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-10T16:01:20Z",
+      "side": 1,
+      "message": "Ok, so the constraints (as I understand them) are:\n\n- Need to be able to clone the PropertyArray (this CL doesn\u0027t do this)\n- Need to have at least as many inobject slots as the source object has used inobject slots. (this CL doesn\u0027t do this)\n- Need a fast elements kind (something memcpy-able, AFAIK sloppy arguments elements does not fit that category) (I think this CL already does this, but might claim to be holey when it\u0027s actually packed in some cases?)\n\nWould it make sense to just migrate the resulting object to a Map with the same descriptor array as the source object, provided the source map OnlyHasSimpleProperties()?\n\nI\u0027m trying to figure out how I can do this.",
+      "parentUuid": "831d3cd4_058f25d0",
       "range": {
         "startLine": 3452,
         "startChar": 9,
