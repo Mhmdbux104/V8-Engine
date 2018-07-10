@@ -192,6 +192,8 @@ struct HeapObjectMatcher final
   bool Is(Handle<HeapObject> const& value) const {
     return this->HasValue() && this->Value().address() == value.address();
   }
+
+  ObjectRef Ref() const { return ObjectRef(this->Value()); }
 };
 
 
@@ -246,6 +248,9 @@ struct BinopMatcher : public NodeMatcher {
 
   bool IsFoldable() const { return left().HasValue() && right().HasValue(); }
   bool LeftEqualsRight() const { return left().node() == right().node(); }
+
+  ObjectRef LeftRef() const { return ObjectRef(left().Value()); }
+  ObjectRef RightRef() const { return ObjectRef(right().Value()); }
 
  protected:
   void SwapInputs() {
