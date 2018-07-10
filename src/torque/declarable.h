@@ -35,7 +35,8 @@ class Declarable {
     kGenericList,
     kTypeAlias,
     kLabel,
-    kConstant
+    kConstant,
+    kModuleConstant
   };
   Kind kind() const { return kind_; }
   bool IsMacro() const { return kind() == kMacro; }
@@ -49,7 +50,10 @@ class Declarable {
   bool IsMacroList() const { return kind() == kMacroList; }
   bool IsGenericList() const { return kind() == kGenericList; }
   bool IsConstant() const { return kind() == kConstant; }
-  bool IsValue() const { return IsVariable() || IsConstant() || IsParameter(); }
+  bool IsModuleConstant() const { return kind() == kModuleConstant; }
+  bool IsValue() const {
+    return IsVariable() || IsConstant() || IsParameter() || IsModuleConstant();
+  }
   virtual const char* type_name() const { return "<<unknown>>"; }
 
  protected:
@@ -218,6 +222,16 @@ class Callable : public Declarable {
   std::string name_;
   Signature signature_;
   size_t returns_;
+};
+
+class ModuleConstant : public Callable {
+ public:
+  DECLARE_DECLARABLE_BOILERPLATE(ModuleConstant, constant);
+
+ private:
+  friend class Declarations;
+  explicit ModuleConstant(const std::string& name, const Signature& signature)
+      : Callable(Declarable::kModuleConstant, name, signature) {}
 };
 
 class Macro : public Callable {

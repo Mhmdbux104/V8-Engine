@@ -173,6 +173,14 @@ void DeclarationVisitor::Visit(TorqueMacroDeclaration* decl,
       changed_vars);
 }
 
+void DeclarationVisitor::Visit(ConstDeclaration* decl) {
+  Signature signature = MakeSignature(decl->callable.signature.get());
+  declarations()->DeclareModuleConstant(decl->callable.name, signature);
+  DeclareSignature(signature);
+  // declarations()->DeclareVariable("_constant", signature.return_type);
+  Visit(decl->expression);
+}
+
 void DeclarationVisitor::Visit(StandardDeclaration* decl) {
   Signature signature = MakeSignature(decl->callable->signature.get());
   Visit(decl->callable, signature, decl->body);
