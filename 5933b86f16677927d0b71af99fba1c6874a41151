@@ -16,6 +16,24 @@
       "revId": "5933b86f16677927d0b71af99fba1c6874a41151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a245bfba_4f5b584f",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-10T06:57:51Z",
+      "side": 1,
+      "message": "I am not sure either. Let us wait a bit with the allow scope until some pattern emerges later.",
+      "parentUuid": "a85cb5dd_4f2dc74f",
+      "revId": "5933b86f16677927d0b71af99fba1c6874a41151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
