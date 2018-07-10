@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba7225d2_6f987a5c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-10T11:31:25Z",
+      "side": 1,
+      "message": "Just wondering: Shouldn\u0027t this do the same as {table_instances_.resize(...)}?",
+      "range": {
+        "startLine": 1121,
+        "startChar": 2,
+        "endLine": 1124,
+        "endChar": 3
+      },
+      "revId": "4d6f9bc7be58db70ead21f733313845a4cd1efb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b0c5652_1254405a",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-10T11:31:25Z",
+      "side": 1,
+      "message": "Why don\u0027t we check the experimental_wasm_anyref flag right here? Seems to be the better place.",
+      "revId": "4d6f9bc7be58db70ead21f733313845a4cd1efb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
