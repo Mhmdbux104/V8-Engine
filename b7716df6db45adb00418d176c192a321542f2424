@@ -224,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "17751071_9e4f01c2",
+        "filename": "src/js/intl.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-10T15:31:09Z",
+      "side": 1,
+      "message": "That\u0027s what I meant. I realized that my comment could be read both ways (sorry it was not clear. I was just confirming my suspicion. )  :-).",
+      "parentUuid": "c953556c_a2ce830c",
+      "range": {
+        "startLine": 1457,
+        "startChar": 0,
+        "endLine": 1458,
+        "endChar": 0
+      },
+      "revId": "b7716df6db45adb00418d176c192a321542f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c48e040_4965e9bb",
         "filename": "src/js/intl.js",
         "patchSetId": 4
