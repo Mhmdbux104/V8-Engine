@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f346ae98_b57480c7",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-10T04:56:02Z",
+      "side": 1,
+      "message": "/* ecma402 #sec-intl.relativetimeformat.prototype.resolvedoptions */",
+      "revId": "c731cebf2fe2ed00cd619727ac793ed9a94f6879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a49b5e0a_3d233957",
         "filename": "test/intl/relative-time-format/resolved-options.js",
         "patchSetId": 20
