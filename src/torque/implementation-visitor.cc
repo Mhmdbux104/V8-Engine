@@ -164,6 +164,31 @@ void ImplementationVisitor::Visit(ModuleDeclaration* decl) {
   module_ = saved_module;
 }
 
+void ImplementationVisitor::Visit(ConstDeclaration* decl) {
+  Signature signature = MakeSignatureFromReturnType(decl->type);
+  std::string name = decl->name;
+
+  header_out() << "  ";
+  GenerateMacroConstantFunctionDeclaration(header_out(), "", name, signature,
+                                           {});
+  header_out() << ";" << std::endl;
+
+  GenerateMacroConstantFunctionDeclaration(
+      source_out(), GetDSLAssemblerName(CurrentModule()) + "::", name,
+      signature, {});
+  source_out() << " {" << std::endl;
+
+  DCHECK(!signature.return_type->IsVoidOrNever());
+
+  VisitResult expression_result = Visit(decl->expression);
+  VisitResult return_result =
+      GenerateImplicitConvert(signature.return_type, expression_result);
+
+  GenerateIndent();
+  source_out() << "return " << return_result.RValue() << ";" << std::endl;
+  source_out() << "}" << std::endl << std::endl;
+}
+
 void ImplementationVisitor::Visit(TorqueMacroDeclaration* decl,
                                   const Signature& sig, Statement* body) {
   Signature signature = MakeSignature(decl->signature.get());
@@ -521,6 +546,10 @@ VisitResult ImplementationVisitor::Visit(IdentifierExpression* expr) {
     return GetBuiltinCode(builtin);
   }
 
+  if (ModuleConstant::DynamicCast(declarations()->Lookup(name)) {
+    return GenerateCall(name, {});
+  }
+
   return GenerateFetchFromLocation(expr, GetLocationReference(expr));
 }
 
@@ -789,6 +818,10 @@ const Type* ImplementationVisitor::Visit(ReturnStatement* stmt) {
         source_out() << "Return(" << return_result.RValue() << ");"
                      << std::endl;
       }
+    } else if (current_callable->IsModuleConstant()) {
+      Variable* var =
+          Variable::cast(declarations()->LookupValue(kReturnValueVariable));
+      GenerateAssignToVariable(var, return_result);
     } else {
       UNREACHABLE();
     }
@@ -1030,26 +1063,33 @@ void ImplementationVisitor::GenerateIndent() {
 
 void ImplementationVisitor::GenerateMacroFunctionDeclaration(
     std::ostream& o, const std::string& macro_prefix, Macro* macro) {
+  GenerateMacroConstantFunctionDeclaration(o, macro_prefix, macro->name(),
+                                           macro->signature(),
+                                           macro->parameter_names());
+}
+
+void ImplementationVisitor::GenerateMacroConstantFunctionDeclaration(
+    std::ostream& o, const std::string& macro_prefix, const std::string& name,
+    const Signature& signature, const NameVector& parameter_names) {
   if (global_context_.verbose()) {
-    std::cout << "generating source for declaration " << *macro << ""
+    std::cout << "generating source for declaration " << name << ""
               << std::endl;
   }
 
   // Quite a hack here. Make sure that TNode is namespace qualified if the
-  // macro name is also qualified.
-  std::string return_type_name(
-      macro->signature().return_type->GetGeneratedTypeName());
+  // macro/constant name is also qualified.
+  std::string return_type_name(signature.return_type->GetGeneratedTypeName());
   if (macro_prefix != "" && (return_type_name.length() > 5) &&
       (return_type_name.substr(0, 5) == "TNode")) {
     o << "compiler::";
   }
   o << return_type_name;
-  o << " " << macro_prefix << macro->name() << "(";
+  o << " " << macro_prefix << name << "(";
 
-  DCHECK_EQ(macro->signature().types().size(), macro->parameter_names().size());
-  auto type_iterator = macro->signature().types().begin();
+  DCHECK_EQ(signature.types().size(), parameter_names.size());
+  auto type_iterator = signature.types().begin();
   bool first = true;
-  for (const std::string& name : macro->parameter_names()) {
+  for (const std::string& name : parameter_names) {
     if (!first) {
       o << ", ";
     }
@@ -1062,7 +1102,7 @@ void ImplementationVisitor::GenerateMacroFunctionDeclaration(
     first = false;
   }
 
-  for (const LabelDeclaration& label_info : macro->signature().labels) {
+  for (const LabelDeclaration& label_info : signature.labels) {
     Label* label = declarations()->LookupLabel(label_info.name);
     if (!first) {
       o << ", ";
@@ -1119,6 +1159,8 @@ Callable* ImplementationVisitor::LookupCall(const std::string& name,
     result = Builtin::cast(declarable);
   } else if (declarable->IsRuntimeFunction()) {
     result = RuntimeFunction::cast(declarable);
+  } else if (declarable->IsModuleConstant()) {
+    result = ModuleConstant::cast(declarable);
   } else if (declarable->IsMacroList()) {
     std::vector<Macro*> candidates;
     std::vector<Macro*> macros_with_same_name;
@@ -1498,6 +1540,8 @@ VisitResult ImplementationVisitor::GenerateCall(
     } else {
       source_out() << "CallRuntime(Runtime::k" << callable->name() << ", ";
     }
+  } else if (callable->IsModuleConstant()) {
+    source_out() << callable->name() << "(";
   } else {
     UNREACHABLE();
   }
