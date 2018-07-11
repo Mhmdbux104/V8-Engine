@@ -85,7 +85,7 @@ class DescriptorArray : public WeakFixedArray {
   inline void SetSortedKey(int pointer, int descriptor_number);
 
   // Accessor for complete descriptor.
-  inline void Get(int descriptor_number, Descriptor* desc);
+  inline void Get(Isolate* isolate, int descriptor_number, Descriptor* desc);
   inline void Set(int descriptor_number, Descriptor* desc);
   inline void Set(int descriptor_number, Name* key, MaybeObject* value,
                   PropertyDetails details);
@@ -109,11 +109,12 @@ class DescriptorArray : public WeakFixedArray {
       PropertyAttributes attributes, int slack = 0);
 
   // Sort the instance descriptors by the hash codes of their keys.
-  void Sort();
+  void Sort(Isolate* isolate);
 
   // Search the instance descriptors for given name.
-  V8_INLINE int Search(Name* name, int number_of_own_descriptors);
-  V8_INLINE int Search(Name* name, Map* map);
+  V8_INLINE int Search(Isolate* isolate, Name* name,
+                       int number_of_own_descriptors);
+  V8_INLINE int Search(Isolate* isolate, Name* name, Map* map);
 
   // As the above, but uses DescriptorLookupCache and updates it when
   // necessary.
