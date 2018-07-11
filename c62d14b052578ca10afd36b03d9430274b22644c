@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e40d3bb7_adf2b24f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:17:17Z",
+      "side": 1,
+      "message": "[Intl] Change PluralRules.prototype.resolvedOptions to return newly created array for pluralCategories",
+      "revId": "c62d14b052578ca10afd36b03d9430274b22644c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2eb00d8d_bf20a372",
         "filename": "src/js/intl.js",
         "patchSetId": 3
