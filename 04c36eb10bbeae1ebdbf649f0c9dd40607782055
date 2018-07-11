@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "288756ed_d83208e5",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-07-11T00:06:39Z",
+      "side": 1,
+      "message": "This is fake hash. This gsubtreed mirror still does not exit: https://crbug.com/862441.",
+      "range": {
+        "startLine": 55,
+        "startChar": 76,
+        "endLine": 55,
+        "endChar": 116
+      },
+      "revId": "04c36eb10bbeae1ebdbf649f0c9dd40607782055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19eb75a6_396ff340",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-07-11T00:06:39Z",
+      "side": 1,
+      "message": "This is a bad hack that hardcodes path to out dir. I\u0027d rather fix the d8 target above to add its outputs to data and therefore to the isolate file.",
+      "revId": "04c36eb10bbeae1ebdbf649f0c9dd40607782055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
