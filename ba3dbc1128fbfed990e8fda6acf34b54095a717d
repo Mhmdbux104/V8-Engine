@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c733338_dd53d6a0",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-11T07:08:46Z",
+      "side": 1,
+      "message": "I wonder if a high timeout has a negative effect on the draining routine, when the docker host wants to reboot?",
+      "range": {
+        "startLine": 1457,
+        "startChar": 30,
+        "endLine": 1457,
+        "endChar": 35
+      },
+      "revId": "ba3dbc1128fbfed990e8fda6acf34b54095a717d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
