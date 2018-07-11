@@ -22,6 +22,30 @@
       "revId": "ba3dbc1128fbfed990e8fda6acf34b54095a717d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "659df9ba_ca5a6b36",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-07-11T19:31:41Z",
+      "side": 1,
+      "message": "It will delay rebooting multibots, but there is a timeout for that as well, so multibot will simply kill the task after some time. See here: https://cs.chromium.org/chromium/infra/infra/services/swarm_docker/main_helpers.py?l\u003d30\u0026rcl\u003d54f489631b5337df4cb3f0a94f06a840b53db0ac. If this becomes an issue, we should consider having a dedicated bot for this builder.",
+      "parentUuid": "1c733338_dd53d6a0",
+      "range": {
+        "startLine": 1457,
+        "startChar": 30,
+        "endLine": 1457,
+        "endChar": 35
+      },
+      "revId": "ba3dbc1128fbfed990e8fda6acf34b54095a717d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
