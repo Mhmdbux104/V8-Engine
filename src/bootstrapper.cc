@@ -5455,7 +5455,7 @@ void Genesis::TransferNamedProperties(Handle<JSObject> from,
     for (int i = 0; i < key_indices->length(); i++) {
       int key_index = Smi::ToInt(key_indices->get(i));
       Object* raw_key = properties->KeyAt(key_index);
-      DCHECK(properties->IsKey(isolate(), raw_key));
+      DCHECK(properties->IsKey(ReadOnlyRoots(isolate()), raw_key));
       DCHECK(raw_key->IsName());
       // If the property is already there we skip it.
       Handle<Name> key(Name::cast(raw_key), isolate());

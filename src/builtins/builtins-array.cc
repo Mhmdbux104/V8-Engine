@@ -653,7 +653,7 @@ uint32_t EstimateElementCount(Isolate* isolate, Handle<JSArray> array) {
       int capacity = dictionary->Capacity();
       for (int i = 0; i < capacity; i++) {
         Object* key = dictionary->KeyAt(i);
-        if (dictionary->IsKey(isolate, key)) {
+        if (dictionary->IsKey(ReadOnlyRoots(isolate), key)) {
           element_count++;
         }
       }
@@ -720,7 +720,7 @@ void CollectElementIndices(Isolate* isolate, Handle<JSObject> object,
       uint32_t capacity = dict->Capacity();
       FOR_WITH_HANDLE_SCOPE(isolate, uint32_t, j = 0, j, j < capacity, j++, {
         Object* k = dict->KeyAt(j);
-        if (!dict->IsKey(isolate, k)) continue;
+        if (!dict->IsKey(ReadOnlyRoots(isolate), k)) continue;
         DCHECK(k->IsNumber());
         uint32_t index = static_cast<uint32_t>(k->Number());
         if (index < range) {
