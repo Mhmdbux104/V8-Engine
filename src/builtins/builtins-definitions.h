@@ -1330,6 +1330,10 @@ namespace internal {
   /* ecma402 #new proposal */                                          \
   /* ecma402 #sec-intl-list-format-constructor */                      \
   CPP(ListFormatConstructor)                                           \
+  /* ecma402 #sec-intl-list-format.prototype.format */                 \
+  CPP(ListFormatPrototypeFormat)                                       \
+  /* ecma402 #sec-intl-list-format.prototype.formattoparts */          \
+  CPP(ListFormatPrototypeFormatToParts)                                \
   /* ecma402 #sec-intl-locale-constructor */                           \
   CPP(LocaleConstructor)                                               \
   CPP(LocalePrototypeLanguage)                                         \
