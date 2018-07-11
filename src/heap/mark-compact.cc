@@ -2021,7 +2021,7 @@ void MarkCompactCollector::TrimDescriptorArray(Map* map,
     descriptors->SetNumberOfDescriptors(number_of_own_descriptors);
 
     TrimEnumCache(map, descriptors);
-    descriptors->Sort();
+    descriptors->Sort(isolate());
 
     if (FLAG_unbox_double_fields) {
       LayoutDescriptor* layout_descriptor = map->layout_descriptor();
