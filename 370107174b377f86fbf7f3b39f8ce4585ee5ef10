@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c6f056f_4b5f039d",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-07-11T19:35:06Z",
+      "side": 1,
+      "message": "How about \"ldb\"? In case we want to have \u0027windows/mac debug baseline\u0027 builders in the future, we\u0027ll then use wdb/mdb.",
+      "range": {
+        "startLine": 772,
+        "startChar": 17,
+        "endLine": 772,
+        "endChar": 19
+      },
+      "revId": "370107174b377f86fbf7f3b39f8ce4585ee5ef10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52b404a8_d2c337c0",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-07-11T19:35:06Z",
+      "side": 1,
+      "message": "ldi?",
+      "range": {
+        "startLine": 799,
+        "startChar": 17,
+        "endLine": 799,
+        "endChar": 19
+      },
+      "revId": "370107174b377f86fbf7f3b39f8ce4585ee5ef10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
