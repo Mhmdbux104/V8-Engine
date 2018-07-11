@@ -45,6 +45,30 @@
       "revId": "95e428301a5564dbb6fb272e89e3af8976275d80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7791046e_57f395b6",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 18133,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-07-11T16:29:33Z",
+      "side": 1,
+      "message": "That\u0027s true.\n\nI have a new CL that does that, but it makes this a little unwieldy, so I\u0027ll put this one on hold and commit that one first.",
+      "parentUuid": "6ef2f892_4f919875",
+      "range": {
+        "startLine": 18133,
+        "startChar": 45,
+        "endLine": 18133,
+        "endChar": 51
+      },
+      "revId": "95e428301a5564dbb6fb272e89e3af8976275d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
