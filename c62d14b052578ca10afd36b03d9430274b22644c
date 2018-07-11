@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2eb00d8d_bf20a372",
+        "filename": "src/js/intl.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:13:36Z",
+      "side": 1,
+      "message": "Why do we need this instead of using makeArray?",
+      "range": {
+        "startLine": 1215,
+        "startChar": 8,
+        "endLine": 1215,
+        "endChar": 18
+      },
+      "revId": "c62d14b052578ca10afd36b03d9430274b22644c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
