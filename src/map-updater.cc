@@ -590,7 +590,7 @@ Handle<DescriptorArray> MapUpdater::BuildDescriptorArray() {
     }
   }
 
-  new_descriptors->Sort();
+  new_descriptors->Sort(isolate_);
   return new_descriptors;
 }
 
