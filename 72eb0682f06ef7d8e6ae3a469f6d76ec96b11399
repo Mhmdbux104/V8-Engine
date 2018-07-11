@@ -1,0 +1,283 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "994f08fe_0e23ab2d",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:41:06Z",
+      "side": 1,
+      "message": "/* ecma402 #sec-Intl.RelativeTimeFormat.prototype.format */\n/* ecma402 #sec-Intl.RelativeTimeFormat.prototype.formatToParts */",
+      "revId": "72eb0682f06ef7d8e6ae3a469f6d76ec96b11399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c7e65d2_1d6a9303",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:41:06Z",
+      "side": 1,
+      "message": "Why do we need this change? AFAICT the returned JSObject isn\u0027t used anywhere.",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 6
+      },
+      "revId": "72eb0682f06ef7d8e6ae3a469f6d76ec96b11399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab3ae403_fb4d673d",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:41:06Z",
+      "side": 1,
+      "message": "This isn\u0027t needed",
+      "revId": "72eb0682f06ef7d8e6ae3a469f6d76ec96b11399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ec0ffcb_618a836a",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:41:06Z",
+      "side": 1,
+      "message": "This isn\u0027t needed",
+      "revId": "72eb0682f06ef7d8e6ae3a469f6d76ec96b11399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15f3c3d9_bd30e2a6",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:41:06Z",
+      "side": 1,
+      "message": "Is there a reason to not use Handles here?",
+      "range": {
+        "startLine": 598,
+        "startChar": 0,
+        "endLine": 598,
+        "endChar": 7
+      },
+      "revId": "72eb0682f06ef7d8e6ae3a469f6d76ec96b11399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80db70fa_5ca1230c",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:41:06Z",
+      "side": 1,
+      "message": "Do you think it\u0027d be more readable to convert unit to a const char* and do a strcmp? It will also avoid a bunch of allocations",
+      "revId": "72eb0682f06ef7d8e6ae3a469f6d76ec96b11399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a600fcc_422535c1",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:41:06Z",
+      "side": 1,
+      "message": "Please move these comments above the appropriate line that performs these actions.",
+      "revId": "72eb0682f06ef7d8e6ae3a469f6d76ec96b11399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e179a68_a7a072f7",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:41:06Z",
+      "side": 1,
+      "message": "What could cause this to happen?",
+      "revId": "72eb0682f06ef7d8e6ae3a469f6d76ec96b11399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b040da92_5e9988b7",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:41:06Z",
+      "side": 1,
+      "message": "Let\u0027s move this right after the ToNumber call to make it clear that this is safe.",
+      "revId": "72eb0682f06ef7d8e6ae3a469f6d76ec96b11399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbc786e4_d67f5f96",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:41:06Z",
+      "side": 1,
+      "message": "Looks like we\u0027ll have to check if it\u0027s finite as per the spec.\n\n  4. If isFinite(value) is false, then throw a RangeError exception.",
+      "range": {
+        "startLine": 732,
+        "startChar": 0,
+        "endLine": 732,
+        "endChar": 34
+      },
+      "revId": "72eb0682f06ef7d8e6ae3a469f6d76ec96b11399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7abe48a5_98029a5c",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:41:06Z",
+      "side": 1,
+      "message": "THROW_NEW_ERROR once we handlify the return value",
+      "range": {
+        "startLine": 736,
+        "startChar": 4,
+        "endLine": 736,
+        "endChar": 34
+      },
+      "revId": "72eb0682f06ef7d8e6ae3a469f6d76ec96b11399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0f0d31e_518c36fd",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:41:06Z",
+      "side": 1,
+      "message": "DCHECK_EQ(JSRelativeTimeFormat::Numeric::AUTO, format_holder-\u003enumeric())",
+      "revId": "72eb0682f06ef7d8e6ae3a469f6d76ec96b11399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aa50557_1e793737",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:41:06Z",
+      "side": 1,
+      "message": "Why do we not use the style() field when doing the formatting?",
+      "revId": "72eb0682f06ef7d8e6ae3a469f6d76ec96b11399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1cc0284_f7535d19",
+        "filename": "test/intl/relative-time-format/format-en.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:41:06Z",
+      "side": 1,
+      "message": "Is there a bug filed in ICU for this?",
+      "revId": "72eb0682f06ef7d8e6ae3a469f6d76ec96b11399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c87422b_1b2052d1",
+        "filename": "test/intl/relative-time-format/format-to-parts-en.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:41:06Z",
+      "side": 1,
+      "message": "nit: double comment\n\nhere and below",
+      "revId": "72eb0682f06ef7d8e6ae3a469f6d76ec96b11399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
