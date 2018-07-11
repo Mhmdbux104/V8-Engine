@@ -10196,6 +10196,15 @@ bool DescriptorArray::IsEqualUpTo(DescriptorArray* desc, int nof_descriptors) {
   return true;
 }
 
+bool DescriptorArray::HasAccessors() const {
+  for (int i = 0; i < number_of_descriptors(); i++) {
+    if (GetDetails(i).kind() == kAccessor) {
+      return true;
+    }
+  }
+  return false;
+}
+
 Handle<Map> Map::CopyReplaceDescriptor(Isolate* isolate, Handle<Map> map,
                                        Handle<DescriptorArray> descriptors,
                                        Descriptor* descriptor,

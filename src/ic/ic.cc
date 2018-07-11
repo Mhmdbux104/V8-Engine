@@ -8,6 +8,7 @@
 #include "src/api-arguments-inl.h"
 #include "src/api.h"
 #include "src/arguments.h"
+#include "src/ast/ast.h"
 #include "src/base/bits.h"
 #include "src/conversions.h"
 #include "src/execution.h"
@@ -2450,6 +2451,204 @@ RUNTIME_FUNCTION(Runtime_ElementsTransitionAndStoreIC_Miss) {
   }
 }
 
+static Handle<JSObject> CreateObjectForClone(Isolate* isolate,
+                                             Handle<HeapObject> source,
+                                             int flags,
+                                             FeedbackNexus* nexus = nullptr,
+                                             bool* is_fast = nullptr) {
+  DCHECK((nexus == nullptr) || IsCloneObjectKind(nexus->kind()));
+
+  InlineCacheState state = nexus ? nexus->ic_state() : MEGAMORPHIC;
+
+  Handle<Map> source_map(source->map(), isolate);
+  Handle<Map> result_map;
+
+  switch (state) {
+  fast_map_case:
+  case MONOMORPHIC:
+  case UNINITIALIZED: {
+    ElementsKind elements_kind = source_map->elements_kind();
+    if (!source->IsNullOrUndefined() &&
+        (!source_map->OnlyHasSimpleProperties() ||
+         !IsFastElementsKind(elements_kind) ||
+         IsDoubleElementsKind(elements_kind) ||
+         source_map->instance_descriptors()->HasAccessors())) {
+      goto slow_map_case;
+    }
+
+    int inobject_properties = source_map->GetInObjectProperties();
+    int instance_size =
+        JSObject::kHeaderSize + kPointerSize * inobject_properties;
+    DCHECK(instance_size <= JSObject::kMaxInstanceSize);
+    result_map = isolate->factory()->NewMap(
+        JS_OBJECT_TYPE, instance_size, HOLEY_ELEMENTS, inobject_properties);
+
+    // Update layout of the new Map
+    Handle<DescriptorArray> source_descriptors(
+        source_map->instance_descriptors(), isolate);
+    int size = source_descriptors->number_of_descriptors();
+    int slack = source_descriptors->NumberOfSlackDescriptors();
+    Handle<DescriptorArray> descriptors =
+        DescriptorArray::CopyUpToAddAttributes(isolate, source_descriptors,
+                                               size, NONE, slack);
+    Handle<LayoutDescriptor> layout =
+        LayoutDescriptor::New(result_map, descriptors, size);
+    result_map->InitializeDescriptors(*descriptors, *layout);
+    if (is_fast) {
+      *is_fast = true;
+    }
+    break;
+  }
+
+  case MEGAMORPHIC:
+    goto slow_map_case;
+    case POLYMORPHIC: {
+      WeakFixedArray* array =
+          WeakFixedArray::cast(nexus->GetFeedback()->ToStrongHeapObject());
+      if (array->length() == 2 * IC::kMaxPolymorphicMapCount) {
+        for (int i = 0; i < array->length(); i += 2) {
+          if (array->Get(i)->IsClearedWeakHeapObject()) {
+            goto fast_map_case;
+          }
+        }
+      }
+    }
+    slow_map_case : {
+      Handle<JSFunction> ctor(isolate->native_context()->object_function(),
+                              isolate);
+      JSFunction::EnsureHasInitialMap(ctor);
+      result_map = handle(ctor->initial_map(), isolate);
+      break;
+    }
+
+    default:
+      UNREACHABLE();
+  }
+
+  Handle<JSObject> new_object =
+      isolate->factory()->NewJSObjectFromMap(result_map);
+  if (flags & ObjectLiteral::kHasNullPrototype) {
+    result_map = Map::Copy(isolate, handle(new_object->map(), isolate),
+                           "ObjectWithNullProto");
+    Map::SetPrototype(isolate, result_map, isolate->factory()->null_value());
+    JSObject::MigrateToMap(new_object, result_map);
+  }
+
+  return new_object;
+}
+
+RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(4, args.length());
+  Handle<HeapObject> source = args.at<HeapObject>(0);
+  int flags = args.smi_at(1);
+  FeedbackSlot slot = FeedbackVector::ToSlot(args.smi_at(2));
+  Handle<FeedbackVector> vector = args.at<FeedbackVector>(3);
+
+  FeedbackNexus nexus(vector, slot);
+
+  bool can_take_fast_path = false;
+  Handle<JSObject> new_object =
+      CreateObjectForClone(isolate, source, flags, &nexus, &can_take_fast_path);
+  Handle<Map> result_map(new_object->map(), isolate);
+  if (source->IsJSReceiver()) {
+    MAYBE_RETURN(JSReceiver::SetOrCopyDataProperties(isolate, new_object,
+                                                     source, nullptr, false),
+                 ReadOnlyRoots(isolate).exception());
+  }
+
+  if (!can_take_fast_path) {
+    // If we see an object where the fast case can't be taken, switch to always
+    // take the slow case.
+    MaybeObject* sentinel =
+        MaybeObject::FromObject(*FeedbackVector::MegamorphicSentinel(isolate));
+    nexus.SetFeedback(sentinel, SKIP_WRITE_BARRIER);
+    nexus.SetFeedbackExtra(HeapObjectReference::ClearedValue());
+    return *new_object;
+  }
+
+  // Update IC state:
+  DCHECK(*result_map == new_object->map());
+  Handle<Map> source_map(source->map(), isolate);
+
+  static int kEntrySize = 2;
+  switch (nexus.ic_state()) {
+    case UNINITIALIZED:
+      // Cache the first map seen which meets the fast case requirements
+      nexus.SetFeedback(HeapObjectReference::Weak(*source_map));
+      nexus.SetFeedbackExtra(*result_map);
+      break;
+    case MONOMORPHIC:
+      if (nexus.GetFeedback()->IsClearedWeakHeapObject()) {
+        // Remain in MONOMORPHIC state if previous feedback has been collected.
+        nexus.SetFeedback(HeapObjectReference::Weak(*source_map));
+        nexus.SetFeedbackExtra(*result_map);
+        break;
+      }
+
+      if (*source_map != nexus.GetFeedback()->ToStrongHeapObject()) {
+        // Transition to polymorphic
+        auto array = nexus.EnsureArrayOfSize(kEntrySize);
+        array->Set(0, HeapObjectReference::Weak(*source_map));
+        array->Set(1, MaybeObject::FromObject(*result_map));
+        nexus.SetFeedbackExtra(HeapObjectReference::ClearedValue());
+      }
+      break;
+    case POLYMORPHIC: {
+      Handle<WeakFixedArray> array(
+          WeakFixedArray::cast(nexus.GetFeedback()->ToStrongHeapObject()),
+          isolate);
+      int i = 0;
+      for (; i < array->length(); i += kEntrySize) {
+        if (array->Get(i)->IsClearedWeakHeapObject() ||
+            array->Get(i)->ToStrongHeapObject() == *source_map) {
+          break;
+        }
+      }
+
+      if (i >= array->length()) {
+        if (i == IC::kMaxPolymorphicMapCount * kEntrySize) {
+          // Transition to MEGAMORPHIC
+          MaybeObject* sentinel = MaybeObject::FromObject(
+              *FeedbackVector::MegamorphicSentinel(isolate));
+          nexus.SetFeedback(sentinel, SKIP_WRITE_BARRIER);
+          nexus.SetFeedbackExtra(HeapObjectReference::ClearedValue());
+          break;
+        }
+
+        // Grow polymorphic feedback array
+        nexus.SetFeedback(HeapObjectReference::ClearedValue());
+        auto new_array = nexus.EnsureArrayOfSize(array->length() + kEntrySize);
+        memcpy(new_array->data_start(), array->data_start(),
+               array->length() * kPointerSize);
+        array = new_array;
+      }
+
+      array->Set(i, HeapObjectReference::Weak(*source_map));
+      array->Set(i, MaybeObject::FromObject(*result_map));
+      break;
+    }
+
+    default:
+      UNREACHABLE();
+  }
+
+  return *new_object;
+}
+
+RUNTIME_FUNCTION(Runtime_CloneObjectIC_Slow) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  Handle<JSReceiver> source = args.at<JSReceiver>(0);
+  int flags = args.smi_at(1);
+  Handle<JSObject> new_object = CreateObjectForClone(isolate, source, flags);
+  if (source->IsJSReceiver()) {
+    MAYBE_RETURN(JSReceiver::SetOrCopyDataProperties(isolate, new_object,
+                                                     source, nullptr, false),
+                 ReadOnlyRoots(isolate).exception());
+  }
+  return *new_object;
+}
 
 RUNTIME_FUNCTION(Runtime_StoreCallbackProperty) {
   Handle<JSObject> receiver = args.at<JSObject>(0);

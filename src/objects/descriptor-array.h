@@ -76,7 +76,7 @@ class DescriptorArray : public WeakFixedArray {
   static inline int GetValueOffset(int descriptor_number);
   inline MaybeObject** GetDescriptorStartSlot(int descriptor_number);
   inline MaybeObject** GetDescriptorEndSlot(int descriptor_number);
-  inline PropertyDetails GetDetails(int descriptor_number);
+  inline PropertyDetails GetDetails(int descriptor_number) const;
   inline int GetFieldIndex(int descriptor_number);
   inline FieldType* GetFieldType(int descriptor_number);
 
@@ -120,6 +120,8 @@ class DescriptorArray : public WeakFixedArray {
   V8_INLINE int SearchWithCache(Isolate* isolate, Name* name, Map* map);
 
   bool IsEqualUpTo(DescriptorArray* desc, int nof_descriptors);
+
+  bool HasAccessors() const;
 
   // Allocates a DescriptorArray, but returns the singleton
   // empty descriptor array object if number_of_descriptors is 0.

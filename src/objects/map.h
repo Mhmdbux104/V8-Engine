@@ -867,6 +867,8 @@ class Map : public HeapObject {
       InstanceType instance_type);
   inline bool CanHaveFastTransitionableElementsKind() const;
 
+  static Handle<Map> GetCloneObjectMap(Isolate* isolate, Handle<Map> map);
+
  private:
   // This byte encodes either the instance size without the in-object slack or
   // the slack size in properties backing store.
