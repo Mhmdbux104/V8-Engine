@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d776be1b_8a388d47",
+        "filename": "tools/turbolizer/package-lock.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-11T06:39:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b2a49edd_039fe986",
+      "revId": "77d9455b468abc4068eeb59cfab5f530f341aa45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2bef88e_f98d6df6",
         "filename": "tools/turbolizer/src/graph-view.ts",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a583169d_5ce692ef",
+        "filename": "tools/turbolizer/src/graph-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-11T06:39:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2bef88e_f98d6df6",
+      "revId": "77d9455b468abc4068eeb59cfab5f530f341aa45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1f27157_c82c7aa2",
         "filename": "tools/turbolizer/tsconfig.json",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2018-07-10T16:45:51Z",
       "side": 1,
       "message": "I\u0027m curious: why is this false now?",
+      "revId": "77d9455b468abc4068eeb59cfab5f530f341aa45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db49b3c1_c3d07ffd",
+        "filename": "tools/turbolizer/tsconfig.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-11T06:39:09Z",
+      "side": 1,
+      "message": "Because we don\u0027t have any .js input files anymore. This could have already been changed in a previous CL.",
+      "parentUuid": "b1f27157_c82c7aa2",
       "revId": "77d9455b468abc4068eeb59cfab5f530f341aa45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
