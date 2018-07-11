@@ -45,6 +45,7 @@ group("v8_perf") {
   data_deps = [
     "cctest:cctest",
     "..:d8",
+    "../build/android:test_runner_py",
   ]
 
   data = [
@@ -54,6 +55,10 @@ group("v8_perf") {
     "../tools/testrunner/local/command.py",
     "../tools/testrunner/local/utils.py",
     "../tools/testrunner/objects/output.py",
+    # This is used by run_perf.py, but not included by test_runner_py above.
+    "../third_party/catapult/devil/devil/android/perf/",
+    # This is not added despite d8 data_dep above :-/.
+    "../out/Release/d8",
     # This is often used to trigger performance bots. We include it in the
     # isolate to not get these builds deduped.
     "../tools/whitespace.txt",
