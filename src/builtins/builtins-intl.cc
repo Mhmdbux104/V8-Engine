@@ -762,5 +762,177 @@ BUILTIN(LocalePrototypeToString) {
   return locale_holder->locale();
 }
 
+// TODO(bstell): move this to intl-objects.cc
+Handle<FixedArray> lookupSupportedLocalesOf(
+    Isolate* isolate, Handle<FixedArray> requestedLocales,
+    std::set<std::string> availableLocales) {
+  Factory* factory = isolate->factory();
+
+  uint32_t length = requestedLocales->length();
+  Handle<FixedArray> subset = factory->NewFixedArray(length);
+
+  int supportedLocalesSeen = 0;
+  for (uint32_t i = 0; i < length; i++) {
+    Handle<Object> locale = Handle<Object>(requestedLocales->get(i), isolate);
+    if (!locale->IsString()) {
+      continue;
+    }
+
+    Handle<String> element_string;
+    MaybeHandle<String> maybe_element_string =
+        Object::ToString(isolate, locale);
+    if (!maybe_element_string.ToHandle(&element_string)) {
+      // do I need to worry about not being unable to get the string?
+      continue;
+    }
+    Handle<String> aLocale = element_string;
+
+    // Remove -u- extension.
+    Handle<String> extensionTagSeparator =
+        factory->NewStringFromStaticChars("-u-");
+    int extensionPos =
+        Smi::ToInt(String::LastIndexOf(isolate, aLocale, extensionTagSeparator,
+                                       isolate->factory()->undefined_value()));
+    if (extensionPos != -1) {
+      aLocale = factory->NewProperSubString(aLocale, 0, extensionPos);
+    }
+
+    Handle<String> subTagSeparator = factory->NewStringFromStaticChars("-");
+    do {
+      // Check for a match.
+      Handle<Object> localeMatch;
+      std::string this_locale(aLocale->ToCString().get());
+      size_t match_count = availableLocales.count(this_locale);
+      if (match_count) {
+        subset->set(supportedLocalesSeen, *element_string);
+        supportedLocalesSeen++;
+        break;
+      }
+
+      // Truncate locale if possible, if not break.
+      int lastPos = Smi::ToInt(
+          String::LastIndexOf(isolate, aLocale, subTagSeparator,
+                              isolate->factory()->undefined_value()));
+      if (lastPos == -1) {
+        break;
+      }
+      aLocale = factory->NewProperSubString(aLocale, 0, lastPos);
+    } while (true);
+  }
+  subset = FixedArray::ShrinkOrEmpty(isolate, subset, supportedLocalesSeen);
+  return subset;
+}
+
+Handle<FixedArray> bestFitSupportedLocalesOf(
+    Isolate* isolate, Handle<FixedArray> requestedLocales,
+    std::set<std::string> availableLocales) {
+  // The followng TODO is copied from the Javascript version of this code.
+  // TODO(cira): implement better best fit algorithm.
+  return lookupSupportedLocalesOf(isolate, requestedLocales, availableLocales);
+}
+
+BUILTIN(CollatorSupportedLocalesOf) {
+  // const char* const method = "Intl.Collator.supportedLocalesOf";
+  HandleScope handle_scope(isolate);
+  // CHECK_RECEIVER(JSObject, supportedLocales, method);
+  Factory* factory = isolate->factory();
+
+  // TODO(bstell) refactor this to src/objects/intl-objects.cc
+  // Shouldn't this be: 9.2.1 CanonicalizeLocaleList (locales)
+  // Convert the input to an array.
+  Handle<Object> locales = args.atOrUndefined(isolate, 1);
+  Handle<OrderedHashSet> requestedLocalesHashSet = factory->NewOrderedHashSet();
+  if (locales->IsNullOrUndefined(isolate)) {
+    return *Handle<JSArray>::cast(factory->NewJSArray(0));
+  }
+  if (locales->IsString()) {
+    Handle<String> locale;
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, locale,
+                                       Object::ToString(isolate, locales));
+    requestedLocalesHashSet =
+        OrderedHashSet::Add(isolate, requestedLocalesHashSet, locale);
+  } else {
+    Handle<Object> O;
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, O,
+                                       Object::ToObject(isolate, locales));
+    Handle<JSObject> locales_obj = Handle<JSObject>::cast(O);
+    Handle<Object> len_;
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, len_,
+        Object::GetProperty(locales_obj, factory->length_string()));
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, len_,
+                                       Object::ToLength(isolate, len_));
+    int64_t len = static_cast<int64_t>(len_->Number());
+    DCHECK_EQ(len, len_->Number());
+
+    FixedArray* requested_locales_in =
+        FixedArray::cast(locales_obj->elements());
+    uint32_t maxLength = requested_locales_in->length();
+    for (uint32_t i = 0; i < maxLength; i++) {
+      Handle<Object> locale;
+      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+          isolate, locale, Object::GetElement(isolate, locales_obj, i));
+      if (!locale->IsJSReceiver() && !locale->IsString()) {
+        THROW_NEW_ERROR_RETURN_FAILURE(
+            // KLocaleBadParameters DOES NOT SEEM QUITE RIGHT.
+            isolate, NewTypeError(MessageTemplate::kLocaleBadParameters));
+        //  KLanguageID DOES NOT SEEM QUITE RIGHT.
+        //  isolate, NewTypeError(MessageTemplate::KLanguageID));
+      }
+      Handle<String> locale_str;
+      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, locale_str,
+                                         Object::ToString(isolate, locale));
+      // BEFORE CHECKIN TODO(bstell): canonicalize localelist
+      requestedLocalesHashSet =
+          OrderedHashSet::Add(isolate, requestedLocalesHashSet, locale_str);
+    }
+  }
+  Handle<FixedArray> requestedLocales = OrderedHashSet::ConvertToKeysArray(
+      isolate, requestedLocalesHashSet, GetKeysConversion::kConvertToString);
+
+  // Handle the localeMatcher option.
+  bool useBestFit = true;
+  // TODO(bstell): refactor this to make it reusable.
+  Handle<Object> options = args.atOrUndefined(isolate, 2);
+  if (!options->IsUndefined(isolate)) {
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, options,
+                                       Object::ToObject(isolate, options));
+    Handle<String> matcher_name =
+        factory->NewStringFromStaticChars("localeMatcher");
+    Handle<Object> matcher_obj;
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, matcher_obj, Object::GetProperty(options, matcher_name));
+    if (!matcher_obj->IsUndefined(isolate)) {
+      Handle<String> matcher;
+      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+          isolate, matcher, Object::ToString(isolate, matcher_obj));
+      Handle<String> best_fit = factory->NewStringFromStaticChars("best fit");
+      Handle<String> lookup = factory->NewStringFromStaticChars("lookup");
+      if (matcher->Equals(*best_fit)) {
+        useBestFit = true;
+      } else if (matcher->Equals(*lookup)) {
+        useBestFit = false;
+      } else {
+        THROW_NEW_ERROR_RETURN_FAILURE(
+            isolate, NewRangeError(MessageTemplate::kLocaleMatcher, matcher));
+      }
+    }
+  }
+
+  std::set<std::string> availableLocales =
+      Intl::GetAvailableLocales(IcuService::kCollator);
+  Handle<FixedArray> supportedLocales;
+  if (useBestFit) {
+    supportedLocales =
+        bestFitSupportedLocalesOf(isolate, requestedLocales, availableLocales);
+  } else {
+    supportedLocales =
+        lookupSupportedLocalesOf(isolate, requestedLocales, availableLocales);
+  }
+  Handle<JSArray> result =
+      isolate->factory()->NewJSArrayWithElements(supportedLocales);
+  return *result;
+}
+
 }  // namespace internal
 }  // namespace v8
