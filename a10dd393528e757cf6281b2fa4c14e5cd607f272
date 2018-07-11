@@ -140,6 +140,30 @@
       "revId": "a10dd393528e757cf6281b2fa4c14e5cd607f272",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c914414_6543fe04",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-07-11T07:24:23Z",
+      "side": 1,
+      "message": "You will set the isolate below if you pass in a non-null tracer.",
+      "parentUuid": "15b8997c_848d5704",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "a10dd393528e757cf6281b2fa4c14e5cd607f272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
