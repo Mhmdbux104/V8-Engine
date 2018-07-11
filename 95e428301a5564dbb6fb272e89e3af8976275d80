@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfdc29d3_003eaec1",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 10697,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-11T13:42:47Z",
+      "side": 1,
+      "message": "Note: this method only needs an isolate for printing, which we can get rid of -- but we can clean that up later, so don\u0027t worry about undoing it here.",
+      "range": {
+        "startLine": 10697,
+        "startChar": 30,
+        "endLine": 10697,
+        "endChar": 37
+      },
+      "revId": "95e428301a5564dbb6fb272e89e3af8976275d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ef2f892_4f919875",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 18133,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-11T13:42:47Z",
+      "side": 1,
+      "message": "does lookup only need Isolate for IsKey + recursion? Because if yes, I believe IsKey only needs RORoots.",
+      "range": {
+        "startLine": 18133,
+        "startChar": 45,
+        "endLine": 18133,
+        "endChar": 51
+      },
+      "revId": "95e428301a5564dbb6fb272e89e3af8976275d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
