@@ -125,8 +125,8 @@ void Module::CreateIndirectExport(Isolate* isolate, Handle<Module> module,
                                   Handle<String> name,
                                   Handle<ModuleInfoEntry> entry) {
   Handle<ObjectHashTable> exports(module->exports(), isolate);
-  DCHECK(exports->Lookup(name)->IsTheHole(isolate));
-  exports = ObjectHashTable::Put(exports, name, entry);
+  DCHECK(exports->Lookup(isolate, name)->IsTheHole(isolate));
+  exports = ObjectHashTable::Put(isolate, exports, name, entry);
   module->set_exports(*exports);
 }
 
@@ -140,8 +140,8 @@ void Module::CreateExport(Isolate* isolate, Handle<Module> module,
   Handle<ObjectHashTable> exports(module->exports(), isolate);
   for (int i = 0, n = names->length(); i < n; ++i) {
     Handle<String> name(String::cast(names->get(i)), isolate);
-    DCHECK(exports->Lookup(name)->IsTheHole(isolate));
-    exports = ObjectHashTable::Put(exports, name, cell);
+    DCHECK(exports->Lookup(isolate, name)->IsTheHole(isolate));
+    exports = ObjectHashTable::Put(isolate, exports, name, cell);
   }
   module->set_exports(*exports);
 }
@@ -319,7 +319,8 @@ MaybeHandle<Cell> Module::ResolveExport(Isolate* isolate, Handle<Module> module,
                                         Module::ResolveSet* resolve_set) {
   DCHECK_GE(module->status(), kPreInstantiating);
   DCHECK_NE(module->status(), kEvaluating);
-  Handle<Object> object(module->exports()->Lookup(export_name), isolate);
+  Handle<Object> object(module->exports()->Lookup(isolate, export_name),
+                        isolate);
   if (object->IsCell()) {
     // Already resolved (e.g. because it's a local export).
     return Handle<Cell>::cast(object);
@@ -367,9 +368,9 @@ MaybeHandle<Cell> Module::ResolveExport(Isolate* isolate, Handle<Module> module,
     // The export table may have changed but the entry in question should be
     // unchanged.
     Handle<ObjectHashTable> exports(module->exports(), isolate);
-    DCHECK(exports->Lookup(export_name)->IsModuleInfoEntry());
+    DCHECK(exports->Lookup(isolate, export_name)->IsModuleInfoEntry());
 
-    exports = ObjectHashTable::Put(exports, export_name, cell);
+    exports = ObjectHashTable::Put(isolate, exports, export_name, cell);
     module->set_exports(*exports);
     return cell;
   }
@@ -419,8 +420,9 @@ MaybeHandle<Cell> Module::ResolveExportUsingStarExports(
     if (!unique_cell.is_null()) {
       // Found a unique star export for this name.
       Handle<ObjectHashTable> exports(module->exports(), isolate);
-      DCHECK(exports->Lookup(export_name)->IsTheHole(isolate));
-      exports = ObjectHashTable::Put(exports, export_name, unique_cell);
+      DCHECK(exports->Lookup(isolate, export_name)->IsTheHole(isolate));
+      exports =
+          ObjectHashTable::Put(isolate, exports, export_name, unique_cell);
       module->set_exports(*exports);
       return unique_cell;
     }
@@ -806,7 +808,7 @@ void FetchStarExports(Isolate* isolate, Handle<Module> module, Zone* zone,
       Handle<String> name(String::cast(key), isolate);
 
       if (name->Equals(ReadOnlyRoots(isolate).default_string())) continue;
-      if (!exports->Lookup(name)->IsTheHole(isolate)) continue;
+      if (!exports->Lookup(isolate, name)->IsTheHole(isolate)) continue;
 
       Handle<Cell> cell(Cell::cast(requested_exports->ValueAt(i)), isolate);
       auto insert_result = more_exports.insert(std::make_pair(name, cell));
@@ -830,7 +832,7 @@ void FetchStarExports(Isolate* isolate, Handle<Module> module, Zone* zone,
     if (elem.second->IsUndefined(isolate)) continue;  // Ambiguous export.
     DCHECK(!elem.first->Equals(ReadOnlyRoots(isolate).default_string()));
     DCHECK(elem.second->IsCell());
-    exports = ObjectHashTable::Put(exports, elem.first, elem.second);
+    exports = ObjectHashTable::Put(isolate, exports, elem.first, elem.second);
   }
   module->set_exports(*exports);
 }
@@ -903,7 +905,7 @@ Handle<JSModuleNamespace> Module::GetModuleNamespace(Isolate* isolate,
 
 MaybeHandle<Object> JSModuleNamespace::GetExport(Isolate* isolate,
                                                  Handle<String> name) {
-  Handle<Object> object(module()->exports()->Lookup(name), isolate);
+  Handle<Object> object(module()->exports()->Lookup(isolate, name), isolate);
   if (object->IsTheHole(isolate)) {
     return isolate->factory()->undefined_value();
   }
@@ -925,7 +927,8 @@ Maybe<PropertyAttributes> JSModuleNamespace::GetPropertyAttributes(
 
   Isolate* isolate = it->isolate();
 
-  Handle<Object> lookup(object->module()->exports()->Lookup(name), isolate);
+  Handle<Object> lookup(object->module()->exports()->Lookup(isolate, name),
+                        isolate);
   if (lookup->IsTheHole(isolate)) {
     return Just(ABSENT);
   }

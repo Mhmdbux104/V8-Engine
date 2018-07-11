@@ -803,17 +803,15 @@ MaybeHandle<Object> Object::ToPrimitive(Handle<Object> input,
 }
 
 // static
-MaybeHandle<Object> Object::ToNumber(Handle<Object> input) {
+MaybeHandle<Object> Object::ToNumber(Isolate* isolate, Handle<Object> input) {
   if (input->IsNumber()) return input;  // Shortcut.
-  return ConvertToNumberOrNumeric(HeapObject::cast(*input)->GetIsolate(), input,
-                                  Conversion::kToNumber);
+  return ConvertToNumberOrNumeric(isolate, input, Conversion::kToNumber);
 }
 
 // static
-MaybeHandle<Object> Object::ToNumeric(Handle<Object> input) {
+MaybeHandle<Object> Object::ToNumeric(Isolate* isolate, Handle<Object> input) {
   if (input->IsNumber() || input->IsBigInt()) return input;  // Shortcut.
-  return ConvertToNumberOrNumeric(HeapObject::cast(*input)->GetIsolate(), input,
-                                  Conversion::kToNumeric);
+  return ConvertToNumberOrNumeric(isolate, input, Conversion::kToNumeric);
 }
 
 // static
@@ -1990,18 +1988,18 @@ int Search(Isolate* isolate, T* array, Name* name, int valid_entries,
                                    out_insertion_index);
 }
 
-
-int DescriptorArray::Search(Name* name, int valid_descriptors) {
+int DescriptorArray::Search(Isolate* isolate, Name* name,
+                            int valid_descriptors) {
   DCHECK(name->IsUniqueName());
-  return internal::Search<VALID_ENTRIES>(GetIsolate(), this, name,
-                                         valid_descriptors, nullptr);
+  return internal::Search<VALID_ENTRIES>(isolate, this, name, valid_descriptors,
+                                         nullptr);
 }
 
-int DescriptorArray::Search(Name* name, Map* map) {
+int DescriptorArray::Search(Isolate* isolate, Name* name, Map* map) {
   DCHECK(name->IsUniqueName());
   int number_of_own_descriptors = map->NumberOfOwnDescriptors();
   if (number_of_own_descriptors == 0) return kNotFound;
-  return Search(name, number_of_own_descriptors);
+  return Search(isolate, name, number_of_own_descriptors);
 }
 
 int DescriptorArray::SearchWithCache(Isolate* isolate, Name* name, Map* map) {
@@ -2013,7 +2011,7 @@ int DescriptorArray::SearchWithCache(Isolate* isolate, Name* name, Map* map) {
   int number = cache->Lookup(map, name);
 
   if (number == DescriptorLookupCache::kAbsent) {
-    number = Search(name, number_of_own_descriptors);
+    number = Search(isolate, name, number_of_own_descriptors);
     cache->Update(map, name, number);
   }
 
@@ -2101,9 +2099,10 @@ FieldType* DescriptorArray::GetFieldType(int descriptor_number) {
   return Map::UnwrapFieldType(wrapped_type);
 }
 
-void DescriptorArray::Get(int descriptor_number, Descriptor* desc) {
-  desc->Init(handle(GetKey(descriptor_number), GetIsolate()),
-             MaybeObjectHandle(GetStrongValue(descriptor_number), GetIsolate()),
+void DescriptorArray::Get(Isolate* isolate, int descriptor_number,
+                          Descriptor* desc) {
+  desc->Init(handle(GetKey(descriptor_number), isolate),
+             MaybeObjectHandle(GetStrongValue(descriptor_number), isolate),
              GetDetails(descriptor_number));
 }
 
@@ -2953,20 +2952,20 @@ Maybe<bool> Object::LessThanOrEqual(Isolate* isolate, Handle<Object> x,
   return Nothing<bool>();
 }
 
-MaybeHandle<Object> Object::GetPropertyOrElement(Handle<Object> object,
+MaybeHandle<Object> Object::GetPropertyOrElement(Isolate* isolate,
+                                                 Handle<Object> object,
                                                  Handle<Name> name) {
-  LookupIterator it =
-      LookupIterator::PropertyOrElement(name->GetIsolate(), object, name);
+  LookupIterator it = LookupIterator::PropertyOrElement(isolate, object, name);
   return GetProperty(&it);
 }
 
-MaybeHandle<Object> Object::SetPropertyOrElement(Handle<Object> object,
+MaybeHandle<Object> Object::SetPropertyOrElement(Isolate* isolate,
+                                                 Handle<Object> object,
                                                  Handle<Name> name,
                                                  Handle<Object> value,
                                                  LanguageMode language_mode,
                                                  StoreFromKeyed store_mode) {
-  LookupIterator it =
-      LookupIterator::PropertyOrElement(name->GetIsolate(), object, name);
+  LookupIterator it = LookupIterator::PropertyOrElement(isolate, object, name);
   MAYBE_RETURN_NULL(SetProperty(&it, value, language_mode, store_mode));
   return value;
 }
