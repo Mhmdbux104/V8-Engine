@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "376fb19e_37722bbf",
+        "filename": "src/js/array.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:32:44Z",
+      "side": 1,
+      "message": "Isn\u0027t this mostly repeating Join()? Would it be better to pass locales and options to Join and plumb it all the way to ConvertToString?",
+      "revId": "d97878220a084b3879039f6b9475d12a81e7cf59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80217009_1029f720",
+        "filename": "src/js/array.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:32:44Z",
+      "side": 1,
+      "message": "this is the length argument passed to the function",
+      "revId": "d97878220a084b3879039f6b9475d12a81e7cf59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69f2abcb_91778b68",
+        "filename": "src/js/array.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:32:44Z",
+      "side": 1,
+      "message": "This isn\u0027t spec compliant. You\u0027ll have to store the array[i] in a variable and use it here and below. \n\nThe spec only does a single Get(array, ToString(k)).",
+      "revId": "d97878220a084b3879039f6b9475d12a81e7cf59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9f1fe93_227b1f70",
+        "filename": "src/js/array.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-11T05:32:44Z",
+      "side": 1,
+      "message": "Why are we changing the separator from \u0027,\u0027 to \u0027\u0027?",
+      "range": {
+        "startLine": 361,
+        "startChar": 19,
+        "endLine": 361,
+        "endChar": 22
+      },
+      "revId": "d97878220a084b3879039f6b9475d12a81e7cf59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
