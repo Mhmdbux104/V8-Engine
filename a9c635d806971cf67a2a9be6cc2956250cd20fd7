@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfbfd0c0_f4e88118",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-07-12T11:40:56Z",
+      "side": 1,
+      "message": "I think it would be better to completely ignore the {mode} parameter in case {FLAG_wasm_tier_mask_for_testing} is set.\nif (V8_UNLIKELY(FLAG_wasm_tier_mask_for_testing)) {\n  if (index\u003c ...) { ... } else {\n    mode \u003d CompilationMode::kLiftoff;\n  } \n}",
+      "revId": "a9c635d806971cf67a2a9be6cc2956250cd20fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
