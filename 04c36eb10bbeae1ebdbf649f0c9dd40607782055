@@ -57,6 +57,24 @@
       "revId": "04c36eb10bbeae1ebdbf649f0c9dd40607782055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3db0ba78_1d64f87e",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-07-12T14:27:25Z",
+      "side": 1,
+      "message": "Looks like the bot uses \"release_arm\" config when calling mb.py [3], but this fails with is_aix [4] not being defined on my local machine. Interestingly, Chromium version of third_party/antlr4/BUILD.gn does not have this condition [5]. Not sure why it works on the bot.\n\nI\u0027ve tried using \"release_android_arm\", but it also doesn\u0027t add out/Release/d8 into perf.isolate.\n\n[3]: https://cs.chromium.org/chromium/src/v8/infra/mb/mb_config.pyl?l\u003d145\u0026rcl\u003d8b17db68f75a95d69debfa85b70aea3ec0766aaf\n[4]: https://chromium.googlesource.com/v8/v8/+/50ae8de9d2d113abd964f7922a69a79a543833e3/third_party/antlr4/BUILD.gn#12\n[5]: https://cs.chromium.org/chromium/src/v8/third_party/antlr4/BUILD.gn",
+      "parentUuid": "2024b394_7b0200c8",
+      "revId": "04c36eb10bbeae1ebdbf649f0c9dd40607782055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
