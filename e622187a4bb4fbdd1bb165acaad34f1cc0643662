@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54b9c7e0_a3841081",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-12T08:27:46Z",
+      "side": 1,
+      "message": "let\u0027s make this a bit more explicit: first_added_arg \u003d\u003e first_arg_index",
+      "revId": "e622187a4bb4fbdd1bb165acaad34f1cc0643662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2756981_17c55285",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-12T08:27:46Z",
+      "side": 1,
+      "message": "last_arg \u003d\u003e last_arg_index",
+      "revId": "e622187a4bb4fbdd1bb165acaad34f1cc0643662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15b85d92_2bf0bb53",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-12T08:27:46Z",
+      "side": 1,
+      "message": "can you check how annoying it would be to add another macro along the line of ASSIGN_RETURN_FAILURE_ON_EXCEPTION? (MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION or so)",
+      "revId": "e622187a4bb4fbdd1bb165acaad34f1cc0643662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bc6a11b_4b933d51",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-12T08:27:46Z",
+      "side": 1,
+      "message": "I think you can avoid a few more (arguably non-important) branches:\n\n  if (TryFastArrayFill(....)) return *object;\n\n  ...\n   GenericFill(....)",
+      "revId": "e622187a4bb4fbdd1bb165acaad34f1cc0643662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
