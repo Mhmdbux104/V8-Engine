@@ -16,6 +16,24 @@
       "revId": "71b9594eb5f5ec59cfa3beef64bc6917bd676aae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3003612_5c6acd9a",
+        "filename": "test/mjsunit/es6/array-fill-receiver.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-12T15:44:10Z",
+      "side": 1,
+      "message": "Just figured out that the no_elenments_protector is not checked in builtins-array.cc so just inject an empty prototype in the Array.prototype hierarchy.\n\n  Array.prototype.__proto__ \u003d {\n    __proto__: rray.prototype.__proto__\n  }",
+      "parentUuid": "07326201_c3aeb1b8",
+      "revId": "71b9594eb5f5ec59cfa3beef64bc6917bd676aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
