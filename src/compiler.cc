@@ -224,6 +224,14 @@ CompilationJob::Status OptimizedCompilationJob::ExecuteJob() {
 }
 
 CompilationJob::Status OptimizedCompilationJob::FinalizeJob(Isolate* isolate) {
+  // TODO(7921,7424): This workaround for {isolate == nullptr} is only needed
+  // until we have moved the code generation completely off the main thread.
+  // Remove this once {FinalizeJob} is no longer walled for WebAssembly jobs.
+  if (isolate == nullptr) {
+    DCHECK_EQ(state(), State::kReadyToFinalize);
+    ScopedTimer t(&time_taken_to_finalize_);
+    return UpdateState(FinalizeJobImpl(isolate), State::kSucceeded);
+  }
   DCHECK(ThreadId::Current().Equals(isolate->thread_id()));
   DisallowCodeDependencyChange no_dependency_change;
   DisallowJavascriptExecution no_js(isolate);
