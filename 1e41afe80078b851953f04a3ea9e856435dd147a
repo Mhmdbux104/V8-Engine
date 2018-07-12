@@ -16,6 +16,24 @@
       "revId": "1e41afe80078b851953f04a3ea9e856435dd147a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0153c470_92166092",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-12T06:37:51Z",
+      "side": 1,
+      "message": "If there is a V8 embedder that subclasses this class, then we have to provide the default implementation for the new virtual function. I checked that Chromium does not subclass it. If that\u0027s the case with NodeJS, then I think we can break the ABI here.\n\nThe default parameter and merging sounds good.",
+      "parentUuid": "028e156a_29375e21",
+      "revId": "1e41afe80078b851953f04a3ea9e856435dd147a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
