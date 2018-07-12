@@ -11,21 +11,11 @@
 #include <vector>
 
 #include "src/base/optional.h"
-#include "src/torque/contextual.h"
+#include "src/torque/source-positions.h"
 
 namespace v8 {
 namespace internal {
 namespace torque {
-
-enum class SourceId : int {};
-
-struct SourcePosition {
-  SourceId source;
-  int line;
-  int column;
-};
-
-DECLARE_CONTEXTUAL_VARIABLE(CurrentSourcePosition, SourcePosition)
 
 #define AST_EXPRESSION_NODE_KIND_LIST(V) \
   V(CallExpression)                      \
@@ -187,34 +177,9 @@ struct ExplicitModuleDeclaration : ModuleDeclaration {
   std::string name;
 };
 
-class SourceFileMap : public ContextualClass<SourceFileMap> {
- public:
-  SourceFileMap() {}
-  const std::string& GetSource(SourceId id) const {
-    return sources_[static_cast<int>(id)];
-  }
-
-  std::string PositionAsString(SourcePosition pos) {
-    return GetSource(pos.source) + ":" + std::to_string(pos.line) + ":" +
-           std::to_string(pos.column);
-  }
-
-  SourceId AddSource(std::string path) {
-    sources_.push_back(std::move(path));
-    return static_cast<SourceId>(sources_.size() - 1);
-  }
-
- private:
-  std::vector<std::string> sources_;
-};
-
-inline std::string PositionAsString(SourcePosition pos) {
-  return SourceFileMap::Get().PositionAsString(pos);
-}
-
 class Ast {
  public:
-  Ast() : default_module_{SourcePosition(), {}} {}
+  Ast() : default_module_{SourcePosition{CurrentSourceFile::Get(), 0, 0}, {}} {}
 
   std::vector<Declaration*>& declarations() {
     return default_module_.declarations;
@@ -222,8 +187,11 @@ class Ast {
   const std::vector<Declaration*>& declarations() const {
     return default_module_.declarations;
   }
-  void AddNode(std::unique_ptr<AstNode> node) {
-    nodes_.emplace_back(std::move(node));
+  template <class T>
+  T* AddNode(std::unique_ptr<T> node) {
+    T* result = node.get();
+    nodes_.push_back(std::move(node));
+    return result;
   }
   DefaultModuleDeclaration* default_module() { return &default_module_; }
 
@@ -330,8 +298,8 @@ enum class IncrementDecrementOperator { kIncrement, kDecrement };
 struct IncrementDecrementExpression : Expression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(IncrementDecrementExpression)
   IncrementDecrementExpression(SourcePosition p, LocationExpression* l,
-                               IncrementDecrementOperator o, bool pf)
-      : Expression(kKind, p), location(l), op(o), postfix(pf) {}
+                               IncrementDecrementOperator o, bool postfix)
+      : Expression(kKind, p), location(l), op(o), postfix(postfix) {}
   LocationExpression* location;
   IncrementDecrementOperator op;
   bool postfix;
@@ -354,9 +322,13 @@ struct BasicTypeExpression : TypeExpression {
 
 struct FunctionTypeExpression : TypeExpression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(FunctionTypeExpression)
-  FunctionTypeExpression(SourcePosition p, ParameterList pl, TypeExpression* r)
-      : TypeExpression(kKind, p), parameters(pl), return_type(r) {}
-  ParameterList parameters;
+  FunctionTypeExpression(SourcePosition pos,
+                         std::vector<TypeExpression*> parameters,
+                         TypeExpression* return_type)
+      : TypeExpression(kKind, pos),
+        parameters(parameters),
+        return_type(return_type) {}
+  std::vector<TypeExpression*> parameters;
   TypeExpression* return_type;
 };
 
@@ -377,7 +349,7 @@ struct ExpressionStatement : Statement {
 
 struct IfStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(IfStatement)
-  IfStatement(SourcePosition p, Expression* c, bool cexpr, Statement* t,
+  IfStatement(SourcePosition p, bool cexpr, Expression* c, Statement* t,
               base::Optional<Statement*> f)
       : Statement(kKind, p),
         condition(c),
@@ -436,7 +408,7 @@ struct TailCallStatement : Statement {
 struct VarDeclarationStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(VarDeclarationStatement)
   VarDeclarationStatement(SourcePosition p, std::string n, TypeExpression* t,
-                          base::Optional<Expression*> i)
+                          base::Optional<Expression*> i = base::nullopt)
       : Statement(kKind, p), name(std::move(n)), type(t), initializer(i) {}
   std::string name;
   TypeExpression* type;
@@ -464,30 +436,39 @@ struct GotoStatement : Statement {
 
 struct ForLoopStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ForLoopStatement)
-  ForLoopStatement(SourcePosition p, base::Optional<VarDeclarationStatement*> d,
+  ForLoopStatement(SourcePosition p, base::Optional<Statement*> d,
                    Expression* t, Expression* a, Statement* b)
       : Statement(kKind, p),
-        var_declaration(d),
+        var_declaration(),
         test(std::move(t)),
         action(std::move(a)),
-        body(std::move(b)) {}
+        body(std::move(b)) {
+    if (d) var_declaration = VarDeclarationStatement::cast(*d);
+  }
   base::Optional<VarDeclarationStatement*> var_declaration;
   Expression* test;
   Expression* action;
   Statement* body;
 };
 
+struct RangeExpression {
+  base::Optional<Expression*> begin;
+  base::Optional<Expression*> end;
+};
+
 struct ForOfLoopStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ForOfLoopStatement)
-  ForOfLoopStatement(SourcePosition p, VarDeclarationStatement* d,
-                     Expression* i, base::Optional<Expression*> bg,
-                     base::Optional<Expression*> e, Statement* bd)
+  ForOfLoopStatement(SourcePosition p, Statement* decl, Expression* iterable,
+                     base::Optional<RangeExpression> range, Statement* body)
       : Statement(kKind, p),
-        var_declaration(d),
-        iterable(std::move(i)),
-        begin(std::move(bg)),
-        end(std::move(e)),
-        body(std::move(bd)) {}
+        var_declaration(VarDeclarationStatement::cast(decl)),
+        iterable(iterable),
+        body(body) {
+    if (range) {
+      begin = range->begin;
+      end = range->end;
+    }
+  }
   VarDeclarationStatement* var_declaration;
   Expression* iterable;
   base::Optional<Expression*> begin;
@@ -510,8 +491,11 @@ struct LabelBlock : AstNode {
 
 struct TryLabelStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(TryLabelStatement)
-  TryLabelStatement(SourcePosition p, Statement* t)
-      : Statement(kKind, p), try_block(std::move(t)) {}
+  TryLabelStatement(SourcePosition pos, Statement* try_block,
+                    std::vector<LabelBlock*> label_blocks)
+      : Statement(kKind, pos),
+        try_block(try_block),
+        label_blocks(std::move(label_blocks)) {}
   Statement* try_block;
   std::vector<LabelBlock*> label_blocks;
 };
@@ -526,12 +510,15 @@ struct BlockStatement : Statement {
 
 struct TypeDeclaration : Declaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(TypeDeclaration)
-  TypeDeclaration(SourcePosition p, std::string n,
-                  base::Optional<std::string> e, base::Optional<std::string> g)
-      : Declaration(kKind, p),
-        name(std::move(n)),
-        extends(std::move(e)),
-        generates(std::move(g)) {}
+  TypeDeclaration(SourcePosition pos, std::string name,
+                  base::Optional<std::string> extends,
+                  base::Optional<std::string> generates,
+                  base::Optional<std::string> constexpr_generates)
+      : Declaration(kKind, pos),
+        name(std::move(name)),
+        extends(std::move(extends)),
+        generates(std::move(generates)),
+        constexpr_generates(std::move(constexpr_generates)) {}
   std::string name;
   base::Optional<std::string> extends;
   base::Optional<std::string> generates;
@@ -590,9 +577,10 @@ struct ExternalMacroDeclaration : MacroDeclaration {
 
 struct TorqueMacroDeclaration : MacroDeclaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(TorqueMacroDeclaration)
-  TorqueMacroDeclaration(SourcePosition p, std::string n, ParameterList pl,
+  TorqueMacroDeclaration(SourcePosition p, std::string n,
+                         base::Optional<std::string> o, ParameterList pl,
                          TypeExpression* r, const LabelAndTypesVector& l)
-      : MacroDeclaration(kKind, p, n, {}, pl, r, l) {}
+      : MacroDeclaration(kKind, p, n, o, pl, r, l) {}
 };
 
 struct BuiltinDeclaration : CallableNode {
@@ -647,13 +635,13 @@ struct GenericDeclaration : Declaration {
 
 struct SpecializationDeclaration : Declaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(SpecializationDeclaration)
-  SpecializationDeclaration(SourcePosition p, std::string n, bool e,
+  SpecializationDeclaration(SourcePosition p, std::string n,
                             std::vector<TypeExpression*> gp, ParameterList pl,
                             TypeExpression* r, LabelAndTypesVector l,
                             Statement* b)
       : Declaration(kKind, p),
         name(std::move(n)),
-        external(e),
+        external(false),
         generic_parameters(gp),
         signature(new CallableNodeSignature{pl, r, l}),
         body(b) {}
