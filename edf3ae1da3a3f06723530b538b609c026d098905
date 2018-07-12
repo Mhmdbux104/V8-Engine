@@ -22,6 +22,30 @@
       "revId": "edf3ae1da3a3f06723530b538b609c026d098905",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16faf770_f2297f13",
+        "filename": "src/frames.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1779,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-12T08:20:11Z",
+      "side": 1,
+      "message": "Ack. Removed unneeded \"this-\u003e\" everywhere.",
+      "parentUuid": "84aeec7d_a88d55e9",
+      "range": {
+        "startLine": 1779,
+        "startChar": 23,
+        "endLine": 1779,
+        "endChar": 29
+      },
+      "revId": "edf3ae1da3a3f06723530b538b609c026d098905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
