@@ -1,0 +1,418 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f87f4a6_8cc3bf7a",
+        "filename": "src/torque/Torque.g4",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-12T14:35:16Z",
+      "side": 1,
+      "message": "This allows Foo{,arg}.\nAnyway, in the new parser it would just be List(expression, Token(\",\")).",
+      "range": {
+        "startLine": 218,
+        "startChar": 35,
+        "endLine": 218,
+        "endChar": 71
+      },
+      "revId": "ce314ab40198de548b6b01aa526c17fa0f3d95a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bee0d3ea_05fa0ea4",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-12T14:35:16Z",
+      "side": 1,
+      "message": "if (const StructType* struct_type \u003d StructType::DynamicCast(signature.return_type)) {\n\navoids the unsafe static_cast.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 46
+      },
+      "revId": "ce314ab40198de548b6b01aa526c17fa0f3d95a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc8711f8_fea5b424",
+        "filename": "src/torque/declarations.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-12T14:35:16Z",
+      "side": 1,
+      "message": "This is a memory leak. The StructType should be created by the TypeOracle, analogous to TypeOracle::GetAbstractType.",
+      "range": {
+        "startLine": 217,
+        "startChar": 25,
+        "endLine": 217,
+        "endChar": 61
+      },
+      "revId": "ce314ab40198de548b6b01aa526c17fa0f3d95a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19b710f6_26e35d99",
+        "filename": "src/torque/declarations.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-12T14:35:16Z",
+      "side": 1,
+      "message": "drive-by comment: This should be \nvar + \"_\" + std::to_string...\nto avoid name clashes if the variable ends in a number.",
+      "range": {
+        "startLine": 286,
+        "startChar": 25,
+        "endLine": 286,
+        "endChar": 27
+      },
+      "revId": "ce314ab40198de548b6b01aa526c17fa0f3d95a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be79b859_98922665",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-12T14:35:16Z",
+      "side": 1,
+      "message": "I think the \"typedef\" can be deleted.",
+      "range": {
+        "startLine": 166,
+        "startChar": 21,
+        "endLine": 166,
+        "endChar": 28
+      },
+      "revId": "ce314ab40198de548b6b01aa526c17fa0f3d95a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae383281_7b95748d",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-12T14:35:16Z",
+      "side": 1,
+      "message": "StructType::cast or StructType::DynamicCast in the condition.",
+      "range": {
+        "startLine": 1057,
+        "startChar": 13,
+        "endLine": 1057,
+        "endChar": 43
+      },
+      "revId": "ce314ab40198de548b6b01aa526c17fa0f3d95a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f07b16e_6d4197d0",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1211,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-12T14:35:16Z",
+      "side": 1,
+      "message": "Instead of passing through this bool, could we create a collection of all variables and output the commas while iterating the collection?",
+      "range": {
+        "startLine": 1211,
+        "startChar": 21,
+        "endLine": 1211,
+        "endChar": 33
+      },
+      "revId": "ce314ab40198de548b6b01aa526c17fa0f3d95a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f81feb47_8da44b26",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-12T14:35:16Z",
+      "side": 1,
+      "message": "StructType::cast",
+      "range": {
+        "startLine": 1271,
+        "startChar": 34,
+        "endLine": 1271,
+        "endChar": 64
+      },
+      "revId": "ce314ab40198de548b6b01aa526c17fa0f3d95a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e56a03a_5822b4b0",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-12T14:35:16Z",
+      "side": 1,
+      "message": "RValueFlattenStructs(result);\nwould do the same, no? Except that it would call result.RValue() instead of result.value(). But I don\u0027t understand why we would want .value() here, and what is the semantics of plain .value() anyway, we don\u0027t seem to use it anywhere.",
+      "range": {
+        "startLine": 1289,
+        "startChar": 7,
+        "endLine": 1293,
+        "endChar": 9
+      },
+      "revId": "ce314ab40198de548b6b01aa526c17fa0f3d95a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfcf54d7_8273894d",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-12T14:35:16Z",
+      "side": 1,
+      "message": "I don\u0027t think this has to be a parameter, if the comma insertion is moved into the for-loop. In fact, I don\u0027t understand why it works now, since after emitting a \"{\" in a nested position, we can still have first\u003d\u003dfalse and a comma gets inserted.",
+      "range": {
+        "startLine": 1335,
+        "startChar": 66,
+        "endLine": 1335,
+        "endChar": 77
+      },
+      "revId": "ce314ab40198de548b6b01aa526c17fa0f3d95a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dc38f6c_8c22d43d",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-12T14:35:16Z",
+      "side": 1,
+      "message": "if (const StructType* struct_type \u003d StructType::DynamicCast(type)) {",
+      "range": {
+        "startLine": 1338,
+        "startChar": 2,
+        "endLine": 1339,
+        "endChar": 73
+      },
+      "revId": "ce314ab40198de548b6b01aa526c17fa0f3d95a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be41a889_adacd602",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-12T14:35:16Z",
+      "side": 1,
+      "message": "This should stay at the end of the function, otherwise self-assignment of an undefined variable is allowed.",
+      "range": {
+        "startLine": 1397,
+        "startChar": 2,
+        "endLine": 1397,
+        "endChar": 16
+      },
+      "revId": "ce314ab40198de548b6b01aa526c17fa0f3d95a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8026858_547e717e",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-12T14:35:16Z",
+      "side": 1,
+      "message": "This conditional could be moved into\nstd::string RValueFlattenStructs(const Value* var);\n, to avoid complex calling contracts.",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 42
+      },
+      "revId": "ce314ab40198de548b6b01aa526c17fa0f3d95a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08be0c9d_e7fa3eae",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-12T14:35:16Z",
+      "side": 1,
+      "message": "How do we know this is a Variable? And why do we need this? ResultValue::declarable() already guarantees it to be a Value*, which is all we need to pass it to\nstd::string RValueFlattenStructs(const Value* var);",
+      "range": {
+        "startLine": 57,
+        "startChar": 36,
+        "endLine": 57,
+        "endChar": 72
+      },
+      "revId": "ce314ab40198de548b6b01aa526c17fa0f3d95a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b3549d7_1e6937f8",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-12T14:35:16Z",
+      "side": 1,
+      "message": "The formatting doesn\u0027t quite work...",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 8,
+        "endChar": 6
+      },
+      "revId": "ce314ab40198de548b6b01aa526c17fa0f3d95a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eb0e1f0_1a70d582",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-12T14:35:16Z",
+      "side": 1,
+      "message": "Should we really have a semicolon here? C++ is quite odd in this respect.",
+      "range": {
+        "startLine": 239,
+        "startChar": 3,
+        "endLine": 239,
+        "endChar": 4
+      },
+      "revId": "ce314ab40198de548b6b01aa526c17fa0f3d95a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37fad7fd_599658bf",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-12T14:35:16Z",
+      "side": 1,
+      "message": "The tests are missing the case of returning a struct from a macro that contains a nested macro that is not the first field. The CL contains a bug in this case at the moment:\n\n  struct TestStructC {\n    x : TestStructA;\n    y : TestStructA;\n  };\n\n  macro TestStruct4(): TestStructC {\n    return TestStructC{TestStruct2(), TestStruct2()};\n  }",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 11
+      },
+      "revId": "ce314ab40198de548b6b01aa526c17fa0f3d95a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0ba3217_775135b3",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-12T14:35:16Z",
+      "side": 1,
+      "message": "The Grammar currently forbids things like:\nTestStruct4().x",
+      "range": {
+        "startLine": 258,
+        "startChar": 25,
+        "endLine": 258,
+        "endChar": 38
+      },
+      "revId": "ce314ab40198de548b6b01aa526c17fa0f3d95a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
