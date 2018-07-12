@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f908c47c_aef568f5",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-12T08:47:44Z",
+      "side": 1,
+      "message": "Note that this is a semantic change, I have disabled roots-relative addressing for WebAssembly code which I think is a good idea. Any address that happens to be root-relative is also specific to an Isolate, computing if relative to the root register would just hide the fact that we should not embed such a reference in the first place.",
+      "range": {
+        "startLine": 1683,
+        "startChar": 8,
+        "endLine": 1683,
+        "endChar": 25
+      },
+      "revId": "d04b54157c78fbd47f3583e0e52d3ade5bb71b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
