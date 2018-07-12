@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5c118001_10543370",
+        "filename": "src/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 17055,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-07-12T06:31:46Z",
+      "side": 1,
+      "message": "The main problem here is that the resource can be 0xdeadbeef (!\u003d nullptr) and we cannot check if we should consider it for old payload or not. We could install null initializers for the resource every time we allocate a new string and dispose a resource (I\u0027ve done in a previous solution but it leads to several code changes throughout the code and is not trivial in some places I think). Currently we have three places where we use this call. Let me know which way do you prefer.",
+      "parentUuid": "08b6bc70_7d3d5c91",
+      "range": {
+        "startLine": 17054,
+        "startChar": 3,
+        "endLine": 17055,
+        "endChar": 68
+      },
+      "revId": "cd9c74f529dae4df5f0f756e05002382c05d6e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a96ca45_4a758039",
         "filename": "src/objects/string-inl.h",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2018-07-09T16:32:42Z",
       "side": 1,
       "message": "Shouldn\u0027t we account the length of the old payload here (or assert that it is null)?",
+      "range": {
+        "startLine": 580,
+        "startChar": 61,
+        "endLine": 580,
+        "endChar": 62
+      },
+      "revId": "cd9c74f529dae4df5f0f756e05002382c05d6e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a90a91a_d80e80a3",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-07-12T06:31:46Z",
+      "side": 1,
+      "message": "Please see the other comment, it is related to the same issue.",
+      "parentUuid": "7a96ca45_4a758039",
       "range": {
         "startLine": 580,
         "startChar": 61,
