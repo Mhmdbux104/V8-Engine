@@ -16,6 +16,24 @@
       "revId": "a9c635d806971cf67a2a9be6cc2956250cd20fd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "229f071f_46aa30a1",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-12T12:54:07Z",
+      "side": 1,
+      "message": "As discussed offline: The proposed change (and all other interpretations of the new flag) would not be easier overall, so let\u0027s just keep the current definition.",
+      "parentUuid": "dfbfd0c0_f4e88118",
+      "revId": "a9c635d806971cf67a2a9be6cc2956250cd20fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
