@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d7249fa_07eb1004",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-07-12T17:04:07Z",
+      "side": 1,
+      "message": "How about moving all of the SpliceXXX routines either to array.tq or base.tq. You probably want to drop the Slice prefix while you\u0027re at it.",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "835a89c979c1ae1cefeb165c3e6520e69298a59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7e3d270_fbb869f2",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-07-12T17:04:07Z",
+      "side": 1,
+      "message": "maybe rename this to FastJSArraySplice and the FastSplice to FastFixedArraySplice?",
+      "range": {
+        "startLine": 132,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 23
+      },
+      "revId": "835a89c979c1ae1cefeb165c3e6520e69298a59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "367cc521_5a0d50d7",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-07-12T17:04:07Z",
+      "side": 1,
+      "message": "How about ArraySpliceContinuation to match forEach + co?",
+      "range": {
+        "startLine": 552,
+        "startChar": 11,
+        "endLine": 552,
+        "endChar": 21
+      },
+      "revId": "835a89c979c1ae1cefeb165c3e6520e69298a59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ae54334_fac776ac",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-07-12T17:04:07Z",
+      "side": 1,
+      "message": "Is this safe? What if the original array doesn\u0027t have an unmodified map? e.g. what if you added fields to the array that you\u0027re transitioning?",
+      "range": {
+        "startLine": 40,
+        "startChar": 40,
+        "endLine": 40,
+        "endChar": 60
+      },
+      "revId": "835a89c979c1ae1cefeb165c3e6520e69298a59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

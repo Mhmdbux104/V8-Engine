@@ -25,6 +25,75 @@
     },
     {
       "key": {
+        "uuid": "27888573_60dd221a",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-07-12T17:04:07Z",
+      "side": 1,
+      "message": "Maybe it makes sense to have a version of CSA ExtractFixedArray that is more strongly and already pre-passes the kFixedArray or kFixedDoubleArray argument? The first argument could then be FixedArray or FixedDoubleArray, respectively. This would remove the need for the unsafe_cast.",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "693bd241_b0277797",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-07-12T17:04:07Z",
+      "side": 1,
+      "message": "When this lands:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/1116221\n\nyou should move the slice bits into array-slice.tq but keep the ExtractFixedArray swizzlers in array.tq (currently the namespace can\u0027t be reopened).\n\nThis also applies for all of the other Array utilities you create here, e.g. StoreArrayHole.",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fae5507_75920bc1",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-07-12T17:04:07Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to have the StoreElement macros. You can simply define an operator[] for FixedDoubleArray that takes an Object as the value and does the unsafe_cast. Then, you can simply use the a[index] syntax. You can even make the element type \u0027Number\u0027, and do the type checking below.",
+      "range": {
+        "startLine": 18,
+        "startChar": 30,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d32f66b8_d0b9d242",
         "filename": "src/builtins/array.tq",
         "patchSetId": 10
@@ -54,6 +123,47 @@
       "side": 1,
       "message": "unsafe_cast should contain this assertion.",
       "parentUuid": "d32f66b8_d0b9d242",
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25a3ea2f_729269b1",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-07-12T17:04:07Z",
+      "side": 1,
+      "message": "let floatValue: float64 \u003d convert\u003cfloat64\u003e(e);",
+      "parentUuid": "d32f66b8_d0b9d242",
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd7ed65f_06fbacf4",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-07-12T17:04:07Z",
+      "side": 1,
+      "message": "Seems like the hole-store wrappers don\u0027t need to have the slow prefix, they can just be called StoreArrayHole and be shared in array.tq",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 23
+      },
       "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -156,6 +266,52 @@
         "startChar": 6,
         "endLine": 163,
         "endChar": 66
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63139656_5bd3e4da",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-07-12T17:04:07Z",
+      "side": 1,
+      "message": "Do these belong in base.tq?",
+      "range": {
+        "startLine": 194,
+        "startChar": 17,
+        "endLine": 194,
+        "endChar": 35
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f72952a1_c9dae05a",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-07-12T17:04:07Z",
+      "side": 1,
+      "message": "Perhaps a separate constant defined in array.tq?",
+      "range": {
+        "startLine": 202,
+        "startChar": 19,
+        "endLine": 202,
+        "endChar": 23
       },
       "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -375,6 +531,29 @@
     },
     {
       "key": {
+        "uuid": "e11472be_ea9db296",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-07-12T17:04:07Z",
+      "side": 1,
+      "message": "Perhaps two further versions of this that are customized for FixedArray and FixedDoubleArray?",
+      "range": {
+        "startLine": 662,
+        "startChar": 13,
+        "endLine": 662,
+        "endChar": 30
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f9fde692_cfd7eeb5",
         "filename": "src/builtins/builtins-array.cc",
         "patchSetId": 10
@@ -415,6 +594,23 @@
         "endLine": 1434,
         "endChar": 46
       },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42833f1a_360ee3bb",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-07-12T17:04:07Z",
+      "side": 1,
+      "message": "is this really safe? what if you have an array that has an additional field, e.g. is a JSArray but doesn\u0027t have the original map that would be returned to you from GetInitialJSArrayMap?",
       "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
