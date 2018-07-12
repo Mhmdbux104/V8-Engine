@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "1a73a60b_6bf3fb6d",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2489,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-12T16:53:15Z",
+      "side": 1,
+      "message": "What\u0027s a case that this would get wrong? Delete a property from the clone?",
+      "parentUuid": "f89e95f9_9995eace",
+      "range": {
+        "startLine": 2489,
+        "startChar": 15,
+        "endLine": 2489,
+        "endChar": 58
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46133014_58e205e2",
         "filename": "src/ic/ic.cc",
         "patchSetId": 9
@@ -117,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "b5fb3df6_dd8204a2",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2490,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-12T16:53:15Z",
+      "side": 1,
+      "message": "just trying to keep it as consistent as possible with the source map to be as sure as possible that the fast cloning approach is safe. I\u0027ll try dropping them.",
+      "parentUuid": "46133014_58e205e2",
+      "range": {
+        "startLine": 2490,
+        "startChar": 16,
+        "endLine": 2490,
+        "endChar": 62
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e32b3075_fbb8acc6",
         "filename": "src/ic/ic.cc",
         "patchSetId": 9
@@ -128,6 +176,30 @@
       "writtenOn": "2018-07-12T00:10:02Z",
       "side": 1,
       "message": "drop the ...AddAttributes(..., NONE), just \"CopyUpTo(isolate, source_descriptors, size, slack), it\u0027s cleaner",
+      "range": {
+        "startLine": 2492,
+        "startChar": 25,
+        "endLine": 2492,
+        "endChar": 46
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f60478ff_b99a0785",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2492,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-12T16:53:15Z",
+      "side": 1,
+      "message": "This doesn\u0027t work in practice, the source descriptors may need different attributes. The existing methods don\u0027t really provide a way to ensure the attributes end up being NONE. I wound up adding a new copy method.",
+      "parentUuid": "e32b3075_fbb8acc6",
       "range": {
         "startLine": 2492,
         "startChar": 25,
@@ -209,6 +281,30 @@
     },
     {
       "key": {
+        "uuid": "6b44195e_df24f8e2",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2589,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-12T16:53:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "63db2aa1_b043a938",
+      "range": {
+        "startLine": 2589,
+        "startChar": 6,
+        "endLine": 2589,
+        "endChar": 67
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4dd2b87b_b78793bc",
         "filename": "src/ic/ic.cc",
         "patchSetId": 9
@@ -255,6 +351,54 @@
     },
     {
       "key": {
+        "uuid": "2de491f6_809c438e",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2591,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-12T16:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd9f7aef_2c6b4ad1",
+      "range": {
+        "startLine": 2591,
+        "startChar": 8,
+        "endLine": 2591,
+        "endChar": 12
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "216940d4_e7333564",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2591,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-12T16:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dd2b87b_b78793bc",
+      "range": {
+        "startLine": 2591,
+        "startChar": 45,
+        "endLine": 2591,
+        "endChar": 55
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82b8d65b_6c6d7572",
         "filename": "src/ic/ic.cc",
         "patchSetId": 9
@@ -275,6 +419,30 @@
       "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1d80ada_3e3164e4",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2604,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-12T16:53:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "82b8d65b_6c6d7572",
+      "range": {
+        "startLine": 2604,
+        "startChar": 12,
+        "endLine": 2604,
+        "endChar": 62
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +469,30 @@
     },
     {
       "key": {
+        "uuid": "a12345d6_13ba8823",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2620,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-12T16:53:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5ff65952_72f708f0",
+      "range": {
+        "startLine": 2620,
+        "startChar": 8,
+        "endLine": 2620,
+        "endChar": 63
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f006e7d6_83d63dd4",
         "filename": "src/ic/ic.cc",
         "patchSetId": 9
@@ -321,6 +513,30 @@
       "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "915d94f2_d79078cd",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2621,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-12T16:53:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f006e7d6_83d63dd4",
+      "range": {
+        "startLine": 2621,
+        "startChar": 8,
+        "endLine": 2621,
+        "endChar": 12
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -347,6 +563,30 @@
     },
     {
       "key": {
+        "uuid": "7f745c94_9740db0e",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2622,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-12T16:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d3bbbf0_ec725df9",
+      "range": {
+        "startLine": 2622,
+        "startChar": 8,
+        "endLine": 2622,
+        "endChar": 14
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebdf7036_6c4f1362",
         "filename": "src/objects/map.h",
         "patchSetId": 9
@@ -358,6 +598,30 @@
       "writtenOn": "2018-07-12T00:10:02Z",
       "side": 1,
       "message": "I don\u0027t see this implemented or called anywhere.",
+      "range": {
+        "startLine": 870,
+        "startChar": 21,
+        "endLine": 870,
+        "endChar": 38
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fa3375c_939c76c1",
+        "filename": "src/objects/map.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-12T16:53:15Z",
+      "side": 1,
+      "message": "yep, decided against it before uploading. deleted the prototype now.",
+      "parentUuid": "ebdf7036_6c4f1362",
       "range": {
         "startLine": 870,
         "startChar": 21,
