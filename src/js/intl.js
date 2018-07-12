@@ -449,6 +449,16 @@ function resolveLocale(service, requestedLocales, options,
   } else {
     resolved = bestFitMatcher(service, requestedLocales);
   }
+  // These are collections of data from ecma402 of what value "must not"
+  // included in [[LocaleData]].
+  var exclusionMap = {
+    // ecma402/#sec-intl-collator-internal-slots
+    'co': ['standard', 'search'],
+
+    // ecma402/#sec-intl.numberformat-internal-slots
+    // ecma402/#sec-intl.datetimeformat-internal-slots
+    'nu': ["native", "traditio", "finance"]
+  };
 
   // 7. Let supportedExtension be "-u".
   var supportedExtension = "-u";
@@ -456,14 +466,17 @@ function resolveLocale(service, requestedLocales, options,
     for (var i = 0; i < relevantExtensionKeys.length; i++) {
       var supportedExtensionAddition = '';
       var key = relevantExtensionKeys[i];
+      var exclusion = exclusionMap[key];
       var value = '';
       if (!IS_NULL_OR_UNDEFINED(resolved.extension) && resolved.extension != '') {
         var requestedValue = unicodeExtensionValue(resolved.extension, key);
         if (!IS_UNDEFINED(requestedValue)) {
           if (requestedValue != '') {
-            // if  keyLocaleData contains requestedValue,
-            value = requestedValue;
-            supportedExtensionAddition = '-' + key + '-' + requestedValue;
+            if (IS_UNDEFINED(exclusion) || exclusion.indexOf(requestedValue) < 0) {
+              // if  keyLocaleData contains requestedValue,
+              value = requestedValue;
+              supportedExtensionAddition = '-' + key + '-' + requestedValue;
+            }
           }
         }
       }
@@ -1393,23 +1406,7 @@ function CreateNumberFormat(locales, options) {
   defineWEProperty(internalOptions, 'useGrouping', getOption(
     'useGrouping', 'boolean', UNDEFINED, true));
 
-  // ICU prefers options to be passed using -u- extension key/values for
-  // number format, so we need to build that.
-  var extensionMap = parseExtension(locale.extension);
-
-  /**
-   * Map of Unicode extensions to option properties, and their values and types,
-   * for a number format.
-   */
-  var NUMBER_FORMAT_KEY_MAP = {
-    __proto__: null,
-    'nu': {__proto__: null, 'property': UNDEFINED, 'type': 'string'}
-  };
-
-  var extension = setOptions(options, extensionMap, NUMBER_FORMAT_KEY_MAP,
-                             getOption, internalOptions);
-
-  var requestedLocale = locale.locale + extension;
+  var requestedLocale = locale.locale;
   var resolved = %object_define_properties({__proto__: null}, {
     currency: {writable: true},
     currencyDisplay: {writable: true},
@@ -1754,25 +1751,8 @@ function CreateDateTimeFormat(locales, options) {
   // We need to pass calendar and number system to the method.
   var tz = canonicalizeTimeZoneID(options.timeZone);
 
-  // ICU prefers options to be passed using -u- extension key/values, so
-  // we need to build that.
-  var internalOptions = {__proto__: null};
-  var extensionMap = parseExtension(locale.extension);
+  var requestedLocale = locale.locale;
 
-  /**
-   * Map of Unicode extensions to option properties, and their values and types,
-   * for a date/time format.
-   */
-  var DATETIME_FORMAT_KEY_MAP = {
-    __proto__: null,
-    'ca': {__proto__: null, 'property': UNDEFINED, 'type': 'string'},
-    'nu': {__proto__: null, 'property': UNDEFINED, 'type': 'string'}
-  };
-
-  var extension = setOptions(options, extensionMap, DATETIME_FORMAT_KEY_MAP,
-                             getOption, internalOptions);
-
-  var requestedLocale = locale.locale + extension;
   var resolved = %object_define_properties({__proto__: null}, {
     calendar: {writable: true},
     day: {writable: true},
