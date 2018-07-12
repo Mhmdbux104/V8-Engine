@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98a26af8_067581f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-12T12:43:12Z",
+      "side": 1,
+      "message": "This title is too long, and it should not end in a period (see http://go/chromium-commit-messages).",
+      "revId": "89c9d5cfbb10f208dcc1350c5f86b69150e86f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67634778_dc67ad0a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-12T12:43:12Z",
+      "side": 1,
+      "message": "This line is also too long.",
+      "revId": "89c9d5cfbb10f208dcc1350c5f86b69150e86f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
