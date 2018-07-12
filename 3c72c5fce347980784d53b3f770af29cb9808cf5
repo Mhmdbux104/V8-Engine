@@ -207,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "c1b70e2b_431d04e5",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-07-12T09:46:46Z",
+      "side": 1,
+      "message": "Resolving this.",
+      "parentUuid": "2f0a6325_3012aa40",
+      "revId": "3c72c5fce347980784d53b3f770af29cb9808cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d1a0291_32c86b52",
         "filename": "src/compiler/js-typed-lowering.cc",
         "patchSetId": 2
@@ -577,6 +595,24 @@
       "side": 1,
       "message": "It\u0027s pretty clear from the initialization already. Anyway, this was just a suggestion.",
       "parentUuid": "0075edd8_6cdfc385",
+      "revId": "3c72c5fce347980784d53b3f770af29cb9808cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e19af08_6e3b7efb",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1584,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-07-12T09:46:46Z",
+      "side": 1,
+      "message": "Exactly - initializing a non-specific variable with a specific value doesn\u0027t seem right to me. My feeling about this is that it\u0027s better this way. If you\u0027re really concerned, I\u0027ll remove it though.",
+      "parentUuid": "e0e01a19_75cc33fa",
       "revId": "3c72c5fce347980784d53b3f770af29cb9808cf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
