@@ -2629,6 +2629,11 @@ void Heap::UnregisterArrayBuffer(JSArrayBuffer* buffer) {
   ArrayBufferTracker::Unregister(this, buffer);
 }
 
+void Heap::MoveArrayBuffer(JSArrayBuffer* old_buffer,
+                           JSArrayBuffer* new_buffer) {
+  ArrayBufferTracker::Move(this, old_buffer, new_buffer);
+}
+
 void Heap::ConfigureInitialOldGenerationSize() {
   if (!old_generation_size_configured_ && tracer()->SurvivalEventsRecorded()) {
     old_generation_allocation_limit_ =

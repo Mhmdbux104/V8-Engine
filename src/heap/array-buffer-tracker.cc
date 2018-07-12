@@ -75,6 +75,8 @@ void LocalArrayBufferTracker::Process(Callback callback) {
         static_cast<intptr_t>(freed_memory));
   }
 
+  DCHECK(kept_array_buffers.empty() || space()->identity() == OLD_SPACE);
+
   array_buffers_.swap(kept_array_buffers);
 
   // Pass the backing stores that need to be freed to the main thread for later
