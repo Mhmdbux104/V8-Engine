@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7474a4bd_af2940ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-12T13:10:44Z",
+      "side": 1,
+      "message": "I don\u0027t think we follow a 50 char requirement here.\n\n1) it\u0027s behind a link titled as \"Some good thoughts on how to write good git commit messages can be found here.\" on that page, so not normative\n\n2) looking at the past 300 commits (excluding reverts and relands, 158 of them have a title longer than 50 chars:\n\ngit log --oneline | grep -v evert | grep -v eland | head -n 300 \u003e log.txt\ncat log.txt | awk \u0027length($0) \u003e 61\u0027 | wc -l\n\n(61 because of the 10 char git id plus a space)",
+      "parentUuid": "98a26af8_067581f7",
+      "revId": "89c9d5cfbb10f208dcc1350c5f86b69150e86f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67634778_dc67ad0a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "89c9d5cfbb10f208dcc1350c5f86b69150e86f48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb9b26c6_ae6ea994",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-12T13:10:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67634778_dc67ad0a",
+      "revId": "89c9d5cfbb10f208dcc1350c5f86b69150e86f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
