@@ -47,7 +47,9 @@ LoadRepresentation LoadRepresentationOf(Operator const* op) {
 
 StoreRepresentation const& StoreRepresentationOf(Operator const* op) {
   DCHECK(IrOpcode::kStore == op->opcode() ||
-         IrOpcode::kProtectedStore == op->opcode());
+         IrOpcode::kProtectedStore == op->opcode() ||
+         IrOpcode::kWord32AtomicStore == op->opcode() ||
+         IrOpcode::kWord64AtomicStore == op->opcode());
   return OpParameter<StoreRepresentation>(op);
 }
 
