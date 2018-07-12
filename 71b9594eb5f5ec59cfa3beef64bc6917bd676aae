@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "dc28d771_a5514b7c",
+        "filename": "src/elements.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1767,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-12T16:15:46Z",
+      "side": 1,
+      "message": "DCHECK(receiver-\u003eHasDictionaryElements());",
+      "revId": "71b9594eb5f5ec59cfa3beef64bc6917bd676aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c954c4d5_559f61f8",
+        "filename": "src/elements.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-12T16:15:46Z",
+      "side": 1,
+      "message": "entry \u003d\u003d kMaxUInt32 \u003d\u003e entry does not exist yet (you wan\u0027t to invert the condition).\n\nAlso ensure that the existing entry is not getter at this point.\n  DCHECK_EQ(kData, Subclass::GetDetailsImpl(*dictionary, entry));",
+      "revId": "71b9594eb5f5ec59cfa3beef64bc6917bd676aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "161b1500_ac5313cc",
+        "filename": "src/elements.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2345,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-12T16:15:46Z",
+      "side": 1,
+      "message": "Let\u0027s do a hard-check here, this should happen fairly infrequently and growing is quite costly anyway.\n\n CHECK_EQ(kind(), receiver-\u003eGetElementsKind());",
+      "revId": "71b9594eb5f5ec59cfa3beef64bc6917bd676aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3997362_fec31a85",
+        "filename": "src/elements.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2350,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-12T16:15:46Z",
+      "side": 1,
+      "message": "Future optimization CL: check the write-barrier mode upfront and pass it along to SetImpl.",
+      "revId": "71b9594eb5f5ec59cfa3beef64bc6917bd676aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "07326201_c3aeb1b8",
         "filename": "test/mjsunit/es6/array-fill-receiver.js",
         "patchSetId": 3
