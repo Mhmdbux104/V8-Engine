@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "513eec7a_c4fc95d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-07-12T23:43:49Z",
+      "side": 1,
+      "message": "Please make first line a short description (~80 chars or so), and put the details after an empty line.",
+      "revId": "d36945f17d06614e5f896e0c11012e8b5f337e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
