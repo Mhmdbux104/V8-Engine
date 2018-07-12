@@ -2084,7 +2084,7 @@ MaybeObject* DescriptorArray::GetValue(int descriptor_number) {
   return get(ToValueIndex(descriptor_number));
 }
 
-PropertyDetails DescriptorArray::GetDetails(int descriptor_number) {
+PropertyDetails DescriptorArray::GetDetails(int descriptor_number) const {
   DCHECK(descriptor_number < number_of_descriptors());
   MaybeObject* details = get(ToDetailsIndex(descriptor_number));
   return PropertyDetails(details->ToSmi());

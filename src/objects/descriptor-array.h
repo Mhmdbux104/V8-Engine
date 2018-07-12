@@ -76,7 +76,7 @@ class DescriptorArray : public WeakFixedArray {
   static inline int GetValueOffset(int descriptor_number);
   inline MaybeObject** GetDescriptorStartSlot(int descriptor_number);
   inline MaybeObject** GetDescriptorEndSlot(int descriptor_number);
-  inline PropertyDetails GetDetails(int descriptor_number);
+  inline PropertyDetails GetDetails(int descriptor_number) const;
   inline int GetFieldIndex(int descriptor_number);
   inline FieldType* GetFieldType(int descriptor_number);
 
@@ -107,6 +107,10 @@ class DescriptorArray : public WeakFixedArray {
   static Handle<DescriptorArray> CopyUpToAddAttributes(
       Isolate* isolate, Handle<DescriptorArray> desc, int enumeration_index,
       PropertyAttributes attributes, int slack = 0);
+
+  static Handle<DescriptorArray> CopyForFastObjectClone(
+      Isolate* isolate, Handle<DescriptorArray> desc, int enumeration_index,
+      int slack = 0);
 
   // Sort the instance descriptors by the hash codes of their keys.
   void Sort();
