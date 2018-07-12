@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21056e1d_a857bd29",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2461,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-12T00:10:02Z",
+      "side": 1,
+      "message": "I don\u0027t think this method should depend on the IC state at all.\n\nIf you want to have two methods for \"check for fast path applicability and create a copy for subsequent easy cloning\" and \"don\u0027t even bother, just do whatever\", then having two separate functions is probably the cleanest approach. The former could call through to the latter when the fast-path checks fail. Callers can call the one or the other directly, depending on what they know about the IC state.",
+      "range": {
+        "startLine": 2461,
+        "startChar": 2,
+        "endLine": 2461,
+        "endChar": 67
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ffeabd3_c64d68fd",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2474,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-12T00:10:02Z",
+      "side": 1,
+      "message": "!IsFastSmiOrTaggedElementsKind(elements_kind)",
+      "range": {
+        "startLine": 2473,
+        "startChar": 9,
+        "endLine": 2474,
+        "endChar": 44
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fe8592b_67e13a23",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2476,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-12T00:10:02Z",
+      "side": 1,
+      "message": "using \"goto\" to jump back and forth within a switch statement creates rather confusing control flow. Please don\u0027t.",
+      "range": {
+        "startLine": 2476,
+        "startChar": 6,
+        "endLine": 2476,
+        "endChar": 25
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f89e95f9_9995eace",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2489,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-12T00:10:02Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure this should be source_map-\u003eNumberOfOwnDescriptors().\n(Background: DescriptorArrays can be shared among a chain of transitions; each Map knows how many of the entries it officially knows about.)",
+      "range": {
+        "startLine": 2489,
+        "startChar": 15,
+        "endLine": 2489,
+        "endChar": 58
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46133014_58e205e2",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2490,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-12T00:10:02Z",
+      "side": 1,
+      "message": "is there a particular reason you\u0027re copying the slack entries?",
+      "range": {
+        "startLine": 2490,
+        "startChar": 16,
+        "endLine": 2490,
+        "endChar": 62
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e32b3075_fbb8acc6",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2492,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-12T00:10:02Z",
+      "side": 1,
+      "message": "drop the ...AddAttributes(..., NONE), just \"CopyUpTo(isolate, source_descriptors, size, slack), it\u0027s cleaner",
+      "range": {
+        "startLine": 2492,
+        "startChar": 25,
+        "endLine": 2492,
+        "endChar": 46
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd336259_05419ff2",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2505,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-12T00:10:02Z",
+      "side": 1,
+      "message": "This case is currently not working correctly. When e.g. trying to go from 2-way to 3-way polymorphism, it\u0027ll fall through to the slow_map_case, which will create a result_map that\u0027s incompatible with what the IC will later do.\n\n(I guess this proves that using goto is too confusing.)",
+      "range": {
+        "startLine": 2505,
+        "startChar": 4,
+        "endLine": 2505,
+        "endChar": 23
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b451c3b_369c6377",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2577,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-12T00:10:02Z",
+      "side": 1,
+      "message": "nit: punctuation for *all* comments please. There are a bunch more below.",
+      "range": {
+        "startLine": 2577,
+        "startChar": 60,
+        "endLine": 2577,
+        "endChar": 72
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63db2aa1_b043a938",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2589,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-12T00:10:02Z",
+      "side": 1,
+      "message": "If *source_map \u003d\u003d GetFeedback(), then something\u0027s wrong, I think? Maybe have a DCHECK instead?",
+      "range": {
+        "startLine": 2589,
+        "startChar": 6,
+        "endLine": 2589,
+        "endChar": 67
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dd2b87b_b78793bc",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2591,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-12T00:10:02Z",
+      "side": 1,
+      "message": "2 * kEntrySize; this still drops the existing feedback.",
+      "range": {
+        "startLine": 2591,
+        "startChar": 45,
+        "endLine": 2591,
+        "endChar": 55
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd9f7aef_2c6b4ad1",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2591,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-12T00:10:02Z",
+      "side": 1,
+      "message": "Please be consistent in spelling out the type.",
+      "range": {
+        "startLine": 2591,
+        "startChar": 8,
+        "endLine": 2591,
+        "endChar": 12
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82b8d65b_6c6d7572",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2604,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-12T00:10:02Z",
+      "side": 1,
+      "message": "When would this ever happen? (cf. above)",
+      "range": {
+        "startLine": 2604,
+        "startChar": 12,
+        "endLine": 2604,
+        "endChar": 62
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ff65952_72f708f0",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2620,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-12T00:10:02Z",
+      "side": 1,
+      "message": "why?",
+      "range": {
+        "startLine": 2620,
+        "startChar": 8,
+        "endLine": 2620,
+        "endChar": 63
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f006e7d6_83d63dd4",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2621,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-12T00:10:02Z",
+      "side": 1,
+      "message": "Handle\u003cWeakFixedArray\u003e",
+      "range": {
+        "startLine": 2621,
+        "startChar": 8,
+        "endLine": 2621,
+        "endChar": 12
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d3bbbf0_ec725df9",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2622,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-12T00:10:02Z",
+      "side": 1,
+      "message": "I\u0027m not convinced that it\u0027s safe to skip the write barrier here. Please copy via new_array-\u003eSet(...), unless you can provide reasoning (guarded by checks) for the safety of memcpy.",
+      "range": {
+        "startLine": 2622,
+        "startChar": 8,
+        "endLine": 2622,
+        "endChar": 14
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebdf7036_6c4f1362",
+        "filename": "src/objects/map.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-12T00:10:02Z",
+      "side": 1,
+      "message": "I don\u0027t see this implemented or called anywhere.",
+      "range": {
+        "startLine": 870,
+        "startChar": 21,
+        "endLine": 870,
+        "endChar": 38
+      },
+      "revId": "a0c171294da2880e31832d4a50874957017cbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

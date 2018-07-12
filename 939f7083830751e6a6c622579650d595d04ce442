@@ -683,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "9b37af72_1064e186",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2547,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-12T00:10:02Z",
+      "side": 1,
+      "message": "The current behavior is a low-level primitive suitable for the needs of its existing users. I\u0027m not generally opposed to changing it if doing so leads to an overall improvement, but that should be explored/done as a separate CL.",
+      "parentUuid": "869e3ef6_f27616dd",
+      "range": {
+        "startLine": 2547,
+        "startChar": 14,
+        "endLine": 2547,
+        "endChar": 35
+      },
+      "revId": "939f7083830751e6a6c622579650d595d04ce442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f7a0ab1_749dfb59",
         "filename": "src/ic/ic.cc",
         "patchSetId": 7
