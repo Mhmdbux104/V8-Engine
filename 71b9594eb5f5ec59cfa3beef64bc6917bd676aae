@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07326201_c3aeb1b8",
+        "filename": "test/mjsunit/es6/array-fill-receiver.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-12T14:59:57Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be easier to read if you just put the complete checks inside the helpers?\n\n  let tests \u003d {\n    DICTIONARY_ELEMENTS() {\n      let array \u003d ....\n      // Assert Elements Kind\n      Array.prototype.fill.call(.....);\n      %HeapObjectVerify(result);\n      assert(....) \n    }, \n    ...\n  };\n  \n  Object.values(tests).forEach(test \u003d\u003e test());\n  // Invalidate the array protector.\n\n  assertTrue(%NoElementsProtector());\n  Array.prototype[1] \u003d 1;\n  delete Array.prototype[1];\n  assertFalse(%NoElementsProtector());\n  \n  Object.values(tests).forEach(test \u003d\u003e test());",
+      "revId": "71b9594eb5f5ec59cfa3beef64bc6917bd676aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
