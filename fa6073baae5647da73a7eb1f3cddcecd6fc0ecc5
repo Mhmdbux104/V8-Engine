@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4258dcd9_574eb189",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-12T11:15:38Z",
+      "side": 1,
+      "message": "m.Ref().AsString().length()\n\nThen you can remove the previous line. I think we want to avoid Value() when possible.",
+      "range": {
+        "startLine": 752,
+        "startChar": 37,
+        "endLine": 752,
+        "endChar": 55
+      },
+      "revId": "fa6073baae5647da73a7eb1f3cddcecd6fc0ecc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
