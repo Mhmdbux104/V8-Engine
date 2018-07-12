@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "10fdccf1_cee804a2",
+        "filename": "src/asmjs/asm-parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-12T11:42:47Z",
+      "side": 1,
+      "message": "Done, and extended the comment a bit.",
+      "parentUuid": "8d53ba67_28da43d6",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 77
+      },
+      "revId": "01fbb9622240a8acc6a2868fac9eea3af1b27a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac6fef12_e64b3791",
         "filename": "src/wasm/signature-map.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "01fbb9622240a8acc6a2868fac9eea3af1b27a0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55b77173_93b29a9f",
+        "filename": "src/wasm/signature-map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-12T11:42:47Z",
+      "side": 1,
+      "message": "Oh, sure.",
+      "parentUuid": "ac6fef12_e64b3791",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "01fbb9622240a8acc6a2868fac9eea3af1b27a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
