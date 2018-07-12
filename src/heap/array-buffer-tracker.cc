@@ -75,6 +75,8 @@ void LocalArrayBufferTracker::Process(Callback callback) {
         static_cast<intptr_t>(freed_memory));
   }
 
+  DCHECK_EQ(OLD_SPACE, space()->identity());
+
   array_buffers_.swap(kept_array_buffers);
 
   // Pass the backing stores that need to be freed to the main thread for later
@@ -83,12 +85,39 @@ void LocalArrayBufferTracker::Process(Callback callback) {
       std::move(backing_stores_to_free));
 }
 
+void LocalArrayBufferTracker::CollectNewSpaceBuffers() {
+  DCHECK_EQ(NEW_SPACE, space()->identity());
+
+  size_t removed_bytes = 0;
+  std::vector<JSArrayBuffer::Allocation> backing_stores_to_free;
+  for (TrackingData::iterator it = array_buffers_.begin();
+       it != array_buffers_.end(); ++it) {
+    JSArrayBuffer* old_buffer = reinterpret_cast<JSArrayBuffer*>(it->first);
+    backing_stores_to_free.emplace_back(
+        it->second.backing_store, it->second.length, it->second.backing_store,
+        old_buffer->is_wasm_memory());
+    removed_bytes += it->second.length;
+  }
+  if (removed_bytes != 0) {
+    page_->DecrementExternalBackingStoreBytes(
+        ExternalBackingStoreType::kArrayBuffer, removed_bytes);
+    // TODO(wez): Remove backing-store from external memory accounting.
+    page_->heap()->update_external_memory_concurrently_freed(
+        static_cast<intptr_t>(removed_bytes));
+  }
+
+  page_->heap()->array_buffer_collector()->AddGarbageAllocations(
+      std::move(backing_stores_to_free));
+  array_buffers_.clear();
+}
+
 void ArrayBufferTracker::PrepareToFreeDeadInNewSpace(Heap* heap) {
   DCHECK_EQ(heap->gc_state(), Heap::HeapState::SCAVENGE);
   for (Page* page :
        PageRange(heap->new_space()->from_space().first_page(), nullptr)) {
-    bool empty = ProcessBuffers(page, kUpdateForwardedRemoveOthers);
-    CHECK(empty);
+    LocalArrayBufferTracker* tracker = page->local_tracker();
+    if (tracker == nullptr) continue;
+    tracker->CollectNewSpaceBuffers();
   }
 }
 

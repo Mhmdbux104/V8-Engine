@@ -1204,6 +1204,14 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
       if (mode != MigrationMode::kFast)
         base->ExecuteMigrationObservers(dest, src, dst, size);
     }
+    if (dst->IsJSArrayBuffer()) {
+      JSArrayBuffer* new_buffer = reinterpret_cast<JSArrayBuffer*>(dst);
+
+      if (!new_buffer->is_external()) {
+        base->heap_->MoveArrayBuffer(reinterpret_cast<JSArrayBuffer*>(src),
+                                     new_buffer);
+      }
+    }
     base::Relaxed_Store(reinterpret_cast<base::AtomicWord*>(src_addr),
                         static_cast<base::AtomicWord>(dst_addr));
   }
@@ -3101,8 +3109,9 @@ class ArrayBufferTrackerUpdatingItem : public UpdatingItem {
  public:
   enum EvacuationState { kRegular, kAborted };
 
-  explicit ArrayBufferTrackerUpdatingItem(Page* page, EvacuationState state)
-      : page_(page), state_(state) {}
+  explicit ArrayBufferTrackerUpdatingItem(Page* page, EvacuationState state,
+                                          bool new_space = false)
+      : page_(page), state_(state), new_space_(new_space) {}
   virtual ~ArrayBufferTrackerUpdatingItem() {}
 
   void Process() override {
@@ -3111,8 +3120,14 @@ class ArrayBufferTrackerUpdatingItem : public UpdatingItem {
                  state_);
     switch (state_) {
       case EvacuationState::kRegular:
-        ArrayBufferTracker::ProcessBuffers(
-            page_, ArrayBufferTracker::kUpdateForwardedRemoveOthers);
+        if (new_space_) {
+          LocalArrayBufferTracker* tracker = page_->local_tracker();
+          if (tracker == nullptr) break;
+          tracker->CollectNewSpaceBuffers();
+        } else {
+          ArrayBufferTracker::ProcessBuffers(
+              page_, ArrayBufferTracker::kUpdateForwardedRemoveOthers);
+        }
         break;
       case EvacuationState::kAborted:
         ArrayBufferTracker::ProcessBuffers(
@@ -3124,6 +3139,7 @@ class ArrayBufferTrackerUpdatingItem : public UpdatingItem {
  private:
   Page* const page_;
   const EvacuationState state_;
+  bool new_space_;
 };
 
 int MarkCompactCollectorBase::CollectToSpaceUpdatingItems(
@@ -3178,7 +3194,7 @@ int MarkCompactCollector::CollectNewSpaceArrayBufferTrackerItems(
 
       pages++;
       job->AddItem(new ArrayBufferTrackerUpdatingItem(
-          p, ArrayBufferTrackerUpdatingItem::kRegular));
+          p, ArrayBufferTrackerUpdatingItem::kRegular, true));
     }
   }
   return pages;
@@ -4475,7 +4491,7 @@ int MinorMarkCompactCollector::CollectNewSpaceArrayBufferTrackerItems(
 
       pages++;
       job->AddItem(new ArrayBufferTrackerUpdatingItem(
-          p, ArrayBufferTrackerUpdatingItem::kRegular));
+          p, ArrayBufferTrackerUpdatingItem::kRegular, true));
     }
   }
   return pages;

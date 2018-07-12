@@ -66,6 +66,14 @@ bool Scavenger::MigrateObject(Map* map, HeapObject* source, HeapObject* target,
     heap()->incremental_marking()->TransferColor(source, target);
   }
   heap()->UpdateAllocationSite(map, source, &local_pretenuring_feedback_);
+  if (target->IsJSArrayBuffer()) {
+    JSArrayBuffer* new_buffer = reinterpret_cast<JSArrayBuffer*>(target);
+
+    if (!new_buffer->is_external()) {
+      heap()->MoveArrayBuffer(reinterpret_cast<JSArrayBuffer*>(source),
+                              new_buffer);
+    }
+  }
   return true;
 }
 

@@ -1353,6 +1353,7 @@ class Heap {
   // unregistered buffer, too, and the name is confusing.
   void RegisterNewArrayBuffer(JSArrayBuffer* buffer);
   void UnregisterArrayBuffer(JSArrayBuffer* buffer);
+  void MoveArrayBuffer(JSArrayBuffer* old_buffer, JSArrayBuffer* new_buffer);
 
   // ===========================================================================
   // Allocation site tracking. =================================================
