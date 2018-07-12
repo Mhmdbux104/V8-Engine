@@ -39,6 +39,24 @@
       "revId": "04c36eb10bbeae1ebdbf649f0c9dd40607782055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2024b394_7b0200c8",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-07-12T14:01:39Z",
+      "side": 1,
+      "message": "We have arm builders [1] that do include this binary into the isolate [2]. Perhaps I can try reproducing that build to see whether it sets some GN settings which cause out/Release/d8 binary to be added to the generated perf.isolate file.\n\n[1]: https://ci.chromium.org/p/v8/builders/luci.v8.ci/V8%20Arm%20-%20builder/18717\n[2]: https://isolateserver.appspot.com/browse?namespace\u003ddefault-gzip\u0026digest\u003d15d1a5a710e7ed06655bc72ed2f0ba78560f158c",
+      "parentUuid": "19eb75a6_396ff340",
+      "revId": "04c36eb10bbeae1ebdbf649f0c9dd40607782055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
