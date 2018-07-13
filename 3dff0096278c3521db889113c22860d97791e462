@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "16a1e505_ff2467b6",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2018-07-13T13:57:33Z",
+      "side": 1,
+      "message": "Correct. Not a typo.",
+      "parentUuid": "938bbb88_e86ad5e4",
+      "range": {
+        "startLine": 866,
+        "startChar": 34,
+        "endLine": 866,
+        "endChar": 35
+      },
+      "revId": "3dff0096278c3521db889113c22860d97791e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e2dbd66_2bb9b446",
         "filename": "infra/mb/mb_config.pyl",
         "patchSetId": 2
