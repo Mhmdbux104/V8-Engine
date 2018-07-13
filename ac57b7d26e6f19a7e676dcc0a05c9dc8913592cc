@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "163360c2_18dfcf97",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-13T10:43:45Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be:\n\n  if (!receiver-\u003eIsJsArray()) return false;\n\nIn all other case you have to be super careful to not having to read off the prototype chain since the ElementsAccessor doesn\u0027t support it.",
+      "revId": "ac57b7d26e6f19a7e676dcc0a05c9dc8913592cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b153f84c_6909202e",
+        "filename": "src/elements.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1772,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-13T10:43:45Z",
+      "side": 1,
+      "message": "let\u0027s use a CHECK here instead, it\u0027s quite cheap and it would be pretty bad to continue in case of a failure.",
+      "revId": "ac57b7d26e6f19a7e676dcc0a05c9dc8913592cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afcb5359_84adfb2e",
+        "filename": "test/mjsunit/es6/array-fill-receiver.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-13T10:43:45Z",
+      "side": 1,
+      "message": "Let\u0027s stick with explicit arguments to make it easier to follow the code.",
+      "revId": "ac57b7d26e6f19a7e676dcc0a05c9dc8913592cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6936a783_9f1bfb67",
+        "filename": "test/mjsunit/es6/array-fill-receiver.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-13T10:43:45Z",
+      "side": 1,
+      "message": "Can you add the arguments here to the test? Makes reading it much easier",
+      "revId": "ac57b7d26e6f19a7e676dcc0a05c9dc8913592cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ba0945f_d96b98b3",
+        "filename": "test/mjsunit/es6/array-fill-receiver.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-13T10:43:45Z",
+      "side": 1,
+      "message": "callAndAssertFill(array, \"42\", ...arguments);",
+      "revId": "ac57b7d26e6f19a7e676dcc0a05c9dc8913592cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d74f81d1_2cdd001d",
+        "filename": "test/mjsunit/es6/array-fill-receiver.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-13T10:43:45Z",
+      "side": 1,
+      "message": "I\u0027d rename RunSuites \u003d\u003e RunTests, and RunTests \u003d\u003e RunTest",
+      "revId": "ac57b7d26e6f19a7e676dcc0a05c9dc8913592cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
