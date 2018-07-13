@@ -22,6 +22,30 @@
       "revId": "40bc1ccbcaa17d6fa4d0dc6bed0ce27f478daf2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7804c1c4_d6e60606",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3765,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-07-13T09:21:08Z",
+      "side": 1,
+      "message": "I did. I\u0027ll put it back to GetIsolate for now so these CLs merge cleanly.",
+      "parentUuid": "c036f70b_58e21121",
+      "range": {
+        "startLine": 3765,
+        "startChar": 40,
+        "endLine": 3765,
+        "endChar": 47
+      },
+      "revId": "40bc1ccbcaa17d6fa4d0dc6bed0ce27f478daf2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
