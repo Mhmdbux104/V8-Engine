@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7e69c4b7_c0c0c516",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5157,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-13T08:19:01Z",
+      "side": 1,
+      "message": "Used TRACE_DISABLED_BY_DEFAULT(\"v8.wasm\"), so that all wasm events are in one category.",
+      "parentUuid": "19e761a0_3f85c535",
+      "range": {
+        "startLine": 5157,
+        "startChar": 15,
+        "endLine": 5157,
+        "endChar": 19
+      },
+      "revId": "6615ae8a0498a5f8746becbb753e973ef583ebfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60f4af01_add88a07",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "6615ae8a0498a5f8746becbb753e973ef583ebfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af78e13d_0837dd93",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-13T08:19:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60f4af01_add88a07",
+      "range": {
+        "startLine": 1834,
+        "startChar": 16,
+        "endLine": 1834,
+        "endChar": 18
+      },
+      "revId": "6615ae8a0498a5f8746becbb753e973ef583ebfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "415f01d2_3e40921d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-13T08:19:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33efb3cc_0c680f98",
+      "range": {
+        "startLine": 587,
+        "startChar": 16,
+        "endLine": 587,
+        "endChar": 18
+      },
+      "revId": "6615ae8a0498a5f8746becbb753e973ef583ebfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "debc3120_28c66c87",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "c0bf88cc_da0e1c1c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-13T08:19:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "debc3120_28c66c87",
+      "range": {
+        "startLine": 970,
+        "startChar": 16,
+        "endLine": 970,
+        "endChar": 18
+      },
+      "revId": "6615ae8a0498a5f8746becbb753e973ef583ebfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9e50448_c6f71640",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "6615ae8a0498a5f8746becbb753e973ef583ebfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f959a19e_dd9927e9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-13T08:19:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9e50448_c6f71640",
+      "range": {
+        "startLine": 1247,
+        "startChar": 16,
+        "endLine": 1247,
+        "endChar": 18
+      },
+      "revId": "6615ae8a0498a5f8746becbb753e973ef583ebfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
