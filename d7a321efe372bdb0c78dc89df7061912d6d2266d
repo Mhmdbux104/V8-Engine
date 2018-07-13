@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3501d4b0_1ec03687",
+        "filename": "src/compiler/arm/instruction-selector-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2495,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-13T13:28:55Z",
+      "side": 1,
+      "message": "Indeed, I think this should use EmitIdentity.",
+      "parentUuid": "8783a3f7_82557e71",
+      "revId": "d7a321efe372bdb0c78dc89df7061912d6d2266d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09e79af6_104bdf41",
         "filename": "src/compiler/arm64/instruction-selector-arm64.cc",
         "patchSetId": 4
