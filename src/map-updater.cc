@@ -224,7 +224,7 @@ MapUpdater::State MapUpdater::TryRecofigureToDataFieldInplace() {
 MapUpdater::State MapUpdater::FindRootMap() {
   DCHECK_EQ(kInitialized, state_);
   // Check the state of the root map.
-  root_map_ = handle(old_map_->FindRootMap(isolate_), isolate_);
+  root_map_ = handle(old_map_->FindRootMap(), isolate_);
   ElementsKind from_kind = root_map_->elements_kind();
   ElementsKind to_kind = new_elements_kind_;
   if (root_map_->is_deprecated()) {

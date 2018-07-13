@@ -2821,7 +2821,7 @@ TEST(InternalFieldsSubclassing) {
 #ifdef VERIFY_HEAP
       i_value->HeapObjectVerify(i_isolate);
       i_value->map()->HeapObjectVerify(i_isolate);
-      i_value->map()->FindRootMap(i_isolate)->HeapObjectVerify(i_isolate);
+      i_value->map()->FindRootMap()->HeapObjectVerify(i_isolate);
 #endif
       CHECK_EQ(nof_embedder_fields, value->InternalFieldCount());
       if (in_object_only) {
@@ -2831,8 +2831,7 @@ TEST(InternalFieldsSubclassing) {
       }
 
       // Make Sure we get the precise property count.
-      i_value->map()->FindRootMap(i_isolate)->CompleteInobjectSlackTracking(
-          i_isolate);
+      i_value->map()->FindRootMap()->CompleteInobjectSlackTracking(i_isolate);
       // TODO(cbruni): fix accounting to make this condition true.
       // CHECK_EQ(0, i_value->map()->UnusedPropertyFields());
       if (in_object_only) {
@@ -4242,11 +4241,12 @@ THREADED_TEST(External) {
   CHECK_EQ(x, 10);
 
   {
+    i::ReadOnlyRoots roots(CcTest::heap());
     i::Handle<i::Object> obj = v8::Utils::OpenHandle(*ext);
-    CHECK_EQ(i::HeapObject::cast(*obj)->map(), CcTest::heap()->external_map());
+    CHECK_EQ(i::HeapObject::cast(*obj)->map(), roots.external_map());
     CHECK(ext->IsExternal());
     CHECK(!CompileRun("new Set().add(this.ext)").IsEmpty());
-    CHECK_EQ(i::HeapObject::cast(*obj)->map(), CcTest::heap()->external_map());
+    CHECK_EQ(i::HeapObject::cast(*obj)->map(), roots.external_map());
     CHECK(ext->IsExternal());
   }
 

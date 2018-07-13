@@ -446,7 +446,7 @@ class Map : public HeapObject {
   static Handle<WeakCell> GetOrCreatePrototypeWeakCell(
       Handle<JSReceiver> prototype, Isolate* isolate);
 
-  Map* FindRootMap(Isolate* isolate) const;
+  Map* FindRootMap() const;
   Map* FindFieldOwner(Isolate* isolate, int descriptor) const;
 
   inline int GetInObjectPropertyOffset(int index) const;
@@ -883,8 +883,7 @@ class Map : public HeapObject {
 
   // Returns the map that this (root) map transitions to if its elements_kind
   // is changed to |elements_kind|, or |nullptr| if no such map is cached yet.
-  Map* LookupElementsTransitionMap(Isolate* isolate,
-                                   ElementsKind elements_kind);
+  Map* LookupElementsTransitionMap(ElementsKind elements_kind);
 
   // Tries to replay property transitions starting from this (root) map using
   // the descriptor array of the |map|. The |root_map| is expected to have

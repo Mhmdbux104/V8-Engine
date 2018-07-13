@@ -108,6 +108,7 @@ namespace internal {
   V(Map, weak_fixed_array_map, WeakFixedArrayMap)                              \
   V(Map, weak_array_list_map, WeakArrayListMap)                                \
   V(Map, ephemeron_hash_table_map, EphemeronHashTableMap)                      \
+  V(Map, external_map, ExternalMap)                                            \
   /* String maps */                                                            \
   V(Map, native_source_string_map, NativeSourceStringMap)                      \
   V(Map, string_map, StringMap)                                                \
@@ -202,7 +203,6 @@ namespace internal {
 
 #define STRONG_MUTABLE_ROOT_LIST(V)                                          \
   /* Maps */                                                                 \
-  V(Map, external_map, ExternalMap)                                          \
   V(Map, message_object_map, JSMessageObjectMap)                             \
   /* Canonical empty values */                                               \
   V(Script, empty_script, EmptyScript)                                       \

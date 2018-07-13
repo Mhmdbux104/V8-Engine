@@ -3614,7 +3614,7 @@ bool Value::IsExternal() const {
   i::Handle<i::Object> obj = Utils::OpenHandle(this);
   if (!obj->IsHeapObject()) return false;
   i::Handle<i::HeapObject> heap_obj = i::Handle<i::HeapObject>::cast(obj);
-  return heap_obj->IsExternal(heap_obj->GetIsolate());
+  return heap_obj->IsExternal();
 }
 
 

@@ -88,27 +88,26 @@ const Heap::StructTable Heap::struct_table[] = {
 AllocationResult Heap::AllocateMap(InstanceType instance_type,
                                    int instance_size,
                                    ElementsKind elements_kind,
-                                   int inobject_properties) {
+                                   int inobject_properties,
+                                   AllocationSpace space) {
   STATIC_ASSERT(LAST_JS_OBJECT_TYPE == LAST_TYPE);
-  bool is_js_object = Map::IsJSObject(instance_type);
-  DCHECK_IMPLIES(is_js_object &&
+  DCHECK_IMPLIES(Map::IsJSObject(instance_type) &&
                      !Map::CanHaveFastTransitionableElementsKind(instance_type),
                  IsDictionaryElementsKind(elements_kind) ||
                      IsTerminalElementsKind(elements_kind));
   HeapObject* result = nullptr;
   // JSObjects have maps with a mutable prototype_validity_cell, so they cannot
   // go in RO_SPACE.
-  AllocationResult allocation =
-      AllocateRaw(Map::kSize, is_js_object ? MAP_SPACE : RO_SPACE);
+  AllocationResult allocation = AllocateRaw(Map::kSize, space);
   if (!allocation.To(&result)) return allocation;
 
   result->set_map_after_allocation(ReadOnlyRoots(this).meta_map(),
                                    SKIP_WRITE_BARRIER);
   Map* map = isolate()->factory()->InitializeMap(
       Map::cast(result), instance_type, instance_size, elements_kind,
-      inobject_properties);
+      inobject_properties, space != RO_SPACE);
 
-  if (!is_js_object) {
+  if (space == RO_SPACE) {
     // Eagerly initialize the WeakCell cache for the map as it will not be
     // writable in RO_SPACE.
     HandleScope handle_scope(isolate());
@@ -353,11 +352,22 @@ bool Heap::CreateInitialMaps() {
 
   {  // Map allocation
 #define ALLOCATE_MAP(instance_type, size, field_name)               \
-    {                                                                 \
-      Map* map;                                                       \
-      if (!AllocateMap((instance_type), size).To(&map)) return false; \
-      set_##field_name##_map(map);                                    \
-    }
+  {                                                                 \
+    Map* map;                                                       \
+    if (!AllocateMap((instance_type), size).To(&map)) return false; \
+    set_##field_name##_map(map);                                    \
+  }
+
+#define ALLOCATE_WRITABLE_MAP(instance_type, size, field_name)              \
+  {                                                                         \
+    Map* map;                                                               \
+    if (!AllocateMap((instance_type), size, TERMINAL_FAST_ELEMENTS_KIND, 0, \
+                     MAP_SPACE)                                             \
+             .To(&map)) {                                                   \
+      return false;                                                         \
+    }                                                                       \
+    set_##field_name##_map(map);                                            \
+  }
 
 #define ALLOCATE_VARSIZE_MAP(instance_type, field_name) \
     ALLOCATE_MAP(instance_type, kVariableSizeSentinel, field_name)
@@ -511,11 +521,13 @@ bool Heap::CreateInitialMaps() {
     ALLOCATE_MAP(CODE_DATA_CONTAINER_TYPE, CodeDataContainer::kSize,
                  code_data_container)
 
-    ALLOCATE_MAP(JS_MESSAGE_OBJECT_TYPE, JSMessageObject::kSize, message_object)
+    ALLOCATE_WRITABLE_MAP(JS_MESSAGE_OBJECT_TYPE, JSMessageObject::kSize,
+                          message_object)
     ALLOCATE_MAP(JS_OBJECT_TYPE, JSObject::kHeaderSize + kPointerSize, external)
-    external_map()->set_is_extensible(false);
+    roots.external_map()->set_is_extensible(false);
 #undef ALLOCATE_PRIMITIVE_MAP
 #undef ALLOCATE_VARSIZE_MAP
+#undef ALLOCATE_WRITABLE_MAP
 #undef ALLOCATE_MAP
   }
 

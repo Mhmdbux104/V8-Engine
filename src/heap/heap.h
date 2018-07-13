@@ -1889,7 +1889,7 @@ class Heap {
   V8_WARN_UNUSED_RESULT AllocationResult
   AllocateMap(InstanceType instance_type, int instance_size,
               ElementsKind elements_kind = TERMINAL_FAST_ELEMENTS_KIND,
-              int inobject_properties = 0);
+              int inobject_properties = 0, AllocationSpace space = RO_SPACE);
 
   // Allocate an uninitialized object.  The memory is non-executable if the
   // hardware and OS allow.  This is the single choke-point for allocations

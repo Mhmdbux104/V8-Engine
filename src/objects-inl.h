@@ -204,8 +204,8 @@ bool HeapObject::IsJSGeneratorObject() const {
 
 bool HeapObject::IsClassBoilerplate() const { return IsFixedArrayExact(); }
 
-bool HeapObject::IsExternal(Isolate* isolate) const {
-  return map()->FindRootMap(isolate) == isolate->heap()->external_map();
+bool HeapObject::IsExternal() const {
+  return map()->FindRootMap() == GetReadOnlyRoots().external_map();
 }
 
 #define IS_TYPE_FUNCTION_DEF(type_)                               \
