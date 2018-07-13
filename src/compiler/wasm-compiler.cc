@@ -5228,10 +5228,6 @@ void TurbofanWasmCompilationUnit::ExecuteCompilation() {
           decode_ms, node_count, pipeline_ms);
     }
   }
-
-  // Record the memory cost this unit places on the system until
-  // it is finalized.
-  wasm_unit_->memory_cost_ = sizeof(TurbofanWasmCompilationUnit);
 }
 
 wasm::WasmCode* TurbofanWasmCompilationUnit::FinishCompilation(
