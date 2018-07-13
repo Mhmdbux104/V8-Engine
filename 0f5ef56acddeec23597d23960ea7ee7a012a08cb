@@ -186,6 +186,23 @@
       "revId": "0f5ef56acddeec23597d23960ea7ee7a012a08cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea281404_3d503b04",
+        "filename": "test/intl/date-format/format-with-extensions.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-13T08:21:43Z",
+      "side": 1,
+      "message": "80-char line with.",
+      "revId": "0f5ef56acddeec23597d23960ea7ee7a012a08cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
