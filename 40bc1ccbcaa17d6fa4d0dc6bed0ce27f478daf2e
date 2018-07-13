@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c036f70b_58e21121",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3765,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-13T08:56:28Z",
+      "side": 1,
+      "message": "don\u0027t you remove this in the objects.cc CL?",
+      "range": {
+        "startLine": 3765,
+        "startChar": 40,
+        "endLine": 3765,
+        "endChar": 47
+      },
+      "revId": "40bc1ccbcaa17d6fa4d0dc6bed0ce27f478daf2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
