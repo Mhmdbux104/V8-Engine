@@ -22,6 +22,30 @@
       "revId": "8d7e16bc6d3e0aae5ac6272a472d18e3679e754e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f3d3719_50d1a1c8",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7440,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-07-13T09:27:40Z",
+      "side": 1,
+      "message": "Yes the idea is to build on top of this later",
+      "parentUuid": "092ad382_d161ec12",
+      "range": {
+        "startLine": 7440,
+        "startChar": 29,
+        "endLine": 7440,
+        "endChar": 49
+      },
+      "revId": "8d7e16bc6d3e0aae5ac6272a472d18e3679e754e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
