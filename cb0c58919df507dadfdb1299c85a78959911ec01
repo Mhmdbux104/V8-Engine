@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7b083df7_969ffdcb",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-13T10:25:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4188a8e8_8690e070",
+      "revId": "cb0c58919df507dadfdb1299c85a78959911ec01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28db4595_e67b670f",
         "filename": "src/debug/liveedit.cc",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "cb0c58919df507dadfdb1299c85a78959911ec01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e7f0629_ee505371",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-13T10:25:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28db4595_e67b670f",
+      "revId": "cb0c58919df507dadfdb1299c85a78959911ec01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c129c60b_379569dc",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-13T10:25:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "989e9506_92f3a63e",
+      "revId": "cb0c58919df507dadfdb1299c85a78959911ec01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b86b9b38_fb3751d9",
         "filename": "src/objects.cc",
         "patchSetId": 5
@@ -67,6 +121,24 @@
       "revId": "cb0c58919df507dadfdb1299c85a78959911ec01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a86b344c_0392b68e",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 13713,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-13T10:25:47Z",
+      "side": 1,
+      "message": "Can\u0027t be done, unfortunately, because of the no-script function list add on 13752",
+      "parentUuid": "b86b9b38_fb3751d9",
+      "revId": "cb0c58919df507dadfdb1299c85a78959911ec01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "af1c5496_bc494982",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 13884,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-13T10:25:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59ead278_71f22c72",
+      "revId": "cb0c58919df507dadfdb1299c85a78959911ec01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d2acdb1_a629c055",
         "filename": "src/objects/shared-function-info-inl.h",
         "patchSetId": 5
@@ -101,6 +191,24 @@
       "revId": "cb0c58919df507dadfdb1299c85a78959911ec01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c1c2983_899d1261",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-13T10:25:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d2acdb1_a629c055",
+      "revId": "cb0c58919df507dadfdb1299c85a78959911ec01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "0e9c292f_169a82c0",
+        "filename": "src/runtime/runtime-liveedit.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-13T10:25:47Z",
+      "side": 1,
+      "message": "Oh, they\u0027re left over from the old JS implementation of liveedit. I can just delete this file entirely.",
+      "parentUuid": "6dacb11e_9ade513e",
+      "revId": "cb0c58919df507dadfdb1299c85a78959911ec01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39fa7504_92e4404e",
         "filename": "src/runtime/runtime-liveedit.cc",
         "patchSetId": 5
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "951763dc_8f4917e9",
+        "filename": "src/runtime/runtime-liveedit.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-13T10:25:47Z",
+      "side": 1,
+      "message": "Removed entirely.",
+      "parentUuid": "39fa7504_92e4404e",
+      "revId": "cb0c58919df507dadfdb1299c85a78959911ec01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4b0d9cd_ec12138f",
         "filename": "test/debugger/debug/debug-live-edit-recursion.js",
         "patchSetId": 5
@@ -152,6 +296,24 @@
       "revId": "cb0c58919df507dadfdb1299c85a78959911ec01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40e5e86c_e3cee672",
+        "filename": "test/debugger/debug/debug-live-edit-recursion.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-13T10:25:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4b0d9cd_ec12138f",
+      "revId": "cb0c58919df507dadfdb1299c85a78959911ec01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
