@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "20400167_b07bc354",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-13T12:21:40Z",
+      "side": 1,
+      "message": "As discussed offline, left as is but added a check for \"HasOnlySimpleReceiverElements\" to at least handle simple object on the fast-path.",
+      "parentUuid": "163360c2_18dfcf97",
+      "revId": "ac57b7d26e6f19a7e676dcc0a05c9dc8913592cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b153f84c_6909202e",
         "filename": "src/elements.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "ac57b7d26e6f19a7e676dcc0a05c9dc8913592cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a3be54f_71c17cae",
+        "filename": "src/elements.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1772,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-13T12:21:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b153f84c_6909202e",
+      "revId": "ac57b7d26e6f19a7e676dcc0a05c9dc8913592cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "023e5634_1258fe76",
+        "filename": "test/mjsunit/es6/array-fill-receiver.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-13T12:21:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afcb5359_84adfb2e",
+      "revId": "ac57b7d26e6f19a7e676dcc0a05c9dc8913592cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6936a783_9f1bfb67",
         "filename": "test/mjsunit/es6/array-fill-receiver.js",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "ac57b7d26e6f19a7e676dcc0a05c9dc8913592cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2015994f_d8010e18",
+        "filename": "test/mjsunit/es6/array-fill-receiver.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-13T12:21:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6936a783_9f1bfb67",
+      "revId": "ac57b7d26e6f19a7e676dcc0a05c9dc8913592cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "6789ed07_1a41bf0c",
+        "filename": "test/mjsunit/es6/array-fill-receiver.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-13T12:21:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ba0945f_d96b98b3",
+      "revId": "ac57b7d26e6f19a7e676dcc0a05c9dc8913592cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d74f81d1_2cdd001d",
         "filename": "test/mjsunit/es6/array-fill-receiver.js",
         "patchSetId": 4
@@ -101,6 +191,24 @@
       "revId": "ac57b7d26e6f19a7e676dcc0a05c9dc8913592cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "201d85f1_edd10ad4",
+        "filename": "test/mjsunit/es6/array-fill-receiver.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-13T12:21:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d74f81d1_2cdd001d",
+      "revId": "ac57b7d26e6f19a7e676dcc0a05c9dc8913592cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
