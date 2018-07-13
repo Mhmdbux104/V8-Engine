@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "938bbb88_e86ad5e4",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-13T08:31:01Z",
+      "side": 1,
+      "message": "Is s390 running on native s390x with V8 code generated for s390? Or is this a typo?",
+      "range": {
+        "startLine": 866,
+        "startChar": 34,
+        "endLine": 866,
+        "endChar": 35
+      },
+      "revId": "3dff0096278c3521db889113c22860d97791e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e2dbd66_2bb9b446",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-13T08:31:01Z",
+      "side": 1,
+      "message": "please delete this one. I assume the one above might not have any effect otherwise. Did the  use_custom_libcxx\u003dfalse config have an effect?",
+      "range": {
+        "startLine": 889,
+        "startChar": 4,
+        "endLine": 891,
+        "endChar": 6
+      },
+      "revId": "3dff0096278c3521db889113c22860d97791e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "926d9f97_3a3c891e",
+        "filename": "tools/mb/mb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-13T08:31:01Z",
+      "side": 1,
+      "message": "nit: we usually use parenthesis to structure multilines.",
+      "range": {
+        "startLine": 841,
+        "startChar": 37,
+        "endLine": 841,
+        "endChar": 38
+      },
+      "revId": "3dff0096278c3521db889113c22860d97791e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
