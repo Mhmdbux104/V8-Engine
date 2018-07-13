@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a20a2f5_53e54ec3",
+        "filename": "src/js/array.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-13T08:25:58Z",
+      "side": 1,
+      "message": "Can\u0027t you get away without a branch here?\n\n  if (use_locale) return TO_STRING(x.toLocaleString(locales, options));\n  return TO_STRING(x);",
+      "revId": "857ca7fd3b9ec137c49b809e05d8d8bf83fa949a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
