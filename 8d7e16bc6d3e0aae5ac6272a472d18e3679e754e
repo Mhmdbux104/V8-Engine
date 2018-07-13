@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "092ad382_d161ec12",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7440,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-13T07:52:30Z",
+      "side": 1,
+      "message": "I see that 64-bit hash is truncated to 32-bits in multiple places. Is the intention to change those places in later CLs to use all 64-bits?",
+      "range": {
+        "startLine": 7440,
+        "startChar": 29,
+        "endLine": 7440,
+        "endChar": 49
+      },
+      "revId": "8d7e16bc6d3e0aae5ac6272a472d18e3679e754e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
