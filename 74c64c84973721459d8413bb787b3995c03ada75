@@ -22,6 +22,30 @@
       "revId": "74c64c84973721459d8413bb787b3995c03ada75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58e48f94_f26db920",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-13T12:19:42Z",
+      "side": 1,
+      "message": "See the comment here: https://cs.chromium.org/chromium/src/v8/src/trap-handler/handler-shared.cc?type\u003dcs\u0026q\u003dg_thread_in_wasm_code\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d26",
+      "parentUuid": "9e2d4d17_5041e573",
+      "range": {
+        "startLine": 78,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "revId": "74c64c84973721459d8413bb787b3995c03ada75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

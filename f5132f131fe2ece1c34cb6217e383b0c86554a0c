@@ -16,6 +16,24 @@
       "revId": "f5132f131fe2ece1c34cb6217e383b0c86554a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28ae7692_1b8ebf1e",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-13T12:19:42Z",
+      "side": 0,
+      "message": "No, this method is still in use by C++ code (runtime functions -\u003e ClearThreadInWasmScope).",
+      "parentUuid": "07d11741_1a45de1d",
+      "revId": "f5132f131fe2ece1c34cb6217e383b0c86554a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
