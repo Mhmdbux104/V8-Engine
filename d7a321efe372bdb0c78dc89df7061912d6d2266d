@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "63b3b7f4_6cfc6ab4",
+        "filename": "src/compiler/arm/instruction-selector-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2495,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-07-13T18:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3501d4b0_1ec03687",
+      "revId": "d7a321efe372bdb0c78dc89df7061912d6d2266d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09e79af6_104bdf41",
         "filename": "src/compiler/arm64/instruction-selector-arm64.cc",
         "patchSetId": 4
@@ -48,6 +66,47 @@
       "writtenOn": "2018-07-13T09:56:12Z",
       "side": 1,
       "message": "And here?",
+      "revId": "d7a321efe372bdb0c78dc89df7061912d6d2266d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79d7d982_e585c2ea",
+        "filename": "src/compiler/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3185,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-07-13T18:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09e79af6_104bdf41",
+      "revId": "d7a321efe372bdb0c78dc89df7061912d6d2266d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e9de149_0ba724d7",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2263,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-07-13T18:24:00Z",
+      "side": 1,
+      "message": "Changed to EmitIdentity() here too.",
+      "range": {
+        "startLine": 2262,
+        "startChar": 0,
+        "endLine": 2263,
+        "endChar": 0
+      },
       "revId": "d7a321efe372bdb0c78dc89df7061912d6d2266d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
