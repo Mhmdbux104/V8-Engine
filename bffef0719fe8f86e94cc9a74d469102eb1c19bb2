@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6060f9d_82ff3e5a",
+        "filename": "src/js/intl.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-13T08:21:07Z",
+      "side": 1,
+      "message": "Prevent accidental prototype-chain lookups:\n\n  __proto__: null,",
+      "revId": "bffef0719fe8f86e94cc9a74d469102eb1c19bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
