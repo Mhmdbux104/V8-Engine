@@ -455,11 +455,11 @@ function resolveLocale(service, requestedLocales, options,
 
     // ecma402/#sec-intl.numberformat-internal-slots
     // ecma402/#sec-intl.datetimeformat-internal-slots
-    'nu': ["native", "traditio", "finance"]
+    'nu': ['native', 'traditio', 'finance']
   };
 
   // 7. Let supportedExtension be "-u".
-  var supportedExtension = "-u";
+  var supportedExtension = '-u';
   if (!IS_UNDEFINED(relevantExtensionKeys)) {
     for (var i = 0; i < relevantExtensionKeys.length; i++) {
       var supportedExtensionAddition = '';
@@ -478,6 +478,13 @@ function resolveLocale(service, requestedLocales, options,
               supportedExtensionAddition = '-' + key + '-' + requestedValue;
             }
           }
+        }
+      }
+      if (!IS_UNDEFINED(options[key]) && options[key] != '') {
+        var optionsValue = options[key];
+        if (optionsValue != value) {
+          value = optionsValue;
+          supportedExtensionAddition = '';
         }
       }
       resolved[key] = value;
@@ -1733,11 +1740,21 @@ function CreateDateTimeFormat(locales, options) {
     options = {__proto__: null};
   }
 
-  var locale = resolveLocale('dateformat', locales, options, ['ca', 'nu', 'hc']);
 
   options = toDateTimeOptions(options, 'any', 'date');
 
   var getOption = getGetOption(options, 'dateformat');
+
+  var hour12 = getOption('hour12', 'boolean', UNDEFINED, UNDEFINED);
+  var hourCycle = getOption(
+      'hourCycle', 'string', ['h11', 'h12', 'h23', 'h24'], UNDEFINED);
+
+  if (!IS_UNDEFINED(hour12)) {
+    hourCycle = null;
+  }
+  options['hc'] = hourCycle;
+
+  var locale = resolveLocale('dateformat', locales, options, ['ca', 'nu', 'hc']);
 
   // We implement only best fit algorithm, but still need to check
   // if the formatMatcher values are in range.
