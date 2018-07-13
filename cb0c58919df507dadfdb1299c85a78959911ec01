@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e966b238_b2dea511",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-13T11:05:18Z",
+      "side": 1,
+      "message": "And undone, because of DeoptimizeFunction below.",
+      "parentUuid": "7b083df7_969ffdcb",
+      "revId": "cb0c58919df507dadfdb1299c85a78959911ec01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28db4595_e67b670f",
         "filename": "src/debug/liveedit.cc",
         "patchSetId": 5
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "28db4595_e67b670f",
+      "revId": "cb0c58919df507dadfdb1299c85a78959911ec01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c84c375_4f08a262",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-13T11:05:18Z",
+      "side": 1,
+      "message": "And undone, because of DeoptimizeFunction below.",
+      "parentUuid": "6e7f0629_ee505371",
       "revId": "cb0c58919df507dadfdb1299c85a78959911ec01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
