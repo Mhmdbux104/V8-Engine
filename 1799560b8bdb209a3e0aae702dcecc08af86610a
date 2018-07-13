@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ff3e9c3_98980275",
+        "filename": "src/js/intl.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-13T07:59:45Z",
+      "side": 1,
+      "message": "splice() is not an option? I wouldn\u0027t know where the corresponding spec text is.",
+      "revId": "1799560b8bdb209a3e0aae702dcecc08af86610a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
