@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07d11741_1a45de1d",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-07-13T12:13:48Z",
+      "side": 0,
+      "message": "Do you want to remove the {trap_handler::SetThreadInWasm()} function as well?",
+      "revId": "f5132f131fe2ece1c34cb6217e383b0c86554a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
