@@ -453,22 +453,11 @@ function resolveLocale(service, requestedLocales, options,
   // included in [[LocaleData]].
   var exclusionMap = {
     // ecma402/#sec-intl-collator-internal-slots
-    'co': ['standard', 'search'],
-
-    // ecma402/#sec-intl.numberformat-internal-slots
-    // ecma402/#sec-intl.datetimeformat-internal-slots
-    'nu': ["native", "traditio", "finance"]
-  };
-
-  // These are collections of data from ecma402 of what value "must not"
-  // included in [[LocaleData]].
-  var exclusionMap = {
-    // ecma402/#sec-intl-collator-internal-slots
     'co': ['standard', 'search', 'invalid'],
 
     // ecma402/#sec-intl.numberformat-internal-slots
     // ecma402/#sec-intl.datetimeformat-internal-slots
-    'nu': ["native", "traditio", "finance"]
+    'nu': ['native', 'traditio', 'finance']
   };
 
   // 7. Let supportedExtension be "-u".
@@ -489,6 +478,13 @@ function resolveLocale(service, requestedLocales, options,
               supportedExtensionAddition = '-' + key + '-' + requestedValue;
             }
           }
+        }
+      }
+      if (!IS_UNDEFINED(options[key]) && options[key] != '') {
+        var optionsValue = options[key];
+        if (optionsValue != value) {
+          value = optionsValue;
+          supportedExtensionAddition = '';
         }
       }
       resolved[key] = value;
@@ -1743,11 +1739,21 @@ function CreateDateTimeFormat(locales, options) {
     options = {__proto__: null};
   }
 
-  var locale = resolveLocale('dateformat', locales, options, ['ca', 'nu', 'hc']);
 
   options = toDateTimeOptions(options, 'any', 'date');
 
   var getOption = getGetOption(options, 'dateformat');
+
+  var hour12 = getOption('hour12', 'boolean', UNDEFINED, UNDEFINED);
+  var hourCycle = getOption(
+      'hourCycle', 'string', ['h11', 'h12', 'h23', 'h24'], UNDEFINED);
+
+  if (!IS_UNDEFINED(hour12)) {
+    hourCycle = null;
+  }
+  options['hc'] = hourCycle;
+
+  var locale = resolveLocale('dateformat', locales, options, ['ca', 'nu', 'hc']);
 
   // We implement only best fit algorithm, but still need to check
   // if the formatMatcher values are in range.
