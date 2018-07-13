@@ -1268,6 +1268,8 @@ Handle<WasmInstanceObject> WasmInstanceObject::New(
       module_object->native_module()->jump_table_start() -
       wasm::JumpTableAssembler::kJumpTableSlotSize *
           module->num_imported_functions);
+  instance->set_thread_in_wasm_flag_address(reinterpret_cast<Address>(
+      trap_handler::GetThreadInWasmThreadLocalAddress()));
 
   // Insert the new instance into the modules weak list of instances.
   // TODO(mstarzinger): Allow to reuse holes in the {WeakArrayList} below.
