@@ -7,17 +7,19 @@ const d = new Date(2018, 5, 21); // 2018-06-21
 function checkFormat(locale, options, expected) {
   let df = new Intl.DateTimeFormat(locale, options);
   let resolvedOptions = df.resolvedOptions();
-  assertEquals(expected.cal, resolvedOptions.calendar);
-  assertEquals(expected.numSys, resolvedOptions.numberingSystem);
+  assertEquals(expected.cal, resolvedOptions.calendar, 'locale: ' + locale);
+  assertEquals(expected.numSys, resolvedOptions.numberingSystem,
+      'locale: ' + locale);
 
   let formattedParts = df.formatToParts(d);
   let formattedReconstructedFromParts = formattedParts.map((part) => part.value)
       .reduce((accumulated, part) => accumulated + part);
   let formatted = df.format(d);
 
-  assertEquals(formatted, formattedReconstructedFromParts);
-  assertEquals(expected.types, formattedParts.map((part) => part.type));
-  assertEquals(expected.formatted, formatted);
+  assertEquals(formatted, formattedReconstructedFromParts, 'locale: ' + locale);
+  assertEquals(expected.types, formattedParts.map((part) => part.type),
+      'locale: ' + locale);
+  assertEquals(expected.formatted, formatted, 'locale: ' + locale);
 }
 
 // Even though the calendar is Chinese, the best pattern search for formatting
