@@ -1836,8 +1836,6 @@ void JSLocale::JSLocaleVerify(Isolate* isolate) {
 
 void JSRelativeTimeFormat::JSRelativeTimeFormatVerify(Isolate* isolate) {
   VerifyObjectField(kLocaleOffset);
-  VerifyObjectField(kStyleOffset);
-  VerifyObjectField(kNumericOffset);
   VerifyObjectField(kFormatterOffset);
 }
 #endif  // V8_INTL_SUPPORT
