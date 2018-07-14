@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "914f34e2_5eda6fc9",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2498,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-14T03:44:19Z",
+      "side": 1,
+      "message": "This emulates the order in Factory::NewJSObjectWithNullProto(). I’m not sure why it needs to be a transition in the Factory version, but I thought it be best if they match.",
+      "parentUuid": "619a7d22_96b985d0",
+      "range": {
+        "startLine": 2498,
+        "startChar": 2,
+        "endLine": 2498,
+        "endChar": 49
+      },
+      "revId": "fab4ddf19257c77e4a5ab2cf43626240b1999ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b36bcf88_677f32c2",
         "filename": "src/ic/ic.cc",
         "patchSetId": 11
@@ -59,6 +83,30 @@
       "writtenOn": "2018-07-14T00:29:56Z",
       "side": 1,
       "message": "I\u0027m not happy with this. IIUC, the only thing it\u0027s needed for is double-representation fields; is that right? It seems inefficient to do this as a separate step, with all the heavy copying and migration just to achieve a minor fixup.\n\nHow about you create the final target map first, before calling NewJSObjectFromMap? Since that map is constructed to be compatible with what the IC handler will do, you can then use the same logic as that handler (one simple for-loop each for in-object properties, out-of-object properties, and elements) to copy over the property values (instead of the SetOrCopyDataProperties call).\n\nEven better: you could trim down the Runtime_CloneObjectIC_Miss fast path to create *only* the target map, update the vector, and return the target map. The handler\u0027s miss case, instead of a tail call, would do (in pseudocode):\n\n  TNode\u003cObject\u003e result \u003d CallRuntime(...);\n  if (result-\u003eIsMap()) {\n    var_handler \u003d CAST(result);\n    Goto(\u0026if_handler);\n  } else {\n    CSA_ASSERT(result-\u003eIsJSObject());\n    Return(result);\n  }",
+      "range": {
+        "startLine": 2512,
+        "startChar": 5,
+        "endLine": 2512,
+        "endChar": 45
+      },
+      "revId": "fab4ddf19257c77e4a5ab2cf43626240b1999ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7ae167d_931ced5f",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2512,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-14T03:44:19Z",
+      "side": 1,
+      "message": "This is kind of based on the thing with the null-prototype above. If we don’t need the transition/map migration, then the idea to just update feedback and return the Map works well.",
+      "parentUuid": "b36bcf88_677f32c2",
       "range": {
         "startLine": 2512,
         "startChar": 5,
