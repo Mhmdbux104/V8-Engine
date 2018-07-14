@@ -11,6 +11,8 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <tuple>
+#include <vector>
 
 #include "src/api.h"
 #include "src/global-handles.h"
@@ -39,22 +41,29 @@ Maybe<bool> InsertOptionsIntoLocale(Isolate* isolate,
   CHECK(isolate);
   CHECK(icu_locale);
 
-  static const std::array<std::pair<const char*, const char*>, 6>
-      kOptionToUnicodeTagMap = {{{"calendar", "ca"},
-                                 {"collation", "co"},
-                                 {"hourCycle", "hc"},
-                                 {"caseFirst", "kf"},
-                                 {"numeric", "kn"},
-                                 {"numberingSystem", "nu"}}};
+  static std::vector<const char*> hour_cycle_values = {"h11", "h12", "h23",
+                                                       "h24"};
+  static std::vector<const char*> case_first_values = {"upper", "lower",
+                                                       "false"};
+  static std::vector<const char*> empty_values = {};
+  static const std::array<
+      std::tuple<const char*, const char*, const std::vector<const char*>&>, 6>
+      kOptionToUnicodeTagMap = {{{"calendar", "ca", empty_values},
+                                 {"collation", "co", empty_values},
+                                 {"hourCycle", "hc", hour_cycle_values},
+                                 {"caseFirst", "kf", case_first_values},
+                                 {"numeric", "kn", empty_values},
+                                 {"numberingSystem", "nu", empty_values}}};
 
   // TODO(cira): Pass in values as per the spec to make this to be
   // spec compliant.
-  std::vector<const char*> values = {};
 
   for (const auto& option_to_bcp47 : kOptionToUnicodeTagMap) {
     std::unique_ptr<char[]> value_str = nullptr;
+
     Maybe<bool> maybe_found = Intl::GetStringOption(
-        isolate, options, option_to_bcp47.first, values, "locale", &value_str);
+        isolate, options, std::get<0>(option_to_bcp47),
+        std::get<2>(option_to_bcp47), "locale", &value_str);
     if (maybe_found.IsNothing()) return maybe_found;
 
     // TODO(cira): Use fallback value if value is not found to make
@@ -64,7 +73,7 @@ Maybe<bool> InsertOptionsIntoLocale(Isolate* isolate,
 
     // Convert bcp47 key and value into legacy ICU format so we can use
     // uloc_setKeywordValue.
-    const char* key = uloc_toLegacyKey(option_to_bcp47.second);
+    const char* key = uloc_toLegacyKey(std::get<1>(option_to_bcp47));
     DCHECK_NOT_NULL(key);
 
     // Overwrite existing, or insert new key-value to the locale string.
