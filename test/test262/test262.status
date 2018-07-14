@@ -448,8 +448,6 @@
   'intl402/Locale/constructor-getter-order': [FAIL],
   'intl402/Locale/constructor-locale-object': [FAIL],
   'intl402/Locale/constructor-non-iana-canon': [FAIL],
-  'intl402/Locale/constructor-options-casefirst-invalid': [FAIL],
-  'intl402/Locale/constructor-options-hourcycle-invalid': [FAIL],
   'intl402/Locale/constructor-options-language-grandfathered': [FAIL],
   'intl402/Locale/constructor-options-language-invalid': [FAIL],
   'intl402/Locale/constructor-options-language-valid': [FAIL],
