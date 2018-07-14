@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e0111c3_c58366f5",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2482,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-14T00:29:56Z",
+      "side": 1,
+      "message": "I think you can simply DCHECK(constructor-\u003ehas_initial_map());",
+      "range": {
+        "startLine": 2482,
+        "startChar": 2,
+        "endLine": 2482,
+        "endChar": 47
+      },
+      "revId": "fab4ddf19257c77e4a5ab2cf43626240b1999ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "619a7d22_96b985d0",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2498,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-14T00:29:56Z",
+      "side": 1,
+      "message": "Is there a particular reason you\u0027re doing this check after creating the object? If you moved lines 2498-2500 up to 2496, you could create the object from the null-proto map directly, and skip the call to MigrateToMap. Or am I missing something?",
+      "range": {
+        "startLine": 2498,
+        "startChar": 2,
+        "endLine": 2498,
+        "endChar": 49
+      },
+      "revId": "fab4ddf19257c77e4a5ab2cf43626240b1999ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b36bcf88_677f32c2",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2512,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-14T00:29:56Z",
+      "side": 1,
+      "message": "I\u0027m not happy with this. IIUC, the only thing it\u0027s needed for is double-representation fields; is that right? It seems inefficient to do this as a separate step, with all the heavy copying and migration just to achieve a minor fixup.\n\nHow about you create the final target map first, before calling NewJSObjectFromMap? Since that map is constructed to be compatible with what the IC handler will do, you can then use the same logic as that handler (one simple for-loop each for in-object properties, out-of-object properties, and elements) to copy over the property values (instead of the SetOrCopyDataProperties call).\n\nEven better: you could trim down the Runtime_CloneObjectIC_Miss fast path to create *only* the target map, update the vector, and return the target map. The handler\u0027s miss case, instead of a tail call, would do (in pseudocode):\n\n  TNode\u003cObject\u003e result \u003d CallRuntime(...);\n  if (result-\u003eIsMap()) {\n    var_handler \u003d CAST(result);\n    Goto(\u0026if_handler);\n  } else {\n    CSA_ASSERT(result-\u003eIsJSObject());\n    Return(result);\n  }",
+      "range": {
+        "startLine": 2512,
+        "startChar": 5,
+        "endLine": 2512,
+        "endChar": 45
+      },
+      "revId": "fab4ddf19257c77e4a5ab2cf43626240b1999ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20228209_d3b99f32",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-14T00:29:56Z",
+      "side": 1,
+      "message": "just \"break;\" here",
+      "range": {
+        "startLine": 2594,
+        "startChar": 6,
+        "endLine": 2594,
+        "endChar": 20
+      },
+      "revId": "fab4ddf19257c77e4a5ab2cf43626240b1999ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01bb0edd_3005d960",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2596,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-14T00:29:56Z",
+      "side": 1,
+      "message": "break;\n(There\u0027s a \"return *new_object\" after the switch anyway)",
+      "range": {
+        "startLine": 2596,
+        "startChar": 6,
+        "endLine": 2596,
+        "endChar": 25
+      },
+      "revId": "fab4ddf19257c77e4a5ab2cf43626240b1999ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "726dcbc3_b5da17a8",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2610,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-14T00:29:56Z",
+      "side": 1,
+      "message": "unneeded, EnsureArrayOfSize already does this.",
+      "range": {
+        "startLine": 2610,
+        "startChar": 8,
+        "endLine": 2610,
+        "endChar": 63
+      },
+      "revId": "fab4ddf19257c77e4a5ab2cf43626240b1999ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c27376c1_d4d3b974",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2613,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-14T00:29:56Z",
+      "side": 1,
+      "message": "break;",
+      "range": {
+        "startLine": 2613,
+        "startChar": 6,
+        "endLine": 2613,
+        "endChar": 25
+      },
+      "revId": "fab4ddf19257c77e4a5ab2cf43626240b1999ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "118adecc_ef3f2d61",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2631,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-14T00:29:56Z",
+      "side": 1,
+      "message": "break;",
+      "range": {
+        "startLine": 2631,
+        "startChar": 10,
+        "endLine": 2631,
+        "endChar": 29
+      },
+      "revId": "fab4ddf19257c77e4a5ab2cf43626240b1999ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bc530ae_73ce6dde",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2637,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-14T00:29:56Z",
+      "side": 1,
+      "message": "Please use a non-shadowing variable name here, e.g. \"j\".",
+      "range": {
+        "startLine": 2637,
+        "startChar": 17,
+        "endLine": 2637,
+        "endChar": 18
+      },
+      "revId": "fab4ddf19257c77e4a5ab2cf43626240b1999ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38931c78_974f317a",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-14T00:29:56Z",
+      "side": 1,
+      "message": "break;",
+      "range": {
+        "startLine": 2645,
+        "startChar": 6,
+        "endLine": 2645,
+        "endChar": 25
+      },
+      "revId": "fab4ddf19257c77e4a5ab2cf43626240b1999ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
