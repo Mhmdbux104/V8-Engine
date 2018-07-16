@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da557138_2e5d1484",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T06:10:29Z",
+      "side": 1,
+      "message": "```\n[Intl] Use correct fallback values for options in Locale constructor\n\nFixes intl402/Locale/constructor-options-{casefirst,hourcycle}-invalid\n```",
+      "revId": "9580734cf1394d9be6aaf4630e99bbdee21464e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a106477_26229e19",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T06:10:29Z",
+      "side": 1,
+      "message": "Can this be removed?",
+      "revId": "9580734cf1394d9be6aaf4630e99bbdee21464e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dca890ec_9e3b3e27",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T06:10:29Z",
+      "side": 1,
+      "message": "LGTM but do you think it makes sense to unroll this loop now, especially with your other CL requiring special handling for certain options (https://chromium-review.googlesource.com/c/v8/v8/+/1137931)?\n\nLines 76 to 96 can be moved to a separate anonymous helper function?",
+      "revId": "9580734cf1394d9be6aaf4630e99bbdee21464e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
