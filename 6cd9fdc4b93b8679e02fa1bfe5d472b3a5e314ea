@@ -16,6 +16,24 @@
       "revId": "6cd9fdc4b93b8679e02fa1bfe5d472b3a5e314ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c52f6aa_f829e982",
+        "filename": "test/fuzzer/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2018-07-16T13:48:23Z",
+      "side": 1,
+      "message": "That\u0027s deprecated now, enforcing the limit in the code is preferred: https://chromium.googlesource.com/chromium/src/+/master/testing/libfuzzer/getting_started.md#improving-your-fuzz-target\n\nThe reason is that some fuzzing engines (e.g. AFL and radamsa) do not support max_len option, so doing this in the code is the most universal way to enforce the limit.",
+      "parentUuid": "4d6f385c_3fd5ce1e",
+      "revId": "6cd9fdc4b93b8679e02fa1bfe5d472b3a5e314ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
