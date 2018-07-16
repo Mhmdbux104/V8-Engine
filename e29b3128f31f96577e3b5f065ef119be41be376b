@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a51b15d_a1d30a1c",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-16T13:30:25Z",
+      "side": 1,
+      "message": "BTW, this comment should eventually be adapted to reflect that we\u0027re not actually forcing slack tracking.",
+      "revId": "e29b3128f31f96577e3b5f065ef119be41be376b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3e29be9_ce37bfa6",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-16T13:30:25Z",
+      "side": 1,
+      "message": "Here too.",
+      "revId": "e29b3128f31f96577e3b5f065ef119be41be376b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da93956f_2a0e99da",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-16T13:30:25Z",
+      "side": 1,
+      "message": "You\u0027ve defined HasBytecodeArray but you\u0027re not using it here.",
+      "revId": "e29b3128f31f96577e3b5f065ef119be41be376b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96936cb9_fb1df3b4",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-16T13:30:25Z",
+      "side": 1,
+      "message": "s/this //\nPlease add a TODO tag.",
+      "revId": "e29b3128f31f96577e3b5f065ef119be41be376b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af9f8c5b_451348fe",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-16T13:30:25Z",
+      "side": 1,
+      "message": "How about\nSlackTrackingResult GuessSlackTrackingResult() const\nor s/Result/Outcome/\n\nor\nSlackTrackingResult FinishSlackTracking() const\nin the meantime (as long as we\u0027re still internally finishing it on the spot).",
+      "revId": "e29b3128f31f96577e3b5f065ef119be41be376b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
