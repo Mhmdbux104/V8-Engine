@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d6f385c_3fd5ce1e",
+        "filename": "test/fuzzer/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-07-16T08:43:28Z",
+      "side": 1,
+      "message": "Why don\u0027t you set the size limit in src/testing/libfuzzer/fuzzers/BUILD.gn? Can you not just set \u0027libfuzzer_options \u003d [ \"max_len\u003d8192\" ]\u0027?",
+      "revId": "6cd9fdc4b93b8679e02fa1bfe5d472b3a5e314ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
