@@ -53,6 +53,36 @@ void ArrayBufferTracker::Unregister(Heap* heap, JSArrayBuffer* buffer) {
   heap->update_external_memory(-static_cast<intptr_t>(length));
 }
 
+void ArrayBufferTracker::Move(Heap* heap, JSArrayBuffer* old_buffer,
+                              JSArrayBuffer* new_buffer) {
+  if (old_buffer->backing_store() == nullptr) return;
+
+  Page* old_page = Page::FromAddress(old_buffer->address());
+  const size_t length = NumberToSize(old_buffer->byte_length());
+  {
+    base::LockGuard<base::Mutex> guard(old_page->mutex());
+    LocalArrayBufferTracker* old_tracker = old_page->local_tracker();
+    DCHECK_NOT_NULL(old_tracker);
+    old_tracker->Remove(old_buffer, length);
+  }
+
+  // We do not touch the external memory accounting because we are just moving
+  // the buffer from one page to another. The per-page BackingStoreBytes are
+  // updated by the Add() and Remove() calls.
+
+  Page* new_page = Page::FromAddress(new_buffer->address());
+  {
+    base::LockGuard<base::Mutex> guard(new_page->mutex());
+    LocalArrayBufferTracker* new_tracker = new_page->local_tracker();
+    if (new_tracker == nullptr) {
+      new_page->AllocateLocalTracker();
+      new_tracker = new_page->local_tracker();
+    }
+    DCHECK_NOT_NULL(new_tracker);
+    new_tracker->Add(new_buffer, length);
+  }
+}
+
 Space* LocalArrayBufferTracker::space() { return page_->owner(); }
 
 template <typename Callback>
