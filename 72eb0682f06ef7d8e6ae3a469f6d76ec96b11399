@@ -201,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "ac84c4a9_d55d96b9",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T13:04:13Z",
+      "side": 1,
+      "message": "The BUILTIN macro is usually last the interface out to JavaScript execution (it\u0027s usually the last frame before we return to JavaScript) so we don\u0027t need to return handles there as there is no allocation between that last frame and JS execution. \n\nBut within C++ land we use extensively use handles to prevent the GC from losing objects lifetimes.",
+      "parentUuid": "91186ae9_f3eb5165",
+      "range": {
+        "startLine": 598,
+        "startChar": 0,
+        "endLine": 598,
+        "endChar": 7
+      },
+      "revId": "72eb0682f06ef7d8e6ae3a469f6d76ec96b11399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80db70fa_5ca1230c",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 18
@@ -435,6 +459,30 @@
     },
     {
       "key": {
+        "uuid": "7a976c57_e795a026",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T13:04:13Z",
+      "side": 1,
+      "message": "Yes, definitely agree that it is not optimal but if you look at the return type and see how other similar callsites perform error handling, then it\u0027s fine to just follow that as it\u0027s better to be consistent.\n\nIn this case, once we change the return value to be handlified, we can only use THROW_NEW_ERROR as that\u0027s the macro that corresponds to the return type MaybeHandle\u003cObject\u003e",
+      "parentUuid": "284451b7_5e33eb06",
+      "range": {
+        "startLine": 736,
+        "startChar": 4,
+        "endLine": 736,
+        "endChar": 34
+      },
+      "revId": "72eb0682f06ef7d8e6ae3a469f6d76ec96b11399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0f0d31e_518c36fd",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 18
@@ -499,6 +547,24 @@
       "side": 1,
       "message": "The style is passed in while create the RelativeDateTimeFormatter instance, rather than when we call the format function.",
       "parentUuid": "2aa50557_1e793737",
+      "revId": "72eb0682f06ef7d8e6ae3a469f6d76ec96b11399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "235c95f0_c2d79569",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T13:04:13Z",
+      "side": 1,
+      "message": "By \"while create the RelativeDateTimeFormatter\" instance, do you mean in InitializeRelateiveDateTimeFormat? In that case do we need to store for resolvedOptions()?",
+      "parentUuid": "7d7947b1_566a8d0f",
       "revId": "72eb0682f06ef7d8e6ae3a469f6d76ec96b11399",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

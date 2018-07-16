@@ -2,6 +2,97 @@
   "comments": [
     {
       "key": {
+        "uuid": "68266e15_c53d6dfc",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T13:04:13Z",
+      "side": 1,
+      "message": "Null Objects are represented with MaybeHandles in V8. This should be MaybeHandle\u003cJSObject\u003e.\n\nAs an aside, the existing return type of bool is also completely wrong.. it should\u0027ve been Maybe\u003cbool\u003e and have Nothing\u003cbool\u003e() represent an error condition, not have false be the error condition.",
+      "revId": "da3db935df757c982edf7681382f3766b81d2f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "297d53c9_6745ccbd",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T13:04:13Z",
+      "side": 1,
+      "message": "ASSIGN_RETURN_ON_EXCEPTION and then just JSObject as the last argument",
+      "range": {
+        "startLine": 228,
+        "startChar": 2,
+        "endLine": 228,
+        "endChar": 29
+      },
+      "revId": "da3db935df757c982edf7681382f3766b81d2f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3373d77_ac1b97ff",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T13:04:13Z",
+      "side": 1,
+      "message": "The comments next to args are great, thanks!\n\nnit: WDYT about formatting the comments along the same column?\n\n        AddElement(array,\n                   0,                          // index\n                   factory-\u003eliteral_string(),  // field_type_string\n                   formatted,\n                   0,                          // begin\n                   formatted.length(),         // end\n                   isolate)\n\nWill make it easier to scan the comments",
+      "revId": "da3db935df757c982edf7681382f3766b81d2f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "254ae7ad_968eeee3",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T13:04:13Z",
+      "side": 1,
+      "message": "these comments are great, thanks!",
+      "revId": "da3db935df757c982edf7681382f3766b81d2f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "901fed6a_e40e8c4f",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T13:04:13Z",
+      "side": 1,
+      "message": "This breaks the encapsulation of AddElement. \n\nLet\u0027s create three functions:\n(a) creates new object, installs type, value and returns a MaybeHandle\u003cJSObject\u003e\n(b) calls (a), return Just(true) or Nothing\u003cbool\u003e()\n(c) calls (a), installs unit, and returns Just(true) or Nothing\u003cbool\u003e\n\nFirst one can be called InnerAddElement. Last two can be called AddElement.\n\nAll the existing callsites will use (b). This new callsite will use (c). Only (b) and (c) will use (a)",
+      "revId": "da3db935df757c982edf7681382f3766b81d2f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "720c606d_e6afb128",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 27
@@ -13,6 +104,142 @@
       "writtenOn": "2018-07-16T08:35:25Z",
       "side": 1,
       "message": "The number may break into multiple parts, per https://github.com/tc39/proposal-intl-relative-time/pull/70. I think if you splice in the result of NumberFormat formatToParts here, but with the unit, you\u0027d get the right behavior.",
+      "revId": "da3db935df757c982edf7681382f3766b81d2f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69a8e929_0850cf02",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T13:04:13Z",
+      "side": 1,
+      "message": "WDYT about passing in a `const char* method` to RelativeTimeFormatPrototypeFormatCommon that has the correct value instead of this ternary here and below?",
+      "revId": "da3db935df757c982edf7681382f3766b81d2f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a298a3a_142e14dc",
+        "filename": "src/messages.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T13:04:13Z",
+      "side": 1,
+      "message": "nice!",
+      "revId": "da3db935df757c982edf7681382f3766b81d2f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "476a6ccc_9410e08c",
+        "filename": "test/intl/relative-time-format/format-en.js",
+        "patchSetId": 27
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T13:04:13Z",
+      "side": 1,
+      "message": "Can you please add a test for -0 and NaN as well?",
+      "revId": "da3db935df757c982edf7681382f3766b81d2f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c9bc26_57c434c6",
+        "filename": "test/intl/relative-time-format/format-to-parts-en.js",
+        "patchSetId": 27
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T13:04:13Z",
+      "side": 1,
+      "message": "assert Object.getOwnPropertyNames(longAuto).length \u003d\u003d\u003d 2",
+      "revId": "da3db935df757c982edf7681382f3766b81d2f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "529802bb_254bff47",
+        "filename": "test/intl/relative-time-format/format-to-parts-en.js",
+        "patchSetId": 27
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T13:04:13Z",
+      "side": 1,
+      "message": "assert Object.getOwnPropertyNames(longAuto).length \u003d\u003d\u003d 3",
+      "revId": "da3db935df757c982edf7681382f3766b81d2f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e741ee1_dd24c67c",
+        "filename": "test/intl/relative-time-format/format-to-parts-en.js",
+        "patchSetId": 27
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T13:04:13Z",
+      "side": 1,
+      "message": "Can you please add a test for -0 and NaN as well?",
+      "revId": "da3db935df757c982edf7681382f3766b81d2f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0a207f5_4ec5b774",
+        "filename": "test/intl/relative-time-format/format-to-parts.js",
+        "patchSetId": 27
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T13:04:13Z",
+      "side": 1,
+      "message": "Can you please add a test for -0 and NaN as well?",
+      "revId": "da3db935df757c982edf7681382f3766b81d2f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39b548ce_9756d912",
+        "filename": "test/intl/relative-time-format/format.js",
+        "patchSetId": 27
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T13:04:13Z",
+      "side": 1,
+      "message": "Can you please add a test for -0 and NaN as well?",
       "revId": "da3db935df757c982edf7681382f3766b81d2f15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
