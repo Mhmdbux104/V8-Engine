@@ -657,16 +657,17 @@ class JitLogger : public CodeEventLogger {
 
   JitCodeEventHandler code_event_handler_;
   base::Mutex logger_mutex_;
+  v8::Isolate* isolate_;
 };
 
-
 JitLogger::JitLogger(JitCodeEventHandler code_event_handler)
-    : code_event_handler_(code_event_handler) {
-}
+    : code_event_handler_(code_event_handler), isolate_(nullptr) {}
 
 void JitLogger::LogRecordedBuffer(AbstractCode* code,
                                   SharedFunctionInfo* shared, const char* name,
                                   int length) {
+  isolate_ = reinterpret_cast<v8::Isolate*>(shared->GetIsolate());
+
   JitCodeEvent event;
   memset(&event, 0, sizeof(event));
   event.type = JitCodeEvent::CODE_ADDED;
@@ -682,6 +683,7 @@ void JitLogger::LogRecordedBuffer(AbstractCode* code,
   event.script = ToApiHandle<v8::UnboundScript>(shared_function_handle);
   event.name.str = name;
   event.name.len = length;
+  event.isolate = isolate_;
   code_event_handler_(&event);
 }
 
@@ -695,6 +697,7 @@ void JitLogger::LogRecordedBuffer(const wasm::WasmCode* code, const char* name,
   event.code_len = code->instructions().length();
   event.name.str = name;
   event.name.len = length;
+  event.isolate = isolate_;
   code_event_handler_(&event);
 }
 
@@ -713,6 +716,7 @@ void JitLogger::CodeMoveEvent(AbstractCode* from, Address to) {
 
   // Calculate the new start address of the instructions.
   event.new_code_start = reinterpret_cast<void*>(to + header_size);
+  event.isolate = isolate_;
 
   code_event_handler_(&event);
 }
@@ -729,6 +733,7 @@ void JitLogger::AddCodeLinePosInfoEvent(
   event.line_info.offset = pc_offset;
   event.line_info.pos = position;
   event.line_info.position_type = position_type;
+  event.isolate = isolate_;
 
   code_event_handler_(&event);
 }
@@ -738,6 +743,7 @@ void* JitLogger::StartCodePosInfoEvent() {
   JitCodeEvent event;
   memset(&event, 0, sizeof(event));
   event.type = JitCodeEvent::CODE_START_LINE_INFO_RECORDING;
+  event.isolate = isolate_;
 
   code_event_handler_(&event);
   return event.user_data;
@@ -750,6 +756,7 @@ void JitLogger::EndCodePosInfoEvent(Address start_address,
   event.type = JitCodeEvent::CODE_END_LINE_INFO_RECORDING;
   event.code_start = reinterpret_cast<void*>(start_address);
   event.user_data = jit_handler_data;
+  event.isolate = isolate_;
 
   code_event_handler_(&event);
 }
