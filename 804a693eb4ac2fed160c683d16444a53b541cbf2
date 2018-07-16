@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b640ad24_94bdbe80",
+        "filename": "third_party/inspector_protocol/OWNERS",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-07-16T22:12:16Z",
+      "side": 0,
+      "message": "Please undo!",
+      "revId": "804a693eb4ac2fed160c683d16444a53b541cbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

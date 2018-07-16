@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f8451ae_296ef5f8",
+        "filename": "third_party/inspector_protocol/WATCHLISTS",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-07-16T22:12:16Z",
+      "side": 1,
+      "message": "Please remove.",
+      "revId": "0dca08fd5fd27de8c1c90cc43aad30f064381224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7621e66b_d117c7c0",
+        "filename": "third_party/inspector_protocol/convert_protocol_to_json.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-07-16T22:12:16Z",
+      "side": 1,
+      "message": "I think either this or the next file is here accidentally :)",
+      "revId": "0dca08fd5fd27de8c1c90cc43aad30f064381224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a88fe4e_a1350601",
+        "filename": "third_party/inspector_protocol/sample_config.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-07-16T22:12:16Z",
+      "side": 1,
+      "message": "Please remove.",
+      "revId": "0dca08fd5fd27de8c1c90cc43aad30f064381224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54be750c_28785029",
+        "filename": "third_party/inspector_protocol/sample_expected_errors.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-07-16T22:12:16Z",
+      "side": 1,
+      "message": "Please remove.",
+      "revId": "0dca08fd5fd27de8c1c90cc43aad30f064381224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
