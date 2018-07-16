@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "28412f9d_f7253712",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2117,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-16T21:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f10e5b4c_6226009b",
+      "range": {
+        "startLine": 2117,
+        "startChar": 2,
+        "endLine": 2117,
+        "endChar": 44
+      },
+      "revId": "cfce66a4d9e0d632120bb91dc44252a6510a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a39b72fd_2fa9795b",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 14
@@ -45,6 +69,30 @@
       "revId": "cfce66a4d9e0d632120bb91dc44252a6510a0059",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d57d0a51_4d2d6729",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2120,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-16T21:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a39b72fd_2fa9795b",
+      "range": {
+        "startLine": 2120,
+        "startChar": 6,
+        "endLine": 2120,
+        "endChar": 76
+      },
+      "revId": "cfce66a4d9e0d632120bb91dc44252a6510a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "6f98a407_f6077b66",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2147,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-16T21:28:26Z",
+      "side": 1,
+      "message": "Yeah, I\u0027ve given a few tries at this, but the Environment-oriented API in BytecodeGraphBuilder makes it _super_ difficult to move this logic (because, BytecodeGraphBuilder::VisitCloneObject would need to generate the conditional JSToObject itself).\n\nIt would be easier if I can get away with another new opcode (JSToObjectOrNil, or a simplified IsNil), or else some extra API like `NewRawNode` which behaves like the other Graph::NewNode methods, or else if I can use `graph()-\u003eNewNode()` and pass in control/effect/etc explicitly, and update the environment explicitly at the end. But doing any of that would be really unusual in bytecode-graph-builder.cc, so it seems frowned upon.",
+      "parentUuid": "4384eb69_115e65e0",
+      "range": {
+        "startLine": 2145,
+        "startChar": 4,
+        "endLine": 2147,
+        "endChar": 36
+      },
+      "revId": "cfce66a4d9e0d632120bb91dc44252a6510a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a85323d_25accedb",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 14
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "cf3849e2_5eb7b3c6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2153,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-16T21:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a85323d_25accedb",
+      "range": {
+        "startLine": 2153,
+        "startChar": 4,
+        "endLine": 2153,
+        "endChar": 23
+      },
+      "revId": "cfce66a4d9e0d632120bb91dc44252a6510a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd361014_faa4effe",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 14
@@ -138,6 +234,30 @@
       "revId": "cfce66a4d9e0d632120bb91dc44252a6510a0059",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7acced6b_24c658e1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2157,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-16T21:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd361014_faa4effe",
+      "range": {
+        "startLine": 2157,
+        "startChar": 4,
+        "endLine": 2157,
+        "endChar": 29
+      },
+      "revId": "cfce66a4d9e0d632120bb91dc44252a6510a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
