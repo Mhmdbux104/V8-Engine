@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0270f664_6df57e1f",
+        "filename": "src/compiler/js-graph.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-16T10:31:40Z",
+      "side": 0,
+      "message": "Please keep this as it was and use JSGraph::Constant(double) instead.",
+      "revId": "19d9ca2d598162a6e55ab529d3b35ef527c72a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

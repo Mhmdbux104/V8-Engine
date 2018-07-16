@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "694a6a29_7ebe49e6",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-16T10:31:40Z",
+      "side": 1,
+      "message": "I\u0027d just put a default clause instead.",
+      "range": {
+        "startLine": 733,
+        "startChar": 0,
+        "endLine": 749,
+        "endChar": 3
+      },
+      "revId": "9b3a1aed8d9a595e27be41a19a9d4aa5ef68abec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
