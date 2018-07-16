@@ -205,18 +205,18 @@ JSGlobalProxyRef JSFunctionRef::global_proxy(const JSHeapBroker* broker) const {
 }
 
 base::Optional<ScriptContextTableRef::LookupResult>
-ScriptContextTableRef::lookup(const NameRef& name) const {
+ScriptContextTableRef::lookup(Isolate* isolate, const NameRef& name) const {
   AllowHandleAllocation handle_allocation;
   AllowHandleDereference handle_dereference;
   if (!name.IsString()) return {};
   ScriptContextTable::LookupResult lookup_result;
   auto table = object<ScriptContextTable>();
-  if (!ScriptContextTable::Lookup(table, name.object<String>(),
+  if (!ScriptContextTable::Lookup(isolate, table, name.object<String>(),
                                   &lookup_result)) {
     return {};
   }
-  Handle<Context> script_context =
-      ScriptContextTable::GetContext(table, lookup_result.context_index);
+  Handle<Context> script_context = ScriptContextTable::GetContext(
+      isolate, table, lookup_result.context_index);
   LookupResult result{ContextRef(script_context),
                       lookup_result.mode == VariableMode::kConst,
                       lookup_result.slot_index};

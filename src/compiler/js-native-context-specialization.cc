@@ -326,7 +326,7 @@ JSNativeContextSpecialization::InferHasInPrototypeChain(
         return kMayBeInPrototypeChain;
       }
     }
-    for (PrototypeIterator j(receiver_map);; j.Advance()) {
+    for (PrototypeIterator j(isolate(), receiver_map);; j.Advance()) {
       if (j.IsAtEnd()) {
         all = false;
         break;
@@ -554,7 +554,7 @@ Reduction JSNativeContextSpecialization::ReduceGlobalAccess(
 
   // Lookup on the global object. We only deal with own data properties
   // of the global object here (represented as PropertyCell).
-  LookupIterator it(global_object(), name, LookupIterator::OWN);
+  LookupIterator it(isolate(), global_object(), name, LookupIterator::OWN);
   it.TryLookupCachedProperty();
   if (it.state() != LookupIterator::DATA) return NoChange();
   if (!it.GetHolder<JSObject>()->IsJSGlobalObject()) return NoChange();
@@ -737,7 +737,9 @@ Reduction JSNativeContextSpecialization::ReduceJSLoadGlobal(Node* node) {
 
   // Try to lookup the name on the script context table first (lexical scoping).
   base::Optional<ScriptContextTableRef::LookupResult> result =
-      native_context().script_context_table(js_heap_broker()).lookup(name);
+      native_context()
+          .script_context_table(js_heap_broker())
+          .lookup(isolate(), name);
   if (result) {
     ObjectRef contents = result->context.get(js_heap_broker(), result->index);
     OddballType oddball_type = contents.oddball_type(js_heap_broker());
@@ -766,7 +768,9 @@ Reduction JSNativeContextSpecialization::ReduceJSStoreGlobal(Node* node) {
 
   // Try to lookup the name on the script context table first (lexical scoping).
   base::Optional<ScriptContextTableRef::LookupResult> result =
-      native_context().script_context_table(js_heap_broker()).lookup(name);
+      native_context()
+          .script_context_table(js_heap_broker())
+          .lookup(isolate(), name);
   if (result) {
     ObjectRef contents = result->context.get(js_heap_broker(), result->index);
     OddballType oddball_type = contents.oddball_type(js_heap_broker());
