@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce9b34c6_692608ab",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-16T05:55:27Z",
+      "side": 1,
+      "message": "Please, add a comment explaining what the return value means.",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 0
+      },
+      "revId": "95a691bbf4ddd1cf03f17344c1916b6d47f64555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
