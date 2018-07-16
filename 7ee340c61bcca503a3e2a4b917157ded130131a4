@@ -1,0 +1,198 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a72c5012_bb576456",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T08:10:21Z",
+      "side": 1,
+      "message": "The CL summary line should describe the fix.. not just state the bug title.",
+      "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac64285b_36b4ee58",
+        "filename": "src/js/intl.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T08:10:21Z",
+      "side": 1,
+      "message": "Given that brian is moving all this to JS, it\u0027ll be double the work to land this and port it again. Can you please implement this in C++? and use a runtime function?",
+      "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b14d3380_9331341f",
+        "filename": "src/js/intl.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T08:10:21Z",
+      "side": 1,
+      "message": "Just to understand this correctly -- `exclusionMap` is the opposite of the spec defined `keyLocaleData` right? Instead of having a whitelist, we\u0027re using a blacklist, right?",
+      "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7f30b21_540e873a",
+        "filename": "src/js/intl.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T08:10:21Z",
+      "side": 1,
+      "message": "This is unsafe, you\u0027ll have to use TO_LENGTH",
+      "range": {
+        "startLine": 464,
+        "startChar": 24,
+        "endLine": 464,
+        "endChar": 52
+      },
+      "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "054eceeb_602abda3",
+        "filename": "src/js/intl.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T08:10:21Z",
+      "side": 1,
+      "message": "use HAS_OWN_PROPERTY here, instead of these checks",
+      "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25d8918b_3baaed80",
+        "filename": "src/js/intl.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T08:10:21Z",
+      "side": 1,
+      "message": "Never use !\u003d or \u003d\u003d, always use !\u003d\u003d or \u003d\u003d\u003d",
+      "range": {
+        "startLine": 473,
+        "startChar": 29,
+        "endLine": 473,
+        "endChar": 31
+      },
+      "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "205ff012_69446f0a",
+        "filename": "src/js/intl.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T08:10:21Z",
+      "side": 1,
+      "message": "Here `exclusion` is an array right? Should this be ArrayIndexOf?",
+      "range": {
+        "startLine": 475,
+        "startChar": 16,
+        "endLine": 475,
+        "endChar": 30
+      },
+      "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37387fd7_0e6de9a2",
+        "filename": "src/js/intl.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T08:10:21Z",
+      "side": 1,
+      "message": "This is not safe. Please use TO_LENGTH",
+      "range": {
+        "startLine": 487,
+        "startChar": 6,
+        "endLine": 487,
+        "endChar": 31
+      },
+      "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50dd0197_9dd2fef7",
+        "filename": "src/js/intl.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T08:10:21Z",
+      "side": 1,
+      "message": "The Intl spec is bonkers .. it\u0027s using String.prototype.indexOf for finding the index but it doesn\u0027t use String.prototype.substring to capture the substring but instead just says \"Let preExtension be the substring of foundLocale from position 0, inclusive, to position privateIndex, exclusive.\"\n\nThis means using StringSubstring here is not spec compliant as it is side effecting. I\u0027ll file a bug to make the intl spec more consistent. For now, lets use this but please add a Note here.",
+      "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5c7ff4d_0134b58c",
+        "filename": "src/js/intl.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T08:10:21Z",
+      "side": 1,
+      "message": "HAS_OWN_PROPERTY instead of these checks",
+      "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
