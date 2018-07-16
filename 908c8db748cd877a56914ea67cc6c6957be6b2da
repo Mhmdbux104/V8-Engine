@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "145835da_839201b1",
+        "filename": "src/mips/assembler-mips.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3665,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-07-16T09:07:43Z",
+      "side": 1,
+      "message": "You could do a small optimization here which can have a large benefit: if pc_delta is smaller than 128 KB, you can replace Lui/Ori/Bal/Add with B",
+      "revId": "908c8db748cd877a56914ea67cc6c6957be6b2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ddb2312_6ebfd947",
         "filename": "src/mips/constants-mips.h",
         "patchSetId": 2
