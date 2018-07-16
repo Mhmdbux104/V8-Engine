@@ -22,6 +22,30 @@
       "revId": "95a691bbf4ddd1cf03f17344c1916b6d47f64555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6561411_863ded13",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-16T08:32:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce9b34c6_692608ab",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 0
+      },
+      "revId": "95a691bbf4ddd1cf03f17344c1916b6d47f64555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
