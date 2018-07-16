@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5ea8dfd_7fcaf29b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T06:26:09Z",
+      "side": 1,
+      "message": "[Intl] Use bit field accessors for style and numeric values",
+      "revId": "ab91290b723acc0d2b62ce8ea3360a69863a5718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81844f1f_98ffdedf",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T06:26:09Z",
+      "side": 1,
+      "message": "VerifySmiField(kFlagsOffset);",
+      "revId": "ab91290b723acc0d2b62ce8ea3360a69863a5718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9ca92e6_83ed39b5",
+        "filename": "src/objects/js-relative-time-format.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T06:26:09Z",
+      "side": 1,
+      "message": "Isn\u0027t 1 bit enough? We\u0027ll never store COUNT as a value right?",
+      "range": {
+        "startLine": 83,
+        "startChar": 26,
+        "endLine": 83,
+        "endChar": 27
+      },
+      "revId": "ab91290b723acc0d2b62ce8ea3360a69863a5718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c8d4121_3f5b6a3a",
+        "filename": "src/objects/js-relative-time-format.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T06:26:09Z",
+      "side": 1,
+      "message": "nice!",
+      "revId": "ab91290b723acc0d2b62ce8ea3360a69863a5718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
