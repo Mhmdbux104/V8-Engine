@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d13194a5_5f369767",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-16T23:49:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5ea8dfd_7fcaf29b",
+      "revId": "ab91290b723acc0d2b62ce8ea3360a69863a5718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81844f1f_98ffdedf",
         "filename": "src/objects-debug.cc",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2018-07-16T06:26:09Z",
       "side": 1,
       "message": "VerifySmiField(kFlagsOffset);",
+      "revId": "ab91290b723acc0d2b62ce8ea3360a69863a5718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "612fc091_c7e63149",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-16T23:49:39Z",
+      "side": 1,
+      "message": "This will cause crash in unit test\n\n# Fatal error in ../../src/objects-inl.h, line 994\n# Check failed: READ_FIELD(this, offset)-\u003eIsSmi().\n#\n#\n#\n#FailureMessage Object: 0x7ffea9c03790\n\u003d\u003d\u003d\u003d C stack trace \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n    /usr/local/google/home/ftang/v8/v8/out/x64.debug/./libv8_libbase.so(v8::base::debug::StackTrace::StackTrace()+0x1e) [0x7fab5245065e]\n    /usr/local/google/home/ftang/v8/v8/out/x64.debug/./libv8_libplatform.so(+0x26dd7) [0x7fab523f2dd7]\n    /usr/local/google/home/ftang/v8/v8/out/x64.debug/./libv8_libbase.so(V8_Fatal(char const*, int, char const*, ...)+0x218) [0x7fab52438958]\n    /usr/local/google/home/ftang/v8/v8/out/x64.debug/./libv8.so(v8::internal::HeapObject::VerifySmiField(int)+0x62) [0x7fab515ee472]\n    /usr/local/google/home/ftang/v8/v8/out/x64.debug/./libv8.so(v8::internal::JSRelativeTimeFormat::JSRelativeTimeFormatVerify(v8::internal::Isolate*)+0x43) [0x7fab515e3b03]\n    /usr/local/google/home/ftang/v8/v8/out/x64.debug/./libv8.so(v8::internal::HeapObject::HeapObjectVerify(v8::internal::Isolate*)+0x9c3) [0x7fab515d8ea3]\n    /usr/local/google/home/ftang/v8/v8/out/x64.debug/./libv8.so(v8::internal::Object::ObjectVerify(v8::internal::Isolate*)+0x5c) [0x7fab515d836c]\n    /usr/local/google/home/ftang/v8/v8/out/x64.debug/./libv8.so(v8::internal::NewSpace::Verify(v8::internal::Isolate*)+0x625) [0x7fab5147d105]\n    /usr/local/google/home/ftang/v8/v8/out/x64.debug/./libv8.so(v8::internal::Heap::Verify()+0x11a) [0x7fab513ae1ba]\n    /usr/local/google/home/ftang/v8/v8/out/x64.debug/./libv8.so(v8::internal::Heap::TearDown()+0x17d) [0x7fab513c80cd]\n    /usr/local/google/home/ftang/v8/v8/out/x64.debug/./libv8.so(v8::internal::Isolate::Deinit()+0x344) [0x7fab515799a4]\n    /usr/local/google/home/ftang/v8/v8/out/x64.debug/./libv8.so(v8::internal::Isolate::TearDown()+0x31f) [0x7fab5157948f]\n    /usr/local/google/home/ftang/v8/v8/out/x64.debug/./libv8.so(v8::Isolate::Dispose()+0x50) [0x7fab50a54b90]\n    /usr/local/google/home/ftang/v8/v8/out/x64.debug/d8(v8::Shell::OnExit(v8::Isolate*)+0x9e) [0x5633546fae6e]\n    /usr/local/google/home/ftang/v8/v8/out/x64.debug/d8(v8::Shell::Main(int, char**)+0x1727) [0x563354704597]\n    /usr/local/google/home/ftang/v8/v8/out/x64.debug/d8(main+0x22) [0x563354704942]\n    /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0xf1) [0x7fab4e9a52b1]\n    /usr/local/google/home/ftang/v8/v8/out/x64.debug/d8(_start+0x2a) [0x5633546df02a]\nReceived signal 6\nCommand: /usr/local/google/home/ftang/v8/v8/out/x64.debug/d8 --test /usr/local/google/home/ftang/v8/v8/test/intl/assert.js /usr/local/google/home/ftang/v8/v8/test/intl/utils.js /usr/local/google/home/ftang/v8/v8/test/intl/regexp-prepare.js /usr/local/google/home/ftang/v8/v8/test/intl/relative-time-format/constructor.js /usr/local/google/home/ftang/v8/v8/test/intl/regexp-assert.js --random-seed\u003d2144697167 --nohard-abort --enable-slow-asserts --verify-heap --harmony-intl-relative-time-format --allow-natives-syntax",
+      "parentUuid": "81844f1f_98ffdedf",
       "revId": "ab91290b723acc0d2b62ce8ea3360a69863a5718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "d882bbcf_4a6c1655",
+        "filename": "src/objects/js-relative-time-format.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-16T23:49:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9ca92e6_83ed39b5",
+      "range": {
+        "startLine": 83,
+        "startChar": 26,
+        "endLine": 83,
+        "endChar": 27
+      },
+      "revId": "ab91290b723acc0d2b62ce8ea3360a69863a5718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c8d4121_3f5b6a3a",
         "filename": "src/objects/js-relative-time-format.h",
         "patchSetId": 4
@@ -73,6 +133,24 @@
       "revId": "ab91290b723acc0d2b62ce8ea3360a69863a5718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "155a17ec_c6787b02",
+        "filename": "src/objects/js-relative-time-format.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-16T23:49:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6c8d4121_3f5b6a3a",
+      "revId": "ab91290b723acc0d2b62ce8ea3360a69863a5718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
