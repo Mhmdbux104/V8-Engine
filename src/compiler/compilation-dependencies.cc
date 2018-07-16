@@ -217,6 +217,8 @@ class ElementsKindDependency final
 
 Handle<Map> CompilationDependencies::DependOnInitialMap(
     Handle<JSFunction> function) {
+  // TODO(neis,jarin) Remove once the method works with MapRef.
+  AllowHandleDereference allow_handle_dereference;
   Handle<Map> map(function->initial_map(), function->GetIsolate());
   dependencies_.push_front(new (zone_) InitialMapDependency(function, map));
   return map;
