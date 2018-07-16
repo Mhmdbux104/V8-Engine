@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "6e7f9b63_ca998503",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3760,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-07-16T09:04:26Z",
+      "side": 1,
+      "message": "In case of R6 you can use BC instead of these instruction. This limits the offset to 32MB, but I think this is enough",
+      "revId": "908c8db748cd877a56914ea67cc6c6957be6b2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71375568_aee83ed3",
         "filename": "src/mips/macro-assembler-mips.cc",
         "patchSetId": 2
