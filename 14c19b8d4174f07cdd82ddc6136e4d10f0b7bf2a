@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "772654fd_fe325c17",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-16T10:22:40Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we could avoid the Isolate param here, by skipping ENTER_V8_NO_SCRIPT_NO_EXCEPTION, since all this does is read a Smi field. Yang, WDYT?",
+      "range": {
+        "startLine": 1120,
+        "startChar": 13,
+        "endLine": 1120,
+        "endChar": 28
+      },
+      "revId": "14c19b8d4174f07cdd82ddc6136e4d10f0b7bf2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4c02d4b_05b9102d",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2331,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-16T10:22:40Z",
+      "side": 1,
+      "message": "Is it accurate to say that only JSObjects can be external? If yes, could we check for that first and use JSReceiver::GetIsolate if it passes?",
+      "range": {
+        "startLine": 2331,
+        "startChar": 7,
+        "endLine": 2331,
+        "endChar": 17
+      },
+      "revId": "14c19b8d4174f07cdd82ddc6136e4d10f0b7bf2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca9cee2b_3bfa055b",
+        "filename": "src/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-16T10:22:40Z",
+      "side": 1,
+      "message": "is this so that we only get the single top-level deprecated warning? If yes, should the DISABLE_DEPRECATED_WARNINGS only be defined for #ifdef DEPRECATE_GET_ISOLATE?",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 29
+      },
+      "revId": "14c19b8d4174f07cdd82ddc6136e4d10f0b7bf2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20132394_7536ea33",
+        "filename": "src/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6897,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-16T10:22:40Z",
+      "side": 1,
+      "message": "might as well just read the heap off the chunk here, to show that it\u0027s really dependent on it?",
+      "range": {
+        "startLine": 6897,
+        "startChar": 24,
+        "endLine": 6897,
+        "endChar": 61
+      },
+      "revId": "14c19b8d4174f07cdd82ddc6136e4d10f0b7bf2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
