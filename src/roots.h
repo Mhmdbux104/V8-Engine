@@ -289,6 +289,7 @@ namespace internal {
   MUTABLE_ROOT_LIST(V) \
   STRONG_READ_ONLY_ROOT_LIST(V)
 
+class FixedTypedArrayBase;
 class Heap;
 class Isolate;
 class Map;
@@ -337,6 +338,8 @@ class ReadOnlyRoots {
   inline class Handle<Map> name##_map_handle();
   ALLOCATION_SITE_LIST(ALLOCATION_SITE_MAP_ACCESSOR)
 #undef ALLOCATION_SITE_MAP_ACCESSOR
+
+  inline FixedTypedArrayBase* EmptyFixedTypedArrayForMap(const Map* map);
 
  private:
   Heap* heap_;
