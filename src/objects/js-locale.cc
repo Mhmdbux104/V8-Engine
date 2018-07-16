@@ -20,6 +20,7 @@
 #include "src/objects/intl-objects.h"
 #include "src/objects/js-locale-inl.h"
 #include "unicode/locid.h"
+#include "unicode/uloc.h"
 #include "unicode/unistr.h"
 #include "unicode/uvernum.h"
 #include "unicode/uversion.h"
@@ -281,6 +282,39 @@ MaybeHandle<JSLocale> JSLocale::InitializeLocale(Isolate* isolate,
   locale_holder->set_locale(*locale_handle);
 
   return locale_holder;
+}
+
+MaybeHandle<String> JSLocale::maximize(Isolate* isolate) {
+  static const char* const kMethod = "Intl.Locale.prototype.maximize";
+  Factory* factory = isolate->factory();
+  char localeBuffer[ULOC_FULLNAME_CAPACITY];
+  UErrorCode status = U_ZERO_ERROR;
+  uloc_addLikelySubtags(locale()->ToCString().get(), localeBuffer,
+                        ULOC_FULLNAME_CAPACITY, &status);
+  if (U_FAILURE(status)) {
+    THROW_NEW_ERROR(isolate,
+                    NewRangeError(MessageTemplate::kLocaleBadParameters,
+                                  factory->NewStringFromAsciiChecked(kMethod)),
+                    String);
+  }
+
+  return factory->NewStringFromAsciiChecked(localeBuffer);
+}
+
+MaybeHandle<String> JSLocale::minimize(Isolate* isolate) {
+  static const char* const kMethod = "Intl.Locale.prototype.minimize";
+  Factory* factory = isolate->factory();
+  char localeBuffer[ULOC_FULLNAME_CAPACITY];
+  UErrorCode status = U_ZERO_ERROR;
+  uloc_minimizeSubtags(locale()->ToCString().get(), localeBuffer,
+                       ULOC_FULLNAME_CAPACITY, &status);
+  if (U_FAILURE(status)) {
+    THROW_NEW_ERROR(isolate,
+                    NewRangeError(MessageTemplate::kLocaleBadParameters,
+                                  factory->NewStringFromAsciiChecked(kMethod)),
+                    String);
+  }
+  return factory->NewStringFromAsciiChecked(localeBuffer);
 }
 
 }  // namespace internal

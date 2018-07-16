@@ -30,6 +30,8 @@ class JSLocale : public JSObject {
                                                 Handle<JSLocale> locale_holder,
                                                 Handle<String> locale,
                                                 Handle<JSReceiver> options);
+  MaybeHandle<String> maximize(Isolate* isolate);
+  MaybeHandle<String> minimize(Isolate* isolate);
 
   DECL_CAST(JSLocale)
 
