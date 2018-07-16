@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ddb2312_6ebfd947",
+        "filename": "src/mips/constants-mips.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-07-16T09:00:33Z",
+      "side": 1,
+      "message": "I believe this number should be different on MIPS",
+      "revId": "908c8db748cd877a56914ea67cc6c6957be6b2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71375568_aee83ed3",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3763,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-07-16T09:00:33Z",
+      "side": 1,
+      "message": "ra register gets overwritten here, are you sure you are allowed to do this?",
+      "revId": "908c8db748cd877a56914ea67cc6c6957be6b2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
