@@ -1686,19 +1686,18 @@ Token::Value Scanner::ScanIdentifierOrKeywordInner(LiteralScope* literal) {
     }
   }
 
+  literal->Complete();
   if (next_.literal_chars->is_one_byte()) {
     Vector<const uint8_t> chars = next_.literal_chars->one_byte_literal();
     Token::Value token =
         KeywordOrIdentifierToken(chars.start(), chars.length());
     /* TODO(adamk): YIELD should be handled specially. */
     if (token == Token::IDENTIFIER || Token::IsContextualKeyword(token)) {
-      literal->Complete();
       return token;
     }
 
     if (!escaped) return token;
 
-    literal->Complete();
     if (token == Token::FUTURE_STRICT_RESERVED_WORD || token == Token::LET ||
         token == Token::STATIC) {
       return Token::ESCAPED_STRICT_RESERVED_WORD;
@@ -1706,7 +1705,6 @@ Token::Value Scanner::ScanIdentifierOrKeywordInner(LiteralScope* literal) {
     return Token::ESCAPED_KEYWORD;
   }
 
-  literal->Complete();
   return Token::IDENTIFIER;
 }
 
