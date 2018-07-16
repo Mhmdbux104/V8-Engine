@@ -22,6 +22,30 @@
       "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "800f244c_59308755",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-16T14:56:04Z",
+      "side": 1,
+      "message": "If I remove the side-effect check in the BUILTIN, 2 tests fail (...-no-side-effect-builtins and ...-no-side-effect-runtime-check).",
+      "parentUuid": "787ab3bb_18aa526b",
+      "range": {
+        "startLine": 556,
+        "startChar": 19,
+        "endLine": 556,
+        "endChar": 38
+      },
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
