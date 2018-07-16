@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f78c6a96_eac0c953",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14149,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-16T17:35:51Z",
+      "side": 1,
+      "message": "Can you add a STATIC_ASSERT in CalculateInstanceSizeHelper to make sure max_nof_fields fits in 8 bits (with a comment pointing to here describing why).",
+      "range": {
+        "startLine": 14148,
+        "startChar": 5,
+        "endLine": 14149,
+        "endChar": 32
+      },
+      "revId": "3728403d7c69eb2018b93c387ae7f6f2f1f3327f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
