@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "787ab3bb_18aa526b",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-07-16T12:20:34Z",
+      "side": 1,
+      "message": "I assume that we have a test case that covers this already?",
+      "range": {
+        "startLine": 556,
+        "startChar": 19,
+        "endLine": 556,
+        "endChar": 38
+      },
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
