@@ -46,24 +46,33 @@ Maybe<bool> InsertOptionsIntoLocale(Isolate* isolate,
   static std::vector<const char*> case_first_values = {"upper", "lower",
                                                        "false"};
   static std::vector<const char*> empty_values = {};
-  static const std::array<
-      std::tuple<const char*, const char*, const std::vector<const char*>*>, 6>
-      kOptionToUnicodeTagMap = {{{"calendar", "ca", &empty_values},
-                                 {"collation", "co", &empty_values},
-                                 {"hourCycle", "hc", &hour_cycle_values},
-                                 {"caseFirst", "kf", &case_first_values},
-                                 {"numeric", "kn", &empty_values},
-                                 {"numberingSystem", "nu", &empty_values}}};
-
-  // TODO(cira): Pass in values as per the spec to make this to be
-  // spec compliant.
+  static const std::array<std::tuple<const char*, const char*,
+                                     const std::vector<const char*>*, bool>,
+                          6>
+      kOptionToUnicodeTagMap = {
+          {{"calendar", "ca", &empty_values, false},
+           {"collation", "co", &empty_values, false},
+           {"hourCycle", "hc", &hour_cycle_values, false},
+           {"caseFirst", "kf", &case_first_values, false},
+           {"numeric", "kn", &empty_values, true},
+           {"numberingSystem", "nu", &empty_values, false}}};
 
   for (const auto& option_to_bcp47 : kOptionToUnicodeTagMap) {
     std::unique_ptr<char[]> value_str = nullptr;
+    bool is_bool_option = std::get<3>(option_to_bcp47);
+    bool value_bool = false;
+    Maybe<bool> maybe_found =
+        is_bool_option
+            ? Intl::GetBoolOption(isolate, options,
+                                  std::get<0>(option_to_bcp47), "locale",
+                                  &value_bool)
+            : Intl::GetStringOption(
+                  isolate, options, std::get<0>(option_to_bcp47),
+                  *(std::get<2>(option_to_bcp47)), "locale", &value_str);
+    if (is_bool_option)
+      value_str = value_bool ? isolate->factory()->true_string()->ToCString()
+                             : isolate->factory()->false_string()->ToCString();
 
-    Maybe<bool> maybe_found = Intl::GetStringOption(
-        isolate, options, std::get<0>(option_to_bcp47),
-        *(std::get<2>(option_to_bcp47)), "locale", &value_str);
     if (maybe_found.IsNothing()) return maybe_found;
 
     // TODO(cira): Use fallback value if value is not found to make
@@ -122,17 +131,11 @@ bool PopulateLocaleWithUnicodeTags(Isolate* isolate, const char* icu_locale,
     if (bcp47_key) {
       const char* bcp47_value = uloc_toUnicodeLocaleType(bcp47_key, value);
       if (bcp47_value) {
-          // It's either Boolean value.
-          if (strncmp(bcp47_key, "kn", 2) == 0) {
-            bool numeric = strcmp(bcp47_value, "true") == 0 ? true : false;
-            Handle<Object> numeric_handle = factory->ToBoolean(numeric);
-            locale_holder->set_numeric(*numeric_handle);
-            continue;
-          }
-          // Or a string.
           Handle<String> bcp47_handle =
               factory->NewStringFromAsciiChecked(bcp47_value);
-          if (strncmp(bcp47_key, "ca", 2) == 0) {
+          if (strncmp(bcp47_key, "kn", 2) == 0) {
+            locale_holder->set_numeric(*bcp47_handle);
+          } else if (strncmp(bcp47_key, "ca", 2) == 0) {
             locale_holder->set_calendar(*bcp47_handle);
           } else if (strncmp(bcp47_key, "kf", 2) == 0) {
             locale_holder->set_case_first(*bcp47_handle);
