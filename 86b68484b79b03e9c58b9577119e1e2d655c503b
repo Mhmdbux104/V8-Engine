@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1001bc73_8f1d534b",
+        "filename": "src/js/intl.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T05:51:17Z",
+      "side": 1,
+      "message": "Why are we doing a check for undefined and empty string here? \n\nThe spec says \"If options has a field [[\u003ckey\u003e]], then\" and then says \"Assert: Type(optionsValue) is either String, Undefined, or Null.\" which is complete bonkers -- if the key isn\u0027t present we get undefined, thanks to JavaScript :(, meanwhile it\u0027s also a valid value ...\n\nWe\u0027d have to change this check to use HAS_OWN_PROPERTY.",
+      "range": {
+        "startLine": 483,
+        "startChar": 10,
+        "endLine": 483,
+        "endChar": 59
+      },
+      "revId": "86b68484b79b03e9c58b9577119e1e2d655c503b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "172db520_fb543f35",
+        "filename": "src/js/intl.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T05:51:17Z",
+      "side": 1,
+      "message": "The spec wants us to perform SameValue (https://tc39.github.io/ecma262/#sec-samevalue) check.. which is different from the abstract equality operation (https://tc39.github.io/ecma262/#sec-abstract-equality-comparison) that you perform here.\n\nPlease change to:\n\n  if(%SameValue(optionsValue, value))",
+      "range": {
+        "startLine": 485,
+        "startChar": 12,
+        "endLine": 485,
+        "endChar": 33
+      },
+      "revId": "86b68484b79b03e9c58b9577119e1e2d655c503b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "313e5ed7_6785f4a7",
+        "filename": "src/js/intl.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T05:51:17Z",
+      "side": 1,
+      "message": "Storing \u0027hc\u0027 in options is side-effecting and isn\u0027t spec compatible:\n\n  new Intl.DateTimeFormat(\u0027en\u0027, { set hc(x) { throw new Error(\u0027fooo\u0027); } });\n\nwill throw, but it should not.\n\nThe spec defines ResolveLocale to accept a Record which isn\u0027t a JavaScript object and so doesn\u0027t have side effects. All these problems are a side effect (ha :P) of having the implementation in JavaScript :(\n\nThe fix is to make a new object with __null__ proto, copy required props from options into this new object and then pass it to resolveLocale.\n\nGiven that we want to move this C++, we can clean it up when we port this method. Let\u0027s add a TODO for now.",
+      "revId": "86b68484b79b03e9c58b9577119e1e2d655c503b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
