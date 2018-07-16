@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "f5c728e7_6a4706fc",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-16T11:33:58Z",
+      "side": 1,
+      "message": "this duplicates most of the HasOnlySimpleReceiverElements checks.\n\n  if (object-\u003eIsJSArray())) {\n    ....\n  } else {\n    if (!HasOnlySimple....()) return false;\n  }",
+      "revId": "fc209722bd0459bec16c132311bfba5b9b39f187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8091bd3d_847b9d3c",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-16T11:33:58Z",
+      "side": 1,
+      "message": "Looks like for most other cases this is handled directly in the ElementsAccessor",
+      "revId": "fc209722bd0459bec16c132311bfba5b9b39f187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73a88f32_2a12bf40",
+        "filename": "test/mjsunit/es6/array-fill-receiver.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-16T11:33:58Z",
+      "side": 1,
+      "message": "%HeapObjectVerify(object);",
+      "revId": "fc209722bd0459bec16c132311bfba5b9b39f187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b944fb7_21111a00",
         "filename": "test/mjsunit/es6/array-fill.js",
         "patchSetId": 5
