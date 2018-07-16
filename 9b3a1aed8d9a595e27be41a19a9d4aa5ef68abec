@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "38f12033_82d72421",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-16T10:33:04Z",
+      "side": 1,
+      "message": "You also need to have an AllowHeapAllocation scope.",
+      "revId": "9b3a1aed8d9a595e27be41a19a9d4aa5ef68abec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "694a6a29_7ebe49e6",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 1
