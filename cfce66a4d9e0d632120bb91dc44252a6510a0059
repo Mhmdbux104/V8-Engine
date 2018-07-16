@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "4384eb69_115e65e0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2147,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-16T11:37:10Z",
+      "side": 1,
+      "message": "I find it difficult to create conditionals in BytecodeGraphBuilder, so I did it here to make it easier to get working in TF",
+      "parentUuid": "b9163bb0_87ffd2a6",
+      "range": {
+        "startLine": 2145,
+        "startChar": 4,
+        "endLine": 2147,
+        "endChar": 36
+      },
+      "revId": "cfce66a4d9e0d632120bb91dc44252a6510a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a85323d_25accedb",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 14
