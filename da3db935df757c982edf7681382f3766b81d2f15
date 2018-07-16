@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "720c606d_e6afb128",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2018-07-16T08:35:25Z",
+      "side": 1,
+      "message": "The number may break into multiple parts, per https://github.com/tc39/proposal-intl-relative-time/pull/70. I think if you splice in the result of NumberFormat formatToParts here, but with the unit, you\u0027d get the right behavior.",
+      "revId": "da3db935df757c982edf7681382f3766b81d2f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
