@@ -247,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "b5e0e4b4_424a893f",
+        "filename": "src/js/intl.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-16T11:01:49Z",
+      "side": 1,
+      "message": "If you don\u0027t use __proto__:null you could end up reading a non-existant property from the __proto__ object. When simply using an object literal {...} this is Object.protopy which conveniently can be modified by anybody ;)\n\nSee https://developer.mozilla.org/en-US/docs/Web/JavaScript/Inheritance_and_the_prototype_chain",
+      "parentUuid": "0fe09bdf_cf09aa6a",
+      "revId": "0f5ef56acddeec23597d23960ea7ee7a012a08cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "536507c3_b47332e1",
         "filename": "src/js/intl.js",
         "patchSetId": 5
