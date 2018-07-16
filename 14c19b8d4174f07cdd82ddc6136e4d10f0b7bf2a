@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "08091a17_99d8e9fd",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2331,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-07-16T10:43:54Z",
+      "side": 1,
+      "message": "The problem is that the IsExternal method in HeapObject requires the isolate because it checks against the external_map() which is not read-only.\n\nI want to try again to make it read-only in which case this change is unnecessary, but we still need to do this in this in case that\u0027s not possible in the time remaining.",
+      "parentUuid": "c4c02d4b_05b9102d",
+      "range": {
+        "startLine": 2331,
+        "startChar": 7,
+        "endLine": 2331,
+        "endChar": 17
+      },
+      "revId": "14c19b8d4174f07cdd82ddc6136e4d10f0b7bf2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca9cee2b_3bfa055b",
         "filename": "src/api.cc",
         "patchSetId": 4
@@ -59,6 +83,30 @@
       "writtenOn": "2018-07-16T10:22:40Z",
       "side": 1,
       "message": "is this so that we only get the single top-level deprecated warning? If yes, should the DISABLE_DEPRECATED_WARNINGS only be defined for #ifdef DEPRECATE_GET_ISOLATE?",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 29
+      },
+      "revId": "14c19b8d4174f07cdd82ddc6136e4d10f0b7bf2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "073f43b3_15fc97e6",
+        "filename": "src/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-07-16T10:43:54Z",
+      "side": 1,
+      "message": "Yes and that would be nice, but clang doesn\u0027t give you that level of control. I\u0027ve placed the DISABLE/RESET around a single statement of code so it shouldn\u0027t be suppressing any other deprecation warnings. \n\nI guess to be really sure I should move the GetCurrentContext to its own line, but I thought that was overkill. WDYT?",
+      "parentUuid": "ca9cee2b_3bfa055b",
       "range": {
         "startLine": 230,
         "startChar": 2,
@@ -91,6 +139,30 @@
       "revId": "14c19b8d4174f07cdd82ddc6136e4d10f0b7bf2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42702bde_a5779224",
+        "filename": "src/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6897,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-07-16T10:43:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20132394_7536ea33",
+      "range": {
+        "startLine": 6897,
+        "startChar": 24,
+        "endLine": 6897,
+        "endChar": 61
+      },
+      "revId": "14c19b8d4174f07cdd82ddc6136e4d10f0b7bf2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
