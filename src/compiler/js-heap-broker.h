@@ -234,7 +234,8 @@ class ScriptContextTableRef : public HeapObjectRef {
     int index;
   };
 
-  base::Optional<LookupResult> lookup(const NameRef& name) const;
+  base::Optional<LookupResult> lookup(Isolate* isolate,
+                                      const NameRef& name) const;
 };
 
 class FeedbackVectorRef : public HeapObjectRef {
