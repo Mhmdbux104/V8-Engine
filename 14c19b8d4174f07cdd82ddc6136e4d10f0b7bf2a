@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "fc74be4f_5feeab95",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-07-16T11:43:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5c5955c_2adb0f27",
+      "range": {
+        "startLine": 1120,
+        "startChar": 13,
+        "endLine": 1120,
+        "endChar": 28
+      },
+      "revId": "14c19b8d4174f07cdd82ddc6136e4d10f0b7bf2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c02d4b_05b9102d",
         "filename": "include/v8.h",
         "patchSetId": 4
@@ -120,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "bb8a0966_fd97c4a9",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2331,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-07-16T11:43:48Z",
+      "side": 1,
+      "message": "Doh - I was thinking we couldn\u0027t check for the INSTANCE_TYPE being External because there\u0027s no such thing, but it doesn\u0027t matter because it will at least be JS_OBJECT which means it won\u0027t be read-only.\n\nDone.",
+      "parentUuid": "7558b359_ba29fba9",
+      "range": {
+        "startLine": 2331,
+        "startChar": 7,
+        "endLine": 2331,
+        "endChar": 17
+      },
+      "revId": "14c19b8d4174f07cdd82ddc6136e4d10f0b7bf2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca9cee2b_3bfa055b",
         "filename": "src/api.cc",
         "patchSetId": 4
@@ -188,6 +236,30 @@
       "revId": "14c19b8d4174f07cdd82ddc6136e4d10f0b7bf2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac42f1b5_685e086e",
+        "filename": "src/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-07-16T11:43:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e585a83_e4b1e048",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 29
+      },
+      "revId": "14c19b8d4174f07cdd82ddc6136e4d10f0b7bf2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

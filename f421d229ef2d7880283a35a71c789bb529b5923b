@@ -22,6 +22,30 @@
       "revId": "f421d229ef2d7880283a35a71c789bb529b5923b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7559a5b_4229dfef",
+        "filename": "include/v8.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-07-16T11:43:48Z",
+      "side": 1,
+      "message": "They will definitely followed up as soon as safe too after branch point as then I can delete HeapObject::GetIsolate/GetHeap!",
+      "parentUuid": "31b75b00_d5c7e66a",
+      "range": {
+        "startLine": 1124,
+        "startChar": 2,
+        "endLine": 1124,
+        "endChar": 19
+      },
+      "revId": "f421d229ef2d7880283a35a71c789bb529b5923b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
