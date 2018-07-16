@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a78405d_749efde9",
+        "filename": "src/js/array.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-16T06:30:09Z",
+      "side": 1,
+      "message": "nit: no need for else here since we have early returns.",
+      "range": {
+        "startLine": 194,
+        "startChar": 6,
+        "endLine": 194,
+        "endChar": 11
+      },
+      "revId": "3882c9b3819e5f2427f45653264f3e2fa4907e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
