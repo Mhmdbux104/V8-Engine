@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31b75b00_d5c7e66a",
+        "filename": "include/v8.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-07-16T11:16:17Z",
+      "side": 1,
+      "message": "Please make sure to follow up on these. We had some bad experiences with V8_DEPRECATE_SOON because they were forgotten to be advanced further to V8_DEPRECATED and eventually removal.\n\nThat will require changes to Chromium though.",
+      "range": {
+        "startLine": 1124,
+        "startChar": 2,
+        "endLine": 1124,
+        "endChar": 19
+      },
+      "revId": "f421d229ef2d7880283a35a71c789bb529b5923b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
