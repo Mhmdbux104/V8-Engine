@@ -67,6 +67,23 @@
       "revId": "908c8db748cd877a56914ea67cc6c6957be6b2da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce6751f7_a284432b",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3763,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-07-16T09:16:51Z",
+      "side": 1,
+      "message": "You should also block trampolines if you are using t8 or t9 since these registers may will be overwritten when generating trampolines",
+      "revId": "908c8db748cd877a56914ea67cc6c6957be6b2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
