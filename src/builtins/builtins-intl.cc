@@ -762,5 +762,39 @@ BUILTIN(LocalePrototypeToString) {
   return locale_holder->locale();
 }
 
+BUILTIN(LocalePrototypeMaximize) {
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(JSLocale, locale_holder, "Intl.Locale.prototype.maximize");
+  Handle<String> maximize;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, maximize,
+                                     locale_holder->maximize(isolate));
+  Handle<JSObject> result;
+  // How to get the result?
+
+  Handle<JSReceiver> options_object =
+      isolate->factory()->NewJSObjectWithNullProto();
+
+  RETURN_RESULT_OR_FAILURE(isolate, JSLocale::InitializeLocale(
+                                        isolate, Handle<JSLocale>::cast(result),
+                                        maximize, options_object));
+}
+
+BUILTIN(LocalePrototypeMinimize) {
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(JSLocale, locale_holder, "Intl.Locale.prototype.minimize");
+  Handle<String> minimize;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, minimize,
+                                     locale_holder->minimize(isolate));
+  Handle<JSObject> result;
+  // How to get the result?
+
+  Handle<JSReceiver> options_object =
+      isolate->factory()->NewJSObjectWithNullProto();
+
+  RETURN_RESULT_OR_FAILURE(isolate, JSLocale::InitializeLocale(
+                                        isolate, Handle<JSLocale>::cast(result),
+                                        minimize, options_object));
+}
+
 }  // namespace internal
 }  // namespace v8
