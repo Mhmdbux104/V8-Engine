@@ -2714,8 +2714,6 @@ void Heap::FlushNumberStringCache() {
   }
 }
 
-namespace {
-
 Heap::RootListIndex RootIndexForFixedTypedArray(ExternalArrayType array_type) {
   switch (array_type) {
 #define ARRAY_TYPE_TO_ROOT_INDEX(Type, type, TYPE, ctype, size) \
@@ -2753,8 +2751,6 @@ Heap::RootListIndex RootIndexForEmptyFixedTypedArray(
       UNREACHABLE();
   }
 }
-
-}  // namespace
 
 Map* Heap::MapForFixedTypedArray(ExternalArrayType array_type) {
   return Map::cast(roots_[RootIndexForFixedTypedArray(array_type)]);
