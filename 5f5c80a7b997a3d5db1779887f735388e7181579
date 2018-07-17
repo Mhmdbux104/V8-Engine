@@ -22,6 +22,30 @@
       "revId": "5f5c80a7b997a3d5db1779887f735388e7181579",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b17e6cd0_56c6b7f8",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-17T15:33:39Z",
+      "side": 1,
+      "message": "For f32 we shouldn\u0027t have a problem here, since there is nothing like \"sign extension\" on f32. Even though Liftoff and Turbofan indeed disagree here (vmovss vs vmovsd), I don\u0027t see a situation where that matters. Each use should know exactly whether it works on f32 or f64, or do I miss something?",
+      "parentUuid": "b41f3df1_ad11d98f",
+      "range": {
+        "startLine": 1456,
+        "startChar": 26,
+        "endLine": 1456,
+        "endChar": 34
+      },
+      "revId": "5f5c80a7b997a3d5db1779887f735388e7181579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
