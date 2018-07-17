@@ -105,14 +105,9 @@ void LocalArrayBufferTracker::CollectNewSpaceBuffers() {
   array_buffers_.clear();
 }
 
-void ArrayBufferTracker::PrepareToFreeDeadInNewSpace(Heap* heap) {
-  DCHECK_EQ(heap->gc_state(), Heap::HeapState::SCAVENGE);
-  for (Page* page :
-       PageRange(heap->new_space()->from_space().first_page(), nullptr)) {
-    LocalArrayBufferTracker* tracker = page->local_tracker();
-    if (tracker == nullptr) continue;
-    tracker->CollectNewSpaceBuffers();
-  }
+void ArrayBufferTracker::PrepareToFreeDeadInNewSpace(Page* page) {
+  LocalArrayBufferTracker* tracker = page->local_tracker();
+  if (tracker != nullptr) tracker->CollectNewSpaceBuffers();
 }
 
 void ArrayBufferTracker::FreeAll(Page* page) {
