@@ -594,9 +594,6 @@ InjectedScript.prototype = {
             return toString(obj);
 
         if (subtype === "node") {
-            // We should warmup blink dom binding before calling anything,
-            // see (crbug.com/827585) for details.
-            InjectedScriptHost.getOwnPropertyDescriptor(/** @type {!Object} */(obj), "nodeName");
             var description = "";
             var nodeName = InjectedScriptHost.getProperty(obj, "nodeName");
             if (nodeName) {
@@ -778,7 +775,7 @@ InjectedScript.RemoteObject = function(object, objectGroupName, doNotBind, force
         this.objectId = injectedScript._bind(object, objectGroupName);
     var subtype = injectedScript._subtype(object);
     if (subtype)
-        this.subtype = subtype;
+        this.subtype = subtype === "objectElement" ? "node" : subtype;
     var className = InjectedScriptHost.internalConstructorName(object);
     if (className)
         this.className = className;
