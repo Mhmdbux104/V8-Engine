@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "9b69da4f_7c0fc7c0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2147,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-17T07:16:29Z",
+      "side": 1,
+      "message": "Have you tried using the SubEnvironment helper and storing the Phi in, say, the accumulator? Something like\n\nBindAccumulator(value);\nBranch(IfUndefined(value));\n{\n  SubEnvironment sub;\n  IfFalse();\n  Branch(IfNull(value));\n  {\n    SubEnvironment sub;\n    IfFalse();\n    BindAccumulator(ToObject(value));\n  }\n  IfTrue();\n}\nIfTrue();\nvalue \u003d LoadAccumulator()\n\nThat said, couldn\u0027t CloneObjectIC do the ToObject itself, and so the TF JSCloneObject opcode would also do the conversion? I may be missing some subtlety of course.",
+      "parentUuid": "6f98a407_f6077b66",
+      "range": {
+        "startLine": 2145,
+        "startChar": 4,
+        "endLine": 2147,
+        "endChar": 36
+      },
+      "revId": "cfce66a4d9e0d632120bb91dc44252a6510a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a85323d_25accedb",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 14
