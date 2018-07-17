@@ -239,6 +239,30 @@
     },
     {
       "key": {
+        "uuid": "ce1c65e5_a16ba5a1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2147,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-17T16:05:27Z",
+      "side": 1,
+      "message": "I guess Merge doesn\u0027t do that, I can\u0027t remember where I got that idea.\n\nWhat would I need to do with the SubEnvironment to end up with logic like this?\n\n```\n  Node* is_null \u003d NewNode(simplified()-\u003eReferenceEqual(), source,\n                          jsgraph()-\u003eNullConstant());\n  NewBranch(is_null);\n  {\n    NewIfFalse();\n      Node* is_undefined \u003d NewNode(simplified()-\u003eReferenceEqual(), source,\n                                   jsgraph()-\u003eUndefinedConstant());\n      NewBranch(is_undefined);\n      {\n        NewIfFalse();\n        accumulator()-\u003eBindAccumulator(NewNode(javascript()-\u003eToObject(), source),\n                                       Environment::kAttachFrameState);\n        NewIfTrue();\n        acculator()-\u003eBindAccumulator(source);\n      }\n      // merge true/false branches\n    NewIfTrue();\n    acculator()-\u003eBindAccumulator(source);\n  }\n  // merge true/false branches\n```",
+      "parentUuid": "c4dd2b1f_73fcf91f",
+      "range": {
+        "startLine": 2145,
+        "startChar": 4,
+        "endLine": 2147,
+        "endChar": 36
+      },
+      "revId": "cfce66a4d9e0d632120bb91dc44252a6510a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a85323d_25accedb",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 14
