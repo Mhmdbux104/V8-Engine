@@ -22,6 +22,30 @@
       "revId": "3728403d7c69eb2018b93c387ae7f6f2f1f3327f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73eb1080_caf34a40",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14149,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-17T10:12:12Z",
+      "side": 1,
+      "message": "I\u0027ve put a STATIC_ASSERT here comparing against kMaxInObjectProperties (which is CHECKed in CalculateInstanceSizeHelper to be \u003e\u003d max_nof_fields)",
+      "parentUuid": "f78c6a96_eac0c953",
+      "range": {
+        "startLine": 14148,
+        "startChar": 5,
+        "endLine": 14149,
+        "endChar": 32
+      },
+      "revId": "3728403d7c69eb2018b93c387ae7f6f2f1f3327f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
