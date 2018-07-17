@@ -42,6 +42,7 @@ class JSModuleNamespace;
 class JSSet;
 class JSSetIterator;
 class JSWeakMap;
+class JSProxy;
 class LoadHandler;
 class ModuleInfo;
 class NewFunctionArgs;
