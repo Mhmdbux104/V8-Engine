@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "210d74dc_be83a9f9",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-17T07:02:44Z",
+      "side": 1,
+      "message": "nit: wrong casing",
+      "range": {
+        "startLine": 847,
+        "startChar": 24,
+        "endLine": 847,
+        "endChar": 32
+      },
+      "revId": "9266c16ef96fbea3cf3c23df65bc813ff7762aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35143228_5489e3be",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-17T07:02:44Z",
+      "side": 1,
+      "message": "quickq: what\u0027s the reason to use absolute value here but not above?",
+      "range": {
+        "startLine": 877,
+        "startChar": 40,
+        "endLine": 877,
+        "endChar": 55
+      },
+      "revId": "9266c16ef96fbea3cf3c23df65bc813ff7762aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
