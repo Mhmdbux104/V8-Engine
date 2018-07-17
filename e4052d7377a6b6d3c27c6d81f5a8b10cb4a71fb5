@@ -22,6 +22,30 @@
       "revId": "e4052d7377a6b6d3c27c6d81f5a8b10cb4a71fb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "885a9ecd_c6d949b0",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2462,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-17T19:32:02Z",
+      "side": 1,
+      "message": "Oops, good catch. I did some testing but IIRC I had null/undefined taking the fast path anyways, but I must have been mistaken. I\u0027ll fix this up in the next round.",
+      "parentUuid": "895097f1_aa698cef",
+      "range": {
+        "startLine": 2462,
+        "startChar": 6,
+        "endLine": 2462,
+        "endChar": 33
+      },
+      "revId": "e4052d7377a6b6d3c27c6d81f5a8b10cb4a71fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
