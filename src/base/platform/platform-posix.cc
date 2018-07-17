@@ -354,7 +354,9 @@ bool OS::SetPermissions(void* address, size_t size, MemoryPermission access) {
   int prot = GetProtectionFromMemoryPermission(access);
   int ret = mprotect(address, size, prot);
   if (ret == 0 && access == OS::MemoryPermission::kNoAccess) {
-    ret = ReclaimInaccessibleMemory(address, size);
+    int reclaimed_ok = ReclaimInaccessibleMemory(address, size);
+    DCHECK_EQ(0, reclaimed_ok);
+    USE(reclaimed_ok);
   }
 
 // For accounting purposes, we want to call MADV_FREE_REUSE on macOS after
