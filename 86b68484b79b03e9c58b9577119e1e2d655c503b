@@ -62,6 +62,24 @@
       "revId": "86b68484b79b03e9c58b9577119e1e2d655c503b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0def9d9_befcd420",
+        "filename": "src/js/intl.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T22:18:05Z",
+      "side": 1,
+      "message": "hum... maybe I should just abandon these cl and wait till we implement the resolveLocale in C++ instead.",
+      "parentUuid": "313e5ed7_6785f4a7",
+      "revId": "86b68484b79b03e9c58b9577119e1e2d655c503b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
