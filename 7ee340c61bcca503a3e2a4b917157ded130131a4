@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "fbd72f7b_a708422a",
+        "filename": "src/js/intl.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T19:11:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac64285b_36b4ee58",
+      "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b14d3380_9331341f",
         "filename": "src/js/intl.js",
         "patchSetId": 6
@@ -47,6 +65,24 @@
       "writtenOn": "2018-07-16T08:10:21Z",
       "side": 1,
       "message": "Just to understand this correctly -- `exclusionMap` is the opposite of the spec defined `keyLocaleData` right? Instead of having a whitelist, we\u0027re using a blacklist, right?",
+      "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8b2f0a3_471f2a58",
+        "filename": "src/js/intl.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T19:11:06Z",
+      "side": 1,
+      "message": "YES",
+      "parentUuid": "b14d3380_9331341f",
       "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "30b71e7e_b925b813",
+        "filename": "src/js/intl.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T19:11:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7f30b21_540e873a",
+      "range": {
+        "startLine": 464,
+        "startChar": 24,
+        "endLine": 464,
+        "endChar": 52
+      },
+      "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "054eceeb_602abda3",
         "filename": "src/js/intl.js",
         "patchSetId": 6
@@ -90,6 +150,24 @@
       "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58c23c62_6843825b",
+        "filename": "src/js/intl.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T19:11:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "054eceeb_602abda3",
+      "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +194,30 @@
     },
     {
       "key": {
+        "uuid": "4a846ce0_ae218efa",
+        "filename": "src/js/intl.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T19:11:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25d8918b_3baaed80",
+      "range": {
+        "startLine": 473,
+        "startChar": 29,
+        "endLine": 473,
+        "endChar": 31
+      },
+      "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "205ff012_69446f0a",
         "filename": "src/js/intl.js",
         "patchSetId": 6
@@ -136,6 +238,30 @@
       "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fce80e6e_7de919be",
+        "filename": "src/js/intl.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T19:11:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "205ff012_69446f0a",
+      "range": {
+        "startLine": 475,
+        "startChar": 16,
+        "endLine": 475,
+        "endChar": 30
+      },
+      "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -162,6 +288,30 @@
     },
     {
       "key": {
+        "uuid": "9db13595_e60bb0a4",
+        "filename": "src/js/intl.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T19:11:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37387fd7_0e6de9a2",
+      "range": {
+        "startLine": 487,
+        "startChar": 6,
+        "endLine": 487,
+        "endChar": 31
+      },
+      "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50dd0197_9dd2fef7",
         "filename": "src/js/intl.js",
         "patchSetId": 6
@@ -179,6 +329,24 @@
     },
     {
       "key": {
+        "uuid": "c07968e0_2d74871f",
+        "filename": "src/js/intl.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T19:11:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50dd0197_9dd2fef7",
+      "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5c7ff4d_0134b58c",
         "filename": "src/js/intl.js",
         "patchSetId": 6
@@ -193,6 +361,24 @@
       "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5480ac45_7de86bf0",
+        "filename": "src/js/intl.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T19:11:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5c7ff4d_0134b58c",
+      "revId": "7ee340c61bcca503a3e2a4b917157ded130131a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
