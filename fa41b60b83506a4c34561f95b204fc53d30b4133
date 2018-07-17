@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "438f5b8e_0f35965b",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-17T09:47:01Z",
+      "side": 1,
+      "message": "Wdyt about adding a cctest that ensures the\n\n FLAG_embedded_builtins -\u003e code-range-is-valid\n\nimplication holds?",
+      "revId": "fa41b60b83506a4c34561f95b204fc53d30b4133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
