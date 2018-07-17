@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "895097f1_aa698cef",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2462,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-17T19:29:21Z",
+      "side": 1,
+      "message": "It looks like the fast path still handles null and undefined (FastCloneObjectMap lines 2491, 2509; accessor-assembler.cc lines 3412, 3447; interpreter-generator.cc line 2458; bytecode-graph-builder.cc lines 1635, 1642). Why are they being filtered out here? My guess is that you meant to insert a separate condition \"if (map-\u003eIsNullOrUndefinedMap()) return true;\" here.",
+      "range": {
+        "startLine": 2462,
+        "startChar": 6,
+        "endLine": 2462,
+        "endChar": 33
+      },
+      "revId": "e4052d7377a6b6d3c27c6d81f5a8b10cb4a71fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
