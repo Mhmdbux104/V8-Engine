@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8e722b73_0bb205a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T21:40:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c512de75_aade5b3d",
+      "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ab038c2_efb67bae",
         "filename": "src/objects/js-list-format.cc",
         "patchSetId": 23
@@ -30,6 +48,24 @@
       "writtenOn": "2018-07-17T15:48:12Z",
       "side": 1,
       "message": "Can you point me to the part in the spec that allows this?",
+      "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "619a2f81_2176c6a3",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T21:40:23Z",
+      "side": 1,
+      "message": "no. this is not in the spec. The problem is the ICU should always return SUCCESS by fallback in the resource loading but it does not and choke right now.",
+      "parentUuid": "3ab038c2_efb67bae",
       "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6f8391f2_589460b0",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T21:40:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ffa02c2a_5f4773ad",
+      "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b00c419_7eeeabcd",
         "filename": "src/objects/js-list-format.cc",
         "patchSetId": 23
@@ -67,6 +121,24 @@
       "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ce382f1_7a2b3a0c",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T21:40:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8b00c419_7eeeabcd",
+      "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "b574d3a7_448c898b",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T21:40:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3dfd9236_0b4664d3",
+      "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7af6e19f_643d74d7",
         "filename": "src/objects/js-list-format.h",
         "patchSetId": 23
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "d9ff05c4_d6c1490e",
+        "filename": "src/objects/js-list-format.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T21:40:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7af6e19f_643d74d7",
+      "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cade2978_7c95a119",
         "filename": "src/objects/js-list-format.h",
         "patchSetId": 23
@@ -118,6 +226,24 @@
       "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ca7a45b_8188b592",
+        "filename": "src/objects/js-list-format.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T21:40:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cade2978_7c95a119",
+      "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
