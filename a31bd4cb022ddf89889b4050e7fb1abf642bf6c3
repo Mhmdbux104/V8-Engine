@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89456984_971a884f",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 10178,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-17T08:22:12Z",
+      "side": 0,
+      "message": "Making this function not \"inline\" will likely regress performance.\n\nWe can land this and see the effect of perf bots or we can keep the fast path inline-able and have a separate function that checks for IsThinString in api.cc for the slow path when the resource is null.",
+      "range": {
+        "startLine": 10178,
+        "startChar": 3,
+        "endLine": 10178,
+        "endChar": 18
+      },
+      "revId": "a31bd4cb022ddf89889b4050e7fb1abf642bf6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
