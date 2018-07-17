@@ -215,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "c4dd2b1f_73fcf91f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2147,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-17T14:41:37Z",
+      "side": 1,
+      "message": "It’s simple to do, but makes the inlining more complicated, and misses the JSToObject elimination optimization in some cases where it otherwise wouldn’t.\n\nAnd yes, I did try using the SubEnvironment API, I may not have really understood how it worked (does not replace current env until leaving Scope, while env-\u003eMerge() replaces with null env). Maybe I’ll give it one more try today",
+      "parentUuid": "2a361f7c_3d15f9f4",
+      "range": {
+        "startLine": 2145,
+        "startChar": 4,
+        "endLine": 2147,
+        "endChar": 36
+      },
+      "revId": "cfce66a4d9e0d632120bb91dc44252a6510a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a85323d_25accedb",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 14
