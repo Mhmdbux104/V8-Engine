@@ -42,7 +42,7 @@ class ArrayBufferTracker : public AllStatic {
 
   // Identifies all backing store pointers for dead JSArrayBuffers in new space.
   // Does not take any locks and can only be called during Scavenge.
-  static void PrepareToFreeDeadInNewSpace(Heap* heap);
+  static void PrepareToFreeDeadInNewSpace(Page* page);
 
   // Frees all backing store pointers for dead JSArrayBuffer on a given page.
   // Requires marking information to be present. Requires the page lock to be
