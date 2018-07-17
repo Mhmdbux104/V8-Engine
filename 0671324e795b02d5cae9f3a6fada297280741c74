@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4f452ff6_c3b2c2ef",
+        "filename": "src/objects-body-descriptors.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-17T12:58:40Z",
+      "side": 1,
+      "message": "Nice, done. Ideally I would also give this a Size whenever ChildBodyDescriptor is fixed size, so that these can be chained, but that\u0027s overkill at the moment.",
+      "parentUuid": "39fab0e4_868016d3",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 117,
+        "endChar": 28
+      },
+      "revId": "0671324e795b02d5cae9f3a6fada297280741c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8aa0a89b_c6970bd7",
         "filename": "src/objects/shared-function-info.h",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "762f29e4_3c7ffe95",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-17T12:58:40Z",
+      "side": 1,
+      "message": "Interesting, I was basing this off SharedFunctionInfo which has the unaligned kSize (instead of kAlignedSize). Fixed.",
+      "parentUuid": "8aa0a89b_c6970bd7",
+      "range": {
+        "startLine": 94,
+        "startChar": 57,
+        "endLine": 94,
+        "endChar": 71
+      },
+      "revId": "0671324e795b02d5cae9f3a6fada297280741c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ae7e195_7a38b2c8",
         "filename": "src/objects/shared-function-info.h",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "0671324e795b02d5cae9f3a6fada297280741c74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c442b9b6_95874f1d",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-17T12:58:40Z",
+      "side": 1,
+      "message": "Bad copy\u0026paste, thanks.",
+      "parentUuid": "5ae7e195_7a38b2c8",
+      "range": {
+        "startLine": 341,
+        "startChar": 32,
+        "endLine": 342,
+        "endChar": 13
+      },
+      "revId": "0671324e795b02d5cae9f3a6fada297280741c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
