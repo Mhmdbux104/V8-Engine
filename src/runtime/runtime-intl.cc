@@ -703,5 +703,13 @@ RUNTIME_FUNCTION(Runtime_IntlUnwrapReceiver) {
                                     check_legacy_constructor));
 }
 
+RUNTIME_FUNCTION(Runtime_UnicodeExtensionValue) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(String, extension, 0);
+  CONVERT_ARG_HANDLE_CHECKED(String, key, 1);
+  return UnicodeExtensionValue(isolate, extension, key);
+}
+
 }  // namespace internal
 }  // namespace v8

@@ -226,7 +226,8 @@ namespace internal {
   F(PluralRulesSelect, 2, 1)                 \
   F(StringLocaleConvertCase, 3, 1)           \
   F(StringToLowerCaseIntl, 1, 1)             \
-  F(StringToUpperCaseIntl, 1, 1)
+  F(StringToUpperCaseIntl, 1, 1)             \
+  F(UnicodeExtensionValue, 2, 1)
 #else
 #define FOR_EACH_INTRINSIC_INTL(F)
 #endif

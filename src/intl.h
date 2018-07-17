@@ -50,6 +50,10 @@ V8_WARN_UNUSED_RESULT Object* ConvertCase(Handle<String> s, bool is_upper,
 V8_WARN_UNUSED_RESULT Object* ConvertOneByteToLower(String* src, String* dst,
                                                     Isolate* isolate);
 
+V8_WARN_UNUSED_RESULT Object* UnicodeExtensionValue(Isolate* isolate,
+                                                    Handle<String> extension,
+                                                    Handle<String> key);
+
 const uint8_t* ToLatin1LowerTable();
 
 // ICUTimezoneCache calls out to ICU for TimezoneCache

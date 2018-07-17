@@ -3,37 +3,37 @@
 // found in the LICENSE file.
 
 var options = Intl.DateTimeFormat("ar-u-ca-islamic-civil").resolvedOptions();
-assertEquals(options.calendar, "islamic-civil");
+assertEquals("islamic-civil", options.calendar);
 
 options = Intl.DateTimeFormat("ar-u-ca-islamic-umalqura").resolvedOptions();
-assertEquals(options.calendar, "islamic-umalqura");
+assertEquals("islamic-umalqura", options.calendar);
 
 var options = Intl.DateTimeFormat("ar-u-ca-islamic-civil").resolvedOptions();
-assertEquals(options.calendar, "islamic-civil");
+assertEquals("islamic-civil", options.calendar);
 
 options =
     Intl.DateTimeFormat("ar-u-ca-islamic-civil-nu-arab").resolvedOptions();
-assertEquals(options.calendar, "islamic-civil");
-assertEquals(options.numberingSystem, "arab");
+assertEquals("islamic-civil", options.calendar);
+assertEquals("arab", options.numberingSystem);
 
 // The default numberingSystem is 'arab' for 'ar' locale. Set it to 'latn'
 // to check that 'nu-latn' keyword is parsed correctly.
 options =
     Intl.DateTimeFormat("ar-u-ca-islamic-civil-nu-latn").resolvedOptions();
-assertEquals(options.calendar, "islamic-civil");
-assertEquals(options.numberingSystem, "latn");
+assertEquals("islamic-civil", options.calendar);
+assertEquals("latn", options.numberingSystem);
 
 // ethioaa is the canonical LDML/BCP 47 name.
 options = Intl.DateTimeFormat("am-u-ca-ethiopic-amete-alem").resolvedOptions();
-assertEquals(options.calendar, "ethioaa");
+assertEquals("ethioaa", options.calendar);
 
 // Invalid calendar type "foo-bar". Fall back to the default.
 options = Intl.DateTimeFormat("ar-u-ca-foo-bar").resolvedOptions();
-assertEquals(options.calendar, "gregory");
+assertEquals("gregory", options.calendar);
 
 // No type subtag for ca. Fall back to the default.
 options = Intl.DateTimeFormat("ar-u-ca-nu-arab").resolvedOptions();
-assertEquals(options.calendar, "gregory");
+assertEquals("gregory", options.calendar);
 
 // Too long a type subtag for ca.
 assertThrows(() => Intl.DateTimeFormat("ar-u-ca-foobarbaz"), RangeError);

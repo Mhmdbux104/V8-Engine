@@ -156,7 +156,7 @@ function GetDefaultICULocaleJS() {
 var UNICODE_EXTENSION_RE = UNDEFINED;
 
 function GetUnicodeExtensionRE() {
-  if (IS_UNDEFINED(UNDEFINED)) {
+  if (IS_UNDEFINED(UNICODE_EXTENSION_RE)) {
     UNICODE_EXTENSION_RE = new GlobalRegExp('-u(-[a-z0-9]{2,8})+', 'g');
   }
   return UNICODE_EXTENSION_RE;
@@ -390,11 +390,10 @@ function getGetOption(options, caller) {
   return getOption;
 }
 
-
 /**
- * Ecma 402 9.2.5
- * TODO(jshin): relevantExtensionKeys and localeData need to be taken into
- * account per spec.
+ * Ecma 402 9.2.6
+ * ecma402/#sec-resolvelocale
+ * TODO(jshin): localeData need to be taken into account per spec.
  * Compares a BCP 47 language priority list requestedLocales against the locales
  * in availableLocales and determines the best available language to meet the
  * request. Two algorithms are available to match the locales: the Lookup
@@ -407,7 +406,8 @@ function getGetOption(options, caller) {
  * and properties for each key in relevantExtensionKeys providing the selected
  * value for that key.
  */
-function resolveLocale(service, requestedLocales, options) {
+function resolveLocale(service, requestedLocales, options,
+    relevantExtensionKeys) {
   requestedLocales = initializeLocaleList(requestedLocales);
 
   var getOption = getGetOption(options, service);
@@ -420,6 +420,64 @@ function resolveLocale(service, requestedLocales, options) {
     resolved = bestFitMatcher(service, requestedLocales);
   }
 
+  // These are collections of data from ecma402 of what value "must not"
+  // included in [[LocaleData]].
+  var exclusionMap = {
+    __proto__:null,
+    // ecma402/#sec-intl-collator-internal-slots
+    'co': ['standard', 'search', 'invalid'],
+
+    // ecma402/#sec-intl.numberformat-internal-slots
+    // ecma402/#sec-intl.datetimeformat-internal-slots
+    'nu': ["native", "traditio", "finance"]
+  };
+
+  // 7. Let supportedExtension be "-u".
+  var supportedExtension = "-u";
+  if (!IS_UNDEFINED(relevantExtensionKeys)) {
+    for (var i = 0; i < TO_LENGTH(relevantExtensionKeys.length); i++) {
+      var supportedExtensionAddition = '';
+      var key = relevantExtensionKeys[i];
+      var exclusion = exclusionMap[key];
+      var value = '';
+      if (HAS_OWN_PROPERTY(resolved, 'extension')) {
+        var requestedValue = %UnicodeExtensionValue(resolved.extension, key);
+        if (!IS_UNDEFINED(requestedValue)) {
+          if (requestedValue !== '') {
+            if (IS_UNDEFINED(exclusion) ||
+                %ArrayIndexOf(exclusion, requestedValue, 0) < 0) {
+              // if  keyLocaleData contains requestedValue,
+              value = requestedValue;
+              supportedExtensionAddition = '-' + key + '-' + requestedValue;
+            }
+          }
+        }
+      }
+      resolved[key] = value;
+      supportedExtension += supportedExtensionAddition;
+    }
+  }
+  if (TO_LENGTH(supportedExtension.length) > 2) {
+    var foundLocale = resolved.locale;
+    var privateIndex = %StringIndexOf(foundLocale, '-x', 0);
+    if (privateIndex === -1) {
+      foundLocale += supportedExtension;
+    } else {
+      // NOTE: The Intl spec is bonkers .. it's using String.prototype.indexOf
+      // for finding the index but it doesn't use String.prototype.substring to
+      // capture the substring but instead just says "Let preExtension be the
+      // substring of foundLocale from position 0, inclusive, to position
+      // privateIndex, exclusive."
+      // This means using StringSubstring here is not spec compliant as it is
+      // side effecting. Sathay will file a bug to make the intl spec more
+      // consistent.
+      foundLocale =
+          %_Call(StringSubstring, foundLocale, 0, privateIndex) +
+          supportedExtension +
+          %_Call(StringSubstring, privateIndex);
+    }
+    resolved.locale = canonicalizeLanguageTag(foundLocale);
+  }
   return resolved;
 }
 
@@ -499,8 +557,7 @@ function lookupMatcher(service, requestedLocales) {
   // Didn't find a match, return default.
   return {
     __proto__: null,
-    locale: 'und',
-    extension: ''
+    locale: 'und'
   };
 }
 
@@ -987,7 +1044,7 @@ function CreateCollator(locales, options) {
   defineWEProperty(internalOptions, 'ignorePunctuation', getOption(
     'ignorePunctuation', 'boolean', UNDEFINED, false));
 
-  var locale = resolveLocale('collator', locales, options);
+  var locale = resolveLocale('collator', locales, options, ['co']);
 
   // TODO(jshin): ICU now can take kb, kc, etc. Switch over to using ICU
   // directly. See Collator::InitializeCollator and
@@ -1012,27 +1069,12 @@ function CreateCollator(locales, options) {
   setOptions(
       options, extensionMap, COLLATOR_KEY_MAP, getOption, internalOptions);
 
-  var collation = 'default';
   var extension = '';
-  if (HAS_OWN_PROPERTY(extensionMap, 'co') && internalOptions.usage === 'sort') {
 
-    /**
-     * Allowed -u-co- values. List taken from:
-     * http://unicode.org/repos/cldr/trunk/common/bcp47/collation.xml
-     */
-    var ALLOWED_CO_VALUES = [
-      'big5han', 'dict', 'direct', 'ducet', 'gb2312', 'phonebk', 'phonetic',
-      'pinyin', 'reformed', 'searchjl', 'stroke', 'trad', 'unihan', 'zhuyin'
-    ];
-
-    if (%ArrayIndexOf(ALLOWED_CO_VALUES, extensionMap.co, 0) !== -1) {
-      extension = '-u-co-' + extensionMap.co;
-      // ICU can't tell us what the collation is, so save user's input.
-      collation = extensionMap.co;
-    }
-  } else if (internalOptions.usage === 'search') {
+  if (internalOptions.usage === 'search') {
     extension = '-u-co-search';
   }
+  var collation = (HAS_OWN_PROPERTY(locale, 'co') && locale['co'] !== '') ? locale['co'] : 'default';
   defineWEProperty(internalOptions, 'collation', collation);
 
   var requestedLocale = locale.locale + extension;
@@ -1145,7 +1187,7 @@ function PluralRulesConstructor() {
 
   var getOption = getGetOption(options, 'pluralrules');
 
-  var locale = resolveLocale('pluralrules', locales, options);
+  var locale = resolveLocale('pluralrules', locales, options, []);
 
   var internalOptions = {__proto__: null};
   defineWEProperty(internalOptions, 'type', getOption(
@@ -1306,7 +1348,7 @@ function CreateNumberFormat(locales, options) {
 
   var getOption = getGetOption(options, 'numberformat');
 
-  var locale = resolveLocale('numberformat', locales, options);
+  var locale = resolveLocale('numberformat', locales, options, ['nu']);
 
   var internalOptions = {__proto__: null};
   defineWEProperty(internalOptions, 'style', getOption(
@@ -1684,7 +1726,7 @@ function CreateDateTimeFormat(locales, options) {
     options = {__proto__: null};
   }
 
-  var locale = resolveLocale('dateformat', locales, options);
+  var locale = resolveLocale('dateformat', locales, options, ['ca', 'nu', 'hc']);
 
   options = toDateTimeOptions(options, 'any', 'date');
 
@@ -1918,7 +1960,7 @@ function CreateBreakIterator(locales, options) {
   defineWEProperty(internalOptions, 'type', getOption(
     'type', 'string', ['character', 'word', 'sentence', 'line'], 'word'));
 
-  var locale = resolveLocale('breakiterator', locales, options);
+  var locale = resolveLocale('breakiterator', locales, options, ['lb']);
   var resolved = %object_define_properties({__proto__: null}, {
     requestedLocale: {value: locale.locale, writable: true},
     type: {value: internalOptions.type, writable: true},

@@ -352,6 +352,46 @@ V8_WARN_UNUSED_RESULT Object* ConvertCase(Handle<String> s, bool is_upper,
   return is_upper ? ConvertToUpper(s, isolate) : ConvertToLower(s, isolate);
 }
 
+/**
+ * Ecma 402 9.2.5
+ * ecma402/#sec-unicodeextensionvalue
+ */
+V8_WARN_UNUSED_RESULT Object* UnicodeExtensionValue(Isolate* isolate,
+                                                    Handle<String> extension,
+                                                    Handle<String> key) {
+  Factory* factory = isolate->factory();
+  std::string ext(extension->ToCString().get());
+  size_t size = ext.length();
+  std::string search_value =
+      std::string("-").append(key->ToCString().get()).append("-");
+  size_t pos = ext.find(search_value);
+  if (pos != std::string::npos) {
+    const size_t start = pos + 4;
+    size_t end = start;
+    size_t k = start;
+    while (true) {
+      size_t e = ext.find("-", k);
+      size_t len = (e == std::string::npos) ? size - k : e - k;
+      if (len == 2) break;
+      if (e == std::string::npos) {
+        end = size;
+        break;
+      }
+      end = e;
+      k = e + 1;
+    }
+    Handle<String> result = factory->NewStringFromAsciiChecked(
+        ext.substr(start, end - start).c_str());
+    return *result;
+  }
+  search_value = std::string("-").append(key->ToCString().get());
+  pos = ext.find(search_value);
+  if (pos != std::string::npos && size == pos + 3) {
+    return *(factory->empty_string());
+  }
+  return *(factory->undefined_value());
+}
+
 ICUTimezoneCache::ICUTimezoneCache() : timezone_(nullptr) { Clear(); }
 
 ICUTimezoneCache::~ICUTimezoneCache() { Clear(); }
