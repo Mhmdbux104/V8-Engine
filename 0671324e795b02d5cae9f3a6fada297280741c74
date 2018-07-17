@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "5836e639_c0af068d",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-17T13:32:29Z",
+      "side": 1,
+      "message": "I see, thanks. Do you want to drive-by fix that in this CL? Otherwise, I\u0027ll upload a new CL with that fix.",
+      "parentUuid": "b3ad2f0d_a6feeb90",
+      "range": {
+        "startLine": 94,
+        "startChar": 57,
+        "endLine": 94,
+        "endChar": 71
+      },
+      "revId": "0671324e795b02d5cae9f3a6fada297280741c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ae7e195_7a38b2c8",
         "filename": "src/objects/shared-function-info.h",
         "patchSetId": 4
