@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39fab0e4_868016d3",
+        "filename": "src/objects-body-descriptors.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-17T11:17:46Z",
+      "side": 1,
+      "message": "While it is okay for the current use case, I can see this construct being misused in future.\n\nWould it be possible to static assert that the ranges of slots defined by the parent and child are disjoint? e.g. ParentBodyDescriptor::kSize \u003c\u003d ChildBodyDescriptor::kFirstValidSlotOffset.\nThis would limit the parent to fixed body descriptors (which is probably good).",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 117,
+        "endChar": 28
+      },
+      "revId": "0671324e795b02d5cae9f3a6fada297280741c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
