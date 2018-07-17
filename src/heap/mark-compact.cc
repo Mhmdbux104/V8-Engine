@@ -3121,9 +3121,7 @@ class ArrayBufferTrackerUpdatingItem : public UpdatingItem {
     switch (state_) {
       case EvacuationState::kRegular:
         if (new_space_) {
-          LocalArrayBufferTracker* tracker = page_->local_tracker();
-          if (tracker == nullptr) break;
-          tracker->CollectNewSpaceBuffers();
+          ArrayBufferTracker::PrepareToFreeDeadInNewSpace(page_);
         } else {
           ArrayBufferTracker::ProcessBuffers(
               page_, ArrayBufferTracker::kUpdateForwardedRemoveOthers);
