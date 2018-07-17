@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "93e69d08_d22543a6",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-17T13:22:41Z",
+      "side": 1,
+      "message": "That looks like a bug unless kSize \u003d\u003d kAlignedSize by accident. I\u0027ll take a look.",
+      "parentUuid": "762f29e4_3c7ffe95",
+      "range": {
+        "startLine": 94,
+        "startChar": 57,
+        "endLine": 94,
+        "endChar": 71
+      },
+      "revId": "0671324e795b02d5cae9f3a6fada297280741c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ae7e195_7a38b2c8",
         "filename": "src/objects/shared-function-info.h",
         "patchSetId": 4
