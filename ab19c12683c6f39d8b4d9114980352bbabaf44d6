@@ -16,6 +16,24 @@
       "revId": "ab19c12683c6f39d8b4d9114980352bbabaf44d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c81b2ec4_4db19e4b",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1840,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T20:04:45Z",
+      "side": 1,
+      "message": "VerifyPointer() need a pointer, how should I got the pointer for the flags?",
+      "parentUuid": "5c720718_a2e652ad",
+      "revId": "ab19c12683c6f39d8b4d9114980352bbabaf44d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
