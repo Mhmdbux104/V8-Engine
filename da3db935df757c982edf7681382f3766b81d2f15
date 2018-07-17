@@ -382,6 +382,24 @@
     },
     {
       "key": {
+        "uuid": "f5cbca67_76e949f1",
+        "filename": "test/intl/relative-time-format/format-to-parts-en.js",
+        "patchSetId": 27
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T20:19:44Z",
+      "side": 1,
+      "message": "do you mean Object.getOwnPropertyNames(parts[0]).length \u003d\u003d\u003d 2 instead?",
+      "parentUuid": "4358a16a_045416f7",
+      "revId": "da3db935df757c982edf7681382f3766b81d2f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "529802bb_254bff47",
         "filename": "test/intl/relative-time-format/format-to-parts-en.js",
         "patchSetId": 27
@@ -432,6 +450,24 @@
       "revId": "da3db935df757c982edf7681382f3766b81d2f15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73f48a63_d6259dfa",
+        "filename": "test/intl/relative-time-format/format-to-parts-en.js",
+        "patchSetId": 27
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T20:19:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6acb0ffc_603e8d7c",
+      "revId": "da3db935df757c982edf7681382f3766b81d2f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

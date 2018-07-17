@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "be9d0ce8_e8009708",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T20:19:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "006f17d3_a27ef1fa",
+      "range": {
+        "startLine": 817,
+        "startChar": 0,
+        "endLine": 817,
+        "endChar": 7
+      },
+      "revId": "9266c16ef96fbea3cf3c23df65bc813ff7762aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "210d74dc_be83a9f9",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 29
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "21958e24_1abe5c90",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T20:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "210d74dc_be83a9f9",
+      "range": {
+        "startLine": 847,
+        "startChar": 24,
+        "endLine": 847,
+        "endChar": 32
+      },
+      "revId": "9266c16ef96fbea3cf3c23df65bc813ff7762aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35143228_5489e3be",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 29
@@ -59,6 +107,30 @@
       "writtenOn": "2018-07-17T07:02:44Z",
       "side": 1,
       "message": "quickq: what\u0027s the reason to use absolute value here but not above?",
+      "range": {
+        "startLine": 877,
+        "startChar": 40,
+        "endLine": 877,
+        "endChar": 55
+      },
+      "revId": "9266c16ef96fbea3cf3c23df65bc813ff7762aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74609548_92d126bd",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T20:19:44Z",
+      "side": 1,
+      "message": "For the whole format above, we need to pass the number to the ICU to format the correct value. For example, format(-2, \"day\") will get \"2 days ago\" but format(2, day) will be \"in 2 days\".  But when we try to locate the string of the integer in the formatted, we need to get the abs value. Internally, ICU will call the abs in the format(). For example, if we call format(-2, \"day\"), the formatted will be \"2 days ago\" and we need to find the \"2\" in the \"2 days ago\", if we do not call abs, we will get \"-2\" and won\u0027t find \"-2\" in \"2 days ago\".\nThese logic will be obsoleted once ICU support the FiledPosition and we move the implementing to call that directly. See https://unicode-org.atlassian.net/browse/ICU-20022",
+      "parentUuid": "35143228_5489e3be",
       "range": {
         "startLine": 877,
         "startChar": 40,
