@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38601ccc_3d9be2f4",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1961,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-17T05:03:56Z",
+      "side": 1,
+      "message": "Consider putting a CHECK here.",
+      "range": {
+        "startLine": 1961,
+        "startChar": 10,
+        "endLine": 1961,
+        "endChar": 41
+      },
+      "revId": "f65c1d4303138926023f279c359fd5b1f3f3f2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
