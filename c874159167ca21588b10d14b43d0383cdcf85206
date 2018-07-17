@@ -22,6 +22,30 @@
       "revId": "c874159167ca21588b10d14b43d0383cdcf85206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4607e9c3_fbc64e37",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-17T08:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "767b3809_43523f3a",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "c874159167ca21588b10d14b43d0383cdcf85206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
