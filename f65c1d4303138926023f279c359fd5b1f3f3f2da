@@ -22,6 +22,30 @@
       "revId": "f65c1d4303138926023f279c359fd5b1f3f3f2da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff5929f4_bb1af689",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1961,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-17T06:13:13Z",
+      "side": 1,
+      "message": "I think that in this new code, we don\u0027t really need a CHECK. In the worst case, we emit a subl with 0. The fuzzers will still find this though if they run with DCHECKs enabled.",
+      "parentUuid": "38601ccc_3d9be2f4",
+      "range": {
+        "startLine": 1961,
+        "startChar": 10,
+        "endLine": 1961,
+        "endChar": 41
+      },
+      "revId": "f65c1d4303138926023f279c359fd5b1f3f3f2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
