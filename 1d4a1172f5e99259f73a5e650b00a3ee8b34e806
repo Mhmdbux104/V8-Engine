@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "293e6c1a_98bbb08f",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-07-17T03:54:36Z",
+      "side": 1,
+      "message": "how often this FunctionLiteralId(...) will make linear search here? I am worried that it may add additional multiplication by N to complexity of already slow liveedit algorithm and in case when we try to liveedit huge file with a lot of functions it may be critical.\nI believe there are current two major bottlenecks: O(len(source)^2) for calculating string diff, real performance is a little better since we first calculate diff between lines and then calculate per line diff iff line is short.\nSecond one is patching by itself that requires now at least traversing through all shared function infos and full heap at least once. This second part may be affected by this CL.\n\nI think that instead of function literal id here we may try to use script_id + start_offset + end_offset as unique function identifier.",
+      "range": {
+        "startLine": 783,
+        "startChar": 30,
+        "endLine": 783,
+        "endChar": 62
+      },
+      "revId": "1d4a1172f5e99259f73a5e650b00a3ee8b34e806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
