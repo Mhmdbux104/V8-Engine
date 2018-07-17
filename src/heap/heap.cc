@@ -2300,10 +2300,21 @@ void Heap::ProtectUnprotectedMemoryChunks() {
 void Heap::ProcessMovedExternalString(Page* old_page, Page* new_page,
                                       ExternalString* string) {
   size_t size = string->ExternalPayloadSize();
-  old_page->DecrementExternalBackingStoreBytes(
-      ExternalBackingStoreType::kExternalString, size);
+
   new_page->IncrementExternalBackingStoreBytes(
       ExternalBackingStoreType::kExternalString, size);
+  old_page->DecrementExternalBackingStoreBytes(
+      ExternalBackingStoreType::kExternalString, size);
+}
+
+bool Heap::ExternalStringTable::Contains(HeapObject* obj) {
+  for (size_t i = 0; i < new_space_strings_.size(); ++i) {
+    if (new_space_strings_[i] == obj) return true;
+  }
+  for (size_t i = 0; i < old_space_strings_.size(); ++i) {
+    if (old_space_strings_[i] == obj) return true;
+  }
+  return false;
 }
 
 String* Heap::UpdateNewSpaceReferenceInExternalStringTableEntry(Heap* heap,
@@ -2444,7 +2455,6 @@ void Heap::ExternalStringTable::UpdateReferences(
     Object** end = start + old_space_strings_.size();
     for (Object** p = start; p < end; ++p) *p = updater_func(heap_, p);
   }
-
   UpdateNewSpaceReferences(updater_func);
 }
 
