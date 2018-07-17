@@ -16,6 +16,24 @@
       "revId": "804a693eb4ac2fed160c683d16444a53b541cbf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05ee2a57_3be34280",
+        "filename": "third_party/inspector_protocol/OWNERS",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2018-07-17T06:48:29Z",
+      "side": 0,
+      "message": "Fixing this in https://chromium-review.googlesource.com/c/deps/inspector_protocol/+/1139093.",
+      "parentUuid": "b640ad24_94bdbe80",
+      "revId": "804a693eb4ac2fed160c683d16444a53b541cbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
