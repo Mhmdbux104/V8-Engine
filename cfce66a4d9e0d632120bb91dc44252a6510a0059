@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "2a361f7c_3d15f9f4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2147,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-17T09:19:29Z",
+      "side": 1,
+      "message": "\u003e That said, couldn\u0027t CloneObjectIC do the ToObject itself, and so the TF JSCloneObject opcode would also do the conversion? I may be missing some subtlety of course.\n\nI agree with this, it seems simplest to do the ToObject as part of the JSCloneObject lowering - it can even be optimized away if the types show the argument is an object. Would this be possible?",
+      "parentUuid": "9b69da4f_7c0fc7c0",
+      "range": {
+        "startLine": 2145,
+        "startChar": 4,
+        "endLine": 2147,
+        "endChar": 36
+      },
+      "revId": "cfce66a4d9e0d632120bb91dc44252a6510a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a85323d_25accedb",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 14
