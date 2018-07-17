@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c512de75_aade5b3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-17T15:48:12Z",
+      "side": 1,
+      "message": "[Intl] Implement Intl.ListFormat constructor",
+      "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ab038c2_efb67bae",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-17T15:48:12Z",
+      "side": 1,
+      "message": "Can you point me to the part in the spec that allows this?",
+      "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffa02c2a_5f4773ad",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-17T15:48:12Z",
+      "side": 1,
+      "message": "Should the list_format_holder-\u003estyle() also be changed to reflect this new style?",
+      "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b00c419_7eeeabcd",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-17T15:48:12Z",
+      "side": 1,
+      "message": "Should the list_format_holder-\u003estyle() also be changed to reflect this new style?",
+      "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dfd9236_0b4664d3",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-17T15:48:12Z",
+      "side": 1,
+      "message": "These three conditions can be simplified by changing the if clauses:\n\nif (formatter \u003d\u003d nullptr || U_FAILURE(status)) {\n  if (style_enum \u003d\u003d Style::NARROW) ...\n  if (style_enum \u003d\u003d Style::SHORT) ..\n  THROW_NEW_ERROR(..)\n}",
+      "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7af6e19f_643d74d7",
+        "filename": "src/objects/js-list-format.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-17T15:48:12Z",
+      "side": 1,
+      "message": "nit: newline above this",
+      "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cade2978_7c95a119",
+        "filename": "src/objects/js-list-format.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-17T15:48:12Z",
+      "side": 1,
+      "message": "nit: wrong casing, get_style and get_type.",
+      "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
