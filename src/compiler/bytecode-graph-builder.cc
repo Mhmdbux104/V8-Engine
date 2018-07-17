@@ -6,6 +6,7 @@
 
 #include "src/ast/ast.h"
 #include "src/ast/scopes.h"
+#include "src/callable.h"
 #include "src/compiler/access-builder.h"
 #include "src/compiler/compiler-source-position-table.h"
 #include "src/compiler/linkage.h"
@@ -1622,6 +1623,53 @@ void BytecodeGraphBuilder::VisitCreateEmptyObjectLiteral() {
   Node* literal =
       NewNode(javascript()->CreateEmptyLiteralObject(), GetFunctionClosure());
   environment()->BindAccumulator(literal);
+}
+
+void BytecodeGraphBuilder::VisitCloneObject() {
+  PrepareEagerCheckpoint();
+  Node* source =
+      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
+  int flags = bytecode_iterator().GetFlagOperand(1);
+  int slot = bytecode_iterator().GetIndexOperand(2);
+
+  Node* is_null = NewNode(simplified()->ReferenceEqual(), source,
+                          jsgraph()->NullConstant());
+  NewBranch(is_null);
+  Environment* to_object_done_environment;
+  {
+    SubEnvironment sub(this);
+    NewIfFalse();
+    Node* is_undefined = NewNode(simplified()->ReferenceEqual(), source,
+                                 jsgraph()->UndefinedConstant());
+    NewBranch(is_undefined);
+    {
+      SubEnvironment sub(this);
+      NewIfFalse();
+      environment()->BindAccumulator(NewNode(javascript()->ToObject(), source),
+                                     Environment::kAttachFrameState);
+      // Create a merge point for environments where ToObject is done.
+      NewMerge();
+      to_object_done_environment = environment();
+    }
+    NewIfTrue();
+    environment()->BindAccumulator(source);
+    // Merge into the environment where ToObject is done.
+    to_object_done_environment->Merge(environment(), nullptr);
+  }
+  NewIfTrue();
+  environment()->BindAccumulator(source);
+  // Merge into the environment where ToObject is done.
+  to_object_done_environment->Merge(environment(), nullptr);
+  // Switch to the environment where ToObject is done.
+  set_environment(to_object_done_environment);
+
+  source = to_object_done_environment->LookupAccumulator();
+  DCHECK(NodeProperties::IsPhi(source));
+  const Operator* op =
+      javascript()->CloneObject(CreateVectorSlotPair(slot), flags);
+  Node* value = NewNode(op, source);
+
+  environment()->BindAccumulator(value, Environment::kAttachFrameState);
 }
 
 void BytecodeGraphBuilder::VisitGetTemplateObject() {
