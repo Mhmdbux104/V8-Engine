@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b41f3df1_ad11d98f",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-17T15:01:24Z",
+      "side": 1,
+      "message": "question: Is kWasmF32 also affected or is this handled differently? I cannot find any special handling for floating-point arguments in {LiftoffAssembler::PrepareCall} so I am feeling they also go through here, but I am not sure.",
+      "range": {
+        "startLine": 1456,
+        "startChar": 26,
+        "endLine": 1456,
+        "endChar": 34
+      },
+      "revId": "5f5c80a7b997a3d5db1779887f735388e7181579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
