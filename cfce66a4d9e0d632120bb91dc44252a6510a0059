@@ -263,6 +263,30 @@
     },
     {
       "key": {
+        "uuid": "e12dbab0_2559e999",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2147,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-17T16:22:44Z",
+      "side": 1,
+      "message": "Untested, but I think you could create a 3-way merge like this\n\n```\n  Node* is_null \u003d NewNode(simplified()-\u003eReferenceEqual(), source,\n                          jsgraph()-\u003eNullConstant());\n  NewBranch(is_null);\n  Environment* to_object_done_environment;\n  {\n    SubEnvironment sub(this);\n    NewIfFalse();\n    Node* is_undefined \u003d NewNode(simplified()-\u003eReferenceEqual(), source,\n                                 jsgraph()-\u003eUndefinedConstant());\n    NewBranch(is_undefined);\n    {\n      SubEnvironment sub(this);\n      NewIfFalse();\n      environment()-\u003eBindAccumulator(NewNode(javascript()-\u003eToObject(), source),\n                                     Environment::kAttachFrameState);\n      // Create a merge point for environments where ToObject is done.\n      NewMerge();\n      to_object_done_environment \u003d environment();\n    }\n\n    NewIfTrue();\n    environment()-\u003eBindAccumulator(source);\n    // Merge into the environment where ToObject is done.\n    to_object_done_environment-\u003eMerge(environment());\n  }\n  NewIfTrue();\n  accumulator()-\u003eBindAccumulator(source);\n  // Merge into the environment where ToObject is done.\n  to_object_done_environment-\u003eMerge(environment());\n  // Switch to the environment where ToObject is done.\n  set_environment(to_object_done_environment);\n```",
+      "parentUuid": "ce1c65e5_a16ba5a1",
+      "range": {
+        "startLine": 2145,
+        "startChar": 4,
+        "endLine": 2147,
+        "endChar": 36
+      },
+      "revId": "cfce66a4d9e0d632120bb91dc44252a6510a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a85323d_25accedb",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 14
