@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "739c3283_8e269a15",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3390,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-17T01:12:45Z",
+      "side": 1,
+      "message": "come to think of it, what is the purpose of this block?",
+      "range": {
+        "startLine": 3390,
+        "startChar": 2,
+        "endLine": 3390,
+        "endChar": 3
+      },
+      "revId": "28484dd0d6629f162324f23610537d9be62104d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb22a8d5_cd1268c4",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2497,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-17T01:12:45Z",
+      "side": 1,
+      "message": "You can put this behind a \"if (map.is_identical_to(initial_map))\" check too",
+      "range": {
+        "startLine": 2497,
+        "startChar": 4,
+        "endLine": 2497,
+        "endChar": 57
+      },
+      "revId": "28484dd0d6629f162324f23610537d9be62104d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d918bc98_39c45578",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-17T01:12:45Z",
+      "side": 1,
+      "message": "NumberOfOwnDescriptors",
+      "range": {
+        "startLine": 2502,
+        "startChar": 18,
+        "endLine": 2502,
+        "endChar": 63
+      },
+      "revId": "28484dd0d6629f162324f23610537d9be62104d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5305b7e_47dfd260",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2506,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-17T01:12:45Z",
+      "side": 1,
+      "message": "map.is_identical_to(initial_map)",
+      "range": {
+        "startLine": 2506,
+        "startChar": 6,
+        "endLine": 2506,
+        "endChar": 26
+      },
+      "revId": "28484dd0d6629f162324f23610537d9be62104d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91195dfb_964dd4fe",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-17T01:12:45Z",
+      "side": 1,
+      "message": "just \"return\" directly here, skip the \"unused\" variable.",
+      "range": {
+        "startLine": 307,
+        "startChar": 4,
+        "endLine": 307,
+        "endChar": 12
+      },
+      "revId": "28484dd0d6629f162324f23610537d9be62104d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
