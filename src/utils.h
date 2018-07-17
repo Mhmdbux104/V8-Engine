@@ -1572,13 +1572,10 @@ bool DoubleToBoolean(double d);
 template <typename Stream>
 bool StringToArrayIndex(Stream* stream, uint32_t* index);
 
-// Returns current value of top of the stack. Works correctly with ASAN.
-DISABLE_ASAN
+// Returns current value of top of the stack. Works correctly with ASAN and
+// SafeStack.
 inline uintptr_t GetCurrentStackPosition() {
-  // Takes the address of the limit variable in order to find out where
-  // the top of stack is right now.
-  uintptr_t limit = reinterpret_cast<uintptr_t>(&limit);
-  return limit;
+  return reinterpret_cast<uintptr_t>(__builtin_frame_address(0));
 }
 
 template <typename V>
