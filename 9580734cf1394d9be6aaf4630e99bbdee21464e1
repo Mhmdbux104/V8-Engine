@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1f3e3acf_478cb766",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T00:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da557138_2e5d1484",
+      "revId": "9580734cf1394d9be6aaf4630e99bbdee21464e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a106477_26229e19",
         "filename": "src/objects/js-locale.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "9580734cf1394d9be6aaf4630e99bbdee21464e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3184db3_6b48ce74",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T00:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a106477_26229e19",
+      "revId": "9580734cf1394d9be6aaf4630e99bbdee21464e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -68,6 +104,24 @@
       "revId": "9580734cf1394d9be6aaf4630e99bbdee21464e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04f3f4d9_8d3a933c",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-17T00:28:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "59251c76_28ee92f3",
+      "revId": "9580734cf1394d9be6aaf4630e99bbdee21464e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
