@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c720718_a2e652ad",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1840,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-17T07:09:57Z",
+      "side": 1,
+      "message": "Let\u0027s change this to VerifyPointer() to fix the crash.\n\nThe crash happens because the GC runs JSRelativeTimeFormatVerify between the creation of JSRelativeTimeFormat and setting flags to 0.",
+      "revId": "ab19c12683c6f39d8b4d9114980352bbabaf44d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
