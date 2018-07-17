@@ -70,6 +70,30 @@
       "revId": "5f5c80a7b997a3d5db1779887f735388e7181579",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bacdb79_9115d552",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-17T16:15:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7018eee5_c84dc05e",
+      "range": {
+        "startLine": 1456,
+        "startChar": 26,
+        "endLine": 1456,
+        "endChar": 34
+      },
+      "revId": "5f5c80a7b997a3d5db1779887f735388e7181579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
