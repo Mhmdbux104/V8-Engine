@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98aadefd_27a9f76c",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-18T07:26:40Z",
+      "side": 1,
+      "message": "IIUC, we crash in debug and keep on truckin\u0027 in release mode if this fails, right?\n\nI\u0027d prefer something where both modes stay in sync.",
+      "range": {
+        "startLine": 358,
+        "startChar": 17,
+        "endLine": 358,
+        "endChar": 29
+      },
+      "revId": "2a92b9a5bf58d06a91940ab2786aba71c656875b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
