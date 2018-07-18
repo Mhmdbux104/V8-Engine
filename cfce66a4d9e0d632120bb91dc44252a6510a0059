@@ -311,6 +311,30 @@
     },
     {
       "key": {
+        "uuid": "06b6ab99_763ac3f1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2147,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-18T07:08:43Z",
+      "side": 1,
+      "message": "No problem, agree that it\u0027s a bit messy -- BytecodeGraphBuilder was designed more for a ~1:1 mapping of bytecode to TF instructions, rather than a CSA-like embedding of actual logic, so it\u0027s not surprising this sort of thing is harder to do. To be fair, I think I\u0027d rather keep it that way too, and either change both the ObjectClone bytecode and the JSObjectClone opcode to include ToObject, or not change either.\n\nWe can always add ToObject to JSObjectClone in the future, adding ToObject in some lowering along with the ToObject elimination you mention, but I don\u0027t want to block this on that.",
+      "parentUuid": "9e3b3b0e_c2e49b5f",
+      "range": {
+        "startLine": 2145,
+        "startChar": 4,
+        "endLine": 2147,
+        "endChar": 36
+      },
+      "revId": "cfce66a4d9e0d632120bb91dc44252a6510a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a85323d_25accedb",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 14
