@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ce68fc2_dd7eccc7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-18T06:46:34Z",
+      "side": 1,
+      "message": "Too long and ungrammatical ;-). \n\nThe 1st line has to be ~70 chars. \n\n[Intl] Fix Unicode extension subtag handling \n\nIt\u0027s not just for Intl.Collator, is it? So, \u0027Intl.Collator\u0027 is not necessary.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 80
+      },
+      "revId": "d396a39b4759a5f26d36901bc24d12b236d41f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9359f51_01863d4c",
+        "filename": "src/intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-18T06:46:34Z",
+      "side": 1,
+      "message": "section numbers tend to change. That\u0027s why we use #sec-unicodeextensionvalue.\nDrop the above line.",
+      "range": {
+        "startLine": 356,
+        "startChar": 3,
+        "endLine": 356,
+        "endChar": 17
+      },
+      "revId": "d396a39b4759a5f26d36901bc24d12b236d41f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c53949b_637e5a50",
+        "filename": "src/intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-18T06:46:34Z",
+      "side": 1,
+      "message": "I forgot the convention. Isn\u0027t it something like this (without \u0027/\u0027)? \n\nEcma 402 #sec-unicodeextensionvalue\n\nPlease, check other spec references and follow the convention. (If I\u0027m wrong, sorry :-) ).",
+      "range": {
+        "startLine": 357,
+        "startChar": 3,
+        "endLine": 357,
+        "endChar": 37
+      },
+      "revId": "d396a39b4759a5f26d36901bc24d12b236d41f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c7803dc_c439f662",
+        "filename": "src/intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-18T06:46:34Z",
+      "side": 1,
+      "message": "pos :  key_start_pos or key_pos ?",
+      "range": {
+        "startLine": 367,
+        "startChar": 9,
+        "endLine": 367,
+        "endChar": 12
+      },
+      "revId": "d396a39b4759a5f26d36901bc24d12b236d41f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ccef21_ae480912",
+        "filename": "src/intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-18T06:46:34Z",
+      "side": 1,
+      "message": "Add a comment what this if-clause is for:\n\nEither a key has a value or a key is followed by another key. \n\n1. u-nu-thai-kn.....\n2. u-kn-ca-chinese.....",
+      "range": {
+        "startLine": 368,
+        "startChar": 2,
+        "endLine": 368,
+        "endChar": 33
+      },
+      "revId": "d396a39b4759a5f26d36901bc24d12b236d41f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "937e9bae_22704434",
+        "filename": "src/intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-18T06:46:34Z",
+      "side": 1,
+      "message": "start \u003d\u003e value_start\nend \u003d\u003e value_end \n\nIn RFC 6067\u0027s terminology, they\u0027re type_start and type_end. \n( https://tools.ietf.org/html/rfc6067 )",
+      "range": {
+        "startLine": 369,
+        "startChar": 4,
+        "endLine": 370,
+        "endChar": 23
+      },
+      "revId": "d396a39b4759a5f26d36901bc24d12b236d41f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fee0073_4ab523a4",
+        "filename": "src/intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-18T06:46:34Z",
+      "side": 1,
+      "message": "What\u0027s |k| for?  Can you use a more descriptive name?\n\nOk, it\u0027s from the spec.\n\nTo help understand it better,  can you copy a non-normative summary here as a comment? It could go to a header file, but this algorithm is rather hard to read. So, putting the summary here may be better.\n\nNon-normative summary: UnicodeExtensionValue returns the type subtags of the first keyword for a given key. For example, UnicodeExtensionValue(\"u-ca-ethiopic-amete-alem-ca-ethioaa\", \"ca\") returns \"ethiopic-amete-alem\". If the keyword for key has no type subtags, UnicodeExtensionValue returns the empty String. If extension contains no keyword for key, undefined is returned.",
+      "range": {
+        "startLine": 371,
+        "startChar": 3,
+        "endLine": 371,
+        "endChar": 21
+      },
+      "revId": "d396a39b4759a5f26d36901bc24d12b236d41f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "073e7f4c_361482ef",
+        "filename": "src/intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-18T06:46:34Z",
+      "side": 1,
+      "message": "I tried to come up with better variable names than those in the spec.  Below  are what I came up with, but I\u0027m not happy with them. Instead of \"next_\", \"curr_\" might be better. \n\nlen \u003d\u003e  next_subtag_len\n\ne \u003d\u003e next_subtag_end\nk \u003d\u003e next_subtag_start",
+      "range": {
+        "startLine": 373,
+        "startChar": 1,
+        "endLine": 374,
+        "endChar": 63
+      },
+      "revId": "d396a39b4759a5f26d36901bc24d12b236d41f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d8d3a81_5a32573b",
+        "filename": "src/intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-18T06:46:34Z",
+      "side": 1,
+      "message": "Add a comment:  next subtag is a key (2-chars long).",
+      "range": {
+        "startLine": 375,
+        "startChar": 6,
+        "endLine": 375,
+        "endChar": 25
+      },
+      "revId": "d396a39b4759a5f26d36901bc24d12b236d41f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "195662c7_8955c0ff",
+        "filename": "src/intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-18T06:46:34Z",
+      "side": 1,
+      "message": "Add a comment:\n\nNo more subtag is found. |value| for |key| goes all the way to the input.",
+      "range": {
+        "startLine": 376,
+        "startChar": 6,
+        "endLine": 376,
+        "endChar": 35
+      },
+      "revId": "d396a39b4759a5f26d36901bc24d12b236d41f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7d1117e_04da662d",
+        "filename": "src/intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-18T06:46:34Z",
+      "side": 1,
+      "message": "Add a comment that this part is for an input like \u0027-u-kn\u0027( there\u0027s only one key and that key is valueless).",
+      "range": {
+        "startLine": 387,
+        "startChar": 2,
+        "endLine": 387,
+        "endChar": 65
+      },
+      "revId": "d396a39b4759a5f26d36901bc24d12b236d41f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
