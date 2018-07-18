@@ -34,6 +34,24 @@
       "revId": "57187291b0735277495970ea6f987ad6096647d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce202072_58b399b4",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2601,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-18T19:09:26Z",
+      "side": 1,
+      "message": "I pretty much just moved the entire contents of this switch statement over to a new `FeedbackNexus::ConfigureCloneObject()` method. I\u0027m not sure if that\u0027s what you were going for or not. I also added a ConfigureMegamorphic() version which clears the extra slot, but I think it doesn\u0027t need to return a boolean or check if it\u0027s already in the megamorphic state --- that said, it probably doesn\u0027t matter too much that it does. I\u0027ll fix that up if asked.",
+      "parentUuid": "93f59b27_8d9605b1",
+      "revId": "57187291b0735277495970ea6f987ad6096647d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
