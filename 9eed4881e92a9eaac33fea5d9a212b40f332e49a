@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c59555a7_80b73b0b",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-18T11:52:50Z",
+      "side": 1,
+      "message": "FeedbackVectorRef fv(...);",
+      "revId": "9eed4881e92a9eaac33fea5d9a212b40f332e49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "643eb0ba_e12bac31",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-18T11:52:50Z",
+      "side": 1,
+      "message": "Handle\u003cMap\u003e map(...);",
+      "revId": "9eed4881e92a9eaac33fea5d9a212b40f332e49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
