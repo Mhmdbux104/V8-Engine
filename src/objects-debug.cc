@@ -171,6 +171,10 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
     case FEEDBACK_METADATA_TYPE:
       FeedbackMetadata::cast(this)->FeedbackMetadataVerify(isolate);
       break;
+    case ON_HEAP_BACKING_STORE_TYPE:
+    case OFF_HEAP_BACKING_STORE_TYPE:
+      BackingStore::cast(this)->BackingStoreVerify(isolate);
+      break;
     case BYTE_ARRAY_TYPE:
       ByteArray::cast(this)->ByteArrayVerify(isolate);
       break;
@@ -672,6 +676,10 @@ void FeedbackMetadata::FeedbackMetadataVerify(Isolate* isolate) {
       CHECK_GT(FeedbackSlotKind::kKindsNumber, kind);
     }
   }
+}
+
+void BackingStore::BackingStoreVerify(Isolate* isolate) {
+  // TODO(petermarshall): Verify?
 }
 
 void DescriptorArray::DescriptorArrayVerify(Isolate* isolate) {

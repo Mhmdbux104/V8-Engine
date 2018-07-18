@@ -506,6 +506,28 @@ Handle<FeedbackMetadata> Factory::NewFeedbackMetadata(int slot_count,
   return data;
 }
 
+BackingStore* Factory::NewBackingStore(int length) {
+  DCHECK_LE(0, length);
+  int size = BackingStore::SizeFor(length);
+
+  // TODO(petermarshall): init/uninit version?
+  BackingStore* backing_store =
+      BackingStore::cast(reinterpret_cast<BackingStore*>(
+          reinterpret_cast<intptr_t>(
+              isolate()->array_buffer_allocator()->AllocateUninitialized(
+                  size)) +
+          1));
+  if (backing_store == nullptr) {
+    isolate()->heap()->FatalProcessOutOfMemory("Factory::NewBackingStore");
+  }
+
+  backing_store->set_map_after_allocation(*off_heap_backing_store_map(),
+                                          SKIP_WRITE_BARRIER);
+  backing_store->set_length(length);
+
+  return backing_store;
+}
+
 Handle<FrameArray> Factory::NewFrameArray(int number_of_frames,
                                           PretenureFlag pretenure) {
   DCHECK_LE(0, number_of_frames);

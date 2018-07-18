@@ -89,6 +89,8 @@ namespace internal {
                                                                 \
   V(FIXED_DOUBLE_ARRAY_TYPE)                                    \
   V(FEEDBACK_METADATA_TYPE)                                     \
+  V(ON_HEAP_BACKING_STORE_TYPE)                                 \
+  V(OFF_HEAP_BACKING_STORE_TYPE)                                \
   V(FILLER_TYPE)                                                \
                                                                 \
   V(ACCESS_CHECK_INFO_TYPE)                                     \

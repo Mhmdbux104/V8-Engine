@@ -454,6 +454,8 @@ enum InstanceType : uint16_t {
   FIXED_BIGUINT64_ARRAY_TYPE,  // LAST_FIXED_TYPED_ARRAY_TYPE
   FIXED_DOUBLE_ARRAY_TYPE,
   FEEDBACK_METADATA_TYPE,
+  ON_HEAP_BACKING_STORE_TYPE,
+  OFF_HEAP_BACKING_STORE_TYPE,
   FILLER_TYPE,  // LAST_DATA_TYPE
 
   // Structs.
@@ -747,6 +749,7 @@ template <class C> inline bool Is(Object* obj);
   V(AccessCheckNeeded)                         \
   V(AllocationSite)                            \
   V(ArrayList)                                 \
+  V(BackingStore)                              \
   V(BigInt)                                    \
   V(BigIntWrapper)                             \
   V(ObjectBoilerplateDescription)              \

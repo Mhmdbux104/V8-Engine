@@ -270,6 +270,8 @@ Type::bitset BitsetType::Lub(HeapObjectType const& type) {
     case WEAK_ARRAY_LIST_TYPE:
     case FIXED_DOUBLE_ARRAY_TYPE:
     case FEEDBACK_METADATA_TYPE:
+    case ON_HEAP_BACKING_STORE_TYPE:
+    case OFF_HEAP_BACKING_STORE_TYPE:
     case BYTE_ARRAY_TYPE:
     case BYTECODE_ARRAY_TYPE:
     case OBJECT_BOILERPLATE_DESCRIPTION_TYPE:

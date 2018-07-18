@@ -164,6 +164,8 @@ class V8_EXPORT_PRIVATE Factory {
   Handle<FeedbackMetadata> NewFeedbackMetadata(int slot_count,
                                                PretenureFlag tenure = TENURED);
 
+  BackingStore* NewBackingStore(int length);
+
   Handle<FrameArray> NewFrameArray(int number_of_frames,
                                    PretenureFlag pretenure = NOT_TENURED);
 

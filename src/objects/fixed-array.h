@@ -732,6 +732,33 @@ class TemplateList : public FixedArray {
   DISALLOW_IMPLICIT_CONSTRUCTORS(TemplateList);
 };
 
+class BackingStore : public HeapObject {
+ public:
+  // [length]: length of the data section in bytes.
+  DECL_INT_ACCESSORS(length)
+
+  // A pointer to the first byte of the raw data stored in this object.
+  inline void* data_ptr() const;
+
+  static int SizeFor(int length) {
+    return OBJECT_POINTER_ALIGN(kHeaderSize + length);
+  }
+
+  DECL_CAST(BackingStore)
+  DECL_PRINTER(BackingStore)
+  DECL_VERIFIER(BackingStore)
+
+  class BodyDescriptor;
+  // No weak fields.
+  typedef BodyDescriptor BodyDescriptorWeak;
+
+  // Layout description.
+  // Length is an untagged int.
+  static const int kLengthOffset = HeapObject::kHeaderSize;
+  static const int kHeaderSize = kLengthOffset + kPointerSize;
+  static const int kDataOffset = kHeaderSize;
+};
+
 }  // namespace internal
 }  // namespace v8
 
