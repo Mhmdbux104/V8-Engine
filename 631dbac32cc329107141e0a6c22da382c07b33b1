@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "8c12ecd6_6c6c94f7",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-18T13:28:16Z",
+      "side": 1,
+      "message": "Not sure. If interested you could check the Google C++ style guide.",
+      "parentUuid": "ab383e1d_de74d406",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05ffc990_2ef6825a",
         "filename": "src/builtins/builtins-array.cc",
         "patchSetId": 7
