@@ -359,6 +359,30 @@
     },
     {
       "key": {
+        "uuid": "82e03a82_83c4c644",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2147,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-18T13:10:38Z",
+      "side": 1,
+      "message": "I just chatted to Leszek about this. Given the complexity of building this in BytecodeGraphBuilder, I think our general preference is that at the BytecodeGraphBuilder level there is generally a 1-1 correspondance between bytecodes and JS TF nodes. As such I think we should either:\n\n 1) Embed the ToObject within the JSObjectClone nodes lowering \n 2) Explicitly emit the Jump/ToObject bytecodes in the bytecode-generator.\n\nGiven you mentioned there was issues with 1) in the lowering phases, I\u0027m fine with us doing 2). \n\nApologies for the back and forth.",
+      "parentUuid": "9b2477cb_3f863213",
+      "range": {
+        "startLine": 2145,
+        "startChar": 4,
+        "endLine": 2147,
+        "endChar": 36
+      },
+      "revId": "cfce66a4d9e0d632120bb91dc44252a6510a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a85323d_25accedb",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 14
