@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c598de3c_bcbcbf4b",
+        "filename": "src/objects/js-relative-time-format-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-18T11:23:15Z",
+      "side": 1,
+      "message": "This should be SMI_ACCESSORS",
+      "revId": "cd39ef525c7c46dfd0f4579b383a5da8882fdc6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
