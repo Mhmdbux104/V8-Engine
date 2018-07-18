@@ -22,6 +22,30 @@
       "revId": "2a92b9a5bf58d06a91940ab2786aba71c656875b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a03eb4e2_fb09c749",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-07-18T21:49:28Z",
+      "side": 1,
+      "message": "I thought it might be good to know when this is failing. However, I suppose there\u0027s not much we can do about it, so if it\u0027s OK with you I\u0027ll ignore the result.",
+      "parentUuid": "98aadefd_27a9f76c",
+      "range": {
+        "startLine": 358,
+        "startChar": 17,
+        "endLine": 358,
+        "endChar": 29
+      },
+      "revId": "2a92b9a5bf58d06a91940ab2786aba71c656875b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
