@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "f7b247c0_98778a9d",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-18T12:51:36Z",
+      "side": 1,
+      "message": "I changed the logic and remove the fallback but instead of map to different icu style string for now.",
+      "parentUuid": "8767b9ba_6b297b54",
+      "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ffa02c2a_5f4773ad",
         "filename": "src/objects/js-list-format.cc",
         "patchSetId": 23
@@ -171,6 +189,24 @@
       "writtenOn": "2018-07-18T11:40:20Z",
       "side": 1,
       "message": "When do you expect this error to be thrown, in practice?",
+      "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a98702ed_d91f699a",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-18T12:51:36Z",
+      "side": 1,
+      "message": "maybe I should replace it with a DCHECK instead",
+      "parentUuid": "273d5e44_a68da07c",
       "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
