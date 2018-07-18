@@ -22,6 +22,30 @@
       "revId": "e72f7f5308cd7fd212a4b38b61ee045062c62426",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aef289e_22b5eb6e",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3343,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-07-18T19:46:24Z",
+      "side": 1,
+      "message": "And memcmp should be returning 0 if we have expected \u003d\u003d actual",
+      "parentUuid": "86da36f6_e1105853",
+      "range": {
+        "startLine": 3343,
+        "startChar": 4,
+        "endLine": 3343,
+        "endChar": 78
+      },
+      "revId": "e72f7f5308cd7fd212a4b38b61ee045062c62426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
