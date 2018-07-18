@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8dfd712_a5a91bb3",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 14244,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-18T14:37:17Z",
+      "side": 1,
+      "message": "much saner now! \nluckily we never ever got that wrong in the past ;)",
+      "revId": "bb2beb73c8556a1a7c40a4832479d7adc6f4e281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9de6c4ec_c02396a4",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-18T14:37:17Z",
+      "side": 1,
+      "message": "nit: braces (this should be an auto-format rule :P)",
+      "revId": "bb2beb73c8556a1a7c40a4832479d7adc6f4e281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
