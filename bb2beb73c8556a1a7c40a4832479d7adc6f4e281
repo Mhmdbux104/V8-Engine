@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3b9ec2ac_648c73b3",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 14244,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-18T15:29:18Z",
+      "side": 1,
+      "message": "Heh, and I\u0027m sure we never will either ;)",
+      "parentUuid": "f8dfd712_a5a91bb3",
+      "revId": "bb2beb73c8556a1a7c40a4832479d7adc6f4e281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9de6c4ec_c02396a4",
         "filename": "src/objects/shared-function-info-inl.h",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "bb2beb73c8556a1a7c40a4832479d7adc6f4e281",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d1da232_a0aa7005",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-18T15:29:18Z",
+      "side": 1,
+      "message": "Done. Interestingly, current clang-format can\u0027t add braces (clang-tidy can, but it\u0027s much slower...)",
+      "parentUuid": "9de6c4ec_c02396a4",
+      "revId": "bb2beb73c8556a1a7c40a4832479d7adc6f4e281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
