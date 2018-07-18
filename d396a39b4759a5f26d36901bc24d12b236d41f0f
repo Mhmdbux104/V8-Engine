@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "853f2cec_54ade39a",
+        "filename": "src/intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-18T06:48:31Z",
+      "side": 1,
+      "message": "Ignore my comment. You used the right convention.",
+      "parentUuid": "8c53949b_637e5a50",
+      "range": {
+        "startLine": 357,
+        "startChar": 3,
+        "endLine": 357,
+        "endChar": 37
+      },
+      "revId": "d396a39b4759a5f26d36901bc24d12b236d41f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c7803dc_c439f662",
         "filename": "src/intl.cc",
         "patchSetId": 8
