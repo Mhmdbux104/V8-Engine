@@ -22,6 +22,30 @@
       "revId": "529658528693267b11ab7a7fae3f8881267e0153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5805df8c_b26ba025",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7000,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-18T00:08:32Z",
+      "side": 1,
+      "message": "Most strings do not transition; creating thin strings and externalizing strings are the only two exceptions AFAIK.\n\nAny non-internalized string can be turned into a ThinString. A ThinString always points (via \"actual()\") at an internalized string. The bottleneck is MakeStringThin() in objects.cc.\n\nThis function right here defines which strings can be externalized.\n\nexternal -\u003e thin -\u003e external -\u003e ... cycles are unfortunate. I didn\u0027t know they were happening, and agree that they should be avoided.\n\nInstead of blacklisting thin strings here, I would suggest to forward the operation to their actual string, and add the same to both implementations of MakeExternal:\n\n  if (obj-\u003eIsThinString()) obj \u003d handle(ThinString::cast(*obj)-\u003eactual());\n  if (obj-\u003eIsExternalString()) return false;  // As before.\n\nThat way, Blink can still get the backing store out of V8 (presumably to save memory by avoiding duplication?), while V8 can happily continue to use its internalized version of the string (via the ThinString indirection, or directly).\n\nHere, I whipped up a diagram: https://docs.google.com/document/d/1OzMXX-boAMssbCR3s2XsL4-wtX5LxbcagwFXmB6-ns0/edit?usp\u003dsharing :-)",
+      "parentUuid": "41154279_201adfac",
+      "range": {
+        "startLine": 7000,
+        "startChar": 38,
+        "endLine": 7000,
+        "endChar": 50
+      },
+      "revId": "529658528693267b11ab7a7fae3f8881267e0153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
