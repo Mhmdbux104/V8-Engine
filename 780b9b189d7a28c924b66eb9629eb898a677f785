@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6dacaf1_7375335d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2142,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-18T19:30:18Z",
+      "side": 1,
+      "message": "Usually a FIXME should be done before submitting - is this meant to be a TODO? Do you have plans to implement this soon?",
+      "range": {
+        "startLine": 2141,
+        "startChar": 4,
+        "endLine": 2142,
+        "endChar": 70
+      },
+      "revId": "780b9b189d7a28c924b66eb9629eb898a677f785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
