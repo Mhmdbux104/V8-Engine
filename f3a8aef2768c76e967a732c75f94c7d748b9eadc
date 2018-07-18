@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "824f4628_99ecfb3f",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-18T08:49:14Z",
+      "side": 0,
+      "message": "Full name, please. Especially for bools.",
+      "range": {
+        "startLine": 661,
+        "startChar": 66,
+        "endLine": 661,
+        "endChar": 67
+      },
+      "revId": "f3a8aef2768c76e967a732c75f94c7d748b9eadc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

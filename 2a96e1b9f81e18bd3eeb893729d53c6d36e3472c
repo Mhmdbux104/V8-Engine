@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "503c2e3f_fd2c6459",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-18T08:49:14Z",
+      "side": 1,
+      "message": "It would be nice if you expanded the var names here, too.",
+      "range": {
+        "startLine": 584,
+        "startChar": 32,
+        "endLine": 584,
+        "endChar": 49
+      },
+      "revId": "2a96e1b9f81e18bd3eeb893729d53c6d36e3472c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cccadb03_5e3e265a",
+        "filename": "src/torque/earley-parser.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-18T08:49:14Z",
+      "side": 1,
+      "message": "Why are the method bodies in the header file? Can\u0027t they be in the .cc file?",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 17
+      },
+      "revId": "2a96e1b9f81e18bd3eeb893729d53c6d36e3472c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e90edae8_2235e1b7",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-18T08:49:14Z",
+      "side": 1,
+      "message": "braces, please.",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 73
+      },
+      "revId": "2a96e1b9f81e18bd3eeb893729d53c6d36e3472c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

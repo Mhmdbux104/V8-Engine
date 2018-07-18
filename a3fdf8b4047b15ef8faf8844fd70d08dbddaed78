@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2596ea4_3fe45be4",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-18T08:49:14Z",
+      "side": 1,
+      "message": "Perhaps it would be best to explain how worklist and future_items is used.",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 33
+      },
+      "revId": "a3fdf8b4047b15ef8faf8844fd70d08dbddaed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53d688ff_03a2b1d4",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-18T08:49:14Z",
+      "side": 1,
+      "message": "Nit: type in a comment seems like a lost opportunity to be checked. Why don\u0027t you want to uncomment this? (Perhaps with some typedef/using to make it look nicer.)",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 70
+      },
+      "revId": "a3fdf8b4047b15ef8faf8844fd70d08dbddaed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cff8265_cbec3a93",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-18T08:49:14Z",
+      "side": 1,
+      "message": "I would prefer to have a separate counter for pos (which would be incremented when swapping worklist and future_items), and then check consistency with the item.pos() here. Is there any reason not to do that?",
+      "range": {
+        "startLine": 185,
+        "startChar": 52,
+        "endLine": 185,
+        "endChar": 62
+      },
+      "revId": "a3fdf8b4047b15ef8faf8844fd70d08dbddaed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ebee8d7_dff127e4",
+        "filename": "src/torque/earley-parser.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-18T08:49:14Z",
+      "side": 1,
+      "message": "Ouch. Do we really need those global variables?",
+      "range": {
+        "startLine": 382,
+        "startChar": 23,
+        "endLine": 382,
+        "endChar": 42
+      },
+      "revId": "a3fdf8b4047b15ef8faf8844fd70d08dbddaed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12fef994_bc6aa06d",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-18T08:49:14Z",
+      "side": 1,
+      "message": "Nit: braces",
+      "range": {
+        "startLine": 200,
+        "startChar": 4,
+        "endLine": 200,
+        "endChar": 62
+      },
+      "revId": "a3fdf8b4047b15ef8faf8844fd70d08dbddaed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
