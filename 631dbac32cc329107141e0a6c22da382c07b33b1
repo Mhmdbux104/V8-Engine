@@ -2,6 +2,193 @@
   "comments": [
     {
       "key": {
+        "uuid": "2366c473_73d24aad",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-18T12:21:28Z",
+      "side": 1,
+      "message": "Suggestion: what about first_added_arg / num_added_args? It\u0027s a bit clearer imo.\n\nSuggestion2 after looking at the rest: would it make sense to refactor this function to take a target ElementsKind instead and introduce helper methods to get the ElementsKind of a BuiltinArguments range? Then we wouldn\u0027t need the hackish code below for handling different cases.",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0be8235_3d71ce99",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-18T12:21:28Z",
+      "side": 1,
+      "message": "Let\u0027s remove the default value, there\u0027s only one callsite that needs it.",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67e5d3bb_2bb34af2",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-18T12:21:28Z",
+      "side": 1,
+      "message": "Q: why the explicit \u003cdouble\u003e template arg? Couldn\u0027t we pass in a 0.0 instead to avoid type confusion?",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63cee5ec_df1aaea5",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-18T12:21:28Z",
+      "side": 1,
+      "message": "Nit: Style-wise, I think \n\n if (cond) { return x; } else { return y; } \n\nor\n\n return cond ? x : y;\n\nwould be preferable. No strong opinion though.",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05ffc990_2ef6825a",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-18T12:21:28Z",
+      "side": 1,
+      "message": "Should we DCHECK(0 \u003c\u003d len \u0026\u0026 len \u003c\u003d 2^53-1)? I assume this is guaranteed by the JSArray but it\u0027d be good to verify we can omit ToLength.",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a660727_a9ee26f6",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-18T12:21:28Z",
+      "side": 1,
+      "message": "IsJSObject implies !IsJSProxy",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6883f257_96f866cd",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-18T12:21:28Z",
+      "side": 1,
+      "message": "With suggestion2 above, we could pass in the appropriate elements kind in EnsureJSArrayWithWritableFastElements above, right? If we do this refactoring in a follow-up, please leave a TODO.",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "378e4d1f_9fb07f65",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-18T12:21:28Z",
+      "side": 1,
+      "message": "Would it make sense to use DoubleToUint32IfEqualToSelf and DCHECK it returns success?",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d3d752_c607800f",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-18T12:21:28Z",
+      "side": 1,
+      "message": "Nit: length - 1 to be correct.",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b603fe2_ca9eb920",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-18T12:21:28Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b138a5e_0da1def3",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-18T12:21:28Z",
+      "side": 1,
+      "message": "Nit: length - 3",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "787ab3bb_18aa526b",
         "filename": "src/debug/debug-evaluate.cc",
         "patchSetId": 7
@@ -46,6 +233,74 @@
       "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "713dfafa_3f0c1631",
+        "filename": "src/elements.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1783,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-18T12:21:28Z",
+      "side": 1,
+      "message": "This is the not-found case? Would be nice to have a named constant for that instead of kMaxUInt32 :)",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a289716_d719a72a",
+        "filename": "src/elements.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2340,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-18T12:21:28Z",
+      "side": 1,
+      "message": "Unrelated rant: what I really dislike about elements.cc is how it\u0027s impossible to tell without IDE support which class an Impl method belongs to.",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e215bc6_0dd53c06",
+        "filename": "test/mjsunit/es6/array-fill-receiver.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-18T12:21:28Z",
+      "side": 1,
+      "message": "Suggestion: Can we rename CowArrays to 🐄Arrays everywhere in the source code?",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94ffcd71_3c94a64b",
+        "filename": "test/mjsunit/es6/array-fill-receiver.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-18T12:21:28Z",
+      "side": 1,
+      "message": "Is this TODO still valid, aren\u0027t these in the previous file?",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
