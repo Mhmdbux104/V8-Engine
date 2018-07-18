@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e16bbe2e_396de572",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-07-18T05:44:45Z",
+      "side": 1,
+      "message": "Since we are iterating the entire heap, there is a slightly faster solution:\n- iterate all SFIs\n- create a hash table for SFI -\u003e literal id\n- iterate the heap\n\nBut in practice this probably doesn\u0027t matter?",
+      "range": {
+        "startLine": 799,
+        "startChar": 13,
+        "endLine": 799,
+        "endChar": 46
+      },
+      "revId": "5dee5ade75890e9fde642dbfa345b7c00aac4109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
