@@ -424,28 +424,7 @@ bool AccessInfoFactory::ComputePropertyAccessInfo(
           return true;
         } else {
           DCHECK_EQ(kAccessor, details.kind());
-          if (map->instance_type() == JS_MODULE_NAMESPACE_TYPE) {
-            DCHECK(map->is_prototype_map());
-            Handle<PrototypeInfo> proto_info =
-                Map::GetOrCreatePrototypeInfo(map, isolate());
-            DCHECK(proto_info->weak_cell()->IsWeakCell());
-            Handle<JSModuleNamespace> module_namespace(
-                JSModuleNamespace::cast(
-                    WeakCell::cast(proto_info->weak_cell())->value()),
-                isolate());
-            Handle<Cell> cell(
-                Cell::cast(module_namespace->module()->exports()->Lookup(
-                    ReadOnlyRoots(isolate()), name,
-                    Smi::ToInt(name->GetHash()))),
-                isolate());
-            if (cell->value()->IsTheHole(isolate())) {
-              // This module has not been fully initialized yet.
-              return false;
-            }
-            *access_info = PropertyAccessInfo::ModuleExport(
-                MapHandles{receiver_map}, cell);
-            return true;
-          }
+          DCHECK_NE(map->instance_type(), JS_MODULE_NAMESPACE_TYPE);
           Handle<Object> accessors(descriptors->GetStrongValue(number),
                                    isolate());
           if (!accessors->IsAccessorPair()) return false;
