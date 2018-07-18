@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95a3d18f_14d3fa78",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-18T00:50:32Z",
+      "side": 1,
+      "message": "superfluous; ToWeakHeapObject() contains the same two checks.\n\nThat said, if this value is somehow guaranteed not to get cleared anyway, why are we storing it as a weak reference? Is there any reason not to simply have a strong reference?",
+      "range": {
+        "startLine": 487,
+        "startChar": 4,
+        "endLine": 488,
+        "endChar": 64
+      },
+      "revId": "9b5487013a67abb5bd9f8f691f15c07b5176be2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eb4e410_4b8efb2b",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1348,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-18T00:50:32Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 1348,
+        "startChar": 6,
+        "endLine": 1348,
+        "endChar": 16
+      },
+      "revId": "9b5487013a67abb5bd9f8f691f15c07b5176be2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
