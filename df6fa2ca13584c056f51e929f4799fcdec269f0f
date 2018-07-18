@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d1ce6d1_0189745c",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-07-18T15:33:57Z",
+      "side": 1,
+      "message": "DCHECK_EQ(position_to_new_literal.find(key), position_to_new_literal.end()) to avoid this in future.",
+      "revId": "df6fa2ca13584c056f51e929f4799fcdec269f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
