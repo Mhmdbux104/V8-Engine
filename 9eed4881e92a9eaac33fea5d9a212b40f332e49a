@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "80c2ca8d_c735437a",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-07-18T12:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c59555a7_80b73b0b",
+      "revId": "9eed4881e92a9eaac33fea5d9a212b40f332e49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "643eb0ba_e12bac31",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-07-18T11:52:50Z",
       "side": 1,
       "message": "Handle\u003cMap\u003e map(...);",
+      "revId": "9eed4881e92a9eaac33fea5d9a212b40f332e49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a90917e_8f3cf16d",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-07-18T12:45:08Z",
+      "side": 1,
+      "message": "Done.\nJust as a remark, I\u0027m missing the logic behind using either the constructor or the assignment operator - for instance ObjectLiteralMapFromCache initializes a Handle\u003cMap\u003e by assignment, while let\u0027s say ReduceJSCreateEmptyLiteralArray has 2 lines of similarly purposed code, worded differently:\n  FeedbackVectorRef fv(js_heap_broker(), p.feedback().vector());\n  ObjectRef feedback \u003d fv.get(p.feedback().slot());\nCan we discuss if we need some further unification?",
+      "parentUuid": "643eb0ba_e12bac31",
       "revId": "9eed4881e92a9eaac33fea5d9a212b40f332e49a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
