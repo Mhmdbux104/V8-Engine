@@ -239,6 +239,7 @@ namespace internal {
   V(FixedArray, detached_contexts, DetachedContexts)                         \
   V(HeapObject, retaining_path_targets, RetainingPathTargets)                \
   V(WeakArrayList, retained_maps, RetainedMaps)                              \
+  V(MicrotaskQueue, default_microtask_queue, DefaultMicrotaskQueue)          \
   /* Indirection lists for isolate-independent builtins */                   \
   V(FixedArray, builtins_constants_table, BuiltinsConstantsTable)            \
   /* Feedback vectors that we need for code coverage or type profile */      \

@@ -23,6 +23,7 @@
 #include "src/heap-symbols.h"
 #include "src/objects.h"
 #include "src/objects/fixed-array.h"
+#include "src/objects/microtask-queue.h"
 #include "src/objects/string-table.h"
 #include "src/roots.h"
 #include "src/visitors.h"
