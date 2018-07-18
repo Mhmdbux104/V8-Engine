@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3fe00b7c_eb4f3004",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-18T07:50:14Z",
+      "side": 1,
+      "message": "The checks are here (too) because these produce better error messages. (I should just move them out of ToWeakHeapObject to all the callers...)\n\nRe: context. I think my code here is wrong... trying to guess the original intention: when the context is no longer alive, we extract Smi::kZero from the WeakCell and pass that around as the context. So here, instead of firing an assert in that case, I should do the same. Does that sound correct?",
+      "parentUuid": "95a3d18f_14d3fa78",
+      "range": {
+        "startLine": 487,
+        "startChar": 4,
+        "endLine": 488,
+        "endChar": 64
+      },
+      "revId": "9b5487013a67abb5bd9f8f691f15c07b5176be2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6eb4e410_4b8efb2b",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 2
