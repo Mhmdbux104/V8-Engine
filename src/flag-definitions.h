@@ -992,6 +992,9 @@ DEFINE_BOOL(trace_maps, false, "trace map creation")
 DEFINE_BOOL(trace_maps_details, true, "also log map details")
 DEFINE_IMPLICATION(trace_maps, log_code)
 
+DEFINE_BOOL(context_associated_microtask_queue, false,
+            "Enable Context-associated MicrotaskQueue")
+
 // parser.cc
 DEFINE_BOOL(allow_natives_syntax, false, "allow natives syntax")
 DEFINE_BOOL(lazy_inner_functions, true, "enable lazy parsing inner functions")
