@@ -69,6 +69,29 @@
       "revId": "bb2beb73c8556a1a7c40a4832479d7adc6f4e281",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cabb1451_aa05f212",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-07-18T18:03:38Z",
+      "side": 1,
+      "message": "Should we have a SharedFunctionInfo::SetInferredName that abstracts this away?",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 51
+      },
+      "revId": "bb2beb73c8556a1a7c40a4832479d7adc6f4e281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
