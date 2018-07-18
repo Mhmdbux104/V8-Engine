@@ -10,13 +10,20 @@
 
 #include <memory>
 
+#include "src/api.h"
 #include "src/heap/factory.h"
 #include "src/isolate.h"
 #include "src/objects-inl.h"
 #include "src/string-case.h"
 #include "unicode/basictz.h"
+#include "unicode/brkiter.h"
 #include "unicode/calendar.h"
+#include "unicode/coll.h"
+#include "unicode/datefmt.h"
 #include "unicode/gregocal.h"
+#include "unicode/locid.h"
+#include "unicode/numfmt.h"
+#include "unicode/plurrule.h"
 #include "unicode/timezone.h"
 #include "unicode/ustring.h"
 #include "unicode/uvernum.h"
@@ -350,6 +357,121 @@ V8_WARN_UNUSED_RESULT Object* ConvertToUpper(Handle<String> s,
 V8_WARN_UNUSED_RESULT Object* ConvertCase(Handle<String> s, bool is_upper,
                                           Isolate* isolate) {
   return is_upper ? ConvertToUpper(s, isolate) : ConvertToLower(s, isolate);
+}
+
+V8_WARN_UNUSED_RESULT Handle<String> CanonicalizeLanguageTag(
+    Isolate* isolate, Handle<String> locale_id_str) {
+  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+  Factory* factory = isolate->factory();
+
+  v8::String::Utf8Value locale_id(v8_isolate,
+                                  v8::Utils::ToLocal(locale_id_str));
+
+  // TODO(jshin): uloc_{for,to}TanguageTag can fail even for a structually valid
+  // language tag if it's too long (much longer than 100 chars). Even if we
+  // allocate a longer buffer, ICU will still fail if it's too long. Either
+  // propose to Ecma 402 to put a limit on the locale length or change ICU to
+  // handle long locale names better. See
+  // https://ssl.icu-project.org/trac/ticket/13417 .
+
+  // Return value which denotes invalid language tag.
+  const char* const kInvalidTag = "invalid-tag";
+
+  UErrorCode error = U_ZERO_ERROR;
+  char icu_result[ULOC_FULLNAME_CAPACITY];
+  uloc_forLanguageTag(*locale_id, icu_result, ULOC_FULLNAME_CAPACITY, nullptr,
+                      &error);
+  if (U_FAILURE(error) || error == U_STRING_NOT_TERMINATED_WARNING) {
+    return factory->NewStringFromAsciiChecked(kInvalidTag);
+  }
+
+  char result[ULOC_FULLNAME_CAPACITY];
+
+  // Force strict BCP47 rules.
+  uloc_toLanguageTag(icu_result, result, ULOC_FULLNAME_CAPACITY, TRUE, &error);
+
+  if (U_FAILURE(error) || error == U_STRING_NOT_TERMINATED_WARNING) {
+    return factory->NewStringFromAsciiChecked(kInvalidTag);
+  }
+
+  return factory->NewStringFromAsciiChecked(result);
+}
+
+V8_WARN_UNUSED_RESULT MaybeHandle<JSObject> AvailableLocalesOf(
+    Isolate* isolate, Handle<String> service) {
+  Factory* factory = isolate->factory();
+
+  const icu::Locale* available_locales = nullptr;
+  int32_t count = 0;
+
+  if (service->IsUtf8EqualTo(CStrVector("collator"))) {
+    available_locales = icu::Collator::getAvailableLocales(count);
+  } else if (service->IsUtf8EqualTo(CStrVector("numberformat"))) {
+    available_locales = icu::NumberFormat::getAvailableLocales(count);
+  } else if (service->IsUtf8EqualTo(CStrVector("dateformat"))) {
+    available_locales = icu::DateFormat::getAvailableLocales(count);
+  } else if (service->IsUtf8EqualTo(CStrVector("breakiterator"))) {
+    available_locales = icu::BreakIterator::getAvailableLocales(count);
+  } else if (service->IsUtf8EqualTo(CStrVector("pluralrules"))) {
+    // TODO(littledan): For PluralRules, filter out locales that
+    // don't support PluralRules.
+    // PluralRules is missing an appropriate getAvailableLocales method,
+    // so we should filter from all locales, but it's not clear how; see
+    // https://ssl.icu-project.org/trac/ticket/12756
+    available_locales = icu::Locale::getAvailableLocales(count);
+  } else if (service->IsUtf8EqualTo(CStrVector("relativetimeformat"))) {
+    // TODO(ftang): for now just use
+    // icu::NumberFormat::getAvailableLocales(count) until we migrate to
+    // Intl::GetAvailableLocales()
+    available_locales = icu::NumberFormat::getAvailableLocales(count);
+  } else {
+    UNREACHABLE();
+  }
+
+  UErrorCode error = U_ZERO_ERROR;
+  char result[ULOC_FULLNAME_CAPACITY];
+  Handle<JSObject> locales = factory->NewJSObject(isolate->object_function());
+
+  for (int32_t i = 0; i < count; ++i) {
+    const char* icu_name = available_locales[i].getName();
+
+    error = U_ZERO_ERROR;
+    // No need to force strict BCP47 rules.
+    uloc_toLanguageTag(icu_name, result, ULOC_FULLNAME_CAPACITY, FALSE, &error);
+    if (U_FAILURE(error) || error == U_STRING_NOT_TERMINATED_WARNING) {
+      // This shouldn't happen, but lets not break the user.
+      continue;
+    }
+
+    RETURN_ON_EXCEPTION(isolate,
+                        JSObject::SetOwnPropertyIgnoreAttributes(
+                            locales, factory->NewStringFromAsciiChecked(result),
+                            factory->NewNumber(i), NONE),
+                        JSObject);
+  }
+  return locales;
+}
+
+V8_WARN_UNUSED_RESULT Handle<String> DefaultLocale(Isolate* isolate) {
+  Factory* factory = isolate->factory();
+
+  icu::Locale default_locale;
+
+  // Translate ICU's fallback locale to a well-known locale.
+  if (strcmp(default_locale.getName(), "en_US_POSIX") == 0) {
+    return factory->NewStringFromStaticChars("en-US");
+  }
+
+  // Set the locale
+  char result[ULOC_FULLNAME_CAPACITY];
+  UErrorCode status = U_ZERO_ERROR;
+  uloc_toLanguageTag(default_locale.getName(), result, ULOC_FULLNAME_CAPACITY,
+                     FALSE, &status);
+  if (U_SUCCESS(status)) {
+    return factory->NewStringFromAsciiChecked(result);
+  }
+
+  return factory->NewStringFromStaticChars("und");
 }
 
 ICUTimezoneCache::ICUTimezoneCache() : timezone_(nullptr) { Clear(); }

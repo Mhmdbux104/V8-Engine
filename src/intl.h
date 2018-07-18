@@ -50,6 +50,14 @@ V8_WARN_UNUSED_RESULT Object* ConvertCase(Handle<String> s, bool is_upper,
 V8_WARN_UNUSED_RESULT Object* ConvertOneByteToLower(String* src, String* dst,
                                                     Isolate* isolate);
 
+V8_WARN_UNUSED_RESULT Handle<String> CanonicalizeLanguageTag(
+    Isolate* isolate, Handle<String> locale_id_str);
+
+V8_WARN_UNUSED_RESULT MaybeHandle<JSObject> AvailableLocalesOf(
+    Isolate* isolate, Handle<String> service);
+
+V8_WARN_UNUSED_RESULT Handle<String> DefaultLocale(Isolate* isolate);
+
 const uint8_t* ToLatin1LowerTable();
 
 // ICUTimezoneCache calls out to ICU for TimezoneCache
