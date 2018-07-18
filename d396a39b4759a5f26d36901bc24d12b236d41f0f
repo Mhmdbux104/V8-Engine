@@ -257,6 +257,30 @@
     },
     {
       "key": {
+        "uuid": "e326e782_ffd9dadb",
+        "filename": "src/intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-18T14:41:42Z",
+      "side": 1,
+      "message": "+ on proper var names instead of the spec versions.",
+      "parentUuid": "073e7f4c_361482ef",
+      "range": {
+        "startLine": 373,
+        "startChar": 1,
+        "endLine": 374,
+        "endChar": 63
+      },
+      "revId": "d396a39b4759a5f26d36901bc24d12b236d41f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d8d3a81_5a32573b",
         "filename": "src/intl.cc",
         "patchSetId": 8
@@ -337,6 +361,30 @@
       "writtenOn": "2018-07-18T07:08:56Z",
       "side": 1,
       "message": "Is it a good idea to use array foreach here?",
+      "range": {
+        "startLine": 438,
+        "startChar": 3,
+        "endLine": 438,
+        "endChar": 71
+      },
+      "revId": "d396a39b4759a5f26d36901bc24d12b236d41f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b13b8b08_faa63625",
+        "filename": "src/js/intl.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-18T14:41:42Z",
+      "side": 1,
+      "message": "I think you want to avoid using any indirectly-referred helpers since someone might have overwritten them from the outside. (same reason for using  %_Call(StringSubstring...) and friends).",
+      "parentUuid": "7f045f11_f66d9222",
       "range": {
         "startLine": 438,
         "startChar": 3,
