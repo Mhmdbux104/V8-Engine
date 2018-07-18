@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f819813b_9bfbfae7",
+        "filename": "src/isolate.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3838,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2018-07-18T17:17:56Z",
+      "side": 1,
+      "message": "no idea :D whats the difference between an Object and JSObject?",
+      "parentUuid": "00fa15ef_493e4487",
+      "revId": "b70662b8091db87616a2ea563f1a86c7523f4f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e90f89d3_49e3cba1",
         "filename": "src/isolate.cc",
         "patchSetId": 14
@@ -47,6 +65,24 @@
       "writtenOn": "2018-07-18T13:47:11Z",
       "side": 1,
       "message": "Nit: The scope could move one level up to just below \u0027if (!in_recursion)\u0027 (and removed from the else block below).",
+      "revId": "b70662b8091db87616a2ea563f1a86c7523f4f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30b8f20d_4da514a0",
+        "filename": "src/messages.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2018-07-18T17:17:56Z",
+      "side": 1,
+      "message": "that is how it was originally, yang asked me to change it",
+      "parentUuid": "63222d67_1c127623",
       "revId": "b70662b8091db87616a2ea563f1a86c7523f4f46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
