@@ -22,6 +22,30 @@
       "revId": "780b9b189d7a28c924b66eb9629eb898a677f785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "536d43e1_f2a43a25",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2142,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-18T19:43:36Z",
+      "side": 1,
+      "message": "I\u0027m not sure if people agree it\u0027s a good idea, as it would make things more complicated (I\u0027m not 100% sure how it would work with the fast-map creation in ic.cc).\n\nI\u0027m open to giving it a try if folks think it\u0027s worthwhile.",
+      "parentUuid": "d6dacaf1_7375335d",
+      "range": {
+        "startLine": 2141,
+        "startChar": 4,
+        "endLine": 2142,
+        "endChar": 70
+      },
+      "revId": "780b9b189d7a28c924b66eb9629eb898a677f785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
