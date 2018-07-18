@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d08416c_e6199795",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-18T16:25:42Z",
+      "side": 1,
+      "message": "I think we should still clear pending exceptions from the isolate. The interpreter can also throw exceptions.",
+      "revId": "ba2a2c633d7ca2bfaa1a56eff24718a7f41087f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
