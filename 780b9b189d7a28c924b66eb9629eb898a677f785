@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "3d163a6c_57c69dd0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2119,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-18T19:54:33Z",
+      "side": 1,
+      "message": "nit - could you call this clone_spread_object instead (I think that makes the reason for \"if (!clone_spread_object \u0026\u0026 property-\u003eIsCompileTimeValue()) ...\" more clear",
+      "range": {
+        "startLine": 2119,
+        "startChar": 7,
+        "endLine": 2119,
+        "endChar": 16
+      },
+      "revId": "780b9b189d7a28c924b66eb9629eb898a677f785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6dacaf1_7375335d",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 20
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "I\u0027m not sure if people agree it\u0027s a good idea, as it would make things more complicated (I\u0027m not 100% sure how it would work with the fast-map creation in ic.cc).\n\nI\u0027m open to giving it a try if folks think it\u0027s worthwhile.",
       "parentUuid": "d6dacaf1_7375335d",
+      "range": {
+        "startLine": 2141,
+        "startChar": 4,
+        "endLine": 2142,
+        "endChar": 70
+      },
+      "revId": "780b9b189d7a28c924b66eb9629eb898a677f785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "865f787b_17f8cb6c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2142,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-18T19:54:33Z",
+      "side": 1,
+      "message": "I don\u0027t see any easy way that this could be done and I don\u0027t really think it would be worthwhile. Could you just remove the comment please.",
+      "parentUuid": "536d43e1_f2a43a25",
       "range": {
         "startLine": 2141,
         "startChar": 4,
