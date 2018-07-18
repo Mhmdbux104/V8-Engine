@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86da36f6_e1105853",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3343,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-07-18T19:41:45Z",
+      "side": 1,
+      "message": "Hello, this memcmp will access across the boundary of the object by 1 byte (because of header size).\n\nWas this supposed to be:\nCHECK_EQ(memcmp(reinterpret_cast\u003cuintptr_t\u003e(*expected) - kHeaderSize,\n                reinterpret_cast\u003cuintptr_t\u003e(*actual) - kHeaderSize,\n                SmallOrderedHashMap::SizeFor(capacity)),\n         0);\n\nPlease advice.",
+      "range": {
+        "startLine": 3343,
+        "startChar": 4,
+        "endLine": 3343,
+        "endChar": 78
+      },
+      "revId": "e72f7f5308cd7fd212a4b38b61ee045062c62426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
