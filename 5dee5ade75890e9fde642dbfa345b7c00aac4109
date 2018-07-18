@@ -22,6 +22,30 @@
       "revId": "5dee5ade75890e9fde642dbfa345b7c00aac4109",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dff24d13_924458b0",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-18T07:02:30Z",
+      "side": 1,
+      "message": "You mean faster than looking SFI literal id for each JSFunction/JSGeneratorObject? That\u0027s fair, but I have a followup anyway that gets rid of the function literal id dependence (using start position instead) to avoid the literal id search: https://chromium-review.googlesource.com/c/v8/v8/+/1140169",
+      "parentUuid": "e16bbe2e_396de572",
+      "range": {
+        "startLine": 799,
+        "startChar": 13,
+        "endLine": 799,
+        "endChar": 46
+      },
+      "revId": "5dee5ade75890e9fde642dbfa345b7c00aac4109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
