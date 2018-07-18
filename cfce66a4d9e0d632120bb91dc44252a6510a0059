@@ -335,6 +335,30 @@
     },
     {
       "key": {
+        "uuid": "9b2477cb_3f863213",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2147,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-18T12:39:05Z",
+      "side": 1,
+      "message": "\u003e BytecodeGraphBuilder was designed more for a ~1:1 mapping of bytecode to TF instructions, rather than a CSA-like embedding of actual logic, so it\u0027s not surprising this sort of thing is harder to do\n\nI was thinking specifically of something like the old crankshaft IfBuilder, which would make it easy to construct \"if \u003cthis\u003e and \u003calso this\u003e\", and do the Environment management hidden away so that it\u0027s a bit easier to follow. Anyway, it\u0027s pretty rare to want to do that, so not a blocker for this CL.\n\n\u003e We can always add ToObject to JSObjectClone in the future, adding ToObject in some lowering along with the ToObject elimination you mention, but I don\u0027t want to block this on that.\n\nSo, should I go back to putting the JumpIfNull/JumpIfUndefined/ToObject in bytecode-generator.cc? Or leave it as-is? I\u0027m a bit confused if I\u0027m being asked to do something here.",
+      "parentUuid": "06b6ab99_763ac3f1",
+      "range": {
+        "startLine": 2145,
+        "startChar": 4,
+        "endLine": 2147,
+        "endChar": 36
+      },
+      "revId": "cfce66a4d9e0d632120bb91dc44252a6510a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a85323d_25accedb",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 14
