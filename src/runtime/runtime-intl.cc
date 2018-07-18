@@ -125,6 +125,11 @@ RUNTIME_FUNCTION(Runtime_AvailableLocalesOf) {
     // icu::NumberFormat::getAvailableLocales(count) until we migrate to
     // Intl::GetAvailableLocales()
     available_locales = icu::NumberFormat::getAvailableLocales(count);
+  } else if (service->IsUtf8EqualTo(CStrVector("listformat"))) {
+    // TODO(ftang): for now just use
+    // icu::Locale::getAvailableLocales(count) until we migrate to
+    // Intl::GetAvailableLocales()
+    available_locales = icu::Locale::getAvailableLocales(count);
   } else {
     UNREACHABLE();
   }
