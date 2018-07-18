@@ -119,6 +119,29 @@
     },
     {
       "key": {
+        "uuid": "425ed2f1_8fc02f6b",
+        "filename": "src/intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-18T07:08:56Z",
+      "side": 1,
+      "message": "You forgot to check the length of key. Or, did you do that in JS? \n\nAssert: The number of elements in key is 2.",
+      "range": {
+        "startLine": 364,
+        "startChar": 2,
+        "endLine": 366,
+        "endChar": 66
+      },
+      "revId": "d396a39b4759a5f26d36901bc24d12b236d41f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c7803dc_c439f662",
         "filename": "src/intl.cc",
         "patchSetId": 8
@@ -296,6 +319,29 @@
         "startChar": 2,
         "endLine": 387,
         "endChar": 65
+      },
+      "revId": "d396a39b4759a5f26d36901bc24d12b236d41f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f045f11_f66d9222",
+        "filename": "src/js/intl.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-18T07:08:56Z",
+      "side": 1,
+      "message": "Is it a good idea to use array foreach here?",
+      "range": {
+        "startLine": 438,
+        "startChar": 3,
+        "endLine": 438,
+        "endChar": 71
       },
       "revId": "d396a39b4759a5f26d36901bc24d12b236d41f0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
