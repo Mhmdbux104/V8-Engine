@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3897ff7a_21d915da",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-18T13:23:22Z",
+      "side": 1,
+      "message": "As discussed offline, will try to refactor in a separate CL since it touches many of the builtins in this file.",
+      "parentUuid": "2366c473_73d24aad",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0be8235_3d71ce99",
         "filename": "src/builtins/builtins-array.cc",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f7bbc1e_3ba0c2bd",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-18T13:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0be8235_3d71ce99",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6d0181ba_e378f6aa",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-18T13:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67e5d3bb_2bb34af2",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63cee5ec_df1aaea5",
         "filename": "src/builtins/builtins-array.cc",
         "patchSetId": 7
@@ -64,6 +118,24 @@
       "writtenOn": "2018-07-18T12:21:28Z",
       "side": 1,
       "message": "Nit: Style-wise, I think \n\n if (cond) { return x; } else { return y; } \n\nor\n\n return cond ? x : y;\n\nwould be preferable. No strong opinion though.",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab383e1d_de74d406",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-18T13:23:22Z",
+      "side": 1,
+      "message": "Left as is, imo both options don\u0027t add much for readability. Side-Q: Is there a style guide recommendation for this?",
+      "parentUuid": "63cee5ec_df1aaea5",
       "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "5822c4d0_90370ddb",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-18T13:23:22Z",
+      "side": 1,
+      "message": "Length should be in that range courtesy of JSArray. Added DCHECK nonetheless.",
+      "parentUuid": "05ffc990_2ef6825a",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a660727_a9ee26f6",
         "filename": "src/builtins/builtins-array.cc",
         "patchSetId": 7
@@ -101,6 +191,24 @@
       "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6534621f_73bde789",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-18T13:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a660727_a9ee26f6",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "c6af77a8_1ff88bb8",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-18T13:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6883f257_96f866cd",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "378e4d1f_9fb07f65",
         "filename": "src/builtins/builtins-array.cc",
         "patchSetId": 7
@@ -135,6 +261,24 @@
       "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52b7a5ea_a24deef6",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-18T13:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "378e4d1f_9fb07f65",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "79468a99_855cd878",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-18T13:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5d3d752_c607800f",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b603fe2_ca9eb920",
         "filename": "src/builtins/builtins-array.cc",
         "patchSetId": 7
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "03f91f39_9829de0d",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-18T13:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b603fe2_ca9eb920",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b138a5e_0da1def3",
         "filename": "src/builtins/builtins-array.cc",
         "patchSetId": 7
@@ -186,6 +366,24 @@
       "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16bb9e1a_2e914b24",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-18T13:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b138a5e_0da1def3",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -287,6 +485,24 @@
     },
     {
       "key": {
+        "uuid": "019bf871_35439458",
+        "filename": "test/mjsunit/es6/array-fill-receiver.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-18T13:23:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7e215bc6_0dd53c06",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94ffcd71_3c94a64b",
         "filename": "test/mjsunit/es6/array-fill-receiver.js",
         "patchSetId": 7
@@ -301,6 +517,24 @@
       "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0870be3_ed6d734b",
+        "filename": "test/mjsunit/es6/array-fill-receiver.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-18T13:23:22Z",
+      "side": 1,
+      "message": "Yes, these receivers are all arrays. Objects and TypedArrays might also be nice. array-fill.js only tests 2 edge cases I run into while writing the CL.",
+      "parentUuid": "94ffcd71_3c94a64b",
+      "revId": "631dbac32cc329107141e0a6c22da382c07b33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
