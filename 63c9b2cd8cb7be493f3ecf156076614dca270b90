@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "8767b9ba_6b297b54",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2018-07-18T11:40:20Z",
+      "side": 1,
+      "message": "What the spec says is [1], all combinations of type and style must be supported in Intl.ListFormat\u0027s locale database. I think a fallback like this on width is a valid way to implement that database, and makes sense semantically. Looking at CLDR, there\u0027s a lot of missing data (especially with units) which makes this fallback necessary.\n\nI\u0027m a little surprised that this patch falls back from narrow to short, and short to long, but not narrow to long. Will this fallback be enough to avoid an error in all cases, as the specification requires?\n\nOn the other hand, if we had to fall back from \"disjunction\" to \"conjunction\", I don\u0027t think this would make semantic sense. I\u0027m glad that this patch doesn\u0027t do that. If there\u0027s missing data, and an error does need to be thrown, I think we should make a specification change to describe this error.\n\n[1] https://tc39.github.io/proposal-intl-list-format/#sec-Intl.ListFormat-internal-slots",
+      "parentUuid": "619a2f81_2176c6a3",
+      "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ffa02c2a_5f4773ad",
         "filename": "src/objects/js-list-format.cc",
         "patchSetId": 23
@@ -139,6 +157,23 @@
       "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "273d5e44_a68da07c",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2018-07-18T11:40:20Z",
+      "side": 1,
+      "message": "When do you expect this error to be thrown, in practice?",
+      "revId": "63c9b2cd8cb7be493f3ecf156076614dca270b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
