@@ -92,6 +92,30 @@
       "revId": "bb2beb73c8556a1a7c40a4832479d7adc6f4e281",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5056c50_345484de",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-18T18:11:03Z",
+      "side": 1,
+      "message": "I dunno, it\u0027s such a rare operation and normally can\u0027t be done if a function is compiled (because it\u0027s on ScopeInfo). WDYT?",
+      "parentUuid": "cabb1451_aa05f212",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 51
+      },
+      "revId": "bb2beb73c8556a1a7c40a4832479d7adc6f4e281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
