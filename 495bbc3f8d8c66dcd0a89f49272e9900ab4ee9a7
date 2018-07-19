@@ -22,6 +22,30 @@
       "revId": "495bbc3f8d8c66dcd0a89f49272e9900ab4ee9a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b1d215a_91a1aa39",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-07-19T21:45:25Z",
+      "side": 1,
+      "message": "Did you mean something like this?\n InstructionOperand outputs[1] \u003d { g.DefineSameAsFirst(node) };\n  InstructionOperand inputs[3];\n  size_t input_count \u003d 0;\n  if (rep \u003d\u003d MachineRepresentation::kWord8) {\n    inputs[input_count++] \u003d g.UseFixed(value, edx);\n  } else {\n    inputs[input_count++] \u003d g.UseUniqueRegister(value);\n  }...\n\nThis fails with Debug check failed: UNALLOCATED \u003d\u003d op-\u003ekind() (1 vs. 5).",
+      "parentUuid": "5b23c342_430e101b",
+      "range": {
+        "startLine": 1312,
+        "startChar": 0,
+        "endLine": 1312,
+        "endChar": 45
+      },
+      "revId": "495bbc3f8d8c66dcd0a89f49272e9900ab4ee9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
