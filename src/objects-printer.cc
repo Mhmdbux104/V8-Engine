@@ -1277,6 +1277,7 @@ void JSArrayBuffer::JSArrayBufferPrint(std::ostream& os) {  // NOLINT
   if (is_shared()) os << "\n - shared";
   if (is_wasm_memory()) os << "\n - is_wasm_memory";
   if (is_growable()) os << "\n - growable";
+  if (has_external_header()) os << "\n - has_external_header";
   JSObjectPrintBody(os, this, !was_neutered());
 }
 

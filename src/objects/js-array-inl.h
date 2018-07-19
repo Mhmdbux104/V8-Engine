@@ -101,6 +101,9 @@ void* JSArrayBuffer::allocation_base() const {
     DCHECK_NOT_NULL(data);
     return data->allocation_base;
   }
+  if (has_external_header()) {
+    return BackingStore::FromDataPtr(backing_store());
+  }
   return backing_store();
 }
 
@@ -157,6 +160,14 @@ bool JSArrayBuffer::is_growable() { return IsGrowable::decode(bit_field()); }
 
 void JSArrayBuffer::set_is_growable(bool value) {
   set_bit_field(IsGrowable::update(bit_field(), value));
+}
+
+bool JSArrayBuffer::has_external_header() const {
+  return HasExternalHeader::decode(bit_field());
+}
+
+void JSArrayBuffer::set_has_external_header(bool value) {
+  set_bit_field(HasExternalHeader::update(bit_field(), value));
 }
 
 Object* JSArrayBufferView::byte_offset() const {
