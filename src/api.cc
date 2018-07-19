@@ -5990,6 +5990,47 @@ void v8::String::VerifyExternalStringResourceBase(
   CHECK_EQ(expectedEncoding, encoding);
 }
 
+String::ExternalStringResource* String::GetExternalStringResourceSlow() const {
+  typedef internal::Internals I;
+  i::Handle<i::String> str = Utils::OpenHandle(this);
+  ExternalStringResource* result = NULL;
+  internal::Object* obj;
+
+  if (str->IsThinString())
+    obj = i::Handle<i::ThinString>::cast(str)->actual();
+  else
+    obj = *str;
+
+  if (I::IsExternalTwoByteString(I::GetInstanceType(obj))) {
+    void* value = I::ReadField<void*>(obj, I::kStringResourceOffset);
+    result = reinterpret_cast<String::ExternalStringResource*>(value);
+  }
+  return result;
+}
+
+String::ExternalStringResourceBase* String::GetExternalStringResourceBaseSlow(
+    String::Encoding* encoding_out) const {
+  typedef internal::Internals I;
+  i::Handle<i::String> str = Utils::OpenHandle(this);
+  ExternalStringResourceBase* resource = NULL;
+  internal::Object* obj;
+
+  if (str->IsThinString())
+    obj = i::Handle<i::ThinString>::cast(str)->actual();
+  else
+    obj = *str;
+
+  int type = I::GetInstanceType(obj) & I::kFullStringRepresentationMask;
+  *encoding_out = static_cast<Encoding>(type & I::kStringEncodingMask);
+
+  if (type == I::kExternalOneByteRepresentationTag ||
+      type == I::kExternalTwoByteRepresentationTag) {
+    void* value = I::ReadField<void*>(obj, I::kStringResourceOffset);
+    resource = static_cast<ExternalStringResourceBase*>(value);
+  }
+  return resource;
+}
+
 const v8::String::ExternalOneByteStringResource*
 v8::String::GetExternalOneByteStringResource() const {
   i::Handle<i::String> str = Utils::OpenHandle(this);
@@ -5997,9 +6038,17 @@ v8::String::GetExternalOneByteStringResource() const {
     const void* resource =
         i::Handle<i::ExternalOneByteString>::cast(str)->resource();
     return reinterpret_cast<const ExternalOneByteStringResource*>(resource);
-  } else {
-    return nullptr;
+  } else if (str->IsThinString()) {
+    i::MemoryChunk* chunk = i::MemoryChunk::FromHeapObject(*str);
+    str = i::Handle<i::String>(i::Handle<i::ThinString>::cast(str)->actual(),
+                               chunk->heap()->isolate());
+    if (i::StringShape(*str).IsExternalOneByte()) {
+      const void* resource =
+          i::Handle<i::ExternalOneByteString>::cast(str)->resource();
+      return reinterpret_cast<const ExternalOneByteStringResource*>(resource);
+    }
   }
+  return nullptr;
 }
 
 
@@ -6886,13 +6935,17 @@ Local<String> v8::String::NewExternal(
 
 bool v8::String::MakeExternal(v8::String::ExternalStringResource* resource) {
   i::Handle<i::String> obj = Utils::OpenHandle(this);
-  // RO_SPACE strings cannot be externalized.
   i::MemoryChunk* chunk = i::MemoryChunk::FromHeapObject(*obj);
+  i::Isolate* isolate = chunk->heap()->isolate();
+
+  if (obj->IsThinString())
+    obj = i::Handle<i::String>(i::ThinString::cast(*obj)->actual(), isolate);
+
+  // RO_SPACE strings cannot be externalized.
   if (chunk->owner()->identity() == i::RO_SPACE) {
     return false;
   }
 
-  i::Isolate* isolate = chunk->heap()->isolate();
   if (i::StringShape(*obj).IsExternal()) {
     return false;  // Already an external string.
   }
@@ -6904,7 +6957,7 @@ bool v8::String::MakeExternal(v8::String::ExternalStringResource* resource) {
 
   bool result = obj->MakeExternal(resource);
   // Assert that if CanMakeExternal(), then externalizing actually succeeds.
-  DCHECK(!CanMakeExternal() || result);
+  DCHECK(!Utils::ToLocal(obj)->CanMakeExternal() || result);
   if (result) {
     DCHECK(obj->IsExternalString());
   }
@@ -6915,14 +6968,17 @@ bool v8::String::MakeExternal(v8::String::ExternalStringResource* resource) {
 bool v8::String::MakeExternal(
     v8::String::ExternalOneByteStringResource* resource) {
   i::Handle<i::String> obj = Utils::OpenHandle(this);
+  i::MemoryChunk* chunk = i::MemoryChunk::FromHeapObject(*obj);
+  i::Isolate* isolate = chunk->heap()->isolate();
+
+  if (obj->IsThinString())
+    obj = i::Handle<i::String>(i::ThinString::cast(*obj)->actual(), isolate);
 
   // RO_SPACE strings cannot be externalized.
-  i::MemoryChunk* chunk = i::MemoryChunk::FromHeapObject(*obj);
   if (chunk->owner()->identity() == i::RO_SPACE) {
     return false;
   }
 
-  i::Isolate* isolate = chunk->heap()->isolate();
   if (i::StringShape(*obj).IsExternal()) {
     return false;  // Already an external string.
   }
@@ -6934,7 +6990,7 @@ bool v8::String::MakeExternal(
 
   bool result = obj->MakeExternal(resource);
   // Assert that if CanMakeExternal(), then externalizing actually succeeds.
-  DCHECK(!CanMakeExternal() || result);
+  DCHECK(!Utils::ToLocal(obj)->CanMakeExternal() || result);
   if (result) {
     DCHECK(obj->IsExternalString());
   }
