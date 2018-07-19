@@ -46,6 +46,30 @@
       "revId": "529658528693267b11ab7a7fae3f8881267e0153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29d4af05_94491d04",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7000,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-07-19T01:12:49Z",
+      "side": 1,
+      "message": "Jakob, thank you so much for preparing the diagram! I applied your comment and moved the thin string check into make external.",
+      "parentUuid": "5805df8c_b26ba025",
+      "range": {
+        "startLine": 7000,
+        "startChar": 38,
+        "endLine": 7000,
+        "endChar": 50
+      },
+      "revId": "529658528693267b11ab7a7fae3f8881267e0153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
