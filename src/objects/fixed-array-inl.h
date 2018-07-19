@@ -812,6 +812,11 @@ void* BackingStore::data_ptr() const {
   return reinterpret_cast<void*>(FIELD_ADDR(this, kDataOffset));
 }
 
+BackingStore* BackingStore::FromDataPtr(void* data_ptr) {
+  return reinterpret_cast<BackingStore*>(reinterpret_cast<Address>(data_ptr) -
+                                         kDataOffset);
+}
+
 }  // namespace internal
 }  // namespace v8
 

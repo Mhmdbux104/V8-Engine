@@ -241,6 +241,7 @@ HeapObject* Deserializer<AllocatorT>::PostProcessNewObject(HeapObject* obj,
       void* backing_store = off_heap_backing_stores_[store_index->value()];
 
       buffer->set_backing_store(backing_store);
+      buffer->set_has_external_header(true);
       isolate_->heap()->RegisterNewArrayBuffer(buffer);
     }
   } else if (obj->IsFixedTypedArrayBase()) {
@@ -625,12 +626,12 @@ bool Deserializer<AllocatorT>::ReadData(MaybeObject** current,
 
       case kOffHeapBackingStore: {
         int byte_length = source_.GetInt();
-        byte* backing_store = static_cast<byte*>(
-            isolate->array_buffer_allocator()->AllocateUninitialized(
-                byte_length));
+        BackingStore* backing_store =
+            isolate_->factory()->NewBackingStore(byte_length);
         CHECK_NOT_NULL(backing_store);
-        source_.CopyRaw(backing_store, byte_length);
-        off_heap_backing_stores_.push_back(backing_store);
+        byte* data_ptr = reinterpret_cast<byte*>(backing_store->data_ptr());
+        source_.CopyRaw(data_ptr, byte_length);
+        off_heap_backing_stores_.push_back(data_ptr);
         break;
       }
 

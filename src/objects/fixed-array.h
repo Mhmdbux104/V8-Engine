@@ -741,6 +741,8 @@ class BackingStore : public HeapObject {
   // A pointer to the first byte of the raw data stored in this object.
   inline void* data_ptr() const;
 
+  static inline BackingStore* FromDataPtr(void* data_ptr);
+
   static int SizeFor(int length) {
     return OBJECT_POINTER_ALIGN(kHeaderSize + length);
   }

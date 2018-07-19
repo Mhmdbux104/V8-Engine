@@ -22,7 +22,7 @@ void FreeBufferExtension::FreeBuffer(
   v8::Local<v8::ArrayBuffer> arrayBuffer = args[0].As<v8::ArrayBuffer>();
   v8::ArrayBuffer::Contents contents = arrayBuffer->Externalize();
   Isolate* isolate = reinterpret_cast<Isolate*>(args.GetIsolate());
-  isolate->array_buffer_allocator()->Free(contents.Data(),
+  isolate->array_buffer_allocator()->Free(contents.AllocationBase(),
                                           contents.ByteLength());
 }
 

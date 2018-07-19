@@ -1544,7 +1544,7 @@ TEST(TryLookupElement) {
 
     v8::ArrayBuffer::Contents contents = buffer->Externalize();
     buffer->Neuter();
-    isolate->array_buffer_allocator()->Free(contents.Data(),
+    isolate->array_buffer_allocator()->Free(contents.AllocationBase(),
                                             contents.ByteLength());
 
     CHECK_ABSENT(object, 0);
