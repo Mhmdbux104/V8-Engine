@@ -218,6 +218,7 @@ V8_WARN_UNUSED_RESULT bool TryFastArrayFill(
   // properties, not in the element backing store.
   if (end_index > kMaxUInt32) return false;
   if (!receiver->IsJSObject()) return false;
+  if (receiver->IsJSTypedArray()) return false;
 
   Handle<JSObject> object = Handle<JSObject>::cast(receiver);
 
