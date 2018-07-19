@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3741b300_e7e4a432",
+        "filename": "src/isolate.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3838,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-19T14:09:17Z",
+      "side": 1,
+      "message": "Object (and JSReceiver) is a superclass of JSObject (e.g. Smis are Objects, proxies are JSReceivers). In this case, let\u0027s stick with JSObject and remove the unneeded cast below.",
+      "parentUuid": "f819813b_9bfbfae7",
+      "revId": "b70662b8091db87616a2ea563f1a86c7523f4f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e90f89d3_49e3cba1",
         "filename": "src/isolate.cc",
         "patchSetId": 14
@@ -83,6 +101,24 @@
       "side": 1,
       "message": "that is how it was originally, yang asked me to change it",
       "parentUuid": "63222d67_1c127623",
+      "revId": "b70662b8091db87616a2ea563f1a86c7523f4f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a1b9cc7_ec3c0c8b",
+        "filename": "src/messages.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-19T14:09:17Z",
+      "side": 1,
+      "message": "Really? I didn\u0027t see that, but no strong opinion.",
+      "parentUuid": "30b8f20d_4da514a0",
       "revId": "b70662b8091db87616a2ea563f1a86c7523f4f46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
