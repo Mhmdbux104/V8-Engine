@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "482fc943_d55fb255",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2874,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-07-19T19:16:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5d71972_64bce3a4",
+      "range": {
+        "startLine": 2874,
+        "startChar": 20,
+        "endLine": 2874,
+        "endChar": 43
+      },
+      "revId": "628b3aabdacce3d1670423b4504705f9bc2bd082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b88aae0a_fd02c11b",
         "filename": "include/v8.h",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "628b3aabdacce3d1670423b4504705f9bc2bd082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e0122ba_4f5b1b4c",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 10184,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-07-19T19:16:13Z",
+      "side": 1,
+      "message": "I implemented two new private methods to refactor these long ifs. I implemented a slow version, i.e., I didn\u0027t return as soon as I saw that the string is not thin. Should I (if so, maybe we should change the name of the method from Slow to another thing)?",
+      "parentUuid": "b88aae0a_fd02c11b",
+      "range": {
+        "startLine": 10180,
+        "startChar": 9,
+        "endLine": 10184,
+        "endChar": 3
+      },
+      "revId": "628b3aabdacce3d1670423b4504705f9bc2bd082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
