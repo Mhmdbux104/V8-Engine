@@ -1490,7 +1490,7 @@ V8_WARN_UNUSED_RESULT Maybe<bool> Intl::GetBoolOption(
 
 // TODO(bstell): enable this anonymous namespace once
 // IsStructurallyValidLanguageTag called.
-// namespace {
+namespace {
 
 char AsciiToLower(char c) {
   if (c < 'A' || c > 'Z') {
@@ -1603,7 +1603,16 @@ bool IsStructurallyValidLanguageTag(Isolate* isolate,
 
   return true;
 }
-// }  // anonymous namespace
+}  // anonymous namespace
+
+V8_WARN_UNUSED_RESULT MaybeHandle<Oddball> Intl::IsStructurallyValidLanguageTag(
+    Isolate* isolate, Handle<String> locale) {
+  Factory* factory = isolate->factory();
+  return v8::internal::IsStructurallyValidLanguageTag(isolate,
+                                                      locale->ToCString().get())
+             ? factory->true_value()
+             : factory->false_value();
+}
 
 }  // namespace internal
 }  // namespace v8
