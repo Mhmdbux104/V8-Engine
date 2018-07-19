@@ -46,6 +46,30 @@
       "revId": "495bbc3f8d8c66dcd0a89f49272e9900ab4ee9a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ebb6cd7_ffd13102",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-07-19T22:11:12Z",
+      "side": 1,
+      "message": "Thanks for trying that out for me. Still lgtm",
+      "parentUuid": "4b1d215a_91a1aa39",
+      "range": {
+        "startLine": 1312,
+        "startChar": 0,
+        "endLine": 1312,
+        "endChar": 45
+      },
+      "revId": "495bbc3f8d8c66dcd0a89f49272e9900ab4ee9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
