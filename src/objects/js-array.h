@@ -169,6 +169,9 @@ class JSArrayBuffer : public JSObject {
   inline bool is_growable();
   inline void set_is_growable(bool value);
 
+  inline bool has_external_header() const;
+  inline void set_has_external_header(bool value);
+
   DECL_CAST(JSArrayBuffer)
 
   void Neuter();
@@ -243,6 +246,7 @@ class JSArrayBuffer : public JSObject {
   class IsShared : public BitField<bool, 4, 1> {};
   class IsGrowable : public BitField<bool, 5, 1> {};
   class IsWasmMemory : public BitField<bool, 6, 1> {};
+  class HasExternalHeader : public BitField<bool, 7, 1> {};
 
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(JSArrayBuffer);

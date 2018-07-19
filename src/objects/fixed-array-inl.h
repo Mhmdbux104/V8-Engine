@@ -812,6 +812,11 @@ void* BackingStore::data_ptr() const {
   return reinterpret_cast<void*>(FIELD_ADDR(this, kDataOffset));
 }
 
+BackingStore* BackingStore::FromDataPtr(void* data_ptr) {
+  return reinterpret_cast<BackingStore*>(reinterpret_cast<Address>(data_ptr) -
+                                         kDataOffset);
+}
+
 BackingStore* BackingStore::New(Isolate* isolate, int length, bool initialize) {
   DCHECK_LE(0, length);
   int length_with_header = BackingStore::SizeFor(length);

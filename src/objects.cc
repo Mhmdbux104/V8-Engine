@@ -18844,14 +18844,16 @@ Handle<JSArrayBuffer> JSTypedArray::MaterializeArrayBuffer(
   // This code does not know how to materialize from wasm buffers.
   DCHECK(!buffer->is_wasm_memory());
 
-  void* backing_store =
-      isolate->array_buffer_allocator()->AllocateUninitialized(
-          fixed_typed_array->DataSize());
+  BackingStore* backing_store =
+      BackingStore::New(isolate, fixed_typed_array->DataSize(), false);
   if (backing_store == nullptr) {
     isolate->heap()->FatalProcessOutOfMemory(
         "JSTypedArray::MaterializeArrayBuffer");
   }
+
+  void* data_ptr = backing_store->data_ptr();
   buffer->set_is_external(false);
+  buffer->set_has_external_header(true);
   DCHECK(buffer->byte_length()->IsSmi() ||
          buffer->byte_length()->IsHeapNumber());
   DCHECK(NumberToInt32(buffer->byte_length()) == fixed_typed_array->DataSize());
@@ -18859,7 +18861,7 @@ Handle<JSArrayBuffer> JSTypedArray::MaterializeArrayBuffer(
   // are currently being constructed in the |ArrayBufferTracker|. The
   // registration method below handles the case of registering a buffer that has
   // already been promoted.
-  buffer->set_backing_store(backing_store);
+  buffer->set_backing_store(data_ptr);
   // RegisterNewArrayBuffer expects a valid length for adjusting counters.
   isolate->heap()->RegisterNewArrayBuffer(*buffer);
   memcpy(buffer->backing_store(),

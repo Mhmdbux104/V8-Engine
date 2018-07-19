@@ -35,12 +35,12 @@ RUNTIME_FUNCTION(Runtime_ArrayBufferNeuter) {
   // Shared array buffers should never be neutered.
   CHECK(!array_buffer->is_shared());
   DCHECK(!array_buffer->is_external());
-  void* backing_store = array_buffer->backing_store();
+  void* allocation_base = array_buffer->allocation_base();
   size_t byte_length = NumberToSize(array_buffer->byte_length());
   array_buffer->set_is_external(true);
   isolate->heap()->UnregisterArrayBuffer(*array_buffer);
   array_buffer->Neuter();
-  isolate->array_buffer_allocator()->Free(backing_store, byte_length);
+  isolate->array_buffer_allocator()->Free(allocation_base, byte_length);
   return ReadOnlyRoots(isolate).undefined_value();
 }
 

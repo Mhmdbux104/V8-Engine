@@ -99,10 +99,14 @@ void LocalArrayBufferTracker::Add(JSArrayBuffer* buffer, size_t length) {
   page_->IncrementExternalBackingStoreBytes(
       ExternalBackingStoreType::kArrayBuffer, length);
 
-  auto ret = array_buffers_.insert(
-      {buffer,
-       {buffer->backing_store(), length, buffer->backing_store(),
-        buffer->is_wasm_memory()}});
+  void* base_pointer = buffer->has_external_header()
+                           ? BackingStore::FromDataPtr(buffer->backing_store())
+                           : buffer->backing_store();
+
+  auto ret =
+      array_buffers_.insert({buffer,
+                             {base_pointer, length, buffer->backing_store(),
+                              buffer->is_wasm_memory()}});
   USE(ret);
   // Check that we indeed inserted a new value and did not overwrite an existing
   // one (which would be a bug).
