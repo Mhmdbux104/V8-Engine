@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac5b29c9_a99036ee",
+        "filename": "src/runtime/runtime-intl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000545
+      },
+      "writtenOn": "2018-07-19T19:37:08Z",
+      "side": 1,
+      "message": "I\u0027m in the middle of working on this. My observation is that Intl::CanonicalizeLanguageTag() returns different results from this routine. Specifically, \n* Intl::CanonicalizeLanguageTag() throws errors instead of returning \"invalid-tag\"\n* Intl::CanonicalizeLanguageTag() deals with deprecated locales and this does not\n\nThese differences made tests fail for me.",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 62
+      },
+      "revId": "9575410faa18c7a6bbfe4a1b301f501867d164ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
