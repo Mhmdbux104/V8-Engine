@@ -795,6 +795,7 @@ void WasmCodeManager::TryAllocate(size_t size, VirtualMemory* ret, void* hint) {
 
 void WasmCodeManager::SampleModuleSizes(Isolate* isolate) const {
   for (NativeModule* native_module : native_modules_) {
+    base::LockGuard<base::Mutex> lock(&native_module->allocation_mutex_);
     int code_size = static_cast<int>(native_module->committed_code_space_ / MB);
     isolate->counters()->wasm_module_code_size_mb()->AddSample(code_size);
   }
