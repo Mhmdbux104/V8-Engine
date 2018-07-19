@@ -1577,8 +1577,6 @@ bool IsStructurallyValidLanguageTag(Isolate* isolate,
       if (std::find(variants.begin(), variants.end(), value) ==
           variants.end()) {
         variants.push_back(value);
-      } else {
-        return false;
       }
     }
 
@@ -1593,8 +1591,6 @@ bool IsStructurallyValidLanguageTag(Isolate* isolate,
       if (std::find(extensions.begin(), extensions.end(), value) ==
           extensions.end()) {
         extensions.push_back(value);
-      } else {
-        return false;
       }
     }
   }
