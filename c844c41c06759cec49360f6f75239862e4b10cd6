@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa341775_4a61ac85",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-19T10:44:23Z",
+      "side": 1,
+      "message": "This is a bit misleading. If *this constructor* is called from a foreground thread, {Isolate::counters()} may be used, but afterwards, the Counters can be accessed also from the background thread (if it\u0027s thread safe counters).\nBut overall I am not sure if it\u0027s worth mentioning this here. It should be obvious that {Isolate::counters()} can only be called from the foreground thread.",
+      "revId": "c844c41c06759cec49360f6f75239862e4b10cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
