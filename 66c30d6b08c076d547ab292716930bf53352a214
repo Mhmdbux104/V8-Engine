@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbc90ac1_60ca6938",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-19T16:49:53Z",
+      "side": 1,
+      "message": "Please limit to around 50 chars. Something like:\n\n[Intl] Move AvailableLocalesOf, DefaultLocale to Intl",
+      "revId": "66c30d6b08c076d547ab292716930bf53352a214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a27081f_78ed3920",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-19T16:49:53Z",
+      "side": 1,
+      "message": "nit:casing\n\nPlease make this consistent with the other naming convention you\u0027ve used elsewhere for converting strings to enum. Something like StringAsIcuService or StringToIcuService",
+      "range": {
+        "startLine": 1196,
+        "startChar": 11,
+        "endLine": 1196,
+        "endChar": 25
+      },
+      "revId": "66c30d6b08c076d547ab292716930bf53352a214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
