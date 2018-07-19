@@ -16,6 +16,24 @@
       "revId": "c844c41c06759cec49360f6f75239862e4b10cd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f41b561d_e4aea13d",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-19T10:52:05Z",
+      "side": 1,
+      "message": "Retracting (as discussed) ;)",
+      "parentUuid": "aa341775_4a61ac85",
+      "revId": "c844c41c06759cec49360f6f75239862e4b10cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
