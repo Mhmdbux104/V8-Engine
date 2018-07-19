@@ -330,6 +330,10 @@ void HeapObject::HeapObjectPrint(std::ostream& os) {  // NOLINT
     case FEEDBACK_METADATA_TYPE:
       FeedbackMetadata::cast(this)->FeedbackMetadataPrint(os);
       break;
+    case ON_HEAP_BACKING_STORE_TYPE:
+    case OFF_HEAP_BACKING_STORE_TYPE:
+      BackingStore::cast(this)->BackingStorePrint(os);
+      break;
     case WEAK_FIXED_ARRAY_TYPE:
       WeakFixedArray::cast(this)->WeakFixedArrayPrint(os);
       break;
@@ -1010,6 +1014,12 @@ void FeedbackMetadata::FeedbackMetadataPrint(std::ostream& os) {
     FeedbackSlotKind kind = iter.kind();
     os << "\n Slot " << slot << " " << kind;
   }
+  os << "\n";
+}
+
+void BackingStore::BackingStorePrint(std::ostream& os) {
+  HeapObject::PrintHeader(os, "BackingStore");
+  os << "\n - length: " << length();
   os << "\n";
 }
 

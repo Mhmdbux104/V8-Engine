@@ -72,6 +72,8 @@ namespace internal {
   V(Map, script_context_table_map, ScriptContextTableMap)                      \
   /* Maps */                                                                   \
   V(Map, feedback_metadata_map, FeedbackMetadataArrayMap)                      \
+  V(Map, on_heap_backing_store_map, OnHeapBackingStoreMap)                     \
+  V(Map, off_heap_backing_store_map, OffHeapBackingStoreMap)                   \
   V(Map, array_list_map, ArrayListMap)                                         \
   V(Map, bigint_map, BigIntMap)                                                \
   V(Map, object_boilerplate_description_map, ObjectBoilerplateDescriptionMap)  \

@@ -25,6 +25,7 @@ CAST_ACCESSOR(TemplateList)
 CAST_ACCESSOR(FixedArrayOfWeakCells)
 CAST_ACCESSOR(WeakFixedArray)
 CAST_ACCESSOR(WeakArrayList)
+CAST_ACCESSOR(BackingStore)
 
 SMI_ACCESSORS(FixedArrayBase, length, kLengthOffset)
 SYNCHRONIZED_SMI_ACCESSORS(FixedArrayBase, length, kLengthOffset)
@@ -803,6 +804,39 @@ Object* TemplateList::get(int index) const {
 
 void TemplateList::set(int index, Object* value) {
   FixedArray::cast(this)->set(kFirstElementIndex + index, value);
+}
+
+INT_ACCESSORS(BackingStore, length, kLengthOffset)
+
+void* BackingStore::data_ptr() const {
+  return reinterpret_cast<void*>(FIELD_ADDR(this, kDataOffset));
+}
+
+BackingStore* BackingStore::New(Isolate* isolate, int length, bool initialize) {
+  DCHECK_LE(0, length);
+  int length_with_header = BackingStore::SizeFor(length);
+
+  void* allocation;
+  if (initialize) {
+    allocation =
+        isolate->array_buffer_allocator()->Allocate(length_with_header);
+  } else {
+    allocation = isolate->array_buffer_allocator()->AllocateUninitialized(
+        length_with_header);
+  }
+
+  if (allocation == nullptr) {
+    return nullptr;
+  }
+
+  BackingStore* backing_store = reinterpret_cast<BackingStore*>(
+      reinterpret_cast<intptr_t>(allocation) + 1);
+
+  backing_store->set_map_after_allocation(
+      *isolate->factory()->off_heap_backing_store_map(), SKIP_WRITE_BARRIER);
+  backing_store->set_length(length);
+
+  return backing_store;
 }
 
 }  // namespace internal
