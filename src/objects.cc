@@ -3166,6 +3166,8 @@ VisitorId Map::GetVisitorId(Map* map) {
     case HEAP_NUMBER_TYPE:
     case MUTABLE_HEAP_NUMBER_TYPE:
     case FEEDBACK_METADATA_TYPE:
+    case ON_HEAP_BACKING_STORE_TYPE:
+    case OFF_HEAP_BACKING_STORE_TYPE:
       return kVisitDataObject;
 
     case BIGINT_TYPE:
@@ -13158,6 +13160,8 @@ bool CanSubclassHaveInobjectProperties(InstanceType instance_type) {
     case SCRIPT_CONTEXT_TABLE_TYPE:
     case FIXED_DOUBLE_ARRAY_TYPE:
     case FEEDBACK_METADATA_TYPE:
+    case ON_HEAP_BACKING_STORE_TYPE:
+    case OFF_HEAP_BACKING_STORE_TYPE:
     case FOREIGN_TYPE:
     case FREE_SPACE_TYPE:
     case HASH_TABLE_TYPE:

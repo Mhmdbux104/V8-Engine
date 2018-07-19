@@ -25,6 +25,7 @@ CAST_ACCESSOR(TemplateList)
 CAST_ACCESSOR(FixedArrayOfWeakCells)
 CAST_ACCESSOR(WeakFixedArray)
 CAST_ACCESSOR(WeakArrayList)
+CAST_ACCESSOR(BackingStore)
 
 SMI_ACCESSORS(FixedArrayBase, length, kLengthOffset)
 SYNCHRONIZED_SMI_ACCESSORS(FixedArrayBase, length, kLengthOffset)
@@ -803,6 +804,12 @@ Object* TemplateList::get(int index) const {
 
 void TemplateList::set(int index, Object* value) {
   FixedArray::cast(this)->set(kFirstElementIndex + index, value);
+}
+
+INT_ACCESSORS(BackingStore, length, kLengthOffset)
+
+void* BackingStore::data_ptr() const {
+  return reinterpret_cast<void*>(FIELD_ADDR(this, kDataOffset));
 }
 
 }  // namespace internal
