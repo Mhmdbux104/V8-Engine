@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a963fec_7ece233c",
+        "filename": "include/v8.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 10180,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-19T22:53:07Z",
+      "side": 1,
+      "message": "nit: unneeded initialization. You can drop it in line 10201 too. (If you do initialize pointers, we prefer \"nullptr\" over \"NULL\" these days.)",
+      "range": {
+        "startLine": 10180,
+        "startChar": 32,
+        "endLine": 10180,
+        "endChar": 39
+      },
+      "revId": "da49d8aaa51da505755142a6289dbac31e818a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ece8f93_83a19f61",
+        "filename": "src/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5996,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-19T22:53:07Z",
+      "side": 1,
+      "message": "nullptr",
+      "range": {
+        "startLine": 5996,
+        "startChar": 35,
+        "endLine": 5996,
+        "endChar": 39
+      },
+      "revId": "da49d8aaa51da505755142a6289dbac31e818a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "673a4c75_69ee01a4",
+        "filename": "src/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6000,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-19T22:53:07Z",
+      "side": 1,
+      "message": "nit: {} around the blocks please",
+      "range": {
+        "startLine": 6000,
+        "startChar": 4,
+        "endLine": 6000,
+        "endChar": 56
+      },
+      "revId": "da49d8aaa51da505755142a6289dbac31e818a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39303be7_b544ea96",
+        "filename": "src/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6015,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-19T22:53:07Z",
+      "side": 1,
+      "message": "nullptr",
+      "range": {
+        "startLine": 6015,
+        "startChar": 41,
+        "endLine": 6015,
+        "endChar": 45
+      },
+      "revId": "da49d8aaa51da505755142a6289dbac31e818a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b82ce48_1c9cfbfa",
+        "filename": "src/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6019,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-19T22:53:07Z",
+      "side": 1,
+      "message": "{}",
+      "range": {
+        "startLine": 6019,
+        "startChar": 4,
+        "endLine": 6019,
+        "endChar": 56
+      },
+      "revId": "da49d8aaa51da505755142a6289dbac31e818a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84bd6475_7b8db9a8",
+        "filename": "src/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6950,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-19T22:53:07Z",
+      "side": 1,
+      "message": "{}",
+      "range": {
+        "startLine": 6950,
+        "startChar": 4,
+        "endLine": 6950,
+        "endChar": 77
+      },
+      "revId": "da49d8aaa51da505755142a6289dbac31e818a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bde8c5f_3692bc72",
+        "filename": "src/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6983,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-19T22:53:07Z",
+      "side": 1,
+      "message": "{}",
+      "range": {
+        "startLine": 6983,
+        "startChar": 4,
+        "endLine": 6983,
+        "endChar": 77
+      },
+      "revId": "da49d8aaa51da505755142a6289dbac31e818a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
