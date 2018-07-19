@@ -235,21 +235,19 @@ void AsyncHooks::PromiseHookDispatch(PromiseHookType type,
               ->GetPrivate(context, hooks->trigger_id_smb.Get(hooks->isolate_))
               .ToLocalChecked(),
           promise};
-      wrap->init_function()->Call(context, rcv, 4, initArgs).ToLocalChecked();
+      wrap->init_function()->Call(rcv, 4, initArgs);
     }
   } else if (type == PromiseHookType::kBefore) {
     if (!wrap->before_function().IsEmpty()) {
-      wrap->before_function()->Call(context, rcv, 1, args).ToLocalChecked();
+      wrap->before_function()->Call(rcv, 1, args);
     }
   } else if (type == PromiseHookType::kAfter) {
     if (!wrap->after_function().IsEmpty()) {
-      wrap->after_function()->Call(context, rcv, 1, args).ToLocalChecked();
+      wrap->after_function()->Call(rcv, 1, args);
     }
   } else if (type == PromiseHookType::kResolve) {
     if (!wrap->promiseResolve_function().IsEmpty()) {
-      wrap->promiseResolve_function()
-          ->Call(context, rcv, 1, args)
-          .ToLocalChecked();
+      wrap->promiseResolve_function()->Call(rcv, 1, args);
     }
   }
 
