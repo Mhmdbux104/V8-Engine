@@ -784,7 +784,11 @@ class AndroidPlatform(Platform):  # pragma: no cover
     self.adb_wrapper.Shell("cp %s %s" % (file_on_device_tmp, file_on_device))
 
   def _PushExecutable(self, shell_dir, target_dir, binary):
-    self._PushFile(shell_dir, binary, target_dir)
+    # Android binaries are compiled with debug symbols in order to produce
+    # better stack traces in the output. GN places such files into subdirectory
+    # of the shell_dir called 'exe.unstripped'.
+    android_shell_dir = os.path.join(shell_dir, 'exe.unstripped')
+    self._PushFile(android_shell_dir, binary, target_dir)
 
     # Push external startup data. Backwards compatible for revisions where
     # these files didn't exist.
