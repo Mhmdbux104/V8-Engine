@@ -16,6 +16,24 @@
       "revId": "ba2a2c633d7ca2bfaa1a56eff24718a7f41087f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d65b1e01_6fde37c4",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-07-19T08:54:43Z",
+      "side": 1,
+      "message": "Pending exceptions already got cleared in {testing::InterpretWasmModule}. When the interpreter is called in testing code, pending exceptions always get cleared.",
+      "parentUuid": "9d08416c_e6199795",
+      "revId": "ba2a2c633d7ca2bfaa1a56eff24718a7f41087f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
