@@ -294,6 +294,9 @@ class Intl {
   V8_WARN_UNUSED_RESULT static Maybe<bool> GetBoolOption(
       Isolate* isolate, Handle<JSReceiver> options, const char* property,
       const char* service, bool* result);
+
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Oddball>
+  IsStructurallyValidLanguageTag(Isolate* isolate, Handle<String> locale);
 };
 
 }  // namespace internal
