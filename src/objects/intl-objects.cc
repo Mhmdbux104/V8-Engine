@@ -1488,6 +1488,8 @@ V8_WARN_UNUSED_RESULT Maybe<bool> Intl::GetBoolOption(
   return Just(false);
 }
 
+// TODO(bstell): enable this anonymous namespace once
+// IsStructurallyValidLanguageTag called.
 namespace {
 
 char AsciiToLower(char c) {
@@ -1641,7 +1643,7 @@ MaybeHandle<String> Intl::CanonicalizeLanguageTag(Isolate* isolate,
     return locale_str;
   }
 
-  if (!IsStructurallyValidLanguageTag(isolate, locale)) {
+  if (!v8::internal::IsStructurallyValidLanguageTag(isolate, locale)) {
     THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kInvalidLanguageTag),
                     String);
   }
@@ -1677,6 +1679,15 @@ MaybeHandle<String> Intl::CanonicalizeLanguageTag(Isolate* isolate,
   return isolate->factory()
       ->NewStringFromOneByte(OneByteVector(result, result_len), NOT_TENURED)
       .ToHandleChecked();
+}
+
+V8_WARN_UNUSED_RESULT MaybeHandle<Oddball> Intl::IsStructurallyValidLanguageTag(
+    Isolate* isolate, Handle<String> locale) {
+  Factory* factory = isolate->factory();
+  return v8::internal::IsStructurallyValidLanguageTag(isolate,
+                                                      locale->ToCString().get())
+             ? factory->true_value()
+             : factory->false_value();
 }
 
 }  // namespace internal

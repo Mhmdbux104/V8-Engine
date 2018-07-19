@@ -298,6 +298,8 @@ class Intl {
   // Canonicalize the localeID.
   static MaybeHandle<String> CanonicalizeLanguageTag(Isolate* isolate,
                                                      Handle<Object> localeID);
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Oddball>
+  IsStructurallyValidLanguageTag(Isolate* isolate, Handle<String> locale);
 };
 
 }  // namespace internal
