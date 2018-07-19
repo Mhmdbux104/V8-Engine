@@ -22,6 +22,29 @@
       "revId": "628b3aabdacce3d1670423b4504705f9bc2bd082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b88aae0a_fd02c11b",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 10184,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-19T17:46:17Z",
+      "side": 1,
+      "message": "Alternatively, we could do\nelse {\n  result \u003d GetExternalStringResourceSlow();\n}\n\nand then GetExternalStringResourceSlow as a private method of String similar to VerifyExternalStringResource and implement it in api.cc where we can refer to V8 internal objects like ThinStrings.",
+      "range": {
+        "startLine": 10180,
+        "startChar": 9,
+        "endLine": 10184,
+        "endChar": 3
+      },
+      "revId": "628b3aabdacce3d1670423b4504705f9bc2bd082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
