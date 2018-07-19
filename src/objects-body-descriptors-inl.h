@@ -624,6 +624,21 @@ class DataHandler::BodyDescriptor final : public BodyDescriptorBase {
   }
 };
 
+class BackingStore::BodyDescriptor final : public BodyDescriptorBase {
+ public:
+  static bool IsValidSlot(Map* map, HeapObject* obj, int offset) {
+    return false;
+  }
+
+  template <typename ObjectVisitor>
+  static inline void IterateBody(Map* map, HeapObject* obj, int object_size,
+                                 ObjectVisitor* v) {}
+
+  static inline int SizeOf(Map* map, HeapObject* obj) {
+    return BackingStore::SizeFor(BackingStore::cast(obj)->length());
+  }
+};
+
 template <typename Op, typename ReturnType, typename T1, typename T2,
           typename T3, typename T4>
 ReturnType BodyDescriptorApply(InstanceType type, T1 p1, T2 p2, T3 p3, T4 p4) {
@@ -682,6 +697,9 @@ ReturnType BodyDescriptorApply(InstanceType type, T1 p1, T2 p2, T3 p3, T4 p4) {
     case FEEDBACK_METADATA_TYPE:
       return Op::template apply<FeedbackMetadata::BodyDescriptor>(p1, p2, p3,
                                                                   p4);
+    case ON_HEAP_BACKING_STORE_TYPE:
+    case OFF_HEAP_BACKING_STORE_TYPE:
+      return Op::template apply<BackingStore::BodyDescriptor>(p1, p2, p3, p4);
     case PROPERTY_ARRAY_TYPE:
       return Op::template apply<PropertyArray::BodyDescriptor>(p1, p2, p3, p4);
     case DESCRIPTOR_ARRAY_TYPE:

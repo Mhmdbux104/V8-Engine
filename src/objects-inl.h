@@ -169,6 +169,12 @@ TYPE_CHECKER(JSRelativeTimeFormat, JS_INTL_RELATIVE_TIME_FORMAT_TYPE)
 TYPED_ARRAYS(TYPED_ARRAY_TYPE_CHECKER)
 #undef TYPED_ARRAY_TYPE_CHECKER
 
+bool HeapObject::IsBackingStore() const {
+  InstanceType instance_type = map()->instance_type();
+  return instance_type == ON_HEAP_BACKING_STORE_TYPE ||
+         instance_type == OFF_HEAP_BACKING_STORE_TYPE;
+}
+
 bool HeapObject::IsUncompiledData() const {
   return IsUncompiledDataWithoutPreParsedScope() ||
          IsUncompiledDataWithPreParsedScope();
@@ -2314,6 +2320,11 @@ int HeapObject::SizeFromMap(Map* map) const {
     return FeedbackMetadata::SizeFor(
         reinterpret_cast<const FeedbackMetadata*>(this)
             ->synchronized_slot_count());
+  }
+  if (instance_type == ON_HEAP_BACKING_STORE_TYPE ||
+      instance_type == OFF_HEAP_BACKING_STORE_TYPE) {
+    return BackingStore::SizeFor(
+        reinterpret_cast<const BackingStore*>(this)->length());
   }
   if (instance_type >= FIRST_WEAK_FIXED_ARRAY_TYPE &&
       instance_type <= LAST_WEAK_FIXED_ARRAY_TYPE) {
