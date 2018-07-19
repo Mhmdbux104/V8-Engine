@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "541d41c3_70a485b3",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-19T06:56:02Z",
+      "side": 1,
+      "message": "Note that with this, we don\u0027t have coverage for this with the no-always-opt case. Should we have this?",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "435d37faef3fc1cc830faa5cd588f27f458c9ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
