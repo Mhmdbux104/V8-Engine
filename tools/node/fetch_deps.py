@@ -79,6 +79,8 @@ def FetchDeps(v8_path):
     subprocess.check_call([sys.executable, gclient, "sync", "--spec", spec],
                            cwd=os.path.join(v8_path, os.path.pardir),
                            env=env)
+    subprocess.check_call([sys.executable, gclient, "metrics", "--opt-out"],
+                           cwd=depot_tools), env=env)
   except:
     raise
   finally:
