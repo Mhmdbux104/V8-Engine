@@ -2871,6 +2871,8 @@ class V8_EXPORT String : public Name {
     ExternalOneByteStringResource() {}
   };
 
+  internal::Object* GetActualFromThinString() const;
+
   /**
    * If the string is an external string, return the ExternalStringResourceBase
    * regardless of the encoding, otherwise return NULL.  The encoding of the
@@ -10170,12 +10172,15 @@ String::ExternalStringResource* String::GetExternalStringResource() const {
   typedef internal::Object O;
   typedef internal::Internals I;
   O* obj = *reinterpret_cast<O* const*>(this);
-  String::ExternalStringResource* result;
+
+  ExternalStringResource* result = NULL;
   if (I::IsExternalTwoByteString(I::GetInstanceType(obj))) {
     void* value = I::ReadField<void*>(obj, I::kStringResourceOffset);
     result = reinterpret_cast<String::ExternalStringResource*>(value);
-  } else {
-    result = NULL;
+  } else if (((obj = GetActualFromThinString()) != nullptr) &&
+             I::IsExternalTwoByteString(I::GetInstanceType(obj))) {
+    void* value = I::ReadField<void*>(obj, I::kStringResourceOffset);
+    result = reinterpret_cast<String::ExternalStringResource*>(value);
   }
 #ifdef V8_ENABLE_CHECKS
   VerifyExternalStringResource(result);
@@ -10196,9 +10201,18 @@ String::ExternalStringResourceBase* String::GetExternalStringResourceBase(
       type == I::kExternalTwoByteRepresentationTag) {
     void* value = I::ReadField<void*>(obj, I::kStringResourceOffset);
     resource = static_cast<ExternalStringResourceBase*>(value);
+  } else if ((obj = GetActualFromThinString()) != nullptr) {
+    type = I::GetInstanceType(obj) & I::kFullStringRepresentationMask;
+    *encoding_out = static_cast<Encoding>(type & I::kStringEncodingMask);
+
+    if (type == I::kExternalOneByteRepresentationTag ||
+        type == I::kExternalTwoByteRepresentationTag) {
+      void* value = I::ReadField<void*>(obj, I::kStringResourceOffset);
+      resource = static_cast<ExternalStringResourceBase*>(value);
+    }
   }
 #ifdef V8_ENABLE_CHECKS
-    VerifyExternalStringResourceBase(resource, *encoding_out);
+  VerifyExternalStringResourceBase(resource, *encoding_out);
 #endif
   return resource;
 }

@@ -5990,6 +5990,14 @@ void v8::String::VerifyExternalStringResourceBase(
   CHECK_EQ(expectedEncoding, encoding);
 }
 
+internal::Object* String::GetActualFromThinString() const {
+  i::Handle<i::String> str = Utils::OpenHandle(this);
+  if (!str->IsThinString())
+    return nullptr;
+  else
+    return i::Handle<i::ThinString>::cast(str)->actual();
+}
+
 const v8::String::ExternalOneByteStringResource*
 v8::String::GetExternalOneByteStringResource() const {
   i::Handle<i::String> str = Utils::OpenHandle(this);
@@ -5997,9 +6005,17 @@ v8::String::GetExternalOneByteStringResource() const {
     const void* resource =
         i::Handle<i::ExternalOneByteString>::cast(str)->resource();
     return reinterpret_cast<const ExternalOneByteStringResource*>(resource);
-  } else {
-    return nullptr;
+  } else if (str->IsThinString()) {
+    i::MemoryChunk* chunk = i::MemoryChunk::FromHeapObject(*str);
+    str = i::Handle<i::String>(i::Handle<i::ThinString>::cast(str)->actual(),
+                               chunk->heap()->isolate());
+    if (i::StringShape(*str).IsExternalOneByte()) {
+      const void* resource =
+          i::Handle<i::ExternalOneByteString>::cast(str)->resource();
+      return reinterpret_cast<const ExternalOneByteStringResource*>(resource);
+    }
   }
+  return nullptr;
 }
 
 
@@ -6886,13 +6902,17 @@ Local<String> v8::String::NewExternal(
 
 bool v8::String::MakeExternal(v8::String::ExternalStringResource* resource) {
   i::Handle<i::String> obj = Utils::OpenHandle(this);
-  // RO_SPACE strings cannot be externalized.
   i::MemoryChunk* chunk = i::MemoryChunk::FromHeapObject(*obj);
+  i::Isolate* isolate = chunk->heap()->isolate();
+
+  if (obj->IsThinString())
+    obj = i::Handle<i::String>(i::ThinString::cast(*obj)->actual(), isolate);
+
+  // RO_SPACE strings cannot be externalized.
   if (chunk->owner()->identity() == i::RO_SPACE) {
     return false;
   }
 
-  i::Isolate* isolate = chunk->heap()->isolate();
   if (i::StringShape(*obj).IsExternal()) {
     return false;  // Already an external string.
   }
@@ -6915,14 +6935,17 @@ bool v8::String::MakeExternal(v8::String::ExternalStringResource* resource) {
 bool v8::String::MakeExternal(
     v8::String::ExternalOneByteStringResource* resource) {
   i::Handle<i::String> obj = Utils::OpenHandle(this);
+  i::MemoryChunk* chunk = i::MemoryChunk::FromHeapObject(*obj);
+  i::Isolate* isolate = chunk->heap()->isolate();
+
+  if (obj->IsThinString())
+    obj = i::Handle<i::String>(i::ThinString::cast(*obj)->actual(), isolate);
 
   // RO_SPACE strings cannot be externalized.
-  i::MemoryChunk* chunk = i::MemoryChunk::FromHeapObject(*obj);
   if (chunk->owner()->identity() == i::RO_SPACE) {
     return false;
   }
 
-  i::Isolate* isolate = chunk->heap()->isolate();
   if (i::StringShape(*obj).IsExternal()) {
     return false;  // Already an external string.
   }
