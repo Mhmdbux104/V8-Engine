@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d3289a3_5aa1eed4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5025,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-20T10:05:17Z",
+      "side": 1,
+      "message": "Can this be extracted into a method of WeakArrayList and shared with PrototypeUsers?",
+      "range": {
+        "startLine": 5015,
+        "startChar": 0,
+        "endLine": 5025,
+        "endChar": 3
+      },
+      "revId": "44f7b7fae372fa6fa207e7564e6072deec5724c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
