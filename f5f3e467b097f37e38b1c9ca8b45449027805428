@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35abac02_3c397567",
+        "filename": "tools/generate-header-include-checks.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-20T13:08:41Z",
+      "side": 1,
+      "message": "optional nit: above you could also just call dirname twice to get to this folder.",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 53
+      },
+      "revId": "f5f3e467b097f37e38b1c9ca8b45449027805428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24de0e11_c3454e65",
+        "filename": "tools/generate-header-include-checks.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-20T13:08:41Z",
+      "side": 1,
+      "message": "nit: spacing",
+      "range": {
+        "startLine": 138,
+        "startChar": 22,
+        "endLine": 138,
+        "endChar": 23
+      },
+      "revId": "f5f3e467b097f37e38b1c9ca8b45449027805428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75d17973_cfc40ded",
+        "filename": "tools/generate-header-include-checks.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-20T13:08:41Z",
+      "side": 1,
+      "message": "Are you interested in seeing this output? Runhooks might suppress output by default...",
+      "range": {
+        "startLine": 145,
+        "startChar": 4,
+        "endLine": 145,
+        "endChar": 14
+      },
+      "revId": "f5f3e467b097f37e38b1c9ca8b45449027805428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1166b98_8b0c07ba",
+        "filename": "tools/generate-header-include-checks.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-20T13:08:41Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 194,
+        "startChar": 49,
+        "endLine": 194,
+        "endChar": 50
+      },
+      "revId": "f5f3e467b097f37e38b1c9ca8b45449027805428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
