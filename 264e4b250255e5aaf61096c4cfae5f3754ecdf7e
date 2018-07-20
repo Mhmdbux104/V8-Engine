@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "e37043e7_a8f738ff",
+        "filename": "src/bailout-reason.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-20T14:02:08Z",
+      "side": 1,
+      "message": "You are right, thanks! Done.",
+      "parentUuid": "3cf423fe_9c8a8433",
+      "range": {
+        "startLine": 31,
+        "startChar": 19,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "264e4b250255e5aaf61096c4cfae5f3754ecdf7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be40fbc4_b0ff8b48",
         "filename": "src/external-reference.cc",
         "patchSetId": 6
@@ -68,6 +92,30 @@
       "revId": "264e4b250255e5aaf61096c4cfae5f3754ecdf7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f680a8b_ab89f5ef",
+        "filename": "src/external-reference.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-20T14:02:08Z",
+      "side": 1,
+      "message": "yes, otherwise we return the address of the ExternalReference::abort_with_reason function :)",
+      "parentUuid": "be40fbc4_b0ff8b48",
+      "range": {
+        "startLine": 463,
+        "startChar": 50,
+        "endLine": 463,
+        "endChar": 53
+      },
+      "revId": "264e4b250255e5aaf61096c4cfae5f3754ecdf7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "89d283c0_52a06b7e",
+        "filename": "test/common/assembler-tester.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-20T14:02:08Z",
+      "side": 1,
+      "message": "Wow, sure. Missed that. Thanks for noticing!",
+      "parentUuid": "298e702b_aaed0234",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "264e4b250255e5aaf61096c4cfae5f3754ecdf7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00922866_3ebc8bda",
         "filename": "test/unittests/BUILD.gn",
         "patchSetId": 6
@@ -114,6 +186,30 @@
       "revId": "264e4b250255e5aaf61096c4cfae5f3754ecdf7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d296178_cf3ff9a8",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-20T14:02:08Z",
+      "side": 1,
+      "message": "Sure, done!",
+      "parentUuid": "00922866_3ebc8bda",
+      "range": {
+        "startLine": 227,
+        "startChar": 17,
+        "endLine": 227,
+        "endChar": 41
+      },
+      "revId": "264e4b250255e5aaf61096c4cfae5f3754ecdf7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
