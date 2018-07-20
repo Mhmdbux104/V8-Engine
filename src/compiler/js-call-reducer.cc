@@ -3607,10 +3607,10 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
     case Builtins::kStringPrototypeSubstr:
       return ReduceStringPrototypeSubstr(node);
 #ifdef V8_INTL_SUPPORT
-    case Builtins::kStringPrototypeToLowerCaseIntl:
-      return ReduceStringPrototypeToLowerCaseIntl(node);
-    case Builtins::kStringPrototypeToUpperCaseIntl:
-      return ReduceStringPrototypeToUpperCaseIntl(node);
+    case Builtins::kStringPrototypeToLowerCase:
+      return ReduceStringPrototypeToLowerCase(node);
+    case Builtins::kStringPrototypeToUpperCase:
+      return ReduceStringPrototypeToUpperCase(node);
 #endif  // V8_INTL_SUPPORT
     case Builtins::kStringFromCharCode:
       return ReduceStringFromCharCode(node);
@@ -5136,7 +5136,7 @@ Reduction JSCallReducer::ReduceStringPrototypeCharAt(Node* node) {
 
 #ifdef V8_INTL_SUPPORT
 
-Reduction JSCallReducer::ReduceStringPrototypeToLowerCaseIntl(Node* node) {
+Reduction JSCallReducer::ReduceStringPrototypeToLowerCase(Node* node) {
   DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
   CallParameters const& p = CallParametersOf(node->op());
   if (p.speculation_mode() == SpeculationMode::kDisallowSpeculation) {
@@ -5158,7 +5158,7 @@ Reduction JSCallReducer::ReduceStringPrototypeToLowerCaseIntl(Node* node) {
   return Changed(node);
 }
 
-Reduction JSCallReducer::ReduceStringPrototypeToUpperCaseIntl(Node* node) {
+Reduction JSCallReducer::ReduceStringPrototypeToUpperCase(Node* node) {
   DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
   CallParameters const& p = CallParametersOf(node->op());
   if (p.speculation_mode() == SpeculationMode::kDisallowSpeculation) {

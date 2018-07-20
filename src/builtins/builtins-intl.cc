@@ -35,7 +35,7 @@
 namespace v8 {
 namespace internal {
 
-BUILTIN(StringPrototypeToUpperCaseIntl) {
+BUILTIN(StringPrototypeToUpperCase) {
   HandleScope scope(isolate);
   TO_THIS_STRING(string, "String.prototype.toUpperCase");
   string = String::Flatten(isolate, string);
