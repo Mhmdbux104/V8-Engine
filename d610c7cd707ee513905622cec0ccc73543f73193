@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f3d7597_a83978f0",
+        "filename": "src/js/intl.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-20T14:47:35Z",
+      "side": 1,
+      "message": "nit: TODO(ftang): \n\nhere and all below",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 14
+      },
+      "revId": "d610c7cd707ee513905622cec0ccc73543f73193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2c557b6_7245fc06",
+        "filename": "src/objects/intl-func.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-20T14:47:35Z",
+      "side": 1,
+      "message": "nit: TODO(ftang):",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "d610c7cd707ee513905622cec0ccc73543f73193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccea7c51_e075fbba",
+        "filename": "src/objects/intl-func.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-20T14:47:35Z",
+      "side": 1,
+      "message": "nullptr",
+      "range": {
+        "startLine": 31,
+        "startChar": 42,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "d610c7cd707ee513905622cec0ccc73543f73193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1e315eb_1ef955c7",
+        "filename": "src/objects/intl-func.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-20T14:47:35Z",
+      "side": 1,
+      "message": "Handle\u003cObject\u003e \n\nAs mentioned previously, please use Handles everywhere. Only deref in the BUILTIN and Runtime function.\n\nOnce you do this the macros will have to be changed to ASSIGN_RETURN_ON_EXCEPTION",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 8
+      },
+      "revId": "d610c7cd707ee513905622cec0ccc73543f73193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33bbcbb3_a2df24ef",
+        "filename": "src/objects/intl-func.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-20T14:47:35Z",
+      "side": 1,
+      "message": "requested_locale",
+      "range": {
+        "startLine": 70,
+        "startChar": 17,
+        "endLine": 70,
+        "endChar": 25
+      },
+      "revId": "d610c7cd707ee513905622cec0ccc73543f73193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55a9aa8d_eb93a588",
+        "filename": "src/objects/intl-func.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-20T14:47:35Z",
+      "side": 1,
+      "message": "IsUndefined() only, no need for Null check.",
+      "revId": "d610c7cd707ee513905622cec0ccc73543f73193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cb270fe_cace36dc",
+        "filename": "src/objects/intl-func.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-20T14:47:35Z",
+      "side": 1,
+      "message": "This is a no-op if locales is already a String.",
+      "revId": "d610c7cd707ee513905622cec0ccc73543f73193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
