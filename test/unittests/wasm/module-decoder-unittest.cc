@@ -1453,7 +1453,7 @@ TEST_F(WasmFunctionVerifyTest, Ok_v_v_empty) {
       kExprEnd    // body
   };
 
-  FunctionResult result = SyncDecodeWasmFunction(
+  FunctionResult result = SyncDecodeWasmFunctionForTesting(
       isolate(), zone(), bytes, &module, data, data + sizeof(data));
   EXPECT_OK(result);
 
