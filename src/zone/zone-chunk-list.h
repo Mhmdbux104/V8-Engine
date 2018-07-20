@@ -155,6 +155,13 @@ class ZoneChunkListIterator {
   using ChunkList = maybe_const<ZoneChunkList<T>>;
 
  public:
+  // for std::iterator_traits to refer
+  using iterator_category = std::bidirectional_iterator_tag;
+  using value_type = T;
+  using difference_type = size_t;
+  using pointer = T*;
+  using reference = T&;
+
   maybe_const<T>& operator*() { return current_->items()[position_]; }
   bool operator==(const ZoneChunkListIterator& other) const {
     return other.current_ == current_ && other.position_ == position_;
