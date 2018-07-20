@@ -298,6 +298,28 @@ class Intl {
   // Canonicalize the localeID.
   static MaybeHandle<String> CanonicalizeLanguageTag(Isolate* isolate,
                                                      Handle<Object> localeID);
+
+  // Gets the language singleton tag validation regular expression.
+  static std::string GetLanguageSingletonRE();
+
+  // Gets the language tag validation regular expression.
+  static std::string GetLanguageTagRE();
+
+  // Gets the language variant tag validation regular expression.
+  static std::string GetLanguageVariantRE();
+
+ private:
+  // A regex to parse the language singleton part of the tag.
+  static std::string language_singleton_re;
+
+  // A regex to parse the language tag.
+  static std::string language_tag_re;
+
+  // A regex to parse the language variant part of the tag.
+  static std::string language_variant_re;
+
+  // Initializes the language tage regular expressions.
+  static void BuildLanguageTagREs();
 };
 
 }  // namespace internal
