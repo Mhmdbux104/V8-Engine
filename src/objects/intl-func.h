@@ -32,6 +32,14 @@ class IntlFunc {
   V8_WARN_UNUSED_RESULT static Object* StringLocaleConvertCase(
       Isolate* isolate, Handle<String> s, bool is_upper,
       Handle<Object> locales);
+
+  V8_WARN_UNUSED_RESULT static Object* StringLocaleCompare(
+      Isolate* isolate, Handle<String> s1, Handle<String> s2,
+      Handle<Object> locales, Handle<Object> options);
+
+  V8_WARN_UNUSED_RESULT static Object* InternalCompare(
+      Isolate* isolate, Handle<JSObject> collator, Handle<String> s1,
+      Handle<String> s2);
 };
 
 }  // namespace internal
