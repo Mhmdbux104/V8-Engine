@@ -3,11 +3,6 @@
 // found in the LICENSE file.
 
 #include "src/builtins/builtins-utils.h"
-#include "src/builtins/builtins.h"
-#include "src/conversions.h"
-#include "src/counters.h"
-#include "src/heap/factory.h"
-#include "src/isolate.h"
 #include "src/objects-inl.h"
 
 namespace v8 {
