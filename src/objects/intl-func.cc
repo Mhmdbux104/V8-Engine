@@ -212,5 +212,25 @@ Object* IntlFunc::InternalCompare(Isolate* isolate,
   return *factory->NewNumberFromInt(result);
 }
 
+Object* IntlFunc::NumberToLocaleString(Isolate* isolate, Handle<Object> num,
+                                       Handle<Object> locales,
+                                       Handle<Object> options) {
+  Factory* factory = isolate->factory();
+  Handle<JSObject> number_format_holder;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, number_format_holder,
+      CachedOrNewService(isolate,
+                         factory->NewStringFromStaticChars("numberformat"),
+                         locales, options));
+  Handle<Object> number_obj;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, number_obj,
+                                     Object::ToNumber(isolate, num));
+
+  // Spec treats -0 and +0 as 0.
+  double number = number_obj->Number() + 0;
+  RETURN_RESULT_OR_FAILURE(isolate, NumberFormat::FormatNumber(
+                                        isolate, number_format_holder, number));
+}
+
 }  // namespace internal
 }  // namespace v8
