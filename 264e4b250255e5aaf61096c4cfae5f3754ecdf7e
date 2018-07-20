@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9205b11_9b77c01e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-20T08:52:18Z",
+      "side": 1,
+      "message": "nit: s/If/It/",
+      "range": {
+        "startLine": 20,
+        "startChar": 50,
+        "endLine": 20,
+        "endChar": 52
+      },
+      "revId": "264e4b250255e5aaf61096c4cfae5f3754ecdf7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cf423fe_9c8a8433",
+        "filename": "src/bailout-reason.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-20T08:52:18Z",
+      "side": 1,
+      "message": "nit: I think it should be \"\u003c kLastErrorMessage\", the name seems to be a misnomer and the semantics of \"kLastErrorMessage\" seem to be more like \"number of error messages\".",
+      "range": {
+        "startLine": 31,
+        "startChar": 19,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "264e4b250255e5aaf61096c4cfae5f3754ecdf7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be40fbc4_b0ff8b48",
+        "filename": "src/external-reference.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-20T08:52:18Z",
+      "side": 1,
+      "message": "nit: Is the \"i::\" prefix needed here?",
+      "range": {
+        "startLine": 463,
+        "startChar": 50,
+        "endLine": 463,
+        "endChar": 53
+      },
+      "revId": "264e4b250255e5aaf61096c4cfae5f3754ecdf7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "298e702b_aaed0234",
+        "filename": "test/common/assembler-tester.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-20T08:52:18Z",
+      "side": 1,
+      "message": "nit: Lets put these methods into the v8::internal namespace, just to be sure there is no interference (although unlikely).",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "264e4b250255e5aaf61096c4cfae5f3754ecdf7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00922866_3ebc8bda",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-20T08:52:18Z",
+      "side": 1,
+      "message": "nit: The typical naming convention for these files would be \"turbo-assembler-arm-unittest\". If it\u0027s not too much of a hassle then I would vote for renaming them. WDYT?",
+      "range": {
+        "startLine": 227,
+        "startChar": 17,
+        "endLine": 227,
+        "endChar": 41
+      },
+      "revId": "264e4b250255e5aaf61096c4cfae5f3754ecdf7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
