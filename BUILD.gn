@@ -2107,6 +2107,7 @@ v8_source_set("v8_base") {
     "src/objects-inl.h",
     "src/objects-printer.cc",
     "src/objects.cc",
+    "src/empty.cc",
     "src/objects.h",
     "src/objects/api-callbacks-inl.h",
     "src/objects/api-callbacks.h",
