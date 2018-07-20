@@ -2085,9 +2085,9 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                           false);
 #ifdef V8_INTL_SUPPORT
     SimpleInstallFunction(isolate_, prototype, "toLowerCase",
-                          Builtins::kStringPrototypeToLowerCaseIntl, 0, true);
+                          Builtins::kStringPrototypeToLowerCase, 0, true);
     SimpleInstallFunction(isolate_, prototype, "toUpperCase",
-                          Builtins::kStringPrototypeToUpperCaseIntl, 0, false);
+                          Builtins::kStringPrototypeToUpperCase, 0, false);
 #else
     SimpleInstallFunction(isolate_, prototype, "toLowerCase",
                           Builtins::kStringPrototypeToLowerCase, 0, false);
