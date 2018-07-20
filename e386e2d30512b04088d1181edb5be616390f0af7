@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "513f59c7_da937ec7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1294956
+      },
+      "writtenOn": "2018-07-20T16:09:44Z",
+      "side": 1,
+      "message": "The commit message refers to the original change",
+      "revId": "e386e2d30512b04088d1181edb5be616390f0af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
