@@ -418,6 +418,29 @@
       "revId": "d396a39b4759a5f26d36901bc24d12b236d41f0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "130f0edb_1dfebc95",
+        "filename": "src/js/intl.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-20T04:30:52Z",
+      "side": 1,
+      "message": "He\u0027s already filed a bug. Please, refer to it here.",
+      "range": {
+        "startLine": 471,
+        "startChar": 6,
+        "endLine": 473,
+        "endChar": 20
+      },
+      "revId": "d396a39b4759a5f26d36901bc24d12b236d41f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
