@@ -122,8 +122,8 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
   Reduction ReduceStringPrototypeCharAt(Node* node);
 
 #ifdef V8_INTL_SUPPORT
-  Reduction ReduceStringPrototypeToLowerCaseIntl(Node* node);
-  Reduction ReduceStringPrototypeToUpperCaseIntl(Node* node);
+  Reduction ReduceStringPrototypeToLowerCase(Node* node);
+  Reduction ReduceStringPrototypeToUpperCase(Node* node);
 #endif  // V8_INTL_SUPPORT
 
   Reduction ReduceStringFromCharCode(Node* node);
