@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6cd9691b_ae767a6e",
+        "filename": "src/js/intl.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-20T20:42:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f3d7597_a83978f0",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 14
+      },
+      "revId": "d610c7cd707ee513905622cec0ccc73543f73193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2c557b6_7245fc06",
         "filename": "src/objects/intl-func.cc",
         "patchSetId": 12
@@ -128,6 +152,24 @@
       "writtenOn": "2018-07-20T14:47:35Z",
       "side": 1,
       "message": "IsUndefined() only, no need for Null check.",
+      "revId": "d610c7cd707ee513905622cec0ccc73543f73193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83bc5ab8_6fb5389b",
+        "filename": "src/objects/intl-func.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-20T20:42:05Z",
+      "side": 1,
+      "message": "I cannot find IsUndefined in objects.h . Is there one for Object?",
+      "parentUuid": "55a9aa8d_eb93a588",
       "revId": "d610c7cd707ee513905622cec0ccc73543f73193",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

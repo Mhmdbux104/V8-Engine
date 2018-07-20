@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "2f9dd921_b6c3d2ba",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2086,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-20T20:42:05Z",
+      "side": 1,
+      "message": "I WILL do that in a different cl today. I don\u0027t want to mix that here. Those are separate issues. I want to keep the cl small and focus. I will send you a smaller cl for that clean up soon.",
+      "parentUuid": "f79ee906_0a9ecea0",
+      "range": {
+        "startLine": 2086,
+        "startChar": 63,
+        "endLine": 2086,
+        "endChar": 67
+      },
+      "revId": "57ab1fa7e5f039bfffe39d8aa06c8e097c9c9aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e7892a59_c4e17bfc",
         "filename": "src/js/intl.js",
         "patchSetId": 7
@@ -309,6 +333,30 @@
     },
     {
       "key": {
+        "uuid": "fdafec18_5498a955",
+        "filename": "src/objects/intl-func.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-20T20:42:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1d42df7_d80c4cdf",
+      "range": {
+        "startLine": 110,
+        "startChar": 18,
+        "endLine": 110,
+        "endChar": 41
+      },
+      "revId": "57ab1fa7e5f039bfffe39d8aa06c8e097c9c9aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7a1da98_1aee3b51",
         "filename": "src/objects/intl-func.h",
         "patchSetId": 7
@@ -448,6 +496,30 @@
       "revId": "57ab1fa7e5f039bfffe39d8aa06c8e097c9c9aba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6db2faf0_0d85f941",
+        "filename": "src/objects/intl-func.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-20T20:42:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75873c19_22efa316",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "57ab1fa7e5f039bfffe39d8aa06c8e097c9c9aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
