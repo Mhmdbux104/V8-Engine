@@ -67,6 +67,9 @@ class ZoneChunkList : public ZoneObject {
   const T& at(size_t index) const;
   T& at(size_t index);
 
+  const T& operator[](size_t index) const { return at(index); }
+  T& operator[](size_t index) { return at(index); }
+
   void push_back(const T& item);
   void pop_back();
 
