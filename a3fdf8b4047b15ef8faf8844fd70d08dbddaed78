@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "774b4f77_cf54767d",
+        "filename": "src/torque/earley-parser.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-20T09:35:04Z",
+      "side": 1,
+      "message": "Right, this one can be easily passed through the ParseResultIterator.",
+      "parentUuid": "2ebee8d7_dff127e4",
+      "range": {
+        "startLine": 382,
+        "startChar": 23,
+        "endLine": 382,
+        "endChar": 42
+      },
+      "revId": "a3fdf8b4047b15ef8faf8844fd70d08dbddaed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12fef994_bc6aa06d",
         "filename": "src/torque/torque-parser.cc",
         "patchSetId": 26

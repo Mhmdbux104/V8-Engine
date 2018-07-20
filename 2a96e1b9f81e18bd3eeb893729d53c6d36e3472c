@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "c010b85d_6561d8ad",
+        "filename": "src/torque/earley-parser.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-20T09:35:04Z",
+      "side": 1,
+      "message": "I put this one in the .cc file. But most functions in this header are so short that putting them in the .cc file doesn\u0027t improve readability.",
+      "parentUuid": "cccadb03_5e3e265a",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 17
+      },
+      "revId": "2a96e1b9f81e18bd3eeb893729d53c6d36e3472c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e90edae8_2235e1b7",
         "filename": "src/torque/torque-parser.cc",
         "patchSetId": 24

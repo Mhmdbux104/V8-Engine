@@ -22,6 +22,30 @@
       "revId": "96827a4fbc129750c26c4e85922d14d7225a1e83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4948477_d5533899",
+        "filename": "src/torque/declarable.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-20T09:35:04Z",
+      "side": 1,
+      "message": "It already does. This is just some rebase artifact.",
+      "parentUuid": "6c70cce8_4f720e24",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "revId": "96827a4fbc129750c26c4e85922d14d7225a1e83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
