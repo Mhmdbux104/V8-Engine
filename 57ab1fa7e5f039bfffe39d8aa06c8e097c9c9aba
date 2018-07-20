@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e5dc3a5_f51367cf",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2086,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-20T03:46:40Z",
+      "side": 1,
+      "message": "Perhaps, we can drop Intl suffix because it\u0027s either this one or the other (non-Intl version) and never both at the same time. I meant to drop the suffix,but forgot to (or, there was a reason not to, but I don\u0027t think there is any more).",
+      "range": {
+        "startLine": 2086,
+        "startChar": 63,
+        "endLine": 2086,
+        "endChar": 67
+      },
+      "revId": "57ab1fa7e5f039bfffe39d8aa06c8e097c9c9aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7892a59_c4e17bfc",
+        "filename": "src/js/intl.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-20T03:46:40Z",
+      "side": 1,
+      "message": "Can you wait for Brian to finish his migration of this and related JS functions? He\u0027s almost there, I hope. :-)",
+      "range": {
+        "startLine": 155,
+        "startChar": 3,
+        "endLine": 155,
+        "endChar": 48
+      },
+      "revId": "57ab1fa7e5f039bfffe39d8aa06c8e097c9c9aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea7d86fd_654fe27f",
+        "filename": "src/objects/intl-func.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-20T03:46:40Z",
+      "side": 1,
+      "message": "Am I hallucinating? This function name is exactly the same as the previous one with exactly the same argoument list....\n\nOh... the only difference is the last argument type (Obj vs Str)...  \n\nI don\u0027t think C++ style guide allows this kind of overloading (well, if any overloading is not allowed). \n\nPlease, try to come up with different names. I know it\u0027s kinda hard.",
+      "range": {
+        "startLine": 110,
+        "startChar": 18,
+        "endLine": 110,
+        "endChar": 41
+      },
+      "revId": "57ab1fa7e5f039bfffe39d8aa06c8e097c9c9aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7a1da98_1aee3b51",
+        "filename": "src/objects/intl-func.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-20T03:46:40Z",
+      "side": 1,
+      "message": "Do you need this header? I don\u0027t think so.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "57ab1fa7e5f039bfffe39d8aa06c8e097c9c9aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83262cae_6c4fec28",
+        "filename": "src/objects/intl-func.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-20T03:46:40Z",
+      "side": 1,
+      "message": "Why do you need a class here? \n\nA namespace does not work ?  \nWith a namespace, you don\u0027t need \u0027static\u0027 either. \n\nBTW, we already have \u0027Intl\u0027. Do we need a separate IntlFunc?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "57ab1fa7e5f039bfffe39d8aa06c8e097c9c9aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
