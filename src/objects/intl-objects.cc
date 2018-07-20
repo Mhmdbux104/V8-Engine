@@ -1611,8 +1611,8 @@ bool IsTwoLetterLanguage(const std::string& locale) {
 }
 
 bool IsDeprecatedLanguage(const std::string& locale) {
-  //  Not one of the deprecated language tags:
-  return locale != "in" && locale != "iw" && locale != "ji" && locale != "jw";
+  //  Check if locale is one of the deprecated language tags:
+  return locale == "in" || locale == "iw" || locale == "ji" || locale == "jw";
 }
 
 }  // anonymous namespace
@@ -1642,8 +1642,10 @@ MaybeHandle<String> Intl::CanonicalizeLanguageTag(Isolate* isolate,
   }
 
   if (!IsStructurallyValidLanguageTag(isolate, locale)) {
-    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kInvalidLanguageTag),
-                    String);
+    THROW_NEW_ERROR(
+        isolate,
+        NewRangeError(MessageTemplate::kInvalidLanguageTag, locale_str),
+        String);
   }
 
   // // ECMA 402 6.2.3
@@ -1661,7 +1663,9 @@ MaybeHandle<String> Intl::CanonicalizeLanguageTag(Isolate* isolate,
     // TODO(jshin): This should not happen because the structural validity
     // is already checked. If that's the case, remove this.
     THROW_NEW_ERROR(
-        isolate, NewRangeError(MessageTemplate::kInvalidLanguageTag), String);
+        isolate,
+        NewRangeError(MessageTemplate::kInvalidLanguageTag, locale_str),
+        String);
   }
 
   // Force strict BCP47 rules.
@@ -1671,7 +1675,9 @@ MaybeHandle<String> Intl::CanonicalizeLanguageTag(Isolate* isolate,
 
   if (U_FAILURE(error)) {
     THROW_NEW_ERROR(
-        isolate, NewRangeError(MessageTemplate::kInvalidLanguageTag), String);
+        isolate,
+        NewRangeError(MessageTemplate::kInvalidLanguageTag, locale_str),
+        String);
   }
 
   return isolate->factory()
