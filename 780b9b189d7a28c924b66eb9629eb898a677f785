@@ -142,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "ee35ed85_aa3f23d2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2119,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-20T17:18:05Z",
+      "side": 1,
+      "message": "This wasn\u0027t done, can you fix up in a following cl.",
+      "parentUuid": "3d163a6c_57c69dd0",
+      "range": {
+        "startLine": 2119,
+        "startChar": 7,
+        "endLine": 2119,
+        "endChar": 16
+      },
+      "revId": "780b9b189d7a28c924b66eb9629eb898a677f785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6dacaf1_7375335d",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 20
@@ -201,6 +225,30 @@
       "side": 1,
       "message": "I don\u0027t see any easy way that this could be done and I don\u0027t really think it would be worthwhile. Could you just remove the comment please.",
       "parentUuid": "536d43e1_f2a43a25",
+      "range": {
+        "startLine": 2141,
+        "startChar": 4,
+        "endLine": 2142,
+        "endChar": 70
+      },
+      "revId": "780b9b189d7a28c924b66eb9629eb898a677f785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef13866f_9ed2d400",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2142,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-20T17:18:05Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "865f787b_17f8cb6c",
       "range": {
         "startLine": 2141,
         "startChar": 4,
