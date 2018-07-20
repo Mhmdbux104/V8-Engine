@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abcc9227_f7f53f34",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1614,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-20T02:28:47Z",
+      "side": 1,
+      "message": "nit: outdated comment",
+      "range": {
+        "startLine": 1614,
+        "startChar": 6,
+        "endLine": 1614,
+        "endChar": 9
+      },
+      "revId": "f5abc03afee3ae4b0cb8d4f6e20aa01f49e65b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c8c98db_acf1ac70",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1646,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-20T02:28:47Z",
+      "side": 1,
+      "message": "If you look at the definition in messages.h:\n\n  T(InvalidLanguageTag, \"Invalid language tag: %\")\n\nyou see the \"%\" placeholder. The NewRangeError() function takes an additional parameter to fill that in, like so:\n\n  NewRangeError(...::kInvalidLanguageTag, locale_str)\n\nThat should address the \"undefined\" part of the test failure output.",
+      "range": {
+        "startLine": 1646,
+        "startChar": 17,
+        "endLine": 1646,
+        "endChar": 30
+      },
+      "revId": "f5abc03afee3ae4b0cb8d4f6e20aa01f49e65b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "039fc476_db5327d3",
+        "filename": "src/runtime/runtime-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-20T02:28:47Z",
+      "side": 1,
+      "message": "nit: s/conon/canon/",
+      "range": {
+        "startLine": 64,
+        "startChar": 17,
+        "endLine": 64,
+        "endChar": 33
+      },
+      "revId": "f5abc03afee3ae4b0cb8d4f6e20aa01f49e65b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
