@@ -1612,7 +1612,7 @@ bool IsTwoLetterLanguage(const std::string& locale) {
 
 bool IsDeprecatedLanguage(const std::string& locale) {
   //  Not one of the deprecated language tags:
-  return locale != "in" && locale != "iw" && locale != "ji" && locale != "jw";
+  return locale == "in" || locale == "iw" || locale == "ji" || locale == "jw";
 }
 
 }  // anonymous namespace
@@ -1642,8 +1642,8 @@ MaybeHandle<String> Intl::CanonicalizeLanguageTag(Isolate* isolate,
   }
 
   if (!IsStructurallyValidLanguageTag(isolate, locale)) {
-    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kInvalidLanguageTag),
-                    String);
+    THROW_NEW_ERROR(
+        isolate, NewRangeError(MessageTemplate::kInvalidLanguageTag), String);
   }
 
   // // ECMA 402 6.2.3
