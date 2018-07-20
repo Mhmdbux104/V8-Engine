@@ -2,6 +2,63 @@
   "comments": [
     {
       "key": {
+        "uuid": "077a5f0d_35df207e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-20T09:34:34Z",
+      "side": 1,
+      "message": "It\u0027s actually called CloneObject.",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "780b9b189d7a28c924b66eb9629eb898a677f785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df0e63c5_b20419d2",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-20T09:34:34Z",
+      "side": 1,
+      "message": "This seems unnecessary.",
+      "revId": "780b9b189d7a28c924b66eb9629eb898a677f785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cbea36a_63f42039",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-20T09:34:34Z",
+      "side": 1,
+      "message": "Please do the insertions in an easier-to-read way:\n... 1 ... flags ...\n... 2 ... index ...\n... 3 ... vector ...",
+      "revId": "780b9b189d7a28c924b66eb9629eb898a677f785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d163a6c_57c69dd0",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 20
