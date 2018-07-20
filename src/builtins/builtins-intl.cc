@@ -14,6 +14,7 @@
 #include "src/date.h"
 #include "src/intl.h"
 #include "src/objects-inl.h"
+#include "src/objects/intl-func.h"
 #include "src/objects/intl-objects.h"
 #include "src/objects/js-locale-inl.h"
 #include "src/objects/js-relative-time-format-inl.h"
@@ -1030,6 +1031,20 @@ BUILTIN(RelativeTimeFormatPrototypeResolvedOptions) {
   CHECK_RECEIVER(JSRelativeTimeFormat, format_holder,
                  "Intl.RelativeTimeFormat.prototype.resolvedOptions");
   return *JSRelativeTimeFormat::ResolvedOptions(isolate, format_holder);
+}
+
+BUILTIN(StringPrototypeToLocaleLowerCase) {
+  HandleScope scope(isolate);
+  TO_THIS_STRING(string, "String.prototype.toLocaleLowerCase");
+  return IntlFunc::StringLocaleConvertCase(isolate, string, false,
+                                           args.atOrUndefined(isolate, 1));
+}
+
+BUILTIN(StringPrototypeToLocaleUpperCase) {
+  HandleScope scope(isolate);
+  TO_THIS_STRING(string, "String.prototype.toLocaleUpperCase");
+  return IntlFunc::StringLocaleConvertCase(isolate, string, true,
+                                           args.atOrUndefined(isolate, 1));
 }
 
 }  // namespace internal
