@@ -40,6 +40,10 @@ class IntlFunc {
   V8_WARN_UNUSED_RESULT static Object* InternalCompare(
       Isolate* isolate, Handle<JSObject> collator, Handle<String> s1,
       Handle<String> s2);
+
+  V8_WARN_UNUSED_RESULT static Object* NumberToLocaleString(
+      Isolate* isolate, Handle<Object> num, Handle<Object> locales,
+      Handle<Object> options);
 };
 
 }  // namespace internal
