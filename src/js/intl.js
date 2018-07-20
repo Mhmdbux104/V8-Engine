@@ -152,6 +152,12 @@ function GetDefaultICULocaleJS() {
   return DEFAULT_ICU_LOCALE;
 }
 
+// TODO(ftang) remove the %InstallToContext once
+// GetDefaultICULocaleJS is available in C++
+%InstallToContext([
+  "get_default_icu_locale_js", GetDefaultICULocaleJS
+]);
+
 /**
  * Unicode extension regular expression.
  */
@@ -813,6 +819,12 @@ function canonicalizeLanguageTag(localeID) {
   return tag;
 }
 
+// TODO(ftang) remove the %InstallToContext once
+// CanonicalizeLanguageTag is available in C++
+%InstallToContext([
+  "canonicalize_language_tag", canonicalizeLanguageTag
+]);
+
 
 /**
  * Returns an InternalArray where all locales are canonicalized and duplicates
@@ -851,6 +863,12 @@ function canonicalizeLocaleList(locales) {
 function initializeLocaleList(locales) {
   return freezeArray(canonicalizeLocaleList(locales));
 }
+
+// TODO(ftang) remove the %InstallToContext once
+// initializeLocaleList is available in C++
+%InstallToContext([
+  "initialize_locale_list", initializeLocaleList
+]);
 
 /**
  * Check the structural Validity of the language tag per ECMA 402 6.2.2:
@@ -2100,30 +2118,6 @@ function cachedOrNewService(service, locales, options, defaults) {
   return new savedObjects[service](locales, useOptions);
 }
 
-function LocaleConvertCase(s, locales, isToUpper) {
-  // ECMA 402 section 13.1.2 steps 1 through 12.
-  var language;
-  // Optimize for the most common two cases. initializeLocaleList() can handle
-  // them as well, but it's rather slow accounting for over 60% of
-  // toLocale{U,L}Case() and about 40% of toLocale{U,L}Case("<locale>").
-  if (IS_UNDEFINED(locales)) {
-    language = GetDefaultICULocaleJS();
-  } else if (IS_STRING(locales)) {
-    language = canonicalizeLanguageTag(locales);
-  } else {
-    var locales = initializeLocaleList(locales);
-    language = locales.length > 0 ? locales[0] : GetDefaultICULocaleJS();
-  }
-
-  // StringSplit is slower than this.
-  var pos = %StringIndexOf(language, '-', 0);
-  if (pos !== -1) {
-    language = %_Call(StringSubstring, language, 0, pos);
-  }
-
-  return %StringLocaleConvertCase(s, isToUpper, language);
-}
-
 /**
  * Compares this and that, and returns less than 0, 0 or greater than 0 value.
  * Overrides the built-in method.
@@ -2141,23 +2135,6 @@ DEFINE_METHOD(
     return compare(collator, this, that);
   }
 );
-
-DEFINE_METHODS_LEN(
-  GlobalString.prototype,
-  {
-    toLocaleLowerCase(locales) {
-      REQUIRE_OBJECT_COERCIBLE(this, "String.prototype.toLocaleLowerCase");
-      return LocaleConvertCase(TO_STRING(this), locales, false);
-    }
-
-    toLocaleUpperCase(locales) {
-      REQUIRE_OBJECT_COERCIBLE(this, "String.prototype.toLocaleUpperCase");
-      return LocaleConvertCase(TO_STRING(this), locales, true);
-    }
-  },
-  0  /* Set function length of both methods. */
-);
-
 
 /**
  * Formats a Number object (this) using locale and options values.
