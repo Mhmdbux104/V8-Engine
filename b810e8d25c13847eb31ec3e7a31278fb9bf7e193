@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7421c432_9921afe5",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-20T14:16:40Z",
+      "side": 1,
+      "message": "Do we really need this special handling? I would actually prefer \"%s_Builtins_%s\" style names for all builtins.",
+      "range": {
+        "startLine": 183,
+        "startChar": 8,
+        "endLine": 183,
+        "endChar": 54
+      },
+      "revId": "b810e8d25c13847eb31ec3e7a31278fb9bf7e193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
