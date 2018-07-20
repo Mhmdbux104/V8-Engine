@@ -22,6 +22,30 @@
       "revId": "b810e8d25c13847eb31ec3e7a31278fb9bf7e193",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daf1c62e_40ffb5cb",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-20T15:56:11Z",
+      "side": 1,
+      "message": "\u0027Need\u0027, no. But multi-snapshot builds (the only place with more than one variant) are only for bots, and this special handling makes stack traces locally and on chromecrash/ less noisy. For me, the \u0027Default\u0027 prefix does not add any value.",
+      "parentUuid": "7421c432_9921afe5",
+      "range": {
+        "startLine": 183,
+        "startChar": 8,
+        "endLine": 183,
+        "endChar": 54
+      },
+      "revId": "b810e8d25c13847eb31ec3e7a31278fb9bf7e193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
