@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "049287a6_56c4304c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-20T15:26:53Z",
+      "side": 1,
+      "message": "Yeah, oops! Fixed up now.",
+      "parentUuid": "077a5f0d_35df207e",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "780b9b189d7a28c924b66eb9629eb898a677f785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df0e63c5_b20419d2",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 20
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "db696526_c0e72c80",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-20T15:26:53Z",
+      "side": 1,
+      "message": "Left over from the first version which created the stub-call in bytecode-graph-builder rather than generic lowering. Gone now.",
+      "parentUuid": "df0e63c5_b20419d2",
+      "revId": "780b9b189d7a28c924b66eb9629eb898a677f785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cbea36a_63f42039",
         "filename": "src/compiler/js-generic-lowering.cc",
         "patchSetId": 20
@@ -56,6 +98,24 @@
       "revId": "780b9b189d7a28c924b66eb9629eb898a677f785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "575f08a0_89ad7c4a",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-20T15:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cbea36a_63f42039",
+      "revId": "780b9b189d7a28c924b66eb9629eb898a677f785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
