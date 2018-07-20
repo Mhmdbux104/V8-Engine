@@ -119,7 +119,7 @@ TF_BUILTIN(StringToLowerCaseIntl, IntlBuiltinsAssembler) {
   }
 }
 
-TF_BUILTIN(StringPrototypeToLowerCaseIntl, IntlBuiltinsAssembler) {
+TF_BUILTIN(StringPrototypeToLowerCase, IntlBuiltinsAssembler) {
   Node* const maybe_string = Parameter(Descriptor::kReceiver);
   Node* const context = Parameter(Descriptor::kContext);
 
