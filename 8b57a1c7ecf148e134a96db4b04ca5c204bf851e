@@ -70,6 +70,30 @@
       "revId": "8b57a1c7ecf148e134a96db4b04ca5c204bf851e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcc83889_1e528a31",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-20T15:25:01Z",
+      "side": 1,
+      "message": "Sure, I would prefer the inheritance over defining it manually. Sorry if that was not clear from my comment.\nGenerally, \"the right thing\" is better than the least intrusive thing, if they differ ;)",
+      "parentUuid": "6c4cba4d_c52f7e47",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 33
+      },
+      "revId": "8b57a1c7ecf148e134a96db4b04ca5c204bf851e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
