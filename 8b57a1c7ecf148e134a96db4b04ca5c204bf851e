@@ -46,6 +46,30 @@
       "revId": "8b57a1c7ecf148e134a96db4b04ca5c204bf851e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c4cba4d_c52f7e47",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-07-20T15:22:28Z",
+      "side": 1,
+      "message": "If that is acceptable, I can also ineherit from base::iterator. Just did the least intrusive thing to still make it work.",
+      "parentUuid": "a02ad6e3_1058cb03",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 33
+      },
+      "revId": "8b57a1c7ecf148e134a96db4b04ca5c204bf851e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
