@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e0f92bd_1b2427c9",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-20T14:12:27Z",
+      "side": 1,
+      "message": "nit: I think the difference needs to be signed whereas {size_t} is unsigned. I think for pointer difference {ptrdiff_t} is the better choice. But I am not an expert on any of this.",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 33
+      },
+      "revId": "8b57a1c7ecf148e134a96db4b04ca5c204bf851e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
