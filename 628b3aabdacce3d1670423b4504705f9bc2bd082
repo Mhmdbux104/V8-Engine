@@ -93,6 +93,30 @@
       "revId": "628b3aabdacce3d1670423b4504705f9bc2bd082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c252a42c_da244054",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 10184,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-20T10:13:03Z",
+      "side": 1,
+      "message": "Handling a thin string in slow case should be fine.",
+      "parentUuid": "2e0122ba_4f5b1b4c",
+      "range": {
+        "startLine": 10180,
+        "startChar": 9,
+        "endLine": 10184,
+        "endChar": 3
+      },
+      "revId": "628b3aabdacce3d1670423b4504705f9bc2bd082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
