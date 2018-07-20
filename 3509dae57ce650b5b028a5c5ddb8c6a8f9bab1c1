@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "4190e9c3_8fd4eba6",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 21786,
+      "author": {
+        "id": 1111977
+      },
+      "writtenOn": "2018-07-20T13:57:58Z",
+      "side": 1,
+      "message": "The test\u0027s crashing for me in both release and debug builds (on top of commit a0969530d40b5922734c51c2f206edc69900a32a). The debug failure points to what I mentioned earlier about the code in src/ sometimes expecting only one of the two existing API overloads to be used.\n\n/data/src/v8/v8 % ./out/Debug/cctest test-api/DispatchToAppropriatePropertyHandlerCallback\n\n#\n# Fatal error in ../../src/api.cc, line 1877\n# Debug check failed: query \u003d\u003d nullptr || descriptor \u003d\u003d nullptr.\n#\n#\n#\n#FailureMessage Object: 0x7ffc9a8c3c20\n\u003d\u003d\u003d\u003d C stack trace \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n    /data/src/v8/v8/out/Debug/./libv8_libbase.so(v8::base::debug::StackTrace::StackTrace()+0x13) [0x7ff5512ff633]\n    /data/src/v8/v8/out/Debug/./libv8_libplatform.so(+0xd60b) [0x7ff5512d960b]\n    /data/src/v8/v8/out/Debug/./libv8_libbase.so(V8_Fatal(char const*, int, char const*, ...)+0x148) [0x7ff5512f8928]\n    /data/src/v8/v8/out/Debug/./libv8_libbase.so(+0x15695) [0x7ff5512f8695]\n    ./out/Debug/cctest(+0x172a0d1) [0x55f5cb2810d1]\n    ./out/Debug/cctest(v8::ObjectTemplate::SetHandler(v8::NamedPropertyHandlerConfiguration const\u0026)+0x153) [0x55f5cb27fe63]\n    ./out/Debug/cctest(+0x128f399) [0x55f5cade6399]\n    ./out/Debug/cctest(+0xfeb29c) [0x55f5cab4229c]\n    ./out/Debug/cctest(+0xfebfdc) [0x55f5cab42fdc]\n    /lib64/libc.so.6(__libc_start_main+0xea) [0x7ff55006ef2a]\n    ./out/Debug/cctest(_start+0x2a) [0x55f5cab4202a]\n\nin release mode, the test does progress a bit further:\n\n/data/src/v8/v8 % ./out/Release/cctest test-api/DispatchToAppropriatePropertyHandlerCallback\nscript: for (var p in obj) {}\nexpected: indexed property enumerator, named property enumerator\nactual: indexed property enumerator, named property enumerator\nscript: obj.foo \u003d null\nexpected: named property setter\nactual: named property setter\nscript: obj[42] \u003d null\nexpected: indexed property setter\nactual: indexed property setter\nscript: Object.getOwnPropertyDescriptor(obj, \u0027foo\u0027)\nexpected: named property descriptor, named property query\nactual: named property descriptor\n\n\n#\n# Fatal error in , line 0\n# Check failed: v8_str(expected)-\u003eEquals(env.local(), call_log).ToChecked().\n#\n#\n#\n#FailureMessage Object: 0x7fffee79f330\n\u003d\u003d\u003d\u003d C stack trace \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n    ./out/Release/cctest(+0x1dee603) [0x55e1de65d603]\n    ./out/Release/cctest(+0x1dedbcb) [0x55e1de65cbcb]\n    ./out/Release/cctest(+0x1de9ed8) [0x55e1de658ed8]\n    ./out/Release/cctest(+0x115f391) [0x55e1dd9ce391]\n    ./out/Release/cctest(+0x111dd6b) [0x55e1dd98cd6b]\n    ./out/Release/cctest(+0xee9267) [0x55e1dd758267]\n    ./out/Release/cctest(+0xee9f4c) [0x55e1dd758f4c]\n    /lib64/libc.so.6(__libc_start_main+0xea) [0x7f4d290abf2a]\n    ./out/Release/cctest(_start+0x2a) [0x55e1dd75802a]",
+      "revId": "3509dae57ce650b5b028a5c5ddb8c6a8f9bab1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebcac96a_ede4346e",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 21827,
+      "author": {
+        "id": 1111977
+      },
+      "writtenOn": "2018-07-20T13:57:58Z",
+      "side": 1,
+      "message": "Here and in a few other test cases, I thought the idea was to call either a descriptor or a query callback, not both. If both are called you still end up with the pessimized worst case of always calling the descriptor callback that was mentioned in the bug.",
+      "revId": "3509dae57ce650b5b028a5c5ddb8c6a8f9bab1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "288bb781_004e193e",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 5
