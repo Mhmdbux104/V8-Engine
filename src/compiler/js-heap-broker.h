@@ -9,6 +9,7 @@
 #include "src/base/optional.h"
 #include "src/globals.h"
 #include "src/objects.h"
+#include "src/zone/zone-containers.h"
 
 namespace v8 {
 namespace internal {
@@ -59,49 +60,58 @@ class HeapObjectType {
   Flags const flags_;
 };
 
-#define HEAP_BROKER_OBJECT_LIST(V) \
-  V(AllocationSite)                \
-  V(Cell)                          \
-  V(Code)                          \
-  V(Context)                       \
-  V(FeedbackVector)                \
-  V(FixedArray)                    \
-  V(FixedArrayBase)                \
-  V(FixedDoubleArray)              \
-  V(HeapNumber)                    \
-  V(HeapObject)                    \
-  V(InternalizedString)            \
-  V(JSArray)                       \
-  V(JSFunction)                    \
-  V(JSGlobalProxy)                 \
-  V(JSObject)                      \
-  V(JSRegExp)                      \
-  V(Map)                           \
-  V(Module)                        \
-  V(MutableHeapNumber)             \
-  V(Name)                          \
-  V(NativeContext)                 \
-  V(PropertyCell)                  \
-  V(ScopeInfo)                     \
-  V(ScriptContextTable)            \
-  V(SharedFunctionInfo)            \
+#define HEAP_BROKER_NORMAL_OBJECT_LIST(V) \
+  V(AllocationSite)                       \
+  V(Cell)                                 \
+  V(Code)                                 \
+  V(Context)                              \
+  V(FeedbackVector)                       \
+  V(FixedArray)                           \
+  V(FixedArrayBase)                       \
+  V(FixedDoubleArray)                     \
+  V(HeapNumber)                           \
+  V(HeapObject)                           \
+  V(InternalizedString)                   \
+  V(JSArray)                              \
+  V(JSFunction)                           \
+  V(JSGlobalProxy)                        \
+  V(JSObject)                             \
+  V(JSRegExp)                             \
+  V(Map)                                  \
+  V(Module)                               \
+  V(MutableHeapNumber)                    \
+  V(Name)                                 \
+  V(NativeContext)                        \
+  V(PropertyCell)                         \
+  V(ScopeInfo)                            \
+  V(ScriptContextTable)                   \
+  V(SharedFunctionInfo)                   \
   V(String)
+
+#define HEAP_BROKER_OBJECT_LIST(V)  \
+  HEAP_BROKER_NORMAL_OBJECT_LIST(V) \
+  V(FieldType)
 
 class CompilationDependencies;
 class JSHeapBroker;
+class ObjectData;
 #define FORWARD_DECL(Name) class Name##Ref;
 HEAP_BROKER_OBJECT_LIST(FORWARD_DECL)
 #undef FORWARD_DECL
 
 class ObjectRef {
  public:
-  explicit ObjectRef(const JSHeapBroker* broker, Handle<Object> object)
-      : broker_(broker), object_(object) {}
+  ObjectRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit ObjectRef(ObjectData* data) : data_(data) { CHECK_NOT_NULL(data); }
 
+  bool equals(const ObjectRef& other) const;
+
+  Handle<Object> object() const;
+  // TODO(neis): Remove eventually.
   template <typename T>
   Handle<T> object() const {
     AllowHandleDereference handle_dereference;
-    return Handle<T>::cast(object_);
+    return Handle<T>::cast(object());
   }
 
   OddballType oddball_type() const;
@@ -109,10 +119,8 @@ class ObjectRef {
   bool IsSmi() const;
   int AsSmi() const;
 
-  bool equals(const ObjectRef& other) const;
-
 #define HEAP_IS_METHOD_DECL(Name) bool Is##Name() const;
-  HEAP_BROKER_OBJECT_LIST(HEAP_IS_METHOD_DECL)
+  HEAP_BROKER_NORMAL_OBJECT_LIST(HEAP_IS_METHOD_DECL)
 #undef HEAP_IS_METHOD_DECL
 
 #define HEAP_AS_METHOD_DECL(Name) Name##Ref As##Name() const;
@@ -124,21 +132,23 @@ class ObjectRef {
   double OddballToNumber() const;
 
  protected:
-  const JSHeapBroker* broker() const { return broker_; }
+  JSHeapBroker* broker() const;
+  ObjectData* data() const;
 
  private:
-  const JSHeapBroker* broker_;
-  Handle<Object> object_;
+  ObjectData* data_;
 };
 
 class FieldTypeRef : public ObjectRef {
  public:
-  using ObjectRef::ObjectRef;
+  FieldTypeRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit FieldTypeRef(ObjectData* data) : ObjectRef(data) {}
 };
 
 class HeapObjectRef : public ObjectRef {
  public:
-  using ObjectRef::ObjectRef;
+  HeapObjectRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit HeapObjectRef(ObjectData* data) : ObjectRef(data) {}
 
   HeapObjectType type() const;
   MapRef map() const;
@@ -149,7 +159,8 @@ class HeapObjectRef : public ObjectRef {
 
 class PropertyCellRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  PropertyCellRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit PropertyCellRef(ObjectData* data) : HeapObjectRef(data) {}
 
   ObjectRef value() const;
   PropertyDetails property_details() const;
@@ -157,7 +168,8 @@ class PropertyCellRef : public HeapObjectRef {
 
 class JSObjectRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  JSObjectRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit JSObjectRef(ObjectData* data) : HeapObjectRef(data) {}
 
   bool IsUnboxedDoubleField(FieldIndex index) const;
   double RawFastDoublePropertyAt(FieldIndex index) const;
@@ -178,7 +190,8 @@ struct SlackTrackingResult {
 
 class JSFunctionRef : public JSObjectRef {
  public:
-  using JSObjectRef::JSObjectRef;
+  JSFunctionRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit JSFunctionRef(ObjectData* data) : JSObjectRef(data) {}
 
   bool HasBuiltinFunctionId() const;
   BuiltinFunctionId GetBuiltinFunctionId() const;
@@ -194,7 +207,8 @@ class JSFunctionRef : public JSObjectRef {
 
 class JSRegExpRef : public JSObjectRef {
  public:
-  using JSObjectRef::JSObjectRef;
+  JSRegExpRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit JSRegExpRef(ObjectData* data) : JSObjectRef(data) {}
 
   ObjectRef raw_properties_or_hash() const;
   ObjectRef data() const;
@@ -205,21 +219,24 @@ class JSRegExpRef : public JSObjectRef {
 
 class HeapNumberRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  HeapNumberRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit HeapNumberRef(ObjectData* data) : HeapObjectRef(data) {}
 
   double value() const;
 };
 
 class MutableHeapNumberRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  MutableHeapNumberRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit MutableHeapNumberRef(ObjectData* data) : HeapObjectRef(data) {}
 
   double value() const;
 };
 
 class ContextRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  ContextRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit ContextRef(ObjectData* data) : HeapObjectRef(data) {}
 
   base::Optional<ContextRef> previous() const;
   ObjectRef get(int index) const;
@@ -227,7 +244,8 @@ class ContextRef : public HeapObjectRef {
 
 class NativeContextRef : public ContextRef {
  public:
-  using ContextRef::ContextRef;
+  NativeContextRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit NativeContextRef(ObjectData* data) : ContextRef(data) {}
 
   ScriptContextTableRef script_context_table() const;
 
@@ -253,12 +271,14 @@ class NativeContextRef : public ContextRef {
 
 class NameRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  NameRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit NameRef(ObjectData* data) : HeapObjectRef(data) {}
 };
 
 class ScriptContextTableRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  ScriptContextTableRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit ScriptContextTableRef(ObjectData* data) : HeapObjectRef(data) {}
 
   struct LookupResult {
     ContextRef context;
@@ -271,14 +291,16 @@ class ScriptContextTableRef : public HeapObjectRef {
 
 class FeedbackVectorRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  FeedbackVectorRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit FeedbackVectorRef(ObjectData* data) : HeapObjectRef(data) {}
 
   ObjectRef get(FeedbackSlot slot) const;
 };
 
 class AllocationSiteRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  AllocationSiteRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit AllocationSiteRef(ObjectData* data) : HeapObjectRef(data) {}
 
   JSObjectRef boilerplate() const;
   PretenureFlag GetPretenureMode() const;
@@ -291,7 +313,8 @@ class AllocationSiteRef : public HeapObjectRef {
 
 class MapRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  MapRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit MapRef(ObjectData* data) : HeapObjectRef(data) {}
 
   int instance_size() const;
   InstanceType instance_type() const;
@@ -323,14 +346,16 @@ class MapRef : public HeapObjectRef {
 
 class FixedArrayBaseRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  FixedArrayBaseRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit FixedArrayBaseRef(ObjectData* data) : HeapObjectRef(data) {}
 
   int length() const;
 };
 
 class FixedArrayRef : public FixedArrayBaseRef {
  public:
-  using FixedArrayBaseRef::FixedArrayBaseRef;
+  FixedArrayRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit FixedArrayRef(ObjectData* data) : FixedArrayBaseRef(data) {}
 
   ObjectRef get(int i) const;
   bool is_the_hole(int i) const;
@@ -338,7 +363,8 @@ class FixedArrayRef : public FixedArrayBaseRef {
 
 class FixedDoubleArrayRef : public FixedArrayBaseRef {
  public:
-  using FixedArrayBaseRef::FixedArrayBaseRef;
+  FixedDoubleArrayRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit FixedDoubleArrayRef(ObjectData* data) : FixedArrayBaseRef(data) {}
 
   double get_scalar(int i) const;
   bool is_the_hole(int i) const;
@@ -346,7 +372,8 @@ class FixedDoubleArrayRef : public FixedArrayBaseRef {
 
 class JSArrayRef : public JSObjectRef {
  public:
-  using JSObjectRef::JSObjectRef;
+  JSArrayRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit JSArrayRef(ObjectData* data) : JSObjectRef(data) {}
 
   ElementsKind GetElementsKind() const;
   ObjectRef length() const;
@@ -354,14 +381,16 @@ class JSArrayRef : public JSObjectRef {
 
 class ScopeInfoRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  ScopeInfoRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit ScopeInfoRef(ObjectData* data) : HeapObjectRef(data) {}
 
   int ContextLength() const;
 };
 
 class SharedFunctionInfoRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  SharedFunctionInfoRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit SharedFunctionInfoRef(ObjectData* data) : HeapObjectRef(data) {}
 
   int internal_formal_parameter_count() const;
   bool has_duplicate_parameters() const;
@@ -379,7 +408,8 @@ class SharedFunctionInfoRef : public HeapObjectRef {
 
 class StringRef : public NameRef {
  public:
-  using NameRef::NameRef;
+  StringRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit StringRef(ObjectData* data) : NameRef(data) {}
 
   int length() const;
   uint16_t GetFirstChar();
@@ -388,49 +418,55 @@ class StringRef : public NameRef {
 
 class ModuleRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  ModuleRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit ModuleRef(ObjectData* data) : HeapObjectRef(data) {}
 
   CellRef GetCell(int cell_index);
 };
 
 class CellRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  CellRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit CellRef(ObjectData* data) : HeapObjectRef(data) {}
 };
 
 class JSGlobalProxyRef : public JSObjectRef {
  public:
-  using JSObjectRef::JSObjectRef;
+  JSGlobalProxyRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit JSGlobalProxyRef(ObjectData* data) : JSObjectRef(data) {}
 };
 
 class CodeRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  CodeRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit CodeRef(ObjectData* data) : HeapObjectRef(data) {}
 };
 
 class InternalizedStringRef : public StringRef {
  public:
-  using StringRef::StringRef;
+  InternalizedStringRef(JSHeapBroker* broker, Handle<Object> object);
+  explicit InternalizedStringRef(ObjectData* data) : StringRef(data) {}
 };
 
 class V8_EXPORT_PRIVATE JSHeapBroker : public NON_EXPORTED_BASE(ZoneObject) {
  public:
-  JSHeapBroker(Isolate* isolate);
+  JSHeapBroker(Isolate* isolate, Zone* zone);
 
   HeapObjectType HeapObjectTypeFromMap(Handle<Map> map) const {
     AllowHandleDereference handle_dereference;
     return HeapObjectTypeFromMap(*map);
   }
 
-  static base::Optional<int> TryGetSmi(Handle<Object> object);
-
   Isolate* isolate() const { return isolate_; }
 
  private:
+  friend class ObjectRef;
   friend class HeapObjectRef;
   HeapObjectType HeapObjectTypeFromMap(Map* map) const;
 
   Isolate* const isolate_;
+  Zone* const zone_;
+  ZoneUnorderedMap<Address, ObjectData*> refs_;
 };
 
 }  // namespace compiler
