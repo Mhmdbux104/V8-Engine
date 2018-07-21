@@ -205,7 +205,7 @@ class V8_EXPORT V8InspectorClient {
   virtual void consoleTimeEnd(const StringView& title) {}
   virtual void consoleTimeStamp(const StringView& title) {}
   virtual void consoleClear(int contextGroupId) {}
-  virtual double currentTimeMS() { return 0; }
+  virtual double currentTimeMS();
   typedef void (*TimerCallback)(void*);
   virtual void startRepeatingTimer(double, TimerCallback, void* data) {}
   virtual void cancelTimer(void* data) {}
