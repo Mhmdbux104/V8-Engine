@@ -9058,6 +9058,7 @@ bool Map::DictionaryElementsInPrototypeChainOnly(Isolate* isolate) {
   }
 
   for (PrototypeIterator iter(isolate, this); !iter.IsAtEnd(); iter.Advance()) {
+    if (iter.GetCurrent()->IsUndefined()) continue;
     // Be conservative, don't walk into proxies.
     if (iter.GetCurrent()->IsJSProxy()) return true;
     // String wrappers have non-configurable, non-writable elements.
