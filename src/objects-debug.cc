@@ -1414,7 +1414,8 @@ void JSProxy::JSProxyVerify(Isolate* isolate) {
     CHECK_EQ(target()->IsCallable(), map()->is_callable());
     CHECK_EQ(target()->IsConstructor(), map()->is_constructor());
   }
-  CHECK(map()->prototype()->IsNull(isolate));
+  CHECK(map()->prototype()->IsUndefined(isolate) ||
+        map()->prototype()->IsNull(isolate));
   // There should be no properties on a Proxy.
   CHECK_EQ(0, map()->NumberOfOwnDescriptors());
 }
