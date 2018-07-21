@@ -164,6 +164,9 @@ V8_EXPORT_PRIVATE size_t ProjectionIndexOf(const Operator* const)
 V8_EXPORT_PRIVATE MachineRepresentation
 PhiRepresentationOf(const Operator* const) V8_WARN_UNUSED_RESULT;
 
+V8_EXPORT_PRIVATE MachineType AtomicTypeOf(const Operator* const)
+    V8_WARN_UNUSED_RESULT;
+
 // The {IrOpcode::kParameter} opcode represents an incoming parameter to the
 // function. This class bundles the index and a debug name for such operators.
 class ParameterInfo final {

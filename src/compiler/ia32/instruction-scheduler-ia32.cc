@@ -368,6 +368,28 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kLFence:
       return kHasSideEffect;
 
+    case kIA32Word64AtomicAddUint8:
+    case kIA32Word64AtomicAddUint16:
+    case kIA32Word64AtomicAddUint32:
+    case kIA32Word64AtomicAddUint64:
+    case kIA32Word64AtomicSubUint8:
+    case kIA32Word64AtomicSubUint16:
+    case kIA32Word64AtomicSubUint32:
+    case kIA32Word64AtomicSubUint64:
+    case kIA32Word64AtomicAndUint8:
+    case kIA32Word64AtomicAndUint16:
+    case kIA32Word64AtomicAndUint32:
+    case kIA32Word64AtomicAndUint64:
+    case kIA32Word64AtomicOrUint8:
+    case kIA32Word64AtomicOrUint16:
+    case kIA32Word64AtomicOrUint32:
+    case kIA32Word64AtomicOrUint64:
+    case kIA32Word64AtomicXorUint8:
+    case kIA32Word64AtomicXorUint16:
+    case kIA32Word64AtomicXorUint32:
+    case kIA32Word64AtomicXorUint64:
+      return kHasSideEffect;
+
 #define CASE(Name) case k##Name:
     COMMON_ARCH_OPCODE_LIST(CASE)
 #undef CASE

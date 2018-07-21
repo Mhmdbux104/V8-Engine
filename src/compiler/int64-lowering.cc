@@ -412,6 +412,28 @@ void Int64Lowering::LowerNode(Node* node) {
       ReplaceNode(node, low_node, high_node);
       break;
     }
+    case IrOpcode::kWord64AtomicSub:
+    case IrOpcode::kWord64AtomicAnd:
+    case IrOpcode::kWord64AtomicOr:
+    case IrOpcode::kWord64AtomicXor:
+    case IrOpcode::kWord64AtomicAdd: {
+      // We access the additional return values through projections.
+      DCHECK_EQ(5, node->InputCount());
+      MachineType type = AtomicOpRepresentationOf(node->op());
+      if (type == MachineType::Uint64()) {
+        Node* value = node->InputAt(2);
+        node->ReplaceInput(2, GetReplacementHigh(value));
+        node->AppendInput(zone(), GetReplacementLow(value));
+      } else {
+        DefaultLowering(node, true);
+      }
+      Node* low_node =
+          graph()->NewNode(common()->Projection(0), node, graph()->start());
+      Node* high_node =
+          graph()->NewNode(common()->Projection(1), node, graph()->start());
+      ReplaceNode(node, low_node, high_node);
+      break;
+    }
     case IrOpcode::kInt64Sub: {
       DCHECK_EQ(2, node->InputCount());
 

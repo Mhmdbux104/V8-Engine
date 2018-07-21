@@ -785,6 +785,24 @@ void Assembler::cmpxchg_w(Operand dst, Register src) {
   emit_operand(src, dst);
 }
 
+void Assembler::cmpxchg8b(Operand dst) {
+  EnsureSpace enure_space(this);
+  EMIT(0x0F);
+  EMIT(0xC7);
+
+  dst.len_ = 2;
+  const unsigned length = dst.len_;
+  DCHECK_GT(length, 0);
+
+  // Emit updated ModRM byte containing the given register.
+  pc_[0] = (dst.buf_[0]) | (1 << 3);
+
+  // Emit the rest of the encoded operand.
+  for (unsigned i = 1; i < length; i++) pc_[i] = dst.buf_[i];
+  pc_ += length;
+  // emit_operand(esi, dst);
+}
+
 void Assembler::lfence() {
   EnsureSpace ensure_space(this);
   EMIT(0x0F);
