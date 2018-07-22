@@ -90,6 +90,28 @@ class Verifier::Visitor {
       FATAL("%s", str.str().c_str());
     }
   }
+  bool IsWord64AtomicOp(Node* node) {
+    switch (node->opcode()) {
+#define CHECK_OPCODE(name) case IrOpcode::k##name:
+      MACHINE_WORD64_ATOMIC_OP_LIST(CHECK_OPCODE)
+#undef CHECK_OPCODE
+      return true;
+      default:
+        return false;
+    }
+  }
+  int ExtraWord64AtomicInput(Node* node) {
+    switch (node->opcode()) {
+      case IrOpcode::kWord64AtomicAdd:
+      case IrOpcode::kWord64AtomicSub:
+      case IrOpcode::kWord64AtomicAnd:
+      case IrOpcode::kWord64AtomicOr:
+      case IrOpcode::kWord64AtomicXor:
+        return 1;
+      default:
+        return 0;
+    }
+  }
 };
 
 void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
@@ -105,6 +127,14 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
   if (check_inputs == kAll) {
     input_count += effect_count + control_count;
   }
+// Lowering for I64AtomicOperations on 32-bit platforms introduces an extra
+// input node for every I64 value.
+#if V8_TARGET_ARCH_32_BIT
+  if (IsWord64AtomicOp(node) &&
+      AtomicTypeOf(node->op()) == MachineType::Uint64()) {
+    input_count += ExtraWord64AtomicInput(node);
+  }
+#endif
   CHECK_EQ(input_count, node->InputCount());
 
   // If this node has any effect outputs, make sure that it is
@@ -447,7 +477,14 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       // Projection has an input that produces enough values.
       int index = static_cast<int>(ProjectionIndexOf(node->op()));
       Node* input = NodeProperties::GetValueInput(node, 0);
-      CHECK_GT(input->op()->ValueOutputCount(), index);
+      int output_count = input->op()->ValueOutputCount();
+// TODO(gdeepti): Find a better way to do this
+#if V8_TARGET_ARCH_32_BIT
+      if (IsWord64AtomicOp(input)) {
+        output_count++;
+      }
+#endif
+      CHECK_GT(output_count, index);
       // Type can be anything.
       // TODO(rossberg): Introduce tuple types for this.
       // TODO(titzer): Convince rossberg not to.

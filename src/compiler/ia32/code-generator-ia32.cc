@@ -102,6 +102,22 @@ class IA32OperandConverter : public InstructionOperandConverter {
     return static_cast<ScaleFactor>(scale);
   }
 
+  Operand NextMemoryOperand(size_t offset = 0) {
+    AddressingMode mode = AddressingModeField::decode(instr_->opcode());
+    Register base = InputRegister(NextOffset(&offset));
+    int32_t disp = 4;
+    if (mode == kMode_MR1) {
+      Register index = InputRegister(NextOffset(&offset));
+      ScaleFactor scale = ScaleFor(kMode_MR1, kMode_MR1);
+      return Operand(base, index, scale, disp);
+    } else if (mode == kMode_MRI) {
+      Constant ctant = ToConstant(instr_->InputAt(NextOffset(&offset)));
+      return Operand(base, ctant.ToInt32() + disp, ctant.rmode());
+    } else {
+      UNREACHABLE();
+    }
+  }
+
   Operand MemoryOperand(size_t* offset) {
     AddressingMode mode = AddressingModeField::decode(instr_->opcode());
     switch (mode) {
@@ -3656,6 +3672,12 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     __ movsx_b(eax, eax);                          \
     break;                                         \
   }                                                \
+  case kIA32Word64Atomic##op##Uint8: {             \
+    ASSEMBLE_ATOMIC_BINOP(inst, mov_b, cmpxchg_b); \
+    __ movzx_b(eax, eax);                          \
+    __ xor_(edx, edx);                             \
+    break;                                         \
+  }                                                \
   case kWord32Atomic##op##Uint8: {                 \
     ASSEMBLE_ATOMIC_BINOP(inst, mov_b, cmpxchg_b); \
     __ movzx_b(eax, eax);                          \
@@ -3666,9 +3688,20 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     __ movsx_w(eax, eax);                          \
     break;                                         \
   }                                                \
+  case kIA32Word64Atomic##op##Uint16: {            \
+    ASSEMBLE_ATOMIC_BINOP(inst, mov_w, cmpxchg_w); \
+    __ movzx_w(eax, eax);                          \
+    __ xor_(edx, edx);                             \
+    break;                                         \
+  }                                                \
   case kWord32Atomic##op##Uint16: {                \
     ASSEMBLE_ATOMIC_BINOP(inst, mov_w, cmpxchg_w); \
     __ movzx_w(eax, eax);                          \
+    break;                                         \
+  }                                                \
+  case kIA32Word64Atomic##op##Uint32: {            \
+    ASSEMBLE_ATOMIC_BINOP(inst, mov, cmpxchg);     \
+    __ xor_(edx, edx);                             \
     break;                                         \
   }                                                \
   case kWord32Atomic##op##Word32: {                \
@@ -3681,6 +3714,88 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       ATOMIC_BINOP_CASE(Or, or_)
       ATOMIC_BINOP_CASE(Xor, xor_)
 #undef ATOMIC_BINOP_CASE
+#define ATOMIC_BINOP_CASE(op, inst)     \
+  case kIA32Word64Atomic##op##Uint64: { \
+    break;                              \
+  }
+// ATOMIC_BINOP_CASE(And, and_)
+// ATOMIC_BINOP_CASE(Or, or_)
+// ATOMIC_BINOP_CASE(Xor, xor_)
+#undef ATOMIC_BINOP_CASE
+    case kIA32Word64AtomicAddUint64: {
+      do {
+        Label binop;
+        __ bind(&binop);
+        __ mov(i.OutputRegister(0), i.MemoryOperand(2));
+        __ mov(i.OutputRegister(1), i.NextMemoryOperand(2));
+        __ add(i.InputRegister(0), i.OutputRegister(0));
+        __ adc(i.InputRegister(1), i.OutputRegister(1));
+        __ lock();
+        __ cmpxchg8b(i.MemoryOperand(2));
+        __ j(not_equal, &binop);
+      } while (false);
+      break;
+    }
+    case kIA32Word64AtomicSubUint64: {
+      do {
+        Label binop;
+        __ bind(&binop);
+        __ mov(i.OutputRegister(0), i.MemoryOperand(2));
+        __ mov(i.OutputRegister(1), i.NextMemoryOperand(2));
+        __ sub(i.OutputRegister(0), i.InputRegister(0));
+        __ sbb(i.OutputRegister(1), i.InputRegister(1));
+        __ mov(i.InputRegister(0), i.OutputRegister(0));
+        __ mov(i.InputRegister(1), i.OutputRegister(1));
+        __ mov(i.OutputRegister(0), i.MemoryOperand(2));
+        __ mov(i.OutputRegister(1), i.NextMemoryOperand(2));
+        __ lock();
+        __ cmpxchg8b(i.MemoryOperand(2));
+        __ j(not_equal, &binop);
+      } while (false);
+      break;
+    }
+    case kIA32Word64AtomicAndUint64: {
+      do {
+        Label binop;
+        __ bind(&binop);
+        __ mov(i.OutputRegister(0), i.MemoryOperand(2));
+        __ mov(i.OutputRegister(1), i.NextMemoryOperand(2));
+        __ and_(i.InputRegister(0), i.OutputRegister(0));
+        __ and_(i.InputRegister(1), i.OutputRegister(1));
+        __ lock();
+        __ cmpxchg8b(i.MemoryOperand(2));
+        __ j(not_equal, &binop);
+      } while (false);
+      break;
+    }
+    case kIA32Word64AtomicOrUint64: {
+      do {
+        Label binop;
+        __ bind(&binop);
+        __ mov(i.OutputRegister(0), i.MemoryOperand(2));
+        __ mov(i.OutputRegister(1), i.NextMemoryOperand(2));
+        __ or_(i.InputRegister(0), i.OutputRegister(0));
+        __ or_(i.InputRegister(1), i.OutputRegister(1));
+        __ lock();
+        __ cmpxchg8b(i.MemoryOperand(2));
+        __ j(not_equal, &binop);
+      } while (false);
+      break;
+    }
+    case kIA32Word64AtomicXorUint64: {
+      do {
+        Label binop;
+        __ bind(&binop);
+        __ mov(i.OutputRegister(0), i.MemoryOperand(2));
+        __ mov(i.OutputRegister(1), i.NextMemoryOperand(2));
+        __ xor_(i.InputRegister(0), i.OutputRegister(0));
+        __ xor_(i.InputRegister(1), i.OutputRegister(1));
+        __ lock();
+        __ cmpxchg8b(i.MemoryOperand(2));
+        __ j(not_equal, &binop);
+      } while (false);
+      break;
+    }
     case kWord32AtomicLoadInt8:
     case kWord32AtomicLoadUint8:
     case kWord32AtomicLoadInt16:
