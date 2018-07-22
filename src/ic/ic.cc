@@ -2568,7 +2568,7 @@ RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
 RUNTIME_FUNCTION(Runtime_CloneObjectIC_Slow) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  Handle<JSReceiver> source = args.at<JSReceiver>(0);
+  Handle<HeapObject> source = args.at<HeapObject>(0);
   int flags = args.smi_at(1);
   RETURN_RESULT_OR_FAILURE(isolate,
                            CloneObjectSlowPath(isolate, source, flags));
