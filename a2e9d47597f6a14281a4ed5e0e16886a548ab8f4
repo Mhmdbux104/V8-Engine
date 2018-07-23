@@ -16,6 +16,24 @@
       "revId": "a2e9d47597f6a14281a4ed5e0e16886a548ab8f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ca6cee5_a667a2b6",
+        "filename": "src/snapshot/macros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1235369
+      },
+      "writtenOn": "2018-07-23T09:47:31Z",
+      "side": 1,
+      "message": "1. GNU linkers group .text.hot and place in the front of text sections.\nhttps://github.com/bminor/binutils-gdb/blob/master/gold/layout.cc\n  // The GNU linker has some special handling for some sections that\n  // wind up in the .text section.  Sections that start with these\n  // prefixes must appear first, and must appear in the order listed\n  // here.\n  static const char* const text_section_sort[] \u003d\n  {\n    \".text.unlikely\",\n    \".text.exit\",\n    \".text.startup\",\n    \".text.hot\"\n  };\n\n2. ChromeOS has enabled THP base on above feature  https://docs.google.com/document/d/1u5RIusyqkdywwxOpEKDg9qogYGb3QJ4_2QWOlIOqa-o/edit#\nWe used the transparent hugepages (the third method) in the hugepage for text section mapping library for both boards. We made the configuration changes to the kernel, added the hugepage text library to the chrome source and modified the Chrome zygote main function to call the hugepage mapping function call at the start of the process. With the help of AFDO, the hot functions are grouped to the first 30 MB space in the text section.",
+      "parentUuid": "3f045d5e_b7507335",
+      "revId": "a2e9d47597f6a14281a4ed5e0e16886a548ab8f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
