@@ -42,7 +42,7 @@ class ParseResultHolderBase {
 using ParseResultTypeId = ParseResultHolderBase::TypeId;
 
 template <class T>
-class ParseResultHolder : public ParseResultHolderBase {
+class V8_EXPORT_PRIVATE ParseResultHolder : public ParseResultHolderBase {
  public:
   explicit ParseResultHolder(T value)
       : ParseResultHolderBase(id), value_(std::move(value)) {}
@@ -140,7 +140,7 @@ inline base::Optional<ParseResult> DefaultAction(
 
 // A rule of the context-free grammar. Each rule can have an action attached to
 // it, which is executed after the parsing is finished.
-class Rule final {
+class V8_EXPORT_PRIVATE Rule final {
  public:
   explicit Rule(std::vector<Symbol*> right_hand_side,
                 Action action = DefaultAction)
@@ -173,7 +173,7 @@ class Rule final {
 // instead of from rules.
 // Symbols need to reside at stable memory addresses, because the addresses are
 // used in the parser.
-class Symbol {
+class V8_EXPORT_PRIVATE Symbol {
  public:
   Symbol() : Symbol({}) {}
   Symbol(std::initializer_list<Rule> rules) { *this = rules; }
@@ -292,7 +292,7 @@ inline base::Optional<ParseResult> Symbol::RunAction(
   return item->rule()->RunAction(item, tokens);
 }
 
-const Item* RunEarleyAlgorithm(
+V8_EXPORT_PRIVATE const Item* RunEarleyAlgorithm(
     Symbol* start, const LexerResult& tokens,
     std::unordered_set<Item, base::hash<Item>>* processed);
 
@@ -314,7 +314,7 @@ inline base::Optional<ParseResult> ParseTokens(Symbol* start,
 // chosen instead of the pattern.
 // In addition, there is a single whitespace pattern which is consumed but does
 // not become part of the token list.
-class Lexer {
+class V8_EXPORT_PRIVATE Lexer {
  public:
   // Functions to define patterns. They try to match starting from {pos}. If
   // successful, they return true and advance {pos}. Otherwise, {pos} stays
@@ -339,7 +339,7 @@ class Lexer {
 // A grammar can have a result, which is the results of the start symbol.
 // Grammar is intended to be subclassed, with Symbol members forming the
 // mutually recursive rules of the grammar.
-class Grammar {
+class V8_EXPORT_PRIVATE Grammar {
  public:
   using PatternFunction = Lexer::PatternFunction;
 
