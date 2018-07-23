@@ -32,8 +32,8 @@ void UpdateSourcePosition(InputPosition from, InputPosition to,
 
 }  // namespace
 
-base::Optional<ParseResult> Rule::RunAction(const Item* completed_item,
-                                            const LexerResult& tokens) const {
+V8_EXPORT_PRIVATE base::Optional<ParseResult> Rule::RunAction(
+    const Item* completed_item, const LexerResult& tokens) const {
   std::vector<ParseResult> results;
   for (const Item* child : completed_item->Children()) {
     if (!child) continue;
@@ -47,7 +47,7 @@ base::Optional<ParseResult> Rule::RunAction(const Item* completed_item,
   return action_(&iterator);
 }
 
-Symbol& Symbol::operator=(std::initializer_list<Rule> rules) {
+V8_EXPORT_PRIVATE Symbol& Symbol::operator=(std::initializer_list<Rule> rules) {
   rules_.clear();
   for (const Rule& rule : rules) {
     AddRule(rule);
@@ -101,7 +101,7 @@ void Item::CheckAmbiguity(const Item& other, const LexerResult& tokens) const {
   }
 }
 
-LexerResult Lexer::RunLexer(const std::string& input) {
+V8_EXPORT_PRIVATE LexerResult Lexer::RunLexer(const std::string& input) {
   LexerResult result;
   InputPosition const begin = input.c_str();
   InputPosition const end = begin + input.size();
@@ -168,7 +168,7 @@ Symbol* Lexer::MatchToken(InputPosition* pos, InputPosition end) {
 
 // This is an implementation of Earley's parsing algorithm
 // (https://en.wikipedia.org/wiki/Earley_parser).
-const Item* RunEarleyAlgorithm(
+V8_EXPORT_PRIVATE const Item* RunEarleyAlgorithm(
     Symbol* start, const LexerResult& tokens,
     std::unordered_set<Item, base::hash<Item>>* processed) {
   // Worklist for items at the current position.
@@ -266,7 +266,8 @@ const Item* RunEarleyAlgorithm(
 }
 
 // static
-bool Grammar::MatchChar(int (*char_class)(int), InputPosition* pos) {
+V8_EXPORT_PRIVATE bool Grammar::MatchChar(int (*char_class)(int),
+                                          InputPosition* pos) {
   if (**pos && char_class(static_cast<unsigned char>(**pos))) {
     ++*pos;
     return true;
@@ -275,7 +276,8 @@ bool Grammar::MatchChar(int (*char_class)(int), InputPosition* pos) {
 }
 
 // static
-bool Grammar::MatchChar(bool (*char_class)(char), InputPosition* pos) {
+V8_EXPORT_PRIVATE bool Grammar::MatchChar(bool (*char_class)(char),
+                                          InputPosition* pos) {
   if (**pos && char_class(**pos)) {
     ++*pos;
     return true;
@@ -284,7 +286,7 @@ bool Grammar::MatchChar(bool (*char_class)(char), InputPosition* pos) {
 }
 
 // static
-bool Grammar::MatchString(const char* s, InputPosition* pos) {
+V8_EXPORT_PRIVATE bool Grammar::MatchString(const char* s, InputPosition* pos) {
   InputPosition current = *pos;
   for (; *s != 0; ++s, ++current) {
     if (*s != *current) return false;
@@ -294,7 +296,7 @@ bool Grammar::MatchString(const char* s, InputPosition* pos) {
 }
 
 // static
-bool Grammar::MatchAnyChar(InputPosition* pos) {
+V8_EXPORT_PRIVATE bool Grammar::MatchAnyChar(InputPosition* pos) {
   return MatchChar([](char c) { return true; }, pos);
 }
 
