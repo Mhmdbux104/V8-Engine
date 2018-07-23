@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "f04b2d2d_bfb6962c",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-23T14:58:22Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to leave these as such for now. Good idea about changing GetStringOption; I\u0027ll take a stab at it.",
+      "parentUuid": "3ac16598_d2fdf60f",
+      "revId": "26dc41927564d341e9cc20ba87698c536b4c0a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4d60495_c1f9e4b4",
         "filename": "src/objects/js-list-format.cc",
         "patchSetId": 29
@@ -67,6 +85,24 @@
       "revId": "26dc41927564d341e9cc20ba87698c536b4c0a74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51f2929c_05a2e41b",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-23T14:58:22Z",
+      "side": 1,
+      "message": "Unless I\u0027m missing something I don\u0027t understand how other values will fall of the end here. Only if we switch to using \u0027default:case\u0027 will the values fall of the end. In the existing implementation, the compiler will complain if we miss any values.",
+      "parentUuid": "baa7f145_bd66ceb0",
+      "revId": "26dc41927564d341e9cc20ba87698c536b4c0a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
