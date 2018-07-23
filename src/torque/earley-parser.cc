@@ -101,7 +101,7 @@ void Item::CheckAmbiguity(const Item& other, const LexerResult& tokens) const {
   }
 }
 
-LexerResult Lexer::RunLexer(const std::string& input) {
+V8_EXPORT_PRIVATE LexerResult Lexer::RunLexer(const std::string& input) {
   LexerResult result;
   InputPosition const begin = input.c_str();
   InputPosition const end = begin + input.size();
@@ -168,7 +168,7 @@ Symbol* Lexer::MatchToken(InputPosition* pos, InputPosition end) {
 
 // This is an implementation of Earley's parsing algorithm
 // (https://en.wikipedia.org/wiki/Earley_parser).
-const Item* RunEarleyAlgorithm(
+V8_EXPORT_PRIVATE const Item* RunEarleyAlgorithm(
     Symbol* start, const LexerResult& tokens,
     std::unordered_set<Item, base::hash<Item>>* processed) {
   // Worklist for items at the current position.

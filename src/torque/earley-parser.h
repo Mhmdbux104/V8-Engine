@@ -140,7 +140,7 @@ inline base::Optional<ParseResult> DefaultAction(
 
 // A rule of the context-free grammar. Each rule can have an action attached to
 // it, which is executed after the parsing is finished.
-class Rule final {
+class V8_EXPORT_PRIVATE Rule final {
  public:
   explicit Rule(std::vector<Symbol*> right_hand_side,
                 Action action = DefaultAction)
@@ -173,7 +173,7 @@ class Rule final {
 // instead of from rules.
 // Symbols need to reside at stable memory addresses, because the addresses are
 // used in the parser.
-class Symbol {
+class V8_EXPORT_PRIVATE Symbol {
  public:
   Symbol() : Symbol({}) {}
   Symbol(std::initializer_list<Rule> rules) { *this = rules; }
@@ -339,7 +339,7 @@ class Lexer {
 // A grammar can have a result, which is the results of the start symbol.
 // Grammar is intended to be subclassed, with Symbol members forming the
 // mutually recursive rules of the grammar.
-class Grammar {
+class V8_EXPORT_PRIVATE Grammar {
  public:
   using PatternFunction = Lexer::PatternFunction;
 
