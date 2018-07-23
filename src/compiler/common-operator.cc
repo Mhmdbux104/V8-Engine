@@ -180,6 +180,14 @@ MachineRepresentation PhiRepresentationOf(const Operator* const op) {
   return OpParameter<MachineRepresentation>(op);
 }
 
+MachineType AtomicTypeOf(const Operator* const op) {
+  DCHECK(IrOpcode::kWord64AtomicAdd == op->opcode() ||
+         IrOpcode::kWord64AtomicSub == op->opcode() ||
+         IrOpcode::kWord64AtomicAnd == op->opcode() ||
+         IrOpcode::kWord64AtomicOr == op->opcode() ||
+         IrOpcode::kWord64AtomicXor == op->opcode());
+  return OpParameter<MachineType>(op);
+}
 
 int ParameterIndexOf(const Operator* const op) {
   DCHECK_EQ(IrOpcode::kParameter, op->opcode());
