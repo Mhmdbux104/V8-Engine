@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c15b1731_29a9c4ad",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-23T10:54:13Z",
+      "side": 1,
+      "message": "I do not understand why this preserves meaning.\n\nIn any case, this would benefit from a comment explaining how the function handles dictionary elements.\n\nIf only fast elements are not expected here, then assert it here, please.",
+      "range": {
+        "startLine": 586,
+        "startChar": 0,
+        "endLine": 588,
+        "endChar": 46
+      },
+      "revId": "c8bff9d00d31af2af48b18dcda884b3227d62a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
