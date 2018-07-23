@@ -22,6 +22,30 @@
       "revId": "bfe7147853e1ecb936351dbd8c30222cf0d12551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a803701b_00d8b4d5",
+        "filename": "src/ia32/assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-07-23T19:18:35Z",
+      "side": 1,
+      "message": "Nevermind, I see this is the Intel mnemonic for this.",
+      "parentUuid": "6e25c17d_5ceaaf8e",
+      "range": {
+        "startLine": 670,
+        "startChar": 7,
+        "endLine": 670,
+        "endChar": 16
+      },
+      "revId": "bfe7147853e1ecb936351dbd8c30222cf0d12551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
