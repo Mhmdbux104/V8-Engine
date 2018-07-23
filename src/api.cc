@@ -6916,32 +6916,22 @@ Local<String> v8::String::NewExternal(
 
 bool v8::String::MakeExternal(v8::String::ExternalStringResource* resource) {
   i::Handle<i::String> obj = Utils::OpenHandle(this);
-
-  i::Isolate* isolate;
-  if (!i::Isolate::FromWritableHeapObject(*obj, &isolate)) {
-    // RO_SPACE strings cannot be externalized.
-    return false;
-  }
+  i::Isolate* isolate = i::Isolate::Current();
 
   if (obj->IsThinString()) {
     obj = i::Handle<i::String>(i::ThinString::cast(*obj)->actual(), isolate);
   }
 
-  if (i::StringShape(*obj).IsExternal()) {
-    return false;  // Already an external string.
-  }
-  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
-  if (isolate->heap()->IsInGCPostProcessing()) {
+  if (!obj->CanMakeExternal()) {
     return false;
   }
+
   CHECK(resource && resource->data());
 
   bool result = obj->MakeExternal(resource);
   // Assert that if CanMakeExternal(), then externalizing actually succeeds.
-  DCHECK(!Utils::ToLocal(obj)->CanMakeExternal() || result);
-  if (result) {
-    DCHECK(obj->IsExternalString());
-  }
+  DCHECK(!obj->CanMakeExternal() || result);
+  DCHECK(result && obj->IsExternalString());
   return result;
 }
 
@@ -6949,47 +6939,51 @@ bool v8::String::MakeExternal(v8::String::ExternalStringResource* resource) {
 bool v8::String::MakeExternal(
     v8::String::ExternalOneByteStringResource* resource) {
   i::Handle<i::String> obj = Utils::OpenHandle(this);
-
-  i::Isolate* isolate;
-  if (!i::Isolate::FromWritableHeapObject(*obj, &isolate)) {
-    // RO_SPACE strings cannot be externalized.
-    return false;
-  }
+  i::Isolate* isolate = i::Isolate::Current();
 
   if (obj->IsThinString()) {
     obj = i::Handle<i::String>(i::ThinString::cast(*obj)->actual(), isolate);
   }
 
-  if (i::StringShape(*obj).IsExternal()) {
-    return false;  // Already an external string.
-  }
-  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
-  if (isolate->heap()->IsInGCPostProcessing()) {
+  if (!obj->CanMakeExternal()) {
     return false;
   }
+
   CHECK(resource && resource->data());
 
   bool result = obj->MakeExternal(resource);
   // Assert that if CanMakeExternal(), then externalizing actually succeeds.
-  DCHECK(!Utils::ToLocal(obj)->CanMakeExternal() || result);
-  if (result) {
-    DCHECK(obj->IsExternalString());
-  }
+  DCHECK(!obj->CanMakeExternal() || result);
+  DCHECK(result && obj->IsExternalString());
   return result;
 }
 
 
 bool v8::String::CanMakeExternal() {
   i::Handle<i::String> obj = Utils::OpenHandle(this);
-  if (obj->IsExternalString()) return false;
-
   i::Isolate* isolate;
+
+  // RO_SPACE strings cannot be externalized.
   if (!i::Isolate::FromWritableHeapObject(*obj, &isolate)) {
-    // RO_SPACE strings cannot be externalized.
     return false;
   }
+
   // Only old space strings should be externalized.
-  return !i::Heap::InNewSpace(*obj);
+  if (i::Heap::InNewSpace(*obj)) {
+    return false;
+  }
+
+  // Already an external string.
+  if (i::StringShape(*obj).IsExternal()) {
+    return false;
+  }
+
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
+  if (isolate->heap()->IsInGCPostProcessing()) {
+    return false;
+  }
+
+  return true;
 }
 
 
