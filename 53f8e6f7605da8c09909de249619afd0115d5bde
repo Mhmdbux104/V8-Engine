@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3788d47c_a0f44419",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-07-23T16:17:18Z",
+      "side": 1,
+      "message": "Let\u0027s switch to this right away.",
+      "revId": "53f8e6f7605da8c09909de249619afd0115d5bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
