@@ -39,6 +39,8 @@ class SourceFileMap : public ContextualClass<SourceFileMap> {
     return SourceId(static_cast<int>(Get().sources_.size()) - 1);
   }
 
+  static const char* name() { return "SourceFileMap"; }
+
  private:
   std::vector<std::string> sources_;
 };

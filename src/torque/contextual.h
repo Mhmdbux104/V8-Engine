@@ -5,6 +5,7 @@
 #ifndef V8_TORQUE_CONTEXTUAL_H_
 #define V8_TORQUE_CONTEXTUAL_H_
 
+#include <iostream>
 #include <type_traits>
 
 #include "src/base/macros.h"
@@ -59,7 +60,11 @@ class ContextualVariable {
   // Access the most recent active {Scope}. There has to be an active {Scope}
   // for this contextual variable.
   static VarType& Get() {
-    DCHECK_NOT_NULL(top_);
+    if (top_ == nullptr) {
+      std::cerr << "Contextual variable " << Derived::name()
+                << " used without an active scope.\n";
+      UNREACHABLE();
+    }
     return *top_;
   }
 
@@ -71,9 +76,11 @@ template <class Derived, class VarType>
 thread_local VarType* ContextualVariable<Derived, VarType>::top_ = nullptr;
 
 // Usage: DECLARE_CONTEXTUAL_VARIABLE(VarName, VarType)
-#define DECLARE_CONTEXTUAL_VARIABLE(VarName, ...) \
-  struct VarName                                  \
-      : v8::internal::torque::ContextualVariable<VarName, __VA_ARGS__> {};
+#define DECLARE_CONTEXTUAL_VARIABLE(VarName, ...)                        \
+  struct VarName                                                         \
+      : v8::internal::torque::ContextualVariable<VarName, __VA_ARGS__> { \
+    static const char* name() { return #VarName; }                       \
+  };
 
 // By inheriting from {ContextualClass} a class can become a contextual variable
 // of itself, which is very similar to a singleton.

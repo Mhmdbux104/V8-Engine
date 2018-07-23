@@ -20,6 +20,8 @@ class TypeOracle : public ContextualClass<TypeOracle> {
   explicit TypeOracle(Declarations* declarations)
       : declarations_(declarations) {}
 
+  static const char* name() { return "TypeOracle"; }
+
   static const AbstractType* GetAbstractType(
       const Type* parent, std::string name, std::string generated,
       base::Optional<const AbstractType*> non_constexpr_version) {
