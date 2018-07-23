@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cff528dd_835b259e",
+        "filename": "src/async-hooks-wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-07-23T09:05:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9270e4ef_b3e5f208",
+      "range": {
+        "startLine": 235,
+        "startChar": 2,
+        "endLine": 235,
+        "endChar": 27
+      },
+      "revId": "fd72b8fc962d34d6895c4256ce884589fea142b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8fcabbc_44792a6f",
         "filename": "test/mjsunit/regress/regress-crbug-865892.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "fd72b8fc962d34d6895c4256ce884589fea142b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cdce948_e295ca1b",
+        "filename": "test/mjsunit/regress/regress-crbug-865892.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-07-23T09:05:58Z",
+      "side": 1,
+      "message": "Not really. Removing, thanks!",
+      "parentUuid": "f8fcabbc_44792a6f",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 3
+      },
+      "revId": "fd72b8fc962d34d6895c4256ce884589fea142b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
