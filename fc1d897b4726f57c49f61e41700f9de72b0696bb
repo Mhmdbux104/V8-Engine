@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd1cb908_addb9045",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2520,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-23T23:23:38Z",
+      "side": 1,
+      "message": "Either-or implies that this would be inconsistent with the source map? That sounds scary!",
+      "range": {
+        "startLine": 2520,
+        "startChar": 43,
+        "endLine": 2520,
+        "endChar": 45
+      },
+      "revId": "fc1d897b4726f57c49f61e41700f9de72b0696bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ae2b5e1_11c89055",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2521,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-23T23:23:38Z",
+      "side": 1,
+      "message": "What does the property array have to do with inobject unused fields?",
+      "range": {
+        "startLine": 2520,
+        "startChar": 51,
+        "endLine": 2521,
+        "endChar": 25
+      },
+      "revId": "fc1d897b4726f57c49f61e41700f9de72b0696bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d79e1e39_829709fd",
+        "filename": "test/mjsunit/es9/regress/regress-866282.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-23T23:23:38Z",
+      "side": 1,
+      "message": "I would let the test driver take care of passing this flag.",
+      "range": {
+        "startLine": 5,
+        "startChar": 10,
+        "endLine": 5,
+        "endChar": 31
+      },
+      "revId": "fc1d897b4726f57c49f61e41700f9de72b0696bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60a2e50b_bb71c1b6",
+        "filename": "test/mjsunit/es9/regress/regress-866357.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-23T23:23:38Z",
+      "side": 1,
+      "message": "I don\u0027t see any natives used below.",
+      "range": {
+        "startLine": 5,
+        "startChar": 32,
+        "endLine": 5,
+        "endChar": 54
+      },
+      "revId": "fc1d897b4726f57c49f61e41700f9de72b0696bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e924c06_88002c39",
+        "filename": "test/mjsunit/es9/regress/regress-866357.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-23T23:23:38Z",
+      "side": 1,
+      "message": "Why 500? Which case is this trying to reach? If you just want to get to a non-UNINITIALIZED IC state, drop the count to 3. If you want optimization, do 3 runs and then use %OptimizeFunctionOnNextCall. If you want GC, call gc() explicitly.",
+      "range": {
+        "startLine": 13,
+        "startChar": 20,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "fc1d897b4726f57c49f61e41700f9de72b0696bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
