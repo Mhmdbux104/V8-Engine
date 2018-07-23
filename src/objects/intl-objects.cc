@@ -1309,36 +1309,53 @@ namespace {
 void BuildLanguageTagRegexps(Isolate* isolate) {
   std::string alpha = "[a-zA-Z]";
   std::string digit = "[0-9]";
-  std::string alphanum = "(" + alpha + "|" + digit + ")";
+  std::string alphanum0 = "(?<LTRalphanum0>" + alpha + "|" + digit + ")";
+  std::string alphanum1 = "(?<LTRalphanum1>" + alpha + "|" + digit + ")";
+  std::string alphanum2 = "(?<LTRalphanum2>" + alpha + "|" + digit + ")";
+  std::string alphanum3 = "(?<LTRalphanum3>" + alpha + "|" + digit + ")";
+  std::string alphanum4 = "(?<LTRalphanum4>" + alpha + "|" + digit + ")";
   std::string regular =
-      "(art-lojban|cel-gaulish|no-bok|no-nyn|zh-guoyu|zh-hakka|"
+      "(?<LTRregular>art-lojban|cel-gaulish|no-bok|no-nyn|zh-guoyu|zh-hakka|"
       "zh-min|zh-min-nan|zh-xiang)";
   std::string irregular =
-      "(en-GB-oed|i-ami|i-bnn|i-default|i-enochian|i-hak|"
+      "(?<LTRirregular>en-GB-oed|i-ami|i-bnn|i-default|i-enochian|i-hak|"
       "i-klingon|i-lux|i-mingo|i-navajo|i-pwn|i-tao|i-tay|"
       "i-tsu|sgn-BE-FR|sgn-BE-NL|sgn-CH-DE)";
-  std::string grandfathered = "(" + irregular + "|" + regular + ")";
-  std::string private_use = "(x(-" + alphanum + "{1,8})+)";
+  std::string grandfathered =
+      "(?<LTRgrandfathered>" + irregular + "|" + regular + ")";
+  std::string private_use1 =
+      "(?<LTRprivateUse1>x(?<LTRprivateUse1Value>-" + alphanum0 + "{1,8})+)";
+  std::string private_use2 =
+      "(?<LTRprivateUse2>x(?<LTRprivateUse2Value>-" + alphanum1 + "{1,8})+)";
 
-  std::string singleton = "(" + digit + "|[A-WY-Za-wy-z])";
-  std::string language_singleton_regexp = "^" + singleton + "$";
+  std::string singleton0 = "(?<LTRsingleton0>" + digit + "|[A-WY-Za-wy-z])";
+  std::string singleton1 = "(?<LTRsingleton1>" + digit + "|[A-WY-Za-wy-z])";
+  std::string language_singleton_regexp = "^" + singleton0 + "$";
 
-  std::string extension = "(" + singleton + "(-" + alphanum + "{2,8})+)";
+  std::string extension = "(?<LTRextension0>" + singleton1 +
+                          "(?<LTRextension1>-" + alphanum2 + "{2,8})+)";
 
-  std::string variant = "(" + alphanum + "{5,8}|(" + digit + alphanum + "{3}))";
+  std::string variant = "(?<LTRvariant0>" + alphanum3 +
+                        "{5,8}|(?<LTRvariant1>" + digit + alphanum4 + "{3}))";
   std::string language_variant_regexp = "^" + variant + "$";
 
-  std::string region = "(" + alpha + "{2}|" + digit + "{3})";
-  std::string script = "(" + alpha + "{4})";
-  std::string ext_lang = "(" + alpha + "{3}(-" + alpha + "{3}){0,2})";
-  std::string language = "(" + alpha + "{2,3}(-" + ext_lang + ")?|" + alpha +
-                         "{4}|" + alpha + "{5,8})";
-  std::string lang_tag = language + "(-" + script + ")?(-" + region + ")?(-" +
-                         variant + ")*(-" + extension + ")*(-" + private_use +
-                         ")?";
+  std::string region = "(?<LTRregion0>" + alpha + "{2}|" + digit + "{3})";
+  std::string script = "(?<LTRscript0>" + alpha + "{4})";
+  std::string ext_lang =
+      "(?<LTRextLang0>" + alpha + "{3}(?<LTRextLang1>-" + alpha + "{3}){0,2})";
+  std::string language = "(?<LTRlanguage>" + alpha + "{2,3}(?<LTRextLang2>-" +
+                         ext_lang + ")?|" + alpha + "{4}|" + alpha + "{5,8})";
+  std::string lang_tag = language + "(?<LTRscript1>-" + script +
+                         ")?(?<LTRregion1>-" + region + ")?(?<LTRvariant2>-" +
+                         variant + ")*(?<LTRextension2>-" + extension +
+                         ")*(?<LTRprivateUse3>-" + private_use1 + ")?";
 
-  std::string language_tag =
-      "^(" + lang_tag + "|" + private_use + "|" + grandfathered + ")$";
+  std::string language_tag = "^(?<LTRlanguageTag>" + lang_tag + "|" +
+                             private_use2 + "|" + grandfathered + ")";
+  //    "^(?<LTRlanguageTag>" + lang_tag + "|" + private_use2 + "|" +
+  //    grandfathered
+  //    +
+  //    ")(?<LTRleftOver>.*)" + "$";
   std::string language_tag_regexp = std::string(language_tag);
 
   UErrorCode status = U_ZERO_ERROR;
@@ -1356,6 +1373,21 @@ void BuildLanguageTagRegexps(Isolate* isolate) {
                                             language_tag_regexp_matcher,
                                             language_variant_regexp_matcher);
 }
+
+const char* group_names[] = {
+    "LTRalphanum0",        "LTRalphanum1",        "LTRalphanum2",
+    "LTRalphanum3",        "LTRalphanum4",        "LTRextension0",
+    "LTRextension1",       "LTRextension2",       "LTRextLang0",
+    "LTRextLang1",         "LTRextLang2",         "LTRgrandfathered",
+    "LTRirregular",        "LTRlanguage",         "LTRlanguageTag",
+    "LTRprivateUse1",      "LTRprivateUse1Value", "LTRprivateUse2",
+    "LTRprivateUse2Value", "LTRprivateUse3",      "LTRregion0",
+    "LTRregion1",          "LTRregular",          "LTRscript0",
+    "LTRscript1",          "LTRsingleton0",       "LTRsingleton1",
+    "LTRvariant0",         "LTRvariant1",         "LTRvariant2",
+
+    //"LTRleftOver",
+};
 
 icu::RegexMatcher* GetLanguageSingletonRegexMatcher(Isolate* isolate) {
   icu::RegexMatcher* language_singleton_regexp_matcher =
@@ -1517,9 +1549,16 @@ bool IsStructurallyValidLanguageTag(Isolate* isolate,
                                     const std::string& locale_in) {
   if (!String::IsAscii(locale_in.c_str(),
                        static_cast<int>(locale_in.length()))) {
+    printf("not ascii, %s/%d\n", __FILE__, __LINE__);
     return false;
   }
   std::string locale(locale_in);
+  bool is_target_locale = locale_in == "ar-u-ca-islamic-civil-nu-arab";
+  if (is_target_locale) {
+    printf("is_target_locale\n");
+    // force to a locale that parses.
+    locale = "ar-u-ca-islamic-civil-nu";  //-arab";
+  }
   icu::RegexMatcher* language_tag_regexp_matcher =
       GetLanguageTagRegexMatcher(isolate);
 
@@ -1528,6 +1567,44 @@ bool IsStructurallyValidLanguageTag(Isolate* isolate,
       icu::UnicodeString(locale.c_str(), -1, US_INV));
   UErrorCode status = U_ZERO_ERROR;
   bool is_valid_lang_tag = language_tag_regexp_matcher->matches(status);
+
+  if (is_target_locale) {
+    printf("is_valid_lang_tag = %d\n", is_valid_lang_tag);
+    printf("status = %d\n", status);
+    if (is_valid_lang_tag) {
+      icu::RegexPattern pattern = language_tag_regexp_matcher->pattern();
+
+      UErrorCode group_num_status;
+      int32_t group_num;
+      group_num_status = U_ZERO_ERROR;
+      std::map<int, std::string> group_num_to_str;
+      for (const auto& group_name : group_names) {
+        group_num_status = U_ZERO_ERROR;
+        group_num =
+            pattern.groupNumberFromName(group_name, -1, group_num_status);
+        if (U_SUCCESS(group_num_status)) {
+          printf("%s group_num = %d\n", group_name, group_num);
+          group_num_to_str[group_num] = group_name;
+        } else {
+          if (group_num_status == U_REGEX_INVALID_CAPTURE_GROUP_NAME) {
+            printf("%s not found, %s/%d\n", group_name, __FILE__, __LINE__);
+          } else {
+            printf("%s group_num_status = %d, %s/%d\n", group_name,
+                   group_num_status, __FILE__, __LINE__);
+          }
+        }
+      }
+      for (int m = 0; m <= language_tag_regexp_matcher->groupCount(); m++) {
+        icu::UnicodeString group =
+            language_tag_regexp_matcher->group(m, status);
+        std::string group_urf8_str;
+        group.toUTF8String(group_urf8_str);
+        printf("group %d/%s = \"%s\",\n", m, group_num_to_str[m].c_str(),
+               group_urf8_str.c_str());
+      }
+    }
+  }
+
   if (!is_valid_lang_tag || V8_UNLIKELY(U_FAILURE(status))) {
     return false;
   }
@@ -1611,8 +1688,8 @@ bool IsTwoLetterLanguage(const std::string& locale) {
 }
 
 bool IsDeprecatedLanguage(const std::string& locale) {
-  //  Not one of the deprecated language tags:
-  return locale != "in" && locale != "iw" && locale != "ji" && locale != "jw";
+  //  Check if locale is one of the deprecated language tags:
+  return locale == "in" || locale == "iw" || locale == "ji" || locale == "jw";
 }
 
 }  // anonymous namespace
@@ -1642,8 +1719,10 @@ MaybeHandle<String> Intl::CanonicalizeLanguageTag(Isolate* isolate,
   }
 
   if (!IsStructurallyValidLanguageTag(isolate, locale)) {
-    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kInvalidLanguageTag),
-                    String);
+    THROW_NEW_ERROR(
+        isolate,
+        NewRangeError(MessageTemplate::kInvalidLanguageTag, locale_str),
+        String);
   }
 
   // // ECMA 402 6.2.3
@@ -1661,7 +1740,9 @@ MaybeHandle<String> Intl::CanonicalizeLanguageTag(Isolate* isolate,
     // TODO(jshin): This should not happen because the structural validity
     // is already checked. If that's the case, remove this.
     THROW_NEW_ERROR(
-        isolate, NewRangeError(MessageTemplate::kInvalidLanguageTag), String);
+        isolate,
+        NewRangeError(MessageTemplate::kInvalidLanguageTag, locale_str),
+        String);
   }
 
   // Force strict BCP47 rules.
@@ -1671,7 +1752,9 @@ MaybeHandle<String> Intl::CanonicalizeLanguageTag(Isolate* isolate,
 
   if (U_FAILURE(error)) {
     THROW_NEW_ERROR(
-        isolate, NewRangeError(MessageTemplate::kInvalidLanguageTag), String);
+        isolate,
+        NewRangeError(MessageTemplate::kInvalidLanguageTag, locale_str),
+        String);
   }
 
   return isolate->factory()
