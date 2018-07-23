@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5ca36b43_7a6ac0aa",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-23T19:27:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c07450c4_c669e23c",
+      "revId": "26dc41927564d341e9cc20ba87698c536b4c0a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ac16598_d2fdf60f",
         "filename": "src/objects/js-list-format.cc",
         "patchSetId": 29
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "dda9e3a7_5059fc63",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-23T19:27:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f04b2d2d_bfb6962c",
+      "revId": "26dc41927564d341e9cc20ba87698c536b4c0a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4d60495_c1f9e4b4",
         "filename": "src/objects/js-list-format.cc",
         "patchSetId": 29
@@ -68,6 +104,24 @@
       "revId": "26dc41927564d341e9cc20ba87698c536b4c0a74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dbff11e_b0df753e",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-23T19:27:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4d60495_c1f9e4b4",
+      "revId": "26dc41927564d341e9cc20ba87698c536b4c0a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -100,6 +154,24 @@
       "side": 1,
       "message": "Unless I\u0027m missing something I don\u0027t understand how other values will fall of the end here. Only if we switch to using \u0027default:case\u0027 will the values fall of the end. In the existing implementation, the compiler will complain if we miss any values.",
       "parentUuid": "baa7f145_bd66ceb0",
+      "revId": "26dc41927564d341e9cc20ba87698c536b4c0a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16243554_84497f15",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-23T19:27:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "51f2929c_05a2e41b",
       "revId": "26dc41927564d341e9cc20ba87698c536b4c0a74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
