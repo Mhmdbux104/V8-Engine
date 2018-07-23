@@ -2628,6 +2628,16 @@ void BytecodeGenerator::BuildThrowIfHole(Variable* variable) {
   }
 }
 
+bool BytecodeGenerator::is_one_shot() const {
+  if (FLAG_disable_one_shot_optimization) return false;
+
+  // No need to allocate feedback slot for top level code
+  // that is outside the loops and IFFEs
+  bool top_level = info()->literal()->is_top_level();
+  bool is_iffe = info()->literal()->is_an_iife();
+  return (top_level || is_iffe) && (loop_depth_ == 0);
+}
+
 void BytecodeGenerator::BuildHoleCheckForVariableAssignment(Variable* variable,
                                                             Token::Value op) {
   if (variable->is_this() && variable->mode() == VariableMode::kConst &&
@@ -2751,6 +2761,17 @@ void BytecodeGenerator::BuildVariableAssignment(
   }
 }
 
+void BytecodeGenerator::BuildLoadNamedPropertyOneShot(
+    Register object, const AstRawString* name) {
+  RegisterList args = register_allocator()->NewRegisterList(2);
+  size_t name_index = builder()->GetConstantPoolEntry(name);
+  builder()
+      ->MoveRegister(object, args[0])
+      .LoadConstantPoolEntry(name_index)
+      .StoreAccumulatorInRegister(args[1])
+      .CallRuntime(Runtime::kGetProperty, args);
+}
+
 void BytecodeGenerator::VisitAssignment(Assignment* expr) {
   DCHECK(expr->target()->IsValidReferenceExpression() ||
          (expr->op() == Token::INIT && expr->target()->IsVariableProxy() &&
@@ -2812,8 +2833,12 @@ void BytecodeGenerator::VisitAssignment(Assignment* expr) {
         break;
       }
       case NAMED_PROPERTY: {
-        FeedbackSlot slot = GetCachedLoadICSlot(property->obj(), name);
-        builder()->LoadNamedProperty(object, name, feedback_index(slot));
+        if (is_one_shot()) {
+          BuildLoadNamedPropertyOneShot(object, name);
+        } else {
+          FeedbackSlot slot = GetCachedLoadICSlot(property->obj(), name);
+          builder()->LoadNamedProperty(object, name, feedback_index(slot));
+        }
         break;
       }
       case KEYED_PROPERTY: {
@@ -2863,14 +2888,28 @@ void BytecodeGenerator::VisitAssignment(Assignment* expr) {
       break;
     }
     case NAMED_PROPERTY: {
-      FeedbackSlot slot = GetCachedStoreICSlot(property->obj(), name);
       Register value;
       if (!execution_result()->IsEffect()) {
         value = register_allocator()->NewRegister();
         builder()->StoreAccumulatorInRegister(value);
       }
-      builder()->StoreNamedProperty(object, name, feedback_index(slot),
-                                    language_mode());
+      if (is_one_shot()) {
+        RegisterList args = register_allocator()->NewRegisterList(4);
+        size_t name_index = builder()->GetConstantPoolEntry(name);
+        builder()
+            ->MoveRegister(object, args[0])
+            .StoreAccumulatorInRegister(args[2])
+            .LoadConstantPoolEntry(name_index)
+            .StoreAccumulatorInRegister(args[1])
+            .LoadLiteral(Smi::FromEnum(language_mode()))
+            .StoreAccumulatorInRegister(args[3])
+            .CallRuntime(Runtime::kSetProperty, args);
+      } else {
+        FeedbackSlot slot = GetCachedStoreICSlot(property->obj(), name);
+        builder()->StoreNamedProperty(object, name, feedback_index(slot),
+                                      language_mode());
+      }
+
       if (!execution_result()->IsEffect()) {
         builder()->LoadAccumulatorWithRegister(value);
       }
@@ -3339,11 +3378,15 @@ void BytecodeGenerator::VisitPropertyLoad(Register obj, Property* property) {
       UNREACHABLE();
     case NAMED_PROPERTY: {
       builder()->SetExpressionPosition(property);
-      builder()->LoadNamedProperty(
-          obj, property->key()->AsLiteral()->AsRawPropertyName(),
-          feedback_index(GetCachedLoadICSlot(
-              property->obj(),
-              property->key()->AsLiteral()->AsRawPropertyName())));
+      const AstRawString* name =
+          property->key()->AsLiteral()->AsRawPropertyName();
+      if (is_one_shot()) {
+        BuildLoadNamedPropertyOneShot(obj, name);
+      } else {
+        builder()->LoadNamedProperty(
+            obj, name,
+            feedback_index(GetCachedLoadICSlot(property->obj(), name)));
+      }
       break;
     }
     case KEYED_PROPERTY: {
