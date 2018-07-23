@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b7eddfe_10d43dec",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-07-23T13:24:08Z",
+      "side": 1,
+      "message": "We could do it like this:\n\nWhen serializing off heap trampolines, remember the reloc info object on the StartupSerializer. When serializing a ByteArray that is the same as the reloc info object, serialize the empty bytecode array instead.",
+      "range": {
+        "startLine": 260,
+        "startChar": 20,
+        "endLine": 261,
+        "endChar": 62
+      },
+      "revId": "0072e962b114f19c4bd0056ee45dcb7fa3286a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
