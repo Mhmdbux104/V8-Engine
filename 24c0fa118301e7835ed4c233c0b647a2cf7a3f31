@@ -2,6 +2,213 @@
   "comments": [
     {
       "key": {
+        "uuid": "0afd4296_9632c2c4",
+        "filename": "src/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5933,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-23T22:09:49Z",
+      "side": 1,
+      "message": "I believe we\u0027re trying to get away from Isolate::Current(). Can you get the isolate from the string?",
+      "range": {
+        "startLine": 5933,
+        "startChar": 31,
+        "endLine": 5933,
+        "endChar": 52
+      },
+      "revId": "24c0fa118301e7835ed4c233c0b647a2cf7a3f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd4b12aa_94295991",
+        "filename": "src/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5954,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-23T22:09:49Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 5954,
+        "startChar": 31,
+        "endLine": 5954,
+        "endChar": 52
+      },
+      "revId": "24c0fa118301e7835ed4c233c0b647a2cf7a3f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7544c88a_177923b2",
+        "filename": "src/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6931,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-23T22:09:49Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 6931,
+        "startChar": 24,
+        "endLine": 6931,
+        "endChar": 45
+      },
+      "revId": "24c0fa118301e7835ed4c233c0b647a2cf7a3f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46712643_d74a32c6",
+        "filename": "src/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6944,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-23T22:09:49Z",
+      "side": 1,
+      "message": "outdated",
+      "range": {
+        "startLine": 6944,
+        "startChar": 20,
+        "endLine": 6944,
+        "endChar": 35
+      },
+      "revId": "24c0fa118301e7835ed4c233c0b647a2cf7a3f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a743508_0b368c41",
+        "filename": "src/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6945,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-23T22:09:49Z",
+      "side": 1,
+      "message": "This DCHECK is useless now, if !obj-\u003eSupportsExternalization then you\u0027ve bailed out above already.",
+      "range": {
+        "startLine": 6945,
+        "startChar": 2,
+        "endLine": 6945,
+        "endChar": 52
+      },
+      "revId": "24c0fa118301e7835ed4c233c0b647a2cf7a3f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "139fd1c9_afa88437",
+        "filename": "src/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6946,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-23T22:09:49Z",
+      "side": 1,
+      "message": "splitting this up makes diagnosing failures easier:\n\n  DCHECK(result);\n  DCHECK(obj-\u003eIsExternalString());",
+      "range": {
+        "startLine": 6946,
+        "startChar": 2,
+        "endLine": 6946,
+        "endChar": 44
+      },
+      "revId": "24c0fa118301e7835ed4c233c0b647a2cf7a3f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b416d95e_7e2442a1",
+        "filename": "src/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6974,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-23T22:09:49Z",
+      "side": 1,
+      "message": "Shouldn\u0027t something in here do the ThinString unwrapping? Some embedders, notably Blink, follow the pattern:\n\n  if (string-\u003eCanMakeExternal()) {\n    bool result \u003d string-\u003eMakeExternal(...);\n  }\n\nSo they\u0027d be missing out on the newly added ThinString support.\n(See: https://cs.chromium.org/chromium/src/third_party/blink/renderer/platform/bindings/string_resource.cc?sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d110 )",
+      "range": {
+        "startLine": 6974,
+        "startChar": 17,
+        "endLine": 6974,
+        "endChar": 32
+      },
+      "revId": "24c0fa118301e7835ed4c233c0b647a2cf7a3f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "113696e6_8cb43301",
+        "filename": "src/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6986,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-23T22:09:49Z",
+      "side": 1,
+      "message": "just:\n\n  return !i::Heap::InNewSpace(*obj);",
+      "range": {
+        "startLine": 6982,
+        "startChar": 2,
+        "endLine": 6986,
+        "endChar": 14
+      },
+      "revId": "24c0fa118301e7835ed4c233c0b647a2cf7a3f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33d1a25a_c0d03c9f",
+        "filename": "src/extensions/externalize-string-extension.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-23T22:09:49Z",
+      "side": 1,
+      "message": "this is now misleading, as there are other failure reasons in SupportsExternalization().",
+      "range": {
+        "startLine": 92,
+        "startChar": 32,
+        "endLine": 92,
+        "endChar": 78
+      },
+      "revId": "24c0fa118301e7835ed4c233c0b647a2cf7a3f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18d0f3e3_f0bb0b35",
         "filename": "src/objects.cc",
         "patchSetId": 8
