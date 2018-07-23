@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00f4cccf_55c7dd47",
+        "filename": "src/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6870,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-23T19:54:49Z",
+      "side": 0,
+      "message": "Why is this removed?",
+      "range": {
+        "startLine": 6870,
+        "startChar": 1,
+        "endLine": 6870,
+        "endChar": 43
+      },
+      "revId": "2d0a7649e1ad8aa4bf65b20587c7400ba2bf6e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a7dfe40_c2c229e7",
+        "filename": "src/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6899,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-23T19:54:49Z",
+      "side": 0,
+      "message": "ditto",
+      "range": {
+        "startLine": 6899,
+        "startChar": 2,
+        "endLine": 6899,
+        "endChar": 43
+      },
+      "revId": "2d0a7649e1ad8aa4bf65b20587c7400ba2bf6e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

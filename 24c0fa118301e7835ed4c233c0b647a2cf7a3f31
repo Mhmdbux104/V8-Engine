@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18d0f3e3_f0bb0b35",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2656,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-07-23T19:54:49Z",
+      "side": 1,
+      "message": "DCHECK(this-\u003eSupportExternalization());",
+      "range": {
+        "startLine": 2656,
+        "startChar": 2,
+        "endLine": 2656,
+        "endChar": 36
+      },
+      "revId": "24c0fa118301e7835ed4c233c0b647a2cf7a3f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
