@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97504710_c5cee349",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-23T23:24:26Z",
+      "side": 1,
+      "message": "Can you just add a comment that a temp cannot be passed to reset() because it does not copy the input string?  \n\nThanks.",
+      "range": {
+        "startLine": 1527,
+        "startChar": 2,
+        "endLine": 1528,
+        "endChar": 49
+      },
+      "revId": "d08371de93faaa2ba3a52359cab53de80adb2499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
