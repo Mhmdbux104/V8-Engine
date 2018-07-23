@@ -3431,29 +3431,25 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
   {  // -- P r o x y
     CreateJSProxyMaps();
 
-    // Proxy function map has prototype slot for storing initial map but does
-    // not have a prototype property.
+    // Proxy functions are constructable but do not have a .prototype. Since we
+    // everywhere assume that constructable functions with instance prototypes
+    // have the regular .prototype accessor, we mark the function as not having
+    // an instance prototype.
     Handle<Map> proxy_function_map = Map::Copy(
         isolate_, isolate_->strict_function_without_prototype_map(), "Proxy");
-    // Re-set the unused property fields after changing the instance size.
-    // TODO(ulan): Do not change instance size after map creation.
-    int unused_property_fields = proxy_function_map->UnusedPropertyFields();
-    proxy_function_map->set_instance_size(JSFunction::kSizeWithPrototype);
-    // The prototype slot shifts the in-object properties area by one slot.
-    proxy_function_map->SetInObjectPropertiesStartInWords(
-        proxy_function_map->GetInObjectPropertiesStartInWords() + 1);
-    proxy_function_map->set_has_prototype_slot(true);
     proxy_function_map->set_is_constructor(true);
-    proxy_function_map->SetInObjectUnusedPropertyFields(unused_property_fields);
+
+    // Proxy.prototype does not exist, but Proxy is a constructor. By marking
+    // the function as not having an instance prototype we make e.g., instanceof
+    // go to the slow path, dynamically loading .prototype.
+    proxy_function_map->set_has_non_instance_prototype(true);
+    proxy_function_map->SetConstructor(*factory->undefined_value());
 
     Handle<String> name = factory->Proxy_string();
 
     NewFunctionArgs args = NewFunctionArgs::ForBuiltin(
         name, proxy_function_map, Builtins::kProxyConstructor);
     Handle<JSFunction> proxy_function = factory->NewFunction(args);
-
-    JSFunction::SetInitialMap(proxy_function, isolate_->proxy_map(),
-                              factory->null_value());
 
     proxy_function->shared()->set_internal_formal_parameter_count(2);
     proxy_function->shared()->set_length(2);
