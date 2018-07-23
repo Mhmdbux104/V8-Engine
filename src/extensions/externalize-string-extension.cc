@@ -84,8 +84,9 @@ void ExternalizeStringExtension::Externalize(
     }
   }
   bool result = false;
-  Handle<String> string = Utils::OpenHandle(*args[0].As<v8::String>());
-  if (string->IsExternalString()) {
+  v8::String* v8_string = *args[0].As<v8::String>();
+  Handle<String> string = Utils::OpenHandle(v8_string);
+  if (!string->CanMakeExternal()) {
     args.GetIsolate()->ThrowException(
         v8::String::NewFromUtf8(args.GetIsolate(),
                                 "externalizeString() can't externalize twice.",
@@ -97,14 +98,14 @@ void ExternalizeStringExtension::Externalize(
     String::WriteToFlat(*string, data, 0, string->length());
     SimpleOneByteStringResource* resource = new SimpleOneByteStringResource(
         reinterpret_cast<char*>(data), string->length());
-    result = string->MakeExternal(resource);
+    result = v8_string->MakeExternal(resource);
     if (!result) delete resource;
   } else {
     uc16* data = new uc16[string->length()];
     String::WriteToFlat(*string, data, 0, string->length());
     SimpleTwoByteStringResource* resource = new SimpleTwoByteStringResource(
         data, string->length());
-    result = string->MakeExternal(resource);
+    result = v8_string->MakeExternal(resource);
     if (!result) delete resource;
   }
   if (!result) {
