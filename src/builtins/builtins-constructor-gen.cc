@@ -730,6 +730,12 @@ TF_BUILTIN(NumberConstructor, ConstructorBuiltinsAssembler) {
   }
 }
 
+TF_BUILTIN(NumberConstructorLazyDeoptContinuation,
+           ConstructorBuiltinsAssembler) {
+  Node* value = Parameter(Descriptor::kResult);
+  Return(value);
+}
+
 // https://tc39.github.io/ecma262/#sec-string-constructor
 TF_BUILTIN(StringConstructor, ConstructorBuiltinsAssembler) {
   Node* context = Parameter(Descriptor::kContext);
