@@ -7,8 +7,7 @@
 
 #include "src/objects/maybe-object.h"
 
-#include "include/v8.h"
-#include "src/globals.h"
+//#include "src/objects-inl.h"
 
 namespace v8 {
 namespace internal {
