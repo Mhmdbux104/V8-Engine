@@ -70,6 +70,24 @@
       "revId": "bb5de1b719682ffce373705b154b9691fd152406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e2ded9f_422a789d",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-24T11:28:58Z",
+      "side": 0,
+      "message": "Ah, thanks, lgtm.",
+      "parentUuid": "f1d92e15_630e3fcd",
+      "revId": "bb5de1b719682ffce373705b154b9691fd152406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
