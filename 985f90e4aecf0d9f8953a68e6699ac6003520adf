@@ -22,6 +22,30 @@
       "revId": "985f90e4aecf0d9f8953a68e6699ac6003520adf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf40c933_d8a835b0",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-24T07:40:53Z",
+      "side": 1,
+      "message": "I think the constructor I use is already equivalent, see https://en.cppreference.com/w/cpp/container/vector/vector. 3) default-inserts elements, which includes default initialization.\n\nmemset isn\u0027t strictly needed, I just like the very explicit zeroing. I can remove it if you want.",
+      "parentUuid": "715e82ac_833bdf1e",
+      "range": {
+        "startLine": 381,
+        "startChar": 2,
+        "endLine": 382,
+        "endChar": 50
+      },
+      "revId": "985f90e4aecf0d9f8953a68e6699ac6003520adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
