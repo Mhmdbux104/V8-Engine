@@ -492,6 +492,11 @@ class Heap {
   // by pointer size.
   static inline void CopyBlock(Address dst, Address src, int byte_size);
 
+  static void GenerationalBarrierSlow(HeapObject* object, Address slot,
+                                      HeapObject* value);
+  static void MarkingBarrierSlow(HeapObject* object, Address slot,
+                                 HeapObject* value);
+
   // Notifies the heap that is ok to start marking or other activities that
   // should not happen during deserialization.
   void NotifyDeserializationComplete();
