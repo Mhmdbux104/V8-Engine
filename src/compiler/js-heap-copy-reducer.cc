@@ -15,6 +15,7 @@ JSHeapCopyReducer::JSHeapCopyReducer(JSHeapBroker* broker) : broker_(broker) {}
 JSHeapBroker* JSHeapCopyReducer::broker() { return broker_; }
 
 Reduction JSHeapCopyReducer::Reduce(Node* node) {
+  broker()->StartSerializing();
   switch (node->opcode()) {
     case IrOpcode::kHeapConstant: {
       // Call the constructor to make sure the broker copies the data.
@@ -24,6 +25,7 @@ Reduction JSHeapCopyReducer::Reduce(Node* node) {
     default:
       break;
   }
+  broker()->EndSerializing();
   return NoChange();
 }
 

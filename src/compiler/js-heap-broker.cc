@@ -13,14 +13,14 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
-// TODO(neis): When do we need NON_EXPORTED_BASE?
 class ObjectData : public ZoneObject {
  public:
-  ObjectData(JSHeapBroker* broker_, Handle<Object> object_)
-      : broker(broker_), object(object_) {}
+  static ObjectData* Serialize(JSHeapBroker* broker, Handle<Object> object);
 
-  JSHeapBroker* broker;
-  Handle<Object> object;
+  ObjectData(JSHeapBroker* broker_, Handle<Object> object_, bool is_smi_)
+      : broker(broker_), object(object_), is_smi(is_smi_) {
+    broker->AddData(object, this);
+  }
 
 #define DEFINE_IS(Name)                              \
   bool Is##Name() const {                            \
@@ -28,9 +28,35 @@ class ObjectData : public ZoneObject {
     return object->Is##Name();                       \
   }
   HEAP_BROKER_NORMAL_OBJECT_LIST(DEFINE_IS)
-  DEFINE_IS(Smi)
 #undef DEFINE_IS
+
+  JSHeapBroker* broker;
+  Handle<Object> object;
+
+  bool const is_smi;
 };
+
+class HeapObjectData : public ObjectData {
+ public:
+  static HeapObjectData* Serialize(JSHeapBroker* broker,
+                                   Handle<HeapObject> object) {
+    CHECK_EQ(broker->mode(), JSHeapBroker::kSerializing);
+    // TODO(neis): Implement serialization and delete constructor.
+    return new (broker->zone()) HeapObjectData(broker, object);
+  }
+
+  HeapObjectData(JSHeapBroker* broker_, Handle<HeapObject> object_)
+      : ObjectData(broker_, object_, false) {
+    CHECK_EQ(broker->mode(), JSHeapBroker::kSerializing);
+  }
+};
+
+ObjectData* ObjectData::Serialize(JSHeapBroker* broker, Handle<Object> object) {
+  CHECK_EQ(broker->mode(), JSHeapBroker::kSerializing);
+  return object->IsSmi() ? new (broker->zone()) ObjectData(broker, object, true)
+                         : HeapObjectData::Serialize(
+                               broker, Handle<HeapObject>::cast(object));
+}
 
 MapRef HeapObjectRef::map() const {
   AllowHandleAllocation handle_allocation;
@@ -48,8 +74,6 @@ double MutableHeapNumberRef::value() const {
   AllowHandleDereference allow_handle_dereference;
   return object<MutableHeapNumber>()->value();
 }
-
-int ObjectRef::AsSmi() const { return object<Smi>()->value(); }
 
 bool ObjectRef::equals(const ObjectRef& other) const {
   DCHECK_EQ(data_ == other.data_, data_->object.equals(other.data_->object));
@@ -111,6 +135,14 @@ HeapObjectType JSHeapBroker::HeapObjectTypeFromMap(Map* map) const {
   return HeapObjectType(map->instance_type(), flags, oddball_type);
 }
 
+ObjectData* JSHeapBroker::GetData(Handle<Object> object) const {
+  auto it = refs_.find(object.address());
+  return it != refs_.end() ? it->second : nullptr;
+}
+void JSHeapBroker::AddData(Handle<Object> object, ObjectData* data) {
+  CHECK(refs_.insert({object.address(), data}).second);
+}
+
 #define DEFINE_IS_AND_AS(Name)                                    \
   bool ObjectRef::Is##Name() const { return data()->Is##Name(); } \
   Name##Ref ObjectRef::As##Name() const {                         \
@@ -120,7 +152,12 @@ HeapObjectType JSHeapBroker::HeapObjectTypeFromMap(Map* map) const {
 HEAP_BROKER_NORMAL_OBJECT_LIST(DEFINE_IS_AND_AS)
 #undef DEFINE_IS_AND_AS
 
-bool ObjectRef::IsSmi() const { return data()->IsSmi(); }
+bool ObjectRef::IsSmi() const { return data()->is_smi; }
+
+int ObjectRef::AsSmi() const {
+  // Handle-dereference is always allowed for Handle<Smi>.
+  return object<Smi>()->value();
+}
 
 FieldTypeRef ObjectRef::AsFieldType() const {
   return FieldTypeRef(broker(), object<Object>());
@@ -128,8 +165,6 @@ FieldTypeRef ObjectRef::AsFieldType() const {
 
 HeapObjectType HeapObjectRef::type() const {
   AllowHandleDereference allow_handle_dereference;
-  // TODO(neis): When this gets called via OptimizingCompileDispatcher ->
-  // LoadElimination -> TypeNarrowingReducer, we don't have a HandleScope. Why?
   return broker()->HeapObjectTypeFromMap(object<HeapObject>()->map());
 }
 
@@ -899,16 +934,17 @@ PropertyDetails PropertyCellRef::property_details() const {
   return object<PropertyCell>()->property_details();
 }
 
-ObjectRef::ObjectRef(JSHeapBroker* broker, Handle<Object> object)
-    : data_(nullptr) {
-  DisallowHeapAccess no_heap_access;
-  // TODO(neis): After serialization pass, only read from the hash table.
-  auto x = broker->refs_.insert({object.address(), nullptr});
-  bool const inserted = x.second;
-  if (inserted) {
-    x.first->second = new (broker->zone_) ObjectData(broker, object);
+ObjectRef::ObjectRef(JSHeapBroker* broker, Handle<Object> object) {
+  data_ = broker->GetData(object);
+  if (data_ == nullptr) {
+    AllowHandleDereference handle_dereference;
+    if (broker->mode_ == JSHeapBroker::kDisabled) {
+      data_ = new (broker->zone()) ObjectData(broker, object, object->IsSmi());
+    } else {
+      CHECK_EQ(broker->mode_, JSHeapBroker::kSerializing);
+      data_ = ObjectData::Serialize(broker, object);
+    }
   }
-  data_ = x.first->second;
   CHECK_NOT_NULL(data_);
 }
 
