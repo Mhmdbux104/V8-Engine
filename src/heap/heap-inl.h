@@ -14,6 +14,9 @@
 #include "src/base/platform/platform.h"
 #include "src/counters-inl.h"
 #include "src/feedback-vector.h"
+// The following header includes the write barrier essentials that can also be
+// used stand-alone without including heap-inl.h.
+#include "src/heap/heap-write-barrier-inl.h"
 // TODO(mstarzinger): There are 3 more includes to remove in order to no longer
 // leak heap internals to users of this interface!
 #include "src/heap/incremental-marking-inl.h"
