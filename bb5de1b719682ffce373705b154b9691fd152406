@@ -16,6 +16,24 @@
       "revId": "bb5de1b719682ffce373705b154b9691fd152406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "727b4ffe_f6ff5fbf",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-24T10:48:08Z",
+      "side": 0,
+      "message": "locale is a structurally correct bcp47 tag here, it can\u0027t be an empty string. We perform validation before we reach this point.",
+      "parentUuid": "d5b75653_f21b8cf7",
+      "revId": "bb5de1b719682ffce373705b154b9691fd152406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
