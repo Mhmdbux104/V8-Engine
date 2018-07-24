@@ -14,8 +14,9 @@
 #include "src/base/platform/platform.h"
 #include "src/counters-inl.h"
 #include "src/feedback-vector.h"
-// TODO(mstarzinger): There are 3 more includes to remove in order to no longer
+// TODO(mstarzinger): There are 4 more includes to remove in order to no longer
 // leak heap internals to users of this interface!
+#include "src/heap/heap-write-barrier-inl.h"
 #include "src/heap/incremental-marking-inl.h"
 #include "src/heap/spaces-inl.h"
 #include "src/heap/store-buffer.h"
