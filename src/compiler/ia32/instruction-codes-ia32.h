@@ -350,7 +350,27 @@ namespace compiler {
   V(IA32S1x8AnyTrue)               \
   V(IA32S1x8AllTrue)               \
   V(IA32S1x16AnyTrue)              \
-  V(IA32S1x16AllTrue)
+  V(IA32S1x16AllTrue)              \
+  V(IA32Word64AtomicAddUint8)      \
+  V(IA32Word64AtomicAddUint16)     \
+  V(IA32Word64AtomicAddUint32)     \
+  V(IA32Word64AtomicAddUint64)     \
+  V(IA32Word64AtomicSubUint8)      \
+  V(IA32Word64AtomicSubUint16)     \
+  V(IA32Word64AtomicSubUint32)     \
+  V(IA32Word64AtomicSubUint64)     \
+  V(IA32Word64AtomicAndUint8)      \
+  V(IA32Word64AtomicAndUint16)     \
+  V(IA32Word64AtomicAndUint32)     \
+  V(IA32Word64AtomicAndUint64)     \
+  V(IA32Word64AtomicOrUint8)       \
+  V(IA32Word64AtomicOrUint16)      \
+  V(IA32Word64AtomicOrUint32)      \
+  V(IA32Word64AtomicOrUint64)      \
+  V(IA32Word64AtomicXorUint8)      \
+  V(IA32Word64AtomicXorUint16)     \
+  V(IA32Word64AtomicXorUint32)     \
+  V(IA32Word64AtomicXorUint64)
 
 // Addressing modes represent the "shape" of inputs to an instruction.
 // Many instructions support multiple addressing modes. Addressing modes

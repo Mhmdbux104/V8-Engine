@@ -721,6 +721,7 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
   bool instruction_selection_failed() { return instruction_selection_failed_; }
 
   void MarkPairProjectionsAsWord32(Node* node);
+  void UseProjectionsForAtomicOps(Node* node);
   bool IsSourcePositionUsed(Node* node);
   void VisitWord32AtomicBinaryOperation(Node* node, ArchOpcode int8_op,
                                         ArchOpcode uint8_op,
