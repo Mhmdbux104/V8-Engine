@@ -54,6 +54,7 @@ AUTO_EXCLUDE = [
   'src/field-type.h',
   'src/handles.h',
   'src/handles-inl.h',
+  'src/heap/heap-write-barrier-inl.h',
   'src/heap/incremental-marking.h',
   'src/heap/incremental-marking-inl.h',
   'src/heap/local-allocator.h',
