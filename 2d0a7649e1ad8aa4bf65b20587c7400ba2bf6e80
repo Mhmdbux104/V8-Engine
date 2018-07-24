@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6428d7e7_db61289d",
+        "filename": "src/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6870,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-07-24T08:00:03Z",
+      "side": 0,
+      "message": "My mistake trying to understand the goal os this line. I re-installed in both api.cc MakeExternal, before calling the internal (objects.cc) MakeExternal. Correct?",
+      "parentUuid": "00f4cccf_55c7dd47",
+      "range": {
+        "startLine": 6870,
+        "startChar": 1,
+        "endLine": 6870,
+        "endChar": 43
+      },
+      "revId": "2d0a7649e1ad8aa4bf65b20587c7400ba2bf6e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a7dfe40_c2c229e7",
         "filename": "src/api.cc",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "2d0a7649e1ad8aa4bf65b20587c7400ba2bf6e80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "772b2491_bb5783db",
+        "filename": "src/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6899,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-07-24T08:00:03Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "7a7dfe40_c2c229e7",
+      "range": {
+        "startLine": 6899,
+        "startChar": 2,
+        "endLine": 6899,
+        "endChar": 43
+      },
+      "revId": "2d0a7649e1ad8aa4bf65b20587c7400ba2bf6e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
