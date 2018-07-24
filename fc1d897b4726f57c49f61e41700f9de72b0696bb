@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "69159e02_46783184",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2520,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-24T00:44:43Z",
+      "side": 1,
+      "message": "I figured this was similar to allocating a DescriptorArray with 0 slack, regardless of the source object\u0027s slack, isn\u0027t it?\n\nDo you have an idea how to make the comment clearer?",
+      "parentUuid": "fd1cb908_addb9045",
+      "range": {
+        "startLine": 2520,
+        "startChar": 43,
+        "endLine": 2520,
+        "endChar": 45
+      },
+      "revId": "fc1d897b4726f57c49f61e41700f9de72b0696bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ae2b5e1_11c89055",
         "filename": "src/ic/ic.cc",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-07-23T23:23:38Z",
       "side": 1,
       "message": "What does the property array have to do with inobject unused fields?",
+      "range": {
+        "startLine": 2520,
+        "startChar": 51,
+        "endLine": 2521,
+        "endChar": 25
+      },
+      "revId": "fc1d897b4726f57c49f61e41700f9de72b0696bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b45e623e_3142fc59",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2521,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-24T00:44:43Z",
+      "side": 1,
+      "message": "used_or_unused_instance_size claims to encode out-of-object storage (slack?) if the value is less than (JSObject::kHeaderSize / kPointerSize), I think?",
+      "parentUuid": "4ae2b5e1_11c89055",
       "range": {
         "startLine": 2520,
         "startChar": 51,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0118e959_101b880f",
+        "filename": "test/mjsunit/es9/regress/regress-866282.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-24T00:44:43Z",
+      "side": 1,
+      "message": "I grepped for the flag being used in mjsunit and found a  bunch of hits, so I figured there was a good reason to use it. The test is kind of pointless without it, but ok, done.",
+      "parentUuid": "d79e1e39_829709fd",
+      "range": {
+        "startLine": 5,
+        "startChar": 10,
+        "endLine": 5,
+        "endChar": 31
+      },
+      "revId": "fc1d897b4726f57c49f61e41700f9de72b0696bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60a2e50b_bb71c1b6",
         "filename": "test/mjsunit/es9/regress/regress-866357.js",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "db63f2ab_b8f73102",
+        "filename": "test/mjsunit/es9/regress/regress-866357.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-24T00:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60a2e50b_bb71c1b6",
+      "range": {
+        "startLine": 5,
+        "startChar": 32,
+        "endLine": 5,
+        "endChar": 54
+      },
+      "revId": "fc1d897b4726f57c49f61e41700f9de72b0696bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e924c06_88002c39",
         "filename": "test/mjsunit/es9/regress/regress-866357.js",
         "patchSetId": 5
@@ -114,6 +210,30 @@
       "revId": "fc1d897b4726f57c49f61e41700f9de72b0696bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e907f95_b4e4c4c9",
+        "filename": "test/mjsunit/es9/regress/regress-866357.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-24T00:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e924c06_88002c39",
+      "range": {
+        "startLine": 13,
+        "startChar": 20,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "fc1d897b4726f57c49f61e41700f9de72b0696bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
