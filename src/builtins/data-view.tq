@@ -396,14 +396,25 @@ module data_view {
     let data_view: JSDataView = ValidateDataView(
         context, receiver, MakeDataViewGetterNameString(kind));
 
-    let getIndexSmi: Smi;
+    let getIndexNumber: Number;
     try {
-      getIndexSmi = ToSmiIndex(offset, context) otherwise RangeError;
+      getIndexNumber = ToIndex(offset, context) otherwise RangeError;
     }
     label RangeError {
       ThrowRangeError(context, kInvalidDataViewAccessorOffset);
     }
-    let getIndex: intptr = convert<intptr>(getIndexSmi);
+
+    let getIndexFloat: float64 = ChangeNumberToFloat64(getIndexNumber);
+    let getIndex: intptr = Signed(ChangeFloat64ToUintPtr(getIndexFloat));
+
+    if constexpr (!Is64()) {
+      // On 32-bit platforms, we need to check that the index fits
+      // within 32 bits.
+      let getIndexCheck: float64 = RoundIntPtrToFloat64(getIndex);
+      if (getIndexCheck != getIndexFloat) {
+        ThrowRangeError(context, kInvalidDataViewAccessorOffset);
+      }
+    }
 
     let littleEndian: bool = ToBoolean(requested_little_endian);
     let buffer: JSArrayBuffer = data_view.buffer;
@@ -704,14 +715,25 @@ module data_view {
     let data_view: JSDataView = ValidateDataView(
         context, receiver, MakeDataViewSetterNameString(kind));
 
-    let getIndexSmi: Smi;
+    let getIndexNumber: Number;
     try {
-      getIndexSmi = ToSmiIndex(offset, context) otherwise RangeError;
+      getIndexNumber = ToIndex(offset, context) otherwise RangeError;
     }
     label RangeError {
       ThrowRangeError(context, kInvalidDataViewAccessorOffset);
     }
-    let getIndex: intptr = convert<intptr>(getIndexSmi);
+
+    let getIndexFloat: float64 = ChangeNumberToFloat64(getIndexNumber);
+    let getIndex: intptr = Signed(ChangeFloat64ToUintPtr(getIndexFloat));
+
+    if constexpr (!Is64()) {
+      // On 32-bit platforms, we need to check that the index fits
+      // within 32 bits.
+      let getIndexCheck: float64 = RoundIntPtrToFloat64(getIndex);
+      if (getIndexCheck != getIndexFloat) {
+        ThrowRangeError(context, kInvalidDataViewAccessorOffset);
+      }
+    }
 
     let littleEndian: bool = ToBoolean(requested_little_endian);
     let buffer: JSArrayBuffer = data_view.buffer;
