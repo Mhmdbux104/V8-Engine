@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c99f242_899ba9fe",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-24T16:57:35Z",
+      "side": 1,
+      "message": "This would be the file that should be included instead of heap-inl.h when only write barrier support is required.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 41
+      },
+      "revId": "6cc53325c7b1f68ac3c8fac25a36c742d00fa338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
