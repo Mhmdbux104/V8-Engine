@@ -46,6 +46,30 @@
       "revId": "985f90e4aecf0d9f8953a68e6699ac6003520adf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b52e8de6_742dcc9e",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-24T14:08:05Z",
+      "side": 1,
+      "message": "Please add a comment why you zero, I was very confused and started to figure out why the default constructor wouldn\u0027t be good enough.",
+      "parentUuid": "cf40c933_d8a835b0",
+      "range": {
+        "startLine": 381,
+        "startChar": 2,
+        "endLine": 382,
+        "endChar": 50
+      },
+      "revId": "985f90e4aecf0d9f8953a68e6699ac6003520adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
