@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "c265f1ec_fb974bad",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2520,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-24T19:48:41Z",
+      "side": 1,
+      "message": "Hmmm.. Do we not have a way to easily run a list of test files?\n`run-tests.py --gn $(grep \u0027object-spread\u0027 -l -r test/test262/data/test/ | sed -E \u0027s|\\.js$||\u0027 | sed -E \u0027s|^test/test262/data/test//|test262/|\u0027)` doesn\u0027t seem to work (or if it does, it does it in a weird way that hangs the machine for a long period while generating no output, and apparently not firing up d8 at all).\n\nanyway, I think the new approach works",
+      "parentUuid": "f8c43bc2_7a03c1a4",
+      "range": {
+        "startLine": 2520,
+        "startChar": 43,
+        "endLine": 2520,
+        "endChar": 45
+      },
+      "revId": "fc1d897b4726f57c49f61e41700f9de72b0696bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ae2b5e1_11c89055",
         "filename": "src/ic/ic.cc",
         "patchSetId": 5
