@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "fe4fa0ee_c2072fad",
+        "filename": "src/objects/js-array-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-24T16:08:58Z",
+      "side": 1,
+      "message": "nit: shouldn\u0027t this have two spaces before the comment? wondering why clang-format does not complain...",
+      "revId": "32047fbe0439c6f627850da34573729077e3139f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c201230a_007e6370",
+        "filename": "src/objects/js-array-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-24T16:08:58Z",
+      "side": 1,
+      "message": "Just tried locally: If I add this line, and then run clang-format, it gets removed again. Seems like something is broken with your local clang-format.",
+      "revId": "32047fbe0439c6f627850da34573729077e3139f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71e0e790_9ab89187",
         "filename": "src/wasm/wasm-objects-inl.h",
         "patchSetId": 4
@@ -22,6 +56,30 @@
       "revId": "32047fbe0439c6f627850da34573729077e3139f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6920ab5_de58cf23",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-24T16:08:58Z",
+      "side": 1,
+      "message": "Thanks, this is exactly the things we want to fix :)",
+      "parentUuid": "71e0e790_9ab89187",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "32047fbe0439c6f627850da34573729077e3139f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
