@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef1ceac5_9d1aa1b9",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-07-24T13:23:19Z",
+      "side": 1,
+      "message": "This and the above code are identical. I think it makes sense to introduce a helper ToIntPTrIndex().",
+      "range": {
+        "startLine": 718,
+        "startChar": 4,
+        "endLine": 737,
+        "endChar": 0
+      },
+      "revId": "fbe73daedceea08e0b89b5a41e747f3ff651186f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
