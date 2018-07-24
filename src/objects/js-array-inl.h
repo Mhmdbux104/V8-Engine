@@ -22,6 +22,7 @@ CAST_ACCESSOR(JSTypedArray)
 
 ACCESSORS(JSArray, length, Object, kLengthOffset)
 
+
 template <>
 inline bool Is<JSArray>(Object* obj) {
   return obj->IsJSArray();
