@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b950290_c170843d",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1417,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-24T12:09:16Z",
+      "side": 1,
+      "message": "This implementation could be based off the other, more generic one, right?",
+      "revId": "eeebfbb4685b95ce2c60eae23a6b0988e6a1b865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a04a92e1_e191af8f",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-24T12:09:16Z",
+      "side": 1,
+      "message": "Could it just return the matching index within \u0027values\u0027 instead? Then we could avoid templating and composite data structures. And the impl would not need to be in -inl.h.",
+      "revId": "eeebfbb4685b95ce2c60eae23a6b0988e6a1b865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
