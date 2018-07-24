@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aec10e18_d96f1dd6",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-24T16:11:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96b198b0_6dd9cbef",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 80
+      },
+      "revId": "b26565d0766bfd6cda29d860aa22523fd7436d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b12addcd_720580b2",
         "filename": "src/heap/heap-write-barrier-inl.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "b26565d0766bfd6cda29d860aa22523fd7436d27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74c2bf59_30d3f6ac",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-24T16:11:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b12addcd_720580b2",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 70
+      },
+      "revId": "b26565d0766bfd6cda29d860aa22523fd7436d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
