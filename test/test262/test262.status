@@ -446,7 +446,7 @@
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=7684
   'intl402/Locale/constructor-getter-order': [FAIL],
-  'intl402/Locale/constructor-locale-object': [FAIL],
+  #'intl402/Locale/constructor-locale-object': [FAIL],
   'intl402/Locale/constructor-non-iana-canon': [FAIL],
   'intl402/Locale/constructor-options-language-grandfathered': [FAIL],
   'intl402/Locale/constructor-options-language-invalid': [FAIL],
