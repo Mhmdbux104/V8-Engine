@@ -34,6 +34,24 @@
       "revId": "bb5de1b719682ffce373705b154b9691fd152406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64cd5ce3_00396f50",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-24T10:53:07Z",
+      "side": 0,
+      "message": "I see, does that mean the\n\n if (bcp47_locale.length() \u003d\u003d 0) {\n\ncheck above could be a DCHECK(bcp47_locale.length() !\u003d 0) instead?",
+      "parentUuid": "727b4ffe_f6ff5fbf",
+      "revId": "bb5de1b719682ffce373705b154b9691fd152406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
