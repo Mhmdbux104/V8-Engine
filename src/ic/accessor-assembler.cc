@@ -2491,7 +2491,7 @@ void AccessorAssembler::LoadIC_Uninitialized(const LoadICParameters* p) {
               &not_function_prototype);
     GotoIfNot(IsPrototypeString(p->name), &not_function_prototype);
 
-    // if (!(has_prototype_slot() && !has_non_instance_prototype())) use generic
+    // if (!(has_prototype_property())) use generic
     // property loading mechanism.
     GotoIfNot(
         Word32Equal(
