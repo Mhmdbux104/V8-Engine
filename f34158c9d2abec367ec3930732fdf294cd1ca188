@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ca1a769_97407797",
+        "filename": "src/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6999,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-24T17:48:52Z",
+      "side": 1,
+      "message": "No need for this recursive call, just keep going. (ThinStrings are never chained; a ThinString always points to an internalized string.)",
+      "range": {
+        "startLine": 6999,
+        "startChar": 4,
+        "endLine": 6999,
+        "endChar": 50
+      },
+      "revId": "f34158c9d2abec367ec3930732fdf294cd1ca188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
