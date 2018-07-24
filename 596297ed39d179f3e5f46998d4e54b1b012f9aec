@@ -69,6 +69,24 @@
       "revId": "596297ed39d179f3e5f46998d4e54b1b012f9aec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00696d22_f2f8516e",
+        "filename": "src/torque/contextual.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-24T13:16:33Z",
+      "side": 1,
+      "message": "Ah I see, thanks.",
+      "parentUuid": "aefffd7d_80597d4f",
+      "revId": "596297ed39d179f3e5f46998d4e54b1b012f9aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
