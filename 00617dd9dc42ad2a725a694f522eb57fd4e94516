@@ -46,6 +46,30 @@
       "revId": "00617dd9dc42ad2a725a694f522eb57fd4e94516",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fc44ec9_5becbb0f",
+        "filename": "src/global-handles.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-24T22:10:28Z",
+      "side": 0,
+      "message": "Sorry for the noise. I saw that we only use the onces on Persistent and otherwise have a simple getter on the internal nodes.",
+      "parentUuid": "1f53d722_3e69eb3d",
+      "range": {
+        "startLine": 195,
+        "startChar": 7,
+        "endLine": 195,
+        "endChar": 22
+      },
+      "revId": "00617dd9dc42ad2a725a694f522eb57fd4e94516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
