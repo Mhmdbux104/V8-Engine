@@ -94,6 +94,31 @@ bool ExtractBooleanSetting(Isolate* isolate, Handle<JSObject> options,
   return false;
 }
 
+std::unique_ptr<icu::Locale> CreateICULocale(Isolate* isolate,
+                                             Handle<String> bcp47_locale_str) {
+  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+  v8::String::Utf8Value bcp47_locale(v8_isolate,
+                                     v8::Utils::ToLocal(bcp47_locale_str));
+  if (bcp47_locale.length() == 0) {
+    return std::unique_ptr<icu::Locale>();
+  }
+
+  DisallowHeapAllocation no_gc;
+
+  // Convert BCP47 into ICU locale format.
+  UErrorCode status = U_ZERO_ERROR;
+  char icu_result[ULOC_FULLNAME_CAPACITY];
+  int icu_length = 0;
+
+  uloc_forLanguageTag(*bcp47_locale, icu_result, ULOC_FULLNAME_CAPACITY,
+                      &icu_length, &status);
+  if (U_FAILURE(status) || icu_length == 0) {
+    return std::unique_ptr<icu::Locale>();
+  }
+  icu::Locale* icu_locale = new icu::Locale(icu_result);
+  return std::unique_ptr<icu::Locale>(icu_locale);
+}
+
 icu::SimpleDateFormat* CreateICUDateFormat(Isolate* isolate,
                                            const icu::Locale& icu_locale,
                                            Handle<JSObject> options) {
@@ -825,27 +850,14 @@ void SetResolvedBreakIteratorSettings(Isolate* isolate,
 icu::SimpleDateFormat* DateFormat::InitializeDateTimeFormat(
     Isolate* isolate, Handle<String> locale, Handle<JSObject> options,
     Handle<JSObject> resolved) {
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
-  // Convert BCP47 into ICU locale format.
-  UErrorCode status = U_ZERO_ERROR;
-  icu::Locale icu_locale;
-  char icu_result[ULOC_FULLNAME_CAPACITY];
-  int icu_length = 0;
-  v8::String::Utf8Value bcp47_locale(v8_isolate, v8::Utils::ToLocal(locale));
-  if (bcp47_locale.length() != 0) {
-    uloc_forLanguageTag(*bcp47_locale, icu_result, ULOC_FULLNAME_CAPACITY,
-                        &icu_length, &status);
-    if (U_FAILURE(status) || icu_length == 0) {
-      return nullptr;
-    }
-    icu_locale = icu::Locale(icu_result);
-  }
+  std::unique_ptr<icu::Locale> icu_locale = CreateICULocale(isolate, locale);
+  if (!icu_locale) return nullptr;
 
   icu::SimpleDateFormat* date_format =
-      CreateICUDateFormat(isolate, icu_locale, options);
+      CreateICUDateFormat(isolate, *icu_locale, options);
   if (!date_format) {
     // Remove extensions and try again.
-    icu::Locale no_extension_locale(icu_locale.getBaseName());
+    icu::Locale no_extension_locale(icu_locale->getBaseName());
     date_format = CreateICUDateFormat(isolate, no_extension_locale, options);
 
     if (!date_format) {
@@ -856,7 +868,7 @@ icu::SimpleDateFormat* DateFormat::InitializeDateTimeFormat(
     SetResolvedDateSettings(isolate, no_extension_locale, date_format,
                             resolved);
   } else {
-    SetResolvedDateSettings(isolate, icu_locale, date_format, resolved);
+    SetResolvedDateSettings(isolate, *icu_locale, date_format, resolved);
   }
 
   return date_format;
@@ -874,28 +886,14 @@ void DateFormat::DeleteDateFormat(const v8::WeakCallbackInfo<void>& data) {
 icu::DecimalFormat* NumberFormat::InitializeNumberFormat(
     Isolate* isolate, Handle<String> locale, Handle<JSObject> options,
     Handle<JSObject> resolved) {
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
-
-  // Convert BCP47 into ICU locale format.
-  UErrorCode status = U_ZERO_ERROR;
-  icu::Locale icu_locale;
-  char icu_result[ULOC_FULLNAME_CAPACITY];
-  int icu_length = 0;
-  v8::String::Utf8Value bcp47_locale(v8_isolate, v8::Utils::ToLocal(locale));
-  if (bcp47_locale.length() != 0) {
-    uloc_forLanguageTag(*bcp47_locale, icu_result, ULOC_FULLNAME_CAPACITY,
-                        &icu_length, &status);
-    if (U_FAILURE(status) || icu_length == 0) {
-      return nullptr;
-    }
-    icu_locale = icu::Locale(icu_result);
-  }
+  std::unique_ptr<icu::Locale> icu_locale = CreateICULocale(isolate, locale);
+  if (!icu_locale) return nullptr;
 
   icu::DecimalFormat* number_format =
-      CreateICUNumberFormat(isolate, icu_locale, options);
+      CreateICUNumberFormat(isolate, *icu_locale, options);
   if (!number_format) {
     // Remove extensions and try again.
-    icu::Locale no_extension_locale(icu_locale.getBaseName());
+    icu::Locale no_extension_locale(icu_locale->getBaseName());
     number_format =
         CreateICUNumberFormat(isolate, no_extension_locale, options);
 
@@ -907,7 +905,7 @@ icu::DecimalFormat* NumberFormat::InitializeNumberFormat(
     SetResolvedNumberSettings(isolate, no_extension_locale, number_format,
                               resolved);
   } else {
-    SetResolvedNumberSettings(isolate, icu_locale, number_format, resolved);
+    SetResolvedNumberSettings(isolate, *icu_locale, number_format, resolved);
   }
 
   return number_format;
@@ -928,26 +926,13 @@ bool Collator::InitializeCollator(Isolate* isolate,
                                   Handle<String> locale,
                                   Handle<JSObject> options,
                                   Handle<JSObject> resolved) {
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
-  // Convert BCP47 into ICU locale format.
-  UErrorCode status = U_ZERO_ERROR;
-  icu::Locale icu_locale;
-  char icu_result[ULOC_FULLNAME_CAPACITY];
-  int icu_length = 0;
-  v8::String::Utf8Value bcp47_locale(v8_isolate, v8::Utils::ToLocal(locale));
-  if (bcp47_locale.length() != 0) {
-    uloc_forLanguageTag(*bcp47_locale, icu_result, ULOC_FULLNAME_CAPACITY,
-                        &icu_length, &status);
-    if (U_FAILURE(status) || icu_length == 0) {
-      return false;
-    }
-    icu_locale = icu::Locale(icu_result);
-  }
+  std::unique_ptr<icu::Locale> icu_locale = CreateICULocale(isolate, locale);
+  if (!icu_locale) return false;
 
-  icu::Collator* collator = CreateICUCollator(isolate, icu_locale, options);
+  icu::Collator* collator = CreateICUCollator(isolate, *icu_locale, options);
   if (!collator) {
     // Remove extensions and try again.
-    icu::Locale no_extension_locale(icu_locale.getBaseName());
+    icu::Locale no_extension_locale(icu_locale->getBaseName());
     collator = CreateICUCollator(isolate, no_extension_locale, options);
 
     if (!collator) {
@@ -958,7 +943,7 @@ bool Collator::InitializeCollator(Isolate* isolate,
     SetResolvedCollatorSettings(isolate, no_extension_locale, collator,
                                 resolved);
   } else {
-    SetResolvedCollatorSettings(isolate, icu_locale, collator, resolved);
+    SetResolvedCollatorSettings(isolate, *icu_locale, collator, resolved);
   }
 
   Handle<Managed<icu::Collator>> managed =
@@ -977,27 +962,14 @@ bool PluralRules::InitializePluralRules(Isolate* isolate, Handle<String> locale,
                                         Handle<JSObject> resolved,
                                         icu::PluralRules** plural_rules,
                                         icu::DecimalFormat** number_format) {
-  // Convert BCP47 into ICU locale format.
-  UErrorCode status = U_ZERO_ERROR;
-  icu::Locale icu_locale;
-  char locale_name[ULOC_FULLNAME_CAPACITY];
-  int icu_length = 0;
-  v8::String::Utf8Value bcp47_locale(reinterpret_cast<v8::Isolate*>(isolate),
-                                     v8::Utils::ToLocal(locale));
-  if (bcp47_locale.length() != 0) {
-    uloc_forLanguageTag(*bcp47_locale, locale_name, ULOC_FULLNAME_CAPACITY,
-                        &icu_length, &status);
-    if (U_FAILURE(status) || icu_length == 0) {
-      return false;
-    }
-    icu_locale = icu::Locale(locale_name);
-  }
+  std::unique_ptr<icu::Locale> icu_locale = CreateICULocale(isolate, locale);
+  if (!icu_locale) return false;
 
-  bool success = CreateICUPluralRules(isolate, icu_locale, options,
+  bool success = CreateICUPluralRules(isolate, *icu_locale, options,
                                       plural_rules, number_format);
   if (!success) {
     // Remove extensions and try again.
-    icu::Locale no_extension_locale(icu_locale.getBaseName());
+    icu::Locale no_extension_locale(icu_locale->getBaseName());
     success = CreateICUPluralRules(isolate, no_extension_locale, options,
                                    plural_rules, number_format);
 
@@ -1009,8 +981,8 @@ bool PluralRules::InitializePluralRules(Isolate* isolate, Handle<String> locale,
     success = SetResolvedPluralRulesSettings(
         isolate, no_extension_locale, *plural_rules, *number_format, resolved);
   } else {
-    success = SetResolvedPluralRulesSettings(isolate, icu_locale, *plural_rules,
-                                             *number_format, resolved);
+    success = SetResolvedPluralRulesSettings(
+        isolate, *icu_locale, *plural_rules, *number_format, resolved);
   }
 
   return success;
@@ -1033,27 +1005,14 @@ void PluralRules::DeletePluralRules(const v8::WeakCallbackInfo<void>& data) {
 icu::BreakIterator* V8BreakIterator::InitializeBreakIterator(
     Isolate* isolate, Handle<String> locale, Handle<JSObject> options,
     Handle<JSObject> resolved) {
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
-  // Convert BCP47 into ICU locale format.
-  UErrorCode status = U_ZERO_ERROR;
-  icu::Locale icu_locale;
-  char icu_result[ULOC_FULLNAME_CAPACITY];
-  int icu_length = 0;
-  v8::String::Utf8Value bcp47_locale(v8_isolate, v8::Utils::ToLocal(locale));
-  if (bcp47_locale.length() != 0) {
-    uloc_forLanguageTag(*bcp47_locale, icu_result, ULOC_FULLNAME_CAPACITY,
-                        &icu_length, &status);
-    if (U_FAILURE(status) || icu_length == 0) {
-      return nullptr;
-    }
-    icu_locale = icu::Locale(icu_result);
-  }
+  std::unique_ptr<icu::Locale> icu_locale = CreateICULocale(isolate, locale);
+  if (!icu_locale) return nullptr;
 
   icu::BreakIterator* break_iterator =
-      CreateICUBreakIterator(isolate, icu_locale, options);
+      CreateICUBreakIterator(isolate, *icu_locale, options);
   if (!break_iterator) {
     // Remove extensions and try again.
-    icu::Locale no_extension_locale(icu_locale.getBaseName());
+    icu::Locale no_extension_locale(icu_locale->getBaseName());
     break_iterator =
         CreateICUBreakIterator(isolate, no_extension_locale, options);
 
@@ -1065,7 +1024,7 @@ icu::BreakIterator* V8BreakIterator::InitializeBreakIterator(
     SetResolvedBreakIteratorSettings(isolate, no_extension_locale,
                                      break_iterator, resolved);
   } else {
-    SetResolvedBreakIteratorSettings(isolate, icu_locale, break_iterator,
+    SetResolvedBreakIteratorSettings(isolate, *icu_locale, break_iterator,
                                      resolved);
   }
 
