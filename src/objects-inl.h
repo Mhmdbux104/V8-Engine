@@ -2601,6 +2601,10 @@ bool JSFunction::has_prototype() {
   return map()->has_non_instance_prototype() || has_instance_prototype();
 }
 
+bool JSFunction::has_prototype_property() {
+  return (has_prototype_slot() && IsConstructor()) ||
+         IsGeneratorFunction(shared()->kind());
+}
 
 Object* JSFunction::instance_prototype() {
   DCHECK(has_instance_prototype());
