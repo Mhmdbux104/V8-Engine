@@ -22,6 +22,30 @@
       "revId": "0072e962b114f19c4bd0056ee45dcb7fa3286a99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be6fcbc6_a6c03eda",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-24T09:02:48Z",
+      "side": 1,
+      "message": "We could also customize iteration order during serialization to \n\n1. first iterate the RelocInfo.\n2. visit the kRelocationInfoOffset pointer, passing in an empty byte array as the value.\n3. continue normal pointer visitation from kDeoptimizationDataOffset to kDataStart.\n\nOr: replace\u0026restore the RelocInfo around pointer visitation.",
+      "parentUuid": "1b7eddfe_10d43dec",
+      "range": {
+        "startLine": 260,
+        "startChar": 20,
+        "endLine": 261,
+        "endChar": 62
+      },
+      "revId": "0072e962b114f19c4bd0056ee45dcb7fa3286a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
