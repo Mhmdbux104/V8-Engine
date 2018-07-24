@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59640cff_98759f43",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-24T09:47:44Z",
+      "side": 1,
+      "message": "Suggestion: Is a unique_ptr/heap allocation necessary here, or could we initialize by value and e.g. fill a bool success variable? Something like:\n\n icu::Locale CreateICULocale(Isolate*, Handle\u003cString\u003e, bool\u0026 success)",
+      "revId": "5a61caadf5e85a696ab520dd8e1f6f0be9bee7ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
