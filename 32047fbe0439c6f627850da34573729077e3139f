@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71e0e790_9ab89187",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-07-24T15:58:54Z",
+      "side": 1,
+      "message": "Needed for line 68 which started failing once I fixed js-array-inl :)",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "32047fbe0439c6f627850da34573729077e3139f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
