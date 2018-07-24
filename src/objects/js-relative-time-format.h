@@ -28,7 +28,8 @@ class JSRelativeTimeFormat : public JSObject {
  public:
   // Initializes relative time format object with properties derived from input
   // locales and options.
-  static MaybeHandle<JSRelativeTimeFormat> InitializeRelativeTimeFormat(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSRelativeTimeFormat>
+  InitializeRelativeTimeFormat(
       Isolate* isolate,
       Handle<JSRelativeTimeFormat> relative_time_format_holder,
       Handle<Object> locales, Handle<Object> options);
@@ -39,8 +40,6 @@ class JSRelativeTimeFormat : public JSObject {
   // Unpacks formatter object from corresponding JavaScript object.
   static icu::RelativeDateTimeFormatter* UnpackFormatter(
       Handle<JSRelativeTimeFormat> relative_time_format_holder);
-  Handle<String> StyleAsString() const;
-  Handle<String> NumericAsString() const;
 
   DECL_CAST(JSRelativeTimeFormat)
 
@@ -61,6 +60,7 @@ class JSRelativeTimeFormat : public JSObject {
   };
   inline void set_style(Style style);
   inline Style style() const;
+  Handle<String> StyleAsString() const;
 
   // Numeric: identifying whether numerical descriptions are always used, or
   // used only when no more specific version is available (e.g., "1 day ago" vs
@@ -75,6 +75,7 @@ class JSRelativeTimeFormat : public JSObject {
   };
   inline void set_numeric(Numeric numeric);
   inline Numeric numeric() const;
+  Handle<String> NumericAsString() const;
 
 // Bit positions in |flags|.
 #define FLAGS_BIT_FIELDS(V, _) \

@@ -1414,7 +1414,7 @@ MaybeHandle<JSObject> Intl::ResolveLocale(Isolate* isolate, const char* service,
 
 Maybe<bool> Intl::GetStringOption(Isolate* isolate, Handle<JSReceiver> options,
                                   const char* property,
-                                  std::vector<const char*> values,
+                                  const std::vector<const char*>& values,
                                   const char* service,
                                   std::unique_ptr<char[]>* result) {
   Handle<String> property_str =
