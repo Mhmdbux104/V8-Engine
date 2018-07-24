@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "6cd4792f_73ffe825",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2520,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-24T23:37:57Z",
+      "side": 1,
+      "message": "Generally that is indeed how you run a list of tests. One issue is that you have \"//\" where you want \"/\"; with:\n\n  grep \u0027object-spread\u0027 -l -r test/test262/data/test/ | sed -E \u0027s|\\.js$||\u0027 | sed -E \u0027s|^test/test262/data/test/|test262/|\u0027\n\nI get a reasonable-looking list of tests.\n\nWith that typo fixed I can still repro the slowness/hang; so I whipped up https://chromium-review.googlesource.com/c/v8/v8/+/1149196 to make it faster :-)",
+      "parentUuid": "c265f1ec_fb974bad",
+      "range": {
+        "startLine": 2520,
+        "startChar": 43,
+        "endLine": 2520,
+        "endChar": 45
+      },
+      "revId": "fc1d897b4726f57c49f61e41700f9de72b0696bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ae2b5e1_11c89055",
         "filename": "src/ic/ic.cc",
         "patchSetId": 5

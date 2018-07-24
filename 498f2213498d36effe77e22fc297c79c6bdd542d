@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dc205f0_49e31ae3",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2523,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-24T23:37:57Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure that this dance is the same as:\n\n  map-\u003eCopyUnusedPropertyFields(*source_map);\n\nwhich is what you had in patch set 2. Maybe changing that in ps3 was just papering over some other bug? When you go back to the CopyUnusedPropertyFields call, does any test start failing?\n\n(To verify [or disprove] my claim, just start with this snippet and iteratively inline all UpperCaseMethods until only lower_case_helpers remain, then eliminate all duplication, and it\u0027ll collapse to \n\n  map-\u003eset_used_or_unused_instance_size_in_words(\n      source_map-\u003eused_or_unused_instance_size_in_words());\n\nwhich is exactly what CopyUnusedPropertyFields does.)",
+      "range": {
+        "startLine": 2518,
+        "startChar": 2,
+        "endLine": 2523,
+        "endChar": 3
+      },
+      "revId": "498f2213498d36effe77e22fc297c79c6bdd542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
