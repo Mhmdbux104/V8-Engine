@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eac97a4c_0d8c5ff2",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-24T17:33:03Z",
+      "side": 1,
+      "message": "I foresee problems with any -inl.h include from this file as they likely recursively include a file that requires write barriers.\n\nThere are three more calls we would need to implement here to avoid those deps:\n- Object::IsHeapObject\n- HeapObject::cast\n- MaybeObject::ToStrongOrWeakObject\n\nLMK what you think.",
+      "range": {
+        "startLine": 11,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 27
+      },
+      "revId": "6827769ffa0c36287313c2d8072d484d4e4df925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
