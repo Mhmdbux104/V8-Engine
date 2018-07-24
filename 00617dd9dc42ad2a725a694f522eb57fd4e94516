@@ -22,6 +22,30 @@
       "revId": "00617dd9dc42ad2a725a694f522eb57fd4e94516",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f53d722_3e69eb3d",
+        "filename": "src/global-handles.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-24T21:53:30Z",
+      "side": 0,
+      "message": "They don\u0027t seem to be used by anything, unless I\u0027m missing something?",
+      "parentUuid": "bb269843_65e38ae3",
+      "range": {
+        "startLine": 195,
+        "startChar": 7,
+        "endLine": 195,
+        "endChar": 22
+      },
+      "revId": "00617dd9dc42ad2a725a694f522eb57fd4e94516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
