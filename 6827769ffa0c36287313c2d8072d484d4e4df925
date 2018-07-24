@@ -46,6 +46,30 @@
       "revId": "6827769ffa0c36287313c2d8072d484d4e4df925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e642bd2c_8e2d7cbd",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-24T17:59:34Z",
+      "side": 1,
+      "message": "Thanks, yeah, I split up decl and def which solves the problem :)",
+      "parentUuid": "d2f30e42_beb68e79",
+      "range": {
+        "startLine": 11,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 27
+      },
+      "revId": "6827769ffa0c36287313c2d8072d484d4e4df925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
