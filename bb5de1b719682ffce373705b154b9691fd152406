@@ -52,6 +52,24 @@
       "revId": "bb5de1b719682ffce373705b154b9691fd152406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1d92e15_630e3fcd",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-24T11:25:25Z",
+      "side": 0,
+      "message": "No. The length is set to 0 if the conversion from v8::Local to v8::String::Utf8Value fails. We need this if(..) to check for this failure.",
+      "parentUuid": "64cd5ce3_00396f50",
+      "revId": "bb5de1b719682ffce373705b154b9691fd152406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
