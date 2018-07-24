@@ -66,7 +66,7 @@ class ContextualVariable {
   }
 
  private:
-  static thread_local VarType* top_;
+  V8_EXPORT_PRIVATE static thread_local VarType* top_;
 };
 
 // Usage: DECLARE_CONTEXTUAL_VARIABLE(VarName, VarType)
@@ -74,9 +74,9 @@ class ContextualVariable {
   struct VarName                                  \
       : v8::internal::torque::ContextualVariable<VarName, __VA_ARGS__> {};
 
-#define DEFINE_CONTEXTUAL_VARIABLE(VarName) \
-  template <>                               \
-  thread_local VarName::VariableType*       \
+#define DEFINE_CONTEXTUAL_VARIABLE(VarName)             \
+  template <>                                           \
+  V8_EXPORT_PRIVATE thread_local VarName::VariableType* \
       ContextualVariable<VarName, VarName::VariableType>::top_ = nullptr;
 
 // By inheriting from {ContextualClass} a class can become a contextual variable
