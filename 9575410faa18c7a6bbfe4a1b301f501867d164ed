@@ -22,6 +22,30 @@
       "revId": "9575410faa18c7a6bbfe4a1b301f501867d164ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9fe9eef_fd043c01",
+        "filename": "src/runtime/runtime-intl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-24T19:26:47Z",
+      "side": 1,
+      "message": "I removed the changes to CanonicalizeLanguageTag() from this cl and scoped it small. Are you ok for me to land this now?",
+      "parentUuid": "ac5b29c9_a99036ee",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 62
+      },
+      "revId": "9575410faa18c7a6bbfe4a1b301f501867d164ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
