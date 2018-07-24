@@ -15,6 +15,7 @@
 #include "src/heap/factory.h"
 #include "src/isolate.h"
 #include "src/objects-inl.h"
+#include "src/objects/intl-objects-inl.h"
 #include "src/objects/intl-objects.h"
 #include "src/objects/js-relative-time-format-inl.h"
 #include "unicode/numfmt.h"
@@ -39,19 +40,6 @@ UDateRelativeDateTimeFormatterStyle getIcuStyle(
     case JSRelativeTimeFormat::Style::COUNT:
       UNREACHABLE();
   }
-}
-
-JSRelativeTimeFormat::Style getStyle(const char* str) {
-  if (strcmp(str, "long") == 0) return JSRelativeTimeFormat::Style::LONG;
-  if (strcmp(str, "short") == 0) return JSRelativeTimeFormat::Style::SHORT;
-  if (strcmp(str, "narrow") == 0) return JSRelativeTimeFormat::Style::NARROW;
-  UNREACHABLE();
-}
-
-JSRelativeTimeFormat::Numeric getNumeric(const char* str) {
-  if (strcmp(str, "auto") == 0) return JSRelativeTimeFormat::Numeric::AUTO;
-  if (strcmp(str, "always") == 0) return JSRelativeTimeFormat::Numeric::ALWAYS;
-  UNREACHABLE();
 }
 
 }  // namespace
@@ -97,34 +85,28 @@ JSRelativeTimeFormat::InitializeRelativeTimeFormat(
 
   // 14. Let s be ? GetOption(options, "style", "string",
   //                          «"long", "short", "narrow"», "long").
-  std::unique_ptr<char[]> style_str = nullptr;
-  std::vector<const char*> style_values = {"long", "short", "narrow"};
+  Style style_enum = Style::LONG;
+  std::vector<std::pair<const char*, JSRelativeTimeFormat::Style>>
+      style_values = {{"long", Style::LONG},
+                      {"short", Style::SHORT},
+                      {"narrow", Style::NARROW}};
   Maybe<bool> maybe_found_style =
       Intl::GetStringOption(isolate, options, "style", style_values,
-                            "Intl.RelativeTimeFormat", &style_str);
-  Style style_enum = Style::LONG;
-  MAYBE_RETURN(maybe_found_style, MaybeHandle<JSRelativeTimeFormat>());
-  if (maybe_found_style.FromJust()) {
-    DCHECK_NOT_NULL(style_str.get());
-    style_enum = getStyle(style_str.get());
-  }
+                            "Intl.RelativeTimeFormat", &style_enum);
+  MAYBE_RETURN_NULL(maybe_found_style);
 
   // 15. Set relativeTimeFormat.[[Style]] to s.
   relative_time_format_holder->set_style(style_enum);
 
   // 16. Let numeric be ? GetOption(options, "numeric", "string",
   //                                «"always", "auto"», "always").
-  std::unique_ptr<char[]> numeric_str = nullptr;
-  std::vector<const char*> numeric_values = {"always", "auto"};
+  Numeric numeric_enum = Numeric::ALWAYS;
+  std::vector<std::pair<const char*, JSRelativeTimeFormat::Numeric>>
+      numeric_values = {{"always", Numeric::ALWAYS}, {"auto", Numeric::AUTO}};
   Maybe<bool> maybe_found_numeric =
       Intl::GetStringOption(isolate, options, "numeric", numeric_values,
-                            "Intl.RelativeTimeFormat", &numeric_str);
-  Numeric numeric_enum = Numeric::ALWAYS;
-  MAYBE_RETURN(maybe_found_numeric, MaybeHandle<JSRelativeTimeFormat>());
-  if (maybe_found_numeric.FromJust()) {
-    DCHECK_NOT_NULL(numeric_str.get());
-    numeric_enum = getNumeric(numeric_str.get());
-  }
+                            "Intl.RelativeTimeFormat", &numeric_enum);
+  MAYBE_RETURN_NULL(maybe_found_numeric);
 
   // 17. Set relativeTimeFormat.[[Numeric]] to numeric.
   relative_time_format_holder->set_numeric(numeric_enum);

@@ -276,8 +276,19 @@ class Intl {
   // printing the error message.
   V8_WARN_UNUSED_RESULT static Maybe<bool> GetStringOption(
       Isolate* isolate, Handle<JSReceiver> options, const char* property,
-      std::vector<const char*> values, const char* service,
+      const std::vector<const char*>& values, const char* service,
       std::unique_ptr<char[]>* result);
+
+  // Similar to the above GetStringOption, except instead of returning
+  // the string value, this return a result of custom type.
+  //
+  // This is useful when the string value has to be converted to
+  // another type (such as enum).
+  template <typename X>
+  V8_WARN_UNUSED_RESULT inline static Maybe<bool> GetStringOption(
+      Isolate* isolate, Handle<JSReceiver> options, const char* property,
+      const std::vector<std::pair<const char*, X>>& values, const char* service,
+      X* result);
 
   // ECMA402 9.2.10. GetOption( options, property, type, values, fallback)
   // ecma402/#sec-getoption
