@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca794c91_34cf107c",
+        "filename": "src/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5933,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-24T08:55:08Z",
+      "side": 1,
+      "message": "nit: DCHECK_NOT_NULL",
+      "range": {
+        "startLine": 5933,
+        "startChar": 2,
+        "endLine": 5933,
+        "endChar": 8
+      },
+      "revId": "a5432e0894ffefa4a10ed4d334d1e3b3dd36ee74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71c35e2f_cde880b6",
+        "filename": "src/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5957,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-24T08:55:08Z",
+      "side": 1,
+      "message": "nit: DCHECK_NOT_NULL",
+      "range": {
+        "startLine": 5957,
+        "startChar": 2,
+        "endLine": 5957,
+        "endChar": 8
+      },
+      "revId": "a5432e0894ffefa4a10ed4d334d1e3b3dd36ee74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
