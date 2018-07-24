@@ -22,6 +22,30 @@
       "revId": "6827769ffa0c36287313c2d8072d484d4e4df925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2f30e42_beb68e79",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-24T17:41:30Z",
+      "side": 1,
+      "message": "I think the proper fix to avoid cyclic include dependences would be:\n- add a \"heap-write-barrier.h\" which declares all the inline functions\n- define the inline functions in this \"heap-write-barrier-inl.h\" file\n- in this file, first include \"heap-write-barrier.h\", then other necessary \"*-inl.h\"\n\nThat would assert that the declaration is always available, so it should compile. As long as the definition follows later in the \"include tree\", it would be fine.",
+      "parentUuid": "eac97a4c_0d8c5ff2",
+      "range": {
+        "startLine": 11,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 27
+      },
+      "revId": "6827769ffa0c36287313c2d8072d484d4e4df925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
