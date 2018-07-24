@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f8c43bc2_7a03c1a4",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2520,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-24T17:43:34Z",
+      "side": 1,
+      "message": "Maybe just drop it; it currently doesn\u0027t add much explanatory value:\n- you\u0027re calling SetInObjectUnusedPropertyFields, whereas the comment talks about used_or_unused_instance_size_in_words. The apparent inconsistency is confusing.\n- this entire function\u0027s purpose is to create a target map that\u0027s consistent with the source map, so there\u0027s no reason to emphasize that for the following line in particular.\n\nThat said, the test262 failures indicate that the code isn\u0027t quite right yet. I don\u0027t know what\u0027s wrong; maybe temporarily putting in MapPrint() calls for both {source_map} and {map} can help you figure out what the problem is. Once you understand which value needs to be computed and why (as in: what would fail if we didn\u0027t do anything here?), capturing *that* reasoning in a comment would be useful :-)",
+      "parentUuid": "69159e02_46783184",
+      "range": {
+        "startLine": 2520,
+        "startChar": 43,
+        "endLine": 2520,
+        "endChar": 45
+      },
+      "revId": "fc1d897b4726f57c49f61e41700f9de72b0696bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ae2b5e1_11c89055",
         "filename": "src/ic/ic.cc",
         "patchSetId": 5
