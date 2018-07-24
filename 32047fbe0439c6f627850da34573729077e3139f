@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8ef08335_fe330981",
+        "filename": "src/objects/js-array-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-07-24T16:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe4fa0ee_c2072fad",
+      "revId": "32047fbe0439c6f627850da34573729077e3139f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c201230a_007e6370",
         "filename": "src/objects/js-array-inl.h",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2018-07-24T16:08:58Z",
       "side": 1,
       "message": "Just tried locally: If I add this line, and then run clang-format, it gets removed again. Seems like something is broken with your local clang-format.",
+      "revId": "32047fbe0439c6f627850da34573729077e3139f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d8eaa69_d1c39bd1",
+        "filename": "src/objects/js-array-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-07-24T16:58:44Z",
+      "side": 1,
+      "message": "Weird. I ran git cl format and it fixed both problems. Maybe something wrong with the pre-submit check?",
+      "parentUuid": "c201230a_007e6370",
       "revId": "32047fbe0439c6f627850da34573729077e3139f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
