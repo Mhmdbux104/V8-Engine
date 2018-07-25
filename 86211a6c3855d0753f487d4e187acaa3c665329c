@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e782779_379e017e",
+        "filename": "test/intl/date-format/calendar-with-multiple-type-subtags.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-25T21:06:41Z",
+      "side": 1,
+      "message": "Maybe add this as well\n\nen-u-ca-gregory-ca-chinese \n\nBTW, our algorithm is not perfect. I believe that the following is structurally valid, but we flag it as invalid\n\nen-a-nu-blah-u-nu-arab  \n\nbecause \u0027a\u0027 and \u0027u\u0027 are separate namespaces. (need to be checked)\n\nYOu may as well add a TODO comment to the code about the above.",
+      "revId": "86211a6c3855d0753f487d4e187acaa3c665329c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
