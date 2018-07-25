@@ -22,6 +22,30 @@
       "revId": "0b42d61daec025eba6bb206e08562fafde885e71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a864547d_6a3e6b9a",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1000545
+      },
+      "writtenOn": "2018-07-25T16:32:39Z",
+      "side": 1,
+      "message": "jshin@ do you mean this?\n\n  if (U_FAILURE(error) || error \u003d\u003d U_STRING_NOT_TERMINATED_WARNING) {",
+      "parentUuid": "311e3198_b835d9a8",
+      "range": {
+        "startLine": 1217,
+        "startChar": 2,
+        "endLine": 1221,
+        "endChar": 3
+      },
+      "revId": "0b42d61daec025eba6bb206e08562fafde885e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
