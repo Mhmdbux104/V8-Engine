@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2cbc8f6_ab810e08",
+        "filename": "src/elements-kind.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-07-25T09:29:16Z",
+      "side": 0,
+      "message": "Turn into DCHECK in the branch below?",
+      "revId": "a2d61597cac43e704035663696a69fe8b2207aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
