@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "311e3198_b835d9a8",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-25T13:48:21Z",
+      "side": 1,
+      "message": "sorry for post-merge comment.And, it\u0027s not your fault either because you just moved the existing code from runtime.  \n\nU_SUCCESS check alone is not sufficient in an edge case of the default locale being extremely long (unlikely but if somebody sets LANG, LC_ALL etc to a very long value, it could happen). You also have to check for an unterminated buffer. Yeah, ICU\u0027s locale id API in C is not so nice to use. \n\nEither check that or store the return value (length) and use a bit more complicated factory function that takes the buffer pointer and its length instead of NewStringFromAsciiChecked.",
+      "range": {
+        "startLine": 1217,
+        "startChar": 2,
+        "endLine": 1221,
+        "endChar": 3
+      },
+      "revId": "0b42d61daec025eba6bb206e08562fafde885e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
