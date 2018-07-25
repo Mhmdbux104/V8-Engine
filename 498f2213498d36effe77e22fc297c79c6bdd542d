@@ -70,6 +70,30 @@
       "revId": "498f2213498d36effe77e22fc297c79c6bdd542d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d92d4fe_b8f5cd0c",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2523,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-25T19:58:12Z",
+      "side": 1,
+      "message": "I see, yes, in case the instance sizes are not identical then the code ends up doing more than just copying the raw value; I had overlooked that yesterday. How about this helper (including a name suggestion ;-) ) to document more explicitly what\u0027s going on?\n\nMap::CopyUnusedPropertyFieldsAdjustedForInstanceSize(Map* map) {\n  int value \u003d map-\u003eused_or_unused_instance_size_in_words();\n  if (value \u003e\u003d JSValue::kFieldsAdded) {\n    // Unused in-object fields. Adjust the offset from the object\u0027s start\n    // so it matches the distance to the object\u0027s end.\n    value +\u003d instance_size_in_words() - map-\u003einstance_size_in_words();\n  }\n  set_used_or_unused_instance_size_in_words(value);\n  DCHECK_EQ(UnusedPropertyFields(), map-\u003eUnusedPropertyFields());\n}\n\n(Derivation from your code: https://docs.google.com/document/d/1i8tp9eb8gq2IsPl1dfzFZCYkPt07mfLsZhGN0NQzxrc/edit?usp\u003dsharing)",
+      "parentUuid": "f868a0e8_f1a99713",
+      "range": {
+        "startLine": 2518,
+        "startChar": 2,
+        "endLine": 2523,
+        "endChar": 3
+      },
+      "revId": "498f2213498d36effe77e22fc297c79c6bdd542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
