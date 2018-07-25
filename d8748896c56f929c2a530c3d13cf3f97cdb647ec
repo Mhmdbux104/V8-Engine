@@ -82,6 +82,24 @@
     },
     {
       "key": {
+        "uuid": "18a50390_bf94b5f3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2770,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-25T09:03:34Z",
+      "side": 1,
+      "message": "This feels like a lot of bytecode overhead for every top level named load, four bytecodes (of 10 bytes I think) instead of one (of 4 bytes). Not sure how much memory we\u0027re saving per eliminated feedback slot if we have to add 6 bytes per one-shot load.\n\nCould we not re-use LdaNamedProperty, with e.g. an invalid feedback index? That would also align well with, in the future, being able to initially run without feedback in non-top-level functions.",
+      "parentUuid": "6f9f1e39_9ad73c70",
+      "revId": "d8748896c56f929c2a530c3d13cf3f97cdb647ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e070f80_3aee50d0",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 2
@@ -93,6 +111,24 @@
       "writtenOn": "2018-07-25T08:50:37Z",
       "side": 1,
       "message": "If most of these wouldn\u0027t benefit from any fast path in a generic stub, it sounds fine to call the runtime function here.",
+      "revId": "d8748896c56f929c2a530c3d13cf3f97cdb647ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "038cf10b_2faa4f0c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2904,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-25T09:03:34Z",
+      "side": 1,
+      "message": "As above.",
+      "parentUuid": "8e070f80_3aee50d0",
       "revId": "d8748896c56f929c2a530c3d13cf3f97cdb647ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
