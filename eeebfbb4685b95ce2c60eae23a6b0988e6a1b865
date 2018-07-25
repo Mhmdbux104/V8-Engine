@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "22659434_28ed4997",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1417,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-25T05:53:00Z",
+      "side": 1,
+      "message": "Hmm, after a closer look, it doesn\u0027t seem so any more (unless you also return values_cstr from the generic method). As you like, the duplication looks okay, but I\u0027d prefer to have the two methods next to each in the source file.",
+      "parentUuid": "ccc259a6_821f9f23",
+      "revId": "eeebfbb4685b95ce2c60eae23a6b0988e6a1b865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a04a92e1_e191af8f",
         "filename": "src/objects/intl-objects.h",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2018-07-24T12:09:16Z",
       "side": 1,
       "message": "Could it just return the matching index within \u0027values\u0027 instead? Then we could avoid templating and composite data structures. And the impl would not need to be in -inl.h.",
+      "revId": "eeebfbb4685b95ce2c60eae23a6b0988e6a1b865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58b57538_2c7adaf4",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-25T05:53:00Z",
+      "side": 1,
+      "message": "Wdyt?",
+      "parentUuid": "a04a92e1_e191af8f",
       "revId": "eeebfbb4685b95ce2c60eae23a6b0988e6a1b865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
