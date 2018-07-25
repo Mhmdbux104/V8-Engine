@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbdd22a2_a6600aa1",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-25T09:45:18Z",
+      "side": 1,
+      "message": "nit: How about dirname of TOOLS_BASE?",
+      "range": {
+        "startLine": 127,
+        "startChar": 22,
+        "endLine": 128,
+        "endChar": 45
+      },
+      "revId": "30612ea6186a85356eb8f7b021f4db79aba0cdab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3333f52f_7687a5ac",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-25T09:45:18Z",
+      "side": 1,
+      "message": "Could you rather deprecate the option and make it a noop?\n\nMaybe we need a new binary option to specify that we\u0027re using android.",
+      "range": {
+        "startLine": 1054,
+        "startChar": 34,
+        "endLine": 1054,
+        "endChar": 53
+      },
+      "revId": "30612ea6186a85356eb8f7b021f4db79aba0cdab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
