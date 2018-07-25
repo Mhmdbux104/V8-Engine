@@ -124,6 +124,8 @@ GENERIC_RESULTS_RE = re.compile(r"^RESULT ([^:]+): ([^=]+)= ([^ ]+) ([^ ]*)$")
 RESULT_STDDEV_RE = re.compile(r"^\{([^\}]+)\}$")
 RESULT_LIST_RE = re.compile(r"^\[([^\]]+)\]$")
 TOOLS_BASE = os.path.abspath(os.path.dirname(__file__))
+ANDROID_BUILD_TOOLS = os.path.abspath(os.path.join(
+  os.path.dirname(os.path.dirname(__file__)), 'build', 'android'))
 
 
 def LoadAndroidBuildTools(path):  # pragma: no cover
@@ -1048,9 +1050,8 @@ def Main(args):
     print "Unknown architecture %s" % options.arch
     return 1
 
-  if options.device and not options.android_build_tools:  # pragma: no cover
-    print "Specifying a device requires Android build tools."
-    return 1
+  if options.device and not options.android_build_tools:
+    options.android_build_tools = ANDROID_BUILD_TOOLS
 
   if (options.json_test_results_secondary and
       not options.outdir_secondary):  # pragma: no cover
