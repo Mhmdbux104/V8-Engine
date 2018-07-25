@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3aa8eac_e9ac4926",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10584,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-25T08:50:38Z",
+      "side": 1,
+      "message": "nit: Maybe RemoveOne as it just removes the first it finds?",
+      "range": {
+        "startLine": 10584,
+        "startChar": 20,
+        "endLine": 10584,
+        "endChar": 26
+      },
+      "revId": "9d93144647830de71accc0ede6c61a59d451e334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2617c4d9_4a8d6684",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 13913,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-25T08:50:38Z",
+      "side": 1,
+      "message": "Do all users have this requirement. If yes, we could move it into the AddToEnd call.",
+      "range": {
+        "startLine": 13913,
+        "startChar": 6,
+        "endLine": 13913,
+        "endChar": 19
+      },
+      "revId": "9d93144647830de71accc0ede6c61a59d451e334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc918a39_df5850cb",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-25T08:50:38Z",
+      "side": 1,
+      "message": "... and false otherwise :)",
+      "range": {
+        "startLine": 373,
+        "startChar": 51,
+        "endLine": 373,
+        "endChar": 52
+      },
+      "revId": "9d93144647830de71accc0ede6c61a59d451e334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
