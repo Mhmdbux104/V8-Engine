@@ -136,7 +136,7 @@ class ObjectRef {
   ObjectData* data() const;
 
  private:
-  ObjectData* data_;
+  ObjectData* data_ = nullptr;
 };
 
 class FieldTypeRef : public ObjectRef {
@@ -431,15 +431,32 @@ class V8_EXPORT_PRIVATE JSHeapBroker : public NON_EXPORTED_BASE(ZoneObject) {
   }
 
   Isolate* isolate() const { return isolate_; }
+  Zone* zone() const { return zone_; }
+
+  enum BrokerMode { kDisabled, kSerializing, kSerialized };
+  BrokerMode mode() const { return mode_; }
+  void StartSerializing() {
+    CHECK_EQ(mode_, kDisabled);
+    mode_ = kSerializing;
+  }
+  void EndSerializing() {
+    CHECK_EQ(mode_, kSerializing);
+    mode_ = kSerialized;
+  }
 
  private:
-  friend class ObjectRef;
   friend class HeapObjectRef;
+  friend class ObjectData;
+  friend class ObjectRef;
+
+  ObjectData* GetData(Handle<Object>) const;
+  void AddData(Handle<Object> object, ObjectData* data);
   HeapObjectType HeapObjectTypeFromMap(Map* map) const;
 
   Isolate* const isolate_;
   Zone* const zone_;
   ZoneUnorderedMap<Address, ObjectData*> refs_;
+  BrokerMode mode_ = kDisabled;
 };
 
 }  // namespace compiler
