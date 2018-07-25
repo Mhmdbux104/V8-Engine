@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4a62389_f5924435",
+        "filename": "tools/testrunner/testproc/filter.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-25T08:31:40Z",
+      "side": 1,
+      "message": "Maybe rewrite as:\nglobs \u003d self._globs.get(test.suite.name, [])\n\nThen I think you don\u0027t need the condition. Also below with exact_matches:\nexact_matches \u003d self._exact_matches.get(test.suite.name, {})",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "9cf420614842a9278ca1ece2475b3168c8b2de17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "321ec1ef_45f0029c",
+        "filename": "tools/testrunner/testproc/filter.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-25T08:31:40Z",
+      "side": 1,
+      "message": "Should this not be:\ntest.path \u003d\u003d e?\n\nOr remove the for loop above and directly check for:\ntest.path in exact_matches\n\nOtherwise this allows prefixes to match.",
+      "range": {
+        "startLine": 86,
+        "startChar": 11,
+        "endLine": 86,
+        "endChar": 25
+      },
+      "revId": "9cf420614842a9278ca1ece2475b3168c8b2de17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
