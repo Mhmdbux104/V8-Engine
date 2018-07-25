@@ -36,9 +36,9 @@ TEST_F(TurboAssemblerTest, TestHardAbort) {
 
   CodeDesc desc;
   tasm.GetCode(nullptr, &desc);
-  MakeAssemblerBufferExecutable(buffer, allocated);
-  // We need an isolate here to execute in the simulator.
-  auto f = GeneratedCode<void>::FromBuffer(isolate(), buffer);
+  Handle<Code> code =
+      isolate()->factory()->NewCode(desc, Code::STUB, Handle<Code>());
+  auto f = GeneratedCode<void>::FromCode(*code);
 
   ASSERT_DEATH_IF_SUPPORTED({ f.Call(); }, "abort: no reason");
 }
@@ -58,9 +58,9 @@ TEST_F(TurboAssemblerTest, TestCheck) {
 
   CodeDesc desc;
   tasm.GetCode(nullptr, &desc);
-  MakeAssemblerBufferExecutable(buffer, allocated);
-  // We need an isolate here to execute in the simulator.
-  auto f = GeneratedCode<void, int>::FromBuffer(isolate(), buffer);
+  Handle<Code> code =
+      isolate()->factory()->NewCode(desc, Code::STUB, Handle<Code>());
+  auto f = GeneratedCode<void, int>::FromCode(*code);
 
   f.Call(0);
   f.Call(18);
