@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8f705016_43c42f9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-25T21:00:04Z",
+      "side": 1,
+      "message": "Please, make the summary line short ( ~ 70 chars). \n\nAdd tests for duplicate subtag detection. \n\nYou can follow it by a blank line and more details if you want.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 81
+      },
+      "revId": "e0846bf6127af974de23e0cae9a3c7b440a5f8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f62fda1d_e2553b55",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 2
