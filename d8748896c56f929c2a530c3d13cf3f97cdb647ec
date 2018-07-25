@@ -100,6 +100,47 @@
     },
     {
       "key": {
+        "uuid": "7674a17b_7da3d204",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2770,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-25T17:33:23Z",
+      "side": 1,
+      "message": "I suggested the runtime call as an initial approach, with the idea that we could followup with explicit bytecodes if it works well. Camillo suggested they were seeing memory improvements even with the runtime call here, so I\u0027d be fine with landing this as-is and then landing a followup which adds a bytecode for this so that we can see the impact of both independently.\n\nThe main reason I wanted to land these independently is because there are different options for making this a bytecode which have different trade-offs (e.g., use LdaNamedProperty with invalid feedback, however that adds another branch on the fast-path of LdaNamedProperty and might bloat the bytecode handler, or we could have a separate bytecode handler that just calls the uninitialized LoadIC handler builtin, but that might increase binary size).",
+      "parentUuid": "18a50390_bf94b5f3",
+      "revId": "d8748896c56f929c2a530c3d13cf3f97cdb647ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0658dc0f_cd716058",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2895,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-07-25T17:33:23Z",
+      "side": 1,
+      "message": "nit - please pull this out into a separate BuildStoreNamedPropertyOneShot function.",
+      "range": {
+        "startLine": 2895,
+        "startChar": 7,
+        "endLine": 2895,
+        "endChar": 69
+      },
+      "revId": "d8748896c56f929c2a530c3d13cf3f97cdb647ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e070f80_3aee50d0",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 2
