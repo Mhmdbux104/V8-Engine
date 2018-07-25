@@ -1559,6 +1559,9 @@ bool IsStructurallyValidLanguageTag(Isolate* isolate,
   icu::UnicodeString locale_uni(locale.c_str(), -1, US_INV);
   // Note: icu::RegexMatcher::reset does not make a copy of the input string
   // so cannot use a temp value; ie: cannot create it as a call parameter.
+  // ie: do NOT create a temp like this:
+  //     language_tag_regexp_matcher->reset(
+  //         icu::UnicodeString(some_string, -1, US_INV));
   language_tag_regexp_matcher->reset(locale_uni);
   UErrorCode status = U_ZERO_ERROR;
   bool is_valid_lang_tag = language_tag_regexp_matcher->matches(status);
@@ -1604,6 +1607,9 @@ bool IsStructurallyValidLanguageTag(Isolate* isolate,
     icu::UnicodeString part(it->data(), -1, US_INV);
     // Note: icu::RegexMatcher::reset does not make a copy of the input string
     // so cannot use a temp value; ie: cannot create it as a call parameter.
+    // ie: do NOT create a temp like this:
+    //     language_tag_regexp_matcher->reset(
+    //         icu::UnicodeString(some_string, -1, US_INV));
     language_variant_regexp_matcher->reset(part);
     bool is_language_variant = language_variant_regexp_matcher->matches(status);
     if (V8_UNLIKELY(U_FAILURE(status))) {
