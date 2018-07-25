@@ -16,6 +16,24 @@
       "revId": "0f7889456f32fee539466d13b9c0ebde428790f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b6aaa27_ca33fcd1",
+        "filename": "test/unittests/assembler/turbo-assembler-arm-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-07-25T19:49:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7925566c_16267df7",
+      "revId": "0f7889456f32fee539466d13b9c0ebde428790f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
