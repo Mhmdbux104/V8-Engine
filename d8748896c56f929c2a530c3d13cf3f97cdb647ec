@@ -118,6 +118,24 @@
     },
     {
       "key": {
+        "uuid": "80fc5e23_3fdc39a8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2770,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-25T20:15:53Z",
+      "side": 1,
+      "message": "Fair enough, it\u0027s true that this is in a trade-off space between binary size, top-level and non-top-level performance, and it\u0027s at least the simplest of the three options. One load is two feedback slots, so 8 bytes on 32-bit or 16 on 64-bit, I guess that\u0027s decent savings (10 bytes per load) on the latter and smaller savings on the former (2 bytes per load) -- but certainly no regressions on either, which is good.\n\nI\u0027d personally vote for the followup to be based on adding a branch to the fast-path of LdaNamedProperty, simply because as I say that aligns well with no-feedback interpreter, but happy to accept this as-is (modulo Toon\u0027s comment) as a first pass.",
+      "parentUuid": "7674a17b_7da3d204",
+      "revId": "d8748896c56f929c2a530c3d13cf3f97cdb647ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0658dc0f_cd716058",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 2
