@@ -1337,57 +1337,85 @@ MaybeHandle<Object> NumberFormat::FormatNumber(
 
 namespace {
 
-// TODO(bstell): Make all these a constexpr on the Intl class.
+#define REGEX_ALPHA "[a-zA-Z]"
+#define REGEX_DIGIT "[0-9]"
+#define REGEX_ALPHANUM "(" REGEX_ALPHA "|" REGEX_DIGIT ")"
+#define LANG_TAG_REGULAR                                     \
+  "(art-lojban|cel-gaulish|no-bok|no-nyn|zh-guoyu|zh-hakka|" \
+  "zh-min|zh-min-nan|zh-xiang)"
+#define LANG_TAG_IRREGULAR                              \
+  "(en-GB-oed|i-ami|i-bnn|i-default|i-enochian|i-hak|"  \
+  "i-klingon|i-lux|i-mingo|i-navajo|i-pwn|i-tao|i-tay|" \
+  "i-tsu|sgn-BE-FR|sgn-BE-NL|sgn-CH-DE)"
+#define LANG_TAG_GRANDFATHERED "(" LANG_TAG_IRREGULAR "|" LANG_TAG_REGULAR ")"
+#define LANG_TAG_PRIVATE_USE "(x(-" REGEX_ALPHANUM "{1,8})+)"
+#define REGEX_SINGLETON \
+  "(" REGEX_DIGIT       \
+  "|"                   \
+  "[A-WY-Za-wy-z])"
+#define LANG_TAG_LANGUAGE_SINGLETON_REGEXP "^" REGEX_SINGLETON "$"
+#define LANG_TAG_EXTENSION "(" REGEX_SINGLETON "(-" REGEX_ALPHANUM "{2,8})+)"
+#define LANG_TAG_VARIANT \
+  "(" REGEX_ALPHANUM     \
+  "{5,8}"                \
+  "|"                    \
+  "(" REGEX_DIGIT REGEX_ALPHANUM "{3}))"
+#define LANG_TAG_LANGUAGE_VARIANT_REGEXP "^" LANG_TAG_VARIANT "$"
+#define LANG_TAG_REGION \
+  "(" REGEX_ALPHA       \
+  "{2}"                 \
+  "|" REGEX_DIGIT "{3})"
+#define LANG_TAG_SCRIPT "(" REGEX_ALPHA "{4})"
+#define LANG_TAG_EXT_LANG "(" REGEX_ALPHA "{3}(-" REGEX_ALPHA "{3}){0,2})"
+#define LANG_TAG_LANGUAGE                     \
+  "(" REGEX_ALPHA "{2,3}(-" LANG_TAG_EXT_LANG \
+  ")?"                                        \
+  "|" REGEX_ALPHA "{4}|" REGEX_ALPHA "{5,8})"
+#define LANG_TAG_LANG_TAG                                             \
+  LANG_TAG_LANGUAGE "(-" LANG_TAG_SCRIPT ")?(-" LANG_TAG_REGION       \
+                    ")?(-" LANG_TAG_VARIANT ")*(-" LANG_TAG_EXTENSION \
+                    ")*(-" LANG_TAG_PRIVATE_USE ")?"
+#define LANG_TAG_LANGUAGE_TAG_REGEXP                                         \
+  "^(" LANG_TAG_LANG_TAG "|" LANG_TAG_PRIVATE_USE "|" LANG_TAG_GRANDFATHERED \
+  ")$"
+
 void BuildLanguageTagRegexps(Isolate* isolate) {
-  std::string alpha = "[a-zA-Z]";
-  std::string digit = "[0-9]";
-  std::string alphanum = "(" + alpha + "|" + digit + ")";
-  std::string regular =
-      "(art-lojban|cel-gaulish|no-bok|no-nyn|zh-guoyu|zh-hakka|"
-      "zh-min|zh-min-nan|zh-xiang)";
-  std::string irregular =
-      "(en-GB-oed|i-ami|i-bnn|i-default|i-enochian|i-hak|"
-      "i-klingon|i-lux|i-mingo|i-navajo|i-pwn|i-tao|i-tay|"
-      "i-tsu|sgn-BE-FR|sgn-BE-NL|sgn-CH-DE)";
-  std::string grandfathered = "(" + irregular + "|" + regular + ")";
-  std::string private_use = "(x(-" + alphanum + "{1,8})+)";
-
-  std::string singleton = "(" + digit + "|[A-WY-Za-wy-z])";
-  std::string language_singleton_regexp = "^" + singleton + "$";
-
-  std::string extension = "(" + singleton + "(-" + alphanum + "{2,8})+)";
-
-  std::string variant = "(" + alphanum + "{5,8}|(" + digit + alphanum + "{3}))";
-  std::string language_variant_regexp = "^" + variant + "$";
-
-  std::string region = "(" + alpha + "{2}|" + digit + "{3})";
-  std::string script = "(" + alpha + "{4})";
-  std::string ext_lang = "(" + alpha + "{3}(-" + alpha + "{3}){0,2})";
-  std::string language = "(" + alpha + "{2,3}(-" + ext_lang + ")?|" + alpha +
-                         "{4}|" + alpha + "{5,8})";
-  std::string lang_tag = language + "(-" + script + ")?(-" + region + ")?(-" +
-                         variant + ")*(-" + extension + ")*(-" + private_use +
-                         ")?";
-
-  std::string language_tag =
-      "^(" + lang_tag + "|" + private_use + "|" + grandfathered + ")$";
-  std::string language_tag_regexp = std::string(language_tag);
-
   UErrorCode status = U_ZERO_ERROR;
   icu::RegexMatcher* language_singleton_regexp_matcher = new icu::RegexMatcher(
-      icu::UnicodeString::fromUTF8(language_singleton_regexp), 0, status);
+      icu::UnicodeString::fromUTF8(LANG_TAG_LANGUAGE_SINGLETON_REGEXP), 0,
+      status);
   CHECK(U_SUCCESS(status));
   icu::RegexMatcher* language_tag_regexp_matcher = new icu::RegexMatcher(
-      icu::UnicodeString::fromUTF8(language_tag_regexp), 0, status);
+      icu::UnicodeString::fromUTF8(LANG_TAG_LANGUAGE_TAG_REGEXP), 0, status);
   CHECK(U_SUCCESS(status));
   icu::RegexMatcher* language_variant_regexp_matcher = new icu::RegexMatcher(
-      icu::UnicodeString::fromUTF8(language_variant_regexp), 0, status);
+      icu::UnicodeString::fromUTF8(LANG_TAG_LANGUAGE_VARIANT_REGEXP), 0,
+      status);
   CHECK(U_SUCCESS(status));
 
   isolate->set_language_tag_regexp_matchers(language_singleton_regexp_matcher,
                                             language_tag_regexp_matcher,
                                             language_variant_regexp_matcher);
 }
+
+#undef REGEX_ALPHA
+#undef REGEX_DIGIT
+#undef REGEX_ALPHANUM
+#undef LANG_TAG_REGULAR
+#undef LANG_TAG_IRREGULAR
+#undef LANG_TAG_GRANDFATHERED
+#undef LANG_TAG_PRIVATE_USE
+#undef REGEX_SINGLETON
+#undef LANG_TAG_LANGUAGE_SINGLETON_REGEXP
+#undef LANG_TAG_EXTENSION
+#undef LANG_TAG_VARIANT
+#undef LANG_TAG_LANGUAGE_VARIANT_REGEXP
+#undef LANG_TAG_REGION
+#undef LANG_TAG_SCRIPT
+#undef LANG_TAG_EXT_LANG
+#undef LANG_TAG_LANGUAGE
+#undef LANG_TAG_LANG_TAG
+#undef LANG_TAG_LANGUAGE_TAG_REGEXP
 
 icu::RegexMatcher* GetLanguageSingletonRegexMatcher(Isolate* isolate) {
   icu::RegexMatcher* language_singleton_regexp_matcher =
@@ -1559,6 +1587,9 @@ bool IsStructurallyValidLanguageTag(Isolate* isolate,
   icu::UnicodeString locale_uni(locale.c_str(), -1, US_INV);
   // Note: icu::RegexMatcher::reset does not make a copy of the input string
   // so cannot use a temp value; ie: cannot create it as a call parameter.
+  // ie: do NOT create a temp like this:
+  //     language_tag_regexp_matcher->reset(
+  //         icu::UnicodeString(some_string, -1, US_INV));
   language_tag_regexp_matcher->reset(locale_uni);
   UErrorCode status = U_ZERO_ERROR;
   bool is_valid_lang_tag = language_tag_regexp_matcher->matches(status);
@@ -1604,6 +1635,9 @@ bool IsStructurallyValidLanguageTag(Isolate* isolate,
     icu::UnicodeString part(it->data(), -1, US_INV);
     // Note: icu::RegexMatcher::reset does not make a copy of the input string
     // so cannot use a temp value; ie: cannot create it as a call parameter.
+    // ie: do NOT create a temp like this:
+    //     language_tag_regexp_matcher->reset(
+    //         icu::UnicodeString(some_string, -1, US_INV));
     language_variant_regexp_matcher->reset(part);
     bool is_language_variant = language_variant_regexp_matcher->matches(status);
     if (V8_UNLIKELY(U_FAILURE(status))) {
