@@ -117,6 +117,20 @@ int GetReturnCountAfterLowering(Signature<MachineRepresentation>* signature) {
 
 }  // namespace
 
+void Int64Lowering::LowerWord64AtomicBinop(Node* node, const Operator* op,
+                                           MachineType type) {
+  DCHECK_EQ(5, node->InputCount());
+  if (type == MachineType::Uint64()) {
+    Node* value = node->InputAt(2);
+    node->ReplaceInput(2, GetReplacementLow(value));
+    node->InsertInput(zone(), 3, GetReplacementHigh(value));
+  } else {
+    DefaultLowering(node, true);
+  }
+  NodeProperties::ChangeOp(node, op);
+  ReplaceNodeWithProjections(node);
+}
+
 // static
 int Int64Lowering::GetParameterCountAfterLowering(
     Signature<MachineRepresentation>* signature) {
@@ -867,6 +881,23 @@ void Int64Lowering::LowerNode(Node* node) {
       node->NullAllInputs();
       break;
     }
+#define ATOMIC_CASE(name)                                                      \
+  case IrOpcode::kWord64Atomic##name: {                                        \
+    MachineType type = AtomicOpRepresentationOf(node->op());                   \
+    if (type == MachineType::Uint64()) {                                       \
+      LowerWord64AtomicBinop(node, machine()->Word32AtomicPair##name(), type); \
+    } else {                                                                   \
+      LowerWord64AtomicBinop(node, machine()->Word64AtomicNarrow##name(type),  \
+                             type);                                            \
+    }                                                                          \
+    break;                                                                     \
+  }
+      ATOMIC_CASE(Add)
+      ATOMIC_CASE(Sub)
+      ATOMIC_CASE(And)
+      ATOMIC_CASE(Or)
+      ATOMIC_CASE(Xor)
+#undef ATOMIC_CASE
 
     default: { DefaultLowering(node); }
   }

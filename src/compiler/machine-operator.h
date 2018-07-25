@@ -641,7 +641,7 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* Word32AtomicOr(MachineType rep);
   // atomic-xor [base + index], value
   const Operator* Word32AtomicXor(MachineType rep);
-  // atomic-load [base + index]
+  // atomic-add [base + index], value
   const Operator* Word64AtomicAdd(MachineType rep);
   // atomic-sub [base + index], value
   const Operator* Word64AtomicSub(MachineType rep);
@@ -651,6 +651,26 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* Word64AtomicOr(MachineType rep);
   // atomic-xor [base + index], value
   const Operator* Word64AtomicXor(MachineType rep);
+  // atomic-load [base + index], value
+  const Operator* Word64AtomicNarrowAdd(MachineType rep);
+  // atomic-sub [base + index], value
+  const Operator* Word64AtomicNarrowSub(MachineType rep);
+  // atomic-and [base + index], value
+  const Operator* Word64AtomicNarrowAnd(MachineType rep);
+  // atomic-or [base + index], value
+  const Operator* Word64AtomicNarrowOr(MachineType rep);
+  // atomic-xor [base + index], value
+  const Operator* Word64AtomicNarrowXor(MachineType rep);
+  // atomic-load [base + index], value
+  const Operator* Word32AtomicPairAdd();
+  // atomic-sub [base + index], value
+  const Operator* Word32AtomicPairSub();
+  // atomic-and [base + index], value
+  const Operator* Word32AtomicPairAnd();
+  // atomic-or [base + index], value
+  const Operator* Word32AtomicPairOr();
+  // atomic-xor [base + index], value
+  const Operator* Word32AtomicPairXor();
 
   const OptionalOperator SpeculationFence();
 
