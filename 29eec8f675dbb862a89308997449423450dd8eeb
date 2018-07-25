@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fced27b_ee43e3f6",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-07-25T10:26:34Z",
+      "side": 1,
+      "message": "This is incorrect since --device flag is optional and we should instead be smart and detect Android binaries automatically.",
+      "revId": "29eec8f675dbb862a89308997449423450dd8eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
