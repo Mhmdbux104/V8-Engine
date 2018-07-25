@@ -10,9 +10,13 @@ import sys
 import threading
 import time
 
+from ..local import android
 from ..local import utils
 from ..objects import output
 
+
+BASE_DIR = os.path.normpath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), '..' , '..', '..'))
 
 SEM_INVALID_VALUE = -1
 SEM_NOGPFAULTERRORBOX = 0x0002  # Microsoft Platform SDK WinBase.h
@@ -43,11 +47,11 @@ class BaseCommand(object):
     self.env = env or {}
     self.verbose = verbose
 
-  def execute(self, **additional_popen_kwargs):
+  def execute(self):
     if self.verbose:
       print '# %s' % self
 
-    process = self._start_process(**additional_popen_kwargs)
+    process = self._start_process()
 
     # Variable to communicate with the signal handler.
     abort_occured = [False]
@@ -79,14 +83,13 @@ class BaseCommand(object):
       duration
     )
 
-  def _start_process(self, **additional_popen_kwargs):
+  def _start_process(self):
     try:
       return subprocess.Popen(
         args=self._get_popen_args(),
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         env=self._get_env(),
-        **additional_popen_kwargs
       )
     except Exception as e:
       sys.stderr.write('Error executing: %s\n' % self)
@@ -187,8 +190,63 @@ class WindowsCommand(BaseCommand):
       sys.stdout.flush()
 
 
+ANDROID_DRIVER = None
+def android_driver():
+  global ANDROID_DRIVER
+  if not ANDROID_DRIVER:
+    ANDROID_DRIVER = android.Driver()
+  return ANDROID_DRIVER
+
+
+class AndroidCommand(BaseCommand):
+  def __init__(self, shell, args=None, cmd_prefix=None, timeout=60, env=None,
+               verbose=False):
+    self.shell_name = os.path.basename(shell)
+    self.shell_dir = os.path.dirname(shell)
+    self.files_to_push = []
+    rel_args = []
+    for arg in (args or []):
+      try:
+        index = arg.index(BASE_DIR)
+        abs_path = arg[arg.index(BASE_DIR):]
+        self.files_to_push.append(abs_path)
+        rel_path = os.path.relpath(abs_path, BASE_DIR)
+        arg = arg.replace(abs_path, rel_path)
+      except ValueError:
+        pass
+      rel_args.append(arg)
+    super(AndroidCommand, self).__init__(
+        shell, args=rel_args, cmd_prefix=cmd_prefix, timeout=timeout, env=env,
+        verbose=verbose)
+
+  def execute(self, **additional_popen_kwargs):
+    if self.verbose:
+      print '# %s' % self
+
+    android_driver().push_executable(self.shell_dir, "bin", self.shell_name)
+
+    for abs_file in self.files_to_push:
+      abs_dir = os.path.dirname(abs_file)
+      file_name = os.path.basename(abs_file)
+      rel_dir = os.path.relpath(abs_dir, BASE_DIR)
+      android_driver().push_file(abs_dir, file_name, rel_dir)
+
+    stdout = android_driver().run('bin', self.shell_name, self.args, '.', self.timeout)
+    return output.Output(
+        0,
+        False,
+        stdout,
+        '',
+        -1,
+        1,
+    )
+
+# TODO call clean up
+
 # Set the Command class to the OS-specific version.
-if utils.IsWindows():
+if True: # TODO: utils.IsAndroid():
+  Command = AndroidCommand
+elif utils.IsWindows():
   Command = WindowsCommand
 else:
   Command = PosixCommand
