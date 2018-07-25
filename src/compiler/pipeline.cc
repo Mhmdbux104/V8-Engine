@@ -1292,7 +1292,9 @@ struct CopyMetadataForConcurrentCompilePhase {
                                data->jsgraph()->Dead());
     JSHeapCopyReducer heap_copy_reducer(data->js_heap_broker());
     AddReducer(data, &graph_reducer, &heap_copy_reducer);
+    data->js_heap_broker()->StartSerializing();
     graph_reducer.ReduceGraph();
+    data->js_heap_broker()->EndSerializing();
   }
 };
 
