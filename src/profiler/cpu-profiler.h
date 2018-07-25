@@ -63,6 +63,8 @@ class CodeCreateEventRecord : public CodeEventRecord {
 
 class CodeMoveEventRecord : public CodeEventRecord {
  public:
+  // The start of the instructions for this Code, i.e.
+  // AbstractCode::InstructionStart.
   Address from;
   Address to;
 
