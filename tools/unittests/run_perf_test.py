@@ -27,6 +27,7 @@ TEST_WORKSPACE = path.join(tempfile.gettempdir(), "test-v8-run-perf")
 
 V8_JSON = {
   "path": ["."],
+  "owners": ["username@chromium.org"],
   "binary": "d7",
   "flags": ["--flag"],
   "main": "run.js",
@@ -40,6 +41,7 @@ V8_JSON = {
 
 V8_NESTED_SUITES_JSON = {
   "path": ["."],
+  "owners": ["username@chromium.org"],
   "flags": ["--flag"],
   "run_count": 1,
   "units": "score",
@@ -76,6 +78,7 @@ V8_NESTED_SUITES_JSON = {
 
 V8_GENERIC_JSON = {
   "path": ["."],
+  "owners": ["username@chromium.org"],
   "binary": "cc",
   "flags": ["--flag"],
   "generic": True,
