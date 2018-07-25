@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9de6b588_ed79614a",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1734,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-25T08:08:21Z",
+      "side": 1,
+      "message": "CHECK_NOT_NULL(*currency_string);",
+      "revId": "eb7e0d0ea08b24adb0a2005e4fbedfa91ae86772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1b7f337_5d2d2003",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-25T08:08:21Z",
+      "side": 1,
+      "message": "U_FAILURE",
+      "range": {
+        "startLine": 1741,
+        "startChar": 6,
+        "endLine": 1741,
+        "endChar": 16
+      },
+      "revId": "eb7e0d0ea08b24adb0a2005e4fbedfa91ae86772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bd249fa_79d72dec",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-25T08:08:21Z",
+      "side": 1,
+      "message": "Please add a comment saying that the currency is expected to an all upper case string value.",
+      "revId": "eb7e0d0ea08b24adb0a2005e4fbedfa91ae86772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b3d1604_2aa7a274",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-25T08:08:21Z",
+      "side": 1,
+      "message": "This is only necessary when we use MaybeHandle\u003c\u003e. This used to ensure that the caller checks for the error condition (ie, an empty MaybeHandle\u003cT\u003e())",
+      "range": {
+        "startLine": 308,
+        "startChar": 2,
+        "endLine": 308,
+        "endChar": 23
+      },
+      "revId": "eb7e0d0ea08b24adb0a2005e4fbedfa91ae86772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
