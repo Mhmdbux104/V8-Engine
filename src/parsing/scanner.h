@@ -13,6 +13,7 @@
 #include "src/globals.h"
 #include "src/messages.h"
 #include "src/parsing/token.h"
+#include "src/unicode-cache-inl.h"
 #include "src/unicode-decoder.h"
 #include "src/unicode.h"
 
@@ -728,7 +729,38 @@ class Scanner {
   // Scans a single JavaScript token.
   void Scan();
 
-  Token::Value SkipWhiteSpace();
+  Token::Value SkipWhiteSpaceSlow(int start_position);
+  V8_INLINE Token::Value SkipWhiteSpace() {
+    int start_position = source_pos();
+    while (true) {
+      // We won't skip behind the end of input.
+      DCHECK(!unicode_cache_->IsWhiteSpace(kEndOfInput));
+
+      // Advance as long as character is a WhiteSpace or LineTerminator.
+      // Remember if the latter is the case.
+      if (unibrow::IsLineTerminator(c0_)) {
+        has_line_terminator_before_next_ = true;
+      } else if (!unicode_cache_->IsWhiteSpace(c0_)) {
+        break;
+      }
+      Advance();
+    }
+
+    // If there is an HTML comment end '-->' at the beginning of a
+    // line (with only whitespace in front of it), we treat the rest
+    // of the line as a comment. This is in line with the way
+    // SpiderMonkey handles it.
+    if (c0_ != '-' || !has_line_terminator_before_next_) {
+      // Return whether or not we skipped any characters.
+      if (source_pos() == start_position) {
+        return Token::ILLEGAL;
+      }
+
+      return Token::WHITESPACE;
+    }
+
+    return SkipWhiteSpaceSlow(start_position);
+  }
   Token::Value SkipSingleHTMLComment();
   Token::Value SkipSingleLineComment();
   Token::Value SkipSourceURLComment();
