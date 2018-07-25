@@ -22,6 +22,30 @@
       "revId": "498f2213498d36effe77e22fc297c79c6bdd542d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcaee153_12015ad3",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2523,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-25T00:06:06Z",
+      "side": 1,
+      "message": "The exact copy of `used_or_unused...` doesn’t work in this case, unfortunately, because of the use of that field in some other calculations.",
+      "parentUuid": "3dc205f0_49e31ae3",
+      "range": {
+        "startLine": 2518,
+        "startChar": 2,
+        "endLine": 2523,
+        "endChar": 3
+      },
+      "revId": "498f2213498d36effe77e22fc297c79c6bdd542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
