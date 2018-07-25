@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "097e8fb6_a03aba1a",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-25T15:10:26Z",
+      "side": 1,
+      "message": "IMHO It makes sense to distinguish the Intl version and the non Intl version in the naming",
+      "revId": "1a5a42628e9f5d37b042b67230d3d45a92d08279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
