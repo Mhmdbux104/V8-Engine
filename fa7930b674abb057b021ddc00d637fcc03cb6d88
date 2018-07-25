@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccacaf4f_c65f4724",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-07-25T08:11:50Z",
+      "side": 1,
+      "message": "Is it faster to do 2 loops, one which checks for line terminators, and the second which doesn\u0027t (since we already know)?\n\nIf not, this is fine.",
+      "revId": "fa7930b674abb057b021ddc00d637fcc03cb6d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
