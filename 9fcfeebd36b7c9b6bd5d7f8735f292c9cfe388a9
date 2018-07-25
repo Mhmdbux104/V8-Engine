@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba2d14c4_61303a2c",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4775,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-25T21:27:24Z",
+      "side": 0,
+      "message": "Btw, do we have similar test(s) for WeakArrayList? Would it be worthwhile adding a few unittests?",
+      "range": {
+        "startLine": 4775,
+        "startChar": 5,
+        "endLine": 4775,
+        "endChar": 26
+      },
+      "revId": "9fcfeebd36b7c9b6bd5d7f8735f292c9cfe388a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
