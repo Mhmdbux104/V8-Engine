@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "645bdd9e_1cddc987",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-07-25T09:51:54Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem to be used in this CL. Is there a followup?",
+      "revId": "218f4852093fe3f6ccec11fcb0bcdeb180092545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
