@@ -46,6 +46,30 @@
       "revId": "498f2213498d36effe77e22fc297c79c6bdd542d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f868a0e8_f1a99713",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2523,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-25T02:29:21Z",
+      "side": 1,
+      "message": "To illustrate, this is exactly why regress-866357.js was added. The `used_or_unused_instance_size_in_words` is interpreted differently based on map\u0027s instance_size() in a number of places (such as Map::UnusedPropertyFields()). So instead, this version translates the source_map\u0027s `used_or_unused_instance_size_in_words` field into something meaningful to the cloned map --- I considered adding a Map helper method to do this, but I couldn\u0027t think of a good name for it.\n\n```\nframe #7: 0x0000000100f75a0c libv8.dylib`v8::internal::Map::CopyUnusedPropertyFields(this\u003d0x000039da5c18ccf1, map\u003d0x000039da5c18cc01) at map-inl.h:360\n   357 \tvoid Map::CopyUnusedPropertyFields(Map* map) {\n   358 \t  set_used_or_unused_instance_size_in_words(\n   359 \t      map-\u003eused_or_unused_instance_size_in_words());\n-\u003e 360 \t  DCHECK_EQ(UnusedPropertyFields(), map-\u003eUnusedPropertyFields());\n   361 \t}\n   362 \t\n   363 \tvoid Map::AccountAddedPropertyField() {\n(lldb) job this\n0x39da5c18ccf1: [Map]\n - type: JS_OBJECT_TYPE\n - instance size: 24\n - inobject properties: 0\n - elements kind: HOLEY_ELEMENTS\n - unused property fields: -2\n - enum length: invalid\n - stable_map\n - back pointer: 0x39da7c9825b1 \u003cundefined\u003e\n - prototype_validity cell: 0x39da37082201 \u003cCell value\u003d 1\u003e\n - instance descriptors (own) #1: 0x39daebc992f1 \u003cDescriptorArray[5]\u003e\n - layout descriptor: 0x0\n - prototype: 0x39dafdc846e1 \u003cObject map \u003d 0x39da5c1822f1\u003e\n - constructor: 0x39dafdc84719 \u003cJSFunction Object (sfi \u003d 0x39da37091341)\u003e\n - dependent code: 0x39da7c982391 \u003cFixedArray[0]\u003e\n - construction counter: 0\n\n(lldb) p this-\u003eused_or_unused_instance_size_in_words()\n(int) $8 \u003d 5\n(lldb) job map\n0x39da7c982251: [Map]\n - type: MAP_TYPE\n - instance size: 80\n - elements kind: HOLEY_ELEMENTS\n - unused property fields: 0\n - enum length: invalid\n - stable_map\n - non-extensible\n - back pointer: 0x39da7c9825b1 \u003cundefined\u003e\n - prototype_validity cell: 0\n - instance descriptors (own) #0: 0x39da7c982321 \u003cDescriptorArray[2]\u003e\n - layout descriptor: 0x0\n - prototype: 0x39da7c9822a1 \u003cnull\u003e\n - constructor: 0x39da7c9822a1 \u003cnull\u003e\n - dependent code: 0x39da7c982391 \u003cFixedArray[0]\u003e\n - construction counter: 0\n\n(lldb) p ::map-\u003eused_or_unused_instance_size_in_words()\n(int) $10 \u003d 5\n```",
+      "parentUuid": "fcaee153_12015ad3",
+      "range": {
+        "startLine": 2518,
+        "startChar": 2,
+        "endLine": 2523,
+        "endChar": 3
+      },
+      "revId": "498f2213498d36effe77e22fc297c79c6bdd542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
