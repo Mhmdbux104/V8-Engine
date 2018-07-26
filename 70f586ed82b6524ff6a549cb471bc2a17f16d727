@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbbbc4d8_7a817765",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-07-26T08:47:20Z",
+      "side": 1,
+      "message": "You could also check that the original \u0027x\u0027 is still 3 once the shadowed declaration is no longer in-scope?",
+      "range": {
+        "startLine": 251,
+        "startChar": 4,
+        "endLine": 251,
+        "endChar": 5
+      },
+      "revId": "70f586ed82b6524ff6a549cb471bc2a17f16d727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
