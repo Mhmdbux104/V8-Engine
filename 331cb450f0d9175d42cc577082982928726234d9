@@ -16,6 +16,24 @@
       "revId": "331cb450f0d9175d42cc577082982928726234d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e28429b_16dbf15d",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3013,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-26T13:47:40Z",
+      "side": 1,
+      "message": "Ah I see that was just changed in https://chromium-review.googlesource.com/939175. Still, I think it\u0027d be nice to fix Call(ExternalReference) instead of adding a special case for Abort.",
+      "parentUuid": "caecf016_920cf370",
+      "revId": "331cb450f0d9175d42cc577082982928726234d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
