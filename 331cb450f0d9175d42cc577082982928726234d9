@@ -52,6 +52,24 @@
       "revId": "331cb450f0d9175d42cc577082982928726234d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb608d28_f16013e3",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3013,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-26T14:03:21Z",
+      "side": 1,
+      "message": "Because Mov(const Register\u0026 rd, ExternalReference reference) contains logic for loading external references in an isolate-independent way. IMO we should never Mov(dst, Immediate(extref)) explicitly, that should just happen inside the Mov(dst, extref) overload.\n\nhttps://cs.chromium.org/chromium/src/v8/src/arm64/macro-assembler-arm64.cc?l\u003d354\u0026rcl\u003d2428efd5f811501d51f9bbd7ddf4aa5f927e3390",
+      "parentUuid": "43f87ba7_0ab8292b",
+      "revId": "331cb450f0d9175d42cc577082982928726234d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
