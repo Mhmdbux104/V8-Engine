@@ -327,10 +327,15 @@ class UtilsExtension : public IsolateData::SetupGlobalTask {
     backend_runner_ = runner;
   }
 
+  static void set_frontend_task_runner(TaskRunner* runner) {
+    frontend_runner_ = runner;
+  }
+
   static void ClearAllSessions() { channels_.clear(); }
 
  private:
   static TaskRunner* backend_runner_;
+  static TaskRunner* frontend_runner_;
 
   static void Print(const v8::FunctionCallbackInfo<v8::Value>& args) {
     for (int i = 0; i < args.Length(); i++) {
@@ -430,7 +435,7 @@ class UtilsExtension : public IsolateData::SetupGlobalTask {
       Exit();
     }
 
-    backend_runner_->Append(new ExecuteStringTask(
+    frontend_runner_->Append(new ExecuteStringTask(
         args.GetIsolate(), args[0].As<v8::Int32>()->Value(),
         ToVector(args.GetIsolate(), args[1].As<v8::String>()),
         args[2].As<v8::String>(), args[3].As<v8::Int32>(),
@@ -588,6 +593,7 @@ class UtilsExtension : public IsolateData::SetupGlobalTask {
 };
 
 TaskRunner* UtilsExtension::backend_runner_ = nullptr;
+TaskRunner* UtilsExtension::frontend_runner_ = nullptr;
 std::map<int, std::unique_ptr<FrontendChannelImpl>> UtilsExtension::channels_;
 
 class SetTimeoutTask : public TaskRunner::Task {
@@ -1079,6 +1085,7 @@ int main(int argc, char* argv[]) {
                             startup_data.data ? &startup_data : nullptr, true);
   ready_semaphore.Wait();
   UtilsExtension::set_backend_task_runner(&backend_runner);
+  UtilsExtension::set_frontend_task_runner(&frontend_runner);
 
   task_runners.push_back(&frontend_runner);
   task_runners.push_back(&backend_runner);
