@@ -16,6 +16,24 @@
       "revId": "62bc5ec0097be530ce870c53a5ce058cbe16e833",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f10c2948_f7e02008",
+        "filename": "src/ia32/disasm-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2625,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-26T13:09:44Z",
+      "side": 1,
+      "message": "Yep, done.",
+      "parentUuid": "3294fbf4_59c5832d",
+      "revId": "62bc5ec0097be530ce870c53a5ce058cbe16e833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
