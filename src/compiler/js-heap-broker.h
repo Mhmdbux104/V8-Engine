@@ -15,6 +15,8 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+class FieldTypeData;
+
 class DisallowHeapAccess {
   DisallowHeapAllocation no_heap_allocation_;
   DisallowHandleAllocation no_handle_allocation_;
@@ -102,7 +104,7 @@ HEAP_BROKER_OBJECT_LIST(FORWARD_DECL)
 class ObjectRef {
  public:
   ObjectRef(JSHeapBroker* broker, Handle<Object> object);
-  explicit ObjectRef(ObjectData* data) : data_(data) { CHECK_NOT_NULL(data); }
+  explicit ObjectRef(ObjectData* data) : data_(data) { CHECK_NOT_NULL(data_); }
 
   bool equals(const ObjectRef& other) const;
 
@@ -139,9 +141,14 @@ class ObjectRef {
   ObjectData* data_ = nullptr;
 };
 
+// TODO(neis): We have no instance type for this beast.
 class FieldTypeRef : public ObjectRef {
  public:
-  using ObjectRef::ObjectRef;
+  FieldTypeRef(JSHeapBroker* broker, Handle<FieldType> object);
+
+ private:
+  friend ObjectRef;
+  explicit FieldTypeRef(FieldTypeData* data);
 };
 
 class HeapObjectRef : public ObjectRef {
@@ -444,13 +451,15 @@ class V8_EXPORT_PRIVATE JSHeapBroker : public NON_EXPORTED_BASE(ZoneObject) {
     mode_ = kSerialized;
   }
 
+  ObjectData* GetData(Handle<Object>) const;
+  ObjectData* GetOrCreateData(Handle<Object>);
+  void AddData(Handle<Object> object, ObjectData* data);
+
  private:
   friend class HeapObjectRef;
-  friend class ObjectData;
   friend class ObjectRef;
 
-  ObjectData* GetData(Handle<Object>) const;
-  void AddData(Handle<Object> object, ObjectData* data);
+  // TODO(neis): Remove eventually.
   HeapObjectType HeapObjectTypeFromMap(Map* map) const;
 
   Isolate* const isolate_;
