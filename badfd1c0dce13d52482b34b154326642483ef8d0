@@ -46,6 +46,53 @@
       "revId": "badfd1c0dce13d52482b34b154326642483ef8d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "368d9d20_b7437cd9",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-07-26T08:01:05Z",
+      "side": 1,
+      "message": "I would feel a lot safer if we changed or subclassed Code::BodyDescriptor so that you can\u0027t overlook it when changing the Code object layout.",
+      "parentUuid": "22e472f4_744058ee",
+      "range": {
+        "startLine": 463,
+        "startChar": 4,
+        "endLine": 463,
+        "endChar": 17
+      },
+      "revId": "badfd1c0dce13d52482b34b154326642483ef8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9a8e6be_c276efef",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-07-26T08:01:05Z",
+      "side": 1,
+      "message": "How come this is not in the implementation for Code::BodyDescriptor?",
+      "range": {
+        "startLine": 464,
+        "startChar": 18,
+        "endLine": 465,
+        "endChar": 64
+      },
+      "revId": "badfd1c0dce13d52482b34b154326642483ef8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
