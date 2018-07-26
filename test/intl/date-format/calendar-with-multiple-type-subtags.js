@@ -11,6 +11,18 @@ assertEquals(options.calendar, "islamic-umalqura");
 var options = Intl.DateTimeFormat("ar-u-ca-islamic-civil").resolvedOptions();
 assertEquals(options.calendar, "islamic-civil");
 
+// Ignore the first tag when checking for duplicate subtags.
+options = Intl.DateTimeFormat("foobar-foobar").resolvedOptions();
+assertEquals(options.calendar, "gregory");
+
+options = Intl.DateTimeFormat("en-a-nu-blah-u-nu-arab").resolvedOptions();
+assertEquals(options.calendar, "gregory");
+
+// Check duplicate subtags (ignoring the first tag) are detected.
+assertThrows(() => Intl.DateTimeFormat("en-foobar-foobar"), RangeError);
+
+assertThrows(() => Intl.DateTimeFormat("en-u-ca-gregory-ca-chinese"), RangeError);
+
 options =
     Intl.DateTimeFormat("ar-u-ca-islamic-civil-nu-arab").resolvedOptions();
 assertEquals(options.calendar, "islamic-civil");
