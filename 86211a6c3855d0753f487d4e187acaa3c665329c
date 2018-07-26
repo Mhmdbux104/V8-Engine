@@ -16,6 +16,24 @@
       "revId": "86211a6c3855d0753f487d4e187acaa3c665329c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9289d3a3_bb5a01b9",
+        "filename": "test/intl/date-format/calendar-with-multiple-type-subtags.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000545
+      },
+      "writtenOn": "2018-07-26T20:17:05Z",
+      "side": 1,
+      "message": "Added test for en-u-ca-gregory-ca-chinese.\n\nAdded test for en-a-nu-blah-u-nu-arab - it works for both the current my new C++ version.",
+      "parentUuid": "3e782779_379e017e",
+      "revId": "86211a6c3855d0753f487d4e187acaa3c665329c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
