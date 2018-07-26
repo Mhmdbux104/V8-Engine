@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41a33c1e_0c0f6bf3",
+        "filename": "src/parsing/scanner-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-26T19:05:13Z",
+      "side": 1,
+      "message": "Nit: 2018",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "81d16e169aab6844b2195f5f7d4ee5701d456864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bda6c5c5_b99d28a1",
+        "filename": "src/parsing/scanner-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-26T19:05:13Z",
+      "side": 1,
+      "message": "A very nitpicky nit: the capitalization here should be WhiteSpaces, for consistency.",
+      "range": {
+        "startLine": 32,
+        "startChar": 32,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "81d16e169aab6844b2195f5f7d4ee5701d456864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
