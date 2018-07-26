@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "830497aa_133053aa",
+        "filename": "src/parsing/scanner-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-26T11:54:20Z",
+      "side": 1,
+      "message": "2018, also pls add a newline between the header and the ifndef",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "07805258d2eeb786b722c890d3258e638a0a720f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33ec8c87_5c10fe20",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-26T11:54:20Z",
+      "side": 1,
+      "message": "As discussed, this name should have HtmlComment somewhere in it, e.g.,\n\nTryToSkipHtmlComment\nTryToSkipHtmlCommentAndWhitespace\n\netc.",
+      "range": {
+        "startLine": 423,
+        "startChar": 22,
+        "endLine": 423,
+        "endChar": 40
+      },
+      "revId": "07805258d2eeb786b722c890d3258e638a0a720f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "949e08df_27f6a48d",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-26T11:54:20Z",
+      "side": 1,
+      "message": "Pls add comment here, e.g.,\n\n// Skip whitespace which comes after the HTML comment.",
+      "range": {
+        "startLine": 443,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 4
+      },
+      "revId": "07805258d2eeb786b722c890d3258e638a0a720f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fcf902f_96402274",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-26T11:54:20Z",
+      "side": 1,
+      "message": "Now this comment is out of place... isn\u0027t this now continuing with scanning a new html comment on the next line (if we don\u0027t break)? The comment should reflect that.",
+      "range": {
+        "startLine": 457,
+        "startChar": 0,
+        "endLine": 460,
+        "endChar": 31
+      },
+      "revId": "07805258d2eeb786b722c890d3258e638a0a720f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
