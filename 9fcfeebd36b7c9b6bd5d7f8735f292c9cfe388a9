@@ -22,6 +22,30 @@
       "revId": "9fcfeebd36b7c9b6bd5d7f8735f292c9cfe388a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28e5f25d_a7311184",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4775,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-07-26T10:39:38Z",
+      "side": 0,
+      "message": "We do (much more extensive than this test); but now I realize that I didn\u0027t add tests for RemoveOne. I\u0027ll do that in a separate CL.",
+      "parentUuid": "ba2d14c4_61303a2c",
+      "range": {
+        "startLine": 4775,
+        "startChar": 5,
+        "endLine": 4775,
+        "endChar": 26
+      },
+      "revId": "9fcfeebd36b7c9b6bd5d7f8735f292c9cfe388a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
