@@ -214,6 +214,24 @@
     },
     {
       "key": {
+        "uuid": "0553a3b9_7465a342",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2770,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-07-26T13:01:17Z",
+      "side": 1,
+      "message": "Leave it as-is for now, it makes sense to measure any actual interpreter changes (either bytecode behaviour or new bytecode) separately.",
+      "parentUuid": "568c6ece_a2f252b7",
+      "revId": "d8748896c56f929c2a530c3d13cf3f97cdb647ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0658dc0f_cd716058",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 2
