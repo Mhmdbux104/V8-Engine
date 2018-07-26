@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04c32988_b24c6667",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-26T12:30:52Z",
+      "side": 1,
+      "message": "nit: why \"no longer\"? We didn\u0027t lock before, so just \"not\".",
+      "range": {
+        "startLine": 240,
+        "startChar": 50,
+        "endLine": 240,
+        "endChar": 59
+      },
+      "revId": "31b20f3ae5e7eb884b2faed06f19e9c78bcaa425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f01514b5_32e2545a",
+        "filename": "test/cctest/wasm/test-wasm-shared-engine.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-26T12:30:52Z",
+      "side": 1,
+      "message": "Since we always need to call this method after construction anyway, why not just pass the callback in the constructor?",
+      "revId": "31b20f3ae5e7eb884b2faed06f19e9c78bcaa425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
