@@ -142,18 +142,6 @@ var AVAILABLE_LOCALES = {
 };
 
 /**
- * Caches default ICU locale.
- */
-var DEFAULT_ICU_LOCALE = UNDEFINED;
-
-function GetDefaultICULocaleJS() {
-  if (IS_UNDEFINED(DEFAULT_ICU_LOCALE)) {
-    DEFAULT_ICU_LOCALE = %GetDefaultICULocale();
-  }
-  return DEFAULT_ICU_LOCALE;
-}
-
-/**
  * Unicode extension regular expression.
  */
 var UNICODE_EXTENSION_RE = UNDEFINED;
@@ -490,7 +478,7 @@ function lookupMatcher(service, requestedLocales) {
     }
   }
 
-  var defLocale = GetDefaultICULocaleJS();
+  var defLocale = %GetDefaultICULocale();
 
   // While ECMA-402 returns defLocale directly, we have to check if it is
   // supported, as such support is not guaranteed.
@@ -2090,12 +2078,12 @@ function LocaleConvertCase(s, locales, isToUpper) {
   // them as well, but it's rather slow accounting for over 60% of
   // toLocale{U,L}Case() and about 40% of toLocale{U,L}Case("<locale>").
   if (IS_UNDEFINED(locales)) {
-    language = GetDefaultICULocaleJS();
+    language = %GetDefaultICULocale();
   } else if (IS_STRING(locales)) {
     language = canonicalizeLanguageTag(locales);
   } else {
     var locales = initializeLocaleList(locales);
-    language = locales.length > 0 ? locales[0] : GetDefaultICULocaleJS();
+    language = locales.length > 0 ? locales[0] : %GetDefaultICULocale();
   }
 
   // StringSplit is slower than this.
