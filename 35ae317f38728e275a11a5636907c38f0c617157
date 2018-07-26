@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef7db54c_cc0c52e8",
+        "filename": "src/builtins/builtins-number.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-26T12:53:06Z",
+      "side": 1,
+      "message": "nit: Please add spec comments \n  // 1. Let x be ? thisNumberValue(this value).",
+      "revId": "35ae317f38728e275a11a5636907c38f0c617157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f7d7d3a_d6896282",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1924,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-26T12:53:06Z",
+      "side": 1,
+      "message": "nit: this can be MaybeHandle\u003cString\u003e, please change NumberFormat::FormatNumber to return a MaybeHandle\u003cString\u003e as well.",
+      "revId": "35ae317f38728e275a11a5636907c38f0c617157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a184da0_b7c7c995",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-26T12:53:06Z",
+      "side": 1,
+      "message": "nit: // 2. Let numberFormat be ? Construct(%NumberFormat%, « locales, options »).",
+      "revId": "35ae317f38728e275a11a5636907c38f0c617157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2fe9217_ca03dd13",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-26T12:53:06Z",
+      "side": 1,
+      "message": "nit:\n  // 3. Return FormatNumber(numberFormat, x).",
+      "revId": "35ae317f38728e275a11a5636907c38f0c617157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
