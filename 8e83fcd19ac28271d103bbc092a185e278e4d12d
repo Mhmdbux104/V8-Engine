@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e376c2da_5eb30255",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-07-26T13:11:34Z",
+      "side": 1,
+      "message": "The way we call run_perf.py is something like this:\n\n  python tools/run_perf.py /path/to/benchmark.json\n\nNormally the /path/to/benchmark.json is absolute, however, the script supports relative paths and resolves them against current working directory (see line 1115 below). In order for this to work with v8-perf tests, we\u0027d need to have it checked out into the current working directory too and then call the script like this:\n\n  python tools/run_perf.py --checkout-internal-perf-at\u003ddeadbeef v8-perf/benchmarks/\u003cbenchmark\u003e/\u003cbenchmark\u003e.json\n\nIf we choose to clone v8-perf repo into some predictable location, e.g. $TMPDIR, we\u0027d need to update line 1115 to resolve paths against that location as well, which may break existing users. One option that does not break existing users would be to change behavior only when --checkout-internal-perf-at is specified. OTH, I don\u0027t see whether it brings us much value as this option is only likely to be ever used on the bots and the working directory there is treated like $TMPDIR anyway.",
+      "parentUuid": "461d16c6_df1c1688",
+      "range": {
+        "startLine": 1106,
+        "startChar": 28,
+        "endLine": 1106,
+        "endChar": 54
+      },
+      "revId": "8e83fcd19ac28271d103bbc092a185e278e4d12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "248d2b40_4822f1f1",
         "filename": "tools/run_perf.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "8e83fcd19ac28271d103bbc092a185e278e4d12d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff73ea3f_2fd2bb29",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-07-26T13:11:34Z",
+      "side": 1,
+      "message": "Caching logic is quite complex and will require porting parts of bot_update.py here. For now I\u0027d like to have this work as is and we can optimize later. Added a TODO.",
+      "parentUuid": "248d2b40_4822f1f1",
+      "range": {
+        "startLine": 1108,
+        "startChar": 9,
+        "endLine": 1108,
+        "endChar": 69
+      },
+      "revId": "8e83fcd19ac28271d103bbc092a185e278e4d12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
