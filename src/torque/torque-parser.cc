@@ -31,6 +31,7 @@ enum class ParseResultHolderBase::TypeId {
   kStatementPtr,
   kDeclarationPtr,
   kTypeExpressionPtr,
+  kOptionalTypeExpressionPtr,
   kLabelBlockPtr,
   kNameAndTypeExpression,
   kStdVectorOfNameAndTypeExpression,
@@ -69,6 +70,10 @@ template <>
 V8_EXPORT_PRIVATE const ParseResultTypeId
     ParseResultHolder<TypeExpression*>::id =
         ParseResultTypeId::kTypeExpressionPtr;
+template <>
+V8_EXPORT_PRIVATE const ParseResultTypeId
+    ParseResultHolder<base::Optional<TypeExpression*>>::id =
+        ParseResultTypeId::kOptionalTypeExpressionPtr;
 template <>
 V8_EXPORT_PRIVATE const ParseResultTypeId ParseResultHolder<LabelBlock*>::id =
     ParseResultTypeId::kLabelBlockPtr;
@@ -489,7 +494,7 @@ base::Optional<ParseResult> MakeVarDeclarationStatement(
   bool const_qualified = kind == "const";
   if (!const_qualified) DCHECK_EQ("let", kind);
   auto name = child_results->NextAs<std::string>();
-  auto type = child_results->NextAs<TypeExpression*>();
+  auto type = child_results->NextAs<base::Optional<TypeExpression*>>();
   base::Optional<Expression*> initializer;
   if (child_results->HasNext())
     initializer = child_results->NextAs<Expression*>();
@@ -1028,13 +1033,15 @@ struct TorqueGrammar : Grammar {
 
   // Result: Statement*
   Symbol varDeclaration = {
-      Rule({OneOf({"let", "const"}), &identifier, Token(":"), &type},
+      Rule({OneOf({"let", "const"}), &identifier,
+            Optional<TypeExpression*>(Sequence({Token(":"), &type}))},
            MakeVarDeclarationStatement)};
 
   // Result: Statement*
   Symbol varDeclarationWithInitialization = {
-      Rule({OneOf({"let", "const"}), &identifier, Token(":"), &type, Token("="),
-            expression},
+      Rule({OneOf({"let", "const"}), &identifier,
+            Optional<TypeExpression*>(Sequence({Token(":"), &type})),
+            Token("="), expression},
            MakeVarDeclarationStatement)};
 
   // Disallow ambiguous dangling else by only allowing an {atomarStatement} as

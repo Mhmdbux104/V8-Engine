@@ -242,8 +242,13 @@ module test {
   }
 
   macro TestLocalConstBindings() {
-    const kSmi: Smi = 3;
-    check(kSmi == 3);
+    const x_constexpr = 3;
+    const x: Smi = x_constexpr;
+    {
+      const x = x + 1;
+      check(x == 4);
+      check(x - 1 == x_constexpr);
+    }
   }
 
   struct TestStructA {
