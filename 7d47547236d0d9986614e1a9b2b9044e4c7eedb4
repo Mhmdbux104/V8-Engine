@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0061d423_fb88246b",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1737,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-26T13:11:23Z",
+      "side": 1,
+      "message": "Please add spec comments similar to the below function for this as well.",
+      "revId": "7d47547236d0d9986614e1a9b2b9044e4c7eedb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7d00b2f_ebbc5ec8",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1746,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-26T13:11:23Z",
+      "side": 1,
+      "message": "nit: DCHECK(value_num-\u003eIsNumber());",
+      "revId": "7d47547236d0d9986614e1a9b2b9044e4c7eedb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "779f4881_ed235b04",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1758,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-26T13:11:23Z",
+      "side": 1,
+      "message": "This can be a JSProxy too, not just a JSObject. So this needs to be JSReceiver.",
+      "range": {
+        "startLine": 1758,
+        "startChar": 46,
+        "endLine": 1758,
+        "endChar": 54
+      },
+      "revId": "7d47547236d0d9986614e1a9b2b9044e4c7eedb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d74ed459_49aacfa1",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1762,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-26T13:11:23Z",
+      "side": 1,
+      "message": "nit: \n  // 1. Let value be ? Get(options, property).",
+      "revId": "7d47547236d0d9986614e1a9b2b9044e4c7eedb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb5a7ac7_ca7ef139",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1763,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-26T13:11:23Z",
+      "side": 1,
+      "message": "wait isn\u0027t this a static method?\n\nJSReceiver::GetProperty(...)",
+      "range": {
+        "startLine": 1763,
+        "startChar": 31,
+        "endLine": 1763,
+        "endChar": 42
+      },
+      "revId": "7d47547236d0d9986614e1a9b2b9044e4c7eedb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23a5b11e_be523dad",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1764,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-26T13:11:23Z",
+      "side": 1,
+      "message": "nit: \n  // Return ? DefaultNumberOption(value, minimum, maximum, fallback).",
+      "revId": "7d47547236d0d9986614e1a9b2b9044e4c7eedb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00448e8a_4c15f428",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-26T13:11:23Z",
+      "side": 1,
+      "message": "nit: Add comment: \n  // ecma402/#sec-defaultnumberoption",
+      "revId": "7d47547236d0d9986614e1a9b2b9044e4c7eedb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "285d5003_9ed94cd2",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-26T13:11:23Z",
+      "side": 1,
+      "message": "nit: Add comment: \n  // ecma402/#sec-getnumberoption",
+      "revId": "7d47547236d0d9986614e1a9b2b9044e4c7eedb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "353b4014_18836762",
+        "filename": "src/runtime/runtime-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-26T13:11:23Z",
+      "side": 1,
+      "message": "This can be a JSProxy too, so this needs to be JSReceiver.",
+      "revId": "7d47547236d0d9986614e1a9b2b9044e4c7eedb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
