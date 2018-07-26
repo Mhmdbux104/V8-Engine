@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91e1a33d_642e62e8",
+        "filename": "src/basic-block-profiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-26T08:51:58Z",
+      "side": 1,
+      "message": "nit: I think we should be able to get by with \"V8_EXPORT_PRIVATE\" here. IIRC the full \"V8_EXPORT\" is only needed for API function in the include/v8.h header.",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 11
+      },
+      "revId": "8848ab11118f7385c131691ae05606bb4cffe374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8229d733_a4f3bd10",
+        "filename": "src/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-26T08:51:58Z",
+      "side": 1,
+      "message": "nit: I think we should be able to remove the forward declaration from here now.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 25
+      },
+      "revId": "8848ab11118f7385c131691ae05606bb4cffe374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
