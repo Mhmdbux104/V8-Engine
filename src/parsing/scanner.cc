@@ -15,7 +15,7 @@
 #include "src/conversions-inl.h"
 #include "src/objects/bigint.h"
 #include "src/parsing/duplicate-finder.h"  // For Scanner::FindSymbol
-#include "src/unicode-cache-inl.h"
+#include "src/parsing/scanner-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -420,11 +420,26 @@ Token::Value Scanner::PeekAhead() {
   return ret;
 }
 
-
-Token::Value Scanner::SkipWhiteSpace() {
-  int start_position = source_pos();
-
+Token::Value Scanner::SkipWhiteSpaceSlow(int start_position) {
   while (true) {
+    Advance();
+    if (c0_ != '-') {
+      PushBack('-');  // undo Advance()
+      break;
+    }
+
+    Advance();
+    if (c0_ != '>') {
+      PushBack2('-', '-');  // undo 2x Advance();
+      break;
+    }
+
+    // Treat the rest of the line as a comment.
+    Token::Value token = SkipSingleHTMLComment();
+    if (token == Token::ILLEGAL) {
+      return token;
+    }
+
     while (true) {
       // We won't skip behind the end of input.
       DCHECK(!unicode_cache_->IsWhiteSpace(kEndOfInput));
@@ -444,24 +459,6 @@ Token::Value Scanner::SkipWhiteSpace() {
     // of the line as a comment. This is in line with the way
     // SpiderMonkey handles it.
     if (c0_ != '-' || !has_line_terminator_before_next_) break;
-
-    Advance();
-    if (c0_ != '-') {
-      PushBack('-');  // undo Advance()
-      break;
-    }
-
-    Advance();
-    if (c0_ != '>') {
-      PushBack2('-', '-');  // undo 2x Advance();
-      break;
-    }
-
-    // Treat the rest of the line as a comment.
-    Token::Value token = SkipSingleHTMLComment();
-    if (token == Token::ILLEGAL) {
-      return token;
-    }
   }
 
   // Return whether or not we skipped any characters.

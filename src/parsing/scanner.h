@@ -728,7 +728,8 @@ class Scanner {
   // Scans a single JavaScript token.
   void Scan();
 
-  Token::Value SkipWhiteSpace();
+  Token::Value SkipWhiteSpaceSlow(int start_position);
+  V8_INLINE Token::Value SkipWhiteSpace();
   Token::Value SkipSingleHTMLComment();
   Token::Value SkipSingleLineComment();
   Token::Value SkipSourceURLComment();
