@@ -306,6 +306,9 @@ class Intl {
   // ecma-402/#sec-currencydigits
   // The currency is expected to an all upper case string value.
   static Handle<Smi> CurrencyDigits(Isolate* isolate, Handle<String> currency);
+
+  V8_WARN_UNUSED_RESULT static Handle<Oddball> IsWellFormedCurrencyCode(
+      Isolate* isolate, Handle<String> currency);
 };
 
 }  // namespace internal

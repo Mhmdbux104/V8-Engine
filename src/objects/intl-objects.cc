@@ -1734,5 +1734,33 @@ Handle<Smi> Intl::CurrencyDigits(Isolate* isolate, Handle<String> currency) {
   return Handle<Smi>(Smi::FromInt(fraction_digits), isolate);
 }
 
+namespace {
+
+bool IsAToZ(char ch) {
+  return (('A' <= ch) && (ch <= 'Z')) || (('a' <= ch) && (ch <= 'z'));
+}
+
+}  // namespace
+
+/**
+ * Verifies that the input is a well-formed ISO 4217 currency code.
+ * Don't uppercase to test. It could convert invalid code into a valid one.
+ * For example \u00DFP (Eszett+P) becomes SSP.
+ */
+Handle<Oddball> Intl::IsWellFormedCurrencyCode(Isolate* isolate,
+                                               Handle<String> currency) {
+  Factory* factory = isolate->factory();
+  if (currency->length() != 3) return factory->false_value();
+  currency = String::Flatten(isolate, currency);
+  {
+    DisallowHeapAllocation no_gc;
+    String::FlatContent flat = currency->GetFlatContent();
+    if (!IsAToZ(flat.Get(0))) return factory->false_value();
+    if (!IsAToZ(flat.Get(1))) return factory->false_value();
+    if (!IsAToZ(flat.Get(2))) return factory->false_value();
+  }
+  return factory->true_value();
+}
+
 }  // namespace internal
 }  // namespace v8
