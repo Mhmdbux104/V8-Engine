@@ -34,6 +34,24 @@
       "revId": "331cb450f0d9175d42cc577082982928726234d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43f87ba7_0ab8292b",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3013,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-26T13:59:34Z",
+      "side": 1,
+      "message": "\"Call(ExternalReference)\" also just does \"Mov(tmp, Immediate(target)); Call(temp);\" internally.\nSo we already call via register. But I don\u0027t why that makes a difference.",
+      "parentUuid": "7e28429b_16dbf15d",
+      "revId": "331cb450f0d9175d42cc577082982928726234d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
