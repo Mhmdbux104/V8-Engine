@@ -120,6 +120,12 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void VisitPropertyLoadForRegister(Register obj, Property* expr,
                                     Register destination);
 
+  void BuildLoadNamedPropertyOneShot(Register object, const AstRawString* name);
+  void BuildLoadNamedProperty(Property* property, Register object,
+                              const AstRawString* name);
+  void BuildStoreNamedPropertyOneShot(Register object,
+                                      const AstRawString* name);
+
   void BuildVariableLoad(Variable* variable, HoleCheckMode hole_check_mode,
                          TypeofMode typeof_mode = NOT_INSIDE_TYPEOF);
   void BuildVariableLoadForAccumulatorValue(
@@ -330,6 +336,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   inline void set_catch_prediction(HandlerTable::CatchPrediction value) {
     catch_prediction_ = value;
   }
+
+  inline bool is_one_shot() const;
 
   Zone* zone_;
   BytecodeArrayBuilder builder_;
