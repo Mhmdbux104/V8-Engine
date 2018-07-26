@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "461d16c6_df1c1688",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-26T12:34:44Z",
+      "side": 1,
+      "message": "Won\u0027t this be absolute to cwd? So it always depends on where cwd is... how about making a fixed location for this?\n\nShould it not also be used? E.g. the json file passed to this script should be searched there. Is that happening already?",
+      "range": {
+        "startLine": 1106,
+        "startChar": 28,
+        "endLine": 1106,
+        "endChar": 54
+      },
+      "revId": "8e83fcd19ac28271d103bbc092a185e278e4d12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "248d2b40_4822f1f1",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-26T12:34:44Z",
+      "side": 1,
+      "message": "Will it be a problem that this is not cached on the bots? Could it be cached?",
+      "range": {
+        "startLine": 1108,
+        "startChar": 9,
+        "endLine": 1108,
+        "endChar": 69
+      },
+      "revId": "8e83fcd19ac28271d103bbc092a185e278e4d12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
