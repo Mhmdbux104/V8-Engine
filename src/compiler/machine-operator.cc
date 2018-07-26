@@ -390,18 +390,19 @@ MachineType AtomicOpRepresentationOf(Operator const* op) {
   V(kTaggedPointer)                    \
   V(kTagged)
 
-#define ATOMIC_TYPE_LIST(V) \
-  V(Int8)                   \
-  V(Uint8)                  \
-  V(Int16)                  \
-  V(Uint16)                 \
-  V(Int32)                  \
+#define ATOMIC_U32_TYPE_LIST(V) \
+  V(Uint8)                      \
+  V(Uint16)                     \
   V(Uint32)
 
-#define ATOMIC64_TYPE_LIST(V) \
-  V(Uint8)                    \
-  V(Uint16)                   \
-  V(Uint32)                   \
+#define ATOMIC_TYPE_LIST(V) \
+  ATOMIC_U32_TYPE_LIST(V)   \
+  V(Int8)                   \
+  V(Int16)                  \
+  V(Int32)
+
+#define ATOMIC_U64_TYPE_LIST(V) \
+  ATOMIC_U32_TYPE_LIST(V)       \
   V(Uint64)
 
 #define ATOMIC_REPRESENTATION_LIST(V) \
@@ -412,6 +413,13 @@ MachineType AtomicOpRepresentationOf(Operator const* op) {
 #define ATOMIC64_REPRESENTATION_LIST(V) \
   ATOMIC_REPRESENTATION_LIST(V)         \
   V(kWord64)
+
+#define ATOMIC_PAIR_BINOP_LIST(V) \
+  V(Add)                          \
+  V(Sub)                          \
+  V(And)                          \
+  V(Or)                           \
+  V(Xor)
 
 #define SIMD_LANE_OP_LIST(V) \
   V(F32x4, 4)                \
@@ -592,7 +600,7 @@ struct MachineOperatorGlobalCache {
               "Word64AtomicLoad", 2, 1, 1, 1, 1, 0, MachineType::Type()) {} \
   };                                                                        \
   Word64AtomicLoad##Type##Operator kWord64AtomicLoad##Type;
-  ATOMIC64_TYPE_LIST(ATOMIC_LOAD)
+  ATOMIC_U64_TYPE_LIST(ATOMIC_LOAD)
 #undef ATOMIC_LOAD
 
 #define ATOMIC_STORE(Type)                                                 \
@@ -647,7 +655,7 @@ struct MachineOperatorGlobalCache {
   ATOMIC_OP(Word64AtomicOr, type)  \
   ATOMIC_OP(Word64AtomicXor, type) \
   ATOMIC_OP(Word64AtomicExchange, type)
-  ATOMIC64_TYPE_LIST(ATOMIC64_OP_LIST)
+  ATOMIC_U64_TYPE_LIST(ATOMIC64_OP_LIST)
 #undef ATOMIC64_OP_LIST
 #undef ATOMIC_OP
 
@@ -676,8 +684,39 @@ struct MachineOperatorGlobalCache {
   };                                                                           \
   Word64AtomicCompareExchange##Type##Operator                                  \
       kWord64AtomicCompareExchange##Type;
-  ATOMIC64_TYPE_LIST(ATOMIC_COMPARE_EXCHANGE)
+  ATOMIC_U64_TYPE_LIST(ATOMIC_COMPARE_EXCHANGE)
 #undef ATOMIC_COMPARE_EXCHANGE
+
+#define ATOMIC_PAIR_OP(op)                                                 \
+  struct Word32AtomicPair##op##Operator : public Operator1<MachineType> {  \
+    Word32AtomicPair##op##Operator()                                       \
+        : Operator1<MachineType>(IrOpcode::kWord32AtomicPair##op,          \
+                                 Operator::kNoDeopt | Operator::kNoThrow,  \
+                                 "Word32AtomicPair##op", 4, 1, 1, 2, 1, 0, \
+                                 MachineType::Uint32()) {}                 \
+  };                                                                       \
+  Word32AtomicPair##op##Operator kWord32AtomicPair##op;
+  ATOMIC_PAIR_BINOP_LIST(ATOMIC_PAIR_OP)
+#undef ATOMIC_PAIR_OP
+#undef ATOMIC_PAIR_BINOP_LIST
+
+#define ATOMIC64_NARROW_OP(op, type)                                           \
+  struct op##type##Operator : public Operator1<MachineType> {                  \
+    op##type##Operator()                                                       \
+        : Operator1<MachineType>(                                              \
+              IrOpcode::k##op, Operator::kNoDeopt | Operator::kNoThrow, "#op", \
+              3, 1, 1, 2, 1, 0, MachineType::type()) {}                        \
+  };                                                                           \
+  op##type##Operator k##op##type;
+#define ATOMIC_OP_LIST(type)                      \
+  ATOMIC64_NARROW_OP(Word64AtomicNarrowAdd, type) \
+  ATOMIC64_NARROW_OP(Word64AtomicNarrowSub, type) \
+  ATOMIC64_NARROW_OP(Word64AtomicNarrowAnd, type) \
+  ATOMIC64_NARROW_OP(Word64AtomicNarrowOr, type)  \
+  ATOMIC64_NARROW_OP(Word64AtomicNarrowXor, type)
+  ATOMIC_U32_TYPE_LIST(ATOMIC_OP_LIST)
+#undef ATOMIC_OP_LIST
+#undef ATOMIC64_NARROW_OP
 
   // The {BitcastWordToTagged} operator must not be marked as pure (especially
   // not idempotent), because otherwise the splitting logic in the Scheduler
@@ -1036,25 +1075,13 @@ const Operator* MachineOperatorBuilder::Word32AtomicXor(MachineType rep) {
   UNREACHABLE();
 }
 
-const Operator* MachineOperatorBuilder::TaggedPoisonOnSpeculation() {
-  return &cache_.kTaggedPoisonOnSpeculation;
-}
-
-const Operator* MachineOperatorBuilder::Word32PoisonOnSpeculation() {
-  return &cache_.kWord32PoisonOnSpeculation;
-}
-
-const Operator* MachineOperatorBuilder::Word64PoisonOnSpeculation() {
-  return &cache_.kWord64PoisonOnSpeculation;
-}
-
 const Operator* MachineOperatorBuilder::Word64AtomicLoad(
     LoadRepresentation rep) {
 #define LOAD(Type)                          \
   if (rep == MachineType::Type()) {         \
     return &cache_.kWord64AtomicLoad##Type; \
   }
-  ATOMIC64_TYPE_LIST(LOAD)
+  ATOMIC_U64_TYPE_LIST(LOAD)
 #undef LOAD
   UNREACHABLE();
 }
@@ -1075,7 +1102,7 @@ const Operator* MachineOperatorBuilder::Word64AtomicAdd(MachineType rep) {
   if (rep == MachineType::kRep()) {        \
     return &cache_.kWord64AtomicAdd##kRep; \
   }
-  ATOMIC64_TYPE_LIST(ADD)
+  ATOMIC_U64_TYPE_LIST(ADD)
 #undef ADD
   UNREACHABLE();
 }
@@ -1085,7 +1112,7 @@ const Operator* MachineOperatorBuilder::Word64AtomicSub(MachineType rep) {
   if (rep == MachineType::kRep()) {        \
     return &cache_.kWord64AtomicSub##kRep; \
   }
-  ATOMIC64_TYPE_LIST(SUB)
+  ATOMIC_U64_TYPE_LIST(SUB)
 #undef SUB
   UNREACHABLE();
 }
@@ -1095,7 +1122,7 @@ const Operator* MachineOperatorBuilder::Word64AtomicAnd(MachineType rep) {
   if (rep == MachineType::kRep()) {        \
     return &cache_.kWord64AtomicAnd##kRep; \
   }
-  ATOMIC64_TYPE_LIST(AND)
+  ATOMIC_U64_TYPE_LIST(AND)
 #undef AND
   UNREACHABLE();
 }
@@ -1105,7 +1132,7 @@ const Operator* MachineOperatorBuilder::Word64AtomicOr(MachineType rep) {
   if (rep == MachineType::kRep()) {       \
     return &cache_.kWord64AtomicOr##kRep; \
   }
-  ATOMIC64_TYPE_LIST(OR)
+  ATOMIC_U64_TYPE_LIST(OR)
 #undef OR
   UNREACHABLE();
 }
@@ -1115,7 +1142,7 @@ const Operator* MachineOperatorBuilder::Word64AtomicXor(MachineType rep) {
   if (rep == MachineType::kRep()) {        \
     return &cache_.kWord64AtomicXor##kRep; \
   }
-  ATOMIC64_TYPE_LIST(XOR)
+  ATOMIC_U64_TYPE_LIST(XOR)
 #undef XOR
   UNREACHABLE();
 }
@@ -1125,7 +1152,7 @@ const Operator* MachineOperatorBuilder::Word64AtomicExchange(MachineType rep) {
   if (rep == MachineType::kRep()) {             \
     return &cache_.kWord64AtomicExchange##kRep; \
   }
-  ATOMIC64_TYPE_LIST(EXCHANGE)
+  ATOMIC_U64_TYPE_LIST(EXCHANGE)
 #undef EXCHANGE
   UNREACHABLE();
 }
@@ -1136,9 +1163,95 @@ const Operator* MachineOperatorBuilder::Word64AtomicCompareExchange(
   if (rep == MachineType::kRep()) {                    \
     return &cache_.kWord64AtomicCompareExchange##kRep; \
   }
-  ATOMIC64_TYPE_LIST(COMPARE_EXCHANGE)
+  ATOMIC_U64_TYPE_LIST(COMPARE_EXCHANGE)
 #undef COMPARE_EXCHANGE
   UNREACHABLE();
+}
+
+const Operator* MachineOperatorBuilder::Word32AtomicPairAdd() {
+  return &cache_.kWord32AtomicPairAdd;
+}
+
+const Operator* MachineOperatorBuilder::Word32AtomicPairSub() {
+  return &cache_.kWord32AtomicPairSub;
+}
+
+const Operator* MachineOperatorBuilder::Word32AtomicPairAnd() {
+  return &cache_.kWord32AtomicPairAnd;
+}
+
+const Operator* MachineOperatorBuilder::Word32AtomicPairOr() {
+  return &cache_.kWord32AtomicPairOr;
+}
+
+const Operator* MachineOperatorBuilder::Word32AtomicPairXor() {
+  return &cache_.kWord32AtomicPairXor;
+}
+
+const Operator* MachineOperatorBuilder::Word64AtomicNarrowAdd(
+    MachineType type) {
+#define ADD(kType)                                \
+  if (type == MachineType::kType()) {             \
+    return &cache_.kWord64AtomicNarrowAdd##kType; \
+  }
+  ATOMIC_U32_TYPE_LIST(ADD)
+#undef ADD
+  UNREACHABLE();
+}
+
+const Operator* MachineOperatorBuilder::Word64AtomicNarrowSub(
+    MachineType type) {
+#define SUB(kType)                                \
+  if (type == MachineType::kType()) {             \
+    return &cache_.kWord64AtomicNarrowSub##kType; \
+  }
+  ATOMIC_U32_TYPE_LIST(SUB)
+#undef SUB
+  UNREACHABLE();
+}
+
+const Operator* MachineOperatorBuilder::Word64AtomicNarrowAnd(
+    MachineType type) {
+#define AND(kType)                                \
+  if (type == MachineType::kType()) {             \
+    return &cache_.kWord64AtomicNarrowAnd##kType; \
+  }
+  ATOMIC_U32_TYPE_LIST(AND)
+#undef AND
+  UNREACHABLE();
+}
+
+const Operator* MachineOperatorBuilder::Word64AtomicNarrowOr(MachineType type) {
+#define OR(kType)                                \
+  if (type == MachineType::kType()) {            \
+    return &cache_.kWord64AtomicNarrowOr##kType; \
+  }
+  ATOMIC_U32_TYPE_LIST(OR)
+#undef OR
+  UNREACHABLE();
+}
+
+const Operator* MachineOperatorBuilder::Word64AtomicNarrowXor(
+    MachineType type) {
+#define XOR(kType)                                \
+  if (type == MachineType::kType()) {             \
+    return &cache_.kWord64AtomicNarrowXor##kType; \
+  }
+  ATOMIC_U32_TYPE_LIST(XOR)
+#undef XOR
+  UNREACHABLE();
+}
+
+const Operator* MachineOperatorBuilder::TaggedPoisonOnSpeculation() {
+  return &cache_.kTaggedPoisonOnSpeculation;
+}
+
+const Operator* MachineOperatorBuilder::Word32PoisonOnSpeculation() {
+  return &cache_.kWord32PoisonOnSpeculation;
+}
+
+const Operator* MachineOperatorBuilder::Word64PoisonOnSpeculation() {
+  return &cache_.kWord64PoisonOnSpeculation;
 }
 
 const OptionalOperator MachineOperatorBuilder::SpeculationFence() {
@@ -1203,7 +1316,8 @@ const Operator* MachineOperatorBuilder::S8x16Shuffle(
 #undef MACHINE_TYPE_LIST
 #undef MACHINE_REPRESENTATION_LIST
 #undef ATOMIC_TYPE_LIST
-#undef ATOMIC64_TYPE_LIST
+#undef ATOMIC_U64_TYPE_LIST
+#undef ATOMIC_U32_TYPE_LIST
 #undef ATOMIC_REPRESENTATION_LIST
 #undef ATOMIC64_REPRESENTATION_LIST
 #undef SIMD_LANE_OP_LIST

@@ -59,6 +59,7 @@ class V8_EXPORT_PRIVATE Int64Lowering {
   void PreparePhiReplacement(Node* phi);
   void GetIndexNodes(Node* index, Node*& index_low, Node*& index_high);
   void ReplaceNodeWithProjections(Node* node);
+  void LowerWord64AtomicBinop(Node* node, const Operator* op, MachineType type);
 
   struct NodeState {
     Node* node;
