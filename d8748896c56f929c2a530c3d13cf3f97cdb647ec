@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "15b5e5c8_e1c44d13",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-07-26T12:53:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56bfbd13_8ee6ccb4",
+      "revId": "d8748896c56f929c2a530c3d13cf3f97cdb647ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56c21824_b2a4d1c7",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 2
@@ -62,6 +80,30 @@
       "revId": "d8748896c56f929c2a530c3d13cf3f97cdb647ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e370f8ca_63e13112",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2635,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-07-26T12:53:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56c21824_b2a4d1c7",
+      "range": {
+        "startLine": 2635,
+        "startChar": 10,
+        "endLine": 2635,
+        "endChar": 14
+      },
+      "revId": "d8748896c56f929c2a530c3d13cf3f97cdb647ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -154,6 +196,24 @@
     },
     {
       "key": {
+        "uuid": "568c6ece_a2f252b7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2770,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-07-26T12:53:29Z",
+      "side": 1,
+      "message": "I had initially started this work by introducing separate bytecodes before switching to Runtime calls. Regarding memory reduction, we wanted to get idea about potential memory savings with this optimization. So, we measured the reduction in number of unused load/store IC slots on google maps with one shot optimizations. There is about 450KB reduction in unused load/store IC, most of it during the page startup. Google maps has huge set of global configurations that is setup only once within an IIFE. At the page startup, \nnumber of unused store are reduced from 17,800 to 510 and unused load slots are reduced from 3,822 to 51. It is true that most of gains is nullified by increase size of bytecode array. There is a 300 KB increase in bytecode size for google maps. \nShould I add new bytecodes for non IC loads or use a invalid feedback slot and introduce branch on the fast-path? Also there is potential to save around 60KB on google docs if we implement the say optimization for call ic slots.",
+      "parentUuid": "7674a17b_7da3d204",
+      "revId": "d8748896c56f929c2a530c3d13cf3f97cdb647ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0658dc0f_cd716058",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 2
@@ -174,6 +234,30 @@
       "revId": "d8748896c56f929c2a530c3d13cf3f97cdb647ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eedc9cac_68609f45",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2895,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-07-26T12:53:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0658dc0f_cd716058",
+      "range": {
+        "startLine": 2895,
+        "startChar": 7,
+        "endLine": 2895,
+        "endChar": 69
+      },
+      "revId": "d8748896c56f929c2a530c3d13cf3f97cdb647ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -226,6 +310,24 @@
       "revId": "d8748896c56f929c2a530c3d13cf3f97cdb647ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87ff4a8a_a0e572e1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3379,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-07-26T12:53:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f746c86f_a577fe56",
+      "revId": "d8748896c56f929c2a530c3d13cf3f97cdb647ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
