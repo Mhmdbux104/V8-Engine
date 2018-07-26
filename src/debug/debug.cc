@@ -88,7 +88,6 @@ Debug::Debug(Isolate* isolate)
       break_on_exception_(false),
       break_on_uncaught_exception_(false),
       side_effect_check_failed_(false),
-      debug_info_list_(nullptr),
       feature_tracker_(isolate),
       isolate_(isolate) {
   ThreadInit();
@@ -352,24 +351,24 @@ void Debug::ThreadInit() {
   base::Relaxed_Store(&thread_local_.current_debug_scope_,
                       static_cast<base::AtomicWord>(0));
   thread_local_.break_on_next_function_call_ = false;
+  thread_local_.debug_info_list_ = nullptr;
   UpdateHookOnFunctionCall();
 }
 
 
 char* Debug::ArchiveDebug(char* storage) {
-  // Simply reset state. Don't archive anything.
-  ThreadInit();
+  MemCopy(storage, reinterpret_cast<char*>(&thread_local_),
+          ArchiveSpacePerThread());
   return storage + ArchiveSpacePerThread();
 }
-
 
 char* Debug::RestoreDebug(char* storage) {
-  // Simply reset state. Don't restore anything.
-  ThreadInit();
+  MemCopy(reinterpret_cast<char*>(&thread_local_), storage,
+          ArchiveSpacePerThread());
   return storage + ArchiveSpacePerThread();
 }
 
-int Debug::ArchiveSpacePerThread() { return 0; }
+int Debug::ArchiveSpacePerThread() { return sizeof(ThreadLocal); }
 
 void Debug::Iterate(RootVisitor* v) {
   v->VisitRootPointer(Root::kDebug, nullptr, &thread_local_.return_value_);
@@ -712,8 +711,8 @@ void Debug::ClearBreakPoints(Handle<DebugInfo> debug_info) {
 void Debug::ClearBreakPoint(Handle<BreakPoint> break_point) {
   HandleScope scope(isolate_);
 
-  for (DebugInfoListNode* node = debug_info_list_; node != nullptr;
-       node = node->next()) {
+  for (DebugInfoListNode* node = thread_local_.debug_info_list_;
+       node != nullptr; node = node->next()) {
     if (!node->debug_info()->HasBreakInfo()) continue;
     Handle<Object> result = DebugInfo::FindBreakPointInfo(
         isolate_, node->debug_info(), break_point);
@@ -1120,8 +1119,8 @@ void Debug::ClearOneShot() {
   // The current implementation just runs through all the breakpoints. When the
   // last break point for a function is removed that function is automatically
   // removed from the list.
-  for (DebugInfoListNode* node = debug_info_list_; node != nullptr;
-       node = node->next()) {
+  for (DebugInfoListNode* node = thread_local_.debug_info_list_;
+       node != nullptr; node = node->next()) {
     Handle<DebugInfo> debug_info = node->debug_info();
     ClearBreakPoints(debug_info);
     ApplyBreakPoints(debug_info);
@@ -1224,8 +1223,8 @@ void Debug::InstallDebugBreakTrampoline() {
   bool needs_to_use_trampoline = false;
   // If there we break at entry to an api callback, we need to clear ICs.
   bool needs_to_clear_ic = false;
-  for (DebugInfoListNode* current = debug_info_list_; current != nullptr;
-       current = current->next()) {
+  for (DebugInfoListNode* current = thread_local_.debug_info_list_;
+       current != nullptr; current = current->next()) {
     if (current->debug_info()->CanBreakAtEntry()) {
       needs_to_use_trampoline = true;
       if (current->debug_info()->shared()->IsApiFunction()) {
@@ -1493,8 +1492,8 @@ Handle<DebugInfo> Debug::GetOrCreateDebugInfo(
   // Create debug info and add it to the list.
   Handle<DebugInfo> debug_info = isolate_->factory()->NewDebugInfo(shared);
   DebugInfoListNode* node = new DebugInfoListNode(isolate_, *debug_info);
-  node->set_next(debug_info_list_);
-  debug_info_list_ = node;
+  node->set_next(thread_local_.debug_info_list_);
+  thread_local_.debug_info_list_ = node;
 
   return debug_info;
 }
@@ -1525,7 +1524,7 @@ void Debug::FindDebugInfo(Handle<DebugInfo> debug_info,
                           DebugInfoListNode** prev, DebugInfoListNode** curr) {
   HandleScope scope(isolate_);
   *prev = nullptr;
-  *curr = debug_info_list_;
+  *curr = thread_local_.debug_info_list_;
   while (*curr != nullptr) {
     if ((*curr)->debug_info().is_identical_to(debug_info)) return;
     *prev = *curr;
@@ -1537,7 +1536,7 @@ void Debug::FindDebugInfo(Handle<DebugInfo> debug_info,
 
 void Debug::ClearAllDebugInfos(DebugInfoClearFunction clear_function) {
   DebugInfoListNode* prev = nullptr;
-  DebugInfoListNode* current = debug_info_list_;
+  DebugInfoListNode* current = thread_local_.debug_info_list_;
   while (current != nullptr) {
     DebugInfoListNode* next = current->next();
     Handle<DebugInfo> debug_info = current->debug_info();
@@ -1568,7 +1567,7 @@ void Debug::FreeDebugInfoListNode(DebugInfoListNode* prev,
 
   // Unlink from list. If prev is nullptr we are looking at the first element.
   if (prev == nullptr) {
-    debug_info_list_ = node->next();
+    thread_local_.debug_info_list_ = node->next();
   } else {
     prev->set_next(node->next());
   }
@@ -2046,7 +2045,7 @@ ReturnValueScope::~ReturnValueScope() {
 void Debug::UpdateDebugInfosForExecutionMode() {
   // Walk all debug infos and update their execution mode if it is different
   // from the isolate execution mode.
-  DebugInfoListNode* current = debug_info_list_;
+  DebugInfoListNode* current = thread_local_.debug_info_list_;
   while (current != nullptr) {
     Handle<DebugInfo> debug_info = current->debug_info();
     if (debug_info->HasInstrumentedBytecodeArray() &&

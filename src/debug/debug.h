@@ -315,6 +315,7 @@ class Debug {
   static int ArchiveSpacePerThread();
   void FreeThreadResources() { }
   void Iterate(RootVisitor* v);
+  void InitThread(const ExecutionAccess& lock) { ThreadInit(); }
 
   bool CheckExecutionState() { return is_active() && break_id() != 0; }
 
@@ -484,8 +485,9 @@ class Debug {
   // Termination exception because side effect check has failed.
   bool side_effect_check_failed_;
 
-  // List of active debug info objects.
-  DebugInfoListNode* debug_info_list_;
+  DebugInfoListNode* GetDebugInfoList() {
+    return thread_local_.debug_info_list_;
+  }
 
   // Used for side effect check to mark temporary objects.
   class TemporaryObjectsTracker;
@@ -545,6 +547,9 @@ class Debug {
     // This flag is true when SetBreakOnNextFunctionCall is called and it forces
     // debugger to break on next function call.
     bool break_on_next_function_call_;
+
+    // List of active debug info objects.
+    DebugInfoListNode* debug_info_list_;
   };
 
   // Storage location for registers when handling debug break calls
