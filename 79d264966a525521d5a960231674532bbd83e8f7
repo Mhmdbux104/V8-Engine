@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81925a9f_0ac02835",
+        "filename": "src/js/intl.js",
+        "patchSetId": 25
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000545
+      },
+      "writtenOn": "2018-07-26T20:42:22Z",
+      "side": 1,
+      "message": "Is there a tracking bug number?",
+      "range": {
+        "startLine": 157,
+        "startChar": 3,
+        "endLine": 157,
+        "endChar": 25
+      },
+      "revId": "79d264966a525521d5a960231674532bbd83e8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab29a279_aed7cb7d",
+        "filename": "src/js/intl.js",
+        "patchSetId": 25
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1000545
+      },
+      "writtenOn": "2018-07-26T20:42:22Z",
+      "side": 1,
+      "message": "Is there a tracking bug number?",
+      "range": {
+        "startLine": 855,
+        "startChar": 27,
+        "endLine": 855,
+        "endChar": 37
+      },
+      "revId": "79d264966a525521d5a960231674532bbd83e8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ef76433_69b87ac5",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1000545
+      },
+      "writtenOn": "2018-07-26T20:42:22Z",
+      "side": 1,
+      "message": "Would to_upper make the code easier to read?",
+      "range": {
+        "startLine": 1802,
+        "startChar": 55,
+        "endLine": 1802,
+        "endChar": 63
+      },
+      "revId": "79d264966a525521d5a960231674532bbd83e8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
