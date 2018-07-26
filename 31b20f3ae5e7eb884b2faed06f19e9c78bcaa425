@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8ee0a2cc_0638d7f8",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-26T13:08:54Z",
+      "side": 1,
+      "message": "Done. The semantic I had in mind was \"no longer at this point in the lifetime of WasmEngine\", but I agree, it was confusing.",
+      "parentUuid": "04c32988_b24c6667",
+      "range": {
+        "startLine": 240,
+        "startChar": 50,
+        "endLine": 240,
+        "endChar": 59
+      },
+      "revId": "31b20f3ae5e7eb884b2faed06f19e9c78bcaa425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f01514b5_32e2545a",
         "filename": "test/cctest/wasm/test-wasm-shared-engine.cc",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "31b20f3ae5e7eb884b2faed06f19e9c78bcaa425",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb754c5f_ebaeaee0",
+        "filename": "test/cctest/wasm/test-wasm-shared-engine.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-26T13:08:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f01514b5_32e2545a",
+      "revId": "31b20f3ae5e7eb884b2faed06f19e9c78bcaa425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
