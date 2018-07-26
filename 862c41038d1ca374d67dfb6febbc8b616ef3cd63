@@ -22,6 +22,30 @@
       "revId": "862c41038d1ca374d67dfb6febbc8b616ef3cd63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "526630d8_3c231640",
+        "filename": "src/compiler/mips64/instruction-selector-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1931,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-07-26T11:06:59Z",
+      "side": 1,
+      "message": "Word32AtomicLoad are affected. As far as Word64AtomicLoad is concerned, I am not sure because in principle Word64AtomicLoad returns a 64-bit value that shouldn\u0027t be used in Word32Compare.",
+      "parentUuid": "63a21299_13fbc3b7",
+      "range": {
+        "startLine": 1930,
+        "startChar": 6,
+        "endLine": 1931,
+        "endChar": 25
+      },
+      "revId": "862c41038d1ca374d67dfb6febbc8b616ef3cd63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
