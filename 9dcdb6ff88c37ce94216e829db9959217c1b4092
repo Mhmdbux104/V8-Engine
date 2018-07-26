@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cfc794e_3b59ffba",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2018-07-26T18:53:42Z",
+      "side": 1,
+      "message": "Minor opt... if dst_low \u003d dst_high + 1, then we should just shift directly into the dest registers and avoid the unnecessary reg copies.",
+      "revId": "9dcdb6ff88c37ce94216e829db9959217c1b4092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
