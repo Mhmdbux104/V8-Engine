@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b4d1755_c87adb38",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-26T05:37:16Z",
+      "side": 1,
+      "message": "nit: casing",
+      "range": {
+        "startLine": 311,
+        "startChar": 7,
+        "endLine": 311,
+        "endChar": 18
+      },
+      "revId": "30895e527c5f810a2059fd5795dc8267f0d9ae66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f275d935_e20b6a2d",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-26T05:37:16Z",
+      "side": 1,
+      "message": "nit: casing",
+      "range": {
+        "startLine": 312,
+        "startChar": 7,
+        "endLine": 312,
+        "endChar": 18
+      },
+      "revId": "30895e527c5f810a2059fd5795dc8267f0d9ae66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f5b5a75_a6b30279",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-26T05:37:16Z",
+      "side": 1,
+      "message": "I missed this previously but do you know if uloc_forLanguageTag accepts UTF-8? String::ToCString converts to UTF-8 encoding.\n\nAll the other uses of uloc_forLangaugeTag callers in V8 pass it a UTF-16 encoded input.",
+      "range": {
+        "startLine": 316,
+        "startChar": 26,
+        "endLine": 316,
+        "endChar": 57
+      },
+      "revId": "30895e527c5f810a2059fd5795dc8267f0d9ae66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
