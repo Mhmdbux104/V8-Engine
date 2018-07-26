@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "caecf016_920cf370",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3013,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-26T13:43:19Z",
+      "side": 1,
+      "message": "Couldn\u0027t we move the external reference to a register and call that instead? Maybe this would be enough:\n\n -  Mov(temp, Immediate(target));\n +  Mov(temp, target);\n\nhttps://cs.chromium.org/chromium/src/v8/src/arm64/macro-assembler-arm64.cc?l\u003d2032\u0026rcl\u003d2428efd5f811501d51f9bbd7ddf4aa5f927e3390",
+      "revId": "331cb450f0d9175d42cc577082982928726234d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
