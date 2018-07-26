@@ -306,6 +306,14 @@ class Intl {
   // ecma-402/#sec-currencydigits
   // The currency is expected to an all upper case string value.
   static Handle<Smi> CurrencyDigits(Isolate* isolate, Handle<String> currency);
+
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Smi> DefaultNumberOption(
+      Isolate* isolate, Handle<Object> value, int min, int max, int fallback,
+      Handle<String> property);
+
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Smi> GetNumberOption(
+      Isolate* isolate, Handle<JSObject> options, Handle<String> property,
+      int min, int max, int fallback);
 };
 
 }  // namespace internal
