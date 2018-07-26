@@ -1719,5 +1719,35 @@ MaybeHandle<String> Intl::CanonicalizeLanguageTag(Isolate* isolate,
       .ToHandleChecked();
 }
 
+MaybeHandle<Smi> Intl::DefaultNumberOption(Isolate* isolate,
+                                           Handle<Object> value, int min,
+                                           int max, int fallback,
+                                           Handle<String> property) {
+  if (value->IsUndefined()) {
+    return Handle<Smi>(Smi::FromInt(fallback), isolate);
+  }
+  Handle<Object> value_num;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, value_num,
+                             Object::ToNumber(isolate, value), Smi);
+  if (value_num->IsNaN() || value_num->Number() < min ||
+      value_num->Number() > max) {
+    THROW_NEW_ERROR(
+        isolate,
+        NewRangeError(MessageTemplate::kPropertyValueOutOfRange, property),
+        Smi);
+  }
+  return Handle<Smi>(Smi::FromInt(floor(value_num->Number())), isolate);
+}
+
+MaybeHandle<Smi> Intl::GetNumberOption(Isolate* isolate,
+                                       Handle<JSObject> options,
+                                       Handle<String> property, int min,
+                                       int max, int fallback) {
+  Handle<Object> value;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, value, options->GetProperty(isolate, options, property), Smi);
+  return DefaultNumberOption(isolate, value, min, max, fallback, property);
+}
+
 }  // namespace internal
 }  // namespace v8
