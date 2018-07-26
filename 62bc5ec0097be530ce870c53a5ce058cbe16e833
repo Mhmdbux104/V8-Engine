@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3294fbf4_59c5832d",
+        "filename": "src/ia32/disasm-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2625,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-07-26T12:58:56Z",
+      "side": 1,
+      "message": "Looks like we should be able to use the enum here as well, as the IA32 disassembler already includes disasm.h.",
+      "revId": "62bc5ec0097be530ce870c53a5ce058cbe16e833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
