@@ -5,6 +5,7 @@
 #include "src/compiler/js-heap-broker.h"
 
 #include "src/compiler/compilation-dependencies.h"
+#include "src/field-type.h"
 #include "src/objects-inl.h"
 #include "src/objects/js-regexp-inl.h"
 #include "src/objects/module-inl.h"
@@ -12,6 +13,8 @@
 namespace v8 {
 namespace internal {
 namespace compiler {
+
+class MapData;
 
 class ObjectData : public ZoneObject {
  public:
@@ -30,32 +33,56 @@ class ObjectData : public ZoneObject {
   HEAP_BROKER_NORMAL_OBJECT_LIST(DEFINE_IS)
 #undef DEFINE_IS
 
-  JSHeapBroker* broker;
-  Handle<Object> object;
-
+  JSHeapBroker* const broker;
+  Handle<Object> const object;
   bool const is_smi;
+};
+
+class FieldTypeData : public ObjectData {
+ private:
+  using ObjectData::ObjectData;
 };
 
 class HeapObjectData : public ObjectData {
  public:
   static HeapObjectData* Serialize(JSHeapBroker* broker,
-                                   Handle<HeapObject> object) {
-    CHECK_EQ(broker->mode(), JSHeapBroker::kSerializing);
-    // TODO(neis): Implement serialization and delete constructor.
-    return new (broker->zone()) HeapObjectData(broker, object);
+                                   Handle<HeapObject> object);
+
+  HeapObjectType const type;
+  MapData* map() const {
+    CHECK_NOT_NULL(map_);
+    return map_;
   }
 
-  HeapObjectData(JSHeapBroker* broker_, Handle<HeapObject> object_)
-      : ObjectData(broker_, object_, false) {
+ private:
+  // TODO(neis): Delete eventually.
+  HeapObjectData(JSHeapBroker* broker_, Handle<HeapObject> object_,
+                 HeapObjectType type_)
+      : ObjectData(broker_, object_, false), type(type_) {
     CHECK_EQ(broker->mode(), JSHeapBroker::kSerializing);
   }
+
+  MapData* map_ = nullptr;
 };
+
+class MapData : public HeapObjectData {};
 
 ObjectData* ObjectData::Serialize(JSHeapBroker* broker, Handle<Object> object) {
   CHECK_EQ(broker->mode(), JSHeapBroker::kSerializing);
   return object->IsSmi() ? new (broker->zone()) ObjectData(broker, object, true)
                          : HeapObjectData::Serialize(
                                broker, Handle<HeapObject>::cast(object));
+}
+
+HeapObjectData* HeapObjectData::Serialize(JSHeapBroker* broker,
+                                          Handle<HeapObject> object) {
+  CHECK_EQ(broker->mode(), JSHeapBroker::kSerializing);
+  Handle<Map> map(object->map(), broker->isolate());
+  HeapObjectType type = broker->HeapObjectTypeFromMap(map);
+  HeapObjectData* result =
+      new (broker->zone()) HeapObjectData(broker, object, type);
+  result->map_ = static_cast<MapData*>(broker->GetOrCreateData(map));  // XXX
+  return result;
 }
 
 MapRef HeapObjectRef::map() const {
@@ -139,6 +166,24 @@ ObjectData* JSHeapBroker::GetData(Handle<Object> object) const {
   auto it = refs_.find(object.address());
   return it != refs_.end() ? it->second : nullptr;
 }
+
+ObjectData* JSHeapBroker::GetOrCreateData(Handle<Object> object) {
+  CHECK_NE(mode(), JSHeapBroker::kSerialized);
+  ObjectData* data = GetData(object);
+  if (data == nullptr) {
+    AllowHandleDereference handle_dereference;
+    if (mode() == JSHeapBroker::kDisabled) {
+      // This can only happen when called from a XYZRef constructor.
+      data = new (zone()) ObjectData(this, object, object->IsSmi());
+    } else {
+      CHECK_EQ(mode(), JSHeapBroker::kSerializing);
+      data = ObjectData::Serialize(this, object);
+    }
+  }
+  CHECK_NOT_NULL(data);
+  return data;
+}
+
 void JSHeapBroker::AddData(Handle<Object> object, ObjectData* data) {
   CHECK(refs_.insert({object.address(), data}).second);
 }
@@ -160,8 +205,12 @@ int ObjectRef::AsSmi() const {
 }
 
 FieldTypeRef ObjectRef::AsFieldType() const {
-  return FieldTypeRef(broker(), object<Object>());
+  return FieldTypeRef(static_cast<FieldTypeData*>(data()));
 }
+
+FieldTypeRef::FieldTypeRef(JSHeapBroker* broker, Handle<FieldType> object)
+    : ObjectRef(broker, object) {}
+FieldTypeRef::FieldTypeRef(FieldTypeData* data) : ObjectRef(data) {}
 
 HeapObjectType HeapObjectRef::type() const {
   AllowHandleDereference allow_handle_dereference;
@@ -184,6 +233,8 @@ bool HeapObjectRef::IsSeqString() const {
   AllowHandleDereference allow_handle_dereference;
   return object<HeapObject>()->IsSeqString();
 }
+
+// TODO(neis): Provide StringShape() on StringRef.
 
 bool HeapObjectRef::IsExternalString() const {
   AllowHandleDereference allow_handle_dereference;
@@ -934,17 +985,10 @@ PropertyDetails PropertyCellRef::property_details() const {
   return object<PropertyCell>()->property_details();
 }
 
-ObjectRef::ObjectRef(JSHeapBroker* broker, Handle<Object> object) {
-  data_ = broker->GetData(object);
-  if (data_ == nullptr) {
-    AllowHandleDereference handle_dereference;
-    if (broker->mode_ == JSHeapBroker::kDisabled) {
-      data_ = new (broker->zone()) ObjectData(broker, object, object->IsSmi());
-    } else {
-      CHECK_EQ(broker->mode_, JSHeapBroker::kSerializing);
-      data_ = ObjectData::Serialize(broker, object);
-    }
-  }
+ObjectRef::ObjectRef(JSHeapBroker* broker, Handle<Object> object)
+    : data_(broker->mode() == JSHeapBroker::kSerialized
+                ? broker->GetData(object)
+                : broker->GetOrCreateData(object)) {
   CHECK_NOT_NULL(data_);
 }
 
