@@ -106,6 +106,24 @@
       "revId": "331cb450f0d9175d42cc577082982928726234d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2745497c_9ca145db",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3013,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-26T14:46:00Z",
+      "side": 1,
+      "message": "Yep, shouldn\u0027t be a problem. Looks like this condition\nif (root_array_available_ \u0026\u0026 options().isolate_independent_code)\nshould then rather be a {DCHECK_IMPLIES(options().isolate_independent_code, root_array_available_)}, because the code won\u0027t work otherwise anyway, right?\nAnd then we should change the {Mov} in {Call(ExternalReference)} as suggested in your first comment.",
+      "parentUuid": "021bff8f_c5b67d90",
+      "revId": "331cb450f0d9175d42cc577082982928726234d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
