@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86329eec_eb63458d",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-26T10:23:05Z",
+      "side": 1,
+      "message": "I don\u0027t think \u0027?:\u0027 warrants a macro (especially of this long name). \nThis is almost like having a macro for open paren or close paren.",
+      "range": {
+        "startLine": 1341,
+        "startChar": 0,
+        "endLine": 1341,
+        "endChar": 36
+      },
+      "revId": "a2e93caf43ff9f3482f3fa6f88621cf8a21afaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "845b9cae_d0f50951",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1349,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-26T10:23:05Z",
+      "side": 1,
+      "message": "How about s/LANG_TAG/BCP47/ everywhere?  \nAnd, add a reference to BCP 47( https://tools.ietf.org/html/bcp47 ).",
+      "range": {
+        "startLine": 1349,
+        "startChar": 8,
+        "endLine": 1349,
+        "endChar": 16
+      },
+      "revId": "a2e93caf43ff9f3482f3fa6f88621cf8a21afaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72a764a6_4901d8c4",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1402,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-26T10:23:05Z",
+      "side": 1,
+      "message": "How about this?\n\nconstexpr char kLanguageTagRegexp[] \u003d \n    \"^(?:\" BCP47_LANG_TAG \"|\" BCP47_PRIVATE_USE \"|\" BCP47_GRANDFATHERED \")$\"; \n\nThe same can be done for singleton regexp and variant regexp.\n\nIf that doesn\u0027t compile,  use \u0027constexpr const char* kLanguageTagRegexp \u003d ....\u0027",
+      "range": {
+        "startLine": 1400,
+        "startChar": 0,
+        "endLine": 1402,
+        "endChar": 33
+      },
+      "revId": "a2e93caf43ff9f3482f3fa6f88621cf8a21afaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4295f1da_d995d7bc",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-26T10:23:05Z",
+      "side": 1,
+      "message": "With kLang..., I prefer to use\n  icu::UnicodeString(kLanguageTagRegexp, -1, US_INV)",
+      "range": {
+        "startLine": 1406,
+        "startChar": 6,
+        "endLine": 1407,
+        "endChar": 14
+      },
+      "revId": "a2e93caf43ff9f3482f3fa6f88621cf8a21afaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "283da273_688d33ab",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-26T10:23:05Z",
+      "side": 1,
+      "message": "This and the next one can be removed once you confirmed that regexp\u0027s work fine (locally in your tree). That is, let\u0027s get rid of them keeping only the 3rd one.",
+      "range": {
+        "startLine": 1408,
+        "startChar": 1,
+        "endLine": 1408,
+        "endChar": 27
+      },
+      "revId": "a2e93caf43ff9f3482f3fa6f88621cf8a21afaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "868b2912_8a586f8a",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-26T10:23:05Z",
+      "side": 1,
+      "message": "I wonder if we need to undefine them given they\u0027re defined in cc file (as opposed to a header file). I\u0027ll defer to others for these undef\u0027s.",
+      "range": {
+        "startLine": 1420,
+        "startChar": 0,
+        "endLine": 1442,
+        "endChar": 21
+      },
+      "revId": "a2e93caf43ff9f3482f3fa6f88621cf8a21afaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
