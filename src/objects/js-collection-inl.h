@@ -5,6 +5,7 @@
 #ifndef V8_OBJECTS_JS_COLLECTION_INL_H_
 #define V8_OBJECTS_JS_COLLECTION_INL_H_
 
+#include "src/objects-inl.h"  // Needed for write barriers
 #include "src/objects/js-collection.h"
 
 // Has to be the last include (doesn't have include guards):
