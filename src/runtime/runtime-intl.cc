@@ -138,6 +138,16 @@ RUNTIME_FUNCTION(Runtime_IsInitializedIntlObjectOfType) {
       Intl::IsObjectOfType(isolate, input, expected_type));
 }
 
+RUNTIME_FUNCTION(Runtime_IsStructurallyValidLanguageTag) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(String, locale, 0);
+  return Intl::IsStructurallyValidLanguageTag(isolate,
+                                              locale->ToCString().get())
+             ? *isolate->factory()->true_value()
+             : *isolate->factory()->false_value();
+}
+
 RUNTIME_FUNCTION(Runtime_MarkAsInitializedIntlObjectOfType) {
   HandleScope scope(isolate);
 
