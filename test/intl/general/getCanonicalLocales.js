@@ -13,13 +13,12 @@ var len = result.length
 assertEquals(Object.getPrototypeOf(result), Array.prototype);
 assertEquals(result.constructor, Array);
 
-for (var key in result) {
-  var desc = Object.getOwnPropertyDescriptor(result, key);
-  assertTrue(desc.writable);
-  assertTrue(desc.configurable);
-  assertTrue(desc.enumerable);
-}
+// Ignore the first tag when checking for duplicate subtags.
+Intl.getCanonicalLocales("foobar-foobar");
 
-var desc = Object.getOwnPropertyDescriptor(result, 'length');
-assertTrue(desc.writable);
-assertEquals(result.push('de'), desc.value + 1);
+// Ignore duplicate subtags in different namespaces; eg, 'a' vs 'u'.
+Intl.getCanonicalLocales("en-a-ca-Chinese-u-ca-Chinese");
+
+// Check duplicate subtags (after the first tag) are detected.
+assertThrows(() => Intl.getCanonicalLocales("en-foobar-foobar"), RangeError);
+assertThrows(() => Intl.getCanonicalLocales("en-u-ca-gregory-ca-chinese"), RangeError);
