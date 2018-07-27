@@ -319,6 +319,9 @@ class Intl {
   V8_WARN_UNUSED_RESULT static MaybeHandle<String> StringLocaleConvertCase(
       Isolate* isolate, Handle<String> s, bool is_upper,
       Handle<Object> locales);
+
+  static bool IsStructurallyValidLanguageTag(Isolate* isolate,
+                                             const std::string& locale_in);
 };
 
 }  // namespace internal

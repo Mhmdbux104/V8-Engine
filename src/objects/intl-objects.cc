@@ -1554,6 +1554,8 @@ char AsciiToLower(char c) {
   return c | (1 << 5);
 }
 
+}  // namespace
+
 /**
  * Check the structural Validity of the language tag per ECMA 402 6.2.2:
  *   - Well-formed per RFC 5646 2.1
@@ -1570,8 +1572,8 @@ char AsciiToLower(char c) {
  *
  * Returns false if the language tag is invalid.
  */
-bool IsStructurallyValidLanguageTag(Isolate* isolate,
-                                    const std::string& locale_in) {
+bool Intl::IsStructurallyValidLanguageTag(Isolate* isolate,
+                                          const std::string& locale_in) {
   if (!String::IsAscii(locale_in.c_str(),
                        static_cast<int>(locale_in.length()))) {
     return false;
@@ -1661,6 +1663,8 @@ bool IsStructurallyValidLanguageTag(Isolate* isolate,
   return true;
 }
 
+namespace {
+
 bool IsLowerAscii(char c) { return c >= 'a' && c < 'z'; }
 
 bool IsTwoLetterLanguage(const std::string& locale) {
@@ -1700,7 +1704,7 @@ MaybeHandle<String> Intl::CanonicalizeLanguageTag(Isolate* isolate,
     return locale_str;
   }
 
-  if (!IsStructurallyValidLanguageTag(isolate, locale)) {
+  if (!Intl::IsStructurallyValidLanguageTag(isolate, locale)) {
     THROW_NEW_ERROR(
         isolate,
         NewRangeError(MessageTemplate::kInvalidLanguageTag, locale_str),
