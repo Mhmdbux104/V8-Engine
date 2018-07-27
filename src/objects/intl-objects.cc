@@ -1203,13 +1203,20 @@ V8_WARN_UNUSED_RESULT MaybeHandle<JSObject> Intl::AvailableLocalesOf(
 }
 
 V8_WARN_UNUSED_RESULT Handle<String> Intl::DefaultLocale(Isolate* isolate) {
+  // try to read it from cache
   Factory* factory = isolate->factory();
+  if (!isolate->default_locale().empty()) {
+    return factory->NewStringFromAsciiChecked(
+        isolate->default_locale().c_str());
+  }
 
   icu::Locale default_locale;
 
   // Translate ICU's fallback locale to a well-known locale.
   if (strcmp(default_locale.getName(), "en_US_POSIX") == 0) {
-    return factory->NewStringFromStaticChars("en-US");
+    isolate->set_default_locale("en-US");
+    return factory->NewStringFromAsciiChecked(
+        isolate->default_locale().c_str());
   }
 
   // Set the locale
@@ -1218,10 +1225,11 @@ V8_WARN_UNUSED_RESULT Handle<String> Intl::DefaultLocale(Isolate* isolate) {
   uloc_toLanguageTag(default_locale.getName(), result, ULOC_FULLNAME_CAPACITY,
                      FALSE, &status);
   if (U_SUCCESS(status)) {
-    return factory->NewStringFromAsciiChecked(result);
+    isolate->set_default_locale(result);
+  } else {
+    isolate->set_default_locale("und");
   }
-
-  return factory->NewStringFromStaticChars("und");
+  return factory->NewStringFromAsciiChecked(isolate->default_locale().c_str());
 }
 
 bool Intl::IsObjectOfType(Isolate* isolate, Handle<Object> input,
