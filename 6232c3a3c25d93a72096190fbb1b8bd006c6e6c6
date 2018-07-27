@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "557fb097_291e4528",
+        "filename": "src/basic-block-profiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-27T15:10:58Z",
+      "side": 1,
+      "message": "nit: We could call the inputs to the comparator \"left\" and \"right\" instead. Otherwise the below comparison is somewhat confusing.",
+      "range": {
+        "startLine": 127,
+        "startChar": 45,
+        "endLine": 127,
+        "endChar": 50
+      },
+      "revId": "6232c3a3c25d93a72096190fbb1b8bd006c6e6c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf8672f1_9f8b2605",
+        "filename": "src/compiler/basic-block-instrumentor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-07-27T15:10:58Z",
+      "side": 1,
+      "message": "nit: s/uintptr_t/intptr_t/ for consistency.",
+      "range": {
+        "startLine": 43,
+        "startChar": 39,
+        "endLine": 43,
+        "endChar": 48
+      },
+      "revId": "6232c3a3c25d93a72096190fbb1b8bd006c6e6c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
