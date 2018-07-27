@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80473546_8dd6cc88",
+        "filename": "src/heap/store-buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-27T08:33:26Z",
+      "side": 0,
+      "message": "I cannot see why we \"inlined\" methods that were used as function callbacks.",
+      "range": {
+        "startLine": 133,
+        "startChar": 28,
+        "endLine": 133,
+        "endChar": 47
+      },
+      "revId": "5f0c25b1c79434a24b0124bbce0f6cc400fdab5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
