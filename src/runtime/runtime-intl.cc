@@ -308,6 +308,75 @@ RUNTIME_FUNCTION(Runtime_CreatePluralRules) {
   return *local_object;
 }
 
+/**
+ * Parses Unicode extension into key - value map.
+ * Returns empty object if the extension string is invalid.
+ * We are not concerned with the validity of the values at this point.
+ * 'attribute' in RFC 6047 is not supported. Keys without explicit
+ * values are assigned UNDEFINED.
+ * TODO(jshin): Fix the handling of 'attribute' (in RFC 6047, but none
+ * has been defined so that it's not used) and boolean keys without
+ * an explicit value.
+ */
+MaybeHandle<JSObject> ParseExtension(Isolate* isolate,
+                                     Handle<String> extension) {
+  extension = String::Flatten(isolate, extension);
+  {
+    DisallowHeapAllocation no_gc;
+    String::FlatContent flat = extension->GetFlatContent();
+
+    if ((!flat->IsOneByte()) || extension->length() <= 3 ||
+        flat.Get(0) != '-' || flat.Get(1) != 'u' || flat.Get(2) != '-') {
+      return isolate->factory()->NewJSObjectWithNullProto();
+    }
+  }
+  Handle<JSObject> extension_map =
+      isolate->factory()->NewJSObjectWithNullProto();
+  // Skip the "-u-".
+  std::string ext(extension.ToCString().get() + 3);
+  // Key is {2}alphanum, value is {3,8}alphanum.
+  // Some keys may not have explicit values (booleans).
+
+  /*
+  var key = UNDEFINED;
+  var value = UNDEFINED;
+  for (var i = 2; i < extensionSplit.length; ++i) {
+    var length = extensionSplit[i].length;
+    var element = extensionSplit[i];
+    if (length === 2) {
+      if (!IS_UNDEFINED(key)) {
+        if (!(key in extensionMap)) {
+          extensionMap[key] = value;
+        }
+        value = UNDEFINED;
+      }
+      key = element;
+    } else if (length >= 3 && length <= 8 && !IS_UNDEFINED(key)) {
+      if (IS_UNDEFINED(value)) {
+        value = element;
+      } else {
+        value = value + "-" + element;
+      }
+    } else {
+      // There is a value that's too long, or that doesn't have a key.
+      return {__proto__: null};
+    }
+  }
+  if (!IS_UNDEFINED(key) && !(key in extensionMap)) {
+    extensionMap[key] = value;
+  }
+  */
+
+  return extension_map;
+}
+
+RUNTIME_FUNCTION(Runtime_ParseExtension) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(String, extension, 0);
+  RETURN_RESULT_OR_FAILURE(isolate, ParseExtension(isolate, extension));
+}
+
 RUNTIME_FUNCTION(Runtime_PluralRulesSelect) {
   HandleScope scope(isolate);
 
