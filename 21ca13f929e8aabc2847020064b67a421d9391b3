@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0f53d26b_73a48fc3",
+        "filename": "src/heap/local-allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-27T07:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c00ca82_9f1e5ae8",
+      "revId": "21ca13f929e8aabc2847020064b67a421d9391b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "368206b8_8329568a",
         "filename": "src/heap/spaces.h",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "febe23f1_c13de346",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1982,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-27T07:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "368206b8_8329568a",
+      "revId": "21ca13f929e8aabc2847020064b67a421d9391b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2858eed2_652f7541",
         "filename": "src/heap/spaces.h",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2018-07-26T17:21:14Z",
       "side": 1,
       "message": "nit: this is one of the cases where IMO this reads nicer:\nreturn {nullptr, LinearAllocationArea(kNullAddress, kNullAddress))};",
+      "revId": "21ca13f929e8aabc2847020064b67a421d9391b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f786cb57_92d18121",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1983,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-27T07:39:40Z",
+      "side": 1,
+      "message": "Prefer reading the other one.",
+      "parentUuid": "2858eed2_652f7541",
       "revId": "21ca13f929e8aabc2847020064b67a421d9391b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
