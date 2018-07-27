@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef457f61_189640c2",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-07-27T09:01:04Z",
+      "side": 1,
+      "message": "Seems like there are a few more cases that are worth checking here, including calling continue in all these cases.",
+      "range": {
+        "startLine": 321,
+        "startChar": 3,
+        "endLine": 322,
+        "endChar": 0
+      },
+      "revId": "95bf459a8ff986df2a76fc4517f0c358d724ad72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
