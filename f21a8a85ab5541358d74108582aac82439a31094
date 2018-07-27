@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "605627cb_e67556fb",
+        "filename": "test/intl/general/getCanonicalLocales.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-27T16:59:22Z",
+      "side": 1,
+      "message": "Use assertDoesNotThrow for both cases.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 57
+      },
+      "revId": "f21a8a85ab5541358d74108582aac82439a31094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
