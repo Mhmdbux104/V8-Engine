@@ -5,6 +5,7 @@
 #ifndef V8_OBJECTS_INTL_OBJECTS_INL_H_
 #define V8_OBJECTS_INTL_OBJECTS_INL_H_
 
+#include "src/objects-inl.h"
 #include "src/objects/intl-objects.h"
 
 namespace v8 {
