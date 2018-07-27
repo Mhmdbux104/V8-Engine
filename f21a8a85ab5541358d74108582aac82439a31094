@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5056595f_08bc19a8",
+        "filename": "test/intl/general/getCanonicalLocales.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-27T17:01:08Z",
+      "side": 1,
+      "message": "You don\u0027t have to, but if you\u0027re inclined to, you can get rid of the above lines because you\u0027re here :-) .  They\u0027re not necessary any more because the github issue referred to was resolved a long while ago.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 48
+      },
+      "revId": "f21a8a85ab5541358d74108582aac82439a31094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "605627cb_e67556fb",
         "filename": "test/intl/general/getCanonicalLocales.js",
         "patchSetId": 6
