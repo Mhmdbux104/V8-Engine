@@ -2486,6 +2486,7 @@ Isolate::Isolate()
       language_singleton_regexp_matcher_(nullptr),
       language_tag_regexp_matcher_(nullptr),
       language_variant_regexp_matcher_(nullptr),
+      default_locale_(nullptr),
 #endif  // V8_INTL_SUPPORT
       serializer_enabled_(false),
       has_fatal_error_(false),
@@ -4093,6 +4094,13 @@ void Isolate::SetIdle(bool is_idle) {
     set_current_vm_state(EXTERNAL);
   }
 }
+
+#ifdef V8_INTL_SUPPORT
+void Isolate::set_default_locale(String* locale) {
+  DCHECK_NULL(default_locale_);
+  default_locale_ = (*global_handles()->Create(locale));
+}
+#endif  // V8_INTL_SUPPORT
 
 bool StackLimitCheck::JsHasOverflowed(uintptr_t gap) const {
   StackGuard* stack_guard = isolate_->stack_guard();
