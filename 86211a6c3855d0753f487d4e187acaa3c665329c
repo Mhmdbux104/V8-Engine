@@ -34,6 +34,24 @@
       "revId": "86211a6c3855d0753f487d4e187acaa3c665329c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e97d82a7_d5bcf342",
+        "filename": "test/intl/date-format/calendar-with-multiple-type-subtags.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000545
+      },
+      "writtenOn": "2018-07-27T16:18:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9289d3a3_bb5a01b9",
+      "revId": "86211a6c3855d0753f487d4e187acaa3c665329c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
