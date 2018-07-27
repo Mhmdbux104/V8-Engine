@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f4c0d90_7182f37c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-27T17:31:14Z",
+      "side": 1,
+      "message": "Don\u0027t you have a bug for canonicalize locale move to C++? \n\nAdd that bug to the Bug: line. \u0027Bug: \u0027 line is not for decoration but serves the purpose. :-)\n\nMention in the CL description that you remove an obsolete test that is covered by test262/intl402 .",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "740ae66910d6cd0abceba781551fb005de83330b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
