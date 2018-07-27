@@ -489,6 +489,104 @@ RUNTIME_FUNCTION(Runtime_BreakIteratorBreakType) {
   }
 }
 
+
+// ECMA 402 #sec-setnfdigitoptions
+MaybeHandle<Object> SetNumberFormatDigitOptions(
+    Isolate* isolate, Handle<JSObject> internal_options,
+    Handle<JSObject> options, int mnfd_default, int mxfd_default) {
+  printf("Start SetNumberFormatDigitOptions\n");
+  Factory* factory = isolate->factory();
+  Handle<Smi> mnid;
+  Handle<String> minimum_integer_digits =
+      factory->NewStringFromStaticChars("minimumIntegerDigits");
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, mnid,
+      GetNumberOption(isolate, options, minimum_integer_digits, 1, 21, 1),
+      Object);
+  DefineWEProperty(isolate, internal_options, minimum_integer_digits, mnid);
+
+  Handle<Smi> mnfd;
+  Handle<String> minimum_fraction_digits =
+      factory->NewStringFromStaticChars("minimumFractionDigits");
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, mnfd,
+      GetNumberOption(isolate, options, minimum_fraction_digits, 0, 20,
+                      mnfd_default),
+      Object);
+  DefineWEProperty(isolate, internal_options, minimum_fraction_digits, mnfd);
+
+  int mxfd_actual_default =
+      mnfd->Number() > mxfd_default ? mnfd->Number() : mxfd_default;
+
+  Handle<Smi> mxfd;
+  Handle<String> maximum_fraction_digits =
+      factory->NewStringFromStaticChars("maximumFractionDigits");
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, mxfd,
+      GetNumberOption(isolate, options, maximum_fraction_digits,
+                      Smi::ToInt(*mnfd), 20, mxfd_actual_default),
+      Object);
+  DefineWEProperty(isolate, internal_options, maximum_fraction_digits, mxfd);
+
+  Handle<String> minimum_significant_digits =
+      factory->NewStringFromStaticChars("minimumSignificantDigits");
+  Handle<String> maximum_significant_digits =
+      factory->NewStringFromStaticChars("maximumSignificantDigits");
+
+  Handle<Object> mnsd_obj;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, mnsd_obj,
+      options->GetProperty(isolate, options, minimum_significant_digits), Smi);
+
+  Handle<Object> mxsd_obj;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, mxsd_obj,
+      options->GetProperty(isolate, options, maximum_significant_digits), Smi);
+
+  if (!mnsd_obj->IsUndefined() || !mxsd_obj->IsUndefined()) {
+    Handle<Object> mnsd_smi;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, mnsd_smi,
+        Object::ToUint32(isolate, mnsd_obj), Smi);
+    CHECK(mnsd_smi->IsSmi());
+    Handle<Smi> mnsd = Handle<Smi>(Smi::cast(*mnsd_smi), isolate);
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, mnsd,
+                               DefaultNumberOption(isolate, mnsd, 1, 21, 1,
+                                                   minimum_significant_digits),
+                               Smi);
+    DefineWEProperty(isolate, internal_options, minimum_significant_digits,
+                     mnsd);
+
+    Handle<Object> mxsd_smi;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, mxsd_smi,
+        Object::ToUint32(isolate, mxsd_obj), Smi);
+    CHECK(mxsd_smi->IsSmi());
+    Handle<Smi> mxsd = Handle<Smi>(Smi::cast(*mxsd_smi), isolate);
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, mxsd,
+        DefaultNumberOption(isolate, mxsd, Smi::ToInt(*mnsd), 21, 21,
+                            maximum_significant_digits),
+        Smi);
+    DefineWEProperty(isolate, internal_options, maximum_significant_digits,
+                     mxsd);
+  }
+  printf("End SetNumberFormatDigitOptions\n");
+  return MaybeHandle<Object>();
+}
+
+RUNTIME_FUNCTION(Runtime_SetNumberFormatDigitOptions) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(4, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSObject, internal_options, 0);
+  CONVERT_ARG_HANDLE_CHECKED(JSObject, options, 1);
+  CONVERT_SMI_ARG_CHECKED(mnfdDefault, 2);
+  CONVERT_SMI_ARG_CHECKED(mxfdDefault, 3);
+  RETURN_RESULT_OR_FAILURE(
+      isolate, SetNumberFormatDigitOptions(isolate, internal_options, options,
+                                           mnfdDefault, mxfdDefault));
+}
+
 RUNTIME_FUNCTION(Runtime_StringToLowerCaseIntl) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 1);
