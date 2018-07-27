@@ -22,6 +22,30 @@
       "revId": "740ae66910d6cd0abceba781551fb005de83330b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "067c3cf1_bc13cf65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-27T17:58:39Z",
+      "side": 1,
+      "message": "added back  v8:5751. I said \u0027add\u0027 not \u0027replace\u0027 :-).  \n\nPressed CQ+2 to button for you.",
+      "parentUuid": "6f4c0d90_7182f37c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "740ae66910d6cd0abceba781551fb005de83330b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
