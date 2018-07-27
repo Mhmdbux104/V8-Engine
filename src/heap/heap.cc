@@ -2286,7 +2286,6 @@ bool Heap::ExternalStringTable::Contains(HeapObject* obj) {
   return false;
 }
 
-
 void Heap::ProcessMovedExternalString(Page* old_page, Page* new_page,
                                       ExternalString* string) {
   size_t size = string->ExternalPayloadSize();
@@ -2299,10 +2298,10 @@ void Heap::ProcessMovedExternalString(Page* old_page, Page* new_page,
 String* Heap::UpdateNewSpaceReferenceInExternalStringTableEntry(Heap* heap,
                                                                 Object** p) {
   MapWord first_word = HeapObject::cast(*p)->map_word();
+  String* string = String::cast(*p);
 
   if (!first_word.IsForwardingAddress()) {
     // Unreachable external string can be finalized.
-    String* string = String::cast(*p);
     if (!string->IsExternalString()) {
       // Original external string has been internalized.
       DCHECK(string->IsThinString());
@@ -2314,7 +2313,7 @@ String* Heap::UpdateNewSpaceReferenceInExternalStringTableEntry(Heap* heap,
 
   // String is still reachable.
   String* new_string = String::cast(first_word.ToForwardingAddress());
-  if (new_string->IsThinString()) {
+  if (new_string->IsThinString() || string->length() == 0) {
     // Filtering Thin strings out of the external string table.
     return nullptr;
   } else if (new_string->IsExternalString()) {
