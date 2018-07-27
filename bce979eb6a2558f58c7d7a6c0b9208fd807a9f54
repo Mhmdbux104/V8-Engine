@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a86134a4_af5a24c0",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-07-27T10:59:10Z",
+      "side": 1,
+      "message": "This shouldn\u0027t change functionality, right? There\u0027s no Mov variant that takes an Immediate as an input, so this will be implicitly converted to an Operand anyway. The Operand constructor should create an immediate with the correct relocation mode too.\n\nIt\u0027s nice to have the comment, regardless.\n\nI was thinking about unifying Mov(ExternalReference) with Mov(Operand), so we don\u0027t have to worry about using the right version of Mov anywhere else. The Operand version is fairly generic already - it could also check if an immediate is an external reference and always deal with it consistently. WDYT?",
+      "revId": "bce979eb6a2558f58c7d7a6c0b9208fd807a9f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
