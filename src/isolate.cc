@@ -1228,8 +1228,22 @@ Object* Isolate::Throw(Object* raw_exception, MessageLocation* location) {
           FLAG_abort_on_uncaught_exception = false;
           // This flag is intended for use by JavaScript developers, so
           // print a user-friendly stack trace (not an internal one).
-          PrintF(stderr, "%s\n\nFROM\n",
-                 MessageHandler::GetLocalizedMessage(this, message_obj).get());
+          std::unique_ptr<char[]> message;
+          Handle<Object> stack_trace;
+          Handle<Object> formatted_stack_trace;
+          Handle<Symbol> stack_trace_symbol = factory()->stack_trace_symbol();
+          MaybeHandle<Object> maybe_stack_trace = JSObject::GetDataProperty(
+              Handle<JSObject>::cast(exception), stack_trace_symbol);
+          if (maybe_stack_trace.ToHandle(&stack_trace) &&
+              !stack_trace->IsUndefined(this) &&
+              ErrorUtils::FormatStackTrace(
+                  this, Handle<JSObject>::cast(exception), stack_trace)
+                  .ToHandle(&formatted_stack_trace)) {
+            message = Handle<String>::cast(formatted_stack_trace)->ToCString();
+          } else {
+            message = MessageHandler::GetLocalizedMessage(this, message_obj);
+          }
+          PrintF(stderr, "%s\n\nFROM\n", message.get());
           PrintCurrentStackTrace(stderr);
           base::OS::Abort();
         }
