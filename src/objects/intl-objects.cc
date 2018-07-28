@@ -1383,17 +1383,20 @@ void BuildLanguageTagRegexps(Isolate* isolate) {
       "^(?:" BCP47_LANG_TAG "|" BCP47_PRIVATE_USE "|" BCP47_GRANDFATHERED ")$";
 
   UErrorCode status = U_ZERO_ERROR;
-  icu::RegexMatcher* language_singleton_regexp_matcher = new icu::RegexMatcher(
-      icu::UnicodeString(kLanguageTagSingletonRegexp, -1, US_INV), 0, status);
-  icu::RegexMatcher* language_tag_regexp_matcher = new icu::RegexMatcher(
+  icu::RegexPattern* language_singleton_regexp_pattern =
+      icu::RegexPattern::compile(
+          icu::UnicodeString(kLanguageTagSingletonRegexp, -1, US_INV), 0,
+          status);
+  icu::RegexPattern* language_tag_regexp_pattern = icu::RegexPattern::compile(
       icu::UnicodeString(kLanguageTagRegexp, -1, US_INV), 0, status);
-  icu::RegexMatcher* language_variant_regexp_matcher = new icu::RegexMatcher(
-      icu::UnicodeString(kLanguageTagVariantRegexp, -1, US_INV), 0, status);
+  icu::RegexPattern* language_variant_regexp_pattern =
+      icu::RegexPattern::compile(
+          icu::UnicodeString(kLanguageTagVariantRegexp, -1, US_INV), 0, status);
   CHECK(U_SUCCESS(status));
 
-  isolate->set_language_tag_regexp_matchers(language_singleton_regexp_matcher,
-                                            language_tag_regexp_matcher,
-                                            language_variant_regexp_matcher);
+  isolate->set_language_tag_regexp_patterns(language_singleton_regexp_pattern,
+                                            language_tag_regexp_pattern,
+                                            language_variant_regexp_pattern);
 // Undefine the language tag regexp macros.
 #undef BCP47_EXTENSION
 #undef BCP47_EXT_LANG
@@ -1414,36 +1417,36 @@ void BuildLanguageTagRegexps(Isolate* isolate) {
 #undef REGEX_DIGIT
 #undef REGEX_ALPHANUM
 
-icu::RegexMatcher* GetLanguageSingletonRegexMatcher(Isolate* isolate) {
-  icu::RegexMatcher* language_singleton_regexp_matcher =
-      isolate->language_singleton_regexp_matcher();
-  if (language_singleton_regexp_matcher == nullptr) {
+icu::RegexPattern* GetLanguageSingletonRegexPattern(Isolate* isolate) {
+  icu::RegexPattern* language_singleton_regexp_pattern =
+      isolate->language_singleton_regexp_pattern();
+  if (language_singleton_regexp_pattern == nullptr) {
     BuildLanguageTagRegexps(isolate);
-    language_singleton_regexp_matcher =
-        isolate->language_singleton_regexp_matcher();
+    language_singleton_regexp_pattern =
+        isolate->language_singleton_regexp_pattern();
   }
-  return language_singleton_regexp_matcher;
+  return language_singleton_regexp_pattern;
 }
 
-icu::RegexMatcher* GetLanguageTagRegexMatcher(Isolate* isolate) {
-  icu::RegexMatcher* language_tag_regexp_matcher =
-      isolate->language_tag_regexp_matcher();
-  if (language_tag_regexp_matcher == nullptr) {
+icu::RegexPattern* GetLanguageTagRegexPattern(Isolate* isolate) {
+  icu::RegexPattern* language_tag_regexp_pattern =
+      isolate->language_tag_regexp_pattern();
+  if (language_tag_regexp_pattern == nullptr) {
     BuildLanguageTagRegexps(isolate);
-    language_tag_regexp_matcher = isolate->language_tag_regexp_matcher();
+    language_tag_regexp_pattern = isolate->language_tag_regexp_pattern();
   }
-  return language_tag_regexp_matcher;
+  return language_tag_regexp_pattern;
 }
 
-icu::RegexMatcher* GetLanguageVariantRegexMatcher(Isolate* isolate) {
-  icu::RegexMatcher* language_variant_regexp_matcher =
-      isolate->language_variant_regexp_matcher();
-  if (language_variant_regexp_matcher == nullptr) {
+icu::RegexPattern* GetLanguageVariantRegexPattern(Isolate* isolate) {
+  icu::RegexPattern* language_variant_regexp_pattern =
+      isolate->language_variant_regexp_pattern();
+  if (language_variant_regexp_pattern == nullptr) {
     BuildLanguageTagRegexps(isolate);
-    language_variant_regexp_matcher =
-        isolate->language_variant_regexp_matcher();
+    language_variant_regexp_pattern =
+        isolate->language_variant_regexp_pattern();
   }
-  return language_variant_regexp_matcher;
+  return language_variant_regexp_pattern;
 }
 
 }  // anonymous namespace
@@ -1577,16 +1580,18 @@ bool IsStructurallyValidLanguageTag(Isolate* isolate,
     return false;
   }
   std::string locale(locale_in);
-  icu::RegexMatcher* language_tag_regexp_matcher =
-      GetLanguageTagRegexMatcher(isolate);
+  icu::RegexPattern* language_tag_regexp_pattern =
+      GetLanguageTagRegexPattern(isolate);
 
   // Check if it's well-formed, including grandfathered tags.
   icu::UnicodeString locale_uni(locale.c_str(), -1, US_INV);
   // Note: icu::RegexMatcher::reset does not make a copy of the input string
   // so cannot use a temp value; ie: cannot create it as a call parameter.
-  language_tag_regexp_matcher->reset(locale_uni);
   UErrorCode status = U_ZERO_ERROR;
-  bool is_valid_lang_tag = language_tag_regexp_matcher->matches(status);
+  std::unique_ptr<icu::RegexMatcher> lang_matcher =
+      std::unique_ptr<icu::RegexMatcher>(
+          language_tag_regexp_pattern->matcher(locale_uni, status));
+  bool is_valid_lang_tag = lang_matcher->matches(status);
   if (!is_valid_lang_tag || V8_UNLIKELY(U_FAILURE(status))) {
     return false;
   }
@@ -1617,18 +1622,20 @@ bool IsStructurallyValidLanguageTag(Isolate* isolate,
     parts.push_back(locale);
   }
 
-  icu::RegexMatcher* language_variant_regexp_matcher =
-      GetLanguageVariantRegexMatcher(isolate);
+  icu::RegexPattern* language_variant_regexp_pattern =
+      GetLanguageVariantRegexPattern(isolate);
 
-  icu::RegexMatcher* language_singleton_regexp_matcher =
-      GetLanguageSingletonRegexMatcher(isolate);
+  icu::RegexPattern* language_singleton_regexp_pattern =
+      GetLanguageSingletonRegexPattern(isolate);
 
   std::vector<std::string> variants;
   std::vector<std::string> extensions;
   for (auto it = parts.begin() + 1; it != parts.end(); it++) {
     icu::UnicodeString part(it->data(), -1, US_INV);
-    language_variant_regexp_matcher->reset(part);
-    bool is_language_variant = language_variant_regexp_matcher->matches(status);
+    std::unique_ptr<icu::RegexMatcher> variant_matcher =
+        std::unique_ptr<icu::RegexMatcher>(
+            language_variant_regexp_pattern->matcher(part, status));
+    bool is_language_variant = variant_matcher->matches(status);
     if (V8_UNLIKELY(U_FAILURE(status))) {
       return false;
     }
@@ -1640,9 +1647,10 @@ bool IsStructurallyValidLanguageTag(Isolate* isolate,
       }
     }
 
-    language_singleton_regexp_matcher->reset(part);
-    bool is_language_singleton =
-        language_singleton_regexp_matcher->matches(status);
+    std::unique_ptr<icu::RegexMatcher> singleton_matcher =
+        std::unique_ptr<icu::RegexMatcher>(
+            language_singleton_regexp_pattern->matcher(part, status));
+    bool is_language_singleton = singleton_matcher->matches(status);
     if (V8_UNLIKELY(U_FAILURE(status))) {
       return false;
     }

@@ -37,7 +37,7 @@
 // 'icu' does not work. Use U_ICU_NAMESPACE.
 namespace U_ICU_NAMESPACE {
 
-class RegexMatcher;
+class RegexPattern;
 
 }  // namespace U_ICU_NAMESPACE
 #endif  // V8_INTL_SUPPORT
@@ -1104,28 +1104,28 @@ class Isolate : private HiddenFactory {
   }
 
 #ifdef V8_INTL_SUPPORT
-  icu::RegexMatcher* language_singleton_regexp_matcher() {
-    return language_singleton_regexp_matcher_;
+  icu::RegexPattern* language_singleton_regexp_pattern() {
+    return language_singleton_regexp_pattern_;
   }
 
-  icu::RegexMatcher* language_tag_regexp_matcher() {
-    return language_tag_regexp_matcher_;
+  icu::RegexPattern* language_tag_regexp_pattern() {
+    return language_tag_regexp_pattern_;
   }
 
-  icu::RegexMatcher* language_variant_regexp_matcher() {
-    return language_variant_regexp_matcher_;
+  icu::RegexPattern* language_variant_regexp_pattern() {
+    return language_variant_regexp_pattern_;
   }
 
-  void set_language_tag_regexp_matchers(
-      icu::RegexMatcher* language_singleton_regexp_matcher,
-      icu::RegexMatcher* language_tag_regexp_matcher,
-      icu::RegexMatcher* language_variant_regexp_matcher) {
-    DCHECK_NULL(language_singleton_regexp_matcher_);
-    DCHECK_NULL(language_tag_regexp_matcher_);
-    DCHECK_NULL(language_variant_regexp_matcher_);
-    language_singleton_regexp_matcher_ = language_singleton_regexp_matcher;
-    language_tag_regexp_matcher_ = language_tag_regexp_matcher;
-    language_variant_regexp_matcher_ = language_variant_regexp_matcher;
+  void set_language_tag_regexp_patterns(
+      icu::RegexPattern* language_singleton_regexp_pattern,
+      icu::RegexPattern* language_tag_regexp_pattern,
+      icu::RegexPattern* language_variant_regexp_pattern) {
+    DCHECK_NULL(language_singleton_regexp_pattern_);
+    DCHECK_NULL(language_tag_regexp_pattern_);
+    DCHECK_NULL(language_variant_regexp_pattern_);
+    language_singleton_regexp_pattern_ = language_singleton_regexp_pattern;
+    language_tag_regexp_pattern_ = language_tag_regexp_pattern;
+    language_variant_regexp_pattern_ = language_variant_regexp_pattern;
   }
 #endif  // V8_INTL_SUPPORT
 
@@ -1622,9 +1622,9 @@ class Isolate : private HiddenFactory {
   double load_start_time_ms_;
 
 #ifdef V8_INTL_SUPPORT
-  icu::RegexMatcher* language_singleton_regexp_matcher_;
-  icu::RegexMatcher* language_tag_regexp_matcher_;
-  icu::RegexMatcher* language_variant_regexp_matcher_;
+  icu::RegexPattern* language_singleton_regexp_pattern_;
+  icu::RegexPattern* language_tag_regexp_pattern_;
+  icu::RegexPattern* language_variant_regexp_pattern_;
 #endif  // V8_INTL_SUPPORT
 
   // Whether the isolate has been created for snapshotting.
