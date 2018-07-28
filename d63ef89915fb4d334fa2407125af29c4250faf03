@@ -22,6 +22,30 @@
       "revId": "d63ef89915fb4d334fa2407125af29c4250faf03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06ec639f_1b5afc05",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-28T05:37:45Z",
+      "side": 1,
+      "message": "BTW, sorry that this was not introduced by your CL, but the old code had the same issue.\nYou can do this:\n\nint32_t length \u003d uloc_toLanguageTag(.....);\nisolate-\u003eset_default_locale(U_SUCCESS(status) ? std::string(result, length) : \"und\");",
+      "parentUuid": "7af04f5c_9b0e4a82",
+      "range": {
+        "startLine": 1218,
+        "startChar": 6,
+        "endLine": 1218,
+        "endChar": 51
+      },
+      "revId": "d63ef89915fb4d334fa2407125af29c4250faf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
