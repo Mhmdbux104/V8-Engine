@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7af04f5c_9b0e4a82",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-28T00:43:49Z",
+      "side": 1,
+      "message": "U_SUCCESS(status) is not sufficient.  You also have to check for unterminated string warning. Just run \u0027git grep -i unterminated\u0027 and you\u0027ll find one. \n\nOf course, unless somebody sets LANG/LC_ALL/etc to a very long value, it\u0027s not likely that you\u0027ll have an unterminated (i.e fits the buffer exactly w/o room for \u0027\\0\u0027) string. It\u0027s possible.  So, check for unterminated string. \n\nAn alternative is to use string-making method that accepts length as well instead of NewStringFromAsciiChecked (Brian did that in one of his CLs) after getting the length from\nuloc_toLanguageTag.  \n\nIt\u0027s like deja vu.  I certainly remember telling you exactly the same thing in another CL. \nWith so many small CLs flying around, I get easily confused.",
+      "range": {
+        "startLine": 1218,
+        "startChar": 6,
+        "endLine": 1218,
+        "endChar": 51
+      },
+      "revId": "d63ef89915fb4d334fa2407125af29c4250faf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
