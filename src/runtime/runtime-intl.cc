@@ -301,6 +301,13 @@ RUNTIME_FUNCTION(Runtime_CreatePluralRules) {
   return *local_object;
 }
 
+RUNTIME_FUNCTION(Runtime_ParseExtension) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(String, extension, 0);
+  RETURN_RESULT_OR_FAILURE(isolate, Intl::ParseExtension(isolate, extension));
+}
+
 RUNTIME_FUNCTION(Runtime_PluralRulesSelect) {
   HandleScope scope(isolate);
 
