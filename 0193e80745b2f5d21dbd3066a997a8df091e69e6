@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e94a45be_23532dd7",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-07-30T08:20:05Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the right thing to do. This is a list of *all* DebugInfo objects, not just ones associated to a thread. In fact, the thread local data should only include data related to the thread, e.g. stack addresses and information related to current execution.\n\nThis way here we would not be able to clear all DebugInfo objects on tear down and clearing breakpoints would also be somewhat unexpected.\n\nWhat is the problem you are trying to solve with this? Maybe there is a better way?",
+      "range": {
+        "startLine": 552,
+        "startChar": 4,
+        "endLine": 552,
+        "endChar": 40
+      },
+      "revId": "0193e80745b2f5d21dbd3066a997a8df091e69e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
