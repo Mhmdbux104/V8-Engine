@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f94482bc_39b475e0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2762,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-07-30T14:17:36Z",
+      "side": 1,
+      "message": "This can now be inlined below I suppose.",
+      "revId": "07f8d7e0e8d0f37446c1badbeb1bce7ac8c3b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bef8d2e_636174cd",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2784,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-07-30T14:17:36Z",
+      "side": 1,
+      "message": "Would it make more uniform to also have a BuildStoreNamedProperty like BuildLoadNamedProperty above which just supports both? That sounds more future-proof to me.",
+      "revId": "07f8d7e0e8d0f37446c1badbeb1bce7ac8c3b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
