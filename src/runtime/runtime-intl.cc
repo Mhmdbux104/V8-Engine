@@ -491,6 +491,18 @@ RUNTIME_FUNCTION(Runtime_BreakIteratorBreakType) {
   }
 }
 
+RUNTIME_FUNCTION(Runtime_SetNumberFormatDigitOptions) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(4, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSObject, internal_options, 0);
+  CONVERT_ARG_HANDLE_CHECKED(JSObject, options, 1);
+  CONVERT_SMI_ARG_CHECKED(mnfdDefault, 2);
+  CONVERT_SMI_ARG_CHECKED(mxfdDefault, 3);
+  RETURN_RESULT_OR_FAILURE(isolate, Intl::SetNumberFormatDigitOptions(
+                                        isolate, internal_options, options,
+                                        mnfdDefault, mxfdDefault));
+}
+
 RUNTIME_FUNCTION(Runtime_StringToLowerCaseIntl) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 1);
