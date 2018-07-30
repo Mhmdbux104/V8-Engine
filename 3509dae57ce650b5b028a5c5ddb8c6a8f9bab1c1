@@ -19,6 +19,41 @@
     },
     {
       "key": {
+        "uuid": "4abacceb_32552318",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 21786,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-30T07:26:21Z",
+      "side": 1,
+      "message": "Sorry for the late reply, was OOO.\nI think we can relax the requirements on that front a bit, the tests you\u0027re adding here should serve as good enough documentation to clarify precedence of callbacks.",
+      "parentUuid": "4190e9c3_8fd4eba6",
+      "revId": "3509dae57ce650b5b028a5c5ddb8c6a8f9bab1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "725366c4_53d1e601",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 21823,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-30T07:26:21Z",
+      "side": 1,
+      "message": "Can you create a copy of these two tests but just read the property?",
+      "revId": "3509dae57ce650b5b028a5c5ddb8c6a8f9bab1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ebcac96a_ede4346e",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 5
@@ -30,6 +65,24 @@
       "writtenOn": "2018-07-20T13:57:58Z",
       "side": 1,
       "message": "Here and in a few other test cases, I thought the idea was to call either a descriptor or a query callback, not both. If both are called you still end up with the pessimized worst case of always calling the descriptor callback that was mentioned in the bug.",
+      "revId": "3509dae57ce650b5b028a5c5ddb8c6a8f9bab1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6fb5073_60956a4e",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 21827,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-30T07:26:21Z",
+      "side": 1,
+      "message": "Yeah I would say so too. This is probably just an artifact since previously the two callbacks could not be present simultaneously.\nI\u0027d vote for changing the code in V8 to only call one of the two.",
+      "parentUuid": "ebcac96a_ede4346e",
       "revId": "3509dae57ce650b5b028a5c5ddb8c6a8f9bab1c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
