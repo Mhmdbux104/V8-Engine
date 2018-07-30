@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44ebec2d_6dbb47e0",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-30T18:42:33Z",
+      "side": 1,
+      "message": "nit: Comments should have proper capitalization and punctuation.\n\nThis particular comment also doesn\u0027t really add anything, so I\u0027d be fine with simply dropping it.",
+      "range": {
+        "startLine": 1206,
+        "startChar": 5,
+        "endLine": 1206,
+        "endChar": 30
+      },
+      "revId": "7be1870d0f03fa2d956bd963d05c48d9c66c5202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
