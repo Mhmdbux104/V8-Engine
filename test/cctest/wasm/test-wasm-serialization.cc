@@ -269,7 +269,9 @@ TEST(BlockWasmCodeGenAtDeserialization) {
   Cleanup();
 }
 
-TEST(TransferrableWasmModules) {
+namespace {
+
+void TestTransferrableWasmModules(bool should_share) {
   v8::internal::AccountingAllocator allocator;
   Zone zone(&allocator, ZONE_NAME);
 
@@ -279,18 +281,22 @@ TEST(TransferrableWasmModules) {
   Isolate* from_isolate = CcTest::InitIsolateOnce();
   ErrorThrower thrower(from_isolate, "");
   std::vector<v8::WasmCompiledModule::TransferrableModule> store;
+  std::shared_ptr<NativeModule> original_native_module;
   {
     HandleScope scope(from_isolate);
     testing::SetupIsolateForWasmModule(from_isolate);
 
-    MaybeHandle<WasmModuleObject> module_object =
+    MaybeHandle<WasmModuleObject> maybe_module_object =
         from_isolate->wasm_engine()->SyncCompile(
             from_isolate, &thrower,
             ModuleWireBytes(buffer.begin(), buffer.end()));
+    Handle<WasmModuleObject> module_object =
+        maybe_module_object.ToHandleChecked();
     v8::Local<v8::WasmCompiledModule> v8_module =
-        v8::Local<v8::WasmCompiledModule>::Cast(v8::Utils::ToLocal(
-            Handle<JSObject>::cast(module_object.ToHandleChecked())));
+        v8::Local<v8::WasmCompiledModule>::Cast(
+            v8::Utils::ToLocal(Handle<JSObject>::cast(module_object)));
     store.push_back(v8_module->GetTransferrableModule());
+    original_native_module = module_object->managed_native_module()->get();
   }
 
   {
@@ -303,12 +309,30 @@ TEST(TransferrableWasmModules) {
       v8::Local<v8::Context> deserialization_context =
           v8::Context::New(to_isolate);
       deserialization_context->Enter();
-      v8::MaybeLocal<v8::WasmCompiledModule> mod =
+      v8::MaybeLocal<v8::WasmCompiledModule> transferred_module =
           v8::WasmCompiledModule::FromTransferrableModule(to_isolate, store[0]);
-      CHECK(!mod.IsEmpty());
+      CHECK(!transferred_module.IsEmpty());
+      Handle<WasmModuleObject> module_object = Handle<WasmModuleObject>::cast(
+          v8::Utils::OpenHandle(*transferred_module.ToLocalChecked()));
+      std::shared_ptr<NativeModule> transferred_native_module =
+          module_object->managed_native_module()->get();
+      bool is_sharing = (original_native_module == transferred_native_module);
+      CHECK_EQ(should_share, is_sharing);
     }
     to_isolate->Dispose();
   }
+}
+
+}  // namespace
+
+TEST(TransferrableWasmModulesCloned) {
+  FLAG_wasm_shared_code = false;
+  TestTransferrableWasmModules(false);
+}
+
+TEST(TransferrableWasmModulesShared) {
+  FLAG_wasm_shared_code = true;
+  TestTransferrableWasmModules(true);
 }
 
 #undef EMIT_CODE_WITH_END
