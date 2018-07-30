@@ -16,6 +16,24 @@
       "revId": "fb30fb8939121b5bf7fd4dc2e0d3624201c551bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fb823ff_5a8eb074",
+        "filename": "test/cctest/cctest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-30T18:47:18Z",
+      "side": 1,
+      "message": "Right, this seems a bit too much. I think we should only change to canonical handle scopes in compiler tests. Would that be much bigger change?",
+      "parentUuid": "9295b852_c6afea9b",
+      "revId": "fb30fb8939121b5bf7fd4dc2e0d3624201c551bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
