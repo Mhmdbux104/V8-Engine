@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6b7209c_ca8de324",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-30T16:03:12Z",
+      "side": 1,
+      "message": "Please add the spec steps as comments.",
+      "revId": "d64e11d68160fd73d386c3e4a549974c59f9a427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3974b8b9_f4dc5728",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1758,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-30T16:03:12Z",
+      "side": 1,
+      "message": "This should just return a bool, which is a Nothing() on error. Otherwise Just(true). No need to return a Object since we don\u0027t use the Object.\n\nThe runtime function should check this return value and throw the error. You can use RETURN_ON_EXCEPTION_VALUE in the runtime function.",
+      "revId": "d64e11d68160fd73d386c3e4a549974c59f9a427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c304388_4c3df583",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-30T16:03:12Z",
+      "side": 1,
+      "message": "No need to initialize to undefined.",
+      "revId": "d64e11d68160fd73d386c3e4a549974c59f9a427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c4f63e7_011629d8",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1805,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-30T16:03:12Z",
+      "side": 1,
+      "message": "The spec doesn\u0027t use this check. The spec directly performs a `Get(options, \"minimiumSignificantDigits\")` (which is a GetProperty in V8 terms)",
+      "revId": "d64e11d68160fd73d386c3e4a549974c59f9a427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efdf9d71_c8fd6cd9",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-30T16:03:12Z",
+      "side": 1,
+      "message": "Same here. We don\u0027t need the hasOwnProperty check.",
+      "revId": "d64e11d68160fd73d386c3e4a549974c59f9a427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
