@@ -22,6 +22,8 @@ std::ostream& operator<<(std::ostream& os,
   return os;
 }
 
+Descriptor::Descriptor() : details_(Smi::kZero) {}
+
 Descriptor Descriptor::DataField(Isolate* isolate, Handle<Name> key,
                                  int field_index, PropertyAttributes attributes,
                                  Representation representation) {
@@ -40,6 +42,13 @@ Descriptor Descriptor::DataField(Handle<Name> key, int field_index,
   return Descriptor(key, wrapped_field_type, details);
 }
 
+Descriptor Descriptor::DataConstant(Handle<Name> key, Handle<Object> value,
+                                    PropertyAttributes attributes) {
+  return Descriptor(key, MaybeObjectHandle(value), kData, attributes,
+                    kDescriptor, PropertyConstness::kConst,
+                    value->OptimalRepresentation(), 0);
+}
+
 Descriptor Descriptor::DataConstant(Isolate* isolate, Handle<Name> key,
                                     int field_index, Handle<Object> value,
                                     PropertyAttributes attributes) {
@@ -53,6 +62,14 @@ Descriptor Descriptor::DataConstant(Isolate* isolate, Handle<Name> key,
                       kDescriptor, PropertyConstness::kConst,
                       value->OptimalRepresentation(), field_index);
   }
+}
+
+Descriptor Descriptor::AccessorConstant(Handle<Name> key,
+                                        Handle<Object> foreign,
+                                        PropertyAttributes attributes) {
+  return Descriptor(key, MaybeObjectHandle(foreign), kAccessor, attributes,
+                    kDescriptor, PropertyConstness::kConst,
+                    Representation::Tagged(), 0);
 }
 
 // Outputs PropertyDetails as a dictionary details.
