@@ -46,6 +46,30 @@
       "revId": "0193e80745b2f5d21dbd3066a997a8df091e69e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dfbf2f9_064527e1",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-07-30T18:18:25Z",
+      "side": 1,
+      "message": "This wouldn\u0027t work for some cases: both threads A and B step in the same function, with the same SharedFunctionnInfo. This may happen because V8 uses a compilation cache to deduplicate scripts it has already compiled.\n\nA sets up one-shot breakpoints and we switch to B. B sets up break points again, performs a step, and clears all breakpoints. We switch back to A, and attempt to step, but never hit any breaks.\n\nThe correct way to do this should be:\n- In ThreadLocal, store the stepping action (we already do this).\n- Before switching thread, clear all break points.\n- After switching thread, re-apply breakpoints for all DebugInfo via ApplBreakPoints (doing so would also mean that break points carry over between threads. Let\u0027s just assume this is fine).\n- Restore the stepping state by calling PrepareStep with the stored stepping action.\n\nSorry for putting you through all of this. But moving debug_info_list_ to ThreadLocal is not the right thing.\n\nHow about we land what we have (without the change to debug_info_list_), and land the previous test. We also land the test that is failing with a name prefixed with \"Bug\", and work on it in a follow-up change?",
+      "parentUuid": "aa4ddb61_b92eee19",
+      "range": {
+        "startLine": 552,
+        "startChar": 4,
+        "endLine": 552,
+        "endChar": 40
+      },
+      "revId": "0193e80745b2f5d21dbd3066a997a8df091e69e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
