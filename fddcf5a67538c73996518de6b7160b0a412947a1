@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e497fc4_6825d040",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-30T09:38:20Z",
+      "side": 0,
+      "message": "Maybe move the is_access_check_needed check to JSGlobalProxyVerify in objects-debug.cc",
+      "revId": "fddcf5a67538c73996518de6b7160b0a412947a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

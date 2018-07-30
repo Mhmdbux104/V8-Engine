@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fb24f6d_616c5d4c",
+        "filename": "src/elements-kind.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-30T09:38:20Z",
+      "side": 1,
+      "message": "Can\u0027t you use sizeof for those?",
+      "range": {
+        "startLine": 16,
+        "startChar": 34,
+        "endLine": 16,
+        "endChar": 35
+      },
+      "revId": "700b33879fee638e3cc5c9229d69112671c4abb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a05fb010_cd5d23f8",
+        "filename": "src/objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-30T09:38:20Z",
+      "side": 1,
+      "message": "Seems alphabetically sorted except for the last two?",
+      "revId": "700b33879fee638e3cc5c9229d69112671c4abb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac57b1f6_2b4cf709",
+        "filename": "src/objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-30T09:38:20Z",
+      "side": 1,
+      "message": "Looks like you\u0027re using TYPED_ARRAYS directly so this is not needed.",
+      "revId": "700b33879fee638e3cc5c9229d69112671c4abb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43ccb0a9_6e98ed15",
+        "filename": "src/objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-30T09:38:20Z",
+      "side": 1,
+      "message": "Perhaps you can flip the arguments in STRUCT_LIST to make this helper macro unnecessary too.",
+      "revId": "700b33879fee638e3cc5c9229d69112671c4abb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
