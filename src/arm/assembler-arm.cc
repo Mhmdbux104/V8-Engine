@@ -1094,7 +1094,7 @@ bool MustOutputRelocInfo(RelocInfo::Mode rmode, const Assembler* assembler) {
 
 bool UseMovImmediateLoad(const Operand& x, const Assembler* assembler) {
   DCHECK_NOT_NULL(assembler);
-  if (x.MustOutputRelocInfo(assembler)) {
+  if (x.MustOutputRelocInfo(assembler) || x.is_off_heap_target()) {
     // Prefer constant pool if data is likely to be patched.
     return false;
   } else {
