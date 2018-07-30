@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a3e31b5_4e82cb35",
+        "filename": "test/cctest/heap/test-external-string-tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-30T16:03:32Z",
+      "side": 1,
+      "message": "You probably want a ManualGCScope here as you are relying on the GC kicking in at the right time.",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 38
+      },
+      "revId": "9b1d9ec8ccdc40a6c2f255b5ae954e12778ad900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "671816b2_e4afa658",
+        "filename": "test/cctest/heap/test-external-string-tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-30T16:03:32Z",
+      "side": 1,
+      "message": "CcTest::i_isolate()",
+      "range": {
+        "startLine": 178,
+        "startChar": 42,
+        "endLine": 178,
+        "endChar": 49
+      },
+      "revId": "9b1d9ec8ccdc40a6c2f255b5ae954e12778ad900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a06ce98_9ed21243",
+        "filename": "test/cctest/heap/test-external-string-tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-30T16:03:32Z",
+      "side": 1,
+      "message": "CHECK that the internalized string is in OLD_SPACE?",
+      "revId": "9b1d9ec8ccdc40a6c2f255b5ae954e12778ad900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5c7b104_b40cfccb",
+        "filename": "test/cctest/heap/test-external-string-tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-30T16:03:32Z",
+      "side": 1,
+      "message": "s/young space/new space/",
+      "range": {
+        "startLine": 195,
+        "startChar": 34,
+        "endLine": 195,
+        "endChar": 39
+      },
+      "revId": "9b1d9ec8ccdc40a6c2f255b5ae954e12778ad900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cc68e8e_4a03e8a1",
+        "filename": "test/cctest/heap/test-external-string-tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-30T16:03:32Z",
+      "side": 1,
+      "message": "// copied once (we don\u0027t call it survivor space)",
+      "range": {
+        "startLine": 211,
+        "startChar": 46,
+        "endLine": 211,
+        "endChar": 54
+      },
+      "revId": "9b1d9ec8ccdc40a6c2f255b5ae954e12778ad900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f422caab_f5cf275f",
+        "filename": "test/cctest/heap/test-external-string-tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-07-30T16:03:32Z",
+      "side": 1,
+      "message": "// copied twice (now in OLD_SPACE)",
+      "range": {
+        "startLine": 212,
+        "startChar": 46,
+        "endLine": 212,
+        "endChar": 49
+      },
+      "revId": "9b1d9ec8ccdc40a6c2f255b5ae954e12778ad900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
