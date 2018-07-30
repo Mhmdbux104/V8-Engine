@@ -480,6 +480,9 @@ class Operand BASE_EMBEDDED {
   Register rs() const { return rs_; }
   ShiftOp shift_op() const { return shift_op_; }
 
+  bool is_off_heap_target() const {
+    return rmode_ == RelocInfo::OFF_HEAP_TARGET;
+  }
 
  private:
   Register rm_ = no_reg;
