@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "543085e8_d5040542",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-30T22:39:03Z",
+      "side": 1,
+      "message": "simpler:\n\n  if (feedback-\u003eIsClearedWeakHeapObject()) break;\n  Handle\u003cMap\u003e cached_map(Map::cast(feedback-\u003eGetHeapObject()), isolate);\n  if (cached_map-\u003eis_deprecated()) break;",
+      "range": {
+        "startLine": 783,
+        "startChar": 8,
+        "endLine": 789,
+        "endChar": 9
+      },
+      "revId": "10e02dbe25d09c23183c58f7a01136ef9e77a0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c03cf36_ba4262cf",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-07-30T22:39:03Z",
+      "side": 1,
+      "message": "Come to think of it, this DCHECK as well as the one in line 766 is invalid when migrations come into play. Here\u0027s a repro for the monomorphic version:\n\nfunction spread(o) { return {...o}; }\nfunction Foo(p) { this.p \u003d p; }\nvar f1 \u003d new Foo(1);\nvar f2 \u003d new Foo(2);\nspread(f1);\nspread(f2);\nf1.p \u003d \"deprecate_f2_map\";\nspread(f1);  // Update monomorphic feedback.\nspread(f2);  // After migrating f2, its map equals the feedback.\n\nYou have two options: (1) when migrating an object, don\u0027t update the feedback; (2) drop both DCHECKs and instead handle cached_map.is_identical_to(source_map) properly by either bailing out with no action or overwriting it with itself.",
+      "range": {
+        "startLine": 790,
+        "startChar": 8,
+        "endLine": 790,
+        "endChar": 56
+      },
+      "revId": "10e02dbe25d09c23183c58f7a01136ef9e77a0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
