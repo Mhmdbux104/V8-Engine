@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0650d3b4_5c733718",
+        "filename": "src/elements-kind.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-07-30T11:35:29Z",
+      "side": 1,
+      "message": "nit, minor redundancy elim: could element_size be defined as sizeof(\u003cC type\u003e) ?",
+      "revId": "ec8ad2f7ee06ce99cb5503747210caf0589b4fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
