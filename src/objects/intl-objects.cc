@@ -1796,6 +1796,74 @@ MaybeHandle<JSObject> Intl::CreateNumberFormat(Isolate* isolate,
   return local_object;
 }
 
+/**
+ * Parses Unicode extension into key - value map.
+ * Returns empty object if the extension string is invalid.
+ * We are not concerned with the validity of the values at this point.
+ * 'attribute' in RFC 6047 is not supported. Keys without explicit
+ * values are assigned UNDEFINED.
+ * TODO(jshin): Fix the handling of 'attribute' (in RFC 6047, but none
+ * has been defined so that it's not used) and boolean keys without
+ * an explicit value.
+ */
+MaybeHandle<JSObject> Intl::ParseExtension(Isolate* isolate,
+                                           Handle<String> extension) {
+  Factory* factory = isolate->factory();
+  extension = String::Flatten(isolate, extension);
+  Handle<JSObject> extension_map =
+      isolate->factory()->NewJSObjectWithNullProto();
+  {
+    DisallowHeapAllocation no_gc;
+    String::FlatContent flat = extension->GetFlatContent();
+
+    if ((!flat.IsOneByte()) || extension->length() <= 3 || flat.Get(0) != '-' ||
+        flat.Get(1) != 'u' || flat.Get(2) != '-') {
+      return extension_map;
+    }
+  }
+  // Skip the "-u-".
+  std::string ext(extension->ToCString().get() + 3);
+  // Key is {2}alphanum, value is {3,8}alphanum.
+  // Some keys may not have explicit values (booleans).
+  std::string key;
+  std::string value;
+  size_t start = 0;
+  std::set<std::string> inserted_keys;
+  size_t end;
+  do {
+    end = ext.find("-", start);
+    size_t length =
+        (end == std::string::npos) ? ext.length() - start : end - start;
+    std::string element = ext.substr(start, length);
+    // Key is {2}alphanum
+    if (length == 2) {
+      if (!key.empty()) {
+        if (inserted_keys.find(key) == inserted_keys.end()) {
+          inserted_keys.insert(key);
+          JSObject::AddProperty(
+              isolate, extension_map,
+              factory->NewStringFromAsciiChecked(key.c_str()),
+              factory->NewStringFromAsciiChecked(value.c_str()), NONE);
+        }
+        value.clear();
+      }
+      key = element;
+      // value is {3,8}alphanum.
+    } else if (length >= 3 && length <= 8 && !key.empty()) {
+      value = value.empty() ? element : (value + "-" + element);
+    } else {
+      return extension_map;
+    }
+    start = end + 1;
+  } while (end != std::string::npos);
+  if (!key.empty() && inserted_keys.find(key) == inserted_keys.end()) {
+    JSObject::AddProperty(
+        isolate, extension_map, factory->NewStringFromAsciiChecked(key.c_str()),
+        factory->NewStringFromAsciiChecked(value.c_str()), NONE);
+  }
+  return extension_map;
+}
+
 namespace {
 
 // Remove the following after we port InitializeLocaleList from src/js/intl.js

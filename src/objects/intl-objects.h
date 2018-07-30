@@ -310,6 +310,9 @@ class Intl {
   // The currency is expected to an all upper case string value.
   static Handle<Smi> CurrencyDigits(Isolate* isolate, Handle<String> currency);
 
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> ParseExtension(
+      Isolate* isolate, Handle<String> extension);
+
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> CreateNumberFormat(
       Isolate* isolate, Handle<String> locale, Handle<JSObject> options,
       Handle<JSObject> resolved);
