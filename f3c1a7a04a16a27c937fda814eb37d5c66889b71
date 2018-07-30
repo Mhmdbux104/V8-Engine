@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f62e4ac1_d41a10a7",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-30T13:51:30Z",
+      "side": 1,
+      "message": "I wonder, does patching up trampolines during deserialization still work with this change? There, we assume a \u0027mov reg, constant; jmp reg\u0027 sequence. See https://cs.chromium.org/chromium/src/v8/src/snapshot/deserializer.cc?l\u003d557\u0026rcl\u003dba1916055dde1bb4dd262f88837cfcce79fc6e90\n\nAnd nit: maybe split this into a second else-if branch with a dedicated comment.",
+      "revId": "f3c1a7a04a16a27c937fda814eb37d5c66889b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0156e50_5be3d268",
+        "filename": "src/arm/assembler-arm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-30T13:51:30Z",
+      "side": 1,
+      "message": "Nit: camel-case for consistency, and please use RelocInfo::IsOffHeapTarget(rmode_)",
+      "revId": "f3c1a7a04a16a27c937fda814eb37d5c66889b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
