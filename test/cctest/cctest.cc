@@ -199,10 +199,11 @@ void LocalContext::Initialize(v8::Isolate* isolate,
 class InitializedHandleScopeImpl {
  public:
   explicit InitializedHandleScopeImpl(i::Isolate* isolate)
-      : handle_scope_(isolate) {}
+      : handle_scope_(isolate), canonical_(isolate) {}
 
  private:
   i::HandleScope handle_scope_;
+  i::CanonicalHandleScope canonical_;
 };
 
 InitializedHandleScope::InitializedHandleScope()
