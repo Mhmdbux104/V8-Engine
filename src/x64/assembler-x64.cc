@@ -127,6 +127,7 @@ void CpuFeatures::PrintFeatures() {
 void RelocInfo::set_js_to_wasm_address(Address address,
                                        ICacheFlushMode icache_flush_mode) {
   DCHECK_EQ(rmode_, JS_TO_WASM_CALL);
+
   Memory::Address_at(pc_) = address;
   if (icache_flush_mode != SKIP_ICACHE_FLUSH) {
     Assembler::FlushICache(pc_, sizeof(Address));
@@ -353,12 +354,87 @@ void Assembler::AllocateAndInstallRequestedHeapObjects(Isolate* isolate) {
   }
 }
 
+// Partial Constant Pool.
+bool ConstPool::AddSharedEntry(SharedEntryMap& entry_map, uint64_t data,
+                               int offset) {
+  auto existing = entry_map.find(data);
+  if (existing == entry_map.end()) {
+    entry_map[data] = static_cast<int>(entries_.size());
+    entries_.push_back(std::make_pair(data, std::vector<int>(1, offset + 2)));
+    return false;
+  }
+
+  int index = existing->second;
+  if (offset + 2 == entries_[index].second.front()) return false;
+
+  entries_[index].second.push_back(offset + 3);
+  return true;
+}
+
+bool ConstPool::RecordEntry(intptr_t data, RelocInfo::Mode mode) {
+  DCHECK(mode != RelocInfo::COMMENT && mode != RelocInfo::CONST_POOL &&
+         mode != RelocInfo::VENEER_POOL &&
+         mode != RelocInfo::DEOPT_SCRIPT_OFFSET &&
+         mode != RelocInfo::DEOPT_INLINING_ID &&
+         mode != RelocInfo::DEOPT_REASON && mode != RelocInfo::DEOPT_ID);
+
+  uint64_t raw_data = static_cast<uint64_t>(data);
+  int offset = assm_->pc_offset();
+
+  if (CanBeShared(mode)) {
+    return AddSharedEntry(shared_entries_, raw_data, offset);
+  }
+  return false;
+}
+
+void ConstPool::Clear() {
+  shared_entries_.clear();
+  entries_.clear();
+}
+
+bool ConstPool::CanBeShared(RelocInfo::Mode mode) {
+  return RelocInfo::IsNone(mode) ||
+         (mode >= RelocInfo::FIRST_SHAREABLE_RELOC_MODE);
+}
+
+void ConstPool::PatchEntries() {
+  for (const auto& entry : entries_) {
+    int constant_entry_offset = 0;
+    for (const auto& pc : entry.second) {
+      if (pc == entry.second.front()) {
+        constant_entry_offset = pc;
+        continue;
+      }
+      DCHECK_NE(constant_entry_offset, 0);
+      int32_t disp32 = constant_entry_offset - pc - 4;
+      byte* instr = assm_->InstructionAt(pc);
+      DCHECK(*reinterpret_cast<uint32_t*>(instr) == 0);
+      *reinterpret_cast<int32_t*>(instr) = disp32;
+    }
+  }
+  Clear();
+}
+
+void Assembler::CheckConstPool() {
+  // There is nothing to do if there are no pending entries.
+  if (constpool_.IsEmpty()) {
+    return;
+  }
+  constpool_.PatchEntries();
+}
+
+bool Assembler::UseConstPoolFor(RelocInfo::Mode rmode) {
+  if (!FLAG_partial_constant_pool) return false;
+  return (rmode == RelocInfo::NONE || rmode == RelocInfo::EXTERNAL_REFERENCE ||
+          rmode == RelocInfo::OFF_HEAP_TARGET);
+}
+
 // -----------------------------------------------------------------------------
 // Implementation of Assembler.
 
 Assembler::Assembler(const AssemblerOptions& options, void* buffer,
                      int buffer_size)
-    : AssemblerBase(options, buffer, buffer_size) {
+    : AssemblerBase(options, buffer, buffer_size), constpool_(this) {
 // Clear the buffer in debug mode unless it was provided by the
 // caller in which case we can't be sure it's okay to overwrite
 // existing code in it.
@@ -369,10 +445,15 @@ Assembler::Assembler(const AssemblerOptions& options, void* buffer,
 #endif
 
   ReserveCodeTargetSpace(100);
+  constpool_.Clear();
   reloc_info_writer.Reposition(buffer_ + buffer_size_, pc_);
 }
 
 void Assembler::GetCode(Isolate* isolate, CodeDesc* desc) {
+  // Patch entries for partial constant pool if necessary.
+  CheckConstPool();
+  DCHECK(constpool_.IsEmpty());
+
   // At this point overflow() may be true, but the gap ensures
   // that we are still not overlapping instructions and relocation info.
   DCHECK(pc_ <= reloc_info_writer.pos());  // No overlap.
@@ -1681,10 +1762,18 @@ void Assembler::emit_mov(Operand dst, Immediate value, int size) {
 }
 
 void Assembler::movp(Register dst, Address value, RelocInfo::Mode rmode) {
-  EnsureSpace ensure_space(this);
-  emit_rex(dst, kPointerSize);
-  emit(0xB8 | dst.low_bits());
-  emitp(value, rmode);
+  if (UseConstPoolFor(rmode) && constpool_.RecordEntry(value, rmode)) {
+    EnsureSpace ensure_space(this);
+    emit(0x48 | dst.high_bit() << 2);  // REX
+    emit(0x8B);
+    emit(0x05 | (dst.low_bits() << 3));  // ModRM
+    emitl(0);
+  } else {
+    EnsureSpace ensure_space(this);
+    emit_rex(dst, kPointerSize);
+    emit(0xB8 | dst.low_bits());
+    emitp(value, rmode);
+  }
 }
 
 void Assembler::movp_heap_number(Register dst, double value) {
@@ -1696,13 +1785,21 @@ void Assembler::movp_heap_number(Register dst, double value) {
 }
 
 void Assembler::movq(Register dst, int64_t value, RelocInfo::Mode rmode) {
-  EnsureSpace ensure_space(this);
-  emit_rex_64(dst);
-  emit(0xB8 | dst.low_bits());
-  if (!RelocInfo::IsNone(rmode)) {
-    RecordRelocInfo(rmode, value);
+  if (UseConstPoolFor(rmode) && constpool_.RecordEntry(value, rmode)) {
+    EnsureSpace ensure_space(this);
+    emit(0x48 | dst.high_bit() << 2);  // REX
+    emit(0x8B);
+    emit(0x05 | (dst.low_bits() << 3));  // ModRM
+    emitl(0);
+  } else {
+    EnsureSpace ensure_space(this);
+    emit_rex_64(dst);
+    emit(0xB8 | dst.low_bits());
+    if (!RelocInfo::IsNone(rmode)) {
+      RecordRelocInfo(rmode, value);
+    }
+    emitq(value);
   }
-  emitq(value);
 }
 
 void Assembler::movq(Register dst, uint64_t value, RelocInfo::Mode rmode) {
