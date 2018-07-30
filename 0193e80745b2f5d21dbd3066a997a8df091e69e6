@@ -22,6 +22,30 @@
       "revId": "0193e80745b2f5d21dbd3066a997a8df091e69e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa4ddb61_b92eee19",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1256823
+      },
+      "writtenOn": "2018-07-30T15:20:02Z",
+      "side": 1,
+      "message": "I was hoping to solve the problem where one thread sets a one-shot breakpoint (StepNext) and then another thread becomes active and hits some other temporary breakpoint, after which it clears all temporary breakpoints. In other words, from what I could tell, the ClearStepping function was inappropriately clearing breakpoints for all threads, rather than just the current thread. That\u0027s why I thought it would be a good idea to isolate the DebugInfo objects per thread, though I see your point about complicating tear-down and other global debugger operations.\n\nAnother way to get this to work would be to record the thread ID in each DebugInfo (or perhaps a set of thread IDs, if multiple threads are using the same DebugInfo object), so ClearStepping could clear only temporary breakpoints associated with the current thread. There would still be a single global list of DebugInfo objects, but ClearStepping would have the ability to ignore DebugInfo objects created from other threads.\n\nAnother solution: keep the global debug_info_list_, but also record (in thread_local_) the DebugInfo objects that the current thread is using, so that ClearStepping could iterate over that list rather than the global list.\n\nHappy to implement either of those solutions, unless you have other ideas!",
+      "parentUuid": "e94a45be_23532dd7",
+      "range": {
+        "startLine": 552,
+        "startChar": 4,
+        "endLine": 552,
+        "endChar": 40
+      },
+      "revId": "0193e80745b2f5d21dbd3066a997a8df091e69e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
