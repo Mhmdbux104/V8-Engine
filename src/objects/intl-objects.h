@@ -311,8 +311,7 @@ class Intl {
   static Handle<Smi> CurrencyDigits(Isolate* isolate, Handle<String> currency);
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> CreateNumberFormat(
-      Isolate* isolate, Handle<String> locale, Handle<JSObject> options,
-      Handle<JSObject> resolved);
+      Isolate* isolate, Handle<String> locale, Handle<JSObject> options);
 
   // ecma402/#sec-iswellformedcurrencycode
   static bool IsWellFormedCurrencyCode(Isolate* isolate,

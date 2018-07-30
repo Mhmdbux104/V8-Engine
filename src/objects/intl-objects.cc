@@ -1769,10 +1769,70 @@ Handle<Smi> Intl::CurrencyDigits(Isolate* isolate, Handle<String> currency) {
   return Handle<Smi>(Smi::FromInt(fraction_digits), isolate);
 }
 
+namespace {
+void DefineWPropertyWithValue(Isolate* isolate, Handle<JSObject> target,
+                              const char* key, Handle<Object> value) {
+  PropertyDescriptor desc;
+  desc.set_writable(true);
+  if (!value->IsUndefined()) {
+    desc.set_value(value);
+  }
+  Maybe<bool> success = JSReceiver::DefineOwnProperty(
+      isolate, target, isolate->factory()->NewStringFromAsciiChecked(key),
+      &desc, kDontThrow);
+  DCHECK(success.IsJust() && success.FromJust());
+  USE(success);
+}
+
+void DefineWProperty(Isolate* isolate, Handle<JSObject> target,
+                     const char* key) {
+  DefineWPropertyWithValue(isolate, target, key,
+                           isolate->factory()->undefined_value());
+}
+void IfAHasOwnerPropertyDefineWEPropertyInB(Isolate* isolate, const char* key,
+                                            Handle<JSObject> a,
+                                            Handle<JSObject> b) {
+  Factory* factory = isolate->factory();
+  Handle<String> key_str = factory->NewStringFromAsciiChecked(key);
+  Maybe<bool> maybe = JSReceiver::HasOwnProperty(a, key_str);
+  if ((!maybe.IsNothing()) && maybe.FromJust()) {
+    Intl::DefineWEProperty(isolate, b, key_str, factory->undefined_value());
+  }
+}
+
+void CopyOver(Isolate* isolate, const char* key, Handle<JSObject> a,
+              Handle<JSObject> b) {
+  Handle<Object> value = isolate->factory()->undefined_value();
+  MaybeHandle<Object> maybe = JSReceiver::GetProperty(isolate, a, key);
+  if (!maybe.is_null()) {
+    maybe.ToHandle(&value);
+  }
+  DefineWPropertyWithValue(isolate, b, key, value);
+}
+
+}  // namespace
+
 MaybeHandle<JSObject> Intl::CreateNumberFormat(Isolate* isolate,
                                                Handle<String> locale,
-                                               Handle<JSObject> options,
-                                               Handle<JSObject> resolved) {
+                                               Handle<JSObject> options) {
+  Factory* factory = isolate->factory();
+  Handle<JSObject> resolved = factory->NewJSObjectWithNullProto();
+
+  DefineWProperty(isolate, resolved, "currency");
+  DefineWProperty(isolate, resolved, "locale");
+  DefineWProperty(isolate, resolved, "maximumFractionDigits");
+  DefineWProperty(isolate, resolved, "minimumFractionDigits");
+  DefineWProperty(isolate, resolved, "minimumIntegerDigits");
+  DefineWProperty(isolate, resolved, "numberingSystem");
+  DefineWProperty(isolate, resolved, "useGrouping");
+  DefineWPropertyWithValue(isolate, resolved, "requestedLocale", locale);
+  IfAHasOwnerPropertyDefineWEPropertyInB(isolate, "minimumSignificantDigits",
+                                         options, resolved);
+  IfAHasOwnerPropertyDefineWEPropertyInB(isolate, "maximumSignificantDigits",
+                                         options, resolved);
+  CopyOver(isolate, "style", options, resolved);
+  CopyOver(isolate, "currencyDisplay", options, resolved);
+
   Handle<JSFunction> constructor(
       isolate->native_context()->intl_number_format_function(), isolate);
 
@@ -1793,6 +1853,17 @@ MaybeHandle<JSObject> Intl::CreateNumberFormat(Isolate* isolate,
   GlobalHandles::MakeWeak(wrapper.location(), wrapper.location(),
                           NumberFormat::DeleteNumberFormat,
                           WeakCallbackType::kInternalFields);
+
+  JSObject::AddProperty(
+      isolate, local_object,
+      Handle<Name>(ReadOnlyRoots(isolate).intl_resolved_symbol(), isolate),
+      resolved, NONE);
+
+  Handle<Symbol> marker = factory->intl_initialized_marker_symbol();
+  Handle<Smi> type = Handle<Smi>(Smi::FromInt(kNumberFormat), isolate);
+  JSObject::SetProperty(isolate, local_object, marker, type,
+                        LanguageMode::kStrict)
+      .Assert();
   return local_object;
 }
 
