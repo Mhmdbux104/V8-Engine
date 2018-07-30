@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9295b852_c6afea9b",
+        "filename": "test/cctest/cctest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-07-30T17:54:08Z",
+      "side": 1,
+      "message": "This change affects many tests, not only Turbofan tests. Alternatively, I could introduce a new CanonicalHandleAndZoneScope with a new InitializedCanonicalHandleScopeImpl.",
+      "revId": "fb30fb8939121b5bf7fd4dc2e0d3624201c551bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
