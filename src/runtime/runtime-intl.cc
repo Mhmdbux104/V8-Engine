@@ -491,6 +491,106 @@ RUNTIME_FUNCTION(Runtime_BreakIteratorBreakType) {
   }
 }
 
+// ECMA 402 #sec-setnfdigitoptions
+MaybeHandle<Object> SetNumberFormatDigitOptions(
+    Isolate* isolate, Handle<JSObject> internal_options,
+    Handle<JSObject> options, int mnfd_default, int mxfd_default) {
+  Factory* factory = isolate->factory();
+
+  Handle<Smi> mnid;
+  Handle<String> minimum_integer_digits =
+      factory->NewStringFromStaticChars("minimumIntegerDigits");
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, mnid,
+      Intl::GetNumberOption(isolate, options, minimum_integer_digits, 1, 21, 1),
+      Object);
+  Intl::DefineWEProperty(isolate, internal_options, minimum_integer_digits,
+                         mnid);
+
+  Handle<Smi> mnfd;
+  Handle<String> minimum_fraction_digits =
+      factory->NewStringFromStaticChars("minimumFractionDigits");
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, mnfd,
+      Intl::GetNumberOption(isolate, options, minimum_fraction_digits, 0, 20,
+                            mnfd_default),
+      Object);
+  Intl::DefineWEProperty(isolate, internal_options, minimum_fraction_digits,
+                         mnfd);
+
+  int mxfd_actual_default =
+      mnfd->Number() > mxfd_default ? mnfd->Number() : mxfd_default;
+
+  Handle<Smi> mxfd;
+  Handle<String> maximum_fraction_digits =
+      factory->NewStringFromStaticChars("maximumFractionDigits");
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, mxfd,
+      Intl::GetNumberOption(isolate, options, maximum_fraction_digits,
+                            Smi::ToInt(*mnfd), 20, mxfd_actual_default),
+      Object);
+  Intl::DefineWEProperty(isolate, internal_options, maximum_fraction_digits,
+                         mxfd);
+
+  Handle<String> minimum_significant_digits =
+      factory->NewStringFromStaticChars("minimumSignificantDigits");
+  Handle<String> maximum_significant_digits =
+      factory->NewStringFromStaticChars("maximumSignificantDigits");
+
+  Handle<Object> mnsd_obj = factory->undefined_value();
+  Maybe<bool> may_has_mnsd =
+      JSObject::HasOwnProperty(options, minimum_significant_digits);
+  if (may_has_mnsd.IsJust() && may_has_mnsd.FromJust()) {
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, mnsd_obj,
+        JSObject::GetProperty(isolate, options, minimum_significant_digits),
+        Object);
+  }
+
+  Handle<Object> mxsd_obj = factory->undefined_value();
+  Maybe<bool> may_has_mxsd =
+      JSObject::HasOwnProperty(options, maximum_significant_digits);
+  if (may_has_mxsd.IsJust() && may_has_mxsd.FromJust()) {
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, mxsd_obj,
+        JSObject::GetProperty(isolate, options, maximum_significant_digits),
+        Object);
+  }
+
+  if (!mnsd_obj->IsUndefined() || !mxsd_obj->IsUndefined()) {
+    Handle<Smi> mnsd;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, mnsd,
+        Intl::DefaultNumberOption(isolate, mnsd_obj, 1, 21, 1,
+                                  minimum_significant_digits),
+        Object);
+    Intl::DefineWEProperty(isolate, internal_options,
+                           minimum_significant_digits, mnsd);
+
+    Handle<Smi> mxsd;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, mxsd,
+        Intl::DefaultNumberOption(isolate, mxsd_obj, Smi::ToInt(*mnsd), 21, 21,
+                                  maximum_significant_digits),
+        Object);
+    Intl::DefineWEProperty(isolate, internal_options,
+                           maximum_significant_digits, mxsd);
+  }
+  return Handle<Object>(ReadOnlyRoots(isolate).undefined_value(), isolate);
+}
+
+RUNTIME_FUNCTION(Runtime_SetNumberFormatDigitOptions) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(4, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSObject, internal_options, 0);
+  CONVERT_ARG_HANDLE_CHECKED(JSObject, options, 1);
+  CONVERT_SMI_ARG_CHECKED(mnfdDefault, 2);
+  CONVERT_SMI_ARG_CHECKED(mxfdDefault, 3);
+  RETURN_RESULT_OR_FAILURE(
+      isolate, SetNumberFormatDigitOptions(isolate, internal_options, options,
+                                           mnfdDefault, mxfdDefault));
+}
+
 RUNTIME_FUNCTION(Runtime_StringToLowerCaseIntl) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 1);
