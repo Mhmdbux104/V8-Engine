@@ -34,6 +34,24 @@
       "revId": "bce979eb6a2558f58c7d7a6c0b9208fd807a9f54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d2c0c2d_d94a79fc",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-30T08:51:06Z",
+      "side": 1,
+      "message": "I reverted to the original Operand(reference) form (as you say, the Immediate conversion is implicit). Kept the comment.",
+      "parentUuid": "51b967cf_13c045b0",
+      "revId": "bce979eb6a2558f58c7d7a6c0b9208fd807a9f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
