@@ -22,6 +22,30 @@
       "revId": "19da2445b1c021d199946b70b62af97c2dd866e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f421614_613b26f4",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4634,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-07-30T21:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "030c47bb_5c281abe",
+      "range": {
+        "startLine": 4634,
+        "startChar": 17,
+        "endLine": 4634,
+        "endChar": 42
+      },
+      "revId": "19da2445b1c021d199946b70b62af97c2dd866e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
