@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "71425154_07943320",
+        "filename": "src/elements-kind.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-30T11:06:38Z",
+      "side": 1,
+      "message": "Perhaps, I just moved this from src/objects/fixed-array.h",
+      "parentUuid": "2fb24f6d_616c5d4c",
+      "range": {
+        "startLine": 16,
+        "startChar": 34,
+        "endLine": 16,
+        "endChar": 35
+      },
+      "revId": "700b33879fee638e3cc5c9229d69112671c4abb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a05fb010_cd5d23f8",
         "filename": "src/objects.h",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "700b33879fee638e3cc5c9229d69112671c4abb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e3cf29_663c09c9",
+        "filename": "src/objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-30T11:06:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a05fb010_cd5d23f8",
+      "revId": "700b33879fee638e3cc5c9229d69112671c4abb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "181deca8_30560628",
+        "filename": "src/objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-30T11:06:38Z",
+      "side": 1,
+      "message": "Great catch! Nobody really uses this declaration without including objects-inl.h, so everything was fine :-)",
+      "parentUuid": "ac57b1f6_2b4cf709",
+      "revId": "700b33879fee638e3cc5c9229d69112671c4abb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43ccb0a9_6e98ed15",
         "filename": "src/objects.h",
         "patchSetId": 4
@@ -70,6 +130,24 @@
       "writtenOn": "2018-07-30T09:38:20Z",
       "side": 1,
       "message": "Perhaps you can flip the arguments in STRUCT_LIST to make this helper macro unnecessary too.",
+      "revId": "700b33879fee638e3cc5c9229d69112671c4abb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01c3668b_a07be079",
+        "filename": "src/objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-30T11:06:38Z",
+      "side": 1,
+      "message": "I will try that in a separate CL.",
+      "parentUuid": "43ccb0a9_6e98ed15",
       "revId": "700b33879fee638e3cc5c9229d69112671c4abb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
