@@ -306,6 +306,11 @@ class Intl {
   static MaybeHandle<String> CanonicalizeLanguageTag(Isolate* isolate,
                                                      Handle<Object> localeID);
 
+  // ECMA 402 #sec-setnfdigitoptions
+  V8_WARN_UNUSED_RESULT static Maybe<bool> SetNumberFormatDigitOptions(
+      Isolate* isolate, Handle<JSObject> internal_options,
+      Handle<JSObject> options, int mnfd_default, int mxfd_default);
+
   // ecma-402/#sec-currencydigits
   // The currency is expected to an all upper case string value.
   static Handle<Smi> CurrencyDigits(Isolate* isolate, Handle<String> currency);

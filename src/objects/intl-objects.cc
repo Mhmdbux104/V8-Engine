@@ -1754,6 +1754,110 @@ MaybeHandle<String> Intl::CanonicalizeLanguageTag(Isolate* isolate,
       .ToHandleChecked();
 }
 
+// ECMA 402 #sec-setnfdigitoptions
+Maybe<bool> Intl::SetNumberFormatDigitOptions(Isolate* isolate,
+                                              Handle<JSObject> internal_options,
+                                              Handle<JSObject> options,
+                                              int mnfd_default,
+                                              int mxfd_default) {
+  Factory* factory = isolate->factory();
+
+  // 5. Let mnid be ? GetNumberOption(options, "minimumIntegerDigits,", 1, 21,
+  //    1).
+  Handle<Smi> mnid;
+  Handle<String> minimum_integer_digits =
+      factory->NewStringFromStaticChars("minimumIntegerDigits");
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, mnid,
+      Intl::GetNumberOption(isolate, options, minimum_integer_digits, 1, 21, 1),
+      Nothing<bool>());
+
+  // 6. Let mnfd be ? GetNumberOption(options, "minimumFractionDigits", 0, 20,
+  //    mnfdDefault).
+  Handle<Smi> mnfd;
+  Handle<String> minimum_fraction_digits =
+      factory->NewStringFromStaticChars("minimumFractionDigits");
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, mnfd,
+      Intl::GetNumberOption(isolate, options, minimum_fraction_digits, 0, 20,
+                            mnfd_default),
+      Nothing<bool>());
+
+  // 7. Let mxfdActualDefault be max( mnfd, mxfdDefault ).
+  int mxfd_actual_default =
+      mnfd->Number() > mxfd_default ? mnfd->Number() : mxfd_default;
+
+  // 8. Let mxfd be ? GetNumberOption(options, "maximumFractionDigits", mnfd,
+  //    20, mxfdActualDefault).
+  Handle<Smi> mxfd;
+  Handle<String> maximum_fraction_digits =
+      factory->NewStringFromStaticChars("maximumFractionDigits");
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, mxfd,
+      Intl::GetNumberOption(isolate, options, maximum_fraction_digits,
+                            Smi::ToInt(*mnfd), 20, mxfd_actual_default),
+      Nothing<bool>());
+
+  // 9. Let mnsd be ? Get(options, "minimumSignificantDigits").
+  Handle<String> minimum_significant_digits =
+      factory->NewStringFromStaticChars("minimumSignificantDigits");
+  Handle<Object> mnsd_obj;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, mnsd_obj,
+      JSObject::GetProperty(isolate, options, minimum_significant_digits),
+      Nothing<bool>());
+
+  // 10. Let mxsd be ? Get(options, "maximumSignificantDigits").
+  Handle<String> maximum_significant_digits =
+      factory->NewStringFromStaticChars("maximumSignificantDigits");
+  Handle<Object> mxsd_obj;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, mxsd_obj,
+      JSObject::GetProperty(isolate, options, maximum_significant_digits),
+      Nothing<bool>());
+
+  // 11. Set intlObj.[[MinimumIntegerDigits]] to mnid.
+  Intl::DefineWEProperty(isolate, internal_options, minimum_integer_digits,
+                         mnid);
+
+  // 12. Set intlObj.[[MinimumFractionDigits]] to mnfd.
+  Intl::DefineWEProperty(isolate, internal_options, minimum_fraction_digits,
+                         mnfd);
+
+  // 13. Set intlObj.[[MaximumFractionDigits]] to mxfd.
+  Intl::DefineWEProperty(isolate, internal_options, maximum_fraction_digits,
+                         mxfd);
+
+  // 14. If mnsd is not undefined or mxsd is not undefined, then
+  if (!mnsd_obj->IsUndefined() || !mxsd_obj->IsUndefined()) {
+    // a. Let mnsd be ? DefaultNumberOption(mnsd, 1, 21, 1).
+    Handle<Smi> mnsd;
+    ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+        isolate, mnsd,
+        Intl::DefaultNumberOption(isolate, mnsd_obj, 1, 21, 1,
+                                  minimum_significant_digits),
+        Nothing<bool>());
+
+    // b. Let mxsd be ? DefaultNumberOption(mxsd, mnsd, 21, 21).
+    Handle<Smi> mxsd;
+    ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+        isolate, mxsd,
+        Intl::DefaultNumberOption(isolate, mxsd_obj, Smi::ToInt(*mnsd), 21, 21,
+                                  maximum_significant_digits),
+        Nothing<bool>());
+
+    // c. Set intlObj.[[MinimumSignificantDigits]] to mnsd.
+    Intl::DefineWEProperty(isolate, internal_options,
+                           minimum_significant_digits, mnsd);
+
+    // d. Set intlObj.[[MaximumSignificantDigits]] to mxsd.
+    Intl::DefineWEProperty(isolate, internal_options,
+                           maximum_significant_digits, mxsd);
+  }
+
+  return Just(true);
+}
+
 // ecma-402/#sec-currencydigits
 Handle<Smi> Intl::CurrencyDigits(Isolate* isolate, Handle<String> currency) {
   v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
