@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "692e0461_a836a0b7",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-30T13:00:51Z",
+      "side": 1,
+      "message": "Why does not the constructor fill in the map?",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "7e349b1aef0008f73a34b73f2c48b30cf0ec5776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d470ec90_0941e766",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-30T13:00:51Z",
+      "side": 1,
+      "message": "Remove XXX",
+      "range": {
+        "startLine": 101,
+        "startChar": 5,
+        "endLine": 101,
+        "endChar": 9
+      },
+      "revId": "7e349b1aef0008f73a34b73f2c48b30cf0ec5776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18c5f3b0_6ca52358",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-30T13:00:51Z",
+      "side": 1,
+      "message": "Remove XXX.",
+      "range": {
+        "startLine": 199,
+        "startChar": 5,
+        "endLine": 199,
+        "endChar": 9
+      },
+      "revId": "7e349b1aef0008f73a34b73f2c48b30cf0ec5776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18cafbaf_f2b82068",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-07-30T13:00:51Z",
+      "side": 1,
+      "message": "Add a TODO to change the tests.",
+      "range": {
+        "startLine": 322,
+        "startChar": 7,
+        "endLine": 322,
+        "endChar": 27
+      },
+      "revId": "7e349b1aef0008f73a34b73f2c48b30cf0ec5776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
