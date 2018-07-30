@@ -81,14 +81,6 @@ RUNTIME_FUNCTION(Runtime_GetDefaultICULocale) {
   return *Intl::DefaultLocale(isolate);
 }
 
-RUNTIME_FUNCTION(Runtime_IsWellFormedCurrencyCode) {
-  HandleScope scope(isolate);
-  DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(String, currency, 0);
-  return *(isolate->factory()->ToBoolean(
-      Intl::IsWellFormedCurrencyCode(isolate, currency)));
-}
-
 RUNTIME_FUNCTION(Runtime_DefineWEProperty) {
   HandleScope scope(isolate);
 
@@ -203,6 +195,17 @@ RUNTIME_FUNCTION(Runtime_CreateNumberFormat) {
   CONVERT_ARG_HANDLE_CHECKED(JSObject, resolved, 2);
   RETURN_RESULT_OR_FAILURE(
       isolate, Intl::CreateNumberFormat(isolate, locale, options, resolved));
+}
+
+RUNTIME_FUNCTION(Runtime_CreateNumberFormatInternalOptions) {
+  HandleScope scope(isolate);
+
+  DCHECK_EQ(1, args.length());
+
+  CONVERT_ARG_HANDLE_CHECKED(JSObject, options, 0);
+
+  RETURN_RESULT_OR_FAILURE(
+      isolate, Intl::CreateNumberFormatInternalOptions(isolate, options));
 }
 
 RUNTIME_FUNCTION(Runtime_CurrencyDigits) {

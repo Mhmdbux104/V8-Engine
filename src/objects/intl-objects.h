@@ -314,9 +314,8 @@ class Intl {
       Isolate* isolate, Handle<String> locale, Handle<JSObject> options,
       Handle<JSObject> resolved);
 
-  // ecma402/#sec-iswellformedcurrencycode
-  static bool IsWellFormedCurrencyCode(Isolate* isolate,
-                                       Handle<String> currency);
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject>
+  CreateNumberFormatInternalOptions(Isolate* isolate, Handle<JSObject> options);
 
   // For locale sensitive functions
   V8_WARN_UNUSED_RESULT static MaybeHandle<String> StringLocaleConvertCase(

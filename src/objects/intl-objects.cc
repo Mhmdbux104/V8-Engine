@@ -1769,6 +1769,102 @@ Handle<Smi> Intl::CurrencyDigits(Isolate* isolate, Handle<String> currency) {
   return Handle<Smi>(Smi::FromInt(fraction_digits), isolate);
 }
 
+namespace {
+
+static std::vector<const char*> empty_values = {};
+static std::vector<const char*> number_format_style_values = {
+    "decimal", "percent", "currency"};
+static std::vector<const char*> currency_display_values = {"code", "symbol",
+                                                           "name"};
+
+bool IsAToZ(char ch) {
+  return (('A' <= ch) && (ch <= 'Z')) || (('a' <= ch) && (ch <= 'z'));
+}
+
+// Verifies that the input is a well-formed ISO 4217 currency code.
+// ecma402/#sec-currency-codes
+bool IsWellFormedCurrencyCode(const std::string& currency) {
+  // 2. If the number of elements in normalized is not 3, return false.
+  if (currency.length() != 3) return false;
+  return (IsAToZ(currency[0]) && IsAToZ(currency[1]) && IsAToZ(currency[2]));
+}
+
+}  // namespace
+
+MaybeHandle<JSObject> Intl::CreateNumberFormatInternalOptions(
+    Isolate* isolate, Handle<JSObject> options) {
+  Factory* factory = isolate->factory();
+  Handle<JSObject> result = factory->NewJSObjectWithNullProto();
+  const char* service = "numberformat";
+
+  // style
+  std::unique_ptr<char[]> style;
+  Maybe<bool> maybe_get_style = Intl::GetStringOption(
+      isolate, options, "style", number_format_style_values, service, &style);
+  MAYBE_RETURN(maybe_get_style, Handle<JSObject>());
+  Handle<String> style_value_string =
+      maybe_get_style.FromJust()
+          ? factory->NewStringFromAsciiChecked(style.get())
+          : factory->NewStringFromStaticChars("decimal");
+  DefineWEProperty(isolate, result, factory->style_string(),
+                   style_value_string);
+
+  // currency
+  std::unique_ptr<char[]> currency;
+  Maybe<bool> maybe_get_currency = Intl::GetStringOption(
+      isolate, options, "currency", empty_values, service, &currency);
+  MAYBE_RETURN(maybe_get_currency, Handle<JSObject>());
+  if (maybe_get_currency.FromJust()) {
+    if (!IsWellFormedCurrencyCode(std::string(currency.get()))) {
+      THROW_NEW_ERROR(
+          isolate,
+          NewRangeError(MessageTemplate::kInvalidCurrencyCode,
+                        factory->NewStringFromAsciiChecked(currency.get())),
+          JSObject);
+    }
+  }
+  bool style_is_currency =
+      (maybe_get_style.FromJust() && strcmp(style.get(), "currency") == 0);
+  if (style_is_currency) {
+    if (!maybe_get_currency.FromJust()) {
+      THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kCurrencyCode),
+                      JSObject);
+    }
+    Handle<String> currency_str =
+        factory->NewStringFromAsciiChecked(currency.get());
+    DefineWEProperty(
+        isolate, result, factory->NewStringFromStaticChars("currency"),
+        Handle<Object>(ConvertToUpper(currency_str, isolate), isolate));
+  }
+
+  // currencyDisplay
+  std::unique_ptr<char[]> currency_display;
+  Maybe<bool> maybe_get_currency_display = Intl::GetStringOption(
+      isolate, options, "currencyDisplay", currency_display_values, service,
+      &currency_display);
+  MAYBE_RETURN(maybe_get_currency_display, Handle<JSObject>());
+  if (style_is_currency) {
+    Handle<String> currency_display_value_string =
+        maybe_get_currency_display.FromJust()
+            ? factory->NewStringFromAsciiChecked(currency_display.get())
+            : factory->NewStringFromStaticChars("symbol");
+    DefineWEProperty(isolate, result,
+                     factory->NewStringFromStaticChars("currencyDisplay"),
+                     currency_display_value_string);
+  }
+
+  // Grouping
+  bool use_grouping = true;
+  Maybe<bool> maybe_get_use_grouping = Intl::GetBoolOption(
+      isolate, options, "useGrouping", service, &use_grouping);
+  MAYBE_RETURN(maybe_get_use_grouping, Handle<JSObject>());
+  DefineWEProperty(
+      isolate, result, factory->NewStringFromStaticChars("useGrouping"),
+      use_grouping ? factory->true_value() : factory->false_value());
+
+  return result;
+}
+
 MaybeHandle<JSObject> Intl::CreateNumberFormat(Isolate* isolate,
                                                Handle<String> locale,
                                                Handle<JSObject> options,
@@ -1820,10 +1916,6 @@ MaybeHandle<JSObject> InitializeLocaleList(Isolate* isolate,
   return Handle<JSObject>::cast(result);
 }
 
-bool IsAToZ(char ch) {
-  return (('A' <= ch) && (ch <= 'Z')) || (('a' <= ch) && (ch <= 'z'));
-}
-
 MaybeHandle<JSObject> CachedOrNewService(Isolate* isolate,
                                          Handle<String> service,
                                          Handle<Object> locales,
@@ -1841,26 +1933,6 @@ MaybeHandle<JSObject> CachedOrNewService(Isolate* isolate,
 }
 
 }  // namespace
-
-// Verifies that the input is a well-formed ISO 4217 currency code.
-// ecma402/#sec-currency-codes
-bool Intl::IsWellFormedCurrencyCode(Isolate* isolate, Handle<String> currency) {
-  // 2. If the number of elements in normalized is not 3, return false.
-  if (currency->length() != 3) return false;
-
-  currency = String::Flatten(isolate, currency);
-  {
-    DisallowHeapAllocation no_gc;
-    String::FlatContent flat = currency->GetFlatContent();
-
-    // 1. Let normalized be the result of mapping currency to upper case as
-    // described in 6.1. 3. If normalized contains any character that is not in
-    // the range "A" to "Z" (U+0041 to U+005A), return false. 4. Return true.
-    // Don't uppercase to test. It could convert invalid code into a valid one.
-    // For example \u00DFP (Eszett+P) becomes SSP.
-    return (IsAToZ(flat.Get(0)) && IsAToZ(flat.Get(1)) && IsAToZ(flat.Get(2)));
-  }
-}
 
 // ecma402 #sup-string.prototype.tolocalelowercase
 // ecma402 #sup-string.prototype.tolocaleuppercase
