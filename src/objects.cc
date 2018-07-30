@@ -10574,6 +10574,36 @@ Handle<WeakArrayList> WeakArrayList::AddToEnd(Isolate* isolate,
   return array;
 }
 
+Handle<WeakArrayList> WeakArrayList::AddReusingClearedSlots(
+    Isolate* isolate, Handle<WeakArrayList> array, MaybeObjectHandle value) {
+  int length = array->length();
+
+  // If the array has unfilled space at the end, use it.
+  if (!array->IsFull()) {
+    array->Set(length, *value);
+    array->set_length(length + 1);
+    return array;
+  }
+
+  // If there are cleared slots, move the last element there, and put the new
+  // element into the last slot. This way RemoveOne can still remove it
+  // efficiently.
+  for (int i = 0; i < length; ++i) {
+    if (array->Get(i)->IsClearedWeakHeapObject()) {
+      MaybeObject* last = array->Get(length - 1);
+      array->Set(i, last);
+      array->Set(length - 1, *value);
+      return array;
+    }
+  }
+
+  // Array full and no cleared slots. Grow the array.
+  array = WeakArrayList::EnsureSpace(isolate, array, length + 1);
+  array->Set(length, *value);
+  array->set_length(length + 1);
+  return array;
+}
+
 bool WeakArrayList::IsFull() { return length() == capacity(); }
 
 // static
@@ -10609,6 +10639,7 @@ bool WeakArrayList::RemoveOne(MaybeObjectHandle value) {
       Set(i, HeapObjectReference::ClearedValue());
       if (i == length() - 1) {
         set_length(length() - 1);
+      } else {
       }
       return true;
     }
@@ -13984,8 +14015,8 @@ void SharedFunctionInfo::SetScript(Handle<SharedFunctionInfo> shared,
     }
 #endif  // DEBUG
 
-    list =
-        WeakArrayList::AddToEnd(isolate, list, MaybeObjectHandle::Weak(shared));
+    list = WeakArrayList::AddReusingClearedSlots(
+        isolate, list, MaybeObjectHandle::Weak(shared));
 
     isolate->heap()->SetRootNoScriptSharedFunctionInfos(*list);
   }

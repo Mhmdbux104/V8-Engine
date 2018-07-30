@@ -591,6 +591,73 @@ TEST(WeakArrayListRemove) {
   CHECK(array->Get(1)->IsClearedWeakHeapObject());
 }
 
+TEST(WeakArrayListAddReusingClearedSlots) {
+  ManualGCScope manual_gc_scope;
+  CcTest::InitializeVM();
+  Isolate* isolate = CcTest::i_isolate();
+  Factory* factory = isolate->factory();
+  Heap* heap = isolate->heap();
+  HandleScope outer_scope(isolate);
+
+  Handle<WeakArrayList> array(ReadOnlyRoots(heap).empty_weak_array_list(),
+                              isolate);
+
+  {
+    HandleScope inner_scope(isolate);
+    // This will go out of scope soon.
+    Handle<FixedArray> elem0 = factory->NewFixedArray(1);
+    array =
+        WeakArrayList::AddToEnd(isolate, array, MaybeObjectHandle::Weak(elem0));
+    array = inner_scope.CloseAndEscape(array);
+  }  // inner_scope goes out of scope.
+
+  Handle<FixedArray> elem1 = factory->NewFixedArray(1);
+  array =
+      WeakArrayList::AddToEnd(isolate, array, MaybeObjectHandle::Weak(elem1));
+
+  // Fill the array so that the capacity is reached.
+  while (!array->IsFull()) {
+    Handle<FixedArray> elem = factory->NewFixedArray(1);
+    array =
+        WeakArrayList::AddToEnd(isolate, array, MaybeObjectHandle::Weak(elem));
+  }
+
+  // Create a cleared slot by making one weak reference die.
+
+  // The references are only cleared by the mark-compact (scavenger treats weak
+  // references as strong). Thus we need to GC until the array reaches old
+  // space.
+
+  // TODO(marja): update this when/if we do handle weak references in the new
+  // space.
+  CcTest::CollectGarbage(NEW_SPACE);
+  CcTest::CollectAllGarbage();
+  CHECK(heap->InOldSpace(*array));
+
+  // Create a cleared slot by deleting an element in the middle.
+  CHECK(array->RemoveOne(MaybeObjectHandle::Weak(elem1)));
+
+  // Adding an element should reuse the cleared slots.
+  int old_capacity = array->capacity();
+  MaybeObject* previous_last = array->Get(array->length() - 1);
+  Handle<FixedArray> new_elem1 = factory->NewFixedArray(1);
+  array = WeakArrayList::AddReusingClearedSlots(
+      isolate, array, MaybeObjectHandle::Weak(new_elem1));
+  CHECK_EQ(array->capacity(), old_capacity);
+  CHECK_EQ(array->Get(0), previous_last);
+  CHECK_EQ(array->Get(array->length() - 1),
+           HeapObjectReference::Weak(*new_elem1));
+
+  previous_last = array->Get(array->length() - 1);
+  Handle<FixedArray> new_elem2 = factory->NewFixedArray(1);
+  array = WeakArrayList::AddReusingClearedSlots(
+      isolate, array, MaybeObjectHandle::Weak(new_elem2));
+  CHECK_EQ(array->capacity(), old_capacity);
+  CHECK_EQ(array->Get(1), previous_last);
+  CHECK_EQ(array->Get(array->length() - 1),
+           HeapObjectReference::Weak(*new_elem1));
+}
+
 TEST(Regress7768) {
   i::FLAG_allow_natives_syntax = true;
   i::FLAG_turbo_inlining = false;

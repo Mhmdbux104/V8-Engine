@@ -329,6 +329,15 @@ class WeakArrayList : public HeapObject {
                                         Handle<WeakArrayList> array,
                                         MaybeObjectHandle value);
 
+  // Tries to reuse cleared slots inside the array when adding. A slot can be
+  // cleared if it contained a weak heap reference which was cleared, or if the
+  // element in it was removed. Potentially iterates the whole array when trying
+  // to find a cleared slot. For keeping removing the last element efficient,
+  // the elements are swapped so that the last element is always added to the
+  // end.
+  static Handle<WeakArrayList> AddReusingClearedSlots(
+      Isolate* isolate, Handle<WeakArrayList> array, MaybeObjectHandle value);
+
   inline MaybeObject* Get(int index) const;
 
   // Set the element at index to obj. The underlying array must be large enough.
