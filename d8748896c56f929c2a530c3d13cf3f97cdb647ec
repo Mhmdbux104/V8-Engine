@@ -232,6 +232,24 @@
     },
     {
       "key": {
+        "uuid": "c58f8242_8e8f9f24",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2770,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-07-30T14:14:59Z",
+      "side": 1,
+      "message": "Note that it\u0027s not just the feedback vector itself but also feedback metadata. It seems hard for this to not be a win even if bytecode increases by that much...\n\nI\u0027m more worried about runtime performance regression since for uninitialized loads we currently don\u0027t go to the runtime but stay in a stub. E.g., function.prototype.x \u003d ... will hit for .prototype directly in the uninitialized load stub. Now we do an expensive runtime call instead.",
+      "parentUuid": "0553a3b9_7465a342",
+      "revId": "d8748896c56f929c2a530c3d13cf3f97cdb647ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0658dc0f_cd716058",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 2
