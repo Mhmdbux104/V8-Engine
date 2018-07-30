@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "f6fc17c7_ae0cb976",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-30T08:26:49Z",
+      "side": 1,
+      "message": "As discussed offline: for off-heap trampolines, we diverge from BodyDescriptor in that we first explicitly serialize an empty byte array as the reloc info, and then continue iteration at the next field (deopt data).\n\nI kept this branch mostly as-is; I added a static assert, and moved reloc iteration up here.\n\nThe else branch below again reuses the existing IterateBody method.",
+      "parentUuid": "368d9d20_b7437cd9",
+      "range": {
+        "startLine": 463,
+        "startChar": 4,
+        "endLine": 463,
+        "endChar": 17
+      },
+      "revId": "badfd1c0dce13d52482b34b154326642483ef8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9a8e6be_c276efef",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 5
@@ -93,6 +117,30 @@
       "revId": "badfd1c0dce13d52482b34b154326642483ef8d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5597afe_b2947655",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-30T08:26:49Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "a9a8e6be_c276efef",
+      "range": {
+        "startLine": 464,
+        "startChar": 18,
+        "endLine": 465,
+        "endChar": 64
+      },
+      "revId": "badfd1c0dce13d52482b34b154326642483ef8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
