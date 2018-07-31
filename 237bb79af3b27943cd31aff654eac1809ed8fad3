@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c772eda9_2005c2e1",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-07-31T11:45:12Z",
+      "side": 1,
+      "message": "you can \"simply\" do an explicit cast here:\n\n  created_list \u003d TNode\u003cJSArray\u003e::cast(....);",
+      "revId": "237bb79af3b27943cd31aff654eac1809ed8fad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
