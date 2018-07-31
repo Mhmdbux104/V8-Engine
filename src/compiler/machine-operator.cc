@@ -419,7 +419,8 @@ MachineType AtomicOpType(Operator const* op) {
   V(Sub)                          \
   V(And)                          \
   V(Or)                           \
-  V(Xor)
+  V(Xor)                          \
+  V(Exchange)
 
 #define SIMD_LANE_OP_LIST(V) \
   V(F32x4, 4)                \
@@ -712,7 +713,8 @@ struct MachineOperatorGlobalCache {
   ATOMIC64_NARROW_OP(Word64AtomicNarrowSub, type) \
   ATOMIC64_NARROW_OP(Word64AtomicNarrowAnd, type) \
   ATOMIC64_NARROW_OP(Word64AtomicNarrowOr, type)  \
-  ATOMIC64_NARROW_OP(Word64AtomicNarrowXor, type)
+  ATOMIC64_NARROW_OP(Word64AtomicNarrowXor, type) \
+  ATOMIC64_NARROW_OP(Word64AtomicNarrowExchange, type)
   ATOMIC_U32_TYPE_LIST(ATOMIC_OP_LIST)
 #undef ATOMIC_OP_LIST
 #undef ATOMIC64_NARROW_OP
@@ -1187,6 +1189,10 @@ const Operator* MachineOperatorBuilder::Word32AtomicPairXor() {
   return &cache_.kWord32AtomicPairXor;
 }
 
+const Operator* MachineOperatorBuilder::Word32AtomicPairExchange() {
+  return &cache_.kWord32AtomicPairExchange;
+}
+
 const Operator* MachineOperatorBuilder::Word64AtomicNarrowAdd(
     MachineType type) {
 #define ADD(kType)                                \
@@ -1238,6 +1244,17 @@ const Operator* MachineOperatorBuilder::Word64AtomicNarrowXor(
   }
   ATOMIC_U32_TYPE_LIST(XOR)
 #undef XOR
+  UNREACHABLE();
+}
+
+const Operator* MachineOperatorBuilder::Word64AtomicNarrowExchange(
+    MachineType type) {
+#define EXCHANGE(kType)                                \
+  if (type == MachineType::kType()) {                  \
+    return &cache_.kWord64AtomicNarrowExchange##kType; \
+  }
+  ATOMIC_U32_TYPE_LIST(EXCHANGE)
+#undef EXCHANGE
   UNREACHABLE();
 }
 

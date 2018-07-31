@@ -900,6 +900,7 @@ void Int64Lowering::LowerNode(Node* node) {
       ATOMIC_CASE(And)
       ATOMIC_CASE(Or)
       ATOMIC_CASE(Xor)
+      ATOMIC_CASE(Exchange)
 #undef ATOMIC_CASE
 
     default: { DefaultLowering(node); }

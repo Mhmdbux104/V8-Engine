@@ -1737,6 +1737,7 @@ void InstructionSelector::VisitNode(Node* node) {
       ATOMIC_CASE(And)
       ATOMIC_CASE(Or)
       ATOMIC_CASE(Xor)
+      ATOMIC_CASE(Exchange)
 #undef ATOMIC_CASE
 #define ATOMIC_CASE(name)                              \
   case IrOpcode::kWord64AtomicNarrow##name: {          \
@@ -1750,6 +1751,7 @@ void InstructionSelector::VisitNode(Node* node) {
       ATOMIC_CASE(And)
       ATOMIC_CASE(Or)
       ATOMIC_CASE(Xor)
+      ATOMIC_CASE(Exchange)
 #undef ATOMIC_CASE
     case IrOpcode::kSpeculationFence:
       return VisitSpeculationFence(node);

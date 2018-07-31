@@ -1743,11 +1743,13 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
     case IrOpcode::kWord32AtomicPairAnd:
     case IrOpcode::kWord32AtomicPairOr:
     case IrOpcode::kWord32AtomicPairXor:
+    case IrOpcode::kWord32AtomicPairExchange:
     case IrOpcode::kWord64AtomicNarrowAdd:
     case IrOpcode::kWord64AtomicNarrowSub:
     case IrOpcode::kWord64AtomicNarrowAnd:
     case IrOpcode::kWord64AtomicNarrowOr:
     case IrOpcode::kWord64AtomicNarrowXor:
+    case IrOpcode::kWord64AtomicNarrowExchange:
     case IrOpcode::kSpeculationFence:
     case IrOpcode::kSignExtendWord8ToInt32:
     case IrOpcode::kSignExtendWord16ToInt32:

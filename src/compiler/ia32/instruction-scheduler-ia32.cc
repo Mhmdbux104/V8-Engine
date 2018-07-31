@@ -383,11 +383,15 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kIA32Word64AtomicNarrowXorUint8:
     case kIA32Word64AtomicNarrowXorUint16:
     case kIA32Word64AtomicNarrowXorUint32:
+    case kIA32Word64AtomicNarrowExchangeUint8:
+    case kIA32Word64AtomicNarrowExchangeUint16:
+    case kIA32Word64AtomicNarrowExchangeUint32:
     case kIA32Word32AtomicPairAdd:
     case kIA32Word32AtomicPairSub:
     case kIA32Word32AtomicPairAnd:
     case kIA32Word32AtomicPairOr:
     case kIA32Word32AtomicPairXor:
+    case kIA32Word32AtomicPairExchange:
       return kHasSideEffect;
 
 #define CASE(Name) case k##Name:

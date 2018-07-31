@@ -576,7 +576,8 @@
   V(Word64AtomicNarrowSub)               \
   V(Word64AtomicNarrowAnd)               \
   V(Word64AtomicNarrowOr)                \
-  V(Word64AtomicNarrowXor)
+  V(Word64AtomicNarrowXor)               \
+  V(Word64AtomicNarrowExchange)
 
 #define MACHINE_OP_LIST(V)         \
   MACHINE_UNOP_32_LIST(V)          \
@@ -669,6 +670,7 @@
   V(Word32AtomicPairAnd)           \
   V(Word32AtomicPairOr)            \
   V(Word32AtomicPairXor)           \
+  V(Word32AtomicPairExchange)      \
   V(SpeculationFence)              \
   V(SignExtendWord8ToInt32)        \
   V(SignExtendWord16ToInt32)       \

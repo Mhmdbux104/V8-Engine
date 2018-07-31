@@ -661,6 +661,8 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* Word64AtomicNarrowOr(MachineType type);
   // atomic-narrow-xor [base + index], value
   const Operator* Word64AtomicNarrowXor(MachineType type);
+  // atomic-narrow-Exchange [base + index], value
+  const Operator* Word64AtomicNarrowExchange(MachineType type);
   // atomic-pair-add [base + index], value_high, value_low
   const Operator* Word32AtomicPairAdd();
   // atomic-pair-sub [base + index], value_high, value-low
@@ -671,6 +673,8 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* Word32AtomicPairOr();
   // atomic-pair-xor [base + index], value_high, value_low
   const Operator* Word32AtomicPairXor();
+  // atomic-pair-exchange [base + index], value_high, value_low
+  const Operator* Word32AtomicPairExchange();
 
   const OptionalOperator SpeculationFence();
 
