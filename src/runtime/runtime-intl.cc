@@ -491,6 +491,18 @@ RUNTIME_FUNCTION(Runtime_BreakIteratorBreakType) {
   }
 }
 
+RUNTIME_FUNCTION(Runtime_ToDateTimeOptions) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(args.length(), 3);
+  CONVERT_ARG_HANDLE_CHECKED(Object, options, 0);
+  CONVERT_ARG_HANDLE_CHECKED(String, required, 1);
+  CONVERT_ARG_HANDLE_CHECKED(String, defaults, 2);
+  RETURN_RESULT_OR_FAILURE(
+      isolate,
+      Intl::ToDateTimeOptions(isolate, options, required->ToCString().get(),
+                              defaults->ToCString().get()));
+}
+
 RUNTIME_FUNCTION(Runtime_StringToLowerCaseIntl) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 1);

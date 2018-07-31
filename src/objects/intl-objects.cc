@@ -1063,6 +1063,136 @@ bool Intl::RemoveLocaleScriptTag(const std::string& icu_locale,
   return true;
 }
 
+namespace {
+
+Maybe<bool> IsPropertyUndefined(Isolate* isolate, Handle<JSReceiver> options,
+                                const char* property, const char* service,
+                                bool* is_undefined) {
+  // i. Let prop be the property name.
+  Handle<String> prop = isolate->factory()->NewStringFromAsciiChecked(property);
+
+  // ii. Let value be ? Get(options, prop).
+  Handle<Object> value = isolate->factory()->undefined_value();
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, value, Object::GetPropertyOrElement(isolate, options, prop),
+      Nothing<bool>());
+
+  *is_undefined = value->IsUndefined(isolate);
+  return Just(true);
+}
+
+void DefineWECProperty(Isolate* isolate, Handle<JSReceiver> target,
+                       const char* key, const char* value) {
+  Factory* factory = isolate->factory();
+  Handle<String> key_str = factory->NewStringFromAsciiChecked(key);
+  Handle<String> value_str = factory->NewStringFromAsciiChecked(value);
+  PropertyDescriptor desc;
+  desc.set_writable(true);
+  desc.set_enumerable(true);
+  desc.set_configurable(true);
+  desc.set_value(value_str);
+  Maybe<bool> success = JSReceiver::DefineOwnProperty(isolate, target, key_str,
+                                                      &desc, kDontThrow);
+  DCHECK(success.IsJust() && success.FromJust());
+  USE(success);
+}
+
+}  // namespace
+
+// ecma-402/#sec-todatetimeoptions
+MaybeHandle<JSReceiver> Intl::ToDateTimeOptions(Isolate* isolate,
+                                                Handle<Object> input_options,
+                                                const char* required,
+                                                const char* defaults) {
+  Factory* factory = isolate->factory();
+  // 1. If options is undefined, let options be null; otherwise let options be ?
+  //    ToObject(options).
+  Handle<JSReceiver> options;
+  if (input_options->IsUndefined(isolate)) {
+    options = factory->NewJSObjectWithNullProto();
+  } else {
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, options, Object::ToObject(isolate, input_options), JSReceiver);
+  }
+  // 2. Let options be ObjectCreate(options).
+  // HELP! what should I do here?
+
+  // 3. Let needDefaults be true.
+  bool needs_default = true;
+
+  // 4. If required is "date" or "any", then
+  if ((strcmp(required, "date") == 0) || (strcmp(required, "any") == 0)) {
+    // a. For each of the property names "weekday", "year", "month", "day", do
+    // iii. If value is not undefined, let needDefaults be false.
+    bool weekday_is_undefined = true;
+    MAYBE_RETURN(
+        IsPropertyUndefined(isolate, options, "weekday", "ToDateTimeOptions",
+                            &weekday_is_undefined),
+        Handle<JSReceiver>());
+    bool year_is_undefined = true;
+    MAYBE_RETURN(IsPropertyUndefined(isolate, options, "year",
+                                     "ToDateTimeOptions", &year_is_undefined),
+                 Handle<JSReceiver>());
+    bool month_is_undefined = true;
+    MAYBE_RETURN(IsPropertyUndefined(isolate, options, "month",
+                                     "ToDateTimeOptions", &month_is_undefined),
+                 Handle<JSReceiver>());
+    bool day_is_undefined = true;
+    MAYBE_RETURN(IsPropertyUndefined(isolate, options, "day",
+                                     "ToDateTimeOptions", &day_is_undefined),
+                 Handle<JSReceiver>());
+    if ((!weekday_is_undefined) || (!year_is_undefined) ||
+        (!month_is_undefined) || (!day_is_undefined)) {
+      needs_default = false;
+    }
+  }
+
+  // 5. If required is "time" or "any", then
+  if ((strcmp(required, "time") == 0) || (strcmp(required, "any") == 0)) {
+    // a. For each of the property names "hour", "minute", "second", do
+    // iii. If value is not undefined, let needDefaults be false.
+    bool hour_is_undefined = true;
+    MAYBE_RETURN(IsPropertyUndefined(isolate, options, "hour",
+                                     "ToDateTimeOptions", &hour_is_undefined),
+                 Handle<JSReceiver>());
+    bool minute_is_undefined = true;
+    MAYBE_RETURN(IsPropertyUndefined(isolate, options, "minute",
+                                     "ToDateTimeOptions", &minute_is_undefined),
+                 Handle<JSReceiver>());
+    bool second_is_undefined = true;
+    MAYBE_RETURN(IsPropertyUndefined(isolate, options, "second",
+                                     "ToDateTimeOptions", &second_is_undefined),
+                 Handle<JSReceiver>());
+    if ((!hour_is_undefined) || (!minute_is_undefined) ||
+        (!second_is_undefined)) {
+      needs_default = false;
+    }
+  }
+
+  // 6. If needDefaults is true and defaults is either "date" or "all", then
+  if (needs_default) {
+    if ((strcmp(defaults, "date") == 0) || (strcmp(defaults, "all") == 0)) {
+      // a. For each of the property names "year", "month", "day", do
+      // i. Perform ? CreateDataPropertyOrThrow(options, prop, "numeric").
+      DefineWECProperty(isolate, options, "year", "numeric");
+      DefineWECProperty(isolate, options, "month", "numeric");
+      DefineWECProperty(isolate, options, "day", "numeric");
+    }
+  }
+  // 7. If needDefaults is true and defaults is either "time" or "all", then
+  if (needs_default) {
+    if ((strcmp(defaults, "time") == 0) || (strcmp(defaults, "all") == 0)) {
+      // a. For each of the property names "hour", "minute", "second", do
+      // i. Perform ? CreateDataPropertyOrThrow(options, prop, "numeric").
+      DefineWECProperty(isolate, options, "hour", "numeric");
+      DefineWECProperty(isolate, options, "minute", "numeric");
+      DefineWECProperty(isolate, options, "second", "numeric");
+    }
+  }
+  // 8. Return options.
+  return options;
+}
+
 std::set<std::string> Intl::GetAvailableLocales(const IcuService& service) {
   const icu::Locale* icu_available_locales = nullptr;
   int32_t count = 0;

@@ -1449,7 +1449,7 @@ function CreateDateTimeFormat(locales, options) {
 
   var locale = resolveLocale('dateformat', locales, options);
 
-  options = toDateTimeOptions(options, 'any', 'date');
+  options = %ToDateTimeOptions(options, 'any', 'date');
 
   var getOption = getGetOption(options, 'dateformat');
 
@@ -1879,7 +1879,7 @@ function toLocaleDateTime(date, locales, options, required, defaults, service) {
   var dateValue = TO_NUMBER(date);
   if (NUMBER_IS_NAN(dateValue)) return 'Invalid Date';
 
-  var internalOptions = toDateTimeOptions(options, required, defaults);
+  var internalOptions = %ToDateTimeOptions(options, required, defaults);
 
   var dateFormat =
       cachedOrNewService(service, locales, options, internalOptions);
