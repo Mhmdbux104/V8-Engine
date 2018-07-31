@@ -16,6 +16,24 @@
       "revId": "7a6b0b8c637fa8b7fcb41fa92891c1512bba5f92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "303ffa7c_33731295",
+        "filename": "test/mjsunit/es6/promise-all.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-31T16:49:11Z",
+      "side": 1,
+      "message": "That code could also add the --allow-natives-syntax flag automatically too.\n\nif this would break the clusterfuzz usecase, feel free to ignore it.",
+      "parentUuid": "8a2054fd_60014b38",
+      "revId": "7a6b0b8c637fa8b7fcb41fa92891c1512bba5f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
