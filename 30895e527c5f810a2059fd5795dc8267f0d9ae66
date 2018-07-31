@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6e125a70_a527ddfb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-31T13:50:04Z",
+      "side": 1,
+      "message": "How about this to be kinder to those who read \u0027git log\u0027 later? \n\nCall uloc_forLanguageTag before morphing a language tag\n\nThe ICU API for maximizing and minimizing a locale ID takes ICU format locale id as an input\nso that a BCP 47 language tag must be converted to the corresponding ICU locale id.",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 58
+      },
+      "revId": "30895e527c5f810a2059fd5795dc8267f0d9ae66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b4d1755_c87adb38",
         "filename": "src/objects/js-locale.cc",
         "patchSetId": 1
@@ -59,6 +82,30 @@
       "writtenOn": "2018-07-26T05:37:16Z",
       "side": 1,
       "message": "I missed this previously but do you know if uloc_forLanguageTag accepts UTF-8? String::ToCString converts to UTF-8 encoding.\n\nAll the other uses of uloc_forLangaugeTag callers in V8 pass it a UTF-16 encoded input.",
+      "range": {
+        "startLine": 316,
+        "startChar": 26,
+        "endLine": 316,
+        "endChar": 57
+      },
+      "revId": "30895e527c5f810a2059fd5795dc8267f0d9ae66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4e55c90_ddc691c0",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-31T13:50:04Z",
+      "side": 1,
+      "message": "uloc_forLang...takes char* buffer (not UChat* buffer) as an input. So, Uchar*-like (e.g. uint16_t*) input cannot be passed to it. \n\nBTW, by the time locale I\u0027d reaches here, it should be already verified to be ascii only. So, UTF-8 or ASCII does not make any difference.",
+      "parentUuid": "0f5b5a75_a6b30279",
       "range": {
         "startLine": 316,
         "startChar": 26,
