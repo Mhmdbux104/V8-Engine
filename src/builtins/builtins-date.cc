@@ -10,6 +10,9 @@
 #include "src/counters.h"
 #include "src/dateparser-inl.h"
 #include "src/objects-inl.h"
+#ifdef V8_INTL_SUPPORT
+#include "src/objects/intl-objects.h"
+#endif
 
 namespace v8 {
 namespace internal {
@@ -780,12 +783,25 @@ BUILTIN(DatePrototypeSetUTCSeconds) {
 // ES6 section 20.3.4.35 Date.prototype.toDateString ( )
 BUILTIN(DatePrototypeToDateString) {
   HandleScope scope(isolate);
+#ifdef V8_INTL_SUPPORT
+  CHECK_RECEIVER(JSDate, date, "Date.prototype.toDateString");
+  RETURN_RESULT_OR_FAILURE(
+      isolate,
+      DateFormat::ToLocaleDateTime(isolate,
+                                   date,                            // date
+                                   args.atOrUndefined(isolate, 1),  // locales
+                                   args.atOrUndefined(isolate, 2),  // options
+                                   "date",                          // required
+                                   "date",                          // defaults
+                                   "dateformatdate"));              // service
+#else
   CHECK_RECEIVER(JSDate, date, "Date.prototype.toDateString");
   char buffer[128];
   ToDateString(date->value()->Number(), ArrayVector(buffer),
                isolate->date_cache(), kDateOnly);
   RETURN_RESULT_OR_FAILURE(
       isolate, isolate->factory()->NewStringFromUtf8(CStrVector(buffer)));
+#endif  // V8_INTL_SUPPORT
 }
 
 // ES6 section 20.3.4.36 Date.prototype.toISOString ( )
@@ -818,23 +834,49 @@ BUILTIN(DatePrototypeToISOString) {
 // ES6 section 20.3.4.41 Date.prototype.toString ( )
 BUILTIN(DatePrototypeToString) {
   HandleScope scope(isolate);
+#ifdef V8_INTL_SUPPORT
+  CHECK_RECEIVER(JSDate, date, "Date.prototype.toString");
+  RETURN_RESULT_OR_FAILURE(
+      isolate,
+      DateFormat::ToLocaleDateTime(isolate,
+                                   date,                            // date
+                                   args.atOrUndefined(isolate, 1),  // locales
+                                   args.atOrUndefined(isolate, 2),  // options
+                                   "any",                           // required
+                                   "all",                           // defaults
+                                   "dateformatall"));               // service
+#else
   CHECK_RECEIVER(JSDate, date, "Date.prototype.toString");
   char buffer[128];
   ToDateString(date->value()->Number(), ArrayVector(buffer),
                isolate->date_cache());
   RETURN_RESULT_OR_FAILURE(
       isolate, isolate->factory()->NewStringFromUtf8(CStrVector(buffer)));
+#endif  // V8_INTL_SUPPORT
 }
 
 // ES6 section 20.3.4.42 Date.prototype.toTimeString ( )
 BUILTIN(DatePrototypeToTimeString) {
   HandleScope scope(isolate);
+#ifdef V8_INTL_SUPPORT
+  CHECK_RECEIVER(JSDate, date, "Date.prototype.toTimeString");
+  RETURN_RESULT_OR_FAILURE(
+      isolate,
+      DateFormat::ToLocaleDateTime(isolate,
+                                   date,                            // date
+                                   args.atOrUndefined(isolate, 1),  // locales
+                                   args.atOrUndefined(isolate, 2),  // options
+                                   "time",                          // required
+                                   "time",                          // defaults
+                                   "dateformattime"));              // service
+#else
   CHECK_RECEIVER(JSDate, date, "Date.prototype.toTimeString");
   char buffer[128];
   ToDateString(date->value()->Number(), ArrayVector(buffer),
                isolate->date_cache(), kTimeOnly);
   RETURN_RESULT_OR_FAILURE(
       isolate, isolate->factory()->NewStringFromUtf8(CStrVector(buffer)));
+#endif  // V8_INTL_SUPPORT
 }
 
 // ES6 section 20.3.4.43 Date.prototype.toUTCString ( )

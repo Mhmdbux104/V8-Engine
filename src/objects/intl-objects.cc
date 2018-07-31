@@ -847,6 +847,24 @@ void SetResolvedBreakIteratorSettings(Isolate* isolate,
         .Assert();
   }
 }
+
+MaybeHandle<JSObject> CachedOrNewService(Isolate* isolate,
+                                         Handle<String> service,
+                                         Handle<Object> locales,
+                                         Handle<Object> options,
+                                         Handle<Object> internal_options) {
+  Handle<Object> result;
+  Handle<Object> undefined_value(ReadOnlyRoots(isolate).undefined_value(),
+                                 isolate);
+  Handle<Object> args[] = {service, locales, options, internal_options};
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, result,
+      Execution::Call(isolate, isolate->cached_or_new_service(),
+                      undefined_value, arraysize(args), args),
+      JSArray);
+  return Handle<JSObject>::cast(result);
+}
+
 }  // namespace
 
 // static
@@ -885,6 +903,68 @@ icu::SimpleDateFormat* DateFormat::UnpackDateFormat(Handle<JSObject> obj) {
 void DateFormat::DeleteDateFormat(const v8::WeakCallbackInfo<void>& data) {
   delete reinterpret_cast<icu::SimpleDateFormat*>(data.GetInternalField(0));
   GlobalHandles::Destroy(reinterpret_cast<Object**>(data.GetParameter()));
+}
+
+MaybeHandle<String> DateFormat::FormatDate(Isolate* isolate,
+                                           Handle<JSObject> date_format_holder,
+                                           Handle<Object> date) {
+  if (date->IsUndefined()) {
+    date = isolate->factory()->NewNumber(JSDate::CurrentTimeValue(isolate));
+  } else {
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, date, Object::ToNumber(isolate, date),
+                               String);
+  }
+
+  double date_value = DateCache::TimeClip(date->Number());
+  if (std::isnan(date_value)) {
+    THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kInvalidTimeValue),
+                    String);
+  }
+
+  icu::SimpleDateFormat* date_format =
+      DateFormat::UnpackDateFormat(date_format_holder);
+  CHECK_NOT_NULL(date_format);
+
+  icu::UnicodeString result;
+  date_format->format(date_value, result);
+
+  return isolate->factory()->NewStringFromTwoByte(Vector<const uint16_t>(
+      reinterpret_cast<const uint16_t*>(result.getBuffer()), result.length()));
+}
+
+MaybeHandle<String> DateFormat::ToLocaleDateTime(
+    Isolate* isolate, Handle<Object> date, Handle<Object> locales,
+    Handle<Object> options, const char* required, const char* defaults,
+    const char* service) {
+  Factory* factory = isolate->factory();
+  if (!date->IsJSDate()) {
+    THROW_NEW_ERROR(isolate,
+                    NewTypeError(MessageTemplate::kMethodInvokedOnWrongType,
+                                 factory->NewStringFromStaticChars("date")),
+                    String);
+  }
+
+  Handle<Object> date_value;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, date_value,
+                             Object::ToNumber(isolate, date), String);
+  if (date_value->IsNaN()) {
+    return factory->NewStringFromStaticChars("Invalid Date");
+  }
+
+  Handle<Object> internal_options;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, internal_options,
+      DateFormat::ToDateTimeOptions(isolate, options, required, defaults),
+      String);
+
+  Handle<JSObject> date_format;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, date_format,
+      CachedOrNewService(isolate, factory->NewStringFromAsciiChecked(service),
+                         locales, options, internal_options),
+      String);
+
+  return DateFormat::FormatDate(isolate, date_format, date);
 }
 
 icu::DecimalFormat* NumberFormat::InitializeNumberFormat(
@@ -1100,10 +1180,9 @@ void DefineWECProperty(Isolate* isolate, Handle<JSReceiver> target,
 }  // namespace
 
 // ecma-402/#sec-todatetimeoptions
-MaybeHandle<JSReceiver> Intl::ToDateTimeOptions(Isolate* isolate,
-                                                Handle<Object> input_options,
-                                                const char* required,
-                                                const char* defaults) {
+MaybeHandle<JSReceiver> DateFormat::ToDateTimeOptions(
+    Isolate* isolate, Handle<Object> input_options, const char* required,
+    const char* defaults) {
   Factory* factory = isolate->factory();
   // 1. If options is undefined, let options be null; otherwise let options be ?
   //    ToObject(options).
@@ -1954,22 +2033,6 @@ bool IsAToZ(char ch) {
   return (('A' <= ch) && (ch <= 'Z')) || (('a' <= ch) && (ch <= 'z'));
 }
 
-MaybeHandle<JSObject> CachedOrNewService(Isolate* isolate,
-                                         Handle<String> service,
-                                         Handle<Object> locales,
-                                         Handle<Object> options) {
-  Handle<Object> result;
-  Handle<Object> undefined_value(ReadOnlyRoots(isolate).undefined_value(),
-                                 isolate);
-  Handle<Object> args[] = {service, locales, options};
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, result,
-      Execution::Call(isolate, isolate->cached_or_new_service(),
-                      undefined_value, arraysize(args), args),
-      JSArray);
-  return Handle<JSObject>::cast(result);
-}
-
 }  // namespace
 
 // Verifies that the input is a well-formed ISO 4217 currency code.
@@ -2089,7 +2152,7 @@ MaybeHandle<Object> Intl::StringLocaleCompare(Isolate* isolate,
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, collator_holder,
       CachedOrNewService(isolate, factory->NewStringFromStaticChars("collator"),
-                         locales, options),
+                         locales, options, factory->undefined_value()),
       Object);
   DCHECK(Intl::IsObjectOfType(isolate, collator_holder, Intl::kCollator));
   return Intl::InternalCompare(isolate, collator_holder, string1, string2);
@@ -2139,7 +2202,7 @@ MaybeHandle<String> Intl::NumberToLocaleString(Isolate* isolate,
       isolate, number_format_holder,
       CachedOrNewService(isolate,
                          factory->NewStringFromStaticChars("numberformat"),
-                         locales, options),
+                         locales, options, factory->undefined_value()),
       String);
   DCHECK(
       Intl::IsObjectOfType(isolate, number_format_holder, Intl::kNumberFormat));
