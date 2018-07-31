@@ -13,7 +13,18 @@
 namespace v8 {
 namespace internal {
 
-class HeapController {
+class MemoryController {
+ public:
+  V8_EXPORT_PRIVATE static double GrowingFactor(
+      double min_growing_factor, double max_growing_factor,
+      double target_mutator_utilization, double gc_speed, double mutator_speed,
+      double max_factor);
+  V8_EXPORT_PRIVATE static double MaxGrowingFactor(size_t curr_max_size,
+                                                   size_t min_size,
+                                                   size_t max_size);
+};
+
+class HeapController : public MemoryController {
  public:
   explicit HeapController(Heap* heap) : heap_(heap) {}
 
@@ -38,12 +49,26 @@ class HeapController {
   V8_EXPORT_PRIVATE static const double kMinHeapGrowingFactor;
   V8_EXPORT_PRIVATE static const double kMaxHeapGrowingFactor;
   V8_EXPORT_PRIVATE static const double kConservativeHeapGrowingFactor;
-  V8_EXPORT_PRIVATE static double MaxHeapGrowingFactor(
-      size_t max_old_generation_size);
-  V8_EXPORT_PRIVATE static double HeapGrowingFactor(double gc_speed,
-                                                    double mutator_speed,
-                                                    double max_factor);
+  V8_EXPORT_PRIVATE static const double kTargetMutatorUtilization;
 
+  Heap* heap_;
+};
+
+class ExternalMemoryController : public MemoryController {
+ public:
+  explicit ExternalMemoryController(Heap* heap) : heap_(heap) {}
+
+  V8_EXPORT_PRIVATE size_t CalculateExternalMemoryAllocationLimit(
+      size_t curr_size, size_t max_size, double gc_speed, double mutator_speed);
+
+  size_t MinimumAllocationLimitGrowingStep();
+
+  static const size_t kMinExternalMemorySize = 0;
+  static const size_t kMaxExternalMemorySize = 1024 * Heap::kPointerMultiplier;
+
+ private:
+  static const double kMinExternalMemoryGrowingFactor;
+  static const double kMaxExternalMemoryGrowingFactor;
   static const double kTargetMutatorUtilization;
 
   Heap* heap_;
