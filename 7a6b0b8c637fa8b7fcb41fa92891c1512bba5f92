@@ -34,6 +34,24 @@
       "revId": "7a6b0b8c637fa8b7fcb41fa92891c1512bba5f92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "207f0447_4a3b32c0",
+        "filename": "test/mjsunit/es6/promise-all.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-07-31T16:57:45Z",
+      "side": 1,
+      "message": "I\u0027m not convinced. I think the benefit of such a change would not be significant. Even if test-async.js is moved or renamed, the changes can be done with a script. On the other hand, adding special code to testcfg.py would add \"black magic\" to the tests, and the whole test would be more difficult to understand, especially for people who are new.",
+      "parentUuid": "303ffa7c_33731295",
+      "revId": "7a6b0b8c637fa8b7fcb41fa92891c1512bba5f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
