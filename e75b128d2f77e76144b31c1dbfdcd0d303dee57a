@@ -34,6 +34,24 @@
       "revId": "e75b128d2f77e76144b31c1dbfdcd0d303dee57a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93203906_ab87fed8",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-07-31T10:37:51Z",
+      "side": 1,
+      "message": "OMG, this is really well hidden. Still, it\u0027s not an implicit conversion, it\u0027s just that Operand contains an Immediate which is initialized with the given ExternalReference. So maybe just rewrite the comment to something like this:\n// The Immediate in Operand sets the relocation mode.",
+      "parentUuid": "528d88fa_465cbe0c",
+      "revId": "e75b128d2f77e76144b31c1dbfdcd0d303dee57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
