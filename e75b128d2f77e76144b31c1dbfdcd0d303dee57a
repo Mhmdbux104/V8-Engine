@@ -16,6 +16,24 @@
       "revId": "e75b128d2f77e76144b31c1dbfdcd0d303dee57a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "528d88fa_465cbe0c",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T10:31:28Z",
+      "side": 1,
+      "message": "Yeah agreed, it also took me a while to find. The Operand() ctor at [0] triggers implicit immediate conversion, or at least that\u0027s my understanding. the Immediate ctor [1] chooses the right RelocInfo::Mode.\n\n[0] https://cs.chromium.org/chromium/src/v8/src/arm64/assembler-arm64-inl.h?l\u003d267\u0026rcl\u003deb15bd6c048b992781fc52187316b9d31ac3cf4c\n[1] https://cs.chromium.org/chromium/src/v8/src/arm64/assembler-arm64-inl.h?l\u003d251\u0026rcl\u003deb15bd6c048b992781fc52187316b9d31ac3cf4c",
+      "parentUuid": "1ea3fe51_f9cb2775",
+      "revId": "e75b128d2f77e76144b31c1dbfdcd0d303dee57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
