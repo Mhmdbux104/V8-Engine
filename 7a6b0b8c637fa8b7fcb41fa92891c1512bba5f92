@@ -52,6 +52,24 @@
       "revId": "7a6b0b8c637fa8b7fcb41fa92891c1512bba5f92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2785aaff_e9f203f3",
+        "filename": "test/mjsunit/es6/promise-all.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-31T17:12:06Z",
+      "side": 1,
+      "message": "I don\u0027t think it would be too difficult, a simple `grep @testAsync -r test/mjsunit` would figure it out very quickly\n\nBut, do it however",
+      "parentUuid": "207f0447_4a3b32c0",
+      "revId": "7a6b0b8c637fa8b7fcb41fa92891c1512bba5f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
