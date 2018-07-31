@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2243aa8e_aaa0d518",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-31T00:11:42Z",
+      "side": 1,
+      "message": "Map::cast(array-\u003eGet(i)), yeah",
+      "revId": "c457c3fb0f7a7fbb813b83d46443c3428c59d79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
