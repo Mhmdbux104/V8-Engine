@@ -31,6 +31,19 @@
   ##############################################################################
   ### luci.v8.try
   ##############################################################################
+  # Android
+  'v8_android_arm64_n5x_rel_ng_triggered': {
+    'swarming_dimensions' : {
+      'cpu': '',
+      'device_os': 'M',
+      'device_type': 'Nexus 5X (bullhead)',
+      'os': 'Android',
+    },
+    'tests': [
+      {'name': 'v8testing', 'variant': 'default', 'shards': 3},
+    ],
+  },
+  ##############################################################################
   # Linux32
   'v8_linux_dbg_ng_triggered': {
     'swarming_dimensions' : {
