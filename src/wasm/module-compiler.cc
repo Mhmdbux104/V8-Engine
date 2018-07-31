@@ -314,6 +314,18 @@ class InstanceBuilder {
   void LoadTableSegments(Handle<WasmInstanceObject> instance);
 };
 
+void RecordStats(const Code* code, Counters* counters) {
+  counters->wasm_generated_code_size()->Increment(code->body_size());
+  counters->wasm_reloc_size()->Increment(code->relocation_info()->length());
+}
+
+void RecordStats(const wasm::WasmCode* code, Counters* counters) {
+  counters->wasm_generated_code_size()->Increment(
+      static_cast<int>(code->instructions().size()));
+  counters->wasm_reloc_size()->Increment(
+      static_cast<int>(code->reloc_info().size()));
+}
+
 }  // namespace
 
 MaybeHandle<WasmInstanceObject> InstantiateToInstanceObject(
@@ -379,10 +391,7 @@ wasm::WasmCode* LazyCompileFunction(Isolate* isolate,
   auto counters = isolate->counters();
   counters->wasm_lazily_compiled_functions()->Increment();
 
-  counters->wasm_generated_code_size()->Increment(
-      static_cast<int>(wasm_code->instructions().size()));
-  counters->wasm_reloc_size()->Increment(
-      static_cast<int>(wasm_code->reloc_info().size()));
+  RecordStats(wasm_code, counters);
 
   counters->wasm_lazy_compilation_throughput()->AddSample(
       compilation_time != 0 ? static_cast<int>(func_size / compilation_time)
@@ -416,27 +425,6 @@ bool compile_lazy(const WasmModule* module) {
 
 byte* raw_buffer_ptr(MaybeHandle<JSArrayBuffer> buffer, int offset) {
   return static_cast<byte*>(buffer.ToHandleChecked()->backing_store()) + offset;
-}
-
-void RecordStats(const Code* code, Counters* counters) {
-  counters->wasm_generated_code_size()->Increment(code->body_size());
-  counters->wasm_reloc_size()->Increment(code->relocation_info()->length());
-}
-
-void RecordStats(const wasm::WasmCode* code, Counters* counters) {
-  counters->wasm_generated_code_size()->Increment(
-      static_cast<int>(code->instructions().size()));
-  counters->wasm_reloc_size()->Increment(
-      static_cast<int>(code->reloc_info().size()));
-}
-
-void RecordStats(const wasm::NativeModule* native_module, Counters* counters) {
-  for (uint32_t i = native_module->num_imported_functions(),
-                e = native_module->num_functions();
-       i < e; ++i) {
-    const wasm::WasmCode* code = native_module->code(i);
-    if (code != nullptr) RecordStats(code, counters);
-  }
 }
 
 bool in_bounds(uint32_t offset, size_t size, size_t upper) {
@@ -572,6 +560,7 @@ void FinishCompilationUnits(CompilationState* compilation_state,
         compilation_state->GetNextExecutedUnit();
     if (unit == nullptr) break;
     wasm::WasmCode* result = unit->FinishCompilation(thrower);
+    RecordStats(result, unit->counters());
 
     if (thrower->error()) {
       compilation_state->Abort();
@@ -690,6 +679,7 @@ void CompileSequentially(Isolate* isolate, NativeModule* native_module,
                             name.start());
       break;
     }
+    RecordStats(code, isolate->counters());
   }
 }
 
@@ -753,8 +743,6 @@ void CompileNativeModule(Isolate* isolate, ErrorThrower* thrower,
       CompileSequentially(isolate, native_module, env, thrower);
     }
     if (thrower->error()) return;
-
-    RecordStats(native_module, isolate->counters());
   }
 }
 
@@ -809,6 +797,10 @@ class FinishCompileTask : public CancelableTask {
         break;
       }
 
+      // Update the counters to include the finished code.
+      RecordStats(result,
+                  compilation_state_->isolate()->async_counters().get());
+
       if (compilation_state_->baseline_compilation_finished()) {
         // If Liftoff compilation finishes it will directly start executing.
         // As soon as we have Turbofan-compiled code available, it will
@@ -817,10 +809,6 @@ class FinishCompileTask : public CancelableTask {
         DCHECK(!result->is_liftoff());
 
         if (wasm::WasmCode::ShouldBeLogged(isolate)) result->LogCode(isolate);
-
-        // Update the counters to include the top-tier code.
-        RecordStats(result,
-                    compilation_state_->isolate()->async_counters().get());
       }
 
       // Update the compilation state, and possibly notify
@@ -2204,8 +2192,6 @@ AsyncCompileJob::~AsyncCompileJob() {
 }
 
 void AsyncCompileJob::FinishCompile() {
-  RecordStats(native_module_, counters());
-
   // Finish the wasm script now and make it public to the debugger.
   Handle<Script> script(module_object_->script(), isolate_);
   isolate_->debug()->OnAfterCompile(script);
