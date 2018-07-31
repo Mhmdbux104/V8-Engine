@@ -16,6 +16,24 @@
       "revId": "237bb79af3b27943cd31aff654eac1809ed8fad3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac7c390a_1e567912",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-07-31T12:53:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c772eda9_2005c2e1",
+      "revId": "237bb79af3b27943cd31aff654eac1809ed8fad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
