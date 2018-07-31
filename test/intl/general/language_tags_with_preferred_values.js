@@ -7,6 +7,11 @@
   ["sgn-de", "gsg"],
   ["sgn-de-u-co-phonebk", "gsg-u-co-phonebk"],
 
+  // Matching should be case-insensitive.
+  ["sgn-De", "gsg"],
+  ["sgn-BE-FR", "sfb"],
+  ["Sgn-bE-Fr", "sfb"],
+
   // deprecated region tag
   ["und-Latn-dd", "und-Latn-DE"],
   ["und-dd-u-co-phonebk", "und-DE-u-co-phonebk"],
