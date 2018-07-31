@@ -1420,6 +1420,24 @@ TEST(AssembleTailCallGap) {
   }
 }
 
+TEST(TestCallBuiltin) {
+  CcTest::InitializeVM();
+  v8::HandleScope scope(CcTest::isolate());
+
+  Handle<Code> code = CcTest::i_isolate()->builtins()->builtin_handle(
+      Builtins::kGenericConstructorLazyDeoptContinuation);
+
+  if (FLAG_print_code) {
+    if (code->is_off_heap_trampoline()) printf("ITS THE TRAMPOLINE!!\n");
+    code->Print();
+  }
+  printf("%d %d\n", code->raw_instruction_start(), code->InstructionStart());
+
+  FunctionTester ft(code, 0);
+
+  ft.Call();
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
