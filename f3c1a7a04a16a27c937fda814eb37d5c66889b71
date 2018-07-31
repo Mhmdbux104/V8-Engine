@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0286d26a_70b1eca6",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-31T15:53:34Z",
+      "side": 1,
+      "message": "It is working because target_target_address is doing the right thing for constant pooled references. We have been using the constant pool for the trampolines for quite a while now (as I found out today). I\u0027ve also added a cctest to make sure we\u0027re not breaking things in the future.",
+      "parentUuid": "f62e4ac1_d41a10a7",
+      "revId": "f3c1a7a04a16a27c937fda814eb37d5c66889b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0156e50_5be3d268",
         "filename": "src/arm/assembler-arm.h",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "f3c1a7a04a16a27c937fda814eb37d5c66889b71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd26c076_973fb8b9",
+        "filename": "src/arm/assembler-arm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-07-31T15:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0156e50_5be3d268",
+      "revId": "f3c1a7a04a16a27c937fda814eb37d5c66889b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
