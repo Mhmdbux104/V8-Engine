@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bbc87a2c_ae988802",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1693,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-07-31T21:34:44Z",
+      "side": 1,
+      "message": "A good catch. I added a condition to check that length is at least 6 chars long (strlen(i-mingo) \u003d 7).  I could have added a constexpr function for strlen (as is done in a couple of places in Chromium, but that seems to be an overkill for one-time use here). I just added a comment.",
+      "parentUuid": "4b54693a_f9742081",
+      "revId": "e76a0480756731cbd6b7df48d026397ae3c7d050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14cb9588_e11e418f",
         "filename": "test/intl/general/grandfathered_tags_without_preferred_value.js",
         "patchSetId": 6
