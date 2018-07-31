@@ -1,0 +1,1262 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b0d2a6c_5d1d404f",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "From a quick look, it seems all uses multiply by a power of 2 constant. SmiMul is very involved. We should use SmiShl (with overflow asserts) instead.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8d36e00_e7c5ff6a",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Suggestion: rename to kGenericPath / kFastPath and rename kAccessorIdx to kCurrentPathIdx or similar.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6df97043_5f032b24",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Please do this before landing, and mention (before these constant definitions) that this describes the sort state fixed array layout.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c13ac51_d5f29e6a",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "We should think about turning sort state into a Struct with named offsets, debug print support, and heap verification.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72d6a438_bebd654c",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Missing a space",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2497bf99_998435d2",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Please update the comment, here we allocate no matter what and this is just the minimal size.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69555190_9606ca4d",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Could you describe the fast-path structure somewhere? Each fast path bails directly to the most generic path if assumptions are violated, right? So it\u0027s something like this:\n\n Generic \u003c- FastPackedSmi\n         \u003c- FastSmiOrObject\n         \u003c- FastDouble\n         \u003c- Dictionary\n (TempArrayElements)",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "010bf613_d2f76319",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Nit: assert IsFixedDoubleArray to remain consistent with above (or remove the assertion there).",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ae1091b_0de14354",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f39d440_ae0f7368",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Same here and other spots - let\u0027s either assert explicitly everywhere or rely on the implicit assertion in unsafe_cast.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6936155e_ac96f2ff",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Suggestion: a short comment explaining why we can write into elements directly, skipping prototype iteration.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d29c88b_411f63d9",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Nit: cannot",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0860b1af_dd31dff9",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Do we not write into kBailoutStatus here? Do we have test coverage?",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60467bb7_16b167ef",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Perhaps move this up to the other fn typedefs.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a417014_9793aff9",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "See also SelectBooleanConstant, might produce better code.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f949c2a5_7715f8a8",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Could we assert IsFixedArray?",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0a563d5_a9e562d1",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Does torque have unary \u0027!\u0027 operators? Could we define that on Booleans? Or, alternatively, define an implicit Boolean-\u003ebool conversion and define it on bools?",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d293f5b_002f5df5",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Please add a comment explaining why this is needed (left trimming) and a TODO(v8:7995) to remove it once left trimming is gone.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88aa7bf7_6c5201fb",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "If sortState were a struct as suggested above, this could be \u0027sortState.loadFn\u0027.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "296ed89a_d9b042c3",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "This can only be kSuccess and kFailure, right? Let\u0027s explicitly check \u003d\u003d kFailure.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f651f07_3d3aacae",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Likewise",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ede7aed_0242d63f",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Suggestion: move this closer to its use site.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29e1618c_f56bace7",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Suggestion: minSizeArg -\u003e requestedSize",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84c02e54_cb5fc334",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "SmiMax",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae667c23_6bde2a6f",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Suggestion: use the setters defined just below.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70daf928_9d8a8c85",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Also here, should this write to kBailoutStatus? Let\u0027s be consistent and do this everywhere if bailout is triggered.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41f93690_734738e0",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Maybe mention that compares are expensive and moves are cheap for us.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39da0f00_b3efb71e",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Nit: \u0027Set\u0027 :)",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b2dc5b6_1e670b44",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Clarifying: the invariant to avoid left-trimming problems must be that:\n\n 1. If elements is a FixedArray, then CallLoad and CallStore must either bail out or not trigger left-trimming.\n 2. After CallCompareFn, we must always reload FixedArray elements.\n\nIs that correct? Wow, this is tricky. We need at least a big explanatory comment here and at the relevant CallLoad/CallStore definitions.\n\nCould we do something less brittle? When somebody touches this code in 1 year, they will not know about these very specific requirements. E.g. load elements from the receiver in Call{Load,Store,Compare}.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64620f63_9f5a5f77",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Please add braces:\n\n if () {\n } else {\n }",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a70fd87_378ed680",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Hmm.. Could we avoid this lowArg-style naming and pass around const TVariable\u0026 to make args mutable?",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cca72ab_2580dca0",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "I wonder how bad it would be to reload all of these args from the sortState within CallCompareFn. It may not be much worse than loading from spill slots. And the calls would become more readable :)",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0090e7f7_bcf74eba",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Nit: We could avoid half of these loads by maintaining the previous element in a local, same below.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c16a0204_302d3ab1",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Does tq support putting multiple statements into the for header?",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f3db3a2_d609ee4e",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "What is returned?",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "897ea401_69592c04",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Why? Short comment please.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f854257c_f2de8dbe",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Likewise here, would we regress much if we just reloaded everything we needed from sortState instead of passing Load/CanUseSameAccessor/context/elements in? Readability is pretty :( atm.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0982264e_878a6808",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "assert(length_a \u003e 0)",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d742642_0c4e8129",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Is this meaningful or could we return kFailure instead?",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e22b7c7_6b240507",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Brackets please.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6964252e_701e1731",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Are we sure the reload below is sufficient given elements is passed as an argument? I would assume the arguments slot is not cleared. Likewise in GallopRight.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3a1d4d9_afcceec2",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "base_hint_element",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a291a1e9_556225c9",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "My gut feeling is that passing elementsNeedReload and doing this check here is not much cheaper than reloading every time. Wdyt?",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69db86d3_ba1b296e",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Having difficulty parsing this comment in this context. Maybe adapt it to the \u0027length - hint\u0027 code below?",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "034de426_d8086037",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Please flip this comment or the cmp call above. Both should match :)",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "834022c3_7aaab945",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Just (ofs \u003c\u003c 1) + 1? Same for all other SmiMul uses here. IMO the * operator could be left undefined for Smis, since it\u0027s so heavyweight.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1100a252_41df7ca9",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Nit: Integer. The current overflow logic seems okay to me.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82cb5471_b02cceb5",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "offsets",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0205af87_9a17b0b0",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "This is far enough removed from the if condition that we could assert(order \u003e\u003d 0) here imo.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42dc8f88_ba344254",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "{}",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04e9e97f_4ff62243",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Or kFailure on error.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17712efa_ea07bbbc",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Here and elsewhere, please keep consistent naming for loaded elements. Above, they all have a _element suffix.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f69005f_9dca8c57",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Again, gut feeling: CallCompareFn could load everything it needs from sortState, making call sites much easier to read. It could also load elements, and we wouldn\u0027t need to reload outside. We could also introduce a IsLessThan helper macro to perhaps make all of these similar call sites more readable.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "384fcb27_39cdd194",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "{}",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ff54b1c_20d9f466",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Why not \u0027Load\u0027?",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb040547_57feae11",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Suggestion: use some kind of consistent naming scheme that clarifies the role of temp_array / base_b etc. \n \n lhs_elements \u003d temp_array\n lhs_cursor \u003d 0\n rhs_elements \u003d elements\n rhs_cursor \u003d baseB\n\n(We could also keep a/b (instead of lhs/rhs) if you prefer.)\n\nCould temp_array use the TempArrayElements type? Could we use overloaded types to pick the correct way to access array elements?",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee85e566_0fb2b888",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "have. Like discussed offline, I think the while(int32true) check overhead is negligible compared to the loop body, but then again you already added condition-less loops to torque :)",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bf89fb5_788beec4",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "consistently",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "924e2b50_30dc2a78",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "consistently",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7edf9ac_18037f7a",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Maybe clearer: \n\n SmiMax(1, min_gallop - 1)",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ae272d7_2689ab51",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "If this used sortState, we could consistently use a ShouldBailout(sortState) helper method here and for Load call sites. I\u0027d suggest a CallX macro wrapping each builtin X that can result in a bailout. The macro can wrap bailout logic.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6a9d5e6_d667bbda",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "And here.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1875682_a0f79a35",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "This elements pointer will still be on the stack in case left-trimming happens during the call.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3ab3eeb_86478476",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "This\u0027d be a good place to mention we iterate backwards in this method.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25059381_9315dfa7",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "\u0027have a runtime\u0027 here and elsewhere",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5d2b653_4d2bec5f",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "consistently",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbc25027_ff0cac07",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1379,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Same comments as for MergeLow.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b59e7592_916548f5",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Please add:\n\n    /* March over the array once, left to right, finding natural runs,\n     * and extending short natural runs to minrun elements.\n     */",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43add212_97178355",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1566,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "SmiMin(remaining, min_run)",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aeee36b_f381ab27",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Let\u0027s move this assertion into PushRun",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37baa5bd_a8834ea1",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Suggestion: A templatized InitializeSortState method that wraps all of this.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3be4695a_e4899826",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1670,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "This could be: \n\n if (IsDouble...) {\n   InitializeSortState\u003cFastDoubleElements\u003e();\n } else if (...) {\n } else {\n }\n ArrayTimSort(...)",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f06ed786_6b9d2c40",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Does torque support \u0027else if\u0027?",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87bed69a_d3765cf9",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1708,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T09:59:23Z",
+      "side": 1,
+      "message": "Unused. The structure here could be as suggested above.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
