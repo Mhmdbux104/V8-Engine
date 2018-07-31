@@ -847,6 +847,23 @@ void SetResolvedBreakIteratorSettings(Isolate* isolate,
         .Assert();
   }
 }
+
+MaybeHandle<JSObject> CachedOrNewService(Isolate* isolate,
+                                         Handle<String> service,
+                                         Handle<Object> locales,
+                                         Handle<Object> options,
+                                         Handle<Object> internal_options) {
+  Handle<Object> result;
+  Handle<Object> undefined_value(ReadOnlyRoots(isolate).undefined_value(),
+                                 isolate);
+  Handle<Object> args[] = {service, locales, options, internal_options};
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, result,
+      Execution::Call(isolate, isolate->cached_or_new_service(),
+                      undefined_value, arraysize(args), args),
+      JSArray);
+  return Handle<JSObject>::cast(result);
+}
 }  // namespace
 
 // static
@@ -885,6 +902,68 @@ icu::SimpleDateFormat* DateFormat::UnpackDateFormat(Handle<JSObject> obj) {
 void DateFormat::DeleteDateFormat(const v8::WeakCallbackInfo<void>& data) {
   delete reinterpret_cast<icu::SimpleDateFormat*>(data.GetInternalField(0));
   GlobalHandles::Destroy(reinterpret_cast<Object**>(data.GetParameter()));
+}
+
+MaybeHandle<String> DateFormat::FormatDate(Isolate* isolate,
+                                           Handle<JSObject> date_format_holder,
+                                           Handle<Object> date) {
+  if (date->IsUndefined()) {
+    date = isolate->factory()->NewNumber(JSDate::CurrentTimeValue(isolate));
+  } else {
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, date, Object::ToNumber(isolate, date),
+                               String);
+  }
+
+  double date_value = DateCache::TimeClip(date->Number());
+  if (std::isnan(date_value)) {
+    THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kInvalidTimeValue),
+                    String);
+  }
+
+  icu::SimpleDateFormat* date_format =
+      DateFormat::UnpackDateFormat(date_format_holder);
+  CHECK_NOT_NULL(date_format);
+
+  icu::UnicodeString result;
+  date_format->format(date_value, result);
+
+  return isolate->factory()->NewStringFromTwoByte(Vector<const uint16_t>(
+      reinterpret_cast<const uint16_t*>(result.getBuffer()), result.length()));
+}
+
+MaybeHandle<String> DateFormat::ToLocaleDateTime(
+    Isolate* isolate, Handle<Object> date, Handle<Object> locales,
+    Handle<Object> options, const char* required, const char* defaults,
+    const char* service) {
+  Factory* factory = isolate->factory();
+  if (!date->IsJSDate()) {
+    THROW_NEW_ERROR(isolate,
+                    NewTypeError(MessageTemplate::kMethodInvokedOnWrongType,
+                                 factory->NewStringFromStaticChars("date")),
+                    String);
+  }
+
+  Handle<Object> date_value;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, date_value,
+                             Object::ToNumber(isolate, date), String);
+  if (date_value->IsNaN()) {
+    return factory->NewStringFromStaticChars("Invalid Date");
+  }
+
+  Handle<Object> internal_options;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, internal_options,
+      DateFormat::ToDateTimeOptions(isolate, options, required, defaults),
+      String);
+
+  Handle<JSObject> date_format;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, date_format,
+      CachedOrNewService(isolate, factory->NewStringFromAsciiChecked(service),
+                         locales, options, internal_options),
+      String);
+
+  return DateFormat::FormatDate(isolate, date_format, date);
 }
 
 icu::DecimalFormat* NumberFormat::InitializeNumberFormat(
@@ -1061,6 +1140,135 @@ bool Intl::RemoveLocaleScriptTag(const std::string& icu_locale,
   const char* icu_name = short_locale.getName();
   *locale_less_script = std::string(icu_name);
   return true;
+}
+
+namespace {
+
+Maybe<bool> IsPropertyUndefined(Isolate* isolate, Handle<JSReceiver> options,
+                                const char* property, const char* service,
+                                bool* is_undefined) {
+  // i. Let prop be the property name.
+  Handle<String> prop = isolate->factory()->NewStringFromAsciiChecked(property);
+
+  // ii. Let value be ? Get(options, prop).
+  Handle<Object> value = isolate->factory()->undefined_value();
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, value, Object::GetPropertyOrElement(isolate, options, prop),
+      Nothing<bool>());
+
+  *is_undefined = value->IsUndefined(isolate);
+  return Just(true);
+}
+
+void DefineWECProperty(Isolate* isolate, Handle<JSReceiver> target,
+                       const char* key, const char* value) {
+  Factory* factory = isolate->factory();
+  Handle<String> key_str = factory->NewStringFromAsciiChecked(key);
+  Handle<String> value_str = factory->NewStringFromAsciiChecked(value);
+  PropertyDescriptor desc;
+  desc.set_writable(true);
+  desc.set_enumerable(true);
+  desc.set_configurable(true);
+  desc.set_value(value_str);
+  Maybe<bool> success = JSReceiver::DefineOwnProperty(isolate, target, key_str,
+                                                      &desc, kDontThrow);
+  DCHECK(success.IsJust() && success.FromJust());
+  USE(success);
+}
+
+}  // namespace
+
+// ecma-402/#sec-todatetimeoptions
+MaybeHandle<JSReceiver> DateFormat::ToDateTimeOptions(
+    Isolate* isolate, Handle<Object> input_options, const char* required,
+    const char* defaults) {
+  Factory* factory = isolate->factory();
+  // 1. If options is undefined, let options be null; otherwise let options be ?
+  //    ToObject(options).
+  Handle<JSReceiver> options;
+  if (input_options->IsUndefined(isolate)) {
+    options = factory->NewJSObjectWithNullProto();
+  } else {
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, options, Object::ToObject(isolate, input_options), JSReceiver);
+  }
+  // 2. Let options be ObjectCreate(options).
+  // HELP! what should I do here?
+
+  // 3. Let needDefaults be true.
+  bool needs_default = true;
+
+  // 4. If required is "date" or "any", then
+  if ((strcmp(required, "date") == 0) || (strcmp(required, "any") == 0)) {
+    // a. For each of the property names "weekday", "year", "month", "day", do
+    // iii. If value is not undefined, let needDefaults be false.
+    bool weekday_is_undefined = true;
+    MAYBE_RETURN(
+        IsPropertyUndefined(isolate, options, "weekday", "ToDateTimeOptions",
+                            &weekday_is_undefined),
+        Handle<JSReceiver>());
+    bool year_is_undefined = true;
+    MAYBE_RETURN(IsPropertyUndefined(isolate, options, "year",
+                                     "ToDateTimeOptions", &year_is_undefined),
+                 Handle<JSReceiver>());
+    bool month_is_undefined = true;
+    MAYBE_RETURN(IsPropertyUndefined(isolate, options, "month",
+                                     "ToDateTimeOptions", &month_is_undefined),
+                 Handle<JSReceiver>());
+    bool day_is_undefined = true;
+    MAYBE_RETURN(IsPropertyUndefined(isolate, options, "day",
+                                     "ToDateTimeOptions", &day_is_undefined),
+                 Handle<JSReceiver>());
+    if ((!weekday_is_undefined) || (!year_is_undefined) ||
+        (!month_is_undefined) || (!day_is_undefined)) {
+      needs_default = false;
+    }
+  }
+
+  // 5. If required is "time" or "any", then
+  if ((strcmp(required, "time") == 0) || (strcmp(required, "any") == 0)) {
+    // a. For each of the property names "hour", "minute", "second", do
+    // iii. If value is not undefined, let needDefaults be false.
+    bool hour_is_undefined = true;
+    MAYBE_RETURN(IsPropertyUndefined(isolate, options, "hour",
+                                     "ToDateTimeOptions", &hour_is_undefined),
+                 Handle<JSReceiver>());
+    bool minute_is_undefined = true;
+    MAYBE_RETURN(IsPropertyUndefined(isolate, options, "minute",
+                                     "ToDateTimeOptions", &minute_is_undefined),
+                 Handle<JSReceiver>());
+    bool second_is_undefined = true;
+    MAYBE_RETURN(IsPropertyUndefined(isolate, options, "second",
+                                     "ToDateTimeOptions", &second_is_undefined),
+                 Handle<JSReceiver>());
+    if ((!hour_is_undefined) || (!minute_is_undefined) ||
+        (!second_is_undefined)) {
+      needs_default = false;
+    }
+  }
+
+  // 6. If needDefaults is true and defaults is either "date" or "all", then
+  if (needs_default) {
+    if ((strcmp(defaults, "date") == 0) || (strcmp(defaults, "all") == 0)) {
+      // a. For each of the property names "year", "month", "day", do
+      // i. Perform ? CreateDataPropertyOrThrow(options, prop, "numeric").
+      DefineWECProperty(isolate, options, "year", "numeric");
+      DefineWECProperty(isolate, options, "month", "numeric");
+      DefineWECProperty(isolate, options, "day", "numeric");
+    }
+  }
+  // 7. If needDefaults is true and defaults is either "time" or "all", then
+  if (needs_default) {
+    if ((strcmp(defaults, "time") == 0) || (strcmp(defaults, "all") == 0)) {
+      // a. For each of the property names "hour", "minute", "second", do
+      // i. Perform ? CreateDataPropertyOrThrow(options, prop, "numeric").
+      DefineWECProperty(isolate, options, "hour", "numeric");
+      DefineWECProperty(isolate, options, "minute", "numeric");
+      DefineWECProperty(isolate, options, "second", "numeric");
+    }
+  }
+  // 8. Return options.
+  return options;
 }
 
 std::set<std::string> Intl::GetAvailableLocales(const IcuService& service) {
@@ -1824,22 +2032,6 @@ bool IsAToZ(char ch) {
   return (('A' <= ch) && (ch <= 'Z')) || (('a' <= ch) && (ch <= 'z'));
 }
 
-MaybeHandle<JSObject> CachedOrNewService(Isolate* isolate,
-                                         Handle<String> service,
-                                         Handle<Object> locales,
-                                         Handle<Object> options) {
-  Handle<Object> result;
-  Handle<Object> undefined_value(ReadOnlyRoots(isolate).undefined_value(),
-                                 isolate);
-  Handle<Object> args[] = {service, locales, options};
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, result,
-      Execution::Call(isolate, isolate->cached_or_new_service(),
-                      undefined_value, arraysize(args), args),
-      JSArray);
-  return Handle<JSObject>::cast(result);
-}
-
 }  // namespace
 
 // Verifies that the input is a well-formed ISO 4217 currency code.
@@ -1959,7 +2151,7 @@ MaybeHandle<Object> Intl::StringLocaleCompare(Isolate* isolate,
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, collator_holder,
       CachedOrNewService(isolate, factory->NewStringFromStaticChars("collator"),
-                         locales, options),
+                         locales, options, factory->undefined_value()),
       Object);
   DCHECK(Intl::IsObjectOfType(isolate, collator_holder, Intl::kCollator));
   return Intl::InternalCompare(isolate, collator_holder, string1, string2);
@@ -2009,7 +2201,7 @@ MaybeHandle<String> Intl::NumberToLocaleString(Isolate* isolate,
       isolate, number_format_holder,
       CachedOrNewService(isolate,
                          factory->NewStringFromStaticChars("numberformat"),
-                         locales, options),
+                         locales, options, factory->undefined_value()),
       String);
   DCHECK(
       Intl::IsObjectOfType(isolate, number_format_holder, Intl::kNumberFormat));
