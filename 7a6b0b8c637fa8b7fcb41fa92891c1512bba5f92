@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a2054fd_60014b38",
+        "filename": "test/mjsunit/es6/promise-all.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-07-31T16:45:36Z",
+      "side": 1,
+      "message": "just an idea, but what if we did something similar to `Flags: ...`, have testcfg.py scan for a comment like `@testAsync` in the start of the file, and add the script itself?\n\nThat way, if test-async.js moves or is renamed, it only needs to be changed in one place",
+      "revId": "7a6b0b8c637fa8b7fcb41fa92891c1512bba5f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
