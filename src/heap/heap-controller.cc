@@ -13,6 +13,9 @@ const double HeapController::kMaxHeapGrowingFactor = 4.0;
 const double HeapController::kConservativeHeapGrowingFactor = 1.3;
 const double HeapController::kTargetMutatorUtilization = 0.97;
 
+const double ExternalMemoryController::kMinExternalMemoryGrowingFactor = 1.1;
+const double ExternalMemoryController::kMaxExternalMemoryGrowingFactor = 4.0;
+const double ExternalMemoryController::kTargetMutatorUtilization = 0.97;
 // Given GC speed in bytes per ms, the allocation throughput in bytes per ms
 // (mutator speed), this function returns the heap growing factor that will
 // achieve the kTargetMutatorUtilisation if the GC speed and the mutator speed
@@ -52,48 +55,50 @@ const double HeapController::kTargetMutatorUtilization = 0.97;
 //   F * (1 - MU / (R * (1 - MU))) = 1
 //   F * (R * (1 - MU) - MU) / (R * (1 - MU)) = 1
 //   F = R * (1 - MU) / (R * (1 - MU) - MU)
-double HeapController::HeapGrowingFactor(double gc_speed, double mutator_speed,
-                                         double max_factor) {
-  DCHECK_LE(kMinHeapGrowingFactor, max_factor);
-  DCHECK_GE(kMaxHeapGrowingFactor, max_factor);
+double MemoryController::GrowingFactor(double min_growing_factor,
+                                       double max_growing_factor,
+                                       double target_mutator_utilization,
+                                       double gc_speed, double mutator_speed,
+                                       double max_factor) {
+  DCHECK_LE(min_growing_factor, max_factor);
+  DCHECK_GE(max_growing_factor, max_factor);
   if (gc_speed == 0 || mutator_speed == 0) return max_factor;
 
   const double speed_ratio = gc_speed / mutator_speed;
-  const double mu = kTargetMutatorUtilization;
 
-  const double a = speed_ratio * (1 - mu);
-  const double b = speed_ratio * (1 - mu) - mu;
+  const double a = speed_ratio * (1 - target_mutator_utilization);
+  const double b = speed_ratio * (1 - target_mutator_utilization) -
+                   target_mutator_utilization;
 
   // The factor is a / b, but we need to check for small b first.
   double factor = (a < b * max_factor) ? a / b : max_factor;
   factor = Min(factor, max_factor);
-  factor = Max(factor, kMinHeapGrowingFactor);
+  factor = Max(factor, min_growing_factor);
   return factor;
 }
-
-double HeapController::MaxHeapGrowingFactor(size_t max_old_generation_size) {
+double MemoryController::MaxGrowingFactor(size_t curr_max_size, size_t min_size,
+                                          size_t max_size) {
   const double min_small_factor = 1.3;
   const double max_small_factor = 2.0;
   const double high_factor = 4.0;
 
-  size_t max_old_generation_size_in_mb = max_old_generation_size / MB;
+  size_t max_old_generation_size_in_mb = curr_max_size / MB;
   max_old_generation_size_in_mb =
-      Max(max_old_generation_size_in_mb,
-          static_cast<size_t>(kMinOldGenerationSize));
+      Max(max_old_generation_size_in_mb, static_cast<size_t>(min_size));
 
   // If we are on a device with lots of memory, we allow a high heap
   // growing factor.
-  if (max_old_generation_size_in_mb >= kMaxOldGenerationSize) {
+  if (max_old_generation_size_in_mb >= max_size) {
     return high_factor;
   }
 
-  DCHECK_GE(max_old_generation_size_in_mb, kMinOldGenerationSize);
-  DCHECK_LT(max_old_generation_size_in_mb, kMaxOldGenerationSize);
+  DCHECK_GE(max_old_generation_size_in_mb, min_size);
+  DCHECK_LT(max_old_generation_size_in_mb, max_size);
 
   // On smaller devices we linearly scale the factor: (X-A)/(B-A)*(D-C)+C
-  double factor = (max_old_generation_size_in_mb - kMinOldGenerationSize) *
+  double factor = (max_old_generation_size_in_mb - min_size) *
                       (max_small_factor - min_small_factor) /
-                      (kMaxOldGenerationSize - kMinOldGenerationSize) +
+                      (max_size - min_size) +
                   min_small_factor;
   return factor;
 }
@@ -102,8 +107,11 @@ size_t HeapController::CalculateOldGenerationAllocationLimit(
     size_t old_gen_size, size_t max_old_generation_size, double gc_speed,
     double mutator_speed, size_t new_space_capacity,
     Heap::HeapGrowingMode growing_mode) {
-  double max_factor = MaxHeapGrowingFactor(max_old_generation_size);
-  double factor = HeapGrowingFactor(gc_speed, mutator_speed, max_factor);
+  double max_factor = MaxGrowingFactor(
+      max_old_generation_size, kMinOldGenerationSize, kMaxOldGenerationSize);
+  double factor = GrowingFactor(kMinHeapGrowingFactor, kMaxHeapGrowingFactor,
+                                kTargetMutatorUtilization, gc_speed,
+                                mutator_speed, max_factor);
 
   if (FLAG_trace_gc_verbose) {
     heap_->isolate()->PrintWithTimestamp(
@@ -154,6 +162,46 @@ size_t HeapController::MinimumAllocationLimitGrowingStep(
   return limit * (growing_mode == Heap::HeapGrowingMode::kConservative
                       ? kLowMemoryAllocationLimitGrowingStep
                       : kRegularAllocationLimitGrowingStep);
+}
+
+size_t ExternalMemoryController::CalculateExternalMemoryAllocationLimit(
+    size_t curr_size, size_t max_size, double gc_speed, double mutator_speed) {
+  double max_factor = MaxGrowingFactor(max_size, kMinExternalMemorySize,
+                                       kMaxExternalMemorySize);
+  double factor = GrowingFactor(
+      kMinExternalMemoryGrowingFactor, kMaxExternalMemoryGrowingFactor,
+      kTargetMutatorUtilization, gc_speed, mutator_speed, max_factor);
+
+  if (FLAG_trace_gc_verbose) {
+    heap_->isolate()->PrintWithTimestamp(
+        "External Memory growing factor %.1f based on mu=%.3f, speed_ratio=%.f "
+        "(gc=%.f, mutator=%.f)\n",
+        factor, kTargetMutatorUtilization, gc_speed / mutator_speed, gc_speed,
+        mutator_speed);
+  }
+  CHECK_LT(1.0, factor);
+  CHECK_LT(0, curr_size);
+  uint64_t limit = static_cast<uint64_t>(curr_size * factor);
+  limit = Max(limit, static_cast<uint64_t>(curr_size) +
+                         MinimumAllocationLimitGrowingStep());
+  uint64_t halfway_to_the_max =
+      (static_cast<uint64_t>(curr_size) + max_size) / 2;
+  size_t result = static_cast<size_t>(Min(limit, halfway_to_the_max));
+
+  if (FLAG_trace_gc_verbose) {
+    heap_->isolate()->PrintWithTimestamp(
+        "External Memory Controller Limit: old size: %" PRIuS
+        " KB, new limit: %" PRIuS " KB (%.1f)\n",
+        curr_size / KB, result / KB, factor);
+  }
+
+  return result;
+}
+
+size_t ExternalMemoryController::MinimumAllocationLimitGrowingStep() {
+  const size_t kRegularAllocationLimitGrowingStep = 8;
+  size_t limit = (Page::kPageSize > MB ? Page::kPageSize : MB);
+  return limit * kRegularAllocationLimitGrowingStep;
 }
 
 }  // namespace internal
