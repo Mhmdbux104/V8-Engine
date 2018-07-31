@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b342a1d_d7f80248",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-07-31T11:24:00Z",
+      "side": 1,
+      "message": "What are those cases? Would it make sense to list them here or open a bug? Do all uses (GetSourceLine, GetInlineStack) handle a negative offset okay?",
+      "revId": "5d04ccebafe6216250000be9b7183e1d8dc8c8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
