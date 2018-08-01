@@ -1420,6 +1420,22 @@ TEST(AssembleTailCallGap) {
   }
 }
 
+TEST(TestCallBuiltin) {
+  CcTest::InitializeVM();
+  v8::HandleScope scope(CcTest::isolate());
+
+  Handle<Code> code = CcTest::i_isolate()->builtins()->builtin_handle(
+      Builtins::kGenericConstructorLazyDeoptContinuation);
+
+  FunctionTester ft(code, 0);
+
+  if (FLAG_print_code) {
+    code->Print();
+  }
+
+  ft.Call();
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8

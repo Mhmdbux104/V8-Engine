@@ -206,6 +206,11 @@ void TurboAssembler::Jump(Handle<Code> code, RelocInfo::Mode rmode,
       return;
     } else if (target_is_isolate_independent_builtin &&
                options().inline_offheap_trampolines) {
+      Vector<char> buffer = Vector<char>::New(200);
+      char* buffer_start = buffer.start();
+      SNPrintF(buffer, " -- Inlined Trampoline to %s --",
+               Builtins::name(builtin_index));
+      RecordComment(buffer_start);
       // Inline the trampoline.
       EmbeddedData d = EmbeddedData::FromBlob();
       Address entry = d.InstructionStartOfBuiltin(builtin_index);
@@ -286,6 +291,11 @@ void TurboAssembler::Call(Handle<Code> code, RelocInfo::Mode rmode,
     } else if (target_is_isolate_independent_builtin &&
                options().inline_offheap_trampolines) {
       // Inline the trampoline.
+      Vector<char> buffer = Vector<char>::New(200);
+      char* buffer_start = buffer.start();
+      SNPrintF(buffer, " -- Inlined Trampoline to %s --",
+               Builtins::name(builtin_index));
+      RecordComment(buffer_start);
       DCHECK(Builtins::IsBuiltinId(builtin_index));
       EmbeddedData d = EmbeddedData::FromBlob();
       Address entry = d.InstructionStartOfBuiltin(builtin_index);
