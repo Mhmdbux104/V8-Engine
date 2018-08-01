@@ -5,12 +5,16 @@
 #ifndef V8_V8MEMORY_H_
 #define V8_V8MEMORY_H_
 
+#include "src/globals.h"
+
 namespace v8 {
 namespace internal {
 
 // Memory provides an interface to 'raw' memory. It encapsulates the casts
 // that typically are needed when incompatible pointer types are used.
 
+// TODO(all): Avoid using this method, it's undefined behaviour in C++. Use
+// {ReadUnalignedValue} and {WriteUnalignedValue} instead.
 class Memory {
  public:
   static uint8_t& uint8_at(Address addr) {
