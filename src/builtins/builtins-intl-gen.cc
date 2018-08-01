@@ -6,6 +6,7 @@
 #error Internationalization is expected to be enabled.
 #endif  // V8_INTL_SUPPORT
 
+#include "src/builtins/builtins-iterator-gen.h"
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/code-stub-assembler.h"
 
@@ -127,6 +128,28 @@ TF_BUILTIN(StringPrototypeToLowerCaseIntl, IntlBuiltinsAssembler) {
       ToThisString(context, maybe_string, "String.prototype.toLowerCase");
 
   Return(CallBuiltin(Builtins::kStringToLowerCaseIntl, context, string));
+}
+
+TF_BUILTIN(ListFormatPrototypeFormat, IntlBuiltinsAssembler) {
+  TNode<Context> context = CAST(Parameter(Descriptor::kReceiver));
+  TNode<Object> list = CAST(Parameter(Descriptor::kList));
+
+  IteratorBuiltinsAssembler iterator_assembler(state());
+  Node* x = iterator_assembler.IterableToList(context, list);
+
+  Node* const result = CallRuntime(Runtime::kFormatList, context, x);
+  Return(result);
+}
+
+TF_BUILTIN(ListFormatPrototypeFormatToParts, IntlBuiltinsAssembler) {
+  TNode<Context> context = CAST(Parameter(Descriptor::kReceiver));
+  TNode<Object> list = CAST(Parameter(Descriptor::kList));
+
+  IteratorBuiltinsAssembler iterator_assembler(state());
+  Node* x = iterator_assembler.IterableToList(context, list);
+
+  Node* const result = CallRuntime(Runtime::kFormatListToParts, context, x);
+  Return(result);
 }
 
 }  // namespace internal

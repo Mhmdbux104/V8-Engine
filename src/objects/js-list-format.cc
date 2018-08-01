@@ -11,10 +11,12 @@
 #include <memory>
 #include <vector>
 
+#include "src/elements.h"
 #include "src/heap/factory.h"
 #include "src/isolate.h"
 #include "src/objects-inl.h"
 #include "src/objects/intl-objects.h"
+#include "src/objects/js-array-inl.h"
 #include "src/objects/js-list-format-inl.h"
 #include "src/objects/managed.h"
 #include "unicode/listformatter.h"
@@ -244,6 +246,169 @@ Handle<String> JSListFormat::TypeAsString() const {
     case Type::COUNT:
       UNREACHABLE();
   }
+}
+
+namespace {
+
+// TODO(ftang): before check in.
+// Need to move code from src/builtins/builtins-intl.cc into
+// src/objects/intl-objects.h as utility functions.
+MaybeHandle<JSObject> InnerAddElement(Isolate* isolate, Handle<JSArray> array,
+                                      int index,
+                                      Handle<String> field_type_string,
+                                      const icu::UnicodeString& formatted,
+                                      int32_t begin, int32_t end) {
+  Factory* factory = isolate->factory();
+  Handle<JSObject> element = factory->NewJSObject(isolate->object_function());
+  Handle<String> value;
+  JSObject::AddProperty(isolate, element, factory->type_string(),
+                        field_type_string, NONE);
+
+  icu::UnicodeString field(formatted.tempSubStringBetween(begin, end));
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, value,
+      factory->NewStringFromTwoByte(Vector<const uint16_t>(
+          reinterpret_cast<const uint16_t*>(field.getBuffer()),
+          field.length())),
+      JSObject);
+
+  JSObject::AddProperty(isolate, element, factory->value_string(), value, NONE);
+  JSObject::AddDataElement(array, index, element, NONE);
+  return element;
+}
+
+Maybe<bool> AddElement(Isolate* isolate, Handle<JSArray> array, int index,
+                       Handle<String> field_type_string,
+                       const icu::UnicodeString& formatted, int32_t begin,
+                       int32_t end) {
+  RETURN_ON_EXCEPTION_VALUE(
+      isolate,
+      InnerAddElement(isolate, array, index, field_type_string, formatted,
+                      begin, end),
+      Nothing<bool>());
+  return Just(true);
+}
+
+// TODO(ftang) remove the following hack after icu::ListFormat support
+// FieldPosition.
+// This is a temporary workaround until icu::ListFormat support FieldPosition
+// It is inefficient and won't work correctly on the edge case that the input
+// contains fraction of the list pattern.
+// For example the following under English will mark the "an" incorrectly
+// since the formatted is "a, b, and an".
+// listFormat.formatToParts(["a", "b", "an"])
+// https://ssl.icu-project.org/trac/ticket/13754
+MaybeHandle<JSArray> GenerateListFormatParts(
+    Isolate* isolate, const icu::UnicodeString& formatted,
+    const icu::UnicodeString items[], int length) {
+  Factory* factory = isolate->factory();
+  int estimate_size = length * 2 + 1;
+  Handle<JSArray> array = factory->NewJSArray(estimate_size);
+  int index = 0;
+  int last_pos = 0;
+  for (int i = 0; i < length; i++) {
+    int found = formatted.indexOf(items[i], last_pos);
+    DCHECK_GE(found, 0);
+    if (found > last_pos) {
+      Maybe<bool> maybe_added_element =
+          AddElement(isolate, array, index++, factory->literal_string(),
+                     formatted, last_pos, found);
+      MAYBE_RETURN(maybe_added_element, MaybeHandle<JSArray>());
+    }
+    last_pos = found + items[i].length();
+    Maybe<bool> maybe_added_element =
+        AddElement(isolate, array, index++, factory->element_string(),
+                   formatted, found, last_pos);
+    MAYBE_RETURN(maybe_added_element, MaybeHandle<JSArray>());
+  }
+  if (last_pos < formatted.length()) {
+    Maybe<bool> maybe_added_element =
+        AddElement(isolate, array, index++, factory->literal_string(),
+                   formatted, last_pos, formatted.length());
+    MAYBE_RETURN(maybe_added_element, MaybeHandle<JSArray>());
+  }
+  return array;
+}
+
+uint32_t IterableToList(Isolate* isolate, Handle<JSArray> array,
+                        icu::UnicodeString items[], uint32_t length) {
+  auto* accessor = array->GetElementsAccessor();
+  DCHECK(length == accessor->NumberOfElements(*array));
+  for (uint32_t i = 0; i < length; i++) {
+    Handle<Object> item = accessor->Get(array, i);
+    if (!item.is_null()) {
+      Handle<String> string;
+      if (Object::ToString(isolate, item).ToHandle(&string)) {
+        DisallowHeapAllocation no_gc;
+        string = String::Flatten(isolate, string);
+        std::unique_ptr<uc16[]> sap;
+        items[i] =
+            icu::UnicodeString(GetUCharBufferFromFlat(string->GetFlatContent(),
+                                                      &sap, string->length()),
+                               string->length());
+      }
+    }
+  }
+  return length;
+}
+
+}  // namespace
+
+// ecma402 #sec-formatlist
+MaybeHandle<String> JSListFormat::FormatList(Isolate* isolate,
+                                             Handle<JSListFormat> format_holder,
+                                             Handle<JSArray> list) {
+  Factory* factory = isolate->factory();
+  if (list->IsUndefined()) return factory->empty_string();
+
+  icu::ListFormatter* formatter =
+      JSListFormat::UnpackFormatter(isolate, format_holder);
+  CHECK_NOT_NULL(formatter);
+
+  uint32_t unicode_array_length =
+      list->GetElementsAccessor()->NumberOfElements(*list);
+  std::unique_ptr<icu::UnicodeString[]> unicode_array(
+      new icu::UnicodeString[unicode_array_length]);
+  IterableToList(isolate, list, unicode_array.get(), unicode_array_length);
+
+  UErrorCode status = U_ZERO_ERROR;
+  icu::UnicodeString formatted;
+  formatter->format(unicode_array.get(), unicode_array_length, formatted,
+                    status);
+  DCHECK(U_SUCCESS(status));
+
+  return factory->NewStringFromTwoByte(Vector<const uint16_t>(
+      reinterpret_cast<const uint16_t*>(formatted.getBuffer()),
+      formatted.length()));
+}
+
+// ecma42 #sec-formatlisttoparts
+MaybeHandle<JSArray> JSListFormat::FormatListToParts(
+    Isolate* isolate, Handle<JSListFormat> format_holder,
+    Handle<JSArray> list) {
+  Factory* factory = isolate->factory();
+  if (list->IsUndefined()) return factory->NewJSArray(0);
+
+  icu::ListFormatter* formatter =
+      JSListFormat::UnpackFormatter(isolate, format_holder);
+  CHECK_NOT_NULL(formatter);
+
+  uint32_t unicode_array_length =
+      list->GetElementsAccessor()->NumberOfElements(*list);
+  std::unique_ptr<icu::UnicodeString[]> unicode_array(
+      new icu::UnicodeString[unicode_array_length]);
+  IterableToList(isolate, list, unicode_array.get(), unicode_array_length);
+
+  // TODO(ftang) replace with correct icu::ListFormat::format() code once it
+  // support FieldPosition.
+  UErrorCode status = U_ZERO_ERROR;
+  icu::UnicodeString formatted;
+  formatter->format(unicode_array.get(), unicode_array_length, formatted,
+                    status);
+  DCHECK(U_SUCCESS(status));
+
+  return GenerateListFormatParts(isolate, formatted, unicode_array.get(),
+                                 unicode_array_length);
 }
 
 }  // namespace internal
