@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bfed1f2_bb3db02f",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-01T12:31:54Z",
+      "side": 1,
+      "message": "nit: You can just use a foreach loop like in the method below.",
+      "revId": "82cc1091ef930f28fb39574185a79efec98c402d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
