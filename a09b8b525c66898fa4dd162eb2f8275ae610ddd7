@@ -70,6 +70,29 @@
     },
     {
       "key": {
+        "uuid": "8ab7ccd5_53e29b49",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-08-01T13:47:01Z",
+      "side": 1,
+      "message": "This helper is equivalent to RelocInfo::IsShareableRelocMode; please use that directly.",
+      "range": {
+        "startLine": 395,
+        "startChar": 16,
+        "endLine": 395,
+        "endChar": 27
+      },
+      "revId": "a09b8b525c66898fa4dd162eb2f8275ae610ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf45d332_09939a69",
         "filename": "src/x64/assembler-x64.cc",
         "patchSetId": 7
