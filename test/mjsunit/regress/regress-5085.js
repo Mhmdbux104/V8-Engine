@@ -64,3 +64,6 @@ Proxy.__proto__ = {
   a: 1
 };
 assertEquals(Proxy.prototype, {b: 2});
+
+p = new Proxy({}, {});
+Realm.owner(p)
