@@ -34,6 +34,24 @@
       "revId": "3b4825a35e9fb53b038e640d0fb6bfcbc135856c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61d526db_be38543d",
+        "filename": "src/v8memory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-01T09:43:36Z",
+      "side": 1,
+      "message": "Yes, a separate CL.\n\nI don\u0027t feel strongly that ReadXXX/WriteXXX necessarily should be moved into the class, but they should probably live in this header. The benefit is that memory-related functions would at least be grouped here, rather than in utils.h.",
+      "parentUuid": "d18b3f5f_fb751d44",
+      "revId": "3b4825a35e9fb53b038e640d0fb6bfcbc135856c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
