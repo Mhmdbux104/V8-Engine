@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52b0a482_fb8c9cf0",
+        "filename": "src/heap/heap-controller.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-01T13:49:04Z",
+      "side": 1,
+      "message": "nit: Can we move the FRIEND_TEST decls to HeapController.",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "f54eeca70a312710c5fa1290a569d7ad8c19d996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce3ea97a_627165a7",
+        "filename": "test/unittests/heap/heap-controller-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-01T13:49:04Z",
+      "side": 1,
+      "message": "min_factor",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "f54eeca70a312710c5fa1290a569d7ad8c19d996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "913dbab9_8053b94e",
+        "filename": "test/unittests/heap/heap-controller-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-01T13:49:04Z",
+      "side": 1,
+      "message": "max_factor",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 37,
+        "endChar": 15
+      },
+      "revId": "f54eeca70a312710c5fa1290a569d7ad8c19d996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3e1f946_b1098e51",
+        "filename": "test/unittests/heap/heap-controller-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-01T13:49:04Z",
+      "side": 1,
+      "message": "nit: target_mu",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "f54eeca70a312710c5fa1290a569d7ad8c19d996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c3b268f_2b26c765",
+        "filename": "test/unittests/heap/heap-controller-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-01T13:49:04Z",
+      "side": 1,
+      "message": "nit: s/kMaxHeapGrowingFactor/max_hgf/",
+      "range": {
+        "startLine": 41,
+        "startChar": 22,
+        "endLine": 41,
+        "endChar": 43
+      },
+      "revId": "f54eeca70a312710c5fa1290a569d7ad8c19d996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
