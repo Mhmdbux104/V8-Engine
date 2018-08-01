@@ -3,6 +3,93 @@
 // found in the LICENSE file.
 
 module array {
+  builtin GetNextInterestingIndex(
+      context: Context, a: Object, len: Number, k: Number): Number {
+    let o: Object = a;
+    let next: Number = k + 1;
+    try {
+      let candidate: Number = kMaxSafeInteger;
+      let found: bool = false;
+      while (o != Null) {
+        let current: JSObject = cast<JSObject>(o) otherwise Default;
+        if (current.elements != kEmptyFixedArray) {
+          let elements: NumberDictionary =
+              cast<NumberDictionary>(current.elements) otherwise Default;
+          const length: intptr =
+              convert<intptr>(convert<int32>(elements.length) / 3);
+          // Using the "fast" key lookup in dictionaries is O(n^2),
+          // so only use it if the number of remaining elements
+          // is greater than the number of keys squared.
+          const lengthFloat: float64 = convert<float64>(length);
+          const remaining: float64 = convert<float64>(len - k);
+          if (remaining < (lengthFloat * lengthFloat)) {
+            goto Default;
+          }
+          for (let i: intptr = 0; i < length; ++i) {
+            const rawIndex: Object = elements[i].key;
+            if (rawIndex != Undefined) {
+              const index: Number = cast<Number>(rawIndex) otherwise Default;
+              if (index > k && index <= candidate) {
+                found = true;
+                candidate = index;
+              }
+            }
+          }
+        }
+        o = current.map.prototype;
+      }
+      if (found) {
+        return candidate;
+      }
+    }
+    label Default {}
+    return next;
+  }
+
+  builtin GetPreviousInterestingIndex(
+      context: Context, a: Object, len: Number, k: Number): Number {
+    let o: Object = a;
+    let next: Number = k - 1;
+    try {
+      let candidate: Number = 0;
+      let found: bool = false;
+      debug;
+      while (o != Null) {
+        let current: JSObject = cast<JSObject>(o) otherwise Default;
+        if (current.elements != kEmptyFixedArray) {
+          let elements: NumberDictionary =
+              cast<NumberDictionary>(current.elements) otherwise Default;
+          const length: intptr =
+              convert<intptr>(convert<int32>(elements.length) / 3);
+          // Using the "fast" key lookup in dictionaries is O(n^2),
+          // so only use it if the number of remaining elements
+          // is greater than the number of keys squared.
+          const lengthFloat: float64 = convert<float64>(length);
+          const remaining: float64 = convert<float64>(len - k);
+          if (remaining < (lengthFloat * lengthFloat)) {
+            goto Default;
+          }
+          for (let i: intptr = 0; i < length; ++i) {
+            const rawIndex: Object = elements[i].key;
+            if (rawIndex != Undefined) {
+              const index: Number = cast<Number>(rawIndex) otherwise Default;
+              if (index < k && index >= candidate) {
+                found = true;
+                candidate = index;
+              }
+            }
+          }
+        }
+        o = current.map.prototype;
+      }
+      if (found) {
+        return candidate;
+      }
+    }
+    label Default {}
+    return next;
+  }
+
   macro GetLengthProperty(context: Context, o: Object): Number {
     if (BranchIfFastJSArray(o, context)) {
       let a: JSArray = unsafe_cast<JSArray>(o);
@@ -191,7 +278,7 @@ module array {
       }
 
       // d. Increment k by 1.
-      k = k + 1;
+      k = GetNextInterestingIndex(context, o, actualDeleteCount, k);
     }
 
     // 12. Perform ? Set(A, "length", actualDeleteCount, true).
@@ -234,18 +321,19 @@ module array {
           DeleteProperty(context, o, to, kStrict);
         }
         // vi. Increase k by 1.
-        k = k + 1;
+        k = GetNextInterestingIndex(context, o, len - actualDeleteCount, k);
       }
 
       // c. Let k be len.
       k = len;
       // d. Repeat, while k > (len - actualDeleteCount + itemCount)
-      while (k > (len - actualDeleteCount + itemCount)) {
+      const limit: Number = len - actualDeleteCount + itemCount;
+      while (k > limit) {
         // i. Perform ? DeletePropertyOrThrow(O, ! ToString(k - 1)).
         DeleteProperty(context, o, ToString_Inline(context, k - 1), kStrict);
 
         // ii. Decrease k by 1.
-        k = k - 1;
+        k = GetPreviousInterestingIndex(context, o, limit, k);
       }
       // 16. Else if itemCount > actualDeleteCount, then
     } else if (itemCount > actualDeleteCount) {
@@ -279,7 +367,7 @@ module array {
         }
 
         // vi. Decrease k by 1.
-        k = k - 1;
+        k = GetPreviousInterestingIndex(context, o, actualStart, k);
       }
     }
 
