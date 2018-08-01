@@ -1,0 +1,276 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "096279d4_ba3aedf8",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T09:06:54Z",
+      "side": 1,
+      "message": "Nit: please revert this leftover.",
+      "revId": "a09b8b525c66898fa4dd162eb2f8275ae610ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8630b74f_7207d416",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T09:06:54Z",
+      "side": 1,
+      "message": "What is \u0027+ 2\u0027? Please use a named constant.",
+      "revId": "a09b8b525c66898fa4dd162eb2f8275ae610ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8e6617d_8acfbb00",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T09:06:54Z",
+      "side": 1,
+      "message": "Likewise for \u0027+ 3\u0027.\n\nCan we DCHECK_GT(offset + 2, entries_[index].second.front()) at this point? Just to make sure we always call this with strictly ascending offsets.",
+      "revId": "a09b8b525c66898fa4dd162eb2f8275ae610ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32a4b974_b0d23881",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T09:06:54Z",
+      "side": 1,
+      "message": "Nit: can be moved into the if below.",
+      "revId": "a09b8b525c66898fa4dd162eb2f8275ae610ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf45d332_09939a69",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T09:06:54Z",
+      "side": 1,
+      "message": "Named constant for \u0027- 4\u0027 please.",
+      "revId": "a09b8b525c66898fa4dd162eb2f8275ae610ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2a3376c_8fb61927",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T09:06:54Z",
+      "side": 1,
+      "message": "Please add a comment that this is the offset part of the rip-relative move.\n\nCan we also DCHECK the remaining instruction is actually a rip-relative move?",
+      "revId": "a09b8b525c66898fa4dd162eb2f8275ae610ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78005bb3_b8c819a7",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T09:06:54Z",
+      "side": 1,
+      "message": "Would it make sense to rename this to PatchConstPool? It\u0027s a nop anyway if the constant pool is empty. And it reflects more clearly what this method does.",
+      "revId": "a09b8b525c66898fa4dd162eb2f8275ae610ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a4c365f_5ca871a5",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T09:06:54Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "revId": "a09b8b525c66898fa4dd162eb2f8275ae610ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79db5d05_1377caba",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1765,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T09:06:54Z",
+      "side": 1,
+      "message": "Suggestion: Rename RecordEntry -\u003e TryRecordEntry and fold the conditions in UseConstPoolFor() into it.",
+      "revId": "a09b8b525c66898fa4dd162eb2f8275ae610ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8493fcc1_b785d230",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1767,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T09:06:54Z",
+      "side": 1,
+      "message": "Afaict this sequence is basically an inlined version of \n\n void Assembler::emit_mov(Register dst, Operand src, int size)\n\nright? Could use that instead? Same below.",
+      "revId": "a09b8b525c66898fa4dd162eb2f8275ae610ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0826d5df_b3f63e3b",
+        "filename": "src/x64/assembler-x64.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T09:06:54Z",
+      "side": 1,
+      "message": "Please extend this comment. What does \u0027partial\u0027 mean? Roughly, how does it work?",
+      "revId": "a09b8b525c66898fa4dd162eb2f8275ae610ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "277c1e80_fb9a3168",
+        "filename": "src/x64/assembler-x64.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T09:06:54Z",
+      "side": 1,
+      "message": "static",
+      "revId": "a09b8b525c66898fa4dd162eb2f8275ae610ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bb0e062_a893e641",
+        "filename": "src/x64/assembler-x64.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T09:06:54Z",
+      "side": 1,
+      "message": "Seems like we can replace shared_entries_ and entries_ with a single std::multimap\u003cuint64_t, int\u003e. That should make bookkeeping much simpler in AddSharedEntry/PatchEntries.",
+      "revId": "a09b8b525c66898fa4dd162eb2f8275ae610ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72474709_8df52961",
+        "filename": "src/x64/assembler-x64.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1928,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T09:06:54Z",
+      "side": 1,
+      "message": "Doesn\u0027t this apply to most functions in this class (I think the comment can be dropped).",
+      "revId": "a09b8b525c66898fa4dd162eb2f8275ae610ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aad8eff_28443104",
+        "filename": "src/x64/assembler-x64.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1931,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T09:06:54Z",
+      "side": 1,
+      "message": "This is identical to addr_at() below. Would it make sense to use that instead?",
+      "revId": "a09b8b525c66898fa4dd162eb2f8275ae610ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7617b89_a82862ed",
+        "filename": "src/x64/assembler-x64.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1938,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T09:06:54Z",
+      "side": 1,
+      "message": "static",
+      "revId": "a09b8b525c66898fa4dd162eb2f8275ae610ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
