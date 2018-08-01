@@ -28376,6 +28376,14 @@ TEST(WasmStreamingAbortWithoutReject) {
                     v8::Promise::kPending);
 }
 
+TEST(WasmEnableThreads) {
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  v8::V8::EnableWebAssemblyThreads(isolate);
+  CHECK(i_isolate->enable_wasm_threads());
+}
+
 enum class AtomicsWaitCallbackAction {
   Interrupt,
   StopAndThrowInFirstCall,
