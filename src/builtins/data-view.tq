@@ -4,12 +4,14 @@
 
 module data_view {
 
-  extern operator '.buffer' macro LoadArrayBufferViewBuffer(
-      JSArrayBufferView): JSArrayBuffer;
-  extern operator '.byte_length' macro LoadDataViewByteLength(JSDataView): Smi;
-  extern operator '.byte_offset' macro LoadDataViewByteOffset(JSDataView): Smi;
-  extern operator '.backing_store' macro LoadArrayBufferBackingStore(
-      JSArrayBuffer): RawPtr;
+  extern operator '.buffer'
+      macro LoadArrayBufferViewBuffer(JSArrayBufferView): JSArrayBuffer;
+  extern operator '.byte_length'
+      macro LoadDataViewByteLength(JSDataView): Number;
+  extern operator '.byte_offset'
+      macro LoadDataViewByteOffset(JSDataView): Number;
+  extern operator '.backing_store'
+      macro LoadArrayBufferBackingStore(JSArrayBuffer): RawPtr;
 
   macro MakeDataViewGetterNameString(kind: constexpr ElementsKind): String {
     if constexpr (kind == UINT8_ELEMENTS) {
