@@ -91,7 +91,7 @@ Debug::Debug(Isolate* isolate)
       debug_info_list_(nullptr),
       feature_tracker_(isolate),
       isolate_(isolate) {
-  ThreadInit();
+  InitThread();
 }
 
 Debug::~Debug() { DCHECK_NULL(debug_delegate_); }
@@ -335,7 +335,7 @@ void DebugFeatureTracker::Track(DebugFeatureTracker::Feature feature) {
 
 
 // Threading support.
-void Debug::ThreadInit() {
+void Debug::InitThread() {
   thread_local_.break_count_ = 0;
   thread_local_.break_id_ = 0;
   thread_local_.break_frame_id_ = StackFrame::NO_ID;
@@ -357,19 +357,26 @@ void Debug::ThreadInit() {
 
 
 char* Debug::ArchiveDebug(char* storage) {
-  // Simply reset state. Don't archive anything.
-  ThreadInit();
+  MemCopy(storage, reinterpret_cast<char*>(&thread_local_),
+          ArchiveSpacePerThread());
   return storage + ArchiveSpacePerThread();
 }
-
 
 char* Debug::RestoreDebug(char* storage) {
-  // Simply reset state. Don't restore anything.
-  ThreadInit();
+  MemCopy(reinterpret_cast<char*>(&thread_local_), storage,
+          ArchiveSpacePerThread());
+
+  // Clear any one-shot breakpoints that may have been set by the other
+  // thread, and reapply breakpoints for this thread.
+  ClearOneShot();
+
+  // Reset the previous step action for this thread.
+  PrepareStep(thread_local_.last_step_action_);
+
   return storage + ArchiveSpacePerThread();
 }
 
-int Debug::ArchiveSpacePerThread() { return 0; }
+int Debug::ArchiveSpacePerThread() { return sizeof(ThreadLocal); }
 
 void Debug::Iterate(RootVisitor* v) {
   v->VisitRootPointer(Root::kDebug, nullptr, &thread_local_.return_value_);
