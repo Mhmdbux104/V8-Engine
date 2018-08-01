@@ -131,8 +131,8 @@ JSRelativeTimeFormat::InitializeRelativeTimeFormat(
   icu::Locale icu_locale(locale_name.get());
   UErrorCode status = U_ZERO_ERROR;
 
-  // 25. Let relativeTimeFormat.[[NumberFormat]] be
-  //     ? Construct(%NumberFormat%, « nfLocale, nfOptions »).
+  // 22. Let relativeTimeFormat.[[NumberFormat]] be
+  //     ? Construct(%NumberFormat%, « nfLocale »).
   icu::NumberFormat* number_format =
       icu::NumberFormat::createInstance(icu_locale, UNUM_DECIMAL, status);
   if (U_FAILURE(status)) {
@@ -140,14 +140,6 @@ JSRelativeTimeFormat::InitializeRelativeTimeFormat(
     FATAL("Failed to create ICU number format, are ICU data files missing?");
   }
   CHECK_NOT_NULL(number_format);
-
-  // 23. Perform ! CreateDataPropertyOrThrow(nfOptions, "useGrouping", false).
-  number_format->setGroupingUsed(false);
-
-  // 24. Perform ! CreateDataPropertyOrThrow(nfOptions,
-  //                                         "minimumIntegerDigits", 2).
-  // Ref: https://github.com/tc39/proposal-intl-relative-time/issues/80
-  number_format->setMinimumIntegerDigits(2);
 
   // Change UDISPCTX_CAPITALIZATION_NONE to other values if
   // ECMA402 later include option to change capitalization.
@@ -168,9 +160,9 @@ JSRelativeTimeFormat::InitializeRelativeTimeFormat(
       Managed<icu::RelativeDateTimeFormatter>::FromRawPtr(isolate, 0,
                                                           icu_formatter);
 
-  // 30. Set relativeTimeFormat.[[InitializedRelativeTimeFormat]] to true.
+  // 27. Set relativeTimeFormat.[[InitializedRelativeTimeFormat]] to true.
   relative_time_format_holder->set_formatter(*managed_formatter);
-  // 31. Return relativeTimeFormat.
+  // 28. Return relativeTimeFormat.
   return relative_time_format_holder;
 }
 
