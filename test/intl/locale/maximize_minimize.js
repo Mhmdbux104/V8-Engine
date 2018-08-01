@@ -136,3 +136,118 @@ var complexLocales = [
 for (var i = 0; i < complexLocales.length; i++) {
   assertReduceRoundTrip(new Intl.Locale(complexLocales[i]));
 }
+
+assertEquals("en-Latn-GB-oxendict", new Intl.Locale("en-GB-oed").maximize().toString());
+assertEquals("ami", new Intl.Locale("i-ami").maximize().toString());
+assertEquals("bnn", new Intl.Locale("i-bnn").maximize().toString());
+assertEquals("hak-Hans-CN", new Intl.Locale("i-hak").maximize().toString());
+assertEquals("tlh", new Intl.Locale("i-klingon").maximize().toString());
+assertEquals("lb-Latn-LU", new Intl.Locale("i-lux").maximize().toString());
+assertEquals("nv-Latn-US", new Intl.Locale("i-navajo").maximize().toString());
+assertEquals("pwn", new Intl.Locale("i-pwn").maximize().toString());
+assertEquals("tao", new Intl.Locale("i-tao").maximize().toString());
+assertEquals("tay", new Intl.Locale("i-tay").maximize().toString());
+assertEquals("tsu", new Intl.Locale("i-tsu").maximize().toString());
+assertEquals("sfb", new Intl.Locale("sgn-BE-FR").maximize().toString());
+assertEquals("vgt", new Intl.Locale("sgn-BE-NL").maximize().toString());
+assertEquals("sgg", new Intl.Locale("sgn-CH-DE").maximize().toString());
+assertEquals("jbo-Latn-001", new Intl.Locale("art-lojban").maximize().toString());
+assertEquals("x-gaulish", new Intl.Locale("cel-gaulish").maximize().toString());
+assertEquals("nb-Latn-NO", new Intl.Locale("no-bok").maximize().toString());
+assertEquals("no-Nynl-NO", new Intl.Locale("no-nynl").maximize().toString());
+assertEquals("zh-Hans-CN-guoyn", new Intl.Locale("zh-guoyn").maximize().toString());
+assertEquals("hak-Hans-CN", new Intl.Locale("zh-hakka").maximize().toString());
+assertEquals("nan-Hans", new Intl.Locale("zh-min").maximize().toString());
+assertEquals("nan-Hans-CN", new Intl.Locale("zh-min-nan").maximize().toString());
+assertEquals("hsn-Hans-CN", new Intl.Locale("zh-xiang").maximize().toString());
+
+assertEquals("zh-Hant-TW", new Intl.Locale("zh-Hant").maximize().toString());
+assertEquals("zh-Hans-CN", new Intl.Locale("zh-Hans").maximize().toString());
+assertEquals("sr-Cyrl-RS", new Intl.Locale("sr-Cyrl").maximize().toString());
+assertEquals("sr-Latn-RS", new Intl.Locale("sr-Latn").maximize().toString());
+assertEquals("zh-Hans-CN", new Intl.Locale("zh-Hans").maximize().toString());
+assertEquals("cmn-Hans-CN", new Intl.Locale("zh-cmn-Hans-CN").maximize().toString());
+assertEquals("cmn-Hans-CN", new Intl.Locale("cmn-Hans-CN").maximize().toString());
+assertEquals("yue-Hant-HK", new Intl.Locale("zh-yue-HK").maximize().toString());
+assertEquals("yue-Hant-HK", new Intl.Locale("yue-HK").maximize().toString());
+assertEquals("zh-Hans-CN", new Intl.Locale("zh-Hans-CN").maximize().toString());
+assertEquals("sr-Lant-RS", new Intl.Locale("sr-Lant-RS").maximize().toString());
+assertEquals("sl-Latn-SI-rozaj", new Intl.Locale("sl-rozaj").maximize().toString());
+assertEquals("sl-Latn-SI-rozaj-biske", new Intl.Locale("sl-rozaj-biske").maximize().toString());
+assertEquals("sl-Latn-SI-nedis", new Intl.Locale("sl-nedis").maximize().toString());
+assertEquals("de-Latn-CH-1901", new Intl.Locale("de-CH-1901").maximize().toString());
+assertEquals("sl-Latn-IT-nedis", new Intl.Locale("sl-It-nedis").maximize().toString());
+assertEquals("hy-Latn-IT-arevela", new Intl.Locale("hy-Latn-IT-arevela").maximize().toString());
+assertEquals("de-Latn-DE", new Intl.Locale("de-DE").maximize().toString());
+assertEquals("en-Latn-US", new Intl.Locale("en-US").maximize().toString());
+assertEquals("es-Latn-419", new Intl.Locale("es-419").maximize().toString());
+// How come it is not de-Latn-CH ?
+assertEquals("de-Latn", new Intl.Locale("de-CH-x-phonebk").maximize().toString());
+assertEquals("az-Arab", new Intl.Locale("az-Arab-x-AZE-derbend").maximize().toString());
+//assertEquals("", new Intl.Locale("x-whatever").maximize().toString());
+assertEquals("qaa", new Intl.Locale("qaa-Qaaa-x-southern").maximize().toString());
+assertEquals("de-Qaaa-DE", new Intl.Locale("de-Qaaa").maximize().toString());
+assertEquals("sr-Latn-QM", new Intl.Locale("sr-Latn-QM").maximize().toString());
+assertEquals("sr-Latn-RS", new Intl.Locale("sr-Latn-RS").maximize().toString());
+assertEquals("en-Latn", new Intl.Locale("en-US-u-islamcal").maximize().toString());
+// How come it is not zh-Hans-CN
+assertEquals("zh-Hans", new Intl.Locale("zh-CN-a-myext-x-private").maximize().toString());
+assertEquals("en-Latn", new Intl.Locale("en-a-myext-b-another").maximize().toString());
+
+assertEquals("en-GB-oxendict", new Intl.Locale("en-GB-oed").minimize().toString());
+assertEquals("ami", new Intl.Locale("i-ami").minimize().toString());
+assertEquals("bnn", new Intl.Locale("i-bnn").minimize().toString());
+assertEquals("hak", new Intl.Locale("i-hak").minimize().toString());
+assertEquals("tlh", new Intl.Locale("i-klingon").minimize().toString());
+assertEquals("lb", new Intl.Locale("i-lux").minimize().toString());
+assertEquals("nv", new Intl.Locale("i-navajo").minimize().toString());
+assertEquals("pwn", new Intl.Locale("i-pwn").minimize().toString());
+assertEquals("tao", new Intl.Locale("i-tao").minimize().toString());
+assertEquals("tay", new Intl.Locale("i-tay").minimize().toString());
+assertEquals("tsu", new Intl.Locale("i-tsu").minimize().toString());
+assertEquals("sfb", new Intl.Locale("sgn-BE-FR").minimize().toString());
+assertEquals("vgt", new Intl.Locale("sgn-BE-NL").minimize().toString());
+assertEquals("sgg", new Intl.Locale("sgn-CH-DE").minimize().toString());
+assertEquals("jbo", new Intl.Locale("art-lojban").minimize().toString());
+assertEquals("x-gaulish", new Intl.Locale("cel-gaulish").minimize().toString());
+assertEquals("nb", new Intl.Locale("no-bok").minimize().toString());
+assertEquals("no-Nynl", new Intl.Locale("no-nynl").minimize().toString());
+assertEquals("zh", new Intl.Locale("zh-guoyn").minimize().toString());
+assertEquals("hak", new Intl.Locale("zh-hakka").minimize().toString());
+assertEquals("nan", new Intl.Locale("zh-min-nan").minimize().toString());
+assertEquals("hsn", new Intl.Locale("zh-xiang").minimize().toString());
+
+assertEquals("zh-Hant", new Intl.Locale("zh-Hant").minimize().toString());
+assertEquals("zh", new Intl.Locale("zh-Hans").minimize().toString());
+assertEquals("sr", new Intl.Locale("sr-Cyrl").minimize().toString());
+assertEquals("sr-Latn", new Intl.Locale("sr-Latn").minimize().toString());
+assertEquals("zh", new Intl.Locale("zh-Hans").minimize().toString());
+assertEquals("cmn", new Intl.Locale("zh-cmn-Hans-CN").minimize().toString());
+assertEquals("cmn", new Intl.Locale("cmn-Hans-CN").minimize().toString());
+assertEquals("yue", new Intl.Locale("zh-yue-HK").minimize().toString());
+assertEquals("yue", new Intl.Locale("yue-HK").minimize().toString());
+assertEquals("zh", new Intl.Locale("zh-Hans-CN").minimize().toString());
+assertEquals("sr-Lant", new Intl.Locale("sr-Lant-RS").minimize().toString());
+assertEquals("sl", new Intl.Locale("sl-rozaj").minimize().toString());
+assertEquals("sl", new Intl.Locale("sl-rozaj-biske").minimize().toString());
+assertEquals("sl", new Intl.Locale("sl-nedis").minimize().toString());
+assertEquals("de-CH-1901", new Intl.Locale("de-CH-1901").minimize().toString());
+assertEquals("sl-IT-nedis", new Intl.Locale("sl-It-nedis").minimize().toString());
+assertEquals("hy-Latn-IT-arevela", new Intl.Locale("hy-Latn-IT-arevela").minimize().toString());
+assertEquals("de", new Intl.Locale("de-DE").minimize().toString());
+assertEquals("en", new Intl.Locale("en-US").minimize().toString());
+assertEquals("es-419", new Intl.Locale("es-419").minimize().toString());
+assertEquals("de", new Intl.Locale("de-CH-x-phonebk").minimize().toString());
+assertEquals("az", new Intl.Locale("az-Arab-x-AZE-derbend").minimize().toString());
+assertEquals("de-Qaaa", new Intl.Locale("de-Qaaa").minimize().toString());
+assertEquals("sr-Latn-QM", new Intl.Locale("sr-Latn-QM").minimize().toString());
+assertEquals("sr-Latn", new Intl.Locale("sr-Latn-RS").minimize().toString());
+
+// some problem cases.
+// nan-x-zh-min
+// assertEquals("nan", new Intl.Locale("zh-min").minimize().toString());
+//assertEquals("qaa", new Intl.Locale("qaa-Qaaa-x-southern").minimize().toString());
+//assertEquals( new Intl.Locale("qaa-Qaaa-x-southern").toString());
+//assertEquals("en-Latn", new Intl.Locale("en-US-u-islamcal").minimize().toString());
+//assertEquals("zh-Hans", new Intl.Locale("zh-CN-a-myext-x-private").minimize().toString());
+//assertEquals("en-Latn", new Intl.Locale("en-a-myext-b-another").minimize().toString());
