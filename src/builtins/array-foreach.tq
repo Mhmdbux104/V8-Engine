@@ -8,7 +8,8 @@ module array {
       thisArg: Object, initial_k: Smi): Object {
     // 5. Let k be 0.
     // 6. Repeat, while k < len
-    for (let k: Smi = initial_k; k < len; k = k + 1) {
+    for (let k: Number = initial_k; k < len;
+         k = GetNextInterestingIndex(context, o, len, k)) {
       // 6a. Let Pk be ! ToString(k).
       let pK: String = ToString_Inline(context, k);
 
