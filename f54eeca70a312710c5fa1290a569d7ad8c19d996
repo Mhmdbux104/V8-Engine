@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d56ca2cc_b3f81fff",
+        "filename": "src/heap/heap-controller.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-08-01T14:32:27Z",
+      "side": 1,
+      "message": "Because tests call private methods (GrowingFactor and MaxGrowingFactor), if I drop this, it will fail to build.",
+      "parentUuid": "52b0a482_fb8c9cf0",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "f54eeca70a312710c5fa1290a569d7ad8c19d996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce3ea97a_627165a7",
         "filename": "test/unittests/heap/heap-controller-unittest.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "f54eeca70a312710c5fa1290a569d7ad8c19d996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "976a7fb6_dcb2496f",
+        "filename": "test/unittests/heap/heap-controller-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-08-01T14:32:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce3ea97a_627165a7",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "f54eeca70a312710c5fa1290a569d7ad8c19d996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3f942f26_7c5fd82c",
+        "filename": "test/unittests/heap/heap-controller-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-08-01T14:32:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "913dbab9_8053b94e",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 37,
+        "endChar": 15
+      },
+      "revId": "f54eeca70a312710c5fa1290a569d7ad8c19d996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3e1f946_b1098e51",
         "filename": "test/unittests/heap/heap-controller-unittest.cc",
         "patchSetId": 7
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "d5503282_2b2c833a",
+        "filename": "test/unittests/heap/heap-controller-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-08-01T14:32:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3e1f946_b1098e51",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "f54eeca70a312710c5fa1290a569d7ad8c19d996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c3b268f_2b26c765",
         "filename": "test/unittests/heap/heap-controller-unittest.cc",
         "patchSetId": 7
@@ -114,6 +210,30 @@
       "revId": "f54eeca70a312710c5fa1290a569d7ad8c19d996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e786425_82b8a8fb",
+        "filename": "test/unittests/heap/heap-controller-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-08-01T14:32:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c3b268f_2b26c765",
+      "range": {
+        "startLine": 41,
+        "startChar": 22,
+        "endLine": 41,
+        "endChar": 43
+      },
+      "revId": "f54eeca70a312710c5fa1290a569d7ad8c19d996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
