@@ -313,6 +313,13 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
     return UncheckedCast<JSArray>(heap_object);
   }
 
+  TNode<JSObject> TaggedToJSObject(TNode<Object> value, Label* fail) {
+    GotoIf(TaggedIsSmi(value), fail);
+    TNode<HeapObject> heap_object = CAST(value);
+    GotoIfNot(IsJSObject(heap_object), fail);
+    return UncheckedCast<JSObject>(heap_object);
+  }
+
   TNode<JSArray> TaggedToFastJSArray(TNode<Context> context,
                                      TNode<Object> value, Label* fail) {
     GotoIf(TaggedIsSmi(value), fail);
@@ -1796,6 +1803,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
     return Word32Equal(a, b);
   }
   bool ElementsKindEqual(ElementsKind a, ElementsKind b) { return a == b; }
+  TNode<BoolT> ElementsKindNotEqual(TNode<Int32T> a, TNode<Int32T> b) {
+    return Word32NotEqual(a, b);
+  }
+  bool ElementsKindNotEqual(ElementsKind a, ElementsKind b) { return a != b; }
   Node* IsFastElementsKind(Node* elements_kind);
   bool IsFastElementsKind(ElementsKind kind) {
     return v8::internal::IsFastElementsKind(kind);
