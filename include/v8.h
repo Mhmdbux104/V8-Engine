@@ -8610,6 +8610,11 @@ class V8_EXPORT V8 {
    */
   static bool EnableWebAssemblyTrapHandler(bool use_v8_signal_handler);
 
+  /**
+  * Activate threads in WebAssembly for a given isolate.
+  */
+  static bool EnableWebAssemblyThreads(Isolate* isolate);
+
  private:
   V8();
 

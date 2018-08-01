@@ -28114,6 +28114,14 @@ TEST(PersistentValueMap) {
   map.Set("key", value);
 }
 
+TEST(WasmEnableThreads) {
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  v8::V8::EnableWebAssemblyThreads();
+  CHECK(i_isolate->enable_wasm_threads());
+}
+
 TEST(WasmStreamingAbort) {
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();

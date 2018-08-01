@@ -6217,6 +6217,10 @@ bool V8::EnableWebAssemblyTrapHandler(bool use_v8_signal_handler) {
   return v8::internal::trap_handler::EnableTrapHandler(use_v8_signal_handler);
 }
 
+void V8::EnableWebAssemblyThreads(v8::Isolate* isolate) {
+  reinterpret_cast<i::Isolate*>(isolate)->set_enable_wasm_threads(true);
+}
+
 void v8::V8::SetEntropySource(EntropySource entropy_source) {
   base::RandomNumberGenerator::SetEntropySource(entropy_source);
 }
