@@ -52,6 +52,24 @@
       "revId": "3b4825a35e9fb53b038e640d0fb6bfcbc135856c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6b7588c_eb59ab31",
+        "filename": "src/v8memory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-01T09:46:18Z",
+      "side": 1,
+      "message": "Ok, I removed the deprecation from this CL and will upload another CL to move the memory-related functions here.",
+      "parentUuid": "61d526db_be38543d",
+      "revId": "3b4825a35e9fb53b038e640d0fb6bfcbc135856c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
