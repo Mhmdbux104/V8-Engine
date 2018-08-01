@@ -10,8 +10,8 @@
 
 #include "include/v8.h"
 #include "include/v8config.h"
-#include "src/assert-scope.h"
-#include "src/base/bits.h"
+  #include "src/assert-scope.h"
+#include "src/base/bits.h"// missing space
 #include "src/base/build_config.h"
 #include "src/base/flags.h"
 #include "src/base/logging.h"
@@ -42,6 +42,8 @@
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
+
+// ^^ too many newlines
 //
 // Most object types in the V8 JavaScript are described in this file.
 //
