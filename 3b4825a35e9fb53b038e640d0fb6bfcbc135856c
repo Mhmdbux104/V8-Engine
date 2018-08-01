@@ -16,6 +16,24 @@
       "revId": "3b4825a35e9fb53b038e640d0fb6bfcbc135856c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d18b3f5f_fb751d44",
+        "filename": "src/v8memory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-01T09:36:42Z",
+      "side": 1,
+      "message": "What would be the benefit of doing so?\nYou suggest to make them static methods, right? So it would be \"Memory::ReadUnalignedValue\u003cT\u003e\"?\n\nThis would require a lot of code churn, so we should do it in a separate CL. But I am not sure if it\u0027s worth it.",
+      "parentUuid": "48e903ca_dcfa54ba",
+      "revId": "3b4825a35e9fb53b038e640d0fb6bfcbc135856c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
