@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f563d39_42c8e876",
+        "filename": "test/cctest/wasm/test-wasm-shared-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-01T09:38:26Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be outside of the for loop? So we have {kNumberOfThreads} many threads that run code, and one thread that does the tier up?",
+      "revId": "a88d2a72f8cfd44ca799ff5558dc90580b976b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
