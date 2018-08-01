@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "38055ca5_d0809d50",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-01T10:15:29Z",
+      "side": 1,
+      "message": "nit: IMO {Vector\u003cWasmCode*\u003e} makes it more obvious that this points to an unowned vector than {std::vector\u003cWasmCode*\u003e*}, and it reads nicer :)",
+      "parentUuid": "ee40c7e5_844fa35a",
+      "revId": "b32d33fa3dcd4c318dd458f05dffa0bdced13a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb3adc67_f6a8d087",
         "filename": "src/wasm/wasm-serialization.h",
         "patchSetId": 2

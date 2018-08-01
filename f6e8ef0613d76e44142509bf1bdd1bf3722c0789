@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "901fff6b_b600a450",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-01T10:15:29Z",
+      "side": 1,
+      "message": "nit: we could reserve the needed size to avoid repeated reallocation and over-allocation.",
+      "revId": "f6e8ef0613d76e44142509bf1bdd1bf3722c0789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7099c297_59311a17",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-01T10:15:29Z",
+      "side": 1,
+      "message": "nit: This method should be const ({mutex_} is marked mutable already, so this should work).",
+      "revId": "f6e8ef0613d76e44142509bf1bdd1bf3722c0789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
