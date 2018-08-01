@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e2b323df_6705cacc",
+        "filename": "src/asmjs/asm-parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-08-01T08:03:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "972cac15_c8a70ce5",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 50
+      },
+      "revId": "a7bfcbb90fbfe3b223d7a77d0123d8d67de468f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c0890b1_75cd1504",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-01T07:31:53Z",
       "side": 1,
       "message": "Do I understand correctly: at the moment all streams are CharacterStream\u003cuint16_t\u003e so that\u0027s why these static_casts are correct?",
+      "range": {
+        "startLine": 3443,
+        "startChar": 6,
+        "endLine": 3443,
+        "endChar": 45
+      },
+      "revId": "a7bfcbb90fbfe3b223d7a77d0123d8d67de468f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81e59b97_2315ce6e",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3443,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-08-01T08:03:37Z",
+      "side": 1,
+      "message": "Indeed. This will become static_cast\u003cCharacterStream\u003cChar\u003e*\u003e(...) once the parser is templatized.",
+      "parentUuid": "1c0890b1_75cd1504",
       "range": {
         "startLine": 3443,
         "startChar": 6,
