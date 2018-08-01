@@ -1424,6 +1424,9 @@ class Isolate : private HiddenFactory {
   void set_allow_atomics_wait(bool set) { allow_atomics_wait_ = set; }
   bool allow_atomics_wait() { return allow_atomics_wait_; }
 
+  void set_enable_wasm_threads(bool set) { enable_wasm_threads_ = set; }
+  bool enable_wasm_threads() { return enable_wasm_threads_; }
+
   // Register a finalizer to be called at isolate teardown.
   void RegisterManagedPtrDestructor(ManagedPtrDestructor* finalizer);
 
@@ -1752,6 +1755,8 @@ class Isolate : private HiddenFactory {
       abort_on_uncaught_exception_callback_;
 
   bool allow_atomics_wait_;
+
+  bool enable_wasm_threads_ = false;
 
   ManagedPtrDestructor* managed_ptr_destructors_head_ = nullptr;
 
