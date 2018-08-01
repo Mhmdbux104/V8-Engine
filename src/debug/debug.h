@@ -315,6 +315,7 @@ class Debug {
   static int ArchiveSpacePerThread();
   void FreeThreadResources() { }
   void Iterate(RootVisitor* v);
+  void InitThread(const ExecutionAccess& lock);
 
   bool CheckExecutionState() { return is_active() && break_id() != 0; }
 
@@ -447,8 +448,6 @@ class Debug {
   inline void AssertDebugContext() {
     DCHECK(in_debug_scope());
   }
-
-  void ThreadInit();
 
   void PrintBreakLocation();
 
