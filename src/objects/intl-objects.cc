@@ -1045,6 +1045,60 @@ void V8BreakIterator::DeleteBreakIterator(
   GlobalHandles::Destroy(reinterpret_cast<Object**>(data.GetParameter()));
 }
 
+namespace {
+
+MaybeHandle<JSObject> InnerAddElement(Isolate* isolate, Handle<JSArray> array,
+                                      int index,
+                                      Handle<String> field_type_string,
+                                      const icu::UnicodeString& formatted,
+                                      int32_t begin, int32_t end) {
+  Factory* factory = isolate->factory();
+  Handle<JSObject> element = factory->NewJSObject(isolate->object_function());
+  Handle<String> value;
+  JSObject::AddProperty(isolate, element, factory->type_string(),
+                        field_type_string, NONE);
+
+  icu::UnicodeString field(formatted.tempSubStringBetween(begin, end));
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, value,
+      factory->NewStringFromTwoByte(Vector<const uint16_t>(
+          reinterpret_cast<const uint16_t*>(field.getBuffer()),
+          field.length())),
+      JSObject);
+
+  JSObject::AddProperty(isolate, element, factory->value_string(), value, NONE);
+  JSObject::AddDataElement(array, index, element, NONE);
+  return element;
+}
+
+}  // namespace
+
+Maybe<bool> Intl::AddElement(Isolate* isolate, Handle<JSArray> array, int index,
+                             Handle<String> field_type_string,
+                             const icu::UnicodeString& formatted, int32_t begin,
+                             int32_t end) {
+  RETURN_ON_EXCEPTION_VALUE(
+      isolate,
+      InnerAddElement(isolate, array, index, field_type_string, formatted,
+                      begin, end),
+      Nothing<bool>());
+  return Just(true);
+}
+
+Maybe<bool> Intl::AddElement(Isolate* isolate, Handle<JSArray> array, int index,
+                             Handle<String> field_type_string,
+                             const icu::UnicodeString& formatted, int32_t begin,
+                             int32_t end, Handle<String> name,
+                             Handle<String> value) {
+  Handle<JSObject> element;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, element,
+      InnerAddElement(isolate, array, index, field_type_string, formatted,
+                      begin, end),
+      Nothing<bool>());
+  JSObject::AddProperty(isolate, element, name, value, NONE);
+  return Just(true);
+}
 // Build the shortened locale; eg, convert xx_Yyyy_ZZ  to xx_ZZ.
 bool Intl::RemoveLocaleScriptTag(const std::string& icu_locale,
                                  std::string* locale_less_script) {

@@ -6,8 +6,13 @@
 #error Internationalization is expected to be enabled.
 #endif  // V8_INTL_SUPPORT
 
+#include "src/builtins/builtins-iterator-gen.h"
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/code-stub-assembler.h"
+#include "src/objects-inl.h"
+#include "src/objects.h"
+#include "src/objects/js-list-format-inl.h"
+#include "src/objects/js-list-format.h"
 
 namespace v8 {
 namespace internal {
@@ -16,6 +21,8 @@ class IntlBuiltinsAssembler : public CodeStubAssembler {
  public:
   explicit IntlBuiltinsAssembler(compiler::CodeAssemblerState* state)
       : CodeStubAssembler(state) {}
+
+  Node* EmptyJSArray(TNode<Context> context);
 };
 
 TF_BUILTIN(StringToLowerCaseIntl, IntlBuiltinsAssembler) {
@@ -127,6 +134,92 @@ TF_BUILTIN(StringPrototypeToLowerCaseIntl, IntlBuiltinsAssembler) {
       ToThisString(context, maybe_string, "String.prototype.toLowerCase");
 
   Return(CallBuiltin(Builtins::kStringToLowerCaseIntl, context, string));
+}
+
+TF_BUILTIN(ListFormatPrototypeFormat, IntlBuiltinsAssembler) {
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<Int32T> argc =
+      UncheckedCast<Int32T>(Parameter(Descriptor::kJSActualArgumentsCount));
+  CodeStubArguments args(this, ChangeInt32ToIntPtr(argc));
+
+  // Label has_list(this);
+  // 1. Let lf be this value.
+  // 2. If Type(lf) is not Object, throw a TypeError exception.
+  TNode<JSListFormat> list_format = CAST(args.GetReceiver());
+
+  // 3. If lf does not have an [[InitializedListFormat]] internal slot, throw a
+  // TypeError exception.
+  const char* const kMethodName = "Intl.ListFormat.prototype.format";
+  ThrowIfNotInstanceType(context, list_format, JS_INTL_LIST_FORMAT_TYPE,
+                         kMethodName);
+
+  // 4. If list is not provided or is undefined, then
+  TNode<Object> list = args.GetOptionalArgumentValue(0);
+  Label has_list(this);
+  {
+    GotoIfNot(IsNullOrUndefined(list), &has_list);
+    // a. Return an empty String.
+    Return(EmptyStringConstant());
+  }
+  BIND(&has_list);
+  {
+    // 5. Let x be ? IterableToList(list).
+    IteratorBuiltinsAssembler iterator_assembler(state());
+    TNode<JSArray> x = iterator_assembler.IterableToList(context, list);
+
+    // 6. Return ? FormatList(lf, x).
+    Node* const result =
+        CallRuntime(Runtime::kFormatList, context, list_format, x);
+    Return(result);
+  }
+}
+
+Node* IntlBuiltinsAssembler::EmptyJSArray(TNode<Context> context) {
+  Node* array = AllocateUninitializedJSArrayWithoutElements(
+      LoadJSArrayElementsMap(PACKED_ELEMENTS, LoadNativeContext(context)),
+      SmiConstant(0), nullptr);
+  StoreObjectFieldNoWriteBarrier(array, JSArray::kElementsOffset,
+                                 EmptyFixedArrayConstant());
+  return array;
+}
+
+TF_BUILTIN(ListFormatPrototypeFormatToParts, IntlBuiltinsAssembler) {
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<Int32T> argc =
+      UncheckedCast<Int32T>(Parameter(Descriptor::kJSActualArgumentsCount));
+  CodeStubArguments args(this, ChangeInt32ToIntPtr(argc));
+
+  // Label has_list(this);
+  // 1. Let lf be this value.
+  // 2. If Type(lf) is not Object, throw a TypeError exception.
+  TNode<JSListFormat> list_format = CAST(args.GetReceiver());
+
+  // 3. If lf does not have an [[InitializedListFormat]] internal slot, throw a
+  // TypeError exception.
+  const char* const kMethodName = "Intl.ListFormat.prototype.formatToParts";
+  ThrowIfNotInstanceType(context, list_format, JS_INTL_LIST_FORMAT_TYPE,
+                         kMethodName);
+
+  // 4. If list is not provided or is undefined, then
+  TNode<Object> list = args.GetOptionalArgumentValue(0);
+  Label has_list(this);
+  {
+    GotoIfNot(IsNullOrUndefined(list), &has_list);
+
+    // a. Return an empty JSArray.
+    Return(EmptyJSArray(context));
+  }
+  BIND(&has_list);
+  {
+    // 5. Let x be ? IterableToList(list).
+    IteratorBuiltinsAssembler iterator_assembler(state());
+    TNode<JSArray> x = iterator_assembler.IterableToList(context, list);
+
+    // 6. Return ? FormatListToParts(lf, x).
+    Node* const result =
+        CallRuntime(Runtime::kFormatListToParts, context, list_format, x);
+    Return(result);
+  }
 }
 
 }  // namespace internal
