@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "8fd73c50_867fd918",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-01T11:03:58Z",
+      "side": 1,
+      "message": "Done. But had to use {Vector\u003cWasmCode* const\u003e} for const-correctness.",
+      "parentUuid": "38055ca5_d0809d50",
+      "revId": "b32d33fa3dcd4c318dd458f05dffa0bdced13a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb3adc67_f6a8d087",
         "filename": "src/wasm/wasm-serialization.h",
         "patchSetId": 2
