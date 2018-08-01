@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d13fe5a_e4b2c637",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T06:40:58Z",
+      "side": 1,
+      "message": "Suggestion: a small helper method (it could even be in the platform-independent assembler.cc or turbo-assembler.cc) to avoid code duplication here and above, and gate everything behind\n\n if (FLAG_code_comments)\n\nWe don\u0027t want to format the strings at runtime in release builds :)",
+      "revId": "28a70acb2143b755395c27e3f0ee6e66f5b565fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c50a5080_20589b02",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 15022,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T06:40:58Z",
+      "side": 1,
+      "message": "I love the idea of printing the trampoline as well as the embedded code, but let\u0027s split this off into another CL and think about how to do it exactly?\n\nMy thoughts so far:\n* Some information is associated with embedded code (safepoint table, handler table), some with the trampoline (RelocInfo). We should reflect that when printing.\n* It doesn\u0027t make sense to print both body \u0026 instruction size for off-heap code, it only has instruction size.\n* While we\u0027re here, we could improve the way we print both for normal code objects. Currently it\u0027s really confusing (we print InstructionSize as body size, and later \u0027Instructions (size \u003d\u0027 is the *adjusted* instruction size minus metadata.",
+      "revId": "28a70acb2143b755395c27e3f0ee6e66f5b565fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cffc056_0427c591",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 15043,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T06:40:58Z",
+      "side": 1,
+      "message": "Maybe: (embedded)? Since we\u0027re printing both the trampoline \u0026 real code.",
+      "revId": "28a70acb2143b755395c27e3f0ee6e66f5b565fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "315c7946_5467d0b8",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 15160,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T06:40:58Z",
+      "side": 1,
+      "message": "The RelocInfo is associated with the trampoline, not the embedded code, if possible we should print them together. That will fix what I attempted to do in https://crrev.com/c/1146643 properly.",
+      "revId": "28a70acb2143b755395c27e3f0ee6e66f5b565fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0c126bb_791fb1f9",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T06:40:58Z",
+      "side": 1,
+      "message": "Leftover printf\u0027s from debugging?",
+      "revId": "28a70acb2143b755395c27e3f0ee6e66f5b565fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3a3c75d_183352fb",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T06:40:58Z",
+      "side": 1,
+      "message": "We could also check the return value and ensure it\u0027s as expected. E.g. verify \"abc\".StringIndexOf(\"c\") \u003d\u003d 2. I think that should be fairly easy to do in test-code-stub-assembler.cc.\n\nAnd in another variant, we could generate the call as an inlined trampoline and verify the same.\n\nAlso fine as another CL :)",
+      "revId": "28a70acb2143b755395c27e3f0ee6e66f5b565fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
