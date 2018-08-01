@@ -70,6 +70,24 @@
       "revId": "7a6b0b8c637fa8b7fcb41fa92891c1512bba5f92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef0e5dbf_5b1375c9",
+        "filename": "test/mjsunit/es6/promise-all.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-01T08:44:45Z",
+      "side": 1,
+      "message": "Okay, I will land the CL as is. This will fix the problem at hand for now. Doing the change in testcfg.py can be done in a separate CL.",
+      "parentUuid": "2785aaff_e9f203f3",
+      "revId": "7a6b0b8c637fa8b7fcb41fa92891c1512bba5f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
