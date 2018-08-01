@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ef2f93f_b8598d5c",
+        "filename": "src/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-01T13:57:39Z",
+      "side": 1,
+      "message": "Oh interesting, I didn\u0027t know that the STATIC_ASSERT macro is deprecated.",
+      "revId": "236ffa32f25ef2e4659b29521d5b7c77a27d3a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
