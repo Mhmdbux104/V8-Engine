@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e11d43e0_aa9544e2",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-02T10:38:43Z",
+      "side": 1,
+      "message": "Can you change this to return a std::map instead of a JSObject? Then in the Runtime function, we can create the JSObject using this std::map. So that when we do that porting the we can just remove the runtime function and keep everything here in C++ land and just re-use it directly.",
+      "range": {
+        "startLine": 1809,
+        "startChar": 0,
+        "endLine": 1809,
+        "endChar": 21
+      },
+      "revId": "24c20196d030362720b2c79b7b3f2a18b3da2faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
