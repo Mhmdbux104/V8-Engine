@@ -979,6 +979,12 @@ class Space : public Malloced {
     return external_backing_store_bytes_[type];
   }
 
+  virtual size_t TotalExternalBackingStoreBytes() const {
+    return external_backing_store_bytes_
+               [ExternalBackingStoreType::kArrayBuffer] +
+           external_backing_store_bytes_
+               [ExternalBackingStoreType::kExternalString];
+  }
   // Approximate amount of physical memory committed for this space.
   virtual size_t CommittedPhysicalMemory() = 0;
 
@@ -1011,11 +1017,17 @@ class Space : public Malloced {
   void IncrementExternalBackingStoreBytes(ExternalBackingStoreType type,
                                           size_t amount) {
     external_backing_store_bytes_[type] += amount;
+    if (amount > 0) {
+      heap()->UpdateExternalBackingStoreBytes(static_cast<int64_t>(amount));
+    }
   }
   void DecrementExternalBackingStoreBytes(ExternalBackingStoreType type,
                                           size_t amount) {
     DCHECK_GE(external_backing_store_bytes_[type], amount);
     external_backing_store_bytes_[type] -= amount;
+    if (amount > 0) {
+      heap()->UpdateExternalBackingStoreBytes(-static_cast<int64_t>(amount));
+    }
   }
 
   V8_EXPORT_PRIVATE void* GetRandomMmapAddr();
