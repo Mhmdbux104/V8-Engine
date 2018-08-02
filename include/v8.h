@@ -8387,6 +8387,11 @@ class V8_EXPORT Isolate {
    */
   void SetAllowAtomicsWait(bool allow);
 
+  /**
+   * Activate threads in WebAssembly.
+   */
+  void EnableWebAssemblyThreads();
+
   Isolate() = delete;
   ~Isolate() = delete;
   Isolate(const Isolate&) = delete;

@@ -9196,6 +9196,11 @@ void Isolate::SetAllowAtomicsWait(bool allow) {
   isolate->set_allow_atomics_wait(allow);
 }
 
+void Isolate::EnableWebAssemblyThreads() {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  isolate->set_enable_wasm_threads(true);
+}
+
 MicrotasksScope::MicrotasksScope(Isolate* isolate, MicrotasksScope::Type type)
     : isolate_(reinterpret_cast<i::Isolate*>(isolate)),
       run_(type == MicrotasksScope::kRunMicrotasks) {
