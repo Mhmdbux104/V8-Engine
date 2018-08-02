@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2534ec4_ef6778c2",
+        "filename": "src/turbo-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-02T14:08:50Z",
+      "side": 1,
+      "message": "Not too important, but we know the exact size we need beforehand: it\u0027s\n\n strlen(\"-- Inlined ...\") + strlen(Builtins::name(builtin_index)) + 1",
+      "revId": "318b1b80fffbcede6f65e05b2c8db667e5eb5321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
