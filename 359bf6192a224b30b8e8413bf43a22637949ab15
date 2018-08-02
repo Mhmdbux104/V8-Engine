@@ -71,6 +71,23 @@
     },
     {
       "key": {
+        "uuid": "351327e8_c020a17c",
+        "filename": "test/message/fail/non-alphanum.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "I think this should still be \"native\" here, not sure why this changed.\nAt least for me, I would probably start looking in the wrong place when debugging,",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e8d36e00_e7c5ff6a",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 1
@@ -140,6 +157,24 @@
     },
     {
       "key": {
+        "uuid": "ded44b68_73a43daf",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "... and if we go with a struct you can probably stick with IntPtrT values for everything where you currently use a Smi.",
+      "parentUuid": "1c13ac51_d5f29e6a",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "72d6a438_bebd654c",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 1
@@ -185,6 +220,23 @@
       "writtenOn": "2018-07-31T09:59:23Z",
       "side": 1,
       "message": "Could you describe the fast-path structure somewhere? Each fast path bails directly to the most generic path if assumptions are violated, right? So it\u0027s something like this:\n\n Generic \u003c- FastPackedSmi\n         \u003c- FastSmiOrObject\n         \u003c- FastDouble\n         \u003c- Dictionary\n (TempArrayElements)",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5bcf565_6c7c4f8d",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "Let\u0027s use HeapObject for elements everywhere and get rid of the casts.",
       "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -304,6 +356,23 @@
       "writtenOn": "2018-07-31T09:59:23Z",
       "side": 1,
       "message": "Perhaps move this up to the other fn typedefs.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0613087f_e4cdc2d6",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "receiver is always a HeapObject (if not a JSReceiver).",
       "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -480,6 +549,23 @@
     },
     {
       "key": {
+        "uuid": "a4d01b5e_5c0e44ed",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "braces.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae667c23_6bde2a6f",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 1
@@ -491,6 +577,23 @@
       "writtenOn": "2018-07-31T09:59:23Z",
       "side": 1,
       "message": "Suggestion: use the setters defined just below.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e8852c3_9dda6858",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "Here and above: you\u0027ll probably get quite a bit of speed-up with little binary size bloat by specialising for packed elements.",
       "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -718,6 +821,23 @@
     },
     {
       "key": {
+        "uuid": "bcf78a3d_7f72cf8d",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "nit: missing verb :)",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d742642_0c4e8129",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 1
@@ -820,6 +940,23 @@
     },
     {
       "key": {
+        "uuid": "9c5a2dde_0967abba",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "please no nested statements on new lines for ifs and if-elses without braces, this makes refactoring code very brittle :).",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "034de426_d8086037",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 1
@@ -905,6 +1042,40 @@
     },
     {
       "key": {
+        "uuid": "b97c316c_ef8f739b",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "nit: braces\nWe should simply disallow this in Torque, there is no justification for having \"just\" indented nested statements anywhere.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51934fd0_70fe8c2d",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "braces.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42dc8f88_ba344254",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 1
@@ -939,6 +1110,57 @@
     },
     {
       "key": {
+        "uuid": "c42e7467_02ac1fe1",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "braces.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f2aaf4b_efb3a9cd",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "braces.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "257143d6_219eecbd",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "braces.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17712efa_ea07bbbc",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 1
@@ -967,6 +1189,23 @@
       "writtenOn": "2018-07-31T09:59:23Z",
       "side": 1,
       "message": "Again, gut feeling: CallCompareFn could load everything it needs from sortState, making call sites much easier to read. It could also load elements, and we wouldn\u0027t need to reload outside. We could also introduce a IsLessThan helper macro to perhaps make all of these similar call sites more readable.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b82bb558_f3d347f1",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "braces.",
       "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -1126,6 +1365,24 @@
     },
     {
       "key": {
+        "uuid": "8e123d4e_f1e26994",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "also braces.",
+      "parentUuid": "d6a9d5e6_d667bbda",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d1875682_a0f79a35",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 1
@@ -1137,6 +1394,57 @@
       "writtenOn": "2018-07-31T09:59:23Z",
       "side": 1,
       "message": "This elements pointer will still be on the stack in case left-trimming happens during the call.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34cf5740_d186404b",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "braces.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "486506b5_9942a2c0",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "braces and:\n  \n  if (length_a \u003e 0 \u0026\u0026 CopyFromTempArray(...)) {\n    goto Bailout;\n  }\n\nunless you want to add an assert(length_b...) here like further below.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "990e5741_9a70d906",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "braces.",
       "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -1211,6 +1519,108 @@
     },
     {
       "key": {
+        "uuid": "416507b4_c7dc9475",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "braces.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f15fb40_f21a41ce",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "braces.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9648bda2_5c396556",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "braces.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc8746d7_d5c979bd",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "braces.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "426fc419_8c1519fc",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "braces.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a77a345_3d4ca99d",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1545,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "braces and collapse tests:\n\n  if (n \u003e 0 \u0026\u0026 GetPending....(...) \u003c ...(...)) {\n    --n;\n  }",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b59e7592_916548f5",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 1
@@ -1239,6 +1649,23 @@
       "writtenOn": "2018-07-31T09:59:23Z",
       "side": 1,
       "message": "SmiMin(remaining, min_run)",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68b8d341_fcb6203d",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T12:21:53Z",
+      "side": 1,
+      "message": "braces.",
       "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
