@@ -769,6 +769,14 @@ TEST(PrototypeUsersCompacted) {
   CHECK_EQ(saved_heap_object, *live_map);
 }
 
+TEST(HelloMips) {
+#if (V8_GNUC_PREREQ(4, 9, 0)) || (defined(__clang__) && __cplusplus > 201300L)
+  CHECK_EQ(0, 1);
+#else
+  CHECK_EQ(0, 2);
+#endif
+}
+
 }  // namespace heap
 }  // namespace internal
 }  // namespace v8
