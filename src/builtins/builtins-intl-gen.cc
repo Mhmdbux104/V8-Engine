@@ -6,8 +6,13 @@
 #error Internationalization is expected to be enabled.
 #endif  // V8_INTL_SUPPORT
 
+#include "src/builtins/builtins-iterator-gen.h"
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/code-stub-assembler.h"
+#include "src/objects-inl.h"
+#include "src/objects.h"
+#include "src/objects/js-list-format-inl.h"
+#include "src/objects/js-list-format.h"
 
 namespace v8 {
 namespace internal {
@@ -16,6 +21,12 @@ class IntlBuiltinsAssembler : public CodeStubAssembler {
  public:
   explicit IntlBuiltinsAssembler(compiler::CodeAssemblerState* state)
       : CodeStubAssembler(state) {}
+
+  void ListFormatCommon(TNode<Context> context, TNode<Int32T> argc,
+                        Runtime::FunctionId format_func_id,
+                        const char* method_name, Node* empty_return);
+
+  Node* AllocateEmptyJSArray(TNode<Context> context);
 };
 
 TF_BUILTIN(StringToLowerCaseIntl, IntlBuiltinsAssembler) {
@@ -127,6 +138,70 @@ TF_BUILTIN(StringPrototypeToLowerCaseIntl, IntlBuiltinsAssembler) {
       ToThisString(context, maybe_string, "String.prototype.toLowerCase");
 
   Return(CallBuiltin(Builtins::kStringToLowerCaseIntl, context, string));
+}
+
+void IntlBuiltinsAssembler::ListFormatCommon(TNode<Context> context,
+                                             TNode<Int32T> argc,
+                                             Runtime::FunctionId format_func_id,
+                                             const char* method_name,
+                                             Node* empty_return) {
+  CodeStubArguments args(this, ChangeInt32ToIntPtr(argc));
+
+  // Label has_list(this);
+  // 1. Let lf be this value.
+  // 2. If Type(lf) is not Object, throw a TypeError exception.
+  TNode<Object> receiver = args.GetReceiver();
+
+  // 3. If lf does not have an [[InitializedListFormat]] internal slot, throw a
+  // TypeError exception.
+  ThrowIfNotInstanceType(context, receiver, JS_INTL_LIST_FORMAT_TYPE,
+                         method_name);
+  TNode<JSListFormat> list_format = CAST(receiver);
+
+  // 4. If list is not provided or is undefined, then
+  TNode<Object> list = args.GetOptionalArgumentValue(0);
+  Label has_list(this);
+  {
+    GotoIfNot(IsUndefined(list), &has_list);
+    // a. Return an empty String.
+    Return(empty_return);
+  }
+  BIND(&has_list);
+  {
+    // 5. Let x be ? IterableToList(list).
+    IteratorBuiltinsAssembler iterator_assembler(state());
+    TNode<JSArray> x = iterator_assembler.IterableToList(context, list);
+
+    // 6. Return ? FormatList(lf, x).
+    Node* const result = CallRuntime(format_func_id, context, list_format, x);
+    Return(result);
+  }
+}
+
+Node* IntlBuiltinsAssembler::AllocateEmptyJSArray(TNode<Context> context) {
+  Node* array = AllocateUninitializedJSArrayWithoutElements(
+      LoadJSArrayElementsMap(PACKED_ELEMENTS, LoadNativeContext(context)),
+      SmiConstant(0), nullptr);
+  StoreObjectFieldNoWriteBarrier(array, JSArray::kElementsOffset,
+                                 EmptyFixedArrayConstant());
+  return array;
+}
+
+TF_BUILTIN(ListFormatPrototypeFormat, IntlBuiltinsAssembler) {
+  ListFormatCommon(
+      CAST(Parameter(Descriptor::kContext)),
+      UncheckedCast<Int32T>(Parameter(Descriptor::kJSActualArgumentsCount)),
+      Runtime::kFormatList, "Intl.ListFormat.prototype.format",
+      EmptyStringConstant());
+}
+
+TF_BUILTIN(ListFormatPrototypeFormatToParts, IntlBuiltinsAssembler) {
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  ListFormatCommon(
+      context,
+      UncheckedCast<Int32T>(Parameter(Descriptor::kJSActualArgumentsCount)),
+      Runtime::kFormatListToParts, "Intl.ListFormat.prototype.formatToParts",
+      AllocateEmptyJSArray(context));
 }
 
 }  // namespace internal
