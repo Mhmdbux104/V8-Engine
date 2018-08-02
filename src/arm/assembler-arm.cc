@@ -1097,6 +1097,9 @@ bool UseMovImmediateLoad(const Operand& x, const Assembler* assembler) {
   if (x.MustOutputRelocInfo(assembler)) {
     // Prefer constant pool if data is likely to be patched.
     return false;
+  } else if (x.IsOffHeapTarget()) {
+    // Use constant pool for off heap targets.
+    return false;
   } else {
     // Otherwise, use immediate load if movw / movt is available.
     return CpuFeatures::IsSupported(ARMv7);
@@ -5102,17 +5105,17 @@ void Assembler::RecordRelocInfo(RelocInfo::Mode rmode, intptr_t data) {
   reloc_info_writer.Write(&rinfo);
 }
 
-void Assembler::ConstantPoolAddEntry(int position, RelocInfo::Mode rmode,
+void Assembler::ConstantPoolAddEntry(int pc, RelocInfo::Mode rmode,
                                      intptr_t value) {
   DCHECK(rmode != RelocInfo::COMMENT && rmode != RelocInfo::CONST_POOL);
   bool sharing_ok =
       RelocInfo::IsNone(rmode) || RelocInfo::IsShareableRelocMode(rmode);
   DCHECK_LT(pending_32_bit_constants_.size(), kMaxNumPending32Constants);
   if (pending_32_bit_constants_.empty()) {
-    first_const_pool_32_use_ = position;
+    first_const_pool_32_use_ = pc;
   }
   ConstantPoolEntry entry(
-      position, value, sharing_ok || (rmode == RelocInfo::CODE_TARGET), rmode);
+      pc, value, sharing_ok || (rmode == RelocInfo::CODE_TARGET), rmode);
 
   bool shared = false;
   if (sharing_ok) {
@@ -5159,12 +5162,12 @@ void Assembler::ConstantPoolAddEntry(int position, RelocInfo::Mode rmode,
   }
 }
 
-void Assembler::ConstantPoolAddEntry(int position, Double value) {
+void Assembler::ConstantPoolAddEntry(int pc, Double value) {
   DCHECK_LT(pending_64_bit_constants_.size(), kMaxNumPending64Constants);
   if (pending_64_bit_constants_.empty()) {
-    first_const_pool_64_use_ = position;
+    first_const_pool_64_use_ = pc;
   }
-  ConstantPoolEntry entry(position, value);
+  ConstantPoolEntry entry(pc, value);
 
   // Merge the constant, if possible.
   for (size_t i = 0; i < pending_64_bit_constants_.size(); i++) {
