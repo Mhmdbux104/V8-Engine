@@ -22,6 +22,30 @@
       "revId": "90134d624436060e890825e2d22503137f5a0174",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb1ce568_61f18773",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10616,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-08-02T09:08:36Z",
+      "side": 1,
+      "message": "Yea, I can do that too, ptal.\n\nThe trade off is that then removing the last one is no longer efficient (i.e., if we add something, then remove something else, and then try to remove the last added one) but afaict it should be fine for the current users.",
+      "parentUuid": "a2372479_02783d10",
+      "range": {
+        "startLine": 10616,
+        "startChar": 9,
+        "endLine": 10616,
+        "endChar": 14
+      },
+      "revId": "90134d624436060e890825e2d22503137f5a0174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
