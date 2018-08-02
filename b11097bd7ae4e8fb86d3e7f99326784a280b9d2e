@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "697bb6e5_5a74d828",
+        "filename": "test/mjsunit/regress/regress-5085.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T07:29:21Z",
+      "side": 1,
+      "message": "let\u0027s extend this test a bit to make sure it actually works:\n\n  (function testProxyCreationContext() {\n    let realm \u003d Realm.create();\n    let p1 \u003d new Proxy({}, {});\n    let p2 \u003d Realm.eval(realm, \"new Proxy({},{})\");\n    assertEquals(0, Real.owner(p1));\n    assertEquals(realmId, Realm.owner(p2));\n  })();",
+      "revId": "b11097bd7ae4e8fb86d3e7f99326784a280b9d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
