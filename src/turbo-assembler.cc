@@ -7,6 +7,7 @@
 #include "src/builtins/builtins.h"
 #include "src/builtins/constants-table-builder.h"
 #include "src/heap/heap-inl.h"
+#include "src/lsan.h"
 #include "src/snapshot/serializer-common.h"
 
 namespace v8 {
@@ -115,6 +116,16 @@ int32_t TurboAssemblerBase::RootRegisterOffsetForBuiltinIndex(
     int builtin_index) {
   return Heap::roots_to_builtins_offset() - kRootRegisterBias +
          builtin_index * kPointerSize;
+}
+
+void TurboAssemblerBase::RecordCommentForOffHeapTrampoline(int builtin_index) {
+  if (!FLAG_code_comments) return;
+  Vector<char> buffer = Vector<char>::New(200);
+  char* buffer_start = buffer.start();
+  LSAN_IGNORE_OBJECT(buffer_start);
+  SNPrintF(buffer, "-- Inlined Trampoline to %s --",
+           Builtins::name(builtin_index));
+  RecordComment(buffer_start);
 }
 
 }  // namespace internal
