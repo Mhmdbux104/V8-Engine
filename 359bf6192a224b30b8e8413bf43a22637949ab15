@@ -106,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "62b7781b_0c77ff75",
+        "filename": "test/message/fail/non-alphanum.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T14:54:18Z",
+      "side": 1,
+      "message": "buh, ok that should be fixed in the StackTrace renderer then: \nhttps://crbug.com/v8/8013",
+      "parentUuid": "3cae515e_8c190427",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e8d36e00_e7c5ff6a",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 1
@@ -1718,6 +1736,23 @@
       "writtenOn": "2018-07-31T09:59:23Z",
       "side": 1,
       "message": "Suggestion: A templatized InitializeSortState method that wraps all of this.",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cb8d369_112ca827",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-02T14:54:18Z",
+      "side": 1,
+      "message": "Could you dedupe steps 3 until here between the fast-path and the dict-mode for now? (Adding the additional branches won\u0027t make a diff compared to calling a single compare fn no?)\n\n   // 3. Let len be ? ToLength(? Get(obj, \"length\")).\n   let len: Number; \n   if (IsFastElementsKind(elementsKind)) {\n      len \u003d a.length_fast;\n   } else {\n      len \u003d ToLength_Inline...\n   }\n   if (len \u003c 2) return receiver;\n\n   let nofNonUndefined: Smi \u003d PrepareElementsForSort(context, obj, len);\n   sort_state[kInitialReceiverLengthIdx] \u003d len;\n   if (!IsFastElementsKind(elementsKind)) goto slow;\n   assert(a.map \u003d\u003d map);",
       "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
