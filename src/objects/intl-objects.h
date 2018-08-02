@@ -23,6 +23,7 @@ class Collator;
 class DecimalFormat;
 class PluralRules;
 class SimpleDateFormat;
+class UnicodeString;
 }
 
 namespace v8 {
@@ -345,6 +346,17 @@ class Intl {
   V8_WARN_UNUSED_RESULT static MaybeHandle<Smi> GetNumberOption(
       Isolate* isolate, Handle<JSReceiver> options, Handle<String> property,
       int min, int max, int fallback);
+
+  static Maybe<bool> AddElement(Isolate* isolate, Handle<JSArray> array,
+                                int index, Handle<String> field_type_string,
+                                const icu::UnicodeString& formatted,
+                                int32_t begin, int32_t end);
+
+  static Maybe<bool> AddElement(Isolate* isolate, Handle<JSArray> array,
+                                int index, Handle<String> field_type_string,
+                                const icu::UnicodeString& formatted,
+                                int32_t begin, int32_t end, Handle<String> name,
+                                Handle<String> value);
 };
 
 }  // namespace internal
