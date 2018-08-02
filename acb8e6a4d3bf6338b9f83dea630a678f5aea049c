@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1415243e_3b80f1b0",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10608,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-02T12:07:07Z",
+      "side": 1,
+      "message": "I guess we don\u0027t need to write a cleared value for the last slot?",
+      "range": {
+        "startLine": 10608,
+        "startChar": 9,
+        "endLine": 10608,
+        "endChar": 13
+      },
+      "revId": "acb8e6a4d3bf6338b9f83dea630a678f5aea049c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
