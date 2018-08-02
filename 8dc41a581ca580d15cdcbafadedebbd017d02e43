@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cbd207c_29dde976",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-08-02T07:23:15Z",
+      "side": 1,
+      "message": "Note to self: We should rename this flag at some point...",
+      "range": {
+        "startLine": 1044,
+        "startChar": 13,
+        "endLine": 1044,
+        "endChar": 21
+      },
+      "revId": "8dc41a581ca580d15cdcbafadedebbd017d02e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
