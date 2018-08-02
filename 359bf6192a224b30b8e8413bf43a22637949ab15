@@ -88,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "3cae515e_8c190427",
+        "filename": "test/message/fail/non-alphanum.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-02T12:43:01Z",
+      "side": 1,
+      "message": "All CSA builtins, afaik, are shown as anonymous in stack traces:\n\n /./.exec({ [Symbol.toPrimitive]: () \u003d\u003e { throw new Error(); }})\n                                          ^\n Error\n     at Object.[Symbol.toPrimitive] ((d8):1:48)\n     at RegExp.exec (\u003canonymous\u003e)\n     at (d8):1:5",
+      "parentUuid": "351327e8_c020a17c",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e8d36e00_e7c5ff6a",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 1
