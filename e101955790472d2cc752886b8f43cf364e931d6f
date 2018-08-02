@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5940779a_0fedb774",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-02T10:57:51Z",
+      "side": 1,
+      "message": "Let\u0027s make this create a std::vector\u003cstd::pair\u003e or a std::map and then create the JSObject based on this in the runtime function. So that when you port the user of this function, you can just re-use this function and drop the runtime function. Otherwise you\u0027ll have to modify this function to not deal with a JSObject.",
+      "revId": "e101955790472d2cc752886b8f43cf364e931d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
