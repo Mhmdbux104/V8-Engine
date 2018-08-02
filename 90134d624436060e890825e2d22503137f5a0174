@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2372479_02783d10",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10616,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-02T08:42:40Z",
+      "side": 1,
+      "message": "Can\u0027t we just move the last element where we would like to remove?",
+      "range": {
+        "startLine": 10616,
+        "startChar": 9,
+        "endLine": 10616,
+        "endChar": 14
+      },
+      "revId": "90134d624436060e890825e2d22503137f5a0174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
