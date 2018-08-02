@@ -10603,17 +10603,21 @@ int WeakArrayList::CountLiveWeakReferences() const {
 bool WeakArrayList::RemoveOne(MaybeObjectHandle value) {
   if (length() == 0) return false;
   // Optimize for the most recently added element to be removed again.
-  for (int i = length() - 1; i >= 0; --i) {
-    if (Get(i) == *value) {
-      // Users should make sure that there are no duplicates.
-      Set(i, HeapObjectReference::ClearedValue());
-      if (i == length() - 1) {
-        set_length(length() - 1);
-      }
-      return true;
+  int index;
+  for (index = length() - 1; index >= 0; --index) {
+    if (Get(index) == *value) {
+      break;
     }
   }
-  return false;
+  if (index < 0) {
+    return false;
+  }
+  // Move the elements forward, keeping the array compact.
+  for (; index < length() - 1; ++index) {
+    Set(index, Get(index + 1));
+  }
+  set_length(length() - 1);
+  return true;
 }
 
 // static
