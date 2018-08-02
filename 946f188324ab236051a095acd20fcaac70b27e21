@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "564bce2b_fbf89dfe",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-02T10:47:15Z",
+      "side": 1,
+      "message": "Wdyt about moving kMaxSize to FixedArrayBase (and removing it here and in other FixedArrayBase subtypes)?",
+      "revId": "946f188324ab236051a095acd20fcaac70b27e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfde79e1_17b36c3c",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-02T10:47:15Z",
+      "side": 1,
+      "message": "Could we add a static_assert(IsValidSmi(kMaxLength))? I hope it\u0027s possible to make IsValidSmi constexpr.",
+      "revId": "946f188324ab236051a095acd20fcaac70b27e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
