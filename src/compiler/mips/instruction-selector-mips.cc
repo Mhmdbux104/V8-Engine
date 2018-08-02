@@ -544,7 +544,9 @@ void InstructionSelector::VisitWord32Sar(Node* node) {
         Emit(kMipsSeh, g.DefineAsRegister(node),
              g.UseRegister(mleft.left().node()));
         return;
-      } else if ((sar == shl) && (sar == 24)) {
+      } else if ((sar == shl) && (sar == 24) &&
+                 (IsMipsArchVariant(kMips32r2) ||
+                  IsMipsArchVariant(kMips32r6))) {
         Emit(kMipsSeb, g.DefineAsRegister(node),
              g.UseRegister(mleft.left().node()));
         return;
