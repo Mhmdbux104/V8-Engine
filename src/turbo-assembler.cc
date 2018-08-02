@@ -117,5 +117,13 @@ int32_t TurboAssemblerBase::RootRegisterOffsetForBuiltinIndex(
          builtin_index * kPointerSize;
 }
 
+void TurboAssemblerBase::RecordCommentForOffHeapTrampoline(int builtin_index) {
+  Vector<char> buffer = Vector<char>::New(200);
+  char* buffer_start = buffer.start();
+  SNPrintF(buffer, " -- Inlined Trampoline to %s --",
+           Builtins::name(builtin_index));
+  RecordComment(buffer_start);
+}
+
 }  // namespace internal
 }  // namespace v8
