@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3adffb81_bdcbb3a2",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-08-02T11:46:36Z",
+      "side": 1,
+      "message": "nit: add \" - \" to stay consistent with other builders",
+      "range": {
+        "startLine": 597,
+        "startChar": 28,
+        "endLine": 597,
+        "endChar": 29
+      },
+      "revId": "efa6a157fa9b4341a5c77138468b959dc5e4bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
