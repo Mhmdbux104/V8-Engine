@@ -13,6 +13,9 @@ const double HeapController::kMaxHeapGrowingFactor = 4.0;
 const double HeapController::kConservativeHeapGrowingFactor = 1.3;
 const double HeapController::kTargetMutatorUtilization = 0.97;
 
+const double ExternalBackingStoreController::kMinGrowingFactor = 1.1;
+const double ExternalBackingStoreController::kMaxGrowingFactor = 4.0;
+const double ExternalBackingStoreController::kTargetMutatorUtilization = 0.97;
 // Given GC speed in bytes per ms, the allocation throughput in bytes per ms
 // (mutator speed), this function returns the heap growing factor that will
 // achieve the kTargetMutatorUtilisation if the GC speed and the mutator speed
@@ -158,6 +161,46 @@ size_t HeapController::MinimumAllocationLimitGrowingStep(
   return limit * (growing_mode == Heap::HeapGrowingMode::kConservative
                       ? kLowMemoryAllocationLimitGrowingStep
                       : kRegularAllocationLimitGrowingStep);
+}
+
+size_t ExternalBackingStoreController::CalculateMemoryAllocationLimit(
+    size_t curr_size, size_t max_size, double gc_speed, double mutator_speed) {
+  double max_factor =
+      MaxGrowingFactor(max_size, kMinMemorySize, kMaxMemorySize);
+  double factor = GrowingFactor(kMinGrowingFactor, kMaxGrowingFactor,
+                                kTargetMutatorUtilization, gc_speed,
+                                mutator_speed, max_factor);
+
+  if (FLAG_trace_gc_verbose) {
+    heap_->isolate()->PrintWithTimestamp(
+        "External Memory growing factor %.1f based on mu=%.3f, speed_ratio=%.f "
+        "(gc=%.f, mutator=%.f)\n",
+        factor, kTargetMutatorUtilization, gc_speed / mutator_speed, gc_speed,
+        mutator_speed);
+  }
+  CHECK_LT(1.0, factor);
+  CHECK_LE(0, curr_size);
+  uint64_t limit = static_cast<uint64_t>(curr_size * factor);
+  limit = Max(limit, static_cast<uint64_t>(curr_size) +
+                         MinimumAllocationLimitGrowingStep());
+  uint64_t halfway_to_the_max =
+      (static_cast<uint64_t>(curr_size) + max_size) / 2;
+  size_t result = static_cast<size_t>(Min(limit, halfway_to_the_max));
+
+  if (FLAG_trace_gc_verbose) {
+    heap_->isolate()->PrintWithTimestamp(
+        "External Memory Controller Limit: old size: %" PRIuS
+        " KB, new limit: %" PRIuS " KB (%.1f)\n",
+        curr_size / KB, result / KB, factor);
+  }
+
+  return result;
+}
+
+size_t ExternalBackingStoreController::MinimumAllocationLimitGrowingStep() {
+  const size_t kRegularAllocationLimitGrowingStep = 8;
+  size_t limit = (Page::kPageSize > MB ? Page::kPageSize : MB);
+  return limit * kRegularAllocationLimitGrowingStep;
 }
 
 }  // namespace internal
