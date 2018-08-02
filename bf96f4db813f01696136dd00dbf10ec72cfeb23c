@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a99a945_059196bb",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-02T00:21:22Z",
+      "side": 1,
+      "message": "It already is in intl-objects.cc?\n\nInstead, please put a reference to the spec that\u0027s being implemented here:\n\n// https://tc39.github.io/ecma402/#sec-lookupsupportedlocales",
+      "range": {
+        "startLine": 1700,
+        "startChar": 0,
+        "endLine": 1700,
+        "endChar": 45
+      },
+      "revId": "bf96f4db813f01696136dd00dbf10ec72cfeb23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55c30624_0f91182e",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-02T00:21:22Z",
+      "side": 1,
+      "message": "nit: the function name should be LookupSupportedLocales (to match both the spec and our formatting conventions).",
+      "range": {
+        "startLine": 1701,
+        "startChar": 19,
+        "endLine": 1701,
+        "endChar": 43
+      },
+      "revId": "bf96f4db813f01696136dd00dbf10ec72cfeb23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c9cfc8c_7bd161f8",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-02T00:21:22Z",
+      "side": 1,
+      "message": "This should return a std::vector\u003cstd::string\u003e, as it needs further processing anyways (namely, installing non-configurable non-writable elements on a JSArray).",
+      "range": {
+        "startLine": 1701,
+        "startChar": 0,
+        "endLine": 1701,
+        "endChar": 18
+      },
+      "revId": "bf96f4db813f01696136dd00dbf10ec72cfeb23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b8cb990_281968fc",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-02T00:21:22Z",
+      "side": 1,
+      "message": "nit: requested_locales",
+      "range": {
+        "startLine": 1702,
+        "startChar": 41,
+        "endLine": 1702,
+        "endChar": 57
+      },
+      "revId": "bf96f4db813f01696136dd00dbf10ec72cfeb23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9ea25a0_b0f862f4",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-02T00:21:22Z",
+      "side": 1,
+      "message": "nit: available_locales",
+      "range": {
+        "startLine": 1703,
+        "startChar": 26,
+        "endLine": 1703,
+        "endChar": 42
+      },
+      "revId": "bf96f4db813f01696136dd00dbf10ec72cfeb23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c584caf_f24c99f0",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1723,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-02T00:21:22Z",
+      "side": 1,
+      "message": "just:\n\n  DCHECK(requested_locales-\u003eget(i)-\u003eIsString());  // Guaranteed by caller.\n  Handle\u003cString\u003e locale(String::cast(locale), isolate);\n\nIf/when requested_locales becomes a std::vector\u003cstd::string\u003e, the check and cast become unnecessary. IIUC even now you can rely on being handed a FixedArray consisting entirely of strings, right? (Otherwise the DCHECK would indeed have to be an \"if\".)",
+      "range": {
+        "startLine": 1711,
+        "startChar": 4,
+        "endLine": 1723,
+        "endChar": 44
+      },
+      "revId": "bf96f4db813f01696136dd00dbf10ec72cfeb23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d7ab5b9_7a968b9b",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-02T00:21:22Z",
+      "side": 1,
+      "message": "The spec says:\n\n\u003e Let noExtensionsLocale be the String value that is locale with all Unicode locale extension sequences removed.\n\nDid you mean to look for the *first* index of \"-u-\"?\nAlso, wouldn\u0027t it be easier to do this operation on a std::string, which later on you\u0027re creating anyways?",
+      "range": {
+        "startLine": 1729,
+        "startChar": 27,
+        "endLine": 1729,
+        "endChar": 38
+      },
+      "revId": "bf96f4db813f01696136dd00dbf10ec72cfeb23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6817b352_43de4ef7",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1739,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-02T00:21:22Z",
+      "side": 1,
+      "message": "This conversion is another hint that it\u0027s probably easier to perform the entire algorithm on std::string values.",
+      "range": {
+        "startLine": 1739,
+        "startChar": 6,
+        "endLine": 1739,
+        "endChar": 58
+      },
+      "revId": "bf96f4db813f01696136dd00dbf10ec72cfeb23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7998dbd_0db384eb",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1742,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-02T00:21:22Z",
+      "side": 1,
+      "message": "I don\u0027t think this is correct: you need to add the current \"candidate\" (i.e. \"aLocale\" in your current code) to the result list.\n\nI would recommend to use the same variable names as the spec (modulo snake_case formatting).",
+      "range": {
+        "startLine": 1742,
+        "startChar": 42,
+        "endLine": 1742,
+        "endChar": 57
+      },
+      "revId": "bf96f4db813f01696136dd00dbf10ec72cfeb23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aae59a8b_38b53858",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-02T00:21:22Z",
+      "side": 1,
+      "message": "This skips a spec step:\n\n\u003e If pos ≥ 2 and the character \"-\" occurs at index pos-2 of candidate, decrease pos by 2.",
+      "range": {
+        "startLine": 1754,
+        "startChar": 6,
+        "endLine": 1754,
+        "endChar": 65
+      },
+      "revId": "bf96f4db813f01696136dd00dbf10ec72cfeb23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
