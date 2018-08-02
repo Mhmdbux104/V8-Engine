@@ -52,6 +52,24 @@
       "revId": "5e01fc2ff9784716a521e90e1a7149629f1e7c31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68343d97_5fb82e71",
+        "filename": "src/base/compiler-specific.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-02T14:37:37Z",
+      "side": 1,
+      "message": "I see, thanks for the explanation.",
+      "parentUuid": "eecf4dc7_26a50be8",
+      "revId": "5e01fc2ff9784716a521e90e1a7149629f1e7c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
