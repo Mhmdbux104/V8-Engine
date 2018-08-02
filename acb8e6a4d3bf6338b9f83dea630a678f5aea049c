@@ -22,6 +22,30 @@
       "revId": "acb8e6a4d3bf6338b9f83dea630a678f5aea049c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be9c07a0_85fb2595",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10608,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-08-02T14:27:20Z",
+      "side": 1,
+      "message": "Updated this to write the cleared value; it doesn\u0027t change behavior but it\u0027s better for the iteration to not have a \"ghost slot\" there.",
+      "parentUuid": "1415243e_3b80f1b0",
+      "range": {
+        "startLine": 10608,
+        "startChar": 9,
+        "endLine": 10608,
+        "endChar": 13
+      },
+      "revId": "acb8e6a4d3bf6338b9f83dea630a678f5aea049c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
