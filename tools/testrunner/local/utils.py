@@ -51,6 +51,26 @@ EXIT_CODE_TERMINATED = 4
 EXIT_CODE_INTERNAL_ERROR = 5
 
 
+class TargetOS(object):
+  """Represents the OS where tests are run on. Same as host OS except for
+  Android, which is determined by build output.
+  """
+  def __init__(self, build_config):
+    if build_config.is_android:
+      self.os = 'android'
+    else:
+      # Assume host OS as target OS except for Android.
+      self.os = GuessOS()
+
+  @property
+  def is_android(self):
+    return self.os == 'android'
+
+  @property
+  def is_windows(self):
+    return self.os == 'windows'
+
+
 def GetSuitePaths(test_root):
   return [ f for f in os.listdir(test_root) if isdir(join(test_root, f)) ]
 

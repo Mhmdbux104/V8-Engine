@@ -37,9 +37,15 @@ from testrunner.outproc import base as outproc
 
 FILES_PATTERN = re.compile(r"//\s+Files:(.*)")
 ENV_PATTERN = re.compile(r"//\s+Environment Variables:(.*)")
+LOAD_PATTERN = re.compile(r"(?:load|readbuffer|read)\(\"([^\"]*)\"\)")
 SELF_SCRIPT_PATTERN = re.compile(r"//\s+Env: TEST_FILE_NAME")
 MODULE_PATTERN = re.compile(r"^// MODULE$", flags=re.MULTILINE)
 NO_HARNESS_PATTERN = re.compile(r"^// NO HARNESS$", flags=re.MULTILINE)
+
+# Patterns for additional resource files on Android.
+RESOURCES_PATTERN = re.compile(r"//\s+Resources:(.*)")
+MODULE_RESOURCES_PATTERN_1 = re.compile(r"(?:import|export)(?:\(| )(?:'|\")([^'\"]*)(?:'|\")")
+MODULE_RESOURCES_PATTERN_2 = re.compile(r"(?:import|export).*from (?:'|\")([^'\"]*)(?:'|\")")
 
 # Flags known to misbehave when combining arbitrary mjsunit tests. Can also
 # be compiled regular expressions.
@@ -123,6 +129,40 @@ class TestCase(testcase.TestCase):
     self._mjsunit_files = mjsunit_files
     self._files_suffix = files_suffix
     self._env = self._parse_source_env(source)
+
+  def _get_resources_for_file(self, file):
+    with open(file) as f:
+      source = f.read()
+    result = []
+    def add_path(path):
+      result.append(os.path.abspath(path.replace('/', os.path.sep)))
+    for match in RESOURCES_PATTERN.finditer(source):
+      # There are several resources per line. Relative to base dir.
+      for path in match.group(1).strip().split():
+        add_path(path)
+    for match in LOAD_PATTERN.finditer(source):
+      # Files in load statements are relative to base dir.
+      add_path(match.group(1))
+    for match in MODULE_RESOURCES_PATTERN_1.finditer(source):
+      # Imported files are side by side with the test case.
+      add_path(os.path.join(
+          self.suite.root, os.path.dirname(self.path), match.group(1)))
+    for match in MODULE_RESOURCES_PATTERN_2.finditer(source):
+      # Imported files are side by side with the test case.
+      add_path(os.path.join(
+          self.suite.root, os.path.dirname(self.path), match.group(1)))
+    return result
+
+  def _get_resources(self):
+    result = set()
+    to_check = [self._get_source_path()]
+    while to_check:
+      next_resource = to_check.pop()
+      result.add(next_resource)
+      for resource in self._get_resources_for_file(next_resource):
+        if resource not in result and os.path.exists(resource):
+          to_check.append(resource)
+    return sorted(list(result))
 
   def _parse_source_env(self, source):
     env_match = ENV_PATTERN.search(source)
