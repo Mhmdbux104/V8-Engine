@@ -58,6 +58,28 @@ class HeapController : public MemoryController {
   Heap* heap_;
 };
 
+class ExternalBackingStoreController : public MemoryController {
+ public:
+  explicit ExternalBackingStoreController(Heap* heap) : heap_(heap) {}
+
+  V8_EXPORT_PRIVATE size_t CalculateMemoryAllocationLimit(size_t curr_size,
+                                                          size_t max_size,
+                                                          double gc_speed,
+                                                          double mutator_speed);
+
+  size_t MinimumAllocationLimitGrowingStep();
+
+  static const size_t kMinMemorySize = 0;
+  static const size_t kMaxMemorySize = 1024 * Heap::kPointerMultiplier;
+
+ private:
+  static const double kMinGrowingFactor;
+  static const double kMaxGrowingFactor;
+  static const double kTargetMutatorUtilization;
+
+  Heap* heap_;
+};
+
 }  // namespace internal
 }  // namespace v8
 

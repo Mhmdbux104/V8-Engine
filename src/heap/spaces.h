@@ -979,6 +979,12 @@ class Space : public Malloced {
     return external_backing_store_bytes_[type];
   }
 
+  virtual size_t TotalExternalBackingStoreBytes() const {
+    return external_backing_store_bytes_
+               [ExternalBackingStoreType::kArrayBuffer] +
+           external_backing_store_bytes_
+               [ExternalBackingStoreType::kExternalString];
+  }
   // Approximate amount of physical memory committed for this space.
   virtual size_t CommittedPhysicalMemory() = 0;
 
