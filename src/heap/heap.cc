@@ -138,7 +138,9 @@ Heap::Heap()
     : external_memory_(0),
       external_memory_limit_(kExternalAllocationSoftLimit),
       external_memory_at_last_mark_compact_(0),
-      external_memory_concurrently_freed_(0),
+      backing_store_bytes_(0),
+      backing_store_bytes_last_mark_compact_(0),
+      backing_store_bytes_limit_(8 * (kPointerSize / 4) * MB),
       isolate_(nullptr),
       code_range_size_(0),
       // semispace_size_ should be a power of 2 and old_generation_size_ should
@@ -477,6 +479,8 @@ void Heap::PrintShortHeapStatistics() {
                CommittedMemoryOfHeapAndUnmapper() / KB);
   PrintIsolate(isolate_, "External memory reported: %6" PRId64 " KB\n",
                external_memory_ / KB);
+  PrintIsolate(isolate_, "Backing store memory reported: %6" PRId64 " KB\n",
+               backing_store_bytes_ / KB);
   PrintIsolate(isolate_, "External memory global %zu KB\n",
                external_memory_callback_() / KB);
   PrintIsolate(isolate_, "Total time spent in GC  : %.1f ms\n",
@@ -1259,13 +1263,21 @@ void Heap::CollectAllAvailableGarbage(GarbageCollectionReason gc_reason) {
   }
 }
 
-void Heap::ReportExternalMemoryPressure() {
+void Heap::ReportAPIExternalMemoryPressure() {
+  ReportExternalMemoryPressure(external_memory_,
+                               external_memory_at_last_mark_compact_,
+                               external_memory_limit_);
+}
+
+void Heap::ReportExternalMemoryPressure(size_t external_memory,
+                                        size_t external_memory_at_last_mc,
+                                        size_t external_memory_limit) {
   const GCCallbackFlags kGCCallbackFlagsForExternalMemory =
       static_cast<GCCallbackFlags>(
           kGCCallbackFlagSynchronousPhantomCallbackProcessing |
           kGCCallbackFlagCollectAllExternalMemory);
-  if (external_memory_ >
-      (external_memory_at_last_mark_compact_ + external_memory_hard_limit())) {
+  if (external_memory >
+      (external_memory_at_last_mc + external_memory_hard_limit())) {
     CollectAllGarbage(
         kReduceMemoryFootprintMask | kFinalizeIncrementalMarkingMask,
         GarbageCollectionReason::kExternalMemoryPressure,
@@ -1289,14 +1301,55 @@ void Heap::ReportExternalMemoryPressure() {
     const double kMaxStepSize = 10;
     const double ms_step =
         Min(kMaxStepSize,
-            Max(kMinStepSize, static_cast<double>(external_memory_) /
-                                  external_memory_limit_ * kMinStepSize));
+            Max(kMinStepSize, static_cast<double>(external_memory) /
+                                  external_memory_limit * kMinStepSize));
     const double deadline = MonotonicallyIncreasingTimeInMs() + ms_step;
     // Extend the gc callback flags with external memory flags.
     current_gc_callback_flags_ = static_cast<GCCallbackFlags>(
         current_gc_callback_flags_ | kGCCallbackFlagsForExternalMemory);
     incremental_marking()->AdvanceIncrementalMarking(
         deadline, IncrementalMarking::GC_VIA_STACK_GUARD, StepOrigin::kV8);
+  }
+}
+
+void Heap::UpdateTotalExternalBackingStoreBytes(int64_t change_in_bytes) {
+  const int64_t kMemoryReducerActivationLimit = 32 * 1024 * 1024;
+
+  backing_store_bytes_ += change_in_bytes;
+  DCHECK_GE(backing_store_bytes_, 0);
+  /*
+  DCHECK_EQ(backing_store_bytes_,
+            static_cast<int64_t>(new_space_->TotalExternalBackingStoreBytes() +
+                old_space_->TotalExternalBackingStoreBytes()));
+  */
+
+  if (change_in_bytes < 0) {
+    backing_store_bytes_limit_ += change_in_bytes;
+    // We should not try to trigger a GC on both increments and decrements.
+    // Otherwise we will produce inconsistent counters when we need to move
+    // objects.
+    return;
+  }
+
+  int64_t allocation_diff_since_last_mc =
+      backing_store_bytes_last_mark_compact_ - backing_store_bytes_;
+  allocation_diff_since_last_mc = allocation_diff_since_last_mc < 0
+                                      ? -allocation_diff_since_last_mc
+                                      : allocation_diff_since_last_mc;
+
+  if (allocation_diff_since_last_mc > kMemoryReducerActivationLimit) {
+    if (!(gc_state() != Heap::NOT_IN_GC)) {
+      CheckMemoryPressure();
+    }
+  }
+
+  if (change_in_bytes > 0 &&
+      backing_store_bytes_ > backing_store_bytes_limit_) {
+    if (!(gc_state() != Heap::NOT_IN_GC) && AllowHeapAllocation::IsAllowed()) {
+      ReportExternalMemoryPressure(backing_store_bytes_,
+                                   backing_store_bytes_last_mark_compact_,
+                                   backing_store_bytes_limit_);
+    }
   }
 }
 
@@ -1785,6 +1838,11 @@ bool Heap::PerformGarbageCollection(
     // Register the amount of external allocated memory.
     external_memory_at_last_mark_compact_ = external_memory_;
     external_memory_limit_ = external_memory_ + kExternalAllocationSoftLimit;
+    backing_store_bytes_last_mark_compact_ = backing_store_bytes_;
+    backing_store_bytes_limit_ =
+        backing_store_controller()->CalculateMemoryAllocationLimit(
+            backing_store_bytes_, backing_store_bytes_limit_, gc_speed,
+            mutator_speed);
 
     size_t new_limit = heap_controller()->CalculateOldGenerationAllocationLimit(
         old_gen_size, max_old_generation_size_, gc_speed, mutator_speed,
@@ -3534,8 +3592,8 @@ void Heap::CollectGarbageOnMemoryPressure() {
   double end = MonotonicallyIncreasingTimeInMs();
 
   // Estimate how much memory we can free.
-  int64_t potential_garbage =
-      (CommittedMemory() - SizeOfObjects()) + external_memory_;
+  int64_t potential_garbage = (CommittedMemory() - SizeOfObjects()) +
+                              external_memory_ + backing_store_bytes_;
   // If we can potentially free large amount of memory, then start GC right
   // away instead of waiting for memory reducer.
   if (potential_garbage >= kGarbageThresholdInBytes &&
@@ -4378,9 +4436,11 @@ size_t Heap::OldGenerationSizeOfObjects() {
 }
 
 uint64_t Heap::PromotedExternalMemorySize() {
-  if (external_memory_ <= external_memory_at_last_mark_compact_) return 0;
-  return static_cast<uint64_t>(external_memory_ -
-                               external_memory_at_last_mark_compact_);
+  int64_t diff = external_memory_ + backing_store_bytes_ -
+                 external_memory_at_last_mark_compact_ -
+                 backing_store_bytes_last_mark_compact_;
+  if (diff <= 0) return 0;
+  return static_cast<uint64_t>(diff);
 }
 
 bool Heap::ShouldOptimizeForLoadTime() {
@@ -4461,7 +4521,8 @@ Heap::IncrementalMarkingLimit Heap::IncrementalMarkingLimitReached() {
   if (FLAG_stress_marking > 0) {
     double gained_since_last_gc =
         PromotedSinceLastGC() +
-        (external_memory_ - external_memory_at_last_mark_compact_);
+        (external_memory_ - external_memory_at_last_mark_compact_) +
+        (backing_store_bytes_ - backing_store_bytes_last_mark_compact_);
     double size_before_gc =
         OldGenerationObjectsAndPromotedExternalMemorySize() -
         gained_since_last_gc;
@@ -4657,6 +4718,7 @@ void Heap::SetUp() {
   store_buffer_ = new StoreBuffer(this);
 
   heap_controller_ = new HeapController(this);
+  backing_store_controller_ = new ExternalBackingStoreController(this);
 
   mark_compact_collector_ = new MarkCompactCollector(this);
   incremental_marking_ =
@@ -4898,6 +4960,11 @@ void Heap::TearDown() {
   if (heap_controller_ != nullptr) {
     delete heap_controller_;
     heap_controller_ = nullptr;
+  }
+
+  if (backing_store_controller_ != nullptr) {
+    delete backing_store_controller_;
+    backing_store_controller_ = nullptr;
   }
 
   if (mark_compact_collector_ != nullptr) {
