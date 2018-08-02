@@ -34,6 +34,24 @@
       "revId": "5e01fc2ff9784716a521e90e1a7149629f1e7c31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eecf4dc7_26a50be8",
+        "filename": "src/base/compiler-specific.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-08-02T14:36:23Z",
+      "side": 1,
+      "message": "Oh, sry I missed the comment.\nAs fare as I know clang supported the feature correctly from the start, I have not run into any problems there. The only problem regarding clang was when using libstdc++, which gets shipped with gcc. Therefore, the __cplusplus check.\nOur mips_toolchain does not use clang so I can not verify this 100%.\n\nFurther information: https://docs.google.com/document/d/1MWhIZJN2NZmgliXv7V0powc-AkY3DU1z2z5qKgruev0/edit?ts\u003d5b61f951#\nMaybe we can drop the mips check soon anyhow.",
+      "parentUuid": "98f45bc3_6e47ac28",
+      "revId": "5e01fc2ff9784716a521e90e1a7149629f1e7c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
