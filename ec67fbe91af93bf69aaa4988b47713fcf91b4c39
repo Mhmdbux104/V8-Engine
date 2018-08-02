@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b44fea5_e0a16e57",
+        "filename": "src/js/intl.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-02T14:49:51Z",
+      "side": 1,
+      "message": "nit: I know the other regexps don\u0027t do this but can we use named capture groups for better readability?",
+      "revId": "ec67fbe91af93bf69aaa4988b47713fcf91b4c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
