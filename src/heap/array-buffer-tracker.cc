@@ -37,6 +37,7 @@ void LocalArrayBufferTracker::Process(Callback callback) {
     } else if (result == kUpdateEntry) {
       DCHECK_NOT_NULL(new_buffer);
       Page* target_page = Page::FromAddress(new_buffer->address());
+      const size_t size = NumberToSize(new_buffer->byte_length());
       {
         base::LockGuard<base::Mutex> guard(target_page->mutex());
         LocalArrayBufferTracker* tracker = target_page->local_tracker();
@@ -45,16 +46,16 @@ void LocalArrayBufferTracker::Process(Callback callback) {
           tracker = target_page->local_tracker();
         }
         DCHECK_NOT_NULL(tracker);
-        const size_t size = NumberToSize(new_buffer->byte_length());
         // We should decrement before adding to avoid potential overflows in
         // the external memory counters.
         DCHECK_EQ(it->first->is_wasm_memory(), it->second.is_wasm_memory);
-        old_page->DecrementExternalBackingStoreBytes(
-            ExternalBackingStoreType::kArrayBuffer, it->second.length);
         tracker->Add(new_buffer, size);
       }
+      target_page->IncrementExternalBackingStoreBytes(
+          ExternalBackingStoreType::kArrayBuffer, size);
+      old_page->DecrementExternalBackingStoreBytes(
+          ExternalBackingStoreType::kArrayBuffer, it->second.length);
       moved_memory += it->second.length;
-
     } else if (result == kRemoveEntry) {
       freed_memory += it->second.length;
       // We pass backing_store() and stored length to the collector for freeing
@@ -66,11 +67,6 @@ void LocalArrayBufferTracker::Process(Callback callback) {
     } else {
       UNREACHABLE();
     }
-  }
-  if (moved_memory || freed_memory) {
-    // TODO(wez): Remove backing-store from external memory accounting.
-    page_->heap()->update_external_memory_concurrently_freed(
-        static_cast<intptr_t>(freed_memory));
   }
 
   array_buffers_.swap(kept_array_buffers);
