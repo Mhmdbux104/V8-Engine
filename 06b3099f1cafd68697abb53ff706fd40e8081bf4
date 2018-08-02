@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c710f7d9_57bd20c8",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-08-02T06:39:38Z",
+      "side": 1,
+      "message": "This comment should be moved where the dcheck is moved.",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 52
+      },
+      "revId": "06b3099f1cafd68697abb53ff706fd40e8081bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "477bf6b8_3bd8c75e",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-08-02T06:39:38Z",
+      "side": 1,
+      "message": "But... why?\n\nAhh ok, I was briefly confused by this code (and why we resume using incompelte_char later), it would make sense to have comments like:\n\n// First only count the number of characters.\n(first loop)\n\n// Decode the data\n(second loop)",
+      "range": {
+        "startLine": 189,
+        "startChar": 4,
+        "endLine": 189,
+        "endChar": 28
+      },
+      "revId": "06b3099f1cafd68697abb53ff706fd40e8081bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
