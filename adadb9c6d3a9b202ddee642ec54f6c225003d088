@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "165ce119_a5bc5f10",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T09:04:53Z",
+      "side": 1,
+      "message": "Maybe add a SetBailoutStatus helper.",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "859fa7ab_bb980652",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 2
@@ -87,6 +104,40 @@
     },
     {
       "key": {
+        "uuid": "898fbd28_5300ec70",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T09:04:53Z",
+      "side": 1,
+      "message": "braces :P",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75df779f_0e251db0",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T09:04:53Z",
+      "side": 1,
+      "message": "Could you group all setter/getter helpers for the statusArray here?",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7e5352b_c9e91824",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 2
@@ -98,6 +149,40 @@
       "writtenOn": "2018-08-03T08:57:44Z",
       "side": 1,
       "message": "I\u0027d call this something like \u0027EnsureSuccess\u0027, then callsites become\n\n EnsureSuccess(sortState) otherwise Bailout;",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f96ff51_c15b2317",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T09:04:53Z",
+      "side": 1,
+      "message": "kTempArraySizeIx \u003d\u003e kTempArraySizeIdx",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "732f87fa_3818c2b4",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T09:04:53Z",
+      "side": 1,
+      "message": "SetPendingRunsSize(sortState, stack_size + 1);",
       "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
