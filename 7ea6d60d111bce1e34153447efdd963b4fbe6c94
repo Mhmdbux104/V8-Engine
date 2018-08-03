@@ -16,6 +16,24 @@
       "revId": "7ea6d60d111bce1e34153447efdd963b4fbe6c94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cda0a4ba_fb503ec5",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-08-03T10:39:49Z",
+      "side": 1,
+      "message": "\u003e Do you have code size stats and benchmark scores for this change?\n\nAt the moment we don\u0027t; evaluating arm64 is difficult, because we don\u0027t have as much infrastructure as we have for arm. Personally, I\u0027d be OK with removing constant pool\nsupport, but let\u0027s hear what Jakob has to say.",
+      "parentUuid": "3d1973e2_bc0244fc",
+      "revId": "7ea6d60d111bce1e34153447efdd963b4fbe6c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
