@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26575cfc_763fc8f4",
+        "filename": "src/intl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-03T09:01:28Z",
+      "side": 1,
+      "message": "💯",
+      "revId": "42762f61d29f647cdcb594586b01c8a3c5bae307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b199367_532635ac",
+        "filename": "src/intl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-03T09:01:28Z",
+      "side": 1,
+      "message": "We can drop this too",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 21
+      },
+      "revId": "42762f61d29f647cdcb594586b01c8a3c5bae307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b55f240_5934b132",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-03T09:01:28Z",
+      "side": 1,
+      "message": "JSReceiver",
+      "range": {
+        "startLine": 959,
+        "startChar": 20,
+        "endLine": 959,
+        "endChar": 26
+      },
+      "revId": "42762f61d29f647cdcb594586b01c8a3c5bae307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb62fab2_8b0da64e",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-03T09:01:28Z",
+      "side": 1,
+      "message": "Do you think it\u0027d be useful to typedef this? Looks like it\u0027s repeated a lot, but I don\u0027t feel too strongly.",
+      "range": {
+        "startLine": 1788,
+        "startChar": 6,
+        "endLine": 1788,
+        "endChar": 30
+      },
+      "revId": "42762f61d29f647cdcb594586b01c8a3c5bae307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed6aa2da_9080d138",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-03T09:01:28Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "42762f61d29f647cdcb594586b01c8a3c5bae307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79a41756_f429d4ab",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1820,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-03T09:01:28Z",
+      "side": 1,
+      "message": "Why is this safe? Don\u0027t we need to check this?\n\n  if (!length_obj-\u003eToUint32(\u0026len)) {..}",
+      "revId": "42762f61d29f647cdcb594586b01c8a3c5bae307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
