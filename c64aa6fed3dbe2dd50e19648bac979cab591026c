@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42b6f6cb_b8928eb0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-03T12:13:33Z",
+      "side": 1,
+      "message": "nit: https://www.chromium.org/developers/contributing-code#TOC-Writing-commit-descriptions",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 4
+      },
+      "revId": "c64aa6fed3dbe2dd50e19648bac979cab591026c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8b91f2c_01ed47e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-03T12:13:33Z",
+      "side": 1,
+      "message": "We should probably open a bug to track this after talking to Yang about how to change node here.",
+      "range": {
+        "startLine": 14,
+        "startChar": 11,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "c64aa6fed3dbe2dd50e19648bac979cab591026c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
