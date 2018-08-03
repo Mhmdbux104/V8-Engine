@@ -192,6 +192,7 @@
       'V8 s390x - sim - stable branch': 'release_simulate_s390x',
     },
     'tryserver.v8': {
+      'v8_android_arm64_compile_dbg': 'debug_android_arm64',
       'v8_fuchsia_rel_ng': 'release_x64_fuchsia_trybot',
       'v8_linux_rel_ng': 'release_x86_gcmole_trybot',
       'v8_linux_verify_csa_rel_ng': 'release_x86_verify_csa',
@@ -371,6 +372,8 @@
     # Debug configs for arm.
     'debug_arm': [
       'debug_bot', 'arm', 'hard_float'],
+    'debug_android_arm64': [
+      'debug_bot', 'arm64', 'android', 'minimal_symbols'],
 
     # Release configs for arm.
     'release_arm': [
