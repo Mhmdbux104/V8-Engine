@@ -155,6 +155,40 @@
     },
     {
       "key": {
+        "uuid": "b3b07810_fc893a18",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T09:34:40Z",
+      "side": 1,
+      "message": "use True/False for useTempArray",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a12fad8_a1c8d9a9",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T09:34:40Z",
+      "side": 1,
+      "message": "How about useTempArray:Bool ? (or whatever the type of True/False is?)",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f96ff51_c15b2317",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 2
@@ -189,6 +223,125 @@
     },
     {
       "key": {
+        "uuid": "8fda2de8_3874c6ea",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T09:34:40Z",
+      "side": 1,
+      "message": "Could you add a quick explanation on how the pending runs are organized (for future debugging).",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46ab2dab_f4203e4b",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T09:34:40Z",
+      "side": 1,
+      "message": "assert(srcPos \u003e\u003d 0);\nassert(dstPos \u003e\u003d 0)",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0bc4fc2_27a33108",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T09:34:40Z",
+      "side": 1,
+      "message": "dst_idx + length is overflow-prone:\n\n  assert(dst_idx \u003c\u003d tempArray.length-length);\n\nand you probably want to do the same for {to}:\n\n  assert(srcPos \u003c\u003d tempArray.length - length);",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f8b131a_7ff8e362",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T09:34:40Z",
+      "side": 1,
+      "message": "Please add the same range assertions as above.",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ba9be28_55e5c845",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T09:34:40Z",
+      "side": 1,
+      "message": "Please add length range checks as above for srcPos and dstPos.\n\nWe do crash on OOB reads in debug mode in Torque right?",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbde5c73_1b448621",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T09:34:40Z",
+      "side": 1,
+      "message": "If this is case, wouldn\u0027t it be easier to just directly do the assignments above?\n\n  ...\n  } else {\n    left \u003d right;\n  }",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "826aafad_38a14e43",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T09:34:40Z",
+      "side": 1,
+      "message": "very much nit: Could you stick with the range order like in the comment?\n\n  assert(0 \u003c\u003d 0 \u0026\u0026 hint \u003c length);\n\n... and if you put the assertions each on separate lines you can drop the ranges from the comments since you have documenting executable code (yay \\o/)",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f878abef_d211b46e",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 2
@@ -200,6 +353,23 @@
       "writtenOn": "2018-08-03T08:57:44Z",
       "side": 1,
       "message": "Suggestion: from a quick look it seems like we reload once for every Load call anyways. Why not dump this variable, define a ElementsOrTempArray(sortState) macro, and use that for all CallLoad sites?",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea50db76_57ce50c1",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T09:34:40Z",
+      "side": 1,
+      "message": "super duper nit: as above, 0 \u003c\u003d hint \u0026\u0026 ...\nCan you also add a separate assertion for {base} (also in GallopLeft)",
       "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
