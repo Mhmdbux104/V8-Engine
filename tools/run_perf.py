@@ -111,6 +111,7 @@ import sys
 
 from testrunner.local import command
 from testrunner.local import utils
+from testrunner.local import utils
 
 ARCH_GUESS = utils.DefaultArch()
 SUPPORTED_ARCHS = ["arm",
