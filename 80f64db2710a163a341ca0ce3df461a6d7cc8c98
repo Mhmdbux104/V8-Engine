@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ae76d3b_6d5e169b",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2206,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T08:29:59Z",
+      "side": 1,
+      "message": "nit: maybe drop the \"an\" here, IsJSReceiver, IsJSArray don\u0027t use one either ;).",
+      "revId": "80f64db2710a163a341ca0ce3df461a6d7cc8c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c6ceb0f_25aa188e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T08:29:59Z",
+      "side": 1,
+      "message": "I\u0027m a fan of early returns :)\n\n  if (loop_depth_ \u003e 0) return false;",
+      "revId": "80f64db2710a163a341ca0ce3df461a6d7cc8c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a09f6a28_b4a7ae1d",
+        "filename": "test/cctest/interpreter/test-bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T08:29:59Z",
+      "side": 1,
+      "message": "Could you add some nested branches and see that they don\u0027t use slots? (here and in the IIFE case).",
+      "revId": "80f64db2710a163a341ca0ce3df461a6d7cc8c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22e717c1_b1067314",
+        "filename": "test/cctest/interpreter/test-bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T08:29:59Z",
+      "side": 1,
+      "message": "Since you might switch off the flag if we get regressions, you might want to explicitly set the FLAG_enable_one_shot_optimization at the beginning.\n\nAdditionally I would like a copy of this with the flag explicitly disabled.",
+      "revId": "80f64db2710a163a341ca0ce3df461a6d7cc8c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54bc8d09_5a177d63",
+        "filename": "test/mjsunit/es6/proxies.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T08:29:59Z",
+      "side": 1,
+      "message": "Hasn\u0027t this been fixed with your previous CL?\nIf not then the value Of Proxy.prototype would still depend on the nesting level...",
+      "revId": "80f64db2710a163a341ca0ce3df461a6d7cc8c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
