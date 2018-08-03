@@ -4492,7 +4492,9 @@ TEST_F(InstructionSelectorTest, ExternalReferenceLoad1) {
     EXPECT_EQ(kArm64Ldr, s[0]->arch_opcode());
     EXPECT_EQ(kMode_Root, s[0]->addressing_mode());
     EXPECT_EQ(1U, s[0]->InputCount());
-    EXPECT_EQ(s.ToInt64(s[0]->InputAt(0)), offset);
+    EXPECT_EQ(s.ToInt64(s[0]->InputAt(0)),
+              TurboAssemblerBase::RootRegisterOffsetForExternalReference(
+                  isolate(), reference));
     EXPECT_EQ(1U, s[0]->OutputCount());
   }
 }
