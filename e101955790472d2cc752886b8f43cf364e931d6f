@@ -16,6 +16,24 @@
       "revId": "e101955790472d2cc752886b8f43cf364e931d6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc4679c6_49f3fabf",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-03T10:59:38Z",
+      "side": 1,
+      "message": "I got it, we should use C++ based primitive in objects/*.h interface if possible for the future move. I think it is better to just use std::string\u0026 and bool* for this. or if you think I should not use string\u0026 for output parameter, I can change it to a string*",
+      "parentUuid": "5940779a_0fedb774",
+      "revId": "e101955790472d2cc752886b8f43cf364e931d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
