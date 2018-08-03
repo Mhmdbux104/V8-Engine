@@ -41,7 +41,7 @@ class InitialMapDependency final : public CompilationDependencies::Dependency {
   }
 
   void Install(Isolate* isolate, Handle<WeakCell> code) override {
-    DCHECK(IsValid());
+    SLOW_DCHECK(IsValid());
     DependentCode::InstallDependency(isolate, code, initial_map_.object<Map>(),
                                      DependentCode::kInitialMapChangedGroup);
   }
@@ -65,7 +65,7 @@ class StableMapDependency final : public CompilationDependencies::Dependency {
   bool IsValid() const override { return map_.object<Map>()->is_stable(); }
 
   void Install(Isolate* isolate, Handle<WeakCell> code) override {
-    DCHECK(IsValid());
+    SLOW_DCHECK(IsValid());
     DependentCode::InstallDependency(isolate, code, map_.object<Map>(),
                                      DependentCode::kPrototypeCheckGroup);
   }
@@ -88,7 +88,7 @@ class TransitionDependency final : public CompilationDependencies::Dependency {
   bool IsValid() const override { return !map_.object<Map>()->is_deprecated(); }
 
   void Install(Isolate* isolate, Handle<WeakCell> code) override {
-    DCHECK(IsValid());
+    SLOW_DCHECK(IsValid());
     DependentCode::InstallDependency(isolate, code, map_.object<Map>(),
                                      DependentCode::kTransitionGroup);
   }
@@ -115,7 +115,7 @@ class PretenureModeDependency final
   }
 
   void Install(Isolate* isolate, Handle<WeakCell> code) override {
-    DCHECK(IsValid());
+    SLOW_DCHECK(IsValid());
     DependentCode::InstallDependency(
         isolate, code, site_.object<AllocationSite>(),
         DependentCode::kAllocationSiteTenuringChangedGroup);
@@ -148,7 +148,7 @@ class FieldTypeDependency final : public CompilationDependencies::Dependency {
   }
 
   void Install(Isolate* isolate, Handle<WeakCell> code) override {
-    DCHECK(IsValid());
+    SLOW_DCHECK(IsValid());
     DependentCode::InstallDependency(isolate, code, owner_.object<Map>(),
                                      DependentCode::kFieldOwnerGroup);
   }
@@ -181,7 +181,7 @@ class GlobalPropertyDependency final
   }
 
   void Install(Isolate* isolate, Handle<WeakCell> code) override {
-    DCHECK(IsValid());
+    SLOW_DCHECK(IsValid());
     DependentCode::InstallDependency(isolate, code,
                                      cell_.object<PropertyCell>(),
                                      DependentCode::kPropertyCellChangedGroup);
@@ -211,7 +211,7 @@ class ProtectorDependency final : public CompilationDependencies::Dependency {
   }
 
   void Install(Isolate* isolate, Handle<WeakCell> code) override {
-    DCHECK(IsValid());
+    SLOW_DCHECK(IsValid());
     DependentCode::InstallDependency(isolate, code,
                                      cell_.object<PropertyCell>(),
                                      DependentCode::kPropertyCellChangedGroup);
@@ -247,7 +247,7 @@ class ElementsKindDependency final
   }
 
   void Install(Isolate* isolate, Handle<WeakCell> code) override {
-    DCHECK(IsValid());
+    SLOW_DCHECK(IsValid());
     DependentCode::InstallDependency(
         isolate, code, site_.object<AllocationSite>(),
         DependentCode::kAllocationSiteTransitionChangedGroup);
@@ -330,8 +330,8 @@ bool CompilationDependencies::AreValid() const {
 bool CompilationDependencies::Commit(Handle<Code> code) {
   Isolate* isolate = code->GetIsolate();
 
-  // Check validity of all dependencies first, such that we can abort before
-  // installing anything.
+  // Check validity of all dependencies first, such that we can avoid installing
+  // anything when there's already an invalid dependency.
   if (!AreValid()) {
     dependencies_.clear();
     return false;
@@ -339,6 +339,12 @@ bool CompilationDependencies::Commit(Handle<Code> code) {
 
   Handle<WeakCell> cell = Code::WeakCellFor(code);
   for (auto dep : dependencies_) {
+    // Check each dependency's validity again right before installing it,
+    // because a GC can trigger invalidation for some dependency kinds.
+    if (!dep->IsValid()) {
+      dependencies_.clear();
+      return false;
+    }
     dep->Install(isolate, cell);
   }
   dependencies_.clear();
