@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d1973e2_bc0244fc",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-08-03T10:26:56Z",
+      "side": 1,
+      "message": "I\u0027ve been evaluating removing constant pools for arm64 and there are some benefits to that: Reduction in code complexity. I\u0027ve also seen small speedups in ARES-6 and Octane when using a movz/movk/movk sequence for immediates instead and no significant effect on code size in the benchmarks I\u0027ve tried. The snapshot is a bit smaller too, when embedded builtins are enabled (a bit larger when they are not).\n\nDo you have code size stats and benchmark scores for this change? I\u0027d prefer not to keep constant pool support for arm64 if it doesn\u0027t show a clear benefit.",
+      "revId": "7ea6d60d111bce1e34153447efdd963b4fbe6c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
