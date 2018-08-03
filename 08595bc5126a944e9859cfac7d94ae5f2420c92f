@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "238d276b_32417dbf",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T08:11:21Z",
+      "side": 1,
+      "message": "I pretty sure you know what you\u0027re doing :P, but why don\u0027t we have to deref if_true here?",
+      "revId": "08595bc5126a944e9859cfac7d94ae5f2420c92f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
