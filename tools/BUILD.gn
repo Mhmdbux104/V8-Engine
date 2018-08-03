@@ -30,6 +30,12 @@ group("v8_testrunner") {
     "..:v8_dump_build_config",
   ]
 
+  if (is_android) {
+    data_deps += [
+      "../build/android:test_runner_py",
+    ]
+  }
+
   data = [
     # Also add the num-fuzzer wrapper script in order to be able to run the
     # num-fuzzer on all existing isolated V8 test suites.
