@@ -5105,14 +5105,15 @@ void Assembler::RecordRelocInfo(RelocInfo::Mode rmode, intptr_t data) {
 void Assembler::ConstantPoolAddEntry(int position, RelocInfo::Mode rmode,
                                      intptr_t value) {
   DCHECK(rmode != RelocInfo::COMMENT && rmode != RelocInfo::CONST_POOL);
-  bool sharing_ok =
-      RelocInfo::IsNone(rmode) || RelocInfo::IsShareableRelocMode(rmode);
+  bool sharing_ok = RelocInfo::IsShareableRelocMode(rmode);
   DCHECK_LT(pending_32_bit_constants_.size(), kMaxNumPending32Constants);
   if (pending_32_bit_constants_.empty()) {
     first_const_pool_32_use_ = position;
   }
-  ConstantPoolEntry entry(
-      position, value, sharing_ok || (rmode == RelocInfo::CODE_TARGET), rmode);
+  ConstantPoolEntry entry(position, value,
+                          sharing_ok || (rmode == RelocInfo::CODE_TARGET ||
+                                         rmode == RelocInfo::EMBEDDED_OBJECT),
+                          rmode);
 
   bool shared = false;
   if (sharing_ok) {
@@ -5131,7 +5132,9 @@ void Assembler::ConstantPoolAddEntry(int position, RelocInfo::Mode rmode,
 
   // Share entries if allowed and possible.
   // Null-values are placeholders and must be ignored.
-  if (rmode == RelocInfo::CODE_TARGET && value != 0) {
+  if ((rmode == RelocInfo::CODE_TARGET ||
+       rmode == RelocInfo::EMBEDDED_OBJECT) &&
+      value != 0) {
     // Sharing entries here relies on canonicalized handles - without them, we
     // will miss the optimisation opportunity.
     Address handle_address = static_cast<Address>(value);
