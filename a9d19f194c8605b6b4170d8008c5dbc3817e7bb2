@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c148962_418e01ce",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-08-03T11:34:17Z",
+      "side": 1,
+      "message": "nit: reverse tail_call and specialization_types arguments?",
+      "range": {
+        "startLine": 208,
+        "startChar": 45,
+        "endLine": 208,
+        "endChar": 65
+      },
+      "revId": "a9d19f194c8605b6b4170d8008c5dbc3817e7bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
