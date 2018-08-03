@@ -138,7 +138,9 @@ Heap::Heap()
     : external_memory_(0),
       external_memory_limit_(kExternalAllocationSoftLimit),
       external_memory_at_last_mark_compact_(0),
-      external_memory_concurrently_freed_(0),
+      backing_store_bytes_(0),
+      backing_store_bytes_last_mark_compact_(0),
+      backing_store_bytes_limit_(1 * (kPointerSize / 4) * MB),
       isolate_(nullptr),
       code_range_size_(0),
       // semispace_size_ should be a power of 2 and old_generation_size_ should
@@ -477,6 +479,8 @@ void Heap::PrintShortHeapStatistics() {
                CommittedMemoryOfHeapAndUnmapper() / KB);
   PrintIsolate(isolate_, "External memory reported: %6" PRId64 " KB\n",
                external_memory_ / KB);
+  PrintIsolate(isolate_, "Backing store memory reported: %6" PRId64 " KB\n",
+               backing_store_bytes_ / KB);
   PrintIsolate(isolate_, "External memory global %zu KB\n",
                external_memory_callback_() / KB);
   PrintIsolate(isolate_, "Total time spent in GC  : %.1f ms\n",
@@ -1785,6 +1789,11 @@ bool Heap::PerformGarbageCollection(
     // Register the amount of external allocated memory.
     external_memory_at_last_mark_compact_ = external_memory_;
     external_memory_limit_ = external_memory_ + kExternalAllocationSoftLimit;
+    backing_store_bytes_last_mark_compact_ = backing_store_bytes_;
+    backing_store_bytes_limit_ =
+        backing_store_controller()->CalculateMemoryAllocationLimit(
+            backing_store_bytes_, backing_store_bytes_limit_, gc_speed,
+            mutator_speed);
 
     size_t new_limit = heap_controller()->CalculateOldGenerationAllocationLimit(
         old_gen_size, max_old_generation_size_, gc_speed, mutator_speed,
@@ -3534,8 +3543,8 @@ void Heap::CollectGarbageOnMemoryPressure() {
   double end = MonotonicallyIncreasingTimeInMs();
 
   // Estimate how much memory we can free.
-  int64_t potential_garbage =
-      (CommittedMemory() - SizeOfObjects()) + external_memory_;
+  int64_t potential_garbage = (CommittedMemory() - SizeOfObjects()) +
+                              external_memory_ + backing_store_bytes_;
   // If we can potentially free large amount of memory, then start GC right
   // away instead of waiting for memory reducer.
   if (potential_garbage >= kGarbageThresholdInBytes &&
@@ -4490,8 +4499,11 @@ Heap::IncrementalMarkingLimit Heap::IncrementalMarkingLimitReached() {
   }
 
   size_t old_generation_space_available = OldGenerationSpaceAvailable();
+  size_t backing_store_space_available =
+      backing_store_bytes_limit_ - backing_store_bytes_;
 
-  if (old_generation_space_available > new_space_->Capacity()) {
+  if (old_generation_space_available > new_space_->Capacity() &&
+      backing_store_space_available > 0) {
     return IncrementalMarkingLimit::kNoLimit;
   }
   if (ShouldOptimizeForMemoryUsage()) {
@@ -4657,6 +4669,7 @@ void Heap::SetUp() {
   store_buffer_ = new StoreBuffer(this);
 
   heap_controller_ = new HeapController(this);
+  backing_store_controller_ = new ExternalBackingStoreController(this);
 
   mark_compact_collector_ = new MarkCompactCollector(this);
   incremental_marking_ =
@@ -4898,6 +4911,11 @@ void Heap::TearDown() {
   if (heap_controller_ != nullptr) {
     delete heap_controller_;
     heap_controller_ = nullptr;
+  }
+
+  if (backing_store_controller_ != nullptr) {
+    delete backing_store_controller_;
+    backing_store_controller_ = nullptr;
   }
 
   if (mark_compact_collector_ != nullptr) {
