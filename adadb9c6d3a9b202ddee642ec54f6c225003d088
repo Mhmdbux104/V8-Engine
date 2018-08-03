@@ -308,6 +308,23 @@
     },
     {
       "key": {
+        "uuid": "a537cd94_70b6ec63",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T11:50:41Z",
+      "side": 1,
+      "message": "would it make sense to order the args: low, startArg, high ?",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dbde5c73_1b448621",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 2
@@ -319,6 +336,108 @@
       "writtenOn": "2018-08-03T09:34:40Z",
       "side": 1,
       "message": "If this is case, wouldn\u0027t it be easier to just directly do the assignments above?\n\n  ...\n  } else {\n    left \u003d right;\n  }",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "689dca5b_8a529ec8",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T11:50:41Z",
+      "side": 1,
+      "message": "n \u003d\u003e run_length",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f7ea124_c2a470c1",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T11:50:41Z",
+      "side": 1,
+      "message": "element_idx_pred \u003d\u003e previous_element\n(I hope we\u0027re not doing rename round-trips here between me an jakob :P)",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "706d6501_63b771f9",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T11:50:41Z",
+      "side": 1,
+      "message": "element_idx \u003d\u003e current_element",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e647579_6339f679",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T11:50:41Z",
+      "side": 1,
+      "message": "I\u0027d collapse the ascending and descending loop into a single one. \n\nThe additional  if (is_reverse) check should be neglible compared to everything else that\u0027s going on.",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a220f72d_edf19728",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T11:50:41Z",
+      "side": 1,
+      "message": "No strong opinion:\n\nI find this weird to do in here (this is probably very pythonic, since array[0:2] returns indices 0 and 1).\nFrom the outside I would expect that ReverseRange handles the inclusive range.\n\n[1,2,3].reverse(0, 1) \u003d\u003e [2,1,3]\n[1,2,3].reverse(0, 2) \u003d\u003e [2,1,3]",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69749c9d_12e8b297",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T11:50:41Z",
+      "side": 1,
+      "message": "I once started to convince myself that I only need {\u003c} so I know that the smaller value is always on the left :P (no need to change).",
       "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -370,6 +489,108 @@
       "writtenOn": "2018-08-03T09:34:40Z",
       "side": 1,
       "message": "super duper nit: as above, 0 \u003c\u003d hint \u0026\u0026 ...\nCan you also add a separate assertion for {base} (also in GallopLeft)",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f0d461b_f978e6d4",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T11:50:41Z",
+      "side": 1,
+      "message": "Future CL: Would it make sense to templetize a few helper and merge GallopRight and GallopLeft (most of the code is the same, modulo calculating the new offsets in every step).",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61fe9ced_8ff96c68",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T11:50:41Z",
+      "side": 1,
+      "message": "can you assert this in the code?\n\n  const minRunLength \u003d n + r;\n  assert(32 \u003c\u003d minRunLength \u0026\u0026 minRunLength \u003c\u003d 64);",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b306d81a_b4e89e8e",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T11:50:41Z",
+      "side": 1,
+      "message": "nit: ComputeMinRun \u003d\u003e ComputeMinRunLength",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1437386_33ff8b19",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T11:50:41Z",
+      "side": 1,
+      "message": "min_run \u003d\u003e min_run_length",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "270a6104_fb80dc6a",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1677,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T11:50:41Z",
+      "side": 1,
+      "message": "n \u003d\u003e current_run_length",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20211f08_d445febb",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1682,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-03T11:50:41Z",
+      "side": 1,
+      "message": "{force} is a bit a weird name here. How about {forced_run_length}?",
       "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
