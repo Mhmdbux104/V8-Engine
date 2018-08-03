@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13a84ee3_ed4a90d1",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-03T08:57:44Z",
+      "side": 1,
+      "message": "Temporary",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d53d03f2_04c2a648",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-03T08:57:44Z",
+      "side": 1,
+      "message": "Reading this again, a minimal size of 256 (* kPointerSize) seems rather large. That\u0027s a min 2K allocation per sort call, even if the entire sorted array is much smaller. Do you think something like 16/32 would make sense here?",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b66baa4c_3f5dab3b",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-03T08:57:44Z",
+      "side": 1,
+      "message": "Suggestion: a Failure(sortState) macro, then this pattern becomes:\n\n return Failure(sortState)",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "859fa7ab_bb980652",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-03T08:57:44Z",
+      "side": 1,
+      "message": "q: Why is CanUseSameAccessor still passed in? Is it to swap in other behavior for the temp array?",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2df29f74_41d011da",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-03T08:57:44Z",
+      "side": 1,
+      "message": "We could load these just prior to their use in the CanUseSameAccessor call.",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7e5352b_c9e91824",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-03T08:57:44Z",
+      "side": 1,
+      "message": "I\u0027d call this something like \u0027EnsureSuccess\u0027, then callsites become\n\n EnsureSuccess(sortState) otherwise Bailout;",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f878abef_d211b46e",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-03T08:57:44Z",
+      "side": 1,
+      "message": "Suggestion: from a quick look it seems like we reload once for every Load call anyways. Why not dump this variable, define a ElementsOrTempArray(sortState) macro, and use that for all CallLoad sites?",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44d32e73_1ea08777",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1807,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-03T08:57:44Z",
+      "side": 1,
+      "message": "Already done in the method below, no?",
+      "revId": "adadb9c6d3a9b202ddee642ec54f6c225003d088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

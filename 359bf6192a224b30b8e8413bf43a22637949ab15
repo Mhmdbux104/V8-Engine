@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "4214b3f7_355c0d05",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-03T08:57:44Z",
+      "side": 1,
+      "message": "Wdyt about removing the \u0027*\u0027 operator and (if needed) declaring it as a macro instead? IMO it shouldn\u0027t be easy to call SmiMul by accident :)",
+      "parentUuid": "c032f3b0_06faacf6",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0c22397_87e9a9d2",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 1
@@ -770,6 +788,24 @@
       "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c375fa1d_c4559a53",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-03T08:57:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "76d13eeb_71a779f2",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1518,6 +1554,24 @@
       "side": 1,
       "message": "As discussed offline, GallopLeft/GallopRight are also used with the temporary array. This means that Load/CanUseSameAccessor need to be passed in.\nThe elements pointer should be passed in if its the temporary array and reloaded if not. Not sure how to that yet.",
       "parentUuid": "f854257c_f2de8dbe",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6d605e2_78ebb163",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-03T08:57:44Z",
+      "side": 1,
+      "message": "Hmm yeah the current way is kinda messy. Maybe we can still think of a better solution. Otherwise I guess this is okay for now.",
+      "parentUuid": "3b32fae0_f086d175",
       "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -2380,6 +2434,24 @@
     },
     {
       "key": {
+        "uuid": "7ef0c591_560495ce",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-03T08:57:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a856ebb1_70b585d3",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb040547_57feae11",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 1
@@ -2409,6 +2481,24 @@
       "side": 1,
       "message": "Imo rhs/lhs has the connotation that we iterate from the front or the back. I would prefer to keep the existing naming and maybe rename \"dest\" to \"cursor_dest\". Then it is clear that \"cursor_temp\" and \"cursor_b\" will be merged to \"curosr_dest\" and that run A was previously copied to the temporary array (because there is no cursor_a).\n\nI am also reluctant to rename temp_array to a/b_elements since it would obfuscate the reason why we use CallLoad/directly load from a FixedArray, or why we use CopyWithinSortArray/CopyFromTempArray.",
       "parentUuid": "cb040547_57feae11",
+      "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "927accb7_3a38fc67",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-03T08:57:44Z",
+      "side": 1,
+      "message": "Hmm yeah I see your point :/ The reason I asked for this was that the current naming scheme forces me to verify what cursor_temp is all the time in the code below. Is it left? Or right? \n\nIdeally, we wouldn\u0027t need to worry about whether it\u0027s the temp array below, and generics would handle the distinction automatically.",
+      "parentUuid": "dcff5196_e9d0bea3",
       "revId": "359bf6192a224b30b8e8413bf43a22637949ab15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
