@@ -973,7 +973,6 @@ utils.SetUpLockedPrototype(InternalArray, GlobalArray(), [
   "push", ArrayPush,
   "shift", ArrayShift,
   "sort", ArraySort,
-  "splice", ArraySplice
 ]);
 
 // V8 extras get a separate copy of InternalPackedArray. We give them the basic

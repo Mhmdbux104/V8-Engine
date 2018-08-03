@@ -816,7 +816,7 @@ DebugInfo::SideEffectState BuiltinGetSideEffectState(Builtins::Name id) {
     case Builtins::kArrayPrototypePop:
     case Builtins::kArrayPrototypePush:
     case Builtins::kArrayPrototypeShift:
-    case Builtins::kArraySplice:
+    case Builtins::kArraySpliceTorque:
     case Builtins::kArrayUnshift:
     // Map builtins.
     case Builtins::kMapIteratorPrototypeNext:
