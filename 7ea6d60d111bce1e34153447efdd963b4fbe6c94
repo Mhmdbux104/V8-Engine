@@ -34,6 +34,24 @@
       "revId": "7ea6d60d111bce1e34153447efdd963b4fbe6c94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50484183_1b777d14",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-03T10:47:06Z",
+      "side": 1,
+      "message": "I don\u0027t have a strong opinion for arm64. \n\nMy interest in constant pools is mostly related to inline off-heap trampolines. They\u0027re often quite large, and we\u0027ve noticed that we often call the same target multiple times from the same function (e.g. Abort, CEntry, etc). Constant pools can be a win there, both from a size \u0026 performance perspective. \n\nI don\u0027t think we have much data on this yet (this CL is intended to collect more). See [0] for a bit on x64:\n\n\u003e The total size of the 26 optimized functions is 70KB. Constant pool WITHOUT support of off-heap target reduces 0.5KB while constant pool WITH support of off-heap target reduces 1KB.\n\n[0] https://chromium-review.googlesource.com/c/v8/v8/+/1082231",
+      "parentUuid": "cda0a4ba_fb503ec5",
+      "revId": "7ea6d60d111bce1e34153447efdd963b4fbe6c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
