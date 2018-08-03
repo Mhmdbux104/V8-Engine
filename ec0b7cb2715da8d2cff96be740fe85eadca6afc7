@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c94d2c71_3282a8b5",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-08-03T13:49:18Z",
+      "side": 1,
+      "message": "You can delete zero and just pass IntPtrZero() directly? Or rename zero to from_index or start_index or something indicating what it actually is.",
+      "range": {
+        "startLine": 95,
+        "startChar": 51,
+        "endLine": 95,
+        "endChar": 55
+      },
+      "revId": "ec0b7cb2715da8d2cff96be740fe85eadca6afc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
