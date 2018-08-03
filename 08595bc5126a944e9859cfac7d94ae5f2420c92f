@@ -16,6 +16,24 @@
       "revId": "08595bc5126a944e9859cfac7d94ae5f2420c92f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b1c4d46_67f2a2c5",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-03T09:51:18Z",
+      "side": 1,
+      "message": "*if_false is not a dereference, but unpacking a base::Optional...",
+      "parentUuid": "238d276b_32417dbf",
+      "revId": "08595bc5126a944e9859cfac7d94ae5f2420c92f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
