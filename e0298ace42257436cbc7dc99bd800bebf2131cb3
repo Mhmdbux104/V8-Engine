@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "77e7da18_fd339491",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T11:09:50Z",
+      "side": 1,
+      "message": "kMinGallop \u003d\u003e kMinGallopWins",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82772d43_1b011e6b",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 3
@@ -104,6 +121,23 @@
     },
     {
       "key": {
+        "uuid": "06f55143_994b18d3",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T11:09:50Z",
+      "side": 1,
+      "message": "Once you start using the temporary array you\u0027ll ignore any changes happening by the sort functions.\nNow this is only a small time-window, but on a higher level, what prevents us from just ignoring all changes to the elements?",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "343ba310_975953d7",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 3
@@ -189,6 +223,23 @@
     },
     {
       "key": {
+        "uuid": "595ae57d_246e6748",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T11:09:50Z",
+      "side": 1,
+      "message": "\"--\" is weird in comments :P, please change in both gallop functions.",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b52c0661_b516dd77",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 3
@@ -217,6 +268,23 @@
       "writtenOn": "2018-08-06T09:55:45Z",
       "side": 1,
       "message": "maybe assert again that 0 \u003c\u003d offset \u003c\u003d length here.",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d46e9114_bab60f98",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T11:09:50Z",
+      "side": 1,
+      "message": "If you\u0027re at it (and in MergeHigh):\n\n  assert(0 \u003c\u003d baseA \u0026\u0026 0 \u003c baseB);",
       "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
