@@ -315,6 +315,11 @@ DEFINE_BOOL(optimize_for_size, false,
             "Enables optimizations which favor memory size over execution "
             "speed")
 
+// Flag to enable feedback slot optimization for top level named property load
+// stores
+DEFINE_BOOL(enable_one_shot_optimization, true,
+            "Enable one shot optimizations for named property load/stores ")
+
 DEFINE_VALUE_IMPLICATION(optimize_for_size, max_semi_space_size, 1)
 
 // Flags for data representation optimizations
