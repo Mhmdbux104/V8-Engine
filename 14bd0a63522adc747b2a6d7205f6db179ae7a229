@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "54261848_7a144d03",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-08-06T14:32:20Z",
+      "side": 1,
+      "message": "Hi Tobias, okay, now I\u0027ve eliminated this macro per Danno\u0027s advice below.",
+      "parentUuid": "bd81ef7b_14cf6073",
+      "range": {
+        "startLine": 6,
+        "startChar": 25,
+        "endLine": 6,
+        "endChar": 26
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27888573_60dd221a",
         "filename": "src/builtins/array.tq",
         "patchSetId": 10
@@ -69,6 +93,30 @@
       "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4ab74ad_e84f5917",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-08-06T14:32:20Z",
+      "side": 1,
+      "message": "Right on, that is done.",
+      "parentUuid": "27888573_60dd221a",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -115,6 +163,54 @@
       "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "829ac163_6d1bae9b",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-08-06T14:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fae5507_75920bc1",
+      "range": {
+        "startLine": 18,
+        "startChar": 30,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0acd467f_77c178f0",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-08-06T14:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "693bd241_b0277797",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +285,24 @@
     },
     {
       "key": {
+        "uuid": "7bd3370f_c3904c94",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-08-06T14:32:20Z",
+      "side": 1,
+      "message": "Hi guys, following some advice from Tobias I\u0027ve introduced an ElementType argument to a parent function that eliminates the need for unsafe casting at this level. I think it\u0027s considerably better.",
+      "parentUuid": "6e31b451_8e12cb9d",
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd7ed65f_06fbacf4",
         "filename": "src/builtins/array.tq",
         "patchSetId": 10
@@ -209,6 +323,30 @@
       "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6651b00b_c5b379ef",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-08-06T14:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd7ed65f_06fbacf4",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -446,6 +584,30 @@
     },
     {
       "key": {
+        "uuid": "3e19667a_9c24354e",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-08-06T14:32:20Z",
+      "side": 1,
+      "message": "Actually I took the whole mess of \"sparse support\" and put it in array.tq (including the runtime function declarations, since they are pretty specialized. I think this sparse port has a limited life anyway...).",
+      "parentUuid": "63139656_5bd3e4da",
+      "range": {
+        "startLine": 194,
+        "startChar": 17,
+        "endLine": 194,
+        "endChar": 35
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f72952a1_c9dae05a",
         "filename": "src/builtins/array.tq",
         "patchSetId": 10
@@ -603,6 +765,24 @@
     },
     {
       "key": {
+        "uuid": "aed3515c_3f10c61c",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-08-06T14:32:20Z",
+      "side": 1,
+      "message": "Done, thx!",
+      "parentUuid": "f368ccc3_92b4ae0a",
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed2277cf_9715710e",
         "filename": "src/builtins/array.tq",
         "patchSetId": 10
@@ -626,6 +806,30 @@
     },
     {
       "key": {
+        "uuid": "e5f26fb5_4282472d",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-08-06T14:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed2277cf_9715710e",
+      "range": {
+        "startLine": 349,
+        "startChar": 30,
+        "endLine": 349,
+        "endChar": 53
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd548bfd_4386af64",
         "filename": "src/builtins/array.tq",
         "patchSetId": 10
@@ -637,6 +841,30 @@
       "writtenOn": "2018-07-03T11:45:54Z",
       "side": 1,
       "message": "How are we sure this is not out-of-bounds?",
+      "range": {
+        "startLine": 369,
+        "startChar": 35,
+        "endLine": 369,
+        "endChar": 61
+      },
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cbec4cf_0799b647",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-08-06T14:32:20Z",
+      "side": 1,
+      "message": "I\u0027ve deleted this whole approach in favor of a \"straight port\" of array.js sparse support.",
+      "parentUuid": "bd548bfd_4386af64",
       "range": {
         "startLine": 369,
         "startChar": 35,
@@ -968,6 +1196,24 @@
       "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f9c68e2_47887598",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-08-06T14:32:20Z",
+      "side": 1,
+      "message": "Thx for the catch, I\u0027ve found JSObject::TransitionElementsKind(object, elementskind) which does the right thing.",
+      "parentUuid": "42833f1a_360ee3bb",
+      "revId": "14bd0a63522adc747b2a6d7205f6db179ae7a229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
