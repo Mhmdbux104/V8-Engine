@@ -5104,7 +5104,9 @@ void Assembler::ConstantPoolAddEntry(int position, RelocInfo::Mode rmode,
   // will apply the delta only once. At the moment, we do not dedup code targets
   // if they are wrapped in a heap object request (value == 0).
   bool sharing_ok = RelocInfo::IsShareableRelocMode(rmode) ||
-                    (rmode == RelocInfo::CODE_TARGET && value != 0);
+                    ((rmode == RelocInfo::CODE_TARGET ||
+                      rmode == RelocInfo::EMBEDDED_OBJECT) &&
+                     value != 0);
   DCHECK_LT(pending_32_bit_constants_.size(), kMaxNumPending32Constants);
   if (pending_32_bit_constants_.empty()) {
     first_const_pool_32_use_ = position;
