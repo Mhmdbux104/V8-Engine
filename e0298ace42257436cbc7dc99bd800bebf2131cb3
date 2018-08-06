@@ -87,6 +87,142 @@
     },
     {
       "key": {
+        "uuid": "8d3115cb_02e83b93",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T09:55:45Z",
+      "side": 1,
+      "message": "rpelace {k} with {offset} so it\u0027s consistent with the code.\nIn this case it looks like {k} is to the right, while the comment says it should be to the left.",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "343ba310_975953d7",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T09:55:45Z",
+      "side": 1,
+      "message": "ofs \u003d\u003e offset",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a59f832_284bcb8b",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T09:55:45Z",
+      "side": 1,
+      "message": "k \u003d\u003e tmp",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a37c657_7b2fbec4",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T09:55:45Z",
+      "side": 1,
+      "message": "maybe assert again that 0 \u003c\u003d offset \u003c\u003d length here.",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95e38ab6_68e5e3fc",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T09:55:45Z",
+      "side": 1,
+      "message": "rpelace {k} with {offset} so it\u0027s consistent with the code.",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f4db2d9_4c1f5334",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T09:55:45Z",
+      "side": 1,
+      "message": "ofs \u003d\u003e offset",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b52c0661_b516dd77",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T09:55:45Z",
+      "side": 1,
+      "message": "nit: k \u003d\u003e tmp or something :)",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24e8acbd_e0e7b3a9",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T09:55:45Z",
+      "side": 1,
+      "message": "maybe assert again that 0 \u003c\u003d offset \u003c\u003d length here.",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da0f0b9c_65c29a44",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 3
