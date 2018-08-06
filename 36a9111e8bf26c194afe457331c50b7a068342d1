@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c470e8be_768ec8c8",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-06T13:35:10Z",
+      "side": 1,
+      "message": "can you put this on the line above and align the description with the \"(\" like cases above (potentially splitting the description on multiple lines, like \"future\" above.",
+      "revId": "36a9111e8bf26c194afe457331c50b7a068342d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d8e5b93_bb03d4e5",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-06T13:35:10Z",
+      "side": 1,
+      "message": "add \",\"",
+      "range": {
+        "startLine": 285,
+        "startChar": 49,
+        "endLine": 285,
+        "endChar": 50
+      },
+      "revId": "36a9111e8bf26c194afe457331c50b7a068342d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f1dadaa_9b82304e",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-06T13:35:10Z",
+      "side": 1,
+      "message": "Remove extra space",
+      "range": {
+        "startLine": 286,
+        "startChar": 48,
+        "endLine": 286,
+        "endChar": 49
+      },
+      "revId": "36a9111e8bf26c194afe457331c50b7a068342d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51269478_1105c750",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-06T13:35:10Z",
+      "side": 1,
+      "message": "Remove extra space",
+      "range": {
+        "startLine": 286,
+        "startChar": 20,
+        "endLine": 286,
+        "endChar": 21
+      },
+      "revId": "36a9111e8bf26c194afe457331c50b7a068342d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af0e459b_3d2fbf3d",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-06T13:35:10Z",
+      "side": 1,
+      "message": "within a loop",
+      "range": {
+        "startLine": 287,
+        "startChar": 17,
+        "endLine": 287,
+        "endChar": 37
+      },
+      "revId": "36a9111e8bf26c194afe457331c50b7a068342d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab43a467_a3f27a4b",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-06T13:35:10Z",
+      "side": 1,
+      "message": "Move onto line above (wrap-around at 80 chars)",
+      "range": {
+        "startLine": 287,
+        "startChar": 5,
+        "endLine": 287,
+        "endChar": 16
+      },
+      "revId": "36a9111e8bf26c194afe457331c50b7a068342d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
