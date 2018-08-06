@@ -16,6 +16,24 @@
       "revId": "83d0ae54cc1d4b89135b1827f6f7edef38a9c99b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b712327_14f8f438",
+        "filename": "src/compiler/mips/instruction-selector-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-06T08:21:34Z",
+      "side": 1,
+      "message": "In other words, I\u0027d extend the condition in line 537 with\n (IsMipsArchVariant(kMips32r2) || IsMipsArchVariant(kMips32r6)) \u0026\u0026 ...",
+      "parentUuid": "e70f9ec9_7e7e717b",
+      "revId": "83d0ae54cc1d4b89135b1827f6f7edef38a9c99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
