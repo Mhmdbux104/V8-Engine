@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "aecbb7a4_68a7488d",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-08-06T09:50:52Z",
+      "side": 1,
+      "message": "Please use RelocInfo::IsShareableRelocMode here (and add your exceptions) to that. We\u0027re in the process of changing the definition of RelocInfo::IsShareableRelocMode, and it would be useful for us if this showed up as a use-site.",
+      "range": {
+        "startLine": 373,
+        "startChar": 1,
+        "endLine": 374,
+        "endChar": 41
+      },
+      "revId": "4d35600568e6b2e79281c4ce0b36b6b26da7ccf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff4011ed_5c142a3f",
         "filename": "src/x64/assembler-x64.cc",
         "patchSetId": 8
