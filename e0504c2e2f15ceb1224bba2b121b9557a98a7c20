@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ad97188_3e8eb658",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-06T10:06:03Z",
+      "side": 1,
+      "message": "Maybe mention size here, also drop discussion of \"named property loads/stores\" since we might want to do other optimizations behind this flag - i.e.: Enable size optimizations for code that will only be executed once\" (also remove the extra space at the end of the description).",
+      "range": {
+        "startLine": 321,
+        "startChar": 13,
+        "endLine": 321,
+        "endChar": 73
+      },
+      "revId": "e0504c2e2f15ceb1224bba2b121b9557a98a7c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51b27378_9b92a6ba",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2663,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-06T10:06:03Z",
+      "side": 1,
+      "message": "nit - just inline the two calls directly here instead of adding the local variables.",
+      "range": {
+        "startLine": 2663,
+        "startChar": 9,
+        "endLine": 2663,
+        "endChar": 30
+      },
+      "revId": "e0504c2e2f15ceb1224bba2b121b9557a98a7c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "667fb7de_d0ea9d16",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2799,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-06T10:06:03Z",
+      "side": 1,
+      "message": "You added GetProperty as an intrinsic, but are calling the runtime function here. You need to call kInlineGetProperty if you want this to call the intrinsic.",
+      "range": {
+        "startLine": 2799,
+        "startChar": 31,
+        "endLine": 2799,
+        "endChar": 42
+      },
+      "revId": "e0504c2e2f15ceb1224bba2b121b9557a98a7c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe250e0c_b659e94e",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-06T10:06:03Z",
+      "side": 1,
+      "message": "Please add a comment to describe the function. Also this isn\u0027t a getter so please CamelCase and move up to be below AddToEagerLiteralsIfEager. Also let\u0027s call this ShouldOptimizeAsOneShot()",
+      "range": {
+        "startLine": 339,
+        "startChar": 14,
+        "endLine": 339,
+        "endChar": 25
+      },
+      "revId": "e0504c2e2f15ceb1224bba2b121b9557a98a7c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4597fc00_dfa478cc",
+        "filename": "test/cctest/interpreter/test-bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-06T10:06:03Z",
+      "side": 1,
+      "message": "Out of interest, why did you need to add trimming?",
+      "range": {
+        "startLine": 180,
+        "startChar": 8,
+        "endLine": 180,
+        "endChar": 37
+      },
+      "revId": "e0504c2e2f15ceb1224bba2b121b9557a98a7c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ff5c046_a75f61b4",
+        "filename": "test/cctest/interpreter/test-bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-06T10:06:03Z",
+      "side": 1,
+      "message": "Thanks for adding these tests!",
+      "revId": "e0504c2e2f15ceb1224bba2b121b9557a98a7c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f1048b7_b0f5f662",
+        "filename": "test/cctest/interpreter/test-bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-06T10:06:03Z",
+      "side": 1,
+      "message": "nit - newline after function",
+      "revId": "e0504c2e2f15ceb1224bba2b121b9557a98a7c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
