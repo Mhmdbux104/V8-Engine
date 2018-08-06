@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06ae47be_09d6923b",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-06T15:44:13Z",
+      "side": 1,
+      "message": "Can we call this the kJumpTableLineSize (since it corresponds to a cacheline)? Also, I think that cache lines are the same size on bit 32-bit and 64-bit x86.",
+      "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
