@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea811ccc_15286762",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5108,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-06T08:40:43Z",
+      "side": 1,
+      "message": "Please add a comment explaining the special case for code targets. Both why it\u0027s ok to share them on arm (is it because we use absolute jumps, unlike on x64?) and why the exception for 0 (because of HeapObjectRequest placeholders).",
+      "revId": "e925bb071f80246f51cc4ebbc03d2714ad31250e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
