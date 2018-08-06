@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82772d43_1b011e6b",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T09:39:28Z",
+      "side": 1,
+      "message": "future CL maybe: introduce a MoveElement(...) helper to combine these Load-Store pairs.",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "346634f1_5e3873df",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T09:39:28Z",
+      "side": 1,
+      "message": "can you spell this out it code instead of comments?",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cda9b7c8_5df45727",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T09:39:28Z",
+      "side": 1,
+      "message": "nit: Add comment\n\n // Find pivot insertion point.",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f33bdbe6_beb1bc0f",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T09:39:28Z",
+      "side": 1,
+      "message": "Can you copy donw the invariants again?",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a57ff70f_c23ce5e9",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T09:39:28Z",
+      "side": 1,
+      "message": "nit: } else { should alrady help :)",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da0f0b9c_65c29a44",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T09:39:28Z",
+      "side": 1,
+      "message": "This would be a nice place to do all in-/decrements on the variables.",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcc0779f_61d97d92",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1753,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T09:39:28Z",
+      "side": 1,
+      "message": "Future nit: I think I would store the context in the sort_state as well.\nThe only critical place might be for CallCompareFn in loops where it would make sense to store it in a temporary variable.\n\nAs discussed offline, this only works if we have stubs intead of builtins that wouldn\u0027t require the context as first parameter.",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
