@@ -822,6 +822,34 @@ class MemOperand {
   unsigned shift_amount_;
 };
 
+class ConstPoolKey {
+ public:
+  ConstPoolKey(uint64_t value, bool sharing_ok,
+               RelocInfo::Mode rmode = RelocInfo::NONE)
+      : value64_(value), sharing_ok_(sharing_ok), rmode_(rmode) {}
+
+  uint64_t value() const { return value64_; }
+  RelocInfo::Mode rmode() const { return rmode_; }
+  bool sharing() const { return sharing_ok_; }
+
+ private:
+  uint64_t value64_;
+  bool sharing_ok_;
+  RelocInfo::Mode rmode_;
+};
+
+inline bool operator<(const ConstPoolKey& a, const ConstPoolKey& b) {
+  if (a.sharing() < b.sharing()) return true;
+  if (a.sharing() > b.sharing()) return false;
+  if (a.value() < b.value()) return true;
+  if (a.value() > b.value()) return false;
+  return a.rmode() < b.rmode();
+}
+
+inline bool operator==(const ConstPoolKey& a, const ConstPoolKey& b) {
+  return a.sharing() == b.sharing() && a.value() == b.value() &&
+         a.rmode() == b.rmode();
+}
 
 class ConstPool {
  public:
@@ -852,29 +880,11 @@ class ConstPool {
   void EmitGuard();
   void EmitEntries();
 
-  typedef std::map<uint64_t, int> SharedEntryMap;
-  // Adds a shared entry to entries_, using 'entry_map' to determine whether we
-  // already track this entry. Returns true if this is the first time we add
-  // this entry, false otherwise.
-  bool AddSharedEntry(SharedEntryMap& entry_map, uint64_t data, int offset);
-
   Assembler* assm_;
   // Keep track of the first instruction requiring a constant pool entry
   // since the previous constant pool was emitted.
   int first_use_;
-
-  // Map of data to index in entries_ for shared entries.
-  SharedEntryMap shared_entries_;
-
-  // Map of address of handle to index in entries_. We need to keep track of
-  // code targets separately from other shared entries, as they can be
-  // relocated.
-  SharedEntryMap handle_to_index_map_;
-
-  // Values, pc offset(s) of entries. Use a vector to preserve the order of
-  // insertion, as the serializer expects code target RelocInfo to point to
-  // constant pool addresses in an ascending order.
-  std::vector<std::pair<uint64_t, std::vector<int> > > entries_;
+  std::multimap<ConstPoolKey, int> entries_;
 };
 
 

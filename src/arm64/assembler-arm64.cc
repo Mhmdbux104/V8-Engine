@@ -318,19 +318,6 @@ bool Operand::NeedsRelocation(const Assembler* assembler) const {
   return !RelocInfo::IsNone(rmode);
 }
 
-bool ConstPool::AddSharedEntry(SharedEntryMap& entry_map, uint64_t data,
-                               int offset) {
-  auto existing = entry_map.find(data);
-  if (existing == entry_map.end()) {
-    entry_map[data] = static_cast<int>(entries_.size());
-    entries_.push_back(std::make_pair(data, std::vector<int>(1, offset)));
-    return true;
-  }
-  int index = existing->second;
-  entries_[index].second.push_back(offset);
-  return false;
-}
-
 // Constant Pool.
 bool ConstPool::RecordEntry(intptr_t data, RelocInfo::Mode mode) {
   DCHECK(mode != RelocInfo::COMMENT && mode != RelocInfo::CONST_POOL &&
@@ -347,14 +334,14 @@ bool ConstPool::RecordEntry(intptr_t data, RelocInfo::Mode mode) {
     first_use_ = offset;
   }
 
-  if (RelocInfo::IsShareableRelocMode(mode)) {
-    write_reloc_info = AddSharedEntry(shared_entries_, raw_data, offset);
-  } else if (mode == RelocInfo::CODE_TARGET && raw_data != 0) {
-    // A zero data value is a placeholder and must not be shared.
-    write_reloc_info = AddSharedEntry(handle_to_index_map_, raw_data, offset);
-  } else {
-    entries_.push_back(std::make_pair(raw_data, std::vector<int>(1, offset)));
+  bool sharing_ok = RelocInfo::IsShareableRelocMode(mode) ||
+                    (mode == RelocInfo::CODE_TARGET && raw_data != 0);
+  ConstPoolKey key(raw_data, sharing_ok, mode);
+  if (sharing_ok) {
+    auto existing = entries_.find(key);
+    CHECK_EQ(write_reloc_info, existing == entries_.end());
   }
+  entries_.insert(std::make_pair(key, offset));
 
   if (EntryCount() > Assembler::kApproxMaxPoolEntryCount) {
     // Request constant pool emission after the next instruction.
@@ -469,8 +456,6 @@ void ConstPool::Emit(bool require_jump) {
 
 
 void ConstPool::Clear() {
-  shared_entries_.clear();
-  handle_to_index_map_.clear();
   entries_.clear();
   first_use_ = -1;
 }
@@ -530,18 +515,23 @@ void ConstPool::EmitGuard() {
 void ConstPool::EmitEntries() {
   DCHECK(IsAligned(assm_->pc_offset(), 8));
 
-  // Emit entries.
-  for (const auto& entry : entries_) {
-    for (const auto& pc : entry.second) {
-      Instruction* instr = assm_->InstructionAt(pc);
+  for (auto iter = entries_.begin(); iter != entries_.end();) {
+    auto range = entries_.equal_range(iter->first);
+    bool shared = iter->first.sharing();
+    for (auto it = range.first; it != range.second; ++it) {
+      Instruction* instr = assm_->InstructionAt(it->second);
 
       // Instruction to patch must be 'ldr rd, [pc, #offset]' with offset == 0.
       DCHECK(instr->IsLdrLiteral() && instr->ImmLLiteral() == 0);
       instr->SetImmPCOffsetTarget(assm_->options(), assm_->pc());
-    }
 
-    assm_->dc64(entry.first);
+      printf("NP %d\n", it->second);
+      if (!shared) assm_->dc64(it->first.value());
+    }
+    if (shared) assm_->dc64(iter->first.value());
+    iter = range.second;
   }
+
   Clear();
 }
 
