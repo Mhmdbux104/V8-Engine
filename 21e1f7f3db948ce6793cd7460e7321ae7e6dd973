@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "046908cf_d81f9e94",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5111,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-06T13:12:23Z",
+      "side": 1,
+      "message": "nit: Comment is out of date now, please adapt it accordingly.",
+      "range": {
+        "startLine": 5111,
+        "startChar": 18,
+        "endLine": 5111,
+        "endChar": 30
+      },
+      "revId": "21e1f7f3db948ce6793cd7460e7321ae7e6dd973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
