@@ -597,6 +597,40 @@
     },
     {
       "key": {
+        "uuid": "7f659a5c_fcf5a1e2",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T12:32:31Z",
+      "side": 1,
+      "message": "nit: one-line return",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7899de5_6813fb5b",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-06T12:32:31Z",
+      "side": 1,
+      "message": "How about nof_wins_a or wins_count_a? (same in MergeLow)",
+      "revId": "e0298ace42257436cbc7dc99bd800bebf2131cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da0f0b9c_65c29a44",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 3
