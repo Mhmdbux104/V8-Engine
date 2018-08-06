@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7639f55f_0d66e528",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-06T16:35:06Z",
+      "side": 1,
+      "message": "nit: I\u0027d remove the \"out_\" and instead just call it std::string* style.\nAnd then inside this function I\u0027d use the following names to be consistent:\n\n  std:unique_ptr\u003cchar[]\u003e style_cstr;\n  std::vector\u003cconst char*\u003e style_values \u003d { ... };\n  Maybe\u003cbool\u003e found_style \u003d Intl::GetStringOption(..);\n\n\nSimilarly for all the other params.",
+      "revId": "e7c29b046f1d6dd619c77d0fc7ac3be4c93b22ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa209f44_1eaa6ee6",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-06T16:35:06Z",
+      "side": 1,
+      "message": "Yeah, as you mentioned, please use pointers for out params.\n\nAs per the style guide (https://google.github.io/styleguide/cppguide.html#Reference_Arguments):\n\"input arguments are values or const references while output arguments are pointers\".\n\n(I know Isolate* is weird :( but that\u0027s fine)",
+      "revId": "e7c29b046f1d6dd619c77d0fc7ac3be4c93b22ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e99b2ce4_dda76a43",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1817,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-06T16:35:06Z",
+      "side": 1,
+      "message": "Please add spec comment:\n\n  // 12. Let style be ? GetOption(options, \"style\", \"string\", « \"decimal\", \"percent\", \"currency\" »,  \"decimal\").",
+      "revId": "e7c29b046f1d6dd619c77d0fc7ac3be4c93b22ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "761cface_984a7a5e",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1827,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-06T16:35:06Z",
+      "side": 1,
+      "message": "// 14. Let currency be ? GetOption(options, \"currency\", \"string\", undefined, undefined).",
+      "revId": "e7c29b046f1d6dd619c77d0fc7ac3be4c93b22ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f5967e7_f0c84e7c",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1833,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-06T16:35:06Z",
+      "side": 1,
+      "message": "// 15. If currency is not undefined, then",
+      "revId": "e7c29b046f1d6dd619c77d0fc7ac3be4c93b22ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5f3758d_28dd0293",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1835,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-06T16:35:06Z",
+      "side": 1,
+      "message": "// 15. a. If the result of IsWellFormedCurrencyCode(currency) is false, throw a RangeError exception.",
+      "revId": "e7c29b046f1d6dd619c77d0fc7ac3be4c93b22ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de12ef59_4f9438a2",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-06T16:35:06Z",
+      "side": 1,
+      "message": "// 16. If style is \"currency\" and currency is undefined, throw a TypeError exception.",
+      "revId": "e7c29b046f1d6dd619c77d0fc7ac3be4c93b22ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa5c2334_ced00b86",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1850,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-06T16:35:06Z",
+      "side": 1,
+      "message": "// 17. If style is \"currency\", then\n//    a. Let currency be the result of converting currency to upper case as specified in 6.1\n//    b. Set numberFormat.[[Currency]] to currency.",
+      "revId": "e7c29b046f1d6dd619c77d0fc7ac3be4c93b22ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "def795ae_e07b6c4b",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1855,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-06T16:35:06Z",
+      "side": 1,
+      "message": "This is doing a conversion from std::string -\u003e v8::string and back just for a conversion. THis is a lot of work. Instead lets just use regular c++ to do this:\n  std::transform(str.begin(), str.end(),str.begin(), toupper);",
+      "revId": "e7c29b046f1d6dd619c77d0fc7ac3be4c93b22ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c13b782_08e9ff48",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1859,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-06T16:35:06Z",
+      "side": 1,
+      "message": "// 18. Let currencyDisplay be ? GetOption(options, \"currencyDisplay\", \"string\", « \"code\", \"symbol\", \"name\" », \"symbol\").",
+      "revId": "e7c29b046f1d6dd619c77d0fc7ac3be4c93b22ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "034a9ca3_5f942da7",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-06T16:35:06Z",
+      "side": 1,
+      "message": "// 23. Let useGrouping be ? GetOption(options, \"useGrouping\", \"boolean\", undefined, true).",
+      "revId": "e7c29b046f1d6dd619c77d0fc7ac3be4c93b22ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
