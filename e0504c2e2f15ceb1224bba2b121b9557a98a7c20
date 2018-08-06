@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "130221fc_d06e3487",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-08-06T12:17:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ad97188_3e8eb658",
+      "range": {
+        "startLine": 321,
+        "startChar": 13,
+        "endLine": 321,
+        "endChar": 73
+      },
+      "revId": "e0504c2e2f15ceb1224bba2b121b9557a98a7c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51b27378_9b92a6ba",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "e0504c2e2f15ceb1224bba2b121b9557a98a7c20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d28fe45d_bfd88eb5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2663,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-08-06T12:17:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51b27378_9b92a6ba",
+      "range": {
+        "startLine": 2663,
+        "startChar": 9,
+        "endLine": 2663,
+        "endChar": 30
+      },
+      "revId": "e0504c2e2f15ceb1224bba2b121b9557a98a7c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8c04cb92_6da8f31a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2799,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-08-06T12:17:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "667fb7de_d0ea9d16",
+      "range": {
+        "startLine": 2799,
+        "startChar": 31,
+        "endLine": 2799,
+        "endChar": 42
+      },
+      "revId": "e0504c2e2f15ceb1224bba2b121b9557a98a7c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe250e0c_b659e94e",
         "filename": "src/interpreter/bytecode-generator.h",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "e0504c2e2f15ceb1224bba2b121b9557a98a7c20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27662c23_57708e66",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-08-06T12:17:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe250e0c_b659e94e",
+      "range": {
+        "startLine": 339,
+        "startChar": 14,
+        "endLine": 339,
+        "endChar": 25
+      },
+      "revId": "e0504c2e2f15ceb1224bba2b121b9557a98a7c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "061e2cbf_7e0d32e8",
+        "filename": "test/cctest/interpreter/test-bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-08-06T12:17:12Z",
+      "side": 1,
+      "message": "With C++ raw strings literals, there was indentation mismatch when you copy snippets into golden files.",
+      "parentUuid": "4597fc00_dfa478cc",
+      "range": {
+        "startLine": 180,
+        "startChar": 8,
+        "endLine": 180,
+        "endChar": 37
+      },
+      "revId": "e0504c2e2f15ceb1224bba2b121b9557a98a7c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ff5c046_a75f61b4",
         "filename": "test/cctest/interpreter/test-bytecode-generator.cc",
         "patchSetId": 7
@@ -134,6 +254,24 @@
     },
     {
       "key": {
+        "uuid": "9cf89941_bb46ab0b",
+        "filename": "test/cctest/interpreter/test-bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-08-06T12:17:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7ff5c046_a75f61b4",
+      "revId": "e0504c2e2f15ceb1224bba2b121b9557a98a7c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f1048b7_b0f5f662",
         "filename": "test/cctest/interpreter/test-bytecode-generator.cc",
         "patchSetId": 7
@@ -148,6 +286,24 @@
       "revId": "e0504c2e2f15ceb1224bba2b121b9557a98a7c20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bb86c3d_8332f51e",
+        "filename": "test/cctest/interpreter/test-bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-08-06T12:17:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f1048b7_b0f5f662",
+      "revId": "e0504c2e2f15ceb1224bba2b121b9557a98a7c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
