@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16aba51c_d3c77fda",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5108,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-06T08:44:09Z",
+      "side": 1,
+      "message": "Could you rebase on top of https://crrev.com/c/1163246? I suppose the condition below will be folded up here.",
+      "revId": "173a41b6202fbe785220797499bf793b28056359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb93b26a_032dc31b",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5137,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-06T08:44:09Z",
+      "side": 1,
+      "message": "Let\u0027s add a named constant for this, just to link all related uses (here, in Operand::Embedded{Number,Code}, possibly elsewhere).",
+      "revId": "173a41b6202fbe785220797499bf793b28056359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
