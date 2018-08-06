@@ -353,6 +353,10 @@ int Sweeper::RawSweep(Page* p, FreeListRebuildingMode free_list_mode,
       old_to_old->RemoveInvaldSlots(free_ranges);
     }
   }
+  // We removed all invalid slots above, clear the invalidated slots set.
+  // If we don't clear, then slots in newly allocated objects may be
+  // treated as invalid during pointers updating phase.
+  p->ReleaseInvalidatedSlots();
 
   marking_state_->bitmap(p)->Clear();
   if (free_list_mode == IGNORE_FREE_LIST) {

@@ -56,12 +56,17 @@ bool InvalidatedSlotsFilter::IsValid(Address slot) {
             static_cast<int>(invalidated_end_ - invalidated_start_));
 
   if (offset >= invalidated_object_size_) {
-    // A new object could have been allocated during evacuation in the free
-    // space outside the object. Since objects are not invalidated in GC pause
-    // we can return true here.
-    return true;
+    // The sweeper clears the invalidated slots of the page, so this
+    // case can happen only if the page is unswept and the slots outside
+    // the object are invalid.
+    return false;
   }
-  return invalidated_object_->IsValidSlot(invalidated_object_->map(), offset);
+  bool is_valid_slot =
+      invalidated_object_->IsValidSlot(invalidated_object_->map(), offset);
+  // The invalidated_object_ can become a filler during array left-trimming.
+  DCHECK_IMPLIES(invalidated_object_->IsFreeSpace(), !is_valid_slot);
+  DCHECK_IMPLIES(invalidated_object_->IsFiller(), !is_valid_slot);
+  return is_valid_slot;
 }
 
 }  // namespace internal
