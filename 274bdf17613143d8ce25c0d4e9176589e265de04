@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "7daa9caf_8c25d6f4",
+        "filename": "src/builtins/array-splice.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-08-07T11:18:19Z",
+      "side": 1,
+      "message": "nit: ToObject returns type JSReceiver. This will make all cast to HeapObject unnecessary.\n\nThis also means HasProperty can be re-used as is with the small exception of changing the return type from Oddball to Boolean. (There is a DCHECK in HasProperty in code-stub-assembler.cc that makes sure that HasProperty always returns a Boolean value.)",
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6bff22fe_81685e3b",
         "filename": "src/builtins/array.tq",
         "patchSetId": 20
