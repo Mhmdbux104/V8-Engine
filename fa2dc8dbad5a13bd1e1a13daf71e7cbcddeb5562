@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8da276a2_8dbb9320",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-07T08:40:32Z",
+      "side": 0,
+      "message": "Note that, despite its appearance, this already allowed unnecessary calls, e.g. when both the initial and the desired kind is DICTIONARY_ELEMENTS.",
+      "revId": "fa2dc8dbad5a13bd1e1a13daf71e7cbcddeb5562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
