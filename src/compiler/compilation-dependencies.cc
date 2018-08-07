@@ -225,6 +225,39 @@ class ElementsKindDependency final
   ElementsKind kind_;
 };
 
+class FunctionSlackDependency final
+    : public CompilationDependencies::Dependency {
+ public:
+  FunctionSlackDependency(const JSFunctionRef& function, int instance_size,
+                          Isolate* isolate)
+      : isolate_(isolate), function_(function), instance_size_(instance_size) {
+  }
+
+  bool IsValid() const override {
+    int instance_size =
+        function_.object<JSFunction>()->ComputeInstanceSizeWithMinSlack(
+            isolate_);
+    if (instance_size < instance_size_) {
+      // Slack decisions changed while compiling.
+      return false;
+    }
+    // Slack decision should not have changed.
+    DCHECK_EQ(instance_size, instance_size_);
+    return true;
+  }
+
+  void Install(Isolate* isolate, Handle<WeakCell> code) override {
+    DCHECK(IsValid());
+    // Finish the instance_size tracking.
+    function_.object<JSFunction>()->CompleteInobjectSlackTrackingIfActive();
+  }
+
+ private:
+  Isolate* isolate_;
+  JSFunctionRef function_;
+  int instance_size_;
+};
+
 MapRef CompilationDependencies::DependOnInitialMap(
     const JSFunctionRef& function) {
   MapRef map = function.initial_map();
@@ -362,6 +395,20 @@ void CompilationDependencies::DependOnElementsKinds(
     current = current.nested_site().AsAllocationSite();
   }
   CHECK_EQ(current.nested_site().AsSmi(), 0);
+}
+
+SlackTrackingResult CompilationDependencies::DependOnSlack(
+    const JSFunctionRef& function, Isolate* isolate) {
+  int instance_size = function.ComputeInstanceSizeWithMinSlack();
+  if (instance_size != function.initial_map().instance_size()) {
+    dependencies_.push_front(
+        new (zone_) FunctionSlackDependency(function, instance_size, isolate));
+  }
+  DCHECK_LE(instance_size, function.initial_map().instance_size());
+  int inobject_properties =
+      (instance_size >> kPointerSizeLog2) -
+      function.initial_map().GetInObjectPropertiesStartInWords();
+  return SlackTrackingResult(instance_size, inobject_properties);
 }
 
 }  // namespace compiler
