@@ -36,6 +36,40 @@
     },
     {
       "key": {
+        "uuid": "882a3052_8b9f9f8a",
+        "filename": "src/value-serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-07T12:25:40Z",
+      "side": 1,
+      "message": "Hmm, getting a new feature struct here which may be different than the feature struct used for the creation of the memory object seems awkward. Is it actually necessary to have this check here? In principle this check should have happened already when the memory object was created, should it not?",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8599c7ee_d5e10cfc",
+        "filename": "src/value-serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-07T12:25:40Z",
+      "side": 1,
+      "message": "What\u0027s the reason why this feature struct is created outside the if-scope where SyncCompile is happening? If the feature struct should eventually be used outside the if-scope, then I think it should be retrieved from the NativeModule of the WasmModuleObject and not from the isolate.",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36048be9_22e4bcfe",
         "filename": "src/wasm/function-body-decoder.h",
         "patchSetId": 8
@@ -104,6 +138,24 @@
     },
     {
       "key": {
+        "uuid": "4aa1c179_a8e5cc0c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-07T12:25:40Z",
+      "side": 1,
+      "message": "It would actually be interesting how much we gain by passing the struct around by pointer and not by value. Especially for asynchronous operations like async-compilation the approach with pointers seems error prone.\n\nIf we pass the feature struct by pointer, I think we should use pointers where ever possible, also here.",
+      "parentUuid": "7f64c673_587ee996",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6fbf2b6_36b61183",
         "filename": "src/wasm/module-decoder.h",
         "patchSetId": 8
@@ -115,6 +167,40 @@
       "writtenOn": "2018-08-07T10:08:52Z",
       "side": 1,
       "message": "Same here: by value (and pass by const reference to the constructor).",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d3f1f66_e8811797",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-07T12:25:40Z",
+      "side": 1,
+      "message": "This does not seem correct. Should this not be\nWasmFeatures features \u003d WasmFeaturesForAsmjs?",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c5b1549_f57b52a9",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-07T12:25:40Z",
+      "side": 1,
+      "message": "Why don\u0027t you pass in the same features as above for decoding?",
       "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -183,6 +269,46 @@
       "writtenOn": "2018-08-07T10:08:52Z",
       "side": 1,
       "message": "We could just have a static constexpr {WasmFeatures::kAll} (and kNone) instead.",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17f8460b_74d82f3e",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-07T12:25:40Z",
+      "side": 1,
+      "message": "Why do you deserialize the module with all features turned off here?",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3400fa2d_c2b9c72d",
+        "filename": "test/cctest/wasm/test-streaming-compilation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-07T12:25:40Z",
+      "side": 1,
+      "message": "I think WasmFeaturesFromFlags would be better here. Also in other tests.",
+      "range": {
+        "startLine": 216,
+        "startChar": 6,
+        "endLine": 216,
+        "endChar": 21
+      },
       "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
