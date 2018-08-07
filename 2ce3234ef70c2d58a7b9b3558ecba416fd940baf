@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbf52e52_4fbe2858",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-07T11:36:54Z",
+      "side": 1,
+      "message": "Can you dedupe this code with KeyedStoreGenericAssembler::KeyedStoreGeneric (create a helper).\nIn the end only the slow path differs.",
+      "revId": "2ce3234ef70c2d58a7b9b3558ecba416fd940baf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
