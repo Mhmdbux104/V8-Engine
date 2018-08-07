@@ -54,6 +54,7 @@ var expectedProperties = [
   'locale', 'numeric', 'usage', 'collation'
 ];
 
+print(properties);
 assertEquals(expectedProperties.length, properties.length);
 
 properties.forEach(function(prop) {
@@ -61,5 +62,3 @@ properties.forEach(function(prop) {
 });
 
 taintProperties(properties);
-
-var locale = Intl.Collator().resolvedOptions().locale;
