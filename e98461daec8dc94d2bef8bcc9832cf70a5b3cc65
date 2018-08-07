@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d079fcf_def4e5de",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-07T15:36:43Z",
+      "side": 1,
+      "message": "// TODO(ftang): Remove this and use ICU to the conversion in the future",
+      "revId": "e98461daec8dc94d2bef8bcc9832cf70a5b3cc65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
