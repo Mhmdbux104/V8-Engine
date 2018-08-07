@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "0b67dd9e_272b31e2",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-07T07:43:28Z",
+      "side": 1,
+      "message": "I think it would be easier to express this as {slot_offset % kJumpTablePageSize}.",
+      "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46ae3b35_ec710c1c",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-07T07:43:28Z",
+      "side": 1,
+      "message": "This should be expressed as {RoundUp\u003ckJumpTableSlotsPerPage\u003e(slot_count) * kJumpTablePageSize}. {RoundUp} needs to be modified to accept not-power-of-two arguments.\nFeel free to leave a TODO(clemensh) if you don\u0027t want to do this in this CL.",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 53,
+        "endChar": 30
+      },
+      "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "06ae47be_09d6923b",
         "filename": "src/wasm/jump-table-assembler.h",
         "patchSetId": 3
@@ -13,6 +53,144 @@
       "writtenOn": "2018-08-06T15:44:13Z",
       "side": 1,
       "message": "Can we call this the kJumpTableLineSize (since it corresponds to a cacheline)? Also, I think that cache lines are the same size on bit 32-bit and 64-bit x86.",
+      "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c35e8738_69eb3207",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-07T07:43:28Z",
+      "side": 1,
+      "message": "+1 to the second part, but I actually prefer the name kJumpTablePageSize. It\u0027s not clear yet whether cache line granularity is the right thing for all platforms.",
+      "parentUuid": "06ae47be_09d6923b",
+      "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08f92587_abf41ea2",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-07T07:43:28Z",
+      "side": 1,
+      "message": "WDYT about a separate {NativeModule::jump_table_offset(func_index)} method?",
+      "range": {
+        "startLine": 1366,
+        "startChar": 4,
+        "endLine": 1368,
+        "endChar": 71
+      },
+      "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26b72c2f_1cd8c254",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-07T07:43:28Z",
+      "side": 1,
+      "message": "nit: this could be \u003c\u003d",
+      "range": {
+        "startLine": 1369,
+        "startChar": 51,
+        "endLine": 1369,
+        "endChar": 52
+      },
+      "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ba6ddbb_5b599e40",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-07T07:43:28Z",
+      "side": 1,
+      "message": "can you clean this up before landing? if it stays \"#if 1\", you should make it unconditionally. if you want to avoid the overhead, make it \"#if 0\" by default.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 6
+      },
+      "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08dbfbe8_a4d22c63",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-07T07:43:28Z",
+      "side": 1,
+      "message": "Why this Smi trick? Why not just {JumpIfEqual} with int32_t immediate?",
+      "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13add590_5f67ad80",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-07T07:43:28Z",
+      "side": 1,
+      "message": "Huh? Shouldn\u0027t this be \"void Run() override\"? Wondering that clang does not complain...",
+      "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8265f2f4_b714b751",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-07T07:43:28Z",
+      "side": 1,
+      "message": "Same here.",
       "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
