@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1d071a29_d34a1e61",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-07T13:55:01Z",
+      "side": 1,
+      "message": "Done. Do you think it\u0027s useful to protect them with a V8_INTL_SUPPORT ifdef?",
+      "parentUuid": "e52fc91a_082121b7",
+      "revId": "497a8560a2187a2d6bbff28e5a02e264d1dd702b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0ee5175_d6f373b1",
         "filename": "src/objects/js-collator.cc",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "f29b37ea_213e47ed",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-07T13:55:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0ee5175_d6f373b1",
+      "revId": "497a8560a2187a2d6bbff28e5a02e264d1dd702b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4f17084_8ef80c8b",
         "filename": "test/intl/collator/property-override.js",
         "patchSetId": 7
@@ -50,6 +86,24 @@
       "revId": "497a8560a2187a2d6bbff28e5a02e264d1dd702b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "814837ed_1b255c99",
+        "filename": "test/intl/collator/property-override.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-07T13:55:01Z",
+      "side": 1,
+      "message": "oops, yes",
+      "parentUuid": "a4f17084_8ef80c8b",
+      "revId": "497a8560a2187a2d6bbff28e5a02e264d1dd702b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
