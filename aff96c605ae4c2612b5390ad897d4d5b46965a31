@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe9eb5fe_039db485",
+        "filename": "src/isolate.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-07T14:25:53Z",
+      "side": 1,
+      "message": "Please remove all the changes from this file. I don\u0027t think it\u0027s part of this CL",
+      "revId": "aff96c605ae4c2612b5390ad897d4d5b46965a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4ea89d3_189cdd91",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-07T14:25:53Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL(style);",
+      "revId": "aff96c605ae4c2612b5390ad897d4d5b46965a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afe31b55_cb6d58e1",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1722,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-07T14:25:53Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL(currency_cstr.get());",
+      "revId": "aff96c605ae4c2612b5390ad897d4d5b46965a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dab56ec2_c3867c28",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1761,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-07T14:25:53Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL(currency_display);",
+      "revId": "aff96c605ae4c2612b5390ad897d4d5b46965a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a2715d8_3d697521",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-07T14:25:53Z",
+      "side": 1,
+      "message": "nit: use_grouping",
+      "range": {
+        "startLine": 295,
+        "startChar": 50,
+        "endLine": 295,
+        "endChar": 66
+      },
+      "revId": "aff96c605ae4c2612b5390ad897d4d5b46965a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
