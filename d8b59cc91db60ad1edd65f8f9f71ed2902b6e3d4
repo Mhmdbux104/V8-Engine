@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e853c06_8269ae28",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2931,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-08-07T12:21:53Z",
+      "side": 1,
+      "message": "Yeah, I guess it is better to clear in the left trimming case. It\u0027s simpler.",
+      "range": {
+        "startLine": 2931,
+        "startChar": 2,
+        "endLine": 2931,
+        "endChar": 22
+      },
+      "revId": "d8b59cc91db60ad1edd65f8f9f71ed2902b6e3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
