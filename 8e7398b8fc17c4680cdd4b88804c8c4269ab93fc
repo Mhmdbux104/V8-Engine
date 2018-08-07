@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c323af9b_6f2cb52c",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-07T15:37:20Z",
+      "side": 1,
+      "message": "Please rename to InstanceSizeWithMinSlack since we will record the value at copy tim.e",
+      "revId": "8e7398b8fc17c4680cdd4b88804c8c4269ab93fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

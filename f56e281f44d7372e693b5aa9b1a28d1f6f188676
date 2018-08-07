@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8858a51a_93127e37",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-07T15:37:20Z",
+      "side": 1,
+      "message": "Nit: So far every DependOnFoo function has a corresponding FooDependency class, please call rename this to SlackDependency or change the DependOnSlack name to DependOnFunctionSlack.\n\nActually I would call it DependOnSlackPrediction/SlackPredictionDependency.",
+      "revId": "f56e281f44d7372e693b5aa9b1a28d1f6f188676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22e86ef1_1f4299fd",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-07T15:37:20Z",
+      "side": 1,
+      "message": "Can we have an else-branch here that asserts that slack tracking is not active?",
+      "revId": "f56e281f44d7372e693b5aa9b1a28d1f6f188676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6540c097_10fe8c1c",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-07T15:37:20Z",
+      "side": 1,
+      "message": "Perhaps add a GetInObjectProperties method on MapRef that takes an instance size and computes the new number of in-object properties.",
+      "revId": "f56e281f44d7372e693b5aa9b1a28d1f6f188676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ef3015e_e16cc142",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-07T15:37:20Z",
+      "side": 1,
+      "message": "I\u0027d like to start with something like \"Predict the final slack for {function}\u0027s initial map and record the assumption that this prediction is correct.\" Or s/slack/instance size/ in this sentence.\n\nJust to make sure I understand correctly: the fact that the instance size is the maximal one (given the current slack observations) doesn\u0027t matter for correctness, right?\n\nPlease also mention that this makes only sense when also depending on the initial map. I still like the idea of doing so implicitly and making the map part of the result (and removing in_object_count) but I couldn\u0027t come up with a better name than SlackPrediction.",
+      "revId": "f56e281f44d7372e693b5aa9b1a28d1f6f188676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daf8d32c_00ee4661",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-07T15:37:20Z",
+      "side": 1,
+      "message": "I think we can remove the comment now, it\u0027s not quite accurate anyways.",
+      "revId": "f56e281f44d7372e693b5aa9b1a28d1f6f188676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d17c761e_252ad732",
+        "filename": "src/objects/map.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-07T15:37:20Z",
+      "side": 1,
+      "message": "Could these be const? (At least InstanceSizeFromSlack?)",
+      "revId": "f56e281f44d7372e693b5aa9b1a28d1f6f188676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
