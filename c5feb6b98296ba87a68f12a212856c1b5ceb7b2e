@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "006d5e44_2197523f",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-07T13:15:27Z",
+      "side": 1,
+      "message": "// 3. If date is not provided or is undefined, then",
+      "revId": "c5feb6b98296ba87a68f12a212856c1b5ceb7b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbe4515d_a97f7c4e",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-07T13:15:27Z",
+      "side": 1,
+      "message": "There\u0027s no reason to create a new Number here only to pick out this value later (through date-\u003eNumber()) again. NewNumber() is not side-effecting so it\u0027s not observable.\n\ndouble x;\nif (date-\u003eIsUndefined()) {\n  x \u003d JSDate::CurrentTimeValue(isolate);\n} else {\n  ASSIGN_RETURN_ON_EXCEPTION(isolate, date, Object::ToNumber(isolate, date),\n                             String);\n  CHECK(date-\u003eIsNumber());\n  x \u003d date-\u003eNumber();\n}",
+      "range": {
+        "startLine": 811,
+        "startChar": 41,
+        "endLine": 811,
+        "endChar": 75
+      },
+      "revId": "c5feb6b98296ba87a68f12a212856c1b5ceb7b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a8e80f2_a233990b",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-07T13:15:27Z",
+      "side": 1,
+      "message": "// 3.a Let x be Call(%Date_now%, undefined).",
+      "revId": "c5feb6b98296ba87a68f12a212856c1b5ceb7b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b252039_161b6987",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-07T13:15:27Z",
+      "side": 1,
+      "message": "// 4. Else,\n//    a. Let x be ? ToNumber(date).",
+      "revId": "c5feb6b98296ba87a68f12a212856c1b5ceb7b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cf7a8a4_ca3939b8",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-07T13:15:27Z",
+      "side": 1,
+      "message": "CHECK(Intl::IsObjectOfType(date_format, Intl::Type::kDateFormat));",
+      "revId": "c5feb6b98296ba87a68f12a212856c1b5ceb7b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "491ea050_f1bd5d97",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-07T13:15:27Z",
+      "side": 1,
+      "message": "// ecma402/#sec-datetime-format-functions",
+      "revId": "c5feb6b98296ba87a68f12a212856c1b5ceb7b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
