@@ -2918,7 +2918,18 @@ FixedArrayBase* Heap::LeftTrimFixedArray(FixedArrayBase* object,
   // Technically in new space this write might be omitted (except for
   // debug mode which iterates through the heap), but to play safer
   // we still do it.
-  CreateFillerObjectAt(old_start, bytes_to_trim, ClearRecordedSlots::kYes);
+  // For old space objects we clear the freed memory to avoid invalid
+  // old-to-old remembered set slots. An alternative would be to call
+  // RegisterObjectWithInvalidatedSlots(object, bytes_to_trim);
+  // That has a disadvantage of inserting an invalidated slot entry
+  // for each left-trim operation, which is more expensive than clearing
+  // free space for large arrays.
+  DCHECK(HAS_SMI_TAG(static_cast<intptr_t>(kClearedFreeMemoryValue)));
+  ClearFreedMemoryMode clear_memory_mode =
+      InNewSpace(object) ? ClearFreedMemoryMode::kDontClearFreedMemory
+                         : ClearFreedMemoryMode::kClearFreedMemory;
+  CreateFillerObjectAt(old_start, bytes_to_trim, ClearRecordedSlots::kYes,
+                       clear_memory_mode);
 
   // Initialize header of the trimmed array. Since left trimming is only
   // performed on pages which are not concurrently swept creating a filler
@@ -2983,6 +2994,17 @@ void Heap::RightTrimWeakFixedArray(WeakFixedArray* object,
                                        elements_to_trim * kPointerSize);
 }
 
+namespace {
+bool MayContainRecordedSlots(HeapObject* object) {
+  // New space object do not have recorded slots.
+  if (MemoryChunk::FromHeapObject(object)->InNewSpace()) return false;
+  // Whitelist objects that definitely do not have pointers.
+  if (object->IsByteArray() || object->IsFixedDoubleArray()) return false;
+  // Conservatively return true for other objects.
+  return true;
+}
+}  // namespace
+
 template <typename T>
 void Heap::CreateFillerForArray(T* object, int elements_to_trim,
                                 int bytes_to_trim) {
@@ -2999,8 +3021,15 @@ void Heap::CreateFillerForArray(T* object, int elements_to_trim,
   }
 
   // Calculate location of new array end.
-  Address old_end = object->address() + object->Size();
+  int old_size = object->Size();
+  Address old_end = object->address() + old_size;
   Address new_end = old_end - bytes_to_trim;
+
+  DisallowHeapAllocation disallow_heap_allocation;
+
+  if (MayContainRecordedSlots(object)) {
+    NotifyObjectLayoutChange(object, old_size, disallow_heap_allocation);
+  }
 
   // Technically in new space this write might be omitted (except for
   // debug mode which iterates through the heap), but to play safer
@@ -3027,6 +3056,14 @@ void Heap::CreateFillerForArray(T* object, int elements_to_trim,
   // using release store after creating a filler for the left-over space to
   // avoid races with the sweeper thread.
   object->synchronized_set_length(object->length() - elements_to_trim);
+
+#ifdef VERIFY_HEAP
+  if (MayContainRecordedSlots(object)) {
+    // Manually call verification needed after NotifyObjectLayoutChange as we
+    // are not changing the map of the array.
+    VerifyObjectLayoutChange(object, object->map());
+  }
+#endif
 
   // Notify the heap object allocation tracker of change in object layout. The
   // array may not be moved during GC, and size has to be adjusted nevertheless.
@@ -3290,20 +3327,11 @@ void Heap::RegisterDeserializedObjectsForBlackAllocation(
 
 void Heap::NotifyObjectLayoutChange(HeapObject* object, int size,
                                     const DisallowHeapAllocation&) {
-  // In large object space, we only allow changing from non-pointers to
-  // pointers, so that there are no slots in the invalidated slots buffer.
-  // TODO(ulan) Make the IsString assertion stricter, we only want to allow
-  // strings that cannot have slots in them (seq-strings and such).
-  DCHECK(InOldSpace(object) || InNewSpace(object) ||
-         (lo_space()->Contains(object) &&
-          (object->IsString() || object->IsByteArray())));
-  if (FLAG_incremental_marking && incremental_marking()->IsMarking()) {
+  if (incremental_marking()->IsMarking()) {
     incremental_marking()->MarkBlackAndPush(object);
-    if (InOldSpace(object) && incremental_marking()->IsCompacting()) {
-      // The concurrent marker might have recorded slots for the object.
-      // Register this object as invalidated to filter out the slots.
-      MemoryChunk* chunk = MemoryChunk::FromAddress(object->address());
-      chunk->RegisterObjectWithInvalidatedSlots(object, size);
+    if (MayContainRecordedSlots(object)) {
+      MemoryChunk::FromHeapObject(object)->RegisterObjectWithInvalidatedSlots(
+          object, size);
     }
   }
 #ifdef VERIFY_HEAP
