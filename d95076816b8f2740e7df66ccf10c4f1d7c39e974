@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c56a81c_a353dc85",
+        "filename": "src/builtins/array-copywithin.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-07T16:10:21Z",
+      "side": 1,
+      "message": "why is context not the first argument to HasProperty?",
+      "revId": "d95076816b8f2740e7df66ccf10c4f1d7c39e974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
