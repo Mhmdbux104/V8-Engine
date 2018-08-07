@@ -978,36 +978,6 @@ DEFINE_METHOD(
   }
 );
 
-// ECMA 402 #sec-setnfdigitoptions
-// SetNumberFormatDigitOptions ( intlObj, options, mnfdDefault, mxfdDefault )
-function SetNumberFormatDigitOptions(internalOptions, options,
-                                     mnfdDefault, mxfdDefault) {
-  // Digit ranges.
-  var mnid = %GetNumberOption(options, 'minimumIntegerDigits', 1, 21, 1);
-  %DefineWEProperty(internalOptions, 'minimumIntegerDigits', mnid);
-
-  var mnfd = %GetNumberOption(options, 'minimumFractionDigits', 0, 20,
-                             mnfdDefault);
-  %DefineWEProperty(internalOptions, 'minimumFractionDigits', mnfd);
-
-  var mxfdActualDefault = MathMax(mnfd, mxfdDefault);
-
-  var mxfd = %GetNumberOption(options, 'maximumFractionDigits', mnfd, 20,
-                             mxfdActualDefault);
-
-  %DefineWEProperty(internalOptions, 'maximumFractionDigits', mxfd);
-
-  var mnsd = options['minimumSignificantDigits'];
-  var mxsd = options['maximumSignificantDigits'];
-  if (!IS_UNDEFINED(mnsd) || !IS_UNDEFINED(mxsd)) {
-    mnsd = %DefaultNumberOption(mnsd, 1, 21, 1, 'minimumSignificantDigits');
-    %DefineWEProperty(internalOptions, 'minimumSignificantDigits', mnsd);
-
-    mxsd = %DefaultNumberOption(mxsd, mnsd, 21, 21, 'maximumSignificantDigits');
-    %DefineWEProperty(internalOptions, 'maximumSignificantDigits', mxsd);
-  }
-}
-
 /**
  * Initializes the given object so it's a valid NumberFormat instance.
  * Useful for subclassing.
@@ -1048,7 +1018,7 @@ function CreateNumberFormat(locales, options) {
     mxfdDefault = internalOptions.style === 'percent' ? 0 : 3;
   }
 
-  SetNumberFormatDigitOptions(internalOptions, options, mnfdDefault,
+  %SetNumberFormatDigitOptions(internalOptions, options, mnfdDefault,
                               mxfdDefault);
 
   // Grouping.

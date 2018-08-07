@@ -200,6 +200,9 @@ class Intl {
   static void DefineWEProperty(Isolate* isolate, Handle<JSObject> target,
                                Handle<Name> key, Handle<Object> value);
 
+  static void DefineWEProperty(Isolate* isolate, Handle<JSObject> target,
+                               const char* key, Handle<Object> value);
+
   // If locale has a script tag then return true and the locale without the
   // script else return false and an empty string
   static bool RemoveLocaleScriptTag(const std::string& icu_locale,
@@ -278,6 +281,12 @@ class Intl {
   // Canonicalize the localeID.
   static MaybeHandle<String> CanonicalizeLanguageTag(Isolate* isolate,
                                                      Handle<Object> localeID);
+
+  // ECMA 402 #sec-setnfdigitoptions
+  V8_WARN_UNUSED_RESULT static Maybe<bool> SetNumberFormatDigitOptions(
+      Isolate* isolate, Handle<JSObject> options, int mnfd_default,
+      int mxfd_default, int* mnid, int* mnfd, int* mxfd, int* mnsd, int* mxsd,
+      bool* got_mnsd_and_mxsd);
 
   // ecma-402/#sec-currencydigits
   // The currency is expected to an all upper case string value.

@@ -471,6 +471,45 @@ RUNTIME_FUNCTION(Runtime_BreakIteratorBreakType) {
   }
 }
 
+RUNTIME_FUNCTION(Runtime_SetNumberFormatDigitOptions) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(4, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSObject, internal_options, 0);
+  CONVERT_ARG_HANDLE_CHECKED(JSObject, options, 1);
+  CONVERT_SMI_ARG_CHECKED(mnfdDefault, 2);
+  CONVERT_SMI_ARG_CHECKED(mxfdDefault, 3);
+  int mnid, mnfd, mxfd, mnsd, mxsd;
+  bool got_mnsd_and_mxsd;
+  MAYBE_RETURN(Intl::SetNumberFormatDigitOptions(
+                   isolate, options, mnfdDefault, mxfdDefault, &mnid, &mnfd,
+                   &mxfd, &mnsd, &mxsd, &got_mnsd_and_mxsd),
+               ReadOnlyRoots(isolate).exception());
+
+  // 11. Set intlObj.[[MinimumIntegerDigits]] to mnid.
+  Intl::DefineWEProperty(isolate, internal_options, "minimumIntegerDigits",
+                         Handle<Smi>(Smi::FromInt(mnid), isolate));
+
+  // 12. Set intlObj.[[MinimumFractionDigits]] to mnfd.
+  Intl::DefineWEProperty(isolate, internal_options, "minimumFractionDigits",
+                         Handle<Smi>(Smi::FromInt(mnfd), isolate));
+
+  // 13. Set intlObj.[[MaximumFractionDigits]] to mxfd.
+  Intl::DefineWEProperty(isolate, internal_options, "maximumFractionDigits",
+                         Handle<Smi>(Smi::FromInt(mxfd), isolate));
+  if (got_mnsd_and_mxsd) {
+    // c. Set intlObj.[[MinimumSignificantDigits]] to mnsd.
+    Intl::DefineWEProperty(isolate, internal_options,
+                           "minimumSignificantDigits",
+                           Handle<Smi>(Smi::FromInt(mnsd), isolate));
+
+    // d. Set intlObj.[[MaximumSignificantDigits]] to mxsd.
+    Intl::DefineWEProperty(isolate, internal_options,
+                           "maximumSignificantDigits",
+                           Handle<Smi>(Smi::FromInt(mxsd), isolate));
+  }
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 RUNTIME_FUNCTION(Runtime_StringToLowerCaseIntl) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 1);

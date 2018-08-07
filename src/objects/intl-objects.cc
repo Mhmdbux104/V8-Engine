@@ -1207,6 +1207,13 @@ MaybeHandle<String> NumberFormat::FormatNumber(
 }
 
 void Intl::DefineWEProperty(Isolate* isolate, Handle<JSObject> target,
+                            const char* key, Handle<Object> value) {
+  Intl::DefineWEProperty(isolate, target,
+                         isolate->factory()->NewStringFromAsciiChecked(key),
+                         value);
+}
+
+void Intl::DefineWEProperty(Isolate* isolate, Handle<JSObject> target,
                             Handle<Name> key, Handle<Object> value) {
   PropertyDescriptor desc;
   desc.set_writable(true);
@@ -1661,6 +1668,76 @@ MaybeHandle<String> Intl::CanonicalizeLanguageTag(Isolate* isolate,
   return isolate->factory()
       ->NewStringFromOneByte(OneByteVector(result, result_len), NOT_TENURED)
       .ToHandleChecked();
+}
+
+// ECMA 402 #sec-setnfdigitoptions
+Maybe<bool> Intl::SetNumberFormatDigitOptions(
+    Isolate* isolate, Handle<JSObject> options, int mnfd_default,
+    int mxfd_default, int* mnid, int* mnfd, int* mxfd, int* mnsd, int* mxsd,
+    bool* got_mnsd_and_mxsd) {
+  Factory* factory = isolate->factory();
+
+  // 5. Let mnid be ? GetNumberOption(options, "minimumIntegerDigits,", 1, 21,
+  //    1).
+  Maybe<int> found_mnid =
+      Intl::GetNumberOption(isolate, options, "minimumIntegerDigits", 1, 21, 1);
+  MAYBE_RETURN(found_mnid, Nothing<bool>());
+  *mnid = found_mnid.FromJust();
+
+  // 6. Let mnfd be ? GetNumberOption(options, "minimumFractionDigits", 0, 20,
+  //    mnfdDefault).
+  Maybe<int> found_mnfd = Intl::GetNumberOption(
+      isolate, options, "minimumFractionDigits", 0, 20, mnfd_default);
+  MAYBE_RETURN(found_mnfd, Nothing<bool>());
+  *mnfd = found_mnfd.FromJust();
+
+  // 7. Let mxfdActualDefault be max( mnfd, mxfdDefault ).
+  int mxfd_actual_default = *mnfd > mxfd_default ? *mnfd : mxfd_default;
+
+  // 8. Let mxfd be ? GetNumberOption(options, "maximumFractionDigits", mnfd,
+  //    20, mxfdActualDefault).
+  Maybe<int> found_mxfd =
+      Intl::GetNumberOption(isolate, options, "maximumFractionDigits", *mnfd,
+                            20, mxfd_actual_default);
+  MAYBE_RETURN(found_mxfd, Nothing<bool>());
+  *mxfd = found_mxfd.FromJust();
+
+  // 9. Let mnsd be ? Get(options, "minimumSignificantDigits").
+  Handle<String> minimum_significant_digits =
+      factory->NewStringFromStaticChars("minimumSignificantDigits");
+  Handle<Object> mnsd_obj;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, mnsd_obj,
+      JSObject::GetProperty(isolate, options, "minimumSignificantDigits"),
+      Nothing<bool>());
+
+  // 10. Let mxsd be ? Get(options, "maximumSignificantDigits").
+  Handle<String> maximum_significant_digits =
+      factory->NewStringFromStaticChars("maximumSignificantDigits");
+  Handle<Object> mxsd_obj;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, mxsd_obj,
+      JSObject::GetProperty(isolate, options, maximum_significant_digits),
+      Nothing<bool>());
+
+  // 14. If mnsd is not undefined or mxsd is not undefined, then
+  *got_mnsd_and_mxsd = false;
+  if (!mnsd_obj->IsUndefined() || !mxsd_obj->IsUndefined()) {
+    *got_mnsd_and_mxsd = true;
+    // a. Let mnsd be ? DefaultNumberOption(mnsd, 1, 21, 1).
+    Maybe<int> found_mnsd = Intl::DefaultNumberOption(
+        isolate, mnsd_obj, 1, 21, 1, minimum_significant_digits);
+    MAYBE_RETURN(found_mnsd, Nothing<bool>());
+    *mnsd = found_mnsd.FromJust();
+
+    // b. Let mxsd be ? DefaultNumberOption(mxsd, mnsd, 21, 21).
+    Maybe<int> found_mxsd = Intl::DefaultNumberOption(
+        isolate, mxsd_obj, *mnsd, 21, 21, maximum_significant_digits);
+    MAYBE_RETURN(found_mxsd, Nothing<bool>());
+    *mxsd = found_mxsd.FromJust();
+  }
+
+  return Just(true);
 }
 
 // ecma-402/#sec-currencydigits

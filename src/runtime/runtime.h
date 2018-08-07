@@ -227,6 +227,7 @@ namespace internal {
   F(MarkAsInitializedIntlObjectOfType, 2, 1) \
   F(PluralRulesResolvedOptions, 1, 1)        \
   F(PluralRulesSelect, 2, 1)                 \
+  F(SetNumberFormatDigitOptions, 4, 1)       \
   F(StringToLowerCaseIntl, 1, 1)             \
   F(StringToUpperCaseIntl, 1, 1)
 #else
