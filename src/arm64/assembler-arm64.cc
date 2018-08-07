@@ -318,19 +318,6 @@ bool Operand::NeedsRelocation(const Assembler* assembler) const {
   return !RelocInfo::IsNone(rmode);
 }
 
-bool ConstPool::AddSharedEntry(SharedEntryMap& entry_map, uint64_t data,
-                               int offset) {
-  auto existing = entry_map.find(data);
-  if (existing == entry_map.end()) {
-    entry_map[data] = static_cast<int>(entries_.size());
-    entries_.push_back(std::make_pair(data, std::vector<int>(1, offset)));
-    return true;
-  }
-  int index = existing->second;
-  entries_[index].second.push_back(offset);
-  return false;
-}
-
 // Constant Pool.
 bool ConstPool::RecordEntry(intptr_t data, RelocInfo::Mode mode) {
   DCHECK(mode != RelocInfo::COMMENT && mode != RelocInfo::CONST_POOL &&
@@ -339,22 +326,19 @@ bool ConstPool::RecordEntry(intptr_t data, RelocInfo::Mode mode) {
          mode != RelocInfo::DEOPT_INLINING_ID &&
          mode != RelocInfo::DEOPT_REASON && mode != RelocInfo::DEOPT_ID);
 
-  bool write_reloc_info = true;
 
   uint64_t raw_data = static_cast<uint64_t>(data);
   int offset = assm_->pc_offset();
+
   if (IsEmpty()) {
     first_use_ = offset;
   }
 
-  if (RelocInfo::IsShareableRelocMode(mode)) {
-    write_reloc_info = AddSharedEntry(shared_entries_, raw_data, offset);
-  } else if (mode == RelocInfo::CODE_TARGET && raw_data != 0) {
-    // A zero data value is a placeholder and must not be shared.
-    write_reloc_info = AddSharedEntry(handle_to_index_map_, raw_data, offset);
-  } else {
-    entries_.push_back(std::make_pair(raw_data, std::vector<int>(1, offset)));
-  }
+  ConstPoolKey key(raw_data, DedupModeFromRelocInfo(mode, raw_data));
+
+  bool write_reloc_info = !IsDuplicate(key);
+  if (write_reloc_info) ++entry_count_;
+  entries_.insert(std::make_pair(key, offset));
 
   if (EntryCount() > Assembler::kApproxMaxPoolEntryCount) {
     // Request constant pool emission after the next instruction.
@@ -364,6 +348,11 @@ bool ConstPool::RecordEntry(intptr_t data, RelocInfo::Mode mode) {
   return write_reloc_info;
 }
 
+bool ConstPool::IsDuplicate(const ConstPoolKey& key) {
+  if (!key.AllowsDeduplication()) return false;
+  auto existing = entries_.find(key);
+  return existing != entries_.end();
+}
 
 int ConstPool::DistanceToFirstUse() {
   DCHECK_GE(first_use_, 0);
@@ -463,16 +452,15 @@ void ConstPool::Emit(bool require_jump) {
     assm_->bind(&after_pool);
   }
 
-  DCHECK(assm_->SizeOfCodeGeneratedSince(&size_check) ==
-         static_cast<unsigned>(size));
+  DCHECK_EQ(assm_->SizeOfCodeGeneratedSince(&size_check),
+            static_cast<unsigned>(size));
 }
 
 
 void ConstPool::Clear() {
-  shared_entries_.clear();
-  handle_to_index_map_.clear();
   entries_.clear();
   first_use_ = -1;
+  entry_count_ = 0;
 }
 
 
@@ -530,18 +518,22 @@ void ConstPool::EmitGuard() {
 void ConstPool::EmitEntries() {
   DCHECK(IsAligned(assm_->pc_offset(), 8));
 
-  // Emit entries.
-  for (const auto& entry : entries_) {
-    for (const auto& pc : entry.second) {
-      Instruction* instr = assm_->InstructionAt(pc);
+  for (auto iter = entries_.begin(); iter != entries_.end();) {
+    auto range = entries_.equal_range(iter->first);
+    bool shared = iter->first.AllowsDeduplication();
+    for (auto it = range.first; it != range.second; ++it) {
+      Instruction* instr = assm_->InstructionAt(it->second);
 
       // Instruction to patch must be 'ldr rd, [pc, #offset]' with offset == 0.
       DCHECK(instr->IsLdrLiteral() && instr->ImmLLiteral() == 0);
       instr->SetImmPCOffsetTarget(assm_->options(), assm_->pc());
-    }
 
-    assm_->dc64(entry.first);
+      if (!shared) assm_->dc64(it->first.value());
+    }
+    if (shared) assm_->dc64(iter->first.value());
+    iter = range.second;
   }
+
   Clear();
 }
 

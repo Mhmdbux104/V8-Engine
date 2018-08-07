@@ -822,13 +822,48 @@ class MemOperand {
   unsigned shift_amount_;
 };
 
+enum class DedupMode { FULL, OBJECT, NONE };
+
+class ConstPoolKey {
+ public:
+  explicit ConstPoolKey(uint64_t value, DedupMode dedup = DedupMode::NONE)
+      : value64_(value), dedup_(dedup) {}
+
+  uint64_t value() const { return value64_; }
+  DedupMode dedup() const { return dedup_; }
+
+  bool AllowsDeduplication() const { return dedup_ != DedupMode::NONE; }
+
+ private:
+  uint64_t value64_;
+  DedupMode dedup_;
+};
+
+inline bool operator<(const ConstPoolKey& a, const ConstPoolKey& b) {
+  if (a.dedup() < b.dedup()) return true;
+  if (a.dedup() > b.dedup()) return false;
+  return (a.value() < b.value());
+}
+
+inline bool operator==(const ConstPoolKey& a, const ConstPoolKey& b) {
+  return a.dedup() == b.dedup() && a.value() == b.value();
+}
+
+inline DedupMode DedupModeFromRelocInfo(RelocInfo::Mode rmode, uint64_t value) {
+  if (RelocInfo::IsShareableRelocMode(rmode)) return DedupMode::FULL;
+  if (rmode == RelocInfo::CODE_TARGET || rmode == RelocInfo::EMBEDDED_OBJECT) {
+    if (value != 0) return DedupMode::OBJECT;
+  }
+  return DedupMode::NONE;
+}
 
 class ConstPool {
  public:
-  explicit ConstPool(Assembler* assm) : assm_(assm), first_use_(-1) {}
+  explicit ConstPool(Assembler* assm)
+      : assm_(assm), first_use_(-1), entry_count_(0) {}
   // Returns true when we need to write RelocInfo and false when we do not.
   bool RecordEntry(intptr_t data, RelocInfo::Mode mode);
-  int EntryCount() const { return static_cast<int>(entries_.size()); }
+  int EntryCount() const { return entry_count_; }
   bool IsEmpty() const { return entries_.empty(); }
   // Distance in bytes between the current pc and the first instruction
   // using the pool. If there are no pending entries return kMaxInt.
@@ -848,33 +883,17 @@ class ConstPool {
   void Clear();
 
  private:
+  bool IsDuplicate(const ConstPoolKey& key);
   void EmitMarker();
   void EmitGuard();
   void EmitEntries();
-
-  typedef std::map<uint64_t, int> SharedEntryMap;
-  // Adds a shared entry to entries_, using 'entry_map' to determine whether we
-  // already track this entry. Returns true if this is the first time we add
-  // this entry, false otherwise.
-  bool AddSharedEntry(SharedEntryMap& entry_map, uint64_t data, int offset);
 
   Assembler* assm_;
   // Keep track of the first instruction requiring a constant pool entry
   // since the previous constant pool was emitted.
   int first_use_;
-
-  // Map of data to index in entries_ for shared entries.
-  SharedEntryMap shared_entries_;
-
-  // Map of address of handle to index in entries_. We need to keep track of
-  // code targets separately from other shared entries, as they can be
-  // relocated.
-  SharedEntryMap handle_to_index_map_;
-
-  // Values, pc offset(s) of entries. Use a vector to preserve the order of
-  // insertion, as the serializer expects code target RelocInfo to point to
-  // constant pool addresses in an ascending order.
-  std::vector<std::pair<uint64_t, std::vector<int> > > entries_;
+  std::multimap<ConstPoolKey, int> entries_;
+  int entry_count_;
 };
 
 
