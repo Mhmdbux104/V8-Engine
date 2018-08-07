@@ -436,12 +436,12 @@ static bool matches(V8InspectorImpl* inspector, const V8DebuggerScript& script,
                     BreakpointType type, const String16& selector) {
   switch (type) {
     case BreakpointType::kByUrl:
-      return script.sourceURL() == selector;
+      return script.sourceURL(inspector->client()) == selector;
     case BreakpointType::kByScriptHash:
       return script.hash() == selector;
     case BreakpointType::kByUrlRegex: {
       V8Regex regex(inspector, selector, true);
-      return regex.match(script.sourceURL()) != -1;
+      return regex.match(script.sourceURL(inspector->client())) != -1;
     }
     default:
       UNREACHABLE();
@@ -746,7 +746,8 @@ bool V8DebuggerAgentImpl::isFunctionBlackboxed(const String16& scriptId,
     return true;
   }
   if (m_blackboxPattern) {
-    const String16& scriptSourceURL = it->second->sourceURL();
+    const String16& scriptSourceURL =
+        it->second->sourceURL(m_inspector->client());
     if (!scriptSourceURL.isEmpty() &&
         m_blackboxPattern->match(scriptSourceURL) != -1)
       return true;
@@ -1298,7 +1299,7 @@ Response V8DebuggerAgentImpl::currentCallFrames(
         m_scripts.find(location->getScriptId());
     String16 url;
     if (scriptIterator != m_scripts.end()) {
-      url = scriptIterator->second->sourceURL();
+      url = scriptIterator->second->sourceURL(m_inspector->client());
     }
 
     auto frame = CallFrame::create()
@@ -1397,10 +1398,10 @@ void V8DebuggerAgentImpl::didParseSource(
         protocol::StringUtil::parseJSON(inspected->auxData()));
   }
   bool isLiveEdit = script->isLiveEdit();
-  bool hasSourceURL = script->hasSourceURL();
+  bool hasSourceURLComment = script->hasSourceURLComment();
   bool isModule = script->isModule();
   String16 scriptId = script->scriptId();
-  String16 scriptURL = script->sourceURL();
+  String16 scriptURL = script->sourceURL(m_inspector->client());
 
   m_scripts[scriptId] = std::move(script);
 
@@ -1417,7 +1418,8 @@ void V8DebuggerAgentImpl::didParseSource(
   Maybe<protocol::DictionaryValue> executionContextAuxDataParam(
       std::move(executionContextAuxData));
   const bool* isLiveEditParam = isLiveEdit ? &isLiveEdit : nullptr;
-  const bool* hasSourceURLParam = hasSourceURL ? &hasSourceURL : nullptr;
+  const bool* hasSourceURLParam =
+      hasSourceURLComment ? &hasSourceURLComment : nullptr;
   const bool* isModuleParam = isModule ? &isModule : nullptr;
   std::unique_ptr<V8StackTraceImpl> stack =
       V8StackTraceImpl::capture(m_inspector->debugger(), contextGroupId, 1);

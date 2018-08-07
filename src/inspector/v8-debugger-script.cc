@@ -6,6 +6,7 @@
 
 #include "src/inspector/inspected-context.h"
 #include "src/inspector/string-util.h"
+#include "src/inspector/v8-inspector-impl.h"
 #include "src/inspector/wasm-translation.h"
 #include "src/v8memory.h"
 
@@ -420,8 +421,17 @@ V8DebuggerScript::V8DebuggerScript(v8::Isolate* isolate, String16 id,
 
 V8DebuggerScript::~V8DebuggerScript() {}
 
-const String16& V8DebuggerScript::sourceURL() const {
-  return m_sourceURL.isEmpty() ? m_url : m_sourceURL;
+const String16& V8DebuggerScript::sourceURL(V8InspectorClient* client) const {
+  if (m_sourceURL.isEmpty()) {
+    if (!m_hasComputedUrl) {
+      std::unique_ptr<StringBuffer> fileUrl =
+          client->resourceNameToUrl(toStringView(m_url));
+      m_url = fileUrl ? toString16(fileUrl->string()) : m_url;
+      m_hasComputedUrl = true;
+    }
+    return m_url;
+  }
+  return m_sourceURL;
 }
 
 void V8DebuggerScript::setSourceURL(const String16& sourceURL) {
@@ -433,5 +443,4 @@ bool V8DebuggerScript::setBreakpoint(const String16& condition,
   v8::HandleScope scope(m_isolate);
   return script()->SetBreakpoint(toV8String(m_isolate, condition), loc, id);
 }
-
 }  // namespace v8_inspector

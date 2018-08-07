@@ -40,6 +40,7 @@
 namespace v8_inspector {
 
 // Forward declaration.
+class V8InspectorClient;
 class WasmTranslation;
 
 class V8DebuggerScript {
@@ -55,9 +56,9 @@ class V8DebuggerScript {
   virtual ~V8DebuggerScript();
 
   const String16& scriptId() const { return m_id; }
-  const String16& url() const { return m_url; }
-  bool hasSourceURL() const { return !m_sourceURL.isEmpty(); }
-  const String16& sourceURL() const;
+  bool hasSourceURLComment() const { return !m_sourceURL.isEmpty(); }
+  const String16& sourceURL(V8InspectorClient* client) const;
+
   virtual const String16& sourceMappingURL() const = 0;
   virtual const String16& source() const = 0;
   virtual const String16& hash() const = 0;
@@ -94,7 +95,8 @@ class V8DebuggerScript {
   virtual v8::Local<v8::debug::Script> script() const = 0;
 
   String16 m_id;
-  String16 m_url;
+  mutable String16 m_url;
+  mutable bool m_hasComputedUrl = false;
   String16 m_sourceURL;
   int m_executionContextId = 0;
 
