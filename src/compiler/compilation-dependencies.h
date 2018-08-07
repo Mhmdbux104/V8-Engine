@@ -13,6 +13,14 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+struct SlackTrackingResult {
+  SlackTrackingResult(int instance_size, int inobject_property_count)
+      : instance_size(instance_size),
+        inobject_property_count(inobject_property_count) {}
+  int instance_size;
+  int inobject_property_count;
+};
+
 // Collects and installs dependencies of the code that is being generated.
 class V8_EXPORT_PRIVATE CompilationDependencies : public ZoneObject {
  public:
@@ -58,6 +66,13 @@ class V8_EXPORT_PRIVATE CompilationDependencies : public ZoneObject {
 
   // Like DependOnElementsKind but also applies to all nested allocation sites.
   void DependOnElementsKinds(const AllocationSiteRef& site);
+
+  // The DependOnSlack method returns the {function}'s initial map's minimum
+  // slack instance size, and associated in-object property count. It also
+  // registers the initial map to finish slack tracking when the compilation job
+  // finishes. As a result, the caller can assume that the instance size will be
+  // the returned instance size.
+  SlackTrackingResult DependOnSlack(const JSFunctionRef& function);
 
   // Exposed only for testing purposes.
   bool AreValid() const;
