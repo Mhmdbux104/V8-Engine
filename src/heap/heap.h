@@ -181,6 +181,7 @@ class GCIdleTimeHandler;
 class GCIdleTimeHeapState;
 class GCTracer;
 class HeapController;
+class GlobalMemoryController;
 class HeapObjectAllocationTracker;
 class HeapObjectsFilter;
 class HeapStats;
@@ -675,15 +676,9 @@ class Heap {
   int64_t external_memory_hard_limit() { return MaxOldGenerationSize() / 2; }
 
   int64_t external_memory() { return external_memory_; }
-  void update_external_memory(int64_t delta) { external_memory_ += delta; }
 
-  void update_external_memory_concurrently_freed(intptr_t freed) {
-    external_memory_concurrently_freed_ += freed;
-  }
-
-  void account_external_memory_concurrently_freed() {
-    external_memory_ -= external_memory_concurrently_freed_;
-    external_memory_concurrently_freed_ = 0;
+  void update_backing_store_bytes(int64_t amount) {
+    backing_store_bytes_ += amount;
   }
 
   void ProcessMovedExternalString(Page* old_page, Page* new_page,
@@ -1846,6 +1841,7 @@ class Heap {
   // ===========================================================================
 
   HeapController* heap_controller() { return heap_controller_; }
+  GlobalMemoryController* global_controller() { return global_controller_; }
   MemoryReducer* memory_reducer() { return memory_reducer_; }
 
   // For some webpages RAIL mode does not switch from PERFORMANCE_LOAD.
@@ -1855,6 +1851,12 @@ class Heap {
   static const int kMaxLoadTimeMs = 7000;
 
   bool ShouldOptimizeForLoadTime();
+
+  void set_allocation_limits(size_t old_generation_allocation_limit,
+                             size_t global_memory_allocation_limit) {
+    old_generation_allocation_limit_ = old_generation_allocation_limit;
+    global_memory_allocation_limit_ = global_memory_allocation_limit;
+  }
 
   size_t old_generation_allocation_limit() const {
     return old_generation_allocation_limit_;
@@ -1970,8 +1972,15 @@ class Heap {
   // Caches the amount of external memory registered at the last MC.
   int64_t external_memory_at_last_mark_compact_;
 
-  // The amount of memory that has been freed concurrently.
-  std::atomic<intptr_t> external_memory_concurrently_freed_;
+  // Total off-heap memory (array buffers and external strings).
+  std::atomic<int64_t> backing_store_bytes_;
+
+  // Caches the amount of external memory registered at the last MC.
+  int64_t backing_store_bytes_last_mark_compact_;
+
+  // The limit when to trigger memory pressure. This limit accounts for JS
+  // memory and external memory (array buffers and external strings).
+  size_t global_memory_allocation_limit_;
 
   // This can be calculated directly from a pointer to the heap; however, it is
   // more expedient to get at the isolate directly from within Heap methods.
@@ -2157,6 +2166,7 @@ class Heap {
   StoreBuffer* store_buffer_;
 
   HeapController* heap_controller_;
+  GlobalMemoryController* global_controller_;
 
   IncrementalMarking* incremental_marking_;
   ConcurrentMarking* concurrent_marking_;
@@ -2266,7 +2276,7 @@ class Heap {
   friend class EphemeronHashTableMarkingTask;
   friend class GCCallbacksScope;
   friend class GCTracer;
-  friend class HeapController;
+  friend class MemoryController;
   friend class HeapIterator;
   friend class IdleScavengeObserver;
   friend class IncrementalMarking;
