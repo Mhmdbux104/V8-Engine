@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7099333_2b42e164",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-07T16:26:48Z",
+      "side": 1,
+      "message": "actually the keys were already internalized before (all property names are...) at the cost of a string-table lookup.\n\nNot sure if you want to do the same for the values (there don\u0027t seem to be that many choices).",
+      "revId": "562d29bc98428570094f0380d797fe304d004d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6cfbe4c_3437e888",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-07T16:26:48Z",
+      "side": 1,
+      "message": "numeric \u003d (strncmp(value, \"true\", 4) \u003d\u003d 0);",
+      "revId": "562d29bc98428570094f0380d797fe304d004d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e855c30e_29b1217c",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-07T16:26:48Z",
+      "side": 1,
+      "message": "push check to SetCaseFirstOption",
+      "revId": "562d29bc98428570094f0380d797fe304d004d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0ec5470_14438b36",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-07T16:26:48Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "562d29bc98428570094f0380d797fe304d004d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
