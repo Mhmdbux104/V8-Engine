@@ -330,7 +330,7 @@ RUNTIME_FUNCTION(Runtime_ObjectHasOwnProperty) {
     // prototypes.
     // TODO(jkummerow): Make JSReceiver::HasOwnProperty fast enough to
     // handle all cases directly (without this custom fast path).
-    {
+    if (js_obj->map()->instance_type() != JS_SPECIAL_API_OBJECT_TYPE) {
       LookupIterator::Configuration c = LookupIterator::OWN_SKIP_INTERCEPTOR;
       LookupIterator it =
           key_is_array_index ? LookupIterator(isolate, js_obj, index, js_obj, c)
