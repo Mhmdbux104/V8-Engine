@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f8efd14_8c5f219b",
+        "filename": "enabled",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-07T10:08:52Z",
+      "side": 1,
+      "message": "What is this file?",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0313fb22_0badb851",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5035,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-07T10:08:52Z",
+      "side": 1,
+      "message": "Should we allow passing a nullptr instead?",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36048be9_22e4bcfe",
+        "filename": "src/wasm/function-body-decoder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-07T10:08:52Z",
+      "side": 1,
+      "message": "These should be passed by const reference to indicate that (a) this is an input parameter and (b) the lifetime ends after this invokation.",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e86f3bd_bd09d498",
+        "filename": "src/wasm/function-body-decoder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-07T10:08:52Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07a35b69_789b6e73",
+        "filename": "src/wasm/function-body-decoder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-07T10:08:52Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f64c673_587ee996",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-07T10:08:52Z",
+      "side": 1,
+      "message": "This is just a bunch of boolean values, should we store it by value instead?",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6fbf2b6_36b61183",
+        "filename": "src/wasm/module-decoder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-07T10:08:52Z",
+      "side": 1,
+      "message": "Same here: by value (and pass by const reference to the constructor).",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74d5de5c_ba61353b",
+        "filename": "src/wasm/wasm-features.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-07T10:08:52Z",
+      "side": 1,
+      "message": "You could initialize it with the right values right away, just as for kAllWasmFeatures (i.e. \"return WasmFeatures { \u003cMACRO MAGIC\u003e };\").",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc3a4d2b_976755f6",
+        "filename": "src/wasm/wasm-features.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-07T10:08:52Z",
+      "side": 1,
+      "message": "\"constexpr\", and I would propose to move this to the header file as commented above.",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e011cc5_ff82079d",
+        "filename": "src/wasm/wasm-features.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-07T10:08:52Z",
+      "side": 1,
+      "message": "This should go after the include guard.",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d292ad8_b94ed559",
+        "filename": "src/wasm/wasm-features.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-07T10:08:52Z",
+      "side": 1,
+      "message": "We could just have a static constexpr {WasmFeatures::kAll} (and kNone) instead.",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
