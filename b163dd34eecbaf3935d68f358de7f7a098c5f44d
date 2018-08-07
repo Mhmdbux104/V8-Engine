@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a5b139f5_7b78a79a",
+        "filename": "src/objects/js-collator-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-07T13:26:01Z",
+      "side": 1,
+      "message": "Fine :P",
+      "parentUuid": "15334999_297caf3d",
+      "revId": "b163dd34eecbaf3935d68f358de7f7a098c5f44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a869cc6b_ce35353e",
         "filename": "src/objects/js-collator.h",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "020e2915_b994b21b",
+        "filename": "src/objects/js-collator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-07T13:26:01Z",
+      "side": 1,
+      "message": "Hmm, this is consistent with all the other intl proposals. I\u0027d prefer to leave it as such",
+      "parentUuid": "a869cc6b_ce35353e",
+      "revId": "b163dd34eecbaf3935d68f358de7f7a098c5f44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71a3d081_2c600dae",
         "filename": "src/objects/js-collator.h",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "b163dd34eecbaf3935d68f358de7f7a098c5f44d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f447b0b_a37706ce",
+        "filename": "src/objects/js-collator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-07T13:26:01Z",
+      "side": 1,
+      "message": "But that\u0027s not true?",
+      "parentUuid": "71a3d081_2c600dae",
+      "revId": "b163dd34eecbaf3935d68f358de7f7a098c5f44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
