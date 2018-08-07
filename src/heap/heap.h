@@ -1961,6 +1961,11 @@ class Heap {
   bool IsRetainingPathTarget(HeapObject* object, RetainingPathOption* option);
   void PrintRetainingPath(HeapObject* object, RetainingPathOption option);
 
+  // ===========================================================================
+  // Recorded slots ============================================================
+  // ===========================================================================
+  void RegisterObjectWithInvalidatedSlots(HeapObject* object, int size);
+
   // The amount of external memory registered through the API.
   int64_t external_memory_;
 
