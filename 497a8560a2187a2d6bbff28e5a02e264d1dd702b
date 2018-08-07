@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e52fc91a_082121b7",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-07T13:25:31Z",
+      "side": 1,
+      "message": "You probably want to internalize most of these strings directly.\nEither use NewOneByteInternalizedString or create the string constants on the isolate and refer to them directly.",
+      "revId": "497a8560a2187a2d6bbff28e5a02e264d1dd702b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0ee5175_d6f373b1",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-07T13:25:31Z",
+      "side": 1,
+      "message": "put this check in CreateDataPropertyForOptions",
+      "revId": "497a8560a2187a2d6bbff28e5a02e264d1dd702b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4f17084_8ef80c8b",
+        "filename": "test/intl/collator/property-override.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-07T13:25:31Z",
+      "side": 1,
+      "message": "debug code?",
+      "revId": "497a8560a2187a2d6bbff28e5a02e264d1dd702b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
