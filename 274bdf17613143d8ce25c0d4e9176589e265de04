@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "9fe0c8ab_122a5c39",
+        "filename": "src/builtins/array-splice.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T13:04:11Z",
+      "side": 1,
+      "message": "Just writing\nelementsMap \u003d\u003d kCOWMap || lengthDelta \u003e 0\nhere should work too.",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 71
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "875d6aaf_64ff7cdd",
+        "filename": "src/builtins/array-splice.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T13:04:11Z",
+      "side": 1,
+      "message": "I would just write\nnewElements[k++] \u003d unsafe_cast\u003cElementType\u003e(e);",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d07f93d_3389dbba",
         "filename": "src/builtins/array-splice.tq",
         "patchSetId": 20
@@ -18,6 +64,29 @@
         "startChar": 2,
         "endLine": 149,
         "endChar": 3
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67abe825_d776f3e6",
+        "filename": "src/builtins/array-splice.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T13:04:11Z",
+      "side": 1,
+      "message": "We can only remove this ToString here because it cannot have side-effects to execute it potentially twice implicitly in HasProperty and GetProperty.",
+      "range": {
+        "startLine": 160,
+        "startChar": 25,
+        "endLine": 160,
+        "endChar": 40
       },
       "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -226,6 +295,190 @@
     },
     {
       "key": {
+        "uuid": "70333647_461b315f",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T13:04:11Z",
+      "side": 1,
+      "message": "This is a non-local assumption about %GetArrayKeys. I think it would be better to add an assertion.",
+      "range": {
+        "startLine": 117,
+        "startChar": 10,
+        "endLine": 117,
+        "endChar": 33
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "084d3434_cb84bda5",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T13:04:11Z",
+      "side": 1,
+      "message": "JSArray | Undefined",
+      "range": {
+        "startLine": 150,
+        "startChar": 21,
+        "endLine": 150,
+        "endChar": 27
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45fe1f4e_1d1705f1",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T13:04:11Z",
+      "side": 1,
+      "message": "JSArray | Number",
+      "range": {
+        "startLine": 151,
+        "startChar": 17,
+        "endLine": 151,
+        "endChar": 23
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4827a759_9ad8c55a",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T13:04:11Z",
+      "side": 1,
+      "message": "as above, also below",
+      "range": {
+        "startLine": 155,
+        "startChar": 26,
+        "endLine": 155,
+        "endChar": 41
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffe37d62_45fb6aea",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T13:04:11Z",
+      "side": 1,
+      "message": "This parentheses should be unnecessary.",
+      "range": {
+        "startLine": 163,
+        "startChar": 27,
+        "endLine": 163,
+        "endChar": 28
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59d928c4_e0454a38",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T13:04:11Z",
+      "side": 1,
+      "message": "Why is this safe? If it\u0027s safe, shouldn\u0027t the parameter o have type JSArray to start with?",
+      "range": {
+        "startLine": 213,
+        "startChar": 42,
+        "endLine": 213,
+        "endChar": 63
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3077e74_fbe446d1",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T13:04:11Z",
+      "side": 1,
+      "message": "JSObject",
+      "range": {
+        "startLine": 201,
+        "startChar": 42,
+        "endLine": 201,
+        "endChar": 48
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edab020e_b379f83e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T13:04:11Z",
+      "side": 1,
+      "message": "JSObject",
+      "range": {
+        "startLine": 202,
+        "startChar": 55,
+        "endLine": 202,
+        "endChar": 61
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65593442_53a1920b",
         "filename": "src/builtins/base.tq",
         "patchSetId": 20
@@ -249,6 +502,46 @@
     },
     {
       "key": {
+        "uuid": "f3845e72_3296e559",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T13:04:11Z",
+      "side": 1,
+      "message": "stray edit?",
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45bd873c_024d714a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T13:04:11Z",
+      "side": 1,
+      "message": "JSObject",
+      "range": {
+        "startLine": 770,
+        "startChar": 4,
+        "endLine": 770,
+        "endChar": 14
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8652a0e_e9ea98e7",
         "filename": "src/builtins/base.tq",
         "patchSetId": 20
@@ -265,6 +558,75 @@
         "startChar": 6,
         "endLine": 772,
         "endChar": 23
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec103fdc_83a1195f",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4111,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T13:04:11Z",
+      "side": 1,
+      "message": "This should be typed too.",
+      "range": {
+        "startLine": 4109,
+        "startChar": 1,
+        "endLine": 4111,
+        "endChar": 46
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74f42da0_a72d5982",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 2498,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T13:04:11Z",
+      "side": 1,
+      "message": "New CSA code used from Torque should be typed.",
+      "range": {
+        "startLine": 2495,
+        "startChar": 2,
+        "endLine": 2498,
+        "endChar": 3
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2efb723f_d15a04d7",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 2592,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T13:04:11Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 2591,
+        "startChar": 2,
+        "endLine": 2592,
+        "endChar": 45
       },
       "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
