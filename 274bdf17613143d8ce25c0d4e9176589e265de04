@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d07f93d_3389dbba",
+        "filename": "src/builtins/array-splice.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T09:50:48Z",
+      "side": 1,
+      "message": "There is already a builtin HasProperty (builtins-object-gen.cc:1421). I think we should rather use that instead of duplicating it.",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 149,
+        "endChar": 3
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bff22fe_81685e3b",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T09:50:48Z",
+      "side": 1,
+      "message": "extern runtime GetArrayKeys(Context, JSObject, Number): JSArray | Number;",
+      "range": {
+        "startLine": 59,
+        "startChar": 39,
+        "endLine": 59,
+        "endChar": 45
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f71fa4c_d0a18b6b",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T09:50:48Z",
+      "side": 1,
+      "message": "By removing this parameter and computing it here, the code gets simpler. It\u0027s even possible to remove the unsafe_cast below.",
+      "range": {
+        "startLine": 63,
+        "startChar": 50,
+        "endLine": 63,
+        "endChar": 65
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "619df050_da18c6db",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T09:50:48Z",
+      "side": 1,
+      "message": "This from_constexpr should be unnecessary.",
+      "range": {
+        "startLine": 68,
+        "startChar": 17,
+        "endLine": 68,
+        "endChar": 40
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "351b6ff4_efdcde39",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T09:50:48Z",
+      "side": 1,
+      "message": "const smi_length : Smi \u003d cast\u003cSmi\u003e(length) otherwise ReturnTrue;",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 51
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a261edc0_92fc6b32",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T09:50:48Z",
+      "side": 1,
+      "message": "const estimated_elements: Smi \u003d cast\u003cSmi\u003e(estimated_elements_number) otherwise ReturnFalse;",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 78
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5838c43c_86c95673",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T09:50:48Z",
+      "side": 1,
+      "message": "This should be JSReceiver, or actually JSObject if the bug is fixed.",
+      "range": {
+        "startLine": 99,
+        "startChar": 49,
+        "endLine": 99,
+        "endChar": 55
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ae332d4_b6c88210",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T09:50:48Z",
+      "side": 1,
+      "message": "JSArray | Number",
+      "range": {
+        "startLine": 100,
+        "startChar": 17,
+        "endLine": 100,
+        "endChar": 23
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43515914_f629ed1d",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T09:50:48Z",
+      "side": 1,
+      "message": "Why the ToString?",
+      "range": {
+        "startLine": 110,
+        "startChar": 26,
+        "endLine": 110,
+        "endChar": 41
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65593442_53a1920b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T09:50:48Z",
+      "side": 1,
+      "message": "This should be JSReceiver. The runtime function crashes otherwise.",
+      "range": {
+        "startLine": 203,
+        "startChar": 43,
+        "endLine": 203,
+        "endChar": 49
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8652a0e_e9ea98e7",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-07T09:50:48Z",
+      "side": 1,
+      "message": "We should not have this function. The Spec HasProperty asserts the argument not to be a Smi. The right type for HasProperty is probably JSReceiver.",
+      "range": {
+        "startLine": 772,
+        "startChar": 6,
+        "endLine": 772,
+        "endChar": 23
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
