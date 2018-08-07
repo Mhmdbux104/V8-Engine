@@ -1021,27 +1021,10 @@ function CreateNumberFormat(locales, options) {
 
   var locale = resolveLocale('numberformat', locales, options);
 
-  var internalOptions = {__proto__: null};
-  %DefineWEProperty(internalOptions, 'style', getOption(
-    'style', 'string', ['decimal', 'percent', 'currency'], 'decimal'));
-
-  var currency = getOption('currency', 'string');
-  if (!IS_UNDEFINED(currency) && !%IsWellFormedCurrencyCode(currency)) {
-    throw %make_range_error(kInvalidCurrencyCode, currency);
-  }
-
-  if (internalOptions.style === 'currency' && IS_UNDEFINED(currency)) {
-    throw %make_type_error(kCurrencyCode);
-  }
+  var internalOptions = %CreateNumberFormatInternalOptions(options);
 
   var mnfdDefault, mxfdDefault;
-
-  var currencyDisplay = getOption(
-      'currencyDisplay', 'string', ['code', 'symbol', 'name'], 'symbol');
   if (internalOptions.style === 'currency') {
-    %DefineWEProperty(internalOptions, 'currency', %StringToUpperCaseIntl(currency));
-    %DefineWEProperty(internalOptions, 'currencyDisplay', currencyDisplay);
-
     mnfdDefault = mxfdDefault = %CurrencyDigits(internalOptions.currency);
   } else {
     mnfdDefault = 0;
@@ -1050,10 +1033,6 @@ function CreateNumberFormat(locales, options) {
 
   SetNumberFormatDigitOptions(internalOptions, options, mnfdDefault,
                               mxfdDefault);
-
-  // Grouping.
-  %DefineWEProperty(internalOptions, 'useGrouping', getOption(
-    'useGrouping', 'boolean', UNDEFINED, true));
 
   // ICU prefers options to be passed using -u- extension key/values for
   // number format, so we need to build that.
@@ -1095,7 +1074,7 @@ function CreateNumberFormat(locales, options) {
 
   if (internalOptions.style === 'currency') {
     %object_define_property(resolved, 'currencyDisplay',
-        {value: currencyDisplay, writable: true});
+        {value: internalOptions.currencyDisplay, writable: true});
   }
 
   %MarkAsInitializedIntlObjectOfType(numberFormat, NUMBER_FORMAT_TYPE);

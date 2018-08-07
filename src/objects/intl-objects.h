@@ -287,9 +287,12 @@ class Intl {
       Isolate* isolate, Handle<String> locale, Handle<JSObject> options,
       Handle<JSObject> resolved);
 
-  // ecma402/#sec-iswellformedcurrencycode
-  static bool IsWellFormedCurrencyCode(Isolate* isolate,
-                                       Handle<String> currency);
+  static Maybe<bool> GetNumberFormatOptions(Isolate* isolate,
+                                            Handle<JSObject> options,
+                                            std::string* style,
+                                            std::string* currency,
+                                            std::string* currency_display,
+                                            bool* out_use_grouping);
 
   // For locale sensitive functions
   V8_WARN_UNUSED_RESULT static MaybeHandle<String> StringLocaleConvertCase(

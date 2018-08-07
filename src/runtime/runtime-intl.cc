@@ -115,14 +115,6 @@ RUNTIME_FUNCTION(Runtime_GetDefaultICULocale) {
   return *Intl::DefaultLocale(isolate);
 }
 
-RUNTIME_FUNCTION(Runtime_IsWellFormedCurrencyCode) {
-  HandleScope scope(isolate);
-  DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(String, currency, 0);
-  return *(isolate->factory()->ToBoolean(
-      Intl::IsWellFormedCurrencyCode(isolate, currency)));
-}
-
 RUNTIME_FUNCTION(Runtime_DefineWEProperty) {
   HandleScope scope(isolate);
 
@@ -237,6 +229,41 @@ RUNTIME_FUNCTION(Runtime_CreateNumberFormat) {
   CONVERT_ARG_HANDLE_CHECKED(JSObject, resolved, 2);
   RETURN_RESULT_OR_FAILURE(
       isolate, Intl::CreateNumberFormat(isolate, locale, options, resolved));
+}
+
+RUNTIME_FUNCTION(Runtime_CreateNumberFormatInternalOptions) {
+  HandleScope scope(isolate);
+
+  DCHECK_EQ(1, args.length());
+
+  CONVERT_ARG_HANDLE_CHECKED(JSObject, options, 0);
+
+  std::string style;
+  std::string currency;
+  std::string currency_display;
+  bool use_grouping;
+
+  Factory* factory = isolate->factory();
+  Handle<JSObject> result = factory->NewJSObjectWithNullProto();
+
+  MAYBE_RETURN(Intl::GetNumberFormatOptions(isolate, options, &style, &currency,
+                                            &currency_display, &use_grouping),
+               ReadOnlyRoots(isolate).exception());
+
+  Intl::DefineWEProperty(isolate, result, factory->style_string(),
+                         factory->NewStringFromAsciiChecked(style.c_str()));
+  if (style == "currency") {
+    Intl::DefineWEProperty(
+        isolate, result, factory->NewStringFromStaticChars("currency"),
+        factory->NewStringFromAsciiChecked(currency.c_str()));
+    Intl::DefineWEProperty(
+        isolate, result, factory->NewStringFromStaticChars("currencyDisplay"),
+        factory->NewStringFromAsciiChecked(currency_display.c_str()));
+  }
+  Intl::DefineWEProperty(
+      isolate, result, factory->NewStringFromStaticChars("useGrouping"),
+      use_grouping ? factory->true_value() : factory->false_value());
+  return *result;
 }
 
 RUNTIME_FUNCTION(Runtime_CurrencyDigits) {
