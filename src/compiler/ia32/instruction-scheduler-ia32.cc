@@ -368,6 +368,13 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kLFence:
       return kHasSideEffect;
 
+    case kIA32Word32AtomicPairLoadUint8:
+    case kIA32Word32AtomicPairLoadUint16:
+    case kIA32Word32AtomicPairLoadUint32:
+    case kIA32Word32AtomicPairLoadUint64:
+      return kIsLoadOperation;
+
+    case kIA32Word32AtomicPairStore:
     case kIA32Word32AtomicPairAdd:
     case kIA32Word32AtomicPairSub:
     case kIA32Word32AtomicPairAnd:
