@@ -50,7 +50,7 @@ class JumpTableAssembler : public TurboAssembler {
 #elif V8_TARGET_ARCH_ARM
   static constexpr int kJumpTableSlotSize = 5 * kInstrSize;
 #elif V8_TARGET_ARCH_ARM64
-  static constexpr int kJumpTableSlotSize = 3 * kInstructionSize;
+  static constexpr int kJumpTableSlotSize = 3 * kInstrSize;
 #elif V8_TARGET_ARCH_S390X
   static constexpr int kJumpTableSlotSize = 20;
 #elif V8_TARGET_ARCH_S390
