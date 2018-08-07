@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2bcd66fb_6640fc59",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-07T08:58:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b67dd9e_272b31e2",
+      "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46ae3b35_ec710c1c",
         "filename": "src/wasm/jump-table-assembler.h",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c1c20a6_f789a605",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-07T08:58:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46ae3b35_ec710c1c",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 53,
+        "endChar": 30
+      },
+      "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -77,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "a85daccc_b91ab475",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-07T08:58:39Z",
+      "side": 1,
+      "message": "Done. Switched size to be 64 bits on both. Also essentially did a s/page/line/ throughout.",
+      "parentUuid": "c35e8738_69eb3207",
+      "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08f92587_abf41ea2",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 3
@@ -97,6 +157,30 @@
       "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1094f34_cf766bc6",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-07T08:58:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08f92587_abf41ea2",
+      "range": {
+        "startLine": 1366,
+        "startChar": 4,
+        "endLine": 1368,
+        "endChar": 71
+      },
+      "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -123,6 +207,30 @@
     },
     {
       "key": {
+        "uuid": "88a14625_d31d8a73",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-07T08:58:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26b72c2f_1cd8c254",
+      "range": {
+        "startLine": 1369,
+        "startChar": 51,
+        "endLine": 1369,
+        "endChar": 52
+      },
+      "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ba6ddbb_5b599e40",
         "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
         "patchSetId": 3
@@ -146,6 +254,30 @@
     },
     {
       "key": {
+        "uuid": "f46cee97_4e046ea3",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-07T08:58:39Z",
+      "side": 1,
+      "message": "Done. Switched to \"#if 0\", I\u0027d like to keep it while I port it to other architectures. Happy to completely remove it once I am done.",
+      "parentUuid": "4ba6ddbb_5b599e40",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 6
+      },
+      "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08dbfbe8_a4d22c63",
         "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
         "patchSetId": 3
@@ -160,6 +292,24 @@
       "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1df3d4c_07c03085",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-07T08:58:39Z",
+      "side": 1,
+      "message": "Done. I was initially hoping to express this architecture-independent to avoid the #ifdef\u0027s here, so I started using common macros available everywhere. But I am doubtful by now that this will work, so we can switch to normal int32_t comparison.",
+      "parentUuid": "08dbfbe8_a4d22c63",
+      "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +330,24 @@
     },
     {
       "key": {
+        "uuid": "1562b9d9_d41b12e1",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-07T08:58:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13add590_5f67ad80",
+      "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8265f2f4_b714b751",
         "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
         "patchSetId": 3
@@ -194,6 +362,24 @@
       "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be118e70_e0b57b9e",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-07T08:58:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8265f2f4_b714b751",
+      "revId": "760aa43a22b09c157022554838bafe45cad01cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
