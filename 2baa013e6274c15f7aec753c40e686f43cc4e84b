@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7e5a38c_23d03576",
+        "filename": "src/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-07T17:09:59Z",
+      "side": 1,
+      "message": "Could you still already use \"i::wasm::WasmFeaturesFromIsolate(i_isolate);\" here, so that the FLAG is not accessed directly?",
+      "revId": "2baa013e6274c15f7aec753c40e686f43cc4e84b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d859a9d_a584f93b",
+        "filename": "test/cctest/compiler/test-multiple-return.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-07T17:09:59Z",
+      "side": 1,
+      "message": "As with your other comment, I think you should also use kAllWasmFeatures here.",
+      "revId": "2baa013e6274c15f7aec753c40e686f43cc4e84b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2100e117_2d762cc3",
+        "filename": "test/fuzzer/multi-return.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-07T17:09:59Z",
+      "side": 1,
+      "message": "Here it should also be fine to use kAllWasmFeatures.",
+      "revId": "2baa013e6274c15f7aec753c40e686f43cc4e84b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88a08d00_bc18605b",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-07T17:09:59Z",
+      "side": 1,
+      "message": "Can you add a comment that by default, all features are turned off, so that they can be turned on individually in the specialized tests. Actually it would be nice to use kNoWasmFeatures here. \n\nThe default constructor could be removed. It always looks weird when a default-constructed feature struct is used.",
+      "revId": "2baa013e6274c15f7aec753c40e686f43cc4e84b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e6f1e54_a01e07e5",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1383,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-07T17:09:59Z",
+      "side": 1,
+      "message": "Is there a reason why you don\u0027t test the type of the returns?",
+      "revId": "2baa013e6274c15f7aec753c40e686f43cc4e84b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

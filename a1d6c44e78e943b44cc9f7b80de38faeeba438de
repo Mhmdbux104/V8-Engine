@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "fc76807b_920ec027",
+        "filename": "src/value-serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-07T17:09:59Z",
+      "side": 1,
+      "message": "Do you mean you want to serialize the features separately, and even if deserializing the WasmModuleObject does not work, deserializing the features should always work?\n\nIf not, then we always need to allocate a feature struct here which we use if we don\u0027t have the feature struct from the NativeModule. However, if we have the NativeModule, we should use that feature struct instead of the feature struct we allocated here.",
+      "parentUuid": "71b70d15_cfe34b0c",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36048be9_22e4bcfe",
         "filename": "src/wasm/function-body-decoder.h",
         "patchSetId": 8
@@ -570,6 +588,30 @@
       "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d283fac_f572dac3",
+        "filename": "test/cctest/wasm/test-streaming-compilation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-07T17:09:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "654b771a_2c0e60c5",
+      "range": {
+        "startLine": 216,
+        "startChar": 6,
+        "endLine": 216,
+        "endChar": 21
+      },
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
