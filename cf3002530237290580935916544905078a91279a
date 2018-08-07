@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "444fa099_1e5c78b4",
+        "filename": "test/cctest/test-log.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-07T08:35:49Z",
+      "side": 1,
+      "message": "Suggestion: log_.empty()",
+      "revId": "cf3002530237290580935916544905078a91279a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5ae95ed_f06e0849",
+        "filename": "test/cctest/test-log.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-07T08:35:49Z",
+      "side": 1,
+      "message": "Nit: const std::string\u0026",
+      "revId": "cf3002530237290580935916544905078a91279a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d12b6fe_2586deb1",
+        "filename": "test/cctest/test-log.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-07T08:35:49Z",
+      "side": 1,
+      "message": "I think this should be \u0027rfind\u0027, we want the last match. It\u0027s too bad we don\u0027t use C++20 yet, it adds starts_with and ends_with :)",
+      "revId": "cf3002530237290580935916544905078a91279a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
