@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "47dcf5b0_d07507f7",
+        "filename": "enabled",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-07T13:40:07Z",
+      "side": 1,
+      "message": "Whoops. An artifact.",
+      "parentUuid": "5f8efd14_8c5f219b",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0313fb22_0badb851",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2018-08-07T10:08:52Z",
       "side": 1,
       "message": "Should we allow passing a nullptr instead?",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "721403af_b15b2b2e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5035,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-07T13:40:07Z",
+      "side": 1,
+      "message": "That would imply putting a branch in the decoder to check for null, so it\u0027s a little cheaper to require a non-null pointer.",
+      "parentUuid": "0313fb22_0badb851",
       "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7635a36e_7f285999",
+        "filename": "src/value-serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-07T13:40:07Z",
+      "side": 1,
+      "message": "I think this check is necessary, because if the feature is not enabled for the isolate, then this should fall through to the logic after the switch, which is to throw a data clone error.",
+      "parentUuid": "882a3052_8b9f9f8a",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8599c7ee_d5e10cfc",
         "filename": "src/value-serializer.cc",
         "patchSetId": 8
@@ -64,6 +118,24 @@
       "writtenOn": "2018-08-07T12:25:40Z",
       "side": 1,
       "message": "What\u0027s the reason why this feature struct is created outside the if-scope where SyncCompile is happening? If the feature struct should eventually be used outside the if-scope, then I think it should be retrieved from the NativeModule of the WasmModuleObject and not from the isolate.",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71b70d15_cfe34b0c",
+        "filename": "src/value-serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-07T13:40:07Z",
+      "side": 1,
+      "message": "You\u0027re right that it should be created inside. However, there is some trickiness here that is indicated by the TODO. If we failed in deserializing the module, then there is no module object (or native module), and there are no features. Instead, I think we need to extend the serialization format to first serialize the features before the module bytes so that they are available here. wdyt?",
+      "parentUuid": "8599c7ee_d5e10cfc",
       "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "0577d040_0794ccef",
+        "filename": "src/wasm/function-body-decoder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-07T13:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36048be9_22e4bcfe",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e86f3bd_bd09d498",
         "filename": "src/wasm/function-body-decoder.h",
         "patchSetId": 8
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "ea931b72_d76e6dad",
+        "filename": "src/wasm/function-body-decoder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-07T13:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e86f3bd_bd09d498",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07a35b69_789b6e73",
         "filename": "src/wasm/function-body-decoder.h",
         "patchSetId": 8
@@ -118,6 +226,24 @@
       "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05772c7f_059233be",
+        "filename": "src/wasm/function-body-decoder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-07T13:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07a35b69_789b6e73",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -150,6 +276,24 @@
       "side": 1,
       "message": "It would actually be interesting how much we gain by passing the struct around by pointer and not by value. Especially for asynchronous operations like async-compilation the approach with pointers seems error prone.\n\nIf we pass the feature struct by pointer, I think we should use pointers where ever possible, also here.",
       "parentUuid": "7f64c673_587ee996",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7947a23f_917e94a6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-07T13:40:07Z",
+      "side": 1,
+      "message": "Done.\n\nI made this CL simpler now by making a simple policy: all occurrences as arguments use const reference, and all appearances as fields are by value. That makes this pretty simple to reason about now.",
+      "parentUuid": "4aa1c179_a8e5cc0c",
       "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -190,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "6d87b103_b596c1be",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-07T13:40:07Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "5d3f1f66_e8811797",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c5b1549_f57b52a9",
         "filename": "src/wasm/wasm-engine.cc",
         "patchSetId": 8
@@ -204,6 +366,24 @@
       "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d199964_7235a6fe",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-07T13:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c5b1549_f57b52a9",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -258,6 +438,24 @@
     },
     {
       "key": {
+        "uuid": "2d020646_de3d7e85",
+        "filename": "src/wasm/wasm-features.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-07T13:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e011cc5_ff82079d",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d292ad8_b94ed559",
         "filename": "src/wasm/wasm-features.h",
         "patchSetId": 8
@@ -269,6 +467,24 @@
       "writtenOn": "2018-08-07T10:08:52Z",
       "side": 1,
       "message": "We could just have a static constexpr {WasmFeatures::kAll} (and kNone) instead.",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41993080_cda7209c",
+        "filename": "src/wasm/wasm-features.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-07T13:40:07Z",
+      "side": 1,
+      "message": "Done. And hopefully that ends the silly gcc battle.",
+      "parentUuid": "0d292ad8_b94ed559",
       "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -292,6 +508,24 @@
     },
     {
       "key": {
+        "uuid": "e53bf674_ed77fe40",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-07T13:40:07Z",
+      "side": 1,
+      "message": "Same reason as before. We\u0027ll have to adapt the serialization format in a followup CL. For now I switched this to use the one from the isolate (here and above) and kept the TODO.",
+      "parentUuid": "17f8460b_74d82f3e",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3400fa2d_c2b9c72d",
         "filename": "test/cctest/wasm/test-streaming-compilation.cc",
         "patchSetId": 8
@@ -303,6 +537,30 @@
       "writtenOn": "2018-08-07T12:25:40Z",
       "side": 1,
       "message": "I think WasmFeaturesFromFlags would be better here. Also in other tests.",
+      "range": {
+        "startLine": 216,
+        "startChar": 6,
+        "endLine": 216,
+        "endChar": 21
+      },
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "654b771a_2c0e60c5",
+        "filename": "test/cctest/wasm/test-streaming-compilation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-07T13:40:07Z",
+      "side": 1,
+      "message": "That\u0027s suboptimal, because then tests break with different flags, which goes against the intent of this CL. In general, any test that depends on a flag should instead use appropriate features (hopefully testing with features both on and off).\n\nIn this case it\u0027s best IMO to use all features, since this is a helper function that should work with any kind of module.",
+      "parentUuid": "3400fa2d_c2b9c72d",
       "range": {
         "startLine": 216,
         "startChar": 6,
