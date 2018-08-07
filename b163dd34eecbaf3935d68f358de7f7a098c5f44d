@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15334999_297caf3d",
+        "filename": "src/objects/js-collator-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-07T12:52:37Z",
+      "side": 1,
+      "message": "I\u0027m  nitpicker: I prefer always having the lower value on the left :P",
+      "revId": "b163dd34eecbaf3935d68f358de7f7a098c5f44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a869cc6b_ce35353e",
+        "filename": "src/objects/js-collator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-07T12:52:37Z",
+      "side": 1,
+      "message": "shall we go with the kXXX naming scheme?",
+      "revId": "b163dd34eecbaf3935d68f358de7f7a098c5f44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71a3d081_2c600dae",
+        "filename": "src/objects/js-collator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-07T12:52:37Z",
+      "side": 1,
+      "message": "you can probably just use:\n\nSTATIC_ASSERT(Usage::COUNT \u003c\u003d UsageBits::kMax);",
+      "revId": "b163dd34eecbaf3935d68f358de7f7a098c5f44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
