@@ -13,6 +13,14 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+struct SlackTrackingResult {
+  SlackTrackingResult(int instance_size, int inobject_property_count)
+      : instance_size(instance_size),
+        inobject_property_count(inobject_property_count) {}
+  int instance_size;
+  int inobject_property_count;
+};
+
 // Collects and installs dependencies of the code that is being generated.
 class V8_EXPORT_PRIVATE CompilationDependencies : public ZoneObject {
  public:
@@ -49,6 +57,11 @@ class V8_EXPORT_PRIVATE CompilationDependencies : public ZoneObject {
   // Record the assumption that {site}'s {ElementsKind} doesn't change.
   void DependOnElementsKind(const AllocationSiteRef& site);
 
+  // Record the assumption that {functions}'s initial map has {instance_size}
+  // after finishing slack tracking.
+  void DependOnInitialMapInstanceSize(const JSFunctionRef& function,
+                                      int instance_size);
+
   // Depend on the stability of (the maps of) all prototypes of every class in
   // {receiver_type} up to (and including) the {holder}.
   // TODO(neis): Fully brokerize!
@@ -58,6 +71,11 @@ class V8_EXPORT_PRIVATE CompilationDependencies : public ZoneObject {
 
   // Like DependOnElementsKind but also applies to all nested allocation sites.
   void DependOnElementsKinds(const AllocationSiteRef& site);
+
+  // Depend on the {function}'s slack tracking being finished with instance size
+  // {instance_size}.
+  SlackTrackingResult DependOnSlack(const JSFunctionRef& function,
+                                    Isolate* isolate);
 
   // Exposed only for testing purposes.
   bool AreValid() const;

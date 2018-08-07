@@ -4,7 +4,6 @@
 
 #include "src/compiler/js-heap-broker.h"
 
-#include "src/compiler/compilation-dependencies.h"
 #include "src/objects-inl.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-regexp-inl.h"
@@ -402,14 +401,12 @@ MapRef MapRef::AsElementsKind(ElementsKind kind) const {
                 Map::AsElementsKind(broker()->isolate(), object<Map>(), kind));
 }
 
-SlackTrackingResult JSFunctionRef::FinishSlackTracking() const {
+int JSFunctionRef::ComputeInstanceSizeWithMinSlack() const {
   AllowHandleDereference allow_handle_dereference;
   AllowHandleAllocation handle_allocation;
-  object<JSFunction>()->CompleteInobjectSlackTrackingIfActive();
-  int instance_size = object<JSFunction>()->initial_map()->instance_size();
-  int inobject_property_count =
-      object<JSFunction>()->initial_map()->GetInObjectProperties();
-  return SlackTrackingResult(instance_size, inobject_property_count);
+
+  return object<JSFunction>()->ComputeInstanceSizeWithMinSlack(
+      broker()->isolate());
 }
 
 bool JSFunctionRef::has_initial_map() const {
@@ -672,8 +669,15 @@ bool MapRef::CanBeDeprecated() const {
 }
 
 int MapRef::GetInObjectProperties() const {
+  // TODO(jarin) This should be computed from instance size and
+  // GetInObjectPropertiesStartInWords.
   AllowHandleDereference allow_handle_dereference;
   return object<Map>()->GetInObjectProperties();
+}
+
+int MapRef::GetInObjectPropertiesStartInWords() const {
+  AllowHandleDereference allow_handle_dereference;
+  return object<Map>()->GetInObjectPropertiesStartInWords();
 }
 
 int MapRef::NumberOfOwnDescriptors() const {
