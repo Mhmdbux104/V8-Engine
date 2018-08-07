@@ -1,5 +1,5 @@
 {
-  "owners": ["jarin@chromium.org", "mvstanston@chromium.org"],
+  "owners": ["jarin@chromium.org", "mvstanton@chromium.org"],
   "name": "JSTests",
   "run_count": 3,
   "run_count_arm": 1,
@@ -65,6 +65,7 @@
       "main": "run.js",
       "resources": [],
       "results_regexp": "^%s\\-ArrayLiteralSpread\\(Score\\): (.+)$",
+      "timeout_arm64": 240,
       "tests": [
         {"name": "Babel"},
         {"name": "ForOfPush"},
