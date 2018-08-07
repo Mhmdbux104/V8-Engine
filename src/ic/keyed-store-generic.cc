@@ -35,6 +35,14 @@ class KeyedStoreGenericAssembler : public AccessorAssembler {
                    TNode<BoolT> is_simple_receiver, TNode<Name> unique_name,
                    TNode<Object> value, LanguageMode language_mode);
 
+  // [[Set]], but more generic than the above. This impl does essentially the
+  // same as "KeyedStoreGeneric" but does not use feedback slot and uses a
+  // hardcoded LanguageMode instead of trying to deduce it from the feedback
+  // slot's kind.
+  void SetProperty(TNode<Context> context, TNode<Object> receiver,
+                   TNode<Object> key, TNode<Object> value,
+                   LanguageMode language_mode);
+
  private:
   enum UpdateLength {
     kDontChangeLength,
@@ -117,6 +125,14 @@ void KeyedStoreGenericGenerator::SetProperty(
   KeyedStoreGenericAssembler assembler(state);
   assembler.SetProperty(context, receiver, is_simple_receiver, name, value,
                         language_mode);
+}
+
+void KeyedStoreGenericGenerator::SetProperty(
+    compiler::CodeAssemblerState* state, TNode<Context> context,
+    TNode<Object> receiver, TNode<Object> key, TNode<Object> value,
+    LanguageMode language_mode) {
+  KeyedStoreGenericAssembler assembler(state);
+  assembler.SetProperty(context, receiver, key, value, language_mode);
 }
 
 void KeyedStoreGenericAssembler::BranchIfPrototypesHaveNonFastElements(
@@ -1008,6 +1024,62 @@ void KeyedStoreGenericAssembler::SetProperty(TNode<Context> context,
     Goto(&done);
   }
 
+  BIND(&done);
+}
+
+void KeyedStoreGenericAssembler::SetProperty(TNode<Context> context,
+                                             TNode<Object> receiver,
+                                             TNode<Object> key,
+                                             TNode<Object> value,
+                                             LanguageMode language_mode) {
+  TVARIABLE(WordT, var_index);
+  TVARIABLE(Object, var_unique, key);
+  Label if_index(this), if_unique_name(this), not_internalized(this),
+      slow(this), done(this);
+  ExitPoint exit_point(this, [&](Node* result) { Goto(&done); });
+
+  GotoIf(TaggedIsSmi(receiver), &slow);
+  TNode<Map> receiver_map = LoadMap(CAST(receiver));
+  TNode<Int32T> instance_type = LoadMapInstanceType(receiver_map);
+  // Receivers requiring non-standard element accesses (interceptors, access
+  // checks, strings and string wrappers, proxies) are handled in the runtime.
+  GotoIf(IsCustomElementsReceiverInstanceType(instance_type), &slow);
+
+  TryToName(key, &if_index, &var_index, &if_unique_name, &var_unique, &slow,
+            &not_internalized);
+
+  BIND(&if_index);
+  {
+    Comment("integer index");
+    EmitGenericElementStore(receiver, receiver_map, instance_type,
+                            var_index.value(), value, context, &slow);
+  }
+
+  BIND(&if_unique_name);
+  {
+    Comment("key is unique name");
+    StoreICParameters p(context, receiver, var_unique.value(), value, nullptr,
+                        nullptr);
+    EmitGenericPropertyStore(CAST(receiver), receiver_map, &p, &exit_point,
+                             &slow, Just(language_mode));
+  }
+
+  BIND(&not_internalized);
+  {
+    if (FLAG_internalize_on_the_fly) {
+      TryInternalizeString(key, &if_index, &var_index, &if_unique_name,
+                           &var_unique, &slow, &slow);
+    } else {
+      Goto(&slow);
+    }
+  }
+
+  BIND(&slow);
+  {
+    Comment("SetProperty_slow");
+    TailCallRuntime(Runtime::kSetProperty, context, receiver, key, value,
+                    SmiConstant(language_mode));
+  }
   BIND(&done);
 }
 
