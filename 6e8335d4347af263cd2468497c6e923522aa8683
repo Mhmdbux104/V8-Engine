@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a3d16ee_b7fd8ebc",
+        "filename": "src/builtins/array-foreach.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-08-07T14:33:35Z",
+      "side": 1,
+      "message": "I really like the sparse implementation you\u0027ve got and I think it points the way, though I don\u0027t see the need to extend that support into builtins that don\u0027t currently handle it. We support them now to a degree because we did historically, and ideally, would be able to remove that support to simplify the code (we have some plans for testing this out).\n\nIt\u0027s one thing to continue support for a.splice(0) on some huge sparse array, and another to introduce new support in builtins that take callbacks. Who is the customer for this new support, and do we really want to encourage those usages?",
+      "revId": "6e8335d4347af263cd2468497c6e923522aa8683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
