@@ -50,6 +50,24 @@
       "revId": "983efaeecc0cbfa21b354906b25d96e8451f56fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "378ba0cd_1b8053c5",
+        "filename": "src/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2351,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-08-08T07:44:39Z",
+      "side": 1,
+      "message": "Especially because one could want the two byte conversion even if we have ascii file.",
+      "parentUuid": "ac5b9fd6_1bae0581",
+      "revId": "983efaeecc0cbfa21b354906b25d96e8451f56fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
