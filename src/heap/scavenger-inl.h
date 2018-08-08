@@ -125,10 +125,29 @@ bool Scavenger::PromoteObject(Map* map, HeapObjectReference** slot,
   return false;
 }
 
+void Scavenger::PromoteNewLargeObject(Map* map, HeapObject* object,
+                                      int object_size) {
+  LargePage* large_page = LargePage::FromHeapObject(object);
+  DCHECK(large_page->IsFlagSet(MemoryChunk::IN_FROM_SPACE));
+  large_page->ClearFlag(MemoryChunk::IN_FROM_SPACE);
+  heap()->new_lo_space_->RemovePage(large_page);
+  heap()->lo_space_->AddPage(large_page);
+
+  if (!ContainsOnlyData(map->visitor_id())) {
+    promotion_list_.Push(ObjectAndSize(object, object_size));
+  }
+  promoted_size_ += object_size;
+}
+
 void Scavenger::EvacuateObjectDefault(Map* map, HeapObjectReference** slot,
                                       HeapObject* object, int object_size) {
   SLOW_DCHECK(object_size <= Page::kAllocatableMemory);
   SLOW_DCHECK(object->SizeFromMap(map) == object_size);
+
+  if (heap()->new_lo_space()->Contains(object)) {
+    PromoteNewLargeObject(map, object, object_size);
+    return;
+  }
 
   if (!heap()->ShouldBePromoted(object->address())) {
     // A semi-space copy may fail due to fragmentation. In that case, we

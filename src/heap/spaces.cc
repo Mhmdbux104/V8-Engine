@@ -765,7 +765,7 @@ size_t MemoryChunk::CommittedPhysicalMemory() {
 }
 
 bool MemoryChunk::IsPagedSpace() const {
-  return owner()->identity() != LO_SPACE;
+  return owner()->identity() != LO_SPACE && owner()->identity() != NEW_LO_SPACE;
 }
 
 MemoryChunk* MemoryAllocator::AllocateChunk(size_t reserve_area_size,
@@ -3374,10 +3374,7 @@ LargeObjectSpace::LargeObjectSpace(Heap* heap, AllocationSpace id)
 void LargeObjectSpace::TearDown() {
   while (!memory_chunk_list_.Empty()) {
     LargePage* page = first_page();
-    LOG(heap()->isolate(),
-        DeleteEvent("LargeObjectChunk",
-                    reinterpret_cast<void*>(page->address())));
-    memory_chunk_list_.Remove(page);
+    RemovePage(page);
     heap()->memory_allocator()->Free<MemoryAllocator::kFull>(page);
   }
 }
@@ -3507,6 +3504,7 @@ void LargeObjectSpace::RemoveChunkMapEntries(LargePage* page) {
 
 void LargeObjectSpace::RemoveChunkMapEntries(LargePage* page,
                                              Address free_start) {
+  base::LockGuard<base::Mutex> guard(&chunk_map_mutex_);
   for (Address current = ::RoundUp(free_start, MemoryChunk::kPageSize);
        current < reinterpret_cast<Address>(page) + page->size();
        current += MemoryChunk::kPageSize) {
@@ -3541,13 +3539,7 @@ void LargeObjectSpace::FreeUnmarkedObjects() {
         AccountUncommitted(bytes_to_free);
       }
     } else {
-      memory_chunk_list_.Remove(current);
-
-      // Free the chunk.
-      size_ -= static_cast<int>(current->size());
-      AccountUncommitted(current->size());
-      page_count_--;
-
+      RemovePage(current);
       RemoveChunkMapEntries(current);
       heap()->memory_allocator()->Free<MemoryAllocator::kPreFreeAndQueue>(
           current);
@@ -3556,6 +3548,22 @@ void LargeObjectSpace::FreeUnmarkedObjects() {
   }
 }
 
+void LargeObjectSpace::RemovePage(LargePage* page) {
+  memory_chunk_list_.Remove(page);
+  size_ -= static_cast<int>(page->size());
+  AccountUncommitted(page->size());
+  page_count_--;
+  RemoveChunkMapEntries(page);
+}
+
+void LargeObjectSpace::AddPage(LargePage* page) {
+  page->set_owner(this);
+  memory_chunk_list_.PushBack(page);
+  size_ += static_cast<int>(page->size());
+  AccountCommitted(page->size());
+  page_count_++;
+  InsertChunkMapEntries(page);
+}
 
 bool LargeObjectSpace::Contains(HeapObject* object) {
   Address address = object->address();
@@ -3695,6 +3703,15 @@ AllocationResult NewLargeObjectSpace::AllocateRaw(int object_size) {
   page->SetFlag(MemoryChunk::IN_TO_SPACE);
   page->InitializationMemoryFence();
   return page->GetObject();
+}
+
+void NewLargeObjectSpace::Flip() {
+  for (LargePage* chunk = first_page(); chunk != nullptr;
+       chunk = chunk->next_page()) {
+    DCHECK(chunk->IsFlagSet(MemoryChunk::IN_TO_SPACE));
+    chunk->ClearFlag(MemoryChunk::IN_TO_SPACE);
+    chunk->SetFlag(MemoryChunk::IN_FROM_SPACE);
+  }
 }
 
 size_t NewLargeObjectSpace::Available() {

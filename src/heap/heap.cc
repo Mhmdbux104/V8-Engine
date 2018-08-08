@@ -2105,6 +2105,7 @@ void Heap::Scavenge() {
   // live objects.
   new_space_->Flip();
   new_space_->ResetLinearAllocationArea();
+  new_lo_space_->Flip();
 
   ItemParallelJob job(isolate()->cancelable_task_manager(),
                       &parallel_scavenge_semaphore_);
@@ -2184,6 +2185,9 @@ void Heap::Scavenge() {
       scavengers[i]->Finalize();
       delete scavengers[i];
     }
+    // All live young generation large objects got promoted. We can tear down
+    // the space.
+    new_lo_space_->TearDown();
   }
 
   {

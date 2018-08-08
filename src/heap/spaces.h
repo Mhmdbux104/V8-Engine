@@ -909,6 +909,11 @@ class LargePage : public MemoryChunk {
   // x64 and ia32 architectures.
   static const int kMaxCodePageSize = 512 * MB;
 
+  static LargePage* FromHeapObject(const HeapObject* o) {
+    return reinterpret_cast<LargePage*>(reinterpret_cast<Address>(o) &
+                                        ~kAlignmentMask);
+  }
+
  private:
   static LargePage* Initialize(Heap* heap, MemoryChunk* chunk,
                                Executability executable);
@@ -3007,6 +3012,9 @@ class LargeObjectSpace : public Space {
   // Frees unmarked objects.
   void FreeUnmarkedObjects();
 
+  void AddPage(LargePage* page);
+  void RemovePage(LargePage* page);
+
   void InsertChunkMapEntries(LargePage* page);
   void RemoveChunkMapEntries(LargePage* page);
   void RemoveChunkMapEntries(LargePage* page, Address free_start);
@@ -3065,6 +3073,8 @@ class NewLargeObjectSpace : public LargeObjectSpace {
   explicit NewLargeObjectSpace(Heap* heap);
 
   V8_WARN_UNUSED_RESULT AllocationResult AllocateRaw(int object_size);
+
+  void Flip();
 
   // Available bytes for objects in this space.
   size_t Available() override;

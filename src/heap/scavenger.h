@@ -73,6 +73,9 @@ class Scavenger {
   V8_INLINE bool PromoteObject(Map* map, HeapObjectReference** slot,
                                HeapObject* object, int object_size);
 
+  V8_INLINE void PromoteNewLargeObject(Map* map, HeapObject* object,
+                                       int object_size);
+
   V8_INLINE void EvacuateObject(HeapObjectReference** slot, Map* map,
                                 HeapObject* source);
 

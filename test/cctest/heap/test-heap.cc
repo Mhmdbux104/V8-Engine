@@ -5673,7 +5673,7 @@ TEST(Regress618958) {
          !heap->incremental_marking()->IsStopped()));
 }
 
-TEST(YoungGenerationLargeObjectAllocation) {
+TEST(YoungGenerationLargeObjectAllocationAndSurviving) {
   FLAG_young_generation_large_objects = true;
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());
@@ -5689,6 +5689,37 @@ TEST(YoungGenerationLargeObjectAllocation) {
   chunk = MemoryChunk::FromAddress(array_small->address());
   CHECK(chunk->owner()->identity() == NEW_LO_SPACE);
   CHECK(chunk->IsFlagSet(MemoryChunk::IN_TO_SPACE));
+
+  CcTest::CollectGarbage(NEW_SPACE);
+  CHECK(chunk->owner()->identity() == LO_SPACE);
+  CHECK(!chunk->IsFlagSet(MemoryChunk::IN_FROM_SPACE));
+  CHECK(!chunk->IsFlagSet(MemoryChunk::IN_TO_SPACE));
+  CHECK_EQ(heap->new_lo_space()->Size(), 0);
+  CHECK_EQ(heap->new_lo_space()->PageCount(), 0);
+  CHECK(heap->new_lo_space()->IsEmpty());
+}
+
+TEST(YoungGenerationLargeObjectAllocationAndDying) {
+  FLAG_young_generation_large_objects = true;
+  CcTest::InitializeVM();
+  Heap* heap = CcTest::heap();
+  Isolate* isolate = heap->isolate();
+
+  {
+    v8::HandleScope scope(CcTest::isolate());
+    Handle<FixedArray> array_small = isolate->factory()->NewFixedArray(20000);
+    MemoryChunk* chunk = MemoryChunk::FromAddress(array_small->address());
+    CHECK(chunk->owner()->identity() == NEW_LO_SPACE);
+    CHECK(chunk->IsFlagSet(MemoryChunk::IN_TO_SPACE));
+  }
+
+  CcTest::CollectGarbage(NEW_SPACE);
+  CHECK_EQ(heap->lo_space()->Size(), 0);
+  CHECK_EQ(heap->lo_space()->PageCount(), 0);
+  CHECK(heap->lo_space()->IsEmpty());
+  CHECK_EQ(heap->new_lo_space()->Size(), 0);
+  CHECK_EQ(heap->new_lo_space()->PageCount(), 0);
+  CHECK(heap->new_lo_space()->IsEmpty());
 }
 
 TEST(UncommitUnusedLargeObjectMemory) {
