@@ -22,6 +22,30 @@
       "revId": "d9ee5b1683f58bcd004eb01e921bf97107826de5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cb0f891_a3cf9bec",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-08-08T18:28:56Z",
+      "side": 1,
+      "message": "We only do Mac so far, but I\u0027ve decided to keep this part of condition if we choose to also test on iOS devices in the future :-).",
+      "parentUuid": "bad7cf2e_664e09f5",
+      "range": {
+        "startLine": 341,
+        "startChar": 18,
+        "endLine": 341,
+        "endChar": 30
+      },
+      "revId": "d9ee5b1683f58bcd004eb01e921bf97107826de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
