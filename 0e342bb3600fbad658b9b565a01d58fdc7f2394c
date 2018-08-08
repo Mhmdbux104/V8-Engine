@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14e24f0a_ebbb8c53",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-08T12:48:06Z",
+      "side": 1,
+      "message": "can you point me to the spec text for this?",
+      "revId": "0e342bb3600fbad658b9b565a01d58fdc7f2394c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "846dc271_554b953e",
+        "filename": "test/intl/locale/locale-constructor.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-08T12:48:06Z",
+      "side": 1,
+      "message": "nit: with null and undefined you should probably get the same right?",
+      "revId": "0e342bb3600fbad658b9b565a01d58fdc7f2394c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
