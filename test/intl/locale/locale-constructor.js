@@ -12,6 +12,7 @@ assertThrows(() => new Intl.Locale(5), TypeError);
 
 // Invalid locale string.
 assertThrows(() => new Intl.Locale('abcdefghi'), RangeError);
+assertThrows(() => new Intl.Locale(Symbol()), TypeError);
 
 // Options will be force converted into Object.
 assertDoesNotThrow(() => new Intl.Locale('sr', 5));
