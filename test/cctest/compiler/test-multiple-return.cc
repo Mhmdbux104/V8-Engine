@@ -129,8 +129,9 @@ std::unique_ptr<wasm::NativeModule> AllocateNativeModule(Isolate* isolate,
   // We have to add the code object to a NativeModule, because the
   // WasmCallDescriptor assumes that code is on the native heap and not
   // within a code object.
+  auto enabled_features = wasm::WasmFeaturesFromIsolate(isolate);
   return isolate->wasm_engine()->code_manager()->NewNativeModule(
-      isolate, code_size, false, std::move(module), env);
+      isolate, enabled_features, code_size, false, std::move(module), env);
 }
 
 void TestReturnMultipleValues(MachineType type) {
