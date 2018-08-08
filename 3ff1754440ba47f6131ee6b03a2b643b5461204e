@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5224350a_c238d26a",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-08T12:47:48Z",
+      "side": 1,
+      "message": "Slot is a Smi and vector a FeedbackVector.",
+      "revId": "3ff1754440ba47f6131ee6b03a2b643b5461204e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abf0f801_551d8d85",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-08T12:47:48Z",
+      "side": 1,
+      "message": "Nit: direct_exit",
+      "revId": "3ff1754440ba47f6131ee6b03a2b643b5461204e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb93dd54_418679a4",
+        "filename": "src/ic/keyed-store-generic.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-08T12:47:48Z",
+      "side": 1,
+      "message": "What does \u0027more generic\u0027 mean? Maybe elaborate briefly.",
+      "revId": "3ff1754440ba47f6131ee6b03a2b643b5461204e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
