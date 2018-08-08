@@ -46,6 +46,30 @@
       "revId": "d9ee5b1683f58bcd004eb01e921bf97107826de5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac999630_958aa8c7",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-08-08T18:50:07Z",
+      "side": 1,
+      "message": "There\u0027s no V8 on ios... so we could also just skip it.",
+      "parentUuid": "7cb0f891_a3cf9bec",
+      "range": {
+        "startLine": 341,
+        "startChar": 18,
+        "endLine": 341,
+        "endChar": 30
+      },
+      "revId": "d9ee5b1683f58bcd004eb01e921bf97107826de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
