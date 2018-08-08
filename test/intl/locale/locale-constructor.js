@@ -9,6 +9,7 @@ assertThrows(() => Intl.Locale('sr'), TypeError);
 
 // Non-string locale.
 assertThrows(() => new Intl.Locale(5), TypeError);
+assertThrows(() => new Intl.Locale(Symbol()), TypeError);
 
 // Invalid locale string.
 assertThrows(() => new Intl.Locale('abcdefghi'), RangeError);
