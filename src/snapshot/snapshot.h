@@ -96,7 +96,7 @@ class EmbeddedData final {
 
   // Padded with kCodeAlignment.
   uint32_t PaddedInstructionSizeOfBuiltin(int i) const {
-    return RoundUp<kCodeAlignment>(InstructionSizeOfBuiltin(i));
+    return RoundUp<kCodeAlignment>(InstructionSizeOfBuiltin(i) + kPaddingSize);
   }
 
   size_t CreateHash() const;
@@ -130,7 +130,8 @@ class EmbeddedData final {
     return sizeof(struct Metadata) * kTableSize;
   }
   static constexpr uint32_t RawDataOffset() {
-    return RoundUp<kCodeAlignment>(MetadataOffset() + MetadataSize());
+    return RoundUp<kCodeAlignment>(MetadataOffset() + MetadataSize() +
+                                   kPaddingSize);
   }
 
  private:
@@ -142,6 +143,10 @@ class EmbeddedData final {
   const uint8_t* RawData() const { return data_ + RawDataOffset(); }
 
   void PrintStatistics() const;
+
+  // Ensure we have at least one byte trailing the actual builtin
+  // instructions which we can later fill with int3.
+  static constexpr int kPaddingSize = 1;
 
   const uint8_t* data_;
   uint32_t size_;
