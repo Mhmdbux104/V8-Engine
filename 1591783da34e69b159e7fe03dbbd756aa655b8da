@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bc4b3aa8_c2f143a9",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-08-08T13:00:55Z",
+      "side": 1,
+      "message": "The builtin has the arguments the other way around (Context, Name, Target). Since the generated code will be the same, i\u0027d prefer using the macro.",
+      "parentUuid": "e81fd246_60a2d6c3",
+      "revId": "1591783da34e69b159e7fe03dbbd756aa655b8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6850acdd_f4a082ef",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "1591783da34e69b159e7fe03dbbd756aa655b8da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9a60cb6_da2dab25",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2622,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-08-08T13:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6850acdd_f4a082ef",
+      "revId": "1591783da34e69b159e7fe03dbbd756aa655b8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -68,6 +104,24 @@
       "revId": "1591783da34e69b159e7fe03dbbd756aa655b8da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31d19edb_6aac9614",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2628,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-08-08T13:00:55Z",
+      "side": 1,
+      "message": "Changed to Object.",
+      "parentUuid": "ace68613_9f125321",
+      "revId": "1591783da34e69b159e7fe03dbbd756aa655b8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
