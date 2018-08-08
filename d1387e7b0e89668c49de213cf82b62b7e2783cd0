@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96047ef3_6310e5b0",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-08T11:47:57Z",
+      "side": 1,
+      "message": "As discussed offline: If we plan to land this disabled, then we should add a test with the flag enabled as a regression test. Just one small smoke-test is good enough I think.",
+      "range": {
+        "startLine": 834,
+        "startChar": 29,
+        "endLine": 834,
+        "endChar": 33
+      },
+      "revId": "d1387e7b0e89668c49de213cf82b62b7e2783cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
