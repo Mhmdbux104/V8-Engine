@@ -1811,8 +1811,8 @@ IGNITION_HANDLER(TestReferenceEqual, InterpreterAssembler) {
 // Test if the object referenced by the register operand is a property of the
 // object referenced by the accumulator.
 IGNITION_HANDLER(TestIn, InterpreterAssembler) {
-  Node* property = LoadRegisterAtOperandIndex(0);
-  Node* object = GetAccumulator();
+  Node* object = LoadRegisterAtOperandIndex(0);
+  Node* property = GetAccumulator();
   Node* context = GetContext();
 
   SetAccumulator(HasProperty(object, property, context, kHasProperty));
