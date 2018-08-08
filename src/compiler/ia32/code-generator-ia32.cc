@@ -3632,6 +3632,33 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ cmp(esp, Operand::StaticVariable(stack_limit));
       break;
     }
+    case kIA32Word32AtomicPairLoadUint8: {
+      ASSEMBLE_MOVX(movzx_b);
+      __ xor_(i.OutputRegister(1), i.OutputRegister(1));
+      break;
+    }
+    case kIA32Word32AtomicPairLoadUint16: {
+      ASSEMBLE_MOVX(movzx_w);
+      __ xor_(i.OutputRegister(1), i.OutputRegister(1));
+      break;
+    }
+    case kIA32Word32AtomicPairLoadUint32: {
+      __ mov(i.OutputRegister(0), i.MemoryOperand());
+      __ xor_(i.OutputRegister(1), i.OutputRegister(1));
+      break;
+    }
+    case kIA32Word32AtomicPairLoadUint64: {
+      __ mov(i.OutputRegister(0), i.MemoryOperand());
+      __ mov(i.OutputRegister(1), i.NextMemoryOperand());
+      break;
+    }
+    case kIA32Word32AtomicPairStore: {
+      __ mov(i.TempRegister(0), i.MemoryOperand(2));
+      __ mov(i.TempRegister(1), i.NextMemoryOperand(2));
+      __ lock();
+      __ cmpxchg8b(i.MemoryOperand(2));
+      break;
+    }
     case kWord32AtomicExchangeInt8: {
       __ xchg_b(i.InputRegister(0), i.MemoryOperand(1));
       __ movsx_b(i.InputRegister(0), i.InputRegister(0));
