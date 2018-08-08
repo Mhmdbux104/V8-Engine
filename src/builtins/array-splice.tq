@@ -134,7 +134,7 @@ module array {
       let from: Number = actualStart + k;
 
       // b. Let fromPresent be ? HasProperty(O, from).
-      let fromPresent: Boolean = TorqueHasProperty(context, o, from);
+      let fromPresent: Boolean = HasProperty_Inline(context, o, from);
 
       // c. If fromPresent is true, then
       if (fromPresent == True) {
@@ -170,7 +170,7 @@ module array {
       let to: Number = k + itemCount;
 
       // iii. Let fromPresent be ? HasProperty(O, from).
-      let fromPresent: Boolean = TorqueHasProperty(context, o, from);
+      let fromPresent: Boolean = HasProperty_Inline(context, o, from);
 
       // iv. If fromPresent is true, then
       if (fromPresent == True) {
@@ -219,7 +219,7 @@ module array {
       let to: Number = k + itemCount - 1;
 
       // iii. Let fromPresent be ? HasProperty(O, from).
-      let fromPresent: Boolean = TorqueHasProperty(context, o, from);
+      let fromPresent: Boolean = HasProperty_Inline(context, o, from);
 
       // iv. If fromPresent is true, then
       if (fromPresent == True) {
