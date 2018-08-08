@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2b58f13_b4ee2ace",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-08T08:42:40Z",
+      "side": 1,
+      "message": "Let\u0027s call it Prediction rather than Result. Please also add a comment saying that the initial_map is included merely for convenience and is unchanged, or something like that.",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 25
+      },
+      "revId": "f2d17f085c02d935f285532064db10a49807d89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41f8e844_9f0b0070",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-08T08:42:40Z",
+      "side": 1,
+      "message": "and the predicted minimum slack instance size.",
+      "range": {
+        "startLine": 79,
+        "startChar": 9,
+        "endLine": 79,
+        "endChar": 50
+      },
+      "revId": "f2d17f085c02d935f285532064db10a49807d89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0593672f_abbdcd5a",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-08T08:42:40Z",
+      "side": 1,
+      "message": "I find this a little confusing, as the recorded instance size of the initial map is not generally the returned instance size. Maybe just drop the sentence.",
+      "range": {
+        "startLine": 80,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 66
+      },
+      "revId": "f2d17f085c02d935f285532064db10a49807d89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abcdeafd_a5b9480a",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-08T08:42:40Z",
+      "side": 1,
+      "message": "This is still inaccurate.",
+      "range": {
+        "startLine": 141,
+        "startChar": 43,
+        "endLine": 142,
+        "endChar": 36
+      },
+      "revId": "f2d17f085c02d935f285532064db10a49807d89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db4986a7_0ba6c018",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-08T08:42:40Z",
+      "side": 1,
+      "message": "see above",
+      "range": {
+        "startLine": 418,
+        "startChar": 45,
+        "endLine": 418,
+        "endChar": 79
+      },
+      "revId": "f2d17f085c02d935f285532064db10a49807d89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07f34962_488dccac",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-08T08:42:40Z",
+      "side": 1,
+      "message": "see above",
+      "range": {
+        "startLine": 715,
+        "startChar": 47,
+        "endLine": 716,
+        "endChar": 46
+      },
+      "revId": "f2d17f085c02d935f285532064db10a49807d89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d8cc147_06c4b1bc",
+        "filename": "src/compiler/js-create-lowering.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-08T08:42:40Z",
+      "side": 1,
+      "message": "We wanted to remove this argument.",
+      "range": {
+        "startLine": 71,
+        "startChar": 53,
+        "endLine": 71,
+        "endChar": 71
+      },
+      "revId": "f2d17f085c02d935f285532064db10a49807d89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
