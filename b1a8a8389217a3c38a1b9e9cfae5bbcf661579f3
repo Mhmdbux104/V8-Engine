@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba79351e_5f590ea0",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17571,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-08T12:56:39Z",
+      "side": 1,
+      "message": "Please add a comment why we need negative dcheck.",
+      "range": {
+        "startLine": 17571,
+        "startChar": 2,
+        "endLine": 17571,
+        "endChar": 31
+      },
+      "revId": "b1a8a8389217a3c38a1b9e9cfae5bbcf661579f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01ad72e0_46923304",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17598,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-08T12:56:39Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 17598,
+        "startChar": 2,
+        "endLine": 17598,
+        "endChar": 31
+      },
+      "revId": "b1a8a8389217a3c38a1b9e9cfae5bbcf661579f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
