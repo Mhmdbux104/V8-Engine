@@ -116,6 +116,24 @@
       "revId": "ef67a6ec815c7dccebee113fe6b89daf29d3ce2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9fd3e02_24e400be",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-08T09:01:49Z",
+      "side": 1,
+      "message": "Had to undo this change because GCC and MSVC don\u0027t seem to like it.",
+      "parentUuid": "6b9cfad4_a4ad2b34",
+      "revId": "ef67a6ec815c7dccebee113fe6b89daf29d3ce2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
