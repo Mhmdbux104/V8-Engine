@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54a85e08_c36b2a3a",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1111977
+      },
+      "writtenOn": "2018-08-08T16:22:22Z",
+      "side": 1,
+      "message": "This fix is causing those other regressions in the bots. The Blink layout test failures are coming from either private properties (e.g. location.replace) and new named properties added ad-hoc to an object without a named property interceptor (e.g. TextTrackList).",
+      "revId": "0ae5c2631a2117cbf91374559e86eebb3c01198b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f1dcc13_f90b6c3d",
+        "filename": "test/unittests/api/interceptor-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1111977
+      },
+      "writtenOn": "2018-08-08T16:22:22Z",
+      "side": 1,
+      "message": "How about checking access descriptors in addition to data ones?",
+      "revId": "0ae5c2631a2117cbf91374559e86eebb3c01198b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
