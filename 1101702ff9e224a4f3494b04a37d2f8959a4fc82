@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed560436_c3564b63",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-08-08T19:54:50Z",
+      "side": 1,
+      "message": "rename to input or int32Nodes or something like that?",
+      "range": {
+        "startLine": 1463,
+        "startChar": 50,
+        "endLine": 1463,
+        "endChar": 62
+      },
+      "revId": "1101702ff9e224a4f3494b04a37d2f8959a4fc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4692d3e3_efa979f4",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-08-08T19:54:50Z",
+      "side": 1,
+      "message": "DCHECK size of result",
+      "range": {
+        "startLine": 1463,
+        "startChar": 71,
+        "endLine": 1463,
+        "endChar": 77
+      },
+      "revId": "1101702ff9e224a4f3494b04a37d2f8959a4fc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3c90c08_e77ff11e",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1464,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-08-08T19:54:50Z",
+      "side": 1,
+      "message": "can we make the names a little less verbose. Something like num_ints",
+      "range": {
+        "startLine": 1464,
+        "startChar": 12,
+        "endLine": 1464,
+        "endChar": 33
+      },
+      "revId": "1101702ff9e224a4f3494b04a37d2f8959a4fc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5daee01_0b6f4be2",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-08-08T19:54:50Z",
+      "side": 1,
+      "message": "why do we need to create this node? Can\u0027t we directly use replacements[smaller_ints_in_int32 * i + j]?",
+      "range": {
+        "startLine": 1505,
+        "startChar": 36,
+        "endLine": 1505,
+        "endChar": 43
+      },
+      "revId": "1101702ff9e224a4f3494b04a37d2f8959a4fc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
