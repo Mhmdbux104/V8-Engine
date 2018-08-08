@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7ebb36c_a083685f",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-08T12:07:34Z",
+      "side": 1,
+      "message": "nit: Same here. Also there are two occurrences in the \"mark-compact.cc\" file.",
+      "range": {
+        "startLine": 322,
+        "startChar": 6,
+        "endLine": 322,
+        "endChar": 62
+      },
+      "revId": "0a8360d5d2a11854ef520859162e8dcded831cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
