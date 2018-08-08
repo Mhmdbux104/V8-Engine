@@ -4079,13 +4079,16 @@ void BytecodeGenerator::VisitCompareOperation(CompareOperation* expr) {
     VisitForAccumulatorValue(sub_expr);
     builder()->SetExpressionPosition(expr);
     BuildLiteralCompareNil(expr->op(), BytecodeArrayBuilder::kNullValue);
+  } else if (expr->op() == Token::IN) {
+    Register rhs = VisitForRegisterValue(expr->right());
+    VisitForAccumulatorValue(expr->left());
+    builder()->SetExpressionPosition(expr);
+    builder()->CompareOperation(expr->op(), rhs);
   } else {
     Register lhs = VisitForRegisterValue(expr->left());
     VisitForAccumulatorValue(expr->right());
     builder()->SetExpressionPosition(expr);
-    if (expr->op() == Token::IN) {
-      builder()->CompareOperation(expr->op(), lhs);
-    } else if (expr->op() == Token::INSTANCEOF) {
+    if (expr->op() == Token::INSTANCEOF) {
       FeedbackSlot slot = feedback_spec()->AddInstanceOfSlot();
       builder()->CompareOperation(expr->op(), lhs, feedback_index(slot));
     } else {

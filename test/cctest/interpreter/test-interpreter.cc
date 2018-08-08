@@ -2261,12 +2261,12 @@ TEST(InterpreterTestIn) {
     BytecodeArrayBuilder builder(zone, 1, 1);
 
     Register r0(0);
-    builder.LoadLiteral(ast_factory.GetOneByteString(properties[i]))
-        .StoreAccumulatorInRegister(r0);
-
     size_t array_entry = builder.AllocateDeferredConstantPoolEntry();
     builder.SetDeferredConstantPoolEntry(array_entry, array);
-    builder.LoadConstantPoolEntry(array_entry)
+    builder.LoadConstantPoolEntry(array_entry);
+    builder.StoreAccumulatorInRegister(r0);
+
+    builder.LoadLiteral(ast_factory.GetOneByteString(properties[i]))
         .CompareOperation(Token::Value::IN, r0)
         .Return();
 
