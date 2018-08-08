@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8d90cc1_2e8112e4",
+        "filename": "src/arm64/assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4779,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-08T08:16:50Z",
+      "side": 1,
+      "message": "Can, we just put this as the beginning of the method?",
+      "revId": "ef67a6ec815c7dccebee113fe6b89daf29d3ce2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa6bc1bb_702a216f",
+        "filename": "src/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-08T08:16:50Z",
+      "side": 1,
+      "message": "WDYT about putting the \"disable\" first, like \"disable_reloc_info_for_patching\"?",
+      "range": {
+        "startLine": 149,
+        "startChar": 7,
+        "endLine": 149,
+        "endChar": 46
+      },
+      "revId": "ef67a6ec815c7dccebee113fe6b89daf29d3ce2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbd5dbf4_c6bcea44",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-08T08:16:50Z",
+      "side": 1,
+      "message": "Can we make this a constexpr static field? You should be able to write this as:\nstatic constexpr AssemblerOptions kJumpTableAssemblerOptions {.record_reloc_info_disabled_for_patching \u003d true};",
+      "revId": "ef67a6ec815c7dccebee113fe6b89daf29d3ce2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
