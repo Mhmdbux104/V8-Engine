@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "e81fd246_60a2d6c3",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-08T12:19:31Z",
+      "side": 1,
+      "message": "Not sure what we want here - it\u0027s probably fine to use the builtin instead and not inline HasProperty at all.",
+      "revId": "1591783da34e69b159e7fe03dbbd756aa655b8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6850acdd_f4a082ef",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2622,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-08T12:19:31Z",
+      "side": 1,
+      "message": "As discussed offline, the naming is inconsistent with what we have elsewhere. \n\n_Inline functions are *intended to be used inline*, i.e. they tend to have a short inlined fast path and call a builtin for longer logic.\n\nSo this function would be \u0027HasProperty\u0027 and the builtin call below would be \u0027HasProperty_Inline\u0027. Yes it\u0027s a bit confusing, I\u0027m open to suggestions for a better naming scheme in a followup :)",
+      "revId": "1591783da34e69b159e7fe03dbbd756aa655b8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67cccba2_8a520e0f",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 1
@@ -13,6 +47,24 @@
       "writtenOn": "2018-08-08T07:50:18Z",
       "side": 1,
       "message": "Not sure how the typing will work out, but the only two options that make sense for {object} are Object* (aka. anything) or JSReceiver (as before).\n\nHeapObject will just exclude Smis for some reason but for instance not boxed doubles.",
+      "revId": "1591783da34e69b159e7fe03dbbd756aa655b8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ace68613_9f125321",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2628,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-08T12:19:31Z",
+      "side": 1,
+      "message": "Wait what? {object} was already HeapObject before. +1 for changing to Object though :)",
+      "parentUuid": "67cccba2_8a520e0f",
       "revId": "1591783da34e69b159e7fe03dbbd756aa655b8da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
