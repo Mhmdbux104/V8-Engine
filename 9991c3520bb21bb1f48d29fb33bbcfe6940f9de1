@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5c6a2fb_dd474f4f",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-08-08T16:28:14Z",
+      "side": 1,
+      "message": "Are there plans to raise kMaxWasmCodeMemory on ARM64?",
+      "revId": "9991c3520bb21bb1f48d29fb33bbcfe6940f9de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e4d6cd9_b3d4291e",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-08-08T16:28:14Z",
+      "side": 1,
+      "message": "Could you give a name to this mask and construct it from kMaxWasmCodeMemory or kMaxPCRelativeCodeRangeInMB, to make the intent more obvious? The mask for jump_target could just be written as the inverse of this mask.",
+      "revId": "9991c3520bb21bb1f48d29fb33bbcfe6940f9de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaa8a89e_8f457631",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-08-08T16:28:14Z",
+      "side": 1,
+      "message": "The Tst+B could be replaced with Tbz.",
+      "revId": "9991c3520bb21bb1f48d29fb33bbcfe6940f9de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
