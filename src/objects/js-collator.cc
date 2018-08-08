@@ -279,14 +279,6 @@ MaybeHandle<JSCollator> JSCollator::InitializeCollator(
   // 5. Set collator.[[Usage]] to usage.
   collator->set_usage(usage);
 
-  // 6. If usage is "sort", then
-  //    a. Let localeData be %Collator%.[[SortLocaleData]].
-  // 7. Else,
-  //    a. Let localeData be %Collator%.[[SearchLocaleData]].
-  //
-  // The above two spec operations aren't required, the Intl spec is
-  // crazy. See https://github.com/tc39/ecma402/issues/256
-
   // TODO(gsathya): This is currently done as part of the
   // Intl::ResolveLocale call below. Fix this once resolveLocale is
   // changed to not do the lookup.
@@ -386,9 +378,28 @@ MaybeHandle<JSCollator> JSCollator::InitializeCollator(
     if (strncmp(value, "search", 6) == 0 ||
         strncmp(value, "standard", 8) == 0) {
       UErrorCode status = U_ZERO_ERROR;
-      icu_locale.setKeywordValue("co", NULL, status);
+      const char* key = uloc_toLegacyKey("co");
+      DCHECK_NOT_NULL(key);
+      icu_locale.setKeywordValue(key, NULL, status);
       CHECK(U_SUCCESS(status));
     }
+  }
+
+  // 6. If usage is "sort", then
+  //    a. Let localeData be %Collator%.[[SortLocaleData]].
+  // 7. Else,
+  //    a. Let localeData be %Collator%.[[SearchLocaleData]].
+  //
+  // The only way to pass the correct usage option to ICU is to use
+  // the 'co' extension keyword.
+  if (usage == Usage::SEARCH) {
+    UErrorCode status = U_ZERO_ERROR;
+    const char* key = uloc_toLegacyKey("co");
+    DCHECK_NOT_NULL(key);
+    const char* value = uloc_toLegacyType(key, "search");
+    DCHECK_NOT_NULL(value);
+    icu_locale.setKeywordValue(key, value, status);
+    CHECK(U_SUCCESS(status));
   }
 
   // 20. If collation is null, let collation be "default".
