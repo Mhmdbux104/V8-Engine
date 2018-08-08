@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "78663a5b_e225396a",
+        "filename": "src/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-08T11:39:15Z",
+      "side": 1,
+      "message": "I talked to Michi about this. It\u0027s a relatively hot path, so I think we want to avoid calling the embedder here. It might even make more sense to just drop this check.",
+      "parentUuid": "a7e5a38c_23d03576",
+      "revId": "2baa013e6274c15f7aec753c40e686f43cc4e84b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d859a9d_a584f93b",
         "filename": "test/cctest/compiler/test-multiple-return.cc",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "2baa013e6274c15f7aec753c40e686f43cc4e84b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ee18dfd_8b8b46a6",
+        "filename": "test/cctest/compiler/test-multiple-return.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-08T11:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d859a9d_a584f93b",
+      "revId": "2baa013e6274c15f7aec753c40e686f43cc4e84b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7351acd8_d3038663",
+        "filename": "test/fuzzer/multi-return.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-08T11:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2100e117_2d762cc3",
+      "revId": "2baa013e6274c15f7aec753c40e686f43cc4e84b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88a08d00_bc18605b",
         "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
         "patchSetId": 10
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "e98fddd2_3b662b46",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-08T11:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88a08d00_bc18605b",
+      "revId": "2baa013e6274c15f7aec753c40e686f43cc4e84b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e6f1e54_a01e07e5",
         "filename": "test/unittests/wasm/module-decoder-unittest.cc",
         "patchSetId": 10
@@ -81,6 +153,24 @@
       "writtenOn": "2018-08-07T17:09:59Z",
       "side": 1,
       "message": "Is there a reason why you don\u0027t test the type of the returns?",
+      "revId": "2baa013e6274c15f7aec753c40e686f43cc4e84b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31603635_e2dff2c1",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1383,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-08T11:39:15Z",
+      "side": 1,
+      "message": "Added.",
+      "parentUuid": "8e6f1e54_a01e07e5",
       "revId": "2baa013e6274c15f7aec753c40e686f43cc4e84b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

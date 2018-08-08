@@ -160,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "1291ee13_cb3e4069",
+        "filename": "src/value-serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-08T11:39:15Z",
+      "side": 1,
+      "message": "Yes. We should just serialize the features before the module bytes so that we can always deserialize the features and reuse them regardless of whether we successfully decode a WasmModuleObject or not. I\u0027d like to do that in a followup CL.",
+      "parentUuid": "fc76807b_920ec027",
+      "revId": "a1d6c44e78e943b44cc9f7b80de38faeeba438de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36048be9_22e4bcfe",
         "filename": "src/wasm/function-body-decoder.h",
         "patchSetId": 8
