@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "738f12b8_1cc632bc",
+        "filename": "src/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2264,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-08-08T07:35:23Z",
+      "side": 1,
+      "message": "I think this code block belongs not in this file. Is there a separate location where we can put it? Maybe I\u0027m wrong -.-\n\n@Toon do you think we should generalize and merge this with your conversion?",
+      "revId": "983efaeecc0cbfa21b354906b25d96e8451f56fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13382516_8599f0a5",
+        "filename": "src/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2350,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-08-08T07:35:23Z",
+      "side": 1,
+      "message": "This delete was not here before but I think chars should always be deleted in the end of this function because all block consume it.",
+      "revId": "983efaeecc0cbfa21b354906b25d96e8451f56fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac5b9fd6_1bae0581",
+        "filename": "src/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2351,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-08-08T07:35:23Z",
+      "side": 1,
+      "message": "Should we add an additional cmd flag to enable the two byte external storage or is it ok to do this if the user requests external storage and has a non ascii file?",
+      "revId": "983efaeecc0cbfa21b354906b25d96e8451f56fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
