@@ -4776,6 +4776,7 @@ void Assembler::RecordRelocInfo(RelocInfo::Mode rmode, intptr_t data,
   // instructions will be emitted by this function's caller.
 
   if (!RelocInfo::IsNone(rmode) && write_reloc_info) {
+    if (options().record_reloc_info_disabled_for_patching) return;
     // Don't record external references unless the heap will be serialized.
     if (RelocInfo::IsOnlyForSerializer(rmode) &&
         !options().record_reloc_info_for_serialization && !emit_debug_code()) {
