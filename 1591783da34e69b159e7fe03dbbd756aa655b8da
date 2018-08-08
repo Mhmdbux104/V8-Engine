@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67cccba2_8a520e0f",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2628,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-08T07:50:18Z",
+      "side": 1,
+      "message": "Not sure how the typing will work out, but the only two options that make sense for {object} are Object* (aka. anything) or JSReceiver (as before).\n\nHeapObject will just exclude Smis for some reason but for instance not boxed doubles.",
+      "revId": "1591783da34e69b159e7fe03dbbd756aa655b8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
