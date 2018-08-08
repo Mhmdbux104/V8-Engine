@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c69a458f_892025dc",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-08T09:49:24Z",
+      "side": 1,
+      "message": "I\u0027ll leave it as such for now. Added a TODO",
+      "parentUuid": "c7099333_2b42e164",
+      "revId": "562d29bc98428570094f0380d797fe304d004d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6cfbe4c_3437e888",
         "filename": "src/objects/js-collator.cc",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "562d29bc98428570094f0380d797fe304d004d32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07054f69_e499dc47",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-08T09:49:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6cfbe4c_3437e888",
+      "revId": "562d29bc98428570094f0380d797fe304d004d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2e4ff335_14899bd7",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-08T09:49:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e855c30e_29b1217c",
+      "revId": "562d29bc98428570094f0380d797fe304d004d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0ec5470_14438b36",
         "filename": "src/objects/js-collator.cc",
         "patchSetId": 10
@@ -67,6 +121,24 @@
       "revId": "562d29bc98428570094f0380d797fe304d004d32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "483348d4_626e2279",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-08T09:49:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0ec5470_14438b36",
+      "revId": "562d29bc98428570094f0380d797fe304d004d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -90,6 +162,30 @@
       "revId": "562d29bc98428570094f0380d797fe304d004d32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e46052e_5d8efc30",
+        "filename": "src/objects/js-collator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-08T09:49:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "232ec6d1_df2e91d8",
+      "range": {
+        "startLine": 31,
+        "startChar": 23,
+        "endLine": 31,
+        "endChar": 34
+      },
+      "revId": "562d29bc98428570094f0380d797fe304d004d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
