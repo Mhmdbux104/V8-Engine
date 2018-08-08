@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1866668e_9a9ae187",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-08T16:07:43Z",
+      "side": 1,
+      "message": "Should we cache the new_lo_space ref in the Scavenger to avoid the deref?",
+      "range": {
+        "startLine": 147,
+        "startChar": 14,
+        "endLine": 147,
+        "endChar": 26
+      },
+      "revId": "1f5f909166ebfbc045f29f86a994bcb133dc7c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c7511b7_473e810a",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3543,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-08T16:07:43Z",
+      "side": 1,
+      "message": "This one should now be handled by RemovePage, no?",
+      "range": {
+        "startLine": 3543,
+        "startChar": 6,
+        "endLine": 3543,
+        "endChar": 27
+      },
+      "revId": "1f5f909166ebfbc045f29f86a994bcb133dc7c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b9761f6_03974856",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-08T16:07:43Z",
+      "side": 1,
+      "message": "nit: move up",
+      "range": {
+        "startLine": 912,
+        "startChar": 20,
+        "endLine": 912,
+        "endChar": 34
+      },
+      "revId": "1f5f909166ebfbc045f29f86a994bcb133dc7c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22eb8c95_75988a4e",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5695,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-08T16:07:43Z",
+      "side": 1,
+      "message": "nit: here and surrounding: CHECK_EQ",
+      "range": {
+        "startLine": 5695,
+        "startChar": 2,
+        "endLine": 5695,
+        "endChar": 7
+      },
+      "revId": "1f5f909166ebfbc045f29f86a994bcb133dc7c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "170cee9d_89ee496b",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5698,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-08T16:07:43Z",
+      "side": 1,
+      "message": "nit: expect value on the left side",
+      "range": {
+        "startLine": 5698,
+        "startChar": 41,
+        "endLine": 5698,
+        "endChar": 42
+      },
+      "revId": "1f5f909166ebfbc045f29f86a994bcb133dc7c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
