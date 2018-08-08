@@ -507,6 +507,30 @@
     },
     {
       "key": {
+        "uuid": "f408eeab_cf1ae287",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-08-08T08:25:39Z",
+      "side": 1,
+      "message": "^H^H^H scratch that. I found that I can count on the ArraySpeciesCreate returning a JSReceiver, so that allows me to specify the input type of {a} as JSReceiver.",
+      "parentUuid": "d3d1a0db_28a19417",
+      "range": {
+        "startLine": 99,
+        "startChar": 49,
+        "endLine": 99,
+        "endChar": 55
+      },
+      "revId": "274bdf17613143d8ce25c0d4e9176589e265de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ae332d4_b6c88210",
         "filename": "src/builtins/array.tq",
         "patchSetId": 20
