@@ -98,7 +98,7 @@ module array {
     if (IsNumber(indices)) {
       let limit: Number = unsafe_cast<Number>(indices);
       for (let i: Number = actualStart; i < limit; i++) {
-        let fromPresent: Boolean = TorqueHasProperty(context, o, i);
+        let fromPresent: Boolean = HasProperty_Inline(context, o, i);
         if (fromPresent == True) {
           let fromValue: Object = GetProperty(context, o, i);
           CreateDataProperty(context, a, i - actualStart, fromValue);
@@ -113,7 +113,7 @@ module array {
       for (let k: Smi = 0; k < length; k++) {
         let key: Number = unsafe_cast<Number>(indices_elements[k]);
         if (key >= actualStart) {
-          let fromPresent: Boolean = TorqueHasProperty(context, o, key);
+          let fromPresent: Boolean = HasProperty_Inline(context, o, key);
           if (fromPresent == True) {
             let fromValue: Object = GetProperty(context, o, key);
             CreateDataProperty(context, a, key - actualStart, fromValue);
@@ -143,7 +143,7 @@ module array {
     if (IsNumber(indices)) {
       let limit: Number = unsafe_cast<Number>(indices);
       for (let i: Number = 0; i < actualStart && i < limit; i++) {
-        let fromPresent: Boolean = TorqueHasProperty(context, o, i);
+        let fromPresent: Boolean = HasProperty_Inline(context, o, i);
         if (fromPresent == True) {
           let fromValue: Object = GetProperty(context, o, i);
           CreateDataProperty(context, new_array, i, fromValue);
@@ -151,7 +151,7 @@ module array {
       }
 
       for (let i: Number = actualStart + actualDeleteCount; i < limit; i++) {
-        let fromPresent: Boolean = TorqueHasProperty(context, o, i);
+        let fromPresent: Boolean = HasProperty_Inline(context, o, i);
         if (fromPresent == True) {
           let fromValue: Object = GetProperty(context, o, i);
           let toIndex: Number = i - actualDeleteCount + additionalArgumentCount;
@@ -167,13 +167,13 @@ module array {
       for (let k: Smi = 0; k < length; ++k) {
         let key: Number = unsafe_cast<Number>(indices_elements[k]);
         if (key < actualStart) {
-          let fromPresent: Boolean = TorqueHasProperty(context, o, key);
+          let fromPresent: Boolean = HasProperty_Inline(context, o, key);
           if (fromPresent == True) {
             let fromValue: Object = GetProperty(context, o, key);
             CreateDataProperty(context, new_array, key, fromValue);
           }
         } else if (key >= (actualStart + actualDeleteCount)) {
-          let fromPresent: Boolean = TorqueHasProperty(context, o, key);
+          let fromPresent: Boolean = HasProperty_Inline(context, o, key);
           if (fromPresent == True) {
             let fromValue: Object = GetProperty(context, o, key);
             let new_key: Number =
