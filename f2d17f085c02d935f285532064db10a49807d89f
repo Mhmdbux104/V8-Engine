@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a9cfbbcf_b3ada296",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-08T14:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2b58f13_b4ee2ace",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 25
+      },
+      "revId": "f2d17f085c02d935f285532064db10a49807d89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41f8e844_9f0b0070",
         "filename": "src/compiler/compilation-dependencies.h",
         "patchSetId": 8
@@ -151,6 +175,30 @@
       "writtenOn": "2018-08-08T08:42:40Z",
       "side": 1,
       "message": "We wanted to remove this argument.",
+      "range": {
+        "startLine": 71,
+        "startChar": 53,
+        "endLine": 71,
+        "endChar": 71
+      },
+      "revId": "f2d17f085c02d935f285532064db10a49807d89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9242f64_78280dc7",
+        "filename": "src/compiler/js-create-lowering.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-08T14:11:27Z",
+      "side": 1,
+      "message": "Right. Unfortunately, {initial_map} is not necessarily equal to {slack_tracking_result.initial_map()} because it might be an AsElementsKind version of {initial_map}.",
+      "parentUuid": "4d8cc147_06c4b1bc",
       "range": {
         "startLine": 71,
         "startChar": 53,
