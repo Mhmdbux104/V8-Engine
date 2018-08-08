@@ -13,6 +13,20 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+class SlackTrackingResult {
+ public:
+  SlackTrackingResult(MapRef initial_map, int instance_size)
+      : initial_map_(initial_map), instance_size_(instance_size) {}
+
+  int GetInObjectPropertyCount() const;
+  int instance_size() const { return instance_size_; }
+  MapRef initial_map() const { return initial_map_; }
+
+ private:
+  MapRef initial_map_;
+  int instance_size_;
+};
+
 // Collects and installs dependencies of the code that is being generated.
 class V8_EXPORT_PRIVATE CompilationDependencies : public ZoneObject {
  public:
@@ -58,6 +72,15 @@ class V8_EXPORT_PRIVATE CompilationDependencies : public ZoneObject {
 
   // Like DependOnElementsKind but also applies to all nested allocation sites.
   void DependOnElementsKinds(const AllocationSiteRef& site);
+
+  // Predict the final instance size for {function}'s initial map and record
+  // the assumption that this prediction is correct. In addition, register
+  // the initial map dependency. This method returns the {function}'s initial
+  // map and its minimum slack instance size count. After calling the method,
+  // the caller can assume that the function will have the returned initial
+  // map and its instance size will be the returned instance size.
+  SlackTrackingResult DependOnInitialMapInstanceSizePrediction(
+      const JSFunctionRef& function);
 
   // Exposed only for testing purposes.
   bool AreValid() const;
