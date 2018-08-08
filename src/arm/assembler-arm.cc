@@ -5158,7 +5158,7 @@ void Assembler::ConstantPoolAddEntry(int position, Double value) {
   for (size_t i = 0; i < pending_64_bit_constants_.size(); i++) {
     ConstantPoolEntry& current_entry = pending_64_bit_constants_[i];
     DCHECK(current_entry.sharing_ok());
-    if (entry.value() == current_entry.value()) {
+    if (entry.value64() == current_entry.value64()) {
       entry.set_merged_index(i);
       break;
     }
