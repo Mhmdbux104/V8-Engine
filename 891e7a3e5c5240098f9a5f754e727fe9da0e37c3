@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a3e92d3_dad10ef7",
+        "filename": "src/builtins/array-copywithin.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-08T13:05:17Z",
+      "side": 1,
+      "message": "Hmm.. Each of these Number operations contains at least one Smi check :( I guess it\u0027s okay for the baseline implementation.",
+      "revId": "891e7a3e5c5240098f9a5f754e727fe9da0e37c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73b515ca_dd91be55",
+        "filename": "src/builtins/array-copywithin.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-08T13:05:17Z",
+      "side": 1,
+      "message": "Wdyt about adding an implicit Boolean-\u003ebool conversion?",
+      "revId": "891e7a3e5c5240098f9a5f754e727fe9da0e37c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
