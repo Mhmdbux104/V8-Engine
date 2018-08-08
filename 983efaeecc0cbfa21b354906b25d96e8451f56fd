@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "701a0871_0d09a4d9",
+        "filename": "src/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2264,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-08-08T09:07:42Z",
+      "side": 1,
+      "message": "IMO this should be refactored so that we don\u0027t have the same code twice. It can be some kind of helper func that both this place \u0026 ProcessChunk call.",
+      "parentUuid": "738f12b8_1cc632bc",
+      "revId": "983efaeecc0cbfa21b354906b25d96e8451f56fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "13382516_8599f0a5",
         "filename": "src/d8.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2018-08-08T07:35:23Z",
       "side": 1,
       "message": "This delete was not here before but I think chars should always be deleted in the end of this function because all block consume it.",
+      "revId": "983efaeecc0cbfa21b354906b25d96e8451f56fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ecfb22d_4af7edd7",
+        "filename": "src/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2350,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-08-08T09:07:42Z",
+      "side": 1,
+      "message": "Makes sense to move the delete to the end in this CL.",
+      "parentUuid": "13382516_8599f0a5",
       "revId": "983efaeecc0cbfa21b354906b25d96e8451f56fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -65,6 +101,24 @@
       "side": 1,
       "message": "Especially because one could want the two byte conversion even if we have ascii file.",
       "parentUuid": "ac5b9fd6_1bae0581",
+      "revId": "983efaeecc0cbfa21b354906b25d96e8451f56fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cccb84b5_2d6c20f0",
+        "filename": "src/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2351,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-08-08T09:07:42Z",
+      "side": 1,
+      "message": "Maybe as a follow up but if you don\u0027t need it now, it\u0027s ok to not add it here.",
+      "parentUuid": "378ba0cd_1b8053c5",
       "revId": "983efaeecc0cbfa21b354906b25d96e8451f56fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
