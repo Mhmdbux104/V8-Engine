@@ -173,15 +173,7 @@ extern macro ToLength_Inline(Context, Object): Number;
 extern macro ToNumber_Inline(Context, Object): Number;
 extern macro ToString_Inline(Context, Object): String;
 extern macro GetProperty(Context, Object, Object): Object;
-
-// TODO(mvstanton): the HasProperty builtin takes the key as the first argument,
-// and the object as the second, reversing the usual order. Reverse this in the
-// builtin definition at some point.
-extern builtin HasProperty(Context, Object, JSReceiver): Boolean;
-macro TorqueHasProperty(
-    context: Context, receiver: JSReceiver, key: Object): Boolean {
-  return HasProperty(context, key, receiver);
-}
+extern macro HasProperty(Context, HeapObject, Object): Boolean;
 
 extern macro ThrowRangeError(Context, constexpr MessageTemplate): never;
 extern macro ThrowTypeError(Context, constexpr MessageTemplate): never;

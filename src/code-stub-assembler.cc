@@ -11216,10 +11216,9 @@ void CodeStubAssembler::BranchIfSameValue(Node* lhs, Node* rhs, Label* if_true,
   }
 }
 
-TNode<Oddball> CodeStubAssembler::HasProperty(SloppyTNode<HeapObject> object,
-                                              SloppyTNode<Object> key,
-                                              SloppyTNode<Context> context,
-                                              HasPropertyLookupMode mode) {
+TNode<Oddball> CodeStubAssembler::HasProperty_Inline(
+    SloppyTNode<Context> context, SloppyTNode<HeapObject> object,
+    SloppyTNode<Object> key, HasPropertyLookupMode mode) {
   Label call_runtime(this, Label::kDeferred), return_true(this),
       return_false(this), end(this), if_proxy(this, Label::kDeferred);
 

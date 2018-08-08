@@ -2619,10 +2619,15 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
 
   enum HasPropertyLookupMode { kHasProperty, kForInHasProperty };
 
-  TNode<Oddball> HasProperty(SloppyTNode<HeapObject> object,
-                             SloppyTNode<Object> key,
-                             SloppyTNode<Context> context,
-                             HasPropertyLookupMode mode);
+  TNode<Oddball> HasProperty_Inline(SloppyTNode<Context> context,
+                                    SloppyTNode<HeapObject> object,
+                                    SloppyTNode<Object> key,
+                                    HasPropertyLookupMode mode);
+
+  TNode<Oddball> HasProperty(TNode<Context> context, TNode<HeapObject> object,
+                             TNode<Object> key) {
+    return CAST(CallBuiltin(Builtins::kHasProperty, context, key, object));
+  }
 
   Node* Typeof(Node* value);
 
