@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5874c40e_a278a007",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4082,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-08-08T17:52:28Z",
+      "side": 1,
+      "message": "nice solution!",
+      "range": {
+        "startLine": 4082,
+        "startChar": 39,
+        "endLine": 4082,
+        "endChar": 0
+      },
+      "revId": "0e06b84f73be5502f6d57e64629ddf0ac3ca2c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
