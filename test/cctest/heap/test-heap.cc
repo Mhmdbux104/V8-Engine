@@ -5673,7 +5673,8 @@ TEST(Regress618958) {
          !heap->incremental_marking()->IsStopped()));
 }
 
-TEST(YoungGenerationLargeObjectAllocation) {
+TEST(YoungGenerationLargeObjectAllocationAndSurviving) {
+  if (FLAG_minor_mc) return;  // TODO(hpayer): implement minor mc support
   FLAG_young_generation_large_objects = true;
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());
@@ -5689,6 +5690,46 @@ TEST(YoungGenerationLargeObjectAllocation) {
   chunk = MemoryChunk::FromAddress(array_small->address());
   CHECK(chunk->owner()->identity() == NEW_LO_SPACE);
   CHECK(chunk->IsFlagSet(MemoryChunk::IN_TO_SPACE));
+
+  CcTest::CollectGarbage(NEW_SPACE);
+  CHECK(chunk->owner()->identity() == LO_SPACE);
+  CHECK(!chunk->IsFlagSet(MemoryChunk::IN_FROM_SPACE));
+  CHECK(!chunk->IsFlagSet(MemoryChunk::IN_TO_SPACE));
+  CHECK_EQ(heap->new_lo_space()->Size(), 0);
+  CHECK_EQ(heap->new_lo_space()->PageCount(), 0);
+  CHECK(heap->new_lo_space()->IsEmpty());
+}
+
+TEST(YoungGenerationLargeObjectAllocationAndDying) {
+  if (FLAG_minor_mc) return;  // TODO(hpayer): implement minor mc support
+  FLAG_young_generation_large_objects = true;
+
+  CcTest::InitializeVM();
+  Heap* heap = CcTest::heap();
+  Isolate* isolate = heap->isolate();
+
+  size_t lo_space_size = heap->lo_space()->Size();
+  int lo_space_page_count = heap->lo_space()->PageCount();
+  bool lo_space_empty = heap->lo_space()->IsEmpty();
+  size_t new_lo_space_size = heap->new_lo_space()->Size();
+  int new_lo_space_page_count = heap->new_lo_space()->PageCount();
+  bool new_lo_space_empty = heap->new_lo_space()->IsEmpty();
+
+  {
+    v8::HandleScope scope(CcTest::isolate());
+    Handle<FixedArray> array_small = isolate->factory()->NewFixedArray(20000);
+    MemoryChunk* chunk = MemoryChunk::FromAddress(array_small->address());
+    CHECK(chunk->owner()->identity() == NEW_LO_SPACE);
+    CHECK(chunk->IsFlagSet(MemoryChunk::IN_TO_SPACE));
+  }
+
+  CcTest::CollectGarbage(NEW_SPACE);
+  CHECK_EQ(heap->lo_space()->Size(), lo_space_size);
+  CHECK_EQ(heap->lo_space()->PageCount(), lo_space_page_count);
+  CHECK_EQ(heap->lo_space()->IsEmpty(), lo_space_empty);
+  CHECK_EQ(heap->new_lo_space()->Size(), new_lo_space_size);
+  CHECK_EQ(heap->new_lo_space()->PageCount(), new_lo_space_page_count);
+  CHECK_EQ(heap->new_lo_space()->IsEmpty(), new_lo_space_empty);
 }
 
 TEST(UncommitUnusedLargeObjectMemory) {
