@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bad7cf2e_664e09f5",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-08-08T17:53:56Z",
+      "side": 1,
+      "message": "nit: note that if you want to compile for iOS, you\u0027d need to run depot_tools/mac_toolchain natively with \u0027-kind ios\u0027 option. This script only installs the necessary bits for Mac desktop compilation.\nIf you don\u0027t compile for iOS, this should be sufficient.",
+      "range": {
+        "startLine": 341,
+        "startChar": 18,
+        "endLine": 341,
+        "endChar": 30
+      },
+      "revId": "d9ee5b1683f58bcd004eb01e921bf97107826de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
