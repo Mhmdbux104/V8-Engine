@@ -642,6 +642,31 @@
 }],  # 'system == windows'
 
 ##############################################################################
+['system == android', {
+  # Tests consistently failing on Android.
+  # Precision:
+  'es6/math-log2-log10': [SKIP],
+  # Timezone issues:
+  'icu-date-lord-howe': [SKIP],
+  'icu-date-to-string': [SKIP],
+  'regress/regress-6288': [SKIP],
+  'tzoffset-seoul': [SKIP],
+  'tzoffset-seoul-noi18n': [SKIP],
+  'tzoffset-transition-apia': [SKIP],
+  'tzoffset-transition-lord-howe': [SKIP],
+  'tzoffset-transition-moscow': [SKIP],
+  'tzoffset-transition-new-york': [SKIP],
+  'tzoffset-transition-new-york-noi18n': [SKIP],
+  # OOM:
+  'regress/regress-599414-array-concat-fast-path': [SKIP],
+  'regress/regress-748069': [SKIP],
+  'regress/regress-752764': [SKIP],
+  'regress/regress-779407': [SKIP],
+  # Issue with module import:
+  'regress/regress-797581': [SKIP],
+}],  # 'system == android'
+
+##############################################################################
 ['system == macos', {
   # BUG(v8:5333)
   'big-object-literal': [SKIP],
