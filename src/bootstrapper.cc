@@ -1738,6 +1738,8 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                           1, false);
     SimpleInstallFunction(isolate_, proto, "slice",
                           Builtins::kArrayPrototypeSlice, 2, false);
+    SimpleInstallFunction(isolate_, proto, "sort",
+                          Builtins::kArrayPrototypeSort, 1, false);
     SimpleInstallFunction(isolate_, proto, "splice", Builtins::kArraySplice, 2,
                           false);
     SimpleInstallFunction(isolate_, proto, "includes", Builtins::kArrayIncludes,
