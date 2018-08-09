@@ -1643,7 +1643,7 @@ module array {
 
     SetPendingRunsSize(sortState, 0);
     let pending_runs: FixedArray =
-        AllocateFixedArray(PACKED_ELEMENTS, convert<intptr>(kMaxMergePending));
+        FixedArrayAllocate(convert<intptr>(kMaxMergePending));
     FillFixedArrayWithSmiZero(pending_runs, kMaxMergePending);
     sortState[kPendingRunsIdx] = pending_runs;
   }
@@ -1754,8 +1754,7 @@ module array {
     const obj: JSReceiver = ToObject(context, receiver);
     let map: Map = obj.map;
 
-    const sort_state: FixedArray =
-        AllocateFixedArray(PACKED_ELEMENTS, kSortStateSize);
+    const sort_state: FixedArray = FixedArrayAllocate(kSortStateSize);
     FillFixedArrayWithSmiZero(sort_state, SmiTag(kSortStateSize));
 
     sort_state[kReceiverIdx] = obj;
