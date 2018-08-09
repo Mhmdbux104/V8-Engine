@@ -69,6 +69,24 @@
       "revId": "0ae5c2631a2117cbf91374559e86eebb3c01198b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e86bb06_6c2198f2",
+        "filename": "test/unittests/api/interceptor-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1111977
+      },
+      "writtenOn": "2018-08-09T07:54:44Z",
+      "side": 1,
+      "message": "I mean a property descriptors that have \u0027get\u0027 and \u0027set\u0027 properties (a data descriptor has configurable/enumerable/value/writable, an access descriptor has configurable/enumerable/get/set instead, and is why the existing API is insufficient).",
+      "parentUuid": "9ec2c377_66f44f33",
+      "revId": "0ae5c2631a2117cbf91374559e86eebb3c01198b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
