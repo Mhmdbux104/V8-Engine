@@ -114,6 +114,21 @@ constexpr auto fold(Func func, Ts&&... more) ->
                                                 std::forward<Ts>(more)...);
 }
 
+namespace detail {
+struct AddFunctor {
+  template <typename Lhs, typename Rhs>
+  auto operator()(Lhs&& lhs, Rhs&& rhs)
+      -> decltype(std::forward<Lhs>(lhs) + std::forward<Rhs>(rhs)) {
+    return std::forward<Lhs>(lhs) + std::forward<Rhs>(rhs);
+  }
+};
+}  // namespace detail
+
+template <typename... Ts>
+constexpr auto sum(Ts&&... ts) {
+  return fold(detail::AddFunctor{}, std::forward<Ts>(ts)...);
+}
+
 // {is_same<Ts...>::value} is true if all Ts are the same, false otherwise.
 template <typename... Ts>
 struct is_same : public std::false_type {};
@@ -123,6 +138,13 @@ template <typename T>
 struct is_same<T> : public std::true_type {};
 template <typename T, typename... Ts>
 struct is_same<T, T, Ts...> : public is_same<T, Ts...> {};
+
+template <bool... preds>
+struct all_of : public std::false_type {};
+template <>
+struct all_of<> : public std::true_type {};
+template <bool... more_preds>
+struct all_of<true, more_preds...> : public all_of<more_preds...> {};
 
 }  // namespace base
 }  // namespace v8

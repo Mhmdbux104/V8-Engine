@@ -14,6 +14,7 @@
 #include "src/arm64/instructions-arm64.h"
 #include "src/assembler.h"
 #include "src/base/optional.h"
+#include "src/base/template-utils.h"
 #include "src/globals.h"
 #include "src/utils.h"
 
@@ -467,16 +468,20 @@ ALIAS_REGISTER(VRegister, fp_scratch2, d31);
 
 #undef ALIAS_REGISTER
 
-// AreAliased returns true if any of the named registers overlap. Arguments set
-// to NoReg are ignored. The system stack pointer may be specified.
-bool AreAliased(const CPURegister& reg1,
-                const CPURegister& reg2,
-                const CPURegister& reg3 = NoReg,
-                const CPURegister& reg4 = NoReg,
-                const CPURegister& reg5 = NoReg,
-                const CPURegister& reg6 = NoReg,
-                const CPURegister& reg7 = NoReg,
-                const CPURegister& reg8 = NoReg);
+// AreAliased returns true if any of the named registers overlap. Call it with
+// CPURegisters that either all hold Registers or all VRegisters.
+template <typename... RegTypes,
+          // All arguments must be assignable to CPURegister.
+          typename = typename std::enable_if<base::all_of<std::is_assignable<
+              CPURegister, RegTypes>::value...>::value>::type>
+inline bool AreAliased(RegTypes... regs) {
+  RegList reg_list =
+      CombineRegLists((regs.IsRegister() ? regs.Reg().bit() : 0)...);
+  RegList vreg_list =
+      CombineRegLists((regs.IsVRegister() ? regs.VReg().bit() : 0)...);
+  int num_valid_regs = base::sum((regs.IsValid() ? 1 : 0)...);
+  return NumRegs(reg_list) + NumRegs(vreg_list) < num_valid_regs;
+}
 
 // AreSameSizeAndType returns true if all of the specified registers have the
 // same size, and are of the same type. The system stack pointer may be
