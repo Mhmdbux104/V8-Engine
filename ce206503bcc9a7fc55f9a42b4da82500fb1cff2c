@@ -34,6 +34,24 @@
       "revId": "ce206503bcc9a7fc55f9a42b4da82500fb1cff2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a0df046_7bd45cef",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-09T08:44:07Z",
+      "side": 1,
+      "message": "Fix just landed in https://chromium-review.googlesource.com/c/v8/v8/+/1168488",
+      "parentUuid": "ff7a3b75_0294fbbd",
+      "revId": "ce206503bcc9a7fc55f9a42b4da82500fb1cff2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
