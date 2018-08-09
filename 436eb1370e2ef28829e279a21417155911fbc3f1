@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5a83088_e91f6314",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-09T13:35:02Z",
+      "side": 1,
+      "message": "Suggestion for later: we could replace some of these slow-path inlined HasProperties with an _Inline version.",
+      "revId": "436eb1370e2ef28829e279a21417155911fbc3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
