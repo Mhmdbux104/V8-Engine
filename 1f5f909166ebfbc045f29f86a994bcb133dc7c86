@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "28d3eaa5_4aed97a5",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-09T14:22:17Z",
+      "side": 1,
+      "message": "Can we resolve the race by CAS setting the forwarding pointer to itself as discussed offline?\nOnly one thread will win it and can then promote the object.\n\nThe finalization would then fixup the pointer.",
+      "parentUuid": "4a15f6eb_35129b58",
+      "range": {
+        "startLine": 128,
+        "startChar": 5,
+        "endLine": 128,
+        "endChar": 37
+      },
+      "revId": "1f5f909166ebfbc045f29f86a994bcb133dc7c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1866668e_9a9ae187",
         "filename": "src/heap/scavenger-inl.h",
         "patchSetId": 2
