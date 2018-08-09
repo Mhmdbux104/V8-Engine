@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a91213a7_e6c013c3",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3571,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-08-09T12:01:11Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be key-\u003eIsHeapNumber() || number-\u003eIsHeapNumber() since we don\u0027t canonicalize? Perhaps we could canonicalize upon insertion at least...",
+      "revId": "72bb5e12fbf8d8658d5ddff689c07ee6dbbd3cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "788c54d2_672c9062",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3595,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-08-09T12:01:11Z",
+      "side": 1,
+      "message": "We should probably try to canonicalize here and call to the smi version if the underlying double is convertible to a smi.",
+      "revId": "72bb5e12fbf8d8658d5ddff689c07ee6dbbd3cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
