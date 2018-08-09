@@ -22,6 +22,30 @@
       "revId": "5323a4a53d81c579efb057883ac9dc486d203684",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5caa577_c6909a8a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-09T11:44:58Z",
+      "side": 1,
+      "message": "Done. FYI, Simon has a follow-up CL waiting which will remove TorqueHasProperty and the comment: https://chromium-review.googlesource.com/c/v8/v8/+/1166831/4/src/builtins/base.tq.",
+      "parentUuid": "6168fda4_c5bf0972",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 36
+      },
+      "revId": "5323a4a53d81c579efb057883ac9dc486d203684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
