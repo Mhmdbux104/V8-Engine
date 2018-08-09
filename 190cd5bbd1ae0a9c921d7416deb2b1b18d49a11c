@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8770acd3_0facff71",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2459,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-09T11:16:57Z",
+      "side": 1,
+      "message": "This isn\u0027t right, the lhs is in the register and the rhs is in the accumulator according to the bytecode-generator. Can you rename these to be specific to \"in\" (i.e., property, object) to make this clearer.",
+      "range": {
+        "startLine": 2458,
+        "startChar": 15,
+        "endLine": 2459,
+        "endChar": 15
+      },
+      "revId": "190cd5bbd1ae0a9c921d7416deb2b1b18d49a11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32ae1aea_fb329d72",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2466,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-09T11:16:57Z",
+      "side": 1,
+      "message": "This is the only caller to BuildTestingOp - can you just inline the function here please.",
+      "range": {
+        "startLine": 2466,
+        "startChar": 2,
+        "endLine": 2466,
+        "endChar": 16
+      },
+      "revId": "190cd5bbd1ae0a9c921d7416deb2b1b18d49a11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
