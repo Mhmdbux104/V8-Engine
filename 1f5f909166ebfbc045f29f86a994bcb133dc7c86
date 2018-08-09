@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "d32d387a_b077a3eb",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3559,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-09T14:24:29Z",
+      "side": 1,
+      "message": "Should we add todo so that we don\u0027t forget to enforce the limit before shipping?\nOtherwise, a mutator allocating many large objects can make the heap arbitrarily large.",
+      "parentUuid": "c62c2e94_336401d9",
+      "range": {
+        "startLine": 3559,
+        "startChar": 23,
+        "endLine": 3559,
+        "endChar": 30
+      },
+      "revId": "1f5f909166ebfbc045f29f86a994bcb133dc7c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9b9761f6_03974856",
         "filename": "src/heap/spaces.h",
         "patchSetId": 2
