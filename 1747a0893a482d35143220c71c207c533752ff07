@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e85b8a01_c4f7f89a",
+        "filename": "src/builtins/array-shift.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-09T14:18:35Z",
+      "side": 1,
+      "message": "ToObject seems like a candidate for an inline version that handles the common case when receiver is already a JSReceiver.",
+      "revId": "1747a0893a482d35143220c71c207c533752ff07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21148145_b5179964",
+        "filename": "src/builtins/array-shift.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-09T14:18:35Z",
+      "side": 1,
+      "message": "Steps 1-3 are already handled in the CSA helper. Non-fast-JSArray receivers will bail to runtime. And we also check for 0-length arrays there. I think there\u0027s a minor spec violation in that we might call Get(length) twice in case we go into runtime.\n\nWdyt about keeping it simple and removing all these initial things before calling the CSA helper?",
+      "revId": "1747a0893a482d35143220c71c207c533752ff07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2464357_a2537261",
+        "filename": "src/builtins/array-shift.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-09T14:18:35Z",
+      "side": 1,
+      "message": "Fast",
+      "revId": "1747a0893a482d35143220c71c207c533752ff07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
