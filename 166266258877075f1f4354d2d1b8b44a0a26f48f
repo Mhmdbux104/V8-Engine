@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f3c2374_9f2284ae",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-09T13:20:25Z",
+      "side": 1,
+      "message": "This is another bug discovered while debugging this fix.",
+      "range": {
+        "startLine": 206,
+        "startChar": 24,
+        "endLine": 206,
+        "endChar": 35
+      },
+      "revId": "166266258877075f1f4354d2d1b8b44a0a26f48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
