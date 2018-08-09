@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f90731b7_c13f977b",
+        "filename": "src/turbo-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-09T08:05:41Z",
+      "side": 1,
+      "message": "suggestion: s/Registers/RegTypes/",
+      "range": {
+        "startLine": 121,
+        "startChar": 34,
+        "endLine": 121,
+        "endChar": 43
+      },
+      "revId": "1d420df5138ba561bf3f1fbe73a53c988280b09a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
