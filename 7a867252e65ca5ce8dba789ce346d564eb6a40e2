@@ -22,6 +22,30 @@
       "revId": "7a867252e65ca5ce8dba789ce346d564eb6a40e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c89cc22_7448baeb",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1235369
+      },
+      "writtenOn": "2018-08-09T08:47:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c20757a1_129c4e03",
+      "range": {
+        "startLine": 776,
+        "startChar": 14,
+        "endLine": 776,
+        "endChar": 36
+      },
+      "revId": "7a867252e65ca5ce8dba789ce346d564eb6a40e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
