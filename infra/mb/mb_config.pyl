@@ -74,6 +74,7 @@
       'V8 Linux64 - internal snapshot': 'release_x64_internal',
       'V8 Linux64 - debug - header includes': 'debug_x64_header_includes',
       'V8 Linux64 - verify csa': 'release_x64_verify_csa',
+      'V8 Linux64 - getting started': 'release_x64_getting_started',
       # Jumbo.
       'V8 Linux64 Jumbo': 'release_x64_jumbo',
       'V8 Linux64 Jumbo - debug': 'debug_x64_jumbo',
@@ -101,9 +102,10 @@
       # Misc.
       'V8 Linux gcc 4.8': 'release_x86_gcc',
       'V8 Linux64 gcc 4.8 - debug': 'debug_x64_gcc',
-      # FYI.
+      # Fuchsia.
       'V8 Fuchsia': 'release_x64_fuchsia',
       'V8 Fuchsia - debug': 'debug_x64_fuchsia',
+      # FYI.
       'V8 Linux64 - cfi': 'release_x64_cfi',
       'V8 Linux64 UBSan': 'release_x64_ubsan',
       'V8 Linux64 UBSanVptr': 'release_x64_ubsan_vptr',
@@ -454,6 +456,8 @@
       'release_trybot', 'x64', 'fuchsia'],
     'release_x64_gcc_coverage': [
       'release_bot', 'x64', 'coverage', 'gcc', 'no_custom_libcxx', 'no_sysroot'],
+    'release_x64_getting_started': [
+      'static', 'static_lib', 'no_custom_libcxx', 'no_custom_libcxx_for_host'],
     'release_x64_internal': [
       'release_bot', 'x64', 'v8_snapshot_internal'],
     'release_x64_jumbo': [
@@ -709,6 +713,10 @@
       'gn_args': 'use_custom_libcxx=false',
     },
 
+    'no_custom_libcxx_for_host': {
+      'gn_args': 'use_custom_libcxx_for_host=false',
+    },
+
     'no_sysroot': {
       'gn_args': 'use_sysroot=false',
     },
@@ -764,6 +772,10 @@
 
     'static': {
       'gn_args': 'is_component_build=false',
+    },
+
+    'static_lib': {
+      'gn_args': 'v8_static_library=true',
     },
 
     # TODO(machenbach): Remove the symbolized config after the bots are gone.
