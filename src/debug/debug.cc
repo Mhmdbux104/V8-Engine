@@ -366,16 +366,28 @@ char* Debug::RestoreDebug(char* storage) {
   MemCopy(reinterpret_cast<char*>(&thread_local_), storage,
           ArchiveSpacePerThread());
 
-  // Enter the debugger.
-  DebugScope debug_scope(this);
+  auto restore = [this]() {
+    // Clear any one-shot breakpoints that may have been set by the other
+    // thread, and reapply breakpoints for this thread.
+    HandleScope scope(isolate_);
+    ClearOneShot();
 
-  // Clear any one-shot breakpoints that may have been set by the other
-  // thread, and reapply breakpoints for this thread.
-  ClearOneShot();
+    if (thread_local_.last_step_action_ != StepNone) {
+      // Reset the previous step action for this thread.
+      PrepareStep(thread_local_.last_step_action_);
+    }
+  };
 
-  if (thread_local_.last_step_action_ != StepNone) {
-    // Reset the previous step action for this thread.
-    PrepareStep(thread_local_.last_step_action_);
+  if (in_debug_scope()) {
+    // If this thread was in a DebugScope when we archived it, we do not
+    // need to enter a new DebugScope. Note that in_debug_scope() returns
+    // true when thread_local_.current_debug_scope_ is non-null.
+    restore();
+  } else {
+    // If this thread was not in a DebugScope before, we need to enter a
+    // new DebugScope now.
+    DebugScope debug_scope(this);
+    restore();
   }
 
   return storage + ArchiveSpacePerThread();
