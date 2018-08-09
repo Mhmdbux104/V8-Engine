@@ -22,6 +22,30 @@
       "revId": "22cdc76b458f4b9fe778cedd1b8c3bea5e1a80c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78e1ce1a_b694b5ac",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4087,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-09T10:50:02Z",
+      "side": 1,
+      "message": "Right, in my initial experiments I thought this was needed, but as it turns out that\u0027s not the case. I reverted this change and flipped args in the bytecode handler and in bytecode-graph-builder instead.",
+      "parentUuid": "de7eba09_331f6b52",
+      "range": {
+        "startLine": 4085,
+        "startChar": 4,
+        "endLine": 4087,
+        "endChar": 49
+      },
+      "revId": "22cdc76b458f4b9fe778cedd1b8c3bea5e1a80c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
