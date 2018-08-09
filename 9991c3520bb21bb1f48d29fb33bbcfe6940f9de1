@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e63dd8bc_6996cb04",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-09T09:09:58Z",
+      "side": 1,
+      "message": "I don\u0027t have any immediate plans to change that. I do however suspect that at some point we will hit modules in the wild that are large enough so that the hard 128MiB limit for {kMaxWasmCodeMemory} on ARM64 might become an issue. But nothing concrete yet, I\u0027ll keep you posted if that changes.",
+      "parentUuid": "e5c6a2fb_dd474f4f",
+      "revId": "9991c3520bb21bb1f48d29fb33bbcfe6940f9de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e4d6cd9_b3d4291e",
         "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a897a1b6_4ec9faac",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-09T09:09:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e4d6cd9_b3d4291e",
+      "revId": "9991c3520bb21bb1f48d29fb33bbcfe6940f9de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aaa8a89e_8f457631",
         "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "9991c3520bb21bb1f48d29fb33bbcfe6940f9de1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5b83a2a_9d918308",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-09T09:09:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaa8a89e_8f457631",
+      "revId": "9991c3520bb21bb1f48d29fb33bbcfe6940f9de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
