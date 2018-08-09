@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8edd179f_6c7abfe0",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-08-09T12:53:32Z",
+      "side": 1,
+      "message": "IMHO this can be done a little simpler\n\n  r\u0027.*(%s/[^\\\u0027\"]+).*\u0027 % re.escape(BASE_DIR)\n\nIt works due to greediness of the [^\\\u0027\"]+ expression. It will try to consume as many characters as possible.",
+      "range": {
+        "startLine": 219,
+        "startChar": 30,
+        "endLine": 219,
+        "endChar": 56
+      },
+      "revId": "5c5e960f846d6e2cc13adead0ffd38a69558e457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b3468c1_c2996da4",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-08-09T12:53:32Z",
+      "side": 1,
+      "message": "Bring expression here, compiling for each time takes negligible time on modern computers... but readability is more important. At this point it\u0027s hard to tell what \\1 and \\2 stand for:\n\n  re.sub(r\u0027.*(%s/[^\\\u0027\"]*)(?:\\\u0027|\")?\u0027 % re.escape(BASE_DIR), r\u0027\\1\\2\u0027, arg)",
+      "range": {
+        "startLine": 225,
+        "startChar": 22,
+        "endLine": 225,
+        "endChar": 58
+      },
+      "revId": "5c5e960f846d6e2cc13adead0ffd38a69558e457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
