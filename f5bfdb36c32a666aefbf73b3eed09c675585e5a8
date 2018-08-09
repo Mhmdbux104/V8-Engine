@@ -16,6 +16,24 @@
       "revId": "f5bfdb36c32a666aefbf73b3eed09c675585e5a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a1af60f_5b027303",
+        "filename": "src/wasm/wasm-features.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-09T10:55:00Z",
+      "side": 1,
+      "message": "This is what I did originally, and it is way, way, worse IMO.",
+      "parentUuid": "3b8eb2e7_07bb374d",
+      "revId": "f5bfdb36c32a666aefbf73b3eed09c675585e5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
