@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "40e5ec1e_40093ce9",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-09T07:35:38Z",
+      "side": 1,
+      "message": "This can be called by multiple scavenging tasks in parallel but doesn\u0027t seems to be thread safe.",
+      "range": {
+        "startLine": 128,
+        "startChar": 5,
+        "endLine": 128,
+        "endChar": 37
+      },
+      "revId": "1f5f909166ebfbc045f29f86a994bcb133dc7c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1866668e_9a9ae187",
         "filename": "src/heap/scavenger-inl.h",
         "patchSetId": 2
@@ -41,6 +64,29 @@
         "startChar": 6,
         "endLine": 3543,
         "endChar": 27
+      },
+      "revId": "1f5f909166ebfbc045f29f86a994bcb133dc7c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d2ab631_b96bd0cd",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3559,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-09T07:35:38Z",
+      "side": 1,
+      "message": "This should set the old generation flags (\"pointers from here are interesting\") and check for max heap size.",
+      "range": {
+        "startLine": 3559,
+        "startChar": 23,
+        "endLine": 3559,
+        "endChar": 30
       },
       "revId": "1f5f909166ebfbc045f29f86a994bcb133dc7c86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
