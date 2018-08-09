@@ -2455,9 +2455,9 @@ void BytecodeGraphBuilder::VisitTestReferenceEqual() {
 
 void BytecodeGraphBuilder::BuildTestingOp(const Operator* op) {
   PrepareEagerCheckpoint();
-  Node* left =
+  Node* left = environment()->LookupAccumulator();
+  Node* right =
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
-  Node* right = environment()->LookupAccumulator();
   Node* node = NewNode(op, left, right);
   environment()->BindAccumulator(node, Environment::kAttachFrameState);
 }
