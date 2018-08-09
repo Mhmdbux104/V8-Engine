@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d4219f4_ce9f25cf",
+        "filename": "src/log-utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-09T11:21:25Z",
+      "side": 1,
+      "message": "This should be the first statement if we have raw HeapObject pointers alive.",
+      "revId": "e6cffa8d78a1610c419317e6ed4ca3fa8aaa9b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2420b31_19635570",
+        "filename": "src/log-utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-09T11:21:25Z",
+      "side": 1,
+      "message": "if we drop the \"Escape\" prefix we can rename this to AppendRawCharacter or so.",
+      "revId": "e6cffa8d78a1610c419317e6ed4ca3fa8aaa9b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f18cf5c6_a5ba5f37",
+        "filename": "src/log-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-09T11:21:25Z",
+      "side": 1,
+      "message": "I\u0027d prefer no Escape* prefixes here since escaping the input string should be the default mode of operation.",
+      "revId": "e6cffa8d78a1610c419317e6ed4ca3fa8aaa9b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76b13510_0b056c75",
+        "filename": "src/log.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-09T11:21:25Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "e6cffa8d78a1610c419317e6ed4ca3fa8aaa9b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
