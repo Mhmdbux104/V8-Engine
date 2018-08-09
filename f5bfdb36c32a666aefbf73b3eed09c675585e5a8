@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b8eb2e7_07bb374d",
+        "filename": "src/wasm/wasm-features.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-09T10:52:32Z",
+      "side": 1,
+      "message": "Nit: Could you define these macros lazily, just before they are used? It seems to me that most of them are used exactly once. It would make the code easier to read if the macro is defined just above the use.",
+      "revId": "f5bfdb36c32a666aefbf73b3eed09c675585e5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
