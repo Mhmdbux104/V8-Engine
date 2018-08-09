@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc3a2392_f4132bbc",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 31
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-08-09T12:17:43Z",
+      "side": 1,
+      "message": "If adb doesn\u0027t support multi-processed file pushing, why does it matter that throughput wouldn\u0027t be good with it? IMHO this sentence is more confusing than helpful.",
+      "range": {
+        "startLine": 481,
+        "startChar": 62,
+        "endLine": 482,
+        "endChar": 72
+      },
+      "revId": "2a24b7676b4b8343449d333bbf7d0ed7072630a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3acab5b_d4902b2b",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 31
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-08-09T12:17:43Z",
+      "side": 1,
+      "message": "Please move this logic to a separate function to keep constructor clean. OTH, maybe not needed if you choose to use regexp approach I suggested below and the code becomes much shorter.",
+      "revId": "2a24b7676b4b8343449d333bbf7d0ed7072630a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16d55f3c_3f129082",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 31
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-08-09T12:17:43Z",
+      "side": 1,
+      "message": "Maybe you can try using a single regexp instead of complex logic below, i.e. something along the lines of\n\n  re.sub(r\u0027(.*)%s/(.*)\u0027 % re.escape(BASE_DIR), r\u0027\\1\\2\u0027, arg)",
+      "revId": "2a24b7676b4b8343449d333bbf7d0ed7072630a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2de7e8aa_04be41fa",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 31
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-08-09T12:17:43Z",
+      "side": 1,
+      "message": "This has confused me a bit. I thought at first that you are removing BASE_DIR prefix, but what you try to do here is remove the rest of the arg before that path that you have found. Please provide some examples as a trailing comment on each line to make it easier to see what kind of transformation you do here.",
+      "range": {
+        "startLine": 221,
+        "startChar": 8,
+        "endLine": 221,
+        "endChar": 16
+      },
+      "revId": "2a24b7676b4b8343449d333bbf7d0ed7072630a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f92735d_2c91b8da",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 31
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-08-09T12:17:43Z",
+      "side": 1,
+      "message": "use index from above or remove previous line",
+      "range": {
+        "startLine": 221,
+        "startChar": 23,
+        "endLine": 221,
+        "endChar": 42
+      },
+      "revId": "2a24b7676b4b8343449d333bbf7d0ed7072630a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24d3d410_f495459d",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 31
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-08-09T12:17:43Z",
+      "side": 1,
+      "message": "Although this just trims trailing \u0027 or \", it is hard to read. IMHO it\u0027s best to add an example of an arg to make it is easier to read this code.\n\nThis also keeps the trailing quote in abs_path since you never assign it back. It still works because os.path functions below consider that quote as part of the path, and final replacement looks like this:\n\n  /foo/bar/baz\" -\u003e bar/baz\"\n\nbut it does\u0027t look like this was intentional.",
+      "range": {
+        "startLine": 222,
+        "startChar": 34,
+        "endLine": 222,
+        "endChar": 56
+      },
+      "revId": "2a24b7676b4b8343449d333bbf7d0ed7072630a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22989310_4a80ab77",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 31
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-08-09T12:17:43Z",
+      "side": 1,
+      "message": "nit: single quotes for consistency",
+      "range": {
+        "startLine": 241,
+        "startChar": 53,
+        "endLine": 241,
+        "endChar": 58
+      },
+      "revId": "2a24b7676b4b8343449d333bbf7d0ed7072630a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
