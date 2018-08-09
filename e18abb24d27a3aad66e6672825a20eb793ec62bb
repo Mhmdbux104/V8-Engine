@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9c1712e_1ba3aec6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2456,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-09T08:07:00Z",
+      "side": 1,
+      "message": "restructure:\n  \n  if (is_empty) {\n    if (ShouldOptmizeAsOneShot()) {\n      ...EmptyBoilerplateDescription...\n    } else {\n      ...AddLiteralSlot()...\n    }\n  } else {\n    ... AllocateDeferredConstantPoolEntry...\n  }",
+      "revId": "e18abb24d27a3aad66e6672825a20eb793ec62bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0b7d258_8b40bb59",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2466,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-09T08:07:00Z",
+      "side": 1,
+      "message": "we could also go with Smi::kZero as marker (and us the empty description in the runtime only) so we don\u0027t have to increase the constant pool size (though that\u0027s only one entry...).\n\nLet\u0027s see what the interpretre folks think :)",
+      "revId": "e18abb24d27a3aad66e6672825a20eb793ec62bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
