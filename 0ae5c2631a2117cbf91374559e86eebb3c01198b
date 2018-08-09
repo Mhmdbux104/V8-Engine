@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3b4906d6_906a6895",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-09T09:03:02Z",
+      "side": 1,
+      "message": "postponing this fix (see https://crbug.com/872628)",
+      "parentUuid": "eb49b33c_1c252c7d",
+      "revId": "0ae5c2631a2117cbf91374559e86eebb3c01198b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f1dcc13_f90b6c3d",
         "filename": "test/unittests/api/interceptor-unittest.cc",
         "patchSetId": 5
@@ -84,6 +102,23 @@
       "side": 1,
       "message": "I mean a property descriptors that have \u0027get\u0027 and \u0027set\u0027 properties (a data descriptor has configurable/enumerable/value/writable, an access descriptor has configurable/enumerable/get/set instead, and is why the existing API is insufficient).",
       "parentUuid": "9ec2c377_66f44f33",
+      "revId": "0ae5c2631a2117cbf91374559e86eebb3c01198b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfb833c8_e4f8513d",
+        "filename": "test/unittests/api/interceptor-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-09T09:03:02Z",
+      "side": 1,
+      "message": "skipping this one for now.",
       "revId": "0ae5c2631a2117cbf91374559e86eebb3c01198b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
