@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "464c5915_e7e4283d",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-08-09T13:29:29Z",
+      "side": 1,
+      "message": "Since the builtin argument has changed, the builtin is used here now.",
+      "parentUuid": "bc4b3aa8_c2f143a9",
+      "revId": "1591783da34e69b159e7fe03dbbd756aa655b8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6850acdd_f4a082ef",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 1
