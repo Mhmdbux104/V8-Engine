@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de7eba09_331f6b52",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4087,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-09T09:47:25Z",
+      "side": 1,
+      "message": "Why are we swapping this around, it is less efficient that the alternative (although the register optimizer seems to avoid the overhead in most cases), but either way the order of the bytecode handler operands doesn\u0027t need to correspond to the order of the builtin arguments (and doesn\u0027t in many cases for similar effient bytecode reasons).",
+      "range": {
+        "startLine": 4085,
+        "startChar": 4,
+        "endLine": 4087,
+        "endChar": 49
+      },
+      "revId": "22cdc76b458f4b9fe778cedd1b8c3bea5e1a80c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
