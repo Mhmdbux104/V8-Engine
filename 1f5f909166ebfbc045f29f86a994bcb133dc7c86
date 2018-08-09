@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4b4f5ef3_82e00cdc",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-09T08:28:42Z",
+      "side": 1,
+      "message": "Totally missed that: The logic for writing forwarding pointers seems also misssing, see MigrateObject.\n\nThe way it works is that multiple threads try to allocate copy and set the forwarding pointer. All but the winning CAS need to undo their allocation.",
+      "parentUuid": "40e5ec1e_40093ce9",
+      "range": {
+        "startLine": 128,
+        "startChar": 5,
+        "endLine": 128,
+        "endChar": 37
+      },
+      "revId": "1f5f909166ebfbc045f29f86a994bcb133dc7c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1866668e_9a9ae187",
         "filename": "src/heap/scavenger-inl.h",
         "patchSetId": 2
