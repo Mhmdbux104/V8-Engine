@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63354057_e2eb1042",
+        "filename": "tools/mb/mb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-08-09T07:11:04Z",
+      "side": 1,
+      "message": "nit: Indentation... + 1 space",
+      "range": {
+        "startLine": 840,
+        "startChar": 0,
+        "endLine": 840,
+        "endChar": 7
+      },
+      "revId": "71904883c19e0321148693043118adaa8c44a61f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
