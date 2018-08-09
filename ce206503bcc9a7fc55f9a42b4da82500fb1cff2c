@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ca1e20c_8e754c13",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-08-09T07:32:40Z",
+      "side": 1,
+      "message": "please add copy-within.js to resources so that this works on Android.",
+      "revId": "ce206503bcc9a7fc55f9a42b4da82500fb1cff2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
