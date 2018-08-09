@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a38af4d8_48220735",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-08-09T14:53:09Z",
+      "side": 1,
+      "message": "why not shared-\u003eis_declaration() etc.?",
+      "range": {
+        "startLine": 74,
+        "startChar": 26,
+        "endLine": 74,
+        "endChar": 42
+      },
+      "revId": "0ce9d176cf86bb1bc24bac73a414e8c1cf71c294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
