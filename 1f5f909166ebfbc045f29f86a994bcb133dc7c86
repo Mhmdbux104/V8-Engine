@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4a15f6eb_35129b58",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-08-09T12:30:33Z",
+      "side": 1,
+      "message": "Yes, this is not thread safe. Good catch Ulan.\n\nI think this should be handled with Finalize where thread local state is merged into the global state.\n\nMichi, there is no forwarding pointer written for young large objects.",
+      "parentUuid": "4b4f5ef3_82e00cdc",
+      "range": {
+        "startLine": 128,
+        "startChar": 5,
+        "endLine": 128,
+        "endChar": 37
+      },
+      "revId": "1f5f909166ebfbc045f29f86a994bcb133dc7c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1866668e_9a9ae187",
         "filename": "src/heap/scavenger-inl.h",
         "patchSetId": 2
@@ -106,6 +130,30 @@
       "writtenOn": "2018-08-09T07:35:38Z",
       "side": 1,
       "message": "This should set the old generation flags (\"pointers from here are interesting\") and check for max heap size.",
+      "range": {
+        "startLine": 3559,
+        "startChar": 23,
+        "endLine": 3559,
+        "endChar": 30
+      },
+      "revId": "1f5f909166ebfbc045f29f86a994bcb133dc7c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c62c2e94_336401d9",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3559,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-08-09T12:30:33Z",
+      "side": 1,
+      "message": "Yes, pointers from here are interesting.\n\nI will go over the limit on purpose right now since I need the intermediate generation to keep the object in the young generation.",
+      "parentUuid": "4d2ab631_b96bd0cd",
       "range": {
         "startLine": 3559,
         "startChar": 23,
