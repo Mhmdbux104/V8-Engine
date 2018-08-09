@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6168fda4_c5bf0972",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-09T11:41:13Z",
+      "side": 1,
+      "message": "Remove this comment please",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 36
+      },
+      "revId": "5323a4a53d81c579efb057883ac9dc486d203684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
