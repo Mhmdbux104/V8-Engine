@@ -125,6 +125,11 @@ GENERIC_RESULTS_RE = re.compile(r"^RESULT ([^:]+): ([^=]+)= ([^ ]+) ([^ ]*)$")
 RESULT_STDDEV_RE = re.compile(r"^\{([^\}]+)\}$")
 RESULT_LIST_RE = re.compile(r"^\[([^\]]+)\]$")
 TOOLS_BASE = os.path.abspath(os.path.dirname(__file__))
+<<<<<<< HEAD
+=======
+ANDROID_BUILD_TOOLS = os.path.join(
+    os.path.dirname(TOOLS_BASE), 'build', 'android')
+>>>>>>> [test] Add logic to run tests on Android
 
 
 def GeometricMean(values):
