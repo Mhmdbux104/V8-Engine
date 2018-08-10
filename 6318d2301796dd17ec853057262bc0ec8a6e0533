@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1494242_e5917c24",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-10T12:13:07Z",
+      "side": 1,
+      "message": "Can you put it near the old_generation_allocation_limit_ and initialize it similarly?",
+      "range": {
+        "startLine": 142,
+        "startChar": 6,
+        "endLine": 142,
+        "endChar": 37
+      },
+      "revId": "6318d2301796dd17ec853057262bc0ec8a6e0533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "254f98e9_b0ec6add",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1792,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-10T12:13:07Z",
+      "side": 1,
+      "message": "This is going to trigger many GCs if we have backing_store_bytes \u003e max_old_generation_size_ (which can happen in practice).",
+      "range": {
+        "startLine": 1792,
+        "startChar": 43,
+        "endLine": 1792,
+        "endChar": 67
+      },
+      "revId": "6318d2301796dd17ec853057262bc0ec8a6e0533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5518044_a6ea6543",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1807,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-10T12:13:07Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be\nset_allocation_limits(min(old_generation_allocation_limit_, new_old_limit),\n                      min(global_memory_allocation_limit, new_global_limit)).\n\nOtherwise, we can increase the global limit as we are not checking it.",
+      "range": {
+        "startLine": 1807,
+        "startChar": 43,
+        "endLine": 1807,
+        "endChar": 59
+      },
+      "revId": "6318d2301796dd17ec853057262bc0ec8a6e0533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3095851b_8f040258",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2647,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-10T12:13:07Z",
+      "side": 1,
+      "message": "Can this be a function to avoid code duplication?",
+      "range": {
+        "startLine": 2643,
+        "startChar": 7,
+        "endLine": 2647,
+        "endChar": 59
+      },
+      "revId": "6318d2301796dd17ec853057262bc0ec8a6e0533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88e5a564_2bf37ba6",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-10T12:13:07Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem right for 32-bit architecture, where sizeof(size_t)\u003d4 and sizeof(int64_t)\u003d8.\nBetter: -static_cast\u003cint64_t\u003e(amount).",
+      "range": {
+        "startLine": 1020,
+        "startChar": 60,
+        "endLine": 1020,
+        "endChar": 67
+      },
+      "revId": "6318d2301796dd17ec853057262bc0ec8a6e0533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4920e86_278dd41b",
+        "filename": "test/mjsunit/regress/regress-crbug-380671.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-10T12:13:07Z",
+      "side": 1,
+      "message": "Was this a bug before?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "6318d2301796dd17ec853057262bc0ec8a6e0533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
