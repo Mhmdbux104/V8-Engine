@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56d1619b_a256d50f",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7842,
+      "author": {
+        "id": 1111977
+      },
+      "writtenOn": "2018-08-10T13:00:27Z",
+      "side": 0,
+      "message": "There are just indentation changes and early exits here, right? I\u0027d land this separately but certainly won\u0027t -1 this CL because of it.",
+      "revId": "3b3f2bbd4f429b27a7abd13f012516fbd996471e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
