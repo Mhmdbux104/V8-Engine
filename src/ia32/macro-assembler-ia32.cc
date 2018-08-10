@@ -102,6 +102,42 @@ void MacroAssembler::PushRoot(Heap::RootListIndex index) {
   }
 }
 
+// TODO(jgruber): Still to be updated with indirect load logic:
+// - External reference loads (they use either Immediate or
+//   Operand::StaticVariable()).
+// - Move(Register, HeapObject). Raw mov uses should be removed.
+// - Jump and disallow raw jmp calls.
+// - JumpToExternalReference.
+// - Call and disallow raw call calls.
+
+void TurboAssembler::LoadFromConstantsTable(Register destination,
+                                            int constant_index) {
+  DCHECK(isolate()->heap()->RootCanBeTreatedAsConstant(
+      Heap::kBuiltinsConstantsTableRootIndex));
+  // TODO(jgruber): LoadRoot should be a register-relative load once we have
+  // the kRootRegister.
+  LoadRoot(destination, Heap::kBuiltinsConstantsTableRootIndex);
+  mov(destination,
+      FieldOperand(destination,
+                   FixedArray::kHeaderSize + constant_index * kPointerSize));
+}
+
+void TurboAssembler::LoadRootRegisterOffset(Register destination,
+                                            intptr_t offset) {
+  DCHECK(is_int32(offset));
+  // TODO(jgruber): Register-relative load once kRootRegister exists.
+  mov(destination, Immediate(ExternalReference::roots_array_start(isolate())));
+  if (offset != 0) {
+    add(destination, Immediate(offset));
+  }
+}
+
+void TurboAssembler::LoadRootRelative(Register destination, int32_t offset) {
+  // TODO(jgruber): Register-relative load once kRootRegister exists.
+  LoadRootRegisterOffset(destination, offset);
+  mov(destination, Operand(destination));
+}
+
 static constexpr Register saved_regs[] = {eax, ecx, edx};
 
 static constexpr int kNumberOfSavedRegs = sizeof(saved_regs) / sizeof(Register);
@@ -811,7 +847,7 @@ void MacroAssembler::PopStackHandler() {
 
 void MacroAssembler::CallStub(CodeStub* stub) {
   DCHECK(AllowThisStubCall(stub));  // Calls are not allowed in some stubs.
-  call(stub->GetCode(), RelocInfo::CODE_TARGET);
+  Call(stub->GetCode(), RelocInfo::CODE_TARGET);
 }
 
 void TurboAssembler::CallStubDelayed(CodeStub* stub) {
@@ -820,7 +856,7 @@ void TurboAssembler::CallStubDelayed(CodeStub* stub) {
 }
 
 void MacroAssembler::TailCallStub(CodeStub* stub) {
-  jmp(stub->GetCode(), RelocInfo::CODE_TARGET);
+  Jump(stub->GetCode(), RelocInfo::CODE_TARGET);
 }
 
 bool TurboAssembler::AllowThisStubCall(CodeStub* stub) {
@@ -1022,12 +1058,12 @@ void MacroAssembler::InvokePrologue(const ParameterCount& expected,
   if (!definitely_matches) {
     Handle<Code> adaptor = BUILTIN_CODE(isolate(), ArgumentsAdaptorTrampoline);
     if (flag == CALL_FUNCTION) {
-      call(adaptor, RelocInfo::CODE_TARGET);
+      Call(adaptor, RelocInfo::CODE_TARGET);
       if (!*definitely_mismatches) {
         jmp(done, done_near);
       }
     } else {
-      jmp(adaptor, RelocInfo::CODE_TARGET);
+      Jump(adaptor, RelocInfo::CODE_TARGET);
     }
     bind(&invoke);
   }
@@ -1652,6 +1688,14 @@ void TurboAssembler::CallCFunction(Register function, int num_arguments) {
   } else {
     add(esp, Immediate(num_arguments * kPointerSize));
   }
+}
+
+void TurboAssembler::Call(Handle<Code> target, RelocInfo::Mode rmode) {
+  call(target, rmode);
+}
+
+void TurboAssembler::Jump(Handle<Code> target, RelocInfo::Mode rmode) {
+  jmp(target, rmode);
 }
 
 void TurboAssembler::RetpolineCall(Register reg) {

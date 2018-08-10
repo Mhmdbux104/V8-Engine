@@ -617,6 +617,7 @@ void Assembler::mov(Register dst, const Immediate& x) {
 }
 
 void Assembler::mov(Register dst, Handle<HeapObject> handle) {
+  DCHECK(!options().isolate_independent_code);
   EnsureSpace ensure_space(this);
   EMIT(0xB8 | dst.code());
   emit(handle);
@@ -1618,6 +1619,7 @@ void Assembler::call(Operand adr) {
 }
 
 void Assembler::call(Handle<Code> code, RelocInfo::Mode rmode) {
+  DCHECK(!options().isolate_independent_code);
   EnsureSpace ensure_space(this);
   DCHECK(RelocInfo::IsCodeTarget(rmode));
   EMIT(0xE8);
@@ -1695,6 +1697,7 @@ void Assembler::jmp(Operand adr) {
 
 
 void Assembler::jmp(Handle<Code> code, RelocInfo::Mode rmode) {
+  DCHECK(!options().isolate_independent_code);
   EnsureSpace ensure_space(this);
   DCHECK(RelocInfo::IsCodeTarget(rmode));
   EMIT(0xE9);
