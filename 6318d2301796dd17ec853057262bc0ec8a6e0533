@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a6cc4245_8dd7fdbd",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-08-10T13:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1494242_e5917c24",
+      "range": {
+        "startLine": 142,
+        "startChar": 6,
+        "endLine": 142,
+        "endChar": 37
+      },
+      "revId": "6318d2301796dd17ec853057262bc0ec8a6e0533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "254f98e9_b0ec6add",
         "filename": "src/heap/heap.cc",
         "patchSetId": 18
@@ -45,6 +69,30 @@
       "revId": "6318d2301796dd17ec853057262bc0ec8a6e0533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "034274fe_91008daa",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1792,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-08-10T13:00:11Z",
+      "side": 1,
+      "message": "Correct, this will be fixed by having a new hard limit for the global heap.",
+      "parentUuid": "254f98e9_b0ec6add",
+      "range": {
+        "startLine": 1792,
+        "startChar": 43,
+        "endLine": 1792,
+        "endChar": 67
+      },
+      "revId": "6318d2301796dd17ec853057262bc0ec8a6e0533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "486bdc76_17cdb53f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1807,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-08-10T13:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5518044_a6ea6543",
+      "range": {
+        "startLine": 1807,
+        "startChar": 43,
+        "endLine": 1807,
+        "endChar": 59
+      },
+      "revId": "6318d2301796dd17ec853057262bc0ec8a6e0533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3095851b_8f040258",
         "filename": "src/heap/heap.cc",
         "patchSetId": 18
@@ -91,6 +163,30 @@
       "revId": "6318d2301796dd17ec853057262bc0ec8a6e0533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de7a6b0f_b9e381d9",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2647,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-08-10T13:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3095851b_8f040258",
+      "range": {
+        "startLine": 2643,
+        "startChar": 7,
+        "endLine": 2647,
+        "endChar": 59
+      },
+      "revId": "6318d2301796dd17ec853057262bc0ec8a6e0533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "358f3f95_c5bdff27",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-08-10T13:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88e5a564_2bf37ba6",
+      "range": {
+        "startLine": 1020,
+        "startChar": 60,
+        "endLine": 1020,
+        "endChar": 67
+      },
+      "revId": "6318d2301796dd17ec853057262bc0ec8a6e0533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4920e86_278dd41b",
         "filename": "test/mjsunit/regress/regress-crbug-380671.js",
         "patchSetId": 18
@@ -137,6 +257,30 @@
       "revId": "6318d2301796dd17ec853057262bc0ec8a6e0533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b624cf23_dd4b2c0c",
+        "filename": "test/mjsunit/regress/regress-crbug-380671.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-08-10T13:00:11Z",
+      "side": 1,
+      "message": "Yes, the GC call in the next line was supposed to collect the buffer but it was not able to do so. It was working because the test runs two iterations and ArrayBuffer allocation was triggering a GC (which was able to collect the previous buffer).",
+      "parentUuid": "e4920e86_278dd41b",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "6318d2301796dd17ec853057262bc0ec8a6e0533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
