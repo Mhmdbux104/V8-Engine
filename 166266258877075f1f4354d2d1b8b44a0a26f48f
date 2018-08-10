@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c6c521aa_06814b83",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2965,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-10T13:41:28Z",
+      "side": 1,
+      "message": "CreateFillerObjectAt operates on byte granularity. I tried adjusting it to sometimes work on pointers, but that made it difficult to understand (many ifs).\n\nClearing directly seems the best compromise between code clarity and duplication.",
+      "parentUuid": "96bacb05_c9e89d9c",
+      "range": {
+        "startLine": 2965,
+        "startChar": 6,
+        "endLine": 2965,
+        "endChar": 19
+      },
+      "revId": "166266258877075f1f4354d2d1b8b44a0a26f48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f3c2374_9f2284ae",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 8
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "0f97b5a6_fe458aa7",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-10T13:41:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "78415fc7_f6ee9000",
+      "range": {
+        "startLine": 206,
+        "startChar": 24,
+        "endLine": 206,
+        "endChar": 35
+      },
+      "revId": "166266258877075f1f4354d2d1b8b44a0a26f48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b93a7e46_97e5e211",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 8
@@ -107,6 +155,30 @@
       "writtenOn": "2018-08-10T12:32:29Z",
       "side": 1,
       "message": "left-trimmed?",
+      "range": {
+        "startLine": 737,
+        "startChar": 12,
+        "endLine": 737,
+        "endChar": 17
+      },
+      "revId": "166266258877075f1f4354d2d1b8b44a0a26f48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23f6da1f_fc60d5f0",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-10T13:41:28Z",
+      "side": 1,
+      "message": "Reverted changes in this function. Both left and right-trimmed fixed arrays are now pushed as grey.",
+      "parentUuid": "b93a7e46_97e5e211",
       "range": {
         "startLine": 737,
         "startChar": 12,
