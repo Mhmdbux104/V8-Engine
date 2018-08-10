@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2320eca9_4c7480c2",
+        "filename": "tools/testrunner/local/android.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-08-10T12:39:09Z",
+      "side": 1,
+      "message": "run_perf.py uses named args to pass arguments. So adding this is safe.",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 66
+      },
+      "revId": "410c2abb5ce58e763d0182c8d9840c8e1c940dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
