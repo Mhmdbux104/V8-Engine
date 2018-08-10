@@ -87,6 +87,24 @@
       "revId": "eeebfbb4685b95ce2c60eae23a6b0988e6a1b865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68dec678_8c21391d",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-10T15:41:27Z",
+      "side": 1,
+      "message": "We\u0027d have to make sure the mapping between the values vector and the vector containing the enums to be consistent. Seems like I could just use a std::map\u003cconst char*, enum\u003e instead which would be better... would also make this change useless. I\u0027d prefer to just drop this over returning an index.. maybe the current status quo isn\u0027t that bad after all.",
+      "parentUuid": "58b57538_2c7adaf4",
+      "revId": "eeebfbb4685b95ce2c60eae23a6b0988e6a1b865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
