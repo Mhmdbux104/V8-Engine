@@ -611,6 +611,7 @@ class Platform(object):
     self.shell_dir = options.shell_dir
     self.shell_dir_secondary = options.shell_dir_secondary
     self.extra_flags = options.extra_flags.split()
+    self.options = options
 
   @staticmethod
   def ReadBuildConfig(options):
@@ -765,6 +766,7 @@ class AndroidPlatform(Platform):  # pragma: no cover
           args=runnable.GetCommandFlags(self.extra_flags),
           rel_path=bench_rel,
           timeout=runnable.timeout,
+          logcat_file=self.options.dump_logcat_to,
       )
       logging.info(title % "Stdout" + "\n%s", stdout)
     except android.CommandFailedException as e:
@@ -944,6 +946,9 @@ def Main(args):
   parser.add_option("--run-count-multiplier", default=1, type="int",
                     help="Multipled used to increase number of times each test "
                     "is retried.")
+  parser.add_option("--dump-logcat-to",
+                    help="Writes logcat output into specified file. Only "
+                    "supported for android targets.")
 
   (options, args) = parser.parse_args(args)
 
