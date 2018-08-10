@@ -100,6 +100,7 @@ The test flags are passed to the js test file after '--'.
 """
 
 from collections import OrderedDict
+import contextlib
 import json
 import logging
 import math
@@ -108,6 +109,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 
 from testrunner.local import android
 from testrunner.local import command
@@ -743,6 +745,22 @@ class AndroidPlatform(Platform):  # pragma: no cover
     for resource in node.resources:
       self.driver.push_file(bench_abs, resource, bench_rel)
 
+  @contextlib.context_manager
+  def _upload_logcat_to_logdog(self, runnable):
+    stream_name = 'logcat_%s_%s_%s' % (
+        hash(tuple(runnable.graphs)),
+        time.strftime('%Y%m%dT%H%M%S-UTC', time.gmtime()),
+        self.driver.device.serial)
+    class ChromiumTestLauncherFakeArgs(object):
+      local_output = False
+    om = output_manager.CreateOutputManager(ChromiumFakeArgs())
+    with om.ArchivedTempFile(stream_name, 'logcat') as logcat_file:
+      yield logcat_file
+    if logdog_file.Link():
+      # TODO(sergiyb): Write this link to some file specified by the command
+      # line argument, so that recipes can attach link to the log to the step.
+      logging.info('Logcat saved to %s', logdog_file.Link())
+
   def _Run(self, runnable, count, secondary=False):
     suffix = ' - secondary' if secondary else ''
     target_dir = "bin_secondary" if secondary else "bin"
@@ -756,13 +774,15 @@ class AndroidPlatform(Platform):  # pragma: no cover
       bench_rel = "."
 
     try:
-      stdout = self.driver.run(
-          target_dir=target_dir,
-          binary=runnable.binary,
-          args=runnable.GetCommandFlags(self.extra_flags),
-          rel_path=bench_rel,
-          timeout=runnable.timeout,
-      )
+      with self._upload_logcat_to_logdog(runnable) as logdog_file:
+        stdout = self.driver.run(
+            target_dir=target_dir,
+            binary=runnable.binary,
+            args=runnable.GetCommandFlags(self.extra_flags),
+            rel_path=bench_rel,
+            timeout=runnable.timeout,
+            logcat_file=logdog_file.name,
+        )
       logging.info(title % "Stdout" + "\n%s", stdout)
     except android.CommandFailedException as e:
       logging.info(title % "Stdout" + "\n%s", e.output)
