@@ -754,6 +754,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   inline void blezalc(Register rt, Label* L) {
     blezalc(rt, shifted_branch_offset(L));
   }
+  void nal();
   void bltzalc(Register rt, int16_t offset);
   inline void bltzalc(Register rt, Label* L) {
     bltzalc(rt, shifted_branch_offset(L));
@@ -1757,7 +1758,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   static bool IsBranch(Instr instr);
   static bool IsMsaBranch(Instr instr);
   static bool IsBc(Instr instr);
-  static bool IsBal(Instr instr);
+  static bool IsNal(Instr instr);
   static bool IsBzc(Instr instr);
   static bool IsBeq(Instr instr);
   static bool IsBne(Instr instr);
