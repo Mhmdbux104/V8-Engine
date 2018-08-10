@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6371e320_b9849dc4",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-10T13:53:16Z",
+      "side": 1,
+      "message": "According to the buildbots, this seems to be undefined sometimes.",
+      "revId": "61a2bedae5f467aa5d64d11e79c23251498f68c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
