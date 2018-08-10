@@ -6,15 +6,24 @@
 Wrapper around the Android device abstraction from src/build/android.
 """
 
+import contextlib
 import logging
 import os
 import sys
+import time
 
 
 BASE_DIR = os.path.normpath(
     os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 ANDROID_DIR = os.path.join(BASE_DIR, 'build', 'android')
 DEVICE_DIR = '/data/local/tmp/v8/'
+
+LOGCAT_FILTERS = [
+  'chromium:v',
+  'cr_*:v',
+  'DEBUG:I',
+  'StrictMode:D',
+]
 
 
 class TimeoutException(Exception):
@@ -42,9 +51,11 @@ class _Driver(object):
     from devil.android.perf import cache_control  # pylint: disable=import-error
     from devil.android.perf import perf_control  # pylint: disable=import-error
     from devil.android.sdk import adb_wrapper  # pylint: disable=import-error
+    from pylib.base import output_manager
     global cache_control
     global device_errors
     global perf_control
+    global output_manager
 
     devil_chromium.Initialize()
 
@@ -141,7 +152,7 @@ class _Driver(object):
         skip_if_missing=True,
     )
 
-  def run(self, target_dir, binary, args, rel_path, timeout):
+  def run(self, target_dir, binary, args, rel_path, timeout, logcat_file=False):
     """Execute a command on the device's shell.
 
     Args:
@@ -151,22 +162,34 @@ class _Driver(object):
       args: List of arguments to pass to the binary.
       rel_path: Relative path on device to use as CWD.
       timeout: Timeout in seconds.
+      logcat_file: File into which to stream adb logcat log.
     """
     binary_on_device = os.path.join(DEVICE_DIR, target_dir, binary)
     cmd = [binary_on_device] + args
-    try:
-      output = self.device.RunShellCommand(
-          cmd,
-          cwd=os.path.join(DEVICE_DIR, rel_path),
-          check_return=True,
-          timeout=timeout,
-          retries=0,
-      )
-      return '\n'.join(output)
-    except device_errors.AdbCommandFailedError as e:
-      raise CommandFailedException(e.status, e.output)
-    except device_errors.CommandTimeoutError:
-      raise TimeoutException(timeout)
+    def run_inner():
+      try:
+        output = self.device.RunShellCommand(
+            cmd,
+            cwd=os.path.join(DEVICE_DIR, rel_path),
+            check_return=True,
+            timeout=timeout,
+            retries=0,
+        )
+        return '\n'.join(output)
+      except device_errors.AdbCommandFailedError as e:
+        raise CommandFailedException(e.status, e.output)
+      except device_errors.CommandTimeoutError:
+        raise TimeoutException(timeout)
+
+
+    if logcat_file:
+      with self.device.GetLogcatMonitor(
+          output_file=logcat_file, filter_spec=LOGCAT_FILTERS) as logmon:
+        result = run_inner()
+        logmon.Close()
+      return result
+    else:
+      return run_inner()
 
   def drop_ram_caches(self):
     """Drop ran caches on device."""
@@ -182,6 +205,28 @@ class _Driver(object):
     """Set device into default performance mode."""
     perf = perf_control.PerfControl(self.device)
     perf.SetDefaultPerfMode()
+
+  @contextlib.contextmanager
+  def upload_logcat_to_logdog(self, test_name):
+    """Context manager that upload adb logcat file to logdog.
+
+    Args:
+      test_name Iterable containing test name parts.
+    """
+    stream_name = 'logcat_%s_%s_%s' % (
+        hash(tuple(test_name)),
+        time.strftime('%Y%m%dT%H%M%S-UTC', time.gmtime()),
+        self.device.serial)
+    class ChromiumTestLauncherFakeArgs(object):
+      local_output = False
+    om = output_manager.CreateOutputManager(ChromiumFakeArgs())
+    with om.ArchivedTempFile(stream_name, 'logcat') as logcat_file:
+      yield logcat_file
+    logcat_file.Close()
+    if logdog_file.Link():
+      # TODO(sergiyb): Write this link to some file specified by the command
+      # line argument, so that recipes can attach link to the log to the step.
+      logging.info('Logcat saved to %s', logdog_file.Link())
 
 
 _ANDROID_DRIVER = None
