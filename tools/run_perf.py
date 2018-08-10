@@ -759,13 +759,15 @@ class AndroidPlatform(Platform):  # pragma: no cover
       bench_rel = "."
 
     try:
-      stdout = self.driver.run(
-          target_dir=target_dir,
-          binary=runnable.binary,
-          args=runnable.GetCommandFlags(self.extra_flags),
-          rel_path=bench_rel,
-          timeout=runnable.timeout,
-      )
+      with self._upload_logcat_to_logdog(runnable.graphs) as logdog_file:
+        stdout = self.driver.run(
+            target_dir=target_dir,
+            binary=runnable.binary,
+            args=runnable.GetCommandFlags(self.extra_flags),
+            rel_path=bench_rel,
+            timeout=runnable.timeout,
+            logcat_file=logdog_file.name,
+        )
       logging.info(title % "Stdout" + "\n%s", stdout)
     except android.CommandFailedException as e:
       logging.info(title % "Stdout" + "\n%s", e.output)
