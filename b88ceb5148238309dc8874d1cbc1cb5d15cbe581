@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2defe8c2_877dc5e4",
+        "filename": "src/builtins/array-splice.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-10T06:30:57Z",
+      "side": 1,
+      "message": "Note: AFAICT FixedDoubleArrayAllocate doesn\u0027t initialize the allocated array. Is that expected here? It seems a bit risky to expose that to tq.",
+      "revId": "b88ceb5148238309dc8874d1cbc1cb5d15cbe581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
