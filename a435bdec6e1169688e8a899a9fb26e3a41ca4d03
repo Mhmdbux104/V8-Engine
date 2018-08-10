@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49d7b123_d5a894a3",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-10T23:33:28Z",
+      "side": 1,
+      "message": "I think you want strcmp() here, otherwise strings that start with \"search\" like \"searchnot\" will be treated as SEARCH. Or is that what the spec says to do?\n\nI do see a good amount of strncmp below, though, so maybe I\u0027m missing something (or maybe there\u0027s more work to do?).",
+      "range": {
+        "startLine": 147,
+        "startChar": 9,
+        "endLine": 147,
+        "endChar": 16
+      },
+      "revId": "a435bdec6e1169688e8a899a9fb26e3a41ca4d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c145ca91_0b1c00b4",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-10T23:33:28Z",
+      "side": 1,
+      "message": "How do we diverge from the spec here (can you give an example)?",
+      "range": {
+        "startLine": 177,
+        "startChar": 46,
+        "endLine": 177,
+        "endChar": 67
+      },
+      "revId": "a435bdec6e1169688e8a899a9fb26e3a41ca4d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "356f7e17_7bd53394",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-10T23:33:28Z",
+      "side": 1,
+      "message": "Is the switch to use this exercised by one of your added tests?",
+      "revId": "a435bdec6e1169688e8a899a9fb26e3a41ca4d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e1dacdc_ce11d74d",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-10T23:33:28Z",
+      "side": 1,
+      "message": "Nit: the combination of strcmp and ternary makes this line pretty busy. I think it\u0027d be clearer if you left the if statement as it was before and just move the creation of the the usage var right above the outer if.",
+      "revId": "a435bdec6e1169688e8a899a9fb26e3a41ca4d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d5bcba4_cb63e9d9",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-10T23:33:28Z",
+      "side": 1,
+      "message": "Dumb ICU question: why was this change necessary?",
+      "revId": "a435bdec6e1169688e8a899a9fb26e3a41ca4d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
