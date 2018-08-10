@@ -2430,23 +2430,48 @@ void BytecodeGenerator::BuildArrayLiteralElementsInsertion(
   builder()->LoadAccumulatorWithRegister(array);
 }
 
+void BytecodeGenerator::BuildCreateArrayLiteral(uint8_t flags, size_t entry) {
+  if (ShouldOptimizeAsOneShot()) {
+    RegisterList args = register_allocator()->NewRegisterList(2);
+    builder()
+        ->LoadConstantPoolEntry(entry)
+        .StoreAccumulatorInRegister(args[0])
+        .LoadLiteral(Smi::FromInt(flags))
+        .StoreAccumulatorInRegister(args[1])
+        .CallRuntime(Runtime::kCreateArrayLiteralWithoutAllocationSite, args);
+
+  } else {
+    int literal_index = feedback_index(feedback_spec()->AddLiteralSlot());
+    builder()->CreateArrayLiteral(entry, literal_index, flags);
+  }
+}
+
 void BytecodeGenerator::VisitArrayLiteral(ArrayLiteral* expr) {
   expr->InitDepthAndFlags();
 
+  bool one_shot_optimize = ShouldOptimizeAsOneShot();
+  bool is_empty = expr->is_empty();
+
   // Deep-copy the literal boilerplate.
-  int literal_index = feedback_index(feedback_spec()->AddLiteralSlot());
-  if (expr->is_empty()) {
+  if (is_empty && !one_shot_optimize) {
+    int literal_index = feedback_index(feedback_spec()->AddLiteralSlot());
     // Empty array literal fast-path.
     DCHECK(expr->IsFastCloningSupported());
     builder()->CreateEmptyArrayLiteral(literal_index);
     return;
   }
 
+  size_t entry;
+  if (is_empty && one_shot_optimize) {
+    entry = builder()->EmptyArrayBoilerplateDescriptionConstantPoolEntry();
+  } else {
+    entry = builder()->AllocateDeferredConstantPoolEntry();
+    array_literals_.push_back(std::make_pair(expr, entry));
+  }
+
   uint8_t flags = CreateArrayLiteralFlags::Encode(
       expr->IsFastCloningSupported(), expr->ComputeFlags());
-  size_t entry = builder()->AllocateDeferredConstantPoolEntry();
-  builder()->CreateArrayLiteral(entry, literal_index, flags);
-  array_literals_.push_back(std::make_pair(expr, entry));
+  BuildCreateArrayLiteral(flags, entry);
 
   Register literal = register_allocator()->NewRegister();
   builder()->StoreAccumulatorInRegister(literal);
