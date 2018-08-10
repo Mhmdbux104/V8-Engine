@@ -22,6 +22,30 @@
       "revId": "2f1de275afb55fefc1586d45e90da0d15b277a00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6096ad28_956568cb",
+        "filename": "tools/testrunner/local/android.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-08-10T19:01:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caf659af_9b9ac5ee",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 23
+      },
+      "revId": "2f1de275afb55fefc1586d45e90da0d15b277a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
