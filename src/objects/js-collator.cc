@@ -22,6 +22,8 @@ namespace internal {
 
 namespace {
 
+enum class Usage { SORT, SEARCH };
+
 // TODO(gsathya): Consider internalizing the value strings.
 void CreateDataPropertyForOptions(Isolate* isolate, Handle<JSObject> options,
                                   Handle<String> key, const char* value) {
@@ -54,11 +56,6 @@ Handle<JSObject> JSCollator::ResolvedOptions(Isolate* isolate,
                                              Handle<JSCollator> collator) {
   Handle<JSObject> options =
       isolate->factory()->NewJSObject(isolate->object_function());
-
-  JSCollator::Usage usage = collator->usage();
-  CreateDataPropertyForOptions(isolate, options,
-                               isolate->factory()->usage_string(),
-                               JSCollator::UsageToString(usage));
 
   icu::Collator* icu_collator = collator->icu_collator()->raw();
   CHECK_NOT_NULL(icu_collator);
@@ -127,14 +124,14 @@ Handle<JSObject> JSCollator::ResolvedOptions(Isolate* isolate,
                                isolate->factory()->ignorePunctuation_string(),
                                ignore_punctuation);
 
+  Usage usage = Usage::SORT;
   status = U_ZERO_ERROR;
   const char* collation;
   std::unique_ptr<icu::StringEnumeration> collation_values(
       icu_collator->getKeywordValues("co", status));
   // Collation wasn't provided as a keyword to icu, use default.
   if (status == U_ILLEGAL_ARGUMENT_ERROR) {
-    CreateDataPropertyForOptions(
-        isolate, options, isolate->factory()->collation_string(), "default");
+    collation = "default";
   } else {
     CHECK(U_SUCCESS(status));
     CHECK_NOT_NULL(collation_values.get());
@@ -146,18 +143,39 @@ Handle<JSObject> JSCollator::ResolvedOptions(Isolate* isolate,
 
     // There has to be at least one value.
     CHECK_NOT_NULL(collation);
-    CreateDataPropertyForOptions(
-        isolate, options, isolate->factory()->collation_string(), collation);
+    usage =
+        (strncmp(collation, "search", 6) == 0) ? Usage::SEARCH : Usage::SORT;
+
+    // As per the Intl spec, "search" isn't a valid value for
+    // collation.
+    if (usage == Usage::SEARCH) {
+      collation = "default";
+    }
 
     status = U_ZERO_ERROR;
     collation_values->reset(status);
     CHECK(U_SUCCESS(status));
   }
+  CreateDataPropertyForOptions(
+      isolate, options, isolate->factory()->collation_string(), collation);
+
+  CreateDataPropertyForOptions(isolate, options,
+                               isolate->factory()->usage_string(),
+                               usage == Usage::SEARCH ? "search" : "sort");
 
   status = U_ZERO_ERROR;
   icu::Locale icu_locale = icu_collator->getLocale(ULOC_VALID_LOCALE, status);
   CHECK(U_SUCCESS(status));
 
+  // In case, usage is set to search, as per the spec, V8 shouldn't
+  // add the 'co-search' unicode extension to the language tag. But,
+  // deleting it from the language tag returned by ICU is expensive as
+  // we have to reparse the tag and trim it, or create a new ICU
+  // locale class without the 'co' unicode extension.
+  //
+  // Since V8 will anyway not consider the 'co-search' value if passed
+  // in as an extension, I think it's fine to digress from the spec
+  // here.
   char result[ULOC_FULLNAME_CAPACITY];
   status = U_ZERO_ERROR;
   uloc_toLanguageTag(icu_locale.getName(), result, ULOC_FULLNAME_CAPACITY,
@@ -167,14 +185,21 @@ Handle<JSObject> JSCollator::ResolvedOptions(Isolate* isolate,
   CreateDataPropertyForOptions(isolate, options,
                                isolate->factory()->locale_string(), result);
 
+  status = U_ZERO_ERROR;
+
   return options;
 }
 
 namespace {
+struct cstrless {
+  bool operator()(const char* a, const char* b) const {
+    return strcmp(a, b) < 0;
+  }
+};
 
-std::map<const char*, const char*> LookupUnicodeExtensions(
-    icu::Locale& icu_locale, std::set<const char*>& relevant_keys) {
-  std::map<const char*, const char*> extensions;
+std::map<const char*, const char*, cstrless> LookupUnicodeExtensions(
+    icu::Locale& icu_locale, std::set<const char*, cstrless>& relevant_keys) {
+  std::map<const char*, const char*, cstrless> extensions;
 
   UErrorCode status = U_ZERO_ERROR;
   std::unique_ptr<icu::StringEnumeration> keywords(
@@ -207,7 +232,6 @@ std::map<const char*, const char*> LookupUnicodeExtensions(
     }
 
     const char* bcp47_key = uloc_toUnicodeLocaleKey(keyword);
-
     // Ignore keywords that we don't recognize - spec allows that.
     if (bcp47_key && (relevant_keys.find(bcp47_key) != relevant_keys.end())) {
       const char* bcp47_value = uloc_toUnicodeLocaleType(bcp47_key, value);
@@ -264,28 +288,16 @@ MaybeHandle<JSCollator> JSCollator::InitializeCollator(
   // "search" », "sort").
   std::vector<const char*> values = {"sort", "search"};
   std::unique_ptr<char[]> usage_str = nullptr;
-  JSCollator::Usage usage = JSCollator::Usage::SORT;
+  Usage usage = Usage::SORT;
   Maybe<bool> found_usage = Intl::GetStringOption(
       isolate, options, "usage", values, "Intl.Collator", &usage_str);
   MAYBE_RETURN(found_usage, MaybeHandle<JSCollator>());
 
   if (found_usage.FromJust()) {
     DCHECK_NOT_NULL(usage_str.get());
-    if (strncmp(usage_str.get(), "search", 6) == 0) {
-      usage = JSCollator::Usage::SEARCH;
-    }
+    usage = strncmp(usage_str.get(), "search", 6) == 0 ? Usage::SEARCH
+                                                       : Usage::SORT;
   }
-
-  // 5. Set collator.[[Usage]] to usage.
-  collator->set_usage(usage);
-
-  // 6. If usage is "sort", then
-  //    a. Let localeData be %Collator%.[[SortLocaleData]].
-  // 7. Else,
-  //    a. Let localeData be %Collator%.[[SearchLocaleData]].
-  //
-  // The above two spec operations aren't required, the Intl spec is
-  // crazy. See https://github.com/tc39/ecma402/issues/256
 
   // TODO(gsathya): This is currently done as part of the
   // Intl::ResolveLocale call below. Fix this once resolveLocale is
@@ -323,7 +335,7 @@ MaybeHandle<JSCollator> JSCollator::InitializeCollator(
   // https://tc39.github.io/ecma402/#sec-intl-collator-internal-slots
   //
   // 16. Let relevantExtensionKeys be %Collator%.[[RelevantExtensionKeys]].
-  std::set<const char*> relevant_extension_keys{"co", "kn", "kf"};
+  std::set<const char*, cstrless> relevant_extension_keys{"co", "kn", "kf"};
 
   // We don't pass the relevant_extension_keys to ResolveLocale here
   // as per the spec.
@@ -367,7 +379,7 @@ MaybeHandle<JSCollator> JSCollator::InitializeCollator(
       Intl::CreateICULocale(isolate, locale_with_extension);
   DCHECK(!icu_locale.isBogus());
 
-  std::map<const char*, const char*> extensions =
+  std::map<const char*, const char*, cstrless> extensions =
       LookupUnicodeExtensions(icu_locale, relevant_extension_keys);
 
   // 19. Let collation be r.[[co]].
@@ -386,9 +398,34 @@ MaybeHandle<JSCollator> JSCollator::InitializeCollator(
     if (strncmp(value, "search", 6) == 0 ||
         strncmp(value, "standard", 8) == 0) {
       UErrorCode status = U_ZERO_ERROR;
-      icu_locale.setKeywordValue("co", NULL, status);
+      const char* key = uloc_toLegacyKey("co");
+      DCHECK_NOT_NULL(key);
+      icu_locale.setKeywordValue(key, NULL, status);
       CHECK(U_SUCCESS(status));
     }
+  }
+
+  // 5. Set collator.[[Usage]] to usage.
+  // 6. If usage is "sort", then
+  //    a. Let localeData be %Collator%.[[SortLocaleData]].
+  // 7. Else,
+  //    a. Let localeData be %Collator%.[[SearchLocaleData]].
+  //
+  // The Intl spec doesn't allow us to "search" as an extension value
+  // for collation as previously seen. But the only way to pass the
+  // value "search" for collation from the options object to ICU is to
+  // use the 'co' extension keyword.
+  //
+  // This will need to be filtered out when creating the
+  // resolvedOptions object.
+  if (usage == Usage::SEARCH) {
+    UErrorCode status = U_ZERO_ERROR;
+    const char* key = uloc_toLegacyKey("co");
+    DCHECK_NOT_NULL(key);
+    const char* value = uloc_toLegacyType(key, "search");
+    DCHECK_NOT_NULL(value);
+    icu_locale.setKeywordValue(key, value, status);
+    CHECK(U_SUCCESS(status));
   }
 
   // 20. If collation is null, let collation be "default".
@@ -517,18 +554,6 @@ MaybeHandle<JSCollator> JSCollator::InitializeCollator(
 
   // 29. Return collator.
   return collator;
-}
-
-// static
-const char* JSCollator::UsageToString(Usage usage) {
-  switch (usage) {
-    case Usage::SORT:
-      return "sort";
-    case Usage::SEARCH:
-      return "search";
-    case Usage::COUNT:
-      UNREACHABLE();
-  }
 }
 
 }  // namespace internal
