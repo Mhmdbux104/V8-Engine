@@ -96,6 +96,54 @@
     },
     {
       "key": {
+        "uuid": "2966c570_c7d00f20",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-08-10T20:22:21Z",
+      "side": 1,
+      "message": "ah right. ok leave as is.",
+      "parentUuid": "6b57e2b1_50339f1f",
+      "range": {
+        "startLine": 1463,
+        "startChar": 71,
+        "endLine": 1463,
+        "endChar": 77
+      },
+      "revId": "1101702ff9e224a4f3494b04a37d2f8959a4fc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e9abea94_99cd850d",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-08-10T20:22:21Z",
+      "side": 1,
+      "message": "land this change with/without the change here and take care of rest in a different CL..",
+      "parentUuid": "ce002212_543b775c",
+      "range": {
+        "startLine": 1463,
+        "startChar": 50,
+        "endLine": 1463,
+        "endChar": 62
+      },
+      "revId": "1101702ff9e224a4f3494b04a37d2f8959a4fc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3c90c08_e77ff11e",
         "filename": "src/compiler/simd-scalar-lowering.cc",
         "patchSetId": 2
@@ -187,6 +235,30 @@
       "revId": "1101702ff9e224a4f3494b04a37d2f8959a4fc82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6acee421_8cf753b5",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-08-10T20:22:21Z",
+      "side": 1,
+      "message": "ok.",
+      "parentUuid": "1888c7f0_3d8972c5",
+      "range": {
+        "startLine": 1505,
+        "startChar": 36,
+        "endLine": 1505,
+        "endChar": 43
+      },
+      "revId": "1101702ff9e224a4f3494b04a37d2f8959a4fc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
