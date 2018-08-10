@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "aae76983_d9125d50",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-10T23:55:52Z",
+      "side": 1,
+      "message": "I don\u0027t see an added test for this, shouldn\u0027t there be something about resolvedOptions().collation?",
+      "revId": "a435bdec6e1169688e8a899a9fb26e3a41ca4d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c145ca91_0b1c00b4",
         "filename": "src/objects/js-collator.cc",
         "patchSetId": 7
