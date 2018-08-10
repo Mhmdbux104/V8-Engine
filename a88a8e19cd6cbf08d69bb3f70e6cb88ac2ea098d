@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5f30d11_6d4dc9bf",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1962,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-08-10T12:48:22Z",
+      "side": 1,
+      "message": "Please move this to flag-definitions and change the default only.",
+      "range": {
+        "startLine": 1962,
+        "startChar": 7,
+        "endLine": 1962,
+        "endChar": 12
+      },
+      "revId": "a88a8e19cd6cbf08d69bb3f70e6cb88ac2ea098d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
