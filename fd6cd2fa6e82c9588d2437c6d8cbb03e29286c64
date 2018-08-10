@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "91e1ebe2_650db917",
+        "filename": "src/heap/heap-controller.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-08-10T11:16:47Z",
+      "side": 1,
+      "message": "This controller accounts for both external memory and js memory. This is why the limit is higher than 64M.",
+      "parentUuid": "e04b92db_88c346a6",
+      "range": {
+        "startLine": 84,
+        "startChar": 22,
+        "endLine": 84,
+        "endChar": 36
+      },
+      "revId": "fd6cd2fa6e82c9588d2437c6d8cbb03e29286c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de5ecc3d_80fc384c",
         "filename": "src/heap/heap.cc",
         "patchSetId": 17
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-10T08:42:41Z",
       "side": 1,
       "message": "No wiggle room for the max limit compared V8\u0027s on-heap limit?",
+      "range": {
+        "startLine": 143,
+        "startChar": 38,
+        "endLine": 143,
+        "endChar": 43
+      },
+      "revId": "fd6cd2fa6e82c9588d2437c6d8cbb03e29286c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "403a7eaf_c26ed413",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-08-10T11:16:47Z",
+      "side": 1,
+      "message": "Email sent to Ulan and Hannes so that we agree on this value.",
+      "parentUuid": "de5ecc3d_80fc384c",
       "range": {
         "startLine": 143,
         "startChar": 38,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4dc888b2_e66adb62",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1793,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-08-10T11:16:47Z",
+      "side": 1,
+      "message": "Email sent.",
+      "parentUuid": "7e07e145_b8ec1e49",
+      "range": {
+        "startLine": 1793,
+        "startChar": 43,
+        "endLine": 1793,
+        "endChar": 67
+      },
+      "revId": "fd6cd2fa6e82c9588d2437c6d8cbb03e29286c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c95ed33_9b9b3172",
         "filename": "src/heap/heap.h",
         "patchSetId": 17
@@ -91,6 +163,30 @@
       "revId": "fd6cd2fa6e82c9588d2437c6d8cbb03e29286c64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20bb2bce_8526279b",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-08-10T11:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c95ed33_9b9b3172",
+      "range": {
+        "startLine": 1972,
+        "startChar": 5,
+        "endLine": 1972,
+        "endChar": 10
+      },
+      "revId": "fd6cd2fa6e82c9588d2437c6d8cbb03e29286c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "0d146783_c87cb7a0",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 5662,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-08-10T11:16:47Z",
+      "side": 1,
+      "message": "Okay, will land seperately.",
+      "parentUuid": "f0b123e7_32e408cc",
+      "range": {
+        "startLine": 5662,
+        "startChar": 21,
+        "endLine": 5662,
+        "endChar": 58
+      },
+      "revId": "fd6cd2fa6e82c9588d2437c6d8cbb03e29286c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec256d3d_0469f1ad",
         "filename": "test/mjsunit/regress/regress-crbug-380671.js",
         "patchSetId": 17
@@ -128,6 +248,30 @@
       "writtenOn": "2018-08-10T08:42:41Z",
       "side": 1,
       "message": "You can land this separately if you think that the main CL will take some more time.",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "fd6cd2fa6e82c9588d2437c6d8cbb03e29286c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0eb141c_44f79ffb",
+        "filename": "test/mjsunit/regress/regress-crbug-380671.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1287560
+      },
+      "writtenOn": "2018-08-10T11:16:47Z",
+      "side": 1,
+      "message": "Okay, will land seperately.",
+      "parentUuid": "ec256d3d_0469f1ad",
       "range": {
         "startLine": 12,
         "startChar": 9,
