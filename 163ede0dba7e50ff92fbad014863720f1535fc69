@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7b5a132d_c6eac4cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-10T15:22:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2df59ea2_5728d116",
+      "revId": "163ede0dba7e50ff92fbad014863720f1535fc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f0eba66_e8df9a08",
         "filename": "src/runtime/runtime.h",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "163ede0dba7e50ff92fbad014863720f1535fc69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d00c8dfb_81a93a72",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-10T15:22:35Z",
+      "side": 1,
+      "message": "I changed it to \"SetWasmThreadsEnabled\" now. \"SetWasmThreadsEnabledEmbedderCallback\" Sounds like it should get a callback as parameter, but actually it only gets the return value of the callback as the parameter.",
+      "parentUuid": "6f0eba66_e8df9a08",
+      "revId": "163ede0dba7e50ff92fbad014863720f1535fc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
