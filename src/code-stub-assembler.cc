@@ -1958,28 +1958,35 @@ void CodeStubAssembler::FixedArrayBoundsCheck(TNode<FixedArray> array,
                                               Node* index,
                                               int additional_offset,
                                               ParameterMode parameter_mode) {
-  DCHECK_EQ(0, additional_offset % kPointerSize);
-  if (parameter_mode == ParameterMode::SMI_PARAMETERS) {
-    TNode<Smi> effective_index;
-    Smi* constant_index;
-    bool index_is_constant = ToSmiConstant(index, constant_index);
-    if (index_is_constant) {
-      effective_index = SmiConstant(Smi::ToInt(constant_index) +
-                                    additional_offset / kPointerSize);
-    } else if (additional_offset != 0) {
-      effective_index =
-          SmiAdd(CAST(index), SmiConstant(additional_offset / kPointerSize));
+  bool emit_bounds_check = FLAG_fixed_array_bounds_checks;
+#ifdef DEBUG
+  emit_bounds_check = true;
+#endif
+  if (emit_bounds_check) {
+    DCHECK_EQ(0, additional_offset % kPointerSize);
+    if (parameter_mode == ParameterMode::SMI_PARAMETERS) {
+      TNode<Smi> effective_index;
+      Smi* constant_index;
+      bool index_is_constant = ToSmiConstant(index, constant_index);
+      if (index_is_constant) {
+        effective_index = SmiConstant(Smi::ToInt(constant_index) +
+                                      additional_offset / kPointerSize);
+      } else if (additional_offset != 0) {
+        effective_index =
+            SmiAdd(CAST(index), SmiConstant(additional_offset / kPointerSize));
+      } else {
+        effective_index = CAST(index);
+      }
+      CSA_CHECK(this,
+                SmiBelow(effective_index, LoadFixedArrayBaseLength(array)));
     } else {
-      effective_index = CAST(index);
+      // IntPtrAdd does constant-folding automatically.
+      TNode<IntPtrT> effective_index =
+          IntPtrAdd(UncheckedCast<IntPtrT>(index),
+                    IntPtrConstant(additional_offset / kPointerSize));
+      CSA_CHECK(this, UintPtrLessThan(effective_index,
+                                      LoadAndUntagFixedArrayBaseLength(array)));
     }
-    CSA_CHECK(this, SmiBelow(effective_index, LoadFixedArrayBaseLength(array)));
-  } else {
-    // IntPtrAdd does constant-folding automatically.
-    TNode<IntPtrT> effective_index =
-        IntPtrAdd(UncheckedCast<IntPtrT>(index),
-                  IntPtrConstant(additional_offset / kPointerSize));
-    CSA_CHECK(this, UintPtrLessThan(effective_index,
-                                    LoadAndUntagFixedArrayBaseLength(array)));
   }
 }
 
