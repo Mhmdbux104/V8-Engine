@@ -50,4 +50,24 @@ assertEquals(options.locale, collatorBraket.resolvedOptions().locale);
 var collatorWithOptions = new Intl.Collator(undefined, {usage: 'search'});
 var locale = collatorWithOptions.resolvedOptions().locale;
 assertLanguageTag(%GetDefaultICULocale(), locale);
+
+// As per the spec, V8 shouldn't add the 'co-search' unicode extension
+// to the language tag, when the extension value is search or
+// standard. But, deleting it from the language tag returned by ICU is
+// expensive as we have to reparse the tag and trim it, or create a
+// new ICU locale class without the 'co' unicode extension.
+//
+// Since V8 will anyway not consider the 'co-search' value if passed
+// in as an extension, I think it's fine to digress from the spec
+// here.
+assertEquals(locale.indexOf('-co-search'), 7);
+
+collatorWithOptions = new Intl.Collator(locale);
+locale = collatorWithOptions.resolvedOptions().locale;
+assertLanguageTag(%GetDefaultICULocale(), locale);
+assertEquals(locale.indexOf('-co-search'), -1);
+
+collatorWithOptions = new Intl.Collator(undefined, {usage: 'sort'});
+locale = collatorWithOptions.resolvedOptions().locale;
+assertLanguageTag(%GetDefaultICULocale(), locale);
 assertEquals(locale.indexOf('-co-search'), -1);
