@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2df59ea2_5728d116",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-10T13:56:16Z",
+      "side": 1,
+      "message": "ackward/awkward/\n\nWhich is...awkward to spell :)",
+      "revId": "163ede0dba7e50ff92fbad014863720f1535fc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f0eba66_e8df9a08",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-10T13:56:16Z",
+      "side": 1,
+      "message": "SetWasmThreadsEnabledEmbedderCallback?",
+      "revId": "163ede0dba7e50ff92fbad014863720f1535fc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
