@@ -74,6 +74,20 @@ class HeapController : public MemoryController {
   const char* ControllerName() { return "HeapController"; }
 };
 
+class GlobalMemoryController : public MemoryController {
+ public:
+  explicit GlobalMemoryController(Heap* heap)
+      : MemoryController(heap, 1.1, 4.0, 1.3, 0.97, kMinMemorySize,
+                         kMaxMemorySize) {}
+
+  // Sizes are in MB.
+  static const size_t kMinMemorySize = 128 * Heap::kPointerMultiplier;
+  static const size_t kMaxMemorySize = 1024 * Heap::kPointerMultiplier;
+
+ protected:
+  const char* ControllerName() { return "GlobalMemoryController"; }
+};
+
 }  // namespace internal
 }  // namespace v8
 
