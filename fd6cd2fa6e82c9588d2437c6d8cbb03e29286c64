@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e04b92db_88c346a6",
+        "filename": "src/heap/heap-controller.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-10T08:42:41Z",
+      "side": 1,
+      "message": "I think we have 8M minimum size for V8 and 64M for external memory on the API. We probably need to preserve the 64M from the API here.",
+      "range": {
+        "startLine": 84,
+        "startChar": 22,
+        "endLine": 84,
+        "endChar": 36
+      },
+      "revId": "fd6cd2fa6e82c9588d2437c6d8cbb03e29286c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de5ecc3d_80fc384c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-10T08:42:41Z",
+      "side": 1,
+      "message": "No wiggle room for the max limit compared V8\u0027s on-heap limit?",
+      "range": {
+        "startLine": 143,
+        "startChar": 38,
+        "endLine": 143,
+        "endChar": 43
+      },
+      "revId": "fd6cd2fa6e82c9588d2437c6d8cbb03e29286c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e07e145_b8ec1e49",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1793,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-10T08:42:41Z",
+      "side": 1,
+      "message": "Again, same max?",
+      "range": {
+        "startLine": 1793,
+        "startChar": 43,
+        "endLine": 1793,
+        "endChar": 67
+      },
+      "revId": "fd6cd2fa6e82c9588d2437c6d8cbb03e29286c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c95ed33_9b9b3172",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-10T08:42:41Z",
+      "side": 1,
+      "message": "nit: Here and below: That\u0027s not \"total\" but merely external backing store memory, right?",
+      "range": {
+        "startLine": 1972,
+        "startChar": 5,
+        "endLine": 1972,
+        "endChar": 10
+      },
+      "revId": "fd6cd2fa6e82c9588d2437c6d8cbb03e29286c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0b123e7_32e408cc",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 5662,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-10T08:42:41Z",
+      "side": 1,
+      "message": "Maybe land separately.",
+      "range": {
+        "startLine": 5662,
+        "startChar": 21,
+        "endLine": 5662,
+        "endChar": 58
+      },
+      "revId": "fd6cd2fa6e82c9588d2437c6d8cbb03e29286c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec256d3d_0469f1ad",
+        "filename": "test/mjsunit/regress/regress-crbug-380671.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-10T08:42:41Z",
+      "side": 1,
+      "message": "You can land this separately if you think that the main CL will take some more time.",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "fd6cd2fa6e82c9588d2437c6d8cbb03e29286c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
