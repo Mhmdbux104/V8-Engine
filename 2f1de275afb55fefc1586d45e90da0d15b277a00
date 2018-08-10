@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "caf659af_9b9ac5ee",
+        "filename": "tools/testrunner/local/android.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-08-10T18:52:37Z",
+      "side": 1,
+      "message": "I still find it a strange pattern that this is needed. Why do we have a context manager and a with statement if we have to call close afterwards. Not needing to call close is the text book example of a context manager...\n\nnit: Either way... also here 2 spaces would be nice.",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 23
+      },
+      "revId": "2f1de275afb55fefc1586d45e90da0d15b277a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
