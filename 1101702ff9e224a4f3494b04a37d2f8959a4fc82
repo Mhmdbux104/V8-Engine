@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "6b57e2b1_50339f1f",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-08-10T08:23:06Z",
+      "side": 1,
+      "message": "I would need to pass sizeof(result) as a parameter as well. Int32ToFLoat32 and Float32ToInt32 don\u0027t use this. Should I introduce them there too?",
+      "parentUuid": "4692d3e3_efa979f4",
+      "range": {
+        "startLine": 1463,
+        "startChar": 71,
+        "endLine": 1463,
+        "endChar": 77
+      },
+      "revId": "1101702ff9e224a4f3494b04a37d2f8959a4fc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce002212_543b775c",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-08-10T08:23:06Z",
+      "side": 1,
+      "message": "I would prefer to keep it this way because other functions that are already here (Float32ToInt32, Int32ToFloat32 use the same naming pattern. But I agree this is a good idea, it just needs to be done everywhere (if you want I can do it).",
+      "parentUuid": "ed560436_c3564b63",
+      "range": {
+        "startLine": 1463,
+        "startChar": 50,
+        "endLine": 1463,
+        "endChar": 62
+      },
+      "revId": "1101702ff9e224a4f3494b04a37d2f8959a4fc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3c90c08_e77ff11e",
         "filename": "src/compiler/simd-scalar-lowering.cc",
         "patchSetId": 2
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "50cb9e40_b9ea0f04",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1464,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-08-10T08:23:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b3c90c08_e77ff11e",
+      "range": {
+        "startLine": 1464,
+        "startChar": 12,
+        "endLine": 1464,
+        "endChar": 33
+      },
+      "revId": "1101702ff9e224a4f3494b04a37d2f8959a4fc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5daee01_0b6f4be2",
         "filename": "src/compiler/simd-scalar-lowering.cc",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2018-08-08T19:54:50Z",
       "side": 1,
       "message": "why do we need to create this node? Can\u0027t we directly use replacements[smaller_ints_in_int32 * i + j]?",
+      "range": {
+        "startLine": 1505,
+        "startChar": 36,
+        "endLine": 1505,
+        "endChar": 43
+      },
+      "revId": "1101702ff9e224a4f3494b04a37d2f8959a4fc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1888c7f0_3d8972c5",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-08-10T08:23:06Z",
+      "side": 1,
+      "message": "On MIPS, 8-bit values are actually kept in 32-bit registers. If 8-bit value is sign extended, the upper 24 bits will be all 1s, and Word32And will not work. Maybe behavior is different on other architectures.",
+      "parentUuid": "e5daee01_0b6f4be2",
       "range": {
         "startLine": 1505,
         "startChar": 36,
