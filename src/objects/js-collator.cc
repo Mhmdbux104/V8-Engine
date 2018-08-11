@@ -531,5 +531,17 @@ const char* JSCollator::UsageToString(Usage usage) {
   }
 }
 
+// static
+Handle<Object> JSCollator::CompareStrings(Isolate* isolate,
+                                          Handle<JSCollator> collator,
+                                          Handle<String> x, Handle<String> y) {
+  icu::Collator* coll = collator->icu_collator()->raw();
+  icu::UnicodeString str_x(x->GetTwoByteData(0), x->length());
+  icu::UnicodeString str_y(y->GetTwoByteData(0), y->length());
+
+  int result = coll->compare(str_x, str_y);
+  return isolate->factory()->NewNumberFromInt(result);
+}
+
 }  // namespace internal
 }  // namespace v8
