@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84f443c3_aa10b055",
+        "filename": "tools/testrunner/local/android.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-08-11T09:06:50Z",
+      "side": 1,
+      "message": "Turns out it has to be outside of the with-statement. For some reason locat_file.Stop(), which is called when existing from the with-scope, does not close the temp file into which logcats are written. If we call Close() before existing with-statement, the temp file is deleted and therefore nothing is written into output_file.",
+      "range": {
+        "startLine": 180,
+        "startChar": 6,
+        "endLine": 180,
+        "endChar": 20
+      },
+      "revId": "8e0fcd20d605dd85281b3ad6f555d0d452e7d999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
