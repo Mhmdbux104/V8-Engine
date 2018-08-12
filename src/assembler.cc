@@ -970,16 +970,23 @@ bool ArmConstPool::RecordEntry(uint64_t data, RelocInfo::Mode rmode) {
 
 bool ArmConstPool::RecordKey(ConstPoolKey key, int offset) {
   bool write_reloc_info = !IsDuplicate(key);
+  int sequence_number = -1;
   if (write_reloc_info) {
     if (key.is_value32()) {
-      if (entry32_count_ == 0) first_use_32_ = offset;
+      if (entry32_count_ == 0 || first_use_32_ < offset + Entry32Count()) {
+        first_use_32_ = offset;
+      }
+      sequence_number = entry32_count_;
       ++entry32_count_;
     } else {
-      if (entry64_count_ == 0) first_use_64_ = offset;
+      if (entry64_count_ == 0 || first_use_64_ < offset + Entry64Count()) {
+        first_use_64_ = offset;
+      }
+      sequence_number = entry64_count_;
       ++entry64_count_;
     }
   }
-  entries_.insert(std::make_pair(key, offset));
+  entries_.insert({key, {offset, sequence_number}});
 
   if (Entry32Count() + Entry64Count() >
       ArmConstPool::kApproxMaxPoolEntryCount) {
@@ -1024,7 +1031,11 @@ void ArmConstPool::Emit(bool require_jump) {
   EmitMarker(require_alignment);
   EmitGuard();
   if (require_alignment) assm_->Align(8);
-  EmitEntries();
+  Address const_pool_start = assm_->pc_address();
+  for (size_t i = 0; i < Entry32Count() + 2 * Entry64Count(); ++i) {
+    assm_->dd(0);
+  }
+  WriteEntries(const_pool_start);
   assm_->RecordComment("]");
 
   if (after_pool.is_linked()) assm_->bind(&after_pool);
@@ -1081,16 +1092,18 @@ void ArmConstPool::BlockFor(int instructions) {
   }
 }
 
-void ArmConstPool::EmitEntries() {
+void ArmConstPool::WriteEntries(Address where) {
   for (auto iter = entries_.begin(); iter != entries_.end();) {
     DCHECK(iter->first.is_value32() || IsAligned(assm_->pc_offset(), 8));
     auto range = entries_.equal_range(iter->first);
     bool shared = iter->first.AllowsDeduplication();
     for (auto it = range.first; it != range.second; ++it) {
       SetLoadOffsetToConstPoolEntry(it->second, assm_->pc_offset(), it->first);
-      if (!shared) Emit(it->first);
+      if (!shared)
+        Write(it->first, EntryOffsetOf(where, it->first, it->second));
     }
-    if (shared) Emit(iter->first);
+    if (shared)
+      Write(iter->first, EntryOffsetOf(where, iter->first, iter->second));
     iter = range.second;
   }
 }
@@ -1101,7 +1114,7 @@ bool ArmConstPool::EnsureEntry32Exists(uint32_t data, RelocInfo::Mode mode,
   auto i = entries_.equal_range(key);
   if (i.first == entries_.end()) return false;
   for (auto j = i.first; j != i.second; ++j) {
-    if (j->second == offset && j->first.is_value32()) return true;
+    if (j->second.load_offset == offset && j->first.is_value32()) return true;
   }
   return false;
 }
@@ -1112,7 +1125,7 @@ bool ArmConstPool::EnsureEntry64Exists(uint64_t data, RelocInfo::Mode mode,
   auto i = entries_.equal_range(key);
   if (i.first == entries_.end()) return false;
   for (auto j = i.first; j != i.second; ++j) {
-    if (j->second == offset && !j->first.is_value32()) return true;
+    if (j->second.load_offset == offset && !j->first.is_value32()) return true;
   }
   return false;
 }
@@ -1127,13 +1140,13 @@ bool ArmConstPool::ShouldEmitNow(bool require_jump) const {
   // unconditional branch and {dist32/64} exceeds {kOpportunityDist*}. (C)
   // {dist32/64} exceeds the desired approximate distance to the pool.
   bool require_alignment = IsAlignmentRequired(require_jump);
-  size_t pool_end_32 =
-      assm_->pc_offset() + ComputeSize(require_jump, require_alignment);
-  size_t pool_end_64 = pool_end_32 - Entry32Count() * 4;
+  size_t pool_start_64 =
+      prologue_size(require_jump) + require_alignment ? 4 : 0;
+  size_t pool_start_32 = pool_start_64 - Entry64Count() * 8;
   if (Entry64Count() != 0) {
     // The 64-bit constants are always emitted before the 32-bit constants, so
     // we subtract the size of the 32-bit constants from {size}.
-    size_t dist64 = pool_end_64 - first_use_64_;
+    size_t dist64 = pool_start_64 - first_use_64_;
     if ((dist64 + kCheckConstPoolInterval >= kMaxDistToPool64) ||
         (!require_jump && (dist64 >= kOpportunityDistToPool64)) ||
         (dist64 >= kApproxDistToFPPool)) {
@@ -1141,7 +1154,7 @@ bool ArmConstPool::ShouldEmitNow(bool require_jump) const {
     }
   }
   if (Entry32Count() != 0) {
-    size_t dist32 = pool_end_32 - first_use_32_;
+    size_t dist32 = pool_start_32 - first_use_32_;
     if ((dist32 + kCheckConstPoolInterval >= kMaxDistToPool32) ||
         (!require_jump && (dist32 >= kOpportunityDistToPool32)) ||
         (dist32 >= kApproxDistToIntPool)) {
@@ -1167,12 +1180,13 @@ bool ArmConstPool::IsAlignmentRequired(bool require_jump) const {
 
 bool ArmConstPool::IsInImmRangeIfEmittedAt(int pc_offset) {
   // Check that all entries are in range if the pool is emitted at {pc_offset}.
-  size_t pool_end_32 = pc_offset + ComputeSize(true, true);
-  size_t pool_end_64 = pool_end_32 - Entry32Count() * 4;
+  bool require_alignment = IsAlignmentRequired(true);
+  size_t pool_start_64 = prologue_size(true) + require_alignment ? 4 : 0;
+  size_t pool_start_32 = pool_start_64 - Entry64Count() * 8;
   bool entries_in_range_32 =
-      Entry32Count() == 0 || (pool_end_32 < first_use_32_ + kMaxDistToPool32);
+      Entry32Count() == 0 || (pool_start_32 < first_use_32_ + kMaxDistToPool32);
   bool entries_in_range_64 =
-      Entry64Count() == 0 || (pool_end_64 < first_use_64_ + kMaxDistToPool64);
+      Entry64Count() == 0 || (pool_start_64 < first_use_64_ + kMaxDistToPool64);
   return entries_in_range_32 && entries_in_range_64;
 }
 

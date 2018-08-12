@@ -257,6 +257,7 @@ class V8_EXPORT_PRIVATE AssemblerBase : public Malloced {
   // The program counter, which points into the buffer above and moves forward.
   // TODO(jkummerow): This should probably have type {Address}.
   byte* pc_;
+  Address pc_address() const { return reinterpret_cast<Address>(pc_); }
 
   void set_constant_pool_available(bool available) {
     if (FLAG_enable_embedded_constant_pool) {
@@ -1131,6 +1132,11 @@ inline bool operator==(const ConstPoolKey& a, const ConstPoolKey& b) {
                         : a.value64() == b.value64();
 }
 
+struct ConstPoolData {
+  int load_offset;
+  int sequence_number;
+};
+
 class ArmConstPool {
  public:
   explicit ArmConstPool(Assembler* assm);
@@ -1189,22 +1195,29 @@ class ArmConstPool {
   static const size_t kApproxMaxPoolEntryCount;
 
  private:
-  void EmitEntries();
+  void WriteEntries(Address where);
   void EmitMarker(bool require_alignment);
   int prologue_size(bool require_jump) const;
   bool RecordKey(ConstPoolKey key, int offset);
   bool IsDuplicate(const ConstPoolKey& key);
   void EmitGuard();
-  void Emit(const ConstPoolKey& key);
-  void SetLoadOffsetToConstPoolEntry(int load_offset, int entry_offset,
-                                     const ConstPoolKey& key);
+  void Write(const ConstPoolKey& key, Address constant_pool_entry);
+  void SetLoadOffsetToConstPoolEntry(const ConstPoolData& data,
+                                     int entry_offset, const ConstPoolKey& key);
+  Address EntryOffsetOf(Address const_pool_start, const ConstPoolKey& key,
+                        const ConstPoolData& data) {
+    size_t offset = key.is_value32()
+                        ? (Entry64Count() * 8 + data.sequence_number * 4)
+                        : (data.sequence_number * 8);
+    return const_pool_start + offset;
+  }
 
   Assembler* assm_;
   // Keep track of the first instruction requiring a constant pool entry
   // since the previous constant pool was emitted.
   int first_use_32_;
   int first_use_64_;
-  std::multimap<ConstPoolKey, int> entries_;
+  std::multimap<ConstPoolKey, ConstPoolData> entries_;
   size_t entry32_count_;
   size_t entry64_count_;
   int next_check_;

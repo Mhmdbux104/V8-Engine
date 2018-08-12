@@ -4808,19 +4808,19 @@ void ArmConstPool::EmitGuard() {
   assm_->EmitPoolGuard();
 }
 
-void ArmConstPool::Emit(const ConstPoolKey& key) {
+void ArmConstPool::Write(const ConstPoolKey& key, Address constant_pool_entry) {
   if (key.is_value32()) {
-    assm_->dc32(key.value32());
+    Memory::uint32_at(constant_pool_entry) = key.value32();
   } else {
-    assm_->dc64(key.value64());
+    Memory::uint64_at(constant_pool_entry) = key.value64();
   }
 }
 
-void ArmConstPool::SetLoadOffsetToConstPoolEntry(int load_offset,
+void ArmConstPool::SetLoadOffsetToConstPoolEntry(const ConstPoolData& data,
                                                  int entry_offset,
                                                  const ConstPoolKey& key) {
   CHECK(!key.is_value32());
-  Instruction* instr = assm_->InstructionAt(load_offset);
+  Instruction* instr = assm_->InstructionAt(data.load_offset);
   // Instruction to patch must be 'ldr rd, [pc, #offset]' with offset == 0.
   DCHECK(instr->IsLdrLiteral() && instr->ImmLLiteral() == 0);
   instr->SetImmPCOffsetTarget(assm_->options(), assm_->pc());
