@@ -970,16 +970,19 @@ bool ArmConstPool::RecordEntry(uint64_t data, RelocInfo::Mode rmode) {
 
 bool ArmConstPool::RecordKey(ConstPoolKey key, int offset) {
   bool write_reloc_info = !IsDuplicate(key);
+  int sequence_number = -1;
   if (write_reloc_info) {
     if (key.is_value32()) {
       if (entry32_count_ == 0) first_use_32_ = offset;
+      sequence_number = entry32_count_;
       ++entry32_count_;
     } else {
       if (entry64_count_ == 0) first_use_64_ = offset;
+      sequence_number = entry64_count_;
       ++entry64_count_;
     }
   }
-  entries_.insert(std::make_pair(key, offset));
+  entries_.insert({key, {offset, sequence_number}});
 
   if (Entry32Count() + Entry64Count() >
       ArmConstPool::kApproxMaxPoolEntryCount) {
@@ -1024,7 +1027,11 @@ void ArmConstPool::Emit(bool require_jump) {
   EmitMarker(require_alignment);
   EmitGuard();
   if (require_alignment) assm_->Align(8);
-  EmitEntries();
+  Address const_pool_start = assm_->pc_address();
+  for (size_t i = 0; i < Entry32Count() + 2 * Entry64Count(); ++i) {
+    assm_->dd(0);
+  }
+  WriteEntries(const_pool_start);
   assm_->RecordComment("]");
 
   if (after_pool.is_linked()) assm_->bind(&after_pool);
@@ -1081,16 +1088,18 @@ void ArmConstPool::BlockFor(int instructions) {
   }
 }
 
-void ArmConstPool::EmitEntries() {
+void ArmConstPool::WriteEntries(Address where) {
   for (auto iter = entries_.begin(); iter != entries_.end();) {
     DCHECK(iter->first.is_value32() || IsAligned(assm_->pc_offset(), 8));
     auto range = entries_.equal_range(iter->first);
     bool shared = iter->first.AllowsDeduplication();
     for (auto it = range.first; it != range.second; ++it) {
       SetLoadOffsetToConstPoolEntry(it->second, assm_->pc_offset(), it->first);
-      if (!shared) Emit(it->first);
+      if (!shared)
+        Write(it->first, EntryOffsetOf(where, it->first, it->second));
     }
-    if (shared) Emit(iter->first);
+    if (shared)
+      Write(iter->first, EntryOffsetOf(where, iter->first, iter->second));
     iter = range.second;
   }
 }
@@ -1101,7 +1110,7 @@ bool ArmConstPool::EnsureEntry32Exists(uint32_t data, RelocInfo::Mode mode,
   auto i = entries_.equal_range(key);
   if (i.first == entries_.end()) return false;
   for (auto j = i.first; j != i.second; ++j) {
-    if (j->second == offset && j->first.is_value32()) return true;
+    if (j->second.load_offset == offset && j->first.is_value32()) return true;
   }
   return false;
 }
@@ -1112,7 +1121,7 @@ bool ArmConstPool::EnsureEntry64Exists(uint64_t data, RelocInfo::Mode mode,
   auto i = entries_.equal_range(key);
   if (i.first == entries_.end()) return false;
   for (auto j = i.first; j != i.second; ++j) {
-    if (j->second == offset && !j->first.is_value32()) return true;
+    if (j->second.load_offset == offset && !j->first.is_value32()) return true;
   }
   return false;
 }

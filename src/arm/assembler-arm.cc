@@ -5189,34 +5189,34 @@ Register UseScratchRegisterScope::Acquire() {
   return reg;
 }
 
-void ArmConstPool::Emit(const ConstPoolKey& key) {
+void ArmConstPool::Write(const ConstPoolKey& key, Address constant_pool_entry) {
   if (key.is_value32()) {
-    assm_->dd(key.value32());
+    Memory::uint32_at(constant_pool_entry) = key.value32();
   } else {
-    assm_->dq(key.value64());
+    Memory::uint64_at(constant_pool_entry) = key.value64();
   }
 }
 
-void ArmConstPool::SetLoadOffsetToConstPoolEntry(int load_offset,
+void ArmConstPool::SetLoadOffsetToConstPoolEntry(const ConstPoolData& data,
                                                  int entry_offset,
                                                  const ConstPoolKey& key) {
   if (key.is_value32()) {
-    Instr instr = assm_->instr_at(load_offset);
+    Instr instr = assm_->instr_at(data.load_offset);
     // 64-bit loads shouldn't get here.
     DCHECK(!assm_->IsVldrDPcImmediateOffset(instr));
     DCHECK(!assm_->IsMovW(instr));
     DCHECK(assm_->IsLdrPcImmediateOffset(instr) &&
            assm_->GetLdrRegisterImmediateOffset(instr) == 0);
 
-    int offset = entry_offset - load_offset - Instruction::kPcLoadDelta;
-    assm_->instr_at_put(load_offset,
+    int offset = entry_offset - data.load_offset - Instruction::kPcLoadDelta;
+    assm_->instr_at_put(data.load_offset,
                         assm_->SetLdrRegisterImmediateOffset(instr, offset));
   } else {
-    Instr instr = assm_->instr_at(load_offset);
+    Instr instr = assm_->instr_at(data.load_offset);
     DCHECK(assm_->IsVldrDRegisterImmediate(instr));
     DCHECK_EQ(assm_->GetVldrDRegisterImmediateOffset(instr), 0);
-    int offset = entry_offset - load_offset - Instruction::kPcLoadDelta;
-    assm_->instr_at_put(load_offset,
+    int offset = entry_offset - data.load_offset - Instruction::kPcLoadDelta;
+    assm_->instr_at_put(data.load_offset,
                         assm_->SetVldrDRegisterImmediateOffset(instr, offset));
   }
 }
