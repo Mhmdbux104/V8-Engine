@@ -178,9 +178,15 @@ bool IsInterpreterFramePc(Isolate* isolate, Address pc,
   Code* interpreter_bytecode_dispatch =
       isolate->builtins()->builtin(Builtins::kInterpreterEnterBytecodeDispatch);
 
-  if (interpreter_entry_trampoline->contains(pc) ||
-      interpreter_bytecode_advance->contains(pc) ||
-      interpreter_bytecode_dispatch->contains(pc)) {
+  // This code should avoid following pointers on the heap because GC can be
+  // in progress. We are guaranteed that the trampolines do not move because
+  // they are builtins.
+  if ((pc >= interpreter_entry_trampoline->InstructionStart() &&
+       pc < interpreter_entry_trampoline->InstructionEnd()) ||
+      (pc >= interpreter_bytecode_advance->InstructionStart() &&
+       pc < interpreter_bytecode_advance->InstructionEnd()) ||
+      (pc >= interpreter_bytecode_dispatch->InstructionStart() &&
+       pc < interpreter_bytecode_dispatch->InstructionEnd())) {
     return true;
   } else if (FLAG_interpreted_frames_native_stack) {
     intptr_t marker = Memory::intptr_at(
@@ -190,7 +196,7 @@ bool IsInterpreterFramePc(Isolate* isolate, Address pc,
     Object* maybe_function =
         Memory::Object_at(state->fp + StandardFrameConstants::kFunctionOffset);
     // There's no need to run a full ContainsSlow if we know the frame can't be
-    // an InterpretedFrame,  so we do these fast checks first
+    // an InterpretedFrame, so we do these fast checks first.
     if (StackFrame::IsTypeMarker(marker) || maybe_function->IsSmi()) {
       return false;
     } else if (!isolate->heap()->code_space()->ContainsSlow(pc)) {
