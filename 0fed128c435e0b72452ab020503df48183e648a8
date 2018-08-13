@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46cc4810_ab0a3ce4",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3557,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-13T17:29:02Z",
+      "side": 1,
+      "message": "How do we know that the length is a power of two?",
+      "range": {
+        "startLine": 3557,
+        "startChar": 13,
+        "endLine": 3557,
+        "endChar": 39
+      },
+      "revId": "0fed128c435e0b72452ab020503df48183e648a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36dd5952_5dcdb8e6",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3577,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-13T17:29:02Z",
+      "side": 1,
+      "message": "If there is a collision we grow to the full size?",
+      "range": {
+        "startLine": 3577,
+        "startChar": 3,
+        "endLine": 3577,
+        "endChar": 68
+      },
+      "revId": "0fed128c435e0b72452ab020503df48183e648a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57696f20_624e78cd",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3580,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-13T17:29:02Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we also set the cache[hash] to the (number, js_string)?\nWhat about the existing entries, are they lost?",
+      "range": {
+        "startLine": 3580,
+        "startChar": 5,
+        "endLine": 3580,
+        "endChar": 61
+      },
+      "revId": "0fed128c435e0b72452ab020503df48183e648a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cfd2097_25752fd8",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-13T17:29:02Z",
+      "side": 1,
+      "message": "I don\u0027t understand this heuristic. Shouldn\u0027t this be based on the largest object size that fits a page?\n\nNote that the current semi-space size can be much smaller than the max_semi_space_size for most of the time.",
+      "range": {
+        "startLine": 597,
+        "startChar": 36,
+        "endLine": 597,
+        "endChar": 62
+      },
+      "revId": "0fed128c435e0b72452ab020503df48183e648a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
