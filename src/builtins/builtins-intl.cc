@@ -1121,5 +1121,29 @@ BUILTIN(CollatorConstructor) {
                                         isolate, collator, locales, options));
 }
 
+// TODO(bstell): enable this anonymous namespace once this code is called.
+// namespace {
+
+// ECMA 402 9.2.2 BestAvailableLocale ( availableLocales, locale )
+// https://tc39.github.io/ecma402/#sec-bestavailablelocale
+std::string BestAvailableLocale(std::set<std::string> available_locales,
+                                std::string locale) {
+  do {
+    if (available_locales.find(locale) != available_locales.end()) {
+      return locale;
+    }
+    // Truncate locale if possible.
+    size_t pos = locale.find("-");
+    if (pos == std::string::npos) {
+      break;
+    }
+    locale = locale.substr(pos + 1);
+  } while (true);
+
+  return "";
+}
+
+// }  // namespace
+
 }  // namespace internal
 }  // namespace v8
