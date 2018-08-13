@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cc9b0b9_1b44563d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2581,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-13T15:22:02Z",
+      "side": 1,
+      "message": "This is the wrong way around. If it\u0027s intact, then we want to optimize. You should also move the check into the IsHoleyElementsKind branch since it\u0027s only relevant for holey arrays.",
+      "revId": "49dd2270e24e7366e14c767fc9b169ae931a98ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
