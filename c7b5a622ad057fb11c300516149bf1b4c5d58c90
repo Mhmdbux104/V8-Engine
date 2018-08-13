@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4ca0c7f_3842e2ca",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-13T09:20:56Z",
+      "side": 1,
+      "message": "Would it make sense to create an overload that takes a Smi value and automatically skips the write barrier? (We\u0027d need a smi cast at the use-site then)",
+      "revId": "c7b5a622ad057fb11c300516149bf1b4c5d58c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
