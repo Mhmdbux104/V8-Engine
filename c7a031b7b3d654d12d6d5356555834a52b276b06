@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cf418df_a9760b11",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-13T08:58:45Z",
+      "side": 1,
+      "message": "I have a WIP CL that contains macros also for these kinds of functions.",
+      "revId": "c7a031b7b3d654d12d6d5356555834a52b276b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
