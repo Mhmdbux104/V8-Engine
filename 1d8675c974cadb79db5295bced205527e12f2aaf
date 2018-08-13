@@ -22,6 +22,30 @@
       "revId": "1d8675c974cadb79db5295bced205527e12f2aaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dd21ded_9cfab183",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-13T13:13:02Z",
+      "side": 1,
+      "message": "It appears it isn\u0027t needed at all, removed.",
+      "parentUuid": "ec8e010b_ca27b1d6",
+      "range": {
+        "startLine": 1333,
+        "startChar": 33,
+        "endLine": 1333,
+        "endChar": 52
+      },
+      "revId": "1d8675c974cadb79db5295bced205527e12f2aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
