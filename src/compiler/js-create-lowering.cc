@@ -105,6 +105,8 @@ Reduction JSCreateLowering::Reduce(Node* node) {
       return ReduceJSCreateGeneratorObject(node);
     case IrOpcode::kJSCreateObject:
       return ReduceJSCreateObject(node);
+    case IrOpcode::kJSCloneObject:
+      return ReduceJSCloneObject(node);
     default:
       break;
   }
@@ -1416,6 +1418,120 @@ Reduction JSCreateLowering::ReduceJSCreateObject(Node* node) {
 
   ReplaceWithValue(node, value, effect, control);
   return Replace(value);
+}
+
+Reduction JSCreateLowering::ReduceJSCloneObject(Node* node) {
+  DCHECK_EQ(IrOpcode::kJSCloneObject, node->opcode());
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+  Node* source = NodeProperties::GetValueInput(node, 0);
+
+  const CloneObjectParameters& p = CloneObjectParametersOf(node->op());
+  FeedbackVectorRef feedback_vector(js_heap_broker(), p.feedback().vector());
+  CloneObjectFeedbackRef feedback =
+      feedback_vector.GetCloneObjectFeedback(p.feedback().slot());
+
+  if (!feedback.IsMonomorphic()) return NoChange();
+  MapRef source_map = feedback.front().source_map();
+  MapRef map = feedback.front().result_map();
+
+  // Give up lowering unless one of the following is true:
+  //   - source is a HeapConstant JSObject
+  //   - source object is a non-String primitive
+  Type source_type = NodeProperties::GetType(source);
+  if (!(source_type.Is(Type::Object()) && source_type.IsHeapConstant()) &&
+      (!source_type.Is(Type::Primitive()) ||
+       source_type.Maybe(Type::String()))) {
+    return NoChange();
+  }
+
+  Node* properties = jsgraph()->EmptyFixedArrayConstant();
+  Node* elements = jsgraph()->EmptyFixedArrayConstant();
+
+  if (source_type.Is(Type::Object())) {
+    DCHECK_EQ(source_map.NumberOfOwnDescriptors(),
+              map.NumberOfOwnDescriptors());
+    DCHECK_EQ(source_map.GetInObjectProperties(), map.GetInObjectProperties());
+    JSObjectRef source = source_type.AsHeapConstant()->Ref().AsJSObject();
+    DCHECK(source.map().equals(source_map));
+
+    FixedArrayBaseRef source_elements = source.elements();
+    if (source_elements.length() > 0) {
+      if (source_elements.map().IsFixedCowArrayMap()) {
+        // Question: Is this actually valid, or is it better to do an actual
+        // LoadField from the source object?
+        elements = jsgraph()->Constant(source_elements.object());
+      } else {
+        AllocationBuilder a(jsgraph(), effect, control);
+        a.AllocateArray(source_elements.length(), factory()->fixed_array_map());
+
+        if (source_elements.IsFixedArray()) {
+          auto fast_elements = source_elements.AsFixedArray();
+
+          for (int i = 0; i < source_elements.length(); ++i) {
+            Node* index = jsgraph()->Constant(i);
+            a.Store(AccessBuilder::ForFixedArrayElement(), index,
+                    jsgraph()->Constant(fast_elements.get(i).object()));
+          }
+        } else {
+          auto double_elements = source_elements.AsFixedDoubleArray();
+          for (int i = 0; i < source_elements.length(); ++i) {
+            Node* index = jsgraph()->Constant(i);
+            if (double_elements.is_the_hole(i)) {
+              a.Store(AccessBuilder::ForFixedArrayElement(), index,
+                      jsgraph()->TheHoleConstant());
+            } else {
+              a.Store(AccessBuilder::ForFixedArrayElement(), index,
+                      jsgraph()->Constant(double_elements.get_scalar(i)));
+            }
+          }
+        }
+
+        elements = effect = a.Finish();
+      }
+    }
+
+    if (map.HasOutOfObjectProperties()) {
+      AllocationBuilder a(jsgraph(), effect, control);
+      int size = map.NumberOfOwnDescriptors() - map.GetInObjectProperties();
+      a.Allocate(PropertyArray::SizeFor(size), NOT_TENURED,
+                 Type::OtherInternal());
+      a.Store(AccessBuilder::ForMap(), jsgraph()->PropertyArrayMapConstant());
+      a.Store(AccessBuilder::ForFixedArrayLength(), jsgraph()->Constant(size));
+
+      for (int i = 0; i < size; ++i) {
+        FieldIndex source_index =
+            source_map.GetFieldIndexFor(i + source_map.GetInObjectProperties());
+        ObjectRef property = source.RawFastPropertyAt(source_index);
+        a.Store(AccessBuilder::ForFixedArrayElement(), jsgraph()->Constant(i),
+                jsgraph()->Constant(property.object()));
+      }
+
+      properties = effect = a.Finish();
+    }
+  } else {
+    DCHECK_EQ(0, map.NumberOfOwnDescriptors());
+  }
+
+  AllocationBuilder a(jsgraph(), effect, control);
+  a.Allocate(map.instance_size(), NOT_TENURED, Type::OtherObject());
+  a.Store(AccessBuilder::ForMap(), map);
+  a.Store(AccessBuilder::ForJSObjectPropertiesOrHash(), properties);
+  a.Store(AccessBuilder::ForJSObjectElements(), elements);
+
+  if (source_type.Is(Type::Object())) {
+    JSObjectRef source = source_type.AsHeapConstant()->Ref().AsJSObject();
+    for (int i = 0; i < map.GetInObjectProperties(); ++i) {
+      FieldIndex source_index = source_map.GetFieldIndexFor(i);
+      ObjectRef property = source.RawFastPropertyAt(source_index);
+      a.Store(AccessBuilder::ForJSObjectInObjectProperty(map, i),
+              jsgraph()->Constant(property.object()));
+    }
+  }
+
+  RelaxControls(node);
+  a.FinishAndChange(node);
+  return Changed(node);
 }
 
 // Helper that allocates a FixedArray holding argument values recorded in the

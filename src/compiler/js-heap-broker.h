@@ -255,11 +255,29 @@ class ScriptContextTableRef : public HeapObjectRef {
   base::Optional<LookupResult> lookup(const NameRef& name) const;
 };
 
+class FeedbackRefBase {
+ public:
+  virtual ~FeedbackRefBase() = default;
+
+  InlineCacheState ic_state() const { return ic_state_; }
+  bool IsMonomorphic() const { return ic_state() == MONOMORPHIC; }
+
+ protected:
+  explicit FeedbackRefBase(InlineCacheState state) : ic_state_(state) {}
+
+ private:
+  InlineCacheState ic_state_;
+};
+
+class CloneObjectFeedbackRef;
+
 class FeedbackVectorRef : public HeapObjectRef {
  public:
   using HeapObjectRef::HeapObjectRef;
 
   ObjectRef get(FeedbackSlot slot) const;
+
+  CloneObjectFeedbackRef GetCloneObjectFeedback(FeedbackSlot slot) const;
 };
 
 class AllocationSiteRef : public HeapObjectRef {
@@ -290,6 +308,7 @@ class MapRef : public HeapObjectRef {
   int GetInObjectPropertyOffset(int index) const;
   ObjectRef constructor_or_backpointer() const;
   ElementsKind elements_kind() const;
+  bool HasOutOfObjectProperties() const;
 
   MapRef AsElementsKind(ElementsKind kind) const;
 
@@ -306,6 +325,45 @@ class MapRef : public HeapObjectRef {
 
   // Concerning the underlying instance_descriptors:
   ObjectRef GetFieldType(int descriptor) const;
+};
+
+class CloneObjectFeedbackRef : public FeedbackRefBase {
+ public:
+  struct MapRefPair : std::pair<MapRef, MapRef> {
+    MapRefPair(MapRef source, MapRef result)
+        : std::pair<MapRef, MapRef>(source, result) {}
+    const MapRef& source_map() const { return first; }
+    const MapRef& result_map() const { return second; }
+  };
+
+  CloneObjectFeedbackRef() : FeedbackRefBase(MEGAMORPHIC) {}
+
+  explicit CloneObjectFeedbackRef(std::vector<MapRefPair>&& feedback)
+      : FeedbackRefBase(feedback.size() == 1
+                            ? MONOMORPHIC
+                            : (feedback.size() ? POLYMORPHIC : MEGAMORPHIC)),
+        feedback_(feedback) {}
+
+  using size_type = std::vector<MapRefPair>::size_type;
+  size_type size() const { return feedback_.size(); }
+
+  using iterator = std::vector<MapRefPair>::iterator;
+  using const_iterator = std::vector<MapRefPair>::const_iterator;
+  iterator begin() { return feedback_.begin(); }
+  iterator end() { return feedback_.end(); }
+  const_iterator begin() const { return feedback_.begin(); }
+  const_iterator end() const { return feedback_.end(); }
+  MapRefPair& front() {
+    DCHECK(size());
+    return feedback_.front();
+  }
+  MapRefPair& operator[](size_type index) {
+    DCHECK(index < size());
+    return feedback_[index];
+  }
+
+ private:
+  std::vector<MapRefPair> feedback_;
 };
 
 class FixedArrayBaseRef : public HeapObjectRef {

@@ -446,6 +446,44 @@ ObjectRef FeedbackVectorRef::get(FeedbackSlot slot) const {
   return ObjectRef(broker(), value);
 }
 
+CloneObjectFeedbackRef FeedbackVectorRef::GetCloneObjectFeedback(
+    FeedbackSlot slot) const {
+  AllowHandleAllocation handle_allocation;
+  AllowHandleDereference handle_dereference;
+
+  FeedbackNexus nexus(object<FeedbackVector>(), slot);
+
+  std::vector<CloneObjectFeedbackRef::MapRefPair> feedback;
+  Isolate* isolate = broker()->isolate();
+  JSHeapBroker* broker = this->broker();
+
+  switch (nexus.StateFromFeedback()) {
+    case MONOMORPHIC: {
+      feedback.emplace_back(
+          MapRef(broker, handle(nexus.GetFeedback()->GetHeapObject(), isolate)),
+          MapRef(broker,
+                 handle(nexus.GetFeedbackExtra()->ToObject(), isolate)));
+      break;
+    }
+    case POLYMORPHIC: {
+      Object* data = nexus.GetFeedback()->ToObject();
+      Handle<WeakFixedArray> array(WeakFixedArray::cast(data), isolate);
+      for (int i = 0; i < array->synchronized_length(); i += 2) {
+        MaybeObject* source = array->Get(i);
+        if (source->IsClearedWeakHeapObject()) continue;
+        feedback.emplace_back(
+            MapRef(broker, handle(source->GetHeapObject(), isolate)),
+            MapRef(broker, handle(array->Get(i + 1)->ToObject(), isolate)));
+      }
+      break;
+    }
+    default:
+      break;
+  }
+
+  return CloneObjectFeedbackRef(std::move(feedback));
+}
+
 bool JSObjectRef::IsUnboxedDoubleField(FieldIndex index) const {
   AllowHandleDereference handle_dereference;
   return object<JSObject>()->IsUnboxedDoubleField(index);
@@ -756,6 +794,7 @@ HANDLE_ACCESSOR_C(Map, int, GetInObjectPropertiesStartInWords)
 HANDLE_ACCESSOR_C(Map, int, instance_size)
 HANDLE_ACCESSOR_C(Map, int, NumberOfOwnDescriptors)
 HANDLE_ACCESSOR(Map, Object, constructor_or_backpointer)
+HANDLE_ACCESSOR_C(Map, bool, HasOutOfObjectProperties)
 
 HANDLE_ACCESSOR_C(MutableHeapNumber, double, value)
 
