@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81f8320f_fe3faaa0",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-13T19:04:42Z",
+      "side": 1,
+      "message": "small simplification: directly \u0027return \"\";\u0027 here instead of after the loop.",
+      "range": {
+        "startLine": 1138,
+        "startChar": 6,
+        "endLine": 1138,
+        "endChar": 12
+      },
+      "revId": "26b269a1dcf1be6056e54a05ae47cb4ff238630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6def2215_9c649059",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-13T19:04:42Z",
+      "side": 1,
+      "message": "Please either implement step 2c too, or add a comment:\n\n// TODO(bstell): implement spec step 2c:\n// If pos ≥ 2 and the character \"-\" occurs at index pos-2 of candidate,\n// decrease pos by 2.",
+      "range": {
+        "startLine": 1140,
+        "startChar": 35,
+        "endLine": 1140,
+        "endChar": 36
+      },
+      "revId": "26b269a1dcf1be6056e54a05ae47cb4ff238630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
