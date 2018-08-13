@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "b3766e8e_9c8ece62",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-08-13T17:38:29Z",
+      "side": 1,
+      "message": "I don\u0027t think they can be different: the feedback is type feedback only ever sees one Map, and elsewhere the compiler has deduced that the object providing that map is a constant --- If it is possible for them to be equal, could you explain how so I can make a note of that for the future?",
+      "parentUuid": "b677272c_3df67cd0",
+      "range": {
+        "startLine": 1455,
+        "startChar": 4,
+        "endLine": 1455,
+        "endChar": 44
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32eecfa7_c68fac5c",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 2
@@ -94,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "9eb2a3a4_69238acc",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-08-13T17:38:29Z",
+      "side": 1,
+      "message": "acknowledged and done",
+      "parentUuid": "32eecfa7_c68fac5c",
+      "range": {
+        "startLine": 1491,
+        "startChar": 4,
+        "endLine": 1492,
+        "endChar": 0
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fffa0d96_00dc971b",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 2
@@ -114,6 +162,30 @@
       "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f313ef0_fcd733f3",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-08-13T17:38:29Z",
+      "side": 1,
+      "message": "sounds good, done",
+      "parentUuid": "fffa0d96_00dc971b",
+      "range": {
+        "startLine": 1527,
+        "startChar": 2,
+        "endLine": 1527,
+        "endChar": 3
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
