@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdf8cfff_f174ae69",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1431,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-13T14:57:25Z",
+      "side": 1,
+      "message": "JSCreateReducer is prepared to be run concurrently, which means you should not access heap directly. \n\nPerhaps best approach would be to introduce something like \n\nstruct CloneObjectFeedback {\n  ... constructor ...\n  bool is_monomorphic;\n  MapRef source_map;\n  MapRef map;\n};\n\nand \n\nFeedbackRef {\n  ...\n  CloneObjectFeedback GetCloneObjectFeedback()\n  ...\n};\n\nin js-heap-broker.h. In js-heap-broker.cc, you would fetch the feedback from the heap (later we will write a serializer for this that will read from a copy).",
+      "range": {
+        "startLine": 1430,
+        "startChar": 0,
+        "endLine": 1431,
+        "endChar": 41
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26ba0276_2c7cb609",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-13T14:57:25Z",
+      "side": 1,
+      "message": "I have really hard time parsing these conditionals. Could you add a comment explaining what they say?\n\nMy parsing of this is that either it must be a heap constant node that is an instance of Type::Object() or a (not necessarily constant) primitive.",
+      "range": {
+        "startLine": 1442,
+        "startChar": 0,
+        "endLine": 1448,
+        "endChar": 3
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b677272c_3df67cd0",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-13T14:57:25Z",
+      "side": 1,
+      "message": "Why does this have to be equal? Static types can be different from dynamic feedback, no?",
+      "range": {
+        "startLine": 1455,
+        "startChar": 4,
+        "endLine": 1455,
+        "endChar": 44
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32eecfa7_c68fac5c",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-13T14:57:25Z",
+      "side": 1,
+      "message": "I do not fully understand how this is working, but should not we also check that map.NumberOfOwnDescriptors() equals source_map.NumberOfOwnDescriptors()?\n\nAnd perhaps some other consistency conditions between map and source_map.",
+      "range": {
+        "startLine": 1491,
+        "startChar": 4,
+        "endLine": 1492,
+        "endChar": 0
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fffa0d96_00dc971b",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-13T14:57:25Z",
+      "side": 1,
+      "message": "Would it make sense to add at least an else branch with DCHECK_EQ(map.NumberOfOwnDescriptors(), 0)?",
+      "range": {
+        "startLine": 1527,
+        "startChar": 2,
+        "endLine": 1527,
+        "endChar": 3
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
