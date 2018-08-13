@@ -1,0 +1,317 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6283f7ce_b258dcd3",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2958,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T17:17:41Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "a8a12e9939841db242e3dcf221be42fd06cce54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdd23281_b662c66a",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T17:17:41Z",
+      "side": 1,
+      "message": "Why was this added? I don\u0027t see icu methods used here.",
+      "revId": "a8a12e9939841db242e3dcf221be42fd06cce54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a66b168_022609a9",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T17:17:41Z",
+      "side": 1,
+      "message": "This should just be:\n  CHECK_RECEIVER(JSCollator, collator, method);",
+      "revId": "a8a12e9939841db242e3dcf221be42fd06cce54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edcde4c2_2f738dae",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T17:17:41Z",
+      "side": 1,
+      "message": "We don\u0027t need this. This is folded into the above CHECK_RECEIVER check.\n\nAs you have correctly figured out, an Object in ECMAScript speak, is a JSReceiver. A JSCollator subclasses from this (through JSReceiver-\u003eJSObject-\u003eJSCollator), so checking for a JSCollator is a more narrower check. When the spec says checks for an [[InitializedCollator]] internal slot, it basically does a brand check for JSCollator (but we don\u0027t have a specific InitialCollator internal slot for this, as it\u0027s just for the spec to do branding and isn\u0027t observable). We can instead just do a IsJSCollator() check .. which is exactly what the CHECK_RECEIVER check is doing.\n\nUntil, last week, we didn\u0027t have a JSCollator class, but instead did the brand check using the Intl::IsObjectOfType() method. But now we can use IsJSCollator() check instead. We don\u0027t have a JSNumberFormat or a JSDecimalFormat yet, which is why this method still exists.",
+      "revId": "a8a12e9939841db242e3dcf221be42fd06cce54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "854c3e72_22ef1c67",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T17:17:41Z",
+      "side": 1,
+      "message": "Since we\u0027ve declared accessors for accessing this slot, we can directly use them:\n\n  Handle\u003cObject\u003e bound_compare \u003d collator-\u003ebound_compare();\n\nWe don\u0027t have such accessors defined for NumberFormat, which is why I had to use the GetEmbedderField for that.",
+      "revId": "a8a12e9939841db242e3dcf221be42fd06cce54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32e388d8_3e9df209",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T17:17:41Z",
+      "side": 1,
+      "message": "love it 💯",
+      "range": {
+        "startLine": 1187,
+        "startChar": 3,
+        "endLine": 1204,
+        "endChar": 0
+      },
+      "revId": "a8a12e9939841db242e3dcf221be42fd06cce54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6531194b_fbe5af81",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T17:17:41Z",
+      "side": 1,
+      "message": "Similarly we can use the accessor here to set the slot too:\n\n  collator-\u003eset_bound_function(*new_bound_compare_function);",
+      "revId": "a8a12e9939841db242e3dcf221be42fd06cce54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd550cbc_bd90bb5a",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T17:17:41Z",
+      "side": 1,
+      "message": "You can use a JSCollator here:\n\n  Handle\u003cJSCollator\u003e collator \u003d Handle\u003cJSCollator\u003e(JSCollator::cast(...), isolate);",
+      "revId": "a8a12e9939841db242e3dcf221be42fd06cce54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31ed6995_1792c77a",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T17:17:41Z",
+      "side": 1,
+      "message": "Similar to above, this isn\u0027t required anymore. The JScollator::cast(...) call above will do a DCHECK for IsJSCollator(..)",
+      "revId": "a8a12e9939841db242e3dcf221be42fd06cce54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28fc882b_88a82a71",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T17:17:41Z",
+      "side": 1,
+      "message": "This should be 2, not 1.",
+      "range": {
+        "startLine": 1229,
+        "startChar": 49,
+        "endLine": 1229,
+        "endChar": 50
+      },
+      "revId": "a8a12e9939841db242e3dcf221be42fd06cce54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a23ba32_ece7dcaf",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1232,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T17:17:41Z",
+      "side": 1,
+      "message": "ToHandleChecked should only be used when you know for sure this won\u0027t throw. But that\u0027s not the case here.\n\nThis needs to use the ASSIGN_RETURN_ON_EXCEPTION(..) macro similar to how I did the ToNumber conversion in BUILTIN(NumberFormatInteranlFormatNumber) {..}",
+      "revId": "a8a12e9939841db242e3dcf221be42fd06cce54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c42a90f9_043692f4",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T17:17:41Z",
+      "side": 1,
+      "message": "Similar to above this shouldn\u0027t be a ToHandleChecked, but should use the ASSIGN_RETURN_ON_EXCEPTION macro",
+      "revId": "a8a12e9939841db242e3dcf221be42fd06cce54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "025f477b_fb68f168",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T17:17:41Z",
+      "side": 1,
+      "message": "You can use the existing Intl::CompareStrings method (currently called Intl::InternalCompare, but rename to Intl::CompareStrings).",
+      "revId": "a8a12e9939841db242e3dcf221be42fd06cce54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48896e61_e4568c33",
+        "filename": "src/objects/js-collator-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T17:17:41Z",
+      "side": 1,
+      "message": "Manged is only for a way for v8::internal::HeapObject to hold on to a non v8::internal::Object (a normal C++ object) without leaking memory. Read src/managed.h for more info on where it should be used.\n\nJSFunction/Undefined are both v8::internal::Object, so we can just do:\n  ACCESSORS(JSCollator, bound_compare, Object, kBoundCompareOffset);",
+      "range": {
+        "startLine": 22,
+        "startChar": 37,
+        "endLine": 22,
+        "endChar": 56
+      },
+      "revId": "a8a12e9939841db242e3dcf221be42fd06cce54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69e8c2d0_c56bff09",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T17:17:41Z",
+      "side": 1,
+      "message": "As mentioned above, this isn\u0027t needed as we have Intl::InternalCompare which does the same. Can you rename Intl::InternalCompare to Intl::CompareStrings(..) to match the spec?",
+      "revId": "a8a12e9939841db242e3dcf221be42fd06cce54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19436965_4aaa4baf",
+        "filename": "src/objects/js-collator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T17:17:41Z",
+      "side": 1,
+      "message": "This is already implemented as Intl::InternalCompare(..)",
+      "revId": "a8a12e9939841db242e3dcf221be42fd06cce54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a60621ae_abf57bdf",
+        "filename": "src/objects/js-collator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T17:17:41Z",
+      "side": 1,
+      "message": "Since this can be both either Undefined or a JSFunction, we need to pick the correct super class that can represent both, which is, v8::internal::Object.\n\nThis should just be:\n  DECL_ACCESSORS(bound_compare, Object);",
+      "range": {
+        "startLine": 85,
+        "startChar": 32,
+        "endLine": 85,
+        "endChar": 51
+      },
+      "revId": "a8a12e9939841db242e3dcf221be42fd06cce54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
