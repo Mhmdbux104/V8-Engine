@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5b91d42d_d569211e",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-08-13T20:02:25Z",
+      "side": 1,
+      "message": "I see, So what I really want is:\n\nif (!source.map().equals(source_map)) return NoChange();\n\nAt least until I don’t need to rely on the IC for the result map\n\nMakes sense.",
+      "parentUuid": "e0956e68_82f1327c",
+      "range": {
+        "startLine": 1455,
+        "startChar": 4,
+        "endLine": 1455,
+        "endChar": 44
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32eecfa7_c68fac5c",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 2

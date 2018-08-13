@@ -45,6 +45,30 @@
       "revId": "41e81ca36f0eef0e89162622bed1fcd729b57643",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "294c1239_ae39a7fd",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-08-13T20:02:25Z",
+      "side": 1,
+      "message": "I think ultimately, I don’t want to use the feedback vector here at all for this particular lowering (which relies almost entirely on the node typer, but gets the result map from the feedback vector).\n\nIt might be worth (in some cases) inlining the ClobeObjectIC stub, though, in which case the polymorphic case would be needed.\n\nWith or without that, it’s still fairly simple, and models the CloneObject feedback nearly exactly, which seems better than a slightly simpler thing that gets it wrong.\n\nI’m happy to dial it back to the monomorphic-only case if you feel strongly about that",
+      "parentUuid": "6a498362_0cec04d3",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 367,
+        "endChar": 2
+      },
+      "revId": "41e81ca36f0eef0e89162622bed1fcd729b57643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
