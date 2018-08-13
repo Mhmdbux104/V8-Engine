@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51766ac5_1872e402",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-13T13:42:01Z",
+      "side": 1,
+      "message": "Perhaps rename to createTypeSpan?",
+      "range": {
+        "startLine": 295,
+        "startChar": 9,
+        "endLine": 295,
+        "endChar": 22
+      },
+      "revId": "9aea9b232f89386d32b60ec564f8a5342e3ee29c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
