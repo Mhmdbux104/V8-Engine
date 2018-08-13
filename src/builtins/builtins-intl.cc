@@ -21,6 +21,7 @@
 #include "src/objects/js-plural-rules-inl.h"
 #include "src/objects/js-relative-time-format-inl.h"
 
+#include "unicode/coll.h"
 #include "unicode/datefmt.h"
 #include "unicode/decimfmt.h"
 #include "unicode/fieldpos.h"
@@ -1160,6 +1161,81 @@ BUILTIN(CollatorConstructor) {
   // 6. Return ? InitializeCollator(collator, locales, options).
   RETURN_RESULT_OR_FAILURE(isolate, JSCollator::InitializeCollator(
                                         isolate, collator, locales, options));
+}
+
+BUILTIN(CollatorPrototypeCompare) {
+  const char* const method = "get Intl.Collator.prototype.compare";
+  HandleScope scope(isolate);
+
+  // 1. Let collator be this value.
+  // 2. If Type(collator) is not Object, throw a TypeError exception.
+  CHECK_RECEIVER(JSReceiver, receiver, method);
+
+  // 3. If collator does not have an [[InitializedCollator]] internal slot,
+  // throw a TypeError exception.
+  DCHECK(Intl::IsObjectOfType(isolate, receiver, Intl::Type::kCollator));
+  Handle<JSObject> collator_holder = Handle<JSObject>::cast(receiver);
+
+  // 4. If collator.[[BoundCompare]] is undefined, then
+  Handle<Object> bound_compare = Handle<Object>(
+      collator_holder->GetEmbedderField(JSCollator::kBoundCompareOffset),
+      isolate);
+  if (!bound_compare->IsUndefined(isolate)) {
+    DCHECK(bound_compare->IsJSFunction());
+    // 5. Return collator.[[BoundCompare]].
+    return *bound_compare;
+  }
+
+  Handle<Context> native_context =
+      Handle<Context>(isolate->context()->native_context(), isolate);
+  Handle<Context> context = isolate->factory()->NewBuiltinContext(
+      native_context, JSCollator::ContextSlot::kLength);
+
+  // 4.b. Set F.[[Collator]] to collator.
+  context->set(JSCollator::ContextSlot::kCollator, *collator_holder);
+
+  Handle<SharedFunctionInfo> info = Handle<SharedFunctionInfo>(
+      native_context->collator_internal_compare_shared_fun(), isolate);
+  Handle<Map> map = isolate->strict_function_without_prototype_map();
+
+  // 4.a. Let F be a new built-in function object as defined in 10.3.3.1.
+  Handle<JSFunction> new_bound_compare_function =
+      isolate->factory()->NewFunctionFromSharedFunctionInfo(map, info, context);
+
+  // 4.c. Set collator.[[BoundCompare]] to F.
+  collator_holder->SetEmbedderField(JSCollator::kBoundCompareOffset,
+                                    *new_bound_compare_function);
+
+  // 5. Return collator.[[BoundCompare]].
+  return *new_bound_compare_function;
+}
+
+BUILTIN(CollatorInternalCompare) {
+  HandleScope scope(isolate);
+  Handle<Context> context = Handle<Context>(isolate->context(), isolate);
+
+  // 1. Let collator be F.[[Collator]].
+  Handle<JSObject> collator_holder = Handle<JSObject>(
+      JSObject::cast(context->get(JSCollator::ContextSlot::kCollator)),
+      isolate);
+
+  // 2. Assert: Type(collator) is Object and collator has an
+  // [[InitializedCollator]] internal slot.
+  DCHECK(Intl::IsObjectOfType(isolate, collator_holder, Intl::Type::kCollator));
+
+  // 3. If x is not provided, let x be undefined.
+  Handle<Object> x = args.atOrUndefined(isolate, 1);
+  // 4. If y is not provided, let y be undefined.
+  Handle<Object> y = args.atOrUndefined(isolate, 1);
+
+  // 5. Let X be ? ToString(x).
+  Handle<String> string_x = Object::ToString(isolate, x).ToHandleChecked();
+  // 6. Let Y be ? ToString(y).
+  Handle<String> string_y = Object::ToString(isolate, y).ToHandleChecked();
+
+  // 7. Return CompareStrings(collator, X, Y).
+  return *JSCollator::CompareStrings(
+      isolate, Handle<JSCollator>::cast(collator_holder), string_x, string_y);
 }
 
 }  // namespace internal
