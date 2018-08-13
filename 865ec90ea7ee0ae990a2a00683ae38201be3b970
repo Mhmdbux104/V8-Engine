@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05fcd231_68962b23",
+        "filename": "test/mjsunit/compiler/deopt-array-prototype-filter.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-08-13T11:25:12Z",
+      "side": 1,
+      "message": "Does this add critical information to the test-case?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 8
+      },
+      "revId": "865ec90ea7ee0ae990a2a00683ae38201be3b970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ab6ba55_b8251327",
+        "filename": "test/mjsunit/compiler/deopt-array-prototype-some.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-08-13T11:25:12Z",
+      "side": 1,
+      "message": "same here: does this add critical information?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 8
+      },
+      "revId": "865ec90ea7ee0ae990a2a00683ae38201be3b970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
