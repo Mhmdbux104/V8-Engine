@@ -22,6 +22,30 @@
       "revId": "a671496c8226f290b70c5ef8d3b8201de857db2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b8e9445_c6f3c336",
+        "filename": "test/mjsunit/array-prototype-foreach.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-13T13:25:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c35fd38b_a1768e85",
+      "range": {
+        "startLine": 29,
+        "startChar": 30,
+        "endLine": 29,
+        "endChar": 62
+      },
+      "revId": "a671496c8226f290b70c5ef8d3b8201de857db2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
