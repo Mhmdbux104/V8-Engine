@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b43c56f0_064f45a1",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2583,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-13T14:41:32Z",
+      "side": 1,
+      "message": "We should always check if the protector is intact before doing this. Here there\u0027s not the usual array-builtin-inlineable check, so you need to do it manually.\n\nThis begs the question: why are the other checks not here? There might be other bugs in this optimization.",
+      "revId": "1eccc4fd4f883a3e0367ba9f7ed32034629c4e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8026fe19_60b01add",
+        "filename": "test/mjsunit/array-prototype-filter.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-13T14:41:32Z",
+      "side": 1,
+      "message": "This is not needed anymore.",
+      "revId": "1eccc4fd4f883a3e0367ba9f7ed32034629c4e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "097b5882_ce1fc864",
+        "filename": "test/mjsunit/array-prototype-find.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-13T14:41:32Z",
+      "side": 1,
+      "message": "Please remove.",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "1eccc4fd4f883a3e0367ba9f7ed32034629c4e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
