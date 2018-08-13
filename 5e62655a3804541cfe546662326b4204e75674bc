@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "037d4e84_901372f3",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1514,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-13T13:00:12Z",
+      "side": 1,
+      "message": "The comment \"Only do this if ...\" doesn\u0027t add information (it\u0027s already obvious from the condition). It would be more interesting to say why, but in this case even that is kind of obvious. The \"Install code dependencies ...\" comment is a bit strange because it talks about two things (prototype maps and protector cell) but only installs a dependency on one of them. All in all I\u0027d say just remove the comments entirely.",
+      "revId": "5e62655a3804541cfe546662326b4204e75674bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec489135_e2c88832",
+        "filename": "test/mjsunit/compiler/deopt-array-prototype-pop.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-13T13:00:12Z",
+      "side": 1,
+      "message": "There\u0027s a call to pop missing here.",
+      "revId": "5e62655a3804541cfe546662326b4204e75674bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
