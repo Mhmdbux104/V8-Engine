@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "e0956e68_82f1327c",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-13T18:11:23Z",
+      "side": 1,
+      "message": "There are two tricks I have seen. One is with feedback pollution by inlining. I normally use something like:\n\nfunction f(o) { return { ... o }; }\nfunction g(doCall) { if (doCall) f({ other : 1 }); }\n// Prime the object clone IC.\nf({});\nf({});\n// Run g without calling f to avoid soft deopt.\ng(false);\ng(false);\n// Optimize g to inline f with a statically different map.\n%OptimizeFunctionOnNextCall(g);\ng(true);\n\nYou can do something similar with loop peeling. Here is my attempt:\n\nvar dummy_global \u003d \"dummy\";\nfunction f(n) {\n  let o1 \u003d {};\n  let o2 \u003d { other : 1 };\n  let s \u003d true;\n  for (let i \u003d 0; i \u003c n; i++) {\n    let o \u003d s ? o1 : o2;\n    dummy_global \u003d { ... o };\n    s \u003d false;   \n  }\n}\n// Prime the clone IC with feedback for cloning o1.\nf(1);\nf(1);\n// Now optimize the function; in the peeled iteration, we will\n// statically clone o1; in the actual loop body, we will\n// statically clone o2 (although we have feedback for map of o1).\n%OptimizeFunctionOnNextCall(f);\nf(2);\n\nDoes any of this make some sense?",
+      "parentUuid": "b3766e8e_9c8ece62",
+      "range": {
+        "startLine": 1455,
+        "startChar": 4,
+        "endLine": 1455,
+        "endChar": 44
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32eecfa7_c68fac5c",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 2
