@@ -39,6 +39,10 @@ inline bool IsAsciiIdentifier(uc32 c) {
   return IsAlphaNumeric(c) || c == '$' || c == '_';
 }
 
+inline bool IsLatin1Identifier(uc32 c) {
+  return IsAsciiIdentifier(c) || IsInRange(c, '\xc0', '\xff');
+}
+
 inline bool IsAlphaNumeric(uc32 c) {
   return IsInRange(AsciiAlphaToLower(c), 'a', 'z') || IsDecimalDigit(c);
 }
