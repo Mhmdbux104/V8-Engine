@@ -96,6 +96,29 @@
     },
     {
       "key": {
+        "uuid": "f0e43062_2c421392",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-13T13:57:47Z",
+      "side": 1,
+      "message": "As discussed offline, all places that pass  GarbageCollectionReason::kAllocationLimit have to now check which of the two limits was reached and pass GarbageCollectionReason::kExternalMemoryPressure if the JS heap limit is not reached but the global limit is reached.",
+      "range": {
+        "startLine": 1472,
+        "startChar": 30,
+        "endLine": 1472,
+        "endChar": 71
+      },
+      "revId": "fd6cd2fa6e82c9588d2437c6d8cbb03e29286c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e07e145_b8ec1e49",
         "filename": "src/heap/heap.cc",
         "patchSetId": 17
