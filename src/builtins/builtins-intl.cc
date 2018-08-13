@@ -1121,5 +1121,50 @@ BUILTIN(CollatorConstructor) {
                                         isolate, collator, locales, options));
 }
 
+// TODO(bstell): enable this anonymous namespace once this code is called.
+// namespace {
+
+// ECMA 402 9.2.2 BestAvailableLocale (availableLocales, locale)
+// https://tc39.github.io/ecma402/#sec-bestavailablelocale
+std::string BestAvailableLocale(std::set<std::string> available_locales,
+                                std::string locale) {
+  // The BestAvailableLocale abstract operation compares the provided argument
+  // locale, which must be a String value with a structurally valid and
+  // canonicalized BCP 47 language tag, against the locales in availableLocales
+  // and returns either the longest non-empty prefix of locale that is an
+  // element of availableLocales, or undefined if there is no such element. It
+  // uses the fallback mechanism of RFC 4647, section 3.4. The following steps
+  // are taken:
+  //   1. Let candidate be locale.
+  //   2. Repeat,
+  //     a. If availableLocales contains an element equal to candidate, return
+  //        candidate.
+  //     b. Let pos be the character index of the last occurrence of "-"
+  //        (U+002D) within candidate. If that character does not occur, return
+  //        undefined.
+  //     c. If pos ≥ 2 and the character "-" occurs at index pos-2 of candidate,
+  //        decrease pos by 2.
+  //     d. Let candidate be the substring of candidate from position 0,
+  //        inclusive, to position pos, exclusive.
+  const char separator = '-';
+
+  do {
+    if (available_locales.find(locale) != available_locales.end()) {
+      return locale;
+    }
+    // Truncate locale if possible.
+    size_t pos = locale.rfind(separator);
+    if (pos == std::string::npos) {
+      return "";
+    }
+    if (pos >= 2 && locale[pos - 2] == separator) {
+      pos -= 2;
+    }
+    locale = locale.substr(0, pos);
+  } while (true);
+}
+
+// }  // namespace
+
 }  // namespace internal
 }  // namespace v8
