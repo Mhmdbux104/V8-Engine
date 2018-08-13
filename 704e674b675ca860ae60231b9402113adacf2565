@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fafcdcd8_0e7ccea9",
+        "filename": "src/ia32/assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-08-13T17:27:54Z",
+      "side": 1,
+      "message": "The Intel reference manual says +, so I just followed that. I think that\u0027s consistent with what we use elsewhere.",
+      "parentUuid": "9eefa656_eb09c11b",
+      "range": {
+        "startLine": 1415,
+        "startChar": 12,
+        "endLine": 1415,
+        "endChar": 14
+      },
+      "revId": "704e674b675ca860ae60231b9402113adacf2565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2467fe71_d844006b",
         "filename": "src/ia32/disasm-ia32.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-13T16:24:49Z",
       "side": 1,
       "message": "\u0026 0x7?",
+      "range": {
+        "startLine": 1754,
+        "startChar": 29,
+        "endLine": 1754,
+        "endChar": 35
+      },
+      "revId": "704e674b675ca860ae60231b9402113adacf2565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0169f590_6aa9945a",
+        "filename": "src/ia32/disasm-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-08-13T17:27:54Z",
+      "side": 1,
+      "message": "It\u0027s always in range 0...7 already due to the guard above.",
+      "parentUuid": "2467fe71_d844006b",
       "range": {
         "startLine": 1754,
         "startChar": 29,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ab3da4f6_88fce570",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-08-13T17:27:54Z",
+      "side": 1,
+      "message": "As mentioned in the ia32 code, this is what the intel manual uses and it\u0027s consistent with what we use elsewhere, so I\u0027d rather stick to + here as well.",
+      "parentUuid": "b94447ea_cdc6a03e",
+      "range": {
+        "startLine": 936,
+        "startChar": 12,
+        "endLine": 936,
+        "endChar": 13
+      },
+      "revId": "704e674b675ca860ae60231b9402113adacf2565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8c6889ab_1255617b",
         "filename": "src/x64/assembler-x64.cc",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2018-08-13T16:24:49Z",
       "side": 1,
       "message": "Same.",
+      "range": {
+        "startLine": 943,
+        "startChar": 12,
+        "endLine": 943,
+        "endChar": 14
+      },
+      "revId": "704e674b675ca860ae60231b9402113adacf2565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3552cdca_15ca7a0d",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-08-13T17:27:54Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "8c6889ab_1255617b",
       "range": {
         "startLine": 943,
         "startChar": 12,
