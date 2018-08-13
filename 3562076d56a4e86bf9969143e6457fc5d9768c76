@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3a5f8e5_e5b92cfb",
+        "filename": "test/mjsunit/array-prototype-every.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-13T12:35:13Z",
+      "side": 1,
+      "message": "Nit: for readability, I\u0027d just omit the unnecessary arguments. This is Javascript after all. :D\n\nSo I would actually just move it into the function below:\n\nreturn array.every(v \u003d\u003e v \u003e 0)",
+      "revId": "3562076d56a4e86bf9969143e6457fc5d9768c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56ee7349_bc95de58",
+        "filename": "test/mjsunit/array-prototype-every.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-13T12:35:13Z",
+      "side": 1,
+      "message": "gt0 seems a better name.",
+      "range": {
+        "startLine": 14,
+        "startChar": 11,
+        "endLine": 14,
+        "endChar": 14
+      },
+      "revId": "3562076d56a4e86bf9969143e6457fc5d9768c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9beb5801_8d01e874",
+        "filename": "test/mjsunit/array-prototype-every.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-13T12:35:13Z",
+      "side": 1,
+      "message": "I think we can remove this call (and the --opt flag). In the standard test variant, this will never get optimized anyways. In some other variants, it will get forcibly optimized, so we\u0027ll be testing additional paths. The assertions should hold in any case.",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "3562076d56a4e86bf9969143e6457fc5d9768c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
