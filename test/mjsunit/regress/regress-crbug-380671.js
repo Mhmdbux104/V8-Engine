@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 // Flags: --mock-arraybuffer-allocator --expose-gc
-
 var buffer = new ArrayBuffer(0xc0000000);
 assertEquals(0xc0000000, buffer.byteLength);
 // We call the GC here to free up the large array buffer. Otherwise, the
