@@ -16,6 +16,24 @@
       "revId": "9056c46a3aed1d1fa497c6f17d1e8976e4663f67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcdf01ba_308c5846",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-13T09:35:38Z",
+      "side": 0,
+      "message": "Unfortunately, this is not a left-over. With this, we will try to serialize, but we do not have access to the heap. Would you prefer the serialization code to take the AllowHeapAccess scope?",
+      "parentUuid": "a8b9b006_6b232b62",
+      "revId": "9056c46a3aed1d1fa497c6f17d1e8976e4663f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
