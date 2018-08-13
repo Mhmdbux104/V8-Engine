@@ -22,6 +22,30 @@
       "revId": "9aea9b232f89386d32b60ec564f8a5342e3ee29c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7aee8e7_503a082c",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1151884
+      },
+      "writtenOn": "2018-08-13T13:48:03Z",
+      "side": 1,
+      "message": "Done; renamed to createTypeNode to be consistent with the other create functions.",
+      "parentUuid": "51766ac5_1872e402",
+      "range": {
+        "startLine": 295,
+        "startChar": 9,
+        "endLine": 295,
+        "endChar": 22
+      },
+      "revId": "9aea9b232f89386d32b60ec564f8a5342e3ee29c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
