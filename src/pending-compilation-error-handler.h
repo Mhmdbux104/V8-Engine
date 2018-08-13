@@ -29,6 +29,12 @@ class PendingCompilationErrorHandler {
         stack_overflow_(false),
         error_type_(kSyntaxError) {}
 
+  void ClearForTesting() {
+    has_pending_error_ = false;
+    stack_overflow_ = false;
+    error_type_ = kSyntaxError;
+  }
+
   void ReportMessageAt(int start_position, int end_position,
                        MessageTemplate::Template message,
                        const char* arg = nullptr,
