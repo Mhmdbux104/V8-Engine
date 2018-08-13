@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1ae143fa_fd66fa72",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T22:19:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49d7b123_d5a894a3",
+      "range": {
+        "startLine": 147,
+        "startChar": 9,
+        "endLine": 147,
+        "endChar": 16
+      },
+      "revId": "a435bdec6e1169688e8a899a9fb26e3a41ca4d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aae76983_d9125d50",
         "filename": "src/objects/js-collator.cc",
         "patchSetId": 7
@@ -39,6 +63,24 @@
       "revId": "a435bdec6e1169688e8a899a9fb26e3a41ca4d03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "631c1dd8_0c89a494",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T22:19:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aae76983_d9125d50",
+      "revId": "a435bdec6e1169688e8a899a9fb26e3a41ca4d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "be9034c7_4ca6e4d0",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T22:19:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c145ca91_0b1c00b4",
+      "range": {
+        "startLine": 177,
+        "startChar": 46,
+        "endLine": 177,
+        "endChar": 67
+      },
+      "revId": "a435bdec6e1169688e8a899a9fb26e3a41ca4d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "356f7e17_7bd53394",
         "filename": "src/objects/js-collator.cc",
         "patchSetId": 7
@@ -79,6 +145,24 @@
       "revId": "a435bdec6e1169688e8a899a9fb26e3a41ca4d03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba9346a8_ae62364a",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T22:19:51Z",
+      "side": 1,
+      "message": "Yeah",
+      "parentUuid": "356f7e17_7bd53394",
+      "revId": "a435bdec6e1169688e8a899a9fb26e3a41ca4d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "e7003d8e_ee68e8e1",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T22:19:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e1dacdc_ce11d74d",
+      "revId": "a435bdec6e1169688e8a899a9fb26e3a41ca4d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d5bcba4_cb63e9d9",
         "filename": "src/objects/js-collator.cc",
         "patchSetId": 7
@@ -113,6 +215,24 @@
       "revId": "a435bdec6e1169688e8a899a9fb26e3a41ca4d03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfb216a5_9e35f31c",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-13T22:19:51Z",
+      "side": 1,
+      "message": "ICU seems to want legacy keys for the below setKeywordValue call. For example, the new unicode locale key for collation is \"co\" but the legacy key is \"collation\", so we need to do the conversion. I missed this previously, the newly added tests caught this.",
+      "parentUuid": "3d5bcba4_cb63e9d9",
+      "revId": "a435bdec6e1169688e8a899a9fb26e3a41ca4d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
