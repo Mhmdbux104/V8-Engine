@@ -34,6 +34,24 @@
       "revId": "9056c46a3aed1d1fa497c6f17d1e8976e4663f67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c8ad396_003353b3",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-13T09:49:39Z",
+      "side": 0,
+      "message": "Oh right, I had forgotten similar situations. No, I prefer the way it works now. Thanks",
+      "parentUuid": "fcdf01ba_308c5846",
+      "revId": "9056c46a3aed1d1fa497c6f17d1e8976e4663f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
