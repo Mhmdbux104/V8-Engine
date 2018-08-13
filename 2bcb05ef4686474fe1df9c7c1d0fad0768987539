@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2d52ce7_4bb6b7ee",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-13T14:55:17Z",
+      "side": 1,
+      "message": "For safety, I think we should also default to kAllowLargeObjectAllocation allocation flags, otherwise it\u0027s very easy to miss. Not necessary in this CL though.",
+      "revId": "2bcb05ef4686474fe1df9c7c1d0fad0768987539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f8b0e57_727ff204",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4127,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-13T14:55:17Z",
+      "side": 1,
+      "message": "Isn\u0027t this implied by TNode\u003cFixedArray\u003e?\n\nHere and below, should we assert that array.length \u003d\u003d length?",
+      "revId": "2bcb05ef4686474fe1df9c7c1d0fad0768987539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
