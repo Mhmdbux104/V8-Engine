@@ -69,6 +69,30 @@
       "revId": "41e81ca36f0eef0e89162622bed1fcd729b57643",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab77e083_dec76e58",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-13T21:14:58Z",
+      "side": 1,
+      "message": "I would prefer to dial it back. Here are my reasons:\n\n* It is not just the complexity that you introduced here, but we will also have to introduce code for copying the data from the heap. This is just wasted cycles, both human and computer ones.\n\n* Since the polymorphic part would not be ever used, it would not be really covered by test, so I doubt we would keep it working correctly.\n\nBTW, do you have a plan for making this work without the feedback? I guess you could just replay the transitions on some kind of initial map, no?",
+      "parentUuid": "294c1239_ae39a7fd",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 367,
+        "endChar": 2
+      },
+      "revId": "41e81ca36f0eef0e89162622bed1fcd729b57643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

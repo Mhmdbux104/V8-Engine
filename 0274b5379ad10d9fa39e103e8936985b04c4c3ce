@@ -143,6 +143,53 @@
     },
     {
       "key": {
+        "uuid": "be76f22f_de386073",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-13T21:14:58Z",
+      "side": 1,
+      "message": "It just occurred to me that you might need to check the map at runtime.\n\nThe reason is that heap constant does not guarantee that the object itself is a constant.\n\nHere is the problem I am thinking about: even if you see a constant on the first run, the map of the constant might change. For example, one might add a property to the object. Here is the code I am thinking about:\n\n// This is a global constant.\nvar global \u003d {};\nfunction f() { return { ...global }; }\nf(); f();\n%OptimizeFunctionOnNextCall();\nglobal.x \u003d 123;\nconsole.log(f().x);  // Would not your code produce undefined here?",
+      "parentUuid": "5b91d42d_d569211e",
+      "range": {
+        "startLine": 1455,
+        "startChar": 4,
+        "endLine": 1455,
+        "endChar": 44
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba3908a9_0dadd2ae",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-13T21:14:58Z",
+      "side": 1,
+      "message": "Similarly to the example above, what prevents the array from changing? I think you need to load the elements from the actual array.\n\n// This is a global constant.\nvar global \u003d [ 1 ];\nfunction f() { return { ...global }; }\nf(); f();\n%OptimizeFunctionOnNextCall();\nglobal[0] \u003d 42;\nconsole.log(f()[0]);  // Would not your code produce 1 here?",
+      "range": {
+        "startLine": 1459,
+        "startChar": 0,
+        "endLine": 1484,
+        "endChar": 74
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32eecfa7_c68fac5c",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 2
@@ -187,6 +234,29 @@
       "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4eeb2b1a_a49099e2",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1523,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-13T21:14:58Z",
+      "side": 1,
+      "message": "Same here - I think you need to emit a field load here.",
+      "range": {
+        "startLine": 1523,
+        "startChar": 6,
+        "endLine": 1523,
+        "endChar": 66
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
