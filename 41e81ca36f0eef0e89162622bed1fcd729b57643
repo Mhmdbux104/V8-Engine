@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d76688a_c8897772",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-13T18:35:19Z",
+      "side": 1,
+      "message": "As noted above, this code is useless unless you support the polymorphic feedback.",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 12
+      },
+      "revId": "41e81ca36f0eef0e89162622bed1fcd729b57643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a498362_0cec04d3",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-13T18:35:19Z",
+      "side": 1,
+      "message": "I meant something much simpler. Unless you plan to support the polymorphic case, this could be even replaced by\n\nstruct MonomorphicCloneObjectFeedback {\n  MonomorphicCloneObjectFeedback(MapRef source_map, MapRef result_map) ...\n\n  MapRef source_map;\n  MapRef result_map;\n};\n\nThen the method on FeedbackVectorRef would be \n\nbase::optional\u003cMonomorphicCloneObjectFeedback\u003e GetCloneObjectFeedback(FeedbackSlot slot) const;\n\nAre you planning to support polymorphic feedback?",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 367,
+        "endChar": 2
+      },
+      "revId": "41e81ca36f0eef0e89162622bed1fcd729b57643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
