@@ -290,6 +290,7 @@ class MapRef : public HeapObjectRef {
   int GetInObjectPropertyOffset(int index) const;
   ObjectRef constructor_or_backpointer() const;
   ElementsKind elements_kind() const;
+  bool HasOutOfObjectProperties() const;
 
   MapRef AsElementsKind(ElementsKind kind) const;
 

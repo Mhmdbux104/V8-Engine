@@ -756,6 +756,7 @@ HANDLE_ACCESSOR_C(Map, int, GetInObjectPropertiesStartInWords)
 HANDLE_ACCESSOR_C(Map, int, instance_size)
 HANDLE_ACCESSOR_C(Map, int, NumberOfOwnDescriptors)
 HANDLE_ACCESSOR(Map, Object, constructor_or_backpointer)
+HANDLE_ACCESSOR_C(Map, bool, HasOutOfObjectProperties)
 
 HANDLE_ACCESSOR_C(MutableHeapNumber, double, value)
 
