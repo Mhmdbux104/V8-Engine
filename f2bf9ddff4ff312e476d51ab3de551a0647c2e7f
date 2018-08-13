@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b41a845_e464cfe0",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-08-13T15:04:30Z",
+      "side": 1,
+      "message": "nit: line length",
+      "revId": "f2bf9ddff4ff312e476d51ab3de551a0647c2e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac7eafbb_8fea4dc4",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-08-13T15:04:30Z",
+      "side": 1,
+      "message": "nit: line length",
+      "revId": "f2bf9ddff4ff312e476d51ab3de551a0647c2e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
