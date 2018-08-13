@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "19555b33_68f6a065",
+        "filename": "test/mjsunit/compiler/deopt-array-prototype-filter.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-13T11:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05fcd231_68962b23",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 8
+      },
+      "revId": "865ec90ea7ee0ae990a2a00683ae38201be3b970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ab6ba55_b8251327",
         "filename": "test/mjsunit/compiler/deopt-array-prototype-some.js",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "865ec90ea7ee0ae990a2a00683ae38201be3b970",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a41c9e9_74cf3520",
+        "filename": "test/mjsunit/compiler/deopt-array-prototype-some.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-13T11:36:44Z",
+      "side": 1,
+      "message": "I was just tracking which test fails before the fix. Will clean up.",
+      "parentUuid": "5ab6ba55_b8251327",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 8
+      },
+      "revId": "865ec90ea7ee0ae990a2a00683ae38201be3b970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
