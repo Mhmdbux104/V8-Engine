@@ -20,7 +20,7 @@ namespace {
 static const int kMaxIdentifierCount = 0xF000000;
 };
 
-AsmJsScanner::AsmJsScanner(CharacterStream<uint16_t>* stream, int start)
+AsmJsScanner::AsmJsScanner(ScannerStream* stream, int start)
     : stream_(stream),
       token_(kUninitialized),
       preceding_token_(kUninitialized),
