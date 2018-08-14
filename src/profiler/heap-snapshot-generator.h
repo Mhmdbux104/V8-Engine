@@ -33,6 +33,22 @@ class JSCollection;
 class JSWeakCollection;
 class SnapshotFiller;
 
+class SourceLocation {
+  int id_;
+  int scriptId_;
+  int line_;
+  int col_;
+
+ public:
+  SourceLocation(int id, int scriptId, int line, int col)
+      : id_(id), scriptId_(scriptId), line_(line), col_(col) {}
+
+  SnapshotObjectId id() const { return id_; }
+  int scriptId() const { return scriptId_; }
+  int line() const { return line_; }
+  int col() const { return col_; }
+};
+
 class HeapGraphEdge BASE_EMBEDDED {
  public:
   enum Type {
@@ -173,11 +189,13 @@ class HeapSnapshot {
   std::vector<HeapEntry>& entries() { return entries_; }
   std::deque<HeapGraphEdge>& edges() { return edges_; }
   std::deque<HeapGraphEdge*>& children() { return children_; }
+  std::vector<SourceLocation>& locations() { return locations_; }
   void RememberLastJSObjectId();
   SnapshotObjectId max_snapshot_js_object_id() const {
     return max_snapshot_js_object_id_;
   }
 
+  void AddLocation(int entry, int scriptId, int line, int col);
   HeapEntry* AddEntry(HeapEntry::Type type,
                       const char* name,
                       SnapshotObjectId id,
@@ -203,6 +221,7 @@ class HeapSnapshot {
   std::deque<HeapGraphEdge> edges_;
   std::deque<HeapGraphEdge*> children_;
   std::vector<HeapEntry*> sorted_entries_;
+  std::vector<SourceLocation> locations_;
   SnapshotObjectId max_snapshot_js_object_id_;
 
   friend class HeapSnapshotTester;
@@ -363,6 +382,7 @@ class V8HeapExplorer : public HeapEntriesAllocator {
 
   const char* GetSystemEntryName(HeapObject* object);
 
+  void ExtractLocation(int entry, HeapObject* object);
   void ExtractReferences(int entry, HeapObject* obj);
   void ExtractJSGlobalProxyReferences(int entry, JSGlobalProxy* proxy);
   void ExtractJSObjectReferences(int entry, JSObject* js_obj);
@@ -606,6 +626,8 @@ class HeapSnapshotJSONSerializer {
   void SerializeSamples();
   void SerializeString(const unsigned char* s);
   void SerializeStrings();
+  void SerializeLocation(bool first_location, const SourceLocation& location);
+  void SerializeLocations();
 
   static const int kEdgeFieldsCount;
   static const int kNodeFieldsCount;
