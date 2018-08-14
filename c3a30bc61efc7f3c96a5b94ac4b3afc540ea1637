@@ -45,6 +45,23 @@
       "revId": "c3a30bc61efc7f3c96a5b94ac4b3afc540ea1637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de5fd1ef_34203981",
+        "filename": "test/unittests/heap/spaces-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2018-08-14T20:43:18Z",
+      "side": 1,
+      "message": "reused-\u003e reuse",
+      "revId": "c3a30bc61efc7f3c96a5b94ac4b3afc540ea1637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
