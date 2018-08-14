@@ -16,6 +16,24 @@
       "revId": "a7f0eb85214f595f1f711ea4c552191cd55bbde9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d20bc233_f8e9509d",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-14T13:41:46Z",
+      "side": 1,
+      "message": "I replicate here what TurboFan does. I think generating the bitmask with only the MSB (and the inverse of that) is hard in an XMM register. Is there a shift operation on these registers?",
+      "parentUuid": "1d6ed226_b416b27b",
+      "revId": "a7f0eb85214f595f1f711ea4c552191cd55bbde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
