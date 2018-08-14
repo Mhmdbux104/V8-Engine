@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8942bdb9_3f4b6308",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2956,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-14T03:42:37Z",
+      "side": 1,
+      "message": "This should be 2",
+      "range": {
+        "startLine": 2956,
+        "startChar": 37,
+        "endLine": 2956,
+        "endChar": 38
+      },
+      "revId": "6609b3b646aa5be203db3b18adeb88b3926b220d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "828a2bc4_b296de44",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-14T03:42:37Z",
+      "side": 1,
+      "message": "Object::ToString returns a MaybeHandle\u003cString\u003e. This should be:\n Handle\u003cString\u003e string_x;",
+      "range": {
+        "startLine": 1223,
+        "startChar": 9,
+        "endLine": 1223,
+        "endChar": 15
+      },
+      "revId": "6609b3b646aa5be203db3b18adeb88b3926b220d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "899e01eb_508180a6",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-14T03:42:37Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "6609b3b646aa5be203db3b18adeb88b3926b220d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
