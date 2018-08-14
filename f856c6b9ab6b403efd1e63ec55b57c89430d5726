@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "4cb04215_0f829259",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-14T19:31:44Z",
+      "side": 1,
+      "message": "Why did this section of code change in this patchset?",
+      "revId": "f856c6b9ab6b403efd1e63ec55b57c89430d5726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dacfbced_824b5699",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-14T19:31:44Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed, legacy_value can\u0027t be null here (statically).",
+      "revId": "f856c6b9ab6b403efd1e63ec55b57c89430d5726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "15f6f165_410fbc56",
         "filename": "src/objects/js-collator.cc",
         "patchSetId": 13
@@ -13,6 +47,23 @@
       "writtenOn": "2018-08-13T23:47:00Z",
       "side": 1,
       "message": "I implemented this here, just to see how bad it would be:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/1173017\n\nAs expected, we need to allocate, but we don\u0027t have to reparse so maybe it\u0027s ok to land it.",
+      "revId": "f856c6b9ab6b403efd1e63ec55b57c89430d5726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26c0fc41_d5ce448d",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-14T19:31:44Z",
+      "side": 1,
+      "message": "Can you explain why you chose to switch to std::string? (Maybe in the CL description?)",
       "revId": "f856c6b9ab6b403efd1e63ec55b57c89430d5726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
