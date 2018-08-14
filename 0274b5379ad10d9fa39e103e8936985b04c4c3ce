@@ -263,6 +263,30 @@
     },
     {
       "key": {
+        "uuid": "52337e16_a7a60efd",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-08-14T17:08:52Z",
+      "side": 1,
+      "message": "I was thinking I\u0027d probably need to depend on runtime information about COW arrays too, is that not true? Because, the heap constant could initially have COW elements, but have them swapped out for new elements without an elements kind transition.\n\nRight now I\u0027m going with something like:\n\n\n```\ncheck_empty \u003d [NumberEqual(), length, ZeroConstant()]\nbranch \u003d [Branch(), check_empty, control]\nif_empty \u003d [IfTrue(), branch]\ne_empty \u003d effect\n\ncontrol \u003d [IfFalse(), branch]\ncheck_cow \u003d [ReferenceEqual(), elements_map, FixedCowArrayMapConstant()]\nbranch \u003d [Branch(), check_cow, control]\nif_cow \u003d [IfTrue(), branch]\ne_cow \u003d effect\n\ncontrol \u003d [IfFalse(), branch]\n\n// ... Allocate, fill with hole if source elements is a FixedDoubleArray,\n//     loop, copy elements\n\ncontrol \u003d [Merge(3), if_empty, if_cow, control]\neffect \u003d [EffectPhi(3), e_empty, e_cow, effect]\nelements \u003d [Phi(Tagged, 3), EmptyFixedArrayConstant(), source_elements, elements]\n```\n\nthe loop code, I\u0027m largely copy/pasting from some uses of Loop in js-call-reducer, so hopefully\nthat works properly.",
+      "parentUuid": "9f427523_9105b986",
+      "range": {
+        "startLine": 1455,
+        "startChar": 4,
+        "endLine": 1455,
+        "endChar": 44
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f0f4b6b_1f064c15",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 2
