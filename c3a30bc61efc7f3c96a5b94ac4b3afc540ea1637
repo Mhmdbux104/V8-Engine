@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0c077a3_4536d2e2",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-14T20:00:24Z",
+      "side": 1,
+      "message": "nit: Can we move the implementations to the .cc file? (You might need some PRIVATE_EXPORT symbols)",
+      "range": {
+        "startLine": 1157,
+        "startChar": 8,
+        "endLine": 1157,
+        "endChar": 22
+      },
+      "revId": "c3a30bc61efc7f3c96a5b94ac4b3afc540ea1637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bed296e1_8f318a7a",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-14T20:00:24Z",
+      "side": 1,
+      "message": "nit: You could return nullptr here and let the caller handle that case. (Not sure if better.)",
+      "range": {
+        "startLine": 1161,
+        "startChar": 13,
+        "endLine": 1161,
+        "endChar": 30
+      },
+      "revId": "c3a30bc61efc7f3c96a5b94ac4b3afc540ea1637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
