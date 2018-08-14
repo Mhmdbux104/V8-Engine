@@ -159,6 +159,314 @@
       "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8822b859_35c66614",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T09:37:32Z",
+      "side": 1,
+      "message": "arr2 is unused.",
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99de8db6_1b092eb2",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T09:37:32Z",
+      "side": 1,
+      "message": "Please also add a check that they are not the same.\nassertFalse(arr \u003d\u003d\u003d slice())",
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed189bbc_0a422563",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T09:37:32Z",
+      "side": 1,
+      "message": "I think we can enable this.",
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4af09f04_9583c937",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T09:37:32Z",
+      "side": 1,
+      "message": "Let\u0027s just call it slice.",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3583dae5_37f717e0",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T09:37:32Z",
+      "side": 1,
+      "message": "Let\u0027s just call it slice.",
+      "range": {
+        "startLine": 59,
+        "startChar": 11,
+        "endLine": 59,
+        "endChar": 22
+      },
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6de2c48f_8c49b148",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T09:37:32Z",
+      "side": 1,
+      "message": "Here especially we should enable it.",
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "446c8f27_67c6bfa0",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T09:37:32Z",
+      "side": 1,
+      "message": "Array[Symbol.species]",
+      "range": {
+        "startLine": 84,
+        "startChar": 39,
+        "endLine": 84,
+        "endChar": 54
+      },
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a16917f_d9a8cc30",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T09:37:32Z",
+      "side": 1,
+      "message": "slice",
+      "range": {
+        "startLine": 88,
+        "startChar": 11,
+        "endLine": 88,
+        "endChar": 23
+      },
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdc42b8f_28baede4",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T09:37:32Z",
+      "side": 1,
+      "message": "Not used. Also there should be some kind of check.",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 13
+      },
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1d701c6_6628a604",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T09:37:32Z",
+      "side": 1,
+      "message": "This should be on the line that changes the species.",
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e707c0ff_90b58f6b",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T09:37:32Z",
+      "side": 1,
+      "message": "modified",
+      "range": {
+        "startLine": 124,
+        "startChar": 62,
+        "endLine": 124,
+        "endChar": 71
+      },
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df93aed0_35ae8823",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T09:37:32Z",
+      "side": 1,
+      "message": "Let\u0027s remove this comment.",
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d15587e_59840e23",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T09:37:32Z",
+      "side": 1,
+      "message": "You can use assertInstanceof.",
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a9592b6_55d6144a",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T09:37:32Z",
+      "side": 1,
+      "message": "arr.foo \u003d 6.2",
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d177c3d_24d32889",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T09:37:32Z",
+      "side": 1,
+      "message": "Please add a check here.",
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7876b123_0fc7c93d",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T09:37:32Z",
+      "side": 1,
+      "message": "Benedikt is back now, so you can ask him about that prototype_map condition.",
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
