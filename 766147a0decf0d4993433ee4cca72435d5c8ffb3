@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8714a0d_abc96483",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-14T17:31:59Z",
+      "side": 1,
+      "message": "nit: this isn\u0027t necessary",
+      "range": {
+        "startLine": 631,
+        "startChar": 0,
+        "endLine": 631,
+        "endChar": 76
+      },
+      "revId": "766147a0decf0d4993433ee4cca72435d5c8ffb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
