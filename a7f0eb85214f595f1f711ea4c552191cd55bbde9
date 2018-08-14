@@ -52,6 +52,24 @@
       "revId": "a7f0eb85214f595f1f711ea4c552191cd55bbde9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a052ef07_d064bebc",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-08-14T14:14:37Z",
+      "side": 1,
+      "message": "Hah, I found a better solution :)\nI did not know about the PEXTRD and PINSRD instructions to extract and insert the high word of an XMM register. Using this now, and it looks pretty pretty :)\nWDYT?",
+      "parentUuid": "a44a6aa6_3f62e494",
+      "revId": "a7f0eb85214f595f1f711ea4c552191cd55bbde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
