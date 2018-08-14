@@ -22,6 +22,30 @@
       "revId": "8857e979cb86563cc70d082200a4640b75afaa56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a0b8514_539c6cf4",
+        "filename": "tools/gdbinit",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-08-14T09:38:09Z",
+      "side": 1,
+      "message": "Meh, you can always go back down. IMO people should use \"set unwindonsignal on\" anyway",
+      "parentUuid": "31df8b1c_f8288c41",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 44
+      },
+      "revId": "8857e979cb86563cc70d082200a4640b75afaa56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
