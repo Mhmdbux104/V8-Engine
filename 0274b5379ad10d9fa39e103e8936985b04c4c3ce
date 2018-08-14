@@ -239,6 +239,30 @@
     },
     {
       "key": {
+        "uuid": "9f427523_9105b986",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-14T14:49:04Z",
+      "side": 1,
+      "message": "I was indeed confused about the unrolled loop for the elements. You need a runtime loop. I am sorry. Perhaps we can do at least something about COW arrays.",
+      "parentUuid": "e78e9c10_dafdafa8",
+      "range": {
+        "startLine": 1455,
+        "startChar": 4,
+        "endLine": 1455,
+        "endChar": 44
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f0f4b6b_1f064c15",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 2
