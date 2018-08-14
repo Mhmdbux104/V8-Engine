@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "76734d7e_49d91012",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3557,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-14T08:03:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "46cc4810_ab0a3ce4",
+      "range": {
+        "startLine": 3557,
+        "startChar": 13,
+        "endLine": 3557,
+        "endChar": 39
+      },
+      "revId": "0fed128c435e0b72452ab020503df48183e648a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36dd5952_5dcdb8e6",
         "filename": "src/heap/factory.cc",
         "patchSetId": 3
@@ -69,6 +93,30 @@
       "revId": "0fed128c435e0b72452ab020503df48183e648a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "134cbfbb_5f93956a",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3577,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-14T08:03:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fb709e49_db3b5305",
+      "range": {
+        "startLine": 3577,
+        "startChar": 3,
+        "endLine": 3577,
+        "endChar": 68
+      },
+      "revId": "0fed128c435e0b72452ab020503df48183e648a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -154,6 +202,30 @@
       "side": 1,
       "message": "Lamest excuse ever.. I just copied it.\nWe should just have a fixed value, I don\u0027t think you gain much by tweaking this like crazy...",
       "parentUuid": "5cfd2097_25752fd8",
+      "range": {
+        "startLine": 597,
+        "startChar": 36,
+        "endLine": 597,
+        "endChar": 62
+      },
+      "revId": "0fed128c435e0b72452ab020503df48183e648a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7aecfec_535e2c9a",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-14T08:03:57Z",
+      "side": 1,
+      "message": "Ack. I didn\u0027t realized that this was the existing code.",
+      "parentUuid": "9e8f9540_10c3b670",
       "range": {
         "startLine": 597,
         "startChar": 36,
