@@ -95,6 +95,32 @@ PauseAllocationObserversScope::~PauseAllocationObserversScope() {
 // -----------------------------------------------------------------------------
 // CodeRange
 
+class CodeRangeAddressHint {
+ public:
+  void* GetAddressHint() {
+    base::LockGuard<base::Mutex> guard(&mutex_);
+    if (recently_freed_.empty()) {
+      return GetRandomMmapAddr();
+    }
+    void* result = recently_freed_.back();
+    recently_freed_.pop_back();
+    return result;
+  }
+
+  void NotifyFreedCodeRange(void* code_range_start) {
+    base::LockGuard<base::Mutex> guard(&mutex_);
+    recently_freed_.push_back(code_range_start);
+  }
+
+ private:
+  base::Mutex mutex_;
+  // TODO(ulan): also track the code range size.
+  std::vector<void*> recently_freed_;
+};
+
+static base::LazyInstance<CodeRangeAddressHint>::type code_range_address_hint =
+    LAZY_INSTANCE_INITIALIZER;
+
 CodeRange::CodeRange(Isolate* isolate, size_t requested)
     : isolate_(isolate),
       free_list_(0),
@@ -125,9 +151,12 @@ CodeRange::CodeRange(Isolate* isolate, size_t requested)
   DCHECK(!kRequiresCodeRange || requested <= kMaximalCodeRangeSize);
 
   VirtualMemory reservation;
+  void* hint = code_range_address_hint.Pointer()->GetAddressHint();
+  isolate->PrintWithTimestamp("CodeRange: requesting %p (%zuMB)\n", hint,
+                              requested / MB);
   if (!AlignedAllocVirtualMemory(
-          requested, Max(kCodeRangeAreaAlignment, AllocatePageSize()),
-          GetRandomMmapAddr(), &reservation)) {
+          requested, Max(kCodeRangeAreaAlignment, AllocatePageSize()), hint,
+          &reservation)) {
     V8::FatalProcessOutOfMemory(isolate,
                                 "CodeRange setup: allocate virtual memory");
   }
@@ -135,6 +164,9 @@ CodeRange::CodeRange(Isolate* isolate, size_t requested)
   // We are sure that we have mapped a block of requested addresses.
   DCHECK_GE(reservation.size(), requested);
   Address base = reservation.address();
+  isolate->PrintWithTimestamp("CodeRange: reserved   %p (%zuMB)\n",
+                              reinterpret_cast<void*>(base),
+                              reservation.size() / MB);
 
   // On some platforms, specifically Win64, we need to reserve some pages at
   // the beginning of an executable space.
@@ -154,6 +186,15 @@ CodeRange::CodeRange(Isolate* isolate, size_t requested)
       NewEvent("CodeRange", reinterpret_cast<void*>(reservation.address()),
                requested));
   virtual_memory_.TakeControl(&reservation);
+}
+
+CodeRange::~CodeRange() {
+  if (virtual_memory_.IsReserved()) {
+    Address addr = start();
+    virtual_memory_.Free();
+    code_range_address_hint.Pointer()->NotifyFreedCodeRange(
+        reinterpret_cast<void*>(addr));
+  }
 }
 
 bool CodeRange::CompareFreeBlockAddress(const FreeBlock& left,
