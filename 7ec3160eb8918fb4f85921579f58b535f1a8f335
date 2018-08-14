@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35ff1e29_1fb874b6",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-14T14:07:10Z",
+      "side": 1,
+      "message": "These should be pretty easy to do for arm64, so I would just do them.",
+      "revId": "7ec3160eb8918fb4f85921579f58b535f1a8f335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
