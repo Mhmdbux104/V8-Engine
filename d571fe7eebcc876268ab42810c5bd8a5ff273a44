@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1bb0a2d_e5f7c709",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-14T14:20:49Z",
+      "side": 1,
+      "message": "Always create Handle\u0027s, no need to use raw pointers. This should be:\n\n  Handle\u003cObject\u003e bound_compare(collator-\u003ebound_compare(), isolate);",
+      "range": {
+        "startLine": 1176,
+        "startChar": 1,
+        "endLine": 1176,
+        "endChar": 9
+      },
+      "revId": "d571fe7eebcc876268ab42810c5bd8a5ff273a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f111c31d_5f2eaa71",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-14T14:20:49Z",
+      "side": 1,
+      "message": "Add a comment above this definition: \n\n  // ecma402/#sec-collator-comparestrings",
+      "revId": "d571fe7eebcc876268ab42810c5bd8a5ff273a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
