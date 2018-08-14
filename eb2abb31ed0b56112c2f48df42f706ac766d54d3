@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7d46fca_f553d190",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-08-14T10:32:49Z",
+      "side": 1,
+      "message": "should these be a separate CL?",
+      "range": {
+        "startLine": 188,
+        "startChar": 28,
+        "endLine": 188,
+        "endChar": 47
+      },
+      "revId": "eb2abb31ed0b56112c2f48df42f706ac766d54d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f47e389_90f6bc6f",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-08-14T10:32:49Z",
+      "side": 1,
+      "message": "This can\u0027t change, right? Maybe it\u0027s worth putting it on a const bool field so that the compiler knows this.",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 25
+      },
+      "revId": "eb2abb31ed0b56112c2f48df42f706ac766d54d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68903364_10c92f64",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-08-14T10:32:49Z",
+      "side": 1,
+      "message": "how will this work for utf8, I guess the Char parameter will become an Encoding parameter eventually?",
+      "range": {
+        "startLine": 503,
+        "startChar": 4,
+        "endLine": 503,
+        "endChar": 40
+      },
+      "revId": "eb2abb31ed0b56112c2f48df42f706ac766d54d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "139b545b_8106c752",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-08-14T10:32:49Z",
+      "side": 1,
+      "message": "does this want a sizeof Char check?",
+      "revId": "eb2abb31ed0b56112c2f48df42f706ac766d54d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a088319_ccf062d0",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-08-14T10:32:49Z",
+      "side": 1,
+      "message": "nit: SourcePos?",
+      "range": {
+        "startLine": 710,
+        "startChar": 6,
+        "endLine": 710,
+        "endChar": 16
+      },
+      "revId": "eb2abb31ed0b56112c2f48df42f706ac766d54d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
