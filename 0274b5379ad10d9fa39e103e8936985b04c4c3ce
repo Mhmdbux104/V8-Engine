@@ -215,6 +215,29 @@
     },
     {
       "key": {
+        "uuid": "0f0f4b6b_1f064c15",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-14T06:05:58Z",
+      "side": 1,
+      "message": "How do we know the source does not have dictionary elements? Is it something that the IC guarantees? In any case, this should be DCHECKed here.\n\nAlso, this should dcheck that the source and result map agree on elements kinds.",
+      "range": {
+        "startLine": 1458,
+        "startChar": 4,
+        "endLine": 1458,
+        "endChar": 39
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba3908a9_0dadd2ae",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 2
@@ -306,6 +329,29 @@
       "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54dacb2b_0e2fbcaf",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1494,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-14T06:05:58Z",
+      "side": 1,
+      "message": "Should not here be some handling of dictionary properties? Or at least DCHECKs that neither source not target had dictionary properties.\n\nAlso, the code does not look like it would work with getters in the source or setters in the result. Could we have some checks that the source and target properties are ordinary data properties? I guess there is more that should be checked here and below, e.g., that properties are writable, field types not being tracked, representation has to agree.",
+      "range": {
+        "startLine": 1494,
+        "startChar": 6,
+        "endLine": 1494,
+        "endChar": 54
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
