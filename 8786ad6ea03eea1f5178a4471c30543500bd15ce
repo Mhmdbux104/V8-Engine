@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd55026f_2a0026a0",
+        "filename": "src/ia32/disasm-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-08-14T08:43:59Z",
+      "side": 1,
+      "message": "Thanks!",
+      "range": {
+        "startLine": 1754,
+        "startChar": 12,
+        "endLine": 1754,
+        "endChar": 22
+      },
+      "revId": "8786ad6ea03eea1f5178a4471c30543500bd15ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
