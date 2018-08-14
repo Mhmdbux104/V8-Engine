@@ -22,6 +22,30 @@
       "revId": "fdd6c85d7fc76ff61e8446c768f2c59c7771be4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a81b4e1_22e50b78",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-14T13:11:37Z",
+      "side": 1,
+      "message": "I\u0027ll do this in subsequent cleanup cls.",
+      "parentUuid": "854c6b6a_b26c23b3",
+      "range": {
+        "startLine": 1102,
+        "startChar": 4,
+        "endLine": 1102,
+        "endChar": 30
+      },
+      "revId": "fdd6c85d7fc76ff61e8446c768f2c59c7771be4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
