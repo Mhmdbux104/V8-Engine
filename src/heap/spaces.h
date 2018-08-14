@@ -1069,9 +1069,7 @@ class MemoryChunkValidator {
 class CodeRange {
  public:
   CodeRange(Isolate* isolate, size_t requested_size);
-  ~CodeRange() {
-    if (virtual_memory_.IsReserved()) virtual_memory_.Free();
-  }
+  ~CodeRange();
 
   bool valid() { return virtual_memory_.IsReserved(); }
   Address start() {
