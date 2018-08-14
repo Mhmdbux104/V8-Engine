@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "854c6b6a_b26c23b3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-14T12:29:08Z",
+      "side": 1,
+      "message": "As discussed offline: This could use an internal call to avoid confusion with the actual write barrier.",
+      "range": {
+        "startLine": 1102,
+        "startChar": 4,
+        "endLine": 1102,
+        "endChar": 30
+      },
+      "revId": "fdd6c85d7fc76ff61e8446c768f2c59c7771be4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
