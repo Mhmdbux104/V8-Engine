@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "ec82fea3_a5cd8e3f",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-14T05:24:37Z",
+      "side": 1,
+      "message": "How about the following plan: do a map check in the beginning and deopt if the map does not match. If the map is known at compile time, check elimination will remove the check. (We could also omit the check for stable maps and take dependency on stability, but let\u0027s not do it right now.) This will not be a deopt loop because you will deoptimize before the object clone IC, and that will learn the new map.\n\nI also believe you do not have to limit this to heap constants, any source should be fine as long as you do a heap object check and map check. (BTW, what kind of feedback do you get when you try to clone smis?)\n\nAs for the unrolling, I would keep it, just insert the loads from the source elements (so the loads are done at runtime, not at compile time). The same goes for the loop over properties. Again, if the elements/properties are known at compile time, load elimination and/or escape analysis should be able to mop it up (or we have to fix them).",
+      "parentUuid": "3fa6c19c_d5877502",
+      "range": {
+        "startLine": 1455,
+        "startChar": 4,
+        "endLine": 1455,
+        "endChar": 44
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba3908a9_0dadd2ae",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 2
@@ -202,6 +226,30 @@
       "writtenOn": "2018-08-13T21:14:58Z",
       "side": 1,
       "message": "Similarly to the example above, what prevents the array from changing? I think you need to load the elements from the actual array.\n\n// This is a global constant.\nvar global \u003d [ 1 ];\nfunction f() { return { ...global }; }\nf(); f();\n%OptimizeFunctionOnNextCall();\nglobal[0] \u003d 42;\nconsole.log(f()[0]);  // Would not your code produce 1 here?",
+      "range": {
+        "startLine": 1459,
+        "startChar": 0,
+        "endLine": 1484,
+        "endChar": 74
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afbcd181_dddffc0b",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-14T05:24:37Z",
+      "side": 1,
+      "message": "Oh, I forgot to call f() just after the OptimizeFunctionOnNextCall so that Turbofan sees the object before it was changed (here and above). I hope you got my point.",
+      "parentUuid": "ba3908a9_0dadd2ae",
       "range": {
         "startLine": 1459,
         "startChar": 0,
