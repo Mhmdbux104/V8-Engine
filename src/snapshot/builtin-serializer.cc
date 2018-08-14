@@ -4,6 +4,8 @@
 
 #include "src/snapshot/builtin-serializer.h"
 
+#include <iostream>
+
 #include "src/interpreter/interpreter.h"
 #include "src/objects-inl.h"
 #include "src/snapshot/startup-serializer.h"
@@ -40,7 +42,7 @@ void BuiltinSerializer::SerializeBuiltinsAndHandlers() {
   BSU::ForEachBytecode([=](Bytecode bytecode, OperandScale operand_scale) {
     SetHandlerOffset(bytecode, operand_scale, sink_.Position());
     if (!Bytecodes::BytecodeHasHandler(bytecode, operand_scale)) return;
-
+    std::cerr << "bytecode " << bytecode << std::endl;
     SerializeHandler(
         isolate()->interpreter()->GetBytecodeHandler(bytecode, operand_scale));
   });

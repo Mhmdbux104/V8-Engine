@@ -87,7 +87,7 @@ class SnapshotByteSink {
 
   ~SnapshotByteSink() {}
 
-  void Put(byte b, const char* description) { data_.push_back(b); }
+  void Put(byte b, const char* description);
 
   void PutSection(int b, const char* description) {
     DCHECK_LE(b, kMaxUInt8);

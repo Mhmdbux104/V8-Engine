@@ -4,6 +4,8 @@
 
 #include "src/snapshot/builtin-snapshot-utils.h"
 
+#include <iostream>
+
 namespace v8 {
 namespace internal {
 
@@ -57,7 +59,9 @@ void BuiltinSnapshotUtils::ForEachBytecode(
   };
 
   for (OperandScale operand_scale : kOperandScales) {
+    std::cerr << "operand_scale " << operand_scale << std::endl;
     for (int i = 0; i < Bytecodes::kBytecodeCount; i++) {
+      std::cerr << "i " << i << std::endl;
       f(Bytecodes::FromByte(i), operand_scale);
     }
   }
