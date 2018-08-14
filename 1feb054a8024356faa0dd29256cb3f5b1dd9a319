@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b43825b9_c7c3a2d1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-14T11:08:05Z",
+      "side": 1,
+      "message": "should that be \"\u003c\"?",
+      "range": {
+        "startLine": 1472,
+        "startChar": 40,
+        "endLine": 1472,
+        "endChar": 41
+      },
+      "revId": "1feb054a8024356faa0dd29256cb3f5b1dd9a319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
