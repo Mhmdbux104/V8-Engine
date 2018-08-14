@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b555613d_35555c20",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1796,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-14T12:22:37Z",
+      "side": 1,
+      "message": "How do we know that this doesn\u0027t overflow size_t?",
+      "range": {
+        "startLine": 1796,
+        "startChar": 6,
+        "endLine": 1796,
+        "endChar": 57
+      },
+      "revId": "44804bc6bba90785a076aabcdda7c9281692614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
