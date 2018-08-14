@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "b456ee61_f44684a4",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-08-14T10:59:47Z",
+      "side": 1,
+      "message": "Does the compiler know there are no side effects affecting source_ or is_two_byte_? Might be we need source to be \"const SourceStream* const\".",
+      "parentUuid": "2dd5eef8_a8e56536",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 25
+      },
+      "revId": "eb2abb31ed0b56112c2f48df42f706ac766d54d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68903364_10c92f64",
         "filename": "src/parsing/scanner.h",
         "patchSetId": 8
