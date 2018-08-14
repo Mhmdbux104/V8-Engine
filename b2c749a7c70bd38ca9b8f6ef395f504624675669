@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "afd023bd_6320fad1",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-14T12:32:15Z",
+      "side": 1,
+      "message": "I see, thanks for the explanation. Could you document that in the comment? It\u0027s not clear otherwise how a duplicate call for the same pc offset may happen.",
+      "parentUuid": "f0ee21a2_c8d838eb",
+      "revId": "b2c749a7c70bd38ca9b8f6ef395f504624675669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "825837a6_51781bcb",
         "filename": "src/x64/assembler-x64.cc",
         "patchSetId": 3
@@ -153,6 +171,24 @@
       "side": 1,
       "message": "Yes these could be static functions. But I am not sure how to make them static constexpr since the return result depends on the addr input, which is generated at runtime.",
       "parentUuid": "f3aeaeac_570e7bc7",
+      "revId": "b2c749a7c70bd38ca9b8f6ef395f504624675669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d993ad56_4c1be7ef",
+        "filename": "src/x64/assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-14T12:32:15Z",
+      "side": 1,
+      "message": "I think if we structure as follows it\u0027d be possible:\n\n static IsInPool(byte* addr) const {\n   uint32_t bytes \u003d  *reinterpret_cast\u003cuint32_t*\u003e(addr);\n   /*...*/ IsMoveRipRelative(bytes) /*...*/\n }\n\nIsMoveRipRelative and friends could be constexpr. But it doesn\u0027t matter too much, making them static is fine too. As you like.",
+      "parentUuid": "17bbd0cf_38cc76ab",
       "revId": "b2c749a7c70bd38ca9b8f6ef395f504624675669",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
