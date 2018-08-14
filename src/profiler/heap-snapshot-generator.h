@@ -380,6 +380,7 @@ class V8HeapExplorer : public HeapEntriesAllocator {
                       HeapEntry::Type type,
                       const char* name);
   void AddLocation(HeapEntry* entry, HeapObject* object);
+  void AddLocationForFunction(HeapEntry* entry, JSFunction* func);
 
   const char* GetSystemEntryName(HeapObject* object);
 

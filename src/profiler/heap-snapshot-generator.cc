@@ -620,14 +620,23 @@ HeapEntry* V8HeapExplorer::AllocateEntry(HeapThing ptr) {
 void V8HeapExplorer::AddLocation(HeapEntry* entry, HeapObject* object) {
   if (object->IsJSFunction()) {
     JSFunction* func = JSFunction::cast(object);
-    if (!func->shared()->script()->IsScript()) return;
-    Script* script = Script::cast(func->shared()->script());
-    int scriptId = script->id();
-    int start = func->shared()->StartPosition();
-    int line = script->GetLineNumber(start);
-    int col = script->GetColumnNumber(start);
-    snapshot_->AddLocation(entry, scriptId, line, col);
+    AddLocationForFunction(entry, func);
+
+  } else if (object->IsJSGeneratorObject()) {
+    JSGeneratorObject* gen = JSGeneratorObject::cast(object);
+    AddLocationForFunction(entry, gen->function());
   }
+}
+
+void V8HeapExplorer::AddLocationForFunction(HeapEntry* entry,
+                                            JSFunction* func) {
+  if (!func->shared()->script()->IsScript()) return;
+  Script* script = Script::cast(func->shared()->script());
+  int scriptId = script->id();
+  int start = func->shared()->StartPosition();
+  int line = script->GetLineNumber(start);
+  int col = script->GetColumnNumber(start);
+  snapshot_->AddLocation(entry, scriptId, line, col);
 }
 
 HeapEntry* V8HeapExplorer::AddEntry(HeapObject* object) {
