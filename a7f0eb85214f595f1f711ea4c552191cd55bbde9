@@ -34,6 +34,24 @@
       "revId": "a7f0eb85214f595f1f711ea4c552191cd55bbde9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a44a6aa6_3f62e494",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-14T13:48:53Z",
+      "side": 1,
+      "message": "You can load these constants (or even use them as memory operands) from external references. We already have a couple external references for this purpose, e.g. double_abs_constant (\u003duint64_t{0x7FFFFFFFFFFFFFFF}), so there is support at the assembler level. For float32 you could use introduce similar constants.",
+      "parentUuid": "d20bc233_f8e9509d",
+      "revId": "a7f0eb85214f595f1f711ea4c552191cd55bbde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
