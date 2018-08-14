@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54d2a8ac_db9c1d2c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4761,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T08:56:12Z",
+      "side": 1,
+      "message": "Let\u0027s make these comments a little clearer. How about the following:\n\nHere we deal with invocations of slice that have either no argument or a single argument that is 0.",
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ca8c473_fba41459",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4763,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T08:56:12Z",
+      "side": 1,
+      "message": "This name is strange since the NumberMatcher itself has nothing to do with zero. Let\u0027s call it m like elsewhere.",
+      "range": {
+        "startLine": 4763,
+        "startChar": 18,
+        "endLine": 4763,
+        "endChar": 21
+      },
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c66139b5_c5d89dfb",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4784,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T08:56:12Z",
+      "side": 1,
+      "message": "I think in our code style we\u0027d write is_holey here.",
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b571302_0d629d41",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4785,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T08:56:12Z",
+      "side": 1,
+      "message": "\"Real\" arrays is not very clear, and it\u0027s not the arrays that get optimized.",
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b060ac5_08d2f74e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4790,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T08:56:12Z",
+      "side": 1,
+      "message": "Let\u0027s call this can_be_holey.",
+      "range": {
+        "startLine": 4790,
+        "startChar": 60,
+        "endLine": 4790,
+        "endChar": 67
+      },
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e11672e7_7a152d65",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4802,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T08:56:12Z",
+      "side": 1,
+      "message": "I think we want to keep it. Let\u0027s say:\n\nThis is actually redundant due to how JSNativeContextSpecialization reduces the load of slice, but we do it here nevertheless for consistency and robustness.",
+      "range": {
+        "startLine": 4802,
+        "startChar": 25,
+        "endLine": 4802,
+        "endChar": 54
+      },
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9abf9f63_c72bb495",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4816,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T08:56:12Z",
+      "side": 1,
+      "message": "After talking to Sigurd, I think we should use kNoThrow | kNoDeopt here.",
+      "range": {
+        "startLine": 4816,
+        "startChar": 16,
+        "endLine": 4816,
+        "endChar": 29
+      },
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3780f46_5ab01e4a",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T08:56:12Z",
+      "side": 1,
+      "message": "It\u0027s not triggered by the JSCallReducer. The call to it is inserted by the JSCallReducer.",
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
