@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15ccb981_00968b86",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-14T09:02:58Z",
+      "side": 1,
+      "message": "Here and below: Introduce a constant for the factor 2.",
+      "range": {
+        "startLine": 187,
+        "startChar": 38,
+        "endLine": 187,
+        "endChar": 39
+      },
+      "revId": "644f4c5b2d83c80c6e956937e2596f9596d250f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c8e3bd_4de3cde3",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-14T09:02:58Z",
+      "side": 1,
+      "message": "Lets inverse that condition since V8\u0027s internal heap gets priority.\n\nOldGenerationSpaceAvailable() \u003d\u003d 0 ? kAllocationLimit : external ;",
+      "range": {
+        "startLine": 1471,
+        "startChar": 10,
+        "endLine": 1471,
+        "endChar": 36
+      },
+      "revId": "644f4c5b2d83c80c6e956937e2596f9596d250f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ce9bd52_7d3f4f49",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-14T09:02:58Z",
+      "side": 1,
+      "message": "Can we introduce a separate reason, e.g. kAllocationLimitGlobalMemory in the enum in \n\nhttps://cs.chromium.org/chromium/src/v8/src/heap/heap.h?q\u003dkExternalMemoryPressure\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d217\n\nA followup can then update the Blink-side histograms.xml",
+      "range": {
+        "startLine": 1472,
+        "startChar": 41,
+        "endLine": 1472,
+        "endChar": 64
+      },
+      "revId": "644f4c5b2d83c80c6e956937e2596f9596d250f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bc6f862_efd60de8",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1794,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-14T09:02:58Z",
+      "side": 1,
+      "message": "See comment above: Use a constant.",
+      "range": {
+        "startLine": 1794,
+        "startChar": 43,
+        "endLine": 1794,
+        "endChar": 44
+      },
+      "revId": "644f4c5b2d83c80c6e956937e2596f9596d250f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d402a056_515032e1",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-14T09:02:58Z",
+      "side": 1,
+      "message": "nit: Order",
+      "range": {
+        "startLine": 177,
+        "startChar": 6,
+        "endLine": 177,
+        "endChar": 22
+      },
+      "revId": "644f4c5b2d83c80c6e956937e2596f9596d250f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe816ec0_89abfd95",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-14T09:02:58Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 678,
+        "startChar": 10,
+        "endLine": 678,
+        "endChar": 29
+      },
+      "revId": "644f4c5b2d83c80c6e956937e2596f9596d250f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
