@@ -1012,6 +1012,20 @@ void LiftoffAssembler::emit_f32_max(DoubleRegister dst, DoubleRegister lhs,
                                     liftoff::MinOrMax::kMax);
 }
 
+void LiftoffAssembler::emit_f32_copysign(DoubleRegister dst, DoubleRegister lhs,
+                                         DoubleRegister rhs) {
+  static constexpr int kF32SignBit = 1 << 31;
+  Register scratch = GetUnusedRegister(kGpReg).gp();
+  Register scratch2 =
+      GetUnusedRegister(kGpReg, LiftoffRegList::ForRegs(scratch)).gp();
+  Movd(scratch, lhs);
+  and_(scratch, Immediate(~kF32SignBit));
+  Movd(scratch2, rhs);
+  and_(scratch2, Immediate(kF32SignBit));
+  or_(scratch, scratch2);
+  Movd(dst, scratch);
+}
+
 void LiftoffAssembler::emit_f32_abs(DoubleRegister dst, DoubleRegister src) {
   static constexpr uint32_t kSignBit = uint32_t{1} << 31;
   if (dst == src) {
@@ -1119,6 +1133,25 @@ void LiftoffAssembler::emit_f64_min(DoubleRegister dst, DoubleRegister lhs,
                                     DoubleRegister rhs) {
   liftoff::EmitFloatMinOrMax<double>(this, dst, lhs, rhs,
                                      liftoff::MinOrMax::kMin);
+}
+
+void LiftoffAssembler::emit_f64_copysign(DoubleRegister dst, DoubleRegister lhs,
+                                         DoubleRegister rhs) {
+  // On ia32, we cannot move a quad-word xmm register to a gp register, as gp
+  // registers are just 32 bit wide. Instead, push {lhs} and {rhs} to the stack
+  // and manipulate their bits there. Then, load the result into dst.
+  sub(esp, Immediate(16));  // make space for two f64 values on the stack.
+  movsd(Operand(esp, 0), lhs);
+  movsd(Operand(esp, 8), rhs);
+
+  Register scratch = GetUnusedRegister(kGpReg).gp();
+  and_(Operand(esp, 4), Immediate(0x7FFFFFFF));  // clear sign bit of lhs.
+  mov(scratch, Operand(esp, 12));                // load upper half of rhs.
+  and_(scratch, Immediate(0x80000000));          // isolate sign bit of rhs.
+  or_(Operand(esp, 4), scratch);                 // combine sign bit into lhs.
+
+  movsd(dst, Operand(esp, 0));  // load manipulated lhs into dst.
+  add(esp, Immediate(16));      // reset stack pointer.
 }
 
 void LiftoffAssembler::emit_f64_max(DoubleRegister dst, DoubleRegister lhs,
