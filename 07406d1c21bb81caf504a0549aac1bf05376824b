@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74799898_b0eda2e6",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1991,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-14T14:55:09Z",
+      "side": 1,
+      "message": "This style of embedding spec text as comments is what I was referring to earlier. If you prefer to have the spec text as a block at the beginning of each function, you can keep that too.",
+      "range": {
+        "startLine": 1990,
+        "startChar": 4,
+        "endLine": 1991,
+        "endChar": 53
+      },
+      "revId": "07406d1c21bb81caf504a0549aac1bf05376824b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7adee828_ef6b8b2a",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-14T14:55:09Z",
+      "side": 1,
+      "message": "You can keep it here for now, see comment below.",
+      "range": {
+        "startLine": 2046,
+        "startChar": 2,
+        "endLine": 2046,
+        "endChar": 43
+      },
+      "revId": "07406d1c21bb81caf504a0549aac1bf05376824b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc089ed7_30cf8b8c",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2085,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-14T14:55:09Z",
+      "side": 1,
+      "message": "I see that this matches the JS implementation, so it\u0027s OK to keep for now, but I don\u0027t think it matches the spec. According to https://tc39.github.io/ecma402/#sec-unicode-locale-extension-sequences:\n\n  This standard uses the term \"Unicode locale extension sequence\" for any substring of a language tag that is not part of a private use subtag sequence, starts with a separator  \"-\" and the singleton \"u\", and includes the maximum sequence of following non-singleton subtags and their preceding \"-\" separators.\n\nIIUC, in a locale \"en-t-aaa-u-bbb-v-ccc-x-u-ddd\", we should remove only the \"-u-bbb\" part, but keep everything else, whereas this regexp matcher would leave us with only \"en\".\n\nPlease leave a TODO comment that we should revisit this.",
+      "range": {
+        "startLine": 2085,
+        "startChar": 8,
+        "endLine": 2085,
+        "endChar": 65
+      },
+      "revId": "07406d1c21bb81caf504a0549aac1bf05376824b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a4cdaf5_48da99d8",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2111,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-14T14:55:09Z",
+      "side": 1,
+      "message": "as far as I\u0027m concerned, this can stay right here.",
+      "range": {
+        "startLine": 2111,
+        "startChar": 17,
+        "endLine": 2111,
+        "endChar": 26
+      },
+      "revId": "07406d1c21bb81caf504a0549aac1bf05376824b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8a2f4db_4d4f3f2b",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2147,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-14T14:55:09Z",
+      "side": 1,
+      "message": "note that we already have Intl::GetStringOption, which does all the heavy lifting you need here.",
+      "range": {
+        "startLine": 2147,
+        "startChar": 19,
+        "endLine": 2147,
+        "endChar": 65
+      },
+      "revId": "07406d1c21bb81caf504a0549aac1bf05376824b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2aab4a3_4072af9f",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2161,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-14T14:55:09Z",
+      "side": 1,
+      "message": "Here you go (requires #include \"src/property-descriptor.h\"):\n\nMaybeHandle\u003cJSObject\u003e CreateReadOnlyArray(Isolate* isolate,\n                                          std::vector\u003cstd::string\u003e elements) {\n  Factory* factory \u003d isolate-\u003efactory();\n  if (elements.size() \u003e\u003d kMaxUInt32) {\n    THROW_NEW_ERROR(\n        isolate, NewRangeError(MessageTemplate::kInvalidArrayLength), JSObject);\n  }\n  uint32_t length \u003d static_cast\u003cuint32_t\u003e(elements.size());\n  PropertyAttributes attr \u003d\n      static_cast\u003cPropertyAttributes\u003e(READ_ONLY | DONT_DELETE);\n  Handle\u003cJSArray\u003e result \u003d factory-\u003eNewJSArray(0);\n  for (uint32_t i \u003d 0; i \u003c length; i++) {\n    const std::string\u0026 part \u003d elements[i];\n    Handle\u003cString\u003e value \u003d\n        factory-\u003eNewStringFromUtf8(CStrVector(part.c_str())).ToHandleChecked();\n    JSObject::AddDataElement(result, i, value, attr);\n  }\n  PropertyDescriptor desc;\n  desc.set_writable(false);\n  desc.set_configurable(false);\n  JSArray::ArraySetLength(isolate, result, \u0026desc, kThrowOnError).ToChecked();\n  return result;\n}",
+      "range": {
+        "startLine": 2161,
+        "startChar": 5,
+        "endLine": 2161,
+        "endChar": 19
+      },
+      "revId": "07406d1c21bb81caf504a0549aac1bf05376824b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
