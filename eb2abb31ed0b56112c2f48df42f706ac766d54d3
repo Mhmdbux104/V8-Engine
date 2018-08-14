@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7f65fddd_fbe44a30",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-08-14T10:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7d46fca_f553d190",
+      "range": {
+        "startLine": 188,
+        "startChar": 28,
+        "endLine": 188,
+        "endChar": 47
+      },
+      "revId": "eb2abb31ed0b56112c2f48df42f706ac766d54d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f47e389_90f6bc6f",
         "filename": "src/parsing/scanner.h",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-14T10:32:49Z",
       "side": 1,
       "message": "This can\u0027t change, right? Maybe it\u0027s worth putting it on a const bool field so that the compiler knows this.",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 25
+      },
+      "revId": "eb2abb31ed0b56112c2f48df42f706ac766d54d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dd5eef8_a8e56536",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-08-14T10:51:42Z",
+      "side": 1,
+      "message": "Both source_ and is_two_byte_ are const fields?",
+      "parentUuid": "4f47e389_90f6bc6f",
       "range": {
         "startLine": 213,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4bc5ff88_95cc8cb6",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-08-14T10:51:42Z",
+      "side": 1,
+      "message": "Yeah, I\u0027ll change that (char-\u003eencoding) in the CL where I add utf8. We\u0027ll probably need an EncodingTraits class to deal with this.\n\nSurrogate pairs obviously don\u0027t make sense for utf8; and probably we should move this to CharacterStream\u003cuint16_t\u003e and make it return false in CharacterStream\u003cuint8_t\u003e or so. For utf8 we need to do slightly more since there are e.g., non-latin1 newline characters; whereas utf16 surrogate pairs only affect identifiers.",
+      "parentUuid": "68903364_10c92f64",
+      "range": {
+        "startLine": 503,
+        "startChar": 4,
+        "endLine": 503,
+        "endChar": 40
+      },
+      "revId": "eb2abb31ed0b56112c2f48df42f706ac766d54d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "139b545b_8106c752",
         "filename": "src/parsing/scanner.h",
         "patchSetId": 8
@@ -85,6 +157,24 @@
       "revId": "eb2abb31ed0b56112c2f48df42f706ac766d54d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a16bb5cf_276a8d61",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-08-14T10:51:42Z",
+      "side": 1,
+      "message": "Actually this can never happen since by now we only decode surrogate pairs for identifiers and we won\u0027t push back those characters (we don\u0027t lookahead for identifiers).",
+      "parentUuid": "139b545b_8106c752",
+      "revId": "eb2abb31ed0b56112c2f48df42f706ac766d54d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -108,6 +198,30 @@
       "revId": "eb2abb31ed0b56112c2f48df42f706ac766d54d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f7cda1e_e00483ef",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-08-14T10:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a088319_ccf062d0",
+      "range": {
+        "startLine": 710,
+        "startChar": 6,
+        "endLine": 710,
+        "endChar": 16
+      },
+      "revId": "eb2abb31ed0b56112c2f48df42f706ac766d54d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
