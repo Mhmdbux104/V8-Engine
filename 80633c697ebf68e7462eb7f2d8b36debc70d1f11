@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb9af529_f851a242",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-14T12:41:29Z",
+      "side": 1,
+      "message": "Nit: 80 chars per line, please.",
+      "range": {
+        "startLine": 834,
+        "startChar": 4,
+        "endLine": 834,
+        "endChar": 91
+      },
+      "revId": "80633c697ebf68e7462eb7f2d8b36debc70d1f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
