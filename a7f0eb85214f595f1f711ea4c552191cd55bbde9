@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d6ed226_b416b27b",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-14T13:34:09Z",
+      "side": 1,
+      "message": "It should be possible to do the bitwise operations directly on the SSE registers without using memory (i.e. the andps and the orps instructions).\n\nThis should work for both 32 bit and 64 bit copysign operations, on both 32-bit and 64-bit x86.",
+      "revId": "a7f0eb85214f595f1f711ea4c552191cd55bbde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
