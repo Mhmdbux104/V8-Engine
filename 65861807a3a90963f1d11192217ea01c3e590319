@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce383404_8aa6297f",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T10:37:57Z",
+      "side": 1,
+      "message": "Please call this slice, also in all the other tests in this file.",
+      "range": {
+        "startLine": 154,
+        "startChar": 11,
+        "endLine": 154,
+        "endChar": 18
+      },
+      "revId": "65861807a3a90963f1d11192217ea01c3e590319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

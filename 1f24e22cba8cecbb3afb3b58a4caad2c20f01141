@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "fd27db8a_01c9f758",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4761,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T10:37:57Z",
+      "side": 1,
+      "message": "This looks unchanged.",
+      "parentUuid": "80a2bf4f_0ca1a818",
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ca8c473_fba41459",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 3
@@ -236,6 +254,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "e11672e7_7a152d65",
+      "range": {
+        "startLine": 4802,
+        "startChar": 25,
+        "endLine": 4802,
+        "endChar": 54
+      },
+      "revId": "1f24e22cba8cecbb3afb3b58a4caad2c20f01141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4f812fe_ca3dfdab",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4802,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-14T10:37:57Z",
+      "side": 1,
+      "message": "I\u0027d like to record the reason for doing it despite the redundancy, that\u0027s why I wrote \"but we do it here nevertheless for consistency and robustness.\"",
+      "parentUuid": "f98366a4_82d4d434",
       "range": {
         "startLine": 4802,
         "startChar": 25,
