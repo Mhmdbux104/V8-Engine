@@ -1996,5 +1996,179 @@ Maybe<bool> Intl::SetNumberFormatDigitOptions(Isolate* isolate,
   return Just(true);
 }
 
+// TODO(bstell): enable this anonymous namespace once this code is called.
+// namespace {
+
+// ECMA 402 9.2.2 BestAvailableLocale(availableLocales, locale)
+// https://tc39.github.io/ecma402/#sec-bestavailablelocale
+std::string BestAvailableLocale(std::set<std::string> available_locales,
+                                std::string locale) {
+  // The BestAvailableLocale abstract operation compares the provided argument
+  // locale, which must be a String value with a structurally valid and
+  // canonicalized BCP 47 language tag, against the locales in availableLocales
+  // and returns either the longest non-empty prefix of locale that is an
+  // element of availableLocales, or undefined if there is no such element. It
+  // uses the fallback mechanism of RFC 4647, section 3.4. The following steps
+  // are taken:
+  //
+  //   1. Let candidate be locale.
+  //   2. Repeat,
+  //     a. If availableLocales contains an element equal to candidate, return
+  //        candidate.
+  //     b. Let pos be the character index of the last occurrence of "-"
+  //        (U+002D) within candidate. If that character does not occur, return
+  //        undefined.
+  //     c. If pos ≥ 2 and the character "-" occurs at index pos-2 of candidate,
+  //        decrease pos by 2.
+  //     d. Let candidate be the substring of candidate from position 0,
+  //        inclusive, to position pos, exclusive.
+  const char separator = '-';
+
+  do {
+    if (available_locales.find(locale) != available_locales.end()) {
+      return locale;
+    }
+    // Truncate locale if possible.
+    size_t pos = locale.rfind(separator);
+    if (pos == std::string::npos) {
+      return "";
+    }
+    if (pos >= 2 && locale[pos - 2] == separator) {
+      pos -= 2;
+    }
+    locale = locale.substr(0, pos);
+  } while (true);
+}
+
+#define ANY_EXTENSION_REGEXP "-[a-z0-9]{1}-.*"
+
+icu::RegexMatcher* GetAnyExtensionRegexpMatcher() {
+  // TODO(bstell): save this on the isolate
+  UErrorCode status = U_ZERO_ERROR;
+  icu::RegexMatcher* any_unicode_extension_regexp_matcher =
+      new icu::RegexMatcher(
+          icu::UnicodeString(ANY_EXTENSION_REGEXP, -1, US_INV), 0, status);
+  return any_unicode_extension_regexp_matcher;
+}
+
+#undef ANY_EXTENSION_REGEXP
+
+// ECMA 402 9.2.7 LookupSupportedLocales(availableLocales, requestedLocales)
+// https://tc39.github.io/ecma402/#sec-lookupsupportedlocales
+// The LookupSupportedLocales abstract operation returns the subset of the
+// provided BCP 47 language priority list requestedLocales for which
+// availableLocales has a matching locale when using the BCP 47 Lookup
+// algorithm. Locales appear in the same order in the returned list as in
+// requestedLocales. The following steps are taken:
+//
+//   1. Let subset be a new empty List.
+//   2. For each element locale of requestedLocales in List order, do
+//     a. Let noExtensionsLocale be the String value that is locale with all
+//        Unicode locale extension sequences removed.
+//     b. Let availableLocale be BestAvailableLocale(availableLocales,
+//        noExtensionsLocale).
+//     c. If availableLocale is not undefined, append locale to the end of
+//        subset.
+//   3. Return subset.
+std::vector<std::string> LookupSupportedLocales(
+    std::set<std::string> available_locales,
+    std::vector<std::string> requested_locales) {
+  UErrorCode status = U_ZERO_ERROR;
+  icu::RegexMatcher* get_any_extension_regexp_matcher =
+      GetAnyExtensionRegexpMatcher();
+
+  std::vector<std::string> subset;
+  for (auto locale : requested_locales) {
+    icu::UnicodeString locale_uni(locale.c_str(), -1, US_INV);
+    get_any_extension_regexp_matcher->reset(locale_uni);
+    icu::UnicodeString no_extensions_locale_uni =
+        get_any_extension_regexp_matcher->replaceAll("", status);
+    std::string no_extensions_locale;
+    no_extensions_locale_uni.toUTF8String(no_extensions_locale);
+    std::string available_locale =
+        BestAvailableLocale(available_locales, no_extensions_locale);
+    if (!available_locale.empty()) {
+      subset.push_back(locale);
+    }
+  }
+  return subset;
+}
+
+// ECMA 402 9.2.8 BestFitSupportedLocales(availableLocales, requestedLocales)
+// https://tc39.github.io/ecma402/#sec-bestfitsupportedlocales
+// The BestFitSupportedLocales abstract operation returns the subset of the
+// provided BCP 47 language priority list requestedLocales for which
+// availableLocales has a matching locale when using the Best Fit Matcher
+// algorithm. Locales appear in the same order in the returned list as in
+// requestedLocales. The steps taken are implementation dependent.
+
+std::vector<std::string> BestFitSupportedLocales(
+    std::set<std::string> available_locales,
+    std::vector<std::string> requested_locales) {
+  return LookupSupportedLocales(available_locales, requested_locales);
+}
+
+// TODO(bstell): move this somewhere
+enum MatcherOption { kBestFit, kLookup };
+
+// ECMA 402 9.2.9 SupportedLocales(availableLocales, requestedLocales, options)
+// https://tc39.github.io/ecma402/#sec-supportedlocales
+MaybeHandle<JSObject> SupportedLocales(
+    Isolate* isolate, std::set<std::string> available_locales,
+    std::vector<std::string> requested_locales, Handle<JSObject> options) {
+  // The SupportedLocales abstract operation returns the subset of the provided
+  // BCP 47 language priority list requestedLocales for which availableLocales
+  // has a matching locale. Two algorithms are available to match the locales:
+  // the Lookup algorithm described in RFC 4647 section 3.4, and an
+  // implementation dependent best-fit algorithm. Locales appear in the same
+  // order in the returned list as in requestedLocales. The following steps are
+  // taken:
+  //
+  //   1. If options is not undefined, then
+  //      a. Let options be ? ToObject(options).
+  //      b. Let matcher be ? GetOption(options, "localeMatcher", "string", «
+  //         "lookup", "best fit" », "best fit").
+  //   2. Else, let matcher be "best fit".
+  //   3. If matcher is "best fit", then
+  //      a. Let supportedLocales be BestFitSupportedLocales(availableLocales,
+  //         requestedLocales).
+  //   4. Else,
+  //      a. Let supportedLocales be LookupSupportedLocales(availableLocales,
+  //         requestedLocales).
+  //   5. Let subset be CreateArrayFromList(supportedLocales).
+  //   6. Let keys be subset.[[OwnPropertyKeys]]().
+  //   7. For each element P of keys in List order, do
+  //      a. Let desc be PropertyDescriptor { [[Configurable]]: false,
+  //         [[Writable]]: false }.
+  //      b. Perform ! DefinePropertyOrThrow(subset, P, desc).
+  //   8. Return subset.
+
+  std::vector<std::string> supported_locales;
+  // TODO(bstell): call GetMatcherOption(options); to get matcher
+  MatcherOption matcher = kLookup;
+
+  if (matcher == kBestFit) {
+    supported_locales =
+        BestFitSupportedLocales(available_locales, requested_locales);
+
+  } else {
+    DCHECK_EQ(matcher, kLookup);
+    supported_locales =
+        LookupSupportedLocales(available_locales, requested_locales);
+  }
+
+  Handle<JSObject> subset;
+  // create JSArray with {supported_locales}'s entries as elements
+  // (all of them non-writable, non-configurable)
+  // TODO(jkummerow): discuss whether the spec makes sense here. Why is the
+  // Array not frozen? Why are individual entries readonly? (In other words,
+  // returning a plain standard writable array would be simpler, whereas
+  // returning a frozen array would be more consistent. Why the half-baked
+  // compromise?)
+  return subset;
+}
+
+// }  // namespace
+
 }  // namespace internal
 }  // namespace v8
