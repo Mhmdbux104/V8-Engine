@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f0ee21a2_c8d838eb",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-08-14T11:26:07Z",
+      "side": 1,
+      "message": "Before, TryRecordEntry is only invoked in movp/q. But in the patch, if TryRecordEntry in call/jmp returns false, it will go to generic (movp \u0026 call/jmp) where TryRecordEntry is invoked again in movp for the same constant.",
+      "parentUuid": "8fa0a0c8_723a7a0f",
+      "revId": "b2c749a7c70bd38ca9b8f6ef395f504624675669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "825837a6_51781bcb",
         "filename": "src/x64/assembler-x64.cc",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "843f0373_16e4fdff",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-08-14T11:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "825837a6_51781bcb",
+      "revId": "b2c749a7c70bd38ca9b8f6ef395f504624675669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5494cadc_50b7e9a7",
         "filename": "src/x64/assembler-x64.cc",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2018-08-13T11:53:31Z",
       "side": 1,
       "message": "I\u0027m not sure I like how \u0027call\u0027 can now clobber kScratchRegister and can now emit 3 different instruction sequences.\n\nCould we move the dispatch (runtime / rip-relative / generic) to MacroAssembler::Call? We\u0027d have to expose something like \u0027CanEmitPcRelativeCallTo\u0027 on Assembler I guess.\n\nOr alternatively (if we don\u0027t want to expose the constant pool to MacroAssembler) add a new wrapper function to Assembler? Something like this:\n\n Assembler::CallPcRelative(Address entry, RelocInfo::Mode rmode, Register scratch) {\n   DCHECK_EQ(rmode, OFF_HEAP_TARGET);\n   if (TryRecordEntry(...)) {\n     // Pc-relative, calls \u0027call(Operand)\u0027.\n   } else {\n     // Generic call through register, calls \u0027call(Register)\u0027 and\n     // clobbers explicitly passed \u0027scratch\u0027 register.\n   }\n }\n\n MacroAssembler::Call() {\n   // Dispatches between RUNTIME and OFF_HEAP TARGET kinds).\n }\n\nWdyt?",
+      "revId": "b2c749a7c70bd38ca9b8f6ef395f504624675669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d60a11b_78ed8667",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-08-14T11:26:07Z",
+      "side": 1,
+      "message": "Yes, I agree. I like the second one to add CallPcRelative to Assembler. I am working on it.",
+      "parentUuid": "5494cadc_50b7e9a7",
       "revId": "b2c749a7c70bd38ca9b8f6ef395f504624675669",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -81,6 +135,24 @@
       "writtenOn": "2018-08-13T11:53:31Z",
       "side": 1,
       "message": "Nit: All of these could be static class functions, right? If we dereference the instruction early (e.g. here) then they could even be static constexpr.",
+      "revId": "b2c749a7c70bd38ca9b8f6ef395f504624675669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17bbd0cf_38cc76ab",
+        "filename": "src/x64/assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-08-14T11:26:07Z",
+      "side": 1,
+      "message": "Yes these could be static functions. But I am not sure how to make them static constexpr since the return result depends on the addr input, which is generated at runtime.",
+      "parentUuid": "f3aeaeac_570e7bc7",
       "revId": "b2c749a7c70bd38ca9b8f6ef395f504624675669",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
