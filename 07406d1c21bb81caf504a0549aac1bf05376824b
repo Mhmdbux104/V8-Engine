@@ -48,6 +48,23 @@
     },
     {
       "key": {
+        "uuid": "da52f09b_d3cb9cea",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-14T18:15:50Z",
+      "side": 1,
+      "message": "ICU will do all this for you. There\u0027s no need to create a regexp and do the matching.\n\n1) Use uloc_forLanguageTag to convert the language tag to locale id\n2) Use uloc_getBaseName to just get the name without all the keywords.",
+      "revId": "07406d1c21bb81caf504a0549aac1bf05376824b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc089ed7_30cf8b8c",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 5
