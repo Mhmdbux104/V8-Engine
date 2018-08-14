@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f566f141_89b70b0d",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-08-14T18:19:53Z",
+      "side": 1,
+      "message": "entry !\u003d ShapshotObjectId",
+      "revId": "4b9c6ece24e1b98b9075ebf1de1cc91d2186861f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9838ccc_a3cc554b",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-08-14T18:19:53Z",
+      "side": 1,
+      "message": "why is the change?",
+      "revId": "4b9c6ece24e1b98b9075ebf1de1cc91d2186861f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7120026_cea33c85",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-08-14T18:19:53Z",
+      "side": 1,
+      "message": "early return plz",
+      "revId": "4b9c6ece24e1b98b9075ebf1de1cc91d2186861f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15f70920_05b5f04b",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-08-14T18:19:53Z",
+      "side": 1,
+      "message": "It\u0027s not the SnapshotObjectId, it\u0027s index.",
+      "revId": "4b9c6ece24e1b98b9075ebf1de1cc91d2186861f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fbca91f_48d8f03c",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2768,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-08-14T18:19:53Z",
+      "side": 1,
+      "message": "FYI: This is the Id.",
+      "revId": "4b9c6ece24e1b98b9075ebf1de1cc91d2186861f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d20d1c75_182a1967",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3072,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-08-14T18:19:53Z",
+      "side": 1,
+      "message": "nit: move this comma write to the SerializeLocations and drop first_location arg.",
+      "revId": "4b9c6ece24e1b98b9075ebf1de1cc91d2186861f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae0bd1ec_6ef1ab90",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3087,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-08-14T18:19:53Z",
+      "side": 1,
+      "message": "Can you please specify the type. At least I think you want to use reference here, i.e. auto\u0026 locations",
+      "revId": "4b9c6ece24e1b98b9075ebf1de1cc91d2186861f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bb3d3de_80bcc32d",
+        "filename": "src/profiler/heap-snapshot-generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-08-14T18:19:53Z",
+      "side": 1,
+      "message": "Can we please have privates at the bottom of the class.\nBtw consider turning it into a struct with public const fields and no getters.",
+      "revId": "4b9c6ece24e1b98b9075ebf1de1cc91d2186861f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78b4b17c_837bf88d",
+        "filename": "src/profiler/heap-snapshot-generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-08-14T18:19:53Z",
+      "side": 1,
+      "message": "Do you really want it to be object id, rather than index?",
+      "revId": "4b9c6ece24e1b98b9075ebf1de1cc91d2186861f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
