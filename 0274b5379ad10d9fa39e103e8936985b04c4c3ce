@@ -215,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "e78e9c10_dafdafa8",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-08-14T14:14:02Z",
+      "side": 1,
+      "message": "\u003e BTW, what kind of feedback do you get when you try to clone smis?\n\nAnything that isn\u0027t null or undefined goes through JSToObject before reaching this point, so the IC should never see Smis.\n\n---\n\nSo, basically keep the algorithm as-is (including elements-copying), but also throw in a Map check.\n\nBut, elements can change without a Map transition, right? So doesn\u0027t it become impossible to rely on the unrolled loop?\n\n---\n\nWhat I don\u0027t understand, is how is it valid to keep the unrolled loop? If it\u0027s possible for the source object to have a new/bigger elements size without a Map transition, then isn\u0027t the length of the elements that need to be cloned not constant, and would need to be implemented using Loop control flow?",
+      "parentUuid": "ec82fea3_a5cd8e3f",
+      "range": {
+        "startLine": 1455,
+        "startChar": 4,
+        "endLine": 1455,
+        "endChar": 44
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f0f4b6b_1f064c15",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 2
@@ -226,6 +250,30 @@
       "writtenOn": "2018-08-14T06:05:58Z",
       "side": 1,
       "message": "How do we know the source does not have dictionary elements? Is it something that the IC guarantees? In any case, this should be DCHECKed here.\n\nAlso, this should dcheck that the source and result map agree on elements kinds.",
+      "range": {
+        "startLine": 1458,
+        "startChar": 4,
+        "endLine": 1458,
+        "endChar": 39
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58f46a32_5d96c8f8",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-08-14T14:14:02Z",
+      "side": 1,
+      "message": "\u003e How do we know the source does not have dictionary elements? Is it something that the IC guarantees\n\nYes, the IC only supports maps with fast non-double elements.\n\nI\u0027ll add DCHECKs",
+      "parentUuid": "0f0f4b6b_1f064c15",
       "range": {
         "startLine": 1458,
         "startChar": 4,
