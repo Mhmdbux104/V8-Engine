@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "3fa6c19c_d5877502",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-08-14T03:22:19Z",
+      "side": 1,
+      "message": "so what are you suggesting?\n\nFor elements: get rid of the unrolled loop, and do it dynamically always (which, I think, gets in the way of scalar replacement for elements)\n\nFor other properties: just take the slow path (or deopt) if the map doesn\u0027t match? (which might be a deopt loop if it happens too many times or too frequently)\n\nMaybe this idea isn\u0027t the right way to go at all",
+      "parentUuid": "be76f22f_de386073",
+      "range": {
+        "startLine": 1455,
+        "startChar": 4,
+        "endLine": 1455,
+        "endChar": 44
+      },
+      "revId": "0274b5379ad10d9fa39e103e8936985b04c4c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba3908a9_0dadd2ae",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 2
