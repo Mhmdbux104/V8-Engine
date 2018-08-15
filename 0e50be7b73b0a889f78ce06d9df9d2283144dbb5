@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e983bf8_aae2a63a",
+        "filename": "src/runtime/runtime-intl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-15T16:52:18Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this special handling: there\u0027s only one call site in intl.js and it always passes 3 args. Once we move this to a builtin, we\u0027ll have args.AtOrUndefined() at our disposal. So for now you can just keep:\n\n  CONVERT_ARG_HANDLE_CHECKED(Object, options, 2);\n\n(That said I don\u0027t mind what you have either, it should work, just seems unnecessary.)",
+      "range": {
+        "startLine": 575,
+        "startChar": 2,
+        "endLine": 575,
+        "endChar": 27
+      },
+      "revId": "0e50be7b73b0a889f78ce06d9df9d2283144dbb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
