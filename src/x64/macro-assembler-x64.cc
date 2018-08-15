@@ -1464,8 +1464,7 @@ void TurboAssembler::Jump(Operand op) {
 }
 
 void TurboAssembler::Jump(Address destination, RelocInfo::Mode rmode) {
-  Move(kScratchRegister, destination, rmode);
-  jmp(kScratchRegister);
+  jmpPcRelative(destination, rmode, kScratchRegister);
 }
 
 void TurboAssembler::Jump(Handle<Code> code_object, RelocInfo::Mode rmode,
@@ -1498,8 +1497,7 @@ if (FLAG_embedded_builtins) {
       CHECK_NE(builtin_index, Builtins::kNoBuiltinId);
       EmbeddedData d = EmbeddedData::FromBlob();
       Address entry = d.InstructionStartOfBuiltin(builtin_index);
-      Move(kScratchRegister, entry, RelocInfo::OFF_HEAP_TARGET);
-      jmp(kScratchRegister);
+      Jump(entry, RelocInfo::OFF_HEAP_TARGET);
       return;
     }
   }
@@ -1508,8 +1506,7 @@ j(cc, code_object, rmode);
 }
 
 void MacroAssembler::JumpToInstructionStream(Address entry) {
-  Move(kOffHeapTrampolineRegister, entry, RelocInfo::OFF_HEAP_TARGET);
-  jmp(kOffHeapTrampolineRegister);
+  jmpPcRelative(entry, RelocInfo::OFF_HEAP_TARGET, kOffHeapTrampolineRegister);
 }
 
 void TurboAssembler::Call(ExternalReference ext) {
@@ -1527,8 +1524,7 @@ void TurboAssembler::Call(Operand op) {
 }
 
 void TurboAssembler::Call(Address destination, RelocInfo::Mode rmode) {
-  Move(kScratchRegister, destination, rmode);
-  call(kScratchRegister);
+  callPcRelative(destination, rmode, kScratchRegister);
 }
 
 void TurboAssembler::Call(Handle<Code> code_object, RelocInfo::Mode rmode) {
@@ -1553,8 +1549,7 @@ void TurboAssembler::Call(Handle<Code> code_object, RelocInfo::Mode rmode) {
         CHECK_NE(builtin_index, Builtins::kNoBuiltinId);
         EmbeddedData d = EmbeddedData::FromBlob();
         Address entry = d.InstructionStartOfBuiltin(builtin_index);
-        Move(kScratchRegister, entry, RelocInfo::OFF_HEAP_TARGET);
-        call(kScratchRegister);
+        Call(entry, RelocInfo::OFF_HEAP_TARGET);
         return;
       }
     }
