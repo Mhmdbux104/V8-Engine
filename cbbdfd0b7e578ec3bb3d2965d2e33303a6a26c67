@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01d968b4_6dc5f844",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-15T01:24:52Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be used?",
+      "range": {
+        "startLine": 856,
+        "startChar": 54,
+        "endLine": 856,
+        "endChar": 72
+      },
+      "revId": "cbbdfd0b7e578ec3bb3d2965d2e33303a6a26c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1501f2ea_0cff5b9d",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-15T01:24:52Z",
+      "side": 1,
+      "message": "Why is this required? Can we not use the return type to pass this?\n\nNothing\u003cbool\u003e \u003d exception\nJust(true) \u003d is_undefined\nJust(false) \u003d !is_undefined",
+      "range": {
+        "startLine": 857,
+        "startChar": 32,
+        "endLine": 857,
+        "endChar": 50
+      },
+      "revId": "cbbdfd0b7e578ec3bb3d2965d2e33303a6a26c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "281bd1d9_fa1da657",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-15T01:24:52Z",
+      "side": 1,
+      "message": "This isn\u0027t required, you can use Object::CreateDataProperty",
+      "revId": "cbbdfd0b7e578ec3bb3d2965d2e33303a6a26c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54f7f9be_107d0a72",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-15T01:24:52Z",
+      "side": 1,
+      "message": "Let\u0027s push this into the else clause, you\u0027ve already done options \u003d factory-\u003eNewJSObjectWithNullProto() .. otherwise you\u0027ll be creating two new objects.",
+      "revId": "cbbdfd0b7e578ec3bb3d2965d2e33303a6a26c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8948fb5d_df847ca0",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-15T01:24:52Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s try to land this. Let me know once you add this, I\u0027ll take a look",
+      "revId": "cbbdfd0b7e578ec3bb3d2965d2e33303a6a26c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e077e692_a756206c",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-15T01:24:52Z",
+      "side": 1,
+      "message": "Can this just be a for loop?\n\nfor (auto prop\u0026 : { \"weekday\", \"year\", \"month\", \"day\" }) {\n  Maybe\u003cbool\u003e is_not_undefined \u003d IsPropertyNotUndefined(isolate, options, prop); \n  MAYBE_RETURN(is_not_undefined);\n  if (is_not_undefined.FromJust()) {\n    needs_default \u003d false;\n  }  \n}\n\nSimilarly for the ones below.",
+      "revId": "cbbdfd0b7e578ec3bb3d2965d2e33303a6a26c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8a0f8f1_7794a043",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-15T01:24:52Z",
+      "side": 1,
+      "message": "Just loop over the props and use Object::CreateDataProperty(.., kThrowOnError);\n\nSame for below",
+      "revId": "cbbdfd0b7e578ec3bb3d2965d2e33303a6a26c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d08653ad_a37491fb",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-15T01:24:52Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this",
+      "revId": "cbbdfd0b7e578ec3bb3d2965d2e33303a6a26c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
