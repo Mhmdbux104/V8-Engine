@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "bb913caf_0fae5a9b",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-08-15T06:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afd023bd_6320fad1",
+      "revId": "b2c749a7c70bd38ca9b8f6ef395f504624675669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "825837a6_51781bcb",
         "filename": "src/x64/assembler-x64.cc",
         "patchSetId": 3
@@ -125,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "f3cd60e1_b9b8c271",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-08-15T06:54:07Z",
+      "side": 1,
+      "message": "It seems we do not need to dispatch in MacroAssembler::Call(address, rmode) since it can always fall to Assembler::callPcRelative no mater whether rmode is OFF_HEAP_TARGET or not. Same with MacroAssembler::Jump(address, rmode).",
+      "parentUuid": "6d60a11b_78ed8667",
+      "revId": "b2c749a7c70bd38ca9b8f6ef395f504624675669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7474920_d463bafa",
         "filename": "src/x64/assembler-x64.cc",
         "patchSetId": 3
@@ -139,6 +175,24 @@
       "revId": "b2c749a7c70bd38ca9b8f6ef395f504624675669",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e397ded_f5840030",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-08-15T06:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7474920_d463bafa",
+      "revId": "b2c749a7c70bd38ca9b8f6ef395f504624675669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -195,6 +249,24 @@
     },
     {
       "key": {
+        "uuid": "2dcdc3ad_4de460c6",
+        "filename": "src/x64/assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-08-15T06:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d993ad56_4c1be7ef",
+      "revId": "b2c749a7c70bd38ca9b8f6ef395f504624675669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59760ca1_19fb7503",
         "filename": "src/x64/macro-assembler-x64.cc",
         "patchSetId": 3
@@ -209,6 +281,24 @@
       "revId": "b2c749a7c70bd38ca9b8f6ef395f504624675669",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cad97d87_af73b637",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-08-15T06:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59760ca1_19fb7503",
+      "revId": "b2c749a7c70bd38ca9b8f6ef395f504624675669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
