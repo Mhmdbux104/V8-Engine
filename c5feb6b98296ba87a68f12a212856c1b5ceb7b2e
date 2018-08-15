@@ -221,6 +221,24 @@
       "revId": "c5feb6b98296ba87a68f12a212856c1b5ceb7b2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9157ac9e_f3ff3006",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-15T17:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0aada1e_49a1967b",
+      "revId": "c5feb6b98296ba87a68f12a212856c1b5ceb7b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
