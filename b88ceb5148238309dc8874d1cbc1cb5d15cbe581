@@ -16,6 +16,159 @@
       "revId": "b88ceb5148238309dc8874d1cbc1cb5d15cbe581",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd672090_4e97d32e",
+        "filename": "src/builtins/array-splice.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-15T16:17:07Z",
+      "side": 1,
+      "message": "Is this guaranteed to not overflow?\nMaybe add an assertion here.",
+      "revId": "b88ceb5148238309dc8874d1cbc1cb5d15cbe581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a281385d_68b04367",
+        "filename": "src/builtins/array-splice.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-15T16:17:07Z",
+      "side": 1,
+      "message": "Can we have a common helper for this whole code-block, e.g. the torque equivalent of EnsureJSArrayWithWriteableFastElements?\nSeems like almost all Array builtins will have to share this.",
+      "revId": "b88ceb5148238309dc8874d1cbc1cb5d15cbe581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebe80ef3_4f319694",
+        "filename": "src/builtins/array-splice.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-15T16:17:07Z",
+      "side": 1,
+      "message": "(len - actualDeleteCount) is const during the loop.",
+      "revId": "b88ceb5148238309dc8874d1cbc1cb5d15cbe581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22749826_222b1bf3",
+        "filename": "src/builtins/array-splice.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-15T16:17:07Z",
+      "side": 1,
+      "message": "(len - actualDeleteCount + itemCount) is const during the loop.",
+      "revId": "b88ceb5148238309dc8874d1cbc1cb5d15cbe581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54903959_c40a8c82",
+        "filename": "src/builtins/array-splice.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-15T16:17:07Z",
+      "side": 1,
+      "message": "I think you can use the ConvertToRelativeIndex helper here.",
+      "revId": "b88ceb5148238309dc8874d1cbc1cb5d15cbe581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b5e9bea_57b6f5c3",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-15T16:17:07Z",
+      "side": 1,
+      "message": "nit: could you add a comment here, this is always a quite confusing part when rereading the code....",
+      "revId": "b88ceb5148238309dc8874d1cbc1cb5d15cbe581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a31765d7_3d955af1",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-15T16:17:07Z",
+      "side": 1,
+      "message": "nit: A small comment here would be very nice as well.",
+      "revId": "b88ceb5148238309dc8874d1cbc1cb5d15cbe581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce7c8514_1b904ada",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-15T16:17:07Z",
+      "side": 1,
+      "message": "random comment: I join late to the party... but I think we need a proper naming scheme for these exposed runtime functions (\"RT\" prefix?). It\u0027s quite hard to reason about the performance of torque code if it\u0027s unclear whether something is a RT call or nbot.",
+      "revId": "b88ceb5148238309dc8874d1cbc1cb5d15cbe581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2644c4c5_3dfdc36a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-15T16:17:07Z",
+      "side": 1,
+      "message": "Can we name these two methods in sync with the existing ElementsKind transformation methods in the runtime? (see GetHoleyElementsKind and friends).",
+      "revId": "b88ceb5148238309dc8874d1cbc1cb5d15cbe581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
