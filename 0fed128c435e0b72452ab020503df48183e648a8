@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "70295f14_aea9815f",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3580,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-15T15:25:20Z",
+      "side": 1,
+      "message": "... and just to clarify: this code was also copied over from the old implementation. ;)",
+      "parentUuid": "71aa0e37_e1f1dceb",
+      "range": {
+        "startLine": 3580,
+        "startChar": 5,
+        "endLine": 3580,
+        "endChar": 61
+      },
+      "revId": "0fed128c435e0b72452ab020503df48183e648a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5cfd2097_25752fd8",
         "filename": "src/heap/heap-inl.h",
         "patchSetId": 3
