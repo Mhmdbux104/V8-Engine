@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08b76468_b62f888d",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2202,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-15T01:09:17Z",
+      "side": 1,
+      "message": "This can be removed, right?",
+      "revId": "d1aa5b1ea4df341657ff449cb7e38bee330a9da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
