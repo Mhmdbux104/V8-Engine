@@ -16,6 +16,24 @@
       "revId": "3b3f2bbd4f429b27a7abd13f012516fbd996471e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "603af8e9_812ce785",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7842,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-15T11:02:07Z",
+      "side": 0,
+      "message": "some random cleanup that makes the code more readable..",
+      "parentUuid": "56d1619b_a256d50f",
+      "revId": "3b3f2bbd4f429b27a7abd13f012516fbd996471e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
