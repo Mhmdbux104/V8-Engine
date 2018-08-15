@@ -172,9 +172,9 @@ Handle<JSObject> JSCollator::ResolvedOptions(Isolate* isolate,
 
 namespace {
 
-std::map<const char*, const char*> LookupUnicodeExtensions(
+std::map<std::string, std::string> LookupUnicodeExtensions(
     icu::Locale& icu_locale, std::set<const char*>& relevant_keys) {
-  std::map<const char*, const char*> extensions;
+  std::map<std::string, std::string> extensions;
 
   UErrorCode status = U_ZERO_ERROR;
   std::unique_ptr<icu::StringEnumeration> keywords(
@@ -212,7 +212,7 @@ std::map<const char*, const char*> LookupUnicodeExtensions(
     if (bcp47_key && (relevant_keys.find(bcp47_key) != relevant_keys.end())) {
       const char* bcp47_value = uloc_toUnicodeLocaleType(bcp47_key, value);
       extensions.insert(
-          std::pair<const char*, const char*>(bcp47_key, bcp47_value));
+          std::pair<std::string, std::string>(bcp47_key, bcp47_value));
     }
   }
 
@@ -367,7 +367,7 @@ MaybeHandle<JSCollator> JSCollator::InitializeCollator(
       Intl::CreateICULocale(isolate, locale_with_extension);
   DCHECK(!icu_locale.isBogus());
 
-  std::map<const char*, const char*> extensions =
+  std::map<std::string, std::string> extensions =
       LookupUnicodeExtensions(icu_locale, relevant_extension_keys);
 
   // 19. Let collation be r.[[co]].
@@ -382,8 +382,8 @@ MaybeHandle<JSCollator> JSCollator::InitializeCollator(
   // in any [[SortLocaleData]][locale].co and
   // [[SearchLocaleData]][locale].co list.
   if (extensions.find("co") != extensions.end()) {
-    const char* value = extensions.at("co");
-    if (strcmp(value, "search") == 0 || strcmp(value, "standard") == 0) {
+    std::string value = extensions.at("co");
+    if ((value == "search") || (value == "standard")) {
       UErrorCode status = U_ZERO_ERROR;
       icu_locale.setKeywordValue("co", NULL, status);
       CHECK(U_SUCCESS(status));
@@ -426,9 +426,9 @@ MaybeHandle<JSCollator> JSCollator::InitializeCollator(
                                numeric ? UCOL_ON : UCOL_OFF, status);
     CHECK(U_SUCCESS(status));
   } else if (extensions.find("kn") != extensions.end()) {
-    const char* value = extensions.at("kn");
+    std::string value = extensions.at("kn");
 
-    numeric = (strcmp(value, "true") == 0);
+    numeric = (value == "true") == 0;
 
     icu_collator->setAttribute(UCOL_NUMERIC_COLLATION,
                                numeric ? UCOL_ON : UCOL_OFF, status);
@@ -445,8 +445,8 @@ MaybeHandle<JSCollator> JSCollator::InitializeCollator(
     const char* case_first_cstr = case_first_str.get();
     SetCaseFirstOption(icu_collator.get(), case_first_cstr);
   } else if (extensions.find("kf") != extensions.end()) {
-    const char* value = extensions.at("kf");
-    SetCaseFirstOption(icu_collator.get(), value);
+    std::string value = extensions.at("kf");
+    SetCaseFirstOption(icu_collator.get(), value.c_str());
   }
 
   // Normalization is always on, by the spec. We are free to optimize
