@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87630ef5_d65a1faa",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2159,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-15T13:55:30Z",
+      "side": 1,
+      "message": "This step is missing.\n\nFrom the Runtime function all the way to the -\u003eIsUndefined check, the type of \"options\" must be \"Handle\u003cObject\u003e\" (otherwise you\u0027ll get a DCHECK failure if someone passes in \"undefined\", or a number/string/boolean).\nAfter the -\u003eIsUndefined check, you need:\n\n    Handle\u003cJSReceiver\u003e options_obj;\n    ASSIGN_RETURN_ON_EXCEPTION(isolate, options_obj, \n                               Object::ToObject(isolate, options), JSObject);\n\nand then call Intl::GetStringOption with \"options_obj\" instead of \"object\".",
+      "range": {
+        "startLine": 2159,
+        "startChar": 11,
+        "endLine": 2159,
+        "endChar": 46
+      },
+      "revId": "b7ff431aaabf489e12ed8408861c3c5cce5a4786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

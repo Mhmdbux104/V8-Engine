@@ -34,6 +34,24 @@
       "revId": "d1aa5b1ea4df341657ff449cb7e38bee330a9da8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1eadb811_22079d1e",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2202,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-15T13:55:30Z",
+      "side": 1,
+      "message": "I\u0027ve filed https://github.com/tc39/ecma402/issues/258. You can replace the comment with:\n\n  // TODO(jkummerow): Possibly revisit this, depending on resolution of:\n  // https://github.com/tc39/ecma402/issues/258\n\nPlease feel free to chime in on that issue if you have opinions or concerns!",
+      "parentUuid": "0912a41c_94e37b8f",
+      "revId": "d1aa5b1ea4df341657ff449cb7e38bee330a9da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
