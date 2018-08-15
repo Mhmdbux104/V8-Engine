@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d779f700_3c387219",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-15T20:16:09Z",
+      "side": 1,
+      "message": "These should both be const references.",
+      "range": {
+        "startLine": 176,
+        "startChar": 3,
+        "endLine": 176,
+        "endChar": 66
+      },
+      "revId": "51fa9d8ba407364c6ce0b0bfb6c6f70c82616de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f459dada_194ac7b3",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-15T20:16:09Z",
+      "side": 1,
+      "message": "This is going to have the same problem you had before with cstrless. Maybe it makes sense just to make relevant_keys a std::set\u003cstd::string\u003e and be done with it?",
+      "range": {
+        "startLine": 212,
+        "startChar": 22,
+        "endLine": 212,
+        "endChar": 51
+      },
+      "revId": "51fa9d8ba407364c6ce0b0bfb6c6f70c82616de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "263d01c0_69c4e985",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-15T20:16:09Z",
+      "side": 1,
+      "message": "The usual way to do this would be to assign the return value of find() to local and then access that, instead of re-doing the lookup. And you can also avoid copying this way. I.e.:\n\nauto extension_it \u003d extensions.find(\"co\");\nif (extension_it !\u003d ...) {\n  const std::string\u0026 value \u003d extension_it-\u003esecond;\n  ...\n}",
+      "revId": "51fa9d8ba407364c6ce0b0bfb6c6f70c82616de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d276303_040121e2",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-15T20:16:09Z",
+      "side": 1,
+      "message": "Same thing here about avoiding double lookups.",
+      "revId": "51fa9d8ba407364c6ce0b0bfb6c6f70c82616de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba43b42a_2011ff35",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-15T20:16:09Z",
+      "side": 1,
+      "message": "And here.",
+      "revId": "51fa9d8ba407364c6ce0b0bfb6c6f70c82616de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
