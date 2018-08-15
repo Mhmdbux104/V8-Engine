@@ -105,6 +105,8 @@ Reduction JSCreateLowering::Reduce(Node* node) {
       return ReduceJSCreateGeneratorObject(node);
     case IrOpcode::kJSCreateObject:
       return ReduceJSCreateObject(node);
+    case IrOpcode::kJSCloneObject:
+      return ReduceJSCloneObject(node);
     default:
       break;
   }
@@ -1413,6 +1415,207 @@ Reduction JSCreateLowering::ReduceJSCreateObject(Node* node) {
             undefined);
   }
   Node* value = effect = a.Finish();
+
+  ReplaceWithValue(node, value, effect, control);
+  return Replace(value);
+}
+
+Reduction JSCreateLowering::ReduceJSCloneObject(Node* node) {
+  DCHECK_EQ(IrOpcode::kJSCloneObject, node->opcode());
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+  Node* source = NodeProperties::GetValueInput(node, 0);
+
+  const CloneObjectParameters& p = CloneObjectParametersOf(node->op());
+  FeedbackVectorRef feedback_vector(js_heap_broker(), p.feedback().vector());
+  base::Optional<CloneObjectFeedback> opt_feedback =
+      feedback_vector.GetMonomorphicCloneObjectFeedback(p.feedback().slot());
+
+  // Give up if IC feedback is not monomorphic
+  if (opt_feedback == base::nullopt) return NoChange();
+  CloneObjectFeedback feedback = opt_feedback.value();
+  MapRef source_map = feedback.source_map;
+  MapRef map = feedback.result_map;
+
+  Type source_type = NodeProperties::GetType(source);
+
+  // Give up if the source is not reduced to a HeapConstant null|undefined or
+  // JSObject, or if the constant map does not match the cached source map.
+  if (!source_type.Is(Type::ObjectOrNullOrUndefined()) ||
+      !source_type.IsHeapConstant() ||
+      !source_type.AsHeapConstant()->Ref().map().equals(source_map)) {
+    return NoChange();
+  }
+
+  {
+    AllowHandleDereference handle_dereference;
+    effect = graph()->NewNode(
+        simplified()->CheckMaps(CheckMapsFlag::kNone,
+                                ZoneHandleSet<Map>(source_map.object<Map>())),
+        source, effect, control);
+  }
+
+  Node* properties = jsgraph()->EmptyFixedArrayConstant();
+  Node* elements = jsgraph()->EmptyFixedArrayConstant();
+
+  if (source_type.Is(Type::Object())) {
+    DCHECK_EQ(source_map.NumberOfOwnDescriptors(),
+              map.NumberOfOwnDescriptors());
+    DCHECK_EQ(source_map.GetInObjectProperties(), map.GetInObjectProperties());
+
+    // Double elements are not currently supported
+    DCHECK(IsSmiOrObjectElementsKind(source_map.elements_kind()));
+    DCHECK(IsSmiOrObjectElementsKind(map.elements_kind()));
+
+    // Currently, if the source map is a JSArray, the IC always transitions to
+    // MEGAMORPHIC, due to the "length" field existing as an accessor.
+    DCHECK(!source_map.IsJSArrayMap());
+
+    Node* source_elements = effect = graph()->NewNode(
+        simplified()->LoadField(AccessBuilder::ForJSObjectElements()), source,
+        effect, control);
+
+    Node* length = effect = graph()->NewNode(
+        simplified()->LoadField(AccessBuilder::ForFixedArrayLength()),
+        source_elements, effect, control);
+    Node* check_empty = graph()->NewNode(simplified()->NumberEqual(), length,
+                                         jsgraph()->ZeroConstant());
+    Node* branch = graph()->NewNode(common()->Branch(), check_empty, control);
+    Node* if_empty = graph()->NewNode(common()->IfTrue(), branch);
+    Node* e_empty = effect;
+
+    control = graph()->NewNode(common()->IfFalse(), branch);
+    Node* elements_map = effect =
+        graph()->NewNode(simplified()->LoadField(AccessBuilder::ForMap()),
+                         source_elements, effect, control);
+    Node* check_cow =
+        graph()->NewNode(simplified()->ReferenceEqual(), elements_map,
+                         jsgraph()->FixedCowArrayMapConstant());
+    branch = graph()->NewNode(common()->Branch(), check_cow, control);
+    Node* if_cow = graph()->NewNode(common()->IfTrue(), branch);
+    Node* e_cow = effect;
+
+    control = graph()->NewNode(common()->IfFalse(), branch);
+    {
+      effect = graph()->NewNode(
+          common()->BeginRegion(RegionObservability::kNotObservable), effect);
+      Node* length_in_pointers =
+          graph()->NewNode(simplified()->NumberMultiply(), length,
+                           jsgraph()->Constant(kPointerSize));
+      Node* size = graph()->NewNode(
+          simplified()->NumberAdd(),
+          jsgraph()->Constant(FixedArray::kHeaderSize), length_in_pointers);
+      Node* allocation = effect = graph()->NewNode(
+          simplified()->Allocate(Type::OtherInternal(), NOT_TENURED), size,
+          effect, control);
+      effect = graph()->NewNode(
+          simplified()->StoreField(AccessBuilder::ForMap()), allocation,
+          jsgraph()->FixedArrayMapConstant(), effect, control);
+      effect = graph()->NewNode(
+          simplified()->StoreField(AccessBuilder::ForFixedArrayLength()),
+          allocation, length, effect, control);
+      elements = effect =
+          graph()->NewNode(common()->FinishRegion(), allocation, effect);
+
+      // Copy the source elements into the newly created elements
+      Node* loop = control =
+          graph()->NewNode(common()->Loop(2), control, control);
+      Node* eloop = effect =
+          graph()->NewNode(common()->EffectPhi(2), effect, effect, loop);
+      Node* terminate = graph()->NewNode(common()->Terminate(), eloop, loop);
+      NodeProperties::MergeControlToEnd(graph(), common(), terminate);
+
+      // Dummy phi inputs to prevent early constant folding of loop variable.
+      Node* k = jsgraph()->ZeroConstant();
+      Node* next_k = jsgraph()->OneConstant();
+      Node* kloop = k = graph()->NewNode(
+          common()->Phi(MachineRepresentation::kTagged, 2), k, next_k, loop);
+
+      control = loop;
+      effect = eloop;
+
+      Node* continue_test =
+          graph()->NewNode(simplified()->NumberLessThan(), k, length);
+      Node* continue_branch = graph()->NewNode(
+          common()->Branch(BranchHint::kTrue), continue_test, control);
+
+      Node* if_continue = graph()->NewNode(common()->IfTrue(), continue_branch);
+      {
+        control = if_continue;
+        Node* value = effect = graph()->NewNode(
+            simplified()->LoadElement(AccessBuilder::ForFixedArrayElement()),
+            source_elements, k, effect, control);
+        effect = graph()->NewNode(
+            simplified()->StoreElement(AccessBuilder::ForFixedArrayElement()),
+            elements, k, value, effect, control);
+
+        next_k = graph()->NewNode(simplified()->NumberAdd(), k,
+                                  jsgraph()->OneConstant());
+        loop->ReplaceInput(1, control);
+        kloop->ReplaceInput(1, next_k);
+        eloop->ReplaceInput(1, effect);
+      }
+
+      Node* if_break = graph()->NewNode(common()->IfFalse(), continue_branch);
+      control = if_break;
+      effect = eloop;
+    }
+
+    control = graph()->NewNode(common()->Merge(3), if_empty, if_cow, control);
+    effect = graph()->NewNode(common()->EffectPhi(3), e_empty, e_cow, effect,
+                              control);
+    elements =
+        graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 3),
+                         jsgraph()->EmptyFixedArrayConstant(), source_elements,
+                         elements, control);
+
+    if (map.HasOutOfObjectProperties()) {
+      // Allocate PropertyArray backing store
+      AllocationBuilder a(jsgraph(), effect, control);
+      int size = map.NumberOfOwnDescriptors() - map.GetInObjectProperties();
+      a.Allocate(PropertyArray::SizeFor(size), NOT_TENURED,
+                 Type::OtherInternal());
+      a.Store(AccessBuilder::ForMap(), jsgraph()->PropertyArrayMapConstant());
+      a.Store(AccessBuilder::ForFixedArrayLength(), jsgraph()->Constant(size));
+      properties = effect = a.Finish();
+
+      // Copy source properties into the PropertyArray
+      Node* source_props = effect = graph()->NewNode(
+          simplified()->LoadField(AccessBuilder::ForJSObjectPropertiesOrHash()),
+          source, effect, control);
+      for (int i = 0; i < size; ++i) {
+        Node* index = jsgraph()->Constant(i);
+        Node* field = effect = graph()->NewNode(
+            simplified()->LoadElement(AccessBuilder::ForFixedArrayElement()),
+            source_props, index, effect, control);
+        effect = graph()->NewNode(
+            simplified()->StoreElement(AccessBuilder::ForFixedArrayElement()),
+            properties, index, field, effect, control);
+      }
+    }
+  } else {
+    DCHECK_EQ(0, map.NumberOfOwnDescriptors());
+  }
+
+  AllocationBuilder a(jsgraph(), effect, control);
+  a.Allocate(map.instance_size(), NOT_TENURED, Type::OtherObject());
+  a.Store(AccessBuilder::ForMap(), map);
+  a.Store(AccessBuilder::ForJSObjectPropertiesOrHash(), properties);
+  a.Store(AccessBuilder::ForJSObjectElements(), elements);
+  Node* value = effect = a.Finish();
+
+  if (source_type.Is(Type::Object())) {
+    for (int i = 0; i < map.GetInObjectProperties(); ++i) {
+      Node* field = effect = graph()->NewNode(
+          simplified()->LoadField(
+              AccessBuilder::ForJSObjectInObjectProperty(source_map, i)),
+          source, effect, control);
+      effect = graph()->NewNode(
+          simplified()->StoreField(
+              AccessBuilder::ForJSObjectInObjectProperty(map, i)),
+          value, field, effect, control);
+    }
+  }
 
   ReplaceWithValue(node, value, effect, control);
   return Replace(value);

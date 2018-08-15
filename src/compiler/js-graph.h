@@ -96,6 +96,7 @@ class V8_EXPORT_PRIVATE JSGraph : public MachineGraph {
   V(FixedArrayMapConstant)          \
   V(PropertyArrayMapConstant)       \
   V(FixedDoubleArrayMapConstant)    \
+  V(FixedCowArrayMapConstant)       \
   V(HeapNumberMapConstant)          \
   V(OptimizedOutConstant)           \
   V(StaleRegisterConstant)          \

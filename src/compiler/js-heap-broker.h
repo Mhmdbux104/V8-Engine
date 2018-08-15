@@ -255,11 +255,16 @@ class ScriptContextTableRef : public HeapObjectRef {
   base::Optional<LookupResult> lookup(const NameRef& name) const;
 };
 
+struct CloneObjectFeedback;
+
 class FeedbackVectorRef : public HeapObjectRef {
  public:
   using HeapObjectRef::HeapObjectRef;
 
   ObjectRef get(FeedbackSlot slot) const;
+
+  base::Optional<CloneObjectFeedback> GetMonomorphicCloneObjectFeedback(
+      FeedbackSlot slot) const;
 };
 
 class AllocationSiteRef : public HeapObjectRef {
@@ -290,6 +295,7 @@ class MapRef : public HeapObjectRef {
   int GetInObjectPropertyOffset(int index) const;
   ObjectRef constructor_or_backpointer() const;
   ElementsKind elements_kind() const;
+  bool HasOutOfObjectProperties() const;
 
   MapRef AsElementsKind(ElementsKind kind) const;
 
@@ -306,6 +312,11 @@ class MapRef : public HeapObjectRef {
 
   // Concerning the underlying instance_descriptors:
   ObjectRef GetFieldType(int descriptor) const;
+};
+
+struct CloneObjectFeedback {
+  MapRef source_map;
+  MapRef result_map;
 };
 
 class FixedArrayBaseRef : public HeapObjectRef {

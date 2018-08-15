@@ -80,6 +80,7 @@ class V8_EXPORT_PRIVATE JSCreateLowering final
       PretenureFlag pretenure,
       const SlackTrackingPrediction& slack_tracking_prediction);
   Reduction ReduceJSCreateObject(Node* node);
+  Reduction ReduceJSCloneObject(Node* node);
 
   Node* AllocateArguments(Node* effect, Node* control, Node* frame_state);
   Node* AllocateRestArguments(Node* effect, Node* control, Node* frame_state,

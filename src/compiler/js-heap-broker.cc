@@ -446,6 +446,24 @@ ObjectRef FeedbackVectorRef::get(FeedbackSlot slot) const {
   return ObjectRef(broker(), value);
 }
 
+base::Optional<CloneObjectFeedback>
+FeedbackVectorRef::GetMonomorphicCloneObjectFeedback(FeedbackSlot slot) const {
+  AllowHandleAllocation handle_allocation;
+  AllowHandleDereference handle_dereference;
+
+  FeedbackNexus nexus(object<FeedbackVector>(), slot);
+  if (!nexus.IsMonomorphic()) return base::nullopt;
+  Isolate* isolate = broker()->isolate();
+  MapRef source_map(
+      broker(),
+      handle(Map::cast(nexus.GetFeedback()->GetHeapObject()), isolate));
+  MapRef result_map(
+      broker(),
+      handle(Map::cast(nexus.GetFeedbackExtra()->ToObject()), isolate));
+
+  return base::Optional<CloneObjectFeedback>({source_map, result_map});
+}
+
 bool JSObjectRef::IsUnboxedDoubleField(FieldIndex index) const {
   AllowHandleDereference handle_dereference;
   return object<JSObject>()->IsUnboxedDoubleField(index);
@@ -756,6 +774,7 @@ HANDLE_ACCESSOR_C(Map, int, GetInObjectPropertiesStartInWords)
 HANDLE_ACCESSOR_C(Map, int, instance_size)
 HANDLE_ACCESSOR_C(Map, int, NumberOfOwnDescriptors)
 HANDLE_ACCESSOR(Map, Object, constructor_or_backpointer)
+HANDLE_ACCESSOR_C(Map, bool, HasOutOfObjectProperties)
 
 HANDLE_ACCESSOR_C(MutableHeapNumber, double, value)
 
