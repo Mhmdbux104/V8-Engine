@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9698edde_9e44f0f9",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-16T10:59:55Z",
+      "side": 1,
+      "message": "I am still not convinced this is necessary. You do not even use the constant value anywhere below.\n\nThe only place where it would be useful is the COW handling, once it is fixed as suggested below. For that, we could just move the constantness check to elide the call to copy elements stub. Non-constant source should not block the optimization.",
+      "range": {
+        "startLine": 1445,
+        "startChar": 0,
+        "endLine": 1446,
+        "endChar": 70
+      },
+      "revId": "e1b32e07ec494251de1cf51352dac44ef0acc155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "223cb02f_ede8425e",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-16T10:59:55Z",
+      "side": 1,
+      "message": "I am not sure we guarantee that COW elements do not change (i.e., that COW elements cannot be swapped for some other COW elements). I would prefer not to rely on something so brittle.\n\nRather than checking the maps, you should insert a dynamic check that the elements loaded from source at runtime are the same as the elements at compile time (and only do it if the elements at compile time are COW).\n\nWe do something similar here: https://cs.chromium.org/chromium/src/v8/src/compiler/js-native-context-specialization.cc?l\u003d1423",
+      "range": {
+        "startLine": 1491,
+        "startChar": 0,
+        "endLine": 1493,
+        "endChar": 64
+      },
+      "revId": "e1b32e07ec494251de1cf51352dac44ef0acc155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44bc38cf_a01e6d30",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-16T10:59:55Z",
+      "side": 1,
+      "message": "Unfortunately, this does not ensure that the GC cannot see uninitialized memory. This a bit hard to fix as we do not have a good way to create uninitialized dynamically sized objects. To make it work, you would have to introduce a new operator for creating dynamically sized initialized fixed array and lower it appropriately in effect-control-linearizer. Or even have an operator for fixed array clone.\n\nThere is also a second problem - if the allocation is too big, it will end up in large object space and you will need write barriers. If you took the effect control linearizer approach with fixed array clone operator, you would have to special case there (and take a builtin call if the array is too big).\n\nOverall, it seems like this would be quite complex to inline the elements allocation. For non-COW, non-empty elements you probably want to defer to a builtin, such as CopyFastSmiOrObjectElements (see https://cs.chromium.org/chromium/src/v8/src/compiler/effect-control-linearizer.cc?l\u003d3560). Then you would not have to do the loop here, and the problems above would also be addressed.",
+      "range": {
+        "startLine": 1500,
+        "startChar": 0,
+        "endLine": 1518,
+        "endChar": 73
+      },
+      "revId": "e1b32e07ec494251de1cf51352dac44ef0acc155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
