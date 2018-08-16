@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddeb56b3_97c899bf",
+        "filename": "src/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T21:58:12Z",
+      "side": 1,
+      "message": "nit: \n\n  // Note: This is NOT ...",
+      "range": {
+        "startLine": 1345,
+        "startChar": 3,
+        "endLine": 1345,
+        "endChar": 9
+      },
+      "revId": "149af38f8d402b37e3e8823c99d2648aa85b03b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eacccb1e_77071bb3",
+        "filename": "src/objects.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 2239,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T21:58:12Z",
+      "side": 1,
+      "message": "nit:\n\n  // Note: This ..",
+      "revId": "149af38f8d402b37e3e8823c99d2648aa85b03b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d12ab11_f1458f6d",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T21:58:12Z",
+      "side": 1,
+      "message": "This can be JSObject",
+      "range": {
+        "startLine": 693,
+        "startChar": 9,
+        "endLine": 693,
+        "endChar": 15
+      },
+      "revId": "149af38f8d402b37e3e8823c99d2648aa85b03b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ee69b7a_949f2648",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T21:58:12Z",
+      "side": 1,
+      "message": "This can be JSObject once you make the change below",
+      "range": {
+        "startLine": 862,
+        "startChar": 57,
+        "endLine": 862,
+        "endChar": 67
+      },
+      "revId": "149af38f8d402b37e3e8823c99d2648aa85b03b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b57156a_8110d6dd",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T21:58:12Z",
+      "side": 1,
+      "message": "This becomes a JSObject as well once you do the change below.",
+      "range": {
+        "startLine": 879,
+        "startChar": 12,
+        "endLine": 879,
+        "endChar": 22
+      },
+      "revId": "149af38f8d402b37e3e8823c99d2648aa85b03b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05abc3d9_da51ea12",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T21:58:12Z",
+      "side": 1,
+      "message": "This can be JSObject. You can store the result of Object::ToObject in a temporary Handle\u003cJSReceiver\u003e options_obj.",
+      "range": {
+        "startLine": 885,
+        "startChar": 9,
+        "endLine": 885,
+        "endChar": 19
+      },
+      "revId": "149af38f8d402b37e3e8823c99d2648aa85b03b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "491e223e_be2bbade",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T21:58:12Z",
+      "side": 1,
+      "message": "looks great! 🎉",
+      "revId": "149af38f8d402b37e3e8823c99d2648aa85b03b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b546a60_187e2914",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T21:58:12Z",
+      "side": 1,
+      "message": "This also changes to JSObject",
+      "range": {
+        "startLine": 58,
+        "startChar": 43,
+        "endLine": 58,
+        "endChar": 53
+      },
+      "revId": "149af38f8d402b37e3e8823c99d2648aa85b03b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "944e9550_a9ea674e",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T21:58:12Z",
+      "side": 1,
+      "message": "💯",
+      "revId": "149af38f8d402b37e3e8823c99d2648aa85b03b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

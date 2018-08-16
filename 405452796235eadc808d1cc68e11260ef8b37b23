@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3b639474_a926ebed",
+        "filename": "src/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T21:58:12Z",
+      "side": 1,
+      "message": "The internal slots are the fields that you define as part the class definition. Like in ListFormat:\n  static const int kJSListFormatOffset \u003d JSObject::kHeaderSize;\n  static const int kLocaleOffset \u003d kJSListFormatOffset + kPointerSize;\n  static const int kFormatterOffset \u003d kLocaleOffset + kPointerSize;\n  static const int kFlagsOffset \u003d kFormatterOffset + kPointerSize;\n  static const int kSize \u003d kFlagsOffset + kPointerSize;\n\nThese are all the internal slots. The kSize field is stored on the Map of the HeapObject. \n\nIf you see Factory::NewJSObjectFromMap, this calls out to AllocateRawWithAllocationSite(), which looks up the correct size using map-\u003einstance_size() and creates a new object with the correct size that we need to store all the internal slots.\n\nSo the internalSlotList is taken care of by Factory::NewJSObjectFromMap and Factory::NewSlowJSObjectFromMap(), so there\u0027s nothing extra for you to do.",
+      "parentUuid": "b03a5151_46cead1a",
+      "range": {
+        "startLine": 1345,
+        "startChar": 32,
+        "endLine": 1345,
+        "endChar": 44
+      },
+      "revId": "405452796235eadc808d1cc68e11260ef8b37b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7c2eab3_1cc2d362",
         "filename": "src/objects.h",
         "patchSetId": 9
@@ -222,6 +246,30 @@
       "revId": "405452796235eadc808d1cc68e11260ef8b37b23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65b2496c_199d0022",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T21:58:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "25c05b0d_29a99694",
+      "range": {
+        "startLine": 709,
+        "startChar": 1,
+        "endLine": 709,
+        "endChar": 0
+      },
+      "revId": "405452796235eadc808d1cc68e11260ef8b37b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
