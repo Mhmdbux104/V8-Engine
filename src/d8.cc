@@ -9,6 +9,7 @@
 
 #include <algorithm>
 #include <fstream>
+#include <memory>
 #include <unordered_map>
 #include <utility>
 #include <vector>
@@ -396,6 +397,21 @@ class ExternalOwningOneByteStringResource
 
  private:
   std::unique_ptr<const char[]> data_;
+  size_t length_;
+};
+
+class ExternalOwningTwoByteStringResource
+    : public String::ExternalStringResource {
+ public:
+  ExternalOwningTwoByteStringResource() : length_(0) {}
+  ExternalOwningTwoByteStringResource(std::unique_ptr<const uint16_t[]> data,
+                                      size_t length)
+      : data_(std::move(data)), length_(length) {}
+  const uint16_t* data() const override { return data_.get(); }
+  size_t length() const override { return length_; }
+
+ private:
+  std::unique_ptr<const uint16_t[]> data_;
   size_t length_;
 };
 
@@ -2245,17 +2261,98 @@ void Shell::ReadBuffer(const v8::FunctionCallbackInfo<v8::Value>& args) {
   args.GetReturnValue().Set(buffer);
 }
 
+// TODO (sattlerf): should this be here? Talked to toon if we can generalize
+//  and merge the conversion code
+namespace {
+const unibrow::uchar kUtf8Bom = 0xFEFF;
+}  // namespace
+std::pair<std::unique_ptr<uint16_t[]>, size_t> convertToTwoByte(
+    const char* chars, size_t size) {
+  uint32_t incomplete_char = 0;
+  unibrow::Utf8::State state = unibrow::Utf8::State::kAccept;
+  bool seen_bom = false;
+
+  if (size == 0) {
+    unibrow::uchar t = unibrow::Utf8::ValueOfIncrementalFinish(&state);
+    if (t != unibrow::Utf8::kBufferEmpty) {
+      incomplete_char = 0;
+      auto result = std::unique_ptr<uint16_t[]>(new uint16_t[1]);
+      result.get()[0] = unibrow::Utf8::kBadChar;
+      return {std::move(result), 1};
+    } else {
+      auto result = std::unique_ptr<uint16_t[]>(new uint16_t[0]);
+      return {std::move(result), 0};
+    }
+  }
+
+  // First count the number of complete characters that can be produced.
+  size_t i = 0;
+  size_t num_chars = 0;
+  while (i < size) {
+    unibrow::uchar t = unibrow::Utf8::ValueOfIncremental(chars[i], &i, &state,
+                                                         &incomplete_char);
+    if (!seen_bom && t == kUtf8Bom && num_chars == 0) {
+      seen_bom = true;
+      // BOM detected at beginning of the stream. Don't copy it.
+    } else if (t != unibrow::Utf8::kIncomplete) {
+      num_chars++;
+      if (t > unibrow::Utf16::kMaxNonSurrogateCharCode) num_chars++;
+    }
+  }
+
+  if (num_chars == 0) {
+    return {std::unique_ptr<uint16_t[]>(new uint16_t[0]), 0};
+  }
+
+  incomplete_char = 0;
+  state = unibrow::Utf8::State::kAccept;
+  seen_bom = false;
+
+  auto data = std::unique_ptr<uint16_t[]>(new uint16_t[num_chars]);
+  uint16_t* cursor = data.get();
+  i = 0;
+
+  while (i < size) {
+    unibrow::uchar t = unibrow::Utf8::ValueOfIncremental(chars[i], &i, &state,
+                                                         &incomplete_char);
+    if (V8_LIKELY(t < kUtf8Bom)) {
+      *(cursor++) = static_cast<uint16_t>(t);  // The by most frequent case.
+    } else if (t == unibrow::Utf8::kIncomplete) {
+      continue;
+    } else if (!seen_bom && t == kUtf8Bom && cursor == data.get()) {
+      // BOM detected at beginning of the stream. Don't copy it.
+      seen_bom = true;
+    } else if (t <= unibrow::Utf16::kMaxNonSurrogateCharCode) {
+      *(cursor++) = static_cast<uint16_t>(t);
+    } else {
+      *(cursor++) = unibrow::Utf16::LeadSurrogate(t);
+      *(cursor++) = unibrow::Utf16::TrailSurrogate(t);
+    }
+  }
+
+  return {std::move(data), num_chars};
+}
+
 // Reads a file into a v8 string.
 Local<String> Shell::ReadFile(Isolate* isolate, const char* name) {
   int size = 0;
   char* chars = ReadChars(name, &size);
   if (chars == nullptr) return Local<String>();
   Local<String> result;
-  if (i::FLAG_use_external_strings && i::String::IsAscii(chars, size)) {
-    String::ExternalOneByteStringResource* resource =
-        new ExternalOwningOneByteStringResource(
-            std::unique_ptr<const char[]>(chars), size);
-    result = String::NewExternalOneByte(isolate, resource).ToLocalChecked();
+  if (i::FLAG_use_external_strings) {
+    if (i::String::IsAscii(chars, size) && !i::FLAG_external_two_byte_strings) {
+      String::ExternalOneByteStringResource* resource =
+          new ExternalOwningOneByteStringResource(
+              std::unique_ptr<const char[]>(chars), size);
+      result = String::NewExternalOneByte(isolate, resource).ToLocalChecked();
+    } else {
+      auto&& data_size_pair = convertToTwoByte(chars, size);
+      String::ExternalStringResource* resource =
+          new ExternalOwningTwoByteStringResource(
+              std::move(data_size_pair.first), data_size_pair.second);
+      result = String::NewExternalTwoByte(isolate, resource).ToLocalChecked();
+      delete[] chars;
+    }
   } else {
     result = String::NewFromUtf8(isolate, chars, NewStringType::kNormal, size)
                  .ToLocalChecked();
@@ -2263,7 +2360,6 @@ Local<String> Shell::ReadFile(Isolate* isolate, const char* name) {
   }
   return result;
 }
-
 
 void Shell::RunShell(Isolate* isolate) {
   HandleScope outer_scope(isolate);
