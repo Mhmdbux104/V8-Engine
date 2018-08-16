@@ -378,6 +378,8 @@ class V8HeapExplorer : public HeapEntriesAllocator {
   const char* GetSystemEntryName(HeapObject* object);
 
   void ExtractLocation(SnapshotObjectId entry_id, HeapObject* object);
+  void ExtractLocationForJSFunction(SnapshotObjectId entry_id,
+                                    JSFunction* func);
   void ExtractReferences(int entry, HeapObject* obj);
   void ExtractJSGlobalProxyReferences(int entry, JSGlobalProxy* proxy);
   void ExtractJSObjectReferences(int entry, JSObject* js_obj);
