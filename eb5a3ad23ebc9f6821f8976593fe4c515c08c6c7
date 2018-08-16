@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a920727_b910687b",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-08-16T15:43:16Z",
+      "side": 1,
+      "message": "The idea being that otherwise we would advance anyway, in SkipWhitespace, when looping around the Scan? Yeah, seems like it should work.",
+      "range": {
+        "startLine": 547,
+        "startChar": 8,
+        "endLine": 547,
+        "endChar": 10
+      },
+      "revId": "eb5a3ad23ebc9f6821f8976593fe4c515c08c6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
