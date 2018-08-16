@@ -550,5 +550,26 @@ RUNTIME_FUNCTION(Runtime_IntlUnwrapReceiver) {
                                     check_legacy_constructor));
 }
 
+RUNTIME_FUNCTION(Runtime_SupportedLocalesOf) {
+  HandleScope scope(isolate);
+
+  DCHECK_GE(args.length(), 2);
+  DCHECK_LE(args.length(), 3);
+
+  CONVERT_ARG_HANDLE_CHECKED(String, service, 0);
+  CONVERT_ARG_HANDLE_CHECKED(Object, locales, 1);
+
+  Handle<Object> options;
+  if (args.length() == 3) {
+    CONVERT_ARG_HANDLE_CHECKED(Object, options_arg, 2);
+    options = options_arg;
+  } else {
+    options = isolate->factory()->undefined_value();
+  }
+
+  RETURN_RESULT_OR_FAILURE(
+      isolate, Intl::SupportedLocalesOf(isolate, service, locales, options));
+}
+
 }  // namespace internal
 }  // namespace v8
