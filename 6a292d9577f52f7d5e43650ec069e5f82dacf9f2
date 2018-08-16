@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ec9e269_bfb220bb",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-16T11:15:47Z",
+      "side": 1,
+      "message": "Return value seems unused?",
+      "range": {
+        "startLine": 456,
+        "startChar": 11,
+        "endLine": 456,
+        "endChar": 15
+      },
+      "revId": "6a292d9577f52f7d5e43650ec069e5f82dacf9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2853474c_a2549420",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-16T11:15:47Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you call RecordVirtualExternalStringDetails here to avoid duplicates?",
+      "range": {
+        "startLine": 803,
+        "startChar": 4,
+        "endLine": 803,
+        "endChar": 28
+      },
+      "revId": "6a292d9577f52f7d5e43650ec069e5f82dacf9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
