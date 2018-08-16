@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81ea4959_ad9df117",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T21:09:45Z",
+      "side": 1,
+      "message": "[Intl] Split FormatDate into two functions\n\nPreviously, FormatDate implemented two functions:\n(a) ..\n(b) ..\n\nThis patch split FormatDate into two separate functions exactly as they are specified.",
+      "revId": "e9033828c4f4158e7d8931bb835e241cc61a8472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
