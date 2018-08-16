@@ -616,9 +616,18 @@ HeapEntry* V8HeapExplorer::AllocateEntry(HeapThing ptr) {
 
 void V8HeapExplorer::ExtractLocation(SnapshotObjectId entry_id,
                                      HeapObject* object) {
-  if (!object->IsJSFunction()) return;
+  if (object->IsJSFunction()) {
+    JSFunction* func = JSFunction::cast(object);
+    ExtractLocationForJSFunction(entry_id, func);
 
-  JSFunction* func = JSFunction::cast(object);
+  } else if (object->IsJSGeneratorObject()) {
+    JSGeneratorObject* gen = JSGeneratorObject::cast(object);
+    ExtractLocationForJSFunction(entry_id, gen->function());
+  }
+}
+
+void V8HeapExplorer::ExtractLocationForJSFunction(SnapshotObjectId entry_id,
+                                                  JSFunction* func) {
   if (!func->shared()->script()->IsScript()) return;
   Script* script = Script::cast(func->shared()->script());
   int scriptId = script->id();
