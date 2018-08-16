@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "553b75c7_55d0231a",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2859,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-08-16T06:25:49Z",
+      "side": 1,
+      "message": "Please add meta fields for locations.",
+      "revId": "deffd77ab66865bf6453c61a1cbf25553d725aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
