@@ -2164,6 +2164,28 @@ void Assembler::strd(Register src1, Register src2,
   AddrMode3(cond | B7 | B6 | B5 | B4, src1, dst);
 }
 
+void Assembler::ldrexd(Register dst1, Register dst2, const MemOperand& src,
+                       Condition cond) {
+  // Instruction details available in ARM DDI 0406C.b, A8.8.78.
+  // cond(31-28) | 00011011(27-20) | Rn(19-16) | Rt(15-12) | 111110011111(11-0)
+  DCHECK(src.rm() == no_reg);
+  DCHECK(dst1 != lr);  // r14.
+  DCHECK_EQ(0, dst1.code() % 2);
+  DCHECK_EQ(dst1.code() + 1, dst2.code());
+  AddrMode3(cond | B24 | B23 | B21 | B20 | 0xF9F, dst1, src);
+}
+
+void Assembler::strexd(Register src1, Register src2, const MemOperand& dst,
+                       Condition cond) {
+  // Instruction details available in ARM DDI 0406C.b, A8.8.78.
+  // cond(31-28) | 00011010(27-20) | Rn(19-16) | Rt(15-12) | 111110011111(11-0)
+  DCHECK(dst.rm() == no_reg);
+  DCHECK(src1 != lr);  // r14.
+  DCHECK_EQ(0, src1.code() % 2);
+  DCHECK_EQ(src1.code() + 1, src2.code());
+  AddrMode3(cond | B24 | B23 | B21 | 0xF9 * B4, src1, dst);
+}
+
 void Assembler::ldr_pcrel(Register dst, int imm12, Condition cond) {
   AddrMode am = Offset;
   if (imm12 < 0) {
