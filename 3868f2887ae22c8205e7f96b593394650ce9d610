@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f84c9bbf_268709a5",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5096,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-16T09:35:22Z",
+      "side": 1,
+      "message": "Are all WeakArrayLists always going to be in OLD_SPACE? If not should we preserve the status quo and allocate in the same space as before?",
+      "range": {
+        "startLine": 5096,
+        "startChar": 18,
+        "endLine": 5096,
+        "endChar": 25
+      },
+      "revId": "3868f2887ae22c8205e7f96b593394650ce9d610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14d44271_275726ca",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10471,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-16T09:35:22Z",
+      "side": 1,
+      "message": "nit: I feel like this method is misnamed. It feels like it should expand the list rather than re-allocating (base on name), but that may not be the pattern in V8.\n\nOTOH if it is staying the way it is, then this method doesn\u0027t need to be static since array can be this.",
+      "range": {
+        "startLine": 10471,
+        "startChar": 37,
+        "endLine": 10471,
+        "endChar": 48
+      },
+      "revId": "3868f2887ae22c8205e7f96b593394650ce9d610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
