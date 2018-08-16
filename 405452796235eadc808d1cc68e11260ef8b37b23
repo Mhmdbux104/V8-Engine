@@ -1,0 +1,244 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86ec4ac3_2d542f94",
+        "filename": "src/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T19:04:48Z",
+      "side": 1,
+      "message": "For your uses, you want ObjectCreate, not Object.create. If you see the spec here: https://tc39.github.io/ecma262/#sec-objectcreate\n\nYou don\u0027t need the part that defines the properties. That part can stay in the runtime function. Just copy the object creation code into this function.\n\nPlease also update the comment to say:\n\n  // 9.1.12 ObjectCreate ( proto [ , internalSlotsList ] )",
+      "range": {
+        "startLine": 1345,
+        "startChar": 32,
+        "endLine": 1345,
+        "endChar": 44
+      },
+      "revId": "405452796235eadc808d1cc68e11260ef8b37b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7c2eab3_1cc2d362",
+        "filename": "src/objects.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2244,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T19:04:48Z",
+      "side": 1,
+      "message": "nit: Please add comment \n  // 19.1.2.2 Object.create ( O [ , Properties ] )",
+      "revId": "405452796235eadc808d1cc68e11260ef8b37b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad8d22c8_197150d3",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T19:04:48Z",
+      "side": 1,
+      "message": "You need to move this out to a separate function. We need perform only these steps as part of https://tc39.github.io/ecma402/#sec-formatdatetime. The steps above these should be performed for another function (https://tc39.github.io/ecma402/#sec-datetime-format-functions)",
+      "range": {
+        "startLine": 656,
+        "startChar": 0,
+        "endLine": 673,
+        "endChar": 79
+      },
+      "revId": "405452796235eadc808d1cc68e11260ef8b37b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e9a5e7c_cab150d3",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T19:04:48Z",
+      "side": 1,
+      "message": "You can get the value from the value slot of the JSDate class like this:\n\n  double const x \u003d Handle\u003cJSDate\u003e::cast(date)-\u003evalue()-\u003eNumber();\n  if (std::isnan(x)) { ... };",
+      "range": {
+        "startLine": 688,
+        "startChar": 0,
+        "endLine": 694,
+        "endChar": 0
+      },
+      "revId": "405452796235eadc808d1cc68e11260ef8b37b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c9efd1b_a9da7506",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T19:04:48Z",
+      "side": 1,
+      "message": "As per my above comment, this is wrong. You\u0027ll have to refactor FormatDate into two functions.",
+      "range": {
+        "startLine": 709,
+        "startChar": 1,
+        "endLine": 709,
+        "endChar": 0
+      },
+      "revId": "405452796235eadc808d1cc68e11260ef8b37b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "752bd796_45b2b0d9",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T19:04:48Z",
+      "side": 1,
+      "message": "nit: no need for the initialization",
+      "range": {
+        "startLine": 869,
+        "startChar": 23,
+        "endLine": 869,
+        "endChar": 52
+      },
+      "revId": "405452796235eadc808d1cc68e11260ef8b37b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d61b0fbf_a227a3f4",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T19:04:48Z",
+      "side": 1,
+      "message": "nit: add comment for this.\n\n  // 2. Let options be ObjectCreate(options)",
+      "revId": "405452796235eadc808d1cc68e11260ef8b37b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fb078f9_5a9044d8",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T19:04:48Z",
+      "side": 1,
+      "message": "I\u0027ve commented on in objects.cc as well, but this function is actually doing all of Object.Create(..) which is different from ObjectCreate(..)\n\nhttps://tc39.github.io/ecma262/#sec-objectcreate vs https://tc39.github.io/ecma262/#sec-object.create\n\n\nYou\u0027ll have to update the code you\u0027ve copied to Object.cc to only include the steps mentioned in https://tc39.github.io/ecma262/#sec-objectcreate",
+      "range": {
+        "startLine": 896,
+        "startChar": 18,
+        "endLine": 896,
+        "endChar": 30
+      },
+      "revId": "405452796235eadc808d1cc68e11260ef8b37b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dea1ca2_93b65c46",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T19:04:48Z",
+      "side": 1,
+      "message": "nit: You can move this comment below to right about the if (!maybe_undefined.FromJust()) check\n\nsame for the below",
+      "revId": "405452796235eadc808d1cc68e11260ef8b37b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37787fbc_0a7b255b",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T19:04:48Z",
+      "side": 1,
+      "message": "You can duplicate both the comments here as well for more readability.\n\n  //  i. Let prop be the property name.\n  // ii. Let value be ? Get(options, prop)\n\nsame for below",
+      "revId": "405452796235eadc808d1cc68e11260ef8b37b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba5f30ef_d114e4ef",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T19:04:48Z",
+      "side": 1,
+      "message": "nit: // iii. If value is not undefined, let needDefaults be false.\n\nsame for below",
+      "revId": "405452796235eadc808d1cc68e11260ef8b37b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01ca8356_7fd90810",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T19:04:48Z",
+      "side": 1,
+      "message": "💯",
+      "revId": "405452796235eadc808d1cc68e11260ef8b37b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
