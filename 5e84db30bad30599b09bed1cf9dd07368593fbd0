@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3388d8a8_ec5938e2",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T21:15:41Z",
+      "side": 1,
+      "message": "Once this lands https://chromium-review.googlesource.com/c/v8/v8/+/1178886, you can just call out to DateFormat::DateTimeFormat",
+      "range": {
+        "startLine": 663,
+        "startChar": 53,
+        "endLine": 677,
+        "endChar": 74
+      },
+      "revId": "5e84db30bad30599b09bed1cf9dd07368593fbd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79fbf0f7_1b141ae0",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-16T21:15:41Z",
+      "side": 1,
+      "message": "💯",
+      "revId": "5e84db30bad30599b09bed1cf9dd07368593fbd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
