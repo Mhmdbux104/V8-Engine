@@ -547,7 +547,7 @@ Token::Value Scanner::SkipMultiLineComment() {
       // consume the '/' and insert a whitespace. This way all
       // multi-line comments are treated as whitespace.
       if (c0_ == '/') {
-        c0_ = ' ';
+        Advance();
         return Token::WHITESPACE;
       }
     }
