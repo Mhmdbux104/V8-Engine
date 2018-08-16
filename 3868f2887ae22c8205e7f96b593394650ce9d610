@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5c090245_1946fb2e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5096,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-08-16T14:54:08Z",
+      "side": 1,
+      "message": "Yeah, in this function they\u0027ll always be in the old space. Added a DCHECK for that.\n\nHowever, it\u0027s an interesting idea to *always* allocate the replacement array in the same space as the orig array, whenever we e.g. grow an array. Not sure if we want to do that in all places...",
+      "parentUuid": "f84c9bbf_268709a5",
+      "range": {
+        "startLine": 5096,
+        "startChar": 18,
+        "endLine": 5096,
+        "endChar": 25
+      },
+      "revId": "3868f2887ae22c8205e7f96b593394650ce9d610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14d44271_275726ca",
         "filename": "src/objects.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-16T09:35:22Z",
       "side": 1,
       "message": "nit: I feel like this method is misnamed. It feels like it should expand the list rather than re-allocating (base on name), but that may not be the pattern in V8.\n\nOTOH if it is staying the way it is, then this method doesn\u0027t need to be static since array can be this.",
+      "range": {
+        "startLine": 10471,
+        "startChar": 37,
+        "endLine": 10471,
+        "endChar": 48
+      },
+      "revId": "3868f2887ae22c8205e7f96b593394650ce9d610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34d3336a_b02d873c",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10471,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-08-16T14:54:08Z",
+      "side": 1,
+      "message": "It needs to be static, since it allocates memory, so all raw pointers (including \"this\") will potentially be invalid.\n\nThe name matches ArrayList::EnsureSpace.",
+      "parentUuid": "14d44271_275726ca",
       "range": {
         "startLine": 10471,
         "startChar": 37,
