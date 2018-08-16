@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "dea2c6af_57782a6c",
+        "filename": "src/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2350,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-08-16T07:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ecfb22d_4af7edd7",
+      "revId": "983efaeecc0cbfa21b354906b25d96e8451f56fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac5b9fd6_1bae0581",
         "filename": "src/d8.cc",
         "patchSetId": 1
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "Maybe as a follow up but if you don\u0027t need it now, it\u0027s ok to not add it here.",
       "parentUuid": "378ba0cd_1b8053c5",
+      "revId": "983efaeecc0cbfa21b354906b25d96e8451f56fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "390bd91e_72bfedaf",
+        "filename": "src/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2351,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-08-16T07:09:44Z",
+      "side": 1,
+      "message": "Hmm I think I need this now. I need a way to overwrite the IsAscii case to trigger the two byte conversion even if the file is ascii.",
+      "parentUuid": "cccb84b5_2d6c20f0",
       "revId": "983efaeecc0cbfa21b354906b25d96e8451f56fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
