@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec4ef4a7_fbfa8500",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2863,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-08-16T17:18:57Z",
+      "side": 1,
+      "message": "I just thought that for the sake of consistency it\u0027s better to refer the node by index, just like we do in edges. wdyt?",
+      "revId": "965eb8974bafc9dfef36aae099a544972935cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98980332_6d26c963",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2865,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-08-16T17:18:57Z",
+      "side": 1,
+      "message": "let\u0027s name them just line and column, like in 2851.",
+      "revId": "965eb8974bafc9dfef36aae099a544972935cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88ed6d54_ca4b876a",
+        "filename": "src/profiler/heap-snapshot-generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-08-16T17:18:57Z",
+      "side": 1,
+      "message": "Wondering why do you need this one?",
+      "revId": "965eb8974bafc9dfef36aae099a544972935cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
