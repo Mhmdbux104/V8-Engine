@@ -1341,6 +1341,41 @@ MaybeHandle<JSObject> JSObject::New(Handle<JSFunction> constructor,
   return result;
 }
 
+// ES6 section 19.1.2.2 Object.create ( O [ , Properties ] )
+MaybeHandle<JSObject> JSObject::ObjectCreate(Isolate* isolate,
+                                             Handle<Object> prototype,
+                                             Handle<Object> properties) {
+  if (!prototype->IsNull(isolate) && !prototype->IsJSReceiver()) {
+    THROW_NEW_ERROR(
+        isolate, NewTypeError(MessageTemplate::kProtoObjectOrNull, prototype),
+        JSObject);
+  }
+
+  // Generate the map with the specified {prototype} based on the Object
+  // function's initial map from the current native context.
+  // TODO(bmeurer): Use a dedicated cache for Object.create; think about
+  // slack tracking for Object.create.
+  Handle<Map> map =
+      Map::GetObjectCreateMap(isolate, Handle<HeapObject>::cast(prototype));
+
+  // Actually allocate the object.
+  Handle<JSObject> object;
+  if (map->is_dictionary_map()) {
+    object = isolate->factory()->NewSlowJSObjectFromMap(map);
+  } else {
+    object = isolate->factory()->NewJSObjectFromMap(map);
+  }
+
+  // Define the properties if properties was specified and is not undefined.
+  if (!properties->IsUndefined(isolate)) {
+    RETURN_ON_EXCEPTION(
+        isolate, JSReceiver::DefineProperties(isolate, object, properties),
+        JSObject);
+  }
+
+  return object;
+}
+
 void JSObject::EnsureWritableFastElements(Handle<JSObject> object) {
   DCHECK(object->HasSmiOrObjectElements() ||
          object->HasFastStringWrapperElements());
