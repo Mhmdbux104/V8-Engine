@@ -2147,8 +2147,11 @@ void ExistingCodeLogger::LogCompiledFunctions() {
               AbstractCode::cast(sfis[i]->InterpreterTrampoline()), isolate_),
           CodeEventListener::INTERPRETED_FUNCTION_TAG);
     }
-    if (code_objects[i].is_identical_to(BUILTIN_CODE(isolate_, CompileLazy)))
+    // Builtin functions are logged in LogCodeObjects().
+    if (code_objects[i]->kind() == AbstractCode::BUILTIN ||
+        code_objects[i].is_identical_to(BUILTIN_CODE(isolate_, CompileLazy))) {
       continue;
+    }
     LogExistingFunction(sfis[i], code_objects[i]);
   }
 
@@ -2232,8 +2235,7 @@ void ExistingCodeLogger::LogExistingFunction(
       CALL_CODE_EVENT_HANDLER(CallbackEvent(shared->DebugName(), entry_point))
     }
   } else {
-    CALL_CODE_EVENT_HANDLER(CodeCreateEvent(
-        tag, *code, *shared, ReadOnlyRoots(isolate_).empty_string()))
+    UNREACHABLE();
   }
 }
 
