@@ -909,6 +909,7 @@ BytecodeGenerator::BytecodeGenerator(
       execution_result_(nullptr),
       incoming_new_target_or_generator_(),
       dummy_feedback_slot_(),
+      oneshot_call_feedback_slot_(),
       generator_jump_table_(nullptr),
       suspend_count_(0),
       loop_depth_(0),
@@ -3660,7 +3661,7 @@ void BytecodeGenerator::VisitCall(Call* expr) {
 
   builder()->SetExpressionPosition(expr);
 
-  int feedback_slot_index = feedback_index(feedback_spec()->AddCallICSlot());
+  int feedback_slot_index = feedback_index(GetCallICSlot());
 
   if (is_spread_call) {
     DCHECK(!implicit_undefined_receiver);
@@ -5165,6 +5166,17 @@ FeedbackSlot BytecodeGenerator::GetDummyCompareICSlot() {
   }
   dummy_feedback_slot_ = feedback_spec()->AddCompareICSlot();
   return dummy_feedback_slot_;
+}
+
+FeedbackSlot BytecodeGenerator::GetCallICSlot() {
+  if (ShouldOptimizeAsOneShot()) {
+    if (oneshot_call_feedback_slot_.IsInvalid()) {
+      oneshot_call_feedback_slot_ = feedback_spec()->AddCallICSlot();
+    }
+    return oneshot_call_feedback_slot_;
+  } else {
+    return feedback_spec()->AddCallICSlot();
+  }
 }
 
 Runtime::FunctionId BytecodeGenerator::StoreToSuperRuntimeId() {

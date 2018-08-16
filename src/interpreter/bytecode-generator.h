@@ -280,6 +280,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   FeedbackSlot GetCachedStoreICSlot(const Expression* expr,
                                     const AstRawString* name);
   FeedbackSlot GetDummyCompareICSlot();
+  FeedbackSlot GetCallICSlot();
 
   void AddToEagerLiteralsIfEager(FunctionLiteral* literal);
 
@@ -374,6 +375,9 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   // Dummy feedback slot for compare operations, where we don't care about
   // feedback
   FeedbackSlot dummy_feedback_slot_;
+
+  // Shared call feedback slot used for all the calls in one shot.
+  FeedbackSlot oneshot_call_feedback_slot_;
 
   BytecodeJumpTable* generator_jump_table_;
   int suspend_count_;
