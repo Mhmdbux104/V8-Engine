@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "990ed481_7bc6a06d",
+        "filename": "test/mjsunit/array-prototype-includes.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-16T07:23:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e50acb1f_9372c57e",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "3861770709c4795683be23ddb53f4cc3152c0ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15724bbd_99322e5a",
         "filename": "test/mjsunit/compiler/deopt-array-prototype-includes.js",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "3861770709c4795683be23ddb53f4cc3152c0ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87d61682_3ff2881f",
+        "filename": "test/mjsunit/compiler/deopt-array-prototype-includes.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-16T07:23:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15724bbd_99322e5a",
+      "revId": "3861770709c4795683be23ddb53f4cc3152c0ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
