@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d226266c_9be3d6ad",
+        "filename": "src/arm/assembler-arm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-08-16T17:43:39Z",
+      "side": 1,
+      "message": "Could you add both of the registers in the destination pair explicitly as arguments - and assert that they are consecutive? I think it would be more readable - ldrd already does this. Similarly for strexd.",
+      "revId": "9a52bc66d440e133ea40b927b40edf740a53568f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb1ecea4_784e7492",
+        "filename": "src/arm/assembler-arm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-08-16T17:43:39Z",
+      "side": 1,
+      "message": "src1 is not a source register. It\u0027s the register where the status result is written. Can you rename the argument to reflect this?",
+      "range": {
+        "startLine": 936,
+        "startChar": 23,
+        "endLine": 936,
+        "endChar": 27
+      },
+      "revId": "9a52bc66d440e133ea40b927b40edf740a53568f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d595ab7_779a075e",
+        "filename": "test/cctest/test-disasm-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-08-16T17:43:39Z",
+      "side": 1,
+      "message": "These would ideally be disassembled as \"ldrexd r0, r1, [r2]\" and \"strexd \"r0, r2, r3, [r4]\".\n\nThat will probably require adding a new case in Decoder::FormatRegister.",
+      "revId": "9a52bc66d440e133ea40b927b40edf740a53568f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
