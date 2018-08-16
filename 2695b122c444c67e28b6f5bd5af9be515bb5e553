@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68fbdf73_9b1c853a",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-16T08:13:44Z",
+      "side": 1,
+      "message": "Nit: Either call_pc_relative or CallPcRelative.",
+      "revId": "2695b122c444c67e28b6f5bd5af9be515bb5e553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e3f817f_e140a618",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-16T08:13:44Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "2695b122c444c67e28b6f5bd5af9be515bb5e553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f666835_7a926927",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1796,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-16T08:13:44Z",
+      "side": 1,
+      "message": "Nit: Whitespace",
+      "revId": "2695b122c444c67e28b6f5bd5af9be515bb5e553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "279a5c1f_71aa87d4",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-16T08:13:44Z",
+      "side": 1,
+      "message": "Nit: This is only used to generate trampoline code and will never generate a pc-relative jump. I\u0027d leave this unmodified to avoid confusion.",
+      "revId": "2695b122c444c67e28b6f5bd5af9be515bb5e553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
