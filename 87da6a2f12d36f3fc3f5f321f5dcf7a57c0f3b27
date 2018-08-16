@@ -16,6 +16,24 @@
       "revId": "87da6a2f12d36f3fc3f5f321f5dcf7a57c0f3b27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be6018df_33048992",
+        "filename": "src/runtime/runtime-intl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1000545
+      },
+      "writtenOn": "2018-08-16T18:15:34Z",
+      "side": 1,
+      "message": "I don\u0027t actually know if this is needed or not.\n\nI\u0027ll go ahead and remove it.",
+      "parentUuid": "fa222864_127516b5",
+      "revId": "87da6a2f12d36f3fc3f5f321f5dcf7a57c0f3b27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

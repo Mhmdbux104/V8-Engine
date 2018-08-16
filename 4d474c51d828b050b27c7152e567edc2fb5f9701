@@ -16,6 +16,24 @@
       "revId": "4d474c51d828b050b27c7152e567edc2fb5f9701",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b55e5c32_7f7d36fb",
+        "filename": "src/js/intl.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000545
+      },
+      "writtenOn": "2018-08-16T18:15:34Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "d30c1ced_ff526067",
+      "revId": "4d474c51d828b050b27c7152e567edc2fb5f9701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
