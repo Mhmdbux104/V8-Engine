@@ -5,7 +5,12 @@
 
 load('../base.js');
 
+const iterations = 100;
+let code;
+
 load('comments.js');
+load('strings.js');
+load('arrowfunctions.js')
 
 var success = true;
 
