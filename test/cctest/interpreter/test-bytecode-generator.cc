@@ -605,6 +605,13 @@ TEST(IIFEWithOneshotOpt) {
         return arguments.callee;
       })();
     )",
+      R"(
+      (function() {
+        for (var p of [0, 1, 2]) {
+        }
+        return arguments.callee;
+      })();
+    )",
   };
   CHECK(CompareTexts(BuildActual(printer, snippets),
                      LoadGolden("IIFEWithOneshotOpt.golden")));
@@ -637,6 +644,13 @@ TEST(IIFEWithoutOneshotOpt) {
           l.a = 3;
         } else {
           l.a = l.b;
+        }
+        return arguments.callee;
+      })();
+    )",
+      R"(
+      (function() {
+        for (var p of [0, 1, 2]) {
         }
         return arguments.callee;
       })();

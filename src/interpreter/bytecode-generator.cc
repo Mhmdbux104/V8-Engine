@@ -3660,20 +3660,36 @@ void BytecodeGenerator::VisitCall(Call* expr) {
 
   builder()->SetExpressionPosition(expr);
 
-  int feedback_slot_index = feedback_index(feedback_spec()->AddCallICSlot());
-
   if (is_spread_call) {
+    int feedback_slot_index = feedback_index(feedback_spec()->AddCallICSlot());
     DCHECK(!implicit_undefined_receiver);
     builder()->CallWithSpread(callee, args, feedback_slot_index);
   } else if (call_type == Call::NAMED_PROPERTY_CALL ||
              call_type == Call::KEYED_PROPERTY_CALL ||
              call_type == Call::RESOLVED_PROPERTY_CALL) {
     DCHECK(!implicit_undefined_receiver);
-    builder()->CallProperty(callee, args, feedback_slot_index);
+    BuildCallProperty(callee, args);
   } else if (implicit_undefined_receiver) {
+    int feedback_slot_index = feedback_index(feedback_spec()->AddCallICSlot());
     builder()->CallUndefinedReceiver(callee, args, feedback_slot_index);
   } else {
+    int feedback_slot_index = feedback_index(feedback_spec()->AddCallICSlot());
     builder()->CallAnyReceiver(callee, args, feedback_slot_index);
+  }
+}
+
+void BytecodeGenerator::BuildCallProperty(Register callee, RegisterList args) {
+  if (ShouldOptimizeAsOneShot()) {
+    RegisterList call_args =
+        register_allocator()->NewRegisterList(args.register_count() + 1);
+    builder()->MoveRegister(callee, call_args[0]);
+    for (int i = 0; i < args.register_count(); ++i) {
+      builder()->MoveRegister(args[i], call_args[i + 1]);
+    }
+    builder()->CallRuntime(Runtime::kInlineCall, call_args);
+  } else {
+    int feedback_slot_index = feedback_index(feedback_spec()->AddCallICSlot());
+    builder()->CallProperty(callee, args, feedback_slot_index);
   }
 }
 
