@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0478788e_c6323454",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-17T20:06:09Z",
+      "side": 1,
+      "message": "// 1. Let x be ? thisTimeValue(this value);",
+      "revId": "ab3bf96b709a17468c52da78863509a53e8985f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe41a6ec_55c9ef64",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-17T20:06:09Z",
+      "side": 1,
+      "message": "// 2. If x is NaN, return \"Invalid Date\"",
+      "revId": "ab3bf96b709a17468c52da78863509a53e8985f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9204e40_d1c7ce50",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-17T20:06:09Z",
+      "side": 1,
+      "message": "// 3. Let options be ? ToDateTimeOptions(options, required, defaults).",
+      "revId": "ab3bf96b709a17468c52da78863509a53e8985f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1df3f58_fde08ed9",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-17T20:06:09Z",
+      "side": 1,
+      "message": "// 4. Let dateFormat be ? Construct(%DateTimeFormat%, « locales, options »).",
+      "revId": "ab3bf96b709a17468c52da78863509a53e8985f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "106a2c0f_30274eca",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-17T20:06:09Z",
+      "side": 1,
+      "message": "// 5. Return FormatDateTime(dateFormat, x).",
+      "revId": "ab3bf96b709a17468c52da78863509a53e8985f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
