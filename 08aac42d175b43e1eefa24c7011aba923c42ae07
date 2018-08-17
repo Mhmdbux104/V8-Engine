@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55154228_a02da58b",
+        "filename": "include/v8.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 6502,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-08-17T10:46:24Z",
+      "side": 1,
+      "message": "Can you add a bit more detail as to how this affects Error.prepareStackTrace in JS?",
+      "range": {
+        "startLine": 6502,
+        "startChar": 2,
+        "endLine": 6502,
+        "endChar": 38
+      },
+      "revId": "08aac42d175b43e1eefa24c7011aba923c42ae07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2a17251_648ee4ab",
+        "filename": "src/messages.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-08-17T10:46:24Z",
+      "side": 1,
+      "message": "wrong name",
+      "range": {
+        "startLine": 966,
+        "startChar": 38,
+        "endLine": 966,
+        "endChar": 56
+      },
+      "revId": "08aac42d175b43e1eefa24c7011aba923c42ae07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
