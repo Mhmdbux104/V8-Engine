@@ -893,8 +893,8 @@ void MacroAssembler::JumpToExternalReference(const ExternalReference& ext,
 }
 
 void MacroAssembler::JumpToInstructionStream(Address entry) {
-  mov(kOffHeapTrampolineRegister, Immediate(entry, RelocInfo::OFF_HEAP_TARGET));
-  jmp(kOffHeapTrampolineRegister);
+  // TODO: Pc-relative or absolute call, and make it work for the snapshot.
+  jmp(entry, RelocInfo::OFF_HEAP_TARGET);
 }
 
 void TurboAssembler::PrepareForTailCall(

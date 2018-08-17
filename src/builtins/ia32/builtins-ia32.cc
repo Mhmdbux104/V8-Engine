@@ -2449,6 +2449,12 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   // If argv_mode == kArgvInRegister:
   // ecx: pointer to the first argument
 
+  static_assert(eax == kRuntimeCallArgCountRegister,
+                "unexpected register assignment");
+  static_assert(ebx == kRuntimeCallFunctionRegister,
+                "unexpected register assignment");
+  static_assert(esi == kContextRegister, "unexpected register assignment");
+
   ProfileEntryHookStub::MaybeCallEntryHook(masm);
 
   // Reserve space on the stack for the three arguments passed to the call. If

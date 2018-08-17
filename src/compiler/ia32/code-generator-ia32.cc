@@ -316,6 +316,8 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
 
 void MoveOperandIfAliasedWithPoisonRegister(Instruction* call_instruction,
                                             CodeGenerator* gen) {
+  // TODO: This is the hack used to work around ebx used in interface
+  // descriptors. It should be disabled for our experiment.
   IA32OperandConverter i(gen, call_instruction);
   int const poison_index = i.InputInt32(1);
   if (poison_index == -1) {
