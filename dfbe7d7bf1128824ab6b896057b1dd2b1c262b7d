@@ -16,6 +16,24 @@
       "revId": "dfbe7d7bf1128824ab6b896057b1dd2b1c262b7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ec74b92_09bcddbb",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-08-17T17:42:20Z",
+      "side": 1,
+      "message": "Weird. The wrong branch had a `git patch ...` lurking in, so I guess that\u0027s what wrong. I should probably rebase the correct branch but I\u0027ll remove this line and also look over once again just to make sure.",
+      "parentUuid": "6aac2dfa_964a8eb0",
+      "revId": "dfbe7d7bf1128824ab6b896057b1dd2b1c262b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
