@@ -191,6 +191,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void AllocateTopLevelRegisters();
   void VisitArgumentsObject(Variable* variable);
   void VisitRestArgumentsArray(Variable* rest);
+  void BuildCallProperty(Register callee, RegisterList args);
   void VisitCallSuper(Call* call);
   void BuildClassLiteral(ClassLiteral* expr);
   void VisitNewTargetVariable(Variable* variable);
