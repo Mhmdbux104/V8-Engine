@@ -88,8 +88,7 @@ class PrototypeUsers : public WeakArrayList {
   typedef void (*CompactionCallback)(HeapObject* object, int from_index,
                                      int to_index);
   static WeakArrayList* Compact(Handle<WeakArrayList> array, Heap* heap,
-                                CompactionCallback callback,
-                                PretenureFlag pretenure = NOT_TENURED);
+                                CompactionCallback callback);
 
 #ifdef VERIFY_HEAP
   static void Verify(WeakArrayList* array);

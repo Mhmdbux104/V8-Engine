@@ -1002,6 +1002,7 @@ function CreateDateTimeFormat(locales, options) {
   // section later on.
   // We need to pass calendar and number system to the method.
   var tz = canonicalizeTimeZoneID(options.timeZone);
+  options.tz = tz;
 
   // ICU prefers options to be passed using -u- extension key/values, so
   // we need to build that.
@@ -1027,9 +1028,10 @@ function CreateDateTimeFormat(locales, options) {
     // to JSDateTimeFormat
   });
 
+  options.skeleton = ldmlString;
   var dateFormat = %CreateDateTimeFormat(
     requestedLocale,
-    {__proto__: null, skeleton: ldmlString, timeZone: tz}, resolved);
+    options, resolved);
 
   %MarkAsInitializedIntlObjectOfType(dateFormat, DATE_TIME_FORMAT_TYPE);
 

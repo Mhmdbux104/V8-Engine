@@ -354,10 +354,8 @@ void FinalizeEmbeddedCodeTargets(Isolate* isolate, EmbeddedData* blob) {
       Code* target = Code::GetCodeFromTargetAddress(rinfo->target_address());
       CHECK(Builtins::IsIsolateIndependentBuiltin(target));
 
-      // Do not emit write-barrier for off-heap writes.
       off_heap_it.rinfo()->set_target_address(
-          blob->InstructionStartOfBuiltin(target->builtin_index()),
-          SKIP_WRITE_BARRIER);
+          blob->InstructionStartOfBuiltin(target->builtin_index()));
 
       on_heap_it.next();
       off_heap_it.next();
