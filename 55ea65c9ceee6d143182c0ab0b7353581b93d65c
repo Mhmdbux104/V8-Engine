@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b0d1517_ae6db8c4",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-17T11:34:28Z",
+      "side": 1,
+      "message": "What about adding a WasmEngine::CompileFunction(native_module, index, compilation_mode) function to encapsulate this?",
+      "revId": "55ea65c9ceee6d143182c0ab0b7353581b93d65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
