@@ -511,7 +511,17 @@ int DisassemblerX64::PrintRightOperandHelper(
     case 0:
       if ((rm & 7) == 5) {
         int32_t disp = *reinterpret_cast<int32_t*>(modrmp + 1);
-        AppendToBuffer("[rip+0x%x]", disp);
+        if (disp >= 0) {
+          AppendToBuffer("[rip+0x%x]", disp);
+        } else {
+          byte* addr = reinterpret_cast<byte*>(
+              *reinterpret_cast<int64_t*>(modrmp + 5 + disp));
+          const char* name = converter_.NameOfAddress(addr, true);
+          if (name == nullptr)
+            AppendToBuffer("[rip-0x%x]", -disp);
+          else
+            AppendToBuffer("[rip-0x%x]  %s", -disp, name);
+        }
         return 5;
       } else if ((rm & 7) == 4) {
         // Codes for SIB byte.
@@ -2785,8 +2795,7 @@ static const char* const xmm_regs[16] = {
   "xmm8", "xmm9", "xmm10", "xmm11", "xmm12", "xmm13", "xmm14", "xmm15"
 };
 
-
-const char* NameConverter::NameOfAddress(byte* addr) const {
+const char* NameConverter::NameOfAddress(byte* addr, bool pure_name) const {
   v8::internal::SNPrintF(tmp_buffer_, "%p", static_cast<void*>(addr));
   return tmp_buffer_.start();
 }

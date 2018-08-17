@@ -30,7 +30,7 @@ class V8NameConverter: public disasm::NameConverter {
  public:
   explicit V8NameConverter(Isolate* isolate, CodeReference code = {})
       : isolate_(isolate), code_(code) {}
-  const char* NameOfAddress(byte* pc) const override;
+  const char* NameOfAddress(byte* pc, bool pure_name) const override;
   const char* NameInCode(byte* addr) const override;
   const char* RootRelativeName(int offset) const override;
 
@@ -43,16 +43,20 @@ class V8NameConverter: public disasm::NameConverter {
   EmbeddedVector<char, 128> v8_buffer_;
 };
 
-
-const char* V8NameConverter::NameOfAddress(byte* pc) const {
+const char* V8NameConverter::NameOfAddress(byte* pc, bool pure_name) const {
   if (!code_.is_null()) {
     const char* name =
         isolate_ ? isolate_->builtins()->Lookup(reinterpret_cast<Address>(pc))
                  : nullptr;
 
     if (name != nullptr) {
-      SNPrintF(v8_buffer_, "%p  (%s)", static_cast<void*>(pc), name);
+      if (pure_name)
+        SNPrintF(v8_buffer_, "(%s)", name);
+      else
+        SNPrintF(v8_buffer_, "%p  (%s)", static_cast<void*>(pc), name);
       return v8_buffer_.start();
+    } else if (pure_name) {
+      return nullptr;
     }
 
     int offs = static_cast<int>(reinterpret_cast<Address>(pc) -
