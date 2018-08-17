@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29986cd3_990c8570",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-17T16:26:35Z",
+      "side": 1,
+      "message": "Also add an assert that embedded_builtins are enabled if embedded_bytecode_handlers are enabled.",
+      "revId": "a3a7254075262476dc0e986ab97e5a95be0c4fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d815f87_3191f6e7",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-17T16:26:35Z",
+      "side": 1,
+      "message": "They don\u0027t have an interface descriptor",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "a3a7254075262476dc0e986ab97e5a95be0c4fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "559561b1_8872bd34",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-17T16:26:35Z",
+      "side": 1,
+      "message": "nit - EMBEDDED_BYTECODE_HANDLERS ?",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "a3a7254075262476dc0e986ab97e5a95be0c4fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e90a58b_e19f0345",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-17T16:26:35Z",
+      "side": 1,
+      "message": "ditto on names",
+      "range": {
+        "startLine": 54,
+        "startChar": 37,
+        "endLine": 54,
+        "endChar": 52
+      },
+      "revId": "a3a7254075262476dc0e986ab97e5a95be0c4fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "641ded4c_d20400e2",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-17T16:26:35Z",
+      "side": 1,
+      "message": "could you put each of these on a newline please. Also for names I think we should go with similar to the bytecode names (not the scalable operand names), e.g.:\n\n  k##Name##Handler\n  k##Name##WideHandler,\n  k##Name##ExtraWideHandler,\n\nWDYT?",
+      "revId": "a3a7254075262476dc0e986ab97e5a95be0c4fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c62ea11f_21f9fda7",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-17T16:26:35Z",
+      "side": 1,
+      "message": "nit add a TODO :)",
+      "revId": "a3a7254075262476dc0e986ab97e5a95be0c4fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
