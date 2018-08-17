@@ -134,6 +134,24 @@
       "revId": "9a52bc66d440e133ea40b927b40edf740a53568f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "320739df_09dd8f31",
+        "filename": "test/cctest/test-disasm-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-08-17T18:28:17Z",
+      "side": 1,
+      "message": "Agree to the concern, though I\u0027d like to defer this to a follow up CL as ldrd/strd needs additional refactoring - i.e. some renaming of src/dst registers.",
+      "parentUuid": "8b743ced_4928f910",
+      "revId": "9a52bc66d440e133ea40b927b40edf740a53568f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
