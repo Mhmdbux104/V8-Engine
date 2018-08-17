@@ -22,6 +22,30 @@
       "revId": "f1252c95e61ef92826d468a63042b1bd6640a47f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea4908a8_7dc14b17",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-08-17T20:06:47Z",
+      "side": 1,
+      "message": "I suppose you want me to move pt.2 to the function? On it.\n\nPt.1 would change things because then I\u0027d be extracting the holder right inside the function. Do you want me to do that? Maybe pass in the context instead and do the extraction right inside?",
+      "parentUuid": "f68b4381_3a69ece7",
+      "range": {
+        "startLine": 653,
+        "startChar": 40,
+        "endLine": 662,
+        "endChar": 0
+      },
+      "revId": "f1252c95e61ef92826d468a63042b1bd6640a47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
