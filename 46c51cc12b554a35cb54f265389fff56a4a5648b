@@ -16,6 +16,24 @@
       "revId": "46c51cc12b554a35cb54f265389fff56a4a5648b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed3c5a0c_7f7fe5e9",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-17T11:29:00Z",
+      "side": 1,
+      "message": "Done. I switched the approach to now update the code-table (hence keeping code-table and jump-table in sync, as opposed to before). That way we don\u0027t need to introduce a new stateful bit-vector. This flushed out some existing issues in the interpreter and the test as well.",
+      "parentUuid": "dab778b2_3a627c0b",
+      "revId": "46c51cc12b554a35cb54f265389fff56a4a5648b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
