@@ -408,7 +408,9 @@ WasmCode* NativeModule::AddCodeCopy(Handle<Code> code, WasmCode::Kind kind,
 WasmCode* NativeModule::AddInterpreterEntry(Handle<Code> code, uint32_t index) {
   WasmCode* ret = AddAnonymousCode(code, WasmCode::kInterpreterEntry);
   ret->index_ = Just(index);
+  base::LockGuard<base::Mutex> lock(&allocation_mutex_);
   PatchJumpTable(index, ret->instruction_start(), WasmCode::kFlushICache);
+  set_interpreter_flag(index);
   return ret;
 }
 
@@ -580,6 +582,7 @@ void NativeModule::PublishCode(WasmCode* code) {
   }
   DCHECK(!code->IsAnonymous());
   set_code(code->index(), code);
+  if (has_interpreter_flag(code->index())) return;
   PatchJumpTable(code->index(), code->instruction_start(),
                  WasmCode::kFlushICache);
 }

@@ -302,8 +302,6 @@ class V8_EXPORT_PRIVATE NativeModule final {
     return jump_table_->contains(address);
   }
 
-  uint32_t GetFunctionIndexFromJumpTableSlot(Address slot_address) const;
-
   // Transition this module from code relying on trap handlers (i.e. without
   // explicit memory bounds checks) to code that does not require trap handlers
   // (i.e. code with explicit bounds checks).
@@ -315,6 +313,10 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // Returns the target to call for the given function (returns a jump table
   // slot within {jump_table_}).
   Address GetCallTargetForFunction(uint32_t func_index) const;
+
+  // Reverse lookup from a given call target (i.e. a jump table slot as the
+  // above {GetCallTargetForFunction} returns) to a function index.
+  uint32_t GetFunctionIndexFromJumpTableSlot(Address slot_address) const;
 
   bool SetExecutable(bool executable);
 
@@ -389,6 +391,20 @@ class V8_EXPORT_PRIVATE NativeModule final {
     code_table_[index - module_->num_imported_functions] = code;
   }
 
+  bool has_interpreter_flag(uint32_t index) {
+    if (interpreter_flags_.empty()) return false;
+    DCHECK_LE(module_->num_imported_functions, index);
+    uint32_t slot_idx = index - module_->num_imported_functions;
+    return interpreter_flags_.at(slot_idx);
+  }
+  void set_interpreter_flag(uint32_t index) {
+    size_t size = module_->num_declared_functions;
+    if (interpreter_flags_.empty()) interpreter_flags_.resize(size);
+    DCHECK_LE(module_->num_imported_functions, index);
+    uint32_t slot_idx = index - module_->num_imported_functions;
+    interpreter_flags_[slot_idx] = true;
+  }
+
   // Features enabled for this module. We keep a copy of the features that
   // were enabled at the time of the creation of this native module,
   // to be consistent across asynchronous compilations later.
@@ -403,6 +419,11 @@ class V8_EXPORT_PRIVATE NativeModule final {
   std::vector<std::unique_ptr<WasmCode>> owned_code_;
 
   std::unique_ptr<WasmCode* []> code_table_;
+
+  // Holds a bitvector indicating whether a jump table entry was redirected to
+  // an interpreter entry trampoline. Uses same indexes as {code_table_} above.
+  // Note that the vector is empty (i.e. size zero) in the common case.
+  std::vector<bool> interpreter_flags_;
 
   OwnedVector<const byte> wire_bytes_;
 
