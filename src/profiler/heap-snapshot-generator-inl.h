@@ -70,7 +70,11 @@ uint32_t HeapSnapshotJSONSerializer::StringHash(const void* string) {
 }
 
 int HeapSnapshotJSONSerializer::entry_index(const HeapEntry* e) {
-  return e->index() * kNodeFieldsCount;
+  return entry_index(e->index());
+}
+
+int HeapSnapshotJSONSerializer::entry_index(int index) {
+  return index * kNodeFieldsCount;
 }
 
 }  // namespace internal
