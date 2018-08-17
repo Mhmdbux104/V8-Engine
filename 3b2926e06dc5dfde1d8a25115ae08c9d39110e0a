@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cca66174_e59f566c",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2167,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-08-17T10:51:07Z",
+      "side": 1,
+      "message": "Nit: This comment appears to be describing ldrexh, the Arm ARM section and encoding in the comment is wrong.",
+      "revId": "3b2926e06dc5dfde1d8a25115ae08c9d39110e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c10c1642_18443572",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2181,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-08-17T10:51:07Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "3b2926e06dc5dfde1d8a25115ae08c9d39110e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
