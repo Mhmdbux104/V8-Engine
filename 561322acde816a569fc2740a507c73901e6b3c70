@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eae0121a_84cd351b",
+        "filename": "src/builtins/constants-table-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-17T08:27:37Z",
+      "side": 1,
+      "message": "Yeah - right now maps are empty because there are no embedded builtins, and thus the global builtins constant pool is empty. That\u0027s okay, in this case we can just leave it initialized as the default empty_fixed_array.",
+      "parentUuid": "ccd2b1e6_696fc255",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 31
+      },
+      "revId": "561322acde816a569fc2740a507c73901e6b3c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3de6bcb_a9256483",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-17T08:21:28Z",
       "side": 1,
       "message": "I don\u0027t know what out policy is, but this could be written as __ StaticVariable(real_stack_limit).",
+      "range": {
+        "startLine": 332,
+        "startChar": 19,
+        "endLine": 332,
+        "endChar": 25
+      },
+      "revId": "561322acde816a569fc2740a507c73901e6b3c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d719b9c_6e21e9a7",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-17T08:27:37Z",
+      "side": 1,
+      "message": "I don\u0027t know if there is a policy. I usually don\u0027t see the __ pattern used within a statement, only at the beginning of a line.",
+      "parentUuid": "c3de6bcb_a9256483",
       "range": {
         "startLine": 332,
         "startChar": 19,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fed33510_8856e467",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-17T08:27:37Z",
+      "side": 1,
+      "message": "It doesn\u0027t, but it prepares the way for future refactorings (which will need access to Assembler::Options for creating static variables / arrays).",
+      "parentUuid": "c82d6747_05c8839d",
+      "range": {
+        "startLine": 154,
+        "startChar": 24,
+        "endLine": 154,
+        "endChar": 38
+      },
+      "revId": "561322acde816a569fc2740a507c73901e6b3c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e002a2c_b0fdbfcb",
         "filename": "src/ia32/macro-assembler-ia32.cc",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2018-08-17T08:21:28Z",
       "side": 1,
       "message": "What is the significance of this comment? Is it outdated?",
+      "range": {
+        "startLine": 1726,
+        "startChar": 6,
+        "endLine": 1727,
+        "endChar": 64
+      },
+      "revId": "561322acde816a569fc2740a507c73901e6b3c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05ded940_39ee6f62",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-17T08:27:37Z",
+      "side": 1,
+      "message": "Ugh - forgot to remove it, it belongs to the \u0027IsIsolateIndependent(code_object)\u0027 check on other architectures. Will do.",
+      "parentUuid": "5e002a2c_b0fdbfcb",
       "range": {
         "startLine": 1726,
         "startChar": 6,

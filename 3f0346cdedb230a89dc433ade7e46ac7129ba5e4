@@ -22,6 +22,30 @@
       "revId": "3f0346cdedb230a89dc433ade7e46ac7129ba5e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b456da0c_31e7c39c",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-17T08:27:37Z",
+      "side": 0,
+      "message": "The generated code grows with indirections, and it\u0027s not within near jump distance anymore.",
+      "parentUuid": "bc304263_511dd188",
+      "range": {
+        "startLine": 204,
+        "startChar": 28,
+        "endLine": 204,
+        "endChar": 40
+      },
+      "revId": "3f0346cdedb230a89dc433ade7e46ac7129ba5e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
