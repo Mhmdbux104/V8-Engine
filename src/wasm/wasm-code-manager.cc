@@ -440,6 +440,24 @@ void NativeModule::SetRuntimeStubs(Isolate* isolate) {
 #undef COPY_BUILTIN
 }
 
+#ifdef DEBUG
+namespace {
+bool ThereIsNothingToApply(Handle<Code> code, int mode_mask) {
+  DCHECK(code->is_off_heap_trampoline());
+  bool saw_first_off_heap_target = false;
+  for (RelocIterator it(*code, mode_mask); !it.done(); it.next()) {
+    // We shouldn't see anything but off-heap target modes. They don't need to
+    // be relocated since we copy the target (off-heap) instruction stream.
+    if (!RelocInfo::IsOffHeapTarget(it.rinfo()->rmode())) return false;
+    // And of those, at most one.
+    if (saw_first_off_heap_target) return false;
+    saw_first_off_heap_target = true;
+  }
+  return true;
+}
+}  // namespace
+#endif  // DEBUG
+
 WasmCode* NativeModule::AddAnonymousCode(Handle<Code> code,
                                          WasmCode::Kind kind) {
   OwnedVector<byte> reloc_info =
@@ -473,20 +491,24 @@ WasmCode* NativeModule::AddAnonymousCode(Handle<Code> code,
   intptr_t delta = ret->instruction_start() - code->InstructionStart();
   int mode_mask = RelocInfo::kApplyMask |
                   RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL);
-  RelocIterator orig_it(*code, mode_mask);
-  for (RelocIterator it(ret->instructions(), ret->reloc_info(),
-                        ret->constant_pool(), mode_mask);
-       !it.done(); it.next(), orig_it.next()) {
-    RelocInfo::Mode mode = it.rinfo()->rmode();
-    if (RelocInfo::IsWasmStubCall(mode)) {
-      uint32_t stub_call_tag = orig_it.rinfo()->wasm_call_tag();
-      DCHECK_LT(stub_call_tag, WasmCode::kRuntimeStubCount);
-      WasmCode* code =
-          runtime_stub(static_cast<WasmCode::RuntimeStubId>(stub_call_tag));
-      it.rinfo()->set_wasm_stub_call_address(code->instruction_start(),
-                                             SKIP_ICACHE_FLUSH);
-    } else {
-      it.rinfo()->apply(delta);
+  if (code->is_off_heap_trampoline()) {
+    DCHECK(ThereIsNothingToApply(code, mode_mask));
+  } else {
+    RelocIterator orig_it(*code, mode_mask);
+    for (RelocIterator it(ret->instructions(), ret->reloc_info(),
+                          ret->constant_pool(), mode_mask);
+         !it.done(); it.next(), orig_it.next()) {
+      RelocInfo::Mode mode = it.rinfo()->rmode();
+      if (RelocInfo::IsWasmStubCall(mode)) {
+        uint32_t stub_call_tag = orig_it.rinfo()->wasm_call_tag();
+        DCHECK_LT(stub_call_tag, WasmCode::kRuntimeStubCount);
+        WasmCode* code =
+            runtime_stub(static_cast<WasmCode::RuntimeStubId>(stub_call_tag));
+        it.rinfo()->set_wasm_stub_call_address(code->instruction_start(),
+                                               SKIP_ICACHE_FLUSH);
+      } else {
+        it.rinfo()->apply(delta);
+      }
     }
   }
 
