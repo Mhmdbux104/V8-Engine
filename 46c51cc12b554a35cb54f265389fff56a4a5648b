@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab778b2_3a627c0b",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-17T09:23:53Z",
+      "side": 1,
+      "message": "What about using the reverse lookup from target address to WasmCode and then checking the code kind? I\u0027m a little worried that introducing yet another per-function state array just makes things more complex/racy.",
+      "revId": "46c51cc12b554a35cb54f265389fff56a4a5648b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
