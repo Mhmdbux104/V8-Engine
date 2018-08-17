@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f9fde3a1_c8125b29",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-17T16:42:09Z",
+      "side": 1,
+      "message": "In which case this can be changed to that directly since builtins already imply snapshot.",
+      "parentUuid": "29986cd3_990c8570",
+      "revId": "a3a7254075262476dc0e986ab97e5a95be0c4fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d815f87_3191f6e7",
         "filename": "src/builtins/builtins-definitions.h",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "a3a7254075262476dc0e986ab97e5a95be0c4fc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3f81dd4_34fcd59f",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-17T16:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d815f87_3191f6e7",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "a3a7254075262476dc0e986ab97e5a95be0c4fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "5cb5ef2f_b7e3503d",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-17T16:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "559561b1_8872bd34",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "a3a7254075262476dc0e986ab97e5a95be0c4fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e90a58b_e19f0345",
         "filename": "src/builtins/builtins.cc",
         "patchSetId": 4
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "7bec1484_8cfaf88c",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-17T16:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e90a58b_e19f0345",
+      "range": {
+        "startLine": 54,
+        "startChar": 37,
+        "endLine": 54,
+        "endChar": 52
+      },
+      "revId": "a3a7254075262476dc0e986ab97e5a95be0c4fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "641ded4c_d20400e2",
         "filename": "src/builtins/builtins.h",
         "patchSetId": 4
@@ -102,6 +192,24 @@
       "revId": "a3a7254075262476dc0e986ab97e5a95be0c4fc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ac1789b_7d0f0e3a",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-17T16:42:09Z",
+      "side": 1,
+      "message": "Happy to make the name changes.\n\nThe formatter won\u0027t let me put them on new lines.",
+      "parentUuid": "641ded4c_d20400e2",
+      "revId": "a3a7254075262476dc0e986ab97e5a95be0c4fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
