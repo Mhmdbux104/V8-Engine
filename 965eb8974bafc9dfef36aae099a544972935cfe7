@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e2642f3e_2f8a9b04",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2863,
+      "author": {
+        "id": 1287559
+      },
+      "writtenOn": "2018-08-17T14:22:48Z",
+      "side": 1,
+      "message": "The reason I chose id was that linkifyObject in DevTools gets the id as argument. But it seems we can just pass snapshotObjectIndex instead of snapshotObjectId from _appendSourceLocation to linkifyObject, then we could use the index instead of the id.",
+      "parentUuid": "ec4ef4a7_fbfa8500",
+      "revId": "965eb8974bafc9dfef36aae099a544972935cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98980332_6d26c963",
         "filename": "src/profiler/heap-snapshot-generator.cc",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "bff9f4dd_8ca92b05",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2865,
+      "author": {
+        "id": 1287559
+      },
+      "writtenOn": "2018-08-17T14:22:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98980332_6d26c963",
+      "revId": "965eb8974bafc9dfef36aae099a544972935cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88ed6d54_ca4b876a",
         "filename": "src/profiler/heap-snapshot-generator.h",
         "patchSetId": 7
@@ -50,6 +86,24 @@
       "revId": "965eb8974bafc9dfef36aae099a544972935cfe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3ef79ec_0e4b3638",
+        "filename": "src/profiler/heap-snapshot-generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1287559
+      },
+      "writtenOn": "2018-08-17T14:22:48Z",
+      "side": 1,
+      "message": "Thanks, it\u0027s not needed anymore. I kept it for uniformity but since it\u0027s not needed I\u0027ve removed it.",
+      "parentUuid": "88ed6d54_ca4b876a",
+      "revId": "965eb8974bafc9dfef36aae099a544972935cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
