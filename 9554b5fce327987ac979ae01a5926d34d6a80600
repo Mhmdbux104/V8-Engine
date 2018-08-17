@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89d890ef_c3922421",
+        "filename": "src/js/intl.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-17T19:51:15Z",
+      "side": 0,
+      "message": "You can delete this.",
+      "range": {
+        "startLine": 1258,
+        "startChar": 0,
+        "endLine": 1266,
+        "endChar": 1
+      },
+      "revId": "9554b5fce327987ac979ae01a5926d34d6a80600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
