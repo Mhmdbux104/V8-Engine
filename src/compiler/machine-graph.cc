@@ -5,7 +5,6 @@
 #include "src/compiler/machine-graph.h"
 
 #include "src/compiler/node-properties.h"
-#include "src/external-reference.h"
 
 namespace v8 {
 namespace internal {
