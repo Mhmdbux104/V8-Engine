@@ -334,3 +334,199 @@ constant pool: [
 handlers: [
 ]
 
+---
+snippet: "
+  
+        (function() {
+          for (var p of [0, 1, 2]) {
+          }
+          return arguments.callee;
+        })();
+  
+"
+frame size: 17
+parameter count: 1
+bytecode array length: 286
+bytecodes: [
+                B(CreateMappedArguments),
+                B(Star), R(9),
+  /*   16 E> */ B(StackCheck),
+                B(LdaZero),
+                B(Star), R(5),
+                B(Mov), R(context), R(12),
+                B(Mov), R(context), R(13),
+  /*   43 S> */ B(CreateArrayLiteral), U8(0), U8(0), U8(37),
+                B(Star), R(14),
+                B(LdaNamedProperty), R(14), U8(1), U8(1),
+                B(Star), R(15),
+                B(CallProperty0), R(15), R(14), U8(3),
+                B(JumpIfJSReceiver), U8(7),
+                B(CallRuntime), U16(Runtime::kThrowSymbolIteratorInvalid), R(0), U8(0),
+                B(Star), R(2),
+                B(LdaConstant), U8(2),
+                B(Star), R(16),
+                B(Mov), R(2), R(15),
+  /*   43 E> */ B(InvokeIntrinsic), U8(Runtime::k_GetProperty), R(15), U8(2),
+                B(Star), R(3),
+  /*   38 S> */ B(CallNoFeedback), R(3), R(2), U8(1),
+                B(Star), R(4),
+  /*   38 E> */ B(InvokeIntrinsic), U8(Runtime::k_IsJSReceiver), R(4), U8(1),
+                B(ToBooleanLogicalNot),
+                B(JumpIfFalse), U8(7),
+                B(CallRuntime), U16(Runtime::kThrowIteratorResultNotAnObject), R(4), U8(1),
+                B(LdaConstant), U8(3),
+                B(Star), R(16),
+                B(Mov), R(4), R(15),
+                B(InvokeIntrinsic), U8(Runtime::k_GetProperty), R(15), U8(2),
+                B(JumpIfToBooleanTrue), U8(32),
+                B(LdaConstant), U8(4),
+                B(Star), R(16),
+                B(Mov), R(4), R(15),
+                B(InvokeIntrinsic), U8(Runtime::k_GetProperty), R(15), U8(2),
+                B(Star), R(6),
+                B(LdaSmi), I8(2),
+                B(Star), R(5),
+                B(Mov), R(6), R(0),
+  /*   29 E> */ B(StackCheck),
+                B(Mov), R(0), R(1),
+                B(LdaZero),
+                B(Star), R(5),
+                B(JumpLoop), U8(58), I8(0),
+                B(Jump), U8(33),
+                B(Star), R(14),
+                B(CreateCatchContext), R(14), U8(5),
+                B(PushContext), R(14),
+                B(Star), R(13),
+                B(LdaSmi), I8(2),
+                B(TestEqualStrict), R(5), U8(5),
+                B(JumpIfFalse), U8(6),
+                B(LdaSmi), I8(1),
+                B(Star), R(5),
+                B(LdaImmutableCurrentContextSlot), U8(4),
+                B(Star), R(15),
+                B(CallRuntime), U16(Runtime::kReThrow), R(15), U8(1),
+                B(PopContext), R(14),
+                B(LdaSmi), I8(-1),
+                B(Star), R(11),
+                B(Star), R(10),
+                B(Jump), U8(7),
+                B(Star), R(11),
+                B(LdaZero),
+                B(Star), R(10),
+                B(LdaTheHole),
+                B(SetPendingMessage),
+                B(Star), R(12),
+                B(LdaZero),
+                B(TestEqualStrict), R(5), U8(6),
+                B(JumpIfTrue), U8(97),
+                B(LdaConstant), U8(6),
+                B(Star), R(15),
+                B(Mov), R(2), R(14),
+                B(InvokeIntrinsic), U8(Runtime::k_GetProperty), R(14), U8(2),
+                B(Star), R(7),
+                B(TestUndetectable),
+                B(JumpIfFalse), U8(4),
+                B(Jump), U8(79),
+                B(LdaSmi), I8(1),
+                B(TestEqualStrict), R(5), U8(7),
+                B(JumpIfFalse), U8(47),
+                B(Ldar), R(7),
+                B(TestTypeOf), U8(6),
+                B(JumpIfFalse), U8(4),
+                B(Jump), U8(18),
+                B(Wide), B(LdaSmi), I16(153),
+                B(Star), R(13),
+                B(LdaConstant), U8(7),
+                B(Star), R(14),
+                B(CallRuntime), U16(Runtime::kNewTypeError), R(13), U8(2),
+                B(Throw),
+                B(Mov), R(context), R(13),
+                B(Mov), R(7), R(14),
+                B(Mov), R(2), R(15),
+                B(InvokeIntrinsic), U8(Runtime::k_Call), R(14), U8(2),
+                B(Jump), U8(6),
+                B(LdaTheHole),
+                B(SetPendingMessage),
+                B(Ldar), R(13),
+                B(Jump), U8(27),
+                B(Mov), R(7), R(13),
+                B(Mov), R(2), R(14),
+                B(InvokeIntrinsic), U8(Runtime::k_Call), R(13), U8(2),
+                B(Star), R(8),
+                B(InvokeIntrinsic), U8(Runtime::k_IsJSReceiver), R(8), U8(1),
+                B(JumpIfToBooleanFalse), U8(4),
+                B(Jump), U8(7),
+                B(CallRuntime), U16(Runtime::kThrowIteratorResultNotAnObject), R(8), U8(1),
+                B(Ldar), R(12),
+                B(SetPendingMessage),
+                B(LdaZero),
+                B(TestReferenceEqual), R(10),
+                B(JumpIfFalse), U8(5),
+                B(Ldar), R(11),
+                B(ReThrow),
+  /*   74 S> */ B(LdaConstant), U8(8),
+                B(Star), R(12),
+                B(Mov), R(9), R(11),
+  /*   91 E> */ B(InvokeIntrinsic), U8(Runtime::k_GetProperty), R(11), U8(2),
+  /*   98 S> */ B(Return),
+]
+constant pool: [
+  ARRAY_BOILERPLATE_DESCRIPTION_TYPE,
+  SYMBOL_TYPE,
+  ONE_BYTE_INTERNALIZED_STRING_TYPE ["next"],
+  ONE_BYTE_INTERNALIZED_STRING_TYPE ["done"],
+  ONE_BYTE_INTERNALIZED_STRING_TYPE ["value"],
+  SCOPE_INFO_TYPE,
+  ONE_BYTE_INTERNALIZED_STRING_TYPE ["return"],
+  ONE_BYTE_INTERNALIZED_STRING_TYPE [""],
+  ONE_BYTE_INTERNALIZED_STRING_TYPE ["callee"],
+]
+handlers: [
+  [10, 145, 153],
+  [13, 112, 114],
+  [220, 230, 232],
+]
+
+---
+snippet: "
+  
+        function f1() {};
+        function f2() {};
+        (function() {
+          f1();
+          f2();
+          return arguments.callee;
+        })();
+  
+"
+frame size: 4
+parameter count: 1
+bytecode array length: 40
+bytecodes: [
+                B(CreateMappedArguments),
+                B(Star), R(0),
+  /*   64 E> */ B(StackCheck),
+  /*   77 S> */ B(LdaUndefined),
+                B(Star), R(2),
+                B(LdaGlobal), U8(0), U8(0),
+                B(Star), R(1),
+  /*   77 E> */ B(CallNoFeedback), R(1), R(2), U8(1),
+  /*   91 S> */ B(LdaUndefined),
+                B(Star), R(2),
+                B(LdaGlobal), U8(1), U8(2),
+                B(Star), R(1),
+  /*   91 E> */ B(CallNoFeedback), R(1), R(2), U8(1),
+  /*  105 S> */ B(LdaConstant), U8(2),
+                B(Star), R(3),
+                B(Mov), R(0), R(2),
+  /*  122 E> */ B(InvokeIntrinsic), U8(Runtime::k_GetProperty), R(2), U8(2),
+  /*  129 S> */ B(Return),
+]
+constant pool: [
+  ONE_BYTE_INTERNALIZED_STRING_TYPE ["f1"],
+  ONE_BYTE_INTERNALIZED_STRING_TYPE ["f2"],
+  ONE_BYTE_INTERNALIZED_STRING_TYPE ["callee"],
+]
+handlers: [
+]
+
