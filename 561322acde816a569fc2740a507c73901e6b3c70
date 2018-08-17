@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccd2b1e6_696fc255",
+        "filename": "src/builtins/constants-table-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-08-17T08:21:28Z",
+      "side": 1,
+      "message": "Empty maps can only happen on IA32?",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 31
+      },
+      "revId": "561322acde816a569fc2740a507c73901e6b3c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3de6bcb_a9256483",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-08-17T08:21:28Z",
+      "side": 1,
+      "message": "I don\u0027t know what out policy is, but this could be written as __ StaticVariable(real_stack_limit).",
+      "range": {
+        "startLine": 332,
+        "startChar": 19,
+        "endLine": 332,
+        "endChar": 25
+      },
+      "revId": "561322acde816a569fc2740a507c73901e6b3c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c82d6747_05c8839d",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-08-17T08:21:28Z",
+      "side": 1,
+      "message": "This CL doesn\u0027t need to move this to the macro assembler yet, does it?",
+      "range": {
+        "startLine": 154,
+        "startChar": 24,
+        "endLine": 154,
+        "endChar": 38
+      },
+      "revId": "561322acde816a569fc2740a507c73901e6b3c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e002a2c_b0fdbfcb",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-08-17T08:21:28Z",
+      "side": 1,
+      "message": "What is the significance of this comment? Is it outdated?",
+      "range": {
+        "startLine": 1726,
+        "startChar": 6,
+        "endLine": 1727,
+        "endChar": 64
+      },
+      "revId": "561322acde816a569fc2740a507c73901e6b3c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
