@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a12663ed_506db5b1",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-17T22:18:11Z",
+      "side": 1,
+      "message": "This isn\u0027t correct, Please remove it.",
+      "range": {
+        "startLine": 660,
+        "startChar": 1,
+        "endLine": 660,
+        "endChar": 38
+      },
+      "revId": "6f03a73afbad5da486f416b83c1393dda4facbdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
