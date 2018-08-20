@@ -25,6 +25,10 @@ RUNTIME_FUNCTION(Runtime_TransitionElementsKind) {
   DCHECK_EQ(2, args.length());
   CONVERT_ARG_HANDLE_CHECKED(JSObject, object, 0);
   CONVERT_ARG_HANDLE_CHECKED(Map, to_map, 1);
+  if (object->IsOddball()) {
+    to_map->DoStuff(*to_map,
+                    *Oddball::ToNumber(isolate, Handle<Oddball>::cast(object)));
+  }
   ElementsKind to_kind = to_map->elements_kind();
   ElementsAccessor::ForKind(to_kind)->TransitionElementsKind(object, to_map);
   return *object;
