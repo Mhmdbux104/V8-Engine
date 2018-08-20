@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "56c121fb_f6130636",
+        "filename": "src/builtins/array-foreach.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-20T14:33:10Z",
+      "side": 1,
+      "message": "This value is never used.",
+      "range": {
+        "startLine": 67,
+        "startChar": 10,
+        "endLine": 67,
+        "endChar": 20
+      },
+      "revId": "b88ceb5148238309dc8874d1cbc1cb5d15cbe581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2defe8c2_877dc5e4",
         "filename": "src/builtins/array-splice.tq",
         "patchSetId": 5
@@ -13,6 +36,24 @@
       "writtenOn": "2018-08-10T06:30:57Z",
       "side": 1,
       "message": "Note: AFAICT FixedDoubleArrayAllocate doesn\u0027t initialize the allocated array. Is that expected here? It seems a bit risky to expose that to tq.",
+      "revId": "b88ceb5148238309dc8874d1cbc1cb5d15cbe581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16b11ba8_baf7e2f8",
+        "filename": "src/builtins/array-splice.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-08-20T14:33:10Z",
+      "side": 1,
+      "message": "I addressed this in https://chromium-review.googlesource.com/c/v8/v8/+/1172583.",
+      "parentUuid": "2defe8c2_877dc5e4",
       "revId": "b88ceb5148238309dc8874d1cbc1cb5d15cbe581",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
