@@ -11,10 +11,11 @@
 namespace v8 {
 namespace internal {
 
+template <typename Char>
 V8_INLINE Token::Value Scanner::SkipWhiteSpace() {
-  int start_position = source_pos();
+  int start_position = SourcePos<Char>();
 
-  SkipWhiteSpaceImpl();
+  SkipWhiteSpaceImpl<Char>();
 
   // If there is an HTML comment end '-->' at the beginning of a
   // line (with only whitespace in front of it), we treat the rest
@@ -22,16 +23,17 @@ V8_INLINE Token::Value Scanner::SkipWhiteSpace() {
   // SpiderMonkey handles it.
   if (c0_ != '-' || !has_line_terminator_before_next_) {
     // Return whether or not we skipped any characters.
-    if (source_pos() == start_position) {
+    if (SourcePos<Char>() == start_position) {
       return Token::ILLEGAL;
     }
 
     return Token::WHITESPACE;
   }
 
-  return TryToSkipHTMLCommentAndWhiteSpaces(start_position);
+  return TryToSkipHTMLCommentAndWhiteSpaces<Char>(start_position);
 }
 
+template <typename Char>
 V8_INLINE void Scanner::SkipWhiteSpaceImpl() {
   while (true) {
     // We won't skip behind the end of input.
@@ -44,7 +46,7 @@ V8_INLINE void Scanner::SkipWhiteSpaceImpl() {
     } else if (!unicode_cache_->IsWhiteSpace(c0_)) {
       break;
     }
-    Advance();
+    Advance<Char>();
   }
 }
 }  // namespace internal
