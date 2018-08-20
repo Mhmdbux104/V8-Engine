@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e254d0a8_b7bf9f76",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1414,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-20T12:47:31Z",
+      "side": 1,
+      "message": "One more nit: BUILTIN_LIST_BYTECODE_HANDLERS since it isn\u0027t really specific to embedding.",
+      "revId": "863eb7f40803b201f2655e03289ca1282affa2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

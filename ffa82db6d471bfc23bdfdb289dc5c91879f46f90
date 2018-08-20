@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "1755e7fb_ab7fc905",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-20T12:47:31Z",
+      "side": 1,
+      "message": "Please keep just \u0027name\u0027 (like above). The \u0027...\u0027 seems confusing to me since it implies the existence of other optional args. We can always update the documentation if we add more parameters later :)",
+      "parentUuid": "cc3db5b3_863ae14a",
+      "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc085814_1bfa717a",
         "filename": "src/builtins/builtins-definitions.h",
         "patchSetId": 5
@@ -212,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "acbf58b5_6aaee4fe",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-20T12:47:31Z",
+      "side": 1,
+      "message": "I meant: GenerateBytecodeHandler could return the placeholder code object for now which is already in the builtin list; then we wouldn\u0027t need the \u0027if (code)\u0027 condition. But no strong opinion.",
+      "parentUuid": "3448fde4_97667760",
+      "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2251fdf8_d6b14b26",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 5
@@ -244,6 +280,24 @@
       "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "187c1cbb_eb2e7c78",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-20T12:47:31Z",
+      "side": 1,
+      "message": "Ah, that means the off-heap trampoline will remain unused for all bytecodes. I see, sgtm. Could you leave a short comment here explaining that?\n\nWe could consider creating an alternate \u0027trampoline\u0027 for bytecode handlers that just contains an int3.",
+      "parentUuid": "9026f5ff_a6d7d4fa",
+      "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
