@@ -236,6 +236,67 @@ TEST(VectorCallFeedbackForArray) {
   CHECK_EQ(MONOMORPHIC, nexus.StateFromFeedback());
 }
 
+size_t GetNumberOfFeedbackSlots(Isolate* isolate, const char* src,
+                                bool with_oneshot_opt) {
+  i::FLAG_enable_one_shot_optimization = with_oneshot_opt;
+  i::Handle<i::Object> i_object = v8::Utils::OpenHandle(*CompileRun(src));
+  i::Handle<i::JSFunction> f = i::Handle<i::JSFunction>::cast(i_object);
+  Handle<FeedbackVector> feedback_vector =
+      Handle<FeedbackVector>(f->feedback_vector(), isolate);
+  return feedback_vector->length();
+}
+
+TEST(OneShotCallICSlotCount) {
+  if (i::FLAG_always_opt) return;
+  CcTest::InitializeVM();
+  LocalContext context;
+  v8::HandleScope scope(context->GetIsolate());
+  Isolate* isolate = CcTest::i_isolate();
+  i::FLAG_compilation_cache = false;
+
+  const char* no_call = R"(
+    function f1() {};
+    function f2() {};
+    (function() {
+      return arguments.callee;
+    })();
+  )";
+  // one slot for ldaNamed property
+  CHECK_EQ(GetNumberOfFeedbackSlots(isolate, no_call, false), 2);
+  // no slots of named property loads/stores in one shot
+  CHECK_EQ(GetNumberOfFeedbackSlots(isolate, no_call, true), 0);
+
+  const char* single_call = R"(
+    function f1() {};
+    function f2() {};
+    (function() {
+      f1();
+      return arguments.callee;
+    })();
+  )";
+  // ldaNamed Slot + CachedGlobalSlot + CallICSlot
+  CHECK_EQ(GetNumberOfFeedbackSlots(isolate, single_call, false), 6);
+  // CachedGlobalSlot
+  CHECK_EQ(GetNumberOfFeedbackSlots(isolate, single_call, true), 2);
+
+  const char* multiple_calls = R"(
+    function f1() {};
+    function f2() {};
+    (function() {
+      f1();
+      f2();
+      f1();
+      f2();
+      return arguments.callee;
+    })();
+  )";
+  // ldaNamedSlot + CachedGlobalSlot (one for each unique function) + one
+  // CallICSlot of each function call
+  CHECK_EQ(GetNumberOfFeedbackSlots(isolate, multiple_calls, false), 14);
+  // CachedGlobalSlot (one for each unique function)
+  CHECK_EQ(GetNumberOfFeedbackSlots(isolate, multiple_calls, true), 4);
+}
+
 TEST(VectorCallCounts) {
   if (i::FLAG_always_opt) return;
   CcTest::InitializeVM();
