@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7dd328f8_3c90b276",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-20T11:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7abcb8b4_e9b908c3",
+      "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14e90348_04d7c105",
         "filename": "src/builtins/builtins-definitions.h",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc3db5b3_863ae14a",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-20T11:41:35Z",
+      "side": 1,
+      "message": "So far that\u0027s certainly the case. I wasn\u0027t sure at this point if we\u0027d want to use them later. Also by writing \"name, ...\" I was making it clear that implementers would need to write something like the following to avoid preprocessor errors.:\n#define BCH(Name, ...)",
+      "parentUuid": "14e90348_04d7c105",
+      "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f4f7b616_cd5efcc9",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-20T11:41:35Z",
+      "side": 1,
+      "message": "Yes it should. Oops!\n\nI thought about making the same BUILTIN_LIST_INTL change but was trying not to obscure the purpose of this change with too much. I\u0027ve factored out that change on it its own and sent it to you.",
+      "parentUuid": "cc085814_1bfa717a",
+      "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83223109_cd6feb68",
         "filename": "src/builtins/builtins-definitions.h",
         "patchSetId": 5
@@ -67,6 +121,24 @@
       "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08ede055_0a5b0cdb",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-20T11:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83223109_cd6feb68",
+      "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "8d19b2dc_9af6c77b",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-20T11:41:35Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "0063e089_2b9b76d8",
+      "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a36668d7_3d2cd43c",
         "filename": "src/builtins/setup-builtins-internal.cc",
         "patchSetId": 5
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "3448fde4_97667760",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-20T11:41:35Z",
+      "side": 1,
+      "message": "For now I\u0027m always returning nullptr, which means I can\u0027t add it because AddBuiltin will check the builtin_index of the Code object and then call set_builtin which expects a HeapObject. I\u0027d rather leave that code intact for now. In the next change, I\u0027ll insert the Illegal Bytecode handler here  when code is null, so there will always be a value.",
+      "parentUuid": "a36668d7_3d2cd43c",
+      "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2251fdf8_d6b14b26",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 5
@@ -118,6 +226,24 @@
       "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9026f5ff_a6d7d4fa",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-20T11:41:35Z",
+      "side": 1,
+      "message": "No one is ever going to call a bytecode handler except via the interpreter so we don\u0027t need to every generate these.",
+      "parentUuid": "2251fdf8_d6b14b26",
+      "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
