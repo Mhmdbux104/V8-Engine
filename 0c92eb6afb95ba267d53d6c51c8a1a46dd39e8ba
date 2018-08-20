@@ -52,6 +52,24 @@
       "revId": "0c92eb6afb95ba267d53d6c51c8a1a46dd39e8ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae031b58_db933f42",
+        "filename": "src/snapshot/startup-serializer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-20T13:42:21Z",
+      "side": 1,
+      "message": "Fortunately I looked it up at the time I wrote this change to see if it was accidental, so I knew where to look.",
+      "parentUuid": "37c632dc_8ef8315e",
+      "revId": "0c92eb6afb95ba267d53d6c51c8a1a46dd39e8ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
