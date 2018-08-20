@@ -30,13 +30,8 @@ Reduction JSHeapCopyReducer::Reduce(Node* node) {
     }
     case IrOpcode::kJSCreateLiteralArray:
     case IrOpcode::kJSCreateLiteralObject: {
-      // TODO(neis, jarin) Force serialization of the entire feedback vector
-      // rather than just the one element.
       CreateLiteralParameters const& p = CreateLiteralParametersOf(node->op());
-      Handle<Object> feedback(
-          p.feedback().vector()->Get(p.feedback().slot())->ToObject(),
-          broker()->isolate());
-      ObjectRef(broker(), feedback);
+      ObjectRef(broker(), p.feedback().vector());
       break;
     }
     case IrOpcode::kJSCreateArray: {
