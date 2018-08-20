@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e67a5992_eb81e757",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-08-20T07:35:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad8b35a7_9b0905ba",
+      "range": {
+        "startLine": 1035,
+        "startChar": 7,
+        "endLine": 1035,
+        "endChar": 16
+      },
+      "revId": "1fd9e2f18b90fd3cbb0a466b5ef0608b901dc19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c448c37f_67ef3613",
         "filename": "test/js-perf-test/Parsing/arrowfunctions.js",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2290f383_57513870",
+        "filename": "test/js-perf-test/Parsing/arrowfunctions.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-08-20T07:35:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c448c37f_67ef3613",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 10
+      },
+      "revId": "1fd9e2f18b90fd3cbb0a466b5ef0608b901dc19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eeed96dd_365294ed",
         "filename": "test/js-perf-test/Parsing/arrowfunctions.js",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "1fd9e2f18b90fd3cbb0a466b5ef0608b901dc19b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc0a0579_4fa61650",
+        "filename": "test/js-perf-test/Parsing/arrowfunctions.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-08-20T07:35:31Z",
+      "side": 1,
+      "message": "sure",
+      "parentUuid": "eeed96dd_365294ed",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "1fd9e2f18b90fd3cbb0a466b5ef0608b901dc19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
