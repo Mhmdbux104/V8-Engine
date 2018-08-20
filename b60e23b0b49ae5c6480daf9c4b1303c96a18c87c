@@ -22,6 +22,30 @@
       "revId": "b60e23b0b49ae5c6480daf9c4b1303c96a18c87c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5e621a3_d6817dd3",
+        "filename": "test/js-perf-test/TurboFan/typedLowering.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-08-20T12:57:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1ab0944_da4a9b87",
+      "range": {
+        "startLine": 13,
+        "startChar": 50,
+        "endLine": 13,
+        "endChar": 58
+      },
+      "revId": "b60e23b0b49ae5c6480daf9c4b1303c96a18c87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
