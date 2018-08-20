@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b94286c8_daaa802c",
+        "filename": "src/compiler/js-heap-copy-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-20T18:57:23Z",
+      "side": 1,
+      "message": "Can\u0027t we address the TODO now? (... and replace the code below with \"ObjectRef(broker(), p.feedback().vector());\").",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "226a422586bafa755f31d390695311b485c3f8d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f2e05756_b45483d8",
         "filename": "src/compiler/js-heap-copy-reducer.cc",
         "patchSetId": 1
