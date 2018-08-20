@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d2976729_dd7c830a",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2167,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-08-20T10:19:40Z",
+      "side": 1,
+      "message": "My bad, the encodings are fine! The section numbers still seem off, though, are you using a different version of the document than the one quoted in the comment? (Should be A8.8.77 and A8.8.214?)\n\nBut perhaps you can just leave out the comment. Not all instructions in the file have it anyway, I\u0027m not sure how useful it is.",
+      "parentUuid": "7bbaefc6_f8660631",
+      "revId": "3b2926e06dc5dfde1d8a25115ae08c9d39110e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c10c1642_18443572",
         "filename": "src/arm/assembler-arm.cc",
         "patchSetId": 5

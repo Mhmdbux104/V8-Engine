@@ -152,6 +152,24 @@
       "revId": "9a52bc66d440e133ea40b927b40edf740a53568f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cd6dbe8_26aafd06",
+        "filename": "test/cctest/test-disasm-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-08-20T10:19:40Z",
+      "side": 1,
+      "message": "A follow-up CL sounds good!",
+      "parentUuid": "320739df_09dd8f31",
+      "revId": "9a52bc66d440e133ea40b927b40edf740a53568f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
