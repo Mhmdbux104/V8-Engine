@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1ab0944_da4a9b87",
+        "filename": "test/js-perf-test/TurboFan/typedLowering.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-20T12:45:16Z",
+      "side": 1,
+      "message": "You can omit this.",
+      "range": {
+        "startLine": 13,
+        "startChar": 50,
+        "endLine": 13,
+        "endChar": 58
+      },
+      "revId": "b60e23b0b49ae5c6480daf9c4b1303c96a18c87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
