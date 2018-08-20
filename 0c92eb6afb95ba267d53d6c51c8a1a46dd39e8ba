@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3139f411_0f7d0620",
+        "filename": "src/snapshot/startup-serializer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-20T13:11:04Z",
+      "side": 1,
+      "message": "Since you\u0027re here, could you please add \u00272) Builtins and bytecode handlers\u0027 prior to \u0027Partial snapshot cache\u0027? See https://cs.chromium.org/chromium/src/v8/src/api.cc?l\u003d871\u0026rcl\u003da3d09098655de3c43eec029fec2a766d63f36caf\n\nThe API is unfortunately quite tricky, requiring interleaved serialization with the builtins serializer at the right moment, and every bit of documentation helps.\n\nFor reference, when did the behavior around repeated strong root iteration change?",
+      "revId": "0c92eb6afb95ba267d53d6c51c8a1a46dd39e8ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
