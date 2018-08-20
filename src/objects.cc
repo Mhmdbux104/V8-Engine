@@ -4834,6 +4834,9 @@ Handle<Map> Map::GeneralizeAllFields(Isolate* isolate, Handle<Map> map) {
   return map;
 }
 
+void Object::DoStuff(Object* a, Object* b) {
+  PrintF("%p, %p\n", reinterpret_cast<void*>(a), reinterpret_cast<void*>(b));
+}
 
 // static
 MaybeHandle<Map> Map::TryUpdate(Isolate* isolate, Handle<Map> old_map) {
