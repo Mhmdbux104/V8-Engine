@@ -16,6 +16,24 @@
       "revId": "0c92eb6afb95ba267d53d6c51c8a1a46dd39e8ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74af459d_f9eb777b",
+        "filename": "src/snapshot/startup-serializer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-20T13:38:20Z",
+      "side": 1,
+      "message": "Done.\n\nLast November: https://chromium-review.googlesource.com/c/v8/v8/+/768731",
+      "parentUuid": "3139f411_0f7d0620",
+      "revId": "0c92eb6afb95ba267d53d6c51c8a1a46dd39e8ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
