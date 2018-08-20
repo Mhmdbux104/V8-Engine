@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e5ff89a_0352212a",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-20T18:12:28Z",
+      "side": 1,
+      "message": "This one could now be RecordVirtualExternalStringDetails(ExternalString::cast(raw_source)) ?",
+      "range": {
+        "startLine": 802,
+        "startChar": 4,
+        "endLine": 802,
+        "endChar": 31
+      },
+      "revId": "f96a8ab3ab7b5a569a38d1c21bc7eb548fac8a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
