@@ -16,6 +16,24 @@
       "revId": "311cae29b6b2bb8b616d4719892a73547800e16c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29304948_ff69f77d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-20T11:09:16Z",
+      "side": 1,
+      "message": "I cannot look at that bug. \n\nYes, the error happens in line 219. I moved the check as late as possible so that it is not executed in most cases. We can also move the check to line 220.",
+      "parentUuid": "db99dd36_2eb8c714",
+      "revId": "311cae29b6b2bb8b616d4719892a73547800e16c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
