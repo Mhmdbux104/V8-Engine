@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca029977_872fc3f1",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3854,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-08-20T18:05:37Z",
+      "side": 1,
+      "message": "Nit: I\u0027d put it where the CloneFixedArray call was before to avoid adding the live range for array_map that has to be kept alive across the ExtractFixedArray below.",
+      "revId": "47f7797b32c5462a9fec245d153842a09ffd677b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
