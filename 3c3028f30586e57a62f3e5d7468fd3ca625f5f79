@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5dee3415_4a119862",
+        "filename": "src/profiler/heap-snapshot-generator-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-20T11:12:49Z",
+      "side": 1,
+      "message": "Does this convert an index of the entry into a flat index in the serialized array?\nThe name of the function is currently confusing.",
+      "range": {
+        "startLine": 76,
+        "startChar": 32,
+        "endLine": 76,
+        "endChar": 43
+      },
+      "revId": "3c3028f30586e57a62f3e5d7468fd3ca625f5f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df5283b6_ba2d4cbc",
+        "filename": "src/profiler/heap-snapshot-generator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-20T11:12:49Z",
+      "side": 1,
+      "message": "Should this be called entry_index? In any case please add a comment describing what we expected from this index (e.g. the table that is used with this index).",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "3c3028f30586e57a62f3e5d7468fd3ca625f5f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
