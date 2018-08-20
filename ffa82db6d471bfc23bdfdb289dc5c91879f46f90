@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7abcb8b4_e9b908c3",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-20T09:36:36Z",
+      "side": 1,
+      "message": "Nit: Whitespace",
+      "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14e90348_04d7c105",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-20T09:36:36Z",
+      "side": 1,
+      "message": "Nit: This documents the used args of the TFBH macro, afaict that\u0027s just \u0027name\u0027.",
+      "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc085814_1bfa717a",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-20T09:36:36Z",
+      "side": 1,
+      "message": "Should this be \u0027V8_EMBEDDED_BYTECODE_HANDLERS?\n\nI\u0027d also suggest moving this macro down to before the BUILTIN_LIST definition, and adding handler builtins there instead of in BUILTIN_LIST_BASE. Maybe we could also refactor to add a new BUILTIN_LIST_INTL definition, and then BUILTIN_LIST would just become BUILTIN_LIST_BASE + BUILTIN_LIST_FROM_DSL + BUILTIN_LIST_INTL + BUILTIN_LIST_HANDLERS.",
+      "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83223109_cd6feb68",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-20T09:36:36Z",
+      "side": 1,
+      "message": "Then we could also remove TFBH from BUILTIN_LIST_BASE.",
+      "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0063e089_2b9b76d8",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-20T09:36:36Z",
+      "side": 1,
+      "message": "Just a suggestion, wdyt about \u0027BCH\u0027 (\u003dbytecode handler) to stick to the current 3-letter convention? Or \u0027TFB\u0027 if we want to keep the generation method in the name.",
+      "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a36668d7_3d2cd43c",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-20T09:36:36Z",
+      "side": 1,
+      "message": "Hmm this means placeholder code objects will survive and end up in the snapshot. I guess that\u0027s okay since all bytecode handlers will soon move over here, right?\n\nPerhaps we could AddBuiltin unconditionally here and just \u0027return BuildPlaceholder(isolate, index)\u0027 in GenerateBytecodeHandler above?\n\nBy the way - somewhat unrelated but I just thought of it - when handlers do move into the builtins list, we can and should remove handler (de)serialization logic to avoid duplicate serialization.",
+      "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2251fdf8_d6b14b26",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-20T09:36:36Z",
+      "side": 1,
+      "message": "Couldn\u0027t we do the below checks for bytecode handlers? We know their calling convention. Please either implement that here or leave a TODO, it might save long debugging sessions later on :)",
+      "revId": "ffa82db6d471bfc23bdfdb289dc5c91879f46f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
