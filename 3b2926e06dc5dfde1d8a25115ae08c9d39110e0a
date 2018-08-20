@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "e561c03e_8e6b2880",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2167,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-08-20T17:05:10Z",
+      "side": 1,
+      "message": "I think I have a different version of the document where the rest of the instruction encodings in this file match, but this one doesn\u0027t. Agreed that document version is not really useful, removed comment.",
+      "parentUuid": "d2976729_dd7c830a",
+      "revId": "3b2926e06dc5dfde1d8a25115ae08c9d39110e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c10c1642_18443572",
         "filename": "src/arm/assembler-arm.cc",
         "patchSetId": 5
