@@ -1019,6 +1019,17 @@ CellRef ModuleRef::GetCell(int cell_index) {
                                   broker()->isolate()));
 }
 
+void JSHeapBroker::Prepare(Handle<Object> object) {
+  if (object->IsJSFunction()) {
+    Handle<JSFunction> function = Handle<JSFunction>::cast(object);
+    if (function->has_prototype_slot() &&
+        (function->IsConstructor() ||
+         IsResumableFunction(function->shared()->kind()))) {
+      JSFunction::EnsureHasInitialMap(function);
+    }
+  }
+}
+
 ObjectRef::ObjectRef(JSHeapBroker* broker, Handle<Object> object) {
   switch (broker->mode()) {
     case JSHeapBroker::kSerialized:
@@ -1026,9 +1037,11 @@ ObjectRef::ObjectRef(JSHeapBroker* broker, Handle<Object> object) {
                                       : broker->GetOrCreateData(object);
       break;
     case JSHeapBroker::kSerializing:
+      broker->Prepare(object);
       data_ = broker->GetOrCreateData(object);
       break;
     case JSHeapBroker::kDisabled:
+      broker->Prepare(object);
       data_ = broker->GetData(object);
       if (data_ == nullptr) {
         AllowHandleDereference handle_dereference;
