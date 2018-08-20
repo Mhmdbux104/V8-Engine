@@ -74,7 +74,7 @@ class JSObjectData : public HeapObjectData {
 class JSFunctionData : public JSObjectData {
  public:
   ObjectData* const global_proxy;
-  ObjectData* const initial_map;  // Can be nullptr.
+  ObjectData* initial_map;  // Can be nullptr.
   ObjectData* const shared;
 
   JSFunctionData(JSHeapBroker* broker_, Handle<JSFunction> object_,
@@ -298,13 +298,15 @@ JSFunctionData::JSFunctionData(JSHeapBroker* broker_,
                                Handle<JSFunction> object_, HeapObjectType type_)
     : JSObjectData(broker_, object_, type_),
       global_proxy(GET_OR_CREATE(global_proxy)),
-      initial_map(object_->has_prototype_slot() && object_->has_initial_map()
-                      ? GET_OR_CREATE(initial_map)
-                      : nullptr),
       shared(GET_OR_CREATE(shared)) {
-  if (initial_map != nullptr &&
-      initial_map->AsMap()->instance_type == JS_ARRAY_TYPE) {
-    initial_map->AsMap()->SerializeElementsKindGeneralizations();
+  if (object_->has_prototype_slot() &&
+      (object_->IsConstructor() ||
+       IsResumableFunction(object_->shared()->kind()))) {
+    JSFunction::EnsureHasInitialMap(object_);
+    initial_map = GET_OR_CREATE(initial_map);
+    if (initial_map->AsMap()->instance_type == JS_ARRAY_TYPE) {
+      initial_map->AsMap()->SerializeElementsKindGeneralizations();
+    }
   }
 }
 
