@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db99dd36_2eb8c714",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-20T11:02:30Z",
+      "side": 1,
+      "message": "Is it possible an error can also occur in the first read (line 219)? I was looking at https://bugs.chromium.org/p/chromium/issues/detail?id\u003d874374 and it seemed possible there.",
+      "revId": "311cae29b6b2bb8b616d4719892a73547800e16c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
