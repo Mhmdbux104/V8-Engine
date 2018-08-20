@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0728fc3_281ef190",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14928,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-20T13:32:16Z",
+      "side": 1,
+      "message": "Bundling all output-related comments here. It currently looks like this:\n\n  kind \u003d BUILTIN (off_heap_trampoline)\n  name \u003d RecordWrite\n  compiler \u003d turbofan\n  address \u003d 0x12c50848bbe1\n  Trampoline (size \u003d 13)\n  0x12c50848bc20     0  49ba2066df8e9c7f0000 REX.W movq r10,0x7f9c8edf6620  (RecordWrite)\n  0x12c50848bc2a     a  41ffe2         jmp r10\n\n  Body (size \u003d 1480)\n  Instructions (size \u003d 1472)\n  0x7f9c8edf6620     0  55             push rbp\n  0x7f9c8edf6621     1  4889e5         REX.W movq rbp,rsp      ;; off heap target\n  [...]\n  0x7f9c8edf6bdd   5bd  0f1f00         nop\n\n\n  Safepoints (size \u003d 8)\n\n  RelocInfo (size \u003d 2)\n  0x12c50848bc22  off heap target\n\n- IMO we can remove \u0027(off_heap_trampoline)\u0027. All builtins should soon be embedded, and we explicitly print the trampoline separately anyways with your change.\n- I\u0027d either either remove the newline between the trampoline and code, or add one before trampoline as well.\n- The RelocInfo (printed at the very bottom) belongs to the trampoline and we may want to print it alongside it. But I\u0027d also be okay with keeping the order as-is.\n- For some reason we still attribute the off-heap target RelocInfo incorrectly to the off-heap code, not the trampoline. We should fix that :)\n- And we could also clean up the Body/Instructions size mess (it\u0027s confusing that \u0027Body\u0027 show InstructionSize() and \u0027Instructions\u0027 show that minus metadata). IMO we could just remove the Body line completely.",
+      "revId": "c722dc4ed49c597494029a7b51ea31b096667aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d83797d_6b8116bd",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14932,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-20T13:32:16Z",
+      "side": 1,
+      "message": "Nit: I don\u0027t think we want this. By now, all builtins are embedded. And we explicitly show the trampoline and off-heap code below.",
+      "revId": "c722dc4ed49c597494029a7b51ea31b096667aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8f00c24_4d73fa56",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14956,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-20T13:32:16Z",
+      "side": 1,
+      "message": "This handle creation won\u0027t work without the HandleScope.",
+      "revId": "c722dc4ed49c597494029a7b51ea31b096667aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
