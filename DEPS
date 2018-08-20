@@ -378,6 +378,15 @@ hooks = [
     ],
   },
   {
+    'name': 'qemu',
+    'condition': 'checkout_fuchsia',
+    'pattern': '.',
+    'action': [ 'cipd', 'install', 'fuchsia/qemu/linux-amd64',
+                '9cc486c5b18a0be515c39a280ca9a309c54cf994',
+                '-root', 'v8/third_party/qemu',
+                '-log-level', 'warning' ],
+  },
+  {
     'name': 'mips_toolchain',
     'pattern': '.',
     'condition': 'download_mips_toolchain',
