@@ -111,6 +111,30 @@
     },
     {
       "key": {
+        "uuid": "64cb3ba3_8bd8b92c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2481,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-21T15:45:58Z",
+      "side": 1,
+      "message": "Great idea! I will implement it.",
+      "parentUuid": "d0f16f62_3071a840",
+      "range": {
+        "startLine": 2465,
+        "startChar": 4,
+        "endLine": 2481,
+        "endChar": 5
+      },
+      "revId": "6e7fbfbcd7f6b19e066eb577713d02c9246cae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "444ba6cb_70911f14",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 12
@@ -122,6 +146,24 @@
       "writtenOn": "2018-08-21T14:38:21Z",
       "side": 1,
       "message": "I\u0027m not sure on the value of having this as a bytecode given it both the interpreter and optimized code both effectively just call a builtin. Could we make this an intrinsic for now, and move it to be a bytecode if we add support for collecting / using type feedback?",
+      "revId": "6e7fbfbcd7f6b19e066eb577713d02c9246cae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d6925a2_5167fcd7",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2388,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-21T15:45:58Z",
+      "side": 1,
+      "message": "I do plan to work on adding an IC for the bytecode right after this, so I\u0027d prefer to avoid going to the intrinsic.",
+      "parentUuid": "444ba6cb_70911f14",
       "revId": "6e7fbfbcd7f6b19e066eb577713d02c9246cae9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
