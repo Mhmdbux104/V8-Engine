@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c3b5f0a_07df62d4",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-21T10:30:03Z",
+      "side": 1,
+      "message": "const MaybeObjectHandle\u0026",
+      "range": {
+        "startLine": 90,
+        "startChar": 31,
+        "endLine": 90,
+        "endChar": 48
+      },
+      "revId": "88643ae3da4ed94b4c987e8e27b9d5d7d89c1c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fed7def5_3d3777e9",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-21T10:30:03Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "88643ae3da4ed94b4c987e8e27b9d5d7d89c1c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "647cc289_193d29cb",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-21T10:30:03Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "88643ae3da4ed94b4c987e8e27b9d5d7d89c1c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9021441b_85968ab2",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-21T10:30:03Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "88643ae3da4ed94b4c987e8e27b9d5d7d89c1c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b8d4e35_5dcdff5b",
+        "filename": "src/ic/handler-configuration.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-21T10:30:03Z",
+      "side": 1,
+      "message": "I\u0027d suggest to define it as \"const MaybeObjectHandle\u0026\" here and in all other places where it is passed by value (also outside this CL).",
+      "range": {
+        "startLine": 152,
+        "startChar": 38,
+        "endLine": 152,
+        "endChar": 55
+      },
+      "revId": "88643ae3da4ed94b4c987e8e27b9d5d7d89c1c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
