@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2c882346_5b703006",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-21T11:49:50Z",
+      "side": 1,
+      "message": "Why not? We define other utility builtin lists here as well, like\n\n BUILTIN_PROMISE_REJECTION_PREDICTION_LIST\n BUILTIN_EXCEPTION_CAUGHT_PREDICTION_LIST\n\nI see these lists as a kind of Builtin decoration, so this spot seems appropriate. But no strong opinion, I can move to globals.h if you insist :)",
+      "parentUuid": "91e445a6_eb6b1974",
+      "range": {
+        "startLine": 1440,
+        "startChar": 8,
+        "endLine": 1440,
+        "endChar": 30
+      },
+      "revId": "9b459b2039f753a66123d6441ba0c5c6bd57481a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6664c34_5e9648ee",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 2
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "correction: Maybe not use \"the same\" function (because the other one uses a {CodeDesc} instead), but somehow have them called similarly and be side-by-side as a member on {RelocInfo}. I am totally fine with having two functions of course.",
       "parentUuid": "f6664c34_5e9648ee",
+      "range": {
+        "startLine": 376,
+        "startChar": 5,
+        "endLine": 376,
+        "endChar": 20
+      },
+      "revId": "9b459b2039f753a66123d6441ba0c5c6bd57481a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1576d2e_735673e7",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-21T11:49:50Z",
+      "side": 1,
+      "message": "Yeah I saw that but didn\u0027t go for it since the implementation is so trivial and RequiresRelocation does some weird things (debug-only, and it unconditionally adds a few reloc info kinds besides kApplyMask).\n\nBut I agree that consistency would be good here, I\u0027ll add a new method to RelocInfo.",
+      "parentUuid": "2f37084c_63407cc2",
       "range": {
         "startLine": 376,
         "startChar": 5,
