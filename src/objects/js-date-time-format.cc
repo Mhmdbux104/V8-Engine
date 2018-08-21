@@ -58,7 +58,7 @@ static const PatternItem kPatternItems[] = {
       {"h", "numeric"}}},
     {"minute", {{"mm", "2-digit"}, {"m", "numeric"}}},
     {"second", {{"ss", "2-digit"}, {"s", "numeric"}}},
-    {"timeZoneName", {{"zzzzz", "long"}, {"z", "short"}}},
+    {"timeZoneName", {{"zzzz", "long"}, {"z", "short"}}},
     {nullptr, {}}};
 
 void SetPropertyFromPattern(Isolate* isolate, const std::string& pattern,
@@ -234,6 +234,54 @@ MaybeHandle<JSObject> JSDateTimeFormat::ResolvedOptions(
               .FromJust());
   }
   return options;
+}
+
+Maybe<std::string> JSDateTimeFormat::OptionsToPattern(
+    Isolate* isolate, Handle<JSReceiver> options) {
+  std::string result;
+
+  bool hour12;
+  Maybe<bool> maybe_get_hour12 = Intl::GetBoolOption(
+      isolate, options, "hour12", "Intl.DateTimeFormat", &hour12);
+  MAYBE_RETURN(maybe_get_hour12, Nothing<std::string>());
+  for (const PatternItem* item = kPatternItems;
+       item != nullptr && item->property != nullptr; ++item) {
+    std::vector<const char*> allowed_values;
+    std::map<const std::string, const std::string> map;
+    if (strcmp("hour", item->property) == 0) {
+      const char* two_digit_value;
+      const char* numeric_value;
+      if (maybe_get_hour12.FromJust()) {
+        if (hour12) {
+          two_digit_value = "hh";
+          numeric_value = "h";
+        } else {
+          two_digit_value = "HH";
+          numeric_value = "H";
+        }
+      } else {
+        two_digit_value = "jj";
+        numeric_value = "j";
+      }
+      map.insert(std::make_pair("2-digit", two_digit_value));
+      map.insert(std::make_pair("numeric", numeric_value));
+    } else {
+      for (const PatternMap* pair = item->pairs;
+           pair != nullptr && pair->pattern != nullptr; ++pair) {
+        allowed_values.push_back(pair->value);
+        map.insert(std::make_pair(pair->value, pair->pattern));
+      }
+    }
+    std::unique_ptr<char[]> input;
+    Maybe<bool> maybe_get_option =
+        Intl::GetStringOption(isolate, options, item->property, allowed_values,
+                              "Intl.DateTimeFormat", &input);
+    MAYBE_RETURN(maybe_get_option, Nothing<std::string>());
+    if (maybe_get_option.FromJust()) {
+      result += map.find(input.get())->second;
+    }
+  }
+  return Just(result);
 }
 
 }  // namespace internal
