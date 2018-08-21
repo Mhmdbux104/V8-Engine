@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91e445a6_eb6b1974",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-21T11:43:32Z",
+      "side": 1,
+      "message": "nit: It feels like this somehow doesn\u0027t belong into the builtins directory. I would vote to move this to \"globals.h\" instead and maybe call it FOREACH_WASM_RUNTIME_STUB instead. WDYT?",
+      "range": {
+        "startLine": 1440,
+        "startChar": 8,
+        "endLine": 1440,
+        "endChar": 30
+      },
+      "revId": "9b459b2039f753a66123d6441ba0c5c6bd57481a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6664c34_5e9648ee",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-21T11:43:32Z",
+      "side": 1,
+      "message": "nit: There already is a {RelocInfo::RequiresRelocation}, could that one be used instead?",
+      "range": {
+        "startLine": 376,
+        "startChar": 5,
+        "endLine": 376,
+        "endChar": 20
+      },
+      "revId": "9b459b2039f753a66123d6441ba0c5c6bd57481a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
