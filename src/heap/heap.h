@@ -2548,6 +2548,20 @@ class HeapObjectAllocationTracker {
   virtual ~HeapObjectAllocationTracker() = default;
 };
 
+// Sets an embedder stack state that should be used for notifying the embedder
+// when entering the final atomic pause.
+class V8_EXPORT_PRIVATE EmbedderStackStateScope {
+ public:
+  explicit EmbedderStackStateScope(
+      LocalEmbedderHeapTracer* local_tracer,
+      EmbedderHeapTracer::EmbedderStackState stack_state);
+  ~EmbedderStackStateScope();
+
+ private:
+  LocalEmbedderHeapTracer* const local_tracer_;
+  const EmbedderHeapTracer::EmbedderStackState old_stack_state_;
+};
+
 }  // namespace internal
 }  // namespace v8
 

@@ -33,16 +33,22 @@ void LocalEmbedderHeapTracer::AbortTracing() {
 
 void LocalEmbedderHeapTracer::EnterFinalPause() {
   if (!InUse()) return;
-
+#if __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated"
+#endif
   remote_tracer_->EnterFinalPause();
+#if __clang__
+#pragma clang diagnostic pop
+#endif
+  remote_tracer_->EnterFinalPause(embedder_stack_state_);
 }
 
-bool LocalEmbedderHeapTracer::Trace(
-    double deadline, EmbedderHeapTracer::AdvanceTracingActions actions) {
-  if (!InUse()) return false;
+bool LocalEmbedderHeapTracer::Trace(double deadline) {
+  if (!InUse()) return true;
 
   DCHECK_EQ(0, NumberOfCachedWrappersToTrace());
-  return remote_tracer_->AdvanceTracing(deadline, actions);
+  return remote_tracer_->AdvanceTracing(deadline);
 }
 
 bool LocalEmbedderHeapTracer::IsRemoteTracingDone() {
