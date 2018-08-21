@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd5e3771_404c1c87",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-21T18:07:12Z",
+      "side": 1,
+      "message": "The issue for the Blink revert is in the new code we use \"date\" (not \"Date\") here",
+      "range": {
+        "startLine": 695,
+        "startChar": 68,
+        "endLine": 695,
+        "endChar": 72
+      },
+      "revId": "cabcfb3a5dde4b9eb34f5f2c105e680f3e26d3f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
