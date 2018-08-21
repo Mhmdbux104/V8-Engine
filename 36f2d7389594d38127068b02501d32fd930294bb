@@ -87,6 +87,24 @@
       "revId": "36f2d7389594d38127068b02501d32fd930294bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c708e76_c9e46eb9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2457,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-21T12:24:34Z",
+      "side": 1,
+      "message": "Not super keen on that either, I think part of the issue is that BuildCreateArrayLiteral doesn\u0027t help much here since we still need to know about ShouldOptimizeAsOneShot outside it. How about getting rid of BuildCreateArrayLiteral and instead:\n\nsize_t entry;\nif (is_empty \u0026\u0026 ShouldOptimizeAsOneShot()) {\n  entry \u003d builder()-\u003eEmptyArrayBoilerplateDescriptionConstantPoolEntry();\n} else if (!is_empty) {\n  entry \u003d builder()-\u003eAllocateDeferredConstantPoolEntry();\n  array_literals_.push_back(std::make_pair(expr, entry));\n}\n\nuint8_t flags \u003d CreateArrayLiteralFlags::Encode(\n      expr-\u003eIsFastCloningSupported(), expr-\u003eComputeFlags());\nif (ShouldOptimizeAsOneShot()) {\n  ...\n  .CallRuntime(Runtime::kCreateArrayLiteralWithoutAllocationSite, args);\n} else if (is_empty) {\n  int literal_index \u003d feedback_index(feedback_spec()-\u003eAddLiteralSlot());\n  DCHECK(expr-\u003eIsFastCloningSupported());\n  builder()-\u003eCreateEmptyArrayLiteral(literal_index);\n} else {\n  int literal_index \u003d feedback_index(feedback_spec()-\u003eAddLiteralSlot());\n  builder()-\u003eCreateArrayLiteral(entry, literal_index, flags);\n}",
+      "parentUuid": "06637a5e_2a99885e",
+      "revId": "36f2d7389594d38127068b02501d32fd930294bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
