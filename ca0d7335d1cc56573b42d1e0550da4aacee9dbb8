@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b319fe0d_2c05694b",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-21T14:42:55Z",
+      "side": 1,
+      "message": "Let\u0027s also add bounds checks throughout, e.g. here, in iterator constructors, and whenever the position / chunk is mutated.",
+      "revId": "ca0d7335d1cc56573b42d1e0550da4aacee9dbb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
