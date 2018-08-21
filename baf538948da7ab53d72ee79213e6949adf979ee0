@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59f474e2_df0e64fa",
+        "filename": "include/v8.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 7251,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-21T13:41:50Z",
+      "side": 1,
+      "message": "Context: Blink needs some call to initiate testing where it can also specify whether we have a precise or conservative stack.\n\nNow, for testing we figured it\u0027s best to let the embedder decide, e.g., Blink can spawn a task and just do a testing GC from there indicating that the stack is empty.\n\nI put it into EmbedderHeapTracer since it relates to the tracing used in here.",
+      "range": {
+        "startLine": 7251,
+        "startChar": 7,
+        "endLine": 7251,
+        "endChar": 34
+      },
+      "revId": "baf538948da7ab53d72ee79213e6949adf979ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
