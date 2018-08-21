@@ -21,7 +21,8 @@ class Disassembler : public AllStatic {
   // the code object is used for name resolution and may be null.
   // TODO(titzer): accept a {WasmCodeManager*} if {isolate} is null
   static int Decode(Isolate* isolate, std::ostream* os, byte* begin, byte* end,
-                    CodeReference code = {}, Address current_pc = kNullAddress);
+                    CodeReference code = {}, Address current_pc = kNullAddress,
+                    bool decode_off_heap = false);
 };
 
 }  // namespace internal
