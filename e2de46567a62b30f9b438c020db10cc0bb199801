@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ab9533d_c9eb86ab",
+        "filename": "test/cctest/test-log.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-21T13:15:55Z",
+      "side": 0,
+      "message": "I\u0027m puzzled as to why the test doesn\u0027t fail since these two lines are clearly handled in log-eq-of-logging-and-traversal.js",
+      "revId": "e2de46567a62b30f9b438c020db10cc0bb199801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
