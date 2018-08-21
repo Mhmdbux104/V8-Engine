@@ -16,6 +16,24 @@
       "revId": "8bfc80af56544b3471614bd7ecc90e8edf0cc5ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ac31141_918196ef",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-08-21T14:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a5bbbb0_34e345fa",
+      "revId": "8bfc80af56544b3471614bd7ecc90e8edf0cc5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
