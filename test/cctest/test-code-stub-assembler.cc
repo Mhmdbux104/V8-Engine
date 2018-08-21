@@ -3467,8 +3467,10 @@ TEST(TestCallBuiltinInlineTrampoline) {
 
   Node* index = m.SmiConstant(2);
 
-  m.Return(m.CallStub(Builtins::CallableFor(isolate, Builtins::kStringRepeat),
-                      context, str, index));
+  auto c = Builtins::CallableFor(isolate, Builtins::kStringRepeat);
+  c.code()->Print();
+
+  m.Return(m.CallStub(c, context, str, index));
   AssemblerOptions options = AssemblerOptions::Default(isolate);
   options.inline_offheap_trampolines = true;
   options.use_pc_relative_calls_and_jumps = false;
