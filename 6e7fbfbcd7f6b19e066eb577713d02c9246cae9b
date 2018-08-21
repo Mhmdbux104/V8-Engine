@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f546e22_a23d4a25",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2445,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-21T14:38:21Z",
+      "side": 1,
+      "message": "We allocate a literal_index here but don\u0027t use it for the CreateArrayFromIterable.",
+      "range": {
+        "startLine": 2445,
+        "startChar": 22,
+        "endLine": 2445,
+        "endChar": 72
+      },
+      "revId": "6e7fbfbcd7f6b19e066eb577713d02c9246cae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca8c12ce_b73ed802",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2446,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-21T14:38:21Z",
+      "side": 1,
+      "message": "Note: For the suggestion below I am suggesting changing this from ArrayLiteral::is_empty() to ZoneList\u003cExpressions\u003e::is_empty. I think this is now the same thing as the boilerplate_description will never have been created when we are generating the bytecode, so if we go with this we can remove the ArrayLiteral::is_empty() function entirely.",
+      "range": {
+        "startLine": 2446,
+        "startChar": 2,
+        "endLine": 2446,
+        "endChar": 25
+      },
+      "revId": "6e7fbfbcd7f6b19e066eb577713d02c9246cae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32eca21a_f36347be",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2457,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-21T14:38:21Z",
+      "side": 1,
+      "message": "nit - just inline expr-\u003efirst_spread_index() here",
+      "range": {
+        "startLine": 2457,
+        "startChar": 5,
+        "endLine": 2457,
+        "endChar": 24
+      },
+      "revId": "6e7fbfbcd7f6b19e066eb577713d02c9246cae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3402d500_80215a7d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2462,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-21T14:38:21Z",
+      "side": 1,
+      "message": "fullstop at end of comment",
+      "revId": "6e7fbfbcd7f6b19e066eb577713d02c9246cae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0f16f62_3071a840",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2481,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-21T14:38:21Z",
+      "side": 1,
+      "message": "The array literal logic is getting a bit hairy here. I\u0027m wondering if we can avoid adding the BuildArrayLiteralElementsFrom function and instead replace BuildArrayLiteralElementsInsertion with a single BuildCreateArrayLiteral function that can be called from both here and in VisitCallSuper (as an added benefit, we would could get this spread optimization for super calls too).\n\nI\u0027m thinking something like:\n  void BuildCreateArrayLiteral(ZonePtrList\u003cExpression\u003e* values, bool can_use_boilerplate, bool use_fast_shallow_clone, int runtime_flags) {\n    Register index \u003d register_allocator()-\u003eNewRegister();\n    ZonePtrList\u003cExpression\u003e::iterator current_value \u003d ...;\n    if (current_value-\u003eIsSpread()) {\n       ...\n       .. Set index reg to next index after spread ...\n    } else if (can_use_boilerplate \u0026\u0026 !args.is_empty()) {\n       uint8_t flags \u003d CreateArrayLiteralFlags::Encode(\n       use_fast_shallow_clone, runtime_flags);\n       size_t entry \u003d builder()-\u003eAllocateDeferredConstantPoolEntry();\n       builder()-\u003eCreateArrayLiteral(entry, literal_index, flags);\n       array_literals_.push_back(std::make_pair(expr, entry));\n       \n       ... Deal with pushing non-const values up until first spread, updating current_value ...\n       ... Set index reg to first spread,  ...\n    } else {\n      builder()-\u003eCreateEmptyArrayLiteral(literal_index);\n    }\n\n    ... Deal with inserting all elements from current_value to values-\u003eend().\n  }\n\nThis would then be called from VisitArrayLiteral with can_use_boilerplate \u003d\u003d true, and from VisitCallSuper with can_use_boilerplate \u003d\u003d false.\n\nWDYT?",
+      "range": {
+        "startLine": 2465,
+        "startChar": 4,
+        "endLine": 2481,
+        "endChar": 5
+      },
+      "revId": "6e7fbfbcd7f6b19e066eb577713d02c9246cae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "444ba6cb_70911f14",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2388,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-21T14:38:21Z",
+      "side": 1,
+      "message": "I\u0027m not sure on the value of having this as a bytecode given it both the interpreter and optimized code both effectively just call a builtin. Could we make this an intrinsic for now, and move it to be a bytecode if we add support for collecting / using type feedback?",
+      "revId": "6e7fbfbcd7f6b19e066eb577713d02c9246cae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a09fa34_f39df4e5",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ArrayLiterals.golden",
+        "patchSetId": 12
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-21T14:38:21Z",
+      "side": 1,
+      "message": "Can we avoid this extra increment in the case that we have finished appending to the array?",
+      "range": {
+        "startLine": 209,
+        "startChar": 16,
+        "endLine": 211,
+        "endChar": 30
+      },
+      "revId": "6e7fbfbcd7f6b19e066eb577713d02c9246cae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
