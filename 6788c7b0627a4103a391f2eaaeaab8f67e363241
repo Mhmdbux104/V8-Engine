@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f54a01f1_55d9d71f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2382,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-21T14:39:24Z",
+      "side": 1,
+      "message": "Now you\u0027re always allocating a feedback slot, which is undesirable. (You can see in many of the bytecode expectation changes that the number of slots has increased.) We shouldn\u0027t need more slots than before.",
+      "revId": "6788c7b0627a4103a391f2eaaeaab8f67e363241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
