@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f14ade0_65adfcce",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-21T14:52:00Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this flag, we could just check InstructionStream::PcIsOffHeap instead.",
+      "revId": "b2af27af1a38e8a647e1519f9c7a340643563532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9f90c8b_f87838cb",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 14953,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-21T14:52:00Z",
+      "side": 1,
+      "message": "Is the extra block needed?",
+      "revId": "b2af27af1a38e8a647e1519f9c7a340643563532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ec30e58_e4b5672f",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3471,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-21T14:52:00Z",
+      "side": 1,
+      "message": "Leftover?",
+      "revId": "b2af27af1a38e8a647e1519f9c7a340643563532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
