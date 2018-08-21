@@ -196,6 +196,24 @@
     },
     {
       "key": {
+        "uuid": "bdab15fb_402193eb",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-21T06:55:06Z",
+      "side": 1,
+      "message": "Yeah +1. It\u0027d be nice to have builtin/runtime/macro calls  distinguishable at the callsite, perhaps even with language support (not just a naming convention).",
+      "parentUuid": "ce7c8514_1b904ada",
+      "revId": "b88ceb5148238309dc8874d1cbc1cb5d15cbe581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2644c4c5_3dfdc36a",
         "filename": "src/builtins/base.tq",
         "patchSetId": 5
