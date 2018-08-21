@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93ee566c_c12f091c",
+        "filename": "src/wasm/wasm-tier.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-21T14:30:51Z",
+      "side": 1,
+      "message": "suggestion: Can this be made an enum class instead? If it is too much of a hassle, then feel free to ignore this comment.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 4
+      },
+      "revId": "e833a09c776ae27c5f6aec17a5f15d5fda814dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61d15d89_b6746d08",
+        "filename": "src/wasm/wasm-tier.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-21T14:30:51Z",
+      "side": 1,
+      "message": "nit: s/provided/provide/",
+      "range": {
+        "startLine": 14,
+        "startChar": 45,
+        "endLine": 14,
+        "endChar": 53
+      },
+      "revId": "e833a09c776ae27c5f6aec17a5f15d5fda814dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
