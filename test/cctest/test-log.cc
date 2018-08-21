@@ -822,6 +822,7 @@ TEST(LogAll) {
 
     logger.StopLogging();
 
+    logger.PrintLog();
     // We should find at least one code-creation even for testAddFn();
     CHECK(logger.FindLine("api,v8::Context::New"));
     CHECK(logger.FindLine("timer-event-start", "V8.CompileCode"));
@@ -830,7 +831,17 @@ TEST(LogAll) {
     CHECK(logger.FindLine("api,v8::Script::Run"));
     CHECK(logger.FindLine("code-creation,LazyCompile,", "testAddFn"));
     if (i::FLAG_opt && !i::FLAG_always_opt) {
-      CHECK(logger.FindLine("code-deopt,", "soft"));
+      if (i::FLAG_enable_one_shot_optimization) {
+        // with one-shot call opt, CallNoFeedback is generated for top-level
+        // testAddFn. The compiler doest not do any optimizations for
+        // CallNofeedback, hence it will cause eager deopt
+        CHECK(logger.FindLine("code-deopt,", "eager"));
+      } else {
+        // without one-shot opt, CallUndefiedReciver is genereated for
+        // top-level. In this case the compiler introduces a soft-deopt node for
+        // the top-level testAddFn
+        CHECK(logger.FindLine("code-deopt,", "soft"));
+      }
       CHECK(logger.FindLine("timer-event-start", "V8.DeoptimizeCode"));
       CHECK(logger.FindLine("timer-event-end", "V8.DeoptimizeCode"));
     }
