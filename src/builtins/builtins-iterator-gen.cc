@@ -202,11 +202,11 @@ TNode<JSArray> IteratorBuiltinsAssembler::IterableToList(
   TVARIABLE(JSArray, created_list);
 
   // This is a fast-path for ignoring the iterator.
-  // TODO(petermarshall): Port IterableToListCanBeElided to CSA.
-  Node* elided =
-      CallRuntime(Runtime::kIterableToListCanBeElided, context, iterable);
-  CSA_ASSERT(this, IsBoolean(elided));
-  Branch(IsTrue(elided), &fast_path, &slow_path);
+  TNode<Context> native_context = LoadNativeContext(context);
+  TVARIABLE(
+      BoolT, elided,
+      IsFastJSArrayWithNoCustomIteration(iterable, context, native_context));
+  Branch(elided.value(), &fast_path, &slow_path);
 
   BIND(&fast_path);
   {
