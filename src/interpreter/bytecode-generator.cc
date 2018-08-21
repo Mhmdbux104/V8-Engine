@@ -2393,41 +2393,49 @@ void BytecodeGenerator::BuildArrayLiteralElementsInsertion(
     builder()->StoreKeyedProperty(
         array, index, feedback_index(keyed_store_slot), language_mode());
   }
+  // Handle the first spread element and everything that follows.
   if (iter != elements->end()) {
     builder()->LoadLiteral(array_index).StoreAccumulatorInRegister(index);
-
-    // Handle the first spread element and everything that follows.
-    FeedbackSlot element_slot = feedback_spec()->AddStoreInArrayLiteralICSlot();
-    FeedbackSlot index_slot = feedback_spec()->AddBinaryOpICSlot();
-    // TODO(neis): Only create length_slot when there are holes.
-    FeedbackSlot length_slot =
-        feedback_spec()->AddStoreICSlot(LanguageMode::kStrict);
-    for (; iter != elements->end(); ++iter) {
-      Expression* subexpr = *iter;
-      if (subexpr->IsSpread()) {
-        BuildArrayLiteralSpread(subexpr->AsSpread(), array, index, index_slot,
-                                element_slot);
-      } else if (!subexpr->IsTheHoleLiteral()) {
-        // literal[index++] = subexpr
-        VisitForAccumulatorValue(subexpr);
-        builder()
-            ->StoreInArrayLiteral(array, index, feedback_index(element_slot))
-            .LoadAccumulatorWithRegister(index)
-            .UnaryOperation(Token::INC, feedback_index(index_slot))
-            .StoreAccumulatorInRegister(index);
-      } else {
-        // literal.length = ++index
-        auto length = ast_string_constants()->length_string();
-        builder()
-            ->LoadAccumulatorWithRegister(index)
-            .UnaryOperation(Token::INC, feedback_index(index_slot))
-            .StoreAccumulatorInRegister(index)
-            .StoreNamedProperty(array, length, feedback_index(length_slot),
-                                LanguageMode::kStrict);
-      }
-    }
+    // Populate {array} with elements between {iter} and {elements->end()},
+    // starting from {index}.
+    BuildArrayLiteralElementsFrom(array, index, iter, elements->end());
   }
   builder()->LoadAccumulatorWithRegister(array);
+}
+
+// Fill <array> from <index> with <iter>.
+void BytecodeGenerator::BuildArrayLiteralElementsFrom(
+    Register array, Register index, ZonePtrList<Expression>::iterator iter,
+    ZonePtrList<Expression>::iterator end) {
+  FeedbackSlot element_slot = feedback_spec()->AddStoreInArrayLiteralICSlot();
+  FeedbackSlot index_slot = feedback_spec()->AddBinaryOpICSlot();
+  // TODO(neis): Only create length_slot when there are holes.
+  FeedbackSlot length_slot =
+      feedback_spec()->AddStoreICSlot(LanguageMode::kStrict);
+  for (; iter != end; ++iter) {
+    Expression* subexpr = *iter;
+    if (subexpr->IsSpread()) {
+      BuildArrayLiteralSpread(subexpr->AsSpread(), array, index, index_slot,
+                              element_slot);
+    } else if (!subexpr->IsTheHoleLiteral()) {
+      // literal[index++] = subexpr
+      VisitForAccumulatorValue(subexpr);
+      builder()
+          ->StoreInArrayLiteral(array, index, feedback_index(element_slot))
+          .LoadAccumulatorWithRegister(index)
+          .UnaryOperation(Token::INC, feedback_index(index_slot))
+          .StoreAccumulatorInRegister(index);
+    } else {
+      // literal.length = ++index
+      auto length = ast_string_constants()->length_string();
+      builder()
+          ->LoadAccumulatorWithRegister(index)
+          .UnaryOperation(Token::INC, feedback_index(index_slot))
+          .StoreAccumulatorInRegister(index)
+          .StoreNamedProperty(array, length, feedback_index(length_slot),
+                              LanguageMode::kStrict);
+    }
+  }
 }
 
 void BytecodeGenerator::VisitArrayLiteral(ArrayLiteral* expr) {
@@ -2442,17 +2450,52 @@ void BytecodeGenerator::VisitArrayLiteral(ArrayLiteral* expr) {
     return;
   }
 
-  uint8_t flags = CreateArrayLiteralFlags::Encode(
-      expr->IsFastCloningSupported(), expr->ComputeFlags());
-  size_t entry = builder()->AllocateDeferredConstantPoolEntry();
-  builder()->CreateArrayLiteral(entry, literal_index, flags);
-  array_literals_.push_back(std::make_pair(expr, entry));
+  int first_spread_index = expr->first_spread_index();
 
-  Register literal = register_allocator()->NewRegister();
-  builder()->StoreAccumulatorInRegister(literal);
-  // Insert all elements except the constant ones, since they are already there.
-  BuildArrayLiteralElementsInsertion(literal, expr->first_spread_index(),
-                                     expr->values(), true);
+  // If the first literal is a spread, use CreateArrayFromIterable to copy
+  // that spread. CreateArrayFromIterable calls to IterableToList, whose
+  // fast path will ignore the iterator.
+  if (first_spread_index == 0) {
+    ZonePtrList<Expression>::iterator end = expr->values()->end();
+    ZonePtrList<Expression>::iterator iter = expr->values()->begin();
+    Expression* spread = *iter;
+    DCHECK(spread->IsSpread());
+
+    VisitForAccumulatorValue(spread);
+    // copy the spread
+    builder()->CreateArrayFromIterable();
+
+    // handle the rest
+    iter++;
+    if (iter != end) {
+      Register array = register_allocator()->NewRegister();
+      builder()->StoreAccumulatorInRegister(array);
+
+      auto length = ast_string_constants()->length_string();
+      FeedbackSlot length_load_slot = feedback_spec()->AddLoadICSlot();
+      Register index = register_allocator()->NewRegister();
+
+      builder()
+          ->LoadNamedProperty(array, length, feedback_index(length_load_slot))
+          .StoreAccumulatorInRegister(index);
+
+      BuildArrayLiteralElementsFrom(array, index, iter, end);
+      builder()->LoadAccumulatorWithRegister(array);
+    }
+  } else {
+    uint8_t flags = CreateArrayLiteralFlags::Encode(
+        expr->IsFastCloningSupported(), expr->ComputeFlags());
+    size_t entry = builder()->AllocateDeferredConstantPoolEntry();
+    builder()->CreateArrayLiteral(entry, literal_index, flags);
+    array_literals_.push_back(std::make_pair(expr, entry));
+
+    Register literal = register_allocator()->NewRegister();
+    builder()->StoreAccumulatorInRegister(literal);
+    // Insert all elements except the constant ones,
+    // since they are already there.
+    BuildArrayLiteralElementsInsertion(literal, expr->first_spread_index(),
+                                       expr->values(), true);
+  }
 }
 
 void BytecodeGenerator::BuildArrayLiteralSpread(Spread* spread, Register array,
