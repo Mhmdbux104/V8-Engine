@@ -45,6 +45,30 @@
       "revId": "9b459b2039f753a66123d6441ba0c5c6bd57481a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f37084c_63407cc2",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-21T11:46:14Z",
+      "side": 1,
+      "message": "correction: Maybe not use \"the same\" function (because the other one uses a {CodeDesc} instead), but somehow have them called similarly and be side-by-side as a member on {RelocInfo}. I am totally fine with having two functions of course.",
+      "parentUuid": "f6664c34_5e9648ee",
+      "range": {
+        "startLine": 376,
+        "startChar": 5,
+        "endLine": 376,
+        "endChar": 20
+      },
+      "revId": "9b459b2039f753a66123d6441ba0c5c6bd57481a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
