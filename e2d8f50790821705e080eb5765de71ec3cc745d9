@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62cff7f3_748831a7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3939,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-08-21T06:24:16Z",
+      "side": 1,
+      "message": "This is incorrect, I\u0027m not sure about the exact details, but this probably needs it\u0027s own interface descriptor, or needs to use a Cpp call descriptor if one exists.",
+      "revId": "e2d8f50790821705e080eb5765de71ec3cc745d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b0cf564_3f140116",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3945,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-08-21T06:24:16Z",
+      "side": 1,
+      "message": "A wrinkle here is that the WasmGraphBuilder is independent of isolate, so there needs to be a way to pass the isolate along to the Atomics.Wait/Atomics.Wake builtin functions.",
+      "revId": "e2d8f50790821705e080eb5765de71ec3cc745d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
