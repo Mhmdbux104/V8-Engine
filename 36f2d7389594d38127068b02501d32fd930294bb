@@ -69,6 +69,24 @@
       "revId": "36f2d7389594d38127068b02501d32fd930294bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06637a5e_2a99885e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2457,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-08-21T10:27:19Z",
+      "side": 1,
+      "message": "How about this?\n if (is_empty \u0026\u0026 !one_shot_optimize) {\n    int literal_index \u003d feedback_index(feedback_spec()-\u003eAddLiteralSlot());\n    // Empty array literal fast-path.\n    DCHECK(expr-\u003eIsFastCloningSupported());\n    builder()-\u003eCreateEmptyArrayLiteral(literal_index);\n    return;\n  }\n\n  size_t entry;\n  if (is_empty \u0026\u0026 one_shot_optimize) {\n    entry \u003d builder()-\u003eEmptyArrayBoilerplateDescriptionConstantPoolEntry();\n  } else {\n    entry \u003d builder()-\u003eAllocateDeferredConstantPoolEntry();\n    array_literals_.push_back(std::make_pair(expr, entry));\n  }\n\nI had this originally, then changed according to review comments.",
+      "parentUuid": "d923ee82_3ec5356e",
+      "revId": "36f2d7389594d38127068b02501d32fd930294bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
