@@ -188,7 +188,12 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
                                           bool skip_constants);
   void BuildArrayLiteralElementsFrom(Register array, Register index,
                                      ZonePtrList<Expression>::iterator start,
+                                     ZonePtrList<Expression>::iterator end,
+                                     FeedbackSlot element_slot);
+  void BuildArrayLiteralElementsFrom(Register array, Register index,
+                                     ZonePtrList<Expression>::iterator start,
                                      ZonePtrList<Expression>::iterator end);
+
   void BuildCreateObjectLiteral(Register literal, uint8_t flags, size_t entry);
   void AllocateTopLevelRegisters();
   void VisitArgumentsObject(Variable* variable);
