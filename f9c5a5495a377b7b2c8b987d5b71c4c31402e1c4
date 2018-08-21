@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f916c20_7087b6c8",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-08-21T00:10:57Z",
+      "side": 1,
+      "message": "DCHECK it!",
+      "revId": "f9c5a5495a377b7b2c8b987d5b71c4c31402e1c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c7fab80_925550bb",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-08-21T00:10:57Z",
+      "side": 1,
+      "message": "Let\u0027s break when we found both source urls",
+      "revId": "f9c5a5495a377b7b2c8b987d5b71c4c31402e1c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
