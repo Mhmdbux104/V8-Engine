@@ -964,7 +964,30 @@ MaybeHandle<Object> RelativeTimeFormatPrototypeFormatCommon(
       formatted.length()));
 }
 
+MaybeHandle<Object> SupportedLocalesOfCommon(Isolate* isolate,
+                                             Handle<String> service,
+                                             BuiltinArguments args) {
+  // Factory* factory = isolate->factory();
+  Handle<Object> locales = args.atOrUndefined(isolate, 1);
+  Handle<Object> options = args.atOrUndefined(isolate, 2);
+
+  return Intl::SupportedLocalesOf(isolate, service, locales, options);
+}
+
 }  // namespace
+
+BUILTIN(RelativeTimeFormatSupportedLocalesOf) {
+  HandleScope scope(isolate);
+
+  DCHECK_EQ(args.length(), 2);
+
+  // CONVERT_ARG_HANDLE_CHECKED(Object, locales, 0);
+  // CONVERT_ARG_HANDLE_CHECKED(Object, options, 1);
+  TO_THIS_STRING(service_name, "relativeTimeFormat");
+
+  RETURN_RESULT_OR_FAILURE(
+      isolate, SupportedLocalesOfCommon(isolate, service_name, args));
+}
 
 BUILTIN(RelativeTimeFormatPrototypeFormat) {
   HandleScope scope(isolate);

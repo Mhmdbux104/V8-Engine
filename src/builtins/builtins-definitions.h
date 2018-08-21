@@ -1375,6 +1375,8 @@ namespace internal {
   CPP(PluralRulesConstructor)                                          \
   /* ecma402 #sec-intl.RelativeTimeFormat.constructor */               \
   CPP(RelativeTimeFormatConstructor)                                   \
+  /* ecma402 #sec-intl.RelativeTimeFormat.supportedLocalesOf */        \
+  CPP(RelativeTimeFormatSupportedLocalesOf)                            \
   /* ecma402 #sec-intl.RelativeTimeFormat.prototype.resolvedOptions */ \
   CPP(RelativeTimeFormatPrototypeResolvedOptions)                      \
   /* ecma402 #sec-intl.RelativeTimeFormat.prototype.format */          \
