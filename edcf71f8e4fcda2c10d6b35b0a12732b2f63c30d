@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "343597f6_45fd7452",
+        "filename": "src/v8memory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-08-21T17:47:18Z",
+      "side": 1,
+      "message": "This overload is only used in 4 places (assembler-x64-inl.h) so could be eliminated. I added it to move the reinterpret_cast\u0027s there to this file.",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "edcf71f8e4fcda2c10d6b35b0a12732b2f63c30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
