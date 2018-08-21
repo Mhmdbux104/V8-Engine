@@ -16,6 +16,24 @@
       "revId": "28fe8d72e3e9eec8a995f9d53303797686b977d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "797944d4_a7cb7151",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1290495
+      },
+      "writtenOn": "2018-08-21T15:59:03Z",
+      "side": 1,
+      "message": "This looks good, it\u0027s better to use the C++ API to set the keyword values instead of the C API.\n\nTo avoid the heap allocation I would use the copy constructor instead of clone(). clone() uses it internally:\n\nLocale * Locale::clone() const {\n    return new Locale(*this);\n}",
+      "parentUuid": "e7230491_5beb89d2",
+      "revId": "28fe8d72e3e9eec8a995f9d53303797686b977d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
