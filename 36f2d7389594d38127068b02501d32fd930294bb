@@ -52,6 +52,23 @@
       "revId": "36f2d7389594d38127068b02501d32fd930294bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d923ee82_3ec5356e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2457,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-21T09:26:19Z",
+      "side": 1,
+      "message": "I\u0027m not keen on this being fallthrough while the else branch is early return. Could you refactor to avoid this please.",
+      "revId": "36f2d7389594d38127068b02501d32fd930294bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
