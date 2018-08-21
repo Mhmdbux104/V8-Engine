@@ -2378,26 +2378,25 @@ void BytecodeGenerator::BuildArrayLiteralElementsInsertion(
                               : elements->end();
 
   // Evaluate subexpressions and store them into the array.
-  FeedbackSlot keyed_store_slot;
+  FeedbackSlot element_slot = feedback_spec()->AddStoreInArrayLiteralICSlot();
+
   for (; iter != first_spread_or_end; ++iter, array_index++) {
     Expression* subexpr = *iter;
     DCHECK(!subexpr->IsSpread());
     if (skip_constants && subexpr->IsCompileTimeValue()) continue;
-    if (keyed_store_slot.IsInvalid()) {
-      keyed_store_slot = feedback_spec()->AddKeyedStoreICSlot(language_mode());
-    }
+
     builder()
         ->LoadLiteral(Smi::FromInt(array_index))
         .StoreAccumulatorInRegister(index);
     VisitForAccumulatorValue(subexpr);
-    builder()->StoreKeyedProperty(
-        array, index, feedback_index(keyed_store_slot), language_mode());
+    builder()->StoreInArrayLiteral(array, index, feedback_index(element_slot));
   }
 
   if (iter != elements->end()) {
     // Handle the first spread element and everything that follows.
     builder()->LoadLiteral(array_index).StoreAccumulatorInRegister(index);
-    BuildArrayLiteralElementsFrom(array, index, iter, elements->end());
+    BuildArrayLiteralElementsFrom(array, index, iter, elements->end(),
+                                  element_slot);
   }
   builder()->LoadAccumulatorWithRegister(array);
 }
@@ -2406,8 +2405,7 @@ void BytecodeGenerator::BuildArrayLiteralElementsInsertion(
 // starting at the given {index}.
 void BytecodeGenerator::BuildArrayLiteralElementsFrom(
     Register array, Register index, ZonePtrList<Expression>::iterator start,
-    ZonePtrList<Expression>::iterator end) {
-  FeedbackSlot element_slot = feedback_spec()->AddStoreInArrayLiteralICSlot();
+    ZonePtrList<Expression>::iterator end, FeedbackSlot element_slot) {
   FeedbackSlot index_slot = feedback_spec()->AddBinaryOpICSlot();
   // TODO(neis): Only create length_slot when there are holes.
   FeedbackSlot length_slot =
@@ -2436,6 +2434,14 @@ void BytecodeGenerator::BuildArrayLiteralElementsFrom(
                               LanguageMode::kStrict);
     }
   }
+}
+
+void BytecodeGenerator::BuildArrayLiteralElementsFrom(
+    Register array, Register index, ZonePtrList<Expression>::iterator start,
+    ZonePtrList<Expression>::iterator end) {
+  FeedbackSlot element_slot = feedback_spec()->AddStoreInArrayLiteralICSlot();
+
+  BuildArrayLiteralElementsFrom(array, index, start, end, element_slot);
 }
 
 void BytecodeGenerator::VisitArrayLiteral(ArrayLiteral* expr) {
