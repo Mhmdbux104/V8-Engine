@@ -94,6 +94,46 @@
     },
     {
       "key": {
+        "uuid": "256723c6_a4bec781",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-21T09:26:15Z",
+      "side": 1,
+      "message": "Let\u0027s call this one IterableToListLookupSymbol or something similar.",
+      "range": {
+        "startLine": 1128,
+        "startChar": 6,
+        "endLine": 1128,
+        "endChar": 27
+      },
+      "revId": "3b82f4740f24fcf2e596ee08483820f869e22649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49f51c86_a137736e",
+        "filename": "src/builtins/builtins-intl-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-21T09:26:15Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "3b82f4740f24fcf2e596ee08483820f869e22649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "152ef649_a857caa7",
         "filename": "src/debug/debug-evaluate.cc",
         "patchSetId": 6
@@ -117,6 +157,23 @@
     },
     {
       "key": {
+        "uuid": "3a00cf93_26525395",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2396,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-21T09:26:15Z",
+      "side": 1,
+      "message": "Nit: move this comment into the branch.",
+      "revId": "3b82f4740f24fcf2e596ee08483820f869e22649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a8cd1e57_12a486d1",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
@@ -134,6 +191,80 @@
         "endLine": 2400,
         "endChar": 29
       },
+      "revId": "3b82f4740f24fcf2e596ee08483820f869e22649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3afa5ef6_dc6cca66",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2400,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-21T09:26:15Z",
+      "side": 1,
+      "message": "Nit: drop this comment. The earlier comment is clear enough.",
+      "revId": "3b82f4740f24fcf2e596ee08483820f869e22649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd523b28_7b1288b7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2406,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-21T09:26:15Z",
+      "side": 1,
+      "message": "\"Build insertions of array literal components into {array}, starting at the given {index}.\"",
+      "revId": "3b82f4740f24fcf2e596ee08483820f869e22649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f8afb1f_9573d387",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2408,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-21T09:26:15Z",
+      "side": 1,
+      "message": "Let\u0027s call this start (or begin).",
+      "range": {
+        "startLine": 2408,
+        "startChar": 70,
+        "endLine": 2408,
+        "endChar": 74
+      },
+      "revId": "3b82f4740f24fcf2e596ee08483820f869e22649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a51b144e_62efc9b2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2458,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-21T09:26:15Z",
+      "side": 1,
+      "message": "Let\u0027s say:\n\n\"If the first component is a spread, use CreateArrayIterable to create an array from it and then add the remaining components to that array.\"\n\nI think at this point we don\u0027t need to talk about implementation details of that bytecode.",
       "revId": "3b82f4740f24fcf2e596ee08483820f869e22649",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -203,6 +334,91 @@
         "endLine": 2470,
         "endChar": 22
       },
+      "revId": "3b82f4740f24fcf2e596ee08483820f869e22649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54f4eb71_ae3a61ec",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2470,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-21T09:26:15Z",
+      "side": 1,
+      "message": "I find the following a little clearer:\n\nExpression* spread \u003d expr-\u003evalues()-\u003ebegin();\nDCHECK(spread-\u003eIsSpread());\nVisitForAccumulatorValue(spread);\nbuilder()-\u003eCreateArrayFromIterable();\n\n// Build insertions for the remaining components.\nZonePtrList\u003cExpression\u003e::iterator start \u003d expr-\u003evalues()-\u003ebegin() + 1;\nZonePtrList\u003cExpression\u003e::iterator end \u003d expr-\u003evalues()-\u003eend();\nif (start !\u003d end) {",
+      "revId": "3b82f4740f24fcf2e596ee08483820f869e22649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0007eea5_b5bd260d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2477,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-21T09:26:15Z",
+      "side": 1,
+      "message": "Nit: remove empty line here",
+      "revId": "3b82f4740f24fcf2e596ee08483820f869e22649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "111bae57_ba072858",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2387,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-21T09:26:15Z",
+      "side": 1,
+      "message": "Let\u0027s say \"Spread the given iterable into a new JSArray.\"",
+      "revId": "3b82f4740f24fcf2e596ee08483820f869e22649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6107279d_4d675b74",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2394,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-21T09:26:15Z",
+      "side": 1,
+      "message": "Nit: remove the empty lines here.",
+      "revId": "3b82f4740f24fcf2e596ee08483820f869e22649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "717b867c_ec31b4ae",
+        "filename": "test/message/fail/get-iterator1.out",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-21T09:26:15Z",
+      "side": 1,
+      "message": "My understanding is that there was some effort behind getting the old error message, so this change is unfortunate. It seems that LoadIC and some runtime GetProperty have a special case for looking up Symbol.iterator and cause the nice message on the left. Now we\u0027re doing the load via CSA GetIteratorMethod -\u003e GetProperty, which doesn\u0027t have this special treatment of Symbol.iterator. Would the right thing be to add similar support to that?",
       "revId": "3b82f4740f24fcf2e596ee08483820f869e22649",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
