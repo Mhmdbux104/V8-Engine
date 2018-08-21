@@ -3930,6 +3930,24 @@ Node* WasmGraphBuilder::AtomicOp(wasm::WasmOpcode opcode, Node* const* inputs,
   }
     ATOMIC_STORE_LIST(BUILD_ATOMIC_STORE_OP)
 #undef BUILD_ATOMIC_STORE_OP
+    case wasm::kExprI32AtomicWake: {
+      Node* index =
+          BoundsCheckMem(wasm::ValueTypes::MemSize(MachineType::Uint32()),
+                         inputs[0], offset, position, kNeedsBoundsCheck);
+      auto call_descriptor = Linkage::GetStubCallDescriptor(
+          mcgraph()->zone(),                  // zone
+          TypeConversionDescriptor{},         // descriptor
+          3,                                  // stack parameter count
+          CallDescriptor::kNoFlags,           // flags
+          Operator::kNoProperties,            // properties
+          StubCallMode::kCallOnHeapBuiltin);  // stub call mode
+      Node* stub_code = mcgraph()->common()->HeapConstant(
+          BUILTIN_CODE(isolate_, AtomicsWake));
+      Node* node = graph()->NewNode(mcgraph()->common()->Call(call_descriptor),
+                                    stub_code, MemBuffer(offset), index,
+                                    inputs[1], Effect(), Control());
+    }
+
     default:
       FATAL_UNSUPPORTED_OPCODE(opcode);
   }
