@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a5bbbb0_34e345fa",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-08-21T14:14:11Z",
+      "side": 1,
+      "message": "You could just create the ScannerStream/Scanner once and SeekForward.",
+      "revId": "8bfc80af56544b3471614bd7ecc90e8edf0cc5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
