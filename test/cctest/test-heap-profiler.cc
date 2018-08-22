@@ -3433,6 +3433,10 @@ TEST(SamplingHeapProfiler) {
   // Turn off always_opt. Inlining can cause stack traces to be shorter than
   // what we expect in this test.
   v8::internal::FLAG_always_opt = false;
+  v8::internal::FLAG_compilation_cache = false;
+  v8::internal::FLAG_enable_one_shot_optimization = false;
+
+  CompileRun(simple_sampling_heap_profiler_script);
 
   // Suppress randomness to avoid flakiness in tests.
   v8::internal::FLAG_sampling_heap_profiler_suppress_randomness = true;
