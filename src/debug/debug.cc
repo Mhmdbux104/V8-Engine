@@ -627,7 +627,8 @@ bool Debug::SetBreakPointForScript(Handle<Script> script,
   if (script->type() == Script::TYPE_WASM) {
     Handle<WasmModuleObject> module_object(
         WasmModuleObject::cast(script->wasm_module_object()), isolate_);
-    return WasmModuleObject::SetBreakPoint(module_object, source_position,
+    int new_pos = *source_position - 1;
+    return WasmModuleObject::SetBreakPoint(module_object, &new_pos,
                                            break_point);
   }
 
