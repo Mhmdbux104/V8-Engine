@@ -16,6 +16,24 @@
       "revId": "5a12df081b423da5aea24056906fb9490f53e804",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56106129_2228d457",
+        "filename": "test/cctest/test-log.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1151884
+      },
+      "writtenOn": "2018-08-22T11:22:40Z",
+      "side": 1,
+      "message": "Yes, it\u0027s logged on this line. I can add that to the test.",
+      "parentUuid": "4579eb6b_5fc836db",
+      "revId": "5a12df081b423da5aea24056906fb9490f53e804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
