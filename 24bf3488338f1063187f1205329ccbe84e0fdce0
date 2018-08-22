@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2ef3902_ae9ffd81",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-22T09:00:24Z",
+      "side": 1,
+      "message": "This seems unused in IsFastJSArra......, could you remove it there?",
+      "range": {
+        "startLine": 208,
+        "startChar": 60,
+        "endLine": 208,
+        "endChar": 74
+      },
+      "revId": "24bf3488338f1063187f1205329ccbe84e0fdce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37f9b1d0_d95206ad",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-22T09:00:24Z",
+      "side": 1,
+      "message": "Please put a TODO above this saying that we currently unnecessarily check the no-elements-protector for packed arrays",
+      "revId": "24bf3488338f1063187f1205329ccbe84e0fdce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d155f05_7acdb86b",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-22T09:00:24Z",
+      "side": 1,
+      "message": "We don\u0027t need to introduce a variable here.",
+      "revId": "24bf3488338f1063187f1205329ccbe84e0fdce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
