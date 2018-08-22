@@ -947,6 +947,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
     case IrOpcode::kStoreSignedSmallElement:
       LowerStoreSignedSmallElement(node);
       break;
+    case IrOpcode::kFindNumberDictionaryEntry:
+      result = LowerFindNumberDictionaryEntry(node);
+      break;
     case IrOpcode::kFindOrderedHashMapEntry:
       result = LowerFindOrderedHashMapEntry(node);
       break;
@@ -4751,24 +4754,82 @@ Maybe<Node*> EffectControlLinearizer::LowerFloat64RoundTruncate(Node* node) {
   return Just(BuildFloat64RoundTruncate(input));
 }
 
+Node* EffectControlLinearizer::LowerFindNumberDictionaryEntry(Node* node) {
+  Node* dictionary = NodeProperties::GetValueInput(node, 0);
+  Node* key = NodeProperties::GetValueInput(node, 1);
+
+  // Compute the integer hash code.
+  Node* hash = ChangeUint32ToUintPtr(ComputeIntegerHash(
+      key, static_cast<uint32_t>(isolate()->heap()->HashSeed())));
+
+  Node* capacity = ChangeSmiToIntPtr(
+      __ LoadField(AccessBuilder::ForNumberDictionaryCapabity(), dictionary));
+  Node* mask = __ IntSub(capacity, __ IntPtrConstant(1));
+
+  auto loop = __ MakeLoopLabel(MachineType::PointerRepresentation(),
+                               MachineType::PointerRepresentation());
+  auto done = __ MakeLabel(MachineRepresentation::kWord32);
+  __ Goto(&loop, __ IntPtrConstant(0), __ WordAnd(hash, mask));
+  __ Bind(&loop);
+  {
+    Node* count = loop.PhiAt(0);
+    Node* entry = loop.PhiAt(1);
+
+    // Load the candidate key for the {entry}, which can be either undefined
+    // to indicate that there's no match, a Smi or a HeapNumber.
+    Node* index = __ IntAdd(
+        __ IntMul(entry, __ IntPtrConstant(NumberDictionary::kEntrySize)),
+        __ IntPtrConstant(NumberDictionary::kElementsStartIndex));
+    Node* candidate_key = __ LoadElement(
+        AccessBuilder::ForNumberDictionaryEntryKey(), dictionary, index);
+
+    auto if_match = __ MakeLabel();
+    auto if_notmatch = __ MakeLabel();
+    auto if_notsmi = __ MakeDeferredLabel();
+    __ GotoIfNot(ObjectIsSmi(candidate_key), &if_notsmi);
+    __ Branch(__ Word32Equal(ChangeSmiToInt32(candidate_key), key), &if_match,
+              &if_notmatch);
+
+    __ Bind(&if_notsmi);
+    __ GotoIf(__ WordEqual(candidate_key, __ UndefinedConstant()), &done,
+              __ Int32Constant(-1));
+    __ Branch(__ Word32Equal(key, __ ChangeFloat64ToUint32(__ LoadField(
+                                      AccessBuilder::ForHeapNumberValue(),
+                                      candidate_key))),
+              &if_match, &if_notmatch);
+
+    __ Bind(&if_match);
+    __ Goto(&done, ChangeIntPtrToInt32(index));
+
+    __ Bind(&if_notmatch);
+    {
+      Node* next_count = __ IntAdd(count, __ IntPtrConstant(1));
+      Node* next_entry = __ WordAnd(__ IntAdd(entry, next_count), mask);
+      __ Goto(&loop, next_count, next_entry);
+    }
+  }
+
+  __ Bind(&done);
+  return done.PhiAt(0);
+}
+
 Node* EffectControlLinearizer::LowerFindOrderedHashMapEntry(Node* node) {
   Node* table = NodeProperties::GetValueInput(node, 0);
   Node* key = NodeProperties::GetValueInput(node, 1);
 
-  {
-    Callable const callable =
-        Builtins::CallableFor(isolate(), Builtins::kFindOrderedHashMapEntry);
-    Operator::Properties const properties = node->op()->properties();
-    CallDescriptor::Flags const flags = CallDescriptor::kNoFlags;
-    auto call_descriptor = Linkage::GetStubCallDescriptor(
-        graph()->zone(), callable.descriptor(), 0, flags, properties);
-    return __ Call(call_descriptor, __ HeapConstant(callable.code()), table,
-                   key, __ NoContextConstant());
-  }
+  Callable const callable =
+      Builtins::CallableFor(isolate(), Builtins::kFindOrderedHashMapEntry);
+  Operator::Properties const properties = node->op()->properties();
+  CallDescriptor::Flags const flags = CallDescriptor::kNoFlags;
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(), 0, flags, properties);
+  return __ Call(call_descriptor, __ HeapConstant(callable.code()), table, key,
+                 __ NoContextConstant());
 }
 
-Node* EffectControlLinearizer::ComputeIntegerHash(Node* value) {
+Node* EffectControlLinearizer::ComputeIntegerHash(Node* value, uint32_t seed) {
   // See v8::internal::ComputeIntegerHash()
+  value = __ Word32Xor(value, __ Int32Constant(seed));
   value = __ Int32Add(__ Word32Xor(value, __ Int32Constant(0xFFFFFFFF)),
                       __ Word32Shl(value, __ Int32Constant(15)));
   value = __ Word32Xor(value, __ Word32Shr(value, __ Int32Constant(12)));
@@ -4786,7 +4847,7 @@ Node* EffectControlLinearizer::LowerFindOrderedHashMapEntryForInt32Key(
   Node* key = NodeProperties::GetValueInput(node, 1);
 
   // Compute the integer hash code.
-  Node* hash = ChangeUint32ToUintPtr(ComputeIntegerHash(key));
+  Node* hash = ChangeUint32ToUintPtr(ComputeIntegerHash(key, 0));
 
   Node* number_of_buckets = ChangeSmiToIntPtr(__ LoadField(
       AccessBuilder::ForOrderedHashTableBaseNumberOfBuckets(), table));

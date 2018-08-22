@@ -22,7 +22,7 @@ namespace compiler {
 
 namespace {
 
-bool CanInlineElementAccess(Handle<Map> map) {
+bool CanInlineElementAccess(Handle<Map> map, AccessMode access_mode) {
   if (!map->IsJSObjectMap()) return false;
   if (map->is_access_check_needed()) return false;
   if (map->has_indexed_interceptor()) return false;
@@ -32,6 +32,9 @@ bool CanInlineElementAccess(Handle<Map> map) {
       elements_kind != BIGUINT64_ELEMENTS &&
       elements_kind != BIGINT64_ELEMENTS) {
     return true;
+  }
+  if (elements_kind == DICTIONARY_ELEMENTS) {
+    return access_mode == AccessMode::kLoad;
   }
   return false;
 }
@@ -253,7 +256,7 @@ AccessInfoFactory::AccessInfoFactory(JSHeapBroker* js_heap_broker,
 bool AccessInfoFactory::ComputeElementAccessInfo(
     Handle<Map> map, AccessMode access_mode, ElementAccessInfo* access_info) {
   // Check if it is safe to inline element access for the {map}.
-  if (!CanInlineElementAccess(map)) return false;
+  if (!CanInlineElementAccess(map, access_mode)) return false;
   ElementsKind const elements_kind = map->elements_kind();
   *access_info = ElementAccessInfo(MapHandles{map}, elements_kind);
   return true;
@@ -279,7 +282,7 @@ bool AccessInfoFactory::ComputeElementAccessInfos(
   possible_transition_targets.reserve(maps.size());
   for (Handle<Map> map : maps) {
     if (Map::TryUpdate(isolate(), map).ToHandle(&map)) {
-      if (CanInlineElementAccess(map) &&
+      if (CanInlineElementAccess(map, access_mode) &&
           IsFastElementsKind(map->elements_kind()) &&
           GetInitialFastElementsKind() != map->elements_kind()) {
         possible_transition_targets.push_back(map);
@@ -606,7 +609,8 @@ bool AccessInfoFactory::ConsolidateElementLoad(MapHandles const& maps,
   InstanceType instance_type = maps.front()->instance_type();
   ElementsKind elements_kind = maps.front()->elements_kind();
   for (Handle<Map> map : maps) {
-    if (!CanInlineElementAccess(map) || map->instance_type() != instance_type) {
+    if (!CanInlineElementAccess(map, AccessMode::kLoad) ||
+        map->instance_type() != instance_type) {
       return false;
     }
     if (!GeneralizeElementsKind(elements_kind, map->elements_kind())
