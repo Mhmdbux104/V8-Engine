@@ -3794,8 +3794,16 @@ void HeapObject::RehashBasedOnMap(Isolate* isolate) {
   }
 }
 
-// static
-Handle<String> JSReceiver::GetConstructorName(Handle<JSReceiver> receiver) {
+enum ConstructorResultType {
+  // return constructor name (String)
+  kConstructorName,
+
+  // return constructor function (JSFunction)
+  kConstructorFunction
+};
+
+static MaybeHandle<HeapObject> GetConstructorHelper(
+    Handle<JSReceiver> receiver, ConstructorResultType result_type) {
   Isolate* isolate = receiver->GetIsolate();
 
   // If the object was instantiated simply with base == new.target, the
@@ -3810,9 +3818,13 @@ Handle<String> JSReceiver::GetConstructorName(Handle<JSReceiver> receiver) {
       String* name = constructor->shared()->DebugName();
       if (name->length() != 0 &&
           !name->Equals(ReadOnlyRoots(isolate).Object_string())) {
-        return handle(name, isolate);
+        if (result_type == kConstructorName)
+          return handle(name, isolate);
+        else
+          return handle(constructor, isolate);
       }
-    } else if (maybe_constructor->IsFunctionTemplateInfo()) {
+    } else if (maybe_constructor->IsFunctionTemplateInfo() &&
+               result_type == kConstructorName) {
       FunctionTemplateInfo* info =
           FunctionTemplateInfo::cast(maybe_constructor);
       if (info->class_name()->IsString()) {
@@ -3821,12 +3833,20 @@ Handle<String> JSReceiver::GetConstructorName(Handle<JSReceiver> receiver) {
     }
   }
 
-  Handle<Object> maybe_tag = JSReceiver::GetDataProperty(
-      receiver, isolate->factory()->to_string_tag_symbol());
-  if (maybe_tag->IsString()) return Handle<String>::cast(maybe_tag);
+  if (result_type == kConstructorName) {
+    Handle<Object> maybe_tag = JSReceiver::GetDataProperty(
+        receiver, isolate->factory()->to_string_tag_symbol());
+    if (maybe_tag->IsString()) return Handle<String>::cast(maybe_tag);
+  }
 
   PrototypeIterator iter(isolate, receiver);
-  if (iter.IsAtEnd()) return handle(receiver->class_name(), isolate);
+  if (iter.IsAtEnd()) {
+    if (result_type == kConstructorName)
+      return handle(receiver->class_name(), isolate);
+    else
+      return MaybeHandle<HeapObject>();
+  }
+
   Handle<JSReceiver> start = PrototypeIterator::GetCurrent<JSReceiver>(iter);
   LookupIterator it(receiver, isolate->factory()->constructor_string(), start,
                     LookupIterator::PROTOTYPE_CHAIN_SKIP_INTERCEPTOR);
@@ -3835,12 +3855,43 @@ Handle<String> JSReceiver::GetConstructorName(Handle<JSReceiver> receiver) {
   if (maybe_constructor->IsJSFunction()) {
     JSFunction* constructor = JSFunction::cast(*maybe_constructor);
     String* name = constructor->shared()->DebugName();
-    if (name->length() > 0) result = handle(name, isolate);
+
+    if (name->length() != 0 &&
+        !name->Equals(ReadOnlyRoots(isolate).Object_string())) {
+      if (result_type == kConstructorName)
+        result = handle(name, isolate);
+      else
+        return handle(constructor, isolate);
+    }
   }
 
-  return result.is_identical_to(isolate->factory()->Object_string())
-             ? handle(receiver->class_name(), isolate)
-             : result;
+  if (result_type == kConstructorName)
+    return result.is_identical_to(isolate->factory()->Object_string())
+               ? handle(receiver->class_name(), isolate)
+               : result;
+
+  return MaybeHandle<HeapObject>();
+}
+
+// static
+MaybeHandle<JSFunction> JSReceiver::GetConstructor(
+    Handle<JSReceiver> receiver) {
+  MaybeHandle<HeapObject> maybe_object =
+      GetConstructorHelper(receiver, kConstructorFunction);
+
+  if (!maybe_object.is_null()) {
+    Handle<HeapObject> object = maybe_object.ToHandleChecked();
+    if (object->IsJSFunction()) return Handle<JSFunction>::cast(object);
+  }
+
+  return MaybeHandle<JSFunction>();
+}
+
+// static
+Handle<String> JSReceiver::GetConstructorName(Handle<JSReceiver> receiver) {
+  MaybeHandle<HeapObject> maybe_object =
+      GetConstructorHelper(receiver, kConstructorName);
+  return Handle<String>::cast(maybe_object.ToHandleChecked());
 }
 
 Handle<Context> JSReceiver::GetCreationContext() {
