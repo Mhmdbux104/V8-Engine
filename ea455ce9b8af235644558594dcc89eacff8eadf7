@@ -260,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "713d19c0_9f230b09",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7873,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-22T10:43:00Z",
+      "side": 1,
+      "message": "Ack. Thanks for the explanation.",
+      "parentUuid": "09903ddc_8c2df6a5",
+      "range": {
+        "startLine": 7873,
+        "startChar": 12,
+        "endLine": 7873,
+        "endChar": 74
+      },
+      "revId": "ea455ce9b8af235644558594dcc89eacff8eadf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "554d2c1b_5c82b2e1",
         "filename": "src/wasm/wasm-memory.cc",
         "patchSetId": 2
@@ -295,6 +319,30 @@
       "side": 1,
       "message": "So, now that blink might call the memory tracker, there is no single isolate we can signal, so we simply do not signal any. We will send out a signal once a memory that is not shared gets freed.\n\nThis is somewhat imprecise, as we report the sum of all memories across isolate but call the counter only on a specific isolate, depending who owned the memory that is currently being freed.\n\nThis is used only for counters.",
       "parentUuid": "554d2c1b_5c82b2e1",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 16
+      },
+      "revId": "ea455ce9b8af235644558594dcc89eacff8eadf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c101c04_1445b98e",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-22T10:43:00Z",
+      "side": 1,
+      "message": "Ack. Thanks, makes sense. It could be useful to leave a short comment here in that regard.",
+      "parentUuid": "a1f63e49_f2fff2ce",
       "range": {
         "startLine": 182,
         "startChar": 4,
