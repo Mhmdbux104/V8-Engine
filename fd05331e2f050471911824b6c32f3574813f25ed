@@ -1,0 +1,204 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23e946bc_0a150d9c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2408,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-22T16:29:03Z",
+      "side": 1,
+      "message": "Please add a DCHECK_IMPLIES(can_use_boilerplate, expr !\u003d nullptr) here. You can remove the DCHECK further down then if you like.",
+      "revId": "fd05331e2f050471911824b6c32f3574813f25ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "176add21_4e42d5ec",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2424,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-22T16:29:03Z",
+      "side": 1,
+      "message": "CreateArrayFromIterable",
+      "range": {
+        "startLine": 2424,
+        "startChar": 40,
+        "endLine": 2424,
+        "endChar": 59
+      },
+      "revId": "fd05331e2f050471911824b6c32f3574813f25ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "923aa441_70ac0d8c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2426,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-22T16:29:03Z",
+      "side": 1,
+      "message": "This is redundant.",
+      "revId": "fd05331e2f050471911824b6c32f3574813f25ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f4e1bc7_79ca0c1f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2429,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-22T16:29:03Z",
+      "side": 1,
+      "message": "\"Copy\" is a little misleading as the object is arbitrary and the resulting array doesn\u0027t need to resemble it at all (it\u0027s up to the iterator). Just drop the comment.",
+      "revId": "fd05331e2f050471911824b6c32f3574813f25ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e5b9292_d328016b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2432,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-22T16:29:03Z",
+      "side": 1,
+      "message": "Replace with \"we are done\".",
+      "range": {
+        "startLine": 2432,
+        "startChar": 28,
+        "endLine": 2432,
+        "endChar": 42
+      },
+      "revId": "fd05331e2f050471911824b6c32f3574813f25ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9954ef70_983d7302",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2436,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-22T16:29:03Z",
+      "side": 1,
+      "message": "Replace with \"that are used for adding those elements\".",
+      "range": {
+        "startLine": 2436,
+        "startChar": 7,
+        "endLine": 2436,
+        "endChar": 54
+      },
+      "revId": "fd05331e2f050471911824b6c32f3574813f25ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abcec66a_e764c5c8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2439,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-22T16:29:03Z",
+      "side": 1,
+      "message": "Nit: remove this empty line.",
+      "revId": "fd05331e2f050471911824b6c32f3574813f25ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aa122c0_87d5e0d9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2449,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-22T16:29:03Z",
+      "side": 1,
+      "message": "Replace with \"use a boilerplate when creating the initial array from those elements\".",
+      "range": {
+        "startLine": 2448,
+        "startChar": 67,
+        "endLine": 2449,
+        "endChar": 43
+      },
+      "revId": "fd05331e2f050471911824b6c32f3574813f25ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8854a812_d8e15b46",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2461,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-22T16:29:03Z",
+      "side": 1,
+      "message": "\"Insert the missing non-constant elements into the initial array.\"",
+      "revId": "fd05331e2f050471911824b6c32f3574813f25ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fa4e9f3_3f9351e2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2464,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-22T16:29:03Z",
+      "side": 1,
+      "message": "This is always the beginning at this point. Please make that explicit, because the definition of current is so far away.\n\nPerhaps adding a DCHECK_EQ(current, elements-\u003ebegin()) above is sufficient.",
+      "range": {
+        "startLine": 2464,
+        "startChar": 34,
+        "endLine": 2464,
+        "endChar": 41
+      },
+      "revId": "fd05331e2f050471911824b6c32f3574813f25ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
