@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2082ab1f_3c0d80ca",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-08-22T11:30:07Z",
+      "side": 0,
+      "message": "This is the only caller, so you can also remove IterableToListCanBeElided from runtime.h and runtime-object.cc.",
+      "range": {
+        "startLine": 207,
+        "startChar": 27,
+        "endLine": 207,
+        "endChar": 53
+      },
+      "revId": "e99a109281ff0e73cae94c6b23db0cb96407de22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
