@@ -424,6 +424,7 @@
   V(EnsureWritableFastElements)         \
   V(MaybeGrowFastElements)              \
   V(TransitionElementsKind)             \
+  V(FindNumberDictionaryEntry)          \
   V(FindOrderedHashMapEntry)            \
   V(FindOrderedHashMapEntryForInt32Key) \
   V(PoisonIndex)                        \

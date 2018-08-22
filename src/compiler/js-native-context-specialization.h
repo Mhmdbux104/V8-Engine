@@ -164,6 +164,12 @@ class JSNativeContextSpecialization final : public AdvancedReducer {
       ElementAccessInfo const& access_info, AccessMode access_mode,
       KeyedAccessLoadMode load_mode, KeyedAccessStoreMode store_mode);
 
+  // Construct the appropriate subgraph to load from a
+  // NumberDictionary while checking that the field is
+  // not an indexed accessor.
+  Node* BuildNumberDictionaryLoad(Node* dictionary, Node* index, Node** effect,
+                                  Node* control);
+
   // Construct appropriate subgraph to load from a String.
   Node* BuildIndexedStringLoad(Node* receiver, Node* index, Node* length,
                                Node** effect, Node** control,

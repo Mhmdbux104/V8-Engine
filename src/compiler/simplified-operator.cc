@@ -876,6 +876,14 @@ struct SimplifiedOperatorGlobalCache final {
   };
   ArrayBufferWasNeuteredOperator kArrayBufferWasNeutered;
 
+  struct FindNumberDictionaryEntryOperator final : public Operator {
+    FindNumberDictionaryEntryOperator()
+        : Operator(IrOpcode::kFindNumberDictionaryEntry,
+                   Operator::kEliminatable, "FindNumberDictionaryEntry", 2, 1,
+                   1, 1, 1, 0) {}
+  };
+  FindNumberDictionaryEntryOperator kFindNumberDictionaryEntry;
+
   struct FindOrderedHashMapEntryOperator final : public Operator {
     FindOrderedHashMapEntryOperator()
         : Operator(IrOpcode::kFindOrderedHashMapEntry, Operator::kEliminatable,
@@ -1103,6 +1111,7 @@ EFFECT_DEPENDENT_OP_LIST(GET_FROM_CACHE)
 CHECKED_OP_LIST(GET_FROM_CACHE)
 GET_FROM_CACHE(ArrayBufferWasNeutered)
 GET_FROM_CACHE(ArgumentsFrame)
+GET_FROM_CACHE(FindNumberDictionaryEntry)
 GET_FROM_CACHE(FindOrderedHashMapEntry)
 GET_FROM_CACHE(FindOrderedHashMapEntryForInt32Key)
 GET_FROM_CACHE(LoadFieldByIndex)

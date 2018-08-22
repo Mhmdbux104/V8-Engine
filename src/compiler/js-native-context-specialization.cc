@@ -2428,6 +2428,54 @@ JSNativeContextSpecialization::BuildElementAccess(
         break;
       }
     }
+  } else if (elements_kind == DICTIONARY_ELEMENTS) {
+    // TurboFan currently only supports reading from dictionaries.
+    DCHECK_EQ(AccessMode::kLoad, access_mode);
+
+    // Load the elements for the {receiver}.
+    Node* elements = effect = graph()->NewNode(
+        simplified()->LoadField(AccessBuilder::ForJSObjectElements()), receiver,
+        effect, control);
+
+    index = effect = graph()->NewNode(simplified()->CheckSmi(VectorSlotPair()),
+                                      index, effect, control);
+
+    index = effect = graph()->NewNode(simplified()->FindNumberDictionaryEntry(),
+                                      elements, index, effect, control);
+
+    Node* check = graph()->NewNode(simplified()->NumberLessThanOrEqual(),
+                                   jsgraph()->ZeroConstant(), index);
+    if (CanTreatHoleAsUndefined(receiver_maps)) {
+      Node* branch =
+          graph()->NewNode(common()->Branch(BranchHint::kTrue), check, control);
+
+      Node* if_true = graph()->NewNode(common()->IfTrue(), branch);
+      Node* etrue = effect;
+      Node* vtrue;
+      {
+        // Load the value from the {elements} dictionary.
+        vtrue = BuildNumberDictionaryLoad(elements, index, &etrue, if_true);
+      }
+
+      Node* if_false = graph()->NewNode(common()->IfFalse(), branch);
+      Node* efalse = effect;
+      Node* vfalse;
+      {
+        // Materialize undefined for out-of-bounds loads.
+        vfalse = jsgraph()->UndefinedConstant();
+      }
+
+      control = graph()->NewNode(common()->Merge(2), if_true, if_false);
+      effect = graph()->NewNode(common()->EffectPhi(2), etrue, efalse, control);
+      value = graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                               vtrue, vfalse, control);
+    } else {
+      effect = graph()->NewNode(
+          simplified()->CheckIf(DeoptimizeReason::kHole, VectorSlotPair()),
+          check, effect, control);
+
+      value = BuildNumberDictionaryLoad(elements, index, &effect, control);
+    }
   } else {
     // Load the elements for the {receiver}.
     Node* elements = effect = graph()->NewNode(
@@ -2695,6 +2743,34 @@ JSNativeContextSpecialization::BuildElementAccess(
   }
 
   return ValueEffectControl(value, effect, control);
+}
+
+Node* JSNativeContextSpecialization::BuildNumberDictionaryLoad(Node* dictionary,
+                                                               Node* index,
+                                                               Node** effect,
+                                                               Node* control) {
+  // Load the property details from the {dictionary} and check that
+  // we're actually accessing a data property and not an accessor.
+  Node* details = *effect =
+      graph()->NewNode(simplified()->LoadElement(
+                           AccessBuilder::ForNumberDictionaryEntryDetails()),
+                       dictionary, index, *effect, control);
+  STATIC_ASSERT(PropertyDetails::KindField::kShift == 0);
+  Node* kind =
+      graph()->NewNode(simplified()->NumberBitwiseAnd(), details,
+                       jsgraph()->Constant(PropertyDetails::KindField::kMask));
+  Node* check = graph()->NewNode(simplified()->NumberEqual(), kind,
+                                 jsgraph()->Constant(kData));
+  *effect =
+      graph()->NewNode(simplified()->CheckIf(DeoptimizeReason::kIndexedAccessor,
+                                             VectorSlotPair()),
+                       check, *effect, control);
+
+  // Load the actual value from the {dictionary}.
+  return *effect = graph()->NewNode(
+             simplified()->LoadElement(
+                 AccessBuilder::ForNumberDictionaryEntryValue()),
+             dictionary, index, *effect, control);
 }
 
 Node* JSNativeContextSpecialization::BuildIndexedStringLoad(

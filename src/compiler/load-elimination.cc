@@ -1009,6 +1009,8 @@ Reduction LoadElimination::ReduceLoadElement(Node* node) {
     case MachineRepresentation::kTaggedSigned:
     case MachineRepresentation::kTaggedPointer:
     case MachineRepresentation::kTagged:
+      // TODO(bmeurer): Limit this to FixedArray's for now?
+      if (access.header_size != FixedArray::kHeaderSize) return NoChange();
       if (Node* replacement = state->LookupElement(
               object, index, access.machine_type.representation())) {
         // Make sure we don't resurrect dead {replacement} nodes.

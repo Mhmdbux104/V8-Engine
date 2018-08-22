@@ -77,9 +77,9 @@ FieldAccess AccessBuilder::ForJSObjectPropertiesOrHash() {
 
 // static
 FieldAccess AccessBuilder::ForJSObjectElements() {
-  FieldAccess access = {kTaggedBase,         JSObject::kElementsOffset,
-                        MaybeHandle<Name>(), MaybeHandle<Map>(),
-                        Type::Internal(),    MachineType::TaggedPointer(),
+  FieldAccess access = {kTaggedBase,           JSObject::kElementsOffset,
+                        MaybeHandle<Name>(),   MaybeHandle<Map>(),
+                        Type::OtherInternal(), MachineType::TaggedPointer(),
                         kPointerWriteBarrier};
   return access;
 }
@@ -1124,6 +1124,46 @@ FieldAccess AccessBuilder::ForDictionaryObjectHashIndex() {
       Type::SignedSmall(),
       MachineType::TaggedSigned(),
       kNoWriteBarrier};
+  return access;
+}
+
+// static
+FieldAccess AccessBuilder::ForNumberDictionaryCapabity() {
+  FieldAccess const access = {
+      kTaggedBase,
+      FixedArray::OffsetOfElementAt(NumberDictionary::kCapacityIndex),
+      MaybeHandle<Name>(),
+      MaybeHandle<Map>(),
+      Type::UnsignedSmall(),
+      MachineType::TaggedSigned(),
+      kNoWriteBarrier};
+  return access;
+}
+
+// static
+ElementAccess AccessBuilder::ForNumberDictionaryEntryKey() {
+  ElementAccess const access = {
+      kTaggedBase,
+      FixedArray::OffsetOfElementAt(NumberDictionary::kEntryKeyIndex),
+      Type::NumberOrUndefined(), MachineType::AnyTagged(), kFullWriteBarrier};
+  return access;
+}
+
+// static
+ElementAccess AccessBuilder::ForNumberDictionaryEntryValue() {
+  ElementAccess const access = {
+      kTaggedBase,
+      FixedArray::OffsetOfElementAt(NumberDictionary::kEntryValueIndex),
+      Type::Any(), MachineType::AnyTagged(), kFullWriteBarrier};
+  return access;
+}
+
+// static
+ElementAccess AccessBuilder::ForNumberDictionaryEntryDetails() {
+  ElementAccess const access = {
+      kTaggedBase,
+      FixedArray::OffsetOfElementAt(NumberDictionary::kEntryDetailsIndex),
+      Type::UnsignedSmall(), MachineType::TaggedSigned(), kNoWriteBarrier};
   return access;
 }
 

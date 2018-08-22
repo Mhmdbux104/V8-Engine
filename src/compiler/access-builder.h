@@ -312,6 +312,14 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   static FieldAccess ForDictionaryNextEnumerationIndex();
   static FieldAccess ForDictionaryObjectHashIndex();
 
+  // Provides access to NumberDictionary fields.
+  static FieldAccess ForNumberDictionaryCapabity();
+
+  // Provides access to NumberDictionary elements.
+  static ElementAccess ForNumberDictionaryEntryKey();
+  static ElementAccess ForNumberDictionaryEntryValue();
+  static ElementAccess ForNumberDictionaryEntryDetails();
+
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(AccessBuilder);
 };

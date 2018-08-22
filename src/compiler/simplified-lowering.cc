@@ -3099,6 +3099,11 @@ class RepresentationSelector {
         // Assume the output is tagged.
         return SetOutput(node, MachineRepresentation::kTagged);
 
+      case IrOpcode::kFindNumberDictionaryEntry:
+        VisitBinop(node, UseInfo::TaggedPointer(), UseInfo::TruncatingWord32(),
+                   MachineRepresentation::kWord32);
+        return;
+
       case IrOpcode::kFindOrderedHashMapEntry: {
         Type const key_type = TypeOf(node->InputAt(1));
         if (key_type.Is(Type::Signed32OrMinusZero())) {
