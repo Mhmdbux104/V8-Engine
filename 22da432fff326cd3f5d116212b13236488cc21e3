@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e619eaa2_58497402",
+        "filename": "src/safepoint-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-22T08:39:17Z",
+      "side": 1,
+      "message": "Q: Since we control the implementation here, we could - at some point - add an int_size() method or similar to avoid all the static casts, wdyt?",
+      "revId": "22da432fff326cd3f5d116212b13236488cc21e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
