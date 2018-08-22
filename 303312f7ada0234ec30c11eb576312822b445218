@@ -16,6 +16,24 @@
       "revId": "303312f7ada0234ec30c11eb576312822b445218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a5d6da4_afea523a",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-08-22T14:41:24Z",
+      "side": 1,
+      "message": "Done. Why did we need Abort code to have a fixed size, anyway?",
+      "parentUuid": "81e9f051_6d87b3e3",
+      "revId": "303312f7ada0234ec30c11eb576312822b445218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
