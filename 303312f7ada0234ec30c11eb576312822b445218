@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81e9f051_6d87b3e3",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-08-22T11:36:07Z",
+      "side": 1,
+      "message": "Is it possible to remove generating the padding altogether? I can\u0027t see any place where predictable_code_size() would return true and we are emitting an Abort, and it seems like the code that needed aborts to be a fixed size is not there anymore.\n\nI think that the responsibility for honouring the predictable_code_size flag should be in the various Assembler/MacroAssembler methods that are called above, anyway.",
+      "revId": "303312f7ada0234ec30c11eb576312822b445218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
