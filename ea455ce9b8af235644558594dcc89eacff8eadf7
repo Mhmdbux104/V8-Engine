@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a124679b_6646794f",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4670,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-08-22T10:28:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0b8f1d0_17cc831d",
+      "range": {
+        "startLine": 4670,
+        "startChar": 36,
+        "endLine": 4670,
+        "endChar": 38
+      },
+      "revId": "ea455ce9b8af235644558594dcc89eacff8eadf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecfd85c7_c9ec3a67",
         "filename": "include/v8.h",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "46516684_fa4b19ac",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4678,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-08-22T10:28:04Z",
+      "side": 1,
+      "message": "Great idea!",
+      "parentUuid": "ecfd85c7_c9ec3a67",
+      "range": {
+        "startLine": 4675,
+        "startChar": 0,
+        "endLine": 4678,
+        "endChar": 33
+      },
+      "revId": "ea455ce9b8af235644558594dcc89eacff8eadf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc97b652_ea92076c",
         "filename": "include/v8.h",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "ea455ce9b8af235644558594dcc89eacff8eadf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a102ec7_3f8346a1",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4755,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-08-22T10:28:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc97b652_ea92076c",
+      "range": {
+        "startLine": 4755,
+        "startChar": 36,
+        "endLine": 4755,
+        "endChar": 38
+      },
+      "revId": "ea455ce9b8af235644558594dcc89eacff8eadf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "4489f038_c9e7ae05",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5086,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-08-22T10:28:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "049899ca_beb01330",
+      "range": {
+        "startLine": 5083,
+        "startChar": 0,
+        "endLine": 5086,
+        "endChar": 33
+      },
+      "revId": "ea455ce9b8af235644558594dcc89eacff8eadf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24f9302e_5da3d3b2",
         "filename": "src/api.cc",
         "patchSetId": 2
@@ -128,6 +224,30 @@
       "writtenOn": "2018-08-22T09:07:02Z",
       "side": 1,
       "message": "question: I am confused why the reinterpret_cast is needed here, shouldn\u0027t the types already match? Also, shouldn\u0027t this be {\u0026WasmMemoryDeleter} instead to get the function address?",
+      "range": {
+        "startLine": 7873,
+        "startChar": 12,
+        "endLine": 7873,
+        "endChar": 74
+      },
+      "revId": "ea455ce9b8af235644558594dcc89eacff8eadf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09903ddc_8c2df6a5",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7873,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-08-22T10:28:04Z",
+      "side": 1,
+      "message": "The functions have a specialized third parameter (WasmEngine* and ArrayBufferAllocator* instead of void*), so their types do not match. Alternatively I could make them void* and move the cast inside of those methods. I prefer this pattern though because it makes it more obvious what type the functions expect.\n\nRegarding the \u0026: that is C syntax AFAIK (and hence also valid in C++ somehow) but in C++ just the function name without application implies the function pointer.",
+      "parentUuid": "24f9302e_5da3d3b2",
       "range": {
         "startLine": 7873,
         "startChar": 12,
@@ -160,6 +280,30 @@
       "revId": "ea455ce9b8af235644558594dcc89eacff8eadf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1f63e49_f2fff2ce",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-08-22T10:28:04Z",
+      "side": 1,
+      "message": "So, now that blink might call the memory tracker, there is no single isolate we can signal, so we simply do not signal any. We will send out a signal once a memory that is not shared gets freed.\n\nThis is somewhat imprecise, as we report the sum of all memories across isolate but call the counter only on a specific isolate, depending who owned the memory that is currently being freed.\n\nThis is used only for counters.",
+      "parentUuid": "554d2c1b_5c82b2e1",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 16
+      },
+      "revId": "ea455ce9b8af235644558594dcc89eacff8eadf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
