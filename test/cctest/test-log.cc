@@ -904,16 +904,20 @@ TEST(BuiltinsNotLoggedAsLazyCompile) {
     logger.LogCompiledFunctions();
     logger.StopLogging();
 
-    i::EmbeddedVector<char, 100> address_buffer;
     i::Handle<i::Code> builtin = logger.i_isolate()->builtins()->builtin_handle(
-        i::Builtins::kStringPrototypeToLowerCaseIntl);
-    i::SNPrintF(address_buffer, ",0x%" V8PRIxPTR ",%d,",
-                builtin->InstructionStart(), builtin->InstructionSize());
-    std::string address(address_buffer.start());
+        i::Builtins::kStringPrototypeCharAt);
+    i::EmbeddedVector<char, 100> buffer;
 
-    // Should only be logged as "Builtin", not as "LazyCompile".
-    CHECK(logger.ContainsLine({"code-creation,Builtin,3,", address}));
-    CHECK(!logger.ContainsLine({"code-creation,LazyCompile,3,", address}));
+    // Should only be logged as "Builtin" with a name, never as "LazyCompile".
+    i::SNPrintF(buffer, ",0x%" V8PRIxPTR ",%d,StringPrototypeCharAt",
+                builtin->InstructionStart(), builtin->InstructionSize());
+    CHECK(logger.ContainsLine(
+        {"code-creation,Builtin,3,", std::string(buffer.start())}));
+
+    i::SNPrintF(buffer, ",0x%" V8PRIxPTR ",%d,", builtin->InstructionStart(),
+                builtin->InstructionSize());
+    CHECK(!logger.ContainsLine(
+        {"code-creation,LazyCompile,3,", std::string(buffer.start())}));
   }
   isolate->Dispose();
 }
