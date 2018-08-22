@@ -16,6 +16,24 @@
       "revId": "08ef9b5d65312a777b37b23c9e0ac399384df581",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f10d4ad_1f41c62c",
+        "filename": "src/log.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2150,
+      "author": {
+        "id": 1151884
+      },
+      "writtenOn": "2018-08-22T10:39:55Z",
+      "side": 1,
+      "message": "It looks like I can\u0027t completely exclude Builtins, since API functions and callbacks will get excluded, and we want to log those... so I just removed the redundant log.",
+      "parentUuid": "db0a4eab_124f073e",
+      "revId": "08ef9b5d65312a777b37b23c9e0ac399384df581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
