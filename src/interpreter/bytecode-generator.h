@@ -182,11 +182,11 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void BuildArrayLiteralSpread(Spread* spread, Register array, Register index,
                                FeedbackSlot index_slot,
                                FeedbackSlot element_slot);
-  void BuildArrayLiteralElementsInsertion(Register array,
-                                          int first_spread_index,
-                                          ZonePtrList<Expression>* elements,
-                                          bool skip_constants);
-
+  void BuildCreateArrayLiteral(ZonePtrList<Expression>* elements,
+                               bool can_use_boilerplate,
+                               bool use_fast_shallow_clone = false,
+                               int runtime_flags = 0,
+                               ArrayLiteral* expr = nullptr);
   void BuildCreateObjectLiteral(Register literal, uint8_t flags, size_t entry);
   void AllocateTopLevelRegisters();
   void VisitArgumentsObject(Variable* variable);
