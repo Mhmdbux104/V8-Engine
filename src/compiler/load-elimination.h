@@ -82,22 +82,24 @@ class V8_EXPORT_PRIVATE LoadElimination final
         elements_[i] = Element();
       }
     }
-    AbstractElements(Node* object, Node* index, Node* value,
+    AbstractElements(Node* object, Node* index, Node* value, int header_size,
                      MachineRepresentation representation, Zone* zone)
         : AbstractElements(zone) {
-      elements_[next_index_++] = Element(object, index, value, representation);
+      elements_[next_index_++] =
+          Element(object, index, value, header_size, representation);
     }
 
     AbstractElements const* Extend(Node* object, Node* index, Node* value,
+                                   int header_size,
                                    MachineRepresentation representation,
                                    Zone* zone) const {
       AbstractElements* that = new (zone) AbstractElements(*this);
       that->elements_[that->next_index_] =
-          Element(object, index, value, representation);
+          Element(object, index, value, header_size, representation);
       that->next_index_ = (that->next_index_ + 1) % arraysize(elements_);
       return that;
     }
-    Node* Lookup(Node* object, Node* index,
+    Node* Lookup(Node* object, Node* index, int header_size,
                  MachineRepresentation representation) const;
     AbstractElements const* Kill(Node* object, Node* index, Zone* zone) const;
     bool Equals(AbstractElements const* that) const;
@@ -109,16 +111,18 @@ class V8_EXPORT_PRIVATE LoadElimination final
    private:
     struct Element {
       Element() {}
-      Element(Node* object, Node* index, Node* value,
+      Element(Node* object, Node* index, Node* value, int header_size,
               MachineRepresentation representation)
           : object(object),
             index(index),
             value(value),
+            header_size(header_size),
             representation(representation) {}
 
       Node* object = nullptr;
       Node* index = nullptr;
       Node* value = nullptr;
+      int header_size = 0;
       MachineRepresentation representation = MachineRepresentation::kNone;
     };
 
@@ -243,11 +247,12 @@ class V8_EXPORT_PRIVATE LoadElimination final
     Node* LookupField(Node* object, size_t index) const;
 
     AbstractState const* AddElement(Node* object, Node* index, Node* value,
+                                    int header_size,
                                     MachineRepresentation representation,
                                     Zone* zone) const;
     AbstractState const* KillElement(Node* object, Node* index,
                                      Zone* zone) const;
-    Node* LookupElement(Node* object, Node* index,
+    Node* LookupElement(Node* object, Node* index, int header_size,
                         MachineRepresentation representation) const;
 
     AbstractState const* AddCheck(Node* node, Zone* zone) const;

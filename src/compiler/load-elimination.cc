@@ -227,12 +227,14 @@ bool IsCompatible(MachineRepresentation r1, MachineRepresentation r2) {
 }  // namespace
 
 Node* LoadElimination::AbstractElements::Lookup(
-    Node* object, Node* index, MachineRepresentation representation) const {
+    Node* object, Node* index, int header_size,
+    MachineRepresentation representation) const {
   for (Element const element : elements_) {
     if (element.object == nullptr) continue;
     DCHECK_NOT_NULL(element.index);
     DCHECK_NOT_NULL(element.value);
     if (MustAlias(object, element.object) && MustAlias(index, element.index) &&
+        header_size == element.header_size &&
         IsCompatible(representation, element.representation)) {
       return element.value;
     }
@@ -573,25 +575,26 @@ LoadElimination::AbstractState const* LoadElimination::AbstractState::KillMaps(
 }
 
 Node* LoadElimination::AbstractState::LookupElement(
-    Node* object, Node* index, MachineRepresentation representation) const {
+    Node* object, Node* index, int header_size,
+    MachineRepresentation representation) const {
   if (this->elements_) {
-    return this->elements_->Lookup(object, index, representation);
+    return this->elements_->Lookup(object, index, header_size, representation);
   }
   return nullptr;
 }
 
 LoadElimination::AbstractState const*
 LoadElimination::AbstractState::AddElement(Node* object, Node* index,
-                                           Node* value,
+                                           Node* value, int header_size,
                                            MachineRepresentation representation,
                                            Zone* zone) const {
   AbstractState* that = new (zone) AbstractState(*this);
   if (that->elements_) {
-    that->elements_ =
-        that->elements_->Extend(object, index, value, representation, zone);
+    that->elements_ = that->elements_->Extend(object, index, value, header_size,
+                                              representation, zone);
   } else {
-    that->elements_ =
-        new (zone) AbstractElements(object, index, value, representation, zone);
+    that->elements_ = new (zone) AbstractElements(
+        object, index, value, header_size, representation, zone);
   }
   return that;
 }
@@ -1009,8 +1012,9 @@ Reduction LoadElimination::ReduceLoadElement(Node* node) {
     case MachineRepresentation::kTaggedSigned:
     case MachineRepresentation::kTaggedPointer:
     case MachineRepresentation::kTagged:
-      if (Node* replacement = state->LookupElement(
-              object, index, access.machine_type.representation())) {
+      if (Node* replacement =
+              state->LookupElement(object, index, access.header_size,
+                                   access.machine_type.representation())) {
         // Make sure we don't resurrect dead {replacement} nodes.
         // Skip lowering if the type of the {replacement} node is not a subtype
         // of the original {node}'s type.
@@ -1022,7 +1026,7 @@ Reduction LoadElimination::ReduceLoadElement(Node* node) {
           return Replace(replacement);
         }
       }
-      state = state->AddElement(object, index, node,
+      state = state->AddElement(object, index, node, access.header_size,
                                 access.machine_type.representation(), zone());
       return UpdateState(node, state);
   }
@@ -1037,8 +1041,8 @@ Reduction LoadElimination::ReduceStoreElement(Node* node) {
   Node* const effect = NodeProperties::GetEffectInput(node);
   AbstractState const* state = node_states_.Get(effect);
   if (state == nullptr) return NoChange();
-  Node* const old_value =
-      state->LookupElement(object, index, access.machine_type.representation());
+  Node* const old_value = state->LookupElement(
+      object, index, access.header_size, access.machine_type.representation());
   if (old_value == new_value) {
     // This store is fully redundant.
     return Replace(effect);
@@ -1063,7 +1067,7 @@ Reduction LoadElimination::ReduceStoreElement(Node* node) {
     case MachineRepresentation::kTaggedSigned:
     case MachineRepresentation::kTaggedPointer:
     case MachineRepresentation::kTagged:
-      state = state->AddElement(object, index, new_value,
+      state = state->AddElement(object, index, new_value, access.header_size,
                                 access.machine_type.representation(), zone());
       break;
   }
