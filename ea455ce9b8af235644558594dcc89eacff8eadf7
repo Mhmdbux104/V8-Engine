@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0b8f1d0_17cc831d",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4670,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-22T09:07:02Z",
+      "side": 1,
+      "message": "nit: Typo.",
+      "range": {
+        "startLine": 4670,
+        "startChar": 36,
+        "endLine": 4670,
+        "endChar": 38
+      },
+      "revId": "ea455ce9b8af235644558594dcc89eacff8eadf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecfd85c7_c9ec3a67",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4678,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-22T09:07:02Z",
+      "side": 1,
+      "message": "I am wondering whether we should try to make this constructor private, because it should never be used by the embedder directly and is only used by ArrayBuffer::GetContents. We would just keep the ArrayBuffer be a friend of this Contents class so that it is the only class allowed to construct instances. WDYT?",
+      "range": {
+        "startLine": 4675,
+        "startChar": 0,
+        "endLine": 4678,
+        "endChar": 33
+      },
+      "revId": "ea455ce9b8af235644558594dcc89eacff8eadf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc97b652_ea92076c",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4755,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-22T09:07:02Z",
+      "side": 1,
+      "message": "nit: Typo.",
+      "range": {
+        "startLine": 4755,
+        "startChar": 36,
+        "endLine": 4755,
+        "endChar": 38
+      },
+      "revId": "ea455ce9b8af235644558594dcc89eacff8eadf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0aa4cea_e312a3ab",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5074,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-22T09:07:02Z",
+      "side": 1,
+      "message": "nit: Typo.",
+      "range": {
+        "startLine": 5074,
+        "startChar": 36,
+        "endLine": 5074,
+        "endChar": 38
+      },
+      "revId": "ea455ce9b8af235644558594dcc89eacff8eadf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "049899ca_beb01330",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5086,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-22T09:07:02Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 5083,
+        "startChar": 0,
+        "endLine": 5086,
+        "endChar": 33
+      },
+      "revId": "ea455ce9b8af235644558594dcc89eacff8eadf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24f9302e_5da3d3b2",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7873,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-22T09:07:02Z",
+      "side": 1,
+      "message": "question: I am confused why the reinterpret_cast is needed here, shouldn\u0027t the types already match? Also, shouldn\u0027t this be {\u0026WasmMemoryDeleter} instead to get the function address?",
+      "range": {
+        "startLine": 7873,
+        "startChar": 12,
+        "endLine": 7873,
+        "endChar": 74
+      },
+      "revId": "ea455ce9b8af235644558594dcc89eacff8eadf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "554d2c1b_5c82b2e1",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-22T09:07:02Z",
+      "side": 1,
+      "message": "Why this change? Can you elaborate under which conditions the {isolate} can be {nullptr} here.",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 16
+      },
+      "revId": "ea455ce9b8af235644558594dcc89eacff8eadf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
