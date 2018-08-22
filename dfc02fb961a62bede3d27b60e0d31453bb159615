@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96353705_2514020c",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-22T19:45:05Z",
+      "side": 1,
+      "message": "This is a hack. Let\u0027s talk about a better solution tomorrow.",
+      "revId": "dfc02fb961a62bede3d27b60e0d31453bb159615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
