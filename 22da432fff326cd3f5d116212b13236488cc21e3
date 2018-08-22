@@ -16,6 +16,24 @@
       "revId": "22da432fff326cd3f5d116212b13236488cc21e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "537830ce_f356f1b6",
+        "filename": "src/safepoint-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-08-22T08:41:41Z",
+      "side": 1,
+      "message": "Seems like a good idea, we could dcheck the result fits in an int as well.",
+      "parentUuid": "e619eaa2_58497402",
+      "revId": "22da432fff326cd3f5d116212b13236488cc21e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
