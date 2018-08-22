@@ -104,6 +104,9 @@ class Script : public Struct, public NeverReadOnlySpaceObject {
   // [host_defined_options]: Options defined by the embedder.
   DECL_ACCESSORS(host_defined_options, FixedArray)
 
+  // [disassembly]: if the script is disassembly. Encoded in flag.
+  DECL_BOOLEAN_ACCESSORS(disassembly)
+
   // [compilation_type]: how the the script was compiled. Encoded in the
   // 'flags' field.
   inline CompilationType compilation_type();
@@ -215,7 +218,8 @@ class Script : public Struct, public NeverReadOnlySpaceObject {
   // Bit positions in the flags field.
   static const int kCompilationTypeBit = 0;
   static const int kCompilationStateBit = 1;
-  static const int kOriginOptionsShift = 2;
+  static const int kDisassemblyBit = 2;
+  static const int kOriginOptionsShift = 3;
   static const int kOriginOptionsSize = 4;
   static const int kOriginOptionsMask = ((1 << kOriginOptionsSize) - 1)
                                         << kOriginOptionsShift;

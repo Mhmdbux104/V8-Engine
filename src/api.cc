@@ -9069,7 +9069,9 @@ int debug::Script::ColumnOffset() const {
 
 std::vector<int> debug::Script::LineEnds() const {
   i::Handle<i::Script> script = Utils::OpenHandle(this);
-  if (script->type() == i::Script::TYPE_WASM) return std::vector<int>();
+  if (script->type() == i::Script::TYPE_WASM && script->disassembly()) {
+    return std::vector<int>();
+  }
   i::Isolate* isolate = script->GetIsolate();
   i::HandleScope scope(isolate);
   i::Script::InitLineEnds(script);
@@ -9135,6 +9137,10 @@ MaybeLocal<String> debug::Script::Source() const {
 
 bool debug::Script::IsWasm() const {
   return Utils::OpenHandle(this)->type() == i::Script::TYPE_WASM;
+}
+
+bool debug::Script::IsWasmWithSourceMap() const {
+  return !Utils::OpenHandle(this)->disassembly();
 }
 
 bool debug::Script::IsModule() const {
