@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43f5abaa_67c437d0",
+        "filename": "src/objects/string.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-23T12:31:28Z",
+      "side": 1,
+      "message": "nit: Unbalanced parens.",
+      "range": {
+        "startLine": 728,
+        "startChar": 65,
+        "endLine": 728,
+        "endChar": 68
+      },
+      "revId": "ac0c83248e6d3726e5c3064f3f746d7ab969a1ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
