@@ -225,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "88046bdd_628fde4b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2481,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-23T15:50:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64cb3ba3_8bd8b92c",
+      "range": {
+        "startLine": 2465,
+        "startChar": 4,
+        "endLine": 2481,
+        "endChar": 5
+      },
+      "revId": "6e7fbfbcd7f6b19e066eb577713d02c9246cae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "444ba6cb_70911f14",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 12
