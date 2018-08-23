@@ -1222,6 +1222,33 @@ class Isolate : private HiddenFactory {
     language_tag_regexp_matcher_ = language_tag_regexp_matcher;
     language_variant_regexp_matcher_ = language_variant_regexp_matcher;
   }
+
+  icu::RegexMatcher* timezone_name_location_part_regexp_matcher() {
+    return timezone_name_location_part_regexp_matcher_;
+  }
+
+  icu::RegexMatcher* gmt_offset_timezone_name_check_regexp_matcher() {
+    return gmt_offset_timezone_name_check_regexp_matcher_;
+  }
+
+  icu::RegexMatcher* timezone_name_check_regexp_matcher() {
+    return timezone_name_check_regexp_matcher_;
+  }
+
+  void set_timezone_regexp_matchers(
+      icu::RegexMatcher* timezone_name_location_part_regexp_matcher,
+      icu::RegexMatcher* gmt_offset_timezone_name_check_regexp_matcher,
+      icu::RegexMatcher* timezone_name_check_regexp_matcher) {
+    DCHECK_NULL(timezone_name_location_part_regexp_matcher_);
+    DCHECK_NULL(gmt_offset_timezone_name_check_regexp_matcher_);
+    DCHECK_NULL(timezone_name_check_regexp_matcher_);
+    timezone_name_location_part_regexp_matcher_ =
+        timezone_name_location_part_regexp_matcher;
+    gmt_offset_timezone_name_check_regexp_matcher_ =
+        gmt_offset_timezone_name_check_regexp_matcher;
+    timezone_name_check_regexp_matcher_ = timezone_name_check_regexp_matcher;
+  }
+
 #endif  // V8_INTL_SUPPORT
 
   static const int kProtectorValid = 1;
@@ -1720,6 +1747,9 @@ class Isolate : private HiddenFactory {
   icu::RegexMatcher* language_singleton_regexp_matcher_;
   icu::RegexMatcher* language_tag_regexp_matcher_;
   icu::RegexMatcher* language_variant_regexp_matcher_;
+  icu::RegexMatcher* timezone_name_location_part_regexp_matcher_;
+  icu::RegexMatcher* gmt_offset_timezone_name_check_regexp_matcher_;
+  icu::RegexMatcher* timezone_name_check_regexp_matcher_;
   std::string default_locale_;
 #endif  // V8_INTL_SUPPORT
 

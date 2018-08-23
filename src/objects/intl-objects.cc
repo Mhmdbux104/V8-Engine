@@ -21,6 +21,7 @@
 #include "src/isolate.h"
 #include "src/objects-inl.h"
 #include "src/objects/js-collator-inl.h"
+#include "src/objects/js-date-time-format-inl.h"
 #include "src/objects/managed.h"
 #include "src/objects/string.h"
 #include "src/property-descriptor.h"
@@ -98,21 +99,287 @@ bool ExtractBooleanSetting(Isolate* isolate, Handle<JSObject> options,
   return false;
 }
 
-icu::SimpleDateFormat* CreateICUDateFormat(Isolate* isolate,
-                                           const icu::Locale& icu_locale,
-                                           Handle<JSObject> options) {
+// ecma-402/#sec-isvalidtimezonename
+bool IsValidTimeZoneName(const std::string& timezone) {
+  UErrorCode status = U_ZERO_ERROR;
+  icu::UnicodeString canonical_ustr;
+  icu::UnicodeString timezone_ustr = timezone.c_str();
+  UBool system_id = TRUE;
+  icu::TimeZone::getCanonicalID(timezone_ustr, canonical_ustr, system_id,
+                                status);
+  std::string canonical;
+  canonical_ustr.toUTF8String(canonical);
+  if (U_SUCCESS(status)) return canonical != "Etc/Unknown";
+  return true;
+}
+
+void BuildTimezoneRegexps(Isolate* isolate) {
+  constexpr char kTimezoneNameLocationPartRegexp[] =
+      "^([A-Za-z]+)((?:[_-][A-Za-z]+)+)*$";
+  constexpr char kGMTOffsetTimezoneNameCheckRegexp[] =
+      "^(?:ETC/GMT)(0|[+-](?:[0-9]|1[0-4]))$";
+  constexpr char kTimezoneNameCheckRegexp[] =
+      "^([A-Za-z]+)/([A-Za-z_-]+)((?:\\/[A-Za-z_-]+)+)*$";
+
+  UErrorCode status = U_ZERO_ERROR;
+  icu::RegexMatcher* timezone_name_location_part_regexp_matcher =
+      new icu::RegexMatcher(
+          icu::UnicodeString(kTimezoneNameLocationPartRegexp, -1, US_INV), 0,
+          status);
+  icu::RegexMatcher* gmt_offset_timezone_name_check_regexp_matcher =
+      new icu::RegexMatcher(
+          icu::UnicodeString(kGMTOffsetTimezoneNameCheckRegexp, -1, US_INV), 0,
+          status);
+  icu::RegexMatcher* timezone_name_check_regexp_matcher = new icu::RegexMatcher(
+      icu::UnicodeString(kTimezoneNameCheckRegexp, -1, US_INV), 0, status);
+  CHECK(U_SUCCESS(status));
+
+  isolate->set_timezone_regexp_matchers(
+      timezone_name_location_part_regexp_matcher,
+      gmt_offset_timezone_name_check_regexp_matcher,
+      timezone_name_check_regexp_matcher);
+}
+
+icu::RegexMatcher* GetTimezoneNameLocationPartRegexMatcher(Isolate* isolate) {
+  icu::RegexMatcher* matcher =
+      isolate->timezone_name_location_part_regexp_matcher();
+  if (matcher == nullptr) {
+    BuildTimezoneRegexps(isolate);
+    matcher = isolate->timezone_name_location_part_regexp_matcher();
+    CHECK_NOT_NULL(matcher);
+  }
+  return matcher;
+}
+
+icu::RegexMatcher* GetGMTOffsetTimezoneNameCheckRegexMatcher(Isolate* isolate) {
+  icu::RegexMatcher* matcher =
+      isolate->gmt_offset_timezone_name_check_regexp_matcher();
+  if (matcher == nullptr) {
+    BuildTimezoneRegexps(isolate);
+    matcher = isolate->gmt_offset_timezone_name_check_regexp_matcher();
+    CHECK_NOT_NULL(matcher);
+  }
+  return matcher;
+}
+
+icu::RegexMatcher* GetTimezoneNameCheckRegexMatcher(Isolate* isolate) {
+  icu::RegexMatcher* matcher = isolate->timezone_name_check_regexp_matcher();
+  if (matcher == nullptr) {
+    BuildTimezoneRegexps(isolate);
+    matcher = isolate->timezone_name_check_regexp_matcher();
+    CHECK_NOT_NULL(matcher);
+  }
+  return matcher;
+}
+
+/**
+ * Returns titlecased location, bueNos_airES -> Buenos_Aires
+ * or ho_cHi_minH -> Ho_Chi_Minh. It is locale-agnostic and only
+ * deals with ASCII only characters.
+ * 'of', 'au' and 'es' are special-cased and lowercased.
+ */
+Maybe<std::string> ToTitleCaseTimezoneLocation(Isolate* isolate,
+                                               const std::string& location) {
+  printf("ToTitleCaseTimezoneLocation(%s)\n", location.c_str());
+  icu::RegexMatcher* matcher = GetTimezoneNameLocationPartRegexMatcher(isolate);
+  icu::UnicodeString location_ustr(location.c_str());
+  // Note: icu::RegexMatcher::reset does not make a copy of the input string
+  // so cannot use a temp value; ie: cannot create it as a call parameter.
+  matcher->reset(location_ustr);
+  UErrorCode status = U_ZERO_ERROR;
+  bool mathed = matcher->matches(status);
+  if (!mathed || V8_UNLIKELY(U_FAILURE(status))) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(
+            MessageTemplate::kExpectedLocation,
+            isolate->factory()->NewStringFromAsciiChecked(location.c_str())),
+        Nothing<std::string>());
+  }
+  CHECK_GT(matcher->groupCount(), 1);
+  icu::UnicodeString group1_ustr = matcher->group(1, status);
+  CHECK(U_SUCCESS(status));
+  std::string result;
+  group1_ustr.toUTF8String(result);
+  transform(++(result.begin()), result.end(), ++(result.begin()), tolower);
+  result[0] = toupper(result[0]);
+  printf("res 1  (%s) %d\n", result.c_str(), matcher->groupCount());
+  if (matcher->groupCount() > 2) {
+    icu::UnicodeString group2_ustr = matcher->group(2, status);
+    CHECK(U_SUCCESS(status));
+    std::string group2;
+    group1_ustr.toUTF8String(group2);
+    // The first character is a separator, '_' or '-'.
+    // None of IANA zone names has both '_' and '-'.
+    char separator = group2[0];
+    transform(group2.begin(), group2.end(), group2.begin(), tolower);
+    size_t found = 0;
+    while ((found = group2.find(separator, found)) != std::string::npos) {
+      if (!((found + 2 >= group2.length()) &&
+            ((group2[found + 1] == 'o' && group2[found + 2] == 'f') ||
+             (group2[found + 1] == 'e' && group2[found + 2] == 's') ||
+             (group2[found + 1] == 'a' && group2[found + 2] == 'u')) &&
+            (found + 2 == group2.length() || group2[found + 3] == separator))) {
+        group2[found + 1] = toupper(group2[found + 1]);
+      }
+    }
+    result += group2;
+    printf("res 2  (%s)\n", result.c_str());
+  }
+  return Just(result);
+}
+
+// ecma-402/#sec-canonicalizetimezonename
+Maybe<std::string> CanonicalizeTimeZoneName(Isolate* isolate,
+                                            const std::string& timezone) {
+  printf("CanonicalizeTimeZoneName input = %s\n", timezone.c_str());
+  // 1. Let ianaTimeZone be the Zone or Link name of the IANA Time Zone Database
+  // such that timeZone, converted to upper case as described in 6.1, is equal
+  // to ianaTimeZone, converted to upper case as described in 6.1.
+  std::string upper = timezone;
+  transform(upper.begin(), upper.end(), upper.begin(), toupper);
+
+  // 3. If ianaTimeZone is "Etc/UTC" or "Etc/GMT", return "UTC".
+  if (upper == "UTC" || upper == "GMT" || upper == "ETC/UTC" ||
+      upper == "ETC/GMT") {
+    printf("3 in CanonicalizeTimeZoneName return UTC\n");
+    return Just(std::string("UTC"));
+  }
+
+  // We expect only _, '-' and / beside ASCII letters.
+  // All inputs should conform to Area/Location(/Location)*, or Etc/GMT* .
+  // TODO(jshin): 1. Support 'GB-Eire", 'EST5EDT", "ROK', 'US/*', 'NZ' and many
+  // other aliases/linked names when moving timezone validation code to C++.
+  // See crbug.com/364374 and crbug.com/v8/8007 .
+  // 2. Resolve the difference betwee CLDR/ICU and IANA time zone db.
+  // See http://unicode.org/cldr/trac/ticket/9892 and crbug.com/645807 .
+  icu::RegexMatcher* timezone_name_matcher =
+      GetTimezoneNameCheckRegexMatcher(isolate);
+  icu::UnicodeString timezone_ustr(timezone.c_str());
+  // Note: icu::RegexMatcher::reset does not make a copy of the input string
+  // so cannot use a temp value; ie: cannot create it as a call parameter.
+  timezone_name_matcher->reset(timezone_ustr);
+  UErrorCode status = U_ZERO_ERROR;
+  bool mathed = timezone_name_matcher->matches(status);
+  icu::UnicodeString group1_ustr;
+  icu::UnicodeString group2_ustr;
+  std::string group1;
+  std::string group2;
+  if (!mathed || V8_UNLIKELY(U_FAILURE(status))) {
+    printf("GetTimezoneNameCheckRegexMatcher not matched %s\n",
+           timezone.c_str());
+    icu::RegexMatcher* gmt_offset_matcher =
+        GetGMTOffsetTimezoneNameCheckRegexMatcher(isolate);
+    icu::UnicodeString upper_ustr(upper.c_str());
+    // Note: icu::RegexMatcher::reset does not make a copy of the input string
+    // so cannot use a temp value; ie: cannot create it as a call parameter.
+    gmt_offset_matcher->reset(upper_ustr);
+    mathed = gmt_offset_matcher->matches(status);
+    if (mathed && V8_UNLIKELY(U_SUCCESS(status)) &&
+        gmt_offset_matcher->groupCount() == 2) {
+      printf("GetGMTOffsetTimezoneNameCheckRegexMatcher matched %s %d\n",
+             upper.c_str(), gmt_offset_matcher->groupCount());
+      group1_ustr = gmt_offset_matcher->group(1, status);
+      CHECK(U_SUCCESS(status));
+      group1_ustr.toUTF8String(group1);
+      printf("returnd Etc/GMT%s\n", group1.c_str());
+      return Just("Etc/GMT" + group1);
+    } else {
+      printf("GetGMTOffsetTimezoneNameCheckRegexMatcher not matched %s %d\n",
+             upper.c_str(), gmt_offset_matcher->groupCount());
+      THROW_NEW_ERROR_RETURN_VALUE(
+          isolate,
+          NewRangeError(
+              MessageTemplate::kInvalidTimeZone,
+              isolate->factory()->NewStringFromAsciiChecked(timezone.c_str())),
+          Nothing<std::string>());
+    }
+  }
+
+  printf("GetTimezoneNameCheckRegexMatcher matched %s\n", timezone.c_str());
+
+  group1_ustr = timezone_name_matcher->group(1, status);
+  CHECK(U_SUCCESS(status));
+  group1_ustr.toUTF8String(group1);
+  Maybe<std::string> maybe_title_group1 =
+      ToTitleCaseTimezoneLocation(isolate, group1);
+  MAYBE_RETURN(maybe_title_group1, Nothing<std::string>());
+
+  group2_ustr = timezone_name_matcher->group(2, status);
+  CHECK(U_SUCCESS(status));
+  group2_ustr.toUTF8String(group2);
+  Maybe<std::string> maybe_title_group2 =
+      ToTitleCaseTimezoneLocation(isolate, group2);
+  MAYBE_RETURN(maybe_title_group2, Nothing<std::string>());
+
+  std::string result =
+      maybe_title_group1.FromJust() + "/" + maybe_title_group2.FromJust();
+
+  printf("result 1  %s\n", result.c_str());
+
+  if (timezone_name_matcher->groupCount() >= 3) {
+    printf("timezone_name_matcher->groupCount() %d\n",
+           timezone_name_matcher->groupCount());
+    icu::UnicodeString group3_ustr = timezone_name_matcher->group(3, status);
+    CHECK(U_SUCCESS(status));
+    std::string group3;
+    group3_ustr.toUTF8String(group3);
+    printf("group3 = %s\n", group3.c_str());
+    size_t pos = 0;
+    size_t last_pos = 0;
+    while ((pos = group3.find("/", pos)) != std::string::npos) {
+      printf("result 2  %s\n", result.c_str());
+      Maybe<std::string> maybe_title_group3 = ToTitleCaseTimezoneLocation(
+          isolate, group3.substr(last_pos, pos - last_pos));
+      MAYBE_RETURN(maybe_title_group3, Nothing<std::string>());
+      result += "/" + maybe_title_group3.FromJust();
+      last_pos = pos + 1;
+    }
+    printf("result 3  %s\n", result.c_str());
+    printf("result %zu %lu  %s\n", last_pos, group3.length() - last_pos,
+           group3.c_str());
+    Maybe<std::string> maybe_title_group3 = ToTitleCaseTimezoneLocation(
+        isolate, group3.substr(last_pos, group3.length() - last_pos));
+    MAYBE_RETURN(maybe_title_group3, Nothing<std::string>());
+    result += "/" + maybe_title_group3.FromJust();
+
+    printf("result 4  %s\n", result.c_str());
+  }
+  return Just(result);
+}
+
+Maybe<icu::SimpleDateFormat*> CreateICUDateFormat(Isolate* isolate,
+                                                  const icu::Locale& icu_locale,
+                                                  Handle<JSObject> options) {
   // Create time zone as specified by the user. We have to re-create time zone
   // since calendar takes ownership.
   icu::TimeZone* tz = nullptr;
-  icu::UnicodeString timezone;
-  if (ExtractStringSetting(isolate, options, "timeZone", &timezone)) {
-    tz = icu::TimeZone::createTimeZone(timezone);
+  icu::UnicodeString timezone_ustr;
+  UErrorCode status = U_ZERO_ERROR;
+  if (ExtractStringSetting(isolate, options, "timeZone", &timezone_ustr)) {
+    std::string timezone;
+    timezone_ustr.toUTF8String(timezone);
+    Maybe<std::string> maybe_canonicalized =
+        CanonicalizeTimeZoneName(isolate, timezone);
+    MAYBE_RETURN(maybe_canonicalized, Nothing<icu::SimpleDateFormat*>());
+    std::string canonicalized = maybe_canonicalized.FromJust();
+    printf("CanonicalizeTimeZoneName '%s'\n", canonicalized.c_str());
+    if (!IsValidTimeZoneName(canonicalized)) {
+      THROW_NEW_ERROR_RETURN_VALUE(
+          isolate,
+          NewRangeError(
+              MessageTemplate::kInvalidTimeZone,
+              isolate->factory()->NewStringFromAsciiChecked(timezone.c_str())),
+          Nothing<icu::SimpleDateFormat*>());
+    }
+    tz = icu::TimeZone::createTimeZone(canonicalized.c_str());
   } else {
+    printf("ExtractStringSetting false\n");
     tz = icu::TimeZone::createDefault();
   }
 
   // Create a calendar using locale, and apply time zone to it.
-  UErrorCode status = U_ZERO_ERROR;
+  status = U_ZERO_ERROR;
   icu::Calendar* calendar =
       icu::Calendar::createInstance(tz, icu_locale, status);
 
@@ -126,34 +393,35 @@ icu::SimpleDateFormat* CreateICUDateFormat(Isolate* isolate,
     DCHECK(U_SUCCESS(status));
   }
 
+  Maybe<std::string> maybe_pattern =
+      JSDateTimeFormat::OptionsToPattern(isolate, options);
+  MAYBE_RETURN(maybe_pattern, Nothing<icu::SimpleDateFormat*>());
+  icu::UnicodeString skeleton(maybe_pattern.FromJust().c_str());
+
+  // See https://github.com/tc39/ecma402/issues/225 . The best pattern
+  // generation needs to be done in the base locale according to the
+  // current spec however odd it may be. See also crbug.com/826549 .
+  // This is a temporary work-around to get v8's external behavior to match
+  // the current spec, but does not follow the spec provisions mentioned
+  // in the above Ecma 402 issue.
+  // TODO(jshin): The spec may need to be revised because using the base
+  // locale for the pattern match is not quite right. Moreover, what to
+  // do with 'related year' part when 'chinese/dangi' calendar is specified
+  // has to be discussed. Revisit once the spec is clarified/revised.
+  icu::Locale no_extension_locale(icu_locale.getBaseName());
+  std::unique_ptr<icu::DateTimePatternGenerator> generator(
+      icu::DateTimePatternGenerator::createInstance(no_extension_locale,
+                                                    status));
+  icu::UnicodeString pattern;
+  if (U_SUCCESS(status)) pattern = generator->getBestPattern(skeleton, status);
+
   // Make formatter from skeleton. Calendar and numbering system are added
   // to the locale as Unicode extension (if they were specified at all).
-  icu::SimpleDateFormat* date_format = nullptr;
-  icu::UnicodeString skeleton;
-  if (ExtractStringSetting(isolate, options, "skeleton", &skeleton)) {
-    // See https://github.com/tc39/ecma402/issues/225 . The best pattern
-    // generation needs to be done in the base locale according to the
-    // current spec however odd it may be. See also crbug.com/826549 .
-    // This is a temporary work-around to get v8's external behavior to match
-    // the current spec, but does not follow the spec provisions mentioned
-    // in the above Ecma 402 issue.
-    // TODO(jshin): The spec may need to be revised because using the base
-    // locale for the pattern match is not quite right. Moreover, what to
-    // do with 'related year' part when 'chinese/dangi' calendar is specified
-    // has to be discussed. Revisit once the spec is clarified/revised.
-    icu::Locale no_extension_locale(icu_locale.getBaseName());
-    std::unique_ptr<icu::DateTimePatternGenerator> generator(
-        icu::DateTimePatternGenerator::createInstance(no_extension_locale,
-                                                      status));
-    icu::UnicodeString pattern;
-    if (U_SUCCESS(status))
-      pattern = generator->getBestPattern(skeleton, status);
-
-    date_format = new icu::SimpleDateFormat(pattern, icu_locale, status);
-    if (U_SUCCESS(status)) {
-      date_format->adoptCalendar(calendar);
+  icu::SimpleDateFormat* date_format =
+      new icu::SimpleDateFormat(pattern, icu_locale, status);
+  if (U_SUCCESS(status)) {
+    date_format->adoptCalendar(calendar);
     }
-  }
 
   if (U_FAILURE(status)) {
     delete calendar;
@@ -161,7 +429,7 @@ icu::SimpleDateFormat* CreateICUDateFormat(Isolate* isolate,
     date_format = nullptr;
   }
 
-  return date_format;
+  return Just(date_format);
 }
 
 void SetResolvedDateSettings(Isolate* isolate, const icu::Locale& icu_locale,
@@ -526,34 +794,24 @@ icu::Locale Intl::CreateICULocale(Isolate* isolate,
   return icu_locale;
 }
 
-bool DateFormat::IsValidTimeZone(icu::SimpleDateFormat* date_format) {
-  UErrorCode status = U_ZERO_ERROR;
-  // Set time zone and calendar.
-  const icu::Calendar* calendar = date_format->getCalendar();
-  const icu::TimeZone& tz = calendar->getTimeZone();
-  icu::UnicodeString time_zone;
-  tz.getID(time_zone);
-  icu::UnicodeString canonical_time_zone;
-  icu::TimeZone::getCanonicalID(time_zone, canonical_time_zone, status);
-  std::string timezone_str;
-  canonical_time_zone.toUTF8String(timezone_str);
-  if (U_SUCCESS(status)) return timezone_str != "Etc/Unknown";
-  return true;
-}
-
 // static
-icu::SimpleDateFormat* DateFormat::InitializeDateTimeFormat(
+Maybe<icu::SimpleDateFormat*> DateFormat::InitializeDateTimeFormat(
     Isolate* isolate, Handle<String> locale, Handle<JSObject> options,
     Handle<JSObject> resolved) {
   icu::Locale icu_locale = Intl::CreateICULocale(isolate, locale);
   DCHECK(!icu_locale.isBogus());
 
-  icu::SimpleDateFormat* date_format =
+  Maybe<icu::SimpleDateFormat*> maybe_date_format =
       CreateICUDateFormat(isolate, icu_locale, options);
+  MAYBE_RETURN(maybe_date_format, Nothing<icu::SimpleDateFormat*>());
+  icu::SimpleDateFormat* date_format = maybe_date_format.FromJust();
   if (!date_format) {
     // Remove extensions and try again.
     icu::Locale no_extension_locale(icu_locale.getBaseName());
-    date_format = CreateICUDateFormat(isolate, no_extension_locale, options);
+    maybe_date_format =
+        CreateICUDateFormat(isolate, no_extension_locale, options);
+    MAYBE_RETURN(maybe_date_format, Nothing<icu::SimpleDateFormat*>());
+    date_format = maybe_date_format.FromJust();
 
     if (!date_format) {
       FATAL("Failed to create ICU date format, are ICU data files missing?");
@@ -567,7 +825,7 @@ icu::SimpleDateFormat* DateFormat::InitializeDateTimeFormat(
   }
 
   CHECK_NOT_NULL(date_format);
-  return date_format;
+  return Just(date_format);
 }
 
 icu::SimpleDateFormat* DateFormat::UnpackDateFormat(Handle<JSObject> obj) {

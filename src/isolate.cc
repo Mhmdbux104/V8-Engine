@@ -2486,6 +2486,9 @@ Isolate::Isolate()
       language_singleton_regexp_matcher_(nullptr),
       language_tag_regexp_matcher_(nullptr),
       language_variant_regexp_matcher_(nullptr),
+      timezone_name_location_part_regexp_matcher_(nullptr),
+      gmt_offset_timezone_name_check_regexp_matcher_(nullptr),
+      timezone_name_check_regexp_matcher_(nullptr),
       default_locale_(""),
 #endif  // V8_INTL_SUPPORT
       serializer_enabled_(false),
@@ -2718,6 +2721,15 @@ Isolate::~Isolate() {
 
   delete language_variant_regexp_matcher_;
   language_variant_regexp_matcher_ = nullptr;
+
+  delete timezone_name_location_part_regexp_matcher_;
+  timezone_name_location_part_regexp_matcher_ = nullptr;
+
+  delete gmt_offset_timezone_name_check_regexp_matcher_;
+  gmt_offset_timezone_name_check_regexp_matcher_ = nullptr;
+
+  delete timezone_name_check_regexp_matcher_;
+  timezone_name_check_regexp_matcher_ = nullptr;
 #endif  // V8_INTL_SUPPORT
 
   delete regexp_stack_;
