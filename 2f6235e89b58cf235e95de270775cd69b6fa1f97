@@ -71,6 +71,23 @@
     },
     {
       "key": {
+        "uuid": "65a820f8_f3db4524",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2415,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-23T10:46:34Z",
+      "side": 1,
+      "message": "You could move the above branch out of this function into VisitArrayLiteral and put a DCHECK(!elements-\u003eis_empty()) here.\n\nIn the other use of BuildCreateArrayLiteral we are guaranteed to not have empty elements.",
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1cb2b920_4cedee56",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 17
@@ -111,6 +128,23 @@
         "endLine": 2421,
         "endChar": 39
       },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "091ad596_604a8fc2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2458,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-23T10:46:34Z",
+      "side": 1,
+      "message": "The DCHECK already says that so no need for the comment.",
       "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -180,6 +214,23 @@
         "endLine": 2523,
         "endChar": 4
       },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dcbd4cd_ce25d58e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2559,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-23T10:46:34Z",
+      "side": 1,
+      "message": "Nit: remove empty line now.",
       "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
