@@ -22,7 +22,7 @@ namespace wasm {
 
 #define __ masm.
 
-// TODO(v8:7424,v8:8018): Extend this test to all architectures.
+// TODO(v8:8018): Extend this test to all architectures.
 #if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32 || V8_TARGET_ARCH_ARM || \
     V8_TARGET_ARCH_ARM64
 
