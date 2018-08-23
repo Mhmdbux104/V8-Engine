@@ -21,6 +21,7 @@
 #include "src/isolate.h"
 #include "src/objects-inl.h"
 #include "src/objects/js-collator-inl.h"
+#include "src/objects/js-date-time-format-inl.h"
 #include "src/objects/managed.h"
 #include "src/objects/string.h"
 #include "src/property-descriptor.h"
@@ -98,15 +99,35 @@ bool ExtractBooleanSetting(Isolate* isolate, Handle<JSObject> options,
   return false;
 }
 
-icu::SimpleDateFormat* CreateICUDateFormat(Isolate* isolate,
-                                           const icu::Locale& icu_locale,
-                                           Handle<JSObject> options) {
+// ecma-402/#sec-isvalidtimezonename
+bool IsValidTimeZoneName(const icu::TimeZone& tz) {
+  UErrorCode status = U_ZERO_ERROR;
+  icu::UnicodeString id;
+  tz.getID(id);
+  icu::UnicodeString canonical;
+  icu::TimeZone::getCanonicalID(id, canonical, status);
+  if (U_SUCCESS(status)) return canonical != "Etc/Unknown";
+  return true;
+}
+
+Maybe<icu::SimpleDateFormat*> CreateICUDateFormat(Isolate* isolate,
+                                                  const icu::Locale& icu_locale,
+                                                  Handle<JSObject> options,
+                                                  Handle<Object> tz_name) {
   // Create time zone as specified by the user. We have to re-create time zone
   // since calendar takes ownership.
   icu::TimeZone* tz = nullptr;
-  icu::UnicodeString timezone;
-  if (ExtractStringSetting(isolate, options, "timeZone", &timezone)) {
-    tz = icu::TimeZone::createTimeZone(timezone);
+  if (tz_name->IsString()) {
+    std::string tz_str = (String::cast(*tz_name))->ToCString().get();
+    tz = icu::TimeZone::createTimeZone(tz_str.c_str());
+    if (!IsValidTimeZoneName(*tz)) {
+      THROW_NEW_ERROR_RETURN_VALUE(
+          isolate,
+          NewRangeError(
+              MessageTemplate::kInvalidTimeZone,
+              isolate->factory()->NewStringFromAsciiChecked(tz_str.c_str())),
+          Nothing<icu::SimpleDateFormat*>());
+    }
   } else {
     tz = icu::TimeZone::createDefault();
   }
@@ -125,43 +146,41 @@ icu::SimpleDateFormat* CreateICUDateFormat(Isolate* isolate,
     gc->setGregorianChange(start_of_time, status);
     DCHECK(U_SUCCESS(status));
   }
+  Maybe<std::string> maybe_pattern =
+      JSDateTimeFormat::OptionsToPattern(isolate, options);
+  MAYBE_RETURN(maybe_pattern, Nothing<icu::SimpleDateFormat*>());
+  icu::UnicodeString skeleton(maybe_pattern.FromJust().c_str());
+
+  // See https://github.com/tc39/ecma402/issues/225 . The best pattern
+  // generation needs to be done in the base locale according to the
+  // current spec however odd it may be. See also crbug.com/826549 .
+  // This is a temporary work-around to get v8's external behavior to match
+  // the current spec, but does not follow the spec provisions mentioned
+  // in the above Ecma 402 issue.
+  // TODO(jshin): The spec may need to be revised because using the base
+  // locale for the pattern match is not quite right. Moreover, what to
+  // do with 'related year' part when 'chinese/dangi' calendar is specified
+  // has to be discussed. Revisit once the spec is clarified/revised.
+  icu::Locale no_extension_locale(icu_locale.getBaseName());
+  std::unique_ptr<icu::DateTimePatternGenerator> generator(
+      icu::DateTimePatternGenerator::createInstance(no_extension_locale,
+                                                    status));
+  icu::UnicodeString pattern;
+  if (U_SUCCESS(status)) pattern = generator->getBestPattern(skeleton, status);
 
   // Make formatter from skeleton. Calendar and numbering system are added
   // to the locale as Unicode extension (if they were specified at all).
-  icu::SimpleDateFormat* date_format = nullptr;
-  icu::UnicodeString skeleton;
-  if (ExtractStringSetting(isolate, options, "skeleton", &skeleton)) {
-    // See https://github.com/tc39/ecma402/issues/225 . The best pattern
-    // generation needs to be done in the base locale according to the
-    // current spec however odd it may be. See also crbug.com/826549 .
-    // This is a temporary work-around to get v8's external behavior to match
-    // the current spec, but does not follow the spec provisions mentioned
-    // in the above Ecma 402 issue.
-    // TODO(jshin): The spec may need to be revised because using the base
-    // locale for the pattern match is not quite right. Moreover, what to
-    // do with 'related year' part when 'chinese/dangi' calendar is specified
-    // has to be discussed. Revisit once the spec is clarified/revised.
-    icu::Locale no_extension_locale(icu_locale.getBaseName());
-    std::unique_ptr<icu::DateTimePatternGenerator> generator(
-        icu::DateTimePatternGenerator::createInstance(no_extension_locale,
-                                                      status));
-    icu::UnicodeString pattern;
-    if (U_SUCCESS(status))
-      pattern = generator->getBestPattern(skeleton, status);
-
-    date_format = new icu::SimpleDateFormat(pattern, icu_locale, status);
-    if (U_SUCCESS(status)) {
-      date_format->adoptCalendar(calendar);
-    }
-  }
-
-  if (U_FAILURE(status)) {
+  icu::SimpleDateFormat* date_format =
+      new icu::SimpleDateFormat(pattern, icu_locale, status);
+  if (U_SUCCESS(status)) {
+    date_format->adoptCalendar(calendar);
+  } else {
     delete calendar;
     delete date_format;
     date_format = nullptr;
   }
 
-  return date_format;
+  return Just(date_format);
 }
 
 void SetResolvedDateSettings(Isolate* isolate, const icu::Locale& icu_locale,
@@ -543,38 +562,26 @@ icu::Locale Intl::CreateICULocale(Isolate* isolate,
   return icu_locale;
 }
 
-bool DateFormat::IsValidTimeZone(icu::SimpleDateFormat* date_format) {
-  UErrorCode status = U_ZERO_ERROR;
-  // Set time zone and calendar.
-  const icu::Calendar* calendar = date_format->getCalendar();
-  const icu::TimeZone& tz = calendar->getTimeZone();
-  icu::UnicodeString time_zone;
-  tz.getID(time_zone);
-  icu::UnicodeString canonical_time_zone;
-  icu::TimeZone::getCanonicalID(time_zone, canonical_time_zone, status);
-  std::string timezone_str;
-  canonical_time_zone.toUTF8String(timezone_str);
-  if (U_SUCCESS(status)) return timezone_str != "Etc/Unknown";
-  return true;
-}
-
 // static
-icu::SimpleDateFormat* DateFormat::InitializeDateTimeFormat(
+Maybe<icu::SimpleDateFormat*> DateFormat::InitializeDateTimeFormat(
     Isolate* isolate, Handle<String> locale, Handle<JSObject> options,
-    Handle<JSObject> resolved) {
+    Handle<JSObject> resolved, Handle<Object> tz_name) {
   icu::Locale icu_locale = Intl::CreateICULocale(isolate, locale);
   DCHECK(!icu_locale.isBogus());
 
-  icu::SimpleDateFormat* date_format =
-      CreateICUDateFormat(isolate, icu_locale, options);
-  if (!date_format) {
+  Maybe<icu::SimpleDateFormat*> maybe_date_format =
+      CreateICUDateFormat(isolate, icu_locale, options, tz_name);
+  MAYBE_RETURN(maybe_date_format, Nothing<icu::SimpleDateFormat*>());
+  icu::SimpleDateFormat* date_format = maybe_date_format.FromJust();
+
+  if (date_format == nullptr) {
     // Remove extensions and try again.
     icu::Locale no_extension_locale(icu_locale.getBaseName());
-    date_format = CreateICUDateFormat(isolate, no_extension_locale, options);
-
-    if (!date_format) {
-      FATAL("Failed to create ICU date format, are ICU data files missing?");
-    }
+    maybe_date_format =
+        CreateICUDateFormat(isolate, no_extension_locale, options, tz_name);
+    MAYBE_RETURN(maybe_date_format, Nothing<icu::SimpleDateFormat*>());
+    date_format = maybe_date_format.FromJust();
+    CHECK_NOT_NULL(date_format);
 
     // Set resolved settings (pattern, numbering system, calendar).
     SetResolvedDateSettings(isolate, no_extension_locale, date_format,
@@ -582,9 +589,7 @@ icu::SimpleDateFormat* DateFormat::InitializeDateTimeFormat(
   } else {
     SetResolvedDateSettings(isolate, icu_locale, date_format, resolved);
   }
-
-  CHECK_NOT_NULL(date_format);
-  return date_format;
+  return Just(date_format);
 }
 
 icu::SimpleDateFormat* DateFormat::UnpackDateFormat(Handle<JSObject> obj) {
