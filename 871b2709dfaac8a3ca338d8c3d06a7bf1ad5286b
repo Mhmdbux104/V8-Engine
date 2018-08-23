@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3925d440_52d6e095",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-08-23T18:14:15Z",
+      "side": 1,
+      "message": "This is \"inline\" but examples use \"string\"",
+      "range": {
+        "startLine": 1420,
+        "startChar": 50,
+        "endLine": 1420,
+        "endChar": 56
+      },
+      "revId": "871b2709dfaac8a3ca338d8c3d06a7bf1ad5286b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1214c56a_56378343",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-08-23T18:14:15Z",
+      "side": 1,
+      "message": "Seems like there should be a nicer way to do this string comparison, but I don\u0027t know the API well enough.",
+      "revId": "871b2709dfaac8a3ca338d8c3d06a7bf1ad5286b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f20f535d_95a92008",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-08-23T18:14:15Z",
+      "side": 1,
+      "message": "why move this up?",
+      "revId": "871b2709dfaac8a3ca338d8c3d06a7bf1ad5286b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
