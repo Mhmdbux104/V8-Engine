@@ -236,5 +236,55 @@ MaybeHandle<JSObject> JSDateTimeFormat::ResolvedOptions(
   return options;
 }
 
+Maybe<std::string> JSDateTimeFormat::OptionsToPattern(
+    Isolate* isolate, Handle<JSReceiver> options) {
+  std::string result;
+
+  bool hour12;
+  Maybe<bool> maybe_get_hour12 = Intl::GetBoolOption(
+      isolate, options, "hour12", "Intl.DateTimeFormat", &hour12);
+  MAYBE_RETURN(maybe_get_hour12, Nothing<std::string>());
+  for (auto item = kPatternItems.cbegin(); item != kPatternItems.cend();
+       ++item) {
+    std::vector<const char*> allowed_values;
+    std::map<const std::string, const std::string> map;
+    if (item->property == "hour") {
+      const char* two_digit_value;
+      const char* numeric_value;
+      if (maybe_get_hour12.FromJust()) {
+        if (hour12) {
+          two_digit_value = "hh";
+          numeric_value = "h";
+        } else {
+          two_digit_value = "HH";
+          numeric_value = "H";
+        }
+      } else {
+        two_digit_value = "jj";
+        numeric_value = "j";
+      }
+      map.insert(std::make_pair("2-digit", two_digit_value));
+      map.insert(std::make_pair("numeric", numeric_value));
+      allowed_values.push_back("2-digit");
+      allowed_values.push_back("numeric");
+    } else {
+      for (auto pair = item->pairs.cbegin(); pair != item->pairs.cend();
+           ++pair) {
+        allowed_values.push_back(pair->value.c_str());
+        map.insert(std::make_pair(pair->value, pair->pattern));
+      }
+    }
+    std::unique_ptr<char[]> input;
+    Maybe<bool> maybe_get_option =
+        Intl::GetStringOption(isolate, options, item->property.c_str(),
+                              allowed_values, "Intl.DateTimeFormat", &input);
+    MAYBE_RETURN(maybe_get_option, Nothing<std::string>());
+    if (maybe_get_option.FromJust()) {
+      result += map.find(input.get())->second;
+    }
+  }
+  return Just(result);
+}
+
 }  // namespace internal
 }  // namespace v8

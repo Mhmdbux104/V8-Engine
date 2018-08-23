@@ -201,11 +201,12 @@ RUNTIME_FUNCTION(Runtime_MarkAsInitializedIntlObjectOfType) {
 RUNTIME_FUNCTION(Runtime_CreateDateTimeFormat) {
   HandleScope scope(isolate);
 
-  DCHECK_EQ(3, args.length());
+  DCHECK_EQ(4, args.length());
 
   CONVERT_ARG_HANDLE_CHECKED(String, locale, 0);
   CONVERT_ARG_HANDLE_CHECKED(JSObject, options, 1);
   CONVERT_ARG_HANDLE_CHECKED(JSObject, resolved, 2);
+  CONVERT_ARG_HANDLE_CHECKED(Object, tz_name, 3);
 
   Handle<JSFunction> constructor(
       isolate->native_context()->intl_date_time_format_function(), isolate);
@@ -215,16 +216,12 @@ RUNTIME_FUNCTION(Runtime_CreateDateTimeFormat) {
                                      JSObject::New(constructor, constructor));
 
   // Set date time formatter as embedder field of the resulting JS object.
-  icu::SimpleDateFormat* date_format =
-      DateFormat::InitializeDateTimeFormat(isolate, locale, options, resolved);
+  Maybe<icu::SimpleDateFormat*> maybe_date_format =
+      DateFormat::InitializeDateTimeFormat(isolate, locale, options, resolved,
+                                           tz_name);
+  MAYBE_RETURN(maybe_date_format, ReadOnlyRoots(isolate).exception());
+  icu::SimpleDateFormat* date_format = maybe_date_format.FromJust();
   CHECK_NOT_NULL(date_format);
-  if (!DateFormat::IsValidTimeZone(date_format)) {
-    delete date_format;
-    THROW_NEW_ERROR_RETURN_FAILURE(
-        isolate,
-        NewRangeError(MessageTemplate::kInvalidTimeZone,
-                      isolate->factory()->NewStringFromStaticChars("Etc/GMT")));
-  }
 
   local_object->SetEmbedderField(DateFormat::kSimpleDateFormatIndex,
                                  reinterpret_cast<Smi*>(date_format));
