@@ -22,6 +22,30 @@
       "revId": "f35fd363b729c0bb5ac344d8b18c4fbdd396aeff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b16b0a2_7196b917",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-08-23T16:59:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ff2e6a3_ac8e73d4",
+      "range": {
+        "startLine": 278,
+        "startChar": 2,
+        "endLine": 278,
+        "endChar": 19
+      },
+      "revId": "f35fd363b729c0bb5ac344d8b18c4fbdd396aeff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
