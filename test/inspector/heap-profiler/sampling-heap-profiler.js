@@ -2,7 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --sampling-heap-profiler-suppress-randomness
+// Heap profiling relies on stack frames, disable always-opt to avoid inling
+// Flags: --sampling-heap-profiler-suppress-randomness --noalways-opt
 
 (async function() {
   let {contextGroup, Protocol} = InspectorTest.start('Checks sampling heap profiler methods.');
