@@ -50,7 +50,6 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
                          HeapObject* target) {
     HeapObjectReference** slot =
         reinterpret_cast<HeapObjectReference**>(slot_address);
-    scavenger_->PageMemoryFence(reinterpret_cast<MaybeObject*>(target));
 
     if (Heap::InFromSpace(target)) {
       SlotCallbackResult result = scavenger_->ScavengeObject(slot, target);
