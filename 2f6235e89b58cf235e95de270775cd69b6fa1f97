@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6ac93dc3_37caf69e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2408,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-23T11:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb6961e0_6e4986f1",
+      "range": {
+        "startLine": 2408,
+        "startChar": 4,
+        "endLine": 2408,
+        "endChar": 50
+      },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25f387f2_ea519b1a",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 17
@@ -45,6 +69,30 @@
       "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f49fce4_37e6740f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2410,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-23T11:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25f387f2_ea519b1a",
+      "range": {
+        "startLine": 2410,
+        "startChar": 18,
+        "endLine": 2410,
+        "endChar": 22
+      },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,48 @@
     },
     {
       "key": {
+        "uuid": "09aa6844_b2dd6168",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2415,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-23T11:35:05Z",
+      "side": 1,
+      "message": "ACK. I\u0027ll rebase.",
+      "parentUuid": "93b5fbae_11990a10",
+      "range": {
+        "startLine": 2409,
+        "startChar": 2,
+        "endLine": 2415,
+        "endChar": 3
+      },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4270ff4b_ab1af095",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2415,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-23T11:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65a820f8_f3db4524",
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cb2b920_4cedee56",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 17
@@ -99,6 +189,30 @@
       "writtenOn": "2018-08-23T10:20:28Z",
       "side": 1,
       "message": "Just directly allocate these here and avoid special casing for array \u003d\u003d invalid(). The bytecode register optimizer should be able to optimize away any unecessary register allocations, so just keep it simple.",
+      "range": {
+        "startLine": 2417,
+        "startChar": 2,
+        "endLine": 2417,
+        "endChar": 24
+      },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fdd7fa4_36edfd70",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2417,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-23T11:35:05Z",
+      "side": 1,
+      "message": "I agree that the allocation of the registers is quite hairy. But whether the registers are used or not (i.e. valid or not) is an indicator of where the array actually is (in the accumulator or in some other register), and this would lead to a decision on whether we should have extra bytecodes to store/load the array to/from between the accumulator and some register. In cases where some branch or loop is not taken, the registers would not have been used and the array would still have been stored in the accumulator, so we can avoid some loads/stores. If we drop these checks, we would have to always do the loads/stores, and then I don\u0027t think the register optimizer would find any unnecessary register allocations.",
+      "parentUuid": "1cb2b920_4cedee56",
       "range": {
         "startLine": 2417,
         "startChar": 2,
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "a10fd95a_8f446e0d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2421,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-23T11:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45a960aa_f9ad1541",
+      "range": {
+        "startLine": 2421,
+        "startChar": 1,
+        "endLine": 2421,
+        "endChar": 39
+      },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "091ad596_604a8fc2",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 17
@@ -151,6 +289,24 @@
     },
     {
       "key": {
+        "uuid": "dde60c47_7e40105d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2458,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-23T11:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "091ad596_604a8fc2",
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5da16999_580f44e0",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 17
@@ -162,6 +318,30 @@
       "writtenOn": "2018-08-23T10:20:28Z",
       "side": 1,
       "message": "I\u0027d rather you avoided these \"quick return\"s around the place and just always fall through to the subsiquent logic (which should do a very quick check that it needs to do nothing and return anyway)",
+      "range": {
+        "startLine": 2487,
+        "startChar": 31,
+        "endLine": 2487,
+        "endChar": 44
+      },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2ced901_35651614",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2487,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-23T11:35:05Z",
+      "side": 1,
+      "message": "This also follows from my point about register allocations.",
+      "parentUuid": "5da16999_580f44e0",
       "range": {
         "startLine": 2487,
         "startChar": 31,
@@ -197,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "9881f81b_e6daa205",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2505,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-23T11:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42664072_34b86885",
+      "range": {
+        "startLine": 2505,
+        "startChar": 65,
+        "endLine": 2505,
+        "endChar": 70
+      },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9a4bc49_bba15a39",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 17
@@ -208,6 +412,30 @@
       "writtenOn": "2018-08-23T10:20:28Z",
       "side": 1,
       "message": "Indenting is all wrong",
+      "range": {
+        "startLine": 2521,
+        "startChar": 1,
+        "endLine": 2523,
+        "endChar": 4
+      },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70097850_b207f2de",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2523,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-23T11:35:05Z",
+      "side": 1,
+      "message": "It looks correct to me. Can you check again?",
+      "parentUuid": "a9a4bc49_bba15a39",
       "range": {
         "startLine": 2521,
         "startChar": 1,
@@ -237,6 +465,24 @@
     },
     {
       "key": {
+        "uuid": "f50ae710_6f34e036",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2559,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-23T11:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dcbd4cd_ce25d58e",
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e9765b7_d08433f0",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 17
@@ -251,6 +497,24 @@
       "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b963b39_df655b52",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3778,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-23T11:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e9765b7_d08433f0",
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -274,6 +538,30 @@
       "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf2d2b57_b7272ffe",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-23T11:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d1431d4_530c330a",
+      "range": {
+        "startLine": 189,
+        "startChar": 30,
+        "endLine": 191,
+        "endChar": 54
+      },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
