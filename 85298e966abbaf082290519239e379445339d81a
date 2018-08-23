@@ -22,6 +22,30 @@
       "revId": "85298e966abbaf082290519239e379445339d81a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "026344ba_b4013b1b",
+        "filename": "src/ia32/interface-descriptors-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-23T09:23:12Z",
+      "side": 1,
+      "message": "Yeah we\u0027ll have to do this incrementally.",
+      "parentUuid": "ef6d107c_16fd4da0",
+      "range": {
+        "startLine": 59,
+        "startChar": 68,
+        "endLine": 59,
+        "endChar": 71
+      },
+      "revId": "85298e966abbaf082290519239e379445339d81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
