@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36afeb29_ca2c71f8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2446,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-23T09:22:46Z",
+      "side": 1,
+      "message": "This comment is in the wrong place, it should be in the else branch below.",
+      "range": {
+        "startLine": 2446,
+        "startChar": 2,
+        "endLine": 2446,
+        "endChar": 39
+      },
+      "revId": "446acb1d8edff99edc883a266677839d91293a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6b2db12_8c92df26",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2448,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-23T09:22:46Z",
+      "side": 1,
+      "message": "nit - can you put this immediately after InitDepthAndFlags",
+      "range": {
+        "startLine": 2447,
+        "startChar": 2,
+        "endLine": 2448,
+        "endChar": 60
+      },
+      "revId": "446acb1d8edff99edc883a266677839d91293a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c96fd60_10ce7e29",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2451,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-23T09:22:46Z",
+      "side": 1,
+      "message": "Please add a comment here\n// Create array literal without an allocation site.",
+      "range": {
+        "startLine": 2451,
+        "startChar": 4,
+        "endLine": 2451,
+        "endChar": 16
+      },
+      "revId": "446acb1d8edff99edc883a266677839d91293a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b47bcc1_e8a6d484",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2451,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-23T09:22:46Z",
+      "side": 1,
+      "message": "Could you add a RegisterAllocationScope in this branch to ensure the args reglist gets freed after the runtime call.",
+      "revId": "446acb1d8edff99edc883a266677839d91293a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a7e3a37_7c3ee595",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2459,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-23T09:22:46Z",
+      "side": 1,
+      "message": "nit - move down a line.",
+      "range": {
+        "startLine": 2459,
+        "startChar": 4,
+        "endLine": 2459,
+        "endChar": 74
+      },
+      "revId": "446acb1d8edff99edc883a266677839d91293a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
