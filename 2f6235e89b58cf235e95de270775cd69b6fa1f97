@@ -225,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "bfefb73c_ac88c457",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2417,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-23T12:30:42Z",
+      "side": 1,
+      "message": "The register optimizer also gets rid of the extra moves introduced by storing the accumulator into a register if the register isn\u0027t subsequently used (the store / load / move functions in the builder don\u0027t actually emit any bytecode, they just update values in the register optimizer that will later do the moves if necessary), so this can all be removed.",
+      "parentUuid": "6fdd7fa4_36edfd70",
+      "range": {
+        "startLine": 2417,
+        "startChar": 2,
+        "endLine": 2417,
+        "endChar": 24
+      },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45a960aa_f9ad1541",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 17
