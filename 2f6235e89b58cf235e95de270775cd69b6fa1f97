@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb6961e0_6e4986f1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2408,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-23T10:20:28Z",
+      "side": 1,
+      "message": "Just drop these and get them from expr directly",
+      "range": {
+        "startLine": 2408,
+        "startChar": 4,
+        "endLine": 2408,
+        "endChar": 50
+      },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25f387f2_ea519b1a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2410,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-23T10:20:28Z",
+      "side": 1,
+      "message": "empty",
+      "range": {
+        "startLine": 2410,
+        "startChar": 18,
+        "endLine": 2410,
+        "endChar": 22
+      },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93b5fbae_11990a10",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2415,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-23T10:20:28Z",
+      "side": 1,
+      "message": "Note, this is going to confict with https://chromium-review.googlesource.com/c/v8/v8/+/1167843, which will likely land first. Can you rebase on top of that to deal with one-shots too.",
+      "range": {
+        "startLine": 2409,
+        "startChar": 2,
+        "endLine": 2415,
+        "endChar": 3
+      },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cb2b920_4cedee56",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2417,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-23T10:20:28Z",
+      "side": 1,
+      "message": "Just directly allocate these here and avoid special casing for array \u003d\u003d invalid(). The bytecode register optimizer should be able to optimize away any unecessary register allocations, so just keep it simple.",
+      "range": {
+        "startLine": 2417,
+        "startChar": 2,
+        "endLine": 2417,
+        "endChar": 24
+      },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45a960aa_f9ad1541",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2421,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-23T10:20:28Z",
+      "side": 1,
+      "message": "Unecessary, just use current directly",
+      "range": {
+        "startLine": 2421,
+        "startChar": 1,
+        "endLine": 2421,
+        "endChar": 39
+      },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5da16999_580f44e0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2487,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-23T10:20:28Z",
+      "side": 1,
+      "message": "I\u0027d rather you avoided these \"quick return\"s around the place and just always fall through to the subsiquent logic (which should do a very quick check that it needs to do nothing and return anyway)",
+      "range": {
+        "startLine": 2487,
+        "startChar": 31,
+        "endLine": 2487,
+        "endChar": 44
+      },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42664072_34b86885",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2505,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-23T10:20:28Z",
+      "side": 1,
+      "message": "below",
+      "range": {
+        "startLine": 2505,
+        "startChar": 65,
+        "endLine": 2505,
+        "endChar": 70
+      },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9a4bc49_bba15a39",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2523,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-23T10:20:28Z",
+      "side": 1,
+      "message": "Indenting is all wrong",
+      "range": {
+        "startLine": 2521,
+        "startChar": 1,
+        "endLine": 2523,
+        "endChar": 4
+      },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e9765b7_d08433f0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3778,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-23T10:20:28Z",
+      "side": 1,
+      "message": "Please move this to be first so that it\u0027s clear the accumulator came from BuildCreateArrayLiteral",
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d1431d4_530c330a",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-23T10:20:28Z",
+      "side": 1,
+      "message": "Don\u0027t use default values here please",
+      "range": {
+        "startLine": 189,
+        "startChar": 30,
+        "endLine": 191,
+        "endChar": 54
+      },
+      "revId": "2f6235e89b58cf235e95de270775cd69b6fa1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
