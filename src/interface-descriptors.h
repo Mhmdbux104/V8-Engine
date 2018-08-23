@@ -108,9 +108,23 @@ class V8_EXPORT_PRIVATE CallInterfaceDescriptorData {
 
   void Reset();
 
+  bool IsInitializedPlatformSpecific() const {
+    const bool initialized =
+        register_param_count_ >= 0 && register_params_ != nullptr;
+    // Platform-specific initialization happens before platform-dependent.
+    DCHECK_IMPLIES(!initialized, !IsInitializedPlatformIndependent());
+    return initialized;
+  }
+  bool IsInitializedPlatformIndependent() const {
+    const bool initialized =
+        return_count_ >= 0 && param_count_ >= 0 && machine_types_ != nullptr;
+    // Platform-specific initialization happens before platform-dependent.
+    DCHECK_IMPLIES(initialized, IsInitializedPlatformSpecific());
+    return initialized;
+  }
   bool IsInitialized() const {
-    return register_param_count_ >= 0 && return_count_ >= 0 &&
-           param_count_ >= 0;
+    return IsInitializedPlatformSpecific() &&
+           IsInitializedPlatformIndependent();
   }
 
   Flags flags() const { return flags_; }
@@ -139,6 +153,10 @@ class V8_EXPORT_PRIVATE CallInterfaceDescriptorData {
   RegList allocatable_registers() const { return allocatable_registers_; }
 
  private:
+#ifdef DEBUG
+  bool AllStackParametersAreTagged() const;
+#endif  // DEBUG
+
   int register_param_count_ = -1;
   int return_count_ = -1;
   int param_count_ = -1;
@@ -250,9 +268,10 @@ class V8_EXPORT_PRIVATE CallInterfaceDescriptor {
       CallInterfaceDescriptorData* data) {
     // Default descriptor configuration: one result, all parameters are passed
     // in registers and all parameters have MachineType::AnyTagged() type.
+    MachineType no_machine_types[] = {};
     data->InitializePlatformIndependent(CallInterfaceDescriptorData::kNoFlags,
                                         1, data->register_param_count(),
-                                        nullptr, 0);
+                                        no_machine_types, 0);
   }
 
   // Initializes |data| using the platform dependent default set of registers.
@@ -304,8 +323,9 @@ constexpr int kMaxBuiltinRegisterParams = 5;
   }                                                                            \
   void InitializePlatformIndependent(CallInterfaceDescriptorData* data)        \
       override {                                                               \
+    MachineType no_machine_types[] = {};                                       \
     data->InitializePlatformIndependent(Flags(kDescriptorFlags), kReturnCount, \
-                                        kParameterCount, nullptr, 0);          \
+                                        kParameterCount, no_machine_types, 0); \
   }                                                                            \
   name(CallDescriptors::Key key) : base(key) {}                                \
                                                                                \
