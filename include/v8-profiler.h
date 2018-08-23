@@ -102,6 +102,10 @@ struct TickSample {
                              void** frames, size_t frames_limit,
                              v8::SampleInfo* sample_info,
                              bool use_simulator_reg_state = true);
+
+  static void UnwindV8Frames(Isolate* isolate, const v8::RegisterState& state,
+                             v8::UnwindResult* unwind_result);
+
   StateTag state;  // The state of the VM.
   void* pc;        // Instruction pointer.
   union {

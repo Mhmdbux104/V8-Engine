@@ -180,6 +180,12 @@ DISABLE_ASAN void TickSample::Init(Isolate* v8_isolate,
   }
 }
 
+void TickSample::UnwindV8Frames(Isolate* isolate,
+                                const v8::RegisterState& state,
+                                v8::UnwindResult* unwind_result) {
+  unwind_result->unwound = false;
+}
+
 bool TickSample::GetStackSample(Isolate* v8_isolate, RegisterState* regs,
                                 RecordCEntryFrame record_c_entry_frame,
                                 void** frames, size_t frames_limit,

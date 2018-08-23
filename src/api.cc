@@ -8431,6 +8431,11 @@ void Isolate::GetStackSample(const RegisterState& state, void** frames,
   sample_info->external_callback_entry = nullptr;
 }
 
+void Isolate::UnwindV8Frames(const v8::RegisterState& state,
+                             v8::UnwindResult* unwind_result) {
+  return TickSample::UnwindV8Frames(this, state, unwind_result);
+}
+
 size_t Isolate::NumberOfPhantomHandleResetsSinceLastCall() {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
   size_t result = isolate->global_handles()->NumberOfPhantomHandleResets();

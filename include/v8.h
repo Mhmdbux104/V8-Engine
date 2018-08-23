@@ -1945,6 +1945,23 @@ struct SampleInfo {
                                   // executing an external callback.
 };
 
+struct SavedRegisters {
+  SavedRegisters() : rsp(0), rbp(0), rip(0) {}
+  uintptr_t rsp;
+  uintptr_t rbp;
+  uintptr_t rip;
+};
+
+struct UnwindResult {
+  // Whether V8 could successfully unwind to a C++ frame. If false, the other
+  // fields in this struct will not contain meaningful values.
+  bool unwound;
+  // The frame pointer of the C++ function that called into JavaScript.
+  uintptr_t cpp_frame_pointer;
+  // The saved registers of the above frame.
+  SavedRegisters saved_registers;
+};
+
 /**
  * A JSON Parser and Stringifier.
  */
@@ -7632,6 +7649,8 @@ class V8_EXPORT Isolate {
    */
   void GetStackSample(const RegisterState& state, void** frames,
                       size_t frames_limit, SampleInfo* sample_info);
+
+  void UnwindV8Frames(const RegisterState& state, UnwindResult* unwind_result);
 
   /**
    * Adjusts the amount of registered external memory. Used to give V8 an
