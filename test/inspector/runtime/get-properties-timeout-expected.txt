@@ -1,0 +1,3 @@
+Test Runtime.getProperties's timeout argument
+Starting test
+Test finished!
