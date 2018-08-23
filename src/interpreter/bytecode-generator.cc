@@ -2364,116 +2364,6 @@ void BytecodeGenerator::VisitObjectLiteral(ObjectLiteral* expr) {
   builder()->LoadAccumulatorWithRegister(literal);
 }
 
-void BytecodeGenerator::BuildArrayLiteralElementsInsertion(
-    Register array, int first_spread_index, ZonePtrList<Expression>* elements,
-    bool skip_constants) {
-  DCHECK_LT(first_spread_index, elements->length());
-
-  Register index = register_allocator()->NewRegister();
-  int array_index = 0;
-
-  ZonePtrList<Expression>::iterator iter = elements->begin();
-  ZonePtrList<Expression>::iterator first_spread_or_end =
-      first_spread_index >= 0 ? elements->begin() + first_spread_index
-                              : elements->end();
-
-  // Evaluate subexpressions and store them into the array.
-  FeedbackSlot keyed_store_slot;
-  for (; iter != first_spread_or_end; ++iter, array_index++) {
-    Expression* subexpr = *iter;
-    DCHECK(!subexpr->IsSpread());
-    if (skip_constants && subexpr->IsCompileTimeValue()) continue;
-    if (keyed_store_slot.IsInvalid()) {
-      keyed_store_slot = feedback_spec()->AddKeyedStoreICSlot(language_mode());
-    }
-    builder()
-        ->LoadLiteral(Smi::FromInt(array_index))
-        .StoreAccumulatorInRegister(index);
-    VisitForAccumulatorValue(subexpr);
-    builder()->StoreKeyedProperty(
-        array, index, feedback_index(keyed_store_slot), language_mode());
-  }
-  if (iter != elements->end()) {
-    builder()->LoadLiteral(array_index).StoreAccumulatorInRegister(index);
-
-    // Handle the first spread element and everything that follows.
-    FeedbackSlot element_slot = feedback_spec()->AddStoreInArrayLiteralICSlot();
-    FeedbackSlot index_slot = feedback_spec()->AddBinaryOpICSlot();
-    // TODO(neis): Only create length_slot when there are holes.
-    FeedbackSlot length_slot =
-        feedback_spec()->AddStoreICSlot(LanguageMode::kStrict);
-    for (; iter != elements->end(); ++iter) {
-      Expression* subexpr = *iter;
-      if (subexpr->IsSpread()) {
-        BuildArrayLiteralSpread(subexpr->AsSpread(), array, index, index_slot,
-                                element_slot);
-      } else if (!subexpr->IsTheHoleLiteral()) {
-        // literal[index++] = subexpr
-        VisitForAccumulatorValue(subexpr);
-        builder()
-            ->StoreInArrayLiteral(array, index, feedback_index(element_slot))
-            .LoadAccumulatorWithRegister(index)
-            .UnaryOperation(Token::INC, feedback_index(index_slot))
-            .StoreAccumulatorInRegister(index);
-      } else {
-        // literal.length = ++index
-        auto length = ast_string_constants()->length_string();
-        builder()
-            ->LoadAccumulatorWithRegister(index)
-            .UnaryOperation(Token::INC, feedback_index(index_slot))
-            .StoreAccumulatorInRegister(index)
-            .StoreNamedProperty(array, length, feedback_index(length_slot),
-                                LanguageMode::kStrict);
-      }
-    }
-  }
-  builder()->LoadAccumulatorWithRegister(array);
-}
-
-void BytecodeGenerator::VisitArrayLiteral(ArrayLiteral* expr) {
-  expr->InitDepthAndFlags();
-  uint8_t flags = CreateArrayLiteralFlags::Encode(
-      expr->IsFastCloningSupported(), expr->ComputeFlags());
-
-  bool is_empty = expr->is_empty();
-  bool optimize_as_one_shot = ShouldOptimizeAsOneShot();
-  size_t entry;
-  if (is_empty && optimize_as_one_shot) {
-    entry = builder()->EmptyArrayBoilerplateDescriptionConstantPoolEntry();
-  } else if (!is_empty) {
-    entry = builder()->AllocateDeferredConstantPoolEntry();
-    array_literals_.push_back(std::make_pair(expr, entry));
-  }
-
-  if (optimize_as_one_shot) {
-    // Create array literal without any allocation sites
-    RegisterAllocationScope register_scope(this);
-    RegisterList args = register_allocator()->NewRegisterList(2);
-    builder()
-        ->LoadConstantPoolEntry(entry)
-        .StoreAccumulatorInRegister(args[0])
-        .LoadLiteral(Smi::FromInt(flags))
-        .StoreAccumulatorInRegister(args[1])
-        .CallRuntime(Runtime::kCreateArrayLiteralWithoutAllocationSite, args);
-  } else if (is_empty) {
-    // Empty array literal fast-path.
-    int literal_index = feedback_index(feedback_spec()->AddLiteralSlot());
-    DCHECK(expr->IsFastCloningSupported());
-    builder()->CreateEmptyArrayLiteral(literal_index);
-    return;
-  } else {
-    // Deep-copy the literal boilerplate
-    int literal_index = feedback_index(feedback_spec()->AddLiteralSlot());
-    builder()->CreateArrayLiteral(entry, literal_index, flags);
-  }
-
-  Register literal = register_allocator()->NewRegister();
-  builder()->StoreAccumulatorInRegister(literal);
-  // Insert all elements except the constant ones, since they are already there.
-  BuildArrayLiteralElementsInsertion(literal, expr->first_spread_index(),
-                                     expr->values(), true);
-}
-
 void BytecodeGenerator::BuildArrayLiteralSpread(Spread* spread, Register array,
                                                 Register index,
                                                 FeedbackSlot index_slot,
@@ -2511,6 +2401,188 @@ void BytecodeGenerator::BuildArrayLiteralSpread(Spread* spread, Register array,
       .StoreAccumulatorInRegister(index);
   loop_builder.BindContinueTarget();
   loop_builder.JumpToHeader(loop_depth_);
+}
+
+void BytecodeGenerator::BuildCreateArrayLiteral(
+    ZonePtrList<Expression>* elements, ArrayLiteral* expr) {
+  DCHECK(!elements->is_empty());
+
+  Register index, array;
+  FeedbackSlot element_slot;
+  ZonePtrList<Expression>::iterator current = elements->begin();
+  ZonePtrList<Expression>::iterator end = elements->end();
+
+  if ((*current)->IsSpread()) {
+    // If we have a leading spread, use CreateArrayFromIterable to create
+    // an array from it and then add the remaining components to that array.
+    VisitForAccumulatorValue(*current);
+    builder()->CreateArrayFromIterable();
+
+    // If no elements remain, we are done.
+    if (++current == end) return;
+
+    // If there are remaning elements, prepare the index and array registers
+    // that are used for adding those elements.
+    index = register_allocator()->NewRegister();
+    array = register_allocator()->NewRegister();
+    builder()->StoreAccumulatorInRegister(array);
+    // The next index is the length of the newly created array.
+    auto length = ast_string_constants()->length_string();
+    FeedbackSlot length_load_slot = feedback_spec()->AddLoadICSlot();
+    builder()
+        ->LoadNamedProperty(array, length, feedback_index(length_load_slot))
+        .StoreAccumulatorInRegister(index);
+  } else if (expr != nullptr) {
+    // There are some elements before the first spread, and we can use
+    // a boilerplate when creating the initial array from those elements.
+
+    // First, create a boilerplate with constants before the first spread.
+    // For this we need the original expression.
+    uint8_t flags = CreateArrayLiteralFlags::Encode(
+        expr->IsFastCloningSupported(), expr->ComputeFlags());
+    size_t entry = builder()->AllocateDeferredConstantPoolEntry();
+    array_literals_.push_back(std::make_pair(expr, entry));
+
+    if (ShouldOptimizeAsOneShot()) {
+      BuildArrayLiteralWithoutAllocationSite(entry, flags);
+    } else {
+      int literal_index = feedback_index(feedback_spec()->AddLiteralSlot());
+      builder()->CreateArrayLiteral(entry, literal_index, flags);
+    }
+
+    // Insert the missing non-constant elements into the initial array.
+    int first_spread_index = expr->first_spread_index();
+    DCHECK_EQ(current, elements->begin());
+    ZonePtrList<Expression>::iterator first_spread_or_end =
+        first_spread_index >= 0 ? current + first_spread_index : end;
+    int array_index = 0;
+
+    for (; current != first_spread_or_end; ++current, array_index++) {
+      Expression* subexpr = *current;
+      DCHECK(!subexpr->IsSpread());
+      // Skip the constants
+      if (subexpr->IsCompileTimeValue()) continue;
+
+      if (!array.is_valid()) {
+        // We've met the first non-constant, let's initialize the registers.
+        array = register_allocator()->NewRegister();
+        builder()->StoreAccumulatorInRegister(array);
+        index = register_allocator()->NewRegister();
+        element_slot = feedback_spec()->AddStoreInArrayLiteralICSlot();
+      }
+
+      builder()
+          ->LoadLiteral(Smi::FromInt(array_index))
+          .StoreAccumulatorInRegister(index);
+      VisitForAccumulatorValue(subexpr);
+      builder()->StoreInArrayLiteral(array, index,
+                                     feedback_index(element_slot));
+    }
+
+    if (current == end) {
+      // No elements remained, quick return.
+      // If it happens that the array is not in the accumulator,
+      // that is the array register is used, then load the array back.
+      if (array.is_valid()) builder()->LoadAccumulatorWithRegister(array);
+      return;
+    }
+
+    // If there are remaining elements, prepare the index register
+    // to store the next element, which comes from the first spread.
+    if (!array.is_valid()) {
+      // If the registers have not been initialized,
+      // then the array is still in the accumulator.
+      array = register_allocator()->NewRegister();
+      builder()->StoreAccumulatorInRegister(array);
+      index = register_allocator()->NewRegister();
+    }
+    builder()->LoadLiteral(array_index).StoreAccumulatorInRegister(index);
+  } else {
+    // In other cases, we prepare an empty array to be filled in below.
+    index = register_allocator()->NewRegister();
+    array = register_allocator()->NewRegister();
+    int literal_index = feedback_index(feedback_spec()->AddLiteralSlot());
+    builder()
+        ->CreateEmptyArrayLiteral(literal_index)
+        .StoreAccumulatorInRegister(array);
+    // Prepare the index for the first element.
+    builder()->LoadLiteral(Smi::FromInt(0)).StoreAccumulatorInRegister(index);
+  }
+
+  // Now build insertions for the remaining elements from current to end.
+  // We are guaranteed here that there are some elements to work with, and
+  // that index and array registers are both set up.
+  if (element_slot.IsInvalid())
+    element_slot = feedback_spec()->AddStoreInArrayLiteralICSlot();
+  FeedbackSlot index_slot = feedback_spec()->AddBinaryOpICSlot();
+  FeedbackSlot length_slot;
+  for (; current != end; ++current) {
+    Expression* subexpr = *current;
+    if (subexpr->IsSpread()) {
+      BuildArrayLiteralSpread(subexpr->AsSpread(), array, index, index_slot,
+                              element_slot);
+    } else if (!subexpr->IsTheHoleLiteral()) {
+      // literal[index++] = subexpr
+      VisitForAccumulatorValue(subexpr);
+      builder()
+          ->StoreInArrayLiteral(array, index, feedback_index(element_slot))
+          .LoadAccumulatorWithRegister(index);
+      // Only increase the index if we are not the last element.
+      if (current + 1 != end) {
+        builder()
+            ->UnaryOperation(Token::INC, feedback_index(index_slot))
+            .StoreAccumulatorInRegister(index);
+      }
+    } else {
+      // literal.length = ++index
+      // Only use length_slot if there are holes.
+      if (length_slot.IsInvalid())
+        length_slot = feedback_spec()->AddStoreICSlot(LanguageMode::kStrict);
+      auto length = ast_string_constants()->length_string();
+      builder()
+          ->LoadAccumulatorWithRegister(index)
+          .UnaryOperation(Token::INC, feedback_index(index_slot))
+          .StoreAccumulatorInRegister(index)
+          .StoreNamedProperty(array, length, feedback_index(length_slot),
+                              LanguageMode::kStrict);
+    }
+  }
+  builder()->LoadAccumulatorWithRegister(array);
+}
+
+void BytecodeGenerator::BuildArrayLiteralWithoutAllocationSite(
+    size_t entry, uint8_t runtime_flags) {
+  // Create array literal without any allocation sites
+  RegisterAllocationScope register_scope(this);
+  RegisterList args = register_allocator()->NewRegisterList(2);
+  builder()
+      ->LoadConstantPoolEntry(entry)
+      .StoreAccumulatorInRegister(args[0])
+      .LoadLiteral(Smi::FromInt(runtime_flags))
+      .StoreAccumulatorInRegister(args[1])
+      .CallRuntime(Runtime::kCreateArrayLiteralWithoutAllocationSite, args);
+}
+
+void BytecodeGenerator::VisitArrayLiteral(ArrayLiteral* expr) {
+  expr->InitDepthAndFlags();
+
+  if (expr->values()->is_empty()) {
+    // We have an empty array. Create and quick return.
+    if (ShouldOptimizeAsOneShot()) {
+      uint8_t flags = CreateArrayLiteralFlags::Encode(
+          expr->IsFastCloningSupported(), expr->ComputeFlags());
+      size_t entry =
+          builder()->EmptyArrayBoilerplateDescriptionConstantPoolEntry();
+      BuildArrayLiteralWithoutAllocationSite(entry, flags);
+    } else {
+      int literal_index = feedback_index(feedback_spec()->AddLiteralSlot());
+      DCHECK(expr->IsFastCloningSupported());
+      builder()->CreateEmptyArrayLiteral(literal_index);
+    }
+    return;
+  }
+
+  BuildCreateArrayLiteral(expr->values(), expr);
 }
 
 void BytecodeGenerator::VisitStoreInArrayLiteral(StoreInArrayLiteral* expr) {
@@ -3722,17 +3794,12 @@ void BytecodeGenerator::VisitCallSuper(Call* expr) {
     // mechanism for spreads in array literals.
 
     // First generate the array containing all arguments.
-    Register array = register_allocator()->NewRegister();
-    int literal_index = feedback_index(feedback_spec()->AddLiteralSlot());
-    builder()
-        ->CreateEmptyArrayLiteral(literal_index)
-        .StoreAccumulatorInRegister(array);
-    BuildArrayLiteralElementsInsertion(array, first_spread_index, args, false);
+    BuildCreateArrayLiteral(args, nullptr);
 
     // Now pass that array to %reflect_construct.
     RegisterList construct_args = register_allocator()->NewRegisterList(3);
+    builder()->StoreAccumulatorInRegister(construct_args[1]);
     builder()->MoveRegister(constructor, construct_args[0]);
-    builder()->MoveRegister(array, construct_args[1]);
     VisitForRegisterValue(super->new_target_var(), construct_args[2]);
     builder()->CallJSRuntime(Context::REFLECT_CONSTRUCT_INDEX, construct_args);
   } else {
