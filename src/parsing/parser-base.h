@@ -582,15 +582,15 @@ class ParserBase {
           static_fields(parser->impl()->NewClassPropertyList(4)),
           instance_fields(parser->impl()->NewClassPropertyList(4)),
           constructor(parser->impl()->NullExpression()),
+          static_fields_scope(nullptr),
+          instance_fields_scope(nullptr),
+          computed_field_count(0),
           has_seen_constructor(false),
           has_name_static_property(false),
           has_static_computed_names(false),
           has_static_class_fields(false),
           has_instance_class_fields(false),
-          is_anonymous(false),
-          static_fields_scope(nullptr),
-          instance_fields_scope(nullptr),
-          computed_field_count(0) {}
+          is_anonymous(false) {}
     Variable* variable;
     ExpressionT extends;
     typename Types::ClassPropertyList properties;
@@ -598,15 +598,16 @@ class ParserBase {
     typename Types::ClassPropertyList instance_fields;
     FunctionLiteralT constructor;
 
+    DeclarationScope* static_fields_scope;
+    DeclarationScope* instance_fields_scope;
+
+    int computed_field_count;
     bool has_seen_constructor;
     bool has_name_static_property;
     bool has_static_computed_names;
     bool has_static_class_fields;
     bool has_instance_class_fields;
     bool is_anonymous;
-    DeclarationScope* static_fields_scope;
-    DeclarationScope* instance_fields_scope;
-    int computed_field_count;
   };
 
   const AstRawString* ClassFieldVariableName(AstValueFactory* ast_value_factory,
