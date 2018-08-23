@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef6d107c_16fd4da0",
+        "filename": "src/ia32/interface-descriptors-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-08-23T09:17:21Z",
+      "side": 1,
+      "message": "Are you planning to remove the other occurrences of ebx in another CL?",
+      "range": {
+        "startLine": 59,
+        "startChar": 68,
+        "endLine": 59,
+        "endChar": 71
+      },
+      "revId": "85298e966abbaf082290519239e379445339d81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
