@@ -419,6 +419,7 @@ void ConstPool::Emit(bool require_jump) {
   Assembler::BlockPoolsScope block_pools(assm_);
 
   int size = SizeIfEmittedAtCurrentPc(require_jump);
+  printf("Emitting at %d with size %d\n", assm_->pc_offset(), size);
   Label size_check;
   assm_->bind(&size_check);
 
