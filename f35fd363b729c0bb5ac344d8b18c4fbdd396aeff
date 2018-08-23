@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ff2e6a3_ac8e73d4",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-23T16:49:12Z",
+      "side": 1,
+      "message": "This is not used anymore, so we could \"return ScavengeObject(..)\".",
+      "range": {
+        "startLine": 278,
+        "startChar": 2,
+        "endLine": 278,
+        "endChar": 19
+      },
+      "revId": "f35fd363b729c0bb5ac344d8b18c4fbdd396aeff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
