@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b741cfdf_b3fb5284",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4678,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-23T09:21:05Z",
+      "side": 0,
+      "message": "As discussed offline let\u0027s keep it public to preserve backwards compatibility (https://github.com/v8/v8/wiki/How-to-change-V8-public-API)",
+      "range": {
+        "startLine": 4673,
+        "startChar": 4,
+        "endLine": 4678,
+        "endChar": 65
+      },
+      "revId": "5803f273578c819f76b7c2800b724ebc1b72506b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bef8686d_fa0b7453",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5079,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-08-23T09:21:05Z",
+      "side": 0,
+      "message": "Ditto",
+      "range": {
+        "startLine": 5079,
+        "startChar": 4,
+        "endLine": 5079,
+        "endChar": 14
+      },
+      "revId": "5803f273578c819f76b7c2800b724ebc1b72506b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
