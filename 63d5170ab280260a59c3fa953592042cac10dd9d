@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b81c6a3_76df8908",
+        "filename": "src/interface-descriptors.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-23T18:05:45Z",
+      "side": 1,
+      "message": "Can we start from first_stack_param index instead?",
+      "revId": "63d5170ab280260a59c3fa953592042cac10dd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82945038_cd6042b8",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-23T18:05:45Z",
+      "side": 1,
+      "message": "independent",
+      "range": {
+        "startLine": 145,
+        "startChar": 64,
+        "endLine": 145,
+        "endChar": 73
+      },
+      "revId": "63d5170ab280260a59c3fa953592042cac10dd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7284c56_18dc6d93",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-23T18:05:45Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "63d5170ab280260a59c3fa953592042cac10dd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "263ea8c4_9b9e9a06",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-23T18:05:45Z",
+      "side": 1,
+      "message": "I\u0027m afraid in the wrong case we may end up with a stack overflow. Given we have respective checks initialize functions I think we can remove these DCHECK_IMPLIES from both functions.",
+      "revId": "63d5170ab280260a59c3fa953592042cac10dd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
