@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51730ec0_485028e3",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-23T13:01:01Z",
+      "side": 1,
+      "message": "Why not just return Object*? Then all call sites can skip the bool check.",
+      "revId": "58400a16298a440d33c663c0337662c5ad522061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35bf1888_c916da03",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-23T13:01:01Z",
+      "side": 1,
+      "message": "Just a comment: Isn\u0027t it a bit surprising that JSArray::SetLength does not (at least seem to) check HasReadOnlyLength at all?",
+      "revId": "58400a16298a440d33c663c0337662c5ad522061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4afc8ec_2777e1f1",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-23T13:01:01Z",
+      "side": 1,
+      "message": "Nit: Just \u0027return array-\u003eGetElements...\u0027",
+      "revId": "58400a16298a440d33c663c0337662c5ad522061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e09e0ef3_879dcd67",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-23T13:01:01Z",
+      "side": 1,
+      "message": "We have JSReceiver::GetElement, would that be a better fit?",
+      "revId": "58400a16298a440d33c663c0337662c5ad522061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f632b0a_80c42090",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-23T13:01:01Z",
+      "side": 1,
+      "message": "Slight preference for int types if possible.",
+      "revId": "58400a16298a440d33c663c0337662c5ad522061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5691c07_7ecae542",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-23T13:01:01Z",
+      "side": 1,
+      "message": "Seems a bit excessive - should we use the LookupIterator versions with an index (instead of a name) instead? There\u0027s HasProperty(LookupIterator* it).",
+      "revId": "58400a16298a440d33c663c0337662c5ad522061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a9827dd_43425595",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-23T13:01:01Z",
+      "side": 1,
+      "message": "Would DeleteElementHandle work?",
+      "revId": "58400a16298a440d33c663c0337662c5ad522061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5be24327_f0dea541",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-23T13:01:01Z",
+      "side": 1,
+      "message": "The behavior seems a bit unexpected, normally an empty MaybeHandle means something went wrong (i.e. an exception). I\u0027d either refactor this to return a bool or at least DCHECK afterwards that !isolate-\u003ehas_pending_exception().",
+      "revId": "58400a16298a440d33c663c0337662c5ad522061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
