@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16100d5b_49c98de5",
+        "filename": "test/cctest/test-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6764,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-08-24T14:10:53Z",
+      "side": 1,
+      "message": "Nit: it might be a bit more readable if you replaced 8 throughout the function with a named constant defined here, e.g. kEntrySize.",
+      "revId": "ed24df57c69e45e28d8457baed3d3fb90f4a1690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
