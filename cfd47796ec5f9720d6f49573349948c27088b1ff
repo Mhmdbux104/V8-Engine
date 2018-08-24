@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "36b966b8_080498a7",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-24T10:48:12Z",
+      "side": 1,
+      "message": "I\u0027ll just drop this and let the parser set the initial position based on the function\u0027s StartPosition when it starts parsing.",
+      "parentUuid": "69a59606_ec305446",
+      "revId": "cfd47796ec5f9720d6f49573349948c27088b1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0211333_f5e4c7e7",
         "filename": "src/parsing/scanner-character-streams.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-08-24T09:03:49Z",
       "side": 1,
       "message": "You can immediately call ReadBlock() here I think.",
+      "revId": "cfd47796ec5f9720d6f49573349948c27088b1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e096892_80135650",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-24T10:48:12Z",
+      "side": 1,
+      "message": "Given above, I\u0027ll not do that (otherwise it will unnecessarily prepare the first block) - also I\u0027d prefer to do the block preparation in the parallel task so it\u0027s off the main-thread critical path.",
+      "parentUuid": "e0211333_f5e4c7e7",
       "revId": "cfd47796ec5f9720d6f49573349948c27088b1ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1283c819_9170de3c",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-24T10:48:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "25b3d492_81fd8df7",
+      "revId": "cfd47796ec5f9720d6f49573349948c27088b1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "702566b8_e6ba86c2",
         "filename": "src/parsing/scanner.h",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "cfd47796ec5f9720d6f49573349948c27088b1ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10501e5a_2945a0b1",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-24T10:48:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "702566b8_e6ba86c2",
+      "revId": "cfd47796ec5f9720d6f49573349948c27088b1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
