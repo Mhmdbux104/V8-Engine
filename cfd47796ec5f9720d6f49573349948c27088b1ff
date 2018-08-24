@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69a59606_ec305446",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-08-24T09:03:49Z",
+      "side": 1,
+      "message": "We likely want to clone based on a Bookmark since the stream is likely already ahead of where you actually want to clone. Especially if you first preparse, but even otherwise since the scanner always already prepares the next token.",
+      "revId": "cfd47796ec5f9720d6f49573349948c27088b1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0211333_f5e4c7e7",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-08-24T09:03:49Z",
+      "side": 1,
+      "message": "You can immediately call ReadBlock() here I think.",
+      "revId": "cfd47796ec5f9720d6f49573349948c27088b1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25b3d492_81fd8df7",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-08-24T09:03:49Z",
+      "side": 1,
+      "message": "If you clone RelocatingCharacterStreams you need to independently register the clones with the GC.",
+      "revId": "cfd47796ec5f9720d6f49573349948c27088b1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "702566b8_e6ba86c2",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-08-24T09:03:49Z",
+      "side": 1,
+      "message": "const Utf16CharacterStream*?",
+      "revId": "cfd47796ec5f9720d6f49573349948c27088b1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
