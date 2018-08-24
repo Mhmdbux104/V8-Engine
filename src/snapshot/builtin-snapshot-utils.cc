@@ -13,6 +13,7 @@ bool BuiltinSnapshotUtils::IsBuiltinIndex(int maybe_index) {
           maybe_index < kFirstBuiltinIndex + kNumberOfBuiltins);
 }
 
+#ifndef V8_EMBEDDED_BYTECODE_HANDLERS
 // static
 bool BuiltinSnapshotUtils::IsHandlerIndex(int maybe_index) {
   return (kFirstHandlerIndex <= maybe_index &&
@@ -46,6 +47,7 @@ BuiltinSnapshotUtils::BytecodeFromIndex(int index) {
     default: UNREACHABLE();
   }  // clang-format on
 }
+#endif  // V8_EMBEDDED_BYTECODE_HANDLERS
 
 // static
 void BuiltinSnapshotUtils::ForEachBytecode(
