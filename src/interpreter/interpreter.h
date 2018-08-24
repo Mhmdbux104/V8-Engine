@@ -71,6 +71,9 @@ class Interpreter {
 
   bool IsDispatchTableInitialized() const;
 
+  void SetDispatchTableEntry(Bytecode bytecode, OperandScale operand_scale,
+                             Code* code);
+
   Address dispatch_table_address() {
     return reinterpret_cast<Address>(&dispatch_table_[0]);
   }
