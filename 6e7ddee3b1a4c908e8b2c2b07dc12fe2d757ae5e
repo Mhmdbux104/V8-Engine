@@ -215,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "450d5edd_6d18051d",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-24T22:23:42Z",
+      "side": 1,
+      "message": "Oh, I\u0027m so sorry. I totally missed the TO_STRING call in the JS version :(\n\nLet\u0027s leave your Object::ToString here and do the conversion to a string.",
+      "parentUuid": "29e5d3e6_253e3c0e",
+      "range": {
+        "startLine": 1319,
+        "startChar": 0,
+        "endLine": 1324,
+        "endChar": 0
+      },
+      "revId": "6e7ddee3b1a4c908e8b2c2b07dc12fe2d757ae5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6c59d21_2e52e9eb",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 8
