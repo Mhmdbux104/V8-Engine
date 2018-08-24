@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "74a441f9_dbe02bb9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1287559
+      },
+      "writtenOn": "2018-08-24T09:00:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28d97a13_e3d80203",
+      "revId": "74d4630eead57a47fc79acbe22e4eab81b70e6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "540b81f1_b7355bb4",
         "filename": "src/objects.cc",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "74d4630eead57a47fc79acbe22e4eab81b70e6bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8d78384_a746d5de",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3797,
+      "author": {
+        "id": 1287559
+      },
+      "writtenOn": "2018-08-24T09:00:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "540b81f1_b7355bb4",
+      "revId": "74d4630eead57a47fc79acbe22e4eab81b70e6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
