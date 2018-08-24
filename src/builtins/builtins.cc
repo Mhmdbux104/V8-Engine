@@ -303,6 +303,17 @@ bool Builtins::IsLazy(int index) {
     case kGenericConstructorLazyDeoptContinuation:
     case kWasmCompileLazy:                    // Required by wasm.
     case kWasmStackGuard:                     // Required by wasm.
+
+#ifdef V8_EMBEDDED_BYTECODE_HANDLERS
+// TODO(v8:8068): Remove this when bytecode handlers support being embedded.
+#define BYTECODE_BUILTIN(Name, ...) \
+  case k##Name##Handler:            \
+  case k##Name##WideHandler:        \
+  case k##Name##ExtraWideHandler:   \
+    BUILTIN_LIST_BYTECODE_HANDLERS(BYTECODE_BUILTIN)
+#undef BYTECODE_BUILTIN
+#endif  // V8_EMBEDDED_BYTECODE_HANDLERS
+
       return false;
     default:
       // TODO(6624): Extend to other kinds.
