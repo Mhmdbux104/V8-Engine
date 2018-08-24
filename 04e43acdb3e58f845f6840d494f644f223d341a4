@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ba98967_78b1b730",
+        "filename": "src/builtins/array-reverse.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-24T08:25:35Z",
+      "side": 1,
+      "message": "How is this valid? Do only fast smi/tagged elements use COW elements? Please add a comment if so.",
+      "revId": "04e43acdb3e58f845f6840d494f644f223d341a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a552461a_4d57a6f7",
+        "filename": "src/builtins/array-reverse.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-24T08:25:35Z",
+      "side": 1,
+      "message": "Suggestion: assert !\u003d kCOWMap",
+      "revId": "04e43acdb3e58f845f6840d494f644f223d341a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
