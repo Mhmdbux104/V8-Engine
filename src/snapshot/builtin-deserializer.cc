@@ -87,10 +87,46 @@ void BuiltinDeserializer::DeserializeEagerBuiltinsAndHandlers() {
   }
 #endif
 
-  // Deserialize bytecode handlers.
-
   Interpreter* interpreter = isolate()->interpreter();
   DCHECK(!isolate()->interpreter()->IsDispatchTableInitialized());
+
+#ifdef V8_EMBEDDED_BYTECODE_HANDLERS
+  // Bytecode handlers are already deserialized as part of builtins
+  // deserializations, so just need to initialize the builtins table.
+
+  // First bytecode handler is Wide, which gives us the offset of the handlers
+  // within the builtins table.
+  STATIC_ASSERT(static_cast<int>(Bytecode::kWide) == 0);
+  Code* wide = builtins->builtin(Builtins::kWideHandler);
+  Code* illegal = builtins->builtin(Builtins::kIllegalHandler);
+  int start_of_builtins = wide->builtin_index();
+  BSU::ForEachBytecode([=](Bytecode bytecode, OperandScale operand_scale) {
+    Code* handler = illegal;
+    if (Bytecodes::BytecodeHasHandler(bytecode, operand_scale)) {
+      int scale_offset;
+      switch (operand_scale) {
+        case OperandScale::kSingle:
+          scale_offset = 0;
+          break;
+        case OperandScale::kDouble:
+          scale_offset = 1;
+          break;
+        case OperandScale::kQuadruple:
+          scale_offset = 2;
+          break;
+        default:
+          UNREACHABLE();
+      }
+
+      int bytecode_offset = static_cast<int>(bytecode) *
+                            interpreter::BytecodeOperands::kOperandScaleCount;
+      handler =
+          builtins->builtin(start_of_builtins + bytecode_offset + scale_offset);
+    }
+    interpreter->SetBytecodeHandler(bytecode, operand_scale, handler);
+  });
+#else
+  // Deserialize bytecode handlers.
 
   BSU::ForEachBytecode([=](Bytecode bytecode, OperandScale operand_scale) {
     // Bytecodes without a dedicated handler are patched up in a second pass.
@@ -116,6 +152,7 @@ void BuiltinDeserializer::DeserializeEagerBuiltinsAndHandlers() {
     if (Bytecodes::BytecodeHasHandler(bytecode, operand_scale)) return;
     interpreter->SetBytecodeHandler(bytecode, operand_scale, illegal_handler);
   });
+#endif  // V8_EMBEDDED_BYTECODE_HANDLERS
 
   DCHECK(isolate()->interpreter()->IsDispatchTableInitialized());
 }
@@ -135,12 +172,14 @@ Code* BuiltinDeserializer::DeserializeBuiltin(int builtin_id) {
   return code;
 }
 
+#ifndef V8_EMBEDDED_BYTECODE_HANDLERS
 Code* BuiltinDeserializer::DeserializeHandler(Bytecode bytecode,
                                               OperandScale operand_scale) {
   allocator()->ReserveForHandler(bytecode, operand_scale);
   DisallowHeapAllocation no_gc;
   return DeserializeHandlerRaw(bytecode, operand_scale);
 }
+#endif  // V8_EMBEDDED_BYTECODE_HANDLERS
 
 Code* BuiltinDeserializer::DeserializeBuiltinRaw(int builtin_id) {
   DCHECK(!AllowHeapAllocation::IsAllowed());
@@ -172,6 +211,7 @@ Code* BuiltinDeserializer::DeserializeBuiltinRaw(int builtin_id) {
   return code;
 }
 
+#ifndef V8_EMBEDDED_BYTECODE_HANDLERS
 Code* BuiltinDeserializer::DeserializeHandlerRaw(Bytecode bytecode,
                                                  OperandScale operand_scale) {
   DCHECK(!AllowHeapAllocation::IsAllowed());
@@ -205,6 +245,7 @@ Code* BuiltinDeserializer::DeserializeHandlerRaw(Bytecode bytecode,
 
   return code;
 }
+#endif  // V8_EMBEDDED_BYTECODE_HANDLERS
 
 uint32_t BuiltinDeserializer::ExtractCodeObjectSize(int code_object_id) {
   DCHECK_LT(code_object_id, BSU::kNumberOfCodeObjects);
