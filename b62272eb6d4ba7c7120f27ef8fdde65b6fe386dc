@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84abb41d_3727aa79",
+        "filename": "test/cctest/test-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6771,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-08-24T12:27:44Z",
+      "side": 1,
+      "message": "Another useful option for the test coverage would be one more optional NOP before the loads, to test the two cases for alignment.",
+      "revId": "b62272eb6d4ba7c7120f27ef8fdde65b6fe386dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "576338e6_55cd171b",
+        "filename": "test/cctest/test-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6781,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-08-24T12:27:44Z",
+      "side": 1,
+      "message": "I find this a bit confusing. At first it appears as if the test is allowed to emit the pool earlier within the range (and therefore the test is not as precise anymore).\n\nBut then if ldr_literal_range_max_dist_emission_1 forces the pool to be emitted and ldr_literal_range_max_dist_no_emission_1 doesn\u0027t, that\u0027s not true - we still have a clear range for emitting the pool. Is this break here introduced for ldr_literal_range_max_dist_emission_2? I\u0027m not sure if that test adds to the coverage, since it will emit the same number of NOPs as in  ldr_literal_range_max_dist_emission_1. Could it be skipped and the break statement removed here?",
+      "revId": "b62272eb6d4ba7c7120f27ef8fdde65b6fe386dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cc0529c_413b23bb",
+        "filename": "test/cctest/test-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6785,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-08-24T12:27:44Z",
+      "side": 1,
+      "message": "code_size starts at 2*kInstrSize before the loop, did you mean to check that it\u0027s greater than 2*kInstrSize (at least some NOPs were emitted)?",
+      "revId": "b62272eb6d4ba7c7120f27ef8fdde65b6fe386dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df9ddfe3_cd6180db",
+        "filename": "test/cctest/test-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6787,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-08-24T12:27:44Z",
+      "side": 1,
+      "message": "Nit: could you clarify that this is the emitted pool size? It seems strange after CHECK_CONSTANT_POOL_SIZE(0) otherwise.",
+      "revId": "b62272eb6d4ba7c7120f27ef8fdde65b6fe386dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43619c33_89a7e8f8",
+        "filename": "test/cctest/test-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6802,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-08-24T12:27:44Z",
+      "side": 1,
+      "message": "Nit: Can you use CHECK_EQ?",
+      "revId": "b62272eb6d4ba7c7120f27ef8fdde65b6fe386dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
