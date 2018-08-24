@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "71d0fedc_fd9a137b",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-08-24T21:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9fdd624_c72a097b",
+      "range": {
+        "startLine": 1270,
+        "startChar": 17,
+        "endLine": 1270,
+        "endChar": 27
+      },
+      "revId": "6e7ddee3b1a4c908e8b2c2b07dc12fe2d757ae5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97134e28_ce3848f5",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "933fedfb_f7e20aa0",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-08-24T21:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97134e28_ce3848f5",
+      "range": {
+        "startLine": 1272,
+        "startChar": 0,
+        "endLine": 1275,
+        "endChar": 58
+      },
+      "revId": "6e7ddee3b1a4c908e8b2c2b07dc12fe2d757ae5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41c3a39b_705b6b91",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 8
@@ -59,6 +107,30 @@
       "writtenOn": "2018-08-24T21:07:27Z",
       "side": 1,
       "message": "No need to convert to a string, just throw if it\u0027s not a string:\n\n  if (!input_text-\u003eIsString) { THROW_NEW_ERROR_RETURN_FAILURE (.... ) }\n  Handle\u003cString\u003e text \u003d Handle\u003cString\u003e::cast(input_text)",
+      "range": {
+        "startLine": 1319,
+        "startChar": 0,
+        "endLine": 1324,
+        "endChar": 0
+      },
+      "revId": "6e7ddee3b1a4c908e8b2c2b07dc12fe2d757ae5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c237f6f3_4b1f9e81",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-08-24T21:34:35Z",
+      "side": 1,
+      "message": "What am I supposed to return in case of failure? Looking into the original definition, but it isn\u0027t exactly obvious.",
+      "parentUuid": "41c3a39b_705b6b91",
       "range": {
         "startLine": 1319,
         "startChar": 0,
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "aa87baf8_31f81cc2",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-08-24T21:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6c59d21_2e52e9eb",
+      "revId": "6e7ddee3b1a4c908e8b2c2b07dc12fe2d757ae5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7c5d6e1_68eb4d8c",
         "filename": "src/objects/intl-objects.h",
         "patchSetId": 8
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "f51bab05_6a886200",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-08-24T21:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7c5d6e1_68eb4d8c",
+      "revId": "6e7ddee3b1a4c908e8b2c2b07dc12fe2d757ae5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "492d8ba8_e02d06ab",
         "filename": "src/runtime/runtime-intl.cc",
         "patchSetId": 8
@@ -119,6 +227,24 @@
       "revId": "6e7ddee3b1a4c908e8b2c2b07dc12fe2d757ae5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "886f26d6_bf11544a",
+        "filename": "src/runtime/runtime-intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-08-24T21:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "492d8ba8_e02d06ab",
+      "revId": "6e7ddee3b1a4c908e8b2c2b07dc12fe2d757ae5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
