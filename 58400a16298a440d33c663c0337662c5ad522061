@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "fe5ca805_948c58c5",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-08-24T09:07:46Z",
+      "side": 1,
+      "message": "Done. Will refactor other possible use-sites of this helper in a future cleanup CL.",
+      "parentUuid": "f5b75b7a_84f015f6",
+      "revId": "58400a16298a440d33c663c0337662c5ad522061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35bf1888_c916da03",
         "filename": "src/builtins/builtins-array.cc",
         "patchSetId": 2
@@ -242,6 +260,24 @@
       "side": 1,
       "message": "I see. I guess could CHECK that length is in uint32_t range (I doubt someone wants to spend days waiting for shift to complete otherwise). But if you prefer, I\u0027m also okay with this solution.\n\nHow is our test coverage of this fallback path by the way? Can you make sure we have tests that call it?",
       "parentUuid": "e64f036f_624a17b5",
+      "revId": "58400a16298a440d33c663c0337662c5ad522061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "040ac143_a90b4946",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-08-24T09:07:46Z",
+      "side": 1,
+      "message": "The question is whether we want to fail fast for huge sparse arrays (indices \u003e max uint32) or just run forever (which would be spec compliant). I prefer this solution, since this path is not really performance critical and technically we are still compliant.\n\nChecked the existing unit tests, GenericArrayShift is executed a few times.",
+      "parentUuid": "5039ac88_ec4f8600",
       "revId": "58400a16298a440d33c663c0337662c5ad522061",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
