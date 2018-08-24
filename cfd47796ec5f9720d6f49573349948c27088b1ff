@@ -161,6 +161,24 @@
     },
     {
       "key": {
+        "uuid": "f75f2e07_7656cdec",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-24T13:07:56Z",
+      "side": 1,
+      "message": "Ahh sorry I thought I\u0027d already made this non-cloneable (got confused by the Utf8ExternalStreamingStream being non-cloneable below). You are right, we don\u0027t want RelocatingCharacterStreams to ever be cloned (we will use the can_access_heap() function to avoid creating parallel tasks for onheap streams with the new design of CompilerDispatcher). \n\nDone (by making OnHeapStream::kCanBeCloned false).",
+      "parentUuid": "5ea5da96_d38fb70f",
+      "revId": "cfd47796ec5f9720d6f49573349948c27088b1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "702566b8_e6ba86c2",
         "filename": "src/parsing/scanner.h",
         "patchSetId": 2
