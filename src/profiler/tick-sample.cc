@@ -180,6 +180,23 @@ DISABLE_ASAN void TickSample::Init(Isolate* v8_isolate,
   }
 }
 
+void TickSample::UnwindV8Frames(Isolate* isolate,
+                                const v8::RegisterState& state,
+                                v8::UnwindResult* unwind_result) {
+  // Looks valid. Should check instead if state.pc is within a V8 function.
+  if (state.sp > state.fp) {
+    uintptr_t js_frame_rbp = *reinterpret_cast<uintptr_t*>(state.fp);
+    uintptr_t js_entry_frame_rbp = *reinterpret_cast<uintptr_t*>(js_frame_rbp);
+    unwind_result->saved_registers.rsp = 0;
+    unwind_result->saved_registers.rbp = js_entry_frame_rbp;
+    unwind_result->cpp_frame_pointer = js_entry_frame_rbp;
+    unwind_result->saved_registers.rip = 0;
+    unwind_result->unwound = true;
+  } else {
+    unwind_result->unwound = false;
+  }
+}
+
 bool TickSample::GetStackSample(Isolate* v8_isolate, RegisterState* regs,
                                 RecordCEntryFrame record_c_entry_frame,
                                 void** frames, size_t frames_limit,
