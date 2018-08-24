@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9fdd624_c72a097b",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-24T21:07:27Z",
+      "side": 1,
+      "message": "This can be a JSObject",
+      "range": {
+        "startLine": 1270,
+        "startChar": 17,
+        "endLine": 1270,
+        "endChar": 27
+      },
+      "revId": "6e7ddee3b1a4c908e8b2c2b07dc12fe2d757ae5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97134e28_ce3848f5",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-24T21:07:27Z",
+      "side": 1,
+      "message": "No need for any unwrapping. Only NumberFormat and DateTimeFormat require unwrapping logic for legacy reasons",
+      "range": {
+        "startLine": 1272,
+        "startChar": 0,
+        "endLine": 1275,
+        "endChar": 58
+      },
+      "revId": "6e7ddee3b1a4c908e8b2c2b07dc12fe2d757ae5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41c3a39b_705b6b91",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-24T21:07:27Z",
+      "side": 1,
+      "message": "No need to convert to a string, just throw if it\u0027s not a string:\n\n  if (!input_text-\u003eIsString) { THROW_NEW_ERROR_RETURN_FAILURE (.... ) }\n  Handle\u003cString\u003e text \u003d Handle\u003cString\u003e::cast(input_text)",
+      "range": {
+        "startLine": 1319,
+        "startChar": 0,
+        "endLine": 1324,
+        "endChar": 0
+      },
+      "revId": "6e7ddee3b1a4c908e8b2c2b07dc12fe2d757ae5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6c59d21_2e52e9eb",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-24T21:07:27Z",
+      "side": 1,
+      "message": "No need for any unwrapping",
+      "revId": "6e7ddee3b1a4c908e8b2c2b07dc12fe2d757ae5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7c5d6e1_68eb4d8c",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-24T21:07:27Z",
+      "side": 1,
+      "message": "Delete this",
+      "revId": "6e7ddee3b1a4c908e8b2c2b07dc12fe2d757ae5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "492d8ba8_e02d06ab",
+        "filename": "src/runtime/runtime-intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-24T21:07:27Z",
+      "side": 1,
+      "message": "You can delete this function. Delete it from runtime.h too",
+      "revId": "6e7ddee3b1a4c908e8b2c2b07dc12fe2d757ae5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
