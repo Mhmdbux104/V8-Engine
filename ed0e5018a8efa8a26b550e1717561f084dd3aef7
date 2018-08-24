@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6eefde17_9ec01f7d",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-24T14:36:08Z",
+      "side": 1,
+      "message": "Suggestion: We could add predicates and accessors for handler builtins to the Builtins class:\n\n bool IsBytecodeHandler(int builtin_index);\n // Maybe even with Bytecode/OperandScale output args:\n bool IsBytecodeHandler(int builtin_index, Bytecode*, OperandScale*);\n Code* GetBytecodeHandler(Bytecode, OperandScale)\n\nThen this would become \n\n if (IsBytecodeHandler(builtin_index)) return false;\n\nOh and by the way: BCH builtins are automatically marked eager by the KindOf() \u003d\u003d TFJ condition below.",
+      "revId": "ed0e5018a8efa8a26b550e1717561f084dd3aef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a25b12d_908d26c3",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-24T14:36:08Z",
+      "side": 1,
+      "message": "Like I mentioned, since this is not strictly related to builtin setup I\u0027d suggest doing this in a separate pass in Isolate::Init after builtins have been setup-or-deserialized. Then we can also remove special dispatch-table handling in (de)serialization. Wdyt?",
+      "revId": "ed0e5018a8efa8a26b550e1717561f084dd3aef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d518ad3c_1f19d418",
+        "filename": "src/setup-isolate-full.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-24T14:36:08Z",
+      "side": 1,
+      "message": "Nit: Couldn\u0027t we make the CHECK unconditional and gate only the \u0027if (create_heap_objects_)\u0027 part?",
+      "revId": "ed0e5018a8efa8a26b550e1717561f084dd3aef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5321e5e_ae186357",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-24T14:36:08Z",
+      "side": 1,
+      "message": "Let\u0027s add a named constant for the first bytecode handler in Builtins. Perhaps in the Builtins::Name enum as an artificial member after builtins_count?",
+      "revId": "ed0e5018a8efa8a26b550e1717561f084dd3aef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebf665ad_d555410e",
+        "filename": "src/snapshot/builtin-deserializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-24T14:36:08Z",
+      "side": 1,
+      "message": "Nice. :) Looking forward to removing all of this code.",
+      "revId": "ed0e5018a8efa8a26b550e1717561f084dd3aef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
