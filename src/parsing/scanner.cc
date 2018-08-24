@@ -60,7 +60,6 @@ class Scanner::ErrorState {
 // Scanner::LiteralBuffer
 
 Handle<String> Scanner::LiteralBuffer::Internalize(Isolate* isolate) const {
-  DCHECK(is_used_);
   if (is_one_byte()) {
     return isolate->factory()->InternalizeOneByteString(one_byte_literal());
   }
@@ -373,7 +372,10 @@ static const byte one_char_tokens[] = {
 // clang-format on
 
 Token::Value Scanner::Next() {
-  if (next().token == Token::EOS) next().location = current().location;
+  if (next().token == Token::EOS) {
+    next().location.beg_pos = current().location.beg_pos;
+    next().location.end_pos = current().location.end_pos;
+  }
   // Rotate through tokens.
   TokenDesc* previous = current_;
   current_ = next_;
@@ -384,13 +386,12 @@ Token::Value Scanner::Next() {
   if (V8_LIKELY(next_next().token == Token::UNINITIALIZED)) {
     next_ = previous;
     next().after_line_terminator = false;
-    next().after_multiline_comment = false;
     Scan();
   } else {
     next_ = next_next_;
     next_next_ = previous;
-    previous->token = Token::UNINITIALIZED;
-    previous->contextual_token = Token::UNINITIALIZED;
+    next_next().token = Token::UNINITIALIZED;
+    next_next().contextual_token = Token::UNINITIALIZED;
     DCHECK_NE(Token::UNINITIALIZED, current().token);
   }
   return current().token;
@@ -407,7 +408,6 @@ Token::Value Scanner::PeekAhead() {
   TokenDesc* temp = next_;
   next_ = next_next_;
   next().after_line_terminator = false;
-  next().after_multiline_comment = false;
   Scan();
   next_next_ = next_;
   next_ = temp;
@@ -449,7 +449,6 @@ void Scanner::TryToParseSourceURLComment() {
   if (!unicode_cache_->IsWhiteSpace(c0_)) return;
   Advance();
   LiteralBuffer name;
-  name.Start();
 
   while (c0_ != kEndOfInput &&
          !unicode_cache_->IsWhiteSpaceOrLineTerminator(c0_) && c0_ != '=') {
@@ -502,10 +501,10 @@ Token::Value Scanner::SkipMultiLineComment() {
 
   while (c0_ != kEndOfInput) {
     DCHECK(!unibrow::IsLineTerminator(kEndOfInput));
-    if (!next().after_multiline_comment && unibrow::IsLineTerminator(c0_)) {
+    if (!HasLineTerminatorBeforeNext() && unibrow::IsLineTerminator(c0_)) {
       // Following ECMA-262, section 7.4, a comment containing
       // a newline will make the comment count as a line-terminator.
-      next().after_multiline_comment = true;
+      next().after_line_terminator = true;
     }
 
     while (V8_UNLIKELY(c0_ == '*')) {
@@ -638,7 +637,7 @@ void Scanner::Scan() {
         Advance();
         if (c0_ == '-') {
           Advance();
-          if (c0_ == '>' && HasAnyLineTerminatorBeforeNext()) {
+          if (c0_ == '>' && HasLineTerminatorBeforeNext()) {
             // For compatibility with SpiderMonkey, we skip lines that
             // start with an HTML comment end '-->'.
             token = SkipSingleHTMLComment();
@@ -845,7 +844,6 @@ void Scanner::SeekForward(int pos) {
     // of the end of a function (at the "}" token). It doesn't matter
     // whether there was a line terminator in the part we skip.
     next().after_line_terminator = false;
-    next().after_multiline_comment = false;
   }
   Scan();
 }
@@ -1066,7 +1064,8 @@ Token::Value Scanner::ScanTemplateStart() {
 
 Handle<String> Scanner::SourceUrl(Isolate* isolate) const {
   Handle<String> tmp;
-  if (source_url_.is_used() && source_url_.length() > 0) {
+  if (source_url_.length() > 0) {
+    DCHECK(source_url_.is_used());
     tmp = source_url_.Internalize(isolate);
   }
   return tmp;
@@ -1074,7 +1073,8 @@ Handle<String> Scanner::SourceUrl(Isolate* isolate) const {
 
 Handle<String> Scanner::SourceMappingUrl(Isolate* isolate) const {
   Handle<String> tmp;
-  if (source_mapping_url_.is_used() && source_mapping_url_.length() > 0) {
+  if (source_mapping_url_.length() > 0) {
+    DCHECK(source_mapping_url_.is_used());
     tmp = source_mapping_url_.Internalize(isolate);
   }
   return tmp;
@@ -1804,7 +1804,6 @@ void Scanner::SeekNext(size_t position) {
   // 3, re-scan, by scanning the look-ahead char + 1 token (next_).
   c0_ = source_->Advance();
   next().after_line_terminator = false;
-  next().after_multiline_comment = false;
   Scan();
   DCHECK_EQ(next().location.beg_pos, static_cast<int>(position));
 }

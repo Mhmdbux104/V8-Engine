@@ -345,11 +345,11 @@ class Scanner {
 
   // Returns true if there was a line terminator before the peek'ed token,
   // possibly inside a multi-line comment.
-  bool HasAnyLineTerminatorBeforeNext() const {
-    return next().after_line_terminator || next().after_multiline_comment;
+  bool HasLineTerminatorBeforeNext() const {
+    return next().after_line_terminator;
   }
 
-  bool HasAnyLineTerminatorAfterNext() {
+  bool HasLineTerminatorAfterNext() {
     Token::Value ensure_next_next = PeekAhead();
     USE(ensure_next_next);
     return next_next().after_line_terminator;
@@ -421,13 +421,11 @@ class Scanner {
     ~LiteralBuffer() { backing_store_.Dispose(); }
 
     V8_INLINE void AddChar(char code_unit) {
-      DCHECK(is_used_);
       DCHECK(IsValidAscii(code_unit));
       AddOneByteChar(static_cast<byte>(code_unit));
     }
 
     V8_INLINE void AddChar(uc32 code_unit) {
-      DCHECK(is_used_);
       if (is_one_byte_) {
         if (code_unit <= static_cast<uc32>(unibrow::Latin1::kMaxChar)) {
           AddOneByteChar(static_cast<byte>(code_unit));
@@ -441,14 +439,12 @@ class Scanner {
     bool is_one_byte() const { return is_one_byte_; }
 
     bool Equals(Vector<const char> keyword) const {
-      DCHECK(is_used_);
       return is_one_byte() && keyword.length() == position_ &&
              (memcmp(keyword.start(), backing_store_.start(), position_) == 0);
     }
 
     Vector<const uint16_t> two_byte_literal() const {
       DCHECK(!is_one_byte_);
-      DCHECK(is_used_);
       DCHECK_EQ(position_ & 0x1, 0);
       return Vector<const uint16_t>(
           reinterpret_cast<const uint16_t*>(backing_store_.start()),
@@ -457,7 +453,6 @@ class Scanner {
 
     Vector<const uint8_t> one_byte_literal() const {
       DCHECK(is_one_byte_);
-      DCHECK(is_used_);
       return Vector<const uint8_t>(
           reinterpret_cast<const uint8_t*>(backing_store_.start()), position_);
     }
@@ -466,14 +461,17 @@ class Scanner {
 
     void Start() {
       DCHECK(!is_used_);
-      position_ = 0;
-      is_one_byte_ = true;
+      DCHECK_EQ(0, position_);
       is_used_ = true;
     }
 
     bool is_used() const { return is_used_; }
 
-    void Drop() { is_used_ = false; }
+    void Drop() {
+      is_used_ = false;
+      position_ = 0;
+      is_one_byte_ = true;
+    }
 
     Handle<String> Internalize(Isolate* isolate) const;
 
@@ -523,7 +521,6 @@ class Scanner {
     Token::Value contextual_token = Token::UNINITIALIZED;
     uint32_t smi_value_ = 0;
     bool after_line_terminator = false;
-    bool after_multiline_comment = false;
   };
 
   enum NumberKind {
@@ -785,11 +782,9 @@ class Scanner {
 
   TokenDesc token_storage_[3];
 
-  TokenDesc& next() { return *next_; }
-
-  const TokenDesc& current() const { return *current_; }
-  const TokenDesc& next() const { return *next_; }
-  const TokenDesc& next_next() const { return *next_next_; }
+  TokenDesc& current() const { return *current_; }
+  TokenDesc& next() const { return *next_; }
+  TokenDesc& next_next() const { return *next_next_; }
 
   TokenDesc* current_;    // desc for current token (as returned by Next())
   TokenDesc* next_;       // desc for next token (one token look-ahead)
