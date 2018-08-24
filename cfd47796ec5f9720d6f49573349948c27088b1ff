@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "41f82b29_6d86e45c",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-08-24T11:45:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "36b966b8_080498a7",
+      "revId": "cfd47796ec5f9720d6f49573349948c27088b1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0211333_f5e4c7e7",
         "filename": "src/parsing/scanner-character-streams.cc",
         "patchSetId": 2
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "3a7e8407_1444cedb",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-08-24T11:45:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9e096892_80135650",
+      "revId": "cfd47796ec5f9720d6f49573349948c27088b1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25b3d492_81fd8df7",
         "filename": "src/parsing/scanner-character-streams.cc",
         "patchSetId": 2
@@ -101,6 +137,24 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "25b3d492_81fd8df7",
+      "revId": "cfd47796ec5f9720d6f49573349948c27088b1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ea5da96_d38fb70f",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-08-24T11:45:32Z",
+      "side": 1,
+      "message": "If you\u0027re not doing this right now, you probably should mark it as non-cloneable.\n\nActually thinking about this more ... are we guaranteed to finish all compilation tasks in one go on the main thread? Otherwise we can\u0027t use OnHeapStreams for parallel compilation at all. That\u0027s why the source is being externalized in the compiler dispatcher currently. Should we just mark OnHeapStream as not cloneable?",
+      "parentUuid": "1283c819_9170de3c",
       "revId": "cfd47796ec5f9720d6f49573349948c27088b1ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
