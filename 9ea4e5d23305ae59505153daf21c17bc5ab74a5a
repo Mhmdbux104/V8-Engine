@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d5e6e36b_228116bc",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-24T14:33:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff0b0772_4355f29d",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 48
+      },
+      "revId": "9ea4e5d23305ae59505153daf21c17bc5ab74a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf083c5e_2b53c55b",
         "filename": "src/snapshot/builtin-deserializer.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "9ea4e5d23305ae59505153daf21c17bc5ab74a5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08268b0c_4de29392",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-24T14:33:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cf083c5e_2b53c55b",
+      "range": {
+        "startLine": 105,
+        "startChar": 11,
+        "endLine": 105,
+        "endChar": 12
+      },
+      "revId": "9ea4e5d23305ae59505153daf21c17bc5ab74a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "57a29ff1_d37ef95f",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-24T14:33:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "db671e1f_040f3ce1",
+      "range": {
+        "startLine": 106,
+        "startChar": 13,
+        "endLine": 106,
+        "endChar": 14
+      },
+      "revId": "9ea4e5d23305ae59505153daf21c17bc5ab74a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c29db025_250ae422",
         "filename": "src/snapshot/builtin-deserializer.cc",
         "patchSetId": 4
@@ -85,6 +157,24 @@
       "revId": "9ea4e5d23305ae59505153daf21c17bc5ab74a5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdeb22f5_1f5a3e01",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-24T14:33:28Z",
+      "side": 1,
+      "message": "I can, but it\u0027s not as need as I\u0027d like...",
+      "parentUuid": "c29db025_250ae422",
+      "revId": "9ea4e5d23305ae59505153daf21c17bc5ab74a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "2c37dcde_89fae105",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-24T14:33:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70d844ac_f3071ae6",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 25
+      },
+      "revId": "9ea4e5d23305ae59505153daf21c17bc5ab74a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab7fb274_14405752",
         "filename": "src/snapshot/builtin-deserializer.cc",
         "patchSetId": 4
@@ -131,6 +245,30 @@
       "revId": "9ea4e5d23305ae59505153daf21c17bc5ab74a5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8000ec7_42e36cba",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-24T14:33:28Z",
+      "side": 1,
+      "message": "These functions are removed because they call into BSU functions that assume that the handlers in placed in the snapshot after the builtins. They just don\u0027t make sense with them part of the builtins.\n\nI think that if we can put lazy deserialization of bytecode handlers back, then all of what is currently controlled by this flag can be the default and all this code can be deleted.",
+      "parentUuid": "ab7fb274_14405752",
+      "range": {
+        "startLine": 167,
+        "startChar": 7,
+        "endLine": 167,
+        "endChar": 37
+      },
+      "revId": "9ea4e5d23305ae59505153daf21c17bc5ab74a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
