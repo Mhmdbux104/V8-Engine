@@ -22,6 +22,30 @@
       "revId": "b2dfae6a1743ff0509857c7bc1d7d896655c1b9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ec74838_60bb6860",
+        "filename": "src/bailout-reason.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-08-24T07:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4974feb3_32ca6117",
+      "range": {
+        "startLine": 117,
+        "startChar": 27,
+        "endLine": 117,
+        "endChar": 31
+      },
+      "revId": "b2dfae6a1743ff0509857c7bc1d7d896655c1b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
