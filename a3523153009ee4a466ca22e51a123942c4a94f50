@@ -1,0 +1,245 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d04c754b_c1fb350a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2407,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-24T11:11:14Z",
+      "side": 1,
+      "message": "RegisterAllocationScope here please",
+      "revId": "a3523153009ee4a466ca22e51a123942c4a94f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7af0f61_224396ac",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2424,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-24T11:11:14Z",
+      "side": 1,
+      "message": "Only \"index register\" now.",
+      "range": {
+        "startLine": 2424,
+        "startChar": 53,
+        "endLine": 2424,
+        "endChar": 78
+      },
+      "revId": "a3523153009ee4a466ca22e51a123942c4a94f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84e69fcc_48df6ad1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2426,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-24T11:11:14Z",
+      "side": 1,
+      "message": "Move into preceeding line",
+      "range": {
+        "startLine": 2426,
+        "startChar": 6,
+        "endLine": 2426,
+        "endChar": 65
+      },
+      "revId": "a3523153009ee4a466ca22e51a123942c4a94f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09dc572d_5be73744",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2434,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-24T11:11:14Z",
+      "side": 1,
+      "message": "first (if any) spread",
+      "range": {
+        "startLine": 2434,
+        "startChar": 48,
+        "endLine": 2434,
+        "endChar": 54
+      },
+      "revId": "a3523153009ee4a466ca22e51a123942c4a94f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c7f80e4_a63effe4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2438,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-24T11:11:14Z",
+      "side": 1,
+      "message": "First allocate a constant pool entry for the boiler plate which will be created during finalization and will contain any the constant elements before the first spread.",
+      "range": {
+        "startLine": 2437,
+        "startChar": 4,
+        "endLine": 2438,
+        "endChar": 48
+      },
+      "revId": "a3523153009ee4a466ca22e51a123942c4a94f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "310d709d_65bcd993",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2451,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-24T11:11:14Z",
+      "side": 1,
+      "message": ", up until the first spread index, into the initial array (the remaining elements will be inserted below).",
+      "range": {
+        "startLine": 2451,
+        "startChar": 47,
+        "endLine": 2451,
+        "endChar": 70
+      },
+      "revId": "a3523153009ee4a466ca22e51a123942c4a94f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "553564d0_cdbb7c7a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2452,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-24T11:11:14Z",
+      "side": 1,
+      "message": "nit - just inline expr-\u003efirst_spread_index() below",
+      "range": {
+        "startLine": 2452,
+        "startChar": 4,
+        "endLine": 2452,
+        "endChar": 56
+      },
+      "revId": "a3523153009ee4a466ca22e51a123942c4a94f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cbdd234_6455b8d6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2457,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-24T11:11:14Z",
+      "side": 1,
+      "message": "Please move this up immediately after the array is created (line 2450)",
+      "range": {
+        "startLine": 2457,
+        "startChar": 3,
+        "endLine": 2457,
+        "endChar": 49
+      },
+      "revId": "a3523153009ee4a466ca22e51a123942c4a94f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d880081_5269be89",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2489,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-24T11:11:14Z",
+      "side": 1,
+      "message": "Also if (current !\u003d end) (so we can deal with empty arrays here)",
+      "revId": "a3523153009ee4a466ca22e51a123942c4a94f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63c4c509_855a71d3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2498,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-24T11:11:14Z",
+      "side": 1,
+      "message": "We seem to be doing this a lot now. How about we add a small helper class SharedFeedbackSlot that has a .Get() function that allocates the slot the first time it\u0027s called, and returns the same slot otherwise. We could then use that everywhere we want a shared slot without having to check for IsInvalid. Could you do this as a seperate CL and replace all current shared feedback slots with it?\n\nAlso, with this implemented, you wouldn\u0027t need the \"if (current !\u003d end) {\" above and could just rely on the for loop not running any iterations.",
+      "range": {
+        "startLine": 2496,
+        "startChar": 4,
+        "endLine": 2498,
+        "endChar": 5
+      },
+      "revId": "a3523153009ee4a466ca22e51a123942c4a94f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bce3b78_55df9cbe",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2567,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-24T11:11:14Z",
+      "side": 1,
+      "message": "Can we avoid this empty array special casing? I\u0027d prefer  BuildCreateArrayLiteral just handled these cases.",
+      "range": {
+        "startLine": 2553,
+        "startChar": 2,
+        "endLine": 2567,
+        "endChar": 3
+      },
+      "revId": "a3523153009ee4a466ca22e51a123942c4a94f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
