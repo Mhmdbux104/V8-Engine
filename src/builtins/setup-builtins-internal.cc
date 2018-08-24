@@ -12,6 +12,7 @@
 #include "src/interface-descriptors.h"
 #include "src/interpreter/bytecodes.h"
 #include "src/interpreter/interpreter-generator.h"
+#include "src/interpreter/interpreter.h"
 #include "src/isolate.h"
 #include "src/objects-inl.h"
 #include "src/objects/shared-function-info.h"
@@ -250,12 +251,15 @@ void SetupIsolateDelegate::ReplacePlaceholders(Isolate* isolate) {
 namespace {
 Code* GenerateBytecodeHandler(Isolate* isolate, int builtin_index,
                               const char* name, interpreter::Bytecode bytecode,
-                              interpreter::OperandScale operand_scale) {
+                              interpreter::OperandScale operand_scale,
+                              interpreter::Interpreter* interpreter) {
   if (!interpreter::Bytecodes::BytecodeHasHandler(bytecode, operand_scale))
     return nullptr;
 
   Handle<Code> code = interpreter::GenerateBytecodeHandler(
       isolate, bytecode, operand_scale, builtin_index);
+
+  interpreter->SetDispatchTableEntry(bytecode, operand_scale, *code);
 
   PostBuildProfileAndTracing(isolate, *code, name);
 
@@ -306,19 +310,23 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
       CallDescriptors::InterfaceDescriptor, #Name, 1);     \
   AddBuiltin(builtins, index++, code);
 
-#define BUILD_BCH_WITH_SCALE(Code, Scale)                               \
-  code = GenerateBytecodeHandler(isolate, index, Builtins::name(index), \
-                                 interpreter::Bytecode::k##Code,        \
-                                 interpreter::OperandScale::k##Scale);  \
-  if (code) {                                                           \
-    AddBuiltin(builtins, index, code);                                  \
-  }                                                                     \
+#ifdef V8_EMBEDDED_BYTECODE_HANDLERS
+#define BUILD_BCH_WITH_SCALE(Code, Scale)                                    \
+  code = GenerateBytecodeHandler(                                            \
+      isolate, index, Builtins::name(index), interpreter::Bytecode::k##Code, \
+      interpreter::OperandScale::k##Scale, isolate->interpreter());          \
+  if (code) {                                                                \
+    AddBuiltin(builtins, index, code);                                       \
+  }                                                                          \
   ++index;
 
 #define BUILD_BCH(Code, ...)         \
   BUILD_BCH_WITH_SCALE(Code, Single) \
   BUILD_BCH_WITH_SCALE(Code, Double) \
   BUILD_BCH_WITH_SCALE(Code, Quadruple)
+#else
+#define BUILD_BCH(Code, ...) UNREACHABLE();
+#endif  // V8_EMBEDDED_BYTECODE_HANDLERS
 
 #define BUILD_ASM(Name)                                                     \
   code = BuildWithMacroAssembler(isolate, index, Builtins::Generate_##Name, \

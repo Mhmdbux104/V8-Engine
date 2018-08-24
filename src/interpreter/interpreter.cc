@@ -66,6 +66,9 @@ Code* Interpreter::GetAndMaybeDeserializeBytecodeHandler(
   // Already deserialized? Then just return the handler.
   if (!isolate_->heap()->IsDeserializeLazyHandler(code)) return code;
 
+#ifdef V8_EMBEDDED_BYTECODE_HANDLERS
+  UNREACHABLE();
+#else
   DCHECK(FLAG_lazy_handler_deserialization);
   DCHECK(Bytecodes::BytecodeHasHandler(bytecode, operand_scale));
   code = Snapshot::DeserializeHandler(isolate_, bytecode, operand_scale);
@@ -77,6 +80,7 @@ Code* Interpreter::GetAndMaybeDeserializeBytecodeHandler(
   SetBytecodeHandler(bytecode, operand_scale, code);
 
   return code;
+#endif
 }
 
 Code* Interpreter::GetBytecodeHandler(Bytecode bytecode,
@@ -231,6 +235,14 @@ UnoptimizedCompilationJob* Interpreter::NewCompilationJob(
 
 bool Interpreter::IsDispatchTableInitialized() const {
   return dispatch_table_[0] != kNullAddress;
+}
+
+void Interpreter::SetDispatchTableEntry(Bytecode bytecode,
+                                        OperandScale operand_scale,
+                                        Code* code) {
+  size_t index =
+      interpreter::Interpreter::GetDispatchTableIndex(bytecode, operand_scale);
+  dispatch_table_[index] = code->entry();
 }
 
 const char* Interpreter::LookupNameOfBytecodeHandler(const Code* code) {
