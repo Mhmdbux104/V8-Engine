@@ -371,9 +371,11 @@ RUNTIME_FUNCTION(Runtime_CreateBreakIterator) {
 
   if (!break_iterator) return isolate->ThrowIllegalOperation();
 
-  local_object->SetEmbedderField(0, reinterpret_cast<Smi*>(break_iterator));
+  local_object->SetEmbedderField(V8BreakIterator::kBreakIterator,
+                                 reinterpret_cast<Smi*>(break_iterator));
   // Make sure that the pointer to adopted text is nullptr.
-  local_object->SetEmbedderField(1, static_cast<Smi*>(nullptr));
+  local_object->SetEmbedderField(V8BreakIterator::kUnicodeStringIndex,
+                                 static_cast<Smi*>(nullptr));
 
   // Make object handle weak so we can delete the break iterator once GC kicks
   // in.
