@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4974feb3_32ca6117",
+        "filename": "src/bailout-reason.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-24T07:50:03Z",
+      "side": 1,
+      "message": "nit: Why not \"uint8_t\" here and throughout the CL? This would be consistent with the rest of the codebase. I think all our byte-sized enum classes are based on \"uint8_t\".",
+      "range": {
+        "startLine": 117,
+        "startChar": 27,
+        "endLine": 117,
+        "endChar": 31
+      },
+      "revId": "b2dfae6a1743ff0509857c7bc1d7d896655c1b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
