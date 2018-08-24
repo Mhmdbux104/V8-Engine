@@ -312,15 +312,22 @@ static Object* CompileGlobalEval(Isolate* isolate, Handle<String> source,
     return ReadOnlyRoots(isolate).exception();
   }
 
+  MessageLocation location;
+  Handle<Script> script;
+
+  if (isolate->ComputeLocation(&location)) script = location.script();
+
   // Deal with a normal eval call with a string argument. Compile it
   // and return the compiled function bound in the local context.
   static const ParseRestriction restriction = NO_PARSE_RESTRICTION;
   Handle<JSFunction> compiled;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, compiled,
-      Compiler::GetFunctionFromEval(source, outer_info, context, language_mode,
-                                    restriction, kNoSourcePosition,
-                                    eval_scope_position, eval_position),
+      Compiler::GetFunctionFromEval(
+          source, outer_info, context, language_mode, restriction,
+          kNoSourcePosition, eval_scope_position, eval_position, 0, 0,
+          Handle<Object>(),
+          script.is_null() ? ScriptOriginOptions() : script->origin_options()),
       ReadOnlyRoots(isolate).exception());
   return *compiled;
 }
