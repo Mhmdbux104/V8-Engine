@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75d607f3_2861a7b4",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-08-24T10:53:06Z",
+      "side": 1,
+      "message": "kArbitrarilyChosenRetryCount?",
+      "range": {
+        "startLine": 40,
+        "startChar": 30,
+        "endLine": 40,
+        "endChar": 32
+      },
+      "revId": "f02aba0de790a0f874c882cd7b5847229ba51485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
