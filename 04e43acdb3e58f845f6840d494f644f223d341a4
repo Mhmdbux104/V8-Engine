@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4ff473d4_56a9559e",
+        "filename": "src/builtins/array-reverse.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-08-24T08:39:45Z",
+      "side": 1,
+      "message": "Yes, there are no *_DOUBLE COW arrays. Added a comment.",
+      "parentUuid": "4ba98967_78b1b730",
+      "revId": "04e43acdb3e58f845f6840d494f644f223d341a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a552461a_4d57a6f7",
         "filename": "src/builtins/array-reverse.tq",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "04e43acdb3e58f845f6840d494f644f223d341a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b7369e4_28bc22b5",
+        "filename": "src/builtins/array-reverse.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-08-24T08:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a552461a_4d57a6f7",
+      "revId": "04e43acdb3e58f845f6840d494f644f223d341a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
