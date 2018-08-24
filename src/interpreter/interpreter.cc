@@ -66,6 +66,9 @@ Code* Interpreter::GetAndMaybeDeserializeBytecodeHandler(
   // Already deserialized? Then just return the handler.
   if (!isolate_->heap()->IsDeserializeLazyHandler(code)) return code;
 
+#ifdef V8_EMBEDDED_BYTECODE_HANDLERS
+  UNREACHABLE();
+#else
   DCHECK(FLAG_lazy_handler_deserialization);
   DCHECK(Bytecodes::BytecodeHasHandler(bytecode, operand_scale));
   code = Snapshot::DeserializeHandler(isolate_, bytecode, operand_scale);
@@ -77,6 +80,7 @@ Code* Interpreter::GetAndMaybeDeserializeBytecodeHandler(
   SetBytecodeHandler(bytecode, operand_scale, code);
 
   return code;
+#endif  // V8_EMBEDDED_BYTECODE_HANDLERS
 }
 
 Code* Interpreter::GetBytecodeHandler(Bytecode bytecode,
