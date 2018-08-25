@@ -3438,6 +3438,7 @@ v8_executable("d8") {
     ":v8_libbase",
     ":v8_libplatform",
     "//build/win:default_exe_manifest",
+    "//src/third_party/linenoise",
   ]
 
   if (is_posix || is_fuchsia) {

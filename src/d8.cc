@@ -17,6 +17,8 @@
 #include "src/third_party/vtune/v8-vtune.h"
 #endif
 
+#include "src/third_party/linenoise/linenoise.h"
+
 #include "src/d8-console.h"
 #include "src/d8.h"
 #include "src/ostreams.h"
@@ -65,6 +67,8 @@ const int kMB = 1024 * 1024;
 const int kMaxWorkers = 50;
 const int kMaxSerializerMemoryUsage =
     1 * kMB;  // Arbitrary maximum for testing.
+
+const int kMaxHistoryForShell = 42;  // Arbitrary maximum
 
 // Base class for shell ArrayBuffer allocators. It forwards all opertions to
 // the default v8 allocator.
@@ -1323,41 +1327,14 @@ void Shell::Read(const v8::FunctionCallbackInfo<v8::Value>& args) {
 
 
 Local<String> Shell::ReadFromStdin(Isolate* isolate) {
-  static const int kBufferSize = 256;
-  char buffer[kBufferSize];
-  Local<String> accumulator =
-      String::NewFromUtf8(isolate, "", NewStringType::kNormal).ToLocalChecked();
-  int length;
-  while (true) {
-    // Continue reading if the line ends with an escape '\\' or the line has
-    // not been fully read into the buffer yet (does not end with '\n').
-    // If fgets gets an error, just give up.
-    char* input = nullptr;
-    input = fgets(buffer, kBufferSize, stdin);
-    if (input == nullptr) return Local<String>();
-    length = static_cast<int>(strlen(buffer));
-    if (length == 0) {
-      return accumulator;
-    } else if (buffer[length-1] != '\n') {
-      accumulator = String::Concat(
-          isolate, accumulator,
-          String::NewFromUtf8(isolate, buffer, NewStringType::kNormal, length)
-              .ToLocalChecked());
-    } else if (length > 1 && buffer[length-2] == '\\') {
-      buffer[length-2] = '\n';
-      accumulator =
-          String::Concat(isolate, accumulator,
-                         String::NewFromUtf8(isolate, buffer,
-                                             NewStringType::kNormal, length - 1)
-                             .ToLocalChecked());
-    } else {
-      return String::Concat(
-          isolate, accumulator,
-          String::NewFromUtf8(isolate, buffer, NewStringType::kNormal,
-                              length - 1)
-              .ToLocalChecked());
-    }
-  }
+  char* input = linenoise("d8> ");
+  if (input == nullptr) return Local<String>();
+  linenoiseHistoryAdd(input);
+  Local<String> input_str =
+      String::NewFromUtf8(isolate, input, NewStringType::kNormal)
+          .ToLocalChecked();
+  linenoiseFree(input);
+  return input_str;
 }
 
 
@@ -2275,9 +2252,9 @@ void Shell::RunShell(Isolate* isolate) {
       String::NewFromUtf8(isolate, "(d8)", NewStringType::kNormal)
           .ToLocalChecked();
   printf("V8 version %s\n", V8::GetVersion());
+  linenoiseHistorySetMaxLen(kMaxHistoryForShell);
   while (true) {
     HandleScope inner_scope(isolate);
-    printf("d8> ");
     Local<String> input = Shell::ReadFromStdin(isolate);
     if (input.IsEmpty()) break;
     ExecuteString(isolate, input, name, kPrintResult, kReportExceptions,
