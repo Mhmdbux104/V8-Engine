@@ -106,7 +106,99 @@ void SetPropertyFromPattern(Isolate* isolate, const std::string& pattern,
   }
 }
 
+bool IsAToZ(char ch) { return IsInRange(AsciiAlphaToLower(ch), 'a', 'z'); }
+
+Maybe<std::string> GetGMTTzID(Isolate* isolate, const std::string& input) {
+  std::string ret = "Etc/GMT";
+  switch (input.length()) {
+    case 8:
+      if (input[7] == '0') return Just(ret + '0');
+      break;
+    case 9:
+      if ((input[7] == '+' || input[7] == '-') &&
+          IsInRange(input[8], '0', '9')) {
+        return Just(ret + input[7] + input[8]);
+      }
+      break;
+    case 10:
+      if ((input[7] == '+' || input[7] == '-') && (input[8] == '1') &&
+          IsInRange(input[9], '0', '4')) {
+        return Just(ret + input[7] + input[8] + input[9]);
+      }
+      break;
+  }
+  THROW_NEW_ERROR_RETURN_VALUE(
+      isolate,
+      NewRangeError(
+          MessageTemplate::kInvalidTimeZone,
+          isolate->factory()->NewStringFromAsciiChecked(input.c_str())),
+      Nothing<std::string>());
+}
+
+// Returns titlecased location, bueNos_airES -> Buenos_Aires
+// or ho_cHi_minH -> Ho_Chi_Minh. It is locale-agnostic and only
+// deals with ASCII only characters.
+// 'of', 'au' and 'es' are special-cased and lowercased.
+Maybe<std::string> ToTitleCaseTimezoneLocation(Isolate* isolate,
+                                               const std::string& input) {
+  std::string ret;
+  int start = 0;
+  for (auto iter = input.cbegin(); iter != input.cend(); ++iter) {
+    char ch = *iter;
+    if (IsAToZ(ch)) {
+      ret += (start == 0) ? toupper(ch) : tolower(ch);
+      start++;
+    } else {
+      if (ch == '_' || ch == '-' || ch == '/') {
+        // special handling for 'es', 'of' and 'au'
+        if (start == 2) {
+          if (ret[ret.length() - 2] == 'E' && ret[ret.length() - 1] == 's') {
+            ret[ret.length() - 2] = 'e';
+          }
+          if (ret[ret.length() - 2] == 'O' && ret[ret.length() - 1] == 'f') {
+            ret[ret.length() - 2] = 'o';
+          }
+          if (ret[ret.length() - 2] == 'A' && ret[ret.length() - 1] == 'u') {
+            ret[ret.length() - 2] = 'a';
+          }
+        }
+        ret += ch;
+        start = 0;
+      } else {
+        THROW_NEW_ERROR_RETURN_VALUE(
+            isolate,
+            NewRangeError(
+                MessageTemplate::kInvalidTimeZone,
+                isolate->factory()->NewStringFromAsciiChecked(input.c_str())),
+            Nothing<std::string>());
+      }
+    }
+  }
+  return Just(ret);
+}
+
 }  // namespace
+
+Maybe<std::string> JSDateTimeFormat::CanonicalizeTimeZoneID(
+    Isolate* isolate, const std::string& input) {
+  std::string upper = input;
+  transform(upper.begin(), upper.end(), upper.begin(), toupper);
+  if (upper == "UTC" || upper == "GMT" || upper == "ETC/UTC" ||
+      upper == "ETC/GMT") {
+    return Just(std::string("UTC"));
+  }
+  // We expect only _, '-' and / beside ASCII letters.
+  // All inputs should conform to Area/Location(/Location)*, or Etc/GMT* .
+  // TODO(jshin): 1. Support 'GB-Eire", 'EST5EDT", "ROK', 'US/*', 'NZ' and many
+  // other aliases/linked names when moving timezone validation code to C++.
+  // See crbug.com/364374 and crbug.com/v8/8007 .
+  // 2. Resolve the difference betwee CLDR/ICU and IANA time zone db.
+  // See http://unicode.org/cldr/trac/ticket/9892 and crbug.com/645807 .
+  if (strncmp(upper.c_str(), "ETC/GMT", 7) == 0) {
+    return GetGMTTzID(isolate, input);
+  }
+  return ToTitleCaseTimezoneLocation(isolate, input);
+}
 
 MaybeHandle<JSObject> JSDateTimeFormat::ResolvedOptions(
     Isolate* isolate, Handle<JSReceiver> format_holder) {
@@ -241,6 +333,56 @@ MaybeHandle<JSObject> JSDateTimeFormat::ResolvedOptions(
               .FromJust());
   }
   return options;
+}
+
+Maybe<std::string> JSDateTimeFormat::OptionsToPattern(
+    Isolate* isolate, Handle<JSReceiver> options) {
+  std::string result;
+
+  bool hour12;
+  Maybe<bool> maybe_get_hour12 = Intl::GetBoolOption(
+      isolate, options, "hour12", "Intl.DateTimeFormat", &hour12);
+  MAYBE_RETURN(maybe_get_hour12, Nothing<std::string>());
+  for (auto item = GetPatternItems().cbegin(); item != GetPatternItems().cend();
+       ++item) {
+    std::vector<const char*> allowed_values;
+    std::map<const std::string, const std::string> map;
+    if (item->property == "hour") {
+      const char* two_digit_value;
+      const char* numeric_value;
+      if (maybe_get_hour12.FromJust()) {
+        if (hour12) {
+          two_digit_value = "hh";
+          numeric_value = "h";
+        } else {
+          two_digit_value = "HH";
+          numeric_value = "H";
+        }
+      } else {
+        two_digit_value = "jj";
+        numeric_value = "j";
+      }
+      map.insert(std::make_pair("2-digit", two_digit_value));
+      map.insert(std::make_pair("numeric", numeric_value));
+      allowed_values.push_back("2-digit");
+      allowed_values.push_back("numeric");
+    } else {
+      for (auto pair = item->pairs.cbegin(); pair != item->pairs.cend();
+           ++pair) {
+        allowed_values.push_back(pair->value.c_str());
+        map.insert(std::make_pair(pair->value, pair->pattern));
+      }
+    }
+    std::unique_ptr<char[]> input;
+    Maybe<bool> maybe_get_option =
+        Intl::GetStringOption(isolate, options, item->property.c_str(),
+                              allowed_values, "Intl.DateTimeFormat", &input);
+    MAYBE_RETURN(maybe_get_option, Nothing<std::string>());
+    if (maybe_get_option.FromJust()) {
+      result += map.find(input.get())->second;
+    }
+  }
+  return Just(result);
 }
 
 }  // namespace internal
