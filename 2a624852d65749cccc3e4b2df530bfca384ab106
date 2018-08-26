@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "349adab5_811a3135",
+        "filename": "src/objects/js-relative-time-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-08-26T10:35:30Z",
+      "side": 0,
+      "message": "Sorry for post-merge comment. A test for this had better be added. For instance, \"3,456 seconds ago\" (with this CL) vs \"3456 seconds ago\" (without this CL) in en locale. Adding tests in a couple of other locales (en-IN, fr) would be even better.",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 40
+      },
+      "revId": "2a624852d65749cccc3e4b2df530bfca384ab106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
