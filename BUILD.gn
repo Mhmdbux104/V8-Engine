@@ -3442,6 +3442,7 @@ v8_executable("d8") {
 
   if (is_posix || is_fuchsia) {
     sources += [ "src/d8-posix.cc" ]
+    deps += [ "//src/third_party/linenoise" ]
   } else if (is_win) {
     sources += [ "src/d8-windows.cc" ]
   }
