@@ -44,6 +44,7 @@
 
 #if !defined(_WIN32) && !defined(_WIN64)
 #include <unistd.h>  // NOLINT
+#include "src/third_party/linenoise/linenoise.h"
 #else
 #include <windows.h>  // NOLINT
 #endif               // !defined(_WIN32) && !defined(_WIN64)
@@ -65,6 +66,8 @@ const int kMB = 1024 * 1024;
 const int kMaxWorkers = 50;
 const int kMaxSerializerMemoryUsage =
     1 * kMB;  // Arbitrary maximum for testing.
+
+const int kMaxHistoryForShell = 42;  // Arbitrary maximum
 
 // Base class for shell ArrayBuffer allocators. It forwards all opertions to
 // the default v8 allocator.
@@ -1323,6 +1326,7 @@ void Shell::Read(const v8::FunctionCallbackInfo<v8::Value>& args) {
 
 
 Local<String> Shell::ReadFromStdin(Isolate* isolate) {
+#if V8_OS_WIN
   static const int kBufferSize = 256;
   char buffer[kBufferSize];
   Local<String> accumulator =
@@ -1358,6 +1362,16 @@ Local<String> Shell::ReadFromStdin(Isolate* isolate) {
               .ToLocalChecked());
     }
   }
+#else
+  char* input = linenoise("d8> ");
+  if (input == nullptr) return Local<String>();
+  linenoiseHistoryAdd(input);
+  Local<String> input_str =
+      String::NewFromUtf8(isolate, input, NewStringType::kNormal)
+          .ToLocalChecked();
+  linenoiseFree(input);
+  return input_str;
+#endif
 }
 
 
@@ -2275,9 +2289,9 @@ void Shell::RunShell(Isolate* isolate) {
       String::NewFromUtf8(isolate, "(d8)", NewStringType::kNormal)
           .ToLocalChecked();
   printf("V8 version %s\n", V8::GetVersion());
+  linenoiseHistorySetMaxLen(kMaxHistoryForShell);
   while (true) {
     HandleScope inner_scope(isolate);
-    printf("d8> ");
     Local<String> input = Shell::ReadFromStdin(isolate);
     if (input.IsEmpty()) break;
     ExecuteString(isolate, input, name, kPrintResult, kReportExceptions,
