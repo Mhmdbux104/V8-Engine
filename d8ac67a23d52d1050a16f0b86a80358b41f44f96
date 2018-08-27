@@ -16,6 +16,24 @@
       "revId": "d8ac67a23d52d1050a16f0b86a80358b41f44f96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dc6ed17_ac310a59",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-08-27T17:45:52Z",
+      "side": 1,
+      "message": "has_non_instance_prototype implies PrototypeRequiresRuntimeLookup, so non-instance-prototypes bail out on line 415. No?",
+      "parentUuid": "d1165cc6_b564512b",
+      "revId": "d8ac67a23d52d1050a16f0b86a80358b41f44f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
