@@ -1,0 +1,221 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64ac6121_fe762693",
+        "filename": "src/js/intl.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-27T22:54:55Z",
+      "side": 1,
+      "message": "Now that we\u0027re passing in options here, it seems like we\u0027re opening ourselves to more possible places where C++ code will do something that could have side-effects. See my comments in ExtractStringSetting for more on this.",
+      "range": {
+        "startLine": 876,
+        "startChar": 58,
+        "endLine": 876,
+        "endChar": 66
+      },
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48b8907a_5e1ebf1e",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-27T22:54:55Z",
+      "side": 1,
+      "message": "Please create a new helper instead of adding this parameter. Because Object::ToString can have side-effects (and can throw), callers that do conversion need to be able to handle throwing, while callers that don\u0027t do conversion don\u0027t need to handle it. So the converting function needs to return a Maybe\u003cbool\u003e.\n\nIt would be nice to add some tests for this conversion stuff, if it\u0027s not already exercised: at least one test that depends on valid string conversion and one that depends on the string conversion throwing. The former would be something like:\n\n{timeZone: {valueOf() { return \"\u003cSomeTZString\u003e\" } } }\n\nwhile the latter would be:\n\n{timeZone: {valueOf() { throw new Error(\"should throw\"); } } }",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 45
+      },
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91df9209_22f7dacc",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-27T22:54:55Z",
+      "side": 1,
+      "message": "Speaking of not throwing, I think this can now throw (at least, for this particular case of timeZone), since you\u0027re no longer passing in a null-proto options object. So you\u0027ll also want a test of the form:\n\n{get timeZone() { throw new Error(\"should handle this\") } }\n\nIt might be that we can simplify all this error-handling by changing where we split this code in two, though (maybe by moving more to C++ in this CL?). I haven\u0027t gotten my head around the whole thing yet, but I figured I\u0027d ask, since it\u0027s possible you\u0027ve already considered this.",
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18e25986_69d57010",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-27T22:54:55Z",
+      "side": 1,
+      "message": "Does std::isalpha() not do what you want?",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 11
+      },
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f72678c3_eef19828",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-27T22:54:55Z",
+      "side": 1,
+      "message": "I found this variable name confusing. Something longer would\u0027ve helped me, e.g., \"segment_position\" or something similarly descriptive.",
+      "range": {
+        "startLine": 145,
+        "startChar": 6,
+        "endLine": 145,
+        "endChar": 11
+      },
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f43945f0_086a406b",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-27T22:54:55Z",
+      "side": 1,
+      "message": "Can this just be a for-each loop, like:\n\nfor (char ch : input) {\n  ...\n}",
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ed54294_7c3c7698",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-27T22:54:55Z",
+      "side": 1,
+      "message": "This and the below should be else-ifs.",
+      "range": {
+        "startLine": 158,
+        "startChar": 10,
+        "endLine": 158,
+        "endChar": 12
+      },
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bceb6328_ca34bc4e",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-27T22:54:55Z",
+      "side": 1,
+      "message": "Can this be a for-each loop too?\n\nfor (const PatternItem\u0026 item : GetPatternItems()) {\n   ...\n}",
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d832ddfc_4999427f",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-27T22:54:55Z",
+      "side": 1,
+      "message": "Another for-each loop here.\n\nBut at a higher level, it looks like we\u0027re creating a data structure every time OptionsToPattern() is called that could have been created just once. Can you explain why this shouldn\u0027t be pulled out into another static helper?",
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "226db5f7_eaee3638",
+        "filename": "src/objects/js-date-time-format.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-27T22:54:55Z",
+      "side": 1,
+      "message": "Please add a comment for this, \"pattern\" is a very broad word unless better specified.",
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a20fdd5f_b81e2563",
+        "filename": "src/objects/js-date-time-format.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-27T22:54:55Z",
+      "side": 1,
+      "message": "Please add a comment for this. E.g., when does it throw? In general, public API with non-obvious/non-trivial functionality should have a comment.",
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
