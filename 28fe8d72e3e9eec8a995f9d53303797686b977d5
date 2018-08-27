@@ -34,6 +34,24 @@
       "revId": "28fe8d72e3e9eec8a995f9d53303797686b977d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0537bee4_d5e76e96",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-27T21:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "797944d4_a7cb7151",
+      "revId": "28fe8d72e3e9eec8a995f9d53303797686b977d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
