@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "285e66b9_69ca5605",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-27T15:02:17Z",
+      "side": 1,
+      "message": "whatever 0 and [] is, could you give it a name?",
+      "range": {
+        "startLine": 27,
+        "startChar": 19,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "06cb5b97ade5484c859711a23dcbed39ea294704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c88d1ede_8a5274ac",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-27T15:02:17Z",
+      "side": 1,
+      "message": "what is the purpose of this second assert? does it only check if WebAssembly if\u0027s are working?",
+      "revId": "06cb5b97ade5484c859711a23dcbed39ea294704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "175bbcfc_359adce4",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-27T15:02:17Z",
+      "side": 1,
+      "message": "maybe you could return different values than 0 and 1 here (which are already the input values). You could store the values in variables as result0 and result1, or whatever.",
+      "revId": "06cb5b97ade5484c859711a23dcbed39ea294704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5069d397_04f1be48",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-27T15:02:17Z",
+      "side": 1,
+      "message": "I guess all {var} in here should be {let} or {const}, should they not?",
+      "range": {
+        "startLine": 305,
+        "startChar": 2,
+        "endLine": 305,
+        "endChar": 5
+      },
+      "revId": "06cb5b97ade5484c859711a23dcbed39ea294704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1518ffcf_c829aade",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-27T15:02:17Z",
+      "side": 1,
+      "message": "Could you not use kExprUnreachable, instead of return -1?",
+      "range": {
+        "startLine": 514,
+        "startChar": 8,
+        "endLine": 514,
+        "endChar": 34
+      },
+      "revId": "06cb5b97ade5484c859711a23dcbed39ea294704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
