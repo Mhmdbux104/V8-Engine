@@ -1,0 +1,31 @@
+# Copyright 2018 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+config("linenoise-compatibility") {
+  if (is_clang) {
+    cflags = [ "-Wno-shorten-64-to-32" ]
+  }
+}
+
+source_set("linenoise") {
+  include_dirs = [ "." ]
+
+  sources = [
+    "linenoise.c",
+    "linenoise.h",
+  ]
+
+  configs -= [
+    "//build/config/compiler:chromium_code",
+    "//build/config/compiler:no_rtti",
+    "//build/config/compiler:no_exceptions",
+  ]
+
+  configs += [
+    "//build/config/compiler:no_chromium_code",
+    "//build/config/compiler:rtti",
+    "//build/config/compiler:exceptions",
+    ":linenoise-compatibility",
+  ]
+}
