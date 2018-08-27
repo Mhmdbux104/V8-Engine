@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5d99ccf_50eb8530",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-27T12:47:45Z",
+      "side": 1,
+      "message": "Construct\n\nThe test is something like:\n\nassertThrows(() \u003d\u003e new Intl.v8BreakIterator.supportedLocalesOf(), TypeError);",
+      "range": {
+        "startLine": 370,
+        "startChar": 56,
+        "endLine": 370,
+        "endChar": 60
+      },
+      "revId": "3653a0536ee59f9e0d296a62850ec45290deba43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
