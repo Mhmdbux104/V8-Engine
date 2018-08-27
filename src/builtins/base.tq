@@ -609,6 +609,17 @@ extern macro BranchIfFastJSArray(Object, Context): never labels Taken, NotTaken;
 extern macro BranchIfNotFastJSArray(Object, Context): never labels Taken,
     NotTaken;
 
+extern macro BranchIfPrototypesHaveNoElements(Map): never
+labels DefinitelyNoElements, PossiblyElements;
+
+macro EnsurePrototypesHaveNoElements(map: Map) labels Bailout {
+  try {
+    BranchIfPrototypesHaveNoElements(map)
+    otherwise DefinitelyNoElements, Bailout;
+  }
+  label DefinitelyNoElements {}
+}
+
 extern macro IsPrototypeInitialArrayPrototype(Context, Map): bool;
 extern macro IsNoElementsProtectorCellInvalid(): bool;
 extern macro IsArraySpeciesProtectorCellInvalid(): bool;
