@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1165cc6_b564512b",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-08-27T16:26:32Z",
+      "side": 1,
+      "message": "Doesn\u0027t this allow non-instance-prototypes to go through? Do I understand it correctly that this \"works\" because a HeapObjectMatcher is used in ReduceJSHasInPrototypeChain and that will return false for m.HasValue() and SMI since it requires a kHeapConstant? What about HeapNumber or strings?",
+      "revId": "d8ac67a23d52d1050a16f0b86a80358b41f44f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
