@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d558cc7_a93f0d40",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2018-08-28T17:11:32Z",
+      "side": 1,
+      "message": "Should this comment be updated as well to reflect the change?",
+      "revId": "b104be463405f3fac8f8dda60c56164aa31ba680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
