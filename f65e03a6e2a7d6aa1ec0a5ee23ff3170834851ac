@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "536e3b41_be202b5a",
+        "filename": "src/region-allocator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-28T14:15:42Z",
+      "side": 1,
+      "message": "Hard to judge without use but do we need all of those AllocateRegion calls as public?",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "f65e03a6e2a7d6aa1ec0a5ee23ff3170834851ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "459e07a9_d61a76d0",
+        "filename": "src/region-allocator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-28T14:15:42Z",
+      "side": 1,
+      "message": "You already have the std::set (all_regions_) below to find the actual region you are interested in. \n\nI don\u0027t think you need the List\u003cRegion\u003e here at all as std::set returns a BidrectionalIterator which can go back and forward which should be enough to find adjacent regions.\n\nThat would avoid all the base::List related changes I think",
+      "range": {
+        "startLine": 121,
+        "startChar": 21,
+        "endLine": 121,
+        "endChar": 38
+      },
+      "revId": "f65e03a6e2a7d6aa1ec0a5ee23ff3170834851ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
