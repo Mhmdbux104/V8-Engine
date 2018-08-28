@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c288da5a_f76dae3b",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-28T16:29:08Z",
+      "side": 1,
+      "message": "Please call this ...WithSymbolLookup, that makes it clearer what\u0027s going on (and it\u0027s kind of obvious which Symbol is meant).",
+      "range": {
+        "startLine": 1133,
+        "startChar": 6,
+        "endLine": 1133,
+        "endChar": 38
+      },
+      "revId": "73105633573bbec7bf0db107f17080aa7b6cf69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a45c8569_37142971",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2483,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-28T16:29:08Z",
+      "side": 1,
+      "message": "constants.",
+      "range": {
+        "startLine": 2483,
+        "startChar": 18,
+        "endLine": 2483,
+        "endChar": 27
+      },
+      "revId": "73105633573bbec7bf0db107f17080aa7b6cf69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74f1a2f9_d0ad0333",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2518,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-28T16:29:08Z",
+      "side": 1,
+      "message": "Nit: You can inline one of the two.",
+      "revId": "73105633573bbec7bf0db107f17080aa7b6cf69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8190f53d_b0951aa8",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-28T16:29:08Z",
+      "side": 1,
+      "message": "I\u0027m still confused about this. Why can\u0027t we just call the existing ThrowIteratorError?",
+      "revId": "73105633573bbec7bf0db107f17080aa7b6cf69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
