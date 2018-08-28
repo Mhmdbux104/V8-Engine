@@ -34,6 +34,24 @@
       "revId": "d8ac67a23d52d1050a16f0b86a80358b41f44f96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba133ff8_30a9f632",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-28T08:59:03Z",
+      "side": 1,
+      "message": "If has_non_instance_prototype is true on the function\u0027s map, then PrototypeRequiresRuntimeLookup() returns true, so we don\u0027t optimize. Does this answer your question?",
+      "parentUuid": "d1165cc6_b564512b",
+      "revId": "d8ac67a23d52d1050a16f0b86a80358b41f44f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
