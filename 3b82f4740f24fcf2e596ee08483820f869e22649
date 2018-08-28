@@ -866,6 +866,24 @@
       "revId": "3b82f4740f24fcf2e596ee08483820f869e22649",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34348073_24b55b90",
+        "filename": "test/message/fail/get-iterator1.out",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-28T12:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "021ec7f8_540be1ca",
+      "revId": "3b82f4740f24fcf2e596ee08483820f869e22649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
