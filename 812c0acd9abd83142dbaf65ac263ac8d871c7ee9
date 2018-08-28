@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f873f2f1_3ec8b881",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-28T19:07:56Z",
+      "side": 0,
+      "message": "It\u0027s a bit sad I need to disable all the private field tests because private methods/accessors are using this same \u0027class-fields-private\u0027 feature. I\u0027ve reached out to leo to see if this can be split into a separate \u0027class-methods-private\u0027.",
+      "revId": "812c0acd9abd83142dbaf65ac263ac8d871c7ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
