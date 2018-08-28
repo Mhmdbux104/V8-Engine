@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f3975267_586bada0",
+        "filename": "src/builtins/array-lastindexof.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-08-28T09:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d3b4d0e_9587e40c",
+      "revId": "197080d8da617e84aaf00e6030324f0f47fd5784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6c02c86_8d80c629",
         "filename": "src/builtins/array-lastindexof.tq",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c36ebe64_13844d90",
+        "filename": "src/builtins/array-lastindexof.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-08-28T09:14:46Z",
+      "side": 1,
+      "message": "Replaced with BranchIfFastJSArray.",
+      "parentUuid": "f6c02c86_8d80c629",
+      "revId": "197080d8da617e84aaf00e6030324f0f47fd5784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6371dd2_f854d3f1",
         "filename": "src/builtins/array-lastindexof.tq",
         "patchSetId": 3
@@ -50,6 +86,24 @@
       "revId": "197080d8da617e84aaf00e6030324f0f47fd5784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a780e05_984c04b8",
+        "filename": "src/builtins/array-lastindexof.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-08-28T09:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6371dd2_f854d3f1",
+      "revId": "197080d8da617e84aaf00e6030324f0f47fd5784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
