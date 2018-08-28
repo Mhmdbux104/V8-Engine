@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4da8595_0c6e4672",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-28T16:09:30Z",
+      "side": 1,
+      "message": "Previously, we created a safe internal JSObject with a null proto in JS that we passed here to ExtractStringSetting. But, this change passes the options that we get from userspace which is no longer safe. \n\nThe GetProperty call in this function can throw causing the ToHandleChecked to crash. \n\nAll of the users of this method should be switched over to using Intl::GetStringOption.\n\n\nAlternatively, it might be easier to pass in both options and {__proto__: null, skeleton: ldmlString, timeZone: tz} to CreateDateTimeFormat. Then you can use Intl::GetStringOption when dealing with options and ExtractStringSetting when dealing with this safe JSObject. In the future, we can remove this safe JSObject and ExtractStringSetting and just use Intl::GetStringOption",
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4a795a9_1031cd08",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-28T16:09:30Z",
+      "side": 1,
+      "message": "This isn\u0027t safe as mentioned above.",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 26
+      },
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a1ae656_4e78ad23",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-28T16:09:30Z",
+      "side": 1,
+      "message": "DCHECK(!maybe_pattern.FromJust().empty())",
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
