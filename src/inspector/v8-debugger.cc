@@ -577,14 +577,29 @@ void V8Debugger::ScriptCompiled(v8::Local<v8::debug::Script> script,
   int contextId;
   if (!script->ContextId().To(&contextId)) return;
   if (script->IsWasm()) {
-    WasmTranslation* wasmTranslation = &m_wasmTranslation;
-    m_inspector->forEachSession(
-        m_inspector->contextGroupId(contextId),
-        [&script, &wasmTranslation](V8InspectorSessionImpl* session) {
-          if (!session->debuggerAgent()->enabled()) return;
-          wasmTranslation->AddScript(script.As<v8::debug::WasmScript>(),
-                                     session->debuggerAgent());
-        });
+    if (script->IsWasmWithSourceMap()) {
+      v8::Isolate* isolate = m_isolate;
+      V8InspectorClient* client = m_inspector->client();
+      m_inspector->forEachSession(
+          m_inspector->contextGroupId(contextId),
+          [&isolate, &script, &has_compile_error, &is_live_edited,
+           &client](V8InspectorSessionImpl* session) {
+            if (!session->debuggerAgent()->enabled()) return;
+            session->debuggerAgent()->didParseSource(
+                V8DebuggerScript::Create(isolate, script, is_live_edited,
+                                         client),
+                !has_compile_error);
+          });
+    } else {
+      WasmTranslation* wasmTranslation = &m_wasmTranslation;
+      m_inspector->forEachSession(
+          m_inspector->contextGroupId(contextId),
+          [&script, &wasmTranslation](V8InspectorSessionImpl* session) {
+            if (!session->debuggerAgent()->enabled()) return;
+            wasmTranslation->AddScript(script.As<v8::debug::WasmScript>(),
+                                       session->debuggerAgent());
+          });
+    }
   } else if (m_ignoreScriptParsedEventsCounter == 0) {
     v8::Isolate* isolate = m_isolate;
     V8InspectorClient* client = m_inspector->client();

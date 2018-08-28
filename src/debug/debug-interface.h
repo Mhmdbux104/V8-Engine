@@ -122,6 +122,7 @@ class V8_EXPORT_PRIVATE Script {
   Maybe<int> ContextId() const;
   MaybeLocal<String> Source() const;
   bool IsWasm() const;
+  bool IsWasmWithSourceMap() const;
   bool IsModule() const;
   bool GetPossibleBreakpoints(
       const debug::Location& start, const debug::Location& end,

@@ -65,6 +65,10 @@ void CompileJsToWasmWrappers(Isolate* isolate,
 V8_EXPORT_PRIVATE Handle<Script> CreateWasmScript(
     Isolate* isolate, const ModuleWireBytes& wire_bytes);
 
+V8_EXPORT_PRIVATE Handle<Script> CreateRawWasmScript(
+    Isolate* isolate, const ModuleWireBytes& wire_bytes,
+    const std::vector<uint8_t>& source_map_url);
+
 // Triggered by the WasmCompileLazy builtin.
 // Returns the instruction start of the compiled code object.
 Address CompileLazy(Isolate*, NativeModule*, uint32_t func_index);

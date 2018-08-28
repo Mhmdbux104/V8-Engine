@@ -189,7 +189,13 @@ Handle<WasmModuleObject> WasmEngine::ImportNativeModule(
     Isolate* isolate, std::shared_ptr<NativeModule> shared_module) {
   CHECK_EQ(code_manager(), shared_module->code_manager());
   Vector<const byte> wire_bytes = shared_module->wire_bytes();
-  Handle<Script> script = CreateWasmScript(isolate, wire_bytes);
+  const WasmModule* module = shared_module->module();
+  Handle<Script> script;
+  if (module->source_map_url.size() != 0) {
+    script = CreateRawWasmScript(isolate, wire_bytes, module->source_map_url);
+  } else {
+    script = CreateWasmScript(isolate, wire_bytes);
+  }
   Handle<WasmModuleObject> module_object =
       WasmModuleObject::New(isolate, shared_module, script);
 

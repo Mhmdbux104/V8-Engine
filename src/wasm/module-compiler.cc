@@ -890,7 +890,12 @@ MaybeHandle<WasmModuleObject> CompileToModuleObject(
   Handle<Script> script;
   Handle<ByteArray> asm_js_offset_table;
   if (asm_js_script.is_null()) {
-    script = CreateWasmScript(isolate, wire_bytes);
+    if (wasm_module->source_map_url.size() != 0) {
+      script =
+          CreateRawWasmScript(isolate, wire_bytes, wasm_module->source_map_url);
+    } else {
+      script = CreateWasmScript(isolate, wire_bytes);
+    }
   } else {
     script = asm_js_script;
     asm_js_offset_table =
@@ -2215,6 +2220,21 @@ void AsyncCompileJob::FinishCompile() {
   DCHECK_NOT_NULL(isolate_->context());
   // Finish the wasm script now and make it public to the debugger.
   Handle<Script> script(module_object_->script(), isolate_);
+  if (script->type() == Script::TYPE_WASM &&
+      module_object_->module()->source_map_url.size() != 0) {
+    Handle<String> module_bytes =
+        isolate_->factory()
+            ->NewStringFromOneByte({wire_bytes_.start(), wire_bytes_.length()},
+                                   TENURED)
+            .ToHandleChecked();
+    script->set_source(*module_bytes);
+    MaybeHandle<String> url_str = isolate_->factory()->NewStringFromOneByte(
+        {module_object_->module()->source_map_url.data(),
+         module_object_->module()->source_map_url.size()},
+        TENURED);
+    script->set_source_mapping_url(*url_str.ToHandleChecked());
+    script->set_disassembly(false);
+  }
   isolate_->debug()->OnAfterCompile(script);
 
   // Log the code within the generated module for profiling.
@@ -2419,10 +2439,16 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
 
     // Create heap objects for script and module bytes to be stored in the
     // module object. Asm.js is not compiled asynchronously.
-    Handle<Script> script = CreateWasmScript(job_->isolate_, job_->wire_bytes_);
+    Handle<Script> script;
+    const WasmModule* module = module_.get();
+    if (module->source_map_url.size() != 0) {
+      script = CreateRawWasmScript(job_->isolate_, job_->wire_bytes_,
+                                   module->source_map_url);
+    } else {
+      script = CreateWasmScript(job_->isolate_, job_->wire_bytes_);
+    }
     Handle<ByteArray> asm_js_offset_table;
 
-    const WasmModule* module = module_.get();
     ModuleEnv env = CreateDefaultModuleEnv(module);
     // TODO(wasm): Improve efficiency of storing module wire bytes. Only store
     // relevant sections, not function bodies
@@ -3026,7 +3052,7 @@ Handle<Script> CreateWasmScript(Isolate* isolate,
       Vector<const uint8_t>(reinterpret_cast<uint8_t*>(buffer), url_chars),
       TENURED);
   script->set_source_url(*url_str.ToHandleChecked());
-
+  script->set_disassembly(true);
   int name_chars = SNPrintF(ArrayVector(buffer), "wasm-%08x", hash);
   DCHECK(name_chars >= 0 && name_chars < kBufferSize);
   MaybeHandle<String> name_str = isolate->factory()->NewStringFromOneByte(
@@ -3034,6 +3060,25 @@ Handle<Script> CreateWasmScript(Isolate* isolate,
       TENURED);
   script->set_name(*name_str.ToHandleChecked());
 
+  return script;
+}
+
+Handle<Script> CreateRawWasmScript(Isolate* isolate,
+                                   const ModuleWireBytes& wire_bytes,
+                                   const std::vector<uint8_t>& source_map_url) {
+  Handle<String> module_bytes =
+      isolate->factory()
+          ->NewStringFromOneByte({wire_bytes.start(), wire_bytes.length()},
+                                 TENURED)
+          .ToHandleChecked();
+  Handle<Script> script = isolate->factory()->NewScript(module_bytes);
+  script->set_context_data(isolate->native_context()->debug_context_id());
+  script->set_type(Script::TYPE_WASM);
+  script->set_disassembly(false);
+  std::string url(source_map_url.begin(), source_map_url.end());
+  MaybeHandle<String> url_str = isolate->factory()->NewStringFromOneByte(
+      {source_map_url.data(), source_map_url.size()}, TENURED);
+  script->set_source_mapping_url(*url_str.ToHandleChecked());
   return script;
 }
 

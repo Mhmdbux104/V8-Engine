@@ -97,6 +97,13 @@ void Script::set_origin_options(ScriptOriginOptions origin_options) {
             (origin_options.Flags() << kOriginOptionsShift));
 }
 
+bool Script::disassembly() const {
+  return BooleanBit::get(flags(), kDisassemblyBit);
+}
+void Script::set_disassembly(bool is_disassembly) {
+  BooleanBit::set(flags(), kDisassemblyBit, is_disassembly);
+}
+
 bool Script::HasValidSource() {
   Object* src = this->source();
   if (!src->IsString()) return true;
