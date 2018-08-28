@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3dbf772e_6497da84",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-28T11:24:31Z",
+      "side": 1,
+      "message": "Done. Gave the exception indices names here and throughout this file. Also used the name when assembling the bytecode stream. Make everything more readable. Good idea!",
+      "parentUuid": "285e66b9_69ca5605",
+      "range": {
+        "startLine": 27,
+        "startChar": 19,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "06cb5b97ade5484c859711a23dcbed39ea294704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c88d1ede_8a5274ac",
         "filename": "test/mjsunit/wasm/exceptions.js",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2018-08-27T15:02:17Z",
       "side": 1,
       "message": "what is the purpose of this second assert? does it only check if WebAssembly if\u0027s are working?",
+      "revId": "06cb5b97ade5484c859711a23dcbed39ea294704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37aa34b1_cb103e4f",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-28T11:24:31Z",
+      "side": 1,
+      "message": "Yeah, my guess as well. Happy to remove the third assert, the first two should suffice. Let me know what you prefer.",
+      "parentUuid": "c88d1ede_8a5274ac",
       "revId": "06cb5b97ade5484c859711a23dcbed39ea294704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -56,6 +98,24 @@
       "revId": "06cb5b97ade5484c859711a23dcbed39ea294704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66c296a8_4b8efb79",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-28T11:24:31Z",
+      "side": 1,
+      "message": "Done. Went with distinguishable values, but avoided the variable and used them explicit. Let me know if this is good enough.",
+      "parentUuid": "175bbcfc_359adce4",
+      "revId": "06cb5b97ade5484c859711a23dcbed39ea294704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "be8a223c_2f7e3971",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-28T11:24:31Z",
+      "side": 1,
+      "message": "Ack. I don\u0027t have a strong opinion about this at all. But if we switch, then it should be {let} everywhere and also throughout this file. I\u0027d rather not do this as part of this CL. Is that OK with you?",
+      "parentUuid": "5069d397_04f1be48",
+      "range": {
+        "startLine": 305,
+        "startChar": 2,
+        "endLine": 305,
+        "endChar": 5
+      },
+      "revId": "06cb5b97ade5484c859711a23dcbed39ea294704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1518ffcf_c829aade",
         "filename": "test/mjsunit/wasm/exceptions.js",
         "patchSetId": 2
@@ -102,6 +186,30 @@
       "revId": "06cb5b97ade5484c859711a23dcbed39ea294704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce0fac83_60e51684",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-28T11:24:31Z",
+      "side": 1,
+      "message": "Done. Here and throughout this test case.",
+      "parentUuid": "1518ffcf_c829aade",
+      "range": {
+        "startLine": 514,
+        "startChar": 8,
+        "endLine": 514,
+        "endChar": 34
+      },
+      "revId": "06cb5b97ade5484c859711a23dcbed39ea294704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
