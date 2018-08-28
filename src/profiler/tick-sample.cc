@@ -7,6 +7,7 @@
 #include "include/v8-profiler.h"
 #include "src/counters.h"
 #include "src/frames-inl.h"
+#include "src/instruction-stream.h"
 #include "src/msan.h"
 #include "src/simulator.h"
 #include "src/vm-state-inl.h"
@@ -177,6 +178,51 @@ DISABLE_ASAN void TickSample::Init(Isolate* v8_isolate,
         i::Memory<i::Address>(reinterpret_cast<i::Address>(regs.sp)));
   } else {
     tos = nullptr;
+  }
+}
+
+// Checks if a pc is within the code space of the heap or within the embedded
+// builtins blob.
+bool PCIsInV8Code(i::Isolate* isolate, v8::MemoryRange code_range,
+                  i::Address pc) {
+  i::Address start = reinterpret_cast<i::Address>(code_range.start);
+  i::Address end = start + code_range.length;
+  return pc && ((pc >= start && pc < end) ||
+                i::InstructionStream::PcIsOffHeap(isolate, pc));
+}
+
+void TickSample::UnwindV8Frames(Isolate* v8_isolate,
+                                const v8::UnwindState& state,
+                                v8::UnwindResult* unwind_result) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  i::Address pc = reinterpret_cast<i::Address>(state.register_state.pc);
+  if (PCIsInV8Code(isolate, state.code_range, pc) && !IsNoFrameRegion(pc)) {
+    // TODO(me): We can't get this from the isolate unless execution is paused.
+    // i::Address js_entry_sp = isolate->js_entry_sp();
+    // i::SafeStackFrameIterator it(
+    //     isolate, reinterpret_cast<i::Address>(state.fp),
+    //     reinterpret_cast<i::Address>(state.sp), js_entry_sp);
+    // if (it.done()) {
+    //   unwind_result->unwound = false;
+    //   return;
+    // }
+
+    // for (; !it.done(); it.Advance()) {
+    //   if (it.frame()->is_entry()) {
+    //     printf("Entry frame!\n");
+    //   }
+    // }
+
+    uintptr_t js_frame_rbp =
+        *reinterpret_cast<uintptr_t*>(state.register_state.fp);
+    uintptr_t js_entry_frame_rbp = *reinterpret_cast<uintptr_t*>(js_frame_rbp);
+    unwind_result->saved_registers.rsp = 0;
+    unwind_result->saved_registers.rbp = js_entry_frame_rbp;
+    unwind_result->cpp_frame_pointer = js_entry_frame_rbp;
+    unwind_result->saved_registers.rip = 0;
+    unwind_result->unwound = true;
+  } else {
+    unwind_result->unwound = false;
   }
 }
 
