@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebec3c17_94382f40",
+        "filename": "src/parsing/token.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-28T13:33:38Z",
+      "side": 1,
+      "message": "DCHECK_LT(tok, NUM_TOKENS) seems more natural to me.",
+      "revId": "4fed060259b83f612c7fb705980220b27d660f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
