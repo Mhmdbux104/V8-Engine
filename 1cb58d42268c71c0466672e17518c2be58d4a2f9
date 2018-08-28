@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21992e3b_18e0dd48",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2406,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-28T15:06:07Z",
+      "side": 1,
+      "message": "Just inline since it\u0027s only used once.",
+      "revId": "1cb58d42268c71c0466672e17518c2be58d4a2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c103931b_df099906",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2453,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-28T15:06:07Z",
+      "side": 1,
+      "message": "nit - put on the preceeding line",
+      "range": {
+        "startLine": 2453,
+        "startChar": 4,
+        "endLine": 2453,
+        "endChar": 6
+      },
+      "revId": "1cb58d42268c71c0466672e17518c2be58d4a2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a15d8c07_7b2e8850",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2473,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-28T15:06:07Z",
+      "side": 1,
+      "message": "nit - add comment \"// Create array literal from boilerplate.\"",
+      "range": {
+        "startLine": 2473,
+        "startChar": 6,
+        "endLine": 2473,
+        "endChar": 9
+      },
+      "revId": "1cb58d42268c71c0466672e17518c2be58d4a2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f782c32_6e211b99",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2517,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-28T15:06:07Z",
+      "side": 1,
+      "message": "This isn\u0027t true (but it\u0027s ok as we will just skip the loop below)",
+      "range": {
+        "startLine": 2517,
+        "startChar": 33,
+        "endLine": 2517,
+        "endChar": 74
+      },
+      "revId": "1cb58d42268c71c0466672e17518c2be58d4a2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f87d472_c817c5ea",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2522,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-28T15:06:07Z",
+      "side": 1,
+      "message": "Can you drop these please and just inline index_slot.Get() where needed.",
+      "range": {
+        "startLine": 2522,
+        "startChar": 2,
+        "endLine": 2522,
+        "endChar": 50
+      },
+      "revId": "1cb58d42268c71c0466672e17518c2be58d4a2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7c3c31a_10768e3a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2545,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-28T15:06:07Z",
+      "side": 1,
+      "message": "Drop this comment (since you now potentially use length_slot above)",
+      "range": {
+        "startLine": 2545,
+        "startChar": 6,
+        "endLine": 2545,
+        "endChar": 49
+      },
+      "revId": "1cb58d42268c71c0466672e17518c2be58d4a2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b94c2b52_9f17b96b",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-28T15:06:07Z",
+      "side": 1,
+      "message": "|expr| can be nullptr, but if provided...",
+      "range": {
+        "startLine": 188,
+        "startChar": 28,
+        "endLine": 188,
+        "endChar": 37
+      },
+      "revId": "1cb58d42268c71c0466672e17518c2be58d4a2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daab66d5_bce619a9",
+        "filename": "test/cctest/interpreter/bytecode_expectations/IIFEWithOneshotOpt.golden",
+        "patchSetId": 31
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-28T15:06:07Z",
+      "side": 1,
+      "message": "Any idea why we use more registers here? Seems like R(1) is completely unused in the bytecode below.",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 11
+      },
+      "revId": "1cb58d42268c71c0466672e17518c2be58d4a2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd3258e2_7c6a8ae0",
+        "filename": "test/cctest/interpreter/bytecode_expectations/PropertyLoadStoreOneShot.golden",
+        "patchSetId": 31
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-28T15:06:07Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 376,
+        "startChar": 11,
+        "endLine": 376,
+        "endChar": 13
+      },
+      "revId": "1cb58d42268c71c0466672e17518c2be58d4a2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
