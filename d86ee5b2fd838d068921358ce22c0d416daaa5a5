@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "c207ea8f_3d70cd7a",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-28T18:19:58Z",
+      "side": 1,
+      "message": "This is a bit complicated currently. We have two different ways of returning a failure:\n (a) Nothing\u003c...\u003e\n (b) nullptr\n\nIt might be simpler if we move the timezone/pattern extraction and canonicalization into a separate function and then call that function from InitializeDateTimeFormat. Then you can just use the nullptr as the failure case for this function. This would also make this function more spec compliant, we currently load the \u0027timeZone\u0027 property twice in case there\u0027s an error when this function is called the first time .. which is wrong.\n\nInitializeDateTimeFormat() {\n   ... \n  timezone \u003d Intl::GetStringOption(...)\n  CanonicalizeTimeZoneID(timezone, ...);\n  pattern \u003d OptionsToPattern(...);\n  icu_format \u003d CreateICUDateFormat(...);\n  if (!icu_format) {\n    ... create new locale without extensions ..\n    icu_fromat \u003d CreateICUDateFormat(...);\n    if (!icu_format) FATAL( ...);\n  } else { ... }\n   ...\n}",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 5
+      },
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4a795a9_1031cd08",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 10
@@ -53,6 +76,171 @@
       "writtenOn": "2018-08-28T16:09:30Z",
       "side": 1,
       "message": "DCHECK(!maybe_pattern.FromJust().empty())",
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11d51927_48edbf95",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-28T18:19:58Z",
+      "side": 1,
+      "message": "This is returning a Just(nullptr). You need to return a Nothing here.",
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f1c6e25_8dfe9e0f",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-28T18:19:58Z",
+      "side": 1,
+      "message": "CHECK_NOT_NULL(date_format);",
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70be8c4b_bfb8832e",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-28T18:19:58Z",
+      "side": 1,
+      "message": "I think you want to leave in the FATAL. We could potentially crash if the locale isn\u0027t supported by icu, ie, if the embedder doesn\u0027t provide the correct data file to ICU.",
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08b8989c_b192361f",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-28T18:19:58Z",
+      "side": 1,
+      "message": "It might be cleaner to have this just return std::string with an empty string as the failure case. Same for ToTitleCaseTimezoneLocation and CanonicalizeTimeZoneID. There\u0027d be no need to mess around with Maybe\u0027s here. The error can be thrown by the caller of CanonicalizeTimeZoneID after checking for an empty string.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 18
+      },
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53867788_092abc17",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-28T18:19:58Z",
+      "side": 1,
+      "message": "Do you know why this is the case? Is this an ICU bug? Maybe this is a question for Jungshik or cira, can you check?",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 56
+      },
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c1a0910_d427980c",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-28T18:19:58Z",
+      "side": 1,
+      "message": "Please add a comment explaining the need for title casing. \n ... ICU\u0027s timezone parsing is case sensitive, but ECMAScript is case insensitive ...",
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44b95cc7_eee65842",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-28T18:19:58Z",
+      "side": 1,
+      "message": "WDYT about just using std::substr? Something like this:\n\n  std::string title_cased;\n  int i \u003d 0;\n\n  for (char ch : input) {\n    // Convert first char to upper case, the rest to lower case\n    if (std::isalpha(ch)) {\n      title_cased +\u003d i \u003d\u003d 0 ? toupper(ch) : tolower(ch);\n      i++;\n    } else if (ch \u003d\u003d \u0027_\u0027 || ch \u003d\u003d \u0027-\u0027 || ch \u003d\u003d \u0027/\u0027) {\n      // Special case Au/Es/Of to be lower case.\n      if (i \u003d\u003d 2) {\n        int pos \u003d title_cased.length() - 2;\n        std::string substr \u003d input.substr(pos, 2);\n        if (substr \u003d\u003d \"Of\" || substr \u003d\u003d \"Es\" || substr \u003d\u003d \"Au\") {\n          title_cased[pos] \u003d tolower(title_cased[pos]);\n        }\n      }\n      title_cased +\u003d ch;\n      i \u003d 0;\n    } else {\n      // Invalid input\n      return std::string();\n    }\n  }\n\n  return title_cased;",
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bf65487_2099078d",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-28T18:19:58Z",
+      "side": 1,
+      "message": "This is now not spec compliant. The spec says we should get hour12, hourCycle, timeZone and then all the pattern props. \n\n  var hour12, hourCycle, timeZone;\n  var i \u003d 0;\n  var opt \u003d { get hour12() { hour12 \u003d i++; },\n              get hourCycle() { hourCycle \u003d i++; },\n              get timeZone() { timeZone \u003d i++; } \n                 .... }\n  new Intl.DateTimeFormat(undefined, opt);\n  // hour12 \u003d\u003d\u003d 0\n  // hourCycle \u003d\u003d\u003d 1\n  // timeZone \u003d\u003d\u003d 2;\n  //  ....\n\nYou\u0027ll have to carefully pull out the values from the options object and pass it around to these functions, instead of just passing out the options object. It might be easier to do this when you add an fix InitializeJSDateTimeFormat\n\nI don\u0027t think we were spec compliant before this patch, so I think it\u0027s fine to land this now and fix it in a follow up CL. Please add a TODO and a regression test that fails.",
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cc106a6_5ec2b11f",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-28T18:19:58Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL(input.get());",
       "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
