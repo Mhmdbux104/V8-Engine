@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce14a43e_0efe7b14",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-28T14:39:12Z",
+      "side": 0,
+      "message": "TBH I would just manually set and unset the flag here, since there are no early returns from this scope.",
+      "revId": "8e0feb681934f6599ee90915c74fcc9ec53a86ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
