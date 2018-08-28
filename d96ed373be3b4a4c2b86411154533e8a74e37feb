@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69d766fe_8e9eaf28",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-28T08:56:17Z",
+      "side": 1,
+      "message": "C++ style guide is against non-const references because of readability resons.",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 40,
+        "endChar": 34
+      },
+      "revId": "d96ed373be3b4a4c2b86411154533e8a74e37feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58ed95dd_c57c4dcf",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-28T08:56:17Z",
+      "side": 1,
+      "message": "Do we still need HasLineTerminatorBeforeNext()?",
+      "range": {
+        "startLine": 462,
+        "startChar": 9,
+        "endLine": 462,
+        "endChar": 44
+      },
+      "revId": "d96ed373be3b4a4c2b86411154533e8a74e37feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afd07441_715ca850",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-28T08:56:17Z",
+      "side": 1,
+      "message": "Maybe \"scanner\" ?",
+      "range": {
+        "startLine": 522,
+        "startChar": 35,
+        "endLine": 522,
+        "endChar": 39
+      },
+      "revId": "d96ed373be3b4a4c2b86411154533e8a74e37feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d78cca4_450e8857",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-28T08:56:17Z",
+      "side": 1,
+      "message": "Would it be more readable at call sites to define this parameter an enum instead of bool?",
+      "range": {
+        "startLine": 724,
+        "startChar": 12,
+        "endLine": 724,
+        "endChar": 16
+      },
+      "revId": "d96ed373be3b4a4c2b86411154533e8a74e37feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
