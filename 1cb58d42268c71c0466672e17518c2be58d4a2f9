@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b24b52f0_ed8b145d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2406,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-28T15:50:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21992e3b_18e0dd48",
+      "revId": "1cb58d42268c71c0466672e17518c2be58d4a2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c103931b_df099906",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 31
@@ -39,6 +57,30 @@
       "revId": "1cb58d42268c71c0466672e17518c2be58d4a2f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "547fe0d1_aa5b96dc",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2453,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-28T15:50:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c103931b_df099906",
+      "range": {
+        "startLine": 2453,
+        "startChar": 4,
+        "endLine": 2453,
+        "endChar": 6
+      },
+      "revId": "1cb58d42268c71c0466672e17518c2be58d4a2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "1764e30f_4916803c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2473,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-28T15:50:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a15d8c07_7b2e8850",
+      "range": {
+        "startLine": 2473,
+        "startChar": 6,
+        "endLine": 2473,
+        "endChar": 9
+      },
+      "revId": "1cb58d42268c71c0466672e17518c2be58d4a2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f782c32_6e211b99",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 31
@@ -85,6 +151,30 @@
       "revId": "1cb58d42268c71c0466672e17518c2be58d4a2f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0320a14c_3cff429b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2517,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-28T15:50:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f782c32_6e211b99",
+      "range": {
+        "startLine": 2517,
+        "startChar": 33,
+        "endLine": 2517,
+        "endChar": 74
+      },
+      "revId": "1cb58d42268c71c0466672e17518c2be58d4a2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "ca92af37_4a165a80",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2522,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-28T15:50:20Z",
+      "side": 1,
+      "message": "I moved these to lines 2526-2527. The problem with inlining them in lines 2529 is that on different test machines the order of evaluation is different and so the bytecodes generated are not the same and the tests fail.",
+      "parentUuid": "6f87d472_c817c5ea",
+      "range": {
+        "startLine": 2522,
+        "startChar": 2,
+        "endLine": 2522,
+        "endChar": 50
+      },
+      "revId": "1cb58d42268c71c0466672e17518c2be58d4a2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7c3c31a_10768e3a",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 31
@@ -122,6 +236,30 @@
       "writtenOn": "2018-08-28T15:06:07Z",
       "side": 1,
       "message": "Drop this comment (since you now potentially use length_slot above)",
+      "range": {
+        "startLine": 2545,
+        "startChar": 6,
+        "endLine": 2545,
+        "endChar": 49
+      },
+      "revId": "1cb58d42268c71c0466672e17518c2be58d4a2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8468da7e_60cf3fd4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2545,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-28T15:50:20Z",
+      "side": 1,
+      "message": "It\u0027s only used in this branch. I rewrote the comment to be a bit clearer.",
+      "parentUuid": "f7c3c31a_10768e3a",
       "range": {
         "startLine": 2545,
         "startChar": 6,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "cbaeeb8c_06537ce9",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-28T15:50:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b94c2b52_9f17b96b",
+      "range": {
+        "startLine": 188,
+        "startChar": 28,
+        "endLine": 188,
+        "endChar": 37
+      },
+      "revId": "1cb58d42268c71c0466672e17518c2be58d4a2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "daab66d5_bce619a9",
         "filename": "test/cctest/interpreter/bytecode_expectations/IIFEWithOneshotOpt.golden",
         "patchSetId": 31
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "d4116751_233009c9",
+        "filename": "test/cctest/interpreter/bytecode_expectations/IIFEWithOneshotOpt.golden",
+        "patchSetId": 31
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-28T15:50:20Z",
+      "side": 1,
+      "message": "I believe in this case the register optimizer somehow doesn\u0027t see some redundant registers. I did a quick check by manually allocating the registers (array and index registers) at a few points (so it\u0027s sub-optimal) and the size reduces back to 4.",
+      "parentUuid": "daab66d5_bce619a9",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 11
+      },
+      "revId": "1cb58d42268c71c0466672e17518c2be58d4a2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd3258e2_7c6a8ae0",
         "filename": "test/cctest/interpreter/bytecode_expectations/PropertyLoadStoreOneShot.golden",
         "patchSetId": 31
@@ -191,6 +377,30 @@
       "writtenOn": "2018-08-28T15:06:07Z",
       "side": 1,
       "message": "Ditto",
+      "range": {
+        "startLine": 376,
+        "startChar": 11,
+        "endLine": 376,
+        "endChar": 13
+      },
+      "revId": "1cb58d42268c71c0466672e17518c2be58d4a2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28d44487_b02a1269",
+        "filename": "test/cctest/interpreter/bytecode_expectations/PropertyLoadStoreOneShot.golden",
+        "patchSetId": 31
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-08-28T15:50:20Z",
+      "side": 1,
+      "message": "My coarse-grained manual register allocation also reduces this to 4---but not 3, so there\u0027s some space to optimize here. But that would lead back to harder-to-read code.",
+      "parentUuid": "dd3258e2_7c6a8ae0",
       "range": {
         "startLine": 376,
         "startChar": 11,
