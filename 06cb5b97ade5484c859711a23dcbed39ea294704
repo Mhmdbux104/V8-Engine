@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "56c08939_26acc696",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-08-28T11:31:04Z",
+      "side": 1,
+      "message": "Done. Did bulk-rename as per request.",
+      "parentUuid": "be8a223c_2f7e3971",
+      "range": {
+        "startLine": 305,
+        "startChar": 2,
+        "endLine": 305,
+        "endChar": 5
+      },
+      "revId": "06cb5b97ade5484c859711a23dcbed39ea294704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1518ffcf_c829aade",
         "filename": "test/mjsunit/wasm/exceptions.js",
         "patchSetId": 2
