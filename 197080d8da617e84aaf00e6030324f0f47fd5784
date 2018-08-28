@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d3b4d0e_9587e40c",
+        "filename": "src/builtins/array-lastindexof.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-28T07:53:28Z",
+      "side": 1,
+      "message": "Please assert IsFastJSArray here (it was the condition for entering this path).",
+      "revId": "197080d8da617e84aaf00e6030324f0f47fd5784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6c02c86_8d80c629",
+        "filename": "src/builtins/array-lastindexof.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-28T07:53:28Z",
+      "side": 1,
+      "message": "This check sequence is basically BranchIfFastJSArray (plus that also supports force-slow-path).",
+      "revId": "197080d8da617e84aaf00e6030324f0f47fd5784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6371dd2_f854d3f1",
+        "filename": "src/builtins/array-lastindexof.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-28T07:53:28Z",
+      "side": 1,
+      "message": "This will generate a range check + possibly conversion to Undefined each time. Let\u0027s do this once before the loop.",
+      "revId": "197080d8da617e84aaf00e6030324f0f47fd5784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
