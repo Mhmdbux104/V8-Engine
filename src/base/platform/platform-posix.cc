@@ -252,7 +252,7 @@ void* OS::GetRandomMmapAddr() {
   raw_addr &= uint64_t{0x03FFFFFFF000};
 #else
   // Little-endian Linux: 48 bits of virtual addressing.
-  raw_addr &= uint64_t{0x3FFFFFFFF000};
+  raw_addr &= uint64_t{0x3FFFFFFF0000};
 #endif
 #elif V8_TARGET_ARCH_MIPS64
   // We allocate code in 256 MB aligned segments because of optimizations using
