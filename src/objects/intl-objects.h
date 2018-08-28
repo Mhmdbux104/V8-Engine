@@ -437,7 +437,8 @@ class Intl {
 
   // A helper function to help handle Unicode Extensions in locale.
   static std::map<std::string, std::string> LookupUnicodeExtensions(
-    const icu::Locale& icu_locale, const std::set<std::string>& relevant_keys);
+      const icu::Locale& icu_locale,
+      const std::set<std::string>& relevant_keys);
 };
 
 }  // namespace internal

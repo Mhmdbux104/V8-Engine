@@ -966,8 +966,6 @@ class MacroAssembler : public TurboAssembler {
   void AssertNotSmi(Register object);
   void AssertSmi(Register object);
 
-
-
 #if V8_TARGET_ARCH_PPC64
   // Ensure it is permissible to read/write int value directly from
   // upper half of the smi.
