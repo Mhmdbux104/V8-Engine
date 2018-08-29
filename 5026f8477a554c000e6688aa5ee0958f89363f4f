@@ -96,6 +96,24 @@
     },
     {
       "key": {
+        "uuid": "3ec4aeed_359c098e",
+        "filename": "test/intl/date-format/constructor-order.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-29T19:38:10Z",
+      "side": 1,
+      "message": "In ToDateTimeOptions, \n\nInitially we have an options object like this:\n  options \u003d { \n    get year() { year.push(++getCount); }\n  }\n\n- We first create a new Object that uses options as it\u0027s proto as per:\n  2. Let options be ObjectCreate(options).\n\nNow, we have this new structure:\n\n  options \u003d { \n    __proto__: { \n      get year() { year.push(++getCount); } \n    } \n  }\n\n- Then we do the Get(options, \"year\") as you mention, which bubbles up the proto chain and triggers the getter, pushing one element into the array.\n\n- Then the spec says\n   6. If needDefaults is true and defaults is either \"date\" or \"all\", then\n      a. For each of the property names \"year\", \"month\", \"day\", do\n         i. Perform ? CreateDataPropertyOrThrow(options, prop, \"numeric\").\n\nCreateDataPropertyOrThrow creates a own data property on the options object. Now the options object has the following structure:\n \n  options \u003d { \n    year: \"numeric\", \n    __proto__: { \n      get year() {  year.push(++getCount); } \n    }\n  }\n\nand we return this options object to InitializeDateTimeFormat. \n\nIn InitializeDateTimeFormat, as you mention, we do\n\n  22. For each row of Table 5, except the header row, do\n    a. Let prop be the name given in the Property column of the row.\n    b. Let value be ? GetOption(options, prop, \"string\", « the strings given in the Values column of the row », undefined).\"\n\nHere, we do Get(options, \"year\"), we first see if the options object has the property \"year\" and only if it does not we go up the prototype chain. \nIn this case, options object does have a property \"year\" with the value \"numeric\", so we don\u0027t go up the prototype chain and trigger the getter.",
+      "parentUuid": "9d2a40d3_0777f881",
+      "revId": "5026f8477a554c000e6688aa5ee0958f89363f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35855f1c_7a305354",
         "filename": "test/intl/date-format/constructor-order.js",
         "patchSetId": 2
