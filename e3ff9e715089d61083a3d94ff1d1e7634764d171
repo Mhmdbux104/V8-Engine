@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a78a409_61c22545",
+        "filename": "src/interface-descriptors.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-29T12:51:14Z",
+      "side": 1,
+      "message": "There\u0027s currently a static assert in RegisterBase::code (and similar) that ensures it\u0027s never called on no_reg. It would be useful to allow that in this case though. We could change that in a separate CL.",
+      "revId": "e3ff9e715089d61083a3d94ff1d1e7634764d171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40cb6215_cfacd687",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-29T12:51:14Z",
+      "side": 1,
+      "message": "We could also pass this on the stack for consistency with LoadWithVector, but there\u0027s a register available and we don\u0027t really need to.",
+      "revId": "e3ff9e715089d61083a3d94ff1d1e7634764d171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
