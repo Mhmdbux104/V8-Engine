@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd468844_ff3c3470",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-08-29T12:23:59Z",
+      "side": 1,
+      "message": "This clobbers ebx, is this intended? I don\u0027t see where ebx is saved. Same with the stack overflow check above.",
+      "range": {
+        "startLine": 2274,
+        "startChar": 11,
+        "endLine": 2274,
+        "endChar": 14
+      },
+      "revId": "c120523527bfc56772e35a6a4016025a4e5386df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
