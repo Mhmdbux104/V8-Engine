@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0d079af_6a707d88",
+        "filename": "src/objects/script.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-29T12:25:07Z",
+      "side": 1,
+      "message": "Disassembly means that it is a WASM module which has been disassembled, and if this is not set, then the script represents a source URL?",
+      "revId": "eccce86854a153053a8e0ea4f37f102c1e63d931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e15f7db0_a74aa27b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2225,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-29T12:25:07Z",
+      "side": 1,
+      "message": "This will make a copy of the module bytes, which we\u0027ll want to avoid. Is it possible that instead the script has a handle to the native module, which owns a canonical copy of the wire bytes?",
+      "revId": "eccce86854a153053a8e0ea4f37f102c1e63d931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1614179_f64aec01",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2445,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-29T12:25:07Z",
+      "side": 1,
+      "message": "What about just having one copy of this method and it decides internally how to handle the source URL?",
+      "revId": "eccce86854a153053a8e0ea4f37f102c1e63d931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da934386_4349b09c",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-08-29T12:25:07Z",
+      "side": 1,
+      "message": "Same here; just always pass the source URL.",
+      "revId": "eccce86854a153053a8e0ea4f37f102c1e63d931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
