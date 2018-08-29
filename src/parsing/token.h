@@ -7,6 +7,7 @@
 
 #include "src/base/logging.h"
 #include "src/globals.h"
+#include "src/utils.h"
 
 namespace v8 {
 namespace internal {
@@ -151,28 +152,27 @@ namespace internal {
                                                                    \
   /* Identifiers (not keywords or future reserved words). */       \
   T(IDENTIFIER, nullptr, 0)                                        \
-  T(PRIVATE_NAME, nullptr, 0)                                      \
-                                                                   \
-  /* Future reserved words (ECMA-262, section 7.6.1.2). */         \
-  T(FUTURE_STRICT_RESERVED_WORD, nullptr, 0)                       \
   K(ASYNC, "async", 0)                                             \
   /* `await` is a reserved word in module code only */             \
   K(AWAIT, "await", 0)                                             \
-  K(CLASS, "class", 0)                                             \
-  K(CONST, "const", 0)                                             \
   K(ENUM, "enum", 0)                                               \
-  K(EXPORT, "export", 0)                                           \
-  K(EXTENDS, "extends", 0)                                         \
-  K(IMPORT, "import", 0)                                           \
   K(LET, "let", 0)                                                 \
   K(STATIC, "static", 0)                                           \
   K(YIELD, "yield", 0)                                             \
+  /* Future reserved words (ECMA-262, section 7.6.1.2). */         \
+  T(FUTURE_STRICT_RESERVED_WORD, nullptr, 0)                       \
+  T(ESCAPED_STRICT_RESERVED_WORD, nullptr, 0)                      \
+  K(CLASS, "class", 0)                                             \
+  K(CONST, "const", 0)                                             \
+  K(EXPORT, "export", 0)                                           \
+  K(EXTENDS, "extends", 0)                                         \
+  K(IMPORT, "import", 0)                                           \
   K(SUPER, "super", 0)                                             \
+  T(PRIVATE_NAME, nullptr, 0)                                      \
                                                                    \
   /* Illegal token - not able to scan. */                          \
   T(ILLEGAL, "ILLEGAL", 0)                                         \
   T(ESCAPED_KEYWORD, nullptr, 0)                                   \
-  T(ESCAPED_STRICT_RESERVED_WORD, nullptr, 0)                      \
                                                                    \
   /* Scanner-internal use only. */                                 \
   T(WHITESPACE, nullptr, 0)                                        \
@@ -243,14 +243,12 @@ class Token {
   }
 
   static bool IsAssignmentOp(Value tok) {
-    return INIT <= tok && tok <= ASSIGN_EXP;
+    return IsInRange(tok, INIT, ASSIGN_EXP);
   }
 
-  static bool IsBinaryOp(Value op) { return COMMA <= op && op <= EXP; }
+  static bool IsBinaryOp(Value op) { return IsInRange(op, COMMA, EXP); }
 
-  static bool IsCompareOp(Value op) {
-    return EQ <= op && op <= IN;
-  }
+  static bool IsCompareOp(Value op) { return IsInRange(op, EQ, IN); }
 
   static bool IsOrderedRelationalCompareOp(Value op) {
     return op == LT || op == LTE || op == GT || op == GTE;
@@ -258,6 +256,10 @@ class Token {
 
   static bool IsEqualityOp(Value op) {
     return op == EQ || op == EQ_STRICT;
+  }
+
+  static bool IsAnyIdentifier(Value tok) {
+    return IsInRange(tok, IDENTIFIER, ESCAPED_STRICT_RESERVED_WORD);
   }
 
   static Value BinaryOpForAssignment(Value op) {
@@ -293,20 +295,18 @@ class Token {
   }
 
   static bool IsBitOp(Value op) {
-    return (BIT_OR <= op && op <= SHR) || op == BIT_NOT;
+    return IsInRange(op, BIT_OR, SHR) || op == BIT_NOT;
   }
 
   static bool IsUnaryOp(Value op) {
-    return (NOT <= op && op <= VOID) || op == ADD || op == SUB;
+    return IsInRange(op, NOT, VOID) || op == ADD || op == SUB;
   }
 
   static bool IsCountOp(Value op) {
     return op == INC || op == DEC;
   }
 
-  static bool IsShiftOp(Value op) {
-    return (SHL <= op) && (op <= SHR);
-  }
+  static bool IsShiftOp(Value op) { return IsInRange(op, SHL, SHR); }
 
   // Returns a string corresponding to the JS token string
   // (.e., "<" for the token LT) or nullptr if the token doesn't
