@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e62f2b65_029d43fb",
+        "filename": "src/parsing/token.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-29T13:15:51Z",
+      "side": 1,
+      "message": "/* Binary operators sorted by precedence. */",
+      "revId": "c6fffd22a5d5b52778746900b8e924fd8fe40570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a09c933_54c9ba58",
+        "filename": "src/parsing/token.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-29T13:15:51Z",
+      "side": 1,
+      "message": "Maybe\n  Value result \u003d ...;\n  DCHECK(IsBinaryOp(result));\n  return result;",
+      "range": {
+        "startLine": 263,
+        "startChar": 22,
+        "endLine": 263,
+        "endChar": 70
+      },
+      "revId": "c6fffd22a5d5b52778746900b8e924fd8fe40570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b8453c4_e1064231",
+        "filename": "src/utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-29T13:15:51Z",
+      "side": 1,
+      "message": "Please add a comment that this predicate checks if the value falls into [lower_limit, higher_limit] (inclusive) range.",
+      "revId": "c6fffd22a5d5b52778746900b8e924fd8fe40570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b7aef14_2c31084e",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-29T13:15:51Z",
+      "side": 1,
+      "message": "Nit: this could be just a loop from 0 to NUM_TOKENS.",
+      "revId": "c6fffd22a5d5b52778746900b8e924fd8fe40570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
