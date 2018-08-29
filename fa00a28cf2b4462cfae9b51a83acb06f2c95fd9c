@@ -1,0 +1,295 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4447819_4c5b67a4",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-29T13:04:27Z",
+      "side": 1,
+      "message": "this upper case C is weird IMO",
+      "range": {
+        "startLine": 77,
+        "startChar": 32,
+        "endLine": 77,
+        "endChar": 33
+      },
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54340ba6_4990b955",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-29T13:04:27Z",
+      "side": 1,
+      "message": "What do these numbers mean? Can we use constants instead?",
+      "range": {
+        "startLine": 88,
+        "startChar": 15,
+        "endLine": 88,
+        "endChar": 26
+      },
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1ef169c_57707536",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-29T13:04:27Z",
+      "side": 1,
+      "message": "Can you give this constant a name?",
+      "range": {
+        "startLine": 103,
+        "startChar": 30,
+        "endLine": 103,
+        "endChar": 31
+      },
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aee303a_b6bb5253",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-29T13:04:27Z",
+      "side": 1,
+      "message": "Same here. Maybe you could just do `this.opcode !\u003d kExprI32AtomicStore \u0026\u0026\u0026 this.opcode !\u003d kExprI32AtomicStore8 \u0026\u0026 this.opcode !\u003d kExprI32AtomicStore16\u0027.",
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7f9d645_528204f7",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-29T13:04:27Z",
+      "side": 1,
+      "message": "But that\u0027s the same in C, or x86 in general. The shift value has to be between 0 and 31, all higher bits get ignored.",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 52
+      },
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3902e246_a7c51fbf",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-29T13:04:27Z",
+      "side": 1,
+      "message": "Can you not just create a global builder in the beginning of this file and then just assume that it exists?",
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b83176f_e8c4a322",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-29T13:04:27Z",
+      "side": 1,
+      "message": "Why do you do \u0027body.push\u0027 instead of just initializing body directly with body \u003d [...]?",
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "727d8175_46376c3b",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-29T13:04:27Z",
+      "side": 1,
+      "message": "Can you add comments, like // -- alignment and // -- offset",
+      "range": {
+        "startLine": 165,
+        "startChar": 22,
+        "endLine": 165,
+        "endChar": 23
+      },
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19cb1b40_461cff09",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-29T13:04:27Z",
+      "side": 1,
+      "message": "I don\u0027t think you need the kExprReturn here. There is an implicit return at the end of a function.",
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d8e3581_72719e11",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-29T13:04:27Z",
+      "side": 1,
+      "message": "Can you add a line break here to keep it below 80 characters?",
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0c8597d_f501574c",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-29T13:04:27Z",
+      "side": 1,
+      "message": "you could synchronize the time when workers start to execute their sequence to increase the chance of collisions. E.g. they could spin on one memory location until the main thread changes that memory location from 0 to 1, or each worker increments a shared counter and then spins until all workers incremented the counter.",
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8791613_e6f083df",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-29T13:04:27Z",
+      "side": 1,
+      "message": "Can you use indentations to indicate which instructions belong together?",
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf0b8e68_ecaa57b2",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-29T13:04:27Z",
+      "side": 1,
+      "message": "same here, no kExprReturn is needed.",
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7ac2c12_e4132b7e",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-29T13:04:27Z",
+      "side": 1,
+      "message": "Can you remove this parameter?",
+      "range": {
+        "startLine": 309,
+        "startChar": 22,
+        "endLine": 309,
+        "endChar": 28
+      },
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59cba902_a9878d4f",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-08-29T13:04:27Z",
+      "side": 1,
+      "message": "The state could store the sum of all state.indices in a variable. Then you could just compare that variable with kSequenceLength * kNumWorkers, instead of looping over the state.indices repeatedly.",
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
