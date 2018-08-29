@@ -17,6 +17,11 @@ void CallInterfaceDescriptorData::InitializePlatformSpecific(
   register_params_ = NewArray<Register>(register_parameter_count, no_reg);
   for (int i = 0; i < register_parameter_count; i++) {
     register_params_[i] = registers[i];
+#ifdef V8_EMBEDDED_BUILTINS
+    // TODO(v8:6666): Make this check unconditional once kRootRegister support
+    // is completed.
+    DCHECK(!AreAliased(registers[i], kRootRegister));
+#endif
   }
 }
 
@@ -260,6 +265,8 @@ void LoadWithVectorDescriptor::InitializePlatformSpecific(
     CallInterfaceDescriptorData* data) {
   Register registers[] = {ReceiverRegister(), NameRegister(), SlotRegister(),
                           VectorRegister()};
+  DCHECK(!AreAliased(ReceiverRegister(), NameRegister(), SlotRegister(),
+                     VectorRegister(), kRootRegister));
   data->InitializePlatformSpecific(arraysize(registers), registers);
 }
 
@@ -267,6 +274,7 @@ void StoreWithVectorDescriptor::InitializePlatformSpecific(
     CallInterfaceDescriptorData* data) {
   Register registers[] = {ReceiverRegister(), NameRegister(), ValueRegister(),
                           SlotRegister(), VectorRegister()};
+  DCHECK(!AreAliased(ReceiverRegister(), NameRegister(), kRootRegister));
   int len = arraysize(registers) - kStackArgumentsCount;
   data->InitializePlatformSpecific(len, registers);
 }
