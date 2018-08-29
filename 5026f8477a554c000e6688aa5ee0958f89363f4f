@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "44ba5c6e_2f8e9b83",
+        "filename": "test/intl/date-format/constructor-order.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-29T20:35:18Z",
+      "side": 1,
+      "message": "No we should follow the order. The other engines do follow this order. I will file a spec bug to say \"in order\"",
+      "parentUuid": "9c2634b2_bee85efa",
+      "range": {
+        "startLine": 70,
+        "startChar": 16,
+        "endLine": 70,
+        "endChar": 23
+      },
+      "revId": "5026f8477a554c000e6688aa5ee0958f89363f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0577c2f9_296861aa",
         "filename": "test/intl/date-format/constructor-order.js",
         "patchSetId": 2
