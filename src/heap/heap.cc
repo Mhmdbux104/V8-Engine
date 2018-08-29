@@ -4468,6 +4468,13 @@ size_t Heap::OldGenerationSizeOfObjects() {
   return total + lo_space_->SizeOfObjects();
 }
 
+size_t Heap::GlobalSizeOfObjects() {
+  size_t backing_size = static_cast<size_t>(backing_store_bytes_);
+  size_t global_size = OldGenerationSizeOfObjects() + backing_size;
+  CHECK_GE(global_size, backing_size);
+  return global_size;
+}
+
 uint64_t Heap::PromotedExternalMemorySize() {
   if (external_memory_ <= external_memory_at_last_mark_compact_) return 0;
   return static_cast<uint64_t>(external_memory_ -
