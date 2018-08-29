@@ -93,6 +93,30 @@
       "revId": "f65e03a6e2a7d6aa1ec0a5ee23ff3170834851ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bda35fa0_7e9932e7",
+        "filename": "src/region-allocator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-29T15:26:52Z",
+      "side": 1,
+      "message": "We already use std::set and have a lookup in FindRegion. \n\nAll I am suggesting here is that we use the iterator that we already have retrieved to do it-- and it++ to get prev and next region.\n\nWhat am I missing?",
+      "parentUuid": "345bb33e_2536ef12",
+      "range": {
+        "startLine": 121,
+        "startChar": 21,
+        "endLine": 121,
+        "endChar": 38
+      },
+      "revId": "f65e03a6e2a7d6aa1ec0a5ee23ff3170834851ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
