@@ -71,6 +71,213 @@ void MockUseCounterCallback(v8::Isolate* isolate,
 
 }  // namespace
 
+bool TokenIsIdentifier(Token::Value tok) {
+  switch (tok) {
+    case Token::IDENTIFIER:
+    case Token::ASYNC:
+    case Token::AWAIT:
+    case Token::ENUM:
+    case Token::LET:
+    case Token::STATIC:
+    case Token::YIELD:
+    case Token::FUTURE_STRICT_RESERVED_WORD:
+    case Token::ESCAPED_STRICT_RESERVED_WORD:
+      return true;
+    default:
+      return false;
+  }
+}
+
+TEST(IdentifierToken) {
+#define T(name, string, precedence) \
+  CHECK_EQ(TokenIsIdentifier(Token::name), Token::IsAnyIdentifier(Token::name));
+  TOKEN_LIST(T, T, T)
+#undef T
+}
+
+bool TokenIsAssignmentOp(Token::Value tok) {
+  switch (tok) {
+    case Token::INIT:
+    case Token::ASSIGN:
+#define T(name, string, precedence) case Token::name:
+      BINARY_OP_TOKEN_LIST(T, EXPAND_BINOP_ASSIGN_TOKEN)
+#undef T
+      return true;
+    default:
+      return false;
+  }
+}
+
+TEST(AssignmentOp) {
+#define T(name, string, precedence)          \
+  CHECK_EQ(TokenIsAssignmentOp(Token::name), \
+           Token::IsAssignmentOp(Token::name));
+  TOKEN_LIST(T, T, T)
+#undef T
+}
+
+bool TokenIsBinaryOp(Token::Value tok) {
+  switch (tok) {
+    case Token::COMMA:
+    case Token::OR:
+    case Token::AND:
+#define T(name, string, precedence) case Token::name:
+      BINARY_OP_TOKEN_LIST(T, EXPAND_BINOP_TOKEN)
+#undef T
+      return true;
+    default:
+      return false;
+  }
+}
+
+TEST(BinaryOp) {
+#define T(name, string, precedence) \
+  CHECK_EQ(TokenIsBinaryOp(Token::name), Token::IsBinaryOp(Token::name));
+  TOKEN_LIST(T, T, T)
+#undef T
+}
+
+bool TokenIsCompareOp(Token::Value tok) {
+  switch (tok) {
+    case Token::EQ:
+    case Token::EQ_STRICT:
+    case Token::NE:
+    case Token::NE_STRICT:
+    case Token::LT:
+    case Token::GT:
+    case Token::LTE:
+    case Token::GTE:
+    case Token::INSTANCEOF:
+    case Token::IN:
+      return true;
+    default:
+      return false;
+  }
+}
+
+TEST(CompareOp) {
+#define T(name, string, precedence) \
+  CHECK_EQ(TokenIsCompareOp(Token::name), Token::IsCompareOp(Token::name));
+  TOKEN_LIST(T, T, T)
+#undef T
+}
+
+bool TokenIsOrderedRelationalCompareOp(Token::Value tok) {
+  switch (tok) {
+    case Token::LT:
+    case Token::GT:
+    case Token::LTE:
+    case Token::GTE:
+      return true;
+    default:
+      return false;
+  }
+}
+
+TEST(IsOrderedRelationalCompareOp) {
+#define T(name, string, precedence)                        \
+  CHECK_EQ(TokenIsOrderedRelationalCompareOp(Token::name), \
+           Token::IsOrderedRelationalCompareOp(Token::name));
+  TOKEN_LIST(T, T, T)
+#undef T
+}
+
+bool TokenIsEqualityOp(Token::Value tok) {
+  switch (tok) {
+    case Token::EQ:
+    case Token::EQ_STRICT:
+      return true;
+    default:
+      return false;
+  }
+}
+
+TEST(IsEqualityOp) {
+#define T(name, string, precedence) \
+  CHECK_EQ(TokenIsEqualityOp(Token::name), Token::IsEqualityOp(Token::name));
+  TOKEN_LIST(T, T, T)
+#undef T
+}
+
+bool TokenIsBitOp(Token::Value tok) {
+  switch (tok) {
+    case Token::BIT_OR:
+    case Token::BIT_XOR:
+    case Token::BIT_AND:
+    case Token::SHL:
+    case Token::SAR:
+    case Token::SHR:
+    case Token::BIT_NOT:
+      return true;
+    default:
+      return false;
+  }
+}
+
+TEST(IsBitOp) {
+#define T(name, string, precedence) \
+  CHECK_EQ(TokenIsBitOp(Token::name), Token::IsBitOp(Token::name));
+  TOKEN_LIST(T, T, T)
+#undef T
+}
+
+bool TokenIsUnaryOp(Token::Value tok) {
+  switch (tok) {
+    case Token::NOT:
+    case Token::BIT_NOT:
+    case Token::DELETE:
+    case Token::TYPEOF:
+    case Token::VOID:
+    case Token::ADD:
+    case Token::SUB:
+      return true;
+    default:
+      return false;
+  }
+}
+
+TEST(IsUnaryOp) {
+#define T(name, string, precedence) \
+  CHECK_EQ(TokenIsUnaryOp(Token::name), Token::IsUnaryOp(Token::name));
+  TOKEN_LIST(T, T, T)
+#undef T
+}
+
+bool TokenIsCountOp(Token::Value tok) {
+  switch (tok) {
+    case Token::INC:
+    case Token::DEC:
+      return true;
+    default:
+      return false;
+  }
+}
+
+TEST(IsCountOp) {
+#define T(name, string, precedence) \
+  CHECK_EQ(TokenIsCountOp(Token::name), Token::IsCountOp(Token::name));
+  TOKEN_LIST(T, T, T)
+#undef T
+}
+
+bool TokenIsShiftOp(Token::Value tok) {
+  switch (tok) {
+    case Token::SHL:
+    case Token::SAR:
+    case Token::SHR:
+      return true;
+    default:
+      return false;
+  }
+}
+
+TEST(IsShiftOp) {
+#define T(name, string, precedence) \
+  CHECK_EQ(TokenIsShiftOp(Token::name), Token::IsShiftOp(Token::name));
+  TOKEN_LIST(T, T, T)
+#undef T
+}
+
 TEST(ScanKeywords) {
   struct KeywordToken {
     const char* keyword;
