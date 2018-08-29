@@ -1327,9 +1327,9 @@ class Heap {
 
   // Returns the size of JS and external objects
   size_t GlobalSizeOfObjects() {
-    size_t global_size = OldGenerationSizeOfObjects() +
-                         static_cast<size_t>(backing_store_bytes_);
-    CHECK_GE(global_size, static_cast<size_t>(backing_store_bytes_));
+    size_t backing_size = static_cast<size_t>(backing_store_bytes_.load());
+    size_t global_size = OldGenerationSizeOfObjects() + backing_size;
+    CHECK_GE(global_size, backing_size);
     return global_size;
   }
 
