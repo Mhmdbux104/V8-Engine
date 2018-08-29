@@ -5,7 +5,7 @@
 // Comparing different copy schemes against spread initial literals.
 // Benchmarks for large packed arrays.
 
-const largeHoleyArray = new Array(100000);
+const largeHoleyArray = new Array(1e5);
 const largeArray = Array.from(largeHoleyArray.keys());
 
 // ----------------------------------------------------------------------------
@@ -106,17 +106,6 @@ function ForOfPushLarge() {
 }
 
 // ----------------------------------------------------------------------------
-// Benchmark: MapId
-// ----------------------------------------------------------------------------
-
-function MapIdLarge() {
-  var newArr = largeArray.map(x => x);
-  // basic sanity check
-  if (newArr.length != largeArray.length) throw 666;
-  return newArr;
-}
-
-// ----------------------------------------------------------------------------
 // Setup and Run
 // ----------------------------------------------------------------------------
 
@@ -133,9 +122,9 @@ function PrintError(name, error) {
   success = false;
 }
 
-// Run the benchmark (20 x 100) iterations instead of 1 second.
+// Run the benchmark (2 x 100) iterations instead of 1 second.
 function CreateBenchmark(name, f) {
-  new BenchmarkSuite(name, [1000], [ new Benchmark(name, false, false, 20, f) ]);
+  new BenchmarkSuite(name, [1000], [ new Benchmark(name, false, false, 2, f) ]);
 }
 
 CreateBenchmark('Spread', SpreadLarge);
@@ -146,7 +135,6 @@ CreateBenchmark('Slice0', Slice0Large);
 CreateBenchmark('ConcatReceive', ConcatReceiveLarge);
 CreateBenchmark('ConcatArg', ConcatArgLarge);
 CreateBenchmark('ForOfPush', ForOfPushLarge);
-CreateBenchmark('MapId', MapIdLarge);
 
 BenchmarkSuite.config.doWarmup = true;
 BenchmarkSuite.config.doDeterministic = true;
