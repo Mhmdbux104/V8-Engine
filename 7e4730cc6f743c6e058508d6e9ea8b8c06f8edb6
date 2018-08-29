@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f47c5ec_2f6bed78",
+        "filename": "test/intl/list-format/supported-locale.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-08-29T12:33:32Z",
+      "side": 1,
+      "message": "assertEquals is aware of arrays, so you could shorten this to:\n\nvar multiLocale \u003d [\u0027sr-Thai-RS\u0027, \u0027de\u0027, \u0027zh-CN\u0027];\nassertEquals(multiLocale, Intl.ListFormat.supportedLocalesOf(multiLocale));",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "7e4730cc6f743c6e058508d6e9ea8b8c06f8edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
