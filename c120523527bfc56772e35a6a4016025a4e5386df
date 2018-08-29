@@ -22,6 +22,30 @@
       "revId": "c120523527bfc56772e35a6a4016025a4e5386df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b87e675_7a1ba742",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-29T12:25:43Z",
+      "side": 1,
+      "message": "Yeah I\u0027m using ebx as a scratch register here. We\u0027ll need to update the builtin to keep ebx free in another CL. In this one I was only concerned with updating the calling convention.",
+      "parentUuid": "dd468844_ff3c3470",
+      "range": {
+        "startLine": 2274,
+        "startChar": 11,
+        "endLine": 2274,
+        "endChar": 14
+      },
+      "revId": "c120523527bfc56772e35a6a4016025a4e5386df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
