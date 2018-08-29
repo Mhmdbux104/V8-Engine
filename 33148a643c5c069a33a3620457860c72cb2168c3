@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b89d3d6f_e9be79f2",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-08-29T11:22:23Z",
+      "side": 1,
+      "message": "Code of methods and the constants on the top are moved 1:1",
+      "revId": "33148a643c5c069a33a3620457860c72cb2168c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
