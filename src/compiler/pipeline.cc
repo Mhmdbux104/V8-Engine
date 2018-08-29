@@ -1771,6 +1771,11 @@ struct AllocateGeneralRegistersPhase {
   }
 };
 
+static constexpr int kFPRepMask =
+    RepresentationBit(MachineRepresentation::kFloat32) |
+    RepresentationBit(MachineRepresentation::kFloat64) |
+    RepresentationBit(MachineRepresentation::kSimd128);
+
 template <typename RegAllocator>
 struct AllocateFPRegistersPhase {
   static const char* phase_name() { return "allocate f.p. registers"; }
@@ -2620,7 +2625,10 @@ void PipelineImpl::AllocateRegisters(const RegisterConfiguration* config,
   }
 
   Run<AllocateGeneralRegistersPhase<LinearScanAllocator>>();
-  Run<AllocateFPRegistersPhase<LinearScanAllocator>>();
+  // Allocate FP registers only if the sequence has FP virtual registers.
+  if ((data->sequence()->representation_mask() & kFPRepMask) != 0) {
+    Run<AllocateFPRegistersPhase<LinearScanAllocator>>();
+  }
 
   if (FLAG_turbo_preprocess_ranges) {
     Run<MergeSplintersPhase>();
