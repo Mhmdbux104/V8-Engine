@@ -16,6 +16,24 @@
       "revId": "4f992f76f4cbc251e8305f37ccdc09db9b0a3ca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68260b54_265f9815",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-08-29T13:45:53Z",
+      "side": 1,
+      "message": "Good point! I refactored it a bit more and pulled it into the new subclass.",
+      "parentUuid": "226451a5_32001783",
+      "revId": "4f992f76f4cbc251e8305f37ccdc09db9b0a3ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
