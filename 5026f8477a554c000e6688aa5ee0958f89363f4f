@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9c2634b2_bee85efa",
+        "filename": "test/intl/date-format/constructor-order.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T19:34:40Z",
+      "side": 1,
+      "message": "since the spec only said \n\"For each of the property names \"weekday\", \"year\", \"month\", \"day\", do\"\nwithout clearly indicate these Do need to be in that order, should I just check the range of weekday[0], year[0], month[0], day[0] are in the range between 1-4 but not expect it to follow that order?",
+      "range": {
+        "startLine": 70,
+        "startChar": 16,
+        "endLine": 70,
+        "endChar": 23
+      },
+      "revId": "5026f8477a554c000e6688aa5ee0958f89363f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0577c2f9_296861aa",
         "filename": "test/intl/date-format/constructor-order.js",
         "patchSetId": 2
@@ -140,6 +163,46 @@
       "revId": "5026f8477a554c000e6688aa5ee0958f89363f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "297de307_02b5abcf",
+        "filename": "test/intl/date-format/constructor-order.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T19:34:40Z",
+      "side": 1,
+      "message": "same as above, since the spec only say \"For each of the property names \"hour\", \"minute\", \"second\", do\" without clearly said it need to follow that ORDER, should I just do a range check of hour[0], minute[0] second[0] in the range of 5-7?",
+      "revId": "5026f8477a554c000e6688aa5ee0958f89363f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e61dfdc9_ec9f0535",
+        "filename": "test/intl/date-format/constructor-order.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T19:34:40Z",
+      "side": 1,
+      "message": "The spec only said \"For each row of Table 5, except the header row, do\", WITHOUT indicating \"from top to bottom\" or any order, so should I just check weekday[1], ear[0], hour[1], minute[1], second[1], timeZoneName[0] are in the range of 12 - 17 without mandating them have to be in a specific reading order?",
+      "range": {
+        "startLine": 91,
+        "startChar": 24,
+        "endLine": 91,
+        "endChar": 25
+      },
+      "revId": "5026f8477a554c000e6688aa5ee0958f89363f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
