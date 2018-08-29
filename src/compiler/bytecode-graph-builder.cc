@@ -8,6 +8,7 @@
 #include "src/ast/scopes.h"
 #include "src/compiler/access-builder.h"
 #include "src/compiler/compiler-source-position-table.h"
+#include "src/compiler/js-native-context-specialization.h"
 #include "src/compiler/linkage.h"
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/operator-properties.h"
@@ -1779,6 +1780,23 @@ void BytecodeGraphBuilder::BuildCallVarArgs(ConvertReceiverMode receiver_mode) {
 
 void BytecodeGraphBuilder::VisitCallAnyReceiver() {
   BuildCallVarArgs(ConvertReceiverMode::kAny);
+}
+
+void BytecodeGraphBuilder::VisitCallNoFeedback() {
+  PrepareEagerCheckpoint();
+  // CallNoFeedback is emitted only for one-shot code. Normally the compiler
+  // will not have to optimize one-shot code. But when the --always-opt or
+  // --stress-opt flags are set compiler is forced to optimize one-shot code.
+  // Some compiler transforamtion especially inlining has undesired effects
+  // https://bugs.chromium.org/p/v8/issues/detail?id=8106. Emiting SoftDeopt to
+  // prevent compiler from inlining CallNoFeedback in one-shot.
+  Node* effect = environment()->GetEffectDependency();
+  Node* control = environment()->GetControlDependency();
+
+  JSTypeHintLowering::LoweringResult deoptimize =
+      type_hint_lowering().BuildSoftDeopt(effect, control,
+                                          DeoptimizeReason::kDeoptimizeNow);
+  ApplyEarlyReduction(deoptimize);
 }
 
 void BytecodeGraphBuilder::VisitCallProperty() {
