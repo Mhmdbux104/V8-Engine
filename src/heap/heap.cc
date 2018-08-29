@@ -481,7 +481,7 @@ void Heap::PrintShortHeapStatistics() {
                CommittedMemoryOfHeapAndUnmapper() / KB);
   PrintIsolate(isolate_, "External memory reported: %6" PRId64 " KB\n",
                external_memory_ / KB);
-  PrintIsolate(isolate_, "Backing store memory reported: %6" PRId64 " KB\n",
+  PrintIsolate(isolate_, "Backing store memory reported: %6" PRIuS " KB\n",
                backing_store_bytes_ / KB);
   PrintIsolate(isolate_, "External memory global %zu KB\n",
                external_memory_callback_() / KB);
@@ -2304,7 +2304,7 @@ bool Heap::ExternalStringTable::Contains(HeapObject* obj) {
   return false;
 }
 
-void Heap::update_backing_store_bytes(int64_t amount) {
+void Heap::update_backing_store_bytes(size_t amount) {
   backing_store_bytes_ += amount;
 
   if (amount <= 0 || gc_state_ != NOT_IN_GC) return;
@@ -4466,6 +4466,13 @@ size_t Heap::OldGenerationSizeOfObjects() {
     total += space->SizeOfObjects();
   }
   return total + lo_space_->SizeOfObjects();
+}
+
+size_t Heap::GlobalSizeOfObjects() {
+  size_t backing_size = backing_store_bytes_;
+  size_t global_size = OldGenerationSizeOfObjects() + backing_size;
+  CHECK_GE(global_size, backing_size);
+  return global_size;
 }
 
 uint64_t Heap::PromotedExternalMemorySize() {
