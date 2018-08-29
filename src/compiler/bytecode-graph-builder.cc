@@ -1781,6 +1781,23 @@ void BytecodeGraphBuilder::VisitCallAnyReceiver() {
   BuildCallVarArgs(ConvertReceiverMode::kAny);
 }
 
+void BytecodeGraphBuilder::VisitCallNoFeedback() {
+  PrepareEagerCheckpoint();
+  // CallNoFeedback is emitted only for one-shot code. Normally the compiler
+  // will not have to optimize one-shot code. But when the --always-opt or
+  // --stress-opt flags are set compiler is forced to optimize one-shot code.
+  // Some compiler transforamtion especially inlining causes few tests to fail
+  // https://bugs.chromium.org/p/v8/issues/detail?id=8106. Emiting SoftDeopt to
+  // prevent compiler from inlining CallNoFeedback in one-shot.
+  Node* effect = environment()->GetEffectDependency();
+  Node* control = environment()->GetControlDependency();
+
+  JSTypeHintLowering::LoweringResult deoptimize =
+      type_hint_lowering().BuildSoftDeopt(effect, control,
+                                          DeoptimizeReason::kDeoptimizeNow);
+  ApplyEarlyReduction(deoptimize);
+}
+
 void BytecodeGraphBuilder::VisitCallProperty() {
   BuildCallVarArgs(ConvertReceiverMode::kNotNullOrUndefined);
 }
