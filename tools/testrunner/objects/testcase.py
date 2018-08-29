@@ -228,7 +228,7 @@ class TestCase(object):
     return timeout
 
   def get_shell(self):
-    return 'd8'
+    raise NotImplementedError()
 
   def _get_suffix(self):
     return '.js'
@@ -285,3 +285,8 @@ class TestCase(object):
 
   def __str__(self):
     return self.suite.name + '/' + self.name
+
+
+class D8TestCase(TestCase):
+  def get_shell(self):
+    raise "d8"
