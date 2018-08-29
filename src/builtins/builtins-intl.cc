@@ -546,6 +546,32 @@ BUILTIN(DateTimeFormatPrototypeFormatToParts) {
                            FormatDateToParts(isolate, date_format, date_value));
 }
 
+namespace {
+Handle<JSFunction> CreateBoundFunction(Isolate* isolate,
+                                       Handle<JSObject> instance,
+                                       int shared_function_info_context_slot) {
+  Handle<NativeContext> native_context(isolate->context()->native_context(),
+                                       isolate);
+
+  Handle<SharedFunctionInfo> info(SharedFunctionInfo::cast(native_context->get(
+                                      shared_function_info_context_slot)),
+                                  isolate);
+  Handle<Context> context = isolate->factory()->NewBuiltinContext(
+      native_context,
+      static_cast<int>(Intl::BoundFunctionContextSlot::kLength));
+
+  context->set(static_cast<int>(Intl::BoundFunctionContextSlot::kBoundFunction),
+               *instance);
+
+  Handle<Map> map = isolate->strict_function_without_prototype_map();
+
+  Handle<JSFunction> new_bound_format_function =
+      isolate->factory()->NewFunctionFromSharedFunctionInfo(map, info, context);
+  return new_bound_format_function;
+}
+
+}  // namespace
+
 BUILTIN(NumberFormatPrototypeFormatNumber) {
   const char* const method = "get Intl.NumberFormat.prototype.format";
   HandleScope scope(isolate);
@@ -574,25 +600,9 @@ BUILTIN(NumberFormatPrototypeFormatNumber) {
     return *bound_format;
   }
 
-  Handle<NativeContext> native_context(isolate->context()->native_context(),
-                                       isolate);
-
-  Handle<Context> context = isolate->factory()->NewBuiltinContext(
-      native_context, NumberFormat::ContextSlot::kLength);
-
-  // 4. b. Set F.[[NumberFormat]] to nf.
-  context->set(NumberFormat::ContextSlot::kNumberFormat, *number_format_holder);
-
-  Handle<SharedFunctionInfo> info = Handle<SharedFunctionInfo>(
-      native_context->number_format_internal_format_number_shared_fun(),
-      isolate);
-
-  Handle<Map> map = isolate->strict_function_without_prototype_map();
-
-  // 4. a. Let F be a new built-in function object as defined in
-  // Number Format Functions (11.1.4).
-  Handle<JSFunction> new_bound_format_function =
-      isolate->factory()->NewFunctionFromSharedFunctionInfo(map, info, context);
+  Handle<JSFunction> new_bound_format_function = CreateBoundFunction(
+      isolate, number_format_holder,
+      Context::INTL_NUMBER_FORMAT_INTERNAL_FORMAT_NUMBER_SHARED_FUN);
 
   // 4. c. Set nf.[[BoundFormat]] to F.
   number_format_holder->SetEmbedderField(NumberFormat::kBoundFormatIndex,
