@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae4502ec_7e60296b",
+        "filename": "src/parsing/scanner-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-29T13:28:27Z",
+      "side": 1,
+      "message": "Do we need to check this in a loop?",
+      "revId": "0a8ddce8221a0b347b866adf10a5dc6048d25fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d188bb2_a255a78b",
+        "filename": "src/parsing/scanner-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-29T13:28:27Z",
+      "side": 1,
+      "message": "How about\n  if (!...) break;\n  if (!next()....) {\n    ..\n  }\n  Advance();\n?",
+      "revId": "0a8ddce8221a0b347b866adf10a5dc6048d25fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
