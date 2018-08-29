@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "226451a5_32001783",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-08-29T11:28:27Z",
+      "side": 1,
+      "message": "Not sure if this still makes sense in the base class.",
+      "revId": "4f992f76f4cbc251e8305f37ccdc09db9b0a3ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
