@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5e276412_2231e6c4",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "would using Intl::GetStringOption instead good enough?",
+      "parentUuid": "f4da8595_0c6e4672",
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c207ea8f_3d70cd7a",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 10
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "c9276551_bd4bee47",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c207ea8f_3d70cd7a",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 5
+      },
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4a795a9_1031cd08",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 10
@@ -53,6 +95,30 @@
       "writtenOn": "2018-08-28T16:09:30Z",
       "side": 1,
       "message": "This isn\u0027t safe as mentioned above.",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 26
+      },
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9029a1b5_552b0a1e",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "would use Intl::GetStringOption instead good enough?",
+      "parentUuid": "c4a795a9_1031cd08",
       "range": {
         "startLine": 130,
         "startChar": 6,
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "f0843957_330a1077",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a1ae656_4e78ad23",
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11d51927_48edbf95",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 10
@@ -96,6 +180,24 @@
       "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8983566_99568c6b",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11d51927_48edbf95",
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "10dbdf3d_af6e0cea",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f1c6e25_8dfe9e0f",
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70be8c4b_bfb8832e",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 10
@@ -130,6 +250,24 @@
       "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7682d5e_aafe0232",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70be8c4b_bfb8832e",
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -156,6 +294,30 @@
     },
     {
       "key": {
+        "uuid": "7f634321_e1426472",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08b8989c_b192361f",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 18
+      },
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53867788_092abc17",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 10
@@ -167,6 +329,30 @@
       "writtenOn": "2018-08-28T18:19:58Z",
       "side": 1,
       "message": "Do you know why this is the case? Is this an ICU bug? Maybe this is a question for Jungshik or cira, can you check?",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 56
+      },
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4bd4f92_efb6f979",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "That is the case in the timezone DB. \nNot sure about \"au\" but \"of\" and \"es\" is very true. Run the following in your linux\n$ find /usr/share/zoneinfo/|egrep _[a-z]\nyou will see:\n/usr/share/zoneinfo/right/America/Port_of_Spain\n/usr/share/zoneinfo/right/Europe/Isle_of_Man\n/usr/share/zoneinfo/right/Africa/Dar_es_Salaam\n/usr/share/zoneinfo/America/Port_of_Spain\n/usr/share/zoneinfo/posix/America/Port_of_Spain\n/usr/share/zoneinfo/posix/Europe/Isle_of_Man\n/usr/share/zoneinfo/posix/Africa/Dar_es_Salaam\n/usr/share/zoneinfo/Europe/Isle_of_Man\n/usr/share/zoneinfo/Africa/Dar_es_Salaam",
+      "parentUuid": "53867788_092abc17",
       "range": {
         "startLine": 141,
         "startChar": 0,
@@ -196,6 +382,24 @@
     },
     {
       "key": {
+        "uuid": "f9c729b0_97742bc4",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c1a0910_d427980c",
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44b95cc7_eee65842",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 10
@@ -210,6 +414,24 @@
       "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a660e28e_ad12d9da",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "either way is fine I think. (except I have to use size_t pos and \"std::string substr \u003d title_cased.substr(pos, 2);\". no big differences from my point of view.",
+      "parentUuid": "44b95cc7_eee65842",
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -230,6 +452,24 @@
     },
     {
       "key": {
+        "uuid": "f55815f5_c8c6b81a",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "First of all, the intention of this cl is to move the code from js to C++ so we can fix the issue easier later. It was not intend to make it from not following the spec to follow the spec.\nIf we intend to also follow the spec, it will open a big can of worm. \n\nSecond, I like the idea of adding unit test to check the order. But I think it will be cleaner to do it in another cl since from my point of view the spec is rather vague and how to write that unit test itself will need a lot of discussion. To make future reader of this cl understand this cl does not break nor fix the order issue in the spec. I really think such unit test should be put in a different cl to make it clear. Otherwise, future reader may misunderstood this cl break such unit test (If I checked in a failed unit test) while this cl neither fix nor break any pre-existing tests.\n\nHere is what I see from the spec\nhttps://www.ecma-international.org/ecma-402/#datetimeformat-objects\n2. Let options be ? ToDateTimeOptions(options, \"any\", \"date\").\nand https://www.ecma-international.org/ecma-402/#sec-todatetimeoptions\nsay\n\"\n4. If required is \"date\" or \"any\", then\na. For each of the property names \"weekday\", \"year\", \"month\", \"day\", do\n\"\nNow... it is not clear it need to follow the order of weekday then year then month they day, because it only say \"For each of the property names ... do\" w/o clearly specify which one should be done first. I will create a cl for the unit test and let\u0027s discuss those issues there.\nsee https://chromium-review.googlesource.com/c/v8/v8/+/1195071",
+      "parentUuid": "1bf65487_2099078d",
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0cc106a6_5ec2b11f",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 10
@@ -244,6 +484,24 @@
       "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd5cd5c7_bd080a57",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cc106a6_5ec2b11f",
+      "revId": "d86ee5b2fd838d068921358ce22c0d416daaa5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

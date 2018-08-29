@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "76367268_9ba96540",
+        "filename": "src/js/intl.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "64ac6121_fe762693",
+      "range": {
+        "startLine": 876,
+        "startChar": 58,
+        "endLine": 876,
+        "endChar": 66
+      },
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48b8907a_5e1ebf1e",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-27T22:54:55Z",
       "side": 1,
       "message": "Please create a new helper instead of adding this parameter. Because Object::ToString can have side-effects (and can throw), callers that do conversion need to be able to handle throwing, while callers that don\u0027t do conversion don\u0027t need to handle it. So the converting function needs to return a Maybe\u003cbool\u003e.\n\nIt would be nice to add some tests for this conversion stuff, if it\u0027s not already exercised: at least one test that depends on valid string conversion and one that depends on the string conversion throwing. The former would be something like:\n\n{timeZone: {valueOf() { return \"\u003cSomeTZString\u003e\" } } }\n\nwhile the latter would be:\n\n{timeZone: {valueOf() { throw new Error(\"should throw\"); } } }",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 45
+      },
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73619c14_77795f91",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "Should it be {timeZone: {toString() { return \"\u003cSomeTZString\u003e\" } } } instead?",
+      "parentUuid": "48b8907a_5e1ebf1e",
       "range": {
         "startLine": 66,
         "startChar": 26,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "5687402a_5865a309",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "sorry, I am not 100% sure what do you mean \"simplify all this error-handling by changing where we split this code in two\" mean? What \"two\" are you talking about?",
+      "parentUuid": "91df9209_22f7dacc",
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18e25986_69d57010",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 8
@@ -76,6 +142,30 @@
       "writtenOn": "2018-08-27T22:54:55Z",
       "side": 1,
       "message": "Does std::isalpha() not do what you want?",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 11
+      },
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c89e0b28_1c528ac4",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "No because std::isalpha() will return true for alpha outside ASCII range (\u003c0x7f) and locale dependent.",
+      "parentUuid": "18e25986_69d57010",
       "range": {
         "startLine": 109,
         "startChar": 5,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "6ca75341_5425f796",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f72678c3_eef19828",
+      "range": {
+        "startLine": 145,
+        "startChar": 6,
+        "endLine": 145,
+        "endChar": 11
+      },
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f43945f0_086a406b",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 8
@@ -125,6 +239,24 @@
       "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a906d0f5_bc21bdf3",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f43945f0_086a406b",
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "916292f7_f7688d5e",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ed54294_7c3c7698",
+      "range": {
+        "startLine": 158,
+        "startChar": 10,
+        "endLine": 158,
+        "endChar": 12
+      },
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bceb6328_ca34bc4e",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 8
@@ -165,6 +321,24 @@
       "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d9fd0fc_159b7995",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bceb6328_ca34bc4e",
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -185,6 +359,24 @@
     },
     {
       "key": {
+        "uuid": "66aa8092_4457e53e",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d832ddfc_4999427f",
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "226db5f7_eaee3638",
         "filename": "src/objects/js-date-time-format.h",
         "patchSetId": 8
@@ -202,6 +394,24 @@
     },
     {
       "key": {
+        "uuid": "c8bb1b2b_81de2835",
+        "filename": "src/objects/js-date-time-format.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "226db5f7_eaee3638",
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a20fdd5f_b81e2563",
         "filename": "src/objects/js-date-time-format.h",
         "patchSetId": 8
@@ -216,6 +426,24 @@
       "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8f01291_892b2033",
+        "filename": "src/objects/js-date-time-format.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T02:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a20fdd5f_b81e2563",
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
