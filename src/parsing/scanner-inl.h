@@ -154,13 +154,15 @@ V8_INLINE Token::Value Scanner::SkipWhiteSpace() {
 
   while (true) {
     // We won't skip behind the end of input.
-    DCHECK(!unicode_cache_->IsWhiteSpace(kEndOfInput));
+    DCHECK(!unicode_cache_->IsWhiteSpaceOrLineTerminator(kEndOfInput));
 
     // Advance as long as character is a WhiteSpace or LineTerminator.
     // Remember if the latter is the case.
-    if (unibrow::IsLineTerminator(c0_)) {
-      next().after_line_terminator = true;
-    } else if (!unicode_cache_->IsWhiteSpace(c0_)) {
+    if (unicode_cache_->IsWhiteSpaceOrLineTerminator(c0_)) {
+      if (!next().after_line_terminator && unibrow::IsLineTerminator(c0_)) {
+        next().after_line_terminator = true;
+      }
+    } else {
       break;
     }
     Advance();
