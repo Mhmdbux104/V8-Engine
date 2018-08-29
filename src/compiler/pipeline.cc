@@ -1780,14 +1780,23 @@ struct AllocateGeneralRegistersPhase {
   }
 };
 
+#define REP_BIT(rep) (1 << static_cast<int>(rep))
+const int kFloat32Bit = REP_BIT(MachineRepresentation::kFloat32);
+const int kFloat64Bit = REP_BIT(MachineRepresentation::kFloat64);
+const int kSimd128Bit = REP_BIT(MachineRepresentation::kSimd128);
+#undef REP_BIT
+
 template <typename RegAllocator>
 struct AllocateFPRegistersPhase {
   static const char* phase_name() { return "allocate f.p. registers"; }
 
   void Run(PipelineData* data, Zone* temp_zone) {
-    RegAllocator allocator(data->register_allocation_data(), FP_REGISTERS,
-                           temp_zone);
-    allocator.AllocateRegisters();
+    if ((data->sequence()->representation_mask() &
+         (kFloat32Bit | kFloat64Bit | kSimd128Bit)) != 0) {
+      RegAllocator allocator(data->register_allocation_data(), FP_REGISTERS,
+                             temp_zone);
+      allocator.AllocateRegisters();
+    }
   }
 };
 
