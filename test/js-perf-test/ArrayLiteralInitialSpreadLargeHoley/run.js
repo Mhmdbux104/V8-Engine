@@ -5,7 +5,7 @@
 // Comparing different copy schemes against spread initial literals.
 // Benchmarks for large holey arrays.
 
-const largeHoleyArray = new Array(100000);
+const largeHoleyArray = new Array(1e5);
 
 for (var i = 0; i < 100; i++) {
   largeHoleyArray[i] = i;
@@ -113,17 +113,6 @@ function ForOfPushLargeHoley() {
 }
 
 // ----------------------------------------------------------------------------
-// Benchmark: MapId
-// ----------------------------------------------------------------------------
-
-function MapIdLargeHoley() {
-  var newArr = largeHoleyArray.map(x => x);
-  // basic sanity check
-  if (newArr.length != largeHoleyArray.length) throw 666;
-  return newArr;
-}
-
-// ----------------------------------------------------------------------------
 // Setup and Run
 // ----------------------------------------------------------------------------
 
@@ -140,9 +129,9 @@ function PrintError(name, error) {
   success = false;
 }
 
-// Run the benchmark (20 x 100) iterations instead of 1 second.
+// Run the benchmark (10 x 100) iterations instead of 1 second.
 function CreateBenchmark(name, f) {
-  new BenchmarkSuite(name, [1000], [ new Benchmark(name, false, false, 20, f) ]);
+  new BenchmarkSuite(name, [1000], [ new Benchmark(name, false, false, 10, f) ]);
 }
 
 CreateBenchmark('Spread', SpreadLargeHoley);
@@ -153,8 +142,6 @@ CreateBenchmark('Slice0', Slice0LargeHoley);
 CreateBenchmark('ConcatReceive', ConcatReceiveLargeHoley);
 CreateBenchmark('ConcatArg', ConcatArgLargeHoley);
 CreateBenchmark('ForOfPush', ForOfPushLargeHoley);
-CreateBenchmark('MapId', MapIdLargeHoley);
-
 
 BenchmarkSuite.config.doWarmup = true;
 BenchmarkSuite.config.doDeterministic = true;
