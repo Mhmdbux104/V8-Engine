@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9d2a40d3_0777f881",
+        "filename": "test/intl/date-format/constructor-order.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-29T19:07:28Z",
+      "side": 1,
+      "message": "Here is why I think it should be 2\nIn ecma-402/#datetimeformat-objects\n2. Let options be ? ToDateTimeOptions(options, \"any\", \"date\").\nthen in ecma-402/#sec-todatetimeoptions\n\"4. If required is \"date\" or \"any\", then\na. For each of the property names \"weekday\", \"year\", \"month\", \"day\", do\nb. Let prop be the property name.\nc. Let value be ? Get(options, prop).\n\"\nSo the year got get once\nthen.... in ecma-402/#datetimeformat-objects\n\"22. For each row of Table 5, except the header row, do\na. Let prop be the name given in the Property column of the row.\nb. Let value be ? GetOption(options, prop, \"string\", « the strings given in the Values column of the row », undefined).\"\nand here the year got get the second time.\"\n\ndid I miss something here?",
+      "parentUuid": "0577c2f9_296861aa",
+      "revId": "5026f8477a554c000e6688aa5ee0958f89363f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35855f1c_7a305354",
         "filename": "test/intl/date-format/constructor-order.js",
         "patchSetId": 2
