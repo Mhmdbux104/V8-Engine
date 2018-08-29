@@ -277,6 +277,31 @@ TEST(IsShiftOp) {
   }
 }
 
+bool TokenIsTrivialExpressionToken(Token::Value tok) {
+  switch (tok) {
+    case Token::SMI:
+    case Token::NUMBER:
+    case Token::BIGINT:
+    case Token::NULL_LITERAL:
+    case Token::TRUE_LITERAL:
+    case Token::FALSE_LITERAL:
+    case Token::STRING:
+    case Token::IDENTIFIER:
+    case Token::THIS:
+      return true;
+    default:
+      return false;
+  }
+}
+
+TEST(IsTrivialExpressionToken) {
+#define T(name, string, precedence)                    \
+  CHECK_EQ(TokenIsTrivialExpressionToken(Token::name), \
+           Token::IsTrivialExpressionToken(Token::name));
+  TOKEN_LIST(T, T, T)
+#undef T
+}
+
 TEST(ScanKeywords) {
   struct KeywordToken {
     const char* keyword;
