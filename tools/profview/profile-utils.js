@@ -93,9 +93,10 @@ function codeEquals(code1, code2, allowDifferentKinds = false) {
 
 function createNodeFromStackEntry(code, codeId, vmState) {
   let name = code ? code.name : "UNKNOWN";
-
-  return { name, codeId, type : resolveCodeKindAndVmState(code, vmState),
-           children : [], ownTicks : 0, ticks : 0 };
+  let node = createEmptyNode(name);
+  node.codeId = codeId;
+  node.type = resolveCodeKindAndVmState(code, vmState);
+  return node;
 }
 
 function childIdFromCode(codeId, code) {
@@ -147,30 +148,40 @@ function findNextFrame(file, stack, stackPos, step, filter) {
   return -1;
 }
 
+function addCodeOffset(node, codeOffset) {
+  if (!node.codeOffsets) {
+    node.codeOffsets = {};
+  }
+  node.codeOffsets[codeOffset] = (node.codeOffsets[codeOffset] || 0) + 1;
+}
+
 function addOrUpdateChildNode(parent, file, stackIndex, stackPos, ascending) {
-  let stack = file.ticks[stackIndex].s;
-  let vmState = file.ticks[stackIndex].vm;
-  let codeId = stack[stackPos];
-  let code = codeId >= 0 ? file.code[codeId] : undefined;
   if (stackPos === -1) {
     // We reached the end without finding the next step.
     // If we are doing top-down call tree, update own ticks.
     if (!ascending) {
       parent.ownTicks++;
     }
-  } else {
-    console.assert(stackPos >= 0 && stackPos < stack.length);
-    // We found a child node.
-    let childId = childIdFromCode(codeId, code);
-    let child = parent.children[childId];
-    if (!child) {
-      child = createNodeFromStackEntry(code, codeId, vmState);
-      child.delayedExpansion = { frameList : [], ascending };
-      parent.children[childId] = child;
-    }
-    child.ticks++;
-    addFrameToFrameList(child.delayedExpansion.frameList, stackIndex, stackPos);
+    return;
   }
+
+  let stack = file.ticks[stackIndex].s;
+  console.assert(stackPos >= 0 && stackPos + 1 < stack.length);
+  let codeId = stack[stackPos];
+  let codeOffset = stack[stackPos + 1];
+  let code = codeId >= 0 ? file.code[codeId] : undefined;
+  // We found a child node.
+  let childId = childIdFromCode(codeId, code);
+  let child = parent.children[childId];
+  if (!child) {
+    let vmState = file.ticks[stackIndex].vm;
+    child = createNodeFromStackEntry(code, codeId, vmState);
+    child.delayedExpansion = { frameList : [], ascending };
+    parent.children[childId] = child;
+  }
+  child.ticks++;
+  addCodeOffset(child, codeOffset);
+  addFrameToFrameList(child.delayedExpansion.frameList, stackIndex, stackPos);
 }
 
 // This expands a tree node (direct children only).
@@ -199,6 +210,7 @@ function createEmptyNode(name) {
   return {
       name : name,
       codeId: -1,
+      codeOffsets: null,
       type : "CAT",
       children : [],
       ownTicks : 0,
@@ -314,17 +326,10 @@ class FunctionListTree {
       this.tree = root;
       this.categories = categories;
     } else {
-      this.tree = {
-        name : "root",
-        codeId: -1,
-        children : [],
-        ownTicks : 0,
-        ticks : 0
-      };
+      this.tree = createEmptyNode("root");
       this.categories = null;
     }
 
-    this.codeVisited = [];
     this.filter = filter;
   }
 
@@ -337,9 +342,10 @@ class FunctionListTree {
     let tree = null;
     for (let i = stack.length - 2; i >= 0; i -= 2) {
       let codeId = stack[i];
-      if (codeId < 0 || this.codeVisited[codeId]) continue;
+      if (codeId < 0) continue;
+      let codeOffset = stack[i + 1];
 
-      let code = codeId >= 0 ? file.code[codeId] : undefined;
+      let code = file.code[codeId];
       if (this.filter) {
         let type = code ? code.type : undefined;
         let kind = code ? code.kind : undefined;
@@ -370,18 +376,13 @@ class FunctionListTree {
       child.children[1].ticks++;
       addFrameToFrameList(
           child.children[1].delayedExpansion.frameList, tickIndex, i);
-      this.codeVisited[codeId] = true;
+      addCodeOffset(child, codeOffset);
     }
     if (child) {
       child.ownTicks++;
       console.assert(tree !== null);
       tree.ticks++;
       console.assert(tree.type === "CAT");
-    }
-
-    for (let i = 0; i < stack.length; i += 2) {
-      let codeId = stack[i];
-      if (codeId >= 0) this.codeVisited[codeId] = false;
     }
   }
 }
@@ -600,4 +601,16 @@ function computeOptimizationStats(file,
     lazyDeoptimizations,
     softDeoptimizations,
   };
+}
+
+function normalizeLeadingWhitespace(lines) {
+  let regex = /^\s*/;
+  let minimumLeadingWhitespaceChars = Infinity;
+  for (let line of lines) {
+    minimumLeadingWhitespaceChars =
+        Math.min(minimumLeadingWhitespaceChars, regex.exec(line)[0].length);
+  }
+  for (let i = 0; i < lines.length; i++) {
+    lines[i] = lines[i].substring(minimumLeadingWhitespaceChars);
+  }
 }
