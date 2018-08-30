@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "056c0e8e_bc1be25d",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-30T09:55:53Z",
+      "side": 1,
+      "message": "I\u0027ve removed this section since it\u0027s redundant.\n\nI\u0027ll look into adding the accessor if I need it later.",
+      "parentUuid": "6eefde17_9ec01f7d",
+      "revId": "ed0e5018a8efa8a26b550e1717561f084dd3aef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a25b12d_908d26c3",
         "filename": "src/builtins/setup-builtins-internal.cc",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "ed0e5018a8efa8a26b550e1717561f084dd3aef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfb57cdd_9fe77775",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-30T09:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a25b12d_908d26c3",
+      "revId": "ed0e5018a8efa8a26b550e1717561f084dd3aef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2176c768_4a57abdb",
+        "filename": "src/setup-isolate-full.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-30T09:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d518ad3c_1f19d418",
+      "revId": "ed0e5018a8efa8a26b550e1717561f084dd3aef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5321e5e_ae186357",
         "filename": "src/snapshot/builtin-deserializer.cc",
         "patchSetId": 5
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "21744ad3_432e0ed9",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-30T09:55:53Z",
+      "side": 1,
+      "message": "I have invoked macro magic to make this happen (while avoiding creating a dummy value)",
+      "parentUuid": "d5321e5e_ae186357",
+      "revId": "ed0e5018a8efa8a26b550e1717561f084dd3aef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebf665ad_d555410e",
         "filename": "src/snapshot/builtin-deserializer.h",
         "patchSetId": 5
@@ -84,6 +156,24 @@
       "revId": "ed0e5018a8efa8a26b550e1717561f084dd3aef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca06c8e6_af6f1c44",
+        "filename": "src/snapshot/builtin-deserializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-30T09:55:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ebf665ad_d555410e",
+      "revId": "ed0e5018a8efa8a26b550e1717561f084dd3aef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
