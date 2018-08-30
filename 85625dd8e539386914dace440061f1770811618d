@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03836e67_f4098920",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-30T10:53:11Z",
+      "side": 1,
+      "message": "Perhaps this would fit better into runtime-debug.cc",
+      "revId": "85625dd8e539386914dace440061f1770811618d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91fe6634_fc9550fa",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-30T10:53:11Z",
+      "side": 1,
+      "message": "Nit: DCHECK(isolate-\u003ehas_pending_exception());",
+      "revId": "85625dd8e539386914dace440061f1770811618d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
