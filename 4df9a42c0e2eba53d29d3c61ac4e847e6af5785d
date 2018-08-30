@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "41b5e3ab_37d169db",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-30T15:59:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4c2119a7_2ca06cc6",
+      "revId": "4df9a42c0e2eba53d29d3c61ac4e847e6af5785d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82db6b5c_ca149330",
         "filename": "src/ia32/code-stubs-ia32.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "4df9a42c0e2eba53d29d3c61ac4e847e6af5785d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "607e84dd_e55021d2",
+        "filename": "src/ia32/code-stubs-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-08-30T15:59:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "82db6b5c_ca149330",
+      "revId": "4df9a42c0e2eba53d29d3c61ac4e847e6af5785d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
