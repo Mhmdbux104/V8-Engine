@@ -534,8 +534,7 @@ struct ControlBase {
   bool is_if_else() const { return kind == kControlIfElse; }
   bool is_block() const { return kind == kControlBlock; }
   bool is_loop() const { return kind == kControlLoop; }
-  bool is_try() const { return is_incomplete_try() || is_try_catch(); }
-  bool is_incomplete_try() const { return kind == kControlTry; }
+  bool is_try() const { return kind == kControlTry; }
   bool is_try_catch() const { return kind == kControlTryCatch; }
 
   inline Merge<Value>* br_merge() {
@@ -610,7 +609,10 @@ struct ControlWithNamedConstructors : public ControlBase<Value> {
   F(Block, Control* block)                                                    \
   F(Loop, Control* block)                                                     \
   F(Try, Control* block)                                                      \
+  F(Catch, Control* block, Value* exception)                                  \
   F(If, const Value& cond, Control* if_block)                                 \
+  F(IfException, const Value& exception, Control* if_block,                   \
+    const ExceptionIndexImmediate<validate>& imm, Vector<Value> values)       \
   F(FallThruTo, Control* c)                                                   \
   F(PopControl, Control* block)                                               \
   F(EndControl, Control* block)                                               \
@@ -658,8 +660,6 @@ struct ControlWithNamedConstructors : public ControlBase<Value> {
     const Value& input0, const Value& input1, Value* result)                  \
   F(Throw, const ExceptionIndexImmediate<validate>&, Control* block,          \
     const Vector<Value>& args)                                                \
-  F(CatchException, const ExceptionIndexImmediate<validate>& imm,             \
-    Control* block, Vector<Value> caught_values)                              \
   F(AtomicOp, WasmOpcode opcode, Vector<Value> args,                          \
     const MemoryAccessImmediate<validate>& imm, Value* result)
 
@@ -1025,17 +1025,23 @@ class WasmDecoder : public Decoder {
       }
 
       case kExprTry:
-      case kExprIf:  // fall through
+      case kExprIf:
       case kExprLoop:
       case kExprBlock: {
         BlockTypeImmediate<validate> imm(kAllWasmFeatures, decoder, pc);
         return 1 + imm.length;
       }
 
-      case kExprThrow:
-      case kExprCatch: {
+      case kExprThrow: {
         ExceptionIndexImmediate<validate> imm(decoder, pc);
         return 1 + imm.length;
+      }
+
+      case kExprIfExcept: {
+        ExceptionIndexImmediate<validate> imm1(decoder, pc);
+        BlockTypeImmediate<validate> imm2(kAllWasmFeatures, decoder,
+                                          pc + imm1.length);
+        return 1 + imm1.length + imm2.length;
       }
 
       case kExprSetLocal:
@@ -1495,45 +1501,46 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             break;
           }
           case kExprCatch: {
-            // TODO(kschimpf): Fix to use type signature of exception.
             CHECK_PROTOTYPE_OPCODE(eh);
-            ExceptionIndexImmediate<Decoder::kValidate> imm(this, this->pc_);
-            len = 1 + imm.length;
-
-            if (!this->Validate(this->pc_, imm)) break;
-
             if (!VALIDATE(!control_.empty())) {
               this->error("catch does not match any try");
               break;
             }
-
             Control* c = &control_.back();
             if (!VALIDATE(c->is_try())) {
               this->error("catch does not match any try");
               break;
             }
-
-            if (!VALIDATE(c->is_incomplete_try())) {
-              OPCODE_ERROR(opcode, "multiple catch blocks not implemented");
-              break;
-            }
-            c->kind = kControlTryCatch;
             FallThruTo(c);
+            c->kind = kControlTryCatch;
             stack_.resize(c->stack_depth);
-            const WasmExceptionSig* sig = imm.exception->sig;
-            for (size_t i = 0, e = sig->parameter_count(); i < e; ++i) {
-              Push(sig->GetParam(i));
-            }
-            Vector<Value> values(stack_.data() + c->stack_depth,
-                                 sig->parameter_count());
-            CALL_INTERFACE_IF_PARENT_REACHABLE(CatchException, imm, c, values);
+            auto* except = Push(kWasmExceptRef);
+            CALL_INTERFACE_IF_PARENT_REACHABLE(Catch, c, except);
             c->reachability = control_at(1)->innerReachability();
             break;
           }
-          case kExprCatchAll: {
-            // TODO(kschimpf): Implement.
+          case kExprIfExcept: {
+            // TODO(kschimpf): Fix to use type signature of exception.
             CHECK_PROTOTYPE_OPCODE(eh);
-            OPCODE_ERROR(opcode, "not implemented yet");
+            ExceptionIndexImmediate<Decoder::kValidate> imm1(this, this->pc_);
+            if (!this->Validate(this->pc_, imm1)) break;
+            BlockTypeImmediate<validate> imm2(this->enabled_, this,
+                                              this->pc_ + imm1.length);
+            if (!this->Validate(imm2)) break;
+            auto except = Pop(0, kWasmExceptRef);
+            PopArgs(imm2.sig);
+            auto* if_block = PushIf();
+            SetBlockType(if_block, imm2);
+            size_t initial_stack_size = stack_.size();
+            const WasmExceptionSig* sig = imm1.exception->sig;
+            for (size_t i = 0, e = sig->parameter_count(); i < e; ++i) {
+              Push(sig->GetParam(i));
+            }
+            Vector<Value> values(stack_.data() + initial_stack_size,
+                                 sig->parameter_count());
+            CALL_INTERFACE_IF_REACHABLE(IfException, except, if_block, imm1,
+                                        values);
+            len = 1 + imm1.length + imm2.length;
             break;
           }
           case kExprLoop: {
@@ -1587,7 +1594,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
               return;
             }
             Control* c = &control_.back();
-            if (!VALIDATE(!c->is_incomplete_try())) {
+            if (!VALIDATE(!c->is_try())) {
               this->error(this->pc_, "missing catch in try");
               break;
             }
@@ -2110,7 +2117,6 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     return PushControl(Control::If(this->pc_, stack_size()));
   }
   Control* PushTry() {
-    // current_catch_ = static_cast<int32_t>(control_.size() - 1);
     return PushControl(Control::Try(this->pc_, stack_size()));
   }
 

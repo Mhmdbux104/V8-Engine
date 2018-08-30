@@ -166,7 +166,7 @@ class WasmGraphBuildingInterface {
   void Try(FullDecoder* decoder, Control* block) {
     SsaEnv* outer_env = ssa_env_;
     SsaEnv* catch_env = Split(decoder, outer_env);
-    // Mark catch environment as unreachable, since only accessable
+    // Mark catch environment as unreachable, since only accessible
     // through catch unwinding (i.e. landing pads).
     catch_env->state = SsaEnv::kUnreachable;
     SsaEnv* try_env = Steal(decoder->zone(), outer_env);
@@ -176,6 +176,13 @@ class WasmGraphBuildingInterface {
     block->try_info = try_info;
     block->previous_catch = current_catch_;
     current_catch_ = static_cast<int32_t>(decoder->control_depth() - 1);
+  }
+
+  void Catch(FullDecoder* decoder, Control* block, Value* exception) {
+    DCHECK(block->is_try_catch());
+    current_catch_ = block->previous_catch;
+    SetEnv(block->try_info->catch_env);
+    exception->node = block->try_info->exception;
   }
 
   void If(FullDecoder* decoder, const Value& cond, Control* if_block) {
@@ -190,6 +197,36 @@ class WasmGraphBuildingInterface {
     if_block->end_env = end_env;
     if_block->false_env = false_env;
     SetEnv(true_env);
+  }
+
+  void IfException(FullDecoder* decoder, const Value& exception,
+                   Control* if_block,
+                   const ExceptionIndexImmediate<validate>& imm,
+                   Vector<Value> values) {
+    // Get the exception and see if it is the wanted exception.
+    TFNode* caught_tag = BUILD(GetExceptionRuntimeId, exception.node);
+    TFNode* exception_tag = BUILD(ConvertExceptionTagToRuntimeId, imm.index);
+    TFNode* compare_tag = BUILD(Binop, kExprI32Eq, caught_tag, exception_tag);
+
+    TFNode* if_true = nullptr;
+    TFNode* if_false = nullptr;
+    BUILD(BranchNoHint, compare_tag, &if_true, &if_false);
+    SsaEnv* end_env = ssa_env_;
+    SsaEnv* false_env = Split(decoder, ssa_env_);
+    false_env->control = if_false;
+    SsaEnv* true_env = Steal(decoder->zone(), ssa_env_);
+    true_env->control = if_true;
+    if_block->end_env = end_env;
+    if_block->false_env = false_env;
+    SetEnv(true_env);
+
+    // TODO(kschimpf): Can't use BUILD() here, GetExceptionValues() returns
+    // TFNode** rather than TFNode*. Fix to add landing pads.
+    TFNode** caught_values =
+        builder_->GetExceptionValues(exception.node, imm.exception);
+    for (size_t i = 0, e = values.size(); i < e; ++i) {
+      values[i].node = caught_values[i];
+    }
   }
 
   void FallThruTo(FullDecoder* decoder, Control* c) {
@@ -405,13 +442,6 @@ class WasmGraphBuildingInterface {
     result->node = BUILD(Simd8x16ShuffleOp, imm.shuffle, input_nodes);
   }
 
-  TFNode* GetExceptionTag(FullDecoder* decoder,
-                          const ExceptionIndexImmediate<validate>& imm) {
-    // TODO(kschimpf): Need to get runtime exception tag values. This
-    // code only handles non-imported/exported exceptions.
-    return BUILD(Int32Constant, imm.index);
-  }
-
   void Throw(FullDecoder* decoder, const ExceptionIndexImmediate<validate>& imm,
              Control* block, const Vector<Value>& value_args) {
     int count = value_args.length();
@@ -422,67 +452,6 @@ class WasmGraphBuildingInterface {
     BUILD(Throw, imm.index, imm.exception, vec2vec(args));
     Unreachable(decoder);
     EndControl(decoder, block);
-  }
-
-  void CatchException(FullDecoder* decoder,
-                      const ExceptionIndexImmediate<validate>& imm,
-                      Control* block, Vector<Value> values) {
-    DCHECK(block->is_try_catch());
-    TFNode* exception = block->try_info->exception;
-    current_catch_ = block->previous_catch;
-    SsaEnv* catch_env = block->try_info->catch_env;
-    SetEnv(catch_env);
-
-    TFNode* compare_i32 = nullptr;
-    if (exception == nullptr) {
-      // Catch not applicable, no possible throws in the try
-      // block. Create dummy code so that body of catch still
-      // compiles. Note: This only happens because the current
-      // implementation only builds a landing pad if some node in the
-      // try block can (possibly) throw.
-      //
-      // TODO(kschimpf): Always generate a landing pad for a try block.
-      compare_i32 = BUILD(Int32Constant, 0);
-    } else {
-      // Get the exception and see if wanted exception.
-      TFNode* caught_tag = BUILD(GetExceptionRuntimeId, exception);
-      TFNode* exception_tag = BUILD(ConvertExceptionTagToRuntimeId, imm.index);
-      compare_i32 = BUILD(Binop, kExprI32Eq, caught_tag, exception_tag);
-    }
-
-    TFNode* if_catch = nullptr;
-    TFNode* if_no_catch = nullptr;
-    BUILD(BranchNoHint, compare_i32, &if_catch, &if_no_catch);
-
-    SsaEnv* if_no_catch_env = Split(decoder, ssa_env_);
-    if_no_catch_env->control = if_no_catch;
-    SsaEnv* if_catch_env = Steal(decoder->zone(), ssa_env_);
-    if_catch_env->control = if_catch;
-
-    // TODO(kschimpf): Generalize to allow more catches. Will force
-    // moving no_catch code to END opcode.
-    SetEnv(if_no_catch_env);
-    BUILD(Rethrow, exception);
-    Unreachable(decoder);
-    EndControl(decoder, block);
-
-    SetEnv(if_catch_env);
-
-    if (exception == nullptr) {
-      // No caught value, make up filler nodes so that catch block still
-      // compiles.
-      for (Value& value : values) {
-        value.node = DefaultValue(value.type);
-      }
-    } else {
-      // TODO(kschimpf): Can't use BUILD() here, GetExceptionValues() returns
-      // TFNode** rather than TFNode*. Fix to add landing pads.
-      TFNode** caught_values =
-          builder_->GetExceptionValues(exception, imm.exception);
-      for (size_t i = 0, e = values.size(); i < e; ++i) {
-        values[i].node = caught_values[i];
-      }
-    }
   }
 
   void AtomicOp(FullDecoder* decoder, WasmOpcode opcode, Vector<Value> args,

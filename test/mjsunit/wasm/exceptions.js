@@ -54,7 +54,8 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
             kExprThrow, except,
           kExprEnd,
           kExprI32Const, 42,
-        kExprCatch, except,
+        kExprCatch,
+          kExprDrop,
           kExprI32Const, 23,
         kExprEnd
       ]).exportFunc();
@@ -73,34 +74,43 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
   builder.addFunction("catch_different_exceptions", kSig_i_i)
       .addBody([
         kExprTry, kWasmI32,
-          kExprTry, kWasmI32,
+          kExprGetLocal, 0,
+          kExprI32Eqz,
+          kExprIf, kWasmStmt,
+            kExprThrow, except1,
+          kExprElse,
             kExprGetLocal, 0,
-            kExprI32Eqz,
+            kExprI32Const, 1,
+            kExprI32Eq,
             kExprIf, kWasmStmt,
-              kExprThrow, except1,
+              kExprThrow, except2,
             kExprElse,
-              kExprGetLocal, 0,
-              kExprI32Const, 1,
-              kExprI32Eq,
-              kExprIf, kWasmStmt,
-                kExprThrow, except2,
-              kExprElse,
-                kExprThrow, except3,
-              kExprEnd,
+              kExprThrow, except3,
             kExprEnd,
-            kExprI32Const, 2,
-          kExprCatch, except1,
-            kExprI32Const, 3,
           kExprEnd,
-        kExprCatch, except2,
-          kExprI32Const, 4,
-        kExprEnd
-      ]).exportFunc();
+          kExprI32Const, 2,
+        kExprCatch,
+          kExprTeeLocal, 1,
+          kExprIfExcept, except1, kWasmI32,
+            kExprI32Const, 3,
+          kExprElse,
+            kExprGetLocal, 1,
+            kExprIfExcept, except2, kWasmI32,
+              kExprI32Const, 4,
+            kExprElse,
+              // TODO(mstarzinger): Change this to a re-throw once available.
+              kExprI32Const, 5,
+            kExprEnd,
+          kExprEnd,
+        kExprEnd,
+      ]).addLocals({except_count: 1}).exportFunc();
   let instance = builder.instantiate();
 
   assertEquals(3, instance.exports.catch_different_exceptions(0));
   assertEquals(4, instance.exports.catch_different_exceptions(1));
-  assertWasmThrows(except3, [], () => instance.exports.catch_different_exceptions(2));
+  assertEquals(5, instance.exports.catch_different_exceptions(2));
+  // TODO(mstarzinger): Change this to a re-throw once available.
+  // assertWasmThrows(except3, [], () => instance.exports.catch_different_exceptions(2));
 })();
 
 // Test throwing an exception with multiple values.
@@ -128,8 +138,11 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
           kExprGetLocal, 0,
           kExprThrow, except,
           kExprI32Const, 2,
-        kExprCatch, except,
-          kExprReturn,
+        kExprCatch,
+          kExprIfExcept, except, kWasmI32,
+          kExprElse,
+            kExprUnreachable,
+          kExprEnd,
         kExprEnd,
       ]).exportFunc();
   let instance = builder.instantiate();
@@ -164,8 +177,11 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
           kExprGetLocal, 0,
           kExprThrow, except,
           kExprF32Const, 0, 0, 0, 0,
-        kExprCatch, except,
-          kExprReturn,
+        kExprCatch,
+          kExprIfExcept, except, kWasmF32,
+          kExprElse,
+            kExprUnreachable,
+          kExprEnd,
         kExprEnd,
       ]).exportFunc();
   let instance = builder.instantiate();
@@ -202,16 +218,18 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
           kExprGetLocal, 1,
           kExprThrow, except,
           kExprI32Const, 2,
-        kExprCatch, except,
-          kExprGetLocal, 1,
-          kExprI64Eq,
-          kExprIf, kWasmI32,
-            kExprI32Const, 1,
+        kExprCatch,
+          kExprIfExcept, except, kWasmI32,
+            kExprGetLocal, 1,
+            kExprI64Eq,
+            kExprIf, kWasmI32,
+              kExprI32Const, 1,
+            kExprElse,
+              kExprI32Const, 0,
+            kExprEnd,
           kExprElse,
-            kExprI32Const, 0,
+            kExprUnreachable,
           kExprEnd,
-          // TODO(kschimpf): Why is this return necessary?
-          kExprReturn,
         kExprEnd,
       ]).addLocals({i64_count: 1}).exportFunc();
   let instance = builder.instantiate();
@@ -252,8 +270,11 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
           kExprGetLocal, 0,
           kExprThrow, except,
           kExprF64Const, 0, 0, 0, 0, 0, 0, 0, 0,
-        kExprCatch, except,
-          kExprReturn,
+        kExprCatch,
+          kExprIfExcept, except, kWasmF64,
+          kExprElse,
+            kExprUnreachable,
+          kExprEnd,
         kExprEnd,
       ]).exportFunc();
   let instance = builder.instantiate();
@@ -365,8 +386,12 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
           kExprUnreachable,
         kExprEnd,
         kExprI32Const, 63,
-      kExprCatch, except,
-      kExprEnd
+      kExprCatch,
+        kExprIfExcept, except, kWasmI32,
+        kExprElse,
+          kExprUnreachable,
+        kExprEnd,
+      kExprEnd,
     ])
     .exportFunc();
 
@@ -376,7 +401,11 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
           kExprGetLocal, 0,
           kExprThrow, except,
           kExprUnreachable,
-        kExprCatch, except,
+        kExprCatch,
+          kExprIfExcept, except, kWasmI32,
+          kExprElse,
+            kExprUnreachable,
+          kExprEnd,
         kExprEnd,
     ])
     .exportFunc();
@@ -427,10 +456,12 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
                 kExprUnreachable,
               kExprEnd,
               kExprI32Const, 2,
-            kExprCatch, except,
-              kExprI32Const, 4,
-              kExprI32Ior,
-              kExprThrow, except,
+            kExprCatch,
+              kExprIfExcept, except, kWasmStmt,
+                kExprI32Const, 4,
+                kExprI32Ior,
+                kExprThrow, except,
+              kExprEnd,
               kExprUnreachable,
             kExprEnd,
             kExprTeeLocal, 1,
@@ -446,10 +477,12 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
             kExprEnd,
             kExprI32Const, 16,
             kExprI32Ior,
-          kExprCatch, except,
-            kExprI32Const, 32,
-            kExprI32Ior,
-            kExprThrow, except,
+          kExprCatch,
+            kExprIfExcept, except, kWasmStmt,
+              kExprI32Const, 32,
+              kExprI32Ior,
+              kExprThrow, except,
+            kExprEnd,
             kExprUnreachable,
           kExprEnd,
           kExprTeeLocal, 1,
@@ -465,9 +498,13 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
           kExprEnd,
           kExprI32Const, /*128=*/ 128, 1,
           kExprI32Ior,
-        kExprCatch, except,
-          kExprI32Const, /*256=*/ 128, 2,
-          kExprI32Ior,
+        kExprCatch,
+          kExprIfExcept, except, kWasmI32,
+            kExprI32Const, /*256=*/ 128, 2,
+            kExprI32Ior,
+          kExprElse,
+            kExprUnreachable,
+          kExprEnd,
         kExprEnd,
     ])
     .addLocals({i32_count: 1})
@@ -481,7 +518,11 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
           kExprGetLocal, 0,
           kExprCallFunction, kWasmThrowFunction,
           kExprUnreachable,
-        kExprCatch, except,
+        kExprCatch,
+          kExprIfExcept, except, kWasmI32,
+          kExprElse,
+            kExprUnreachable,
+          kExprEnd,
         kExprEnd,
       ])
       .exportFunc()
@@ -516,8 +557,12 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
         kExprI32Const, 0,
         kExprCallFunction, kFromIndirectCalleeHelper,
         kExprUnreachable,
-      kExprCatch, except,
-      kExprEnd
+      kExprCatch,
+        kExprIfExcept, except, kWasmI32,
+        kExprElse,
+          kExprUnreachable,
+        kExprEnd,
+      kExprEnd,
     ])
     .exportFunc();
 
