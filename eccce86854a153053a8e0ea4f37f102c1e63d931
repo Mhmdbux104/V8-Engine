@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "644a33c4_372176ec",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-08-30T17:16:38Z",
+      "side": 1,
+      "message": "!sourceMappingURL().empty()",
+      "revId": "eccce86854a153053a8e0ea4f37f102c1e63d931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2a158f8_d560ba4e",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-08-30T17:16:38Z",
+      "side": 1,
+      "message": "if (script-\u003eIsWasm() \u0026\u0026 script-\u003esourceMappingURL().empty())",
+      "range": {
+        "startLine": 579,
+        "startChar": 6,
+        "endLine": 579,
+        "endChar": 22
+      },
+      "revId": "eccce86854a153053a8e0ea4f37f102c1e63d931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "692c0f7b_16ecd334",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-08-30T17:16:38Z",
+      "side": 1,
+      "message": "Can we use regular way to distinguish script with sourceMappingURL and without by checking is script-\u003esourceMappingURL() empty or not?",
+      "range": {
+        "startLine": 580,
+        "startChar": 16,
+        "endLine": 580,
+        "endChar": 35
+      },
+      "revId": "eccce86854a153053a8e0ea4f37f102c1e63d931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0d079af_6a707d88",
         "filename": "src/objects/script.h",
         "patchSetId": 4
