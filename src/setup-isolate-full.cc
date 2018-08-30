@@ -21,14 +21,15 @@ void SetupIsolateDelegate::SetupBuiltins(Isolate* isolate) {
   }
 }
 
+#ifndef V8_EMBEDDED_BYTECODE_HANDLERS
 void SetupIsolateDelegate::SetupInterpreter(
     interpreter::Interpreter* interpreter) {
   if (create_heap_objects_) {
     interpreter::SetupInterpreter::InstallBytecodeHandlers(interpreter);
-  } else {
-    CHECK(interpreter->IsDispatchTableInitialized());
   }
+  CHECK(interpreter->IsDispatchTableInitialized());
 }
+#endif  // V8_EMBEDDED_BYTECODE_HANDLERS
 
 bool SetupIsolateDelegate::SetupHeap(Heap* heap) {
   if (create_heap_objects_) {

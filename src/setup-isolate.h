@@ -38,7 +38,9 @@ class SetupIsolateDelegate {
 
   virtual void SetupBuiltins(Isolate* isolate);
 
+#ifndef V8_EMBEDDED_BYTECODE_HANDLERS
   virtual void SetupInterpreter(interpreter::Interpreter* interpreter);
+#endif  // V8_EMBEDDED_BYTECODE_HANDLERS
 
   virtual bool SetupHeap(Heap* heap);
 

@@ -69,6 +69,12 @@ class Interpreter {
 
   V8_EXPORT_PRIVATE Local<v8::Object> GetDispatchCountersObject();
 
+  void ForEachBytecode(const std::function<void(Bytecode, OperandScale)>& f);
+
+#ifdef V8_EMBEDDED_BYTECODE_HANDLERS
+  void InitializeDispatchTable();
+#endif
+
   bool IsDispatchTableInitialized() const;
 
   Address dispatch_table_address() {
