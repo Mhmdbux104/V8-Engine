@@ -147,6 +147,14 @@ Handle<Code> Builtins::builtin_handle(int index) {
       reinterpret_cast<Code**>(isolate_->heap()->builtin_address(index)));
 }
 
+Code* Builtins::GetBytecodeHandler(interpreter::Bytecode bytecode,
+                                   interpreter::OperandScale operand_scale) {
+  return builtin(kFirstBytecodeHandler +
+                 static_cast<int>(bytecode) *
+                     interpreter::BytecodeOperands::kOperandScaleCount +
+                 static_cast<int>(operand_scale));
+}
+
 // static
 int Builtins::GetStackParameterCount(Name name) {
   DCHECK(Builtins::KindOf(name) == TFJ);
