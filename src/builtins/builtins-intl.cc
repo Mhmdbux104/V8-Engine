@@ -20,6 +20,7 @@
 #include "src/objects/intl-objects.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-collator-inl.h"
+#include "src/objects/js-date-time-format-inl.h"
 #include "src/objects/js-list-format-inl.h"
 #include "src/objects/js-locale-inl.h"
 #include "src/objects/js-plural-rules-inl.h"
@@ -1418,6 +1419,28 @@ BUILTIN(BreakIteratorInternalBreakType) {
   } else {
     return *isolate->factory()->NewStringFromStaticChars("unknown");
   }
+}
+
+BUILTIN(CollatorPrototypeResolvedOptions) {
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(JSCollator, holder,
+                 "Intl.Collator.prototype.resolvedOptions");
+  return *JSCollator::ResolvedOptions(isolate, holder);
+}
+
+// ecma402/#sec-intl.datetimeformat.prototype.resolvedoptions
+BUILTIN(DateTimeFormatPrototypeResolvedOptions) {
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(JSDateTimeFormat, holder,
+                 "Intl.DateTimeFormat.prototype.resolvedOptions");
+  return *JSDateTimeFormat::ResolvedOptions(isolate, holder);
+}
+
+BUILTIN(PluralRulesPrototypeResolvedOptions) {
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(JSPluralRules, holder,
+                 "Intl.PluralRules.prototype.resolvedOptions");
+  return *JSPluralRules::ResolvedOptions(isolate, holder);
 }
 
 }  // namespace internal
