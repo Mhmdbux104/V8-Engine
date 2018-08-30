@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b8286e9_a7ebcd5f",
+        "filename": "src/base/list.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-30T12:31:29Z",
+      "side": 1,
+      "message": "I guess these are not needed anymore.",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 16
+      },
+      "revId": "62e9f9ccf1763d94441cc3f1967703b10ed895b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c9dc158_e66b2a4d",
+        "filename": "src/region-allocator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-30T12:31:29Z",
+      "side": 1,
+      "message": "Just discussed with Hannes that we probably don\u0027t need address here but could have void* or uintptr_t if needed and then move it to base/? \n\nThe thoughts here are that we might need it somewhere else at some point and then migration becomes a little bit easier.",
+      "range": {
+        "startLine": 22,
+        "startChar": 33,
+        "endLine": 22,
+        "endChar": 40
+      },
+      "revId": "62e9f9ccf1763d94441cc3f1967703b10ed895b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e6261cf_6b6defb4",
+        "filename": "src/region-allocator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-30T12:31:29Z",
+      "side": 1,
+      "message": "Not needed anymore.",
+      "range": {
+        "startLine": 12,
+        "startChar": 19,
+        "endLine": 12,
+        "endChar": 23
+      },
+      "revId": "62e9f9ccf1763d94441cc3f1967703b10ed895b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
