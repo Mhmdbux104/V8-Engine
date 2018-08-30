@@ -2336,6 +2336,8 @@ v8_source_set("v8_base") {
     "src/regexp/regexp-stack.h",
     "src/regexp/regexp-utils.cc",
     "src/regexp/regexp-utils.h",
+    "src/region-allocator.cc",
+    "src/region-allocator.h",
     "src/register-configuration.cc",
     "src/register-configuration.h",
     "src/reglist.h",
