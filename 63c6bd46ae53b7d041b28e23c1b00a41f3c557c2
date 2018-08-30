@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b5e21e37_72e965c2",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-30T13:33:54Z",
+      "side": 1,
+      "message": "Oh I see, in that context it makes more sense :) Thanks.",
+      "parentUuid": "b8bc7e94_926ffdee",
+      "revId": "63c6bd46ae53b7d041b28e23c1b00a41f3c557c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "066d0cc9_eee37fce",
         "filename": "src/interpreter/interpreter.cc",
         "patchSetId": 9
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "This relies on changing AddBuiltin to accept a Code object with a builtin_index !\u003d index.\n\nThere\u0027s also some other code that relied on the current loop order:\nhttps://cs.chromium.org/chromium/src/v8/src/snapshot/builtin-snapshot-utils.h?q\u003dforeachby\u0026sq\u003dpackage:chromium\u0026l\u003d48\n\nAt the moment that\u0027s in BSU, so I guess it would go away. I\u0027ll look into this as a small follow up.",
       "parentUuid": "066d0cc9_eee37fce",
+      "revId": "63c6bd46ae53b7d041b28e23c1b00a41f3c557c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76dfa894_628ddd67",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-30T13:33:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "920cb68c_fb01f604",
       "revId": "63c6bd46ae53b7d041b28e23c1b00a41f3c557c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
