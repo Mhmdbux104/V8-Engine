@@ -680,9 +680,14 @@ class Heap {
   int64_t external_memory_hard_limit() { return MaxOldGenerationSize() / 2; }
 
   int64_t external_memory() { return external_memory_; }
-  int64_t backing_store_bytes() const { return backing_store_bytes_; }
+  size_t backing_store_bytes() const { return backing_store_bytes_; }
 
-  void update_backing_store_bytes(int64_t amount);
+  void decrement_backing_store_bytes(size_t amount) {
+    DCHECK_GE(backing_store_bytes_, amount);
+    backing_store_bytes_ -= amount;
+  }
+
+  void increment_backing_store_bytes(size_t amount);
 
   void ProcessMovedExternalString(Page* old_page, Page* new_page,
                                   ExternalString* string);
@@ -1326,12 +1331,7 @@ class Heap {
   size_t OldGenerationSizeOfObjects();
 
   // Returns the size of JS and external objects
-  size_t GlobalSizeOfObjects() {
-    size_t global_size = OldGenerationSizeOfObjects() +
-                         static_cast<size_t>(backing_store_bytes_);
-    CHECK_GE(global_size, static_cast<size_t>(backing_store_bytes_));
-    return global_size;
-  }
+  size_t GlobalSizeOfObjects();
 
   // ===========================================================================
   // Prologue/epilogue callback methods.========================================
@@ -1984,7 +1984,7 @@ class Heap {
   int64_t external_memory_at_last_mark_compact_;
 
   // Backing store bytes (array buffers and external strings).
-  std::atomic<int64_t> backing_store_bytes_;
+  std::atomic<size_t> backing_store_bytes_;
 
   // This can be calculated directly from a pointer to the heap; however, it is
   // more expedient to get at the isolate directly from within Heap methods.
