@@ -10494,6 +10494,11 @@ bool EmbedderHeapTracer::IsTracingDone() {
 #endif
 }
 
+void Unwinder::UnwindV8Frames(const v8::UnwindState& state,
+                              v8::UnwindResult* unwind_result) {
+  return TickSample::UnwindV8Frames(state, unwind_result);
+}
+
 namespace internal {
 
 void HandleScopeImplementer::FreeThreadResources() {
