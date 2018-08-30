@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "577df2ee_ce1a2000",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-30T16:10:34Z",
+      "side": 1,
+      "message": "I\u0027ve added this because Interpreter::GetBytecodeHandler couldn\u0027t work the way it did now that we use InstructionStart to set up the dispatch table.",
+      "range": {
+        "startLine": 150,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 1
+      },
+      "revId": "dfcfc8609d350d9b710d7d0a76ef913116217dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
