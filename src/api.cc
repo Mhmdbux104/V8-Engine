@@ -8709,6 +8709,15 @@ void Isolate::GetCodeRange(void** start, size_t* length_in_bytes) {
   }
 }
 
+MemoryRange Isolate::GetBuiltinsCodeRange() {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  if (i::FLAG_embedded_builtins) {
+    return {reinterpret_cast<const void*>(isolate->embedded_blob()),
+            isolate->embedded_blob_size()};
+  } else {
+    return {nullptr, 0};
+  }
+}
 
 #define CALLBACK_SETTER(ExternalName, Type, InternalName)      \
   void Isolate::Set##ExternalName(Type callback) {             \

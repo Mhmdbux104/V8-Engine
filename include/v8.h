@@ -1945,6 +1945,11 @@ struct SampleInfo {
                                   // executing an external callback.
 };
 
+struct MemoryRange {
+  const void* start;
+  size_t length_in_bytes;
+};
+
 /**
  * A JSON Parser and Stringifier.
  */
@@ -8170,6 +8175,12 @@ class V8_EXPORT Isolate {
    * https://code.google.com/p/v8/issues/detail?id=3598
    */
   void GetCodeRange(void** start, size_t* length_in_bytes);
+
+  /**
+   * Returns a memory range containing the code for V8's builtin functions
+   * which are shared across all contexts of the isolate.
+   */
+  MemoryRange GetBuiltinsCodeRange();
 
   /** Set the callback to invoke in case of fatal errors. */
   void SetFatalErrorHandler(FatalErrorCallback that);
