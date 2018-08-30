@@ -231,6 +231,7 @@ RUNTIME_FUNCTION(Runtime_CreateDateTimeFormat) {
   return *local_object;
 }
 
+/*
 // ecma402/#sec-intl.datetimeformat.prototype.resolvedoptions
 RUNTIME_FUNCTION(Runtime_DateTimeFormatResolvedOptions) {
   HandleScope scope(isolate);
@@ -249,6 +250,7 @@ RUNTIME_FUNCTION(Runtime_DateTimeFormatResolvedOptions) {
   RETURN_RESULT_OR_FAILURE(
       isolate, JSDateTimeFormat::ResolvedOptions(isolate, date_format_holder));
 }
+*/
 
 RUNTIME_FUNCTION(Runtime_CreateNumberFormat) {
   HandleScope scope(isolate);
@@ -269,6 +271,7 @@ RUNTIME_FUNCTION(Runtime_CurrencyDigits) {
   return *Intl::CurrencyDigits(isolate, currency);
 }
 
+/*
 RUNTIME_FUNCTION(Runtime_CollatorResolvedOptions) {
   HandleScope scope(isolate);
 
@@ -311,6 +314,7 @@ RUNTIME_FUNCTION(Runtime_PluralRulesResolvedOptions) {
 
   return *JSPluralRules::ResolvedOptions(isolate, plural_rules);
 }
+*/
 
 RUNTIME_FUNCTION(Runtime_ParseExtension) {
   Factory* factory = isolate->factory();

@@ -2918,6 +2918,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                           factory->InternalizeUtf8String("format"),
                           Builtins::kDateTimeFormatPrototypeFormat, false);
 
+      SimpleInstallFunction(isolate(), prototype, "resolvedOptions",
+                        Builtins::kDateTimeFormatPrototypeResolvedOptions, 0,
+                        false);
+
       {
         Handle<SharedFunctionInfo> info = SimpleCreateBuiltinSharedFunctionInfo(
             isolate_, Builtins::kDateTimeFormatInternalFormat,
@@ -2983,6 +2987,9 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
           factory->Object_string(),
           static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
 
+      SimpleInstallFunction(isolate(), prototype, "resolvedOptions",
+                        Builtins::kCollatorPrototypeResolvedOptions, 0,
+                        false);
       SimpleInstallGetter(isolate_, prototype,
                           factory->InternalizeUtf8String("compare"),
                           Builtins::kCollatorPrototypeCompare, false);
@@ -3096,6 +3103,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
           isolate_, prototype, factory->to_string_tag_symbol(),
           factory->Object_string(),
           static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
+
+      SimpleInstallFunction(isolate(), prototype, "resolvedOptions",
+                        Builtins::kPluralRulesPrototypeResolvedOptions, 0,
+                        false);
     }
   }
 #endif  // V8_INTL_SUPPORT

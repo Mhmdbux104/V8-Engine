@@ -486,24 +486,6 @@ DEFINE_METHOD(
   }
 );
 
-/**
- * Collator resolvedOptions method.
- */
-DEFINE_METHOD(
-  GlobalIntlCollator.prototype,
-  resolvedOptions() {
-    return %CollatorResolvedOptions(this);
-  }
-);
-
-
-DEFINE_METHOD(
-  GlobalIntlPluralRules.prototype,
-  resolvedOptions() {
-    return %PluralRulesResolvedOptions(this);
-  }
-);
-
 DEFINE_METHOD(
   GlobalIntlPluralRules.prototype,
   select(value) {
@@ -819,16 +801,6 @@ function DateTimeFormatConstructor() {
                        new.target, arguments, true);
 }
 %SetCode(GlobalIntlDateTimeFormat, DateTimeFormatConstructor);
-
-/**
- * DateTimeFormat resolvedOptions method.
- */
-DEFINE_METHOD(
-  GlobalIntlDateTimeFormat.prototype,
-  resolvedOptions() {
-    return %DateTimeFormatResolvedOptions(this);
-  }
-);
 
 /**
  * Initializes the given object so it's a valid BreakIterator instance.
