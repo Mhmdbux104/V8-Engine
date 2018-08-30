@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e37a10e9_1ac0f280",
+        "filename": "src/log.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-30T14:44:08Z",
+      "side": 1,
+      "message": "ouch! 😊",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14785a14_056a4505",
+        "filename": "tools/profview/profile-utils.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-30T14:44:08Z",
+      "side": 1,
+      "message": "+1 on early returns ;)",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d57ea1a_914d3cb2",
+        "filename": "tools/profview/profile-utils.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-30T14:44:08Z",
+      "side": 1,
+      "message": "console.assert is terribly slow (from a JS point of view) since it\u0027s a full API call.\nI started throwing strings instead:\n\n  if (...) throw \"invalid stackPos\";",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "334465ba_117710da",
+        "filename": "tools/profview/profview.css",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-30T14:44:08Z",
+      "side": 1,
+      "message": "How about having easy-to-compute class names like line-hotness-0, line-hotness-1... ?",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7eced7d_fc8a041d",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-30T14:44:08Z",
+      "side": 1,
+      "message": "Maybe add a removeAllChildren helper and replace all other occurrences of this pattern. (also see comment below).",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b1173aa_214a2f33",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-30T14:44:08Z",
+      "side": 1,
+      "message": "If you\u0027d use a tbody you could simply create a temporary detatched tbody node first which you modify in place and then use replaceChild at the end.\n\nNot sure how much this impacts performance but I\u0027m always worried about modifying attached DOM nodes even when they\u0027re hidden :)",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87c7c07e_2cfd06cc",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1348,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-30T14:44:08Z",
+      "side": 1,
+      "message": "className \u003d \"\" is roughly 1.5x faster according to my first google hit :P",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64eda207_62138b94",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1364,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-30T14:44:08Z",
+      "side": 1,
+      "message": "you could use .forEach here then you don\u0027t have to explicitly check this.",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef042c22_7267926e",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1429,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-30T14:44:08Z",
+      "side": 1,
+      "message": "can\u0027t you use slice here?",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45e040aa_1eba3d28",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-30T14:44:08Z",
+      "side": 1,
+      "message": "maybe use forEach here (see commen below in FunctionSourceData)",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcc5e319_d7f5f3d2",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-30T14:44:08Z",
+      "side": 1,
+      "message": "future CL performance nit: You walk the full script again to get the current line number creating an O(n**2) algo here :). Maybe caching the last offset + line number in getLineForScriptOffset could greatly improve peformance for very large scripts (... which probably doesn\u0027t matter in most cases since the large scripts are all minified and on one line).",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdb33cb1_31485098",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-30T14:44:08Z",
+      "side": 1,
+      "message": "Either do {__proto__:null}, create a new Map or use an Array here you seem to use for-in over an object and might read out prototype properties.",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2d2dca6_8e9bee72",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-30T14:44:08Z",
+      "side": 1,
+      "message": "codeOffset seems to be an int \u003d\u003e make offsets an Array.",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
