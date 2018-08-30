@@ -7,6 +7,7 @@
 #include "include/v8-profiler.h"
 #include "src/counters.h"
 #include "src/frames-inl.h"
+#include "src/instruction-stream.h"
 #include "src/msan.h"
 #include "src/simulator.h"
 #include "src/vm-state-inl.h"
@@ -177,6 +178,64 @@ DISABLE_ASAN void TickSample::Init(Isolate* v8_isolate,
         i::Memory<i::Address>(reinterpret_cast<i::Address>(regs.sp)));
   } else {
     tos = nullptr;
+  }
+}
+
+bool PCIsInCodeRange(const v8::MemoryRange& code_range, i::Address pc) {
+  // Given that the length of the memory range is in bytes and it is not
+  // necessarily aligned, we need to do the pointer arithmetic in byte* here.
+  const i::byte* pc_as_byte = reinterpret_cast<i::byte*>(pc);
+  const i::byte* start = reinterpret_cast<const i::byte*>(code_range.start);
+  const i::byte* end = start + code_range.length_in_bytes;
+  return pc_as_byte >= start && pc_as_byte < end;
+}
+
+// Checks if a pc is within the code space of the heap or within the embedded
+// builtins blob.
+bool PCIsInV8Code(const v8::MemoryRange& code_range,
+                  const v8::MemoryRange& builtins_range, i::Address pc) {
+  return pc && (PCIsInCodeRange(code_range, pc) ||
+                PCIsInCodeRange(builtins_range, pc));
+}
+
+i::Address Load(i::Address address) {
+  return *reinterpret_cast<i::Address*>(address);
+}
+
+i::Address GetReturnAddressFromFP(i::Address fp) {
+  return Load(fp + i::CommonFrameConstants::kCallerPCOffset);
+}
+
+i::Address GetCallerFPFromFP(i::Address fp) {
+  return Load(fp + i::CommonFrameConstants::kCallerFPOffset);
+}
+
+i::Address GetCallerSPFromFP(i::Address fp) {
+  return fp + i::CommonFrameConstants::kCallerSPOffset;
+}
+
+void TickSample::UnwindV8Frames(const v8::UnwindState& state,
+                                v8::UnwindResult* unwind_result) {
+  i::Address pc = reinterpret_cast<i::Address>(state.register_state.pc);
+  if (PCIsInV8Code(state.code_range, state.builtins_range, pc) &&
+      !IsNoFrameRegion(pc)) {
+    i::Address current_fp =
+        reinterpret_cast<i::Address>(state.register_state.fp);
+
+    // Peek at the return address that the caller pushed. If it's in V8, then we
+    // assume the caller frame is a JS frame and continue to unwind.
+    i::Address next_pc = GetReturnAddressFromFP(current_fp);
+    while (PCIsInV8Code(state.code_range, state.builtins_range, next_pc)) {
+      current_fp = GetCallerFPFromFP(current_fp);
+      next_pc = GetReturnAddressFromFP(current_fp);
+    }
+
+    unwind_result->saved_registers.rsp = GetCallerSPFromFP(current_fp);
+    unwind_result->saved_registers.rbp = GetCallerFPFromFP(current_fp);
+    unwind_result->saved_registers.rip = next_pc;
+    unwind_result->unwound = true;
+  } else {
+    unwind_result->unwound = false;
   }
 }
 
