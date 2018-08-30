@@ -17,6 +17,7 @@ void SetupIsolateDelegate::SetupBuiltins(Isolate* isolate) {
   // No actual work to be done; builtins will be deserialized from the snapshot.
 }
 
+#ifndef V8_EMBEDDED_BYTECODE_HANDLERS
 void SetupIsolateDelegate::SetupInterpreter(
     interpreter::Interpreter* interpreter) {
 #if defined(V8_USE_SNAPSHOT) && !defined(V8_USE_SNAPSHOT_WITH_UNWINDING_INFO)
@@ -26,9 +27,10 @@ void SetupIsolateDelegate::SetupInterpreter(
            "mksnapshot time to get better results."
         << std::endl;
   }
-#endif
+#endif  // V8_EMBEDDED_BYTECODE_HANDLERS
   CHECK(interpreter->IsDispatchTableInitialized());
 }
+#endif
 
 bool SetupIsolateDelegate::SetupHeap(Heap* heap) {
   CHECK(!create_heap_objects_);

@@ -3028,7 +3028,12 @@ bool Isolate::Init(StartupDeserializer* des) {
     if (!create_heap_objects) des->DeserializeInto(this);
     load_stub_cache_->Initialize();
     store_stub_cache_->Initialize();
+#ifdef V8_EMBEDDED_BYTECODE_HANDLERS
+    interpreter_->InitializeDispatchTable();
+#else
     setup_delegate_->SetupInterpreter(interpreter_);
+#endif  // V8_EMBEDDED_BYTECODE_HANDLERS
+    CHECK(interpreter_->IsDispatchTableInitialized());
 
     heap_.NotifyDeserializationComplete();
   }
