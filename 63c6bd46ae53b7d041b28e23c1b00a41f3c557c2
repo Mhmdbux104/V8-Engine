@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ff3af57_93a85ae2",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-30T10:35:03Z",
+      "side": 1,
+      "message": "Nit: V-\u003eName (V to me implies that POST_COMMA_SEPARATE takes another macro as argument). Even nittier, perhaps we can find a better name, \u0027POST_COMMA_SEPARATE\u0027 doesn\u0027t mean anything to me :) Maybe EXTRACT_NAME?",
+      "revId": "63c6bd46ae53b7d041b28e23c1b00a41f3c557c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "066d0cc9_eee37fce",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-30T10:35:03Z",
+      "side": 1,
+      "message": "I think this could be simplified, if we can make the following assumptions\n1. holes in the builtins table are initialized with kIllegalHandler\n2. ForEachBytecode takes the same iteration order as BUILTIN_LIST_BYTECODE_HANDLERS + operand scale expansion (essentially we\u0027d have to swap the inner/outer loops).\n\nThe code would become\n\n int builtin_index \u003d Builtins::kFirstBytecodeHandler;\n ForEachBytecode([\u003d](Bytecode bytecode, OperandScale operand_scale) {\n  Code* handler \u003d builtins-\u003ebuiltin(builtin_index);\n  SetBytecodeHandler(bytecode, operand_scale, handler);\n  builtin_index++;\n });\n\nWdyt? Fine in a follow-up.",
+      "revId": "63c6bd46ae53b7d041b28e23c1b00a41f3c557c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b840004_b4debbe6",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-30T10:35:03Z",
+      "side": 1,
+      "message": "Note: SetBytecodeHandler uses Code::entry, which returns the raw_instruction_start. What we want ultimately is Code::InstructionStart(), i.e. the off-heap address.",
+      "revId": "63c6bd46ae53b7d041b28e23c1b00a41f3c557c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b651889_cf5a0d9e",
+        "filename": "src/interpreter/interpreter.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-30T10:35:03Z",
+      "side": 1,
+      "message": "Nit: My bad for passing f by value here - could you change this to a const ref instead?",
+      "revId": "63c6bd46ae53b7d041b28e23c1b00a41f3c557c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74a51a3e_dd2c521f",
+        "filename": "src/setup-isolate-deserialize.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-30T10:35:03Z",
+      "side": 1,
+      "message": "The comment belongs to the other endif",
+      "revId": "63c6bd46ae53b7d041b28e23c1b00a41f3c557c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
