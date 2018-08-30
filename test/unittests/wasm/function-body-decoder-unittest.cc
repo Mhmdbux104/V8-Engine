@@ -2428,33 +2428,96 @@ TEST_F(FunctionBodyDecoderTest, ThrowUnreachable) {
   EXPECT_FAILURE(v_i, WASM_GET_LOCAL(0), kExprThrow, ex2, WASM_F32(0.0));
 }
 
-#define WASM_TRY_OP kExprTry, kLocalVoid
-#define WASM_CATCH(index) kExprCatch, static_cast<byte>(index)
+#define WASM_TRY_V kExprTry, kLocalVoid
+#define WASM_TRY_I kExprTry, kLocalI32
+#define WASM_IF_EXCEPT(i) kExprIfExcept, static_cast<byte>(i), kLocalVoid
+#define WASM_IF_EXCEPT_I(i) kExprIfExcept, static_cast<byte>(i), kLocalI32
 
 TEST_F(FunctionBodyDecoderTest, TryCatch) {
   WASM_FEATURE_SCOPE(eh);
-
-  TestModuleBuilder builder;
-  module = builder.module();
-  builder.AddException(sigs.v_v());
-  builder.AddException(sigs.v_v());
-
-  // TODO(kschimpf): Need to fix catch to use declared exception.
-  EXPECT_VERIFIES(v_v, WASM_TRY_OP, WASM_CATCH(0), kExprEnd);
-
-  // Missing catch.
-  EXPECT_FAILURE(v_v, WASM_TRY_OP, kExprEnd);
-
-  // Missing end.
-  EXPECT_FAILURE(v_i, WASM_TRY_OP, WASM_CATCH(0));
-
-  // Double catch.
-  // TODO(kschimpf): Fix this to verify.
-  EXPECT_FAILURE(v_i, WASM_TRY_OP, WASM_CATCH(0), WASM_CATCH(1), kExprEnd);
+  EXPECT_VERIFIES(v_v, WASM_TRY_V, kExprCatch, WASM_DROP, kExprEnd);
+  EXPECT_VERIFIES(i_v, WASM_TRY_I, WASM_ZERO, kExprCatch, WASM_DROP, WASM_ZERO,
+                  kExprEnd);
+  EXPECT_FAILURE(i_v, WASM_TRY_I, WASM_ZERO, kExprCatch, kExprEnd);
+  EXPECT_FAILURE(v_v, WASM_TRY_V, kExprEnd);    // Missing catch.
+  EXPECT_FAILURE(v_v, WASM_TRY_V, kExprCatch);  // Missing end.
+  EXPECT_FAILURE(v_v, WASM_TRY_V, kExprCatch, kExprCatch, kExprEnd);
 }
 
-#undef WASM_TRY_OP
-#undef WASM_CATCH
+TEST_F(FunctionBodyDecoderTest, IfExcept) {
+  WASM_FEATURE_SCOPE(eh);
+  TestModuleBuilder builder;
+  module = builder.module();
+  AddLocals(kWasmExceptRef, 1);
+  byte ex = builder.AddException(sigs.v_v());
+  EXPECT_VERIFIES(v_v, WASM_GET_LOCAL(0), WASM_IF_EXCEPT(ex), kExprEnd);
+  EXPECT_FAILURE(v_v, WASM_ZERO, WASM_IF_EXCEPT(ex), kExprEnd);  // Bad type.
+  EXPECT_FAILURE(v_v, WASM_GET_LOCAL(0), WASM_IF_EXCEPT(ex));    // Missing end.
+  EXPECT_FAILURE(v_v, WASM_IF_EXCEPT(ex), kExprEnd);  // Missing exception.
+}
+
+TEST_F(FunctionBodyDecoderTest, IfExceptElse) {
+  WASM_FEATURE_SCOPE(eh);
+  TestModuleBuilder builder;
+  module = builder.module();
+  AddLocals(kWasmExceptRef, 1);
+  byte ex = builder.AddException(sigs.v_v());
+  EXPECT_VERIFIES(v_v, WASM_GET_LOCAL(0), WASM_IF_EXCEPT(ex), kExprElse,
+                  kExprEnd);
+  EXPECT_VERIFIES(i_v, WASM_GET_LOCAL(0), WASM_IF_EXCEPT_I(ex), WASM_ZERO,
+                  kExprElse, WASM_ZERO, kExprEnd);
+  EXPECT_FAILURE(i_v, WASM_GET_LOCAL(0), WASM_IF_EXCEPT_I(ex), kExprElse,
+                 WASM_ZERO, kExprEnd);
+  EXPECT_FAILURE(i_v, WASM_GET_LOCAL(0), WASM_IF_EXCEPT_I(ex), WASM_ZERO,
+                 kExprElse, kExprEnd);
+  EXPECT_FAILURE(v_v, WASM_GET_LOCAL(0), WASM_IF_EXCEPT_I(ex), WASM_ZERO,
+                 kExprElse, WASM_ZERO, kExprEnd);
+}
+
+TEST_F(FunctionBodyDecoderTest, IfExceptSigs) {
+  WASM_FEATURE_SCOPE(eh);
+  TestModuleBuilder builder;
+  module = builder.module();
+  AddLocals(kWasmExceptRef, 1);
+  byte ex1 = builder.AddException(sigs.v_v());
+  byte ex2 = builder.AddException(sigs.v_i());
+  byte ex3 = builder.AddException(sigs.v_ii());
+  EXPECT_VERIFIES(v_v, WASM_GET_LOCAL(0), WASM_IF_EXCEPT(ex1), kExprEnd);
+  EXPECT_VERIFIES(v_v, WASM_GET_LOCAL(0), WASM_IF_EXCEPT(ex2), WASM_DROP,
+                  kExprEnd);
+  EXPECT_VERIFIES(i_v, WASM_GET_LOCAL(0), WASM_IF_EXCEPT_I(ex2), kExprElse,
+                  WASM_ZERO, kExprEnd);
+  EXPECT_VERIFIES(i_v, WASM_GET_LOCAL(0), WASM_IF_EXCEPT_I(ex3), WASM_DROP,
+                  kExprElse, WASM_ZERO, kExprEnd);
+  EXPECT_FAILURE(v_v, WASM_GET_LOCAL(0), WASM_IF_EXCEPT(ex1), WASM_DROP,
+                 kExprEnd);
+  EXPECT_FAILURE(i_v, WASM_GET_LOCAL(0), WASM_IF_EXCEPT_I(ex2), kExprEnd);
+}
+
+TEST_F(FunctionBodyDecoderTest, IfExceptInTry) {
+  WASM_FEATURE_SCOPE(eh);
+  TestModuleBuilder builder;
+  module = builder.module();
+  byte ex = builder.AddException(sigs.v_v());
+  EXPECT_VERIFIES(v_v, WASM_TRY_V, kExprCatch, WASM_IF_EXCEPT(ex), kExprEnd,
+                  kExprEnd);
+  EXPECT_VERIFIES(i_v, WASM_TRY_I, WASM_ZERO, kExprCatch, WASM_IF_EXCEPT(ex),
+                  kExprEnd, WASM_ZERO, kExprEnd);
+  EXPECT_FAILURE(i_v, WASM_TRY_I, kExprCatch, WASM_IF_EXCEPT(ex), WASM_ZERO,
+                 kExprEnd, kExprEnd);
+  EXPECT_FAILURE(i_v, WASM_TRY_I, WASM_ZERO, kExprCatch, WASM_IF_EXCEPT(ex),
+                 kExprEnd, kExprEnd);
+  EXPECT_FAILURE(i_v, WASM_TRY_I, kExprCatch, WASM_IF_EXCEPT(ex), kExprEnd,
+                 WASM_ZERO, kExprEnd);
+  EXPECT_FAILURE(v_v, WASM_TRY_V, kExprCatch, WASM_IF_EXCEPT(ex), kExprEnd);
+  EXPECT_FAILURE(v_v, WASM_ZERO, WASM_IF_EXCEPT(ex), kExprEnd);
+  EXPECT_FAILURE(v_v, WASM_IF_EXCEPT(ex), kExprEnd);
+}
+
+#undef WASM_TRY_V
+#undef WASM_TRY_I
+#undef WASM_IF_EXCEPT
+#undef WASM_IF_EXCEPT_I
 
 TEST_F(FunctionBodyDecoderTest, MultiValBlock1) {
   WASM_FEATURE_SCOPE(mv);
