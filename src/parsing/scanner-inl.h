@@ -381,8 +381,9 @@ V8_INLINE Token::Value Scanner::ScanSingleToken() {
 
     switch (c0_) {
       case '"':
+        return ScanString<'"'>();
       case '\'':
-        return ScanString();
+        return ScanString<'\''>();
 
       case '<':
         // < <= << <<= <!--

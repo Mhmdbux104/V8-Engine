@@ -466,17 +466,11 @@ bool Scanner::ScanEscape() {
   uc32 c = c0_;
   Advance<capture_raw>();
 
-  // Skip escaped newlines.
-  DCHECK(!unibrow::IsLineTerminator(kEndOfInput));
-  if (!capture_raw && unibrow::IsLineTerminator(c)) {
-    // Allow escaped CR+LF newlines in multiline string literals.
-    if (IsCarriageReturn(c) && IsLineFeed(c0_)) Advance();
-    return true;
-  }
-
   switch (c) {
-    case '\'':  // fall through
-    case '"' :  // fall through
+    case '\'':
+      V8_FALLTHROUGH;
+    case '"':
+      V8_FALLTHROUGH;
     case '\\': break;
     case 'b' : c = '\b'; break;
     case 'f' : c = '\f'; break;
@@ -496,16 +490,37 @@ bool Scanner::ScanEscape() {
       if (c < 0) return false;
       break;
     }
-    case '0':  // Fall through.
-    case '1':  // fall through
-    case '2':  // fall through
-    case '3':  // fall through
-    case '4':  // fall through
-    case '5':  // fall through
-    case '6':  // fall through
+    case '0':
+      V8_FALLTHROUGH;
+    case '1':
+      V8_FALLTHROUGH;
+    case '2':
+      V8_FALLTHROUGH;
+    case '3':
+      V8_FALLTHROUGH;
+    case '4':
+      V8_FALLTHROUGH;
+    case '5':
+      V8_FALLTHROUGH;
+    case '6':
+      V8_FALLTHROUGH;
     case '7':
       c = ScanOctalEscape<capture_raw>(c, 2);
       break;
+    case '\r':
+      if (!capture_raw && IsLineFeed(c0_)) Advance();
+      V8_FALLTHROUGH;
+    case '\n':
+      V8_FALLTHROUGH;
+    case 0x2028:
+      V8_FALLTHROUGH;
+    case 0x2029:
+      if (capture_raw) break;
+      return true;
+    case kEndOfInput:
+      ReportScannerError(source_pos(),
+                         MessageTemplate::kInvalidUnicodeEscapeSequence);
+      return false;
   }
 
   // Other escaped characters are interpreted as their non-escaped version.
@@ -538,30 +553,25 @@ uc32 Scanner::ScanOctalEscape(uc32 c, int length) {
   return x;
 }
 
+template <char quote>
 Token::Value Scanner::ScanString() {
-  uc32 quote = c0_;
   Advance();  // consume quote
 
   LiteralScope literal(this);
-  while (true) {
-    if (c0_ == quote) {
-      literal.Complete();
-      Advance();
-      return Token::STRING;
-    }
-    if (c0_ == kEndOfInput || unibrow::IsStringLiteralLineTerminator(c0_)) {
-      return Token::ILLEGAL;
-    }
+  while (c0_ != quote) {
     if (c0_ == '\\') {
       Advance();
-      // TODO(verwaest): Check whether we can remove the additional check.
-      if (c0_ == kEndOfInput || !ScanEscape<false>()) {
-        return Token::ILLEGAL;
-      }
-      continue;
+      if (!ScanEscape<false>()) return Token::ILLEGAL;
+    } else if (V8_UNLIKELY(c0_ == kEndOfInput ||
+                           unibrow::IsStringLiteralLineTerminator(c0_))) {
+      return Token::ILLEGAL;
+    } else {
+      AddLiteralCharAdvance();
     }
-    AddLiteralCharAdvance();
   }
+  literal.Complete();
+  Advance();
+  return Token::STRING;
 }
 
 Token::Value Scanner::ScanPrivateName() {
