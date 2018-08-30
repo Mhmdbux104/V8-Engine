@@ -117,6 +117,30 @@
       "revId": "f65e03a6e2a7d6aa1ec0a5ee23ff3170834851ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab75a75e_c6c495d6",
+        "filename": "src/region-allocator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-08-30T12:11:29Z",
+      "side": 1,
+      "message": "In an off-line discussion we agreed to not pre-optimize the implementation before it\u0027s actually necessary.\nSo, I removed the threaded list of all regions.",
+      "parentUuid": "bda35fa0_7e9932e7",
+      "range": {
+        "startLine": 121,
+        "startChar": 21,
+        "endLine": 121,
+        "endChar": 38
+      },
+      "revId": "f65e03a6e2a7d6aa1ec0a5ee23ff3170834851ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
