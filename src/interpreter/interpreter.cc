@@ -66,6 +66,9 @@ Code* Interpreter::GetAndMaybeDeserializeBytecodeHandler(
   // Already deserialized? Then just return the handler.
   if (!isolate_->heap()->IsDeserializeLazyHandler(code)) return code;
 
+#ifdef V8_EMBEDDED_BYTECODE_HANDLERS
+  UNREACHABLE();
+#else
   DCHECK(FLAG_lazy_handler_deserialization);
   DCHECK(Bytecodes::BytecodeHasHandler(bytecode, operand_scale));
   code = Snapshot::DeserializeHandler(isolate_, bytecode, operand_scale);
@@ -77,15 +80,22 @@ Code* Interpreter::GetAndMaybeDeserializeBytecodeHandler(
   SetBytecodeHandler(bytecode, operand_scale, code);
 
   return code;
+#endif  // V8_EMBEDDED_BYTECODE_HANDLERS
 }
 
 Code* Interpreter::GetBytecodeHandler(Bytecode bytecode,
                                       OperandScale operand_scale) {
+#ifdef V8_EMBEDDED_BYTECODE_HANDLERS
+  // The dispatch table has pointers to the offheap instruction stream, so it's
+  // not possible to use that to get hold of the Code object.
+  return isolate_->builtins()->GetBytecodeHandler(bytecode, operand_scale);
+#else
   DCHECK(IsDispatchTableInitialized());
   DCHECK(Bytecodes::BytecodeHasHandler(bytecode, operand_scale));
   size_t index = GetDispatchTableIndex(bytecode, operand_scale);
   Address code_entry = dispatch_table_[index];
   return Code::GetCodeFromTargetAddress(code_entry);
+#endif
 }
 
 void Interpreter::SetBytecodeHandler(Bytecode bytecode,
@@ -93,7 +103,7 @@ void Interpreter::SetBytecodeHandler(Bytecode bytecode,
                                      Code* handler) {
   DCHECK(handler->kind() == Code::BYTECODE_HANDLER);
   size_t index = GetDispatchTableIndex(bytecode, operand_scale);
-  dispatch_table_[index] = handler->entry();
+  dispatch_table_[index] = handler->InstructionStart();
 }
 
 // static
@@ -227,6 +237,56 @@ UnoptimizedCompilationJob* Interpreter::NewCompilationJob(
     ZoneVector<FunctionLiteral*>* eager_inner_literals) {
   return new InterpreterCompilationJob(parse_info, literal, allocator,
                                        eager_inner_literals);
+}
+
+void Interpreter::ForEachBytecode(
+    const std::function<void(Bytecode, OperandScale)>& f) {
+  constexpr OperandScale kOperandScales[] = {
+#define VALUE(Name, _) OperandScale::k##Name,
+      OPERAND_SCALE_LIST(VALUE)
+#undef VALUE
+  };
+
+  for (OperandScale operand_scale : kOperandScales) {
+    for (int i = 0; i < Bytecodes::kBytecodeCount; i++) {
+      f(Bytecodes::FromByte(i), operand_scale);
+    }
+  }
+}
+
+void Interpreter::InitializeDispatchTable() {
+#ifdef V8_EMBEDDED_BYTECODE_HANDLERS
+  Builtins* builtins = isolate_->builtins();
+  // First bytecode handler is Wide, which gives us the offset of the handlers
+  // within the builtins table.
+  Code* illegal = builtins->builtin(Builtins::kIllegalHandler);
+  int start_of_builtins = Builtins::kFirstBytecodeHandler;
+  ForEachBytecode([=](Bytecode bytecode, OperandScale operand_scale) {
+    Code* handler = illegal;
+    if (Bytecodes::BytecodeHasHandler(bytecode, operand_scale)) {
+      int scale_offset;
+      switch (operand_scale) {
+        case OperandScale::kSingle:
+          scale_offset = 0;
+          break;
+        case OperandScale::kDouble:
+          scale_offset = 1;
+          break;
+        case OperandScale::kQuadruple:
+          scale_offset = 2;
+          break;
+        default:
+          UNREACHABLE();
+      }
+
+      int bytecode_offset =
+          static_cast<int>(bytecode) * BytecodeOperands::kOperandScaleCount;
+      handler =
+          builtins->builtin(start_of_builtins + bytecode_offset + scale_offset);
+    }
+    SetBytecodeHandler(bytecode, operand_scale, handler);
+  });
+#endif  // V8_EMBEDDED_BYTECODE_HANDLERS
 }
 
 bool Interpreter::IsDispatchTableInitialized() const {
