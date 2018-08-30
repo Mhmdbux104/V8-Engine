@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34e36cb2_58125825",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-30T14:14:04Z",
+      "side": 0,
+      "message": "This (and the unconditional Push below) was pulled into the if/else below to bundle code for kWithFinalSpread / else cases.",
+      "revId": "9edbacd90b1d70e85a7b5ed20930534f4673e179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "215905b0_84dde24d",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-30T14:14:04Z",
+      "side": 0,
+      "message": "Instead of this move we now simply pop straight into ecx.",
+      "revId": "9edbacd90b1d70e85a7b5ed20930534f4673e179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
