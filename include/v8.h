@@ -1945,9 +1945,30 @@ struct SampleInfo {
                                   // executing an external callback.
 };
 
+struct SavedRegisters {
+  SavedRegisters() : rsp(0), rbp(0), rip(0) {}
+  uintptr_t rsp;
+  uintptr_t rbp;
+  uintptr_t rip;
+};
+
 struct MemoryRange {
   const void* start;
   size_t length_in_bytes;
+};
+
+struct UnwindState {
+  RegisterState register_state;
+  MemoryRange code_range;
+  MemoryRange builtins_range;
+};
+
+struct UnwindResult {
+  // Whether V8 could successfully unwind to a C++ frame. If false, the other
+  // fields in this struct will not contain meaningful values.
+  bool unwound;
+  // The saved registers of the above frame.
+  SavedRegisters saved_registers;
 };
 
 /**
@@ -9359,6 +9380,16 @@ class V8_EXPORT Locker {
   internal::Isolate* isolate_;
 };
 
+class V8_EXPORT Unwinder {
+ public:
+  /**
+   * Attempt to unwind the stack to the most recent C++ frame. This function is
+   * signal-safe and does not access any V8 state and thus doesn't require an
+   * Isolate.
+   */
+  static void UnwindV8Frames(const UnwindState& state,
+                             UnwindResult* unwind_result);
+};
 
 // --- Implementation ---
 
