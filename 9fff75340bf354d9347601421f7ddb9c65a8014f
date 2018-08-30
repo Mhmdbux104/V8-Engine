@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "532cfc60_eae35b7d",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 8183,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-30T14:12:54Z",
+      "side": 1,
+      "message": "They\u0027re actually shared across all processes started from the same binary - I\u0027d just say \u0027shared across isolates\u0027.",
+      "revId": "9fff75340bf354d9347601421f7ddb9c65a8014f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9c55ba0_3872d64c",
         "filename": "include/v8.h",
         "patchSetId": 4
@@ -19,6 +36,40 @@
         "endLine": 8188,
         "endChar": 13
       },
+      "revId": "9fff75340bf354d9347601421f7ddb9c65a8014f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edff8c73_f6f03bea",
+        "filename": "src/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8718,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-30T14:12:54Z",
+      "side": 1,
+      "message": "This is what embedded_blob/embedded_blob_size returns if !FLAG_embedded_builtins, so we could skip the if/else here.",
+      "revId": "9fff75340bf354d9347601421f7ddb9c65a8014f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4d55a49_2a81e3f7",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28774,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-30T14:12:54Z",
+      "side": 1,
+      "message": "Nit: ids are packed, the convention in loops is \n\n for (int i \u003d 0; i \u003c Builtins::builtin_count; i++)",
       "revId": "9fff75340bf354d9347601421f7ddb9c65a8014f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
