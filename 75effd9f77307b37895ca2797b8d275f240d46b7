@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7de901e0_4a1cf7ca",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3723,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-31T08:37:28Z",
+      "side": 1,
+      "message": "I wonder whether it would be cleaner to keep on initializing the feedback_slot_index on the outside. Something like:\n\n  int feedback_slot_index \u003d optimize_as_one_shot ? \n        kInvalidSlot : eedback_index(feedback_spec()-\u003eAddCallICSlot());",
+      "revId": "75effd9f77307b37895ca2797b8d275f240d46b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
