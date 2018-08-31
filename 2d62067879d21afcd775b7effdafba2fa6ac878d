@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00ac1e5b_e122e4d6",
+        "filename": "include/v8.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 8187,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-31T05:42:46Z",
+      "side": 1,
+      "message": "Sorry for the late comment, I only thought of this after work yesterday. GetEmbeddedCodeRange/GetBinaryEmbeddedCodeRange or something similar may be better names since they 1. don\u0027t restrict to builtins, and 2. clarify that this is the off-heap code range (in some situations builtins may still be on the heap, e.g. ia32 or the InterpreterEntryTrampoline). Wdyt?",
+      "revId": "2d62067879d21afcd775b7effdafba2fa6ac878d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
