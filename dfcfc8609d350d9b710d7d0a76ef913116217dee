@@ -22,6 +22,30 @@
       "revId": "dfcfc8609d350d9b710d7d0a76ef913116217dee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92b2cd30_55390752",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-31T05:36:28Z",
+      "side": 1,
+      "message": "Maybe you were looking for InstructionStream::TryLookupCode? It takes an off-heap pc and gives you the corresponding Code object.\n\nhttps://cs.chromium.org/chromium/src/v8/src/instruction-stream.h?l\u003d25\u0026rcl\u003de0a58f83255d1dae907e2ba4564ad8928a7dedf4\n\nBut +1 on a Builtins helper in any case.",
+      "parentUuid": "577df2ee_ce1a2000",
+      "range": {
+        "startLine": 150,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 1
+      },
+      "revId": "dfcfc8609d350d9b710d7d0a76ef913116217dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
