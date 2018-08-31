@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29628cc2_b2c2535d",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-31T15:58:47Z",
+      "side": 1,
+      "message": "Can you move this to the header?",
+      "range": {
+        "startLine": 1157,
+        "startChar": 0,
+        "endLine": 1166,
+        "endChar": 35
+      },
+      "revId": "3d86038730bf24b06ce9e6303c4f98ed411d556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
