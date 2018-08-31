@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1baf51fe_8177e381",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-31T22:37:17Z",
+      "side": 1,
+      "message": "Please add braces around multi-line if-statements. V8 style tends to only leave the braces out if the whole thing fits on one line.",
+      "revId": "d9b64c0a74aa4917924e62729ba62ef214f43ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56be9ab1_f0237184",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-31T22:37:17Z",
+      "side": 1,
+      "message": "you should be able to use make_unique to shorten this:\n\nstd::make_unique(icu::TimeZone::createDefault())",
+      "revId": "d9b64c0a74aa4917924e62729ba62ef214f43ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "665cbacc_aabf0d04",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-31T22:37:17Z",
+      "side": 1,
+      "message": "I realize this was pre-existing, but please prefer static_cast to C-style casts. Happy for this to be in a followup if you want to avoid changing it now.",
+      "range": {
+        "startLine": 143,
+        "startChar": 33,
+        "endLine": 143,
+        "endChar": 58
+      },
+      "revId": "d9b64c0a74aa4917924e62729ba62ef214f43ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bcb2ed9_a89099c9",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-31T22:37:17Z",
+      "side": 1,
+      "message": "How does synchronization across threads work with statics like this?",
+      "revId": "d9b64c0a74aa4917924e62729ba62ef214f43ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

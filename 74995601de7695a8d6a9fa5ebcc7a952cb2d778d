@@ -374,6 +374,24 @@
       "revId": "74995601de7695a8d6a9fa5ebcc7a952cb2d778d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9973d5b2_2540e623",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-31T22:37:17Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "8ebf501f_1b4969ec",
+      "revId": "74995601de7695a8d6a9fa5ebcc7a952cb2d778d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
