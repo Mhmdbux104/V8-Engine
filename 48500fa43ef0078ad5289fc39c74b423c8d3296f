@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50234491_5b333298",
+        "filename": "src/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-08-31T11:25:44Z",
+      "side": 1,
+      "message": "We already store the caller of the eval here. You can get the script object from this. Grep the source for \"eval_from_shared\" for more info.",
+      "range": {
+        "startLine": 1244,
+        "startChar": 4,
+        "endLine": 1258,
+        "endChar": 5
+      },
+      "revId": "48500fa43ef0078ad5289fc39c74b423c8d3296f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f12fac73_eaef08bc",
+        "filename": "src/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1781,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-08-31T11:25:44Z",
+      "side": 1,
+      "message": "Let\u0027s not do this. We already have the information via eval_from_shared.",
+      "range": {
+        "startLine": 1781,
+        "startChar": 6,
+        "endLine": 1781,
+        "endChar": 32
+      },
+      "revId": "48500fa43ef0078ad5289fc39c74b423c8d3296f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
