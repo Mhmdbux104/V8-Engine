@@ -1102,7 +1102,6 @@ DEFINE_METHOD(
 // Save references to Intl objects and methods we use, for added security.
 var savedObjects = {
   __proto__: null,
-  'collator': GlobalIntlCollator,
   'numberformat': GlobalIntlNumberFormat,
   'dateformatall': GlobalIntlDateTimeFormat,
   'dateformatdate': GlobalIntlDateTimeFormat,
@@ -1114,7 +1113,6 @@ var savedObjects = {
 // number and date format instances. They'll be created as needed.
 var defaultObjects = {
   __proto__: null,
-  'collator': UNDEFINED,
   'numberformat': UNDEFINED,
   'dateformatall': UNDEFINED,
   'dateformatdate': UNDEFINED,
