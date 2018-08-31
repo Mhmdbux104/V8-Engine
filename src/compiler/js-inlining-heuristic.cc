@@ -694,7 +694,7 @@ bool JSInliningHeuristic::CandidateCompare::operator()(
       // If left and right are both unknown then the ordering is indeterminate,
       // which breaks strict weak ordering requirements, so we fall back to the
       // node id as a tie breaker.
-      return left.node->id() > right.node->id();
+      return left.node->id() < right.node->id();
     }
     return true;
   } else if (left.frequency.IsUnknown()) {
@@ -704,7 +704,7 @@ bool JSInliningHeuristic::CandidateCompare::operator()(
   } else if (left.frequency.value() < right.frequency.value()) {
     return false;
   } else {
-    return left.node->id() > right.node->id();
+    return left.node->id() < right.node->id();
   }
 }
 
