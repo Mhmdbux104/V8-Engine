@@ -22,6 +22,30 @@
       "revId": "7b4ddece02ffaa339e09bcf15576ce7555609597",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f002d63_daa12ddd",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1254,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-08-31T09:45:05Z",
+      "side": 1,
+      "message": "No it\u0027s because no lookup happened at all, and we immediately stopped at this proxy (the receiver).",
+      "parentUuid": "78352c6e_86445b50",
+      "range": {
+        "startLine": 1254,
+        "startChar": 16,
+        "endLine": 1254,
+        "endChar": 43
+      },
+      "revId": "7b4ddece02ffaa339e09bcf15576ce7555609597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
