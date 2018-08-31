@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2500bee_a8c58330",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-31T15:25:19Z",
+      "side": 1,
+      "message": "The CalculateAllocationLimit calls should move into the branches. This duplicates the calls but avoids printing the \"new\" limits when we actually don\u0027t change the limits (see branches below).",
+      "range": {
+        "startLine": 1802,
+        "startChar": 44,
+        "endLine": 1802,
+        "endChar": 68
+      },
+      "revId": "e27d9584e5d818581145e73fb953e34513c8c36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2114a5f1_ceaf5cd0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2312,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-31T15:25:19Z",
+      "side": 1,
+      "message": "We should only do this when incremental marking is not yet started. For on-heap memory we also allow going over the limit during incremental marking.",
+      "range": {
+        "startLine": 2312,
+        "startChar": 2,
+        "endLine": 2312,
+        "endChar": 26
+      },
+      "revId": "e27d9584e5d818581145e73fb953e34513c8c36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a41c01a4_b915f7be",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2313,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-08-31T15:25:19Z",
+      "side": 1,
+      "message": "This may be too expensive: We need to compute the on-heap size by going over all spaces. We either need a global counter for this one or only check it every X bytes. X could be page size which would correspond to the slow allocation path.",
+      "range": {
+        "startLine": 2313,
+        "startChar": 6,
+        "endLine": 2313,
+        "endChar": 25
+      },
+      "revId": "e27d9584e5d818581145e73fb953e34513c8c36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
