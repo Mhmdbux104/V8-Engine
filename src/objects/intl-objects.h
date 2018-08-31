@@ -428,6 +428,17 @@ class Intl {
   // A helper function to help handle Unicode Extensions in locale.
   static std::map<std::string, std::string> LookupUnicodeExtensions(
     const icu::Locale& icu_locale, const std::set<std::string>& relevant_keys);
+
+  enum CacheType {
+    kCollatorForStringLocaleCompare,
+    KDateTimeFormatForDateToLocaleString,
+    KDateTimeFormatForDateToLocaleDateString,
+    KDateTimeFormatForDateToLocaleTimeString,
+    kNumberFormatForNumberToLocaleString
+  };
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> CachedOrNew(
+      Isolate* isolate, Intl::CacheType cache_type, Handle<Object> locales,
+      Handle<Object> options, Handle<Object> defaults);
 };
 
 }  // namespace internal

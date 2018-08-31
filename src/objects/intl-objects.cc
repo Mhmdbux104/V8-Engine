@@ -1972,8 +1972,8 @@ MaybeHandle<Object> Intl::StringLocaleCompare(Isolate* isolate,
   Handle<JSObject> collator;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, collator,
-      CachedOrNewService(isolate, factory->NewStringFromStaticChars("collator"),
-                         locales, options, factory->undefined_value()),
+      Intl::CachedOrNew(isolate, Intl::kCollatorForStringLocaleCompare, locales,
+                        options, factory->undefined_value()),
       Object);
   CHECK(collator->IsJSCollator());
   return Intl::CompareStrings(isolate, Handle<JSCollator>::cast(collator),
@@ -2470,6 +2470,62 @@ std::map<std::string, std::string> Intl::LookupUnicodeExtensions(
   }
 
   return extensions;
+}
+
+namespace {
+
+Handle<JSFunction> GetConstructor(Isolate* isolate,
+                                  Intl::CacheType cache_type) {
+  Handle<Context> native_context =
+      Handle<Context>(isolate->context()->native_context(), isolate);
+  switch (cache_type) {
+    case Intl::kCollatorForStringLocaleCompare:
+      return Handle<JSFunction>(
+          JSFunction::cast(native_context->intl_collator_function()), isolate);
+    case Intl::kNumberFormatForNumberToLocaleString:
+      return Handle<JSFunction>(
+          JSFunction::cast(native_context->intl_number_format_function()),
+          isolate);
+    case Intl::KDateTimeFormatForDateToLocaleString:
+    case Intl::KDateTimeFormatForDateToLocaleDateString:
+    case Intl::KDateTimeFormatForDateToLocaleTimeString:
+      return Handle<JSFunction>(
+          JSFunction::cast(native_context->intl_date_time_format_function()),
+          isolate);
+  }
+}
+
+MaybeHandle<JSObject> CallInitialization(Isolate* isolate,
+                                         Intl::CacheType cache_type,
+                                         Handle<JSObject> obj,
+                                         Handle<Object> locales,
+                                         Handle<Object> options) {
+  switch (cache_type) {
+    case Intl::kCollatorForStringLocaleCompare: {
+      return JSCollator::InitializeCollator(
+          isolate, Handle<JSCollator>::cast(obj), locales, options);
+    }
+    case Intl::kNumberFormatForNumberToLocaleString:
+    case Intl::KDateTimeFormatForDateToLocaleString:
+    case Intl::KDateTimeFormatForDateToLocaleDateString:
+    case Intl::KDateTimeFormatForDateToLocaleTimeString:
+      return MaybeHandle<JSObject>();
+  }
+}
+
+}  // namespace
+
+MaybeHandle<JSObject> Intl::CachedOrNew(Isolate* isolate,
+                                        Intl::CacheType cache_type,
+                                        Handle<Object> locales,
+                                        Handle<Object> options,
+                                        Handle<Object> defaults) {
+  Handle<JSFunction> constructor = GetConstructor(isolate, cache_type);
+  Handle<JSObject> result;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, result,
+                             JSObject::New(constructor, constructor), JSObject);
+  return CallInitialization(isolate, cache_type, result, locales,
+                            defaults->IsUndefined() ? options : defaults);
 }
 
 }  // namespace internal
