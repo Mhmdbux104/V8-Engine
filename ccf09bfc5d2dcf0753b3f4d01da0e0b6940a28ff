@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bad930e_4cfff7d2",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-31T15:56:36Z",
+      "side": 1,
+      "message": "can this be a reference? so that we don\u0027t copy?",
+      "range": {
+        "startLine": 555,
+        "startChar": 26,
+        "endLine": 555,
+        "endChar": 63
+      },
+      "revId": "ccf09bfc5d2dcf0753b3f4d01da0e0b6940a28ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
