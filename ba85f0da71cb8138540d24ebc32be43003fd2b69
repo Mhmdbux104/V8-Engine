@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c2c7153_d013fcb1",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-31T11:36:14Z",
+      "side": 1,
+      "message": "I think there was once a discussion about how to name these lists.\nGiven that the threaded list doesn\u0027t contribute much to the zone it technincal won\u0027t matter that much but it would be probably more consistent to rename it to something close to VariableZoneThreadedList.",
+      "revId": "ba85f0da71cb8138540d24ebc32be43003fd2b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac852ab6_150e06f7",
+        "filename": "src/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1637,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-31T11:36:14Z",
+      "side": 1,
+      "message": "I\u0027m not fully convinced by the name ThreadedListTraits :)",
+      "revId": "ba85f0da71cb8138540d24ebc32be43003fd2b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
