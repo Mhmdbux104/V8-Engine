@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "d51b8a54_7d384d93",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-31T00:37:56Z",
+      "side": 1,
+      "message": "Er, yes, sorry (was thinking of the number conversion).",
+      "parentUuid": "73619c14_77795f91",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 45
+      },
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91df9209_22f7dacc",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 8
@@ -125,6 +149,24 @@
       "side": 1,
       "message": "sorry, I am not 100% sure what do you mean \"simplify all this error-handling by changing where we split this code in two\" mean? What \"two\" are you talking about?",
       "parentUuid": "91df9209_22f7dacc",
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0fc7e5c_cc8fefd9",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-31T00:37:56Z",
+      "side": 1,
+      "message": "\"splitting in two\" in the sense that some lives in JS and some C++ (I haven\u0027t thought of a better idea yet for this CL, though).",
+      "parentUuid": "5687402a_5865a309",
       "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
