@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "29056da5_6daac935",
+        "filename": "tools/profview/profile-utils.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1151884
+      },
+      "writtenOn": "2018-08-31T09:20:26Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem to be a problem in practice.",
+      "parentUuid": "7d57ea1a_914d3cb2",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "334465ba_117710da",
         "filename": "tools/profview/profview.css",
         "patchSetId": 4
@@ -67,6 +85,24 @@
       "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "375f3cc6_51d16f93",
+        "filename": "tools/profview/profview.css",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1151884
+      },
+      "writtenOn": "2018-08-31T09:20:26Z",
+      "side": 1,
+      "message": "That doesn\u0027t seem as descriptive.",
+      "parentUuid": "334465ba_117710da",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "40d0fde0_2fcc2602",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1151884
+      },
+      "writtenOn": "2018-08-31T09:20:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7eced7d_fc8a041d",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b1173aa_214a2f33",
         "filename": "tools/profview/profview.js",
         "patchSetId": 4
@@ -101,6 +155,24 @@
       "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da835a56_e480040b",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1151884
+      },
+      "writtenOn": "2018-08-31T09:20:26Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem to impact performance. I don\u0027t think the browser bothers recalculating anything until the whole function is finished.",
+      "parentUuid": "3b1173aa_214a2f33",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +193,24 @@
     },
     {
       "key": {
+        "uuid": "5e967f8e_87e1476b",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1348,
+      "author": {
+        "id": 1151884
+      },
+      "writtenOn": "2018-08-31T09:20:26Z",
+      "side": 1,
+      "message": "Adding to the class list is more correct, so I\u0027ll keep it.",
+      "parentUuid": "87c7c07e_2cfd06cc",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64eda207_62138b94",
         "filename": "tools/profview/profview.js",
         "patchSetId": 4
@@ -135,6 +225,24 @@
       "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32181ebb_7ec2bf7c",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1364,
+      "author": {
+        "id": 1151884
+      },
+      "writtenOn": "2018-08-31T09:20:26Z",
+      "side": 1,
+      "message": "The elements are explicitly null so they still show up in forEach.",
+      "parentUuid": "64eda207_62138b94",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +263,24 @@
     },
     {
       "key": {
+        "uuid": "ad928e0d_16ca0f59",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1429,
+      "author": {
+        "id": 1151884
+      },
+      "writtenOn": "2018-08-31T09:20:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef042c22_7267926e",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45e040aa_1eba3d28",
         "filename": "tools/profview/profview.js",
         "patchSetId": 4
@@ -169,6 +295,24 @@
       "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e092372_6192ae90",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 1151884
+      },
+      "writtenOn": "2018-08-31T09:20:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45e040aa_1eba3d28",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +333,24 @@
     },
     {
       "key": {
+        "uuid": "4ddd2ce0_2bb443d2",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1151884
+      },
+      "writtenOn": "2018-08-31T09:20:26Z",
+      "side": 1,
+      "message": "I was concerned about this too but it turned out to not actually cause problems in practice (~2ms total for a \u003e50000 line file). If it becomes a bottleneck in the future, I would probably change the linear scan to a binary search tree.",
+      "parentUuid": "bcc5e319_d7f5f3d2",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdb33cb1_31485098",
         "filename": "tools/profview/profview.js",
         "patchSetId": 4
@@ -206,6 +368,24 @@
     },
     {
       "key": {
+        "uuid": "3fdc8253_ca4c1c6c",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1151884
+      },
+      "writtenOn": "2018-08-31T09:20:26Z",
+      "side": 1,
+      "message": "Changed to an Array (Map makes the lazy initialization more verbose). I\u0027ve never actually had for/in over an object be a problem in practice though.",
+      "parentUuid": "bdb33cb1_31485098",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2d2dca6_8e9bee72",
         "filename": "tools/profview/profview.js",
         "patchSetId": 4
@@ -220,6 +400,24 @@
       "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79ca45d8_7e71ba84",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1151884
+      },
+      "writtenOn": "2018-08-31T09:20:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2d2dca6_8e9bee72",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
