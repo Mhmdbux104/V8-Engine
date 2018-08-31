@@ -22,6 +22,7 @@
 #include "src/base/v8-fallthrough.h"
 #include "src/globals.h"
 #include "src/vector.h"
+#include "src/zone/zone.h"
 
 #if defined(V8_OS_AIX)
 #include <fenv.h>  // NOLINT(build/c++11)
@@ -1622,18 +1623,33 @@ static inline V ByteReverse(V value) {
   }
 }
 
-// Represents a linked list that threads through the nodes in the linked list.
-// Entries in the list are pointers to nodes. The nodes need to have a T**
-// next() method that returns the location where the next value is stored.
 template <typename T>
-class ThreadedList final {
+struct ThreadedListTraits {
+  static T** next(T* t) { return t->next(); };
+};
+
+struct EmptyBase {};
+
+// Represents a linked list that threads through the nodes in the linked list.
+// Entries in the list are pointers to nodes. By default nodes need to have a
+// T** next() method that returns the location where the next value is stored.
+// The default can be overwritten by providing a ThreadedTraits class.
+template <typename T, typename TLTraits = ThreadedListTraits<T>,
+          bool UseZone = false>
+class ThreadedList final
+    : public std::conditional_t<UseZone, ZoneObject, EmptyBase> {
  public:
   ThreadedList() : head_(nullptr), tail_(&head_) {}
   void Add(T* v) {
     DCHECK_NULL(*tail_);
     DCHECK_NULL(*v->next());
     *tail_ = v;
-    tail_ = v->next();
+    tail_ = TLTraits::next(v);
+  }
+
+  void Append(ThreadedList<T, TLTraits, UseZone>* list) {
+    *tail_ = list->head_;
+    tail_ = list->tail_;
   }
 
   void Clear() {
@@ -1644,15 +1660,15 @@ class ThreadedList final {
   class Iterator final {
    public:
     Iterator& operator++() {
-      entry_ = (*entry_)->next();
+      entry_ = TLTraits::next(*entry_);
       return *this;
     }
     bool operator!=(const Iterator& other) { return entry_ != other.entry_; }
     T* operator*() { return *entry_; }
     T* operator->() { return *entry_; }
     Iterator& operator=(T* entry) {
-      T* next = *(*entry_)->next();
-      *entry->next() = next;
+      T* next = *TLTraits::next(*entry_);
+      *TLTraits::next(entry) = next;
       *entry_ = entry;
       return *this;
     }
@@ -1668,7 +1684,7 @@ class ThreadedList final {
   class ConstIterator final {
    public:
     ConstIterator& operator++() {
-      entry_ = (*entry_)->next();
+      entry_ = TLTraits::next(*entry_);
       return *this;
     }
     bool operator!=(const ConstIterator& other) {
@@ -1706,6 +1722,8 @@ class ThreadedList final {
 
   bool is_empty() const { return head_ == nullptr; }
 
+  T* first() { return head_; }
+
   // Slow. For testing purposes.
   int LengthForTest() {
     int result = 0;
@@ -1723,6 +1741,9 @@ class ThreadedList final {
   T** tail_;
   DISALLOW_COPY_AND_ASSIGN(ThreadedList);
 };
+
+template <typename T, typename TLTraits = ThreadedListTraits<T>>
+using ZoneThreadedList = ThreadedList<T, TLTraits, true>;
 
 V8_EXPORT_PRIVATE bool PassesFilter(Vector<const char> name,
                                     Vector<const char> filter);
