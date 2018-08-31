@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9069efcc_d03929c9",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-08-31T14:48:48Z",
+      "side": 0,
+      "message": "Explicit pushes not required anymore since we pass args on the stack.",
+      "revId": "75c1c3c34a87d9cbfe0802e571a3db183e182df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
