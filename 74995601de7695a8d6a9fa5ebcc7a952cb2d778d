@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ced03752_b8d99e7a",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-31T16:11:34Z",
+      "side": 1,
+      "message": "It\u0027d be cleaner and will remove indentation to reverse the check and do an early return:\n\n  if (timezone \u003d\u003d nullptr) return icu::TimeZone::createDefault();\n  ...",
+      "revId": "74995601de7695a8d6a9fa5ebcc7a952cb2d778d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95ee10b3_4df4954b",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-08-31T16:11:34Z",
+      "side": 1,
+      "message": "Please check the status",
+      "range": {
+        "startLine": 140,
+        "startChar": 62,
+        "endLine": 140,
+        "endChar": 68
+      },
+      "revId": "74995601de7695a8d6a9fa5ebcc7a952cb2d778d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
