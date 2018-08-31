@@ -265,7 +265,7 @@ std::string JSDateTimeFormat::CanonicalizeTimeZoneID(Isolate* isolate,
 }
 
 MaybeHandle<JSObject> JSDateTimeFormat::ResolvedOptions(
-    Isolate* isolate, Handle<JSReceiver> format_holder) {
+    Isolate* isolate, Handle<JSDateTimeFormat> format_holder) {
   Factory* factory = isolate->factory();
 
   // 3. Let dtf be ? UnwrapDateTimeFormat(dtf).
@@ -280,7 +280,7 @@ MaybeHandle<JSObject> JSDateTimeFormat::ResolvedOptions(
   }
   CHECK(format_holder->IsJSObject());
   icu::SimpleDateFormat* icu_simple_date_format =
-      DateFormat::UnpackDateFormat(Handle<JSObject>::cast(format_holder));
+      format_holder->icu_simple_date_format()->raw();
 
   // 4. Let options be ! ObjectCreate(%ObjectPrototype%).
   Handle<JSObject> options = factory->NewJSObject(isolate->object_function());
@@ -430,18 +430,14 @@ namespace {
 // ecma402/#sec-formatdatetime
 // FormatDateTime( dateTimeFormat, x )
 MaybeHandle<String> FormatDateTime(Isolate* isolate,
-                                   Handle<JSObject> date_time_format_holder,
-                                   double x) {
+                                   Handle<JSDateTimeFormat> format, double x) {
   double date_value = DateCache::TimeClip(x);
   if (std::isnan(date_value)) {
     THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kInvalidTimeValue),
                     String);
   }
 
-  CHECK(Intl::IsObjectOfType(isolate, date_time_format_holder,
-                             Intl::Type::kDateTimeFormat));
-  icu::SimpleDateFormat* date_format =
-      DateFormat::UnpackDateFormat(date_time_format_holder);
+  icu::SimpleDateFormat* date_format = format->icu_simple_date_format()->raw();
   CHECK_NOT_NULL(date_format);
 
   icu::UnicodeString result;
@@ -456,12 +452,10 @@ MaybeHandle<String> FormatDateTime(Isolate* isolate,
 // ecma402/#sec-datetime-format-functions
 // DateTime Format Functions
 MaybeHandle<String> JSDateTimeFormat::DateTimeFormat(
-    Isolate* isolate, Handle<JSObject> date_time_format_holder,
+    Isolate* isolate, Handle<JSDateTimeFormat> date_time_format_holder,
     Handle<Object> date) {
   // 2. Assert: Type(dtf) is Object and dtf has an [[InitializedDateTimeFormat]]
   // internal slot.
-  DCHECK(Intl::IsObjectOfType(isolate, date_time_format_holder,
-                              Intl::Type::kDateTimeFormat));
 
   // 3. If date is not provided or is undefined, then
   double x;
@@ -513,9 +507,11 @@ MaybeHandle<String> JSDateTimeFormat::ToLocaleDateTime(
                                factory->NewStringFromAsciiChecked(service),
                                locales, options, internal_options),
       String);
+  CHECK(date_format->IsJSDateTimeFormat());
+  Handle<JSDateTimeFormat> format = Handle<JSDateTimeFormat>::cast(date_format);
 
   // 5. Return FormatDateTime(dateFormat, x).
-  return FormatDateTime(isolate, date_format, x);
+  return FormatDateTime(isolate, format, x);
 }
 
 namespace {
@@ -644,6 +640,13 @@ MaybeHandle<JSObject> JSDateTimeFormat::Unwrap(Isolate* isolate,
   return Intl::UnwrapReceiver(isolate, receiver, constructor,
                               Intl::Type::kDateTimeFormat, method_name_str,
                               true);
+}
+
+// ecma402/#sec-initializedatetimeformat
+MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::InitializeDateTimeFormat(
+    Isolate* isolate, Handle<JSDateTimeFormat> format, Handle<Object> locales,
+    Handle<Object> options) {
+  return Handle<JSDateTimeFormat>();
 }
 
 }  // namespace internal

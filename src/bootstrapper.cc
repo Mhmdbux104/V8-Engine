@@ -25,6 +25,7 @@
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/intl-objects.h"
 #include "src/objects/js-collator.h"
+#include "src/objects/js-date-time-format.h"
 #include "src/objects/js-list-format.h"
 #include "src/objects/js-locale.h"
 #endif  // V8_INTL_SUPPORT
@@ -2900,9 +2901,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     JSObject::AddProperty(isolate_, global, name, intl, DONT_ENUM);
 
     {
-      Handle<JSFunction> date_time_format_constructor = InstallFunction(
-          isolate_, intl, "DateTimeFormat", JS_OBJECT_TYPE, DateFormat::kSize,
-          0, factory->the_hole_value(), Builtins::kIllegal);
+      Handle<JSFunction> date_time_format_constructor =
+          InstallFunction(isolate_, intl, "DateTimeFormat", JS_OBJECT_TYPE,
+                          JSDateTimeFormat::kSize, 0, factory->the_hole_value(),
+                          Builtins::kIllegal);
       native_context()->set_intl_date_time_format_function(
           *date_time_format_constructor);
 

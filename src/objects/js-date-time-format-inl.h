@@ -18,6 +18,9 @@
 namespace v8 {
 namespace internal {
 
+ACCESSORS(JSDateTimeFormat, icu_simple_date_format,
+          Managed<icu::SimpleDateFormat>, kICUSimpleDateFormatOffset)
+ACCESSORS(JSDateTimeFormat, bound_format, Object, kBoundFormatOffset);
 CAST_ACCESSOR(JSDateTimeFormat);
 
 }  // namespace internal
