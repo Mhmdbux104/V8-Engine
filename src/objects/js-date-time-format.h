@@ -10,6 +10,7 @@
 #define V8_OBJECTS_JS_DATE_TIME_FORMAT_H_
 
 #include "src/isolate.h"
+#include "src/objects/managed.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -23,8 +24,14 @@ namespace internal {
 
 class JSDateTimeFormat : public JSObject {
  public:
+  // ecma402/#sec-initializedatetimeformat
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSDateTimeFormat>
+  InitializeDateTimeFormat(Isolate* isolate, Handle<JSDateTimeFormat> format,
+                           Handle<Object> locales, Handle<Object> options);
+
+  // ecma402/#sec-intl.datetimeformat.prototype.resolvedoptions
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> ResolvedOptions(
-      Isolate* isolate, Handle<JSReceiver> date_time_holder);
+      Isolate* isolate, Handle<JSDateTimeFormat> date_time_format);
 
   // The UnwrapDateTimeFormat abstract operation gets the underlying
   // DateTimeFormat operation for various methods which implement ECMA-402 v1
@@ -46,8 +53,7 @@ class JSDateTimeFormat : public JSObject {
   // ecma402/#sec-datetime-format-functions
   // DateTime Format Functions
   V8_WARN_UNUSED_RESULT static MaybeHandle<String> DateTimeFormat(
-      Isolate* isolate, Handle<JSObject> date_time_format_holder,
-      Handle<Object> date);
+      Isolate* isolate, Handle<JSDateTimeFormat> format, Handle<Object> date);
 
   // ecma-402/#sec-todatetimeoptions
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> ToDateTimeOptions(
@@ -62,13 +68,31 @@ class JSDateTimeFormat : public JSObject {
   DECL_CAST(JSDateTimeFormat)
 
 // Layout description.
-#define JS_DATE_TIME_FORMAT_FIELDS(V) \
-  /* Total size. */                   \
+#define JS_DATE_TIME_FORMAT_FIELDS(V)         \
+  V(kLocaleOffset, kPointerSize)              \
+  V(kNumberingSystemOffset, kPointerSize)     \
+  V(kICUSimpleDateFormatOffset, kPointerSize) \
+  V(kBoundFormatOffset, kPointerSize)         \
+  /* Total size. */                           \
   V(kSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize,
                                 JS_DATE_TIME_FORMAT_FIELDS)
 #undef JS_DATE_TIME_FORMAT_FIELDS
+
+  // ContextSlot defines the context structure for the bound
+  // DateTimeFormat.prototype.toLocale(|Date|Time)String function.
+  enum ContextSlot {
+    // The date_time_format instance that the function holding this context is
+    // bound to.
+    kDateTimeFormat = Context::MIN_CONTEXT_SLOTS,
+    kLength
+  };
+
+  DECL_ACCESSORS(locale, String)
+  DECL_ACCESSORS(numbering_system, String)
+  DECL_ACCESSORS(icu_simple_date_format, Managed<icu::SimpleDateFormat>)
+  DECL_ACCESSORS(bound_format, Object)
 
   DECL_PRINTER(JSDateTimeFormat)
   DECL_VERIFIER(JSDateTimeFormat)
