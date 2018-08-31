@@ -18,7 +18,9 @@ class SetupIsolateDelegateForTests : public SetupIsolateDelegate {
 
   void SetupBuiltins(Isolate* isolate) override;
 
+#ifndef V8_EMBEDDED_BYTECODE_HANDLERS
   void SetupInterpreter(interpreter::Interpreter* interpreter) override;
+#endif
 
   bool SetupHeap(Heap* heap) override;
 };
