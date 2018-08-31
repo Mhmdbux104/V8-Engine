@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c78a99e7_0bc56c89",
+        "filename": "src/interpreter/bytecode-operands.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-31T15:15:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "286e9b0a_4e8919bf",
+      "range": {
+        "startLine": 148,
+        "startChar": 1,
+        "endLine": 148,
+        "endChar": 7
+      },
+      "revId": "11e278a92d52c392f998960efbff55bf6446ecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f599f13b_830c5fbb",
         "filename": "src/interpreter/interpreter.cc",
         "patchSetId": 16
@@ -45,6 +69,30 @@
       "revId": "11e278a92d52c392f998960efbff55bf6446ecc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47da88af_f628aaa8",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-08-31T15:15:41Z",
+      "side": 1,
+      "message": "Good point, this function won\u0027t work with the flag enabled (and thankfully is never called).",
+      "parentUuid": "f599f13b_830c5fbb",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 3
+      },
+      "revId": "11e278a92d52c392f998960efbff55bf6446ecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
