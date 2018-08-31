@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "52867133_3a0436e6",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-31T23:48:28Z",
+      "side": 1,
+      "message": "sorry. I was not aware it is \u003e 80 chars and git cl format change it and I missed that.",
+      "parentUuid": "1baf51fe_8177e381",
+      "revId": "d9b64c0a74aa4917924e62729ba62ef214f43ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56be9ab1_f0237184",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 21
@@ -33,6 +51,24 @@
       "revId": "d9b64c0a74aa4917924e62729ba62ef214f43ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4554644_921c7727",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-31T23:48:28Z",
+      "side": 1,
+      "message": "Does not work somehow.",
+      "parentUuid": "56be9ab1_f0237184",
+      "revId": "d9b64c0a74aa4917924e62729ba62ef214f43ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "d9b64c0a74aa4917924e62729ba62ef214f43ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95fd34d9_fd74a7a7",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-08-31T23:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "665cbacc_aabf0d04",
+      "range": {
+        "startLine": 143,
+        "startChar": 33,
+        "endLine": 143,
+        "endChar": 58
+      },
+      "revId": "d9b64c0a74aa4917924e62729ba62ef214f43ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
