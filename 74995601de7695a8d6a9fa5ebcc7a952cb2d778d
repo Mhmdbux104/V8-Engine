@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "98614c12_98c9f563",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-31T17:27:13Z",
+      "side": 1,
+      "message": "Please return a unique_ptr, to make it clear that the caller takes ownership.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 14
+      },
+      "revId": "74995601de7695a8d6a9fa5ebcc7a952cb2d778d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ced03752_b8d99e7a",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 20
@@ -13,6 +36,29 @@
       "writtenOn": "2018-08-31T16:11:34Z",
       "side": 1,
       "message": "It\u0027d be cleaner and will remove indentation to reverse the check and do an early return:\n\n  if (timezone \u003d\u003d nullptr) return icu::TimeZone::createDefault();\n  ...",
+      "revId": "74995601de7695a8d6a9fa5ebcc7a952cb2d778d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daad9b5d_4174d36d",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-31T17:27:13Z",
+      "side": 1,
+      "message": "Same here, please return a unique_ptr.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 14
+      },
       "revId": "74995601de7695a8d6a9fa5ebcc7a952cb2d778d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -36,6 +82,103 @@
         "endLine": 140,
         "endChar": 68
       },
+      "revId": "74995601de7695a8d6a9fa5ebcc7a952cb2d778d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09d5bac4_582b09a5",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-31T17:27:13Z",
+      "side": 1,
+      "message": "Returning a unique_ptr here seems good too to avoid the manual delete below.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 22
+      },
+      "revId": "74995601de7695a8d6a9fa5ebcc7a952cb2d778d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8d62769_2a9f9be2",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-31T17:27:13Z",
+      "side": 1,
+      "message": "I\u0027d recommend moving this call out to the caller, as it\u0027ll allow you to transfer ownership directly from the unique_ptr to date_format:\n\ndate_format-\u003eadoptCalendar(calendar.release())",
+      "revId": "74995601de7695a8d6a9fa5ebcc7a952cb2d778d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f894388_416e0de7",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-31T17:27:13Z",
+      "side": 1,
+      "message": "This looks to me like a double-delete, see my comment down below in the caller.",
+      "revId": "74995601de7695a8d6a9fa5ebcc7a952cb2d778d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac94ca7b_01fa98d4",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-31T17:27:13Z",
+      "side": 1,
+      "message": "If CreateICUDateFormat returned null, then it already deleted calendar, so this is going to fail.\n\nI think my suggestion above of moving the adoptCalendar call into this function will solve that issue.",
+      "range": {
+        "startLine": 613,
+        "startChar": 42,
+        "endLine": 613,
+        "endChar": 56
+      },
+      "revId": "74995601de7695a8d6a9fa5ebcc7a952cb2d778d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6904c0df_a3964a5c",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-31T17:27:13Z",
+      "side": 1,
+      "message": "I\u0027m curious, did you try a Maybe\u003cstd::unique_ptr\u003cicu::SimpleDateFormat\u003e\u003e (I would imagine there are reasons it wouldn\u0027t work, but I\u0027m honestly not sure)?",
       "revId": "74995601de7695a8d6a9fa5ebcc7a952cb2d778d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
