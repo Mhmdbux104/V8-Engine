@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c13f685c_ec05e701",
+        "filename": "src/log.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-31T09:25:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e37a10e9_1ac0f280",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14785a14_056a4505",
         "filename": "tools/profview/profile-utils.js",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bcb7acf_8929f3e9",
+        "filename": "tools/profview/profile-utils.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-31T09:25:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14785a14_056a4505",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -240,6 +276,24 @@
       "side": 1,
       "message": "The elements are explicitly null so they still show up in forEach.",
       "parentUuid": "64eda207_62138b94",
+      "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4df48c7a_98db628a",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1364,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-08-31T09:25:03Z",
+      "side": 1,
+      "message": "Could you make this explicit here then (I\u0027m terrified of auto coercion :P )?\n\n if (scriptBlock \u003d\u003d\u003d null) continue;",
+      "parentUuid": "32181ebb_7ec2bf7c",
       "revId": "57eaff4d7bb6d8f20a70c13614883aa40c925b8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
