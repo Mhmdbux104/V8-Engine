@@ -191,6 +191,24 @@
     },
     {
       "key": {
+        "uuid": "49a2e76c_fcbe4982",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-08-31T14:25:06Z",
+      "side": 1,
+      "message": "I think we\u0027re focusing in too closely on a sentence fragment, leading to a confusing conversation.\n\nAnyway, it looks like Intl::GetStringOption is the code designed to handle this case (reading a string-valued property off a user-supplied object), so that seems like the way forward for this CL.",
+      "parentUuid": "595696d0_11a4155f",
+      "revId": "cfb3aad6cb8ed349c0bc049d4796b85dfdc6a671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18e25986_69d57010",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 8
