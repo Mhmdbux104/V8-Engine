@@ -24,6 +24,7 @@
 #include "src/objects/hash-table-inl.h"
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/intl-objects.h"
+#include "src/objects/js-break-iterator.h"
 #include "src/objects/js-collator.h"
 #include "src/objects/js-list-format.h"
 #include "src/objects/js-locale.h"
@@ -2983,48 +2984,6 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     }
 
     {
-      Handle<JSFunction> v8_break_iterator_constructor =
-          InstallFunction(isolate_, intl, "v8BreakIterator", JS_OBJECT_TYPE,
-                          V8BreakIterator::kSize, 0, factory->the_hole_value(),
-                          Builtins::kIllegal);
-      native_context()->set_intl_v8_break_iterator_function(
-          *v8_break_iterator_constructor);
-
-      SimpleInstallFunction(
-          isolate(), v8_break_iterator_constructor, "supportedLocalesOf",
-          Builtins::kv8BreakIteratorSupportedLocalesOf, 1, false);
-
-      Handle<JSObject> prototype(
-          JSObject::cast(v8_break_iterator_constructor->prototype()), isolate_);
-
-      // Install the @@toStringTag property on the {prototype}.
-      JSObject::AddProperty(
-          isolate_, prototype, factory->to_string_tag_symbol(),
-          factory->Object_string(),
-          static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
-
-      SimpleInstallGetter(isolate_, prototype,
-                          factory->InternalizeUtf8String("adoptText"),
-                          Builtins::kBreakIteratorPrototypeAdoptText, false);
-
-      SimpleInstallGetter(isolate_, prototype,
-                          factory->InternalizeUtf8String("first"),
-                          Builtins::kBreakIteratorPrototypeFirst, false);
-
-      SimpleInstallGetter(isolate_, prototype,
-                          factory->InternalizeUtf8String("next"),
-                          Builtins::kBreakIteratorPrototypeNext, false);
-
-      SimpleInstallGetter(isolate_, prototype,
-                          factory->InternalizeUtf8String("current"),
-                          Builtins::kBreakIteratorPrototypeCurrent, false);
-
-      SimpleInstallGetter(isolate_, prototype,
-                          factory->InternalizeUtf8String("breakType"),
-                          Builtins::kBreakIteratorPrototypeBreakType, false);
-    }
-
-    {
       Handle<JSFunction> plural_rules_constructor = InstallFunction(
           isolate_, intl, "PluralRules", JS_INTL_PLURAL_RULES_TYPE,
           JSPluralRules::kSize, 0, factory->the_hole_value(),
@@ -4730,6 +4689,57 @@ void Genesis::InitializeGlobal_harmony_intl_relative_time_format() {
   SimpleInstallFunction(isolate(), prototype, "formatToParts",
                         Builtins::kRelativeTimeFormatPrototypeFormatToParts, 2,
                         false);
+}
+
+void Genesis::InitializeGlobal_harmony_intl_break_iterator() {
+  if (!FLAG_harmony_intl_break_iterator) return;
+  Handle<JSObject> intl = Handle<JSObject>::cast(
+      JSReceiver::GetProperty(
+          isolate(),
+          Handle<JSReceiver>(native_context()->global_object(), isolate()),
+          factory()->InternalizeUtf8String("Intl"))
+          .ToHandleChecked());
+
+  Handle<JSFunction> v8_break_iterator_constructor = InstallFunction(
+      isolate(), intl, "v8BreakIterator", JS_INTL_BREAK_ITERATOR_TYPE,
+      JSV8BreakIterator::kSize, 0, factory()->the_hole_value(),
+      Builtins::kBreakIteratorConstructor);
+  v8_break_iterator_constructor->shared()->DontAdaptArguments();
+  InstallWithIntrinsicDefaultProto(
+      isolate(), v8_break_iterator_constructor,
+      Context::INTL_V8_BREAK_ITERATOR_FUNCTION_INDEX);
+
+  SimpleInstallFunction(isolate(), v8_break_iterator_constructor,
+                        "supportedLocalesOf",
+                        Builtins::kv8BreakIteratorSupportedLocalesOf, 1, false);
+
+  Handle<JSObject> prototype(
+      JSObject::cast(v8_break_iterator_constructor->prototype()), isolate());
+
+  // Install the @@toStringTag property on the {prototype}.
+  JSObject::AddProperty(isolate(), prototype, factory()->to_string_tag_symbol(),
+                        factory()->Object_string(),
+                        static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
+
+  SimpleInstallGetter(isolate(), prototype,
+                      factory()->InternalizeUtf8String("adoptText"),
+                      Builtins::kBreakIteratorPrototypeAdoptText, false);
+
+  SimpleInstallGetter(isolate(), prototype,
+                      factory()->InternalizeUtf8String("first"),
+                      Builtins::kBreakIteratorPrototypeFirst, false);
+
+  SimpleInstallGetter(isolate(), prototype,
+                      factory()->InternalizeUtf8String("next"),
+                      Builtins::kBreakIteratorPrototypeNext, false);
+
+  SimpleInstallGetter(isolate(), prototype,
+                      factory()->InternalizeUtf8String("current"),
+                      Builtins::kBreakIteratorPrototypeCurrent, false);
+
+  SimpleInstallGetter(isolate(), prototype,
+                      factory()->InternalizeUtf8String("breakType"),
+                      Builtins::kBreakIteratorPrototypeBreakType, false);
 }
 
 #endif  // V8_INTL_SUPPORT

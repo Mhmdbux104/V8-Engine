@@ -216,10 +216,11 @@ DEFINE_IMPLICATION(harmony_class_fields, harmony_private_fields)
   V(harmony_await_optimization, "harmony await taking 1 tick")
 
 #ifdef V8_INTL_SUPPORT
-#define HARMONY_INPROGRESS(V)                    \
-  HARMONY_INPROGRESS_BASE(V)                     \
-  V(harmony_locale, "Intl.Locale")               \
-  V(harmony_intl_list_format, "Intl.ListFormat") \
+#define HARMONY_INPROGRESS(V)                            \
+  HARMONY_INPROGRESS_BASE(V)                             \
+  V(harmony_locale, "Intl.Locale")                       \
+  V(harmony_intl_break_iterator, "Intl.v8BreakIterator") \
+  V(harmony_intl_list_format, "Intl.ListFormat")         \
   V(harmony_intl_relative_time_format, "Intl.RelativeTimeFormat")
 #else
 #define HARMONY_INPROGRESS(V) HARMONY_INPROGRESS_BASE(V)
