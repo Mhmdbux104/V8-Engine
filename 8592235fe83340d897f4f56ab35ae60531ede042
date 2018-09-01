@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "087a631d_9ee7c96b",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-09-01T21:08:46Z",
+      "side": 1,
+      "message": "how about a quick scan of ASCII-ness before doing anything further (as is done in locale id check code by Brian)? If it\u0027s done elsewhere, it\u0027s great (sorry for missing it).",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 252,
+        "endChar": 28
+      },
+      "revId": "8592235fe83340d897f4f56ab35ae60531ede042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5956d904_69b897ed",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-09-01T21:08:46Z",
+      "side": 1,
+      "message": "again: replace toupper with [a-z] to [A-Z] (lambda or a standalone function).",
+      "range": {
+        "startLine": 253,
+        "startChar": 55,
+        "endLine": 253,
+        "endChar": 62
+      },
+      "revId": "8592235fe83340d897f4f56ab35ae60531ede042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
