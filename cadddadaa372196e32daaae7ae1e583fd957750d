@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc524885_7c847a17",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4694,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-01T23:07:39Z",
+      "side": 1,
+      "message": "Why do you need a flag?",
+      "revId": "cadddadaa372196e32daaae7ae1e583fd957750d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
