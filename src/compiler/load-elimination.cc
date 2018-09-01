@@ -101,6 +101,8 @@ Reduction LoadElimination::Reduce(Node* node) {
   switch (node->opcode()) {
     case IrOpcode::kArrayBufferWasNeutered:
       return ReduceArrayBufferWasNeutered(node);
+    case IrOpcode::kFindOrderedHashMapEntry:
+      return ReduceFindOrderedHashMapEntry(node);
     case IrOpcode::kMapGuard:
       return ReduceMapGuard(node);
     case IrOpcode::kCheckMaps:
@@ -724,6 +726,26 @@ void LoadElimination::AbstractStateForEffectNodes::Set(
 }
 
 Reduction LoadElimination::ReduceArrayBufferWasNeutered(Node* node) {
+  Node* const effect = NodeProperties::GetEffectInput(node);
+  AbstractState const* state = node_states_.Get(effect);
+  if (state == nullptr) return NoChange();
+  if (Node* const check = state->LookupCheck(node)) {
+    ReplaceWithValue(node, check, effect);
+    return Replace(check);
+  }
+  state = state->AddCheck(node, zone());
+  return UpdateState(node, state);
+}
+
+Reduction LoadElimination::ReduceFindOrderedHashMapEntry(Node* node) {
+  // NOTE: This is safe since mutations to JavaScript Maps are not
+  // inlined into optimized code right now, but all of them are left
+  // as Call nodes in the graph, which essentially reset the state
+  // and thus invalidate all FindOrderedHashMapEntry checks.
+  //
+  // If you ever add ways to modify the contents of a Map directly
+  // in TurboFan, you'll need to clear the FindOrderedHashMapEntry
+  // entries for that particular node (i.e. StoreElement maybe).
   Node* const effect = NodeProperties::GetEffectInput(node);
   AbstractState const* state = node_states_.Get(effect);
   if (state == nullptr) return NoChange();
