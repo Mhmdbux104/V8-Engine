@@ -275,6 +275,7 @@ class V8_EXPORT_PRIVATE LoadElimination final
   };
 
   Reduction ReduceArrayBufferWasNeutered(Node* node);
+  Reduction ReduceFindOrderedHashMapEntry(Node* node);
   Reduction ReduceCheckMaps(Node* node);
   Reduction ReduceCompareMaps(Node* node);
   Reduction ReduceMapGuard(Node* node);
