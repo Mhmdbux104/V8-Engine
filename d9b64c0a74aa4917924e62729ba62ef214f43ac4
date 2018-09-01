@@ -187,6 +187,52 @@
       "revId": "d9b64c0a74aa4917924e62729ba62ef214f43ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1225632b_684f0925",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-09-01T20:50:05Z",
+      "side": 1,
+      "message": "This should work, I think, but I\u0027d rather check for ASCII alpha explicitly (\u0027a\u0027 - \u0027z\u0027 and \u0027A\u0027 - \u0027Z\u0027).",
+      "range": {
+        "startLine": 222,
+        "startChar": 8,
+        "endLine": 222,
+        "endChar": 24
+      },
+      "revId": "d9b64c0a74aa4917924e62729ba62ef214f43ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70950af6_34fd4c8e",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-09-01T20:50:05Z",
+      "side": 1,
+      "message": "toupper and tolower are locale-dependent is problematic. I don\u0027t know what toupper(\u0027i\u0027) will do when the locale is Turkish. The result does not fit in \u0027char\u0027. \n\nBetter to use ASCII-only-locale-independent case conversion.",
+      "range": {
+        "startLine": 223,
+        "startChar": 40,
+        "endLine": 223,
+        "endChar": 65
+      },
+      "revId": "d9b64c0a74aa4917924e62729ba62ef214f43ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
