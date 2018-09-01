@@ -19,6 +19,7 @@
 #include "src/objects-inl.h"
 #include "src/objects/intl-objects.h"
 #include "src/objects/js-array-inl.h"
+#include "src/objects/js-break-iterator.h"
 #include "src/objects/js-collator-inl.h"
 #include "src/objects/js-list-format-inl.h"
 #include "src/objects/js-locale-inl.h"
@@ -1138,6 +1139,33 @@ BUILTIN(CollatorInternalCompare) {
 
   // 7. Return CompareStrings(collator, X, Y).
   return *Intl::CompareStrings(isolate, collator_holder, string_x, string_y);
+}
+
+BUILTIN(BreakIteratorConstructor) {
+  HandleScope scope(isolate);
+  Handle<JSReceiver> new_target;
+
+  if (args.new_target()->IsUndefined(isolate)) {
+    new_target = args.target();
+  } else {
+    new_target = Handle<JSReceiver>::cast(args.new_target());
+  }
+
+  // [[Construct]]
+  Handle<JSFunction> target = args.target();
+
+  Handle<Object> locales = args.atOrUndefined(isolate, 1);
+  Handle<Object> options = args.atOrUndefined(isolate, 2);
+
+  Handle<JSObject> break_iterator_obj;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, break_iterator_obj,
+                                     JSObject::New(target, new_target));
+  Handle<JSV8BreakIterator> break_iterator =
+      Handle<JSV8BreakIterator>::cast(break_iterator_obj);
+
+  RETURN_RESULT_OR_FAILURE(isolate,
+                           JSV8BreakIterator::InitializeBreakIterator(
+                               isolate, break_iterator, locales, options));
 }
 
 BUILTIN(BreakIteratorPrototypeAdoptText) {
