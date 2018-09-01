@@ -151,6 +151,24 @@
       "revId": "d9b64c0a74aa4917924e62729ba62ef214f43ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "addfff32_91bb9e98",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-01T00:04:12Z",
+      "side": 1,
+      "message": "Hmm, I don\u0027t think so, there\u0027s still a race to get through the \n\nif (data.size() \u003d\u003d 0)\n\nif-statement. My fuzzy understanding from a bit of Googling around is that it\u0027s only the initialization of the variable which is guaranteed to be synchronized.\n\nTo handle that, it seems like the thing would be to split the initialization of each sub-part into its own function, e.g.:\n\nstatic std::vector\u003cPatternData\u003e data_h12 \u003d CreateDataH12();\n...",
+      "parentUuid": "d30b9cb8_d79a505d",
+      "revId": "d9b64c0a74aa4917924e62729ba62ef214f43ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
