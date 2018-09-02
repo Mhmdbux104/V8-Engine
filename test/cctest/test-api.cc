@@ -5656,11 +5656,40 @@ THREADED_TEST(isNumberType) {
   obj = env->Global()->Get(env.local(), v8_str("obj")).ToLocalChecked();
   CHECK(obj->IsInt32());
   CHECK(obj->IsUint32());
-  // Positive zero
+  // Negative zero
   CompileRun("var obj = -0.0;");
   obj = env->Global()->Get(env.local(), v8_str("obj")).ToLocalChecked();
   CHECK(!obj->IsInt32());
   CHECK(!obj->IsUint32());
+}
+
+THREADED_TEST(IntegerType) {
+#define TEST_INTEGERTYPE(code, value)                                    \
+  do {                                                                   \
+    CompileRun(code);                                                    \
+    Local<Value> obj =                                                   \
+        env->Global()->Get(env.local(), v8_str("obj")).ToLocalChecked(); \
+    CHECK(obj->IsNumber());                                              \
+    CHECK_EQ(value, obj.As<v8::Integer>()->Value());                     \
+  } while (0)
+
+  LocalContext env;
+  v8::HandleScope scope(env->GetIsolate());
+
+  // Small positive integer
+  TEST_INTEGERTYPE("var obj = 42;", 42);
+  // Small negative integer
+  TEST_INTEGERTYPE("var obj = -42;", -42);
+  // Positive non-int32 integer
+  TEST_INTEGERTYPE("var obj = 1099511627776;", 1099511627776);
+  // Negative non-int32 integer
+  TEST_INTEGERTYPE("var obj = -1099511627776;", -1099511627776);
+  // Positive non-integer
+  TEST_INTEGERTYPE("var obj = 3.14;", 3);
+  // Negative non-integer
+  TEST_INTEGERTYPE("var obj = -3.14;", -3);
+
+#undef TEST_INTEGERTYPE
 }
 
 static void CheckUncle(v8::Isolate* isolate, v8::TryCatch* try_catch) {
