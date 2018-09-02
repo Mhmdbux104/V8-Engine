@@ -7694,6 +7694,9 @@ class V8_EXPORT Isolate {
    */
   HeapProfiler* GetHeapProfiler();
 
+  /** Returns the ArrayBuffer::Allocator used in this isolate. */
+  ArrayBuffer::Allocator* GetArrayBufferAllocator();
+
   /**
    * Tells the VM whether the embedder is idle or not.
    */
