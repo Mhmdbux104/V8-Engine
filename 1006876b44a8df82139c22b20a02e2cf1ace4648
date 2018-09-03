@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b9cf206_8adc5014",
+        "filename": "src/builtins/builtins-iterator-gen.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-03T12:34:36Z",
+      "side": 1,
+      "message": "Please document the new argument here.\n\nAlso, shouldn\u0027t the second one be called IterableToListWithSymbolLookup? (Is it used at all?)",
+      "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60787cb4_8a18a72a",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-03T12:34:36Z",
+      "side": 1,
+      "message": "inconsistent naming",
+      "range": {
+        "startLine": 1751,
+        "startChar": 61,
+        "endLine": 1751,
+        "endChar": 75
+      },
+      "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a15010a_eef72f31",
+        "filename": "test/mjsunit/es6/array-spread-holey.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-03T12:34:36Z",
+      "side": 1,
+      "message": "It would be great if you could add even more tests. As we discovered last week, we currently don\u0027t have good coverage.",
+      "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
