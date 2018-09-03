@@ -318,6 +318,24 @@
       "revId": "1e56f24a8ffbd6998a10675a18d7925d4dc10eab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a641546_d53511f4",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-09-03T11:32:56Z",
+      "side": 1,
+      "message": "My bad, thanks for the clarification.",
+      "parentUuid": "230a0c83_126d9f0e",
+      "revId": "1e56f24a8ffbd6998a10675a18d7925d4dc10eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
