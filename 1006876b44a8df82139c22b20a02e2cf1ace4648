@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fc3d6ce3_a90cf9bd",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-09-03T13:52:39Z",
+      "side": 1,
+      "message": "Can you elaborate on your suggestion? Currently the flag is exposed by IterableToList because it is used by both who do and do not care about holes. IterableToListWithSymbolLookup does care and it calls IterableToList to avoid code duplication. IIUC, your suggestion would duplicate the code between the 2 builtins?",
+      "parentUuid": "d6cea9d9_117b5e08",
+      "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b9cf206_8adc5014",
         "filename": "src/builtins/builtins-iterator-gen.h",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4469b219_d417282d",
+        "filename": "src/builtins/builtins-iterator-gen.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-09-03T13:52:39Z",
+      "side": 1,
+      "message": "The second one is not used, so it\u0027s removed now.",
+      "parentUuid": "5b9cf206_8adc5014",
+      "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9bee85dc_dc38e940",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-09-03T13:52:39Z",
+      "side": 1,
+      "message": "I tried another name, please check.",
+      "parentUuid": "8bbaeadf_fb2cd3f2",
+      "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1928f1b6_34a5ab6d",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 5
@@ -67,6 +121,24 @@
       "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e853b439_158b7a35",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-09-03T13:52:39Z",
+      "side": 1,
+      "message": "You\u0027re right. I\u0027ve moved the check to IterableToList.",
+      "parentUuid": "1928f1b6_34a5ab6d",
+      "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "a4c0bf47_d07bba8f",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-09-03T13:52:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60787cb4_8a18a72a",
+      "range": {
+        "startLine": 1751,
+        "startChar": 61,
+        "endLine": 1751,
+        "endChar": 75
+      },
+      "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49d87cb5_2c333107",
         "filename": "test/mjsunit/es6/array-spread-holey.js",
         "patchSetId": 5
@@ -107,6 +203,24 @@
       "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "406ce023_275bb9b5",
+        "filename": "test/mjsunit/es6/array-spread-holey.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-09-03T13:52:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49d87cb5_2c333107",
+      "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
