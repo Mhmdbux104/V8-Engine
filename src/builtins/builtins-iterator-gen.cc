@@ -38,8 +38,7 @@ IteratorRecord IteratorBuiltinsAssembler::GetIterator(Node* context,
 
   BIND(&if_not_callable);
   {
-    Node* ret = CallRuntime(Runtime::kThrowTypeError, context,
-                            SmiConstant(MessageTemplate::kNotIterable), object);
+    Node* ret = CallRuntime(Runtime::kThrowIteratorError, context, object);
     GotoIfException(ret, if_exception, exception);
     Unreachable();
   }
@@ -197,62 +196,40 @@ void IteratorBuiltinsAssembler::IteratorCloseOnException(
 
 TNode<JSArray> IteratorBuiltinsAssembler::IterableToList(
     TNode<Context> context, TNode<Object> iterable, TNode<Object> iterator_fn) {
-  Label fast_path(this), slow_path(this), done(this);
+  // 1. Let iteratorRecord be ? GetIterator(items, method).
+  IteratorRecord iterator_record = GetIterator(context, iterable, iterator_fn);
 
-  TVARIABLE(JSArray, created_list);
+  // 2. Let values be a new empty List.
+  GrowableFixedArray values(state());
 
-  Branch(IsFastJSArrayWithNoCustomIteration(iterable, context), &fast_path,
-         &slow_path);
-
-  // This is a fast-path for ignoring the iterator.
-  BIND(&fast_path);
+  Variable* vars[] = {values.var_array(), values.var_length(),
+                      values.var_capacity()};
+  Label loop_start(this, 3, vars), done(this);
+  Goto(&loop_start);
+  // 3. Let next be true.
+  // 4. Repeat, while next is not false
+  BIND(&loop_start);
   {
-    TNode<JSArray> input_array = CAST(iterable);
-    created_list = CAST(CloneFastJSArray(context, input_array));
-    Goto(&done);
-  }
-
-  BIND(&slow_path);
-  {
-    // 1. Let iteratorRecord be ? GetIterator(items, method).
-    IteratorRecord iterator_record =
-        GetIterator(context, iterable, iterator_fn);
-
-    // 2. Let values be a new empty List.
-    GrowableFixedArray values(state());
-
-    Variable* vars[] = {values.var_array(), values.var_length(),
-                        values.var_capacity()};
-    Label loop_start(this, 3, vars), loop_end(this);
+    //  a. Set next to ? IteratorStep(iteratorRecord).
+    TNode<Object> next = CAST(IteratorStep(context, iterator_record, &done));
+    //  b. If next is not false, then
+    //   i. Let nextValue be ? IteratorValue(next).
+    TNode<Object> next_value = CAST(IteratorValue(context, next));
+    //   ii. Append nextValue to the end of the List values.
+    values.Push(next_value);
     Goto(&loop_start);
-    // 3. Let next be true.
-    // 4. Repeat, while next is not false
-    BIND(&loop_start);
-    {
-      //  a. Set next to ? IteratorStep(iteratorRecord).
-      TNode<Object> next =
-          CAST(IteratorStep(context, iterator_record, &loop_end));
-      //  b. If next is not false, then
-      //   i. Let nextValue be ? IteratorValue(next).
-      TNode<Object> next_value = CAST(IteratorValue(context, next));
-      //   ii. Append nextValue to the end of the List values.
-      values.Push(next_value);
-      Goto(&loop_start);
-    }
-    BIND(&loop_end);
-
-    created_list = values.ToJSArray(context);
-    Goto(&done);
   }
 
   BIND(&done);
-  return created_list.value();
+  return values.ToJSArray(context);
 }
 
-TNode<JSArray> IteratorBuiltinsAssembler::IterableToList(
+TNode<JSArray> IteratorBuiltinsAssembler::IterableToListFast(
     TNode<Context> context, TNode<Object> iterable) {
-  TNode<Object> method = GetIteratorMethod(context, iterable);
-  return IterableToList(context, iterable, method);
+  CSA_ASSERT(this, IsFastJSArrayWithNoCustomIteration(iterable, context));
+
+  TNode<JSArray> input_array = CAST(iterable);
+  return CAST(CloneFastJSArray(context, input_array));
 }
 
 }  // namespace internal

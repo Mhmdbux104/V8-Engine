@@ -1069,6 +1069,7 @@ TNode<BoolT> CodeStubAssembler::IsFastJSArrayWithNoCustomIteration(
   Label if_false(this, Label::kDeferred), if_fast(this), exit(this);
   TVARIABLE(BoolT, var_result);
   BranchIfFastJSArray(object, context, &if_fast, &if_false, true);
+
   BIND(&if_fast);
   {
     // Check that the Array.prototype hasn't been modified in a way that would
@@ -1080,6 +1081,7 @@ TNode<BoolT> CodeStubAssembler::IsFastJSArrayWithNoCustomIteration(
                   SmiConstant(Isolate::kProtectorValid));
     Goto(&exit);
   }
+
   BIND(&if_false);
   {
     var_result = Int32FalseConstant();

@@ -1607,14 +1607,52 @@ TF_BUILTIN(TypedArrayOf, TypedArrayBuiltinsAssembler) {
 }
 
 // This builtin always returns a new JSArray and is thus safe to use even in the
-// presence of code that may call back into user-JS.
+// presence of code that may call back into user-JS. This builtin will take the
+// fast path if the iterable is a fast array, even if it is holey.
 TF_BUILTIN(IterableToList, TypedArrayBuiltinsAssembler) {
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
   TNode<Object> iterable = CAST(Parameter(Descriptor::kIterable));
   TNode<Object> iterator_fn = CAST(Parameter(Descriptor::kIteratorFn));
-
   IteratorBuiltinsAssembler iterator_assembler(state());
-  Return(iterator_assembler.IterableToList(context, iterable, iterator_fn));
+
+  Label slow_path(this);
+
+  GotoIfNot(IsFastJSArrayWithNoCustomIteration(iterable, context), &slow_path);
+
+  // This is a fast-path for ignoring the iterator.
+  Return(iterator_assembler.IterableToListFast(context, iterable));
+
+  BIND(&slow_path);
+  { Return(iterator_assembler.IterableToList(context, iterable, iterator_fn)); }
+}
+
+// This builtin use the default Symbol.iterator for the iterator, and takes
+// the fast path only if the iterable is a fast _packed_ array.
+// TODO(dhai): this is duplicating (generated) code with IterableToList.
+TF_BUILTIN(IterableToListWithSymbolLookup, TypedArrayBuiltinsAssembler) {
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<Object> iterable = CAST(Parameter(Descriptor::kIterable));
+  IteratorBuiltinsAssembler iterator_assembler(state());
+
+  Label slow_path(this);
+
+  GotoIfNot(IsFastJSArrayWithNoCustomIteration(iterable, context), &slow_path);
+  // Here we are guaranteed that iterable is a JSArray with an original
+  // iterator.
+  Node* map = LoadMap(CAST(iterable));
+  Node* elements_kind = LoadMapElementsKind(map);
+  // Take the slow path if the array is holey.
+  GotoIf(IsHoleyFastElementsKind(elements_kind), &slow_path);
+
+  // This is a fast-path for ignoring the iterator.
+  Return(iterator_assembler.IterableToListFast(context, iterable));
+
+  BIND(&slow_path);
+  {
+    TNode<Object> iterator_fn =
+        iterator_assembler.GetIteratorMethod(context, iterable);
+    Return(iterator_assembler.IterableToList(context, iterable, iterator_fn));
+  }
 }
 
 // ES6 #sec-%typedarray%.from

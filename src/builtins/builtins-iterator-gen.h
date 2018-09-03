@@ -55,9 +55,21 @@ class IteratorBuiltinsAssembler : public CodeStubAssembler {
                                 Variable* exception);
 
   // /#sec-iterabletolist
+  // Build a JSArray by iterating over {iterable} using {iterator_fn},
+  // following the ECMAscript spec.
   TNode<JSArray> IterableToList(TNode<Context> context, TNode<Object> iterable,
                                 TNode<Object> iterator_fn);
-  TNode<JSArray> IterableToList(TNode<Context> context, TNode<Object> iterable);
+
+  // Fast path for IterableToList when {iterable} is a fast array. This will
+  // skip the iterator and copy the backing store to the new array. This should
+  // only be used if the Array prototype and the iterator are untouched. Note
+  // that if the array has holes, the holes will be copied to the new array,
+  // which is inconsistent with the behavior of iteration (IterableToList),
+  // where holes will be replaced with undefined. To maintain the correct
+  // behavior of holey arrays, use IterableToListSlow or fill the holes with
+  // undefined.
+  TNode<JSArray> IterableToListFast(TNode<Context> context,
+                                    TNode<Object> iterable);
 };
 
 }  // namespace internal
