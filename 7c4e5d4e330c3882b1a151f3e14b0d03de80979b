@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1c0146d3_f7e9a587",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-03T10:28:39Z",
+      "side": 1,
+      "message": "The location of extra slots changed.  Previously they were \u0027above\u0027 the return address, now they are \u0027below\u0027. The logic in this helper doesn\u0027t care whether they are above/below so I changed it to \u0027around\u0027 as in \u0027surrounding\u0027.",
+      "parentUuid": "7b3c03bb_b2bd9384",
+      "range": {
+        "startLine": 1053,
+        "startChar": 32,
+        "endLine": 1053,
+        "endChar": 38
+      },
+      "revId": "7c4e5d4e330c3882b1a151f3e14b0d03de80979b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f39ce1fb_7b893852",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "7c4e5d4e330c3882b1a151f3e14b0d03de80979b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e32029c_717dea40",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-03T10:28:39Z",
+      "side": 1,
+      "message": "Agreed, but this ordering is consistent with other comments in this file.",
+      "parentUuid": "f39ce1fb_7b893852",
+      "range": {
+        "startLine": 1091,
+        "startChar": 6,
+        "endLine": 1094,
+        "endChar": 34
+      },
+      "revId": "7c4e5d4e330c3882b1a151f3e14b0d03de80979b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "665f3dbf_eb8a2e94",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-03T10:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "578f8a81_3be0e3fe",
+      "range": {
+        "startLine": 1099,
+        "startChar": 43,
+        "endLine": 1099,
+        "endChar": 44
+      },
+      "revId": "7c4e5d4e330c3882b1a151f3e14b0d03de80979b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c8ba899_93427292",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "7c4e5d4e330c3882b1a151f3e14b0d03de80979b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b8f5683_b67a1e55",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-03T10:28:39Z",
+      "side": 1,
+      "message": "It could be useful for future refactorings in case we change the # of pushed slots that must be preserved. I could see that coming e.g. for the upcoming root register builtin refactor.",
+      "parentUuid": "3c8ba899_93427292",
+      "range": {
+        "startLine": 1104,
+        "startChar": 6,
+        "endLine": 1104,
+        "endChar": 70
+      },
+      "revId": "7c4e5d4e330c3882b1a151f3e14b0d03de80979b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "66b7d3ba_c01863ef",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-03T10:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa18376e_bbf3f6d4",
+      "range": {
+        "startLine": 1126,
+        "startChar": 4,
+        "endLine": 1126,
+        "endChar": 46
+      },
+      "revId": "7c4e5d4e330c3882b1a151f3e14b0d03de80979b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27cb06b8_968d8db2",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 7
@@ -137,6 +257,30 @@
       "revId": "7c4e5d4e330c3882b1a151f3e14b0d03de80979b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04cf04c7_6ab90fe2",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-03T10:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27cb06b8_968d8db2",
+      "range": {
+        "startLine": 1138,
+        "startChar": 3,
+        "endLine": 1138,
+        "endChar": 46
+      },
+      "revId": "7c4e5d4e330c3882b1a151f3e14b0d03de80979b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
