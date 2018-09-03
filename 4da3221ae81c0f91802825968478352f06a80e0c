@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0068714c_10f2debe",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5680,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-09-03T18:53:27Z",
+      "side": 1,
+      "message": "I would actually prefer to have this as a function call rather than macro.\n\nYou could also get the value from CompileRun directly, like this:\n\nLocal\u003cValue\u003e obj \u003d CompileRun(code);",
+      "range": {
+        "startLine": 5680,
+        "startChar": 2,
+        "endLine": 5680,
+        "endChar": 18
+      },
+      "revId": "4da3221ae81c0f91802825968478352f06a80e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
