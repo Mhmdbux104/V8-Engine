@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4ad65eaf_e7067c0b",
+        "filename": "src/builtins/builtins-iterator-gen.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-09-03T16:07:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37f57667_b58ae52c",
+      "revId": "912edc90f6ea24ada1ecacab050586c144aa8e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a390fbc_5ead7f07",
         "filename": "src/builtins/builtins-iterator-gen.h",
         "patchSetId": 6
@@ -39,6 +57,30 @@
       "revId": "912edc90f6ea24ada1ecacab050586c144aa8e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c315107_fffd785a",
+        "filename": "src/builtins/builtins-iterator-gen.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-09-03T16:07:34Z",
+      "side": 1,
+      "message": "This is no longer used after Jakob\u0027s suggestion.",
+      "parentUuid": "5a390fbc_5ead7f07",
+      "range": {
+        "startLine": 67,
+        "startChar": 45,
+        "endLine": 67,
+        "endChar": 68
+      },
+      "revId": "912edc90f6ea24ada1ecacab050586c144aa8e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
