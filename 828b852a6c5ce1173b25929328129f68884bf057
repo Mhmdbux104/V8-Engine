@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f1a418b_29c81966",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-03T08:36:05Z",
+      "side": 1,
+      "message": "For later cleanup, let\u0027s unify these two defines (only after this has stuck though, and can be done as some of the other cleanup to make bytecode handlers always be builtins, regardless of embedding).",
+      "revId": "828b852a6c5ce1173b25929328129f68884bf057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
