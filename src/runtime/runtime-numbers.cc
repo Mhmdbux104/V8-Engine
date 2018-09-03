@@ -82,11 +82,19 @@ RUNTIME_FUNCTION(Runtime_NumberToString) {
 // -1 if x < y
 //  0 if x == y
 //  1 if x > y
+// TODO(szuend): Remove once the call-site in src/js/array.js is gone.
 RUNTIME_FUNCTION(Runtime_SmiLexicographicCompare) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_SMI_ARG_CHECKED(x_value, 0);
-  CONVERT_SMI_ARG_CHECKED(y_value, 1);
+  CONVERT_ARG_CHECKED(Smi, x_value, 0);
+  CONVERT_ARG_CHECKED(Smi, y_value, 1);
+
+  return SmiLexicographicCompare(x_value, y_value);
+}
+
+Smi* SmiLexicographicCompare(Smi* x, Smi* y) {
+  int x_value = Smi::ToInt(x);
+  int y_value = Smi::ToInt(y);
 
   // If the integers are equal so are the string representations.
   if (x_value == y_value) return Smi::FromInt(0);
@@ -183,7 +191,6 @@ RUNTIME_FUNCTION(Runtime_GetHoleNaNLower) {
   DCHECK_EQ(0, args.length());
   return *isolate->factory()->NewNumberFromUint(kHoleNanLower32);
 }
-
 
 }  // namespace internal
 }  // namespace v8
