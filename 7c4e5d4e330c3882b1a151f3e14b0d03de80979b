@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b3c03bb_b2bd9384",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-03T10:16:58Z",
+      "side": 1,
+      "message": "Not sure what around means here. IMO above was more clear (the number of slots above the return address we need to move)",
+      "range": {
+        "startLine": 1053,
+        "startChar": 32,
+        "endLine": 1053,
+        "endChar": 38
+      },
+      "revId": "7c4e5d4e330c3882b1a151f3e14b0d03de80979b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f39ce1fb_7b893852",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-03T10:16:58Z",
+      "side": 1,
+      "message": "The ordering of this seems upside down (stacks grow up).",
+      "range": {
+        "startLine": 1091,
+        "startChar": 6,
+        "endLine": 1094,
+        "endChar": 34
+      },
+      "revId": "7c4e5d4e330c3882b1a151f3e14b0d03de80979b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "578f8a81_3be0e3fe",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-03T10:16:58Z",
+      "side": 1,
+      "message": "and stack spill slots",
+      "range": {
+        "startLine": 1099,
+        "startChar": 43,
+        "endLine": 1099,
+        "endChar": 44
+      },
+      "revId": "7c4e5d4e330c3882b1a151f3e14b0d03de80979b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c8ba899_93427292",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-03T10:16:58Z",
+      "side": 1,
+      "message": "Do we need this as an argument? We only seem to call it with this constant now.",
+      "range": {
+        "startLine": 1104,
+        "startChar": 6,
+        "endLine": 1104,
+        "endChar": 70
+      },
+      "revId": "7c4e5d4e330c3882b1a151f3e14b0d03de80979b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa18376e_bbf3f6d4",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-03T10:16:58Z",
+      "side": 1,
+      "message": "Drop(1) instead",
+      "range": {
+        "startLine": 1126,
+        "startChar": 4,
+        "endLine": 1126,
+        "endChar": 46
+      },
+      "revId": "7c4e5d4e330c3882b1a151f3e14b0d03de80979b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27cb06b8_968d8db2",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-03T10:16:58Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1138,
+        "startChar": 3,
+        "endLine": 1138,
+        "endChar": 46
+      },
+      "revId": "7c4e5d4e330c3882b1a151f3e14b0d03de80979b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
