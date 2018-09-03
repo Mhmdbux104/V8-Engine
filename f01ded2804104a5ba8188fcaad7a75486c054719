@@ -16,6 +16,24 @@
       "revId": "f01ded2804104a5ba8188fcaad7a75486c054719",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db2ad13a_580cf854",
+        "filename": "src/ia32/interface-descriptors-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-03T12:54:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "556ebefc_4fb5ecb2",
+      "revId": "f01ded2804104a5ba8188fcaad7a75486c054719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
