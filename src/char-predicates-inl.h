@@ -52,6 +52,8 @@ inline bool IsOctalDigit(uc32 c) {
   return IsInRange(c, '0', '7');
 }
 
+inline bool IsNonOctalDigit(uc32 c) { return IsInRange(c, '8', '9'); }
+
 inline bool IsBinaryDigit(uc32 c) {
   // ECMA-262, 6th, 7.8.3
   return c == '0' || c == '1';
