@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "471eea47_aa97d9b6",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-03T07:54:09Z",
+      "side": 1,
+      "message": "I\u0027d probably stick with \"static const int\" for both, preferring constexpr when there is actually an expression.",
+      "revId": "30f4ef9d23d5358a181f6c60e3144464aac86671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
