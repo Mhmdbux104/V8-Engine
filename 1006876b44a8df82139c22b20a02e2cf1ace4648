@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "03bdb5f3_725b3e1a",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-03T14:02:05Z",
+      "side": 1,
+      "message": "Code duplication should be minimal if we expose fast- and slow-paths from the iterator assembler. In pseudo-code, IterableToListWithSymbolLookup would be:\n\n BranchIfFastJSArray(array, \u0026fast, \u0026slow);\n\n BIND(\u0026fast);\n GotoIf(IsHoley(array.elements), \u0026slow);\n IteratorAssembler.IterableToListFast(array);\n\n BIND(\u0026slow);\n IteratorAssembler.IterableToListSlow(array);\n\nAll other code would remain unmodified.",
+      "parentUuid": "fc3d6ce3_a90cf9bd",
+      "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b9cf206_8adc5014",
         "filename": "src/builtins/builtins-iterator-gen.h",
         "patchSetId": 5
