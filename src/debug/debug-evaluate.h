@@ -41,7 +41,8 @@ class DebugEvaluate : public AllStatic {
 
   static DebugInfo::SideEffectState FunctionGetSideEffectState(
       Isolate* isolate, Handle<SharedFunctionInfo> info);
-  static bool CallbackHasNoSideEffect(Object* callback_info);
+  static bool CallbackHasNoSideEffect(Object* callback_info, JSObject* receiver,
+                                      bool is_accessor_setter);
   static void ApplySideEffectChecks(Handle<BytecodeArray> bytecode_array);
 
  private:
