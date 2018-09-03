@@ -22,27 +22,24 @@ class JavaScriptFrame;
 
 // The list of accessor descriptors. This is a second-order macro
 // taking a macro to be applied to all accessor descriptor names.
-#define ACCESSOR_INFO_LIST(V)                                       \
-  V(arguments_iterator, ArgumentsIterator)                          \
-  V(array_length, ArrayLength)                                      \
-  V(bound_function_length, BoundFunctionLength)                     \
-  V(bound_function_name, BoundFunctionName)                         \
-  V(error_stack, ErrorStack)                                        \
-  V(function_arguments, FunctionArguments)                          \
-  V(function_caller, FunctionCaller)                                \
-  V(function_name, FunctionName)                                    \
-  V(function_length, FunctionLength)                                \
-  V(function_prototype, FunctionPrototype)                          \
-  V(string_length, StringLength)
-
-#define SIDE_EFFECT_FREE_ACCESSOR_INFO_LIST(V) \
-  V(ArrayLength)                               \
-  V(BoundFunctionLength)                       \
-  V(BoundFunctionName)                         \
-  V(FunctionName)                              \
-  V(FunctionLength)                            \
-  V(FunctionPrototype)                         \
-  V(StringLength)
+// V(accessor_name, AccessorName, GetterSideEffectType, SetterSideEffectType)
+#define ACCESSOR_INFO_LIST(V)                                                  \
+  V(arguments_iterator, ArgumentsIterator, kHasNoSideEffect,                   \
+    kRequiresReceiverCheck)                                                    \
+  V(array_length, ArrayLength, kHasNoSideEffect, kRequiresReceiverCheck)       \
+  V(bound_function_length, BoundFunctionLength, kHasNoSideEffect,              \
+    kRequiresReceiverCheck)                                                    \
+  V(bound_function_name, BoundFunctionName, kHasNoSideEffect,                  \
+    kRequiresReceiverCheck)                                                    \
+  V(error_stack, ErrorStack, kRequiresReceiverCheck, kRequiresReceiverCheck)   \
+  V(function_arguments, FunctionArguments, kHasNoSideEffect,                   \
+    kRequiresReceiverCheck)                                                    \
+  V(function_caller, FunctionCaller, kHasNoSideEffect, kRequiresReceiverCheck) \
+  V(function_name, FunctionName, kHasNoSideEffect, kRequiresReceiverCheck)     \
+  V(function_length, FunctionLength, kHasNoSideEffect, kRequiresReceiverCheck) \
+  V(function_prototype, FunctionPrototype, kHasNoSideEffect,                   \
+    kRequiresReceiverCheck)                                                    \
+  V(string_length, StringLength, kHasNoSideEffect, kRequiresReceiverCheck)
 
 #define ACCESSOR_SETTER_LIST(V) \
   V(ArrayLengthSetter)          \
@@ -55,9 +52,9 @@ class JavaScriptFrame;
 
 class Accessors : public AllStatic {
  public:
-#define ACCESSOR_GETTER_DECLARATION(accessor_name, AccessorName) \
-  static void AccessorName##Getter(                              \
-      v8::Local<v8::Name> name,                                  \
+#define ACCESSOR_GETTER_DECLARATION(accessor_name, AccessorName, ...) \
+  static void AccessorName##Getter(                                   \
+      v8::Local<v8::Name> name,                                       \
       const v8::PropertyCallbackInfo<v8::Value>& info);
   ACCESSOR_INFO_LIST(ACCESSOR_GETTER_DECLARATION)
 #undef ACCESSOR_GETTER_DECLARATION
@@ -118,7 +115,7 @@ class Accessors : public AllStatic {
       AccessorNameBooleanSetterCallback setter);
 
  private:
-#define ACCESSOR_INFO_DECLARATION(accessor_name, AccessorName) \
+#define ACCESSOR_INFO_DECLARATION(accessor_name, AccessorName, ...) \
   static Handle<AccessorInfo> Make##AccessorName##Info(Isolate* isolate);
   ACCESSOR_INFO_LIST(ACCESSOR_INFO_DECLARATION)
 #undef ACCESSOR_INFO_DECLARATION
