@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbbb596f_f9f28d47",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2213,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-03T09:25:09Z",
+      "side": 1,
+      "message": "nit: s/test codegen/wasm stub codegen/",
+      "range": {
+        "startLine": 2213,
+        "startChar": 41,
+        "endLine": 2213,
+        "endChar": 53
+      },
+      "revId": "e17f266d2c8f8c2edde6d74fe4d003a46ebb392a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "256ef515_26e4aae3",
+        "filename": "src/compiler/pipeline.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-03T09:25:09Z",
+      "side": 1,
+      "message": "nit: Is it really needed to export this method? We don\u0027t seem to be using it from tests so I think we should get by without the \"V8_EXPORT_PRIVATE\" here. If so, I\u0027d vote for dropping it.",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 19
+      },
+      "revId": "e17f266d2c8f8c2edde6d74fe4d003a46ebb392a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
