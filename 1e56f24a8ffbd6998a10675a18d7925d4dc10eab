@@ -300,6 +300,24 @@
       "revId": "1e56f24a8ffbd6998a10675a18d7925d4dc10eab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "230a0c83_126d9f0e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-03T09:39:09Z",
+      "side": 1,
+      "message": "Yes that\u0027s right, but a failing CHECK always terminates the process.",
+      "parentUuid": "21ab9545_4411b9bc",
+      "revId": "1e56f24a8ffbd6998a10675a18d7925d4dc10eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
