@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0930e41d_64594836",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-09-03T08:09:01Z",
+      "side": 1,
+      "message": "Just a food for thought: speaking of consistency, I can see why we stick to the naming of the underlying fields, though I can\u0027t keep myself from raising this question again - don\u0027t we want to use the opportunity and introduce a consistent interface in the *Data classes?",
+      "revId": "1e56f24a8ffbd6998a10675a18d7925d4dc10eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae2b61e6_e7617f3a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-09-03T08:09:01Z",
+      "side": 1,
+      "message": "Is it intentional that we use the object directly in the constructor and objects\u0027s getter in the other methods? The same applies for the other successors of HeapObjectData.",
+      "revId": "1e56f24a8ffbd6998a10675a18d7925d4dc10eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25483be2_f09af2ce",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-09-03T08:09:01Z",
+      "side": 1,
+      "message": "Nit: The name \"vector\" doesn\u0027t convey a meaning really. Can we use for instance \"unserialized_feedback_vector\" or at least \"feedback_vector\"?",
+      "range": {
+        "startLine": 537,
+        "startChar": 25,
+        "endLine": 537,
+        "endChar": 31
+      },
+      "revId": "1e56f24a8ffbd6998a10675a18d7925d4dc10eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf80543a_70600bf8",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-09-03T08:09:01Z",
+      "side": 1,
+      "message": "Same comment as for \"vector\" above, moreover VS seems to highlight \"array\" as a C++ keyword, even though it actually isn\u0027t: https://stackoverflow.com/a/372602\n\nNevertheless, if we happen to include std\u0027s containers in this file, we\u0027ll end up with name clashes. At least for me, the original \"fixed_array\" is fine and \"unserialized_fixed_array\" might be even better.",
+      "range": {
+        "startLine": 591,
+        "startChar": 21,
+        "endLine": 591,
+        "endChar": 26
+      },
+      "revId": "1e56f24a8ffbd6998a10675a18d7925d4dc10eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2c9b383_e3f102e4",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-09-03T08:09:01Z",
+      "side": 1,
+      "message": "Another food for thought: are we fine describing the serialization status with a simple boolean? What if one of the CHECK-s below failed? Sorry I can\u0027t suggest any concrete alternative for now.",
+      "revId": "1e56f24a8ffbd6998a10675a18d7925d4dc10eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
