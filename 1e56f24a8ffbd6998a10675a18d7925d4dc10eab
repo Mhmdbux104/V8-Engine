@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9c32f80c_2f1ea7f0",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-03T09:04:02Z",
+      "side": 1,
+      "message": "consistent in what sense?",
+      "parentUuid": "0930e41d_64594836",
+      "revId": "1e56f24a8ffbd6998a10675a18d7925d4dc10eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae2b61e6_e7617f3a",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "0919515b_f2ac50d7",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-03T09:04:02Z",
+      "side": 1,
+      "message": "Yes, the object argument has a more precise type than the accessor/member.",
+      "parentUuid": "ae2b61e6_e7617f3a",
+      "revId": "1e56f24a8ffbd6998a10675a18d7925d4dc10eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "25483be2_f09af2ce",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 2
@@ -47,6 +83,30 @@
       "writtenOn": "2018-09-03T08:09:01Z",
       "side": 1,
       "message": "Nit: The name \"vector\" doesn\u0027t convey a meaning really. Can we use for instance \"unserialized_feedback_vector\" or at least \"feedback_vector\"?",
+      "range": {
+        "startLine": 537,
+        "startChar": 25,
+        "endLine": 537,
+        "endChar": 31
+      },
+      "revId": "1e56f24a8ffbd6998a10675a18d7925d4dc10eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b391ea1_5c41a589",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-03T09:04:02Z",
+      "side": 1,
+      "message": "It\u0027s immediately obvious from the type that this is a feedback vector. I prefer short names here because it\u0027s a local variable in a short function and having a name like \"unserialized_feedback_vector\" will imho make it harder to read the code (esp. if it causes line wrapping). In this particular case I\u0027m okay with naming it feedback_vector.",
+      "parentUuid": "25483be2_f09af2ce",
       "range": {
         "startLine": 537,
         "startChar": 25,
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "c7c8ae53_18b80d79",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-03T09:04:02Z",
+      "side": 1,
+      "message": "I\u0027m okay with naming it fixed_array.",
+      "parentUuid": "bf80543a_70600bf8",
+      "range": {
+        "startLine": 591,
+        "startChar": 21,
+        "endLine": 591,
+        "endChar": 26
+      },
+      "revId": "1e56f24a8ffbd6998a10675a18d7925d4dc10eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2c9b383_e3f102e4",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 2
@@ -93,6 +177,24 @@
       "writtenOn": "2018-09-03T08:09:01Z",
       "side": 1,
       "message": "Another food for thought: are we fine describing the serialization status with a simple boolean? What if one of the CHECK-s below failed? Sorry I can\u0027t suggest any concrete alternative for now.",
+      "revId": "1e56f24a8ffbd6998a10675a18d7925d4dc10eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4413aa0_4f22a347",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-03T09:04:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean.",
+      "parentUuid": "b2c9b383_e3f102e4",
       "revId": "1e56f24a8ffbd6998a10675a18d7925d4dc10eab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
