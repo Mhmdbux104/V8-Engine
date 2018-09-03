@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcd79814_8645d45b",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2988,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-03T22:18:26Z",
+      "side": 1,
+      "message": "This needs to be consistent:\n\n  JS_INTL_V8_BREAK_ITEARATOR_TYPE",
+      "range": {
+        "startLine": 2988,
+        "startChar": 45,
+        "endLine": 2988,
+        "endChar": 72
+      },
+      "revId": "75d5870fccb7e96d0ea34b6ca716087e3c3bb2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67f01a14_03d2eb40",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2990,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-03T22:18:26Z",
+      "side": 1,
+      "message": "Naming needs to be consistent:\n  \n  kV8BreakIteratorConstructor",
+      "range": {
+        "startLine": 2990,
+        "startChar": 20,
+        "endLine": 2990,
+        "endChar": 45
+      },
+      "revId": "75d5870fccb7e96d0ea34b6ca716087e3c3bb2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c33bfc6_338cf862",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-03T22:18:26Z",
+      "side": 1,
+      "message": "Hmm, all of these should\u0027ve been V8BreakIterator* to be consistent. Please change these in a follow on CL.",
+      "range": {
+        "startLine": 1415,
+        "startChar": 6,
+        "endLine": 1415,
+        "endChar": 36
+      },
+      "revId": "75d5870fccb7e96d0ea34b6ca716087e3c3bb2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "270392fd_f7d208f2",
+        "filename": "src/objects/js-break-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-03T22:18:26Z",
+      "side": 1,
+      "message": "if (input_options-\u003eIsUndefined(isolate)) {\n  input_options \u003d factory-\u003eNewJSObjectWithNullProto();\n}\n\nno need to do ToObject",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 3
+      },
+      "revId": "75d5870fccb7e96d0ea34b6ca716087e3c3bb2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90cff3e3_4e47869f",
+        "filename": "src/objects/js-break-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-03T22:18:26Z",
+      "side": 1,
+      "message": "No need to do ToString. The locale value has to be a string.\n\n  CHECK(locale_obj-\u003eIsString());\n  Handle\u003cString\u003e locale \u003d Handle\u003cString\u003e::cast(locale_obj);",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 48
+      },
+      "revId": "75d5870fccb7e96d0ea34b6ca716087e3c3bb2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8332b74_48476586",
+        "filename": "src/objects/js-break-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-03T22:18:26Z",
+      "side": 1,
+      "message": "This can be a std::unique_ptr\u003cicu::BreakIterator\u003e",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 22
+      },
+      "revId": "75d5870fccb7e96d0ea34b6ca716087e3c3bb2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d4ee226_30455d3f",
+        "filename": "src/objects/js-break-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-03T22:18:26Z",
+      "side": 1,
+      "message": "No need for the return here. The FATAL will crash the process.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 44
+      },
+      "revId": "75d5870fccb7e96d0ea34b6ca716087e3c3bb2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32b1afd0_6ca50a60",
+        "filename": "src/objects/js-break-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-03T22:18:26Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this here. From my understanding, just resetting using  break_iterator_holder-\u003eset_unicode_string(...) should cause the GC to trigger the cleanup of the old unicode_string (and it\u0027s underlying u_text) as there would be no references to it anymore.\n\n+titzer@, is this the correct approach?",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 16
+      },
+      "revId": "75d5870fccb7e96d0ea34b6ca716087e3c3bb2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "074d60ea_3d1b8c02",
+        "filename": "src/objects/js-break-iterator.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-03T22:18:26Z",
+      "side": 1,
+      "message": "nit: V8BreakIterator",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "75d5870fccb7e96d0ea34b6ca716087e3c3bb2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1c3e623_c381ccef",
+        "filename": "src/objects/js-break-iterator.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-03T22:18:26Z",
+      "side": 1,
+      "message": "Let\u0027s add a TODO here to change this to accept and return a Type like this:\n  Type type();\n  void set_type(Type type);\n\nso that all the static_cast\u0027s are encapsulated in the accessors. You can make the change in a follow on patch. (Similar to JSRelativeTimeFormat::style())",
+      "revId": "75d5870fccb7e96d0ea34b6ca716087e3c3bb2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
