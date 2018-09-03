@@ -56,8 +56,10 @@ class IteratorBuiltinsAssembler : public CodeStubAssembler {
 
   // /#sec-iterabletolist
   TNode<JSArray> IterableToList(TNode<Context> context, TNode<Object> iterable,
-                                TNode<Object> iterator_fn);
-  TNode<JSArray> IterableToList(TNode<Context> context, TNode<Object> iterable);
+                                TNode<Object> iterator_fn,
+                                TNode<Smi> holey_not_fast);
+  TNode<JSArray> IterableToList(TNode<Context> context, TNode<Object> iterable,
+                                TNode<Smi> holey_not_fast);
 };
 
 }  // namespace internal

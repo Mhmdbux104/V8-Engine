@@ -38,8 +38,7 @@ IteratorRecord IteratorBuiltinsAssembler::GetIterator(Node* context,
 
   BIND(&if_not_callable);
   {
-    Node* ret = CallRuntime(Runtime::kThrowTypeError, context,
-                            SmiConstant(MessageTemplate::kNotIterable), object);
+    Node* ret = CallRuntime(Runtime::kThrowIteratorError, context, object);
     GotoIfException(ret, if_exception, exception);
     Unreachable();
   }
@@ -196,13 +195,14 @@ void IteratorBuiltinsAssembler::IteratorCloseOnException(
 }
 
 TNode<JSArray> IteratorBuiltinsAssembler::IterableToList(
-    TNode<Context> context, TNode<Object> iterable, TNode<Object> iterator_fn) {
+    TNode<Context> context, TNode<Object> iterable, TNode<Object> iterator_fn,
+    TNode<Smi> holey_not_fast) {
   Label fast_path(this), slow_path(this), done(this);
 
   TVARIABLE(JSArray, created_list);
 
-  Branch(IsFastJSArrayWithNoCustomIteration(iterable, context), &fast_path,
-         &slow_path);
+  Branch(IsFastJSArrayWithNoCustomIteration(iterable, context, holey_not_fast),
+         &fast_path, &slow_path);
 
   // This is a fast-path for ignoring the iterator.
   BIND(&fast_path);
@@ -250,9 +250,9 @@ TNode<JSArray> IteratorBuiltinsAssembler::IterableToList(
 }
 
 TNode<JSArray> IteratorBuiltinsAssembler::IterableToList(
-    TNode<Context> context, TNode<Object> iterable) {
+    TNode<Context> context, TNode<Object> iterable, TNode<Smi> holey_not_fast) {
   TNode<Object> method = GetIteratorMethod(context, iterable);
-  return IterableToList(context, iterable, method);
+  return IterableToList(context, iterable, method, holey_not_fast);
 }
 
 }  // namespace internal

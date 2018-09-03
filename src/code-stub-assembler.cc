@@ -1065,10 +1065,24 @@ TNode<BoolT> CodeStubAssembler::IsFastJSArray(SloppyTNode<Object> object,
 }
 
 TNode<BoolT> CodeStubAssembler::IsFastJSArrayWithNoCustomIteration(
-    TNode<Object> object, TNode<Context> context) {
-  Label if_false(this, Label::kDeferred), if_fast(this), exit(this);
+    TNode<Object> object, TNode<Context> context, TNode<Smi> disallow_holeys) {
+  Label if_false(this, Label::kDeferred), if_fast(this), check_holey(this),
+      exit(this);
   TVARIABLE(BoolT, var_result);
-  BranchIfFastJSArray(object, context, &if_fast, &if_false, true);
+  BranchIfFastJSArray(object, context, &check_holey, &if_false, true);
+
+  BIND(&check_holey);
+  {
+    Node* map = LoadMap(CAST(object));
+    Node* elements_kind = LoadMapElementsKind(map);
+
+    // If holey arrays are considered fast, jump out.
+    GotoIf(SmiEqual(disallow_holeys, SmiConstant(0)), &if_fast);
+
+    // Holey arrays must take the slow path.
+    Branch(IsHoleyFastElementsKind(elements_kind), &if_false, &if_fast);
+  }
+
   BIND(&if_fast);
   {
     // Check that the Array.prototype hasn't been modified in a way that would
@@ -1080,6 +1094,7 @@ TNode<BoolT> CodeStubAssembler::IsFastJSArrayWithNoCustomIteration(
                   SmiConstant(Isolate::kProtectorValid));
     Goto(&exit);
   }
+
   BIND(&if_false);
   {
     var_result = Int32FalseConstant();
