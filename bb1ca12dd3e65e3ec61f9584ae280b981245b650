@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a35559fd_4727fa00",
+        "filename": "src/compiler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-09-03T06:46:30Z",
+      "side": 1,
+      "message": "I\u0027d prefer not to use the StackTraceFrameIterator if eval_position is valid. In that case you could use outer_info-\u003escript(). Would that work for you?",
+      "range": {
+        "startLine": 1241,
+        "startChar": 4,
+        "endLine": 1241,
+        "endChar": 40
+      },
+      "revId": "bb1ca12dd3e65e3ec61f9584ae280b981245b650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
