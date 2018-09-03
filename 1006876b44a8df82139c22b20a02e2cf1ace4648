@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d6cea9d9_117b5e08",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-03T12:39:41Z",
+      "side": 1,
+      "message": "I don\u0027t like how the current solution passes this weird flag all the way down the stack. A suggestion: why not expose fast/slow paths from iterator assembler, and in the single spot with custom dispatch logic (i.e. where holey elements mean taking the slow path), do the dispatch manually. This will leave all existing functions untouched.",
+      "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b9cf206_8adc5014",
         "filename": "src/builtins/builtins-iterator-gen.h",
         "patchSetId": 5
@@ -13,6 +30,40 @@
       "writtenOn": "2018-09-03T12:34:36Z",
       "side": 1,
       "message": "Please document the new argument here.\n\nAlso, shouldn\u0027t the second one be called IterableToListWithSymbolLookup? (Is it used at all?)",
+      "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bbaeadf_fb2cd3f2",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-03T12:39:41Z",
+      "side": 1,
+      "message": "This name is very unintuitive to me.",
+      "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1928f1b6_34a5ab6d",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-03T12:39:41Z",
+      "side": 1,
+      "message": "Do we really need to extend this predicate with custom logic for holey elements that is only needed for one specific use case? Why not check for holey elements at relevant use-sites instead?\n\nAlso, imo the parameter naming isn\u0027t very clear (and inconsistent here \u0026 in the header \u0026 at call-sites), and it should probably be a BoolT, not a Smi.",
       "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -36,6 +87,23 @@
         "endLine": 1751,
         "endChar": 75
       },
+      "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49d87cb5_2c333107",
+        "filename": "test/mjsunit/es6/array-spread-holey.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-03T12:39:41Z",
+      "side": 1,
+      "message": "2018",
       "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
