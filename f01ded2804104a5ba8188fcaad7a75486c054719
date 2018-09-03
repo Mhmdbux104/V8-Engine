@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "556ebefc_4fb5ecb2",
+        "filename": "src/ia32/interface-descriptors-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-03T12:50:46Z",
+      "side": 1,
+      "message": "I guess this is already being checked in InitializePlatformSpecific().",
+      "revId": "f01ded2804104a5ba8188fcaad7a75486c054719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
