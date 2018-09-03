@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37f57667_b58ae52c",
+        "filename": "src/builtins/builtins-iterator-gen.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-03T14:58:52Z",
+      "side": 1,
+      "message": "Please be even more explicit in the description by saying in order to get the behavior of the corresponding ECMAScript operation, the additional argument must be true.",
+      "revId": "912edc90f6ea24ada1ecacab050586c144aa8e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a390fbc_5ead7f07",
+        "filename": "src/builtins/builtins-iterator-gen.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-03T14:58:52Z",
+      "side": 1,
+      "message": "Let\u0027s not have a name that starts with a negation, that\u0027s always confusing. How about fast_path_for_holeys, or something more extensional like preserve_holes.",
+      "range": {
+        "startLine": 67,
+        "startChar": 45,
+        "endLine": 67,
+        "endChar": 68
+      },
+      "revId": "912edc90f6ea24ada1ecacab050586c144aa8e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
