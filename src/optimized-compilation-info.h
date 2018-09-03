@@ -64,7 +64,7 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
                            Handle<SharedFunctionInfo> shared,
                            Handle<JSFunction> closure);
   // Construct a compilation info for stub compilation, Wasm, and testing.
-  OptimizedCompilationInfo(Vector<const char> debug_name, Zone* zone,
+  OptimizedCompilationInfo(const char* debug_name, Zone* zone,
                            Code::Kind code_kind);
 
   ~OptimizedCompilationInfo();
@@ -112,6 +112,8 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
 
   void MarkAsInliningEnabled() { SetFlag(kInliningEnabled); }
   bool is_inlining_enabled() const { return GetFlag(kInliningEnabled); }
+
+  void SetSwitchJumpTableEnabled() { SetFlag(kSwitchJumpTableEnabled); }
 
   void SetPoisoningMitigationLevel(PoisoningMitigationLevel poisoning_level) {
     poisoning_level_ = poisoning_level;
@@ -281,8 +283,9 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   }
 
  private:
-  OptimizedCompilationInfo(Vector<const char> debug_name,
-                           AbstractCode::Kind code_kind, Zone* zone);
+  OptimizedCompilationInfo(AbstractCode::Kind code_kind, Zone* zone)
+      : code_kind_(code_kind), zone_(zone) {}
+  void Initialize();
 
   void SetFlag(Flag flag) { flags_ |= flag; }
   bool GetFlag(Flag flag) const { return (flags_ & flag) != 0; }
@@ -290,13 +293,13 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   void SetTracingFlags(bool passes_filter);
 
   // Compilation flags.
-  unsigned flags_;
+  unsigned flags_ = 0;
   PoisoningMitigationLevel poisoning_level_ =
       PoisoningMitigationLevel::kDontPoison;
 
   AbstractCode::Kind code_kind_;
-  uint32_t stub_key_;
-  int32_t builtin_index_;
+  uint32_t stub_key_ = 0;
+  int32_t builtin_index_ = -1;
 
   Handle<SharedFunctionInfo> shared_info_;
 
@@ -306,7 +309,7 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   CodeReference code_;
 
   // Entry point when compiling for OSR, {BailoutId::None} otherwise.
-  BailoutId osr_offset_;
+  BailoutId osr_offset_ = BailoutId::None();
 
   // The zone from which the compilation pipeline working on this
   // OptimizedCompilationInfo allocates.
@@ -314,16 +317,16 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
 
   std::shared_ptr<DeferredHandles> deferred_handles_;
 
-  BailoutReason bailout_reason_;
+  BailoutReason bailout_reason_ = BailoutReason::kNoReason;
 
   InlinedFunctionList inlined_functions_;
 
-  int optimization_id_;
+  int optimization_id_ = -1;
 
   // The current OSR frame for specialization or {nullptr}.
   JavaScriptFrame* osr_frame_ = nullptr;
 
-  Vector<const char> debug_name_;
+  Vector<const char> debug_name_ = {};
   std::unique_ptr<char[]> trace_turbo_filename_;
 
   DISALLOW_COPY_AND_ASSIGN(OptimizedCompilationInfo);
