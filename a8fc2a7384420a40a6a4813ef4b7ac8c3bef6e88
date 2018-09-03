@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd9afb5f_e56daae6",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-03T08:37:19Z",
+      "side": 0,
+      "message": "Cool! Does that mean all the other bits are in placed already? We don\u0027t create duplicate copies (once when initializing builtins, once the interpreter)? We don\u0027t serialize them twice?",
+      "revId": "a8fc2a7384420a40a6a4813ef4b7ac8c3bef6e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
