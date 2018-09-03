@@ -1238,19 +1238,29 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromEval(
     script = parse_info.CreateScript(isolate, source, ScriptOriginOptions());
     script->set_compilation_type(Script::COMPILATION_TYPE_EVAL);
     script->set_eval_from_shared(*outer_info);
-    if (eval_position == kNoSourcePosition) {
-      // If the position is missing, attempt to get the code offset by
-      // walking the stack. Do not translate the code offset into source
-      // position, but store it as negative value for lazy translation.
-      StackTraceFrameIterator it(isolate);
-      if (!it.done() && it.is_javascript()) {
-        FrameSummary summary = FrameSummary::GetTop(it.javascript_frame());
-        script->set_eval_from_shared(
-            summary.AsJavaScript().function()->shared());
-        eval_position = -summary.code_offset();
-      } else {
-        eval_position = 0;
+    StackTraceFrameIterator it(isolate);
+    if (!it.done()) {
+      FrameSummary summary = FrameSummary::GetTop(it.frame());
+      if (summary.script()->IsScript()) {
+        const auto options = Script::cast(*summary.script())->origin_options();
+        script->set_origin_options(ScriptOriginOptions(
+            options.IsSharedCrossOrigin(), options.IsOpaque()));
       }
+      if (eval_position == kNoSourcePosition) {
+        if (it.is_javascript()) {
+          // If the position is missing, attempt to get the code offset by
+          // walking the stack. Do not translate the code offset into source
+          // position, but store it as negative value for lazy translation.
+          script->set_eval_from_shared(
+              summary.AsJavaScript().function()->shared());
+          eval_position = -summary.code_offset();
+        } else {
+          eval_position = 0;
+        }
+      }
+    } else {
+      if (eval_position == kNoSourcePosition)
+        eval_position = 0;
     }
     script->set_eval_from_position(eval_position);
 
