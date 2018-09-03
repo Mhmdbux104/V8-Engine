@@ -38,8 +38,7 @@ IteratorRecord IteratorBuiltinsAssembler::GetIterator(Node* context,
 
   BIND(&if_not_callable);
   {
-    Node* ret = CallRuntime(Runtime::kThrowTypeError, context,
-                            SmiConstant(MessageTemplate::kNotIterable), object);
+    Node* ret = CallRuntime(Runtime::kThrowIteratorError, context, object);
     GotoIfException(ret, if_exception, exception);
     Unreachable();
   }
@@ -196,13 +195,27 @@ void IteratorBuiltinsAssembler::IteratorCloseOnException(
 }
 
 TNode<JSArray> IteratorBuiltinsAssembler::IterableToList(
-    TNode<Context> context, TNode<Object> iterable, TNode<Object> iterator_fn) {
-  Label fast_path(this), slow_path(this), done(this);
+    TNode<Context> context, TNode<Object> iterable, TNode<Object> iterator_fn,
+    TNode<BoolT> no_fast_path_for_holeys) {
+  Label fast_path(this), slow_path(this), check_holey(this), done(this);
 
   TVARIABLE(JSArray, created_list);
 
-  Branch(IsFastJSArrayWithNoCustomIteration(iterable, context), &fast_path,
+  Branch(IsFastJSArrayWithNoCustomIteration(iterable, context), &check_holey,
          &slow_path);
+
+  BIND(&check_holey);
+  {
+    // Here we are guaranteed that iterable is a JSArray.
+    Node* map = LoadMap(CAST(iterable));
+    Node* elements_kind = LoadMapElementsKind(map);
+
+    // Use the fast path if possible.
+    GotoIfNot(no_fast_path_for_holeys, &fast_path);
+
+    // Otherwise force holey arrays to take the slow path.
+    Branch(IsHoleyFastElementsKind(elements_kind), &slow_path, &fast_path);
+  }
 
   // This is a fast-path for ignoring the iterator.
   BIND(&fast_path);
@@ -247,12 +260,6 @@ TNode<JSArray> IteratorBuiltinsAssembler::IterableToList(
 
   BIND(&done);
   return created_list.value();
-}
-
-TNode<JSArray> IteratorBuiltinsAssembler::IterableToList(
-    TNode<Context> context, TNode<Object> iterable) {
-  TNode<Object> method = GetIteratorMethod(context, iterable);
-  return IterableToList(context, iterable, method);
 }
 
 }  // namespace internal

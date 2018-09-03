@@ -640,8 +640,9 @@ void TypedArrayBuiltinsAssembler::ConstructByIterable(
   Label fast_path(this), slow_path(this), done(this);
   CSA_ASSERT(this, IsCallable(iterator_fn));
 
-  TNode<JSArray> array_like = CAST(
-      CallBuiltin(Builtins::kIterableToList, context, iterable, iterator_fn));
+  TNode<JSArray> array_like =
+      CAST(CallBuiltin(Builtins::kIterableToList, context, iterable,
+                       iterator_fn, BoolConstant(false)));
   TNode<Object> initial_length = LoadJSArrayLength(array_like);
 
   TNode<JSFunction> default_constructor = CAST(LoadContextElement(
@@ -1612,9 +1613,23 @@ TF_BUILTIN(IterableToList, TypedArrayBuiltinsAssembler) {
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
   TNode<Object> iterable = CAST(Parameter(Descriptor::kIterable));
   TNode<Object> iterator_fn = CAST(Parameter(Descriptor::kIteratorFn));
+  TNode<BoolT> no_fast_path_for_holeys =
+      UncheckedCast<BoolT>(Parameter(Descriptor::kNoFastPathForHoleys));
 
   IteratorBuiltinsAssembler iterator_assembler(state());
-  Return(iterator_assembler.IterableToList(context, iterable, iterator_fn));
+  Return(iterator_assembler.IterableToList(context, iterable, iterator_fn,
+                                           no_fast_path_for_holeys));
+}
+
+TF_BUILTIN(IterableToListWithSymbolLookup, TypedArrayBuiltinsAssembler) {
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<Object> iterable = CAST(Parameter(Descriptor::kIterable));
+  IteratorBuiltinsAssembler iterator_assembler(state());
+  TNode<Object> iterator_fn =
+      iterator_assembler.GetIteratorMethod(context, iterable);
+
+  TailCallBuiltin(Builtins::kIterableToList, context, iterable, iterator_fn,
+                  BoolConstant(true));
 }
 
 // ES6 #sec-%typedarray%.from
@@ -1681,8 +1696,9 @@ TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
     // 7. If usingIterator is not undefined, then
     //  a. Let values be ? IterableToList(source, usingIterator).
     //  b. Let len be the number of elements in values.
-    TNode<JSArray> values = CAST(
-        CallBuiltin(Builtins::kIterableToList, context, source, iterator_fn));
+    TNode<JSArray> values =
+        CAST(CallBuiltin(Builtins::kIterableToList, context, source,
+                         iterator_fn, BoolConstant(false)));
 
     // This is not a spec'd limit, so it doesn't particularly matter when we
     // throw the range error for typed array length > MaxSmi.

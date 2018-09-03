@@ -55,9 +55,16 @@ class IteratorBuiltinsAssembler : public CodeStubAssembler {
                                 Variable* exception);
 
   // /#sec-iterabletolist
+  // Build a JSArray by iterating over {iterable}.
+  // This function has a fast path when {iterable} is a fast array, in which
+  // case the backing store will be copied. In this case, if the array has
+  // holes, then the holes will be copied to the new array, which is
+  // inconsistent with the behavior of iteration, where holes will be replaced
+  // with undefined. The flag {no_fast_path_for_holeys} is used to disable
+  // fast path for holey arrays.
   TNode<JSArray> IterableToList(TNode<Context> context, TNode<Object> iterable,
-                                TNode<Object> iterator_fn);
-  TNode<JSArray> IterableToList(TNode<Context> context, TNode<Object> iterable);
+                                TNode<Object> iterator_fn,
+                                TNode<BoolT> no_fast_path_for_holeys);
 };
 
 }  // namespace internal
