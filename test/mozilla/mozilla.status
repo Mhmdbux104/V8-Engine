@@ -185,6 +185,10 @@
   'js1_5/GC/regress-348532': [SKIP],
 
 
+  # Takes a really long time to run, creating an Array of length
+  # 2^32 - 1.
+  'ecma_3/Array/regress-322135-03': [SKIP],
+
   # Runs for too long: huge array with getters and setters. As it says
   # in the test: "This test will probably run out of memory".
   'js1_5/extensions/regress-345967': [SKIP],
