@@ -16,6 +16,24 @@
       "revId": "a8fc2a7384420a40a6a4813ef4b7ac8c3bef6e88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7798764e_56debcfc",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-03T09:08:48Z",
+      "side": 0,
+      "message": "The CL I just submitted made it so that only the handler is only created in the builtins table and the dispatch table is initialized from that. It also removed any kind of iteration of the dispatch table including serialization.\n\nThere are still some cleanups to do. It would be good to push the use of the #ifdefs further down so that the builtins table was always the source of truth regardless of the flag since that would greatly simplify the code. It comes with a cost since it increases the size of the builtins table with no reduction in size elsewhere, but only on platforms that don\u0027t support embedded builtins. At the moment I think that\u0027s just ia32 (which you\u0027re working on) and nosnap builds which is probably fairly minor.",
+      "parentUuid": "bd9afb5f_e56daae6",
+      "revId": "a8fc2a7384420a40a6a4813ef4b7ac8c3bef6e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
