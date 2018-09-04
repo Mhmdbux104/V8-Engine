@@ -55,9 +55,10 @@ class IteratorBuiltinsAssembler : public CodeStubAssembler {
                                 Variable* exception);
 
   // /#sec-iterabletolist
+  // Build a JSArray by iterating over {iterable} using {iterator_fn},
+  // following the ECMAscript spec.
   TNode<JSArray> IterableToList(TNode<Context> context, TNode<Object> iterable,
                                 TNode<Object> iterator_fn);
-  TNode<JSArray> IterableToList(TNode<Context> context, TNode<Object> iterable);
 };
 
 }  // namespace internal
