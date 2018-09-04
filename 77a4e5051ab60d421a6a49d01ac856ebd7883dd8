@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "c41f79e1_9154c856",
+        "filename": "src/optimized-compilation-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-04T14:51:57Z",
+      "side": 1,
+      "message": "Supernit: maybe SetupFlags or ConfigureFlags?",
+      "range": {
+        "startLine": 52,
+        "startChar": 31,
+        "endLine": 52,
+        "endChar": 41
+      },
+      "revId": "77a4e5051ab60d421a6a49d01ac856ebd7883dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64b3a39b_14d14cf9",
+        "filename": "src/optimized-compilation-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-04T14:51:57Z",
+      "side": 1,
+      "message": "While cleaning up, should these be MarkAs... calls, as well?",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 44
+      },
+      "revId": "77a4e5051ab60d421a6a49d01ac856ebd7883dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "450447e7_77b8541b",
+        "filename": "src/optimized-compilation-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-04T14:51:57Z",
+      "side": 1,
+      "message": "Is this needed?",
+      "range": {
+        "startLine": 74,
+        "startChar": 14,
+        "endLine": 74,
+        "endChar": 38
+      },
+      "revId": "77a4e5051ab60d421a6a49d01ac856ebd7883dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03eccb51_2b9232f8",
         "filename": "src/optimized-compilation-info.h",
         "patchSetId": 6
