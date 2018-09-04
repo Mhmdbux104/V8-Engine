@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9b9ae5a7_d6322baa",
+        "filename": "src/optimized-compilation-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T14:36:52Z",
+      "side": 1,
+      "message": "Good point! Done.",
+      "parentUuid": "9ece696f_49f29130",
+      "revId": "8188b54af71a8c1202b29db93723f91b69a2abdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd2ccece_5fea773a",
         "filename": "src/optimized-compilation-info.h",
         "patchSetId": 4

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03eccb51_2b9232f8",
+        "filename": "src/optimized-compilation-info.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T14:36:52Z",
+      "side": 1,
+      "message": "Ben: fyi right now IsStub returns true for JS_TO_WASM_FUNCTION kinds.",
+      "revId": "77a4e5051ab60d421a6a49d01ac856ebd7883dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
