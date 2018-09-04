@@ -210,6 +210,30 @@
     },
     {
       "key": {
+        "uuid": "e249419a_7bd475b1",
+        "filename": "src/objects/js-break-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-04T18:01:02Z",
+      "side": 1,
+      "message": "\u003e I am trying to understand the surrounding context. Are there outside refs to the Managed\u003c\u003e here?\n\nYes, but they have the same lifetimes.\n\nJSV8BreakIterator holds two managed objects: Managed\u003cicu::BreakIterator\u003e and Managed\u003cicu::UnicodeString\u003e. Additionally, icu::BreakIterator holds a ref to the icu::UnicodeString. So something like this:\n\n                          JSV8BreakIterator\n                          /               \\\n   Managed\u003cicu::BreakIterator\u003e   -\u003e       Managed\u003cicu::UnicodeString\u003e \n\nHere in this function, we want to replace the existing Managed\u003cicu::UnicodeString\u003e with a new one.\n\nIn line 157, we break the JSV8BreaktIterator -\u003e Managed\u003cicu::UnicodeString\u003e ref:  \n  break_iterator_holder-\u003eset_unicode_string(*new_u_text)\n\nIn line 161, we break the Managed\u003cicu::BreakIterator\u003e -\u003e Managed\u003cicu::UnicodeString\u003e ref:\n  break_iterator-\u003esetText(*u_text);\n\nThereby, making this old Managed\u003cicu::UnicodeString\u003e be safe to be GC\u0027d.\n\nEventually, we delete the new Managed\u003cicu::UnicodeString\u003e when JSV8BreakIterator is GC\u0027d. Since the lifetime of Managed\u003cicu::BreakIterator\u003e and Managed\u003cicu::UnicodeString\u003e are the same, it should be fine to let the GC clean them both up.\n\n\u003e If not, is it fine to just let the GC clean it up, or is it so big it needs to be cleaned up right away?\n\nI don\u0027t expect this to be too big at all (unless it\u0027s some weird pathological case), so letting the GC clean this up is fine.",
+      "parentUuid": "6cbdb95d_afd55948",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 16
+      },
+      "revId": "75d5870fccb7e96d0ea34b6ca716087e3c3bb2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "074d60ea_3d1b8c02",
         "filename": "src/objects/js-break-iterator.h",
         "patchSetId": 16
