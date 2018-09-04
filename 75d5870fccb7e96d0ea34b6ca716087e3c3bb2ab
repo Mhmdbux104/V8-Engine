@@ -234,6 +234,30 @@
     },
     {
       "key": {
+        "uuid": "486e292a_d664950f",
+        "filename": "src/objects/js-break-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-09-04T18:13:29Z",
+      "side": 1,
+      "message": "Thanks for the detailed explanation.\n\nIf the data structure is not too big, I would just create a new Managed\u003c\u003e and not bother trying to muck with deleting the old one manually. If that changes in the future, then I suggest going with adding a method to Managed\u003c\u003e to reset the internal shared pointer to different storage.",
+      "parentUuid": "e249419a_7bd475b1",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 16
+      },
+      "revId": "75d5870fccb7e96d0ea34b6ca716087e3c3bb2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "074d60ea_3d1b8c02",
         "filename": "src/objects/js-break-iterator.h",
         "patchSetId": 16
