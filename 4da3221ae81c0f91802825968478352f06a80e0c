@@ -22,6 +22,30 @@
       "revId": "4da3221ae81c0f91802825968478352f06a80e0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdc11ac0_e5845054",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5680,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2018-09-04T19:16:11Z",
+      "side": 1,
+      "message": "I didn\u0027t do a function because in case of failure it wouldn\u0027t be obvious which test failed (error like \"Check failed: expected \u003d\u003d result.As\u003cv8::Integer\u003e()-\u003eValue()\").\nAnyway, thanks for the suggestion of using the return value of CompileRun. This makes the code much simpler and I don\u0027t need a macro or function.",
+      "parentUuid": "0068714c_10f2debe",
+      "range": {
+        "startLine": 5680,
+        "startChar": 2,
+        "endLine": 5680,
+        "endChar": 18
+      },
+      "revId": "4da3221ae81c0f91802825968478352f06a80e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
