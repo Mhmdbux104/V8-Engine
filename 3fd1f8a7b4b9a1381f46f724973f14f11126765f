@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd512b90_67fdd727",
+        "filename": "test/cctest/unicode-helpers.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-04T18:49:28Z",
+      "side": 0,
+      "message": "I\u0027m guessing you ran into linking errors and created a cc file to fix them? Worth a passing mention in the CL description, as this at first looked like a non-sequitar to me (I thought it might\u0027ve been part of another patch).",
+      "revId": "3fd1f8a7b4b9a1381f46f724973f14f11126765f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

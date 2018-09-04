@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d31c1718_0f162030",
+        "filename": "src/parsing/preparsed-scope-data-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-04T18:49:28Z",
+      "side": 1,
+      "message": "I\u0027d recommend giving this file a different name, since \"-inl.h\" has a particular meaning. Maybe \"preparsed-scope-data-internal.h\" or \"preparsed-scope-data-impl.h\"?",
+      "revId": "3d1a6b93605ee172cbda42c5ef4f8e9000a2d44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71c08135_83cc428a",
+        "filename": "src/parsing/preparsed-scope-data-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-04T18:49:28Z",
+      "side": 1,
+      "message": "Now that these are exposed in a header file, is it possible to wrap them in something additional (maybe another namespace?) just to avoid accidentally stepping on some other v8::internal symbols?",
+      "revId": "3d1a6b93605ee172cbda42c5ef4f8e9000a2d44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "934f17bd_c5d17381",
+        "filename": "src/parsing/preparsed-scope-data-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-04T18:49:28Z",
+      "side": 1,
+      "message": "Sorry it\u0027s hard to read the diff...looks like the below is all just moved from preparsed-scope-data.cc?",
+      "revId": "3d1a6b93605ee172cbda42c5ef4f8e9000a2d44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9b7e32c_6874e0aa",
+        "filename": "src/parsing/preparsed-scope-data-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-04T18:49:28Z",
+      "side": 1,
+      "message": "This doesn\u0027t look particularly const to me.",
+      "range": {
+        "startLine": 194,
+        "startChar": 47,
+        "endLine": 194,
+        "endChar": 52
+      },
+      "revId": "3d1a6b93605ee172cbda42c5ef4f8e9000a2d44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bee0409_deae343c",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-04T18:49:28Z",
+      "side": 1,
+      "message": "This comment refers to \"ScopeDataContainer\" which afaict doesn\u0027t exist. Should this just say \"return a ZonePreParsedScopeData\"?",
+      "range": {
+        "startLine": 163,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 35
+      },
+      "revId": "3d1a6b93605ee172cbda42c5ef4f8e9000a2d44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4b727c9_61fdf2d7",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-04T18:49:28Z",
+      "side": 1,
+      "message": "Please give these factory functions comments. I can tell what they do after reading each a couple times, but the type names are wordy enough that it\u0027s not super-fast to scan.",
+      "revId": "3d1a6b93605ee172cbda42c5ef4f8e9000a2d44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac0e0216_aa7af122",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-04T18:49:28Z",
+      "side": 1,
+      "message": "This looks a little funny to me...is there maybe a const-correctness problem elsewhere instead?",
+      "range": {
+        "startLine": 158,
+        "startChar": 30,
+        "endLine": 158,
+        "endChar": 35
+      },
+      "revId": "3d1a6b93605ee172cbda42c5ef4f8e9000a2d44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
