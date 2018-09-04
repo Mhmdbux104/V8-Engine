@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c33305cc_cd7ae8dd",
+        "filename": "test/mjsunit/regress/wasm/regress-8094.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-04T09:52:58Z",
+      "side": 1,
+      "message": "Ack. These two properties in particular are not specified, as stack traces on Error objects are currently under-specified. The order of names returned by {Object.getOwnPropertyNames} in general follows insertion order IIRC, not sure that is speced or just \"defacto standard\" though.",
+      "parentUuid": "f9728af7_32ae8e7b",
+      "range": {
+        "startLine": 30,
+        "startChar": 18,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "0be8b37f8342b11912c97bbe2441d0351035dfd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63cba366_d8c446b8",
         "filename": "test/mjsunit/wasm/exceptions.js",
         "patchSetId": 1
