@@ -389,6 +389,17 @@ class Intl {
   V8_WARN_UNUSED_RESULT static MaybeHandle<Object> LegacyUnwrapReceiver(
       Isolate* isolate, Handle<JSReceiver> receiver,
       Handle<JSFunction> constructor, bool has_initialized_slot);
+
+  enum CacheType {
+    kCollatorForStringLocaleCompare,
+    KDateTimeFormatForDateToLocaleString,
+    KDateTimeFormatForDateToLocaleDateString,
+    KDateTimeFormatForDateToLocaleTimeString,
+    kNumberFormatForNumberToLocaleString
+  };
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> CachedOrNew(
+      Isolate* isolate, Intl::CacheType cache_type, Handle<Object> locales,
+      Handle<Object> options, Handle<Object> defaults);
 };
 
 }  // namespace internal
