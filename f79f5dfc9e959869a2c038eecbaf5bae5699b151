@@ -104,6 +104,24 @@
     },
     {
       "key": {
+        "uuid": "21996941_070705f4",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-09-04T13:05:57Z",
+      "side": 1,
+      "message": "Of the current callers of IterableToList:\n\n1. CallOrConstructWithSpread\nExtracts the elements FixedArray from the returned array and passes the elements to Generate_CallOrConstructVarargs which converts the holed to undefined: https://cs.chromium.org/chromium/src/v8/src/builtins/x64/builtins-x64.cc?l\u003d1806\u0026rcl\u003d9680338c622d4693f984b49fb24d101acd2d8112\n\n2. TypedArrayFrom\nAfter calling IterableToList, it can go to\n  a) fast_path\n  This calls TypedArrayCopyElements (eventually calling into TryCopyElementsFastNumber) with\n  the JSArray, which also converts the hole to undefined: https://cs.chromium.org/chromium/src/v8/src/elements.cc?l\u003d3485\u0026rcl\u003d9680338c622d4693f984b49fb24d101acd2d8112\n  b) slow_path\n  This calls GetProperty on the array returned from IterableToList - the mapping function\n  could add properties to the Array prototype. Then lookups on holes would indeed return\n  values that they wouldn\u0027t have at the time of IterableToList.\n  e.g. This code should print [1, 0, 3] according to the spec (I think) but prints [1, 27, 3].\n\n  let arr \u003d [1, , 3];\n  let mapped_count \u003d 0;\n\n  let mapper \u003d function(val) {\n    if (mapped_count++ \u003d\u003d\u003d 0) Array.prototype[1] \u003d 27;\n    return val + 0;\n  }\n  console.log(Uint8Array.from(arr, mapper));\n\nThis is an existing spec bug which should be fixed separately. I don\u0027t have time ATM to look at the other callers of IterableToList but it seems like some of them are aware of this holeyness and convert to undefined, and some aren\u0027t.",
+      "parentUuid": "f11eec19_77aa7e3c",
+      "revId": "f79f5dfc9e959869a2c038eecbaf5bae5699b151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e2212bb5_164b2051",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 9
