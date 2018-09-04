@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c158b6e9_675e752f",
+        "filename": "src/debug/debug-evaluate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T06:52:36Z",
+      "side": 1,
+      "message": "Can this be removed?",
+      "revId": "fca9b01708a475ed1b329155da5d429aa41cd932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "493610be_946e5197",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2239,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T06:52:36Z",
+      "side": 1,
+      "message": "Imo a kGetter/kSetter enum would be nicer here.",
+      "revId": "fca9b01708a475ed1b329155da5d429aa41cd932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "762b72e6_c053f435",
+        "filename": "src/objects/api-callbacks.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T06:52:36Z",
+      "side": 1,
+      "message": "Suggestion: While we have enough bits, why not store the full width and leave a comment that bits can be scrounged from here?",
+      "revId": "fca9b01708a475ed1b329155da5d429aa41cd932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
