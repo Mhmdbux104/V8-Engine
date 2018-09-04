@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2c21c2c_4d25df21",
+        "filename": "test/mozilla/mozilla.status",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T07:04:06Z",
+      "side": 1,
+      "message": "Should we create a new bug collecting things affected by our sparse-support-removal and link it here?",
+      "revId": "23b3201dfb8fe1fdfb2d864eb4015539b253cfc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

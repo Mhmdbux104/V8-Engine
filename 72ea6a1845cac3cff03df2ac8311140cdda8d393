@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36d9f322_917315be",
+        "filename": "src/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T07:04:06Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "72ea6a1845cac3cff03df2ac8311140cdda8d393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
