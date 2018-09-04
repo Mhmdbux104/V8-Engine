@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf8f064d_aa16adb8",
+        "filename": "tools/node/fetch_deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-09-04T08:24:00Z",
+      "side": 1,
+      "message": "next row",
+      "range": {
+        "startLine": 36,
+        "startChar": 15,
+        "endLine": 36,
+        "endChar": 41
+      },
+      "revId": "ede8f8a28ec4fbc795cd67bcde751b2d5b73d241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
