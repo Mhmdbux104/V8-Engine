@@ -310,6 +310,24 @@
       "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74aaabde_046b0e74",
+        "filename": "test/mjsunit/es6/array-spread-holey.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-09-04T09:54:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bde97987_520989c6",
+      "revId": "1006876b44a8df82139c22b20a02e2cf1ace4648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
