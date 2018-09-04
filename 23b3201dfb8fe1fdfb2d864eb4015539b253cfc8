@@ -16,6 +16,24 @@
       "revId": "23b3201dfb8fe1fdfb2d864eb4015539b253cfc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9a41895_330d5d25",
+        "filename": "test/mozilla/mozilla.status",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-09-04T12:33:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2c21c2c_4d25df21",
+      "revId": "23b3201dfb8fe1fdfb2d864eb4015539b253cfc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
