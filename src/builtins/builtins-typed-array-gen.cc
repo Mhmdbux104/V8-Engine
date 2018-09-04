@@ -640,8 +640,9 @@ void TypedArrayBuiltinsAssembler::ConstructByIterable(
   Label fast_path(this), slow_path(this), done(this);
   CSA_ASSERT(this, IsCallable(iterator_fn));
 
-  TNode<JSArray> array_like = CAST(
-      CallBuiltin(Builtins::kIterableToList, context, iterable, iterator_fn));
+  TNode<JSArray> array_like =
+      CAST(CallBuiltin(Builtins::kIterableToListMayPreserveHoles, context,
+                       iterable, iterator_fn));
   TNode<Object> initial_length = LoadJSArrayLength(array_like);
 
   TNode<JSFunction> default_constructor = CAST(LoadContextElement(
@@ -1607,13 +1608,29 @@ TF_BUILTIN(TypedArrayOf, TypedArrayBuiltinsAssembler) {
 }
 
 // This builtin always returns a new JSArray and is thus safe to use even in the
-// presence of code that may call back into user-JS.
-TF_BUILTIN(IterableToList, TypedArrayBuiltinsAssembler) {
+// presence of code that may call back into user-JS. This builtin will take the
+// fast path if the iterable is a fast array, even if it is holey.
+TF_BUILTIN(IterableToListMayPreserveHoles, TypedArrayBuiltinsAssembler) {
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
   TNode<Object> iterable = CAST(Parameter(Descriptor::kIterable));
   TNode<Object> iterator_fn = CAST(Parameter(Descriptor::kIteratorFn));
-
   IteratorBuiltinsAssembler iterator_assembler(state());
+
+  Label slow_path(this);
+
+  GotoIfNot(IsFastJSArrayWithNoCustomIteration(iterable, context), &slow_path);
+
+  // Fast path for IterableToList when {iterable} is a fast array. This will
+  // skip the iterator and copy the backing store to the new array. This is
+  // only taken if the Array prototype and the iterator are untouched (as
+  // checked by IsFastJSArrayWithNoCustomIteration). Note that if the array has
+  // holes, the holes will be copied to the new array, which is inconsistent
+  // with the iteration's behavior, where holes will be replaced with undefined.
+  // To maintain the correct behavior of holey arrays, use the slow path or fill
+  // the holes with undefined.
+  Return(CallBuiltin(Builtins::kCloneFastJSArray, context, iterable));
+
+  BIND(&slow_path);
   Return(iterator_assembler.IterableToList(context, iterable, iterator_fn));
 }
 
@@ -1681,8 +1698,9 @@ TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
     // 7. If usingIterator is not undefined, then
     //  a. Let values be ? IterableToList(source, usingIterator).
     //  b. Let len be the number of elements in values.
-    TNode<JSArray> values = CAST(
-        CallBuiltin(Builtins::kIterableToList, context, source, iterator_fn));
+    TNode<JSArray> values =
+        CAST(CallBuiltin(Builtins::kIterableToListMayPreserveHoles, context,
+                         source, iterator_fn));
 
     // This is not a spec'd limit, so it doesn't particularly matter when we
     // throw the range error for typed array length > MaxSmi.
