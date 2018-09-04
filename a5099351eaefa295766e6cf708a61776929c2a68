@@ -127,6 +127,24 @@
       "revId": "a5099351eaefa295766e6cf708a61776929c2a68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "502b598e_df6e7caa",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3968,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-04T14:58:19Z",
+      "side": 1,
+      "message": "I wouldn\u0027t say misleading: if the input satisfies IsFastJSArray, then this function clones it faithfully. But yes, it doesn\u0027t capture all uses. I\u0027m happy to rename it if you have a suggestion.",
+      "parentUuid": "3ea55047_f0b5c724",
+      "revId": "a5099351eaefa295766e6cf708a61776929c2a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
