@@ -15,7 +15,6 @@
 #include "src/builtins/builtins.h"
 #include "src/code-factory.h"
 #include "src/compiler.h"
-#include "src/compiler/access-builder.h"
 #include "src/compiler/code-generator.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/compiler-source-position-table.h"
@@ -55,6 +54,8 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+namespace {
+
 // TODO(titzer): pull WASM_64 up to a common header.
 #if !V8_TARGET_ARCH_32_BIT || V8_TARGET_ARCH_X64
 #define WASM_64 1
@@ -81,12 +82,11 @@ namespace compiler {
       mcgraph()->Int32Constant(FixedArrayOffsetMinusTag(index)), Effect(),  \
       Control()))
 
+// Helper function to get the offset into a fixed array for a given {index}.
 int FixedArrayOffsetMinusTag(uint32_t index) {
-  auto access = AccessBuilder::ForFixedArraySlot(index);
-  return access.offset - access.tag();
+  int offset = FixedArray::OffsetOfElementAt(static_cast<int>(index));
+  return offset - kHeapObjectTag;
 }
-
-namespace {
 
 constexpr uint32_t kBytesPerExceptionValuesArrayElement = 2;
 
@@ -2690,11 +2690,11 @@ Node* WasmGraphBuilder::CallIndirect(uint32_t sig_index, Node** args,
       SetEffect(graph()->NewNode(machine->Load(MachineType::Pointer()),
                                  ift_targets, scaled_key, Effect(), Control()));
 
-  auto access = AccessBuilder::ForFixedArrayElement();
   Node* target_instance = SetEffect(graph()->NewNode(
       machine->Load(MachineType::TaggedPointer()),
       graph()->NewNode(machine->IntAdd(), ift_instances, scaled_key),
-      Int32Constant(access.header_size - access.tag()), Effect(), Control()));
+      Int32Constant(FixedArray::kHeaderSize - kHeapObjectTag), Effect(),
+      Control()));
 
   args[0] = target;
 
@@ -4480,11 +4480,10 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
 
     if (target->IsJSFunction()) {
       Handle<JSFunction> function = Handle<JSFunction>::cast(target);
-      FieldAccess field_access = AccessBuilder::ForJSFunctionContext();
       Node* function_context = SetEffect(graph()->NewNode(
           mcgraph()->machine()->Load(MachineType::TaggedPointer()),
           callable_node,
-          mcgraph()->Int32Constant(field_access.offset - field_access.tag()),
+          mcgraph()->Int32Constant(JSFunction::kContextOffset - kHeapObjectTag),
           Effect(), Control()));
 
       if (!IsClassConstructor(function->shared()->kind())) {

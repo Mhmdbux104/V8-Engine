@@ -86,6 +86,12 @@ compiler::CallDescriptor* GetLoweredCallDescriptor(
                            : call_desc;
 }
 
+// Helper function to get the offset into a fixed array for a given {index}.
+int FixedArrayOffsetMinusTag(uint32_t index) {
+  int offset = FixedArray::OffsetOfElementAt(static_cast<int>(index));
+  return offset - kHeapObjectTag;
+}
+
 constexpr ValueType kTypesArr_ilfd[] = {kWasmI32, kWasmI64, kWasmF32, kWasmF64};
 constexpr Vector<const ValueType> kTypes_ilfd = ArrayVector(kTypesArr_ilfd);
 
@@ -1601,8 +1607,7 @@ class LiftoffCompiler {
                           kPointerLoadType);
       LiftoffRegister target_instance = tmp;
       __ Load(target_instance, imported_instances.gp(), no_reg,
-              compiler::FixedArrayOffsetMinusTag(imm.index), kPointerLoadType,
-              pinned);
+              FixedArrayOffsetMinusTag(imm.index), kPointerLoadType, pinned);
 
       LiftoffRegister* explicit_instance = &target_instance;
       Register target_reg = target.gp();
