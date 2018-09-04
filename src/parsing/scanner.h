@@ -743,6 +743,7 @@ class Scanner {
   Token::Value ScanIdentifierOrKeywordInnerSlow(LiteralScope* literal,
                                                 bool escaped);
 
+  template <char quote>
   Token::Value ScanString();
   Token::Value ScanPrivateName();
 
