@@ -3965,8 +3965,12 @@ Node* CodeStubAssembler::ExtractFastJSArray(Node* context, Node* array,
 Node* CodeStubAssembler::CloneFastJSArray(Node* context, Node* array,
                                           ParameterMode mode,
                                           Node* allocation_site) {
+  CSA_ASSERT(this, IsJSArray(array));
   Node* original_array_map = LoadMap(array);
   Node* elements_kind = LoadMapElementsKind(original_array_map);
+  CSA_ASSERT(this, Word32Or(
+                    Word32BinaryNot(IsHoleyFastElementsKind(elements_kind)),
+                    Word32BinaryNot(IsNoElementsProtectorCellInvalid())));
 
   Node* length = LoadJSArrayLength(array);
   Node* new_elements = ExtractFixedArray(
