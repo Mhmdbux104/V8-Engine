@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d70a3c9b_7007adf3",
+        "filename": "include/v8.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3282,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-09-04T08:41:14Z",
+      "side": 1,
+      "message": "The comment above explains kHasSideEffect. Could you please add the description of kRequiresReceiverCheck?",
+      "range": {
+        "startLine": 3282,
+        "startChar": 3,
+        "endLine": 3282,
+        "endChar": 27
+      },
+      "revId": "de21d49504303a0d9145309993045c6caa5ce82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
