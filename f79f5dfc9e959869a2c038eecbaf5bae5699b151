@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0263c327_334362eb",
+        "filename": "src/builtins/builtins-call-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T11:44:35Z",
+      "side": 1,
+      "message": "Isn\u0027t it the other way around? IterableToListWithSymbolLookup will always take the slow path for holey arrays.",
+      "revId": "f79f5dfc9e959869a2c038eecbaf5bae5699b151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5f97dfb_97fdbde0",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T11:44:35Z",
+      "side": 1,
+      "message": "Why not keep this next to the other IterableToList builtin below?",
+      "revId": "f79f5dfc9e959869a2c038eecbaf5bae5699b151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d56a84f_d9c12651",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T11:44:35Z",
+      "side": 1,
+      "message": "Are these includes needed?",
+      "revId": "f79f5dfc9e959869a2c038eecbaf5bae5699b151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f342091_e039ca0e",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T11:44:35Z",
+      "side": 1,
+      "message": "Suggestion: I\u0027d call this just \u0027IterableToList\u0027, but no strong opinion.",
+      "revId": "f79f5dfc9e959869a2c038eecbaf5bae5699b151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "681da8b9_4a7d78d5",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1613,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T11:44:35Z",
+      "side": 1,
+      "message": "Let\u0027s move this into builtins-iterator alongside the other IterableToList variant to keep the two - very similar - builtins next to each other.\n\nPlease also document the significance of copying holey arrays (i.e. the changed behavior of [[GetOwnPropertyDescriptor]] that neis@ mentioned), otherwise it\u0027s not clear why the fast path can be problematic.",
+      "revId": "f79f5dfc9e959869a2c038eecbaf5bae5699b151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f11eec19_77aa7e3c",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T11:44:35Z",
+      "side": 1,
+      "message": "Peter, can this ever cause an issue when used for typed arrays? Imagine we copy a fast holey array, then later during GetProperty we e.g. set some numeric properties on the array prototype. GetProperty could then - illegally - read through the copied holes and into the prototype chain.\n\nDo we need a second pass after CloneFastJSArray that turns holes into undefined?",
+      "revId": "f79f5dfc9e959869a2c038eecbaf5bae5699b151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2212bb5_164b2051",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T11:44:35Z",
+      "side": 1,
+      "message": "Nit: Please revert whitespace changes.",
+      "revId": "f79f5dfc9e959869a2c038eecbaf5bae5699b151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
