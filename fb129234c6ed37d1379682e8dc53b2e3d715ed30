@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f4c5e2f_aabdf39e",
+        "filename": "src/objects/js-break-iterator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-04T18:33:55Z",
+      "side": 1,
+      "message": "This isn\u0027t required.",
+      "revId": "fb129234c6ed37d1379682e8dc53b2e3d715ed30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "278083df_415b2d08",
+        "filename": "src/objects/js-break-iterator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-04T18:33:55Z",
+      "side": 1,
+      "message": "You want to null check the underlying ptr:\n\n  CHECK_NOT_NULL(break_iterator.get())",
+      "range": {
+        "startLine": 93,
+        "startChar": 17,
+        "endLine": 93,
+        "endChar": 31
+      },
+      "revId": "fb129234c6ed37d1379682e8dc53b2e3d715ed30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c622436d_dfca5d94",
+        "filename": "src/objects/js-break-iterator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-04T18:33:55Z",
+      "side": 1,
+      "message": "This isn\u0027t quite right, your previous approach of using a block scope was correct.",
+      "revId": "fb129234c6ed37d1379682e8dc53b2e3d715ed30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
