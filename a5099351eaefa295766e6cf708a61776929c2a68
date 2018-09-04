@@ -145,6 +145,24 @@
       "revId": "a5099351eaefa295766e6cf708a61776929c2a68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2dae3f3_056780cd",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3968,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T15:00:36Z",
+      "side": 1,
+      "message": "To me it implies that the array argument must be a fast JSArray. I don\u0027t have a better suggestion, a comment would be nice though to document your findings.",
+      "parentUuid": "502b598e_df6e7caa",
+      "revId": "a5099351eaefa295766e6cf708a61776929c2a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
