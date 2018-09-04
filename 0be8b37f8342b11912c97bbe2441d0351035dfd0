@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63cba366_d8c446b8",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-04T09:10:52Z",
+      "side": 1,
+      "message": "Moved here from wasm-constants.js because it now requires natives syntax.",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "0be8b37f8342b11912c97bbe2441d0351035dfd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
