@@ -19,6 +19,46 @@
     },
     {
       "key": {
+        "uuid": "193e9c86_eb17322a",
+        "filename": "src/builtins/builtins-iterator-gen.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-04T14:46:50Z",
+      "side": 1,
+      "message": "Nit: remove /",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 6
+      },
+      "revId": "a5099351eaefa295766e6cf708a61776929c2a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74e8722e_1218e154",
+        "filename": "src/builtins/builtins-iterator-gen.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-04T14:46:50Z",
+      "side": 1,
+      "message": "following the ECMAScript operation with the same name.",
+      "revId": "a5099351eaefa295766e6cf708a61776929c2a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfc11e98_39b93fc2",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 15
@@ -30,6 +70,24 @@
       "writtenOn": "2018-09-04T14:45:03Z",
       "side": 1,
       "message": "This could even assert IsFastJSArray, no?",
+      "revId": "a5099351eaefa295766e6cf708a61776929c2a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "976cfcc6_806f3835",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3968,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-04T14:46:50Z",
+      "side": 1,
+      "message": "Unfortunately it\u0027s also used to copy boilerplates when the no-elements protector is invalidated.",
+      "parentUuid": "dfc11e98_39b93fc2",
       "revId": "a5099351eaefa295766e6cf708a61776929c2a68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
