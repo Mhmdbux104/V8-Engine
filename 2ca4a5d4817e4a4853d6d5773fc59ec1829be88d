@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "351e5438_a08416b6",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-04T19:25:19Z",
+      "side": 1,
+      "message": "Why is setting IsOpaque explicitly to false important for this change? Can you add something to the comment about that too?",
+      "range": {
+        "startLine": 820,
+        "startChar": 53,
+        "endLine": 820,
+        "endChar": 60
+      },
+      "revId": "2ca4a5d4817e4a4853d6d5773fc59ec1829be88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45f5fab8_a49cc46f",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18398,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-04T19:25:19Z",
+      "side": 1,
+      "message": "I think I\u0027m missing some subtlety. Why is this case from an empty script, but the case above is not? Is it because of the addition of the default reject handler above?",
+      "revId": "2ca4a5d4817e4a4853d6d5773fc59ec1829be88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
