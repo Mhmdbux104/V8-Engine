@@ -20,11 +20,17 @@ class MicrotaskQueue : public Struct {
   DECL_VERIFIER(MicrotaskQueue)
   DECL_PRINTER(MicrotaskQueue)
 
-  static void EnqueueMicrotask(Handle<MicrotaskQueue> microtask_queue,
+  DECL_ACCESSORS(queue, FixedArray)
+  DECL_INT_ACCESSORS(pending_microtask_count)
+
+  static void EnqueueMicrotask(Isolate* isolate,
+                               Handle<MicrotaskQueue> microtask_queue,
                                Handle<Microtask> microtask);
   static void RunMicrotasks(Handle<MicrotaskQueue> microtask_queue);
 
-  static const int kSize = HeapObject::kHeaderSize;
+  static const int kQueueOffset = HeapObject::kHeaderSize;
+  static const int kPendingMicrotaskCountOffset = kQueueOffset + kPointerSize;
+  static const int kSize = kPendingMicrotaskCountOffset + kPointerSize;
 
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(MicrotaskQueue);
