@@ -664,6 +664,13 @@ void LiftoffAssembler::emit_i32_shr(Register dst, Register src, Register amount,
                               pinned);
 }
 
+void LiftoffAssembler::emit_i32_shr(Register dst, Register src, int amount) {
+  if (dst != src) mov(dst, src);
+  DCHECK_LE(0, amount);
+  DCHECK_LE(31, amount);
+  shr(dst, amount);
+}
+
 bool LiftoffAssembler::emit_i32_clz(Register dst, Register src) {
   Label nonzero_input;
   Label continuation;
@@ -877,6 +884,14 @@ void LiftoffAssembler::emit_i64_shr(LiftoffRegister dst, LiftoffRegister src,
                                     Register amount, LiftoffRegList pinned) {
   liftoff::Emit64BitShiftOperation(this, dst, src, amount,
                                    &TurboAssembler::ShrPair_cl, pinned);
+}
+
+void LiftoffAssembler::emit_i64_shr(LiftoffRegister dst, LiftoffRegister src,
+                                    int amount) {
+  if (dst != src) Move(dst, src, kWasmI64);
+  DCHECK_LE(0, amount);
+  DCHECK_LE(63, amount);
+  ShrPair(dst.high_gp(), dst.low_gp(), amount);
 }
 
 void LiftoffAssembler::emit_i32_to_intptr(Register dst, Register src) {
