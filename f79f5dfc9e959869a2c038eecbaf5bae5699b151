@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f7bfd43d_8125cd6d",
+        "filename": "src/builtins/builtins-call-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-09-04T14:36:07Z",
+      "side": 1,
+      "message": "Sorry for the confusion. By \"it\" here I mean this function CallOrConstructWithSpread. It appears that CallOrConstructWithSpread (or those who call it) does fill the holes with undefined so CallOrConstructWithSpread can use the fast path for holey arrays. I removed the TODO for now.",
+      "parentUuid": "0263c327_334362eb",
+      "revId": "f79f5dfc9e959869a2c038eecbaf5bae5699b151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5f97dfb_97fdbde0",
         "filename": "src/builtins/builtins-definitions.h",
         "patchSetId": 9
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "abc90eb8_7775c73f",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-09-04T14:36:07Z",
+      "side": 1,
+      "message": "They are now both moved to builtins-iterator.",
+      "parentUuid": "a5f97dfb_97fdbde0",
+      "revId": "f79f5dfc9e959869a2c038eecbaf5bae5699b151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d56a84f_d9c12651",
         "filename": "src/builtins/builtins-iterator-gen.cc",
         "patchSetId": 9
@@ -47,6 +83,24 @@
       "writtenOn": "2018-09-04T11:44:35Z",
       "side": 1,
       "message": "Are these includes needed?",
+      "revId": "f79f5dfc9e959869a2c038eecbaf5bae5699b151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f26ae58_9433a206",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-09-04T14:36:07Z",
+      "side": 1,
+      "message": "Yeah, the first one is needed for TF_BUILTIN itself, and the second one for the declaration of the IterableToListWithSymbolLookup builtin.",
+      "parentUuid": "9d56a84f_d9c12651",
       "revId": "f79f5dfc9e959869a2c038eecbaf5bae5699b151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "a8a88ed4_b997c7a9",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-09-04T14:36:07Z",
+      "side": 1,
+      "message": "IterableToList in the spec does take a iterator_fn to get the iterator, so I\u0027d prefer not to call this one with that name.",
+      "parentUuid": "9f342091_e039ca0e",
+      "revId": "f79f5dfc9e959869a2c038eecbaf5bae5699b151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "681da8b9_4a7d78d5",
         "filename": "src/builtins/builtins-typed-array-gen.cc",
         "patchSetId": 9
@@ -84,6 +156,24 @@
       "revId": "f79f5dfc9e959869a2c038eecbaf5bae5699b151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acc82451_ba38a32a",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1613,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-09-04T14:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "681da8b9_4a7d78d5",
+      "revId": "f79f5dfc9e959869a2c038eecbaf5bae5699b151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -136,6 +226,24 @@
       "revId": "f79f5dfc9e959869a2c038eecbaf5bae5699b151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "156bd873_eebd7e22",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-09-04T14:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2212bb5_164b2051",
+      "revId": "f79f5dfc9e959869a2c038eecbaf5bae5699b151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
