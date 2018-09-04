@@ -25,6 +25,47 @@
     },
     {
       "key": {
+        "uuid": "6de39b61_3e4cc855",
+        "filename": "src/optimized-compilation-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T14:16:05Z",
+      "side": 1,
+      "message": "If we add a maybe-nullptr isolate parameter to Initialize, yes; but that wouldn\u0027t be an improvement over the current state IMHO.",
+      "parentUuid": "3a4f527d_4b690c33",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 3
+      },
+      "revId": "a8f38edfd19537dcc4252087d43a1d979d7fc1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb6a5786_8c10e3bc",
+        "filename": "src/optimized-compilation-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T14:16:05Z",
+      "side": 1,
+      "message": "This could possibly also be moved to Initialize, if we set up debug_name correctly for OPTIMIZED_CODE. I don\u0027t know what other impact that has though, so I left it as-is.",
+      "revId": "a8f38edfd19537dcc4252087d43a1d979d7fc1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a75f354b_41c42496",
         "filename": "src/optimized-compilation-info.cc",
         "patchSetId": 3
@@ -36,6 +77,24 @@
       "writtenOn": "2018-09-04T09:19:49Z",
       "side": 1,
       "message": "nit: this is the same as line 58, no?",
+      "revId": "a8f38edfd19537dcc4252087d43a1d979d7fc1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "176ad7ec_625e755d",
+        "filename": "src/optimized-compilation-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T14:16:05Z",
+      "side": 1,
+      "message": "Well yes, but L58 is for OPTIMIZED_CODE and this is for BYTECODE_HANDLER. Not sure what you\u0027re suggesting ;)",
+      "parentUuid": "a75f354b_41c42496",
       "revId": "a8f38edfd19537dcc4252087d43a1d979d7fc1b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +118,24 @@
     },
     {
       "key": {
+        "uuid": "016a23a1_4c734bd4",
+        "filename": "src/optimized-compilation-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T14:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "837bcd48_5b337acf",
+      "revId": "a8f38edfd19537dcc4252087d43a1d979d7fc1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2f616ab_c89e3b02",
         "filename": "src/optimized-compilation-info.h",
         "patchSetId": 3
@@ -70,6 +147,30 @@
       "writtenOn": "2018-09-04T09:19:49Z",
       "side": 1,
       "message": "Since having switch jump tables on is the default, except on one path, I think it would be better to have an accessor to disable them, and enable them by default always.",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 32
+      },
+      "revId": "a8f38edfd19537dcc4252087d43a1d979d7fc1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "670c89d4_c30bc350",
+        "filename": "src/optimized-compilation-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T14:16:05Z",
+      "side": 1,
+      "message": "Hmm.. A negative flag (\u0027kSwitchJumpTableDisabled\u0027) doesn\u0027t seem to fit convention. And for optimized code (\u003d the standard case) jump tables are already enabled unconditionally.\n\nI simplified a bit and just disabled switch jump tables for all stub/builtin/handler kinds. There\u0027s little point to granularly switch them on/off depending on isolate-independence. Soon, everything should be an isolate-independent builtin anyway. Wdyt?",
+      "parentUuid": "e2f616ab_c89e3b02",
       "range": {
         "startLine": 116,
         "startChar": 7,
