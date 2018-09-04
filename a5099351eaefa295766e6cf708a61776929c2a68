@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08214899_b12b32ee",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1682,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T14:45:03Z",
+      "side": 1,
+      "message": "Nit: TNode\u003cJSArray\u003e array since we\u0027re here :)",
+      "revId": "a5099351eaefa295766e6cf708a61776929c2a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc11e98_39b93fc2",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3968,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-04T14:45:03Z",
+      "side": 1,
+      "message": "This could even assert IsFastJSArray, no?",
+      "revId": "a5099351eaefa295766e6cf708a61776929c2a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
