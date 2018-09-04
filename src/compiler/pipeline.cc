@@ -2147,6 +2147,11 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
     Schedule* schedule, Code::Kind kind, const char* debug_name,
     uint32_t stub_key, int32_t builtin_index, JumpOptimizationInfo* jump_opt,
     PoisoningMitigationLevel poisoning_level, const AssemblerOptions& options) {
+  // Note: some tests pass a BUILTIN kind without a valid builtin_index.
+  // TODO(v8:8068): Remove the bytecode handler special case.
+  DCHECK(Builtins::IsBuiltinId(builtin_index) || stub_key != 0 ||
+         kind == Code::BYTECODE_HANDLER || kind == Code::BUILTIN);
+
   OptimizedCompilationInfo info(CStrVector(debug_name), graph->zone(), kind);
   info.set_builtin_index(builtin_index);
   info.set_stub_key(stub_key);
