@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c759060_0e83adfd",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-04T16:22:28Z",
+      "side": 1,
+      "message": "elements",
+      "range": {
+        "startLine": 236,
+        "startChar": 20,
+        "endLine": 236,
+        "endChar": 27
+      },
+      "revId": "5736296ee399b6a2f8c27a0673133ee4c25699c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27d78765_1fde557c",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-04T16:22:28Z",
+      "side": 1,
+      "message": "for",
+      "range": {
+        "startLine": 236,
+        "startChar": 63,
+        "endLine": 236,
+        "endChar": 65
+      },
+      "revId": "5736296ee399b6a2f8c27a0673133ee4c25699c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "387cff7a_dbd4b03f",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-04T16:22:28Z",
+      "side": 1,
+      "message": "IterableToListWithSymbolLookup.",
+      "range": {
+        "startLine": 237,
+        "startChar": 11,
+        "endLine": 237,
+        "endChar": 53
+      },
+      "revId": "5736296ee399b6a2f8c27a0673133ee4c25699c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
