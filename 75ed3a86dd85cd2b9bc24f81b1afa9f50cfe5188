@@ -22,6 +22,30 @@
       "revId": "75ed3a86dd85cd2b9bc24f81b1afa9f50cfe5188",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb2cacc6_e49143c3",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-04T10:57:23Z",
+      "side": 1,
+      "message": "Ack. Going with \"reached\" or alternatively \"reachable\" works for me. Should be done in a separate CL of course.",
+      "parentUuid": "dae5ef26_de76c343",
+      "range": {
+        "startLine": 439,
+        "startChar": 46,
+        "endLine": 439,
+        "endChar": 48
+      },
+      "revId": "75ed3a86dd85cd2b9bc24f81b1afa9f50cfe5188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
