@@ -187,8 +187,8 @@ bool Statement::IsJump() const {
 
 VariableProxy::VariableProxy(Variable* var, int start_position)
     : Expression(start_position, kVariableProxy),
-      raw_name_(var->raw_name()),
-      next_unresolved_(nullptr) {
+      next_unresolved_(nullptr),
+      raw_name_(var->raw_name()) {
   bit_field_ |= IsThisField::encode(var->is_this()) |
                 IsAssignedField::encode(false) |
                 IsResolvedField::encode(false) |

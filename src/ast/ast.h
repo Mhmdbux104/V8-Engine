@@ -1582,6 +1582,8 @@ class VariableProxy final : public Expression {
   void set_next_unresolved(VariableProxy* next) { next_unresolved_ = next; }
   VariableProxy* next_unresolved() { return next_unresolved_; }
 
+  VariableProxy** next() { return &next_unresolved_; }
+
   // Provides an access type for the ThreadedList used by the PreParsers
   // expressions, lists, and formal parameters.
   struct PreParserNext {
@@ -1589,6 +1591,8 @@ class VariableProxy final : public Expression {
       return t->pre_parser_expr_next();
     }
   };
+  // TODO move back
+  VariableProxy* next_unresolved_;
 
  private:
   friend class AstNodeFactory;
@@ -1598,8 +1602,8 @@ class VariableProxy final : public Expression {
   VariableProxy(const AstRawString* name, VariableKind variable_kind,
                 int start_position)
       : Expression(start_position, kVariableProxy),
-        raw_name_(name),
         next_unresolved_(nullptr),
+        raw_name_(name),
         pre_parser_expr_next_(nullptr) {
     bit_field_ |= IsThisField::encode(variable_kind == THIS_VARIABLE) |
                   IsAssignedField::encode(false) |
@@ -1623,7 +1627,6 @@ class VariableProxy final : public Expression {
     const AstRawString* raw_name_;  // if !is_resolved_
     Variable* var_;                 // if is_resolved_
   };
-  VariableProxy* next_unresolved_;
 
   VariableProxy** pre_parser_expr_next() { return &pre_parser_expr_next_; }
   VariableProxy* pre_parser_expr_next_;
