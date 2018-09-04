@@ -13,6 +13,7 @@
 #include "src/inspector/v8-inspector-session-impl.h"
 #include "src/inspector/v8-runtime-agent-impl.h"
 #include "src/inspector/v8-stack-trace-impl.h"
+#include "src/tracing/trace-event.h"
 
 #include "include/v8-inspector.h"
 
@@ -482,6 +483,14 @@ void V8ConsoleMessageStorage::addMessage(
   int contextGroupId = m_contextGroupId;
   V8InspectorImpl* inspector = m_inspector;
   if (message->type() == ConsoleAPIType::kClear) clear();
+
+  if (message->type() == ConsoleAPIType::kError ||
+      message->type() == ConsoleAPIType::kAssert ||
+      message->origin() == V8MessageOrigin::kException) {
+    // Chrome tracing uses 'blink.console' category for console events.
+    // This should match blink::ConsoleMessageStorage::AddConsoleMessage.
+    TRACE_EVENT1("blink.console", "ConsoleError", "source", "JS");
+  }
 
   inspector->forEachSession(
       contextGroupId, [&message](V8InspectorSessionImpl* session) {
