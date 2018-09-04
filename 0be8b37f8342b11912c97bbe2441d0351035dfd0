@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f9728af7_32ae8e7b",
+        "filename": "test/mjsunit/regress/wasm/regress-8094.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-04T09:39:22Z",
+      "side": 1,
+      "message": "just wondering: is this order guaranteed? (why?)",
+      "range": {
+        "startLine": 30,
+        "startChar": 18,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "0be8b37f8342b11912c97bbe2441d0351035dfd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63cba366_d8c446b8",
         "filename": "test/mjsunit/wasm/exceptions.js",
         "patchSetId": 1
@@ -22,6 +45,30 @@
       "revId": "0be8b37f8342b11912c97bbe2441d0351035dfd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54f2457c_1f744b64",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-04T09:39:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "63cba366_d8c446b8",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "0be8b37f8342b11912c97bbe2441d0351035dfd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
