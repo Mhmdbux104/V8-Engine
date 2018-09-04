@@ -1889,10 +1889,14 @@ void JSCollator::JSCollatorVerify(Isolate* isolate) {
 }
 
 void JSDateTimeFormat::JSDateTimeFormatVerify(Isolate* isolate) {
+  CHECK(IsJSDateTimeFormat());
   JSObjectVerify(isolate);
+  VerifyObjectField(isolate, kICUSimpleDateFormatOffset);
+  VerifyObjectField(isolate, kBoundFormatOffset);
 }
 
 void JSListFormat::JSListFormatVerify(Isolate* isolate) {
+  CHECK(IsJSListFormat());
   JSObjectVerify(isolate);
   VerifyObjectField(isolate, kLocaleOffset);
   VerifyObjectField(isolate, kFormatterOffset);
@@ -1900,6 +1904,7 @@ void JSListFormat::JSListFormatVerify(Isolate* isolate) {
 }
 
 void JSLocale::JSLocaleVerify(Isolate* isolate) {
+  CHECK(IsJSLocale());
   JSObjectVerify(isolate);
   VerifyObjectField(isolate, kLanguageOffset);
   VerifyObjectField(isolate, kScriptOffset);
@@ -1934,6 +1939,7 @@ void JSPluralRules::JSPluralRulesVerify(Isolate* isolate) {
 }
 
 void JSRelativeTimeFormat::JSRelativeTimeFormatVerify(Isolate* isolate) {
+  CHECK(IsJSRelativeTimeFormat());
   JSObjectVerify(isolate);
   VerifyObjectField(isolate, kLocaleOffset);
   VerifyObjectField(isolate, kFormatterOffset);

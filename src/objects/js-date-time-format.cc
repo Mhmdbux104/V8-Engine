@@ -14,10 +14,14 @@
 
 #include "src/heap/factory.h"
 #include "src/isolate.h"
+#include "src/objects.h"
 #include "src/objects/intl-objects.h"
 #include "src/objects/js-date-time-format-inl.h"
 
 #include "unicode/calendar.h"
+#include "unicode/dtptngen.h"
+#include "unicode/gregocal.h"
+#include "unicode/numsys.h"
 #include "unicode/smpdtfmt.h"
 #include "unicode/unistr.h"
 
@@ -288,70 +292,32 @@ std::string JSDateTimeFormat::CanonicalizeTimeZoneID(Isolate* isolate,
 }
 
 MaybeHandle<JSObject> JSDateTimeFormat::ResolvedOptions(
-    Isolate* isolate, Handle<JSReceiver> format_holder) {
+    Isolate* isolate, Handle<JSDateTimeFormat> format_holder) {
   Factory* factory = isolate->factory();
-
-  // 3. Let dtf be ? UnwrapDateTimeFormat(dtf).
-  if (!Intl::IsObjectOfType(isolate, format_holder,
-                            Intl::Type::kDateTimeFormat)) {
-    THROW_NEW_ERROR(isolate,
-                    NewTypeError(MessageTemplate::kIncompatibleMethodReceiver,
-                                 factory->NewStringFromStaticChars(
-                                     "Intl.DateTimeFormat.resolvedOptions"),
-                                 format_holder),
-                    JSObject);
-  }
-  CHECK(format_holder->IsJSObject());
   icu::SimpleDateFormat* icu_simple_date_format =
-      DateFormat::UnpackDateFormat(Handle<JSObject>::cast(format_holder));
+      format_holder->icu_simple_date_format()->raw();
 
   // 4. Let options be ! ObjectCreate(%ObjectPrototype%).
   Handle<JSObject> options = factory->NewJSObject(isolate->object_function());
 
   // 5. For each row of Table 6, except the header row, in any order, do
   // a. Let p be the Property value of the current row.
-  Handle<Object> resolved_obj;
-
-  // After we move all the data to JSDateTimeFormat, we should just get locale
-  // and numberingSystem from the member data. This is here until we move
-  // everything.
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, resolved_obj,
-      JSReceiver::GetProperty(isolate, format_holder,
-                              factory->intl_resolved_symbol()),
-      JSObject);
-  CHECK(resolved_obj->IsJSObject());
-  Handle<JSObject> resolved = Handle<JSObject>::cast(resolved_obj);
 
   // locale
-  Handle<Object> locale_obj;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, locale_obj,
-      JSReceiver::GetProperty(isolate, resolved, factory->locale_string()),
-      JSObject);
-  CHECK(locale_obj->IsString());
-  Handle<String> locale = Handle<String>::cast(locale_obj);
   CHECK(JSReceiver::CreateDataProperty(
-            isolate, options, factory->locale_string(), locale, kDontThrow)
+            isolate, options, factory->locale_string(),
+            Handle<String>(format_holder->locale(), isolate), kDontThrow)
             .FromJust());
 
   // numberingSystem
   // replace to factory->numberingSystem_string(), after +/1168518 landed.
   Handle<String> numberingSystem_string =
       factory->NewStringFromStaticChars("numberingSystem");
-  Handle<Object> numbering_system_obj;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, numbering_system_obj,
-      JSReceiver::GetProperty(isolate, resolved, numberingSystem_string),
-      JSObject);
-  if (numbering_system_obj->IsString()) {
-    Handle<String> numbering_system =
-        Handle<String>::cast(numbering_system_obj);
-    CHECK(JSReceiver::CreateDataProperty(isolate, options,
-                                         numberingSystem_string,
-                                         numbering_system, kDontThrow)
-              .FromJust());
-  }
+  CHECK(JSReceiver::CreateDataProperty(
+            isolate, options, numberingSystem_string,
+            Handle<String>(format_holder->numbering_system(), isolate),
+            kDontThrow)
+            .FromJust());
 
   icu::UnicodeString pattern_unicode;
   icu_simple_date_format->toPattern(pattern_unicode);
@@ -453,18 +419,14 @@ namespace {
 // ecma402/#sec-formatdatetime
 // FormatDateTime( dateTimeFormat, x )
 MaybeHandle<String> FormatDateTime(Isolate* isolate,
-                                   Handle<JSObject> date_time_format_holder,
-                                   double x) {
+                                   Handle<JSDateTimeFormat> format, double x) {
   double date_value = DateCache::TimeClip(x);
   if (std::isnan(date_value)) {
     THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kInvalidTimeValue),
                     String);
   }
 
-  CHECK(Intl::IsObjectOfType(isolate, date_time_format_holder,
-                             Intl::Type::kDateTimeFormat));
-  icu::SimpleDateFormat* date_format =
-      DateFormat::UnpackDateFormat(date_time_format_holder);
+  icu::SimpleDateFormat* date_format = format->icu_simple_date_format()->raw();
   CHECK_NOT_NULL(date_format);
 
   icu::UnicodeString result;
@@ -479,12 +441,10 @@ MaybeHandle<String> FormatDateTime(Isolate* isolate,
 // ecma402/#sec-datetime-format-functions
 // DateTime Format Functions
 MaybeHandle<String> JSDateTimeFormat::DateTimeFormat(
-    Isolate* isolate, Handle<JSObject> date_time_format_holder,
+    Isolate* isolate, Handle<JSDateTimeFormat> date_time_format_holder,
     Handle<Object> date) {
   // 2. Assert: Type(dtf) is Object and dtf has an [[InitializedDateTimeFormat]]
   // internal slot.
-  DCHECK(Intl::IsObjectOfType(isolate, date_time_format_holder,
-                              Intl::Type::kDateTimeFormat));
 
   // 3. If date is not provided or is undefined, then
   double x;
@@ -536,9 +496,11 @@ MaybeHandle<String> JSDateTimeFormat::ToLocaleDateTime(
                                factory->NewStringFromAsciiChecked(service),
                                locales, options, internal_options),
       String);
+  CHECK(date_format->IsJSDateTimeFormat());
+  Handle<JSDateTimeFormat> format = Handle<JSDateTimeFormat>::cast(date_format);
 
   // 5. Return FormatDateTime(dateFormat, x).
-  return FormatDateTime(isolate, date_format, x);
+  return FormatDateTime(isolate, format, x);
 }
 
 namespace {
@@ -666,6 +628,176 @@ MaybeHandle<JSObject> JSDateTimeFormat::Unwrap(Isolate* isolate,
   return Intl::UnwrapReceiver(isolate, receiver, constructor,
                               Intl::Type::kDateTimeFormat, method_name_str,
                               true);
+}
+
+namespace {
+
+// ecma-402/#sec-isvalidtimezonename
+bool IsValidTimeZoneName(const icu::TimeZone& tz) {
+  UErrorCode status = U_ZERO_ERROR;
+  icu::UnicodeString id;
+  tz.getID(id);
+  icu::UnicodeString canonical;
+  icu::TimeZone::getCanonicalID(id, canonical, status);
+  if (U_SUCCESS(status)) return canonical != "Etc/Unknown";
+  return false;
+}
+
+std::unique_ptr<icu::TimeZone> CreateTimeZone(Isolate* isolate,
+                                              const char* timezone) {
+  // Create time zone as specified by the user. We have to re-create time zone
+  // since calendar takes ownership.
+  if (timezone == nullptr) {
+    return std::unique_ptr<icu::TimeZone>(icu::TimeZone::createDefault());
+  }
+  std::string canonicalized =
+      JSDateTimeFormat::CanonicalizeTimeZoneID(isolate, timezone);
+  if (canonicalized.empty()) return std::unique_ptr<icu::TimeZone>();
+  std::unique_ptr<icu::TimeZone> tz(
+      icu::TimeZone::createTimeZone(canonicalized.c_str()));
+  if (!IsValidTimeZoneName(*tz)) return std::unique_ptr<icu::TimeZone>();
+  return tz;
+}
+
+std::unique_ptr<icu::Calendar> CreateCalendar(Isolate* isolate,
+                                              const icu::Locale& icu_locale,
+                                              const char* timezone) {
+  std::unique_ptr<icu::TimeZone> tz = CreateTimeZone(isolate, timezone);
+  if (tz.get() == nullptr) return std::unique_ptr<icu::Calendar>();
+
+  // Create a calendar using locale, and apply time zone to it.
+  UErrorCode status = U_ZERO_ERROR;
+  std::unique_ptr<icu::Calendar> calendar(
+      icu::Calendar::createInstance(tz.release(), icu_locale, status));
+  CHECK(U_SUCCESS(status));
+  CHECK_NOT_NULL(calendar.get());
+
+  if (calendar->getDynamicClassID() ==
+      icu::GregorianCalendar::getStaticClassID()) {
+    icu::GregorianCalendar* gc =
+        static_cast<icu::GregorianCalendar*>(calendar.get());
+    UErrorCode status = U_ZERO_ERROR;
+    // The beginning of ECMAScript time, namely -(2**53)
+    const double start_of_time = -9007199254740992;
+    gc->setGregorianChange(start_of_time, status);
+    DCHECK(U_SUCCESS(status));
+  }
+  return calendar;
+}
+
+std::unique_ptr<icu::SimpleDateFormat> CreateICUDateFormat(
+    Isolate* isolate, const icu::Locale& icu_locale,
+    const std::string skeleton) {
+  // See https://github.com/tc39/ecma402/issues/225 . The best pattern
+  // generation needs to be done in the base locale according to the
+  // current spec however odd it may be. See also crbug.com/826549 .
+  // This is a temporary work-around to get v8's external behavior to match
+  // the current spec, but does not follow the spec provisions mentioned
+  // in the above Ecma 402 issue.
+  // TODO(jshin): The spec may need to be revised because using the base
+  // locale for the pattern match is not quite right. Moreover, what to
+  // do with 'related year' part when 'chinese/dangi' calendar is specified
+  // has to be discussed. Revisit once the spec is clarified/revised.
+  icu::Locale no_extension_locale(icu_locale.getBaseName());
+  UErrorCode status = U_ZERO_ERROR;
+  std::unique_ptr<icu::DateTimePatternGenerator> generator(
+      icu::DateTimePatternGenerator::createInstance(no_extension_locale,
+                                                    status));
+  icu::UnicodeString pattern;
+  if (U_SUCCESS(status)) {
+    pattern =
+        generator->getBestPattern(icu::UnicodeString(skeleton.c_str()), status);
+  }
+
+  // Make formatter from skeleton. Calendar and numbering system are added
+  // to the locale as Unicode extension (if they were specified at all).
+  std::unique_ptr<icu::SimpleDateFormat> date_format(
+      new icu::SimpleDateFormat(pattern, icu_locale, status));
+  if (U_FAILURE(status)) return std::unique_ptr<icu::SimpleDateFormat>();
+
+  CHECK_NOT_NULL(date_format.get());
+  return date_format;
+}
+
+void SetResolvedDateSettings(Isolate* isolate, const icu::Locale& icu_locale,
+                             icu::SimpleDateFormat* date_format,
+                             Handle<JSDateTimeFormat> format) {
+  Factory* factory = isolate->factory();
+  UErrorCode status = U_ZERO_ERROR;
+  // Ugly hack. ICU doesn't expose numbering system in any way, so we have
+  // to assume that for given locale NumberingSystem constructor produces the
+  // same digits as NumberFormat/Calendar would.
+  std::unique_ptr<icu::NumberingSystem> numbering_system(
+      icu::NumberingSystem::createInstance(icu_locale, status));
+  const char* ns = U_SUCCESS(status) ? numbering_system->getName() : "";
+  format->set_numbering_system(*(factory->NewStringFromAsciiChecked(ns)));
+
+  // Set the locale
+  char result[ULOC_FULLNAME_CAPACITY];
+  status = U_ZERO_ERROR;
+  uloc_toLanguageTag(icu_locale.getName(), result, ULOC_FULLNAME_CAPACITY,
+                     FALSE, &status);
+  const char* locale = U_SUCCESS(status) ? result : "";
+  format->set_locale(*(factory->NewStringFromAsciiChecked(locale)));
+}
+
+// static
+Maybe<icu::SimpleDateFormat*> CreateSimpleDateFormat(
+    Isolate* isolate, Handle<String> locale, Handle<JSObject> options,
+    Handle<JSDateTimeFormat> format) {
+  icu::Locale icu_locale = Intl::CreateICULocale(isolate, locale);
+  DCHECK(!icu_locale.isBogus());
+
+  static std::vector<const char*> empty_values = {};
+  std::unique_ptr<char[]> timezone = nullptr;
+  Maybe<bool> maybe_timezone =
+      Intl::GetStringOption(isolate, options, "timeZone", empty_values,
+                            "Intl.DateTimeFormat", &timezone);
+  MAYBE_RETURN(maybe_timezone, Nothing<icu::SimpleDateFormat*>());
+
+  Maybe<std::string> maybe_skeleton =
+      JSDateTimeFormat::OptionsToSkeleton(isolate, options);
+  MAYBE_RETURN(maybe_skeleton, Nothing<icu::SimpleDateFormat*>());
+  CHECK(!maybe_skeleton.FromJust().empty());
+  std::string skeleton = maybe_skeleton.FromJust();
+
+  std::unique_ptr<icu::Calendar> calendar(
+      CreateCalendar(isolate, icu_locale, timezone.get()));
+  if (calendar.get() == nullptr) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(
+            MessageTemplate::kInvalidTimeZone,
+            isolate->factory()->NewStringFromAsciiChecked(timezone.get())),
+        Nothing<icu::SimpleDateFormat*>());
+  }
+  std::unique_ptr<icu::SimpleDateFormat> date_format(
+      CreateICUDateFormat(isolate, icu_locale, skeleton));
+  if (date_format.get() == nullptr) {
+    // Remove extensions and try again.
+    icu_locale = icu::Locale(icu_locale.getBaseName());
+    date_format = CreateICUDateFormat(isolate, icu_locale, skeleton);
+    if (date_format.get() == nullptr) {
+      FATAL("Failed to create ICU date format, are ICU data files missing?");
+    }
+  }
+  date_format->adoptCalendar(calendar.release());
+  SetResolvedDateSettings(isolate, icu_locale, date_format.get(), format);
+  return Just(date_format.release());
+}
+
+}  // namespace
+
+// ecma402/#sec-initializedatetimeformat
+MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::InitializeDateTimeFormat(
+    Isolate* isolate, Handle<JSDateTimeFormat> format, Handle<Object> locales,
+    Handle<Object> options) {
+  Handle<String> locale;
+  Handle<JSObject> jsoptions;
+  Maybe<icu::SimpleDateFormat*> maybe_icu =
+      CreateSimpleDateFormat(isolate, locale, jsoptions, format);
+  MAYBE_RETURN(maybe_icu, Handle<JSDateTimeFormat>());
+  return Handle<JSDateTimeFormat>();
 }
 
 }  // namespace internal
