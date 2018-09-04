@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dae5ef26_de76c343",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-04T10:55:41Z",
+      "side": 1,
+      "message": "unrelated note: I really don\u0027t like this name. It sounds active, but is just a getter. We should rename it to \"reached\" or something like that.",
+      "range": {
+        "startLine": 439,
+        "startChar": 46,
+        "endLine": 439,
+        "endChar": 48
+      },
+      "revId": "75ed3a86dd85cd2b9bc24f81b1afa9f50cfe5188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
