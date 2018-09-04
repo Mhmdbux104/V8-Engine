@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a4f527d_4b690c33",
+        "filename": "src/optimized-compilation-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-09-04T09:19:49Z",
+      "side": 1,
+      "message": "Could this also be moved to Initialize() ?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 3
+      },
+      "revId": "a8f38edfd19537dcc4252087d43a1d979d7fc1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a75f354b_41c42496",
+        "filename": "src/optimized-compilation-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-09-04T09:19:49Z",
+      "side": 1,
+      "message": "nit: this is the same as line 58, no?",
+      "revId": "a8f38edfd19537dcc4252087d43a1d979d7fc1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "837bcd48_5b337acf",
+        "filename": "src/optimized-compilation-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-09-04T09:19:49Z",
+      "side": 1,
+      "message": "nit: I would put the #if-#endif just around MarkAsSourcePositionsEnabled();",
+      "revId": "a8f38edfd19537dcc4252087d43a1d979d7fc1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2f616ab_c89e3b02",
+        "filename": "src/optimized-compilation-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-09-04T09:19:49Z",
+      "side": 1,
+      "message": "Since having switch jump tables on is the default, except on one path, I think it would be better to have an accessor to disable them, and enable them by default always.",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 32
+      },
+      "revId": "a8f38edfd19537dcc4252087d43a1d979d7fc1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
