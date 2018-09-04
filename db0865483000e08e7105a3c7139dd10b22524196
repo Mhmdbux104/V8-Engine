@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edea5e40_bada6082",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-09-04T13:58:16Z",
+      "side": 1,
+      "message": "Placed it next to the mock_arraybuffer_allocator flag for consistency. Implementation wise it could live in d8 only",
+      "range": {
+        "startLine": 1157,
+        "startChar": 14,
+        "endLine": 1157,
+        "endChar": 46
+      },
+      "revId": "db0865483000e08e7105a3c7139dd10b22524196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
