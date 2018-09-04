@@ -646,6 +646,10 @@ namespace internal {
   TFH(LoadGlobalICInsideTypeofTrampoline, LoadGlobal)                          \
   TFH(CloneObjectIC, CloneObjectWithVector)                                    \
                                                                                \
+  /* IterableToList */                                                         \
+  /* ES #sec-iterabletolist */                                                 \
+  TFS(IterableToListWithSymbolLookup, kIterable)                               \
+                                                                               \
   /* Map */                                                                    \
   TFS(FindOrderedHashMapEntry, kTable, kKey)                                   \
   TFJ(MapConstructor, SharedFunctionInfo::kDontAdaptArgumentsSentinel)         \
@@ -1129,7 +1133,7 @@ namespace internal {
   TFJ(SymbolPrototypeValueOf, 0, kReceiver)                                    \
                                                                                \
   /* TypedArray */                                                             \
-  TFS(IterableToList, kIterable, kIteratorFn)                                  \
+  TFS(IterableToListMayPreserveHoles, kIterable, kIteratorFn)                  \
   TFS(TypedArrayInitialize, kHolder, kLength, kElementSize, kInitialize,       \
       kBufferConstructor)                                                      \
   TFS(TypedArrayInitializeWithBuffer, kHolder, kLength, kBuffer, kElementSize, \
