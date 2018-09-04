@@ -1069,6 +1069,7 @@ TNode<BoolT> CodeStubAssembler::IsFastJSArrayWithNoCustomIteration(
   Label if_false(this, Label::kDeferred), if_fast(this), exit(this);
   TVARIABLE(BoolT, var_result);
   BranchIfFastJSArray(object, context, &if_fast, &if_false, true);
+
   BIND(&if_fast);
   {
     // Check that the Array.prototype hasn't been modified in a way that would
@@ -1080,6 +1081,7 @@ TNode<BoolT> CodeStubAssembler::IsFastJSArrayWithNoCustomIteration(
                   SmiConstant(Isolate::kProtectorValid));
     Goto(&exit);
   }
+
   BIND(&if_false);
   {
     var_result = Int32FalseConstant();
@@ -3965,8 +3967,14 @@ Node* CodeStubAssembler::ExtractFastJSArray(Node* context, Node* array,
 Node* CodeStubAssembler::CloneFastJSArray(Node* context, Node* array,
                                           ParameterMode mode,
                                           Node* allocation_site) {
+  CSA_ASSERT(this, IsFastJSArray(array, context));
+
   Node* original_array_map = LoadMap(array);
   Node* elements_kind = LoadMapElementsKind(original_array_map);
+
+  CSA_ASSERT(this, Word32Or(
+                    Word32BinaryNot(IsHoleyFastElementsKind(elements_kind)),
+                    Word32BinaryNot(IsNoElementsProtectorCellInvalid())));
 
   Node* length = LoadJSArrayLength(array);
   Node* new_elements = ExtractFixedArray(
