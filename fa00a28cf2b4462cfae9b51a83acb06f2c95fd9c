@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "72a2d1ee_fa96dc6e",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-04T14:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4447819_4c5b67a4",
+      "range": {
+        "startLine": 77,
+        "startChar": 32,
+        "endLine": 77,
+        "endChar": 33
+      },
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54340ba6_4990b955",
         "filename": "test/mjsunit/wasm/atomics-stress.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6456be90_e54d09c1",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-04T14:39:41Z",
+      "side": 1,
+      "message": "That is the bit size of the opcode. Not sure k32Bits would be more insightful.\n\nI have added a comment, though.",
+      "parentUuid": "54340ba6_4990b955",
+      "range": {
+        "startLine": 88,
+        "startChar": 15,
+        "endLine": 88,
+        "endChar": 26
+      },
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "53ece799_ac6aabba",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-04T14:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1ef169c_57707536",
+      "range": {
+        "startLine": 103,
+        "startChar": 30,
+        "endLine": 103,
+        "endChar": 31
+      },
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2aee303a_b6bb5253",
         "filename": "test/mjsunit/wasm/atomics-stress.js",
         "patchSetId": 2
@@ -85,6 +157,24 @@
       "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f52df0b_8394a370",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-04T14:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aee303a_b6bb5253",
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "f8efc5c9_ea8eebf4",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-04T14:39:41Z",
+      "side": 1,
+      "message": "Yeah, true, but JavaScript does not have explicit data types. They are hidden in the semantics somewhere.",
+      "parentUuid": "c7f9d645_528204f7",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 52
+      },
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3902e246_a7c51fbf",
         "filename": "test/mjsunit/wasm/atomics-stress.js",
         "patchSetId": 2
@@ -128,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "912c59c7_f030df99",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-04T14:39:41Z",
+      "side": 1,
+      "message": "I wanted to see how one could do static state for a class and not use globals.",
+      "parentUuid": "3902e246_a7c51fbf",
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b83176f_e8c4a322",
         "filename": "test/mjsunit/wasm/atomics-stress.js",
         "patchSetId": 2
@@ -142,6 +274,24 @@
       "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6d95e75_beef92d8",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-04T14:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b83176f_e8c4a322",
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -168,6 +318,30 @@
     },
     {
       "key": {
+        "uuid": "f7d9e066_b0b9e46f",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-04T14:39:41Z",
+      "side": 1,
+      "message": "I have put it on one line now, which makes the format clearer.",
+      "parentUuid": "727d8175_46376c3b",
+      "range": {
+        "startLine": 165,
+        "startChar": 22,
+        "endLine": 165,
+        "endChar": 23
+      },
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19cb1b40_461cff09",
         "filename": "test/mjsunit/wasm/atomics-stress.js",
         "patchSetId": 2
@@ -182,6 +356,24 @@
       "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62ff4507_9d31cd46",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-04T14:39:41Z",
+      "side": 1,
+      "message": "I know it is implicit but I just like to write it for my own readability\u0027s sake.",
+      "parentUuid": "19cb1b40_461cff09",
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -202,6 +394,24 @@
     },
     {
       "key": {
+        "uuid": "8623f467_573a346b",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-04T14:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d8e3581_72719e11",
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0c8597d_f501574c",
         "filename": "test/mjsunit/wasm/atomics-stress.js",
         "patchSetId": 2
@@ -216,6 +426,24 @@
       "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee10f908_de928f03",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-04T14:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0c8597d_f501574c",
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -236,6 +464,24 @@
     },
     {
       "key": {
+        "uuid": "095da6ce_b050bbd6",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-04T14:39:41Z",
+      "side": 1,
+      "message": "I auto format the code but I have now changed it to an array literal, which allows me to put entire instructions on one line.",
+      "parentUuid": "e8791613_e6f083df",
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf0b8e68_ecaa57b2",
         "filename": "test/mjsunit/wasm/atomics-stress.js",
         "patchSetId": 2
@@ -250,6 +496,24 @@
       "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0631fd4_3f98a203",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-04T14:39:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cf0b8e68_ecaa57b2",
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -276,6 +540,30 @@
     },
     {
       "key": {
+        "uuid": "b04731ab_b70fdf78",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-04T14:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7ac2c12_e4132b7e",
+      "range": {
+        "startLine": 309,
+        "startChar": 22,
+        "endLine": 309,
+        "endChar": 28
+      },
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59cba902_a9878d4f",
         "filename": "test/mjsunit/wasm/atomics-stress.js",
         "patchSetId": 2
@@ -290,6 +578,24 @@
       "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0a16cf3_1bbfaf30",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-04T14:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59cba902_a9878d4f",
+      "revId": "fa00a28cf2b4462cfae9b51a83acb06f2c95fd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
