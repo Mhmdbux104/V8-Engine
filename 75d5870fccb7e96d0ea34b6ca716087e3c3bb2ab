@@ -186,6 +186,30 @@
     },
     {
       "key": {
+        "uuid": "6cbdb95d_afd55948",
+        "filename": "src/objects/js-break-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-09-04T08:17:07Z",
+      "side": 1,
+      "message": "This as written is going to crash, because it gets the raw storage and deletes it while there is still a shared_ptr to it.\n\nI am trying to understand the surrounding context. Are there outside refs to the Managed\u003c\u003e here? If not, is it fine to just let the GC clean it up, or is it so big it needs to be cleaned up right away?\n\nIf you need to clean up right away, I think the best way would be to add a method to Managed\u003c\u003e to redirect its underlying shared_ptr to the newly allocated storage and the refcounting in shared_ptr will take care of deleting the old storage (even if the old storage is shared).",
+      "parentUuid": "32b1afd0_6ca50a60",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 16
+      },
+      "revId": "75d5870fccb7e96d0ea34b6ca716087e3c3bb2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "074d60ea_3d1b8c02",
         "filename": "src/objects/js-break-iterator.h",
         "patchSetId": 16
