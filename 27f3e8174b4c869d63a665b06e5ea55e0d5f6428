@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9988d92_c3a52563",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-04T08:32:08Z",
+      "side": 1,
+      "message": "How about requiring a JSArray already here.",
+      "range": {
+        "startLine": 228,
+        "startChar": 34,
+        "endLine": 228,
+        "endChar": 40
+      },
+      "revId": "27f3e8174b4c869d63a665b06e5ea55e0d5f6428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c027394_c71d70e6",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-04T08:32:08Z",
+      "side": 1,
+      "message": "Actually if all this does it CloneFastJSArray, there\u0027s no point in defining a function, so let\u0027s remove this.",
+      "revId": "27f3e8174b4c869d63a665b06e5ea55e0d5f6428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b9ab21b_0e308d54",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1612,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-04T08:32:08Z",
+      "side": 1,
+      "message": "Let\u0027s rename this to IterableToListPreserveHoles. This should only be called by the typed-arrays code. I haven\u0027t checked carefully but I expect that the call in builtins-call-gen.cc should be replaced by a call to the new builtin below.",
+      "range": {
+        "startLine": 1612,
+        "startChar": 11,
+        "endLine": 1612,
+        "endChar": 25
+      },
+      "revId": "27f3e8174b4c869d63a665b06e5ea55e0d5f6428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82e86271_169c204e",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-04T08:32:08Z",
+      "side": 1,
+      "message": "I\u0027d like to move this out of the typed-array builtins.",
+      "range": {
+        "startLine": 1632,
+        "startChar": 11,
+        "endLine": 1632,
+        "endChar": 41
+      },
+      "revId": "27f3e8174b4c869d63a665b06e5ea55e0d5f6428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45ca819b_b47fe7b5",
+        "filename": "test/mjsunit/es6/array-spread-holey.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-04T08:32:08Z",
+      "side": 1,
+      "message": "Please add a test where the prototype has elements so that the hole becomes something other than undefined. Should be at the end of the file or a separate file.",
+      "revId": "27f3e8174b4c869d63a665b06e5ea55e0d5f6428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2e1dae3_fb958dcb",
+        "filename": "test/mjsunit/es6/array-spread-holey.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-04T08:32:08Z",
+      "side": 1,
+      "message": "I find this easier to read:\nassertTrue([2, ...a].hasOwnProperty(1))",
+      "revId": "27f3e8174b4c869d63a665b06e5ea55e0d5f6428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
