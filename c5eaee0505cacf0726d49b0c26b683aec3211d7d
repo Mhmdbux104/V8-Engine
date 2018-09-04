@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0abce6b7_8de158be",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-09-04T18:44:43Z",
+      "side": 1,
+      "message": "nit: combine the lines 109 and 110 into one. \nreturn U_SUCCESS(status) \u0026\u0026 canonical !\u003d icu::UnicodeString(\"Etc/Unknown\", -1, US_INV); \n\nDon\u0027t rely on an implicit construction of icu::UnicodeString from \u0027char*\u0027 literal. Moreover, using an explicit ctor with US_INV is more efficient.  \n\nSome ICU builds may define  UNISTR_FROM_STRING_EXPLICIT to \u0027explicit\u0027 as recommended. Chrome/v8\u0027s copy of ICU does not do that yet, but I mean to do it soon. See https://cs.chromium.org/chromium/src/third_party/icu/source/common/unicode/unistr.h?rcl\u003da191af9d025859e8368b8b469120d78006e9f5f6\u0026l\u003d3175 .",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 15
+      },
+      "revId": "c5eaee0505cacf0726d49b0c26b683aec3211d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

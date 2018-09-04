@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "819c9a7d_ba84639a",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-09-04T18:44:43Z",
+      "side": 1,
+      "message": "Timezone ID cannot contain any non-ASCII characters. So, if it fails, it\u0027s invalid before doing anything further. Perhaps, the best place to do for quick ASCII-scan is not here, but where you\u0027re checking the validity of input timezone id.  If it\u0027s done here, you could return \u0027Etc/Unknown\u0027, but that seems hacky.\n\nHmm.... isValidTimeZone is called after you create a timezone...\n\nYou can do quick ASCII-scan in CreateTimeZone().",
+      "parentUuid": "63daa772_7787aebb",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 252,
+        "endChar": 28
+      },
+      "revId": "8592235fe83340d897f4f56ab35ae60531ede042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5956d904_69b897ed",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 25
