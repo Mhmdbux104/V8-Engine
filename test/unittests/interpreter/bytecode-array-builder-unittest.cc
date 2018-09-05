@@ -106,6 +106,8 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
   FeedbackSlot store_own_slot = feedback_spec.AddStoreOwnICSlot();
   FeedbackSlot store_array_element_slot =
       feedback_spec.AddStoreInArrayLiteralICSlot();
+  FeedbackSlot create_array_from_iterable_slot =
+      feedback_spec.AddCreateArrayFromIterableSlot();
 
   // Emit global load / store operations.
   const AstRawString* name = ast_factory.GetOneByteString("var_name");
@@ -375,7 +377,7 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
       .CreateRegExpLiteral(ast_factory.GetOneByteString("wide_literal"), 0, 0)
       .CreateArrayLiteral(0, 0, 0)
       .CreateEmptyArrayLiteral(0)
-      .CreateArrayFromIterable()
+      .CreateArrayFromIterable(create_array_from_iterable_slot.ToInt())
       .CreateObjectLiteral(0, 0, 0, reg)
       .CreateEmptyObjectLiteral()
       .CloneObject(reg, 0, 0);

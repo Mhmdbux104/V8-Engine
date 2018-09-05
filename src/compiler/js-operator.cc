@@ -1190,12 +1190,15 @@ const Operator* JSOperatorBuilder::CreateEmptyLiteralArray(
       parameters);                                   // parameter
 }
 
-const Operator* JSOperatorBuilder::CreateArrayFromIterable() {
-  return new (zone()) Operator(              // --
-      IrOpcode::kJSCreateArrayFromIterable,  // opcode
-      Operator::kNoProperties,               // properties
-      "JSCreateArrayFromIterable",           // name
-      1, 1, 1, 1, 1, 2);                     // counts
+const Operator* JSOperatorBuilder::CreateArrayFromIterable(
+    VectorSlotPair const& feedback) {
+  FeedbackParameter parameters(feedback);
+  return new (zone()) Operator1<FeedbackParameter>(  // --
+      IrOpcode::kJSCreateArrayFromIterable,          // opcode
+      Operator::kNoProperties,                       // properties
+      "JSCreateArrayFromIterable",                   // name
+      1, 1, 1, 1, 1, 2,                              // counts
+      parameters);                                   // parameter
 }
 
 const Operator* JSOperatorBuilder::CreateLiteralObject(

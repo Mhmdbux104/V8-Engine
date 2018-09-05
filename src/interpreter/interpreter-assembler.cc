@@ -1287,6 +1287,68 @@ void InterpreterAssembler::UpdateInterruptBudget(Node* weight, bool backward) {
   Comment("] UpdateInterruptBudget");
 }
 
+void InterpreterAssembler::CreateArrayFromIterable(Node* iterable,
+                                                   Node* context, Node* slot_id,
+                                                   Node* feedback_vector) {
+  Label iteration(this), initialize(this), mark_megamorphic(this);
+
+  GotoIf(TaggedIsSmi(iterable), &iteration);
+
+  TNode<MaybeObject> feedback =
+      LoadFeedbackVectorSlot(feedback_vector, slot_id, 0, SMI_PARAMETERS);
+
+  Comment("check if megamorphic");
+  Node* is_megamorphic = WordEqual(
+      feedback, HeapConstant(FeedbackVector::MegamorphicSentinel(isolate())));
+  GotoIf(is_megamorphic, &iteration);
+
+  Node* map = LoadMap(iterable);
+  Comment("check if monomorphic");
+  TNode<BoolT> is_monomorphic = IsWeakReferenceTo(feedback, CAST(map));
+  GotoIf(is_monomorphic, &iteration);
+
+  Comment("check if weak reference");
+  Node* is_uninitialized = WordEqual(
+      feedback, HeapConstant(FeedbackVector::UninitializedSentinel(isolate())));
+  GotoIf(is_uninitialized, &initialize);
+  CSA_ASSERT(this, IsWeakOrClearedHeapObject(feedback));
+
+  // If the weak reference is cleared, we have a new chance to become
+  // monomorphic.
+  Comment("check if weak reference is cleared");
+  Branch(IsClearedWeakHeapObject(feedback), &initialize, &mark_megamorphic);
+
+  BIND(&initialize);
+  {
+    StoreWeakReferenceInFeedbackVector(feedback_vector, slot_id, map, 0,
+                                       SMI_PARAMETERS);
+    ReportFeedbackUpdate(feedback_vector, slot_id,
+                         "CreateArrayFromIterable:Initialize");
+    Goto(&iteration);
+  }
+  BIND(&mark_megamorphic);
+  {
+    // MegamorphicSentinel is an immortal immovable object so
+    // write-barrier is not needed.
+    Comment("transition to megamorphic");
+    DCHECK(Heap::RootIsImmortalImmovable(Heap::kmegamorphic_symbolRootIndex));
+    StoreFeedbackVectorSlot(
+        feedback_vector, slot_id,
+        HeapConstant(FeedbackVector::MegamorphicSentinel(isolate())),
+        SKIP_WRITE_BARRIER);
+    ReportFeedbackUpdate(feedback_vector, slot_id,
+                         "CreateArrayFromIterable:TransitionMegamorphic");
+    Goto(&iteration);
+  }
+  BIND(&iteration);
+  {
+    Node* result = CallBuiltin(Builtins::kIterableToListWithSymbolLookup,
+                               context, iterable);
+    SetAccumulator(result);
+    Dispatch();
+  }
+}
+
 Node* InterpreterAssembler::Advance() { return Advance(CurrentBytecodeSize()); }
 
 Node* InterpreterAssembler::Advance(int delta) {
