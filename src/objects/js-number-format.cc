@@ -192,21 +192,19 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::InitializeNumberFormat(
                              Intl::CanonicalizeLocaleListJS(isolate, locales),
                              JSNumberFormat);
 
+  Handle<JSReceiver> options;
   // 2. If options is undefined, then
   if (options_obj->IsUndefined(isolate)) {
     // 2. a. Let options be ObjectCreate(null).
-    options_obj = isolate->factory()->NewJSObjectWithNullProto();
+    options = isolate->factory()->NewJSObjectWithNullProto();
   } else {
     // 3. Else
     // 3. a. Let options be ? ToObject(options).
     ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, options_obj,
+        isolate, options,
         Object::ToObject(isolate, options_obj, "Intl.NumberFormat"),
         JSNumberFormat);
   }
-
-  // At this point, options_obj can either be a JSObject or a JSProxy only.
-  Handle<JSReceiver> options = Handle<JSReceiver>::cast(options_obj);
 
   // 4. Let opt be a new Record.
   //
