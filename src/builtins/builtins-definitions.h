@@ -1343,6 +1343,7 @@ namespace internal {
   CPP(StringPrototypeNormalizeIntl)                                    \
   /* ecma402 #sec-intl.numberformat */                                 \
   CPP(NumberFormatConstructor)                                         \
+  CPP(NumberFormatPrototypeResolvedOptions)                            \
   /* ecma402 #sec-intl.numberformat.prototype.formattoparts */         \
   CPP(NumberFormatPrototypeFormatToParts)                              \
   /* ecma402 #sec-intl.datetimeformat.prototype.formattoparts */       \
