@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "606e0e23_53cc9a8f",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-05T21:34:07Z",
+      "side": 1,
+      "message": "oops missed this but this should be plural_rules to be consistent",
+      "range": {
+        "startLine": 1113,
+        "startChar": 32,
+        "endLine": 1113,
+        "endChar": 51
+      },
+      "revId": "31142ba49d197b01c1952a53b9a7b00c51a1d38f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
