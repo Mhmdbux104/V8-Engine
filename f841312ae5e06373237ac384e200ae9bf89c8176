@@ -16,6 +16,24 @@
       "revId": "f841312ae5e06373237ac384e200ae9bf89c8176",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "720df392_25074131",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2018-09-05T16:44:41Z",
+      "side": 1,
+      "message": "All you get is a ConsoleErrorMessage trave event within v8::execute event. This does not sound like actionable information in comparison to what you get in telemetry over the protocol.",
+      "parentUuid": "f2248433_05162b08",
+      "revId": "f841312ae5e06373237ac384e200ae9bf89c8176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
