@@ -2287,7 +2287,8 @@ Maybe<bool> JSReceiver::SetOrCopyDataProperties(
         ASSIGN_RETURN_ON_EXCEPTION_VALUE(
             isolate, status,
             Runtime::SetObjectProperty(isolate, target, next_key, prop_value,
-                                       LanguageMode::kStrict),
+                                       LanguageMode::kStrict,
+                                       Object::MAY_BE_STORE_FROM_KEYED),
             Nothing<bool>());
       } else {
         if (excluded_properties != nullptr &&
