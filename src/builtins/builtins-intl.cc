@@ -470,6 +470,13 @@ std::vector<NumberFormatSpan> FlattenRegionsToParts(
   return out_parts;
 }
 
+BUILTIN(NumberFormatPrototypeResolvedOptions) {
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(JSNumberFormat, format_holder,
+                 "Intl.NumberFormat.prototype.resolvedOptions");
+  return *JSNumberFormat::ResolvedOptions(isolate, format_holder);
+}
+
 BUILTIN(NumberFormatSupportedLocalesOf) {
   HandleScope scope(isolate);
   RETURN_RESULT_OR_FAILURE(
