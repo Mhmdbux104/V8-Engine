@@ -509,8 +509,7 @@ BUILTIN(DateTimeFormatPrototypeFormatToParts) {
   CHECK_RECEIVER(JSObject, date_format_holder, method);
   Factory* factory = isolate->factory();
 
-  if (!Intl::IsObjectOfType(isolate, date_format_holder,
-                            Intl::Type::kDateTimeFormat)) {
+  if (!date_format_holder->IsJSDateTimeFormat()) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kIncompatibleMethodReceiver,
                               factory->NewStringFromAsciiChecked(method),
@@ -531,8 +530,8 @@ BUILTIN(DateTimeFormatPrototypeFormatToParts) {
         isolate, NewRangeError(MessageTemplate::kInvalidTimeValue));
   }
 
-  icu::SimpleDateFormat* date_format =
-      DateFormat::UnpackDateFormat(date_format_holder);
+  icu::SimpleDateFormat* date_format = JSDateTimeFormat::UnpackDateFormat(
+      Handle<JSDateTimeFormat>::cast(date_format_holder));
   CHECK_NOT_NULL(date_format);
 
   RETURN_RESULT_OR_FAILURE(isolate,
@@ -565,6 +564,7 @@ Handle<JSFunction> CreateBoundFunction(Isolate* isolate,
   return new_bound_function;
 }
 }  // namespace
+
 BUILTIN(NumberFormatConstructor) {
   HandleScope scope(isolate);
   Handle<JSReceiver> new_target;
@@ -715,6 +715,72 @@ BUILTIN(NumberFormatInternalFormatNumber) {
       isolate, JSNumberFormat::FormatNumber(isolate, number_format, number));
 }
 
+BUILTIN(DateTimeFormatConstructor) {
+  HandleScope scope(isolate);
+  Handle<JSReceiver> new_target;
+  // 1. If NewTarget is undefined, let newTarget be the active
+  // function object, else let newTarget be NewTarget.
+  if (args.new_target()->IsUndefined(isolate)) {
+    new_target = args.target();
+  } else {
+    new_target = Handle<JSReceiver>::cast(args.new_target());
+  }
+
+  // [[Construct]]
+  Handle<JSFunction> target = args.target();
+
+  Handle<Object> locales = args.atOrUndefined(isolate, 1);
+  Handle<Object> options = args.atOrUndefined(isolate, 2);
+
+  Handle<JSObject> format_obj;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, format_obj,
+                                     JSObject::New(target, new_target));
+  Handle<JSDateTimeFormat> format = Handle<JSDateTimeFormat>::cast(format_obj);
+
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, format,
+                                     JSDateTimeFormat::InitializeDateTimeFormat(
+                                         isolate, format, locales, options));
+  // 4. Let this be the this value.
+  Handle<Object> receiver = args.receiver();
+
+  // Look up the intrinsic value that has been stored on the context.
+  Handle<Object> constructor = isolate->intl_date_time_format_function();
+
+  // Call the instanceof function
+  Handle<Object> is_instance_of_obj;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, is_instance_of_obj,
+      Object::InstanceOf(isolate, receiver, constructor));
+
+  // Get the boolean value of the result
+  bool is_instance_of = is_instance_of_obj->BooleanValue(isolate);
+
+  if (args.new_target()->IsUndefined(isolate) && is_instance_of) {
+    if (!receiver->IsJSReceiver()) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate, NewTypeError(MessageTemplate::kIncompatibleMethodReceiver,
+                                isolate->factory()->NewStringFromStaticChars(
+                                    "Intl.DateTimeFormat"),
+                                receiver));
+    }
+    Handle<JSReceiver> rec = Handle<JSReceiver>::cast(receiver);
+    PropertyDescriptor desc;
+    desc.set_value(format);
+    desc.set_writable(false);
+    desc.set_enumerable(false);
+    desc.set_configurable(false);
+    Maybe<bool> success = JSReceiver::DefineOwnProperty(
+        isolate, rec, isolate->factory()->intl_fallback_symbol(), &desc,
+        kThrowOnError);
+    MAYBE_RETURN(success, ReadOnlyRoots(isolate).exception());
+    CHECK(success.FromJust());
+    // b. b. Return this.
+    return *receiver;
+  }
+
+  return *format;
+}
+
 BUILTIN(DateTimeFormatPrototypeFormat) {
   const char* const method = "get Intl.DateTimeFormat.prototype.format";
   HandleScope scope(isolate);
@@ -724,16 +790,12 @@ BUILTIN(DateTimeFormatPrototypeFormat) {
   CHECK_RECEIVER(JSReceiver, receiver, method);
 
   // 3. Let dtf be ? UnwrapDateTimeFormat(dtf).
-  Handle<JSObject> date_format_holder;
+  Handle<JSDateTimeFormat> format;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, date_format_holder,
-      JSDateTimeFormat::Unwrap(isolate, receiver, method));
-  DCHECK(Intl::IsObjectOfType(isolate, date_format_holder,
-                              Intl::Type::kDateTimeFormat));
+      isolate, format,
+      JSDateTimeFormat::UnwrapDateTimeFormat(isolate, receiver));
 
-  Handle<Object> bound_format = Handle<Object>(
-      date_format_holder->GetEmbedderField(DateFormat::kBoundFormatIndex),
-      isolate);
+  Handle<Object> bound_format = Handle<Object>(format->bound_format(), isolate);
 
   // 4. If dtf.[[BoundFormat]] is undefined, then
   if (!bound_format->IsUndefined(isolate)) {
@@ -743,11 +805,10 @@ BUILTIN(DateTimeFormatPrototypeFormat) {
   }
 
   Handle<JSFunction> new_bound_format_function = CreateBoundFunction(
-      isolate, date_format_holder, Builtins::kDateTimeFormatInternalFormat, 1);
+      isolate, format, Builtins::kDateTimeFormatInternalFormat, 1);
 
   // 4.c. Set dtf.[[BoundFormat]] to F.
-  date_format_holder->SetEmbedderField(DateFormat::kBoundFormatIndex,
-                                       *new_bound_format_function);
+  format->set_bound_format(*new_bound_format_function);
 
   // 5. Return dtf.[[BoundFormat]].
   return *new_bound_format_function;
@@ -765,8 +826,7 @@ BUILTIN(DateTimeFormatInternalFormat) {
 
   // 2. Assert: Type(dtf) is Object and dtf has an [[InitializedDateTimeFormat]]
   // internal slot.
-  DCHECK(Intl::IsObjectOfType(isolate, date_format_holder,
-                              Intl::Type::kDateTimeFormat));
+  CHECK(date_format_holder->IsJSDateTimeFormat());
 
   Handle<Object> date = args.atOrUndefined(isolate, 1);
 
