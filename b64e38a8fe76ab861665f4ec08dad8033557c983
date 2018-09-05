@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45bb8938_e2110923",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-05T21:33:38Z",
+      "side": 1,
+      "message": "nit: collator\n\nto be consistent with other builtins",
+      "range": {
+        "startLine": 1148,
+        "startChar": 29,
+        "endLine": 1148,
+        "endChar": 44
+      },
+      "revId": "b64e38a8fe76ab861665f4ec08dad8033557c983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
