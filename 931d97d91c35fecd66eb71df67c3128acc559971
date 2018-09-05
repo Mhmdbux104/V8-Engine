@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "128219c8_ff1a6e13",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3059,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-05T21:35:13Z",
+      "side": 1,
+      "message": "isolate_",
+      "range": {
+        "startLine": 3059,
+        "startChar": 28,
+        "endLine": 3059,
+        "endChar": 35
+      },
+      "revId": "931d97d91c35fecd66eb71df67c3128acc559971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7645688_6b640399",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-05T21:35:13Z",
+      "side": 1,
+      "message": "Missing the TO_NUMBER conversion from the JS version",
+      "revId": "931d97d91c35fecd66eb71df67c3128acc559971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
