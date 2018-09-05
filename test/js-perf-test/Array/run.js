@@ -67,11 +67,8 @@ function HoleyFastSetup() {
 function DictionarySetup() {
   array = [];
   // Add a large index to force dictionary elements.
-  array[2**30] = 10;
-  // Spread out {array_size} elements.
-  for (var i = 0; i < array_size-1; i++) {
-    array[i*101] = i;
-  }
+  array[1000000] = 0;
+  array[array.length / 2] = 50;
   assert(%HasDictionaryElements(array));
 }
 
