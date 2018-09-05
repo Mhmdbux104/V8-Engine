@@ -94,39 +94,51 @@ struct MatchedInput {
   std::string ToString() const { return {begin, end}; }
 };
 
-class ParseResultIterator {
- public:
-  explicit ParseResultIterator(std::vector<ParseResult> results,
-                               MatchedInput matched_input)
-      : results_(std::move(results)), matched_input_(matched_input) {}
-  ~ParseResultIterator() {
-    // Check that all parse results have been used.
-    CHECK_EQ(results_.size(), i_);
-  }
-
-  ParseResult Next() {
-    CHECK_LT(i_, results_.size());
-    return std::move(results_[i_++]);
-  }
-  template <class T>
-  T NextAs() {
-    return std::move(Next().Cast<T>());
-  }
-  bool HasNext() const { return i_ < results_.size(); }
-
-  const MatchedInput& matched_input() const { return matched_input_; }
-
- private:
-  std::vector<ParseResult> results_;
-  size_t i_ = 0;
-  MatchedInput matched_input_;
-
-  DISALLOW_COPY_AND_MOVE_AND_ASSIGN(ParseResultIterator);
-};
+// for (const Item* child : completed_item->Children()) {
+//   if (!child) continue;
+//   base::Optional<ParseResult> child_result =
+//       child->left()->RunAction(child, tokens);
+//   if (child_result) results.push_back(std::move(*child_result));
+// }
 
 struct LexerResult {
   std::vector<Symbol*> token_symbols;
   std::vector<MatchedInput> token_contents;
+};
+
+class ParseResultIterator {
+ public:
+  explicit ParseResultIterator(const Item* completed_item,
+                               MatchedInput matched_input,
+                               const LexerResult& tokens);
+  ~ParseResultIterator() { VisitRemainingWithoutResult(); }
+
+  base::Optional<ParseResult> TryNext();
+  ParseResult Next() { return *TryNext(); }
+  template <class T>
+  T NextAs() {
+    return std::move(Next().Cast<T>());
+  }
+  template <class T>
+  base::Optional<T> TryNextAs() {
+    base::Optional<ParseResult> result = TryNext();
+    if (!result) return base::nullopt;
+    return std::move((*result).Cast<T>());
+  }
+
+  // Check that all parse results have been used and trigger actions for
+  // result-less children.
+  void VisitRemainingWithoutResult() { CHECK(TryNext() == base::nullopt); }
+
+  const MatchedInput& matched_input() const { return matched_input_; }
+
+ private:
+  std::vector<const Item*> children_;
+  size_t i_ = 0;
+  MatchedInput matched_input_;
+  const LexerResult& tokens_;
+
+  DISALLOW_COPY_AND_MOVE_AND_ASSIGN(ParseResultIterator);
 };
 
 using Action =
@@ -134,8 +146,7 @@ using Action =
 
 inline base::Optional<ParseResult> DefaultAction(
     ParseResultIterator* child_results) {
-  if (!child_results->HasNext()) return base::nullopt;
-  return child_results->Next();
+  return child_results->TryNext();
 }
 
 // A rule of the context-free grammar. Each rule can have an action attached to

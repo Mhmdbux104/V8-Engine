@@ -6,6 +6,7 @@
 #define V8_TORQUE_TYPES_H_
 
 #include <algorithm>
+#include <map>
 #include <set>
 #include <string>
 #include <vector>
@@ -22,9 +23,11 @@ static const char* const NEVER_TYPE_STRING = "never";
 static const char* const CONSTEXPR_BOOL_TYPE_STRING = "constexpr bool";
 static const char* const BOOL_TYPE_STRING = "bool";
 static const char* const VOID_TYPE_STRING = "void";
+static const char* const UNINITIALIZED_TYPE_STRING = "uninitialized";
 static const char* const ARGUMENTS_TYPE_STRING = "constexpr Arguments";
 static const char* const CONTEXT_TYPE_STRING = "Context";
 static const char* const OBJECT_TYPE_STRING = "Object";
+static const char* const JS_RECEIVER_TYPE_STRING = "JSReceiver";
 static const char* const CONST_STRING_TYPE_STRING = "constexpr string";
 static const char* const CODE_TYPE_STRING = "Code";
 static const char* const INTPTR_TYPE_STRING = "intptr";
@@ -32,9 +35,27 @@ static const char* const CONST_INT31_TYPE_STRING = "constexpr int31";
 static const char* const CONST_INT32_TYPE_STRING = "constexpr int32";
 static const char* const CONST_FLOAT64_TYPE_STRING = "constexpr float64";
 
-class Label;
-class Value;
-class Module;
+class Type;
+class TypeVariable;
+
+class TypeSubstitution {
+ public:
+  TypeSubstitution(const std::vector<const TypeVariable*>& variables,
+                   const std::vector<const Type*>& replacements);
+  const Type* Replacement(const TypeVariable* var) const {
+    auto it = map_.find(var);
+    CHECK(it != map_.end());
+    return it->second;
+  }
+
+  const std::string& string_representation() const {
+    return string_representation_;
+  }
+
+ private:
+  std::map<const TypeVariable*, const Type*> map_;
+  std::string string_representation_;
+};
 
 class TypeBase {
  public:
@@ -42,7 +63,8 @@ class TypeBase {
     kAbstractType,
     kFunctionPointerType,
     kUnionType,
-    kStructType
+    kStructType,
+    kTypeVariable
   };
   virtual ~TypeBase() {}
   bool IsAbstractType() const { return kind() == Kind::kAbstractType; }
@@ -51,6 +73,7 @@ class TypeBase {
   }
   bool IsUnionType() const { return kind() == Kind::kUnionType; }
   bool IsStructType() const { return kind() == Kind::kStructType; }
+  bool IsTypeVariable() const { return kind() == Kind::kTypeVariable; }
 
  protected:
   explicit TypeBase(Kind kind) : kind_(kind) {}
@@ -99,6 +122,10 @@ class Type : public TypeBase {
   virtual const Type* NonConstexprVersion() const = 0;
   static const Type* CommonSupertype(const Type* a, const Type* b);
   void AddAlias(std::string alias) const { aliases_.insert(std::move(alias)); }
+  // Check if type contains type variables.
+  virtual bool IsConcrete() const = 0;
+  virtual const Type* ApplySubstitution(
+      const TypeSubstitution& substitution) const = 0;
 
  protected:
   Type(TypeBase::Kind kind, const Type* parent)
@@ -142,6 +169,12 @@ class AbstractType final : public Type {
     return this;
   }
 
+  bool IsConcrete() const override { return true; }
+  const Type* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    return this;
+  }
+
  private:
   friend class TypeOracle;
   AbstractType(const Type* parent, const std::string& name,
@@ -152,6 +185,7 @@ class AbstractType final : public Type {
         generated_type_(generated_type),
         non_constexpr_version_(non_constexpr_version) {
     DCHECK_EQ(non_constexpr_version_.has_value(), IsConstexpr());
+    if (!parent->IsConcrete()) ReportError("cannot inherit from type variable");
     if (parent) DCHECK(parent->IsConstexpr() == IsConstexpr());
   }
 
@@ -193,6 +227,16 @@ class FunctionPointerType final : public Type {
     return parameter_types_ == other.parameter_types_ &&
            return_type_ == other.return_type_;
   }
+
+  bool IsConcrete() const override {
+    if (!return_type()->IsConcrete()) return false;
+    for (const Type* t : parameter_types()) {
+      if (!t->IsConcrete()) return false;
+    }
+    return true;
+  }
+  const Type* ApplySubstitution(
+      const TypeSubstitution& substitution) const override;
 
  private:
   friend class TypeOracle;
@@ -265,6 +309,8 @@ class UnionType final : public Type {
   }
 
   void Extend(const Type* t) {
+    if (!t->IsConcrete())
+      ReportError("cannot form union types with type variables");
     if (const UnionType* union_type = UnionType::DynamicCast(t)) {
       for (const Type* member : union_type->types_) {
         Extend(member);
@@ -288,8 +334,17 @@ class UnionType final : public Type {
     return union_type ? UnionType(*union_type) : UnionType(t);
   }
 
+  bool IsConcrete() const override { return true; }
+  const Type* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    return this;
+  }
+
  private:
-  explicit UnionType(const Type* t) : Type(Kind::kUnionType, t), types_({t}) {}
+  explicit UnionType(const Type* t) : Type(Kind::kUnionType, t), types_({t}) {
+    if (!t->IsConcrete())
+      ReportError("cannot form union types with type variables");
+  }
   void RecomputeParent();
 
   std::set<const Type*, TypeLess> types_;
@@ -319,22 +374,55 @@ class StructType final : public Type {
     ReportError(s.str());
   }
   const std::string& name() const { return name_; }
-  Module* module() const { return module_; }
+
+  bool IsConcrete() const override { return true; }
+  const Type* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    return this;
+  }
 
  private:
   friend class TypeOracle;
-  StructType(Module* module, const std::string& name,
-             const std::vector<NameAndType>& fields)
+  StructType(std::string name, std::vector<NameAndType> fields)
       : Type(Kind::kStructType, nullptr),
-        module_(module),
-        name_(name),
-        fields_(fields) {}
+        name_(std::move(name)),
+        fields_(std::move(fields)) {
+    for (const NameAndType& field : fields_) {
+      if (!field.type->IsConcrete())
+        ReportError("cannot form structs with type variables");
+    }
+  }
 
   const std::string& GetStructName() const { return name_; }
 
-  Module* module_;
   std::string name_;
   std::vector<NameAndType> fields_;
+};
+
+class TypeVariable final : public Type {
+ public:
+  DECLARE_TYPE_BOILERPLATE(TypeVariable);
+  std::string ToExplicitString() const override { return name_; }
+  std::string MangledName() const override { return "VAR_" + name_; }
+  std::string GetGeneratedTypeName() const override { UNREACHABLE(); }
+  std::string GetGeneratedTNodeTypeName() const override { UNREACHABLE(); }
+  bool IsConstexpr() const override { return false; }
+  const Type* NonConstexprVersion() const override { return this; }
+
+  const std::string& name() const { return name_; }
+
+  bool IsConcrete() const override { return false; }
+  const Type* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    return substitution.Replacement(this);
+  }
+
+ private:
+  friend class TypeOracle;
+  explicit TypeVariable(std::string name)
+      : Type(Kind::kTypeVariable, nullptr), name_(std::move(name)) {}
+
+  const std::string name_;
 };
 
 inline std::ostream& operator<<(std::ostream& os, const Type& t) {
@@ -342,39 +430,10 @@ inline std::ostream& operator<<(std::ostream& os, const Type& t) {
   return os;
 }
 
-class VisitResult {
- public:
-  VisitResult() {}
-  VisitResult(const Type* type, const std::string& value)
-      : type_(type), value_(value), declarable_{} {}
-  VisitResult(const Type* type, const Value* declarable);
-  const Type* type() const { return type_; }
-  base::Optional<const Value*> declarable() const { return declarable_; }
-  std::string LValue() const;
-  std::string RValue() const;
-  void SetType(const Type* new_type) { type_ = new_type; }
-
- private:
-  const Type* type_ = nullptr;
-  std::string value_;
-  base::Optional<const Value*> declarable_;
-};
-
-class VisitResultVector : public std::vector<VisitResult> {
- public:
-  VisitResultVector() : std::vector<VisitResult>() {}
-  VisitResultVector(std::initializer_list<VisitResult> init)
-      : std::vector<VisitResult>(init) {}
-  TypeVector GetTypeVector() const {
-    TypeVector result;
-    for (auto& visit_result : *this) {
-      result.push_back(visit_result.type());
-    }
-    return result;
-  }
-};
-
 std::ostream& operator<<(std::ostream& os, const TypeVector& types);
+std::ostream& operator<<(
+    std::ostream& out,
+    const std::vector<const TypeVariable*>& generic_parameters);
 
 typedef std::vector<NameAndType> NameAndTypeVector;
 
@@ -385,40 +444,86 @@ struct LabelDefinition {
 
 typedef std::vector<LabelDefinition> LabelDefinitionVector;
 
-struct LabelDeclaration {
+struct ParameterList {
+  std::vector<const Type*> types;
+  bool has_varargs;
+
+  bool operator==(const ParameterList& other) const {
+    return types == other.types && has_varargs == other.has_varargs;
+  }
+
+  const Type* TypeAt(size_t i) const {
+    if (i < types.size()) return types[i];
+    if (has_varargs) return TypeOracle::GetObjectType();
+    UNREACHABLE();
+  }
+
+  void ApplySubstitution(const TypeSubstitution& substitution) {
+    for (const Type*& t : types) {
+      t = t->ApplySubstitution(substitution);
+    }
+  }
+
+  size_t size() const { return types.size(); }
+};
+struct NamedParameterList : ParameterList {
+  std::vector<std::string> names;
+  std::string arguments_variable;
+
+  NamedParameterList(std::vector<const Type*> types,
+                     std::vector<std::string> names, bool has_varargs,
+                     std::string arguments_variable)
+      : ParameterList{std::move(types), has_varargs},
+        names(std::move(names)),
+        arguments_variable(std::move(arguments_variable)) {}
+
+  const ParameterList& Unnamed() const { return *this; }
+
+  static NamedParameterList Empty() {
+    return NamedParameterList{{}, {}, false, ""};
+  }
+};
+std::ostream& operator<<(std::ostream& os, const ParameterList& p);
+std::ostream& operator<<(std::ostream& os, const NamedParameterList& p);
+
+struct TypedLabel {
   std::string name;
-  TypeVector types;
+  std::vector<const Type*> types;
+
+  void ApplySubstitution(const TypeSubstitution& substitution) {
+    for (const Type*& t : types) {
+      t = t->ApplySubstitution(substitution);
+    }
+  }
 };
 
-typedef std::vector<LabelDeclaration> LabelDeclarationVector;
-
-struct ParameterTypes {
-  TypeVector types;
-  bool var_args;
-};
-
-std::ostream& operator<<(std::ostream& os, const ParameterTypes& parameters);
+std::ostream& operator<<(std::ostream& out, const TypedLabel& label);
 
 struct Signature {
-  const TypeVector& types() const { return parameter_types.types; }
-  NameVector parameter_names;
-  ParameterTypes parameter_types;
+  NamedParameterList parameters;
   const Type* return_type;
-  LabelDeclarationVector labels;
-  bool HasSameTypesAs(const Signature& other) const;
-};
+  std::vector<TypedLabel> labels;
 
-struct Arguments {
-  VisitResultVector parameters;
-  std::vector<Label*> labels;
+  bool HasSameTypesAs(const Signature& other) const;
+  void ApplySubstitution(const TypeSubstitution& substitution) {
+    parameters.ApplySubstitution(substitution);
+    return_type = return_type->ApplySubstitution(substitution);
+    for (TypedLabel& l : labels) {
+      l.ApplySubstitution(substitution);
+    }
+  }
 };
 
 void PrintSignature(std::ostream& os, const Signature& sig, bool with_names);
 std::ostream& operator<<(std::ostream& os, const Signature& sig);
 
 bool IsAssignableFrom(const Type* to, const Type* from);
-bool IsCompatibleSignature(const Signature& sig, const TypeVector& types,
-                           const std::vector<Label*>& labels);
+
+std::vector<const Type*> LowerType(const Type* type);
+std::vector<const Type*> LowerParameterTypes(
+    const std::vector<const Type*>& parameters);
+std::vector<const Type*> LowerParameterTypes(const ParameterList& parameters,
+                                             size_t vararg_count = 0);
 
 }  // namespace torque
 }  // namespace internal

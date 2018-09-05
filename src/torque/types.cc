@@ -4,13 +4,24 @@
 
 #include <iostream>
 
-#include "src/torque/declarable.h"
 #include "src/torque/type-oracle.h"
 #include "src/torque/types.h"
 
 namespace v8 {
 namespace internal {
 namespace torque {
+
+TypeSubstitution::TypeSubstitution(
+    const std::vector<const TypeVariable*>& variables,
+    const std::vector<const Type*>& replacements) {
+  DCHECK_EQ(variables.size(), replacements.size());
+  for (size_t i = 0; i < variables.size(); ++i) {
+    CHECK(replacements[i]->IsConcrete());
+    map_[variables[i]] = replacements[i];
+    string_representation_ +=
+        "__" + variables[i]->name + "__" + replacements[i]->MangledName();
+  }
+}
 
 std::string Type::ToString() const {
   if (aliases_.size() == 0) return ToExplicitString();
@@ -98,6 +109,17 @@ std::string FunctionPointerType::MangledName() const {
   std::string return_type_string = return_type_->MangledName();
   result << return_type_string.size() << return_type_string;
   return result.str();
+}
+
+const Type* FunctionPointerType::ApplySubstitution(
+    const TypeSubstitution& substitution) const {
+  TypeVector parameter_types = parameter_types_;
+  for (const Type*& t : parameter_types) {
+    t = t->ApplySubstitution(substitution);
+  }
+  return TypeOracle::GetFunctionPointerType(
+      std::move(parameter_types),
+      return_type_->ApplySubstitution(substitution));
 }
 
 std::string UnionType::ToExplicitString() const {
@@ -192,18 +214,20 @@ std::string StructType::ToExplicitString() const {
   return result.str();
 }
 
+std::ostream& operator<<(std::ostream& out, const TypedLabel& label) {
+  out << label.name;
+  if (!label.types.empty()) {
+    out << "(" << label.types << ")";
+  }
+  return out;
+}
+
 void PrintSignature(std::ostream& os, const Signature& sig, bool with_names) {
   os << "(";
-  for (size_t i = 0; i < sig.parameter_types.types.size(); ++i) {
-    if (i > 0) os << ", ";
-    if (with_names && !sig.parameter_names.empty()) {
-      os << sig.parameter_names[i] << ": ";
-    }
-    os << *sig.parameter_types.types[i];
-  }
-  if (sig.parameter_types.var_args) {
-    if (sig.parameter_names.size()) os << ", ";
-    os << "...";
+  if (with_names) {
+    os << sig.parameters;
+  } else {
+    os << sig.parameters.Unnamed();
   }
   os << ")";
   os << ": " << *sig.return_type;
@@ -211,12 +235,7 @@ void PrintSignature(std::ostream& os, const Signature& sig, bool with_names) {
   if (sig.labels.empty()) return;
 
   os << " labels ";
-  for (size_t i = 0; i < sig.labels.size(); ++i) {
-    if (i > 0) os << ", ";
-    if (with_names) os << sig.labels[i].name;
-
-    if (sig.labels[i].types.size() > 0) os << "(" << sig.labels[i].types << ")";
-  }
+  PrintCommaSeparatedList(os, sig.labels);
 }
 
 std::ostream& operator<<(std::ostream& os, const NameAndType& name_and_type) {
@@ -236,18 +255,39 @@ std::ostream& operator<<(std::ostream& os, const TypeVector& types) {
   return os;
 }
 
-std::ostream& operator<<(std::ostream& os, const ParameterTypes& p) {
+std::ostream& operator<<(
+    std::ostream& os,
+    const std::vector<const TypeVariable*>& generic_parameters) {
+  PrintCommaSeparatedList(os, generic_parameters, [](const TypeVariable* var) {
+    return var->name() + ": type";
+  });
+  return os;
+}
+
+std::ostream& operator<<(std::ostream& os, const ParameterList& p) {
   PrintCommaSeparatedList(os, p.types);
-  if (p.var_args) {
+  if (p.has_varargs) {
     if (p.types.size() > 0) os << ", ";
     os << "...";
   }
   return os;
 }
 
+std::ostream& operator<<(std::ostream& os, const NamedParameterList& p) {
+  for (size_t i = 0; i < p.types.size(); ++i) {
+    if (i > 0) os << ", ";
+    if (i < p.names.size()) os << p.names[i] << ": ";
+    os << p.types[i];
+  }
+  if (p.has_varargs) {
+    if (p.types.size() > 0) os << ", ";
+    os << "..." << p.arguments_variable;
+  }
+  return os;
+}
+
 bool Signature::HasSameTypesAs(const Signature& other) const {
-  if (!(parameter_types.types == other.parameter_types.types &&
-        parameter_types.var_args == other.parameter_types.var_args &&
+  if (!(parameters.Unnamed() == other.parameters.Unnamed() &&
         return_type == other.return_type)) {
     return false;
   }
@@ -269,52 +309,48 @@ bool IsAssignableFrom(const Type* to, const Type* from) {
   return TypeOracle::IsImplicitlyConvertableFrom(to, from);
 }
 
-bool IsCompatibleSignature(const Signature& sig, const TypeVector& types,
-                           const std::vector<Label*>& labels) {
-  auto i = sig.parameter_types.types.begin();
-  if (sig.parameter_types.types.size() > types.size()) return false;
-  // TODO(danno): The test below is actually insufficient. The labels'
-  // parameters must be checked too. ideally, the named part of
-  // LabelDeclarationVector would be factored out so that the label count and
-  // parameter types could be passed separately.
-  if (sig.labels.size() != labels.size()) return false;
-  for (auto current : types) {
-    if (i == sig.parameter_types.types.end()) {
-      if (!sig.parameter_types.var_args) return false;
-      if (!IsAssignableFrom(TypeOracle::GetObjectType(), current)) return false;
-    } else {
-      if (!IsAssignableFrom(*i++, current)) return false;
-    }
-  }
-  return true;
-}
-
 bool operator<(const Type& a, const Type& b) {
   return a.MangledName() < b.MangledName();
 }
 
-VisitResult::VisitResult(const Type* type, const Value* declarable)
-    : type_(type), value_(), declarable_(declarable) {}
+namespace {
+void AppendLoweredTypes(const Type* type, std::vector<const Type*>* result) {
+  DCHECK_NE(type, TypeOracle::GetNeverType());
+  if (type->IsConstexpr()) return;
+  if (type == TypeOracle::GetVoidType()) return;
+  if (auto* s = StructType::DynamicCast(type)) {
+    for (const NameAndType& field : s->fields()) {
+      AppendLoweredTypes(field.type, result);
+    }
+  } else {
+    result->push_back(type);
+  }
+}
+}  // namespace
 
-std::string VisitResult::LValue() const {
-  return std::string("*") + (declarable_ ? (*declarable_)->value() : value_);
+std::vector<const Type*> LowerType(const Type* type) {
+  std::vector<const Type*> result;
+  AppendLoweredTypes(type, &result);
+  return result;
 }
 
-std::string VisitResult::RValue() const {
-  std::string result;
-  if (declarable()) {
-    auto value = *declarable();
-    if (value->IsVariable() && !Variable::cast(value)->IsDefined()) {
-      std::stringstream s;
-      s << "\"" << value->name() << "\" is used before it is defined";
-      ReportError(s.str());
-    }
-    result = value->RValue();
-  } else {
-    result = value_;
+std::vector<const Type*> LowerParameterTypes(
+    const std::vector<const Type*>& parameters) {
+  std::vector<const Type*> result;
+  for (const Type* t : parameters) {
+    AppendLoweredTypes(t, &result);
   }
-  return "implicit_cast<" + type()->GetGeneratedTypeName() + ">(" + result +
-         ")";
+  return result;
+}
+
+std::vector<const Type*> LowerParameterTypes(const ParameterList& parameters,
+                                             size_t vararg_count) {
+  std::vector<const Type*> result = LowerParameterTypes(parameters.types);
+  DCHECK_IMPLIES(vararg_count > 0, parameters.has_varargs);
+  for (size_t i = 0; i < vararg_count; ++i) {
+    AppendLoweredTypes(TypeOracle::GetObjectType(), &result);
+  }
+  return result;
 }
 
 }  // namespace torque

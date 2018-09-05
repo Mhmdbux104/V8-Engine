@@ -47,6 +47,8 @@ class Zone;
 
 template <typename T>
 class Signature;
+template <class... Types>
+class ParameterizedLabel;
 
 struct UntaggedT {};
 
@@ -1409,6 +1411,7 @@ class V8_EXPORT_PRIVATE CodeAssemblerState {
   friend class CodeAssemblerLabel;
   friend class CodeAssemblerVariable;
   friend class CodeAssemblerTester;
+  friend class PhiNodeCreation;
 
   CodeAssemblerState(Isolate* isolate, Zone* zone,
                      CallDescriptor* call_descriptor, Code::Kind kind,
@@ -1426,6 +1429,23 @@ class V8_EXPORT_PRIVATE CodeAssemblerState {
   CodeAssemblerCallback call_epilogue_;
 
   DISALLOW_COPY_AND_ASSIGN(CodeAssemblerState);
+};
+
+class PhiNodeCreation {
+ protected:
+  static Node* NewPhiNode(CodeAssemblerState* state, MachineRepresentation rep,
+                          const std::vector<Node*>& inputs);
+  template <class T>
+  static TNode<T> NewPhiNode(CodeAssemblerState* state,
+                             const std::vector<TNode<T>>& inputs) {
+    std::vector<Node*> untyped_inputs;
+    for (TNode<T> x : inputs) {
+      untyped_inputs.push_back(x);
+    }
+    return TNode<T>::UncheckedCast(NewPhiNode(
+        state, MachineRepresentationOf<First>::value, untyped_inputs));
+  }
+  static void AppendPhiInput(CodeAssemblerState* state, Node* phi, Node* input);
 };
 
 }  // namespace compiler

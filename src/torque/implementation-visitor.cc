@@ -4,14 +4,101 @@
 
 #include <algorithm>
 
+#include "src/torque/csa-generator.h"
 #include "src/torque/implementation-visitor.h"
 #include "src/torque/parameter-difference.h"
+#include "src/torque/type-oracle.h"
 
 namespace v8 {
 namespace internal {
 namespace torque {
 
-VisitResult ImplementationVisitor::Visit(Expression* expr) {
+AbstractValue ImplementationVisitor::CopyToTopOfStack(AbstractValue value) {
+  if (value.IsConstexpr()) return value;
+  DCHECK(value.IsOnStack());
+  BottomOffset destination_begin = CurrentStack().AboveTop();
+  for (BottomOffset i = value.stack_slot_begin(); i < value.stack_slot_end();
+       ++i) {
+    Emit(PeekInstruction{CurrentStack().FromTop(i)});
+  }
+  BottomOffset destination_end = CurrentStack().AboveTop();
+  return AbstractValue::OnStack(destination_begin, destination_end,
+                                value.type());
+}
+
+BottomOffset ImplementationVisitor::TopOfStackRange(
+    const std::vector<AbstractValue>& top_of_stack_values) {
+  BottomOffset pos = CurrentStack().AboveTop();
+  for (const AbstractValue& value : Reverse(top_of_stack_values)) {
+    if (!value.IsOnStack()) continue;
+    CHECK_EQ(value.stack_slot_end(), pos);
+    pos = value.stack_slot_begin();
+  }
+  return pos;
+}
+
+AbstractValue ImplementationVisitor::CombineTopOfStack(
+    const std::vector<AbstractValue>& top_of_stack_values, const Type* type) {
+  return AbstractValue::OnStack(TopOfStackRange(top_of_stack_values),
+                                CurrentStack().AboveTop(), type);
+}
+
+AbstractValue ImplementationVisitor::ChangeType(AbstractValue value,
+                                                const Type* destination_type) {
+  if (value.type() == destination_type) return value;
+  if (value.type()->IsSubtypeOf(destination_type)) {
+    value.set_type(destination_type);
+    return value;
+  }
+  if (TypeOracle::IsImplicitlyConvertableFrom(destination_type, value.type())) {
+    return GenerateCall(RelativeId{kFromConstexprMacroName}, {destination_type},
+                        {value});
+  }
+  std::stringstream s;
+  s << "cannot use expression of type " << *value.type()
+    << " as a value of type " << *destination_type;
+  ReportError(s.str());
+}
+
+void ImplementationVisitor::MoveValues(std::vector<AbstractValue>* values,
+                                       BottomOffset destination_base) {
+  BottomOffset origin_base = TopOfStackRange(*values);
+  DCHECK(destination_base.offset <= origin_base.offset);
+  DropRange(destination_base, origin_base);
+  for (AbstractValue& value : *values) {
+    if (value.IsOnStack()) {
+      value.MoveTowardsBottom(origin_base.offset - destination_base.offset);
+    }
+  }
+}
+
+void ImplementationVisitor::GotoLabel(
+    LocalLabel* label, const std::vector<Expression*> arguments) {
+  BottomOffset arguments_offset = CurrentStack().AboveTop();
+  if (arguments.size() != label->parameters.size()) {
+    const char* action = "goto to label";
+    if (label->name == "_return") action = "return";
+    ReportError(action, " has incorrect number of parameters (expected ",
+                label->parameters.size(), " found ", arguments.size(), ")");
+  }
+  for (size_t i = 0; i < arguments.size(); ++i) {
+    AbstractValue arg = Visit(arguments[i]);
+    ChangeType(arg, label->parameters[i]);
+  }
+  DropRange(label->base_offset, arguments_offset);
+  Goto(label->block);
+}
+
+void ImplementationVisitor::DoReturn(base::Optional<Expression*> value) {
+  LocalLabel* return_label = LookupLocalLabel("_return");
+  if (value) {
+    GotoLabel(return_label, {*value});
+  } else {
+    GotoLabel(return_label, {});
+  }
+}
+
+AbstractValue ImplementationVisitor::Visit(Expression* expr) {
   CurrentSourcePosition::Scope scope(expr->pos);
   switch (expr->kind) {
 #define ENUM_ITEM(name)        \
@@ -20,14 +107,12 @@ VisitResult ImplementationVisitor::Visit(Expression* expr) {
     AST_EXPRESSION_NODE_KIND_LIST(ENUM_ITEM)
 #undef ENUM_ITEM
     default:
-      UNREACHABLE();
+      UNIMPLEMENTED();
   }
 }
 
-const Type* ImplementationVisitor::Visit(Statement* stmt) {
+CanTerminate ImplementationVisitor::Visit(Statement* stmt) {
   CurrentSourcePosition::Scope scope(stmt->pos);
-  GenerateIndent();
-  source_out() << "// " << CurrentPositionAsString() << "\n";
   switch (stmt->kind) {
 #define ENUM_ITEM(name)        \
   case AstNode::Kind::k##name: \
@@ -38,698 +123,411 @@ const Type* ImplementationVisitor::Visit(Statement* stmt) {
       UNIMPLEMENTED();
   }
   UNREACHABLE();
-  return nullptr;
 }
 
-void ImplementationVisitor::Visit(Declaration* decl) {
-  CurrentSourcePosition::Scope scope(decl->pos);
-  switch (decl->kind) {
-#define ENUM_ITEM(name)        \
-  case AstNode::Kind::k##name: \
-    return Visit(name::cast(decl));
-    AST_DECLARATION_NODE_KIND_LIST(ENUM_ITEM)
-#undef ENUM_ITEM
-    default:
-      UNIMPLEMENTED();
+AbstractValue ImplementationVisitor::InlineConstant(ConstDeclaration* decl) {
+  HideLocalNamesScope scope(this, decl->name);
+  return ChangeType(Visit(decl->expression), decl->type);
+}
+
+AbstractValue ImplementationVisitor::InlineMacro(
+    TorqueMacroDeclaration* decl, const std::vector<AbstractValue>& arguments,
+    const std::vector<LocalLabel*>& labels, BottomOffset return_offset) {
+  CurrentSourcePosition::Scope source_position{decl->pos};
+  HideLocalNamesScope scope(this, decl->name);
+  VariadicLocalNameScope bindings(this);
+  DCHECK_EQ(arguments.size(), decl->signature.parameters.size());
+  for (size_t i = 0; i < arguments.size(); ++i) {
+    bindings.AddBinding(decl->signature.parameters.names[i],
+                        LocalVariable{arguments[i], ConstOrMutable::kConst});
   }
-}
-
-void ImplementationVisitor::Visit(CallableNode* decl,
-                                  const Signature& signature, Statement* body) {
-  switch (decl->kind) {
-#define ENUM_ITEM(name)        \
-  case AstNode::Kind::k##name: \
-    return Visit(name::cast(decl), signature, body);
-    AST_CALLABLE_NODE_KIND_LIST(ENUM_ITEM)
-#undef ENUM_ITEM
-    default:
-      UNIMPLEMENTED();
+  DCHECK_EQ(labels.size(), decl->signature.labels.size());
+  for (size_t i = 0; i < arguments.size(); ++i) {
+    DCHECK_EQ(labels[i]->parameters, decl->signature.labels[i].types);
+    bindings.AddBinding(decl->signature.labels[i].name, *labels[i]);
   }
-}
+  const Type* return_type = decl->signature.return_type;
 
-void ImplementationVisitor::BeginModuleFile(Module* module) {
-  std::ostream& source = module->source_stream();
-  std::ostream& header = module->header_stream();
-
-  if (module->IsDefault()) {
-    source << "#include \"src/code-stub-assembler.h\"";
-  } else {
-    source << "#include \"src/builtins/builtins-" +
-                  DashifyString(module->name()) + "-gen.h\"";
-  }
-  source << "\n";
-  source << "#include \"src/builtins/builtins-utils-gen.h\"\n";
-  source << "#include \"src/builtins/builtins.h\"\n";
-  source << "#include \"src/code-factory.h\"\n";
-  source << "#include \"src/elements-kind.h\"\n";
-  source << "#include \"src/heap/factory-inl.h\"\n";
-  source << "#include \"src/objects.h\"\n";
-  source << "#include \"src/objects/bigint.h\"\n";
-
-  source << "#include \"builtins-" + DashifyString(module->name()) +
-                "-from-dsl-gen.h\"\n\n";
-
-  source << "namespace v8 {\n"
-         << "namespace internal {\n"
-         << "\n"
-         << "using Node = compiler::Node;\n"
-         << "\n";
-
-  std::string upper_name(module->name());
-  transform(upper_name.begin(), upper_name.end(), upper_name.begin(),
-            ::toupper);
-  std::string headerDefine =
-      std::string("V8_TORQUE_") + upper_name + "_FROM_DSL_BASE_H__";
-  header << "#ifndef " << headerDefine << "\n";
-  header << "#define " << headerDefine << "\n\n";
-  if (module->IsDefault()) {
-    header << "#include \"src/code-stub-assembler.h\"";
-  } else {
-    header << "#include \"src/builtins/builtins-" +
-                  DashifyString(module->name()) + "-gen.h\"\n";
-  }
-  header << "\n\n ";
-
-  header << "namespace v8 {\n"
-         << "namespace internal {\n"
-         << "\n";
-
-  header << "class " << GetDSLAssemblerName(module) << ": public "
-         << GetBaseAssemblerName(module) << " {\n";
-  header << " public:\n";
-  header << "  explicit " << GetDSLAssemblerName(module)
-         << "(compiler::CodeAssemblerState* state) : "
-         << GetBaseAssemblerName(module) << "(state) {}\n";
-
-  header << "\n";
-  header << "  using Node = compiler::Node;\n";
-  header << "  template <class T>\n";
-  header << "  using TNode = compiler::TNode<T>;\n";
-  header << "  template <class T>\n";
-  header << "  using SloppyTNode = compiler::SloppyTNode<T>;\n\n";
-}
-
-void ImplementationVisitor::EndModuleFile(Module* module) {
-  std::ostream& source = module->source_stream();
-  std::ostream& header = module->header_stream();
-
-  DrainSpecializationQueue();
-
-  std::string upper_name(module->name());
-  transform(upper_name.begin(), upper_name.end(), upper_name.begin(),
-            ::toupper);
-  std::string headerDefine =
-      std::string("V8_TORQUE_") + upper_name + "_FROM_DSL_BASE_H__";
-
-  source << "}  // namespace internal\n"
-         << "}  // namespace v8\n"
-         << "\n";
-
-  header << "};\n\n";
-  header << "}  // namespace internal\n"
-         << "}  // namespace v8\n"
-         << "\n";
-  header << "#endif  // " << headerDefine << "\n";
-}
-
-void ImplementationVisitor::Visit(ModuleDeclaration* decl) {
-  Module* module = decl->GetModule();
-  Module* saved_module = module_;
-  module_ = module;
-  Declarations::ModuleScopeActivator scope(declarations(), decl->GetModule());
-  for (auto& child : decl->declarations) Visit(child);
-  module_ = saved_module;
-}
-
-void ImplementationVisitor::Visit(ConstDeclaration* decl) {
-  Signature signature = MakeSignatureFromReturnType(decl->type);
-  std::string name = decl->name;
-
-  header_out() << "  ";
-  GenerateFunctionDeclaration(header_out(), "", name, signature, {});
-  header_out() << ";\n";
-
-  GenerateFunctionDeclaration(source_out(),
-                              GetDSLAssemblerName(CurrentModule()) + "::", name,
-                              signature, {});
-  source_out() << " {\n";
-
-  DCHECK(!signature.return_type->IsVoidOrNever());
-
-  VisitResult expression_result = Visit(decl->expression);
-  VisitResult return_result =
-      GenerateImplicitConvert(signature.return_type, expression_result);
-
-  GenerateIndent();
-  source_out() << "return " << return_result.RValue() << ";\n";
-  source_out() << "}\n\n";
-}
-
-void ImplementationVisitor::Visit(StructDeclaration* decl) {
-  header_out() << "  struct " << decl->name << " {\n";
-  const StructType* struct_type =
-      static_cast<const StructType*>(declarations()->LookupType(decl->name));
-  for (auto& field : struct_type->fields()) {
-    header_out() << "    " << field.type->GetGeneratedTypeName();
-    header_out() << " " << field.name << ";\n";
-  }
-  header_out() << "  } "
-               << ";\n";
-}
-
-void ImplementationVisitor::Visit(TorqueMacroDeclaration* decl,
-                                  const Signature& sig, Statement* body) {
-  Signature signature = MakeSignature(decl->signature.get());
-  std::string name = GetGeneratedCallableName(
-      decl->name, declarations()->GetCurrentSpecializationTypeNamesVector());
-  const TypeVector& list = signature.types();
-  Macro* macro = declarations()->LookupMacro(name, list);
-
-  CurrentCallableActivator activator(global_context_, macro, decl);
-
-  if (body != nullptr) {
-    header_out() << "  ";
-    GenerateMacroFunctionDeclaration(header_out(), "", macro);
-    header_out() << ";\n";
-
-    GenerateMacroFunctionDeclaration(
-        source_out(), GetDSLAssemblerName(CurrentModule()) + "::", macro);
-    source_out() << " {\n";
-
-    const Variable* result_var = nullptr;
-    if (macro->HasReturnValue()) {
-      result_var =
-          GeneratePredeclaredVariableDeclaration(kReturnValueVariable, {});
+  LocalLabel return_label{"_return", NewBlock(), return_offset, {return_type}};
+  LocalNameScope return_binding{this, "_return", return_label};
+  CanTerminate body_terminates = Visit(*decl->body);
+  if (body_terminates == CanTerminate::kMayTerminate) {
+    if (return_type != TypeOracle::GetVoidType()) {
+      ReportError(
+          "control reaches end of non-void function, expected a return "
+          "statement");
     }
-    Label* macro_end = declarations()->DeclareLabel("macro_end");
-    GenerateLabelDefinition(macro_end, decl);
+    DoReturn();
+  } else {
+    DCHECK_EQ(body_terminates, CanTerminate::kNeverTerminates);
+  }
 
-    const Type* result = Visit(body);
-    if (result->IsNever()) {
-      if (!macro->signature().return_type->IsNever() && !macro->HasReturns()) {
-        std::stringstream s;
-        s << "macro " << decl->name
-          << " that never returns must have return type never";
-        ReportError(s.str());
+  bool return_possible = TryBind(return_label.block);
+  if (!return_possible && return_type != TypeOracle::GetNeverType()) {
+    ReportError("macro ", decl->name,
+                " that never returns must have return type never");
+  }
+  DCHECK(!(return_possible && return_type == TypeOracle::GetNeverType()));
+  return AbstractValue::OnStack(return_offset, CurrentStack().AboveTop(),
+                                return_type);
+}
+
+void ImplementationVisitor::Visit(TorqueBuiltinDeclaration* decl) {
+  VariadicLocalNameScope bindings(this);
+  const NamedParameterList& parameters = decl->signature.parameters;
+  for (size_t i = 0; i < parameters.size(); ++i) {
+    BottomOffset begin = CurrentStack().AboveTop();
+    if (i == 0) {
+      if (parameters.types[i] != TypeOracle::GetContextType()) {
+        ReportError(
+            "the first parameter of a builtin has to have type Context");
       }
+      AddAndPushParameter("context", TypeOracle::GetContextType());
+    } else if (decl->javascript_linkage && i == 1) {
+      if (parameters.types[i] != TypeOracle::GetJSReceiverType()) {
+        ReportError(
+            "the second parameter of a javascript builtin has to have type "
+            "JSReceiver");
+      }
+      AddAndPushParameter("receiver", TypeOracle::GetJSReceiverType());
+    } else if (decl->javascript_linkage && i > 1) {
+      ReportError(
+          "except for context and reveiver, javascript builtin arguments have "
+          "to be passed by varargs");
     } else {
-      if (macro->signature().return_type->IsNever()) {
-        std::stringstream s;
-        s << "macro " << decl->name
-          << " has implicit return at end of its declartion but return type "
-             "never";
-        ReportError(s.str());
-      } else if (!macro->signature().return_type->IsVoid()) {
-        std::stringstream s;
-        s << "macro " << decl->name
-          << " expects to return a value but doesn't on all paths";
-        ReportError(s.str());
+      std::vector<const Type*> lowered_types = LowerType(parameters.types[i]);
+      for (size_t j = 0; j < lowered_types.size(); ++j) {
+        std::string name = parameters.names[i];
+        if (lowered_types.size() > 1) name += "_" + std::to_string(j + 1);
+        AddAndPushParameter(std::move(name), lowered_types[j]);
       }
     }
-    if (macro->HasReturns()) {
-      if (!result->IsNever()) {
-        GenerateLabelGoto(macro_end);
-      }
-      GenerateLabelBind(macro_end);
+    BottomOffset end = CurrentStack().AboveTop();
+    bindings.AddBinding(
+        parameters.names[i],
+        LocalVariable{AbstractValue::OnStack(begin, end, parameters.types[i]),
+                      ConstOrMutable::kConst});
+  }
+  if (decl->signature.parameters.has_varargs) {
+    if (!decl->javascript_linkage) {
+      ReportError("only javascript builtins can have varags");
     }
-    if (result_var != nullptr) {
-      GenerateIndent();
-      source_out() << "return "
-                   << RValueFlattenStructs(
-                          VisitResult(result_var->type(), result_var))
-                   << ";\n";
-    }
-    source_out() << "}\n\n";
+    bindings.AddBinding(
+        decl->signature.parameters.arguments_variable,
+        LocalVariable{
+            AbstractValue::Constexpr(CSAGenerator::ARGUMENTS_VARIABLE_STRING,
+                                     TypeOracle::GetArgumentsType()),
+            ConstOrMutable::kConst});
+  }
+  BottomOffset return_offset = CurrentStack().AboveTop();
+  if (!decl->signature.return_type->IsSubtypeOf(TypeOracle::GetObjectType())) {
+    ReportError("cannot return ", !decl->signature.return_type,
+                ", builtins have to return a subtype of Object");
+  }
+  LocalLabel return_label{
+      "_return", NewBlock(), return_offset, {decl->signature.return_type}};
+  bindings.AddBinding("_return", return_label);
+  CanTerminate body_terminates = Visit(*decl->body);
+  if (body_terminates == CanTerminate::kMayTerminate) {
+    ReportError("control reaches end of builtin, expected a return statement");
+  }
+  bool return_possible = TryBind(return_label.block);
+  if (!return_possible &&
+      decl->signature.return_type != TypeOracle::GetNeverType()) {
+    ReportError("builtin ", decl->name,
+                " that never returns must have return type never");
+  } else if (return_possible) {
+    Emit(ReturnInstruction{});
   }
 }
 
-void ImplementationVisitor::Visit(TorqueBuiltinDeclaration* decl,
-                                  const Signature& signature, Statement* body) {
-  std::string name = GetGeneratedCallableName(
-      decl->name, declarations()->GetCurrentSpecializationTypeNamesVector());
-  source_out() << "TF_BUILTIN(" << name << ", "
-               << GetDSLAssemblerName(CurrentModule()) << ") {\n";
-  Builtin* builtin = declarations()->LookupBuiltin(name);
-  CurrentCallableActivator activator(global_context_, builtin, decl);
-
-  // Context
-  const Value* val =
-      declarations()->LookupValue(decl->signature->parameters.names[0]);
-  GenerateIndent();
-  source_out() << "TNode<Context> " << val->value()
-               << " = UncheckedCast<Context>(Parameter("
-               << "Descriptor::kContext));\n";
-  GenerateIndent();
-  source_out() << "USE(" << val->value() << ");\n";
-
-  size_t first = 1;
-  if (builtin->IsVarArgsJavaScript()) {
-    assert(decl->signature->parameters.has_varargs);
-    ExternConstant* arguments =
-        ExternConstant::cast(declarations()->LookupValue(
-            decl->signature->parameters.arguments_variable));
-    std::string arguments_name = arguments->value();
-    GenerateIndent();
-    source_out()
-        << "Node* argc = Parameter(Descriptor::kJSActualArgumentsCount);\n";
-    GenerateIndent();
-    source_out() << "CodeStubArguments arguments_impl(this, "
-                    "ChangeInt32ToIntPtr(argc));\n";
-    const Value* receiver =
-        declarations()->LookupValue(decl->signature->parameters.names[1]);
-    GenerateIndent();
-    source_out() << "TNode<Object> " << receiver->value()
-                 << " = arguments_impl.GetReceiver();\n";
-    GenerateIndent();
-    source_out() << "auto arguments = &arguments_impl;\n";
-    GenerateIndent();
-    source_out() << "USE(arguments);\n";
-    GenerateIndent();
-    source_out() << "USE(" << receiver->value() << ");\n";
-    first = 2;
-  }
-
-  GenerateParameterList(decl->signature->parameters.names, first);
-  Visit(body);
-  source_out() << "}\n\n";
+// This is only called when a VarDeclarationStatement is not part of a block.
+CanTerminate ImplementationVisitor::Visit(VarDeclarationStatement* stmt) {
+  VariadicLocalNameScope scope(this);
+  return Visit(stmt, &scope);
 }
 
-const Type* ImplementationVisitor::Visit(VarDeclarationStatement* stmt) {
-  base::Optional<VisitResult> init_result;
+CanTerminate ImplementationVisitor::Visit(VarDeclarationStatement* stmt,
+                                          VariadicLocalNameScope* scope) {
+  base::Optional<AbstractValue> initial_value;
   if (stmt->initializer) {
-    init_result = Visit(*stmt->initializer);
+    initial_value = Visit(*stmt->initializer);
+    if (stmt->type) initial_value = ChangeType(*initial_value, *stmt->type);
+  } else {
+    if (stmt->const_qualified) {
+      ReportError("const bindings require an initializer");
+    }
+    if (!stmt->type) {
+      ReportError("cannot infer type of declaration without initializer");
+    }
+    BottomOffset var_begin = CurrentStack().AboveTop();
+    size_t slot_count = LowerType(*stmt->type).size();
+    for (size_t i = 0; i < slot_count; ++i) {
+      Emit(PushUninitializedInstruction{});
+    }
+    initial_value = AbstractValue::OnStack(var_begin, CurrentStack().AboveTop(),
+                                           *stmt->type);
   }
-  base::Optional<const Type*> type;
-  if (stmt->type) type = declarations()->GetType(*stmt->type);
-  GenerateVariableDeclaration(stmt, stmt->name, stmt->const_qualified, type,
-                              init_result);
-  return TypeOracle::GetVoidType();
+  GenerateVariableDeclaration(
+      stmt->name,
+      stmt->const_qualified ? ConstOrMutable::kConst : ConstOrMutable::kMutable,
+      *initial_value, scope);
+  return CanTerminate::kMayTerminate;
 }
 
-const Type* ImplementationVisitor::Visit(TailCallStatement* stmt) {
-  return Visit(stmt->call, true).type();
+CanTerminate ImplementationVisitor::Visit(TailCallStatement* stmt) {
+  ReportError("tail calls are currently not supported");
 }
 
-VisitResult ImplementationVisitor::Visit(ConditionalExpression* expr) {
-  std::string f1 = NewTempVariable();
-  std::string f2 = NewTempVariable();
+AbstractValue ImplementationVisitor::Visit(ConditionalExpression* expr) {
+  Block* if_true = NewBlock();
+  Block* if_true_conversion = NewBlock();
+  Block* if_false = NewBlock();
+  Block* done = NewBlock();
 
-  // The code for both paths of the conditional need to be generated first in
-  // lambdas before evaluating the conditional expression because the common
-  // type of the result of both the true and false of the condition needs to be
-  // known when declaring the variable to hold the result of the conditional.
-  VisitResult left, right;
-  GenerateIndent();
-  source_out() << "auto " << f1 << " = [=]() ";
-  {
-    ScopedIndent indent(this, false);
-    source_out() << "\n";
-    left = Visit(expr->if_true);
-    GenerateIndent();
-    source_out() << "return " << RValueFlattenStructs(left) << ";\n";
-  }
-  source_out() << ";\n";
-  GenerateIndent();
-  source_out() << "auto " << f2 << " = [=]() ";
-  {
-    ScopedIndent indent(this, false);
-    source_out() << "\n";
-    right = Visit(expr->if_false);
-    GenerateIndent();
-    source_out() << "return " << RValueFlattenStructs(right) << ";\n";
-  }
-  source_out() << ";\n";
+  AbstractValue condition =
+      ChangeType(Visit(expr->condition), TypeOracle::GetBoolType());
+  Branch(if_true, if_false);
 
+  Bind(if_true);
+  AbstractValue left = Visit(expr->if_true);
+  Goto(if_true_conversion);
+
+  Bind(if_false);
+  AbstractValue right = Visit(expr->if_false);
   const Type* common_type = GetCommonType(left.type(), right.type());
-  std::string result_var = NewTempVariable();
-  Variable* result =
-      GenerateVariableDeclaration(expr, result_var, false, common_type);
+  right = ChangeType(right, common_type);
+  Goto(done);
 
-  {
-    ScopedIndent indent(this);
-    Declarations::NodeScopeActivator scope(declarations(), expr->condition);
+  Bind(if_true_conversion);
+  left = ChangeType(left, common_type);
+  Goto(done);
 
-    Label* true_label = declarations()->LookupLabel(kTrueLabelName);
-    GenerateLabelDefinition(true_label);
-    Label* false_label = declarations()->LookupLabel(kFalseLabelName);
-    GenerateLabelDefinition(false_label);
-    Label* done_label = declarations()->DeclarePrivateLabel(kDoneLabelName);
-    GenerateLabelDefinition(done_label, expr);
-
-    VisitResult condition_result = Visit(expr->condition);
-    if (!condition_result.type()->IsNever()) {
-      condition_result =
-          GenerateImplicitConvert(TypeOracle::GetBoolType(), condition_result);
-      GenerateBranch(condition_result, true_label, false_label);
-    }
-    GenerateLabelBind(true_label);
-    GenerateIndent();
-    VisitResult left_result = {right.type(), f1 + "()"};
-    GenerateAssignToVariable(result, left_result);
-    GenerateLabelGoto(done_label);
-
-    GenerateLabelBind(false_label);
-    GenerateIndent();
-    VisitResult right_result = {right.type(), f2 + "()"};
-    GenerateAssignToVariable(result, right_result);
-    GenerateLabelGoto(done_label);
-
-    GenerateLabelBind(done_label);
-  }
-  return VisitResult(common_type, result);
+  Bind(done);
+  DCHECK_EQ(left, right);
+  return left;
 }
 
-VisitResult ImplementationVisitor::Visit(LogicalOrExpression* expr) {
-  VisitResult left_result;
-  {
-    Declarations::NodeScopeActivator scope(declarations(), expr->left);
-    Label* false_label = declarations()->LookupLabel(kFalseLabelName);
-    GenerateLabelDefinition(false_label);
-    left_result = Visit(expr->left);
-    if (left_result.type()->IsBool()) {
-      Label* true_label = declarations()->LookupLabel(kTrueLabelName);
-      GenerateIndent();
-      source_out() << "GotoIf(" << RValueFlattenStructs(left_result) << ", "
-                   << true_label->generated() << ");\n";
-    } else if (!left_result.type()->IsConstexprBool()) {
-      GenerateLabelBind(false_label);
-    }
-  }
-  VisitResult right_result = Visit(expr->right);
-  if (right_result.type() != left_result.type()) {
-    std::stringstream stream;
-    stream << "types of left and right expression of logical OR don't match (\""
-           << *left_result.type() << "\" vs. \"" << *right_result.type()
-           << "\")";
-    ReportError(stream.str());
-  }
-  if (left_result.type()->IsConstexprBool()) {
-    return VisitResult(left_result.type(),
-                       std::string("(") + RValueFlattenStructs(left_result) +
-                           " || " + RValueFlattenStructs(right_result) + ")");
-  } else {
-    return right_result;
-  }
+AbstractValue ImplementationVisitor::Visit(LogicalOrExpression* expr) {
+  Block* left_true = NewBlock();
+  Block* left_false = NewBlock();
+  Block* done = NewBlock();
+
+  AbstractValue left = ChangeType(Visit(expr->left), TypeOracle::GetBoolType());
+  Branch(left_true, left_false);
+
+  Bind(left_true);
+  AbstractValue result1 = PushBoolConstant(true);
+  Goto(done);
+
+  Bind(left_false);
+  AbstractValue result2 =
+      ChangeType(Visit(expr->right), TypeOracle::GetBoolType());
+  Goto(done);
+
+  Bind(done);
+  CHECK_EQ(result1, result2);
+  return result1;
 }
 
-VisitResult ImplementationVisitor::Visit(LogicalAndExpression* expr) {
-  VisitResult left_result;
-  {
-    Declarations::NodeScopeActivator scope(declarations(), expr->left);
-    Label* true_label = declarations()->LookupLabel(kTrueLabelName);
-    GenerateLabelDefinition(true_label);
-    left_result = Visit(expr->left);
-    if (left_result.type()->IsBool()) {
-      Label* false_label = declarations()->LookupLabel(kFalseLabelName);
-      GenerateIndent();
-      source_out() << "GotoIfNot(" << RValueFlattenStructs(left_result) << ", "
-                   << false_label->generated() << ");\n";
-    } else if (!left_result.type()->IsConstexprBool()) {
-      GenerateLabelBind(true_label);
-    }
-  }
-  VisitResult right_result = Visit(expr->right);
-  if (right_result.type() != left_result.type()) {
-    std::stringstream stream;
-    stream
-        << "types of left and right expression of logical AND don't match (\""
-        << *left_result.type() << "\" vs. \"" << *right_result.type() << "\")";
-    ReportError(stream.str());
-  }
-  if (left_result.type()->IsConstexprBool()) {
-    return VisitResult(left_result.type(),
-                       std::string("(") + RValueFlattenStructs(left_result) +
-                           " && " + RValueFlattenStructs(right_result) + ")");
-  } else {
-    return right_result;
-  }
+AbstractValue ImplementationVisitor::Visit(LogicalAndExpression* expr) {
+  Block* left_true = NewBlock();
+  Block* left_false = NewBlock();
+  Block* done = NewBlock();
+
+  AbstractValue left = ChangeType(Visit(expr->left), TypeOracle::GetBoolType());
+  Branch(left_true, left_false);
+
+  Bind(left_true);
+  AbstractValue result1 =
+      ChangeType(Visit(expr->right), TypeOracle::GetBoolType());
+  Goto(done);
+
+  Bind(left_false);
+  AbstractValue result2 = PushBoolConstant(false);
+  Goto(done);
+
+  Bind(done);
+  CHECK_EQ(result1, result2);
+  return result1;
 }
 
-VisitResult ImplementationVisitor::Visit(IncrementDecrementExpression* expr) {
-  VisitResult value_copy;
-  auto location_ref = GetLocationReference(expr->location);
-  VisitResult current_value =
-      GenerateFetchFromLocation(expr->location, location_ref);
-  if (expr->postfix) {
-    value_copy = GenerateCopy(current_value);
-  }
-  VisitResult one = {TypeOracle::GetConstInt31Type(), "1"};
-  Arguments args;
-  args.parameters = {current_value, one};
-  VisitResult assignment_value = GenerateCall(
-      expr->op == IncrementDecrementOperator::kIncrement ? "+" : "-", args);
-  GenerateAssignToLocation(expr->location, location_ref, assignment_value);
-  return expr->postfix ? value_copy : assignment_value;
-}
-
-VisitResult ImplementationVisitor::Visit(AssignmentExpression* expr) {
+AbstractValue ImplementationVisitor::Visit(IncrementDecrementExpression* expr) {
+  base::Optional<AbstractValue> result;
   LocationReference location_ref = GetLocationReference(expr->location);
-  VisitResult assignment_value;
-  if (expr->op) {
-    VisitResult location_value =
-        GenerateFetchFromLocation(expr->location, location_ref);
-    assignment_value = Visit(expr->value);
-    Arguments args;
-    args.parameters = {location_value, assignment_value};
-    assignment_value = GenerateCall(*expr->op, args);
-    GenerateAssignToLocation(expr->location, location_ref, assignment_value);
-  } else {
-    assignment_value = Visit(expr->value);
-    GenerateAssignToLocation(expr->location, location_ref, assignment_value);
+  AbstractValue value = GenerateFetchFromLocation(location_ref, true);
+  BottomOffset return_offset = CurrentStack().AboveTop();
+  AbstractValue value_copy = CopyToTopOfStack(value);
+  AbstractValue one =
+      AbstractValue::Constexpr("1", TypeOracle::GetConstexprInt31Type());
+  const char* op =
+      expr->op == IncrementDecrementOperator::kIncrement ? "+" : "-";
+  AbstractValue incremented =
+      GenerateCall(RelativeId{op}, {}, {value_copy, one});
+  if (!expr->postfix) {
+    MoveFromTopOfStack(value, CopyToTopOfStack(incremented));
   }
-  return assignment_value;
+  GenerateAssignToLocation(location_ref, incremented);
+  return value;
 }
 
-VisitResult ImplementationVisitor::Visit(NumberLiteralExpression* expr) {
-  // TODO(tebbi): Do not silently loose precision; support 64bit literals.
+AbstractValue ImplementationVisitor::Visit(AssignmentExpression* expr) {
+  LocationReference location_ref = GetLocationReference(expr->location);
+  if (expr->op) {
+    BottomOffset return_offset = CurrentStack().AboveTop();
+    AbstractValue left = GenerateFetchFromLocation(location_ref, true);
+    AbstractValue right = Visit(expr->value);
+    AbstractValue value =
+        GenerateCall(RelativeId{*expr->op}, {}, {left, right});
+    return GenerateAssignToLocation(location_ref, value);
+  } else {
+    return GenerateAssignToLocation(location_ref, Visit(expr->value));
+  }
+}
+
+AbstractValue ImplementationVisitor::Visit(NumberLiteralExpression* expr) {
+  // TODO(tebbi): Do not silently loose precision; support 64bit int literals.
   double d = std::stod(expr->number.c_str());
   int32_t i = static_cast<int32_t>(d);
-  const Type* result_type =
-      declarations()->LookupType(CONST_FLOAT64_TYPE_STRING);
+  const Type* result_type = TypeOracle::GetConstexprFloat64Type();
   if (i == d) {
     if ((i >> 30) == (i >> 31)) {
-      result_type = declarations()->LookupType(CONST_INT31_TYPE_STRING);
+      result_type = TypeOracle::GetConstexprInt31Type();
     } else {
-      result_type = declarations()->LookupType(CONST_INT32_TYPE_STRING);
+      result_type = TypeOracle::GetConstexprInt32Type();
     }
   }
-  std::string temp = GenerateNewTempVariable(result_type);
-  source_out() << expr->number << ";\n";
-  return VisitResult{result_type, temp};
+  return AbstractValue::Constexpr(expr->number, result_type);
 }
 
-VisitResult ImplementationVisitor::Visit(AssumeTypeImpossibleExpression* expr) {
-  VisitResult result = Visit(expr->expression);
-  const Type* result_type =
-      SubtractType(result.type(), declarations()->GetType(expr->excluded_type));
-  if (result_type->IsNever()) {
-    ReportError("unreachable code");
-  }
-  return VisitResult{result_type, "UncheckedCast<" +
-                                      result_type->GetGeneratedTNodeTypeName() +
-                                      ">(" + result.RValue() + ")"};
+AbstractValue ImplementationVisitor::Visit(StringLiteralExpression* expr) {
+  return AbstractValue::Constexpr(
+      "\"" + expr->literal.substr(1, expr->literal.size() - 2) + "\"",
+      TypeOracle::GetConstexprStringType());
 }
 
-VisitResult ImplementationVisitor::Visit(StringLiteralExpression* expr) {
-  std::string temp = GenerateNewTempVariable(TypeOracle::GetConstStringType());
-  source_out() << "\"" << expr->literal.substr(1, expr->literal.size() - 2)
-               << "\";\n";
-  return VisitResult{TypeOracle::GetConstStringType(), temp};
-}
-
-VisitResult ImplementationVisitor::GetBuiltinCode(Builtin* builtin) {
-  if (builtin->IsExternal() || builtin->kind() != Builtin::kStub) {
+AbstractValue ImplementationVisitor::GetBuiltinCode(
+    TorqueBuiltinDeclaration* builtin) {
+  if (builtin->javascript_linkage) {
     ReportError(
-        "creating function pointers is only allowed for internal builtins with "
-        "stub linkage");
+        "cannot create function pointer for builtin with Javscript linkage");
   }
   const Type* type = TypeOracle::GetFunctionPointerType(
-      builtin->signature().parameter_types.types,
-      builtin->signature().return_type);
-  std::string code =
-      "HeapConstant(Builtins::CallableFor(isolate(), Builtins::k" +
-      builtin->name() + ").code())";
-  return VisitResult(type, code);
+      builtin->signature.parameters.types, builtin->signature.return_type);
+  Emit(PushCodePointerInstruction{builtin->external_name, type});
+  return AbstractValue::OnStack(CurrentStack().AboveTop() - 1,
+                                CurrentStack().AboveTop(), type);
 }
 
-VisitResult ImplementationVisitor::Visit(IdentifierExpression* expr) {
-  std::string name = expr->name;
-  if (expr->generic_arguments.size() != 0) {
-    GenericList* generic_list = declarations()->LookupGeneric(expr->name);
-    for (Generic* generic : generic_list->list()) {
-      TypeVector specialization_types = GetTypeVector(expr->generic_arguments);
-      name = GetGeneratedCallableName(name, specialization_types);
-      CallableNode* callable = generic->declaration()->callable;
-      QueueGenericSpecialization({generic, specialization_types}, callable,
-                                 callable->signature.get(),
-                                 generic->declaration()->body);
-    }
-  }
-
-  if (Builtin* builtin = Builtin::DynamicCast(declarations()->Lookup(name))) {
-    return GetBuiltinCode(builtin);
-  }
-
-  return GenerateFetchFromLocation(expr, GetLocationReference(expr));
+AbstractValue ImplementationVisitor::Visit(IdentifierExpression* expr) {
+  return GenerateFetchFromLocation(GetLocationReference(expr), false);
 }
 
-const Type* ImplementationVisitor::Visit(GotoStatement* stmt) {
-  Label* label = declarations()->LookupLabel(stmt->label);
-
-  if (stmt->arguments.size() != label->GetParameterCount()) {
-    std::stringstream stream;
-    stream << "goto to label has incorrect number of parameters (expected "
-           << std::to_string(label->GetParameterCount()) << " found "
-           << std::to_string(stmt->arguments.size()) << ")";
-    ReportError(stream.str());
-  }
-
-  size_t i = 0;
-  for (Expression* e : stmt->arguments) {
-    VisitResult result = Visit(e);
-    Variable* var = label->GetParameter(i++);
-    GenerateAssignToVariable(var, result);
-  }
-
-  GenerateLabelGoto(label);
-  label->MarkUsed();
-  return TypeOracle::GetNeverType();
+CanTerminate ImplementationVisitor::Visit(GotoStatement* stmt) {
+  GotoLabel(LookupLocalLabel(stmt->label), stmt->arguments);
+  return CanTerminate::kNeverTerminates;
 }
 
-const Type* ImplementationVisitor::Visit(IfStatement* stmt) {
-  ScopedIndent indent(this);
-
+CanTerminate ImplementationVisitor::Visit(IfStatement* stmt) {
   bool has_else = stmt->if_false.has_value();
 
+  AbstractValue condition = Visit(stmt->condition);
   if (stmt->is_constexpr) {
-    VisitResult expression_result = Visit(stmt->condition);
-
-    if (!(expression_result.type() == TypeOracle::GetConstexprBoolType())) {
-      std::stringstream stream;
-      stream << "expression should return type constexpr bool "
-             << "but returns type " << *expression_result.type();
-      ReportError(stream.str());
+    if (condition.type() != TypeOracle::GetConstexprBoolType()) {
+      ReportError("if constexpr expects a condition of tpye constexpr bool");
     }
-
-    const Type* left_result;
-    const Type* right_result = TypeOracle::GetVoidType();
-    {
-      GenerateIndent();
-      source_out() << "if ((" << RValueFlattenStructs(expression_result)
-                   << ")) ";
-      ScopedIndent indent(this, false);
-      source_out() << "\n";
-      left_result = Visit(stmt->if_true);
-    }
-
-    if (has_else) {
-      source_out() << " else ";
-      ScopedIndent indent(this, false);
-      source_out() << "\n";
-      right_result = Visit(*stmt->if_false);
-    }
-    if (left_result->IsNever() != right_result->IsNever()) {
-      std::stringstream stream;
-      stream << "either both or neither branches in a constexpr if statement "
-                "must reach their end at"
-             << PositionAsString(stmt->pos);
-      ReportError(stream.str());
-    }
-
-    source_out() << "\n";
-
-    return left_result;
-  } else {
-    Label* true_label = nullptr;
-    Label* false_label = nullptr;
-    {
-      Declarations::NodeScopeActivator scope(declarations(), &*stmt->condition);
-      true_label = declarations()->LookupLabel(kTrueLabelName);
-      GenerateLabelDefinition(true_label);
-      false_label = declarations()->LookupLabel(kFalseLabelName);
-      GenerateLabelDefinition(false_label, !has_else ? stmt : nullptr);
-    }
-
-    Label* done_label = nullptr;
-    bool live = false;
-    if (has_else) {
-      done_label = declarations()->DeclarePrivateLabel("if_done_label");
-      GenerateLabelDefinition(done_label, stmt);
+    DCHECK(condition.IsConstexpr());
+    if (condition.constexpr_value() == "true") {
+      return Visit(stmt->if_true);
+    } else if (condition.constexpr_value() == "false") {
+      return has_else ? Visit(*stmt->if_false) : CanTerminate::kMayTerminate;
     } else {
-      done_label = false_label;
-      live = true;
+      ReportError("cannot evaluate the following at Torque-time: \"",
+                  condition.constexpr_value(), "\"");
     }
-    std::vector<Statement*> blocks = {stmt->if_true};
-    std::vector<Label*> labels = {true_label, false_label};
-    if (has_else) blocks.push_back(*stmt->if_false);
-    if (GenerateExpressionBranch(stmt->condition, labels, blocks, done_label)) {
-      live = true;
+  } else {
+    condition = ChangeType(condition, TypeOracle::GetBoolType());
+
+    Block* done_block = NewBlock();
+    Block* true_block = NewBlock();
+    Block* false_block = has_else ? NewBlock() : done_block;
+    Branch(true_block, false_block);
+
+    Bind(true_block);
+    CanTerminate true_branch_terminates = Visit(stmt->if_true);
+    if (true_branch_terminates == CanTerminate::kMayTerminate) Goto(done_block);
+
+    CanTerminate false_branch_terminates = CanTerminate::kMayTerminate;
+    if (has_else) {
+      Bind(false_block);
+      false_branch_terminates = Visit(*stmt->if_false);
+      if (false_branch_terminates == CanTerminate::kMayTerminate)
+        Goto(done_block);
     }
-    if (live) {
-      GenerateLabelBind(done_label);
+
+    CanTerminate terminates = true_branch_terminates | false_branch_terminates;
+    if (terminates == CanTerminate::kMayTerminate) {
+      Bind(done_block);
     }
-    return live ? TypeOracle::GetVoidType() : TypeOracle::GetNeverType();
+    return terminates;
   }
 }
 
-const Type* ImplementationVisitor::Visit(WhileStatement* stmt) {
-  ScopedIndent indent(this);
+CanTerminate ImplementationVisitor::Visit(WhileStatement* stmt) {
+  VariadicLocalNameScope scope(this);
 
-  Label* body_label = nullptr;
-  Label* exit_label = nullptr;
-  {
-    Declarations::NodeScopeActivator scope(declarations(), stmt->condition);
-    body_label = declarations()->LookupLabel(kTrueLabelName);
-    GenerateLabelDefinition(body_label);
-    exit_label = declarations()->LookupLabel(kFalseLabelName);
-    GenerateLabelDefinition(exit_label);
+  Block* done_block = NewBlock();
+  Block* header_block = NewBlock();
+  Block* body_block = NewBlock();
+  scope.AddBinding(
+      "_break",
+      LocalLabel{"break_", done_block, CurrentStack().AboveTop(), {}});
+  scope.AddBinding(
+      "_continue",
+      LocalLabel{"continue_", done_block, CurrentStack().AboveTop(), {}});
+  Goto(header_block);
+
+  Bind(header_block);
+
+  ChangeType(Visit(stmt->condition), TypeOracle::GetBoolType());
+  Branch(body_block, done_block);
+
+  Bind(body_block);
+  CanTerminate body_termiantes = Visit(stmt->body);
+  if (body_termiantes == CanTerminate::kMayTerminate) {
+    Goto(header_block);
   }
 
-  Label* header_label = declarations()->DeclarePrivateLabel("header");
-  GenerateLabelDefinition(header_label, stmt);
-  GenerateLabelGoto(header_label);
-  GenerateLabelBind(header_label);
-
-  Declarations::NodeScopeActivator scope(declarations(), stmt->body);
-  BreakContinueActivator activator(global_context_, exit_label, header_label);
-
-  GenerateExpressionBranch(stmt->condition, {body_label, exit_label},
-                           {stmt->body}, header_label);
-
-  GenerateLabelBind(exit_label);
-  return TypeOracle::GetVoidType();
+  Bind(done_block);
+  return CanTerminate::kMayTerminate;
 }
 
-const Type* ImplementationVisitor::Visit(BlockStatement* block) {
-  Declarations::NodeScopeActivator scope(declarations(), block);
-  ScopedIndent indent(this);
-  const Type* type = TypeOracle::GetVoidType();
+CanTerminate ImplementationVisitor::Visit(BlockStatement* block) {
+  VariadicLocalNameScope block_scope(this);
+
+  CanTerminate can_terminate = CanTerminate::kMayTerminate;
   for (Statement* s : block->statements) {
-    if (type->IsNever()) {
+    if (can_terminate == CanTerminate::kNeverTerminates) {
       std::stringstream stream;
       stream << "statement after non-returning statement";
       ReportError(stream.str());
     }
-    type = Visit(s);
+    if (auto* declaration = VarDeclarationStatement::DynamicCast(s)) {
+      can_terminate = Visit(declaration, &block_scope);
+    } else {
+      can_terminate = Visit(s);
+    }
   }
-  return type;
+  return can_terminate;
 }
 
-const Type* ImplementationVisitor::Visit(DebugStatement* stmt) {
-#if defined(DEBUG)
-  GenerateIndent();
-  source_out() << "Print(\""
-               << "halting because of '" << stmt->reason << "' at "
-               << PositionAsString(stmt->pos) << "\");\n";
+CanTerminate ImplementationVisitor::Visit(DebugStatement* stmt) {
+#ifdef DEBUG
+  Emit(PrintConstantStringInstruction{ToString{} << "halting because of '"
+                                                 << stmt->reason << "' at "
+                                                 << stmt->pos});
 #endif
-  GenerateIndent();
-  if (stmt->never_continues) {
-    source_out() << "Unreachable();\n";
-    return TypeOracle::GetNeverType();
-  } else {
-    source_out() << "DebugBreak();\n";
-    return TypeOracle::GetVoidType();
-  }
+  Emit(DebugBreakInstruction{stmt->never_continues});
 }
 
 namespace {
@@ -740,7 +538,7 @@ std::string FormatAssertSource(const std::string& str) {
   std::replace_if(str_no_newlines.begin(), str_no_newlines.end(),
                   [](unsigned char c) { return isspace(c); }, ' ');
 
-  // str might include indentation, squash multiple space characters into one.
+  // str might include indentation, squash multiple space characters into
   std::string result;
   std::unique_copy(str_no_newlines.begin(), str_no_newlines.end(),
                    std::back_inserter(result),
@@ -750,7 +548,7 @@ std::string FormatAssertSource(const std::string& str) {
 
 }  // namespace
 
-const Type* ImplementationVisitor::Visit(AssertStatement* stmt) {
+CanTerminate ImplementationVisitor::Visit(AssertStatement* stmt) {
   bool do_check = !stmt->debug_only;
 #if defined(DEBUG)
   do_check = true;
@@ -765,556 +563,227 @@ const Type* ImplementationVisitor::Visit(AssertStatement* stmt) {
     // isn't trivial up-front. Secondly, on failure, the assert text should be
     // the corresponding Torque code, not the -gen.cc code, which would be the
     // case when using CSA_ASSERT_XXX.
-    Label* true_label = nullptr;
-    Label* false_label = nullptr;
-    Declarations::NodeScopeActivator scope(declarations(), stmt->expression);
-    true_label = declarations()->LookupLabel(kTrueLabelName);
-    GenerateLabelDefinition(true_label);
-    false_label = declarations()->LookupLabel(kFalseLabelName);
-    GenerateLabelDefinition(false_label);
+    Block* true_block = NewBlock();
+    Block* false_block = NewBlock();
+    ChangeType(Visit(stmt->expression), TypeOracle::GetBoolType());
+    Branch(true_block, false_block);
 
-    VisitResult expression_result = Visit(stmt->expression);
-    if (expression_result.type() == TypeOracle::GetBoolType()) {
-      GenerateBranch(expression_result, true_label, false_label);
-    } else {
-      if (expression_result.type() != TypeOracle::GetNeverType()) {
-        std::stringstream s;
-        s << "unexpected return type " << *expression_result.type()
-          << " for branch expression";
-        ReportError(s.str());
-      }
-    }
+    Bind(false_block);
+    Print(ToString{} << "assert '" << FormatAssertSource(stmt->source)
+                     << "' failed at " << stmt->pos);
+    Unreachable();
 
-    GenerateLabelBind(false_label);
-    GenerateIndent();
-    source_out() << "Print(\""
-                 << "assert '" << FormatAssertSource(stmt->source)
-                 << "' failed at " << PositionAsString(stmt->pos) << "\");\n";
-    GenerateIndent();
-    source_out() << "Unreachable();\n";
-
-    GenerateLabelBind(true_label);
+    Bind(true_block);
   }
-  return TypeOracle::GetVoidType();
+  return CanTerminate::kMayTerminate;
 }
 
-const Type* ImplementationVisitor::Visit(ExpressionStatement* stmt) {
-  const Type* type = Visit(stmt->expression).type();
-  return type->IsNever() ? type : TypeOracle::GetVoidType();
+CanTerminate ImplementationVisitor::Visit(ExpressionStatement* stmt) {
+  AbstractValue result = Visit(stmt->expression);
+  if (result.type() == TypeOracle::GetNeverType()) {
+    return CanTerminate::kNeverTerminates;
+  }
+  if (result.IsOnStack()) {
+    DropRange(result.stack_slot_begin(), result.stack_slot_end());
+  }
+  return CanTerminate::kMayTerminate;
 }
 
-const Type* ImplementationVisitor::Visit(ReturnStatement* stmt) {
-  Callable* current_callable = global_context_.GetCurrentCallable();
-  if (current_callable->signature().return_type->IsNever()) {
-    std::stringstream s;
-    s << "cannot return from a function with return type never";
-    ReportError(s.str());
-  }
-  Label* end = current_callable->IsMacro()
-                   ? declarations()->LookupLabel("macro_end")
-                   : nullptr;
-  if (current_callable->HasReturnValue()) {
-    if (!stmt->value) {
-      std::stringstream s;
-      s << "return expression needs to be specified for a return type of "
-        << *current_callable->signature().return_type;
-      ReportError(s.str());
-    }
-    VisitResult expression_result = Visit(*stmt->value);
-    VisitResult return_result = GenerateImplicitConvert(
-        current_callable->signature().return_type, expression_result);
-    if (current_callable->IsMacro()) {
-      Variable* var =
-          Variable::cast(declarations()->LookupValue(kReturnValueVariable));
-      GenerateAssignToVariable(var, return_result);
-      GenerateLabelGoto(end);
-    } else if (current_callable->IsBuiltin()) {
-      if (Builtin::cast(current_callable)->IsVarArgsJavaScript()) {
-        GenerateIndent();
-        source_out() << "arguments->PopAndReturn("
-                     << RValueFlattenStructs(return_result) << ");\n";
-      } else {
-        GenerateIndent();
-        source_out() << "Return(" << RValueFlattenStructs(return_result)
-                     << ");\n";
-      }
-    } else {
-      UNREACHABLE();
-    }
-  } else {
-    if (stmt->value) {
-      std::stringstream s;
-      s << "return expression can't be specified for a void or never return "
-           "type";
-      ReportError(s.str());
-    }
-    GenerateLabelGoto(end);
-  }
-  current_callable->IncrementReturns();
-  return TypeOracle::GetNeverType();
+CanTerminate ImplementationVisitor::Visit(ReturnStatement* stmt) {
+  std::vector<Expression*> arguments;
+  if (stmt->value) arguments.push_back(*stmt->value);
+  GotoLabel(LookupLocalLabel("_return"), arguments);
+  return CanTerminate::kNeverTerminates;
 }
 
-const Type* ImplementationVisitor::Visit(ForOfLoopStatement* stmt) {
-  Declarations::NodeScopeActivator scope(declarations(), stmt);
+CanTerminate ImplementationVisitor::Visit(ForOfLoopStatement* stmt) {
+  VariadicLocalNameScope scope(this);
 
-  VisitResult expression_result = Visit(stmt->iterable);
-  VisitResult begin = stmt->begin
-                          ? Visit(*stmt->begin)
-                          : VisitResult(TypeOracle::GetConstInt31Type(), "0");
+  Block* header_block = NewBlock();
+  Block* body_block = NewBlock();
+  Block* increment_block = NewBlock();
+  Block* done_block = NewBlock();
 
-  VisitResult end = stmt->end
-                        ? Visit(*stmt->end)
-                        : GenerateCall(".length", {{expression_result}, {}});
+  BottomOffset base_offset = CurrentStack().AboveTop();
 
-  Label* body_label = declarations()->DeclarePrivateLabel("body");
-  GenerateLabelDefinition(body_label);
-  Label* increment_label = declarations()->DeclarePrivateLabel("increment");
-  GenerateLabelDefinition(increment_label);
-  Label* exit_label = declarations()->DeclarePrivateLabel("exit");
-  GenerateLabelDefinition(exit_label);
+  AbstractValue iterable = Visit(stmt->iterable);
+  AbstractValue begin =
+      stmt->begin
+          ? Visit(*stmt->begin)
+          : AbstractValue::Constexpr("0", TypeOracle::GetConstexprInt31Type());
+
+  AbstractValue end = stmt->end ? Visit(*stmt->end)
+                                : GenerateCall(RelativeId{".length"}, {},
+                                               {CopyToTopOfStack(iterable)});
 
   const Type* common_type = GetCommonType(begin.type(), end.type());
-  Variable* index_var = GenerateVariableDeclaration(
-      stmt, std::string(kForIndexValueVariable) + "_" + NewTempVariable(),
-      false, common_type, begin);
+  AbstractValue index_var = ChangeType(CopyToTopOfStack(begin), common_type);
+  BottomOffset header_level = CurrentStack().AboveTop();
+  Goto(header_block);
 
-  VisitResult index_for_read = {index_var->type(), index_var};
+  scope.AddBinding("_break",
+                   LocalLabel{"_break", done_block, header_level, {}});
+  scope.AddBinding("_continue",
+                   LocalLabel{"_continue", increment_block, header_level, {}});
 
-  Label* header_label = declarations()->DeclarePrivateLabel("header");
-  GenerateLabelDefinition(header_label, stmt);
+  Bind(header_block);
+  ChangeType(GenerateCall(RelativeId{"<"}, {},
+                          {CopyToTopOfStack(index_var), CopyToTopOfStack(end)}),
+             TypeOracle::GetBoolType());
+  Branch(body_block, done_block);
 
-  GenerateLabelGoto(header_label);
+  Bind(body_block);
+  AbstractValue element_result =
+      GenerateCall(RelativeId{"[]"}, {},
+                   {CopyToTopOfStack(iterable), CopyToTopOfStack(index_var)});
 
-  GenerateLabelBind(header_label);
+  GenerateVariableDeclaration(stmt->var_declaration->name,
+                              ConstOrMutable::kConst, element_result, &scope);
+  CanTerminate body_terminates = Visit(stmt->body);
+  if (body_terminates == CanTerminate::kMayTerminate) {
+    DropTo(header_level);
+    Goto(increment_block);
+  }
 
-  BreakContinueActivator activator(global_context_, exit_label,
-                                   increment_label);
+  Bind(increment_block);
+  AbstractValue increment_result = GenerateCall(
+      RelativeId{"+"}, {},
+      {CopyToTopOfStack(index_var),
+       AbstractValue::Constexpr("1", TypeOracle::GetConstexprInt31Type())});
 
-  VisitResult result = GenerateCall("<", {{index_for_read, end}, {}});
-  GenerateBranch(result, body_label, exit_label);
+  MoveFromTopOfStack(index_var, ChangeType(increment_result, index_var.type()));
+  Goto(header_block);
 
-  GenerateLabelBind(body_label);
-  VisitResult element_result =
-      GenerateCall("[]", {{expression_result, index_for_read}, {}});
-  base::Optional<const Type*> declared_type;
-  if (stmt->var_declaration->type)
-    declared_type = declarations()->GetType(*stmt->var_declaration->type);
-  GenerateVariableDeclaration(
-      stmt->var_declaration, stmt->var_declaration->name,
-      stmt->var_declaration->const_qualified, declared_type, element_result);
-  Visit(stmt->body);
-  GenerateLabelGoto(increment_label);
-
-  GenerateLabelBind(increment_label);
-  Arguments increment_args;
-  increment_args.parameters = {index_for_read,
-                               {TypeOracle::GetConstInt31Type(), "1"}};
-  VisitResult increment_result = GenerateCall("+", increment_args);
-
-  GenerateAssignToVariable(index_var, increment_result);
-
-  GenerateLabelGoto(header_label);
-
-  GenerateLabelBind(exit_label);
-  return TypeOracle::GetVoidType();
+  Bind(done_block);
+  DropTo(base_offset);
+  return CanTerminate::kMayTerminate;
 }
 
-const Type* ImplementationVisitor::Visit(TryLabelStatement* stmt) {
-  ScopedIndent indent(this);
-  Label* try_done = declarations()->DeclarePrivateLabel("try_done");
-  GenerateLabelDefinition(try_done);
-  const Type* try_result = TypeOracle::GetNeverType();
-  std::vector<Label*> labels;
+CanTerminate ImplementationVisitor::Visit(TryLabelStatement* stmt) {
+  VariadicLocalNameScope scope(this);
+  Block* try_done = NewBlock();
+  std::vector<LocalLabel*> labels;
 
-  // Output labels for the goto handlers and for the merge after the try.
-  {
-    // Activate a new scope to see handler labels
-    Declarations::NodeScopeActivator scope(declarations(), stmt);
-    for (LabelBlock* block : stmt->label_blocks) {
-      CurrentSourcePosition::Scope scope(block->pos);
-      Label* label = declarations()->LookupLabel(block->label);
-      labels.push_back(label);
-      GenerateLabelDefinition(label);
-    }
+  BottomOffset base_offset = CurrentStack().AboveTop();
 
-    size_t i = 0;
-    for (auto label : labels) {
-      Declarations::NodeScopeActivator scope(declarations(),
-                                             stmt->label_blocks[i]->body);
-      for (auto& v : label->GetParameters()) {
-        GenerateVariableDeclaration(stmt, v->name(), false, v->type());
-        v->Define();
-      }
-      ++i;
-    }
-
-    Label* try_begin_label = declarations()->DeclarePrivateLabel("try_begin");
-    GenerateLabelDefinition(try_begin_label);
-    GenerateLabelGoto(try_begin_label);
-
-    // Visit try
-    if (GenerateLabeledStatementBlocks({stmt->try_block},
-                                       std::vector<Label*>({try_begin_label}),
-                                       try_done)) {
-      try_result = TypeOracle::GetVoidType();
-    }
+  for (const LabelBlock& block : stmt->label_blocks) {
+    CurrentSourcePosition::Scope source_position(block.pos);
+    labels.push_back(scope.AddBinding(
+        block.label, LocalLabel{block.label, NewBlock(), base_offset,
+                                block.parameters.types}));
   }
+
+  CanTerminate can_terminate = Visit(stmt->try_block);
 
   // Make sure that each label clause is actually used. It's not just a friendly
   // thing to do, it will cause problems downstream in the compiler if there are
   // bound labels that are never jumped to.
-  auto label_iterator = stmt->label_blocks.begin();
-  for (auto label : labels) {
-    CurrentSourcePosition::Scope scope((*label_iterator)->pos);
-    if (!label->IsUsed()) {
-      std::stringstream s;
-      s << "label ";
-      s << (*label_iterator)->label;
-      s << " has a handler block but is never referred to in try block";
-      ReportError(s.str());
+  DCHECK_EQ(labels.size(), stmt->label_blocks.size());
+  for (size_t i = 0; i < labels.size(); ++i) {
+    CurrentSourcePosition::Scope scope(stmt->label_blocks[i].pos);
+    const LabelBlock& label_block = stmt->label_blocks[i];
+    const NamedParameterList& parameters = label_block.parameters;
+
+    if (TryBind(labels[i]->block)) {
+      std::vector<AbstractValue> parameter_values;
+      {
+        BottomOffset end = CurrentStack().AboveTop();
+        for (const Type* t : Reverse(parameters.types)) {
+          if (t->IsConstexpr())
+            ReportError("label parameters cannot be constexpr");
+          BottomOffset begin{end.offset - LowerType(t).size()};
+          parameter_values.push_back(AbstractValue::OnStack(begin, end, t));
+          end = begin;
+        }
+      }
+      std::reverse(parameter_values.begin(), parameter_values.end());
+
+      VariadicLocalNameScope scope(this);
+      DCHECK_EQ(parameters.size(), parameter_values.size());
+      for (size_t j = 0; j < parameters.size(); ++j) {
+        scope.AddBinding(
+            parameters.names[j],
+            LocalVariable{parameter_values[j], ConstOrMutable::kConst});
+      }
+      CanTerminate block_terminates = Visit(label_block.body);
+      if (block_terminates == CanTerminate::kMayTerminate) {
+        DropTo(base_offset);
+        can_terminate = CanTerminate::kMayTerminate;
+        Goto(try_done);
+      }
+    } else {
+      ReportError("label ", label_block.label,
+                  " has a handler block but is never referred to in try block");
     }
-    label_iterator++;
   }
-
-  // Visit and output the code for each catch block, one-by-one.
-  std::vector<Statement*> bodies;
-  for (LabelBlock* block : stmt->label_blocks) bodies.push_back(block->body);
-  if (GenerateLabeledStatementBlocks(bodies, labels, try_done)) {
-    try_result = TypeOracle::GetVoidType();
-  }
-
-  if (!try_result->IsNever()) {
-    GenerateLabelBind(try_done);
-  }
-  return try_result;
+  if (can_terminate == CanTerminate::kMayTerminate) Bind(try_done);
+  return can_terminate;
 }
 
-const Type* ImplementationVisitor::Visit(BreakStatement* stmt) {
-  Label* break_label = global_context_.GetCurrentBreak();
-  if (break_label == nullptr) {
-    ReportError("break used outside of loop");
-  }
-  GenerateLabelGoto(break_label);
-  return TypeOracle::GetNeverType();
+CanTerminate ImplementationVisitor::Visit(BreakStatement* stmt) {
+  base::Optional<LocalDeclarable*> break_label = LookupLocalName("_break");
+  if (!break_label) ReportError("break used outside of loop");
+  GotoLabel(LocalLabel::Cast(*break_label), {});
+  return CanTerminate::kNeverTerminates;
 }
 
-const Type* ImplementationVisitor::Visit(ContinueStatement* stmt) {
-  Label* continue_label = global_context_.GetCurrentContinue();
-  if (continue_label == nullptr) {
-    ReportError("continue used outside of loop");
-  }
-  GenerateLabelGoto(continue_label);
-  return TypeOracle::GetNeverType();
+CanTerminate ImplementationVisitor::Visit(ContinueStatement* stmt) {
+  base::Optional<LocalDeclarable*> continue_label =
+      LookupLocalName("_continue");
+  if (!continue_label) ReportError("continue used outside of loop");
+  GotoLabel(LocalLabel::Cast(*continue_label), {});
+  return CanTerminate::kNeverTerminates;
 }
 
-const Type* ImplementationVisitor::Visit(ForLoopStatement* stmt) {
-  Declarations::NodeScopeActivator scope(declarations(), stmt);
+CanTerminate ImplementationVisitor::Visit(ForLoopStatement* stmt) {
+  BottomOffset base_offset = CurrentStack().AboveTop();
+  Block* header_block = NewBlock();
+  VariadicLocalNameScope scope(this);
 
-  if (stmt->var_declaration) Visit(*stmt->var_declaration);
+  if (stmt->var_declaration) Visit(*stmt->var_declaration, &scope);
+  Goto(header_block);
 
-  Label* body_label = declarations()->LookupLabel(kTrueLabelName);
-  GenerateLabelDefinition(body_label);
-  Label* exit_label = declarations()->LookupLabel(kFalseLabelName);
-  GenerateLabelDefinition(exit_label);
+  Block* body_block = NewBlock();
+  Block* assignment_block = NewBlock();
+  Block* done_block = NewBlock();
 
-  Label* header_label = declarations()->DeclarePrivateLabel("header");
-  GenerateLabelDefinition(header_label, stmt);
-  GenerateLabelGoto(header_label);
-  GenerateLabelBind(header_label);
+  Bind(header_block);
+  BottomOffset header_level = CurrentStack().AboveTop();
+  scope.AddBinding("_break",
+                   LocalLabel{"_break", done_block, header_level, {}});
+  scope.AddBinding("_continue",
+                   LocalLabel{"_continue", assignment_block, header_level, {}});
 
-  // The continue label is where "continue" statements jump to. If no action
-  // expression is provided, we jump directly to the header.
-  Label* continue_label = header_label;
-
-  // The action label is only needed when an action expression was provided.
-  Label* action_label = nullptr;
-  if (stmt->action) {
-    action_label = declarations()->DeclarePrivateLabel("action");
-    GenerateLabelDefinition(action_label);
-
-    // The action expression needs to be executed on a continue.
-    continue_label = action_label;
-  }
-
-  BreakContinueActivator activator(global_context_, exit_label, continue_label);
-
-  std::vector<Label*> labels = {body_label, exit_label};
-  bool generate_action = true;
   if (stmt->test) {
-    generate_action = GenerateExpressionBranch(*stmt->test, labels,
-                                               {stmt->body}, continue_label);
+    ChangeType(Visit(*stmt->test), TypeOracle::GetBoolType());
+    Branch(body_block, done_block);
   } else {
-    GenerateLabelGoto(body_label);
-    generate_action =
-        GenerateLabeledStatementBlocks({stmt->body}, labels, continue_label);
+    Goto(body_block);
   }
 
-  if (generate_action && stmt->action) {
-    ScopedIndent indent(this);
-    GenerateLabelBind(action_label);
-    Visit(*stmt->action);
-    GenerateLabelGoto(header_label);
+  Bind(body_block);
+  CanTerminate body_terminates = Visit(stmt->body);
+
+  if (body_terminates == CanTerminate::kMayTerminate) {
+    Goto(assignment_block);
   }
 
-  GenerateLabelBind(exit_label);
-  return TypeOracle::GetVoidType();
-}
-
-void ImplementationVisitor::GenerateImplementation(const std::string& dir,
-                                                   Module* module) {
-  std::string new_source(module->source());
-  std::string base_file_name =
-      "builtins-" + DashifyString(module->name()) + "-from-dsl-gen";
-
-  std::string source_file_name = dir + "/" + base_file_name + ".cc";
-  ReplaceFileContentsIfDifferent(source_file_name, new_source);
-  std::string new_header(module->header());
-  std::string header_file_name = dir + "/" + base_file_name + ".h";
-  ReplaceFileContentsIfDifferent(header_file_name, new_header);
-}
-
-std::string ImplementationVisitor::GetBaseAssemblerName(Module* module) {
-  if (module == global_context_.GetDefaultModule()) {
-    return "CodeStubAssembler";
-  } else {
-    std::string assembler_name(CamelifyString(module->name()) +
-                               "BuiltinsAssembler");
-    return assembler_name;
-  }
-}
-
-std::string ImplementationVisitor::GetDSLAssemblerName(Module* module) {
-  std::string assembler_name(CamelifyString(module->name()) +
-                             "BuiltinsFromDSLAssembler");
-  return assembler_name;
-}
-
-void ImplementationVisitor::GenerateIndent() {
-  for (size_t i = 0; i <= indent_; ++i) {
-    source_out() << "  ";
-  }
-}
-
-void ImplementationVisitor::GenerateMacroFunctionDeclaration(
-    std::ostream& o, const std::string& macro_prefix, Macro* macro) {
-  GenerateFunctionDeclaration(o, macro_prefix, macro->name(),
-                              macro->signature(), macro->parameter_names());
-}
-
-void ImplementationVisitor::GenerateFunctionDeclaration(
-    std::ostream& o, const std::string& macro_prefix, const std::string& name,
-    const Signature& signature, const NameVector& parameter_names) {
-  if (global_context_.verbose()) {
-    std::cout << "generating source for declaration " << name << "\n";
-  }
-
-  // Quite a hack here. Make sure that TNode is namespace qualified if the
-  // macro/constant name is also qualified.
-  std::string return_type_name(signature.return_type->GetGeneratedTypeName());
-  if (const StructType* struct_type =
-          StructType::DynamicCast(signature.return_type)) {
-    o << GetDSLAssemblerName(struct_type->module()) << "::";
-  } else if (macro_prefix != "" && (return_type_name.length() > 5) &&
-             (return_type_name.substr(0, 5) == "TNode")) {
-    o << "compiler::";
-  }
-  o << return_type_name;
-  o << " " << macro_prefix << name << "(";
-
-  DCHECK_EQ(signature.types().size(), parameter_names.size());
-  auto type_iterator = signature.types().begin();
-  bool first = true;
-  for (const std::string& name : parameter_names) {
-    if (!first) {
-      o << ", ";
+  if (TryBind(assignment_block)) {
+    CanTerminate action_terminates = CanTerminate::kMayTerminate;
+    if (stmt->action) {
+      action_terminates = Visit(*stmt->action);
     }
-    const Value* parameter = declarations()->LookupValue(name);
-    const Type* parameter_type = *type_iterator;
-    const std::string& generated_type_name =
-        parameter_type->GetGeneratedTypeName();
-    o << generated_type_name << " " << parameter->value();
-    type_iterator++;
-    first = false;
-  }
-
-  for (const LabelDeclaration& label_info : signature.labels) {
-    Label* label = declarations()->LookupLabel(label_info.name);
-    if (!first) {
-      o << ", ";
-    }
-    o << "Label* " << label->generated();
-    for (Variable* var : label->GetParameters()) {
-      std::string generated_type_name("TVariable<");
-      generated_type_name += var->type()->GetGeneratedTNodeTypeName();
-      generated_type_name += ">*";
-      o << ", ";
-      o << generated_type_name << " " << var->value();
+    if (action_terminates == CanTerminate::kMayTerminate) {
+      Goto(header_block);
     }
   }
 
-  o << ")";
-}
-
-namespace {
-
-void PrintMacroSignatures(std::stringstream& s, const std::string& name,
-                          const std::vector<Macro*>& macros) {
-  for (Macro* m : macros) {
-    s << "\n  " << name;
-    PrintSignature(s, m->signature(), false);
-  }
-}
-
-void FailMacroLookup(const std::string& reason, const std::string& name,
-                     const Arguments& arguments,
-                     const std::vector<Macro*>& candidates) {
-  std::stringstream stream;
-  stream << "\n"
-         << reason << ": \n  " << name << "("
-         << arguments.parameters.GetTypeVector() << ")";
-  if (arguments.labels.size() != 0) {
-    stream << " labels ";
-    for (auto l : arguments.labels) {
-      PrintLabel(stream, *l, false);
-    }
-  }
-  stream << "\ncandidates are:";
-  PrintMacroSignatures(stream, name, candidates);
-  ReportError(stream.str());
-}
-
-}  // namespace
-
-Callable* ImplementationVisitor::LookupCall(
-    const std::string& name, const Arguments& arguments,
-    const TypeVector& specialization_types) {
-  Callable* result = nullptr;
-  TypeVector parameter_types(arguments.parameters.GetTypeVector());
-  bool has_template_arguments = !specialization_types.empty();
-  std::string mangled_name = name;
-  if (has_template_arguments) {
-    mangled_name = GetGeneratedCallableName(name, specialization_types);
-  }
-  Declarable* declarable = declarations()->Lookup(mangled_name);
-  if (declarable->IsBuiltin()) {
-    result = Builtin::cast(declarable);
-  } else if (declarable->IsRuntimeFunction()) {
-    result = RuntimeFunction::cast(declarable);
-  } else if (declarable->IsMacroList()) {
-    std::vector<Macro*> candidates;
-    std::vector<Macro*> macros_with_same_name;
-    for (Macro* m : MacroList::cast(declarable)->list()) {
-      bool try_bool_context =
-          arguments.labels.size() == 0 &&
-          m->signature().return_type == TypeOracle::GetNeverType();
-      Label* true_label = nullptr;
-      Label* false_label = nullptr;
-      if (try_bool_context) {
-        true_label = declarations()->TryLookupLabel(kTrueLabelName);
-        false_label = declarations()->TryLookupLabel(kFalseLabelName);
-      }
-      if (IsCompatibleSignature(m->signature(), parameter_types,
-                                arguments.labels) ||
-          (true_label && false_label &&
-           IsCompatibleSignature(m->signature(), parameter_types,
-                                 {true_label, false_label}))) {
-        candidates.push_back(m);
-      } else {
-        macros_with_same_name.push_back(m);
-      }
-    }
-
-    if (candidates.empty() && macros_with_same_name.empty()) {
-      std::stringstream stream;
-      stream << "no matching declaration found for " << name;
-      ReportError(stream.str());
-    } else if (candidates.empty()) {
-      FailMacroLookup("cannot find macro with name", name, arguments,
-                      macros_with_same_name);
-    }
-
-    auto is_better_candidate = [&](Macro* a, Macro* b) {
-      return ParameterDifference(a->signature().parameter_types.types,
-                                 parameter_types)
-          .StrictlyBetterThan(ParameterDifference(
-              b->signature().parameter_types.types, parameter_types));
-    };
-
-    Macro* best = *std::min_element(candidates.begin(), candidates.end(),
-                                    is_better_candidate);
-    for (Macro* candidate : candidates) {
-      if (candidate != best && !is_better_candidate(best, candidate)) {
-        FailMacroLookup("ambiguous macro", name, arguments, candidates);
-      }
-    }
-    result = best;
-  } else {
-    std::stringstream stream;
-    stream << "can't call " << declarable->type_name() << " " << name
-           << " because it's not callable"
-           << ": call parameters were (" << parameter_types << ")";
-    ReportError(stream.str());
+  if (TryBind(done_block)) {
+    DropTo(base_offset);
+    return CanTerminate::kMayTerminate;
   }
 
-  size_t caller_size = parameter_types.size();
-  size_t callee_size = result->signature().types().size();
-  if (caller_size != callee_size &&
-      !result->signature().parameter_types.var_args) {
-    std::stringstream stream;
-    stream << "parameter count mismatch calling " << *result << " - expected "
-           << std::to_string(callee_size) << ", found "
-           << std::to_string(caller_size);
-    ReportError(stream.str());
-  }
-
-  if (has_template_arguments) {
-    Generic* generic = *result->generic();
-    CallableNode* callable = generic->declaration()->callable;
-    if (generic->declaration()->body) {
-      QueueGenericSpecialization({generic, specialization_types}, callable,
-                                 callable->signature.get(),
-                                 generic->declaration()->body);
-    }
-  }
-
-  return result;
-}
-
-void ImplementationVisitor::GetFlattenedStructsVars(
-    const Variable* base, std::set<const Variable*>* vars) {
-  const Type* type = base->type();
-  if (base->IsConst()) return;
-  if (type->IsStructType()) {
-    const StructType* struct_type = StructType::cast(type);
-    for (auto& field : struct_type->fields()) {
-      std::string field_var_name = base->name() + "." + field.name;
-      GetFlattenedStructsVars(
-          Variable::cast(declarations()->LookupValue(field_var_name)), vars);
-    }
-  } else {
-    vars->insert(base);
-  }
-}
-
-void ImplementationVisitor::GenerateChangedVarsFromControlSplit(AstNode* node) {
-  const std::set<const Variable*>& changed_vars =
-      global_context_.GetControlSplitChangedVariables(
-          node, declarations()->GetCurrentSpecializationTypeNamesVector());
-  std::set<const Variable*> flattened_vars;
-  for (auto v : changed_vars) {
-    GetFlattenedStructsVars(v, &flattened_vars);
-  }
-  std::vector<const Variable*> flattened_vars_sorted(flattened_vars.begin(),
-                                                     flattened_vars.end());
-  auto compare_variables = [](const Variable* a, const Variable* b) {
-    return a->value() < b->value();
-  };
-  std::sort(flattened_vars_sorted.begin(), flattened_vars_sorted.end(),
-            compare_variables);
-  source_out() << "{";
-  PrintCommaSeparatedList(source_out(), flattened_vars_sorted,
-                          [](const Variable* v) { return v->value(); });
-  source_out() << "}";
+  return CanTerminate::kNeverTerminates;
 }
 
 const Type* ImplementationVisitor::GetCommonType(const Type* left,
@@ -1331,43 +800,46 @@ const Type* ImplementationVisitor::GetCommonType(const Type* left,
   return common_type;
 }
 
-VisitResult ImplementationVisitor::GenerateCopy(const VisitResult& to_copy) {
-  std::string temp = GenerateNewTempVariable(to_copy.type());
-  source_out() << RValueFlattenStructs(to_copy) << ";\n";
-  GenerateIndent();
-  source_out() << "USE(" << temp << ");\n";
-  return VisitResult(to_copy.type(), temp);
+AbstractValue ImplementationVisitor::Visit(StructExpression* expr) {
+  const StructType* struct_type = StructType::DynamicCast(expr->type);
+  if (!struct_type) {
+    ReportError("type ", *expr->type,
+                " is not a struct but used as a constructor");
+  }
+  if (struct_type->fields().size() != expr->expressions.size()) {
+    ReportError("initializer count mismatch for struct ", *expr->type,
+                "    (expected ", struct_type->fields().size(), ", found ",
+                expr->expressions.size(), ")");
+  }
+  std::vector<AbstractValue> expression_results;
+  for (size_t i = 0; i < expr->expressions.size(); ++i) {
+    const NameAndType& field = struct_type->fields()[i];
+    expression_results.push_back(
+        ChangeType(Visit(expr->expressions[i]), field.type));
+  }
+  return CombineTopOfStack(expression_results, struct_type);
 }
 
-VisitResult ImplementationVisitor::Visit(StructExpression* decl) {
-  const Type* raw_type = declarations()->LookupType(decl->name);
-  if (!raw_type->IsStructType()) {
-    std::stringstream s;
-    s << decl->name << " is not a struct but used like one ";
-    ReportError(s.str());
+namespace {
+
+AbstractValue StructFieldAccess(AbstractValue struct_value,
+                                const std::string& fieldname) {
+  DCHECK(struct_value.IsOnStack());
+  DCHECK(struct_value.type()->IsStructType());
+  const StructType* type = StructType::cast(struct_value.type());
+  BottomOffset begin = struct_value.stack_slot_begin();
+  for (const NameAndType& field : type->fields()) {
+    size_t fieldsize = LowerType(field.type).size();
+    BottomOffset next = begin + fieldsize;
+    if (field.name == fieldname) {
+      return AbstractValue::OnStack(begin, next, field.type);
+    }
+    begin = next;
   }
-  const StructType* struct_type = StructType::cast(raw_type);
-  if (struct_type->fields().size() != decl->expressions.size()) {
-    std::stringstream s;
-    s << "initializer count mismatch for struct " << decl->name << " (expected "
-      << struct_type->fields().size() << ", found " << decl->expressions.size()
-      << ")";
-    ReportError(s.str());
-  }
-  std::vector<VisitResult> expression_results;
-  for (auto& field : struct_type->fields()) {
-    VisitResult value = Visit(decl->expressions[expression_results.size()]);
-    value = GenerateImplicitConvert(field.type, value);
-    expression_results.push_back(value);
-  }
-  std::string result_var_name = GenerateNewTempVariable(struct_type);
-  source_out() << "{";
-  PrintCommaSeparatedList(
-      source_out(), expression_results,
-      [&](const VisitResult& result) { return RValueFlattenStructs(result); });
-  source_out() << "};\n";
-  return VisitResult(struct_type, result_var_name);
+  ReportError("struct ", type, " has no field named ", fieldname);
 }
+
+}  // namespace
 
 LocationReference ImplementationVisitor::GetLocationReference(
     LocationExpression* location) {
@@ -1386,622 +858,198 @@ LocationReference ImplementationVisitor::GetLocationReference(
 }
 
 LocationReference ImplementationVisitor::GetLocationReference(
-    FieldAccessExpression* expr) {
-  VisitResult result = Visit(expr->object);
-  if (result.type()->IsStructType()) {
-    if (result.declarable()) {
-      return LocationReference(
-          declarations()->LookupValue((*result.declarable())->name() + "." +
-                                      expr->field),
-          {}, {});
+    IdentifierExpression* expr) {
+  if (expr->generic_arguments.empty()) {
+    // Attempt to load local variable.
+    if (base::Optional<LocalDeclarable*> declarable =
+            LookupLocalName(expr->name)) {
+      LocalVariable* var = LocalVariable::DynamicCast(*declarable);
+      if (!var) ReportError(expr->name, " is a label, not a variable");
+      return LocationReference::VariableAccess(var->value, var->is_const);
     }
   }
-  return LocationReference(nullptr, result, {});
-}
-
-std::string ImplementationVisitor::RValueFlattenStructs(VisitResult result) {
-  if (result.declarable()) {
-    const Value* value = *result.declarable();
-    const Type* type = value->type();
-    if (const StructType* struct_type = StructType::DynamicCast(type)) {
-      std::stringstream s;
-      s << struct_type->name() << "{";
-      PrintCommaSeparatedList(
-          s, struct_type->fields(), [&](const NameAndType& field) {
-            std::string field_declaration = value->name() + "." + field.name;
-            Variable* field_variable =
-                Variable::cast(declarations()->LookupValue(field_declaration));
-            return RValueFlattenStructs(
-                VisitResult(field_variable->type(), field_variable));
-          });
-      s << "}";
-      return s.str();
-    }
+  Declaration* declaration =
+      Declarations::GetUnique(RelativeId{expr->name}, expr->generic_arguments);
+  if (auto* constant = ConstDeclaration::DynamicCast(declaration)) {
+    return LocationReference::VariableAccess(InlineConstant(constant),
+                                             ConstOrMutable::kConst);
+  } else if (auto* builtin =
+                 TorqueBuiltinDeclaration::DynamicCast(declaration)) {
+    return LocationReference::VariableAccess(GetBuiltinCode(builtin),
+                                             ConstOrMutable::kConst);
+  } else if (auto* callable = CallableDeclaration::DynamicCast(declaration)) {
+    ReportError(
+        "Can only form function pointers to Torque-defined builtins, but "
+        "found ",
+        *callable, " declared at ", callable->pos);
   }
-  return result.RValue();
-}
-
-VisitResult ImplementationVisitor::GenerateFetchFromLocation(
-    LocationExpression* location, LocationReference reference) {
-  switch (location->kind) {
-    case AstNode::Kind::kIdentifierExpression:
-      return GenerateFetchFromLocation(
-          static_cast<IdentifierExpression*>(location), reference);
-    case AstNode::Kind::kFieldAccessExpression:
-      return GenerateFetchFromLocation(
-          static_cast<FieldAccessExpression*>(location), reference);
-    case AstNode::Kind::kElementAccessExpression:
-      return GenerateFetchFromLocation(
-          static_cast<ElementAccessExpression*>(location), reference);
-    default:
-      UNREACHABLE();
-  }
-}
-
-VisitResult ImplementationVisitor::GenerateFetchFromLocation(
-    FieldAccessExpression* expr, LocationReference reference) {
-  if (reference.value != nullptr) {
-    return GenerateFetchFromLocation(reference);
-  }
-  const Type* type = reference.base.type();
-  if (const StructType* struct_type = StructType::DynamicCast(type)) {
-    return VisitResult(struct_type->GetFieldType(expr->field),
-                       reference.base.RValue() + "." + expr->field);
-  } else {
-    Arguments arguments;
-    arguments.parameters = {reference.base};
-    return GenerateCall(std::string(".") + expr->field, arguments);
-  }
-}
-
-void ImplementationVisitor::GenerateAssignToVariable(Variable* var,
-                                                     VisitResult value) {
-  if (var->type()->IsStructType()) {
-    if (value.type() != var->type()) {
-      std::stringstream s;
-      s << "incompatable assignment from type " << *value.type() << " to "
-        << *var->type();
-      ReportError(s.str());
-    }
-    const StructType* struct_type = StructType::cast(var->type());
-    for (auto& field : struct_type->fields()) {
-      std::string field_declaration = var->name() + "." + field.name;
-      Variable* field_variable =
-          Variable::cast(declarations()->LookupValue(field_declaration));
-      if (value.declarable() && (*value.declarable())->IsVariable()) {
-        Variable* source_field = Variable::cast(declarations()->LookupValue(
-            Variable::cast((*value.declarable()))->name() + "." + field.name));
-        GenerateAssignToVariable(
-            field_variable, VisitResult{source_field->type(), source_field});
-      } else {
-        GenerateAssignToVariable(
-            field_variable, VisitResult{field_variable->type(),
-                                        value.RValue() + "." + field.name});
-      }
-    }
-  } else {
-    VisitResult casted_value = GenerateImplicitConvert(var->type(), value);
-    GenerateIndent();
-    VisitResult var_value = {var->type(), var};
-    source_out() << var_value.LValue() << " = "
-                 << RValueFlattenStructs(casted_value) << ";\n";
-  }
-  var->Define();
-}
-
-void ImplementationVisitor::GenerateAssignToLocation(
-    LocationExpression* location, const LocationReference& reference,
-    VisitResult assignment_value) {
-  if (reference.value != nullptr) {
-    Value* value = reference.value;
-    Variable* var = Variable::cast(value);
-    if (var->IsConst()) {
-      std::stringstream s;
-      s << "\"" << var->name()
-        << "\" is declared const (maybe implicitly) and cannot be assigned to";
-      ReportError(s.str());
-    }
-    GenerateAssignToVariable(var, assignment_value);
-  } else if (auto access = FieldAccessExpression::DynamicCast(location)) {
-    GenerateCall(std::string(".") + access->field + "=",
-                 {{reference.base, assignment_value}, {}});
-  } else {
-    DCHECK_NOT_NULL(ElementAccessExpression::cast(location));
-    GenerateCall("[]=",
-                 {{reference.base, reference.index, assignment_value}, {}});
-  }
-}
-
-void ImplementationVisitor::GenerateVariableDeclaration(const Variable* var) {
-  const Type* var_type = var->type();
-  if (var_type->IsStructType()) {
-    const StructType* struct_type = StructType::cast(var_type);
-    for (auto& field : struct_type->fields()) {
-      GenerateVariableDeclaration(Variable::cast(
-          declarations()->LookupValue(var->name() + "." + field.name)));
-    }
-  } else {
-    std::string value = var->value();
-    GenerateIndent();
-    if (var_type->IsConstexpr()) {
-      source_out() << var_type->GetGeneratedTypeName();
-      source_out() << " " << value << "_impl;\n";
-    } else if (var->IsConst()) {
-      source_out() << "TNode<" << var->type()->GetGeneratedTNodeTypeName();
-      source_out() << "> " << var->value() << "_impl;\n";
-    } else {
-      source_out() << "TVARIABLE(";
-      source_out() << var_type->GetGeneratedTNodeTypeName();
-      source_out() << ", " << value << "_impl);\n";
-    }
-    GenerateIndent();
-    source_out() << "auto " << value << " = &" << value << "_impl;\n";
-    GenerateIndent();
-    source_out() << "USE(" << value << ");\n";
-  }
-}
-
-Variable* ImplementationVisitor::GeneratePredeclaredVariableDeclaration(
-    const std::string& name,
-    const base::Optional<VisitResult>& initialization) {
-  Variable* variable = Variable::cast(declarations()->LookupValue(name));
-  GenerateVariableDeclaration(variable);
-  if (initialization) {
-    GenerateAssignToVariable(variable, *initialization);
-  }
-  return variable;
-}
-
-Variable* ImplementationVisitor::GenerateVariableDeclaration(
-    AstNode* node, const std::string& name, bool is_const,
-    const base::Optional<const Type*>& type,
-    const base::Optional<VisitResult>& initialization) {
-  Variable* variable = nullptr;
-  if (declarations()->IsDeclaredInCurrentScope(name)) {
-    variable = Variable::cast(declarations()->LookupValue(name));
-  } else {
-    variable = declarations()->DeclareVariable(
-        name, type ? *type : initialization->type(), is_const);
-    if (!is_const) {
-      // Because the variable is being defined during code generation, it must
-      // be assumed that it changes along all control split paths because it's
-      // no longer possible to run the control-flow anlaysis in the declaration
-      // pass over the variable.
-      global_context_.MarkVariableChanged(
-          node, declarations()->GetCurrentSpecializationTypeNamesVector(),
-          variable);
-    }
-  }
-  GenerateVariableDeclaration(variable);
-  if (initialization) {
-    GenerateAssignToVariable(variable, *initialization);
-  }
-  return variable;
-}
-
-void ImplementationVisitor::GenerateParameter(
-    const std::string& parameter_name) {
-  const Value* val = declarations()->LookupValue(parameter_name);
-  std::string var = val->value();
-  GenerateIndent();
-  source_out() << val->type()->GetGeneratedTypeName() << " " << var << " = ";
-
-  source_out() << "UncheckedCast<" << val->type()->GetGeneratedTNodeTypeName()
-               << ">(Parameter(Descriptor::k" << CamelifyString(parameter_name)
-               << "));\n";
-  GenerateIndent();
-  source_out() << "USE(" << var << ");\n";
-}
-
-void ImplementationVisitor::GenerateParameterList(const NameVector& list,
-                                                  size_t first) {
-  for (auto p : list) {
-    if (first == 0) {
-      GenerateParameter(p);
-    } else {
-      first--;
-    }
-  }
-}
-
-VisitResult ImplementationVisitor::GeneratePointerCall(
-    Expression* callee, const Arguments& arguments, bool is_tailcall) {
-  TypeVector parameter_types(arguments.parameters.GetTypeVector());
-  VisitResult callee_result = Visit(callee);
-  if (!callee_result.type()->IsFunctionPointerType()) {
-    std::stringstream stream;
-    stream << "Expected a function pointer type but found "
-           << *callee_result.type();
-    ReportError(stream.str());
-  }
-  const FunctionPointerType* type =
-      FunctionPointerType::cast(callee_result.type());
-
-  if (type->parameter_types().size() != parameter_types.size()) {
-    std::stringstream stream;
-    stream << "parameter count mismatch calling function pointer with Type: "
-           << *type << " - expected "
-           << std::to_string(type->parameter_types().size()) << ", found "
-           << std::to_string(parameter_types.size());
-    ReportError(stream.str());
-  }
-
-  ParameterTypes types{type->parameter_types(), false};
-  Signature sig;
-  sig.parameter_types = types;
-  if (!IsCompatibleSignature(sig, parameter_types, {})) {
-    std::stringstream stream;
-    stream << "parameters do not match function pointer signature. Expected: ("
-           << type->parameter_types() << ") but got: (" << parameter_types
-           << ")";
-    ReportError(stream.str());
-  }
-
-  std::vector<std::string> variables;
-  for (size_t current = 0; current < arguments.parameters.size(); ++current) {
-    const Type* to_type = type->parameter_types()[current];
-    VisitResult result =
-        GenerateImplicitConvert(to_type, arguments.parameters[current]);
-    variables.push_back(RValueFlattenStructs(result));
-  }
-
-  std::string result_variable_name;
-  bool no_result = type->return_type()->IsVoidOrNever() || is_tailcall;
-  if (no_result) {
-    GenerateIndent();
-  } else {
-    const Type* return_type = type->return_type();
-    result_variable_name = GenerateNewTempVariable(return_type);
-    if (return_type->IsStructType()) {
-      source_out() << "(";
-    } else {
-      source_out() << "UncheckedCast<";
-      source_out() << type->return_type()->GetGeneratedTNodeTypeName();
-      source_out() << ">(";
-    }
-  }
-
-  Builtin* example_builtin =
-      declarations()->FindSomeInternalBuiltinWithType(type);
-  if (!example_builtin) {
-    std::stringstream stream;
-    stream << "unable to find any builtin with type \"" << *type << "\"";
-    ReportError(stream.str());
-  }
-
-  if (is_tailcall) {
-    source_out() << "TailCallStub(";
-  } else {
-    source_out() << "CallStub(";
-  }
-  source_out() << "Builtins::CallableFor(isolate(), Builtins::k"
-               << example_builtin->name() << ").descriptor(), "
-               << RValueFlattenStructs(callee_result) << ", ";
-
-  size_t total_parameters = 0;
-  for (size_t i = 0; i < arguments.parameters.size(); ++i) {
-    if (total_parameters++ != 0) {
-      source_out() << ", ";
-    }
-    source_out() << variables[i];
-  }
-  if (!no_result) {
-    source_out() << ")";
-  }
-  source_out() << ");\n";
-  return VisitResult(type->return_type(), result_variable_name);
-}
-
-VisitResult ImplementationVisitor::GenerateCall(
-    const std::string& callable_name, Arguments arguments,
-    const TypeVector& specialization_types, bool is_tailcall) {
-  Callable* callable =
-      LookupCall(callable_name, arguments, specialization_types);
-
-  // Operators used in a branching context can also be function calls that never
-  // return but have a True and False label
-  if (arguments.labels.size() == 0 &&
-      callable->signature().labels.size() == 2) {
-    Label* true_label = declarations()->LookupLabel(kTrueLabelName);
-    arguments.labels.push_back(true_label);
-    Label* false_label = declarations()->LookupLabel(kFalseLabelName);
-    arguments.labels.push_back(false_label);
-  }
-
-  const Type* result_type = callable->signature().return_type;
-
-  std::vector<std::string> variables;
-  for (size_t current = 0; current < arguments.parameters.size(); ++current) {
-    const Type* to_type = (current >= callable->signature().types().size())
-                              ? TypeOracle::GetObjectType()
-                              : callable->signature().types()[current];
-    VisitResult result =
-        GenerateImplicitConvert(to_type, arguments.parameters[current]);
-    variables.push_back(RValueFlattenStructs(result));
-  }
-
-  std::string result_variable_name;
-  if (result_type->IsVoidOrNever() || is_tailcall) {
-    GenerateIndent();
-  } else {
-    result_variable_name = GenerateNewTempVariable(result_type);
-    if (!result_type->IsConstexpr()) {
-      if (result_type->IsStructType()) {
-        source_out() << "(";
-      } else {
-        source_out() << "UncheckedCast<";
-        source_out() << result_type->GetGeneratedTNodeTypeName();
-        source_out() << ">(";
-      }
-    }
-  }
-  if (callable->IsBuiltin()) {
-    if (is_tailcall) {
-      source_out() << "TailCallBuiltin(Builtins::k" << callable->name() << ", ";
-    } else {
-      source_out() << "CallBuiltin(Builtins::k" << callable->name() << ", ";
-    }
-  } else if (callable->IsMacro()) {
-    if (is_tailcall) {
-      std::stringstream stream;
-      stream << "can't tail call a macro";
-      ReportError(stream.str());
-    }
-    source_out() << callable->name() << "(";
-  } else if (callable->IsRuntimeFunction()) {
-    if (is_tailcall) {
-      source_out() << "TailCallRuntime(Runtime::k" << callable->name() << ", ";
-    } else {
-      source_out() << "CallRuntime(Runtime::k" << callable->name() << ", ";
-    }
-  } else {
-    UNREACHABLE();
-  }
-  if (global_context_.verbose()) {
-    std::cout << "generating code for call to " << callable_name << "\n";
-  }
-
-  size_t total_parameters = 0;
-  for (size_t i = 0; i < arguments.parameters.size(); ++i) {
-    if (total_parameters++ != 0) {
-      source_out() << ", ";
-    }
-    source_out() << variables[i];
-  }
-
-  size_t label_count = callable->signature().labels.size();
-  if (label_count != arguments.labels.size()) {
-    std::stringstream s;
-    s << "unexpected number of otherwise labels for " << callable->name()
-      << " (expected " << std::to_string(label_count) << " found "
-      << std::to_string(arguments.labels.size()) << ")";
-    ReportError(s.str());
-  }
-  for (size_t i = 0; i < label_count; ++i) {
-    if (total_parameters++ != 0) {
-      source_out() << ", ";
-    }
-    Label* label = arguments.labels[i];
-    size_t callee_label_parameters =
-        callable->signature().labels[i].types.size();
-    if (label->GetParameterCount() != callee_label_parameters) {
-      std::stringstream s;
-      s << "label " << label->name()
-        << " doesn't have the right number of parameters (found "
-        << std::to_string(label->GetParameterCount()) << " expected "
-        << std::to_string(callee_label_parameters) << ")";
-      ReportError(s.str());
-    }
-    source_out() << label->generated();
-    size_t j = 0;
-    for (auto t : callable->signature().labels[i].types) {
-      source_out() << ", ";
-      Variable* variable = label->GetParameter(j);
-      if (!(variable->type() == t)) {
-        std::stringstream s;
-        s << "mismatch of label parameters (expected " << *t << " got "
-          << *label->GetParameter(j)->type() << " for parameter "
-          << std::to_string(i + 1) << ")";
-        ReportError(s.str());
-      }
-      j++;
-      source_out() << variable->value();
-    }
-    label->MarkUsed();
-  }
-
-  if (global_context_.verbose()) {
-    std::cout << "finished generating code for call to " << callable_name
-              << "\n";
-  }
-  if (!result_type->IsVoidOrNever() && !is_tailcall &&
-      !result_type->IsConstexpr()) {
-    source_out() << ")";
-  }
-  source_out() << ");\n";
-  return VisitResult(result_type, result_variable_name);
-}
-
-void ImplementationVisitor::Visit(StandardDeclaration* decl) {
-  Signature signature = MakeSignature(decl->callable->signature.get());
-  Visit(decl->callable, signature, decl->body);
-}
-
-void ImplementationVisitor::Visit(SpecializationDeclaration* decl) {
-  Signature signature_with_types = MakeSignature(decl->signature.get());
-  Declarations::NodeScopeActivator specialization_activator(declarations(),
-                                                            decl);
-  GenericList* generic_list = declarations()->LookupGeneric(decl->name);
-  for (Generic* generic : generic_list->list()) {
-    CallableNode* callable = generic->declaration()->callable;
-    Signature generic_signature_with_types =
-        MakeSignature(callable->signature.get());
-    if (signature_with_types.HasSameTypesAs(generic_signature_with_types)) {
-      TypeVector specialization_types = GetTypeVector(decl->generic_parameters);
-      SpecializeGeneric({{generic, specialization_types},
-                         callable,
-                         decl->signature.get(),
-                         decl->body,
-                         decl->pos});
-      return;
-    }
-  }
-  // Because the DeclarationVisitor already performed the same lookup
-  // as above to find aspecialization match and already threw if it didn't
-  // find one, failure to find a match here should never happen.
-  // TODO(danno): Remember the specialization found in the declaration visitor
-  //              so that the lookup doesn't have to be repeated here.
   UNREACHABLE();
 }
 
-VisitResult ImplementationVisitor::Visit(CallExpression* expr,
-                                         bool is_tailcall) {
-  Arguments arguments;
-  std::string name = expr->callee.name;
-    TypeVector specialization_types =
-        GetTypeVector(expr->callee.generic_arguments);
-    bool has_template_arguments = !specialization_types.empty();
-    for (Expression* arg : expr->arguments)
-      arguments.parameters.push_back(Visit(arg));
-    arguments.labels = LabelsFromIdentifiers(expr->labels);
-    VisitResult result;
-    if (!has_template_arguments &&
-        declarations()->Lookup(expr->callee.name)->IsValue()) {
-      result = GeneratePointerCall(&expr->callee, arguments, is_tailcall);
-  } else {
-    result = GenerateCall(name, arguments, specialization_types, is_tailcall);
-  }
-  if (!result.type()->IsVoidOrNever()) {
-    GenerateIndent();
-    source_out() << "USE(" << RValueFlattenStructs(result) << ");\n";
-  }
-  if (is_tailcall) {
-    result = {TypeOracle::GetNeverType(), ""};
-  }
-  return result;
-}
-
-bool ImplementationVisitor::GenerateLabeledStatementBlocks(
-    const std::vector<Statement*>& blocks,
-    const std::vector<Label*>& statement_labels, Label* merge_label) {
-  bool live = false;
-  auto label_iterator = statement_labels.begin();
-  for (Statement* block : blocks) {
-    GenerateIndent();
-    source_out() << "if (" << (*label_iterator)->generated()
-                 << "->is_used())\n";
-    ScopedIndent indent(this);
-
-    GenerateLabelBind(*label_iterator++);
-    if (!Visit(block)->IsNever()) {
-      GenerateLabelGoto(merge_label);
-      live = true;
+LocationReference ImplementationVisitor::GetLocationReference(
+    FieldAccessExpression* expr) {
+  base::Optional<AbstractValue> object;
+  if (LocationExpression* location =
+          LocationExpression::DynamicCast(expr->object)) {
+    LocationReference reference = GetLocationReference(location);
+    if (reference.IsVariableAccess() &&
+        reference.variable().type()->IsStructType()) {
+      return LocationReference::VariableAccess(
+          StructFieldAccess(reference.variable(), expr->field),
+          reference.IsConst());
+    } else {
+      object = GenerateFetchFromLocation(reference, false);
     }
-  }
-  return live;
-}
-
-void ImplementationVisitor::GenerateBranch(const VisitResult& condition,
-                                           Label* true_label,
-                                           Label* false_label) {
-  GenerateIndent();
-  source_out() << "Branch(" << RValueFlattenStructs(condition) << ", "
-               << true_label->generated() << ", " << false_label->generated()
-               << ");\n";
-}
-
-bool ImplementationVisitor::GenerateExpressionBranch(
-    Expression* expression, const std::vector<Label*>& statement_labels,
-    const std::vector<Statement*>& statement_blocks, Label* merge_label) {
-  // Activate a new scope to define True/False catch labels
-  Declarations::NodeScopeActivator scope(declarations(), expression);
-
-  VisitResult expression_result = Visit(expression);
-  if (expression_result.type() == TypeOracle::GetBoolType()) {
-    GenerateBranch(expression_result, statement_labels[0], statement_labels[1]);
   } else {
-    if (expression_result.type() != TypeOracle::GetNeverType()) {
-      std::stringstream s;
-      s << "unexpected return type " << *expression_result.type()
-        << " for branch expression";
-      ReportError(s.str());
+    object = Visit(expr->object);
+  }
+  return LocationReference::FieldAccess(*object, expr->field);
+}
+
+AbstractValue ImplementationVisitor::GenerateFetchFromLocation(
+    const LocationReference& reference, bool preserve_reference) {
+  if (reference.IsVariableAccess()) {
+    return CopyToTopOfStack(reference.variable());
+  }
+  if (reference.IsTemporary()) {
+    if (!preserve_reference) return reference.temporary();
+    return CopyToTopOfStack(reference.temporary());
+  }
+  if (reference.IsFieldAccess()) {
+    AbstractValue base = reference.base();
+    if (preserve_reference) {
+      base = CopyToTopOfStack(base);
     }
+    return GenerateCall(reference.eval_function(), {}, {base});
+  }
+  DCHECK(reference.IsArrayAccess());
+  AbstractValue base = reference.base();
+  AbstractValue offset = reference.offset();
+  if (preserve_reference) {
+    base = CopyToTopOfStack(base);
+    offset = CopyToTopOfStack(offset);
+  }
+  return GenerateCall(reference.eval_function(), {}, {base, offset});
+}
+
+AbstractValue ImplementationVisitor::GenerateAssignToLocation(
+    const LocationReference& reference, AbstractValue assignment_value) {
+  if (reference.IsVariableAccess()) {
+    if (reference.IsConst == ConstOrMutable::kConst) {
+      ReportError("assigning to const variable");
+    }
+    assignment_value =
+        ChangeType(assignment_value, reference.variable().type());
+    MoveFromTopOfStack(reference.variable(),
+                       CopyToTopOfStack(assignment_value));
+    return assignment_value;
+  }
+  if (reference.IsFieldAccess()) {
+    return GenerateCall(reference.assign_function(), {},
+                        {reference.base(), assignment_value});
+  }
+  if (reference.IsArrayAccess()) {
+    return GenerateCall(
+        reference.assign_function(), {},
+        {reference.base(), reference.offset(), assignment_value});
+  }
+  DCHECK(reference.IsTemporary());
+  ReportError("cannot assign to expression");
+}
+
+AbstractValue ImplementationVisitor::GenerateCall(
+    const RelativeId& callable_name,
+    const std::vector<const Type*>& generic_arguments,
+    std::vector<AbstractValue> arguments,
+    const std::vector<LocalLabel*>& labels) {
+  std::vector<const Type*> argument_types;
+  for (const AbstractValue& arg : arguments) {
+    argument_types.push_back(arg.type());
+  }
+  std::vector<TypedLabel> label_types;
+  for (LocalLabel* label : labels) {
+    label_types.push_back(TypedLabel{label->name, label->parameters});
+  }
+  CallableDeclaration* callable = Declarations::SelectCallable(
+      callable_name, generic_arguments, argument_types, label_types);
+
+  BottomOffset return_offset = TopOfStackRange(arguments);
+  {
+    BottomOffset argument_start = CurrentStack().AboveTop();
+    for (size_t i = 0; i < arguments.size(); ++i) {
+      arguments[i] = ChangeType(CopyToTopOfStack(arguments[i]),
+                                callable->signature.parameters.TypeAt(i));
+    }
+
+    // Drop slots such that the arguments start at return_offset.
+    MoveValues(&arguments, return_offset);
   }
 
-  return GenerateLabeledStatementBlocks(statement_blocks, statement_labels,
-                                        merge_label);
-}
-
-VisitResult ImplementationVisitor::GenerateImplicitConvert(
-    const Type* destination_type, VisitResult source) {
-  if (destination_type == source.type()) {
-    return source;
+  if (auto* macro = TorqueMacroDeclaration::DynamicCast(callable)) {
+    InlineMacro(macro, arguments, labels, return_offset);
+  } else if (auto* macro = ExternalMacroDeclaration::DynamicCast(callable)) {
+    std::vector<base::Optional<std::string>> constexpr_arguments;
+    for (const AbstractValue& value : arguments) {
+      if (value.IsConstexpr()) {
+        constexpr_arguments.push_back(value.constexpr_value());
+      } else {
+        constexpr_arguments.insert(constexpr_arguments.end(), value.SlotCount(),
+                                   base::nullopt);
+      }
+    }
+    if (!labels.empty() ||
+        macro->signature.return_type == TypeOracle::GetNeverType()) {
+      base::Optional<Block*> return_continuation;
+      if (macro->signature.return_type != TypeOracle::GetNeverType()) {
+        return_continuation = NewBlock();
+      }
+      std::vector<Block*> label_blocks;
+      std::vector<std::vector<const Type*>> label_parameters;
+      for (LocalLabel* label : labels) {
+        label_blocks.push_back(label->block);
+        label_parameters.push_back(LowerParameterTypes(label->parameters));
+      }
+      Emit(CallCsaMacroAndBranchInstruction{macro, constexpr_arguments,
+                                            return_continuation, label_blocks,
+                                            label_parameters});
+      if (return_continuation) Bind(*return_continuation);
+    } else {
+      Emit(CallCsaMacroInstruction{macro, constexpr_arguments});
+    }
+  } else if (auto* builtin = BuiltinDeclaration::DynamicCast(callable)) {
+    DCHECK(labels.empty());
+    Emit(CallBuiltinInstruction{
+        builtin, static_cast<size_t>(CurrentStack().AboveTop().offset -
+                                     return_offset.offset)});
+  } else if (auto* runtime_function =
+                 ExternalRuntimeDeclaration::DynamicCast(callable)) {
+    DCHECK(labels.empty());
+    Emit(CallRuntimeInstruction{
+        runtime_function,
+        CurrentStack().AboveTop().offset - return_offset.offset});
   }
+  return AbstractValue::OnStack(return_offset, CurrentStack().AboveTop(),
+                                callable->signature.return_type);
+}
 
-  if (TypeOracle::IsImplicitlyConvertableFrom(destination_type,
-                                              source.type())) {
-    std::string name =
-        GetGeneratedCallableName(kFromConstexprMacroName, {destination_type});
-    return GenerateCall(name, {{source}, {}}, {}, false);
-  } else if (IsAssignableFrom(destination_type, source.type())) {
-    source.SetType(destination_type);
-    return source;
-  } else {
-    std::stringstream s;
-    s << "cannot use expression of type " << *source.type()
-      << " as a value of type " << *destination_type;
-    ReportError(s.str());
+void ImplementationVisitor::GenerateVariableDeclaration(
+    const std::string& name, ConstOrMutable is_const,
+    AbstractValue initial_value, VariadicLocalNameScope* scope) {
+  scope->AddBinding(name, LocalVariable{initial_value, is_const});
+}
+
+AbstractValue ImplementationVisitor::Visit(CallExpression* expr) {
+  RelativeId name{expr->callee->name};
+  std::vector<AbstractValue> arguments;
+  for (Expression* arg : expr->arguments) {
+    arguments.push_back(Visit(arg));
   }
-}
-
-std::string ImplementationVisitor::NewTempVariable() {
-  std::string name("t");
-  name += std::to_string(next_temp_++);
-  return name;
-}
-
-std::string ImplementationVisitor::GenerateNewTempVariable(const Type* type) {
-  std::string temp = NewTempVariable();
-  GenerateIndent();
-  source_out() << type->GetGeneratedTypeName() << " " << temp << " = ";
-  return temp;
-}
-
-void ImplementationVisitor::GenerateLabelDefinition(Label* label,
-                                                    AstNode* node) {
-  std::string label_string = label->generated();
-  std::string label_string_impl = label_string + "_impl";
-  GenerateIndent();
-  source_out() << "Label " + label_string_impl + "(this";
-  if (node != nullptr) {
-    source_out() << ", ";
-    GenerateChangedVarsFromControlSplit(node);
+  std::vector<LocalLabel*> labels;
+  for (const std::string& label_name : expr->labels) {
+    labels.push_back(LookupLocalLabel(label_name));
   }
-  source_out() << ");\n";
-  GenerateIndent();
-  source_out() << "Label* " + label_string + " = &" << label_string_impl
-               << ";\n";
-  GenerateIndent();
-  source_out() << "USE(" << label_string << ");\n";
-}
-
-void ImplementationVisitor::GenerateLabelBind(Label* label) {
-  GenerateIndent();
-  source_out() << "BIND(" << label->generated() << ");\n";
-}
-
-void ImplementationVisitor::GenerateLabelGoto(Label* label) {
-  GenerateIndent();
-  source_out() << "Goto(" << label->generated() << ");\n";
-}
-
-std::vector<Label*> ImplementationVisitor::LabelsFromIdentifiers(
-    const std::vector<std::string>& names) {
-  std::vector<Label*> result;
-  for (auto name : names) {
-    result.push_back(declarations()->LookupLabel(name));
-  }
-  return result;
+  return GenerateCall(name, expr->callee->generic_arguments,
+                      std::move(arguments), labels);
 }
 
 }  // namespace torque

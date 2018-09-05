@@ -3,391 +3,346 @@
 // found in the LICENSE file.
 
 #include "src/torque/declarations.h"
-#include "src/torque/declarable.h"
+
+#include "src/torque/parameter-difference.h"
 #include "src/torque/type-oracle.h"
 
 namespace v8 {
 namespace internal {
 namespace torque {
 
-Scope* Declarations::GetModuleScope(const Module* module) {
-  auto i = module_scopes_.find(module);
-  if (i != module_scopes_.end()) return i->second;
-  Scope* result = chain_.NewScope();
-  module_scopes_[module] = result;
-  return result;
-}
-
-Scope* Declarations::GetNodeScope(const AstNode* node, bool reset_scope) {
-  std::pair<const AstNode*, TypeVector> key(
-      node, current_generic_specialization_ == nullptr
-                ? TypeVector()
-                : current_generic_specialization_->second);
-  if (!reset_scope) {
-    auto i = scopes_.find(key);
-    if (i != scopes_.end()) return i->second;
-  }
-  Scope* result = chain_.NewScope();
-  scopes_[key] = result;
-  return result;
-}
-
-Scope* Declarations::GetGenericScope(Generic* generic,
-                                     const TypeVector& types) {
-  std::pair<const AstNode*, TypeVector> key(generic->declaration()->callable,
-                                            types);
-  auto i = scopes_.find(key);
-  if (i != scopes_.end()) return i->second;
-  Scope* result = chain_.NewScope();
-  scopes_[key] = result;
-  return result;
-}
-
-bool Declarations::IsDeclaredInCurrentScope(const std::string& name) {
-  return chain_.ShallowLookup(name) != nullptr;
-}
-
-void Declarations::CheckAlreadyDeclared(const std::string& name,
-                                        const char* new_type) {
-  if (IsDeclaredInCurrentScope(name)) {
-    std::stringstream s;
-    s << "cannot redeclare " << name << " (type " << new_type << ")";
-    ReportError(s.str());
-  }
-}
-
-const Type* Declarations::LookupType(const std::string& name) {
-  Declarable* raw = Lookup(name);
-  if (raw->IsTypeAlias()) {
-    return TypeAlias::cast(raw)->type();
-  }
-  std::stringstream s;
-  s << "declaration \"" << name << "\" is not a Type";
-  ReportError(s.str());
-  return nullptr;
-}
-
-const Type* Declarations::LookupGlobalType(const std::string& name) {
-  Declarable* raw = LookupGlobalScope(name);
-  if (!raw->IsTypeAlias()) {
-    std::stringstream s;
-    s << "declaration \"" << name << "\" is not a Type";
-    ReportError(s.str());
-  }
-  return TypeAlias::cast(raw)->type();
-}
-
-const Type* Declarations::GetType(TypeExpression* type_expression) {
-  if (auto* basic = BasicTypeExpression::DynamicCast(type_expression)) {
-    std::string name =
-        (basic->is_constexpr ? CONSTEXPR_TYPE_PREFIX : "") + basic->name;
-    return LookupType(name);
-  } else if (auto* union_type = UnionTypeExpression::cast(type_expression)) {
-    return TypeOracle::GetUnionType(GetType(union_type->a),
-                                    GetType(union_type->b));
-  } else {
-    auto* function_type_exp = FunctionTypeExpression::cast(type_expression);
-    TypeVector argument_types;
-    for (TypeExpression* type_exp : function_type_exp->parameters) {
-      argument_types.push_back(GetType(type_exp));
+bool IsCompatibleSignature(const Signature& sig, const TypeVector& call_args,
+                           const std::vector<TypedLabel>& call_labels) {
+  const TypeVector& sig_params = sig.parameters.types;
+  if (sig_params.size() > call_args.size()) return false;
+  for (size_t i = 0; i < call_args.size(); ++i) {
+    if (i >= sig_params.size()) {
+      if (!(sig.parameters.has_varargs &&
+            IsAssignableFrom(TypeOracle::GetObjectType(), call_args[i]))) {
+        return false;
+      }
+    } else {
+      if (!IsAssignableFrom(sig_params[i], call_args[i])) return false;
     }
-    return TypeOracle::GetFunctionPointerType(
-        argument_types, GetType(function_type_exp->return_type));
   }
+  if (sig.labels.size() != call_labels.size()) return false;
+  for (size_t i = 0; i < call_labels.size(); ++i) {
+    if (sig.labels[i].types != call_labels[i].types) return false;
+  }
+  return true;
 }
 
-Builtin* Declarations::FindSomeInternalBuiltinWithType(
-    const FunctionPointerType* type) {
-  for (auto& declarable : declarables_) {
-    if (Builtin* builtin = Builtin::DynamicCast(declarable.get())) {
-      if (!builtin->IsExternal() && builtin->kind() == Builtin::kStub &&
-          builtin->signature().return_type == type->return_type() &&
-          builtin->signature().parameter_types.types ==
-              type->parameter_types()) {
-        return builtin;
+Signature SpecializedSignature(GenericDeclaration* generic,
+                               const TypeVector& types) {
+  Signature result = generic->declaration->signature;
+  result.ApplySubstitution(
+      TypeSubstitution{generic->generic_parameters, types});
+  return result;
+}
+
+DEFINE_CONTEXTUAL_VARIABLE(Declarations);
+
+namespace {
+
+GenericDeclaration* GenericForSpecialization(
+    const GenericSpecialization& specialization) {
+  std::vector<GenericDeclaration*> matching_candidates;
+  std::vector<GenericDeclaration*> non_matching_candidates;
+  for (Declaration* declaration :
+       Declarations::LookupAbsolute(specialization.name)) {
+    if (GenericDeclaration* candidate =
+            GenericDeclaration::DynamicCast(declaration)) {
+      if (candidate->generic_parameters.size() !=
+              specialization.generic_arguments.size() &&
+          SpecializedSignature(candidate, specialization.generic_arguments)
+              .HasSameTypesAs(specialization.signature)) {
+        matching_candidates.push_back(candidate);
+      } else {
+        non_matching_candidates.push_back(candidate);
       }
     }
   }
-  return nullptr;
-}
-
-Value* Declarations::LookupValue(const std::string& name) {
-  Declarable* d = Lookup(name);
-  if (!d->IsValue()) {
-    std::stringstream s;
-    s << "declaration \"" << name << "\" is not a Value";
-    ReportError(s.str());
+  if (matching_candidates.size() == 1) return matching_candidates.front();
+  std::stringstream error;
+  std::vector<GenericDeclaration*>* printed_candidates;
+  if (matching_candidates.size() == 0) {
+    error << "no matching generic found to specialize";
+    printed_candidates = &non_matching_candidates;
+    if (non_matching_candidates.empty()) {
+      error << ": there is no generic of name " << specialization.name;
+    } else {
+      error << ", candidates:";
+    }
+  } else {
+    error << "ambiguous specialization matching several generics:";
+    printed_candidates = &matching_candidates;
   }
-  return Value::cast(d);
-}
-
-Label* Declarations::LookupLabel(const std::string& name) {
-  Declarable* d = Lookup(name);
-  if (!d->IsLabel()) {
-    std::stringstream s;
-    s << "declaration \"" << name << "\" is not a Label";
-    ReportError(s.str());
+  for (GenericDeclaration* declaration : *printed_candidates) {
+    error << "\n    " << *declaration << " at " << declaration->pos;
   }
-  return Label::cast(d);
+  ReportError(error.str());
 }
 
-Macro* Declarations::TryLookupMacro(const std::string& name,
-                                    const TypeVector& types) {
-  Declarable* declarable = TryLookup(name);
-  if (declarable != nullptr) {
-    if (declarable->IsMacroList()) {
-      for (auto& m : MacroList::cast(declarable)->list()) {
-        if (m->signature().parameter_types.types == types &&
-            !m->signature().parameter_types.var_args) {
-          return m;
+}  // namespace
+
+// static
+void Declarations::InstallExplicitSpecializations() {
+  Declarations& self = Get();
+  for (GenericSpecialization& specialization :
+       self.pending_explicit_specializations_) {
+    CurrentSourcePosition::Scope current_source_position{specialization.pos};
+    GenericDeclaration* generic = GenericForSpecialization(specialization);
+    if (self.generic_specializations_.count(
+            {generic, specialization.generic_arguments}) > 0) {
+      ReportError(
+          "duplicate generic specialization, previous specialization at ",
+          self.generic_specializations_[{generic,
+                                         specialization.generic_arguments}]
+              ->pos);
+    }
+    CallableDeclaration* specialized_declaration;
+    if (auto* decl =
+            TorqueMacroDeclaration::DynamicCast(generic->declaration)) {
+      TorqueMacroDeclaration* copy =
+          AddNode(base::make_unique<TorqueMacroDeclaration>(*decl));
+      copy->body = specialization.body;
+      specialized_declaration = copy;
+    } else if (auto* decl = TorqueBuiltinDeclaration::DynamicCast(
+                   generic->declaration)) {
+      TorqueBuiltinDeclaration* copy =
+          AddNode(base::make_unique<TorqueBuiltinDeclaration>(*decl));
+      copy->body = specialization.body;
+      EnqueueBuiltinForCodegen(copy);
+      specialized_declaration = copy;
+    } else {
+      UNREACHABLE();
+    }
+    specialized_declaration->signature =
+        SpecializedSignature(generic, specialization.generic_arguments);
+    self.generic_specializations_[{generic, specialization.generic_arguments}] =
+        specialized_declaration;
+  }
+}
+
+// static
+void Declarations::AddDeclaration(Declaration* declaration) {
+  Declarations& self = Get();
+  self.declarations_.insert({declaration->name, declaration});
+  if (TorqueBuiltinDeclaration* builtin =
+          TorqueBuiltinDeclaration::DynamicCast(declaration)) {
+    EnqueueBuiltinForCodegen(builtin);
+  }
+}
+
+// static
+void Declarations::QueueExplicitSpecialization(
+    GenericSpecialization specialization) {
+  Declarations& self = Get();
+  self.pending_explicit_specializations_.push_back(std::move(specialization));
+}
+
+// static
+CallableDeclaration* Declarations::GetGenericSpecialization(
+    GenericDeclaration* generic,
+    const std::vector<const Type*>& generic_arguments) {
+  Declarations& self = Get();
+  CallableDeclaration* specialized_declaration;
+  if (self.generic_specializations_.count({generic, generic_arguments}) == 0) {
+    if (auto* decl =
+            TorqueMacroDeclaration::DynamicCast(generic->declaration)) {
+      specialized_declaration = decl->ApplySubstitution(
+          TypeSubstitution{generic->generic_parameters, generic_arguments});
+    } else if (auto* decl = TorqueBuiltinDeclaration::DynamicCast(
+                   generic->declaration)) {
+      TorqueBuiltinDeclaration* specialized_builtin = decl->ApplySubstitution(
+          TypeSubstitution{generic->generic_parameters, generic_arguments});
+      EnqueueBuiltinForCodegen(specialized_builtin);
+      specialized_declaration = specialized_builtin;
+    } else {
+      UNREACHABLE();
+    }
+    self.generic_specializations_[{generic, generic_arguments}] =
+        specialized_declaration;
+  } else {
+    specialized_declaration =
+        self.generic_specializations_[{generic, generic_arguments}];
+  }
+  return specialized_declaration;
+}
+
+// static
+std::vector<Declaration*> Declarations::LookupAbsolute(const QualifiedId& id) {
+  Declarations& self = Get();
+  DCHECK(self.pending_explicit_specializations_.empty());
+  std::vector<Declaration*> result;
+  auto pair = self.declarations_.equal_range(id);
+  for (auto it = pair.first; it != pair.second; ++it) {
+    result.push_back(it->second);
+  }
+  return result;
+}
+
+// static
+std::vector<Declaration*> Declarations::LookupRelative(
+    const QualifiedId& current_module, const RelativeId& relative_path) {
+  Declarations& self = Get();
+  DCHECK(self.pending_explicit_specializations_.empty());
+  std::vector<Declaration*> result;
+  for (QualifiedId path = current_module;; path.DropLast()) {
+    QualifiedId id = path.Extend(relative_path);
+    auto pair = self.declarations_.equal_range(id);
+    for (auto it = pair.first; it != pair.second; ++it) {
+      result.push_back(it->second);
+    }
+    if (current_module.path().empty()) break;
+  }
+  return result;
+}
+
+// static
+CallableDeclaration* Declarations::SelectCallable(
+    const std::string& printable_name, const std::vector<Declaration*> options,
+    const std::vector<const Type*>& generic_arguments,
+    const std::vector<const Type*>& arguments,
+    const std::vector<TypedLabel>& labels) {
+  std::vector<Declaration*> candidates;
+  std::vector<std::vector<const Type*>> candidate_parameters;
+  for (Declaration* d : options) {
+    if (generic_arguments.size() == 0) {
+      if (CallableDeclaration* callable = CallableDeclaration::DynamicCast(d)) {
+        if (IsCompatibleSignature(callable->signature, arguments, labels)) {
+          candidates.push_back(d);
+          candidate_parameters.push_back(callable->signature.parameters.types);
         }
       }
+    } else if (GenericDeclaration* generic =
+                   GenericDeclaration::DynamicCast(d)) {
+      Signature specialized_signature =
+          SpecializedSignature(generic, generic_arguments);
+      if (IsCompatibleSignature(specialized_signature, arguments, labels)) {
+        candidates.push_back(generic);
+        candidate_parameters.push_back(specialized_signature.parameters.types);
+      }
     }
   }
-  return nullptr;
-}
 
-Macro* Declarations::LookupMacro(const std::string& name,
-                                 const TypeVector& types) {
-  Macro* result = TryLookupMacro(name, types);
-  if (result != nullptr) return result;
-  std::stringstream stream;
-  stream << "macro " << name << " with parameter types " << types
-         << " is not defined";
-  ReportError(stream.str());
-  return nullptr;
-}
-
-Builtin* Declarations::LookupBuiltin(const std::string& name) {
-  Declarable* declarable = Lookup(name);
-  if (declarable != nullptr) {
-    if (declarable->IsBuiltin()) {
-      return Builtin::cast(declarable);
-    }
-    ReportError(name + " is not a builtin");
-  }
-  ReportError(std::string("builtin ") + name + " is not defined");
-  return nullptr;
-}
-
-GenericList* Declarations::LookupGeneric(const std::string& name) {
-  Declarable* declarable_list = Lookup(name);
-  if (declarable_list != nullptr) {
-    if (declarable_list->IsGenericList()) {
-      return GenericList::cast(declarable_list);
-    }
-    ReportError(name + " is not a generic");
-  }
-  ReportError(std::string("generic ") + name + " is not defined");
-  return nullptr;
-}
-
-ModuleConstant* Declarations::LookupModuleConstant(const std::string& name) {
-  Declarable* declarable = Lookup(name);
-  if (declarable != nullptr) {
-    if (declarable->IsModuleConstant()) {
-      return ModuleConstant::cast(declarable);
-    }
-    ReportError(name + " is not a constant");
-  }
-  ReportError(std::string("constant \"") + name + "\" is not defined");
-  return nullptr;
-}
-
-const AbstractType* Declarations::DeclareAbstractType(
-    const std::string& name, const std::string& generated,
-    base::Optional<const AbstractType*> non_constexpr_version,
-    const base::Optional<std::string>& parent) {
-  CheckAlreadyDeclared(name, "type");
-  const Type* parent_type = nullptr;
-  if (parent) {
-    Declarable* maybe_parent_type = Lookup(*parent);
-    if (maybe_parent_type == nullptr) {
-      std::stringstream s;
-      s << "cannot find parent type \"" << *parent << "\"";
-      ReportError(s.str());
-    }
-    if (!maybe_parent_type->IsTypeAlias()) {
-      std::stringstream s;
-      s << "parent \"" << *parent << "\" of type \"" << name << "\""
-        << " is not a type";
-      ReportError(s.str());
-    }
-    parent_type = TypeAlias::cast(maybe_parent_type)->type();
-  }
-  const AbstractType* type = TypeOracle::GetAbstractType(
-      parent_type, name, generated, non_constexpr_version);
-  DeclareType(name, type);
-  return type;
-}
-
-void Declarations::DeclareType(const std::string& name, const Type* type) {
-  CheckAlreadyDeclared(name, "type");
-  TypeAlias* result = new TypeAlias(type);
-  Declare(name, std::unique_ptr<TypeAlias>(result));
-}
-
-void Declarations::DeclareStruct(Module* module, const std::string& name,
-                                 const std::vector<NameAndType>& fields) {
-  const StructType* new_type = TypeOracle::GetStructType(module, name, fields);
-  DeclareType(name, new_type);
-}
-
-Label* Declarations::DeclareLabel(const std::string& name) {
-  CheckAlreadyDeclared(name, "label");
-  Label* result = new Label(name);
-  Declare(name, std::unique_ptr<Declarable>(result));
-  return result;
-}
-
-MacroList* Declarations::GetMacroListForName(const std::string& name,
-                                             const Signature& signature) {
-  auto previous = chain_.Lookup(name);
-  MacroList* macro_list = nullptr;
-  if (previous == nullptr) {
-    macro_list = new MacroList();
-    Declare(name, std::unique_ptr<Declarable>(macro_list));
-  } else if (!previous->IsMacroList()) {
+  if (candidates.empty()) {
     std::stringstream s;
-    s << "cannot redeclare non-macro " << name << " as a macro";
+    s << "no matching overload for call " << name;
+    if (!generic_arguments.empty()) s << "<" << generic_arguments << ">";
+    s << "(" << arguments << ")";
+    if (!labels.empty()) {
+      s << " labels ";
+      for (auto label : labels) {
+        s << label;
+      }
+      s << "\n    candidates:";
+      for (Declaration* d : options) {
+        s << "\n    " << *d << " at " << d->pos;
+      }
+    }
     ReportError(s.str());
-  } else {
-    macro_list = MacroList::cast(previous);
   }
-  for (auto& macro : macro_list->list()) {
-    if (signature.parameter_types.types ==
-            macro->signature().parameter_types.types &&
-        signature.parameter_types.var_args ==
-            macro->signature().parameter_types.var_args) {
-      std::stringstream s;
-      s << "cannot redeclare " << name
-        << " as a macro with identical parameter list "
-        << signature.parameter_types;
-      ReportError(s.str());
+
+  auto is_better_parameters = [&](const std::vector<const Type*>& a,
+                                  const std::vector<const Type*>& b) {
+    return ParameterDifference(a, arguments)
+        .StrictlyBetterThan(ParameterDifference(b, arguments));
+  };
+
+  const std::vector<const Type*>& best_parameters =
+      *std::min_element(candidate_parameters.begin(),
+                        candidate_parameters.end(), is_better_parameters);
+  std::vector<size_t> optimal_indices;
+  for (size_t i = 0; i < candidate_parameters.size(); ++i) {
+    if (!is_better_parameters(best_parameters, candidate_parameters[i])) {
+      optimal_indices.push_back(i);
     }
   }
-  return macro_list;
-}
-
-Macro* Declarations::DeclareMacro(const std::string& name,
-                                  const Signature& signature,
-                                  base::Optional<std::string> op) {
-  Macro* macro = RegisterDeclarable(
-      std::unique_ptr<Macro>(new Macro(name, signature, GetCurrentGeneric())));
-  GetMacroListForName(name, signature)->AddMacro(macro);
-  if (op) GetMacroListForName(*op, signature)->AddMacro(macro);
-  return macro;
-}
-
-Builtin* Declarations::DeclareBuiltin(const std::string& name,
-                                      Builtin::Kind kind, bool external,
-                                      const Signature& signature) {
-  CheckAlreadyDeclared(name, "builtin");
-  Builtin* result =
-      new Builtin(name, kind, external, signature, GetCurrentGeneric());
-  Declare(name, std::unique_ptr<Declarable>(result));
-  return result;
-}
-
-RuntimeFunction* Declarations::DeclareRuntimeFunction(
-    const std::string& name, const Signature& signature) {
-  CheckAlreadyDeclared(name, "runtime function");
-  RuntimeFunction* result =
-      new RuntimeFunction(name, signature, GetCurrentGeneric());
-  Declare(name, std::unique_ptr<Declarable>(result));
-  return result;
-}
-
-Variable* Declarations::DeclareVariable(const std::string& var,
-                                        const Type* type, bool is_const) {
-  std::string name(var + "_" +
-                   std::to_string(GetNextUniqueDeclarationNumber()));
-  std::replace(name.begin(), name.end(), '.', '_');
-  CheckAlreadyDeclared(var, "variable");
-  Variable* result = new Variable(var, name, type, is_const);
-  Declare(var, std::unique_ptr<Declarable>(result));
-  return result;
-}
-
-Parameter* Declarations::DeclareParameter(const std::string& name,
-                                          const std::string& var_name,
-                                          const Type* type) {
-  CheckAlreadyDeclared(name, "parameter");
-  Parameter* result = new Parameter(name, type, var_name);
-  Declare(name, std::unique_ptr<Declarable>(result));
-  return result;
-}
-
-Label* Declarations::DeclarePrivateLabel(const std::string& raw_name) {
-  std::string name =
-      raw_name + "_" + std::to_string(GetNextUniqueDeclarationNumber());
-  CheckAlreadyDeclared(name, "label");
-  Label* result = new Label(name);
-  Declare(name, std::unique_ptr<Declarable>(result));
-  return result;
-}
-
-void Declarations::DeclareExternConstant(const std::string& name,
-                                         const Type* type,
-                                         const std::string& value) {
-  CheckAlreadyDeclared(name, "constant, parameter or arguments");
-  ExternConstant* result = new ExternConstant(name, type, value);
-  Declare(name, std::unique_ptr<Declarable>(result));
-}
-
-ModuleConstant* Declarations::DeclareModuleConstant(const std::string& name,
-                                                    const Type* type) {
-  CheckAlreadyDeclared(name, "module constant");
-  ModuleConstant* result = new ModuleConstant(name, type);
-  Declare(name, std::unique_ptr<Declarable>(result));
-  return result;
-}
-
-Generic* Declarations::DeclareGeneric(const std::string& name, Module* module,
-                                      GenericDeclaration* generic) {
-  auto previous = chain_.Lookup(name);
-  GenericList* generic_list = nullptr;
-  if (previous == nullptr) {
-    generic_list = new GenericList();
-    Declare(name, std::unique_ptr<Declarable>(generic_list));
-  } else if (!previous->IsGenericList()) {
+  if (optimal_indices.size() > 1) {
     std::stringstream s;
-    s << "cannot redeclare non-generic " << name << " as a generic";
+    s << "ambiguous overload for argument types (";
+    PrintCommaSeparatedList(s, arguments);
+    s << "), candidates:";
+    for (Declaration* d : options) {
+      s << "\n    " << *d << " at " << d->pos;
+    }
     ReportError(s.str());
-  } else {
-    generic_list = GenericList::cast(previous);
   }
-  Generic* result = RegisterDeclarable(
-      std::unique_ptr<Generic>(new Generic(name, module, generic)));
-  generic_list->AddGeneric(result);
-  generic_declaration_scopes_[result] = GetScopeChainSnapshot();
+  DCHECK_EQ(1, optimal_indices.size());
+  Declaration* selected_declaration = candidates[optimal_indices[0]];
+  if (GenericDeclaration* generic =
+          GenericDeclaration::DynamicCast(selected_declaration)) {
+    return GetGenericSpecialization(generic, generic_arguments);
+  }
+  return CallableDeclaration::cast(selected_declaration);
+}
+
+// static
+Declaration* Declarations::GetUnique(
+    const RelativeId& name, std::vector<const Type*>& generic_arguments) {
+  std::vector<Declaration*> options = LookupRelative(name);
+  if (options.empty()) {
+    ReportError("unknown identifier ", name);
+  }
+  if (generic_arguments.empty()) {
+    if (options.size() != 1) {
+      std::stringstream s;
+      s << name << " is ambigous, it might refer to the following:";
+      for (Declaration* d : options) {
+        s << "\n    " << *d << " at " << d->pos;
+      }
+      ReportError(s.str());
+    }
+    Declaration* result = options[0];
+    if (GenericDeclaration::DynamicCast(result) != nullptr) {
+      ReportError("missing generic parameters when referring to ", *result,
+                  " declared at ", result->pos);
+    }
+    return result;
+  }
+  std::vector<GenericDeclaration*> generics;
+  for (Declaration* option : options) {
+    if (auto* generic = GenericDeclaration::DynamicCast(option)) {
+      generics.push_back(generic);
+    }
+  }
+  if (generics.empty())
+    ReportError("there is no generic declaration called ", name);
+  if (generics.size() > 1) {
+    std::stringstream s;
+    s << name << " is ambigous, it might refer to the following:";
+    for (Declaration* d : generics) {
+      s << "\n    " << *d << " at " << d->pos;
+    }
+    ReportError(s.str());
+  }
+  GenericDeclaration* result = generics[0];
+  if (result->generic_parameters.size() != generic_arguments.size()) {
+    ReportError("expected ", result->generic_parameters.size(),
+                "generic arguments, but found ", generic_arguments.size(),
+                ", declaration at ", result->pos);
+  }
+  return GetGenericSpecialization(result, generic_arguments);
+}
+
+// static
+base::Optional<TorqueBuiltinDeclaration*>
+Declarations::NextBuiltinForCodegen() {
+  Declarations& self = Get();
+  if (self.builtin_declarations_for_codegen_.empty()) return base::nullopt;
+  TorqueBuiltinDeclaration* result =
+      self.builtin_declarations_for_codegen_.front();
+  self.builtin_declarations_for_codegen_.pop();
   return result;
 }
 
-TypeVector Declarations::GetCurrentSpecializationTypeNamesVector() {
-  TypeVector result;
-  if (current_generic_specialization_ != nullptr) {
-    result = current_generic_specialization_->second;
-  }
-  return result;
+void Declarations::EnqueueBuiltinForCodegen(TorqueBuiltinDeclaration* builtin) {
+  Declarations& self = Get();
+  self.builtin_declarations_for_codegen_.push(builtin);
 }
 
-base::Optional<Generic*> Declarations::GetCurrentGeneric() {
-  if (current_generic_specialization_ != nullptr) {
-    return current_generic_specialization_->first;
-  }
-  return base::nullopt;
-}
-
-std::string GetGeneratedCallableName(const std::string& name,
-                                     const TypeVector& specialized_types) {
-  std::string result = name;
-  for (auto type : specialized_types) {
-    std::string type_string = type->MangledName();
-    result += std::to_string(type_string.size()) + type_string;
-  }
-  return result;
-}
+DEFINE_CONTEXTUAL_VARIABLE(CurrentModuleName);
 
 }  // namespace torque
 }  // namespace internal

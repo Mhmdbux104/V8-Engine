@@ -5,11 +5,9 @@
 #include <fstream>
 #include <iostream>
 
-#include "src/torque/declarable.h"
 #include "src/torque/declaration-visitor.h"
 #include "src/torque/global-context.h"
 #include "src/torque/implementation-visitor.h"
-#include "src/torque/scope.h"
 #include "src/torque/torque-parser.h"
 #include "src/torque/type-oracle.h"
 #include "src/torque/types.h"
@@ -25,7 +23,7 @@ int WrappedMain(int argc, const char** argv) {
   SourceFileMap::Scope source_file_map_scope;
   CurrentSourceFile::Scope unknown_sourcefile_scope(
       SourceFileMap::AddSource("<unknown>"));
-  CurrentAst::Scope ast_scope;
+  Declarations::Scope declartions;
   for (int i = 1; i < argc; ++i) {
     // Check for options
     if (!strcmp("-o", argv[i])) {
@@ -49,7 +47,7 @@ int WrappedMain(int argc, const char** argv) {
     ParseTorque(file_content);
   }
 
-  GlobalContext global_context(std::move(CurrentAst::Get()));
+  GlobalContext global_context();
   if (verbose) global_context.SetVerbose();
   TypeOracle::Scope type_oracle(global_context.declarations());
 

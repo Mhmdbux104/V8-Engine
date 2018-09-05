@@ -30,7 +30,7 @@ module array {
   }
 
   javascript builtin ArrayForEachLoopEagerDeoptContinuation(
-      context: Context, receiver: Object, callback: Object, thisArg: Object,
+      context: Context, receiver: JSReceiver, callback: Object, thisArg: Object,
       initialK: Object, length: Object): Object {
     // The unsafe cast is safe because all continuation points in forEach are
     // after the ToObject(O) call that ensures we are dealing with a
@@ -42,7 +42,7 @@ module array {
   }
 
   javascript builtin ArrayForEachLoopLazyDeoptContinuation(
-      context: Context, receiver: Object, callback: Object, thisArg: Object,
+      context: Context, receiver: JSReceiver, callback: Object, thisArg: Object,
       initialK: Object, length: Object, result: Object): Object {
     // The unsafe cast is safe because all continuation points in forEach are
     // after the ToObject(O) call that ensures we are dealing with a
@@ -135,7 +135,7 @@ module array {
 
   // https://tc39.github.io/ecma262/#sec-array.prototype.foreach
   javascript builtin ArrayForEach(
-      context: Context, receiver: Object, ...arguments): Object {
+      context: Context, receiver: JSReceiver, ...arguments): Object {
     try {
       if (IsNullOrUndefined(receiver)) {
         goto NullOrUndefinedError;

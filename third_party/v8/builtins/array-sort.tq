@@ -1742,7 +1742,7 @@ module array {
 
   // https://tc39.github.io/ecma262/#sec-array.prototype.sort
   javascript builtin ArrayPrototypeSort(
-      context: Context, receiver: Object, ...arguments): Object {
+      context: Context, receiver: JSReceiver, ...arguments): Object {
     // 1. If comparefn is not undefined and IsCallable(comparefn) is false,
     //    throw a TypeError exception.
     const comparefnObj: Object = arguments[0];

@@ -6,16 +6,95 @@
 #define V8_TORQUE_AST_H_
 
 #include <iostream>
+#include <map>
 #include <memory>
 #include <string>
 #include <vector>
 
 #include "src/base/optional.h"
 #include "src/torque/source-positions.h"
+#include "src/torque/types.h"
 
 namespace v8 {
 namespace internal {
 namespace torque {
+
+class ComposedId {
+ public:
+  explicit ComposedId(std::vector<std::string> path) : path_(path) {}
+
+  bool operator==(const ComposedId& other) const {
+    return path_ == other.path_;
+  }
+  bool operator!=(const ComposedId& other) const { return !(*this == other); }
+  bool operator<(const ComposedId& other) const {
+    if (path_.size() != other.path_.size()) {
+      return path_.size() < other.path_.size();
+    }
+    for (size_t i = 0; i < path_.size(); ++i) {
+      if (path_[i] != other.path_[i]) {
+        return path_[i] < other.path_[i];
+      }
+    }
+    return false;
+  }
+
+ protected:
+  std::vector<std::string>& path() { return path_; }
+  const std::vector<std::string>& path() const { return path_; }
+
+ private:
+  std::vector<std::string> path_;
+};
+
+class RelativeId : public ComposedId {
+ public:
+  explicit RelativeId(std::vector<std::string> path) : ComposedId(path) {
+    CHECK_LT(0, path.size());
+  }
+  explicit RelativeId(std::string name) : ComposedId({}) {
+    ComposedId::path().push_back(std::move(name));
+  }
+
+  const std::vector<std::string>& path() const { return ComposedId::path(); }
+
+  friend std::ostream& operator<<(std::ostream& out, const RelativeId& id) {
+    out << id.path()[0];
+    for (size_t i = 1; i < id.path().size(); ++i) {
+      out << "::" << id.path()[i];
+    }
+    return out;
+  }
+};
+
+class QualifiedId : public ComposedId {
+ public:
+  using ComposedId::ComposedId;
+
+  const std::vector<std::string>& path() const { return ComposedId::path(); }
+
+  friend std::ostream& operator<<(std::ostream& out, const QualifiedId& id) {
+    for (size_t i = 0; i < id.path().size(); ++i) {
+      out << "::" << id.path()[i];
+    }
+    return out;
+  }
+
+  static QualifiedId Empty() { return QualifiedId{{}}; }
+
+  QualifiedId Extend(const RelativeId& relative) {
+    QualifiedId result = *this;
+    for (const std::string& s : relative.path()) {
+      result.ComposedId::path().push_back(s);
+    }
+    return result;
+  }
+
+  void DropLast() {
+    CHECK(!path().empty());
+    ComposedId::path().pop_back();
+  }
+};
 
 #define AST_EXPRESSION_NODE_KIND_LIST(V) \
   V(CallExpression)                      \
@@ -31,11 +110,6 @@ namespace torque {
   V(AssignmentExpression)                \
   V(IncrementDecrementExpression)        \
   V(AssumeTypeImpossibleExpression)
-
-#define AST_TYPE_EXPRESSION_NODE_KIND_LIST(V) \
-  V(BasicTypeExpression)                      \
-  V(FunctionTypeExpression)                   \
-  V(UnionTypeExpression)
 
 #define AST_STATEMENT_NODE_KIND_LIST(V) \
   V(BlockStatement)                     \
@@ -55,31 +129,19 @@ namespace torque {
   V(TryLabelStatement)
 
 #define AST_DECLARATION_NODE_KIND_LIST(V) \
-  V(TypeDeclaration)                      \
-  V(TypeAliasDeclaration)                 \
-  V(StandardDeclaration)                  \
   V(GenericDeclaration)                   \
-  V(SpecializationDeclaration)            \
   V(ExternConstDeclaration)               \
-  V(StructDeclaration)                    \
-  V(DefaultModuleDeclaration)             \
-  V(ExplicitModuleDeclaration)            \
-  V(ConstDeclaration)
-
-#define AST_CALLABLE_NODE_KIND_LIST(V) \
-  V(TorqueMacroDeclaration)            \
-  V(TorqueBuiltinDeclaration)          \
-  V(ExternalMacroDeclaration)          \
-  V(ExternalBuiltinDeclaration)        \
+  V(ConstDeclaration)                     \
+  V(TorqueMacroDeclaration)               \
+  V(TorqueBuiltinDeclaration)             \
+  V(ExternalMacroDeclaration)             \
+  V(ExternalBuiltinDeclaration)           \
   V(ExternalRuntimeDeclaration)
 
-#define AST_NODE_KIND_LIST(V)           \
-  AST_EXPRESSION_NODE_KIND_LIST(V)      \
-  AST_TYPE_EXPRESSION_NODE_KIND_LIST(V) \
-  AST_STATEMENT_NODE_KIND_LIST(V)       \
-  AST_DECLARATION_NODE_KIND_LIST(V)     \
-  AST_CALLABLE_NODE_KIND_LIST(V)        \
-  V(LabelBlock)
+#define AST_NODE_KIND_LIST(V)      \
+  AST_EXPRESSION_NODE_KIND_LIST(V) \
+  AST_STATEMENT_NODE_KIND_LIST(V)  \
+  AST_DECLARATION_NODE_KIND_LIST(V)
 
 struct AstNode {
  public:
@@ -91,6 +153,9 @@ struct AstNode {
 
   AstNode(Kind kind, SourcePosition pos) : kind(kind), pos(pos) {}
   virtual ~AstNode() {}
+  virtual AstNode* Clone() const = 0;
+  virtual AstNode* ApplySubstitution(
+      const TypeSubstitution& substitution) const = 0;
 
   const Kind kind;
   SourcePosition pos;
@@ -112,18 +177,23 @@ struct AstNodeClassCheck {
     if (!node) return nullptr;                                     \
     if (!AstNodeClassCheck::IsInstanceOf<T>(node)) return nullptr; \
     return static_cast<T*>(node);                                  \
-  }
+  }                                                                \
+  T* Clone() const override;
 
 // Boilerplate for classes with subclasses.
-#define DEFINE_AST_NODE_INNER_BOILERPLATE(T)                       \
-  static T* cast(AstNode* node) {                                  \
-    DCHECK(AstNodeClassCheck::IsInstanceOf<T>(node));              \
-    return static_cast<T*>(node);                                  \
-  }                                                                \
-  static T* DynamicCast(AstNode* node) {                           \
-    if (!node) return nullptr;                                     \
-    if (!AstNodeClassCheck::IsInstanceOf<T>(node)) return nullptr; \
-    return static_cast<T*>(node);                                  \
+#define DEFINE_AST_NODE_INNER_BOILERPLATE(T)                                 \
+  static T* cast(AstNode* node) {                                            \
+    DCHECK(AstNodeClassCheck::IsInstanceOf<T>(node));                        \
+    return static_cast<T*>(node);                                            \
+  }                                                                          \
+  static T* DynamicCast(AstNode* node) {                                     \
+    if (!node) return nullptr;                                               \
+    if (!AstNodeClassCheck::IsInstanceOf<T>(node)) return nullptr;           \
+    return static_cast<T*>(node);                                            \
+  }                                                                          \
+  virtual T* Clone() const = 0;                                              \
+  virtual T* ApplySubstitution(const TypeSubstitution& substitution) const { \
+    UNIMPLEMENTED();                                                         \
   }
 
 struct Expression : AstNode {
@@ -136,114 +206,96 @@ struct LocationExpression : Expression {
   DEFINE_AST_NODE_INNER_BOILERPLATE(LocationExpression)
 };
 
-struct TypeExpression : AstNode {
-  TypeExpression(Kind kind, SourcePosition pos) : AstNode(kind, pos) {}
-  DEFINE_AST_NODE_INNER_BOILERPLATE(TypeExpression)
+struct Declaration : AstNode {
+  Declaration(Kind kind, SourcePosition pos, QualifiedId name)
+      : AstNode(kind, pos), name(std::move(name)) {}
+  DEFINE_AST_NODE_INNER_BOILERPLATE(Declaration)
+
+  virtual std::ostream& Print(std::ostream& out) const { UNIMPLEMENTED(); }
+
+  QualifiedId name;
 };
 
-struct Declaration : AstNode {
-  Declaration(Kind kind, SourcePosition pos) : AstNode(kind, pos) {}
-  DEFINE_AST_NODE_INNER_BOILERPLATE(Declaration)
-};
+std::ostream& operator<<(std::ostream& out, const Declaration& declaration) {
+  return declaration.Print(out);
+}
 
 struct Statement : AstNode {
   Statement(Kind kind, SourcePosition pos) : AstNode(kind, pos) {}
   DEFINE_AST_NODE_INNER_BOILERPLATE(Statement)
 };
 
-class Module;
-
-struct ModuleDeclaration : Declaration {
-  ModuleDeclaration(AstNode::Kind kind, SourcePosition pos,
-                    std::vector<Declaration*> declarations)
-      : Declaration(kind, pos),
-        module(nullptr),
-        declarations(std::move(declarations)) {}
-  virtual bool IsDefault() const = 0;
-  //  virtual std::string GetName() const = 0;
-  void SetModule(Module* m) { module = m; }
-  Module* GetModule() const { return module; }
-  Module* module;
-  std::vector<Declaration*> declarations;
-};
-
-struct DefaultModuleDeclaration : ModuleDeclaration {
-  DEFINE_AST_NODE_LEAF_BOILERPLATE(DefaultModuleDeclaration)
-  DefaultModuleDeclaration(SourcePosition pos,
-                           std::vector<Declaration*> declarations)
-      : ModuleDeclaration(kKind, pos, declarations) {}
-  bool IsDefault() const override { return true; }
-};
-
-struct ExplicitModuleDeclaration : ModuleDeclaration {
-  DEFINE_AST_NODE_LEAF_BOILERPLATE(ExplicitModuleDeclaration)
-  ExplicitModuleDeclaration(SourcePosition pos, std::string name,
-                            std::vector<Declaration*> declarations)
-      : ModuleDeclaration(kKind, pos, declarations), name(std::move(name)) {}
-  bool IsDefault() const override { return false; }
-  std::string name;
-};
-
-class Ast {
- public:
-  Ast() : default_module_{SourcePosition{CurrentSourceFile::Get(), 0, 0}, {}} {}
-
-  std::vector<Declaration*>& declarations() {
-    return default_module_.declarations;
-  }
-  const std::vector<Declaration*>& declarations() const {
-    return default_module_.declarations;
-  }
-  template <class T>
-  T* AddNode(std::unique_ptr<T> node) {
-    T* result = node.get();
-    nodes_.push_back(std::move(node));
-    return result;
-  }
-  DefaultModuleDeclaration* default_module() { return &default_module_; }
-
- private:
-  DefaultModuleDeclaration default_module_;
-  std::vector<std::unique_ptr<AstNode>> nodes_;
+struct GenericSpecialization {
+  SourcePosition pos;
+  QualifiedId name;
+  std::vector<const Type*> generic_arguments;
+  Signature signature;
+  Statement* body;
 };
 
 struct IdentifierExpression : LocationExpression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(IdentifierExpression)
   IdentifierExpression(SourcePosition pos, std::string name,
-                       std::vector<TypeExpression*> args = {})
+                       std::vector<const Type*> args = {})
       : LocationExpression(kKind, pos),
         name(std::move(name)),
         generic_arguments(std::move(args)) {}
   std::string name;
-  std::vector<TypeExpression*> generic_arguments;
+  std::vector<const Type*> generic_arguments;
+
+  IdentifierExpression* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    IdentifierExpression* result = Clone();
+    for (const Type*& t : result->generic_arguments) {
+      t = t->ApplySubstitution(substitution);
+    }
+    return result;
+  }
 };
 
 struct CallExpression : Expression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(CallExpression)
-  CallExpression(SourcePosition pos, std::string callee, bool is_operator,
-                 std::vector<TypeExpression*> generic_arguments,
+  CallExpression(SourcePosition pos, IdentifierExpression* callee,
                  std::vector<Expression*> arguments,
                  std::vector<std::string> labels)
       : Expression(kKind, pos),
-        callee(pos, std::move(callee), std::move(generic_arguments)),
-        is_operator(is_operator),
+        callee(callee),
         arguments(std::move(arguments)),
         labels(labels) {}
-  IdentifierExpression callee;
-  bool is_operator;
+  IdentifierExpression* callee;
   std::vector<Expression*> arguments;
   std::vector<std::string> labels;
+
+  CallExpression* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    CallExpression* result = Clone();
+    result->callee = callee->ApplySubstitution(substitution);
+    for (Expression*& e : result->arguments) {
+      e = e->ApplySubstitution(substitution);
+    }
+    return result;
+  }
 };
 
 struct StructExpression : Expression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(StructExpression)
-  StructExpression(SourcePosition pos, std::string name,
+  StructExpression(SourcePosition pos, const Type* type,
                    std::vector<Expression*> expressions)
       : Expression(kKind, pos),
-        name(name),
+        type(type),
         expressions(std::move(expressions)) {}
-  std::string name;
+  const Type* type;
   std::vector<Expression*> expressions;
+
+  StructExpression* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    StructExpression* result = Clone();
+    result->type = result->type->ApplySubstitution(substitution);
+    for (Expression*& e : result->expressions) {
+      e = e->ApplySubstitution(substitution);
+    }
+    return result;
+  }
 };
 
 struct LogicalOrExpression : Expression {
@@ -252,6 +304,14 @@ struct LogicalOrExpression : Expression {
       : Expression(kKind, pos), left(left), right(right) {}
   Expression* left;
   Expression* right;
+
+  LogicalOrExpression* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    LogicalOrExpression* result = Clone();
+    result->left = left->ApplySubstitution(substitution);
+    result->right = right->ApplySubstitution(substitution);
+    return result;
+  }
 };
 
 struct LogicalAndExpression : Expression {
@@ -260,6 +320,14 @@ struct LogicalAndExpression : Expression {
       : Expression(kKind, pos), left(left), right(right) {}
   Expression* left;
   Expression* right;
+
+  LogicalAndExpression* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    LogicalAndExpression* result = Clone();
+    result->left = left->ApplySubstitution(substitution);
+    result->right = right->ApplySubstitution(substitution);
+    return result;
+  }
 };
 
 struct ConditionalExpression : Expression {
@@ -273,6 +341,15 @@ struct ConditionalExpression : Expression {
   Expression* condition;
   Expression* if_true;
   Expression* if_false;
+
+  ConditionalExpression* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    ConditionalExpression* result = Clone();
+    result->condition = condition->ApplySubstitution(substitution);
+    result->if_true = if_true->ApplySubstitution(substitution);
+    result->if_false = if_false->ApplySubstitution(substitution);
+    return result;
+  }
 };
 
 struct StringLiteralExpression : Expression {
@@ -280,6 +357,11 @@ struct StringLiteralExpression : Expression {
   StringLiteralExpression(SourcePosition pos, std::string literal)
       : Expression(kKind, pos), literal(std::move(literal)) {}
   std::string literal;
+
+  StringLiteralExpression* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    return Clone();
+  }
 };
 
 struct NumberLiteralExpression : Expression {
@@ -287,6 +369,11 @@ struct NumberLiteralExpression : Expression {
   NumberLiteralExpression(SourcePosition pos, std::string name)
       : Expression(kKind, pos), number(std::move(name)) {}
   std::string number;
+
+  NumberLiteralExpression* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    return Clone();
+  }
 };
 
 struct ElementAccessExpression : LocationExpression {
@@ -296,6 +383,14 @@ struct ElementAccessExpression : LocationExpression {
       : LocationExpression(kKind, pos), array(array), index(index) {}
   Expression* array;
   Expression* index;
+
+  ElementAccessExpression* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    ElementAccessExpression* result = Clone();
+    result->array = array->ApplySubstitution(substitution);
+    result->index = index->ApplySubstitution(substitution);
+    return result;
+  }
 };
 
 struct FieldAccessExpression : LocationExpression {
@@ -307,6 +402,13 @@ struct FieldAccessExpression : LocationExpression {
         field(std::move(field)) {}
   Expression* object;
   std::string field;
+
+  FieldAccessExpression* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    FieldAccessExpression* result = Clone();
+    result->object = object->ApplySubstitution(substitution);
+    return result;
+  }
 };
 
 struct AssignmentExpression : Expression {
@@ -320,6 +422,14 @@ struct AssignmentExpression : Expression {
   LocationExpression* location;
   base::Optional<std::string> op;
   Expression* value;
+
+  AssignmentExpression* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    AssignmentExpression* result = Clone();
+    result->location = location->ApplySubstitution(substitution);
+    result->value = value->ApplySubstitution(substitution);
+    return result;
+  }
 };
 
 enum class IncrementDecrementOperator { kIncrement, kDecrement };
@@ -332,6 +442,13 @@ struct IncrementDecrementExpression : Expression {
   LocationExpression* location;
   IncrementDecrementOperator op;
   bool postfix;
+
+  IncrementDecrementExpression* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    IncrementDecrementExpression* result = Clone();
+    result->location = location->ApplySubstitution(substitution);
+    return result;
+  }
 };
 
 // This expression is only used in the desugaring of typeswitch, and it allows
@@ -340,51 +457,21 @@ struct IncrementDecrementExpression : Expression {
 // The result type is the type of {expression} minus the provided type.
 struct AssumeTypeImpossibleExpression : Expression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(AssumeTypeImpossibleExpression)
-  AssumeTypeImpossibleExpression(SourcePosition pos,
-                                 TypeExpression* excluded_type,
+  AssumeTypeImpossibleExpression(SourcePosition pos, const Type* excluded_type,
                                  Expression* expression)
       : Expression(kKind, pos),
         excluded_type(excluded_type),
         expression(expression) {}
-  TypeExpression* excluded_type;
+  const Type* excluded_type;
   Expression* expression;
-};
 
-struct ParameterList {
-  std::vector<std::string> names;
-  std::vector<TypeExpression*> types;
-  bool has_varargs;
-  std::string arguments_variable;
-
-  static ParameterList Empty() { return ParameterList{{}, {}, false, ""}; }
-};
-
-struct BasicTypeExpression : TypeExpression {
-  DEFINE_AST_NODE_LEAF_BOILERPLATE(BasicTypeExpression)
-  BasicTypeExpression(SourcePosition pos, bool is_constexpr, std::string name)
-      : TypeExpression(kKind, pos), is_constexpr(is_constexpr), name(name) {}
-  bool is_constexpr;
-  std::string name;
-};
-
-struct FunctionTypeExpression : TypeExpression {
-  DEFINE_AST_NODE_LEAF_BOILERPLATE(FunctionTypeExpression)
-  FunctionTypeExpression(SourcePosition pos,
-                         std::vector<TypeExpression*> parameters,
-                         TypeExpression* return_type)
-      : TypeExpression(kKind, pos),
-        parameters(parameters),
-        return_type(return_type) {}
-  std::vector<TypeExpression*> parameters;
-  TypeExpression* return_type;
-};
-
-struct UnionTypeExpression : TypeExpression {
-  DEFINE_AST_NODE_LEAF_BOILERPLATE(UnionTypeExpression)
-  UnionTypeExpression(SourcePosition pos, TypeExpression* a, TypeExpression* b)
-      : TypeExpression(kKind, pos), a(a), b(b) {}
-  TypeExpression* a;
-  TypeExpression* b;
+  AssumeTypeImpossibleExpression* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    AssumeTypeImpossibleExpression* result = Clone();
+    result->excluded_type = excluded_type->ApplySubstitution(substitution);
+    result->expression = expression->ApplySubstitution(substitution);
+    return result;
+  }
 };
 
 struct ExpressionStatement : Statement {
@@ -392,6 +479,13 @@ struct ExpressionStatement : Statement {
   ExpressionStatement(SourcePosition pos, Expression* expression)
       : Statement(kKind, pos), expression(expression) {}
   Expression* expression;
+
+  ExpressionStatement* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    ExpressionStatement* result = Clone();
+    result->expression = expression->ApplySubstitution(substitution);
+    return result;
+  }
 };
 
 struct IfStatement : Statement {
@@ -407,6 +501,16 @@ struct IfStatement : Statement {
   bool is_constexpr;
   Statement* if_true;
   base::Optional<Statement*> if_false;
+
+  IfStatement* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    IfStatement* result = Clone();
+    result->condition = condition->ApplySubstitution(substitution);
+    result->if_true = if_true->ApplySubstitution(substitution);
+    if (if_false)
+      result->if_false = (*if_false)->ApplySubstitution(substitution);
+    return result;
+  }
 };
 
 struct WhileStatement : Statement {
@@ -415,6 +519,14 @@ struct WhileStatement : Statement {
       : Statement(kKind, pos), condition(condition), body(body) {}
   Expression* condition;
   Statement* body;
+
+  WhileStatement* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    WhileStatement* result = Clone();
+    result->condition = condition->ApplySubstitution(substitution);
+    result->body = body->ApplySubstitution(substitution);
+    return result;
+  }
 };
 
 struct ReturnStatement : Statement {
@@ -422,6 +534,14 @@ struct ReturnStatement : Statement {
   ReturnStatement(SourcePosition pos, base::Optional<Expression*> value)
       : Statement(kKind, pos), value(value) {}
   base::Optional<Expression*> value;
+
+  ReturnStatement* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    ReturnStatement* result = Clone();
+    if (result->value)
+      result->value = (*result->value)->ApplySubstitution(substitution);
+    return result;
+  }
 };
 
 struct DebugStatement : Statement {
@@ -433,6 +553,11 @@ struct DebugStatement : Statement {
         never_continues(never_continues) {}
   std::string reason;
   bool never_continues;
+
+  DebugStatement* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    return Clone();
+  }
 };
 
 struct AssertStatement : Statement {
@@ -446,6 +571,13 @@ struct AssertStatement : Statement {
   bool debug_only;
   Expression* expression;
   std::string source;
+
+  AssertStatement* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    AssertStatement* result = Clone();
+    result->expression = expression->ApplySubstitution(substitution);
+    return result;
+  }
 };
 
 struct TailCallStatement : Statement {
@@ -453,13 +585,20 @@ struct TailCallStatement : Statement {
   TailCallStatement(SourcePosition pos, CallExpression* call)
       : Statement(kKind, pos), call(call) {}
   CallExpression* call;
+
+  TailCallStatement* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    TailCallStatement* result = Clone();
+    result->call = call->ApplySubstitution(substitution);
+    return result;
+  }
 };
 
 struct VarDeclarationStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(VarDeclarationStatement)
   VarDeclarationStatement(
       SourcePosition pos, bool const_qualified, std::string name,
-      base::Optional<TypeExpression*> type,
+      base::Optional<const Type*> type,
       base::Optional<Expression*> initializer = base::nullopt)
       : Statement(kKind, pos),
         const_qualified(const_qualified),
@@ -468,18 +607,37 @@ struct VarDeclarationStatement : Statement {
         initializer(initializer) {}
   bool const_qualified;
   std::string name;
-  base::Optional<TypeExpression*> type;
+  base::Optional<const Type*> type;
   base::Optional<Expression*> initializer;
+
+  VarDeclarationStatement* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    VarDeclarationStatement* result = Clone();
+    if (type) result->type = (*type)->ApplySubstitution(substitution);
+    if (initializer)
+      result->initializer = (*initializer)->ApplySubstitution(substitution);
+    return result;
+  }
 };
 
 struct BreakStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(BreakStatement)
   explicit BreakStatement(SourcePosition pos) : Statement(kKind, pos) {}
+
+  BreakStatement* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    return Clone();
+  }
 };
 
 struct ContinueStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ContinueStatement)
   explicit ContinueStatement(SourcePosition pos) : Statement(kKind, pos) {}
+
+  ContinueStatement* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    return Clone();
+  }
 };
 
 struct GotoStatement : Statement {
@@ -491,13 +649,22 @@ struct GotoStatement : Statement {
         arguments(std::move(arguments)) {}
   std::string label;
   std::vector<Expression*> arguments;
+
+  GotoStatement* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    GotoStatement* result = Clone();
+    for (Expression*& e : result->arguments) {
+      e = e->ApplySubstitution(substitution);
+    }
+    return result;
+  }
 };
 
 struct ForLoopStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ForLoopStatement)
   ForLoopStatement(SourcePosition pos, base::Optional<Statement*> declaration,
                    base::Optional<Expression*> test,
-                   base::Optional<Expression*> action, Statement* body)
+                   base::Optional<Statement*> action, Statement* body)
       : Statement(kKind, pos),
         var_declaration(),
         test(std::move(test)),
@@ -508,8 +675,20 @@ struct ForLoopStatement : Statement {
   }
   base::Optional<VarDeclarationStatement*> var_declaration;
   base::Optional<Expression*> test;
-  base::Optional<Expression*> action;
+  base::Optional<Statement*> action;
   Statement* body;
+
+  ForLoopStatement* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    ForLoopStatement* result = Clone();
+    if (var_declaration)
+      result->var_declaration =
+          (*var_declaration)->ApplySubstitution(substitution);
+    if (test) result->test = (*test)->ApplySubstitution(substitution);
+    if (action) result->action = (*action)->ApplySubstitution(substitution);
+    result->body = body->ApplySubstitution(substitution);
+    return result;
+  }
 };
 
 struct RangeExpression {
@@ -535,30 +714,56 @@ struct ForOfLoopStatement : Statement {
   base::Optional<Expression*> begin;
   base::Optional<Expression*> end;
   Statement* body;
+
+  ForOfLoopStatement* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    ForOfLoopStatement* result = Clone();
+    result->var_declaration = var_declaration->ApplySubstitution(substitution);
+    result->iterable = iterable->ApplySubstitution(substitution);
+    if (begin) result->begin = (*begin)->ApplySubstitution(substitution);
+    if (end) result->end = (*end)->ApplySubstitution(substitution);
+    result->body = body->ApplySubstitution(substitution);
+    return result;
+  }
 };
 
-struct LabelBlock : AstNode {
-  DEFINE_AST_NODE_LEAF_BOILERPLATE(LabelBlock)
+struct LabelBlock {
   LabelBlock(SourcePosition pos, const std::string& label,
-             const ParameterList& parameters, Statement* body)
-      : AstNode(kKind, pos),
+             const NamedParameterList& parameters, Statement* body)
+      : pos(pos),
         label(std::move(label)),
         parameters(parameters),
         body(std::move(body)) {}
+  SourcePosition pos;
   std::string label;
-  ParameterList parameters;
+  NamedParameterList parameters;
   Statement* body;
+
+  void ApplySubstitution(const TypeSubstitution& substitution) {
+    parameters.ApplySubstitution(substitution);
+    body = body->ApplySubstitution(substitution);
+  }
 };
 
 struct TryLabelStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(TryLabelStatement)
   TryLabelStatement(SourcePosition pos, Statement* try_block,
-                    std::vector<LabelBlock*> label_blocks)
+                    std::vector<LabelBlock> label_blocks)
       : Statement(kKind, pos),
         try_block(try_block),
         label_blocks(std::move(label_blocks)) {}
   Statement* try_block;
-  std::vector<LabelBlock*> label_blocks;
+  std::vector<LabelBlock> label_blocks;
+
+  TryLabelStatement* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    TryLabelStatement* result = Clone();
+    result->try_block = try_block->ApplySubstitution(substitution);
+    for (LabelBlock& block : result->label_blocks) {
+      block.ApplySubstitution(substitution);
+    }
+    return result;
+  }
 };
 
 struct BlockStatement : Statement {
@@ -570,209 +775,170 @@ struct BlockStatement : Statement {
         statements(std::move(statements)) {}
   bool deferred;
   std::vector<Statement*> statements;
+
+  BlockStatement* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    BlockStatement* result = Clone();
+    for (Statement*& s : result->statements) {
+      s = s->ApplySubstitution(substitution);
+    }
+    return result;
+  }
 };
 
-struct TypeDeclaration : Declaration {
-  DEFINE_AST_NODE_LEAF_BOILERPLATE(TypeDeclaration)
-  TypeDeclaration(SourcePosition pos, std::string name,
-                  base::Optional<std::string> extends,
-                  base::Optional<std::string> generates,
-                  base::Optional<std::string> constexpr_generates)
-      : Declaration(kKind, pos),
-        name(std::move(name)),
-        extends(std::move(extends)),
-        generates(std::move(generates)),
-        constexpr_generates(std::move(constexpr_generates)) {}
-  std::string name;
-  base::Optional<std::string> extends;
-  base::Optional<std::string> generates;
-  base::Optional<std::string> constexpr_generates;
+struct CallableDeclaration : Declaration {
+  CallableDeclaration(AstNode::Kind kind, SourcePosition pos, QualifiedId name,
+                      NamedParameterList parameters, const Type* return_type,
+                      std::vector<TypedLabel> labels)
+      : Declaration(kind, pos, std::move(name)),
+        signature(
+            Signature{std::move(parameters), return_type, std::move(labels)}) {}
+  DEFINE_AST_NODE_INNER_BOILERPLATE(CallableDeclaration)
+
+  std::ostream& Print(std::ostream& out) const override {
+    return out << name << signature;
+  }
+
+  Signature signature;
 };
 
-struct TypeAliasDeclaration : Declaration {
-  DEFINE_AST_NODE_LEAF_BOILERPLATE(TypeAliasDeclaration)
-  TypeAliasDeclaration(SourcePosition pos, std::string name,
-                       TypeExpression* type)
-      : Declaration(kKind, pos), name(std::move(name)), type(type) {}
-  std::string name;
-  TypeExpression* type;
-};
-
-struct NameAndTypeExpression {
-  std::string name;
-  TypeExpression* type;
-};
-
-struct LabelAndTypes {
-  std::string name;
-  std::vector<TypeExpression*> types;
-};
-
-typedef std::vector<LabelAndTypes> LabelAndTypesVector;
-
-struct CallableNodeSignature {
-  ParameterList parameters;
-  TypeExpression* return_type;
-  LabelAndTypesVector labels;
-};
-
-struct CallableNode : AstNode {
-  CallableNode(AstNode::Kind kind, SourcePosition pos, std::string name,
-               ParameterList parameters, TypeExpression* return_type,
-               const LabelAndTypesVector& labels)
-      : AstNode(kind, pos),
-        name(std::move(name)),
-        signature(new CallableNodeSignature{parameters, return_type, labels}) {}
-  DEFINE_AST_NODE_INNER_BOILERPLATE(CallableNode)
-  std::string name;
-  std::unique_ptr<CallableNodeSignature> signature;
-};
-
-struct MacroDeclaration : CallableNode {
+struct MacroDeclaration : CallableDeclaration {
   DEFINE_AST_NODE_INNER_BOILERPLATE(MacroDeclaration)
-  MacroDeclaration(AstNode::Kind kind, SourcePosition pos, std::string name,
-                   base::Optional<std::string> op, ParameterList parameters,
-                   TypeExpression* return_type,
-                   const LabelAndTypesVector& labels)
-      : CallableNode(kind, pos, name, parameters, return_type, labels),
-        op(std::move(op)) {}
-  base::Optional<std::string> op;
+  MacroDeclaration(AstNode::Kind kind, SourcePosition pos, QualifiedId name,
+                   NamedParameterList parameters, const Type* return_type,
+                   std::vector<TypedLabel> labels)
+      : CallableDeclaration(kind, pos, std::move(name), std::move(parameters),
+                            return_type, std::move(labels)) {}
 };
 
 struct ExternalMacroDeclaration : MacroDeclaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ExternalMacroDeclaration)
-  ExternalMacroDeclaration(SourcePosition pos, std::string name,
-                           base::Optional<std::string> op,
-                           ParameterList parameters,
-                           TypeExpression* return_type,
-                           const LabelAndTypesVector& labels)
-      : MacroDeclaration(kKind, pos, name, op, parameters, return_type,
-                         labels) {}
+  ExternalMacroDeclaration(SourcePosition pos, QualifiedId name,
+                           std::string external_name,
+                           NamedParameterList parameters,
+                           const Type* return_type,
+                           std::vector<TypedLabel> labels)
+      : MacroDeclaration(kKind, pos, std::move(name), std::move(parameters),
+                         return_type, std::move(labels)),
+        external_name(std::move(external_name)) {}
+  std::string external_name;
 };
 
 struct TorqueMacroDeclaration : MacroDeclaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(TorqueMacroDeclaration)
-  TorqueMacroDeclaration(SourcePosition pos, std::string name,
-                         base::Optional<std::string> op,
-                         ParameterList parameters, TypeExpression* return_type,
-                         const LabelAndTypesVector& labels)
-      : MacroDeclaration(kKind, pos, name, op, parameters, return_type,
-                         labels) {}
+  TorqueMacroDeclaration(SourcePosition pos, QualifiedId name,
+                         NamedParameterList parameters, const Type* return_type,
+                         std::vector<TypedLabel> labels,
+                         base::Optional<Statement*> body)
+      : MacroDeclaration(kKind, pos, std::move(name), std::move(parameters),
+                         return_type, std::move(labels)),
+        body(body) {}
+  base::Optional<Statement*> body;
+
+  TorqueMacroDeclaration* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    TorqueMacroDeclaration* result = Clone();
+    result->signature.ApplySubstitution(substitution);
+    if (body) result->body = (*body)->ApplySubstitution(substitution);
+    return result;
+  }
 };
 
-struct BuiltinDeclaration : CallableNode {
+struct BuiltinDeclaration : CallableDeclaration {
+  DEFINE_AST_NODE_INNER_BOILERPLATE(BuiltinDeclaration)
   BuiltinDeclaration(AstNode::Kind kind, SourcePosition pos,
-                     bool javascript_linkage, std::string name,
-                     ParameterList parameters, TypeExpression* return_type)
-      : CallableNode(kind, pos, name, parameters, return_type, {}),
-        javascript_linkage(javascript_linkage) {}
+                     bool javascript_linkage, QualifiedId name,
+                     std::string external_name, NamedParameterList parameters,
+                     const Type* return_type)
+      : CallableDeclaration(kind, pos, std::move(name), std::move(parameters),
+                            return_type, {}),
+        javascript_linkage(javascript_linkage),
+        external_name(std::move(external_name)) {}
   bool javascript_linkage;
+  std::string external_name;
 };
 
 struct ExternalBuiltinDeclaration : BuiltinDeclaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ExternalBuiltinDeclaration)
   ExternalBuiltinDeclaration(SourcePosition pos, bool javascript_linkage,
-                             std::string name, ParameterList parameters,
-                             TypeExpression* return_type)
-      : BuiltinDeclaration(kKind, pos, javascript_linkage, name, parameters,
+                             QualifiedId name, std::string external_name,
+                             NamedParameterList parameters,
+                             const Type* return_type)
+      : BuiltinDeclaration(kKind, pos, javascript_linkage, std::move(name),
+                           std::move(external_name), std::move(parameters),
                            return_type) {}
 };
 
 struct TorqueBuiltinDeclaration : BuiltinDeclaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(TorqueBuiltinDeclaration)
   TorqueBuiltinDeclaration(SourcePosition pos, bool javascript_linkage,
-                           std::string name, ParameterList parameters,
-                           TypeExpression* return_type)
-      : BuiltinDeclaration(kKind, pos, javascript_linkage, name, parameters,
-                           return_type) {}
+                           QualifiedId name, std::string external_name,
+                           NamedParameterList parameters,
+                           const Type* return_type,
+                           base::Optional<Statement*> body)
+      : BuiltinDeclaration(kKind, pos, javascript_linkage, std::move(name),
+                           std::move(external_name), std::move(parameters),
+                           return_type),
+        body(body) {}
+  base::Optional<Statement*> body;
+
+  TorqueBuiltinDeclaration* ApplySubstitution(
+      const TypeSubstitution& substitution) const override {
+    TorqueBuiltinDeclaration* result = Clone();
+    result->signature.ApplySubstitution(substitution);
+    if (body) result->body = (*body)->ApplySubstitution(substitution);
+    result->external_name += substitution.string_representation;
+    return result;
+  }
 };
 
-struct ExternalRuntimeDeclaration : CallableNode {
+struct ExternalRuntimeDeclaration : CallableDeclaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ExternalRuntimeDeclaration)
-  ExternalRuntimeDeclaration(SourcePosition pos, std::string name,
-                             ParameterList parameters,
-                             TypeExpression* return_type)
-      : CallableNode(kKind, pos, name, parameters, return_type, {}) {}
+  ExternalRuntimeDeclaration(SourcePosition pos, QualifiedId name,
+                             std::string external_name,
+                             NamedParameterList parameters,
+                             const Type* return_type)
+      : CallableDeclaration(kKind, pos, std::move(name), std::move(parameters),
+                            return_type, {}),
+        external_name(std::move(external_name)) {}
+  std::string external_name;
 };
 
 struct ConstDeclaration : Declaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ConstDeclaration)
-  ConstDeclaration(SourcePosition pos, std::string name, TypeExpression* type,
+  ConstDeclaration(SourcePosition pos, QualifiedId name, const Type* type,
                    Expression* expression)
-      : Declaration(kKind, pos),
-        name(std::move(name)),
+      : Declaration(kKind, pos, std::move(name)),
         type(type),
         expression(expression) {}
-  std::string name;
-  TypeExpression* type;
+  const Type* type;
   Expression* expression;
-};
-
-struct StandardDeclaration : Declaration {
-  DEFINE_AST_NODE_LEAF_BOILERPLATE(StandardDeclaration)
-  StandardDeclaration(SourcePosition pos, CallableNode* callable,
-                      Statement* body)
-      : Declaration(kKind, pos), callable(callable), body(body) {}
-  CallableNode* callable;
-  Statement* body;
 };
 
 struct GenericDeclaration : Declaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(GenericDeclaration)
-  GenericDeclaration(SourcePosition pos, CallableNode* callable,
-                     std::vector<std::string> generic_parameters,
-                     base::Optional<Statement*> body = base::nullopt)
-      : Declaration(kKind, pos),
-        callable(callable),
+  GenericDeclaration(SourcePosition pos,
+                     std::vector<const TypeVariable*> generic_parameters,
+                     CallableDeclaration* declaration)
+      : Declaration(kKind, pos, declaration->name),
         generic_parameters(std::move(generic_parameters)),
-        body(body) {}
-  CallableNode* callable;
-  std::vector<std::string> generic_parameters;
-  base::Optional<Statement*> body;
-};
+        declaration(declaration) {}
 
-struct SpecializationDeclaration : Declaration {
-  DEFINE_AST_NODE_LEAF_BOILERPLATE(SpecializationDeclaration)
-  SpecializationDeclaration(SourcePosition pos, std::string name,
-                            std::vector<TypeExpression*> generic_parameters,
-                            ParameterList parameters,
-                            TypeExpression* return_type,
-                            LabelAndTypesVector labels, Statement* b)
-      : Declaration(kKind, pos),
-        name(std::move(name)),
-        external(false),
-        generic_parameters(generic_parameters),
-        signature(new CallableNodeSignature{parameters, return_type, labels}),
-        body(b) {}
-  std::string name;
-  bool external;
-  std::vector<TypeExpression*> generic_parameters;
-  std::unique_ptr<CallableNodeSignature> signature;
-  Statement* body;
+  std::ostream& Print(std::ostream& out) const override;
+
+  std::vector<const TypeVariable*> generic_parameters;
+  CallableDeclaration* declaration;
 };
 
 struct ExternConstDeclaration : Declaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ExternConstDeclaration)
-  ExternConstDeclaration(SourcePosition pos, std::string name,
-                         TypeExpression* type, std::string literal)
-      : Declaration(kKind, pos),
-        name(std::move(name)),
+  ExternConstDeclaration(SourcePosition pos, QualifiedId name, const Type* type,
+                         std::string literal)
+      : Declaration(kKind, pos, std::move(name)),
         type(type),
         literal(std::move(literal)) {}
-  std::string name;
-  TypeExpression* type;
+  const Type* type;
   std::string literal;
-};
-
-struct StructDeclaration : Declaration {
-  DEFINE_AST_NODE_LEAF_BOILERPLATE(StructDeclaration)
-  StructDeclaration(SourcePosition pos, std::string name,
-                    std::vector<NameAndTypeExpression> fields)
-      : Declaration(kKind, pos),
-        name(std::move(name)),
-        fields(std::move(fields)) {}
-  std::string name;
-  std::vector<NameAndTypeExpression> fields;
 };
 
 #define ENUM_ITEM(name)                     \
