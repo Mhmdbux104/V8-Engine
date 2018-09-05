@@ -25,9 +25,13 @@ class ArrayBufferCollector {
 
   ~ArrayBufferCollector() { FreeAllocations(); }
 
-  // These allocations will begin to be freed once FreeAllocations() is called,
-  // or on TearDown.
-  void AddGarbageAllocations(
+  // These allocations will be either
+  // - freed immediately when under memory pressure, or
+  // - queued for freeing in FreeAllocations().
+  //
+  // FreeAllocations() is potentially triggered in background through
+  // FreeAllocationsOnBackgroundThread() or from tear down logic.
+  void QueueOrFreeGarbageAllocations(
       std::vector<JSArrayBuffer::Allocation> allocations);
 
   // Calls FreeAllocations() on a background thread.
