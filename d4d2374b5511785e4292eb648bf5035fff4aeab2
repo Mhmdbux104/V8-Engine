@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82c90780_2552ea89",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2954,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-05T21:32:45Z",
+      "side": 1,
+      "message": "isolate_",
+      "range": {
+        "startLine": 2954,
+        "startChar": 28,
+        "endLine": 2954,
+        "endChar": 35
+      },
+      "revId": "d4d2374b5511785e4292eb648bf5035fff4aeab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "418a5285_d16ca8fc",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-05T21:32:45Z",
+      "side": 1,
+      "message": "This isn\u0027t quite right. You\u0027ll have to do the same unwrapping logic from the runtime function\n\n  CHECK_RECEIVER(Object, number_format, \"...\");\n  // 2. If Type(nf) is not Object, throw a TypeError exception\n  if (!number_format_obj-\u003eIsJSReceiver()) {\n    Handle\u003cString\u003e method_str \u003d isolate-\u003efactory()-\u003eNewStringFromStaticChars(\n        \"Intl.NumberFormat.prototype.resolvedOptions\");\n    THROW_NEW_ERROR_RETURN_FAILURE(\n        isolate, NewTypeError(MessageTemplate::kIncompatibleMethodReceiver,\n                              method_str, number_format_obj));\n  }\n\n  // 3. Let nf be ? UnwrapNumberFormat(nf).\n  Handle\u003cJSReceiver\u003e format_holder \u003d\n      Handle\u003cJSReceiver\u003e::cast(number_format_obj);\n\n  Handle\u003cJSNumberFormat\u003e number_format;\n  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(\n      isolate, number_format,\n      JSNumberFormat::UnwrapNumberFormat(isolate, format_holder));",
+      "revId": "d4d2374b5511785e4292eb648bf5035fff4aeab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
