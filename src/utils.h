@@ -1643,14 +1643,110 @@ class ThreadedListBase final : public BaseClass {
     tail_ = TLTraits::next(v);
   }
 
+  void AddFront(T* v) {
+    DCHECK_NULL(*TLTraits::next(v));
+    DCHECK_NOT_NULL(v);
+
+    *TLTraits::next(v) = head_;
+    if (head_ == nullptr) {
+      tail_ = TLTraits::next(v);
+    }
+    head_ = v;
+  }
+
+  // Reinitializing the head to a new node, this costs O(n).
+  void ReInitHead(T* v) {
+    head_ = v;
+
+    // find tail
+    T* last = v;
+    if (last != nullptr) {
+      while (*TLTraits::next(last) != nullptr) {
+        last = *TLTraits::next(last);
+      }
+      tail_ = TLTraits::next(last);
+    } else {
+      tail_ = &head_;
+    }
+  }
+
+  void DropHead() {
+    DCHECK_NOT_NULL(head_);
+    T* old_head = head_;
+    head_ = *TLTraits::next(head_);
+    if (head_ == nullptr) {
+      tail_ = &head_;
+    }
+    *TLTraits::next(old_head) = nullptr;
+  }
+
   void Append(ThreadedListBase* list) {
     *tail_ = list->head_;
     tail_ = list->tail_;
   }
 
+  void AppendFront(ThreadedListBase* list) {
+    DCHECK_NOT_NULL(list);
+    if (list->head_ == nullptr) {
+      return;
+    }
+
+    T* new_head = list->head_;
+    *list->tail_ = head_;
+    if (head_ == nullptr) {
+      tail_ = list->tail_;
+    }
+    head_ = new_head;
+  }
+
   void Clear() {
     head_ = nullptr;
     tail_ = &head_;
+  }
+
+  ThreadedListBase& operator=(ThreadedListBase&& other) V8_NOEXCEPT {
+    if (&other != this) {
+      head_ = other.head_;
+      tail_ = other.tail_;
+#ifdef DEBUG
+      other.head_ = nullptr;
+      other.tail_ = nullptr;
+#endif
+    }
+    return *this;
+  }
+
+  ThreadedListBase(ThreadedListBase&& other) V8_NOEXCEPT : head_(other.head_),
+                                                           tail_(other.tail_) {
+#ifdef DEBUG
+    other.head_ = nullptr;
+    other.tail_ = nullptr;
+#endif
+  }
+
+  bool remove(T* v) {
+    T* current = first();
+    if (current == v) {
+      DropHead();
+      return true;
+    }
+
+    while (current != nullptr) {
+      T* next = *TLTraits::next(current);
+      if (next == v) {
+        *TLTraits::next(current) = *TLTraits::next(next);
+        *TLTraits::next(next) = nullptr;
+
+        if (TLTraits::next(next) == tail_) {
+          tail_ = TLTraits::next(current);
+        }
+
+        return true;
+      }
+      current = next;
+    }
+
+    return false;
   }
 
   class Iterator final {
@@ -1718,7 +1814,7 @@ class ThreadedListBase final : public BaseClass {
 
   bool is_empty() const { return head_ == nullptr; }
 
-  T* first() { return head_; }
+  T* first() const { return head_; }
 
   // Slow. For testing purposes.
   int LengthForTest() {
@@ -1726,10 +1822,23 @@ class ThreadedListBase final : public BaseClass {
     for (Iterator t = begin(); t != end(); ++t) ++result;
     return result;
   }
+
   T* AtForTest(int i) {
     Iterator t = begin();
     while (i-- > 0) ++t;
     return *t;
+  }
+
+  void VerifyTailForTest() {
+    T* last = this->first();
+    if (last == nullptr) {
+      DCHECK_EQ(&head_, tail_);
+    } else {
+      while (*TLTraits::next(last) != nullptr) {
+        last = *TLTraits::next(last);
+      }
+      DCHECK_EQ(TLTraits::next(last), tail_);
+    }
   }
 
  private:
