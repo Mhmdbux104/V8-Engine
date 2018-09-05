@@ -16,6 +16,24 @@
       "revId": "4ec2788ad9f7257746480dfbe09853273e1316d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3166eba1_e2b9386a",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-05T16:34:45Z",
+      "side": 1,
+      "message": "As discussed offline: let\u0027s move the constants to the header and make this code more readable.",
+      "parentUuid": "781eb0f1_f70b17bd",
+      "revId": "4ec2788ad9f7257746480dfbe09853273e1316d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
