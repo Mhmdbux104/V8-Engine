@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03785a46_994ee25c",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-09-05T13:26:58Z",
+      "side": 1,
+      "message": "Is this a superset of mjsunit?",
+      "range": {
+        "startLine": 42,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "c07aef1783d40ddff2a0a377eec1f1473fe91525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd825008_cebc8954",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-09-05T13:26:58Z",
+      "side": 1,
+      "message": "Do we need more shards for added tests?",
+      "range": {
+        "startLine": 42,
+        "startChar": 60,
+        "endLine": 42,
+        "endChar": 61
+      },
+      "revId": "c07aef1783d40ddff2a0a377eec1f1473fe91525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
