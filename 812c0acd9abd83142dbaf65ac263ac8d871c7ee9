@@ -16,6 +16,24 @@
       "revId": "812c0acd9abd83142dbaf65ac263ac8d871c7ee9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5fd3f43_538ab079",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3010,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-09-05T05:22:15Z",
+      "side": 0,
+      "message": "So wasm-debug.cc currently only implements functions for WasmDebugInfo (and bunch of functions that are used internally in that file). Do you recommend moving the definition from module-compiler.h to wasm-objects.h or just the implementation (somehow doesn\u0027t seem right but will leave it to you to decide)?",
+      "parentUuid": "fa259b1d_21336c65",
+      "revId": "812c0acd9abd83142dbaf65ac263ac8d871c7ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
