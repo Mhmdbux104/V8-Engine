@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "7cb99247_11aaa91e",
+        "filename": "src/utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1829,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-05T16:34:13Z",
+      "side": 1,
+      "message": "would it make sense to verify after modifying the list? (maybe at both places?)",
+      "revId": "151f7c90ddde560859c36624397d639027daf90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ecb9bb6c_32769e44",
         "filename": "src/utils.h",
         "patchSetId": 5
@@ -64,6 +81,23 @@
       "writtenOn": "2018-09-05T16:27:36Z",
       "side": 1,
       "message": "let\u0027s just rename this to Verify();",
+      "revId": "151f7c90ddde560859c36624397d639027daf90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ac7d70e_4c68287e",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-05T16:34:13Z",
+      "side": 1,
+      "message": "I prefer having really dumb non parametrized checks in tests if possible:\n\n  CHECK_EQ(list.LengthForTest(), 5);\n  // Remove first.\n  ...\n  CHECK_EQ(list.LengthForTest(), 4);",
       "revId": "151f7c90ddde560859c36624397d639027daf90a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
