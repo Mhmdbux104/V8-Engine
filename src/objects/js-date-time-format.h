@@ -10,6 +10,7 @@
 #define V8_OBJECTS_JS_DATE_TIME_FORMAT_H_
 
 #include "src/isolate.h"
+#include "src/objects/managed.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -23,6 +24,12 @@ namespace internal {
 
 class JSDateTimeFormat : public JSObject {
  public:
+  // Create a formatter for the specificied locale and options. Returns the
+  // resolved settings for the locale / options.
+  static Maybe<icu::SimpleDateFormat*> InitializeDateTimeFormat(
+      Isolate* isolate, Handle<JSDateTimeFormat> format, Handle<Object> locales,
+      Handle<Object> options, Handle<JSObject> resolved);
+
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> ResolvedOptions(
       Isolate* isolate, Handle<JSReceiver> date_time_holder);
 
@@ -50,25 +57,36 @@ class JSDateTimeFormat : public JSObject {
       Handle<Object> date);
 
   // ecma-402/#sec-todatetimeoptions
+  enum RequiredOption { kRequiredDate, kRequiredTime, kRequiredAny };
+  enum DefaultsOption { kDefaultsDate, kDefaultsTime, kDefaultsAll };
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> ToDateTimeOptions(
-      Isolate* isolate, Handle<Object> input_options, const char* required,
-      const char* defaults);
+      Isolate* isolate, Handle<Object> input_options, RequiredOption required,
+      DefaultsOption defaults);
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<String> ToLocaleDateTime(
       Isolate* isolate, Handle<Object> date, Handle<Object> locales,
-      Handle<Object> options, const char* required, const char* defaults,
+      Handle<Object> options, RequiredOption required, DefaultsOption defaults,
       const char* service);
 
   DECL_CAST(JSDateTimeFormat)
 
 // Layout description.
-#define JS_DATE_TIME_FORMAT_FIELDS(V) \
-  /* Total size. */                   \
+#define JS_DATE_TIME_FORMAT_FIELDS(V)         \
+  V(kLocaleOffset, kPointerSize)              \
+  V(kNumberingSystemOffset, kPointerSize)     \
+  V(kICUSimpleDateFormatOffset, kPointerSize) \
+  V(kBoundFormatOffset, kPointerSize)         \
+  /* Total size. */                           \
   V(kSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize,
                                 JS_DATE_TIME_FORMAT_FIELDS)
 #undef JS_DATE_TIME_FORMAT_FIELDS
+
+  DECL_ACCESSORS(locale, String)
+  DECL_ACCESSORS(numbering_system, String)
+  DECL_ACCESSORS(icu_simple_date_format, Managed<icu::SimpleDateFormat>)
+  DECL_ACCESSORS(bound_format, Object)
 
   DECL_PRINTER(JSDateTimeFormat)
   DECL_VERIFIER(JSDateTimeFormat)

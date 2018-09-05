@@ -161,8 +161,8 @@ RUNTIME_FUNCTION(Runtime_CreateDateTimeFormat) {
 
   DCHECK_EQ(3, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(String, locale, 0);
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, options, 1);
+  CONVERT_ARG_HANDLE_CHECKED(Object, locales, 0);
+  CONVERT_ARG_HANDLE_CHECKED(Object, options, 1);
   CONVERT_ARG_HANDLE_CHECKED(JSObject, resolved, 2);
 
   Handle<JSFunction> constructor(
@@ -171,10 +171,13 @@ RUNTIME_FUNCTION(Runtime_CreateDateTimeFormat) {
   Handle<JSObject> local_object;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, local_object,
                                      JSObject::New(constructor, constructor));
+  Handle<JSDateTimeFormat> format =
+      Handle<JSDateTimeFormat>::cast(local_object);
 
   // Set date time formatter as embedder field of the resulting JS object.
   Maybe<icu::SimpleDateFormat*> maybe_date_format =
-      DateFormat::InitializeDateTimeFormat(isolate, locale, options, resolved);
+      JSDateTimeFormat::InitializeDateTimeFormat(isolate, format, locales,
+                                                 options, resolved);
   MAYBE_RETURN(maybe_date_format, ReadOnlyRoots(isolate).exception());
   icu::SimpleDateFormat* date_format = maybe_date_format.FromJust();
   CHECK_NOT_NULL(date_format);
@@ -279,25 +282,6 @@ RUNTIME_FUNCTION(Runtime_PluralRulesResolvedOptions) {
   return *JSPluralRules::ResolvedOptions(isolate, plural_rules);
 }
 
-RUNTIME_FUNCTION(Runtime_ParseExtension) {
-  Factory* factory = isolate->factory();
-  HandleScope scope(isolate);
-  DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(String, extension, 0);
-  std::map<std::string, std::string> map;
-  Intl::ParseExtension(isolate, std::string(extension->ToCString().get()), map);
-  Handle<JSObject> extension_map =
-      isolate->factory()->NewJSObjectWithNullProto();
-  for (std::map<std::string, std::string>::iterator it = map.begin();
-       it != map.end(); it++) {
-    JSObject::AddProperty(
-        isolate, extension_map,
-        factory->NewStringFromAsciiChecked(it->first.c_str()),
-        factory->NewStringFromAsciiChecked(it->second.c_str()), NONE);
-  }
-  return *extension_map;
-}
-
 RUNTIME_FUNCTION(Runtime_PluralRulesSelect) {
   HandleScope scope(isolate);
 
@@ -322,18 +306,6 @@ RUNTIME_FUNCTION(Runtime_PluralRulesSelect) {
 
   RETURN_RESULT_OR_FAILURE(
       isolate, JSPluralRules::ResolvePlural(isolate, plural_rules, number));
-}
-
-RUNTIME_FUNCTION(Runtime_ToDateTimeOptions) {
-  HandleScope scope(isolate);
-  DCHECK_EQ(args.length(), 3);
-  CONVERT_ARG_HANDLE_CHECKED(Object, options, 0);
-  CONVERT_ARG_HANDLE_CHECKED(String, required, 1);
-  CONVERT_ARG_HANDLE_CHECKED(String, defaults, 2);
-  RETURN_RESULT_OR_FAILURE(isolate,
-                           JSDateTimeFormat::ToDateTimeOptions(
-                               isolate, options, required->ToCString().get(),
-                               defaults->ToCString().get()));
 }
 
 RUNTIME_FUNCTION(Runtime_StringToLowerCaseIntl) {
