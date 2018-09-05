@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3c0d406_596a327e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2020,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-05T16:08:39Z",
+      "side": 1,
+      "message": "not: why not just \"handle\"?",
+      "range": {
+        "startLine": 2020,
+        "startChar": 23,
+        "endLine": 2020,
+        "endChar": 34
+      },
+      "revId": "7123c5454bb4769ff98c0f7315330b80fba941cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "191acf6d_3dbbc730",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-05T16:08:39Z",
+      "side": 1,
+      "message": "It seems like the name \"next_section_\" could be improved to \"next_ordered_section_\". WDYT?",
+      "revId": "7123c5454bb4769ff98c0f7315330b80fba941cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0954f0d_7b7c8183",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-05T16:08:39Z",
+      "side": 1,
+      "message": "That\u0027s a weird pattern. Why not just \"next_section_ \u003d kImportSectionCode + 1\"?\nAlso below in the default case.",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 26
+      },
+      "revId": "7123c5454bb4769ff98c0f7315330b80fba941cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1cdec7a_63701d7b",
+        "filename": "test/mjsunit/wasm/exceptions-export.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-05T16:08:39Z",
+      "side": 1,
+      "message": "What about the standard \"print(arguments.callee.name);\" in each test function?",
+      "revId": "7123c5454bb4769ff98c0f7315330b80fba941cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c535136a_22f2e6d9",
+        "filename": "test/mjsunit/wasm/exceptions-export.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-05T16:08:39Z",
+      "side": 1,
+      "message": "Why do we need this special syntax instead of just \"instance.exports.hasOwnProperty(\u0027ex\u0027)\"?",
+      "revId": "7123c5454bb4769ff98c0f7315330b80fba941cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49a99ead_a03abc96",
+        "filename": "test/mjsunit/wasm/exceptions-export.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-05T16:08:39Z",
+      "side": 1,
+      "message": "Can we also check the error message please? We had too many tests already that passed even though they failed for an unexpected reason.",
+      "revId": "7123c5454bb4769ff98c0f7315330b80fba941cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc7f0897_b79467c5",
+        "filename": "test/mjsunit/wasm/exceptions-export.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-05T16:08:39Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "7123c5454bb4769ff98c0f7315330b80fba941cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
