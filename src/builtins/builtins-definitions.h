@@ -1330,6 +1330,7 @@ namespace internal {
 #define BUILTIN_LIST_INTL(CPP, TFJ, TFS)                               \
   /* ecma402 #sec-intl.collator */                                     \
   CPP(CollatorConstructor)                                             \
+  CPP(CollatorPrototypeResolvedOptions)                                \
   /* ecma402 #sec-intl.v8breakiterator.supportedlocalesof */           \
   CPP(V8BreakIteratorSupportedLocalesOf)                               \
   /* ecma402 #sec-intl.collator.supportedlocalesof */                  \
