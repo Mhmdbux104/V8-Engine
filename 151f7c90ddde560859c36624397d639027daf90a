@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "caaf51d2_dc6a68f2",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-05T16:27:36Z",
+      "side": 1,
+      "message": "could you add a one-line comment explaining what you do in this block?",
+      "revId": "151f7c90ddde560859c36624397d639027daf90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86b64ab5_e610662c",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-05T16:27:36Z",
+      "side": 1,
+      "message": "How about renaming this method to ForEachFreeVariable?",
+      "revId": "151f7c90ddde560859c36624397d639027daf90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfabbc9d_1fc4e435",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-05T16:27:36Z",
+      "side": 1,
+      "message": "nit: one line if is fine without braces.\n\n  if (proxy-\u003eis_assigned()) var-\u003eset_maybe_assigned();",
+      "revId": "151f7c90ddde560859c36624397d639027daf90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecb9bb6c_32769e44",
+        "filename": "src/utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1856,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-05T16:27:36Z",
+      "side": 1,
+      "message": "let\u0027s just rename this to Verify();",
+      "revId": "151f7c90ddde560859c36624397d639027daf90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
