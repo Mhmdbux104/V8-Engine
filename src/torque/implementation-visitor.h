@@ -9,8 +9,8 @@
 
 #include "src/base/macros.h"
 #include "src/torque/ast.h"
-#include "src/torque/file-visitor.h"
-#include "src/torque/global-context.h"
+#include "src/torque/cfg.h"
+#include "src/torque/declarations.h"
 #include "src/torque/types.h"
 #include "src/torque/utils.h"
 
@@ -18,249 +18,328 @@ namespace v8 {
 namespace internal {
 namespace torque {
 
-struct LocationReference {
-  LocationReference(Value* value, VisitResult base, VisitResult index)
-      : value(value), base(base), index(index) {}
-  Value* value;
-  VisitResult base;
-  VisitResult index;
+struct LocalDeclarable {
+  virtual ~LocalDeclarable() = default;
+  virtual struct LocalLabel* DynamicCastToLocalLabel() { return nullptr; }
+  virtual struct LocalVariable* DynamicCastToLocalVariable() { return nullptr; }
 };
 
-class ImplementationVisitor : public FileVisitor {
+#define LOCAL_DECLARABLE_BOILERPLATE(Name)              \
+  Name* DynamicCastTo##Name() override { return this; } \
+  static Name* DynamicCast(LocalDeclarable* x) {        \
+    return x->DynamicCastTo##Name();                    \
+  }                                                     \
+  static Name* Cast(LocalDeclarable* x) { return CheckNotNull(DynamicCast(x)); }
+
+struct LocalLabel : LocalDeclarable {
+  LOCAL_DECLARABLE_BOILERPLATE(LocalLabel)
+  LocalLabel(std::string name, Block* block, BottomOffset base_offset,
+             std::vector<const Type*> parameters)
+      : block(block), base_offset(base_offset), parameters(parameters) {}
+
+  std::string name;
+  Block* block;
+  BottomOffset base_offset;
+  std::vector<const Type*> parameters;
+};
+
+class AbstractValue {
  public:
-  explicit ImplementationVisitor(GlobalContext& global_context)
-      : FileVisitor(global_context), indent_(0), next_temp_(0) {}
-
-  void Visit(Ast* ast) { Visit(ast->default_module()); }
-
-  VisitResult Visit(Expression* expr);
-  const Type* Visit(Statement* stmt);
-  void Visit(Declaration* decl);
-
-  VisitResult Visit(StructExpression* decl);
-
-  LocationReference GetLocationReference(LocationExpression* location);
-  LocationReference GetLocationReference(IdentifierExpression* expr) {
-    return LocationReference(declarations()->LookupValue(expr->name), {}, {});
+  static AbstractValue OnStack(BottomOffset stack_slot_begin,
+                               BottomOffset stack_slot_end, const Type* type) {
+    return AbstractValue{stack_slot_begin, stack_slot_end, {}, type};
   }
-  LocationReference GetLocationReference(FieldAccessExpression* expr);
-  LocationReference GetLocationReference(ElementAccessExpression* expr) {
-    return LocationReference({}, Visit(expr->array), Visit(expr->index));
+  bool IsOnStack() const { return stack_slot_begin_ != base::nullopt; }
+  size_t SlotCount() const {
+    if (IsOnStack()) return stack_slot_end_->offset - stack_slot_begin_->offset;
+    return 0;
   }
 
-  std::string RValueFlattenStructs(VisitResult result);
-
-  VisitResult GenerateFetchFromLocation(LocationReference reference) {
-    const Value* value = reference.value;
-    return VisitResult(value->type(), value);
+  static AbstractValue Constexpr(std::string value, const Type* type) {
+    return AbstractValue{{}, {}, value, type};
   }
-  VisitResult GenerateFetchFromLocation(LocationExpression* location,
-                                        LocationReference reference);
-  VisitResult GenerateFetchFromLocation(IdentifierExpression* expr,
-                                        LocationReference reference) {
-    return GenerateFetchFromLocation(reference);
+  bool IsConstexpr() const { return constexpr_value_ != base::nullopt; }
+
+  const BottomOffset& stack_slot_begin() const { return *stack_slot_begin_; }
+  const BottomOffset& stack_slot_end() const { return *stack_slot_end_; }
+  void MoveTowardsBottom(intptr_t distance) {
+    DCHECK(IsOnStack());
+    stack_slot_begin_->offset -= distance;
+    stack_slot_end_->offset -= distance;
   }
-  VisitResult GenerateFetchFromLocation(FieldAccessExpression* expr,
-                                        LocationReference reference);
-  VisitResult GenerateFetchFromLocation(ElementAccessExpression* expr,
-                                        LocationReference reference) {
-    Arguments arguments;
-    arguments.parameters = {reference.base, reference.index};
-    return GenerateCall("[]", arguments);
+  const std::string& constexpr_value() const { return *constexpr_value_; }
+  const Type* type() const { return type_; }
+  void set_type(const Type* type) { type_ = type; }
+
+  bool operator==(const AbstractValue& other) const {
+    return stack_slot_begin_ == other.stack_slot_begin_ &&
+           stack_slot_end_ == other.stack_slot_end_ &&
+           constexpr_value_ == other.constexpr_value_ && type_ == other.type_;
   }
-
-  VisitResult GetBuiltinCode(Builtin* builtin);
-
-  VisitResult Visit(IdentifierExpression* expr);
-  VisitResult Visit(FieldAccessExpression* expr) {
-    return GenerateFetchFromLocation(expr, GetLocationReference(expr));
-  }
-  VisitResult Visit(ElementAccessExpression* expr) {
-    return GenerateFetchFromLocation(expr, GetLocationReference(expr));
-  }
-
-  void Visit(ModuleDeclaration* decl);
-  void Visit(DefaultModuleDeclaration* decl) {
-    Visit(implicit_cast<ModuleDeclaration*>(decl));
-  }
-  void Visit(ExplicitModuleDeclaration* decl) {
-    Visit(implicit_cast<ModuleDeclaration*>(decl));
-  }
-  void Visit(TypeDeclaration* decl) {}
-  void Visit(TypeAliasDeclaration* decl) {}
-  void Visit(ExternConstDeclaration* decl) {}
-  void Visit(StructDeclaration* decl);
-  void Visit(StandardDeclaration* decl);
-  void Visit(GenericDeclaration* decl) {}
-  void Visit(SpecializationDeclaration* decl);
-
-  void Visit(TorqueMacroDeclaration* decl, const Signature& signature,
-             Statement* body);
-  void Visit(TorqueBuiltinDeclaration* decl, const Signature& signature,
-             Statement* body);
-  void Visit(ExternalMacroDeclaration* decl, const Signature& signature,
-             Statement* body) {}
-  void Visit(ExternalBuiltinDeclaration* decl, const Signature& signature,
-             Statement* body) {}
-  void Visit(ExternalRuntimeDeclaration* decl, const Signature& signature,
-             Statement* body) {}
-  void Visit(CallableNode* decl, const Signature& signature, Statement* body);
-  void Visit(ConstDeclaration* decl);
-
-  VisitResult Visit(CallExpression* expr, bool is_tail = false);
-  const Type* Visit(TailCallStatement* stmt);
-
-  VisitResult Visit(ConditionalExpression* expr);
-
-  VisitResult Visit(LogicalOrExpression* expr);
-  VisitResult Visit(LogicalAndExpression* expr);
-
-  VisitResult Visit(IncrementDecrementExpression* expr);
-  VisitResult Visit(AssignmentExpression* expr);
-  VisitResult Visit(StringLiteralExpression* expr);
-  VisitResult Visit(NumberLiteralExpression* expr);
-  VisitResult Visit(AssumeTypeImpossibleExpression* expr);
-
-  const Type* Visit(TryLabelStatement* stmt);
-  const Type* Visit(ReturnStatement* stmt);
-  const Type* Visit(GotoStatement* stmt);
-  const Type* Visit(IfStatement* stmt);
-  const Type* Visit(WhileStatement* stmt);
-  const Type* Visit(BreakStatement* stmt);
-  const Type* Visit(ContinueStatement* stmt);
-  const Type* Visit(ForLoopStatement* stmt);
-  const Type* Visit(VarDeclarationStatement* stmt);
-  const Type* Visit(ForOfLoopStatement* stmt);
-  const Type* Visit(BlockStatement* block);
-  const Type* Visit(ExpressionStatement* stmt);
-  const Type* Visit(DebugStatement* stmt);
-  const Type* Visit(AssertStatement* stmt);
-
-  void BeginModuleFile(Module* module);
-  void EndModuleFile(Module* module);
-
-  void GenerateImplementation(const std::string& dir, Module* module);
 
  private:
-  std::string GetBaseAssemblerName(Module* module);
+  base::Optional<BottomOffset> stack_slot_begin_;
+  base::Optional<BottomOffset> stack_slot_end_;
+  base::Optional<std::string> constexpr_value_;
+  const Type* type_;
 
-  std::string GetDSLAssemblerName(Module* module);
+  AbstractValue(base::Optional<BottomOffset> stack_slot_begin,
+                base::Optional<BottomOffset> stack_slot_end,
+                base::Optional<std::string> constexpr_value, const Type* type)
+      : stack_slot_begin_(stack_slot_begin),
+        stack_slot_end_(stack_slot_end),
+        constexpr_value_(constexpr_value),
+        type_(type) {
+    DCHECK_EQ(SlotCount(), LowerType(type).size());
+  }
+};
 
-  void GenerateIndent();
+enum class ConstOrMutable { kConst, kMutable };
 
-  class ScopedIndent {
-   public:
-    explicit ScopedIndent(ImplementationVisitor* visitor, bool new_lines = true)
-        : new_lines_(new_lines), visitor_(visitor) {
-      if (new_lines) visitor->GenerateIndent();
-      visitor->source_out() << "{";
-      if (new_lines) visitor->source_out() << "\n";
-      visitor->indent_++;
+struct LocalVariable : LocalDeclarable {
+  LOCAL_DECLARABLE_BOILERPLATE(LocalVariable)
+
+  LocalVariable(AbstractValue value, ConstOrMutable is_const)
+      : value(std::move(value)), is_const(is_const) {}
+
+  AbstractValue value;
+  ConstOrMutable is_const;
+};
+
+class LocationReference {
+ public:
+  static LocationReference VariableAccess(AbstractValue variable,
+                                          ConstOrMutable is_const) {
+    DCHECK(variable.IsOnStack());
+    LocationReference result{is_const};
+    result.variable_ = variable;
+    return result;
+  }
+  static LocationReference Temporary(AbstractValue temporary) {
+    LocationReference result{ConstOrMutable::kConst};
+    result.temporary_ = temporary;
+    return result;
+  }
+  static LocationReference ArrayAccess(AbstractValue base,
+                                       AbstractValue offset) {
+    LocationReference result{ConstOrMutable::kMutable};
+    result.base_ = base;
+    result.offset_ = offset;
+    result.eval_function = RelativeId{"[]"};
+    result.assign_function_ = RelativeId{"[]="};
+    return result;
+  }
+  static LocationReference FieldAccess(AbstractValue object,
+                                       std::string fieldname) {
+    LocationReference result{ConstOrMutable::kMutable};
+    result.base_ = object;
+    result.eval_function = RelativeId{"." + fieldname};
+    result.assign_function_ = RelativeId{"." + fieldname + "="};
+    return result;
+  }
+
+  ConstOrMutable IsConst() const { return is_const_; }
+
+  bool IsVariableAccess() const { return variable_ != base::nullopt; }
+  const AbstractValue& variable() const {
+    DCHECK(IsVariableAccess());
+    return *variable_;
+  }
+  bool IsTemporary() const { return temporary_ != base::nullopt; }
+  const AbstractValue& temporary() const {
+    DCHECK(IsTemporary());
+    return *temporary_;
+  }
+
+  bool IsArrayAccess() const { return offset_ != base::nullopt; }
+  bool IsFieldAccess() const {
+    return base_ != base::nullopt && offset_ == base::nullopt;
+  }
+  const AbstractValue& base() const {
+    DCHECK(IsArrayAccess() || IsFieldAccess());
+    return *base_;
+  }
+  const AbstractValue& offset() const {
+    DCHECK(IsArrayAccess());
+    return *offset_;
+  }
+  const RelativeId& eval_function() const {
+    DCHECK(IsArrayAccess() || IsFieldAccess());
+    return *eval_function_;
+  }
+  const RelativeId& assign_function() const {
+    DCHECK(IsArrayAccess() || IsFieldAccess());
+    return *assign_function_;
+  }
+
+ private:
+  ConstOrMutable is_const_;
+  base::Optional<AbstractValue> variable_;
+  base::Optional<AbstractValue> temporary_;
+  base::Optional<AbstractValue> base_;
+  base::Optional<AbstractValue> offset_;
+  base::Optional<RelativeId> eval_function_;
+  base::Optional<RelativeId> assign_function_;
+
+  explicit LocationReference(ConstOrMutable is_const) : is_const_(is_const) {}
+};
+
+enum class CanTerminate { kNeverTerminates, kMayTerminate };
+
+CanTerminate operator|(CanTerminate a, CanTerminate b) {
+  if (a == CanTerminate::kNeverTerminates &&
+      b == CanTerminate::kNeverTerminates)
+    return CanTerminate::kNeverTerminates;
+  return CanTerminate::kMayTerminate;
+}
+
+class ImplementationVisitor : public CfgAssembler {
+ private:
+  using CfgAssembler::CfgAssembler;
+  using CfgAssembler::Emit;
+
+  base::Optional<LocalDeclarable*> LookupLocalName(const std::string& name) {
+    if (LocalDeclarable* result = local_names_[name].get()) return result;
+    return base::nullopt;
+  }
+
+  LocalLabel* LookupLocalLabel(const std::string& name) {
+    if (base::Optional<LocalDeclarable*> declarable = LookupLocalName(name)) {
+      if (auto* label = LocalLabel::DynamicCast(*declarable)) {
+        return label;
+      } else if (auto* var = LocalVariable::DynamicCast(*declarable)) {
+        ReportError(name, " is not a label, but a variable");
+      }
+      UNREACHABLE();
+    } else {
+      ReportError("unknown local identifier \"", name, "\"");
     }
-    ~ScopedIndent() {
-      visitor_->indent_--;
-      visitor_->GenerateIndent();
-      visitor_->source_out() << "}";
-      if (new_lines_) visitor_->source_out() << "\n";
+  }
+
+  class LocalNameScope {
+   public:
+    template <class T>
+    LocalNameScope(ImplementationVisitor* visitor, std::string name, T value)
+        : visitor_(visitor),
+          name_(std::move(name)),
+          previous_value_(new T(std::move(value))),
+          bound_value_(previous_value_.get()) {
+      std::swap(visitor_->local_names_[name_], previous_value_);
+    }
+    ~LocalNameScope() {
+      std::swap(visitor_->local_names_[name_], previous_value_);
+    }
+    LocalDeclarable* bound_value() { return bound_value_; }
+
+   private:
+    ImplementationVisitor* visitor_;
+    std::string name_;
+    std::unique_ptr<LocalDeclarable> previous_value_;
+    LocalDeclarable* bound_value_;
+    DISALLOW_COPY_AND_MOVE_AND_ASSIGN(LocalNameScope)
+  };
+
+  class VariadicLocalNameScope {
+   public:
+    explicit VariadicLocalNameScope(ImplementationVisitor* visitor)
+        : visitor_(visitor) {}
+    ~VariadicLocalNameScope() {
+      while (!scopes_.empty()) scopes_.pop_back();
+    }
+    template <class T>
+    T* AddBinding(std::string name, T x) {
+      scopes_.push_back(base::make_unique<LocalNameScope>(
+          visitor_, std::move(name), std::move(x)));
+      return static_cast<T*>(scopes_.back()->bound_value());
     }
 
    private:
-    bool new_lines_;
     ImplementationVisitor* visitor_;
+    std::vector<std::unique_ptr<LocalNameScope>> scopes_;
   };
 
-  Callable* LookupCall(const std::string& name, const Arguments& arguments,
-                       const TypeVector& specialization_types);
+  class HideLocalNamesScope {
+   public:
+    HideLocalNamesScope(ImplementationVisitor* visitor,
+                        QualifiedId new_module_name)
+        : visitor_(visitor), current_module_name_(new_module_name) {
+      std::swap(stored_local_names_, visitor_->local_names_);
+    }
+    ~HideLocalNamesScope() {
+      std::swap(stored_local_names_, visitor_->local_names_);
+    }
 
-  bool GenerateChangedVarFromControlSplit(const Variable* v, bool first = true);
+   private:
+    ImplementationVisitor* visitor_;
+    std::unordered_map<std::string, std::unique_ptr<LocalDeclarable>>
+        stored_local_names_;
+    CurrentModuleName::Scope current_module_name_;
+  };
 
-  void GetFlattenedStructsVars(const Variable* base,
-                               std::set<const Variable*>* vars);
+  AbstractValue CopyToTopOfStack(AbstractValue value);
+  void MoveFromTopOfStack(const AbstractValue& destination,
+                          AbstractValue origin);
+  AbstractValue ChangeType(AbstractValue value, const Type* to);
+  void MoveValues(std::vector<AbstractValue>* values,
+                  BottomOffset destination_base);
 
-  void GenerateChangedVarsFromControlSplit(AstNode* node);
+  // Assert that the arguments are consecutive and form the top of the stack.
+  // Return the starting position of this range.
+  BottomOffset TopOfStackRange(
+      const std::vector<AbstractValue>& top_of_stack_values);
+  AbstractValue CombineTopOfStack(
+      const std::vector<AbstractValue>& top_of_stack_values, const Type* type);
+
+  void GotoLabel(LocalLabel* label, const std::vector<Expression*> arguments);
+  void DoReturn(base::Optional<Expression*> value = base::nullopt);
+
+  AbstractValue Visit(Expression* expr);
+#define VISIT_EXPRESSION(T) AbstractValue Visit(T* expr);
+  AST_EXPRESSION_NODE_KIND_LIST(VISIT_EXPRESSION)
+#undef VISIT_EXPRESSION
+
+  CanTerminate Visit(Statement* stmt);
+#define VISIT_STATEMENT(T) CanTerminate Visit(T* stmt);
+  AST_STATEMENT_NODE_KIND_LIST(VISIT_STATEMENT)
+#undef VISIT_STATEMENT
+
+  CanTerminate Visit(VarDeclarationStatement* stmt,
+                     VariadicLocalNameScope* scope);
+
+  void Visit(TorqueBuiltinDeclaration* decl);
+  AbstractValue InlineConstant(ConstDeclaration* decl);
+
+  LocationReference GetLocationReference(LocationExpression* location);
+  LocationReference GetLocationReference(IdentifierExpression* location);
+  LocationReference GetLocationReference(FieldAccessExpression* location);
+  LocationReference GetLocationReference(ElementAccessExpression* location);
+
+  AbstractValue GenerateFetchFromLocation(const LocationReference& location,
+                                          bool preserve_reference);
+  AbstractValue GenerateAssignToLocation(const LocationReference& reference,
+                                         AbstractValue assignment_value);
+
+  AbstractValue GetBuiltinCode(TorqueBuiltinDeclaration* builtin);
+
+  AbstractValue InlineMacro(TorqueMacroDeclaration* decl,
+                            const std::vector<AbstractValue>& arguments,
+                            const std::vector<LocalLabel*>& labels,
+                            BottomOffset return_offset);
 
   const Type* GetCommonType(const Type* left, const Type* right);
 
-  VisitResult GenerateCopy(const VisitResult& to_copy);
+  AbstractValue GenerateCall(const RelativeId& callable_name,
+                             const std::vector<const Type*>& generic_arguments,
+                             std::vector<AbstractValue> arguments,
+                             const std::vector<LocalLabel*>& labels = {});
+  void GenerateVariableDeclaration(const std::string& name,
+                                   ConstOrMutable is_const,
+                                   AbstractValue intial_value,
+                                   VariadicLocalNameScope* scope);
 
-  void GenerateAssignToVariable(Variable* var, VisitResult value);
-
-  void GenerateAssignToLocation(LocationExpression* location,
-                                const LocationReference& reference,
-                                VisitResult assignment_value);
-
-  void GenerateVariableDeclaration(const Variable* var);
-
-  Variable* GeneratePredeclaredVariableDeclaration(
-      const std::string& name,
-      const base::Optional<VisitResult>& initialization);
-
-  Variable* GenerateVariableDeclaration(
-      AstNode* node, const std::string& name, bool is_const,
-      const base::Optional<const Type*>& type,
-      const base::Optional<VisitResult>& initialization = {});
-
-  void GenerateParameter(const std::string& parameter_name);
-
-  void GenerateParameterList(const NameVector& list, size_t first = 0);
-
-  VisitResult GenerateCall(const std::string& callable_name,
-                           Arguments parameters,
-                           const TypeVector& specialization_types = {},
-                           bool tail_call = false);
-  VisitResult GeneratePointerCall(Expression* callee,
-                                  const Arguments& parameters, bool tail_call);
-
-  bool GenerateLabeledStatementBlocks(
-      const std::vector<Statement*>& blocks,
-      const std::vector<Label*>& statement_labels, Label* merge_label);
-
-  void GenerateBranch(const VisitResult& condition, Label* true_label,
-                      Label* false_label);
-
-  bool GenerateExpressionBranch(Expression* expression,
-                                const std::vector<Label*>& statement_labels,
-                                const std::vector<Statement*>& statement_blocks,
-                                Label* merge_label);
-
-  void GenerateMacroFunctionDeclaration(std::ostream& o,
-                                        const std::string& macro_prefix,
-                                        Macro* macro);
-  void GenerateFunctionDeclaration(std::ostream& o,
-                                   const std::string& macro_prefix,
-                                   const std::string& name,
-                                   const Signature& signature,
-                                   const NameVector& parameter_names);
-
-  VisitResult GenerateImplicitConvert(const Type* destination_type,
-                                      VisitResult source);
-
-  void Specialize(const SpecializationKey& key, CallableNode* callable,
-                  const CallableNodeSignature* signature,
-                  Statement* body) override {
-    Declarations::GenericScopeActivator scope(declarations(), key);
-    Visit(callable, MakeSignature(signature), body);
-  }
-
-  std::string NewTempVariable();
-
-  std::string GenerateNewTempVariable(const Type* type);
-
-  void GenerateLabelDefinition(Label* label, AstNode* node = nullptr);
-
-  void GenerateLabelBind(Label* label);
-
-  void GenerateLabelGoto(Label* label);
-
-  std::vector<Label*> LabelsFromIdentifiers(
-      const std::vector<std::string>& names);
-
-  std::ostream& source_out() { return module_->source_stream(); }
-
-  std::ostream& header_out() { return module_->header_stream(); }
-
-  size_t indent_;
-  int32_t next_temp_;
+ private:
+  std::unordered_map<std::string, std::unique_ptr<LocalDeclarable>>
+      local_names_;
 };
 
 }  // namespace torque

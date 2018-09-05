@@ -32,18 +32,33 @@ void UpdateSourcePosition(InputPosition from, InputPosition to,
 
 }  // namespace
 
+ParseResultIterator::ParseResultIterator(const Item* completed_item,
+                                         MatchedInput matched_input,
+                                         const LexerResult& tokens)
+    : children_(completed_item->Children()),
+      matched_input_(matched_input),
+      tokens_(tokens) {}
+
+base::Optional<ParseResult> ParseResultIterator::TryNext() {
+  while (i_ < children_.size()) {
+    if (children_[i_] == nullptr) {
+      ++i_;
+      continue;
+    }
+    base::Optional<ParseResult> result =
+        children_[i_]->left()->RunAction(children_[i_], tokens_);
+    i_++;
+    if (!result) continue;
+    return std::move(*result);
+  }
+  return base::nullopt;
+}
+
 base::Optional<ParseResult> Rule::RunAction(const Item* completed_item,
                                             const LexerResult& tokens) const {
-  std::vector<ParseResult> results;
-  for (const Item* child : completed_item->Children()) {
-    if (!child) continue;
-    base::Optional<ParseResult> child_result =
-        child->left()->RunAction(child, tokens);
-    if (child_result) results.push_back(std::move(*child_result));
-  }
   MatchedInput matched_input = completed_item->GetMatchedInput(tokens);
   CurrentSourcePosition::Scope pos_scope(matched_input.pos);
-  ParseResultIterator iterator(std::move(results), matched_input);
+  ParseResultIterator iterator(completed_item, matched_input, tokens);
   return action_(&iterator);
 }
 

@@ -252,17 +252,45 @@ extern operator '>=' macro UintPtrGreaterThanOrEqual(uintptr, uintptr): bool;
 extern operator '==' macro Float64Equal(float64, float64): bool;
 extern operator '!=' macro Float64NotEqual(float64, float64): bool;
 
-extern operator
-'<' macro BranchIfNumberLessThan(Number, Number): never labels Taken, NotTaken;
-extern operator
-'<=' macro BranchIfNumberLessThanOrEqual(Number, Number): never labels Taken,
-    NotTaken;
-extern operator
-'>' macro BranchIfNumberGreaterThan(Number, Number): never labels Taken,
-    NotTaken;
-extern operator '>=' macro BranchIfNumberGreaterThanOrEqual(Number, Number):
-    never labels Taken,
-    NotTaken;
+extern macro BranchIfNumberLessThan(Number, Number): never labels IfTrue, IfFalse;
+operator '<' macro NumberLessThan(x: Number, y: Number): bool {
+  try {
+    BranchIfNumberLessThan(x,y) otherwise IfTrue, IfFalse;
+  } label IfTrue {
+    return true;
+  } label IfFalse {
+    return false;
+  }
+}
+extern macro BranchIfNumberLessThanOrEqual(Number, Number): never labels IfTrue,
+    IfFalse;
+operator '<=' macro NumberLessThanOrEqual(x: Number, y: Number): bool {
+  try {
+    BranchIfNumberLessThanOrEqual(x,y) otherwise IfTrue, IfFalse;
+  } label IfTrue {
+    return true;
+  } label IfFalse {
+    return false;
+  }
+}
+operator '>' macro NumberGreaterThan(x: Number, y: Number): bool {
+  try {
+    BranchIfNumberLessThan(y,x) otherwise IfTrue, IfFalse;
+  } label IfTrue {
+    return true;
+  } label IfFalse {
+    return false;
+  }
+}
+operator '>=' macro NumberGreaterThanOrEqual(x: Number, y: Number): bool {
+  try {
+    BranchIfNumberLessThanOrEqual(y,x) otherwise IfTrue, IfFalse;
+  } label IfTrue {
+    return true;
+  } label IfFalse {
+    return false;
+  }
+}
 
 extern operator '==' macro WordEqual(Object, Object): bool;
 extern operator '!=' macro WordNotEqual(Object, Object): bool;
@@ -609,9 +637,16 @@ const kCOWMap: Map = unsafe_cast<Map>(LoadRoot(kFixedCOWArrayMapRootIndex));
 const kEmptyFixedArray: FixedArrayBase =
     unsafe_cast<FixedArrayBase>(LoadRoot(kEmptyFixedArrayRootIndex));
 
-extern macro BranchIfFastJSArray(Object, Context): never labels Taken, NotTaken;
-extern macro BranchIfNotFastJSArray(Object, Context): never labels Taken,
-    NotTaken;
+extern macro BranchIfFastJSArray(Object, Context): never labels IfTrue, IfFalse;
+macro IsFastJSArray(o: object, context : Context) : bool {
+  try {
+    BranchIfFAstJSArray(o, context) otherwise IfTrue, IfFalse;
+  } label IfTrue {
+    return true;
+  } label IfFalse {
+    return false;
+  }
+}
 
 extern macro IsPrototypeInitialArrayPrototype(Context, Map): bool;
 extern macro IsNoElementsProtectorCellInvalid(): bool;
@@ -759,12 +794,14 @@ macro NumberIsNaN(number: Number): bool {
   }
 }
 
-extern macro BranchIfToBooleanIsTrue(Object): never labels Taken, NotTaken;
+extern macro BranchIfToBooleanIsTrue(Object): never labels IfTrue, IfFalse;
 
 macro ToBoolean(obj: Object): bool {
-  if (BranchIfToBooleanIsTrue(obj)) {
+  try {
+    BranchIfToBooleanIsTrue(obj) otherwise IfTrue, IfFalse;
+  } label IfTrue {
     return true;
-  } else {
+  } label IfFalse {
     return false;
   }
 }

@@ -108,7 +108,7 @@ module array {
 
   // https://tc39.github.io/ecma262/#sec-array.prototype.splice
   javascript builtin ArraySpliceTorque(
-      context: Context, receiver: Object, ...arguments): Object {
+      context: Context, receiver: JSReceiver, ...arguments): Object {
     // 1. Let O be ? ToObject(this value).
     let o: JSReceiver = ToObject(context, receiver);
 

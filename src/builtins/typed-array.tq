@@ -255,7 +255,7 @@ module typed_array {
 
   // https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.sort
   javascript builtin TypedArrayPrototypeSort(
-      context: Context, receiver: Object, ...arguments): JSTypedArray {
+      context: Context, receiver: JSReceiver, ...arguments): JSTypedArray {
     // 1. If comparefn is not undefined and IsCallable(comparefn) is false,
     //    throw a TypeError exception.
     const comparefn_obj: Object =

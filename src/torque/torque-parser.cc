@@ -3,19 +3,39 @@
 // found in the LICENSE file.
 
 #include <cctype>
+#include <map>
 
+#include "src/torque/declarations.h"
 #include "src/torque/earley-parser.h"
 #include "src/torque/torque-parser.h"
+#include "src/torque/type-oracle.h"
 #include "src/torque/utils.h"
 
 namespace v8 {
 namespace internal {
 namespace torque {
 
-DEFINE_CONTEXTUAL_VARIABLE(CurrentAst);
+DECLARE_CONTEXTUAL_VARIABLE(CurrentBoundTypeVariables,
+                            std::map<std::string, const TypeVariable*>);
+DEFINE_CONTEXTUAL_VARIABLE(CurrentBoundTypeVariables);
 
-using TypeList = std::vector<TypeExpression*>;
-using GenericParameters = std::vector<std::string>;
+using TypeList = std::vector<const Type*>;
+struct BoundTypeVariableScope {
+  explicit BoundTypeVariableScope(
+      const std::vector<const TypeVariable*>& variables) {
+    std::map<std::string, const TypeVariable*>& bound_type_variables =
+        CurrentBoundTypeVariables::Get();
+    CHECK(bound_type_variables.empty());
+    for (const TypeVariable* var : variables) {
+      if (bound_type_variables.count(var->name())) {
+        ReportError("duplicate generic type parameter \"" + var->name() + "\"");
+      }
+      bound_type_variables[var->name()] =
+          TypeOracle::FreshTypeVariable(var->name());
+    }
+  }
+  ~BoundTypeVariableScope() { CurrentBoundTypeVariables::Get().clear(); }
+};
 
 struct ExpressionWithSource {
   Expression* expression;
@@ -25,7 +45,7 @@ struct ExpressionWithSource {
 struct TypeswitchCase {
   SourcePosition pos;
   base::Optional<std::string> name;
-  TypeExpression* type;
+  const Type* type;
   Statement* block;
 };
 
@@ -37,24 +57,24 @@ enum class ParseResultHolderBase::TypeId {
   kLocationExpressionPtr,
   kStatementPtr,
   kDeclarationPtr,
-  kTypeExpressionPtr,
-  kLabelBlockPtr,
-  kNameAndTypeExpression,
-  kStdVectorOfNameAndTypeExpression,
+  kTypePtr,
+  kLabelBlock,
+  kNameAndType,
+  kStdVectorOfNameAndType,
   kIncrementDecrementOperator,
   kOptionalStdString,
   kStdVectorOfStatementPtr,
   kStdVectorOfDeclarationPtr,
   kStdVectorOfExpressionPtr,
   kExpressionWithSource,
-  kParameterList,
+  kNamedParameterList,
   kRangeExpression,
   kOptionalRangeExpression,
   kTypeList,
   kOptionalTypeList,
-  kLabelAndTypes,
-  kStdVectorOfLabelAndTypes,
-  kStdVectorOfLabelBlockPtr,
+  kTypedLabel,
+  kStdVectorOfTypedLabel,
+  kStdVectorOfLabelBlock,
   kOptionalStatementPtr,
   kOptionalExpressionPtr,
   kTypeswitchCase,
@@ -75,12 +95,11 @@ template <>
 V8_EXPORT_PRIVATE const ParseResultTypeId ParseResultHolder<Declaration*>::id =
     ParseResultTypeId::kDeclarationPtr;
 template <>
-V8_EXPORT_PRIVATE const ParseResultTypeId
-    ParseResultHolder<TypeExpression*>::id =
-        ParseResultTypeId::kTypeExpressionPtr;
+V8_EXPORT_PRIVATE const ParseResultTypeId ParseResultHolder<const Type*>::id =
+    ParseResultTypeId::kTypePtr;
 template <>
-V8_EXPORT_PRIVATE const ParseResultTypeId ParseResultHolder<LabelBlock*>::id =
-    ParseResultTypeId::kLabelBlockPtr;
+V8_EXPORT_PRIVATE const ParseResultTypeId ParseResultHolder<LabelBlock>::id =
+    ParseResultTypeId::kLabelBlock;
 template <>
 V8_EXPORT_PRIVATE const ParseResultTypeId ParseResultHolder<Expression*>::id =
     ParseResultTypeId::kExpressionPtr;
@@ -92,13 +111,12 @@ template <>
 V8_EXPORT_PRIVATE const ParseResultTypeId ParseResultHolder<Statement*>::id =
     ParseResultTypeId::kStatementPtr;
 template <>
-V8_EXPORT_PRIVATE const ParseResultTypeId
-    ParseResultHolder<NameAndTypeExpression>::id =
-        ParseResultTypeId::kNameAndTypeExpression;
+V8_EXPORT_PRIVATE const ParseResultTypeId ParseResultHolder<NameAndType>::id =
+    ParseResultTypeId::kNameAndType;
 template <>
 V8_EXPORT_PRIVATE const ParseResultTypeId
-    ParseResultHolder<std::vector<NameAndTypeExpression>>::id =
-        ParseResultTypeId::kStdVectorOfNameAndTypeExpression;
+    ParseResultHolder<std::vector<NameAndType>>::id =
+        ParseResultTypeId::kStdVectorOfNameAndType;
 template <>
 V8_EXPORT_PRIVATE const ParseResultTypeId
     ParseResultHolder<IncrementDecrementOperator>::id =
@@ -124,8 +142,9 @@ V8_EXPORT_PRIVATE const ParseResultTypeId
     ParseResultHolder<ExpressionWithSource>::id =
         ParseResultTypeId::kExpressionWithSource;
 template <>
-V8_EXPORT_PRIVATE const ParseResultTypeId ParseResultHolder<ParameterList>::id =
-    ParseResultTypeId::kParameterList;
+V8_EXPORT_PRIVATE const ParseResultTypeId
+    ParseResultHolder<NamedParameterList>::id =
+        ParseResultTypeId::kNamedParameterList;
 template <>
 V8_EXPORT_PRIVATE const ParseResultTypeId
     ParseResultHolder<RangeExpression>::id =
@@ -142,16 +161,16 @@ V8_EXPORT_PRIVATE const ParseResultTypeId
     ParseResultHolder<base::Optional<TypeList>>::id =
         ParseResultTypeId::kOptionalTypeList;
 template <>
-V8_EXPORT_PRIVATE const ParseResultTypeId ParseResultHolder<LabelAndTypes>::id =
-    ParseResultTypeId::kLabelAndTypes;
+V8_EXPORT_PRIVATE const ParseResultTypeId ParseResultHolder<TypedLabel>::id =
+    ParseResultTypeId::kTypedLabel;
 template <>
 V8_EXPORT_PRIVATE const ParseResultTypeId
-    ParseResultHolder<std::vector<LabelAndTypes>>::id =
-        ParseResultTypeId::kStdVectorOfLabelAndTypes;
+    ParseResultHolder<std::vector<TypedLabel>>::id =
+        ParseResultTypeId::kStdVectorOfTypedLabel;
 template <>
 V8_EXPORT_PRIVATE const ParseResultTypeId
-    ParseResultHolder<std::vector<LabelBlock*>>::id =
-        ParseResultTypeId::kStdVectorOfLabelBlockPtr;
+    ParseResultHolder<std::vector<LabelBlock>>::id =
+        ParseResultTypeId::kStdVectorOfLabelBlock;
 template <>
 V8_EXPORT_PRIVATE const ParseResultTypeId
     ParseResultHolder<base::Optional<Statement*>>::id =
@@ -170,16 +189,13 @@ V8_EXPORT_PRIVATE const ParseResultTypeId
 
 namespace {
 
-base::Optional<ParseResult> AddGlobalDeclaration(
-    ParseResultIterator* child_results) {
-  auto declaration = child_results->NextAs<Declaration*>();
-  CurrentAst::Get().declarations().push_back(declaration);
-  return base::nullopt;
+QualifiedId Qualify(std::string name) {
+  return CurrentModuleName::Get().Extend(RelativeId{std::move(name)});
 }
 
 template <class T, class... Args>
 T* MakeNode(Args... args) {
-  return CurrentAst::Get().AddNode(std::unique_ptr<T>(
+  return Declarations::AddNode(std::unique_ptr<T>(
       new T(CurrentSourcePosition::Get(), std::move(args)...)));
 }
 
@@ -188,8 +204,8 @@ base::Optional<ParseResult> MakeCall(ParseResultIterator* child_results) {
   auto generic_args = child_results->NextAs<TypeList>();
   auto args = child_results->NextAs<std::vector<Expression*>>();
   auto labels = child_results->NextAs<std::vector<std::string>>();
-  Expression* result =
-      MakeNode<CallExpression>(callee, false, generic_args, args, labels);
+  Expression* result = MakeNode<CallExpression>(
+      MakeNode<IdentifierExpression>(callee, generic_args), args, labels);
   return ParseResult{result};
 }
 
@@ -199,7 +215,7 @@ base::Optional<ParseResult> MakeBinaryOperator(
   auto op = child_results->NextAs<std::string>();
   auto right = child_results->NextAs<Expression*>();
   Expression* result = MakeNode<CallExpression>(
-      op, true, TypeList{}, std::vector<Expression*>{left, right},
+      MakeNode<IdentifierExpression>(op), std::vector<Expression*>{left, right},
       std::vector<std::string>{});
   return ParseResult{result};
 }
@@ -208,36 +224,31 @@ base::Optional<ParseResult> MakeUnaryOperator(
     ParseResultIterator* child_results) {
   auto op = child_results->NextAs<std::string>();
   auto e = child_results->NextAs<Expression*>();
-  Expression* result = MakeNode<CallExpression>(op, true, TypeList{},
-                                                std::vector<Expression*>{e},
-                                                std::vector<std::string>{});
+  Expression* result = MakeNode<CallExpression>(
+      MakeNode<IdentifierExpression>(op), std::vector<Expression*>{e},
+      std::vector<std::string>{});
   return ParseResult{result};
 }
 
 template <bool has_varargs>
-base::Optional<ParseResult> MakeParameterListFromTypes(
+base::Optional<ParseResult> MakeNamedParameterListFromTypes(
     ParseResultIterator* child_results) {
   auto types = child_results->NextAs<TypeList>();
-  ParameterList result;
-  result.types = std::move(types);
-  result.has_varargs = has_varargs;
-  return ParseResult{std::move(result)};
+  return ParseResult{NamedParameterList{std::move(types), {}, has_varargs, ""}};
 }
 template <bool has_varargs>
-base::Optional<ParseResult> MakeParameterListFromNameAndTypeList(
+base::Optional<ParseResult> MakeNamedParameterListFromNameAndTypeList(
     ParseResultIterator* child_results) {
-  auto params = child_results->NextAs<std::vector<NameAndTypeExpression>>();
+  auto params = child_results->NextAs<std::vector<NameAndType>>();
   std::string arguments_variable = "";
-  if (child_results->HasNext()) {
-    arguments_variable = child_results->NextAs<std::string>();
+  if (base::Optional<std::string> s = child_results->TryNextAs<std::string>()) {
+    arguments_variable = *s;
   }
-  ParameterList result;
-  for (NameAndTypeExpression& pair : params) {
+  NamedParameterList result{{}, {}, has_varargs, arguments_variable};
+  for (NameAndType& pair : params) {
     result.names.push_back(std::move(pair.name));
     result.types.push_back(pair.type);
   }
-  result.has_varargs = has_varargs;
-  result.arguments_variable = arguments_variable;
   return ParseResult{std::move(result)};
 }
 
@@ -260,171 +271,229 @@ base::Optional<ParseResult> MakeDebugStatement(
 }
 
 base::Optional<ParseResult> MakeVoidType(ParseResultIterator* child_results) {
-  TypeExpression* result = MakeNode<BasicTypeExpression>(false, "void");
+  const Type* result = TypeOracle::GetVoidType();
   return ParseResult{result};
 }
 
-base::Optional<ParseResult> MakeExternalMacro(
-    ParseResultIterator* child_results) {
-  auto operator_name = child_results->NextAs<base::Optional<std::string>>();
-  auto name = child_results->NextAs<std::string>();
-  auto generic_parameters = child_results->NextAs<GenericParameters>();
-  auto args = child_results->NextAs<ParameterList>();
-  auto return_type = child_results->NextAs<TypeExpression*>();
-  auto labels = child_results->NextAs<LabelAndTypesVector>();
-  MacroDeclaration* macro = MakeNode<ExternalMacroDeclaration>(
-      name, operator_name, args, return_type, labels);
-  Declaration* result;
-  if (generic_parameters.empty()) {
-    result = MakeNode<StandardDeclaration>(macro, nullptr);
-  } else {
-    result = MakeNode<GenericDeclaration>(macro, generic_parameters);
+MacroDeclaration* MakeForwardingOperatorDeclaration(
+    const std::string& operator_name, const std::string& macro_name,
+    const std::vector<const TypeVariable*>& generic_parameters,
+    const NamedParameterList& args, const Type* return_type,
+    const std::vector<TypedLabel>& labels) {
+  std::vector<const Type*> generic_arguments;
+  for (const TypeVariable* var : generic_parameters) {
+    generic_arguments.push_back(var);
   }
-  return ParseResult{result};
+  std::vector<Expression*> arguments;
+  for (const std::string& s : args.names) {
+    arguments.push_back(MakeNode<IdentifierExpression>(s));
+  }
+  std::vector<std::string> label_names;
+  for (const TypedLabel& l : labels) {
+    label_names.push_back(l.name);
+  }
+  Expression* call = MakeNode<CallExpression>(
+      MakeNode<IdentifierExpression>(macro_name, generic_arguments), arguments,
+      label_names);
+  Statement* body;
+  if (return_type == TypeOracle::GetVoidType() ||
+      return_type == TypeOracle::GetNeverType()) {
+    body = MakeNode<ExpressionStatement>(call);
+  } else {
+    body = MakeNode<ReturnStatement>(call);
+  }
+  return MakeNode<TorqueMacroDeclaration>(Qualify(operator_name), args,
+                                          return_type, labels, body);
 }
 
-base::Optional<ParseResult> MakeTorqueMacroDeclaration(
+base::Optional<ParseResult> AddExternalMacroDeclaration(
     ParseResultIterator* child_results) {
   auto operator_name = child_results->NextAs<base::Optional<std::string>>();
   auto name = child_results->NextAs<std::string>();
-  auto generic_parameters = child_results->NextAs<GenericParameters>();
-  auto args = child_results->NextAs<ParameterList>();
-  auto return_type = child_results->NextAs<TypeExpression*>();
-  auto labels = child_results->NextAs<LabelAndTypesVector>();
+  auto generic_parameter_names =
+      child_results->NextAs<std::vector<std::string>>();
+  if (!generic_parameter_names.empty()) {
+    ReportError("external macros cannot be generic");
+  }
+  auto args = child_results->NextAs<NamedParameterList>();
+  auto return_type = child_results->NextAs<const Type*>();
+  auto labels = child_results->NextAs<std::vector<TypedLabel>>();
+  Declarations::AddDeclaration(MakeNode<ExternalMacroDeclaration>(
+      Qualify(name), name, args, return_type, labels));
+  if (operator_name) {
+    Declarations::AddDeclaration(MakeForwardingOperatorDeclaration(
+        *operator_name, name, {}, args, return_type, labels));
+  }
+  return base::nullopt;
+}
+
+base::Optional<ParseResult> AddTorqueMacroDeclaration(
+    ParseResultIterator* child_results) {
+  auto operator_name = child_results->NextAs<base::Optional<std::string>>();
+  auto name = child_results->NextAs<std::string>();
+  auto generic_parameter_names =
+      child_results->NextAs<std::vector<std::string>>();
+  std::vector<const TypeVariable*> generic_parameters =
+      TypeOracle::FreshTypeVariables(std::move(generic_parameter_names));
+  BoundTypeVariableScope bound_type_variables{generic_parameters};
+  auto args = child_results->NextAs<NamedParameterList>();
+  auto return_type = child_results->NextAs<const Type*>();
+  auto labels = child_results->NextAs<std::vector<TypedLabel>>();
   auto body = child_results->NextAs<base::Optional<Statement*>>();
   MacroDeclaration* macro = MakeNode<TorqueMacroDeclaration>(
-      name, operator_name, args, return_type, labels);
-  Declaration* result;
+      Qualify(std::move(name)), args, return_type, labels, body);
+  base::Optional<MacroDeclaration*> op_declaration;
+  if (operator_name) {
+    op_declaration = MakeForwardingOperatorDeclaration(
+        *operator_name, name, generic_parameters, args, return_type, labels);
+  }
   if (generic_parameters.empty()) {
     if (!body) ReportError("A non-generic declaration needs a body.");
-    result = MakeNode<StandardDeclaration>(macro, *body);
+    Declarations::AddDeclaration(macro);
+    if (op_declaration) {
+      Declarations::AddDeclaration(*op_declaration);
+    }
   } else {
-    result = MakeNode<GenericDeclaration>(macro, generic_parameters, body);
+    Declarations::AddDeclaration(
+        MakeNode<GenericDeclaration>(generic_parameters, macro));
+    if (op_declaration) {
+      Declarations::AddDeclaration(
+          MakeNode<GenericDeclaration>(generic_parameters, *op_declaration));
+    }
   }
-  return ParseResult{result};
+  return base::nullopt;
 }
 
-base::Optional<ParseResult> MakeTorqueBuiltinDeclaration(
+base::Optional<ParseResult> AddTorqueBuiltinDeclaration(
     ParseResultIterator* child_results) {
   auto javascript_linkage = child_results->NextAs<bool>();
   auto name = child_results->NextAs<std::string>();
-  auto generic_parameters = child_results->NextAs<GenericParameters>();
-  auto args = child_results->NextAs<ParameterList>();
-  auto return_type = child_results->NextAs<TypeExpression*>();
+  auto generic_parameter_names =
+      child_results->NextAs<std::vector<std::string>>();
+  std::vector<const TypeVariable*> generic_parameters =
+      TypeOracle::FreshTypeVariables(std::move(generic_parameter_names));
+  BoundTypeVariableScope bound_type_variables{generic_parameters};
+  auto args = child_results->NextAs<NamedParameterList>();
+  auto return_type = child_results->NextAs<const Type*>();
   auto body = child_results->NextAs<base::Optional<Statement*>>();
   BuiltinDeclaration* builtin = MakeNode<TorqueBuiltinDeclaration>(
-      javascript_linkage, name, args, return_type);
-  Declaration* result;
+      javascript_linkage, Qualify(name), name, std::move(args), return_type,
+      body);
   if (generic_parameters.empty()) {
     if (!body) ReportError("A non-generic declaration needs a body.");
-    result = MakeNode<StandardDeclaration>(builtin, *body);
+    Declarations::AddDeclaration(builtin);
   } else {
-    result = MakeNode<GenericDeclaration>(builtin, generic_parameters, body);
+    Declarations::AddDeclaration(
+        MakeNode<GenericDeclaration>(generic_parameters, builtin));
   }
-  return ParseResult{result};
+  return base::nullopt;
 }
 
-base::Optional<ParseResult> MakeConstDeclaration(
+base::Optional<ParseResult> AddConstDeclaration(
     ParseResultIterator* child_results) {
   auto name = child_results->NextAs<std::string>();
-  auto type = child_results->NextAs<TypeExpression*>();
+  auto type = child_results->NextAs<const Type*>();
   auto expression = child_results->NextAs<Expression*>();
-  Declaration* result =
-      MakeNode<ConstDeclaration>(std::move(name), type, expression);
-  return ParseResult{result};
+  Declarations::AddDeclaration(
+      MakeNode<ConstDeclaration>(Qualify(std::move(name)), type, expression));
+  return base::nullopt;
 }
 
-base::Optional<ParseResult> MakeExternConstDeclaration(
+base::Optional<ParseResult> AddExternConstDeclaration(
     ParseResultIterator* child_results) {
   auto name = child_results->NextAs<std::string>();
-  auto type = child_results->NextAs<TypeExpression*>();
+  auto type = child_results->NextAs<const Type*>();
   auto literal = child_results->NextAs<std::string>();
-  Declaration* result = MakeNode<ExternConstDeclaration>(std::move(name), type,
-                                                         std::move(literal));
-  return ParseResult{result};
+  Declarations::AddDeclaration(MakeNode<ExternConstDeclaration>(
+      Qualify(std::move(name)), type, std::move(literal)));
+  return base::nullopt;
 }
 
-base::Optional<ParseResult> MakeTypeAliasDeclaration(
+base::Optional<ParseResult> AddTypeAliasDeclaration(
     ParseResultIterator* child_results) {
   auto name = child_results->NextAs<std::string>();
-  auto type = child_results->NextAs<TypeExpression*>();
-  Declaration* result = MakeNode<TypeAliasDeclaration>(std::move(name), type);
-  return ParseResult{result};
+  auto type = child_results->NextAs<const Type*>();
+  TypeOracle::AddTypeBinding(Qualify(name), type);
+  return base::nullopt;
 }
 
-base::Optional<ParseResult> MakeTypeDeclaration(
+base::Optional<ParseResult> AddTypeDeclaration(
     ParseResultIterator* child_results) {
   auto name = child_results->NextAs<std::string>();
   auto extends = child_results->NextAs<base::Optional<std::string>>();
   auto generates = child_results->NextAs<base::Optional<std::string>>();
   auto constexpr_generates =
       child_results->NextAs<base::Optional<std::string>>();
-  Declaration* result = MakeNode<TypeDeclaration>(
-      std::move(name), std::move(extends), std::move(generates),
-      std::move(constexpr_generates));
-  return ParseResult{result};
+
+  base::Optional<const Type*> extends_type;
+  if (extends)
+    extends_type = TypeOracle::LookupRelative(CurrentModuleName::Get(),
+                                              RelativeId{*extends});
+  TypeOracle::DeclareAbstractType(Qualify(std::move(name)), extends_type,
+                                  std::move(generates),
+                                  std::move(constexpr_generates));
+  return base::nullopt;
 }
 
-base::Optional<ParseResult> MakeExplicitModuleDeclaration(
+base::Optional<ParseResult> VisitModuleDeclaration(
     ParseResultIterator* child_results) {
   auto name = child_results->NextAs<std::string>();
-  auto declarations = child_results->NextAs<std::vector<Declaration*>>();
-  Declaration* result = MakeNode<ExplicitModuleDeclaration>(
-      std::move(name), std::move(declarations));
-  return ParseResult{result};
+  CurrentModuleName::Scope current_module_name{
+      CurrentModuleName::Get().Extend(RelativeId{name})};
+  child_results->VisitRemainingWithoutResult();
+  return base::nullopt;
 }
 
-base::Optional<ParseResult> MakeSpecializationDeclaration(
+base::Optional<ParseResult> AddSpecializationDeclaration(
     ParseResultIterator* child_results) {
   auto name = child_results->NextAs<std::string>();
-  auto generic_parameters =
-      child_results->NextAs<std::vector<TypeExpression*>>();
-  auto parameters = child_results->NextAs<ParameterList>();
-  auto return_type = child_results->NextAs<TypeExpression*>();
-  auto labels = child_results->NextAs<LabelAndTypesVector>();
+  auto generic_parameters = child_results->NextAs<std::vector<const Type*>>();
+  auto parameters = child_results->NextAs<NamedParameterList>();
+  auto return_type = child_results->NextAs<const Type*>();
+  auto labels = child_results->NextAs<std::vector<TypedLabel>>();
   auto body = child_results->NextAs<Statement*>();
-  Declaration* result = MakeNode<SpecializationDeclaration>(
-      std::move(name), std::move(generic_parameters), std::move(parameters),
-      return_type, std::move(labels), body);
-  return ParseResult{result};
+  Declarations::QueueExplicitSpecialization(GenericSpecialization{
+      CurrentSourcePosition::Get(), Qualify(std::move(name)),
+      std::move(generic_parameters),
+      Signature{std::move(parameters), return_type, std::move(labels)}, body});
+  return base::nullopt;
 }
 
-base::Optional<ParseResult> MakeStructDeclaration(
+base::Optional<ParseResult> AddStructDeclaration(
     ParseResultIterator* child_results) {
   auto name = child_results->NextAs<std::string>();
-  auto fields = child_results->NextAs<std::vector<NameAndTypeExpression>>();
-  Declaration* result =
-      MakeNode<StructDeclaration>(std::move(name), std::move(fields));
-  return ParseResult{result};
+  auto fields = child_results->NextAs<std::vector<NameAndType>>();
+  TypeOracle::AddTypeBinding(
+      Qualify(name),
+      TypeOracle::GetStructType(std::move(name), std::move(fields)));
+  return base::nullopt;
 }
 
-base::Optional<ParseResult> MakeExternalBuiltin(
+base::Optional<ParseResult> AddExternalBuiltinDeclaration(
     ParseResultIterator* child_results) {
   auto js_linkage = child_results->NextAs<bool>();
   auto name = child_results->NextAs<std::string>();
-  auto generic_parameters = child_results->NextAs<GenericParameters>();
-  auto args = child_results->NextAs<ParameterList>();
-  auto return_type = child_results->NextAs<TypeExpression*>();
-  BuiltinDeclaration* builtin =
-      MakeNode<ExternalBuiltinDeclaration>(js_linkage, name, args, return_type);
-  Declaration* result;
-  if (generic_parameters.empty()) {
-    result = MakeNode<StandardDeclaration>(builtin, nullptr);
-  } else {
-    result = MakeNode<GenericDeclaration>(builtin, generic_parameters);
+  auto generic_parameter_names =
+      child_results->NextAs<std::vector<std::string>>();
+  if (!generic_parameter_names.empty()) {
+    ReportError("external builtins cannot be generic");
   }
-  return ParseResult{result};
+  auto args = child_results->NextAs<NamedParameterList>();
+  auto return_type = child_results->NextAs<const Type*>();
+  Declarations::AddDeclaration(MakeNode<ExternalBuiltinDeclaration>(
+      js_linkage, Qualify(name), name, std::move(args), return_type));
+  return base::nullopt;
 }
 
-base::Optional<ParseResult> MakeExternalRuntime(
+base::Optional<ParseResult> AddExternalRuntimeDeclaration(
     ParseResultIterator* child_results) {
   auto name = child_results->NextAs<std::string>();
-  auto args = child_results->NextAs<ParameterList>();
-  auto return_type = child_results->NextAs<TypeExpression*>();
-  ExternalRuntimeDeclaration* runtime =
-      MakeNode<ExternalRuntimeDeclaration>(name, args, return_type);
-  Declaration* result = MakeNode<StandardDeclaration>(runtime, nullptr);
-  return ParseResult{result};
+  auto args = child_results->NextAs<NamedParameterList>();
+  auto return_type = child_results->NextAs<const Type*>();
+  ExternalRuntimeDeclaration* runtime = MakeNode<ExternalRuntimeDeclaration>(
+      Qualify(name), name, std::move(args), return_type);
+  Declarations::AddDeclaration(runtime);
+  return base::nullopt;
 }
 
 base::Optional<ParseResult> StringLiteralUnquoteAction(
@@ -437,25 +506,31 @@ base::Optional<ParseResult> MakeBasicTypeExpression(
     ParseResultIterator* child_results) {
   auto is_constexpr = child_results->NextAs<bool>();
   auto name = child_results->NextAs<std::string>();
-  TypeExpression* result =
-      MakeNode<BasicTypeExpression>(is_constexpr, std::move(name));
+  if (is_constexpr) name = CONSTEXPR_TYPE_PREFIX + name;
+  const Type* result;
+  if (CurrentBoundTypeVariables::Get().count(name)) {
+    result = CurrentBoundTypeVariables::Get()[name];
+  } else {
+    result =
+        TypeOracle::LookupRelative(CurrentModuleName::Get(), RelativeId{name});
+  }
   return ParseResult{result};
 }
 
 base::Optional<ParseResult> MakeFunctionTypeExpression(
     ParseResultIterator* child_results) {
-  auto parameters = child_results->NextAs<std::vector<TypeExpression*>>();
-  auto return_type = child_results->NextAs<TypeExpression*>();
-  TypeExpression* result =
-      MakeNode<FunctionTypeExpression>(std::move(parameters), return_type);
+  auto parameters = child_results->NextAs<std::vector<const Type*>>();
+  auto return_type = child_results->NextAs<const Type*>();
+  const Type* result =
+      TypeOracle::GetFunctionPointerType(parameters, return_type);
   return ParseResult{result};
 }
 
 base::Optional<ParseResult> MakeUnionTypeExpression(
     ParseResultIterator* child_results) {
-  auto a = child_results->NextAs<TypeExpression*>();
-  auto b = child_results->NextAs<TypeExpression*>();
-  TypeExpression* result = MakeNode<UnionTypeExpression>(a, b);
+  auto a = child_results->NextAs<const Type*>();
+  auto b = child_results->NextAs<const Type*>();
+  const Type* result = TypeOracle::GetUnionType(a, b);
   return ParseResult{result};
 }
 
@@ -525,7 +600,7 @@ base::Optional<ParseResult> MakeTypeswitchStatement(
         true, "_value", base::nullopt, expression));
   }
 
-  TypeExpression* accumulated_types;
+  const Type* accumulated_types;
   for (size_t i = 0; i < cases.size(); ++i) {
     CurrentSourcePosition::Scope current_source_position(cases[i].pos);
     Expression* value = MakeNode<IdentifierExpression>("_value");
@@ -536,7 +611,8 @@ base::Optional<ParseResult> MakeTypeswitchStatement(
     BlockStatement* case_block;
     if (i < cases.size() - 1) {
       value = MakeNode<CallExpression>(
-          "cast", false, std::vector<TypeExpression*>{cases[i].type},
+          MakeNode<IdentifierExpression>(
+              "cast", std::vector<const Type*>{cases[i].type}),
           std::vector<Expression*>{value},
           std::vector<std::string>{"_NextCase"});
       case_block = MakeNode<BlockStatement>();
@@ -551,12 +627,13 @@ base::Optional<ParseResult> MakeTypeswitchStatement(
     if (i < cases.size() - 1) {
       BlockStatement* next_block = MakeNode<BlockStatement>();
       current_block->statements.push_back(MakeNode<TryLabelStatement>(
-          case_block, std::vector<LabelBlock*>{MakeNode<LabelBlock>(
-                          "_NextCase", ParameterList::Empty(), next_block)}));
+          case_block, std::vector<LabelBlock>{LabelBlock{
+                          cases[i].pos, "_NextCase",
+                          NamedParameterList::Empty(), next_block}}));
       current_block = next_block;
     }
     accumulated_types =
-        i > 0 ? MakeNode<UnionTypeExpression>(accumulated_types, cases[i].type)
+        i > 0 ? TypeOracle::GetUnionType(accumulated_types, cases[i].type)
               : cases[i].type;
   }
   return ParseResult{result};
@@ -565,7 +642,7 @@ base::Optional<ParseResult> MakeTypeswitchStatement(
 base::Optional<ParseResult> MakeTypeswitchCase(
     ParseResultIterator* child_results) {
   auto name = child_results->NextAs<base::Optional<std::string>>();
-  auto type = child_results->NextAs<TypeExpression*>();
+  auto type = child_results->NextAs<const Type*>();
   auto block = child_results->NextAs<Statement*>();
   return ParseResult{TypeswitchCase{child_results->matched_input().pos,
                                     std::move(name), type, block}};
@@ -599,10 +676,9 @@ base::Optional<ParseResult> MakeVarDeclarationStatement(
   bool const_qualified = kind == "const";
   if (!const_qualified) DCHECK_EQ("let", kind);
   auto name = child_results->NextAs<std::string>();
-  auto type = child_results->NextAs<TypeExpression*>();
-  base::Optional<Expression*> initializer;
-  if (child_results->HasNext())
-    initializer = child_results->NextAs<Expression*>();
+  auto type = child_results->NextAs<const Type*>();
+  base::Optional<Expression*> initializer =
+      child_results->TryNextAs<Expression*>();
   Statement* result = MakeNode<VarDeclarationStatement>(
       const_qualified, std::move(name), type, initializer);
   return ParseResult{result};
@@ -640,7 +716,7 @@ base::Optional<ParseResult> MakeBlockStatement(
 base::Optional<ParseResult> MakeTryLabelStatement(
     ParseResultIterator* child_results) {
   auto try_block = child_results->NextAs<Statement*>();
-  auto label_blocks = child_results->NextAs<std::vector<LabelBlock*>>();
+  auto label_blocks = child_results->NextAs<std::vector<LabelBlock>>();
   Statement* result =
       MakeNode<TryLabelStatement>(try_block, std::move(label_blocks));
   return ParseResult{result};
@@ -669,11 +745,10 @@ base::Optional<ParseResult> MakeForLoopStatement(
 
 base::Optional<ParseResult> MakeLabelBlock(ParseResultIterator* child_results) {
   auto label = child_results->NextAs<std::string>();
-  auto parameters = child_results->NextAs<ParameterList>();
+  auto parameters = child_results->NextAs<NamedParameterList>();
   auto body = child_results->NextAs<Statement*>();
-  LabelBlock* result =
-      MakeNode<LabelBlock>(std::move(label), std::move(parameters), body);
-  return ParseResult{result};
+  return ParseResult{LabelBlock{CurrentSourcePosition::Get(), std::move(label),
+                                std::move(parameters), body}};
 }
 
 base::Optional<ParseResult> MakeRangeExpression(
@@ -694,8 +769,7 @@ base::Optional<ParseResult> MakeExpressionWithSource(
 base::Optional<ParseResult> MakeIdentifierExpression(
     ParseResultIterator* child_results) {
   auto name = child_results->NextAs<std::string>();
-  auto generic_arguments =
-      child_results->NextAs<std::vector<TypeExpression*>>();
+  auto generic_arguments = child_results->NextAs<std::vector<const Type*>>();
   LocationExpression* result = MakeNode<IdentifierExpression>(
       std::move(name), std::move(generic_arguments));
   return ParseResult{result};
@@ -795,18 +869,17 @@ base::Optional<ParseResult> MakeConditionalExpression(
   return ParseResult{result};
 }
 
-base::Optional<ParseResult> MakeLabelAndTypes(
-    ParseResultIterator* child_results) {
+base::Optional<ParseResult> MakeTypedLabel(ParseResultIterator* child_results) {
   auto name = child_results->NextAs<std::string>();
-  auto types = child_results->NextAs<std::vector<TypeExpression*>>();
-  return ParseResult{LabelAndTypes{std::move(name), std::move(types)}};
+  auto types = child_results->NextAs<std::vector<const Type*>>();
+  return ParseResult{TypedLabel{std::move(name), std::move(types)}};
 }
 
 base::Optional<ParseResult> MakeNameAndType(
     ParseResultIterator* child_results) {
   auto name = child_results->NextAs<std::string>();
-  auto type = child_results->NextAs<TypeExpression*>();
-  return ParseResult{NameAndTypeExpression{std::move(name), type}};
+  auto type = child_results->NextAs<const Type*>();
+  return ParseResult{NameAndType{std::move(name), type}};
 }
 
 base::Optional<ParseResult> ExtractAssignmentOperator(
@@ -816,7 +889,11 @@ base::Optional<ParseResult> ExtractAssignmentOperator(
   return ParseResult(std::move(result));
 }
 
-struct TorqueGrammar : Grammar {
+class TorqueGrammar : public Grammar {
+ public:
+  TorqueGrammar() : Grammar(&file) { SetWhitespace(MatchWhitespace); }
+
+ private:
   static bool MatchWhitespace(InputPosition* pos) {
     while (true) {
       if (MatchChar(std::isspace, pos)) continue;
@@ -894,8 +971,6 @@ struct TorqueGrammar : Grammar {
     return true;
   }
 
-  TorqueGrammar() : Grammar(&file) { SetWhitespace(MatchWhitespace); }
-
   // Result: std::string
   Symbol identifier = {Rule({Pattern(MatchIdentifier)}, YieldMatchedInput)};
 
@@ -912,9 +987,9 @@ struct TorqueGrammar : Grammar {
       Rule({Pattern(MatchHexLiteral)}, YieldMatchedInput)};
 
   // Result: TypeList
-  Symbol* typeList = List<TypeExpression*>(&type, Token(","));
+  Symbol* typeList = List<const Type*>(&type, Token(","));
 
-  // Result: TypeExpression*
+  // Result: const Type*
   Symbol simpleType = {
       Rule({Token("("), &type, Token(")")}),
       Rule({CheckIf(Token("constexpr")), &identifier}, MakeBasicTypeExpression),
@@ -922,11 +997,11 @@ struct TorqueGrammar : Grammar {
             &simpleType},
            MakeFunctionTypeExpression)};
 
-  // Result: TypeExpression*
+  // Result: const Type*
   Symbol type = {Rule({&simpleType}), Rule({&type, Token("|"), &simpleType},
                                            MakeUnionTypeExpression)};
 
-  // Result: GenericParameters
+  // Result: std::vector<std::string>
   Symbol genericParameters = {
       Rule({Token("<"),
             List<std::string>(
@@ -937,54 +1012,49 @@ struct TorqueGrammar : Grammar {
   Symbol genericSpecializationTypeList = {
       Rule({Token("<"), typeList, Token(">")})};
 
-  // Result: base::Optional<TypeList>
-  Symbol* optionalGenericParameters = Optional<TypeList>(&genericParameters);
-
-  // Result: ParameterList
+  // Result: NamedParameterList
   Symbol typeListMaybeVarArgs = {
-      Rule({Token("("), List<TypeExpression*>(Sequence({&type, Token(",")})),
+      Rule({Token("("), List<const Type*>(Sequence({&type, Token(",")})),
             Token("..."), Token(")")},
-           MakeParameterListFromTypes<true>),
+           MakeNamedParameterListFromTypes<true>),
       Rule({Token("("), typeList, Token(")")},
-           MakeParameterListFromTypes<false>)};
+           MakeNamedParameterListFromTypes<false>)};
 
-  // Result: LabelAndTypes
+  // Result: TypedLabel
   Symbol labelParameter = {Rule(
       {&identifier,
        TryOrDefault<TypeList>(Sequence({Token("("), typeList, Token(")")}))},
-      MakeLabelAndTypes)};
+      MakeTypedLabel)};
 
-  // Result: TypeExpression*
+  // Result: const Type*
   Symbol optionalReturnType = {Rule({Token(":"), &type}),
                                Rule({}, MakeVoidType)};
 
-  // Result: LabelAndTypesVector
-  Symbol* optionalLabelList{TryOrDefault<LabelAndTypesVector>(
+  // Result: std::vector<TypedLabel>
+  Symbol* optionalLabelList{TryOrDefault<std::vector<TypedLabel>>(
       Sequence({Token("labels"),
-                NonemptyList<LabelAndTypes>(&labelParameter, Token(","))}))};
+                NonemptyList<TypedLabel>(&labelParameter, Token(","))}))};
 
   // Result: std::vector<std::string>
   Symbol* optionalOtherwise{TryOrDefault<std::vector<std::string>>(
       Sequence({Token("otherwise"),
                 NonemptyList<std::string>(&identifier, Token(","))}))};
 
-  // Result: NameAndTypeExpression
+  // Result: NameAndType
   Symbol nameAndType = {
       Rule({&identifier, Token(":"), &type}, MakeNameAndType)};
 
-  // Result: ParameterList
-  Symbol parameterListNoVararg = {
-      Rule({Token("("), List<NameAndTypeExpression>(&nameAndType, Token(",")),
-            Token(")")},
-           MakeParameterListFromNameAndTypeList<false>)};
+  // Result: NamedParameterList
+  Symbol parameterListNoVararg = {Rule(
+      {Token("("), List<NameAndType>(&nameAndType, Token(",")), Token(")")},
+      MakeNamedParameterListFromNameAndTypeList<false>)};
 
-  // Result: ParameterList
+  // Result: NamedParameterList
   Symbol parameterListAllowVararg = {
       Rule({&parameterListNoVararg}),
-      Rule({Token("("),
-            NonemptyList<NameAndTypeExpression>(&nameAndType, Token(",")),
+      Rule({Token("("), NonemptyList<NameAndType>(&nameAndType, Token(",")),
             Token(","), Token("..."), &identifier, Token(")")},
-           MakeParameterListFromNameAndTypeList<true>)};
+           MakeNamedParameterListFromNameAndTypeList<true>)};
 
   // Result: std::string
   Symbol* OneOf(std::vector<std::string> alternatives) {
@@ -1121,10 +1191,10 @@ struct TorqueGrammar : Grammar {
                         List<Statement*>(&statement), Token("}")},
                        MakeBlockStatement)};
 
-  // Result: LabelBlock*
+  // Result: LabelBlock
   Symbol labelBlock = {
       Rule({Token("label"), &identifier,
-            TryOrDefault<ParameterList>(&parameterListNoVararg), &block},
+            TryOrDefault<NamedParameterList>(&parameterListNoVararg), &block},
            MakeLabelBlock)};
 
   // Result: ExpressionWithSource
@@ -1178,7 +1248,7 @@ struct TorqueGrammar : Grammar {
               Token("}"),
           },
           MakeTypeswitchStatement),
-      Rule({Token("try"), &block, NonemptyList<LabelBlock*>(&labelBlock)},
+      Rule({Token("try"), &block, NonemptyList<LabelBlock>(&labelBlock)},
            MakeTryLabelStatement),
       Rule({OneOf({"assert", "check"}), Token("("), &expressionWithSource,
             Token(")"), Token(";")},
@@ -1208,14 +1278,13 @@ struct TorqueGrammar : Grammar {
       Rule({&block}, CastParseResult<Statement*, base::Optional<Statement*>>),
       Rule({Token(";")}, YieldDefaultValue<base::Optional<Statement*>>)};
 
-  // Result: Declaration*
   Symbol declaration = {
       Rule({Token("const"), &identifier, Token(":"), &type, Token("="),
             expression, Token(";")},
-           MakeConstDeclaration),
+           AddConstDeclaration),
       Rule({Token("const"), &identifier, Token(":"), &type, Token("generates"),
             &externalString, Token(";")},
-           MakeExternConstDeclaration),
+           AddExternConstDeclaration),
       Rule({Token("type"), &identifier,
             Optional<std::string>(Sequence({Token("extends"), &identifier})),
             Optional<std::string>(
@@ -1223,57 +1292,57 @@ struct TorqueGrammar : Grammar {
             Optional<std::string>(
                 Sequence({Token("constexpr"), &externalString})),
             Token(";")},
-           MakeTypeDeclaration),
+           AddTypeDeclaration),
       Rule({Token("type"), &identifier, Token("="), &type, Token(";")},
-           MakeTypeAliasDeclaration),
+           AddTypeAliasDeclaration),
       Rule({Token("extern"),
             Optional<std::string>(
                 Sequence({Token("operator"), &externalString})),
             Token("macro"), &identifier,
-            TryOrDefault<GenericParameters>(&genericParameters),
+            TryOrDefault<std::vector<std::string>>(&genericParameters),
             &typeListMaybeVarArgs, &optionalReturnType, optionalLabelList,
             Token(";")},
-           MakeExternalMacro),
+           AddExternalMacroDeclaration),
       Rule({Token("extern"), CheckIf(Token("javascript")), Token("builtin"),
-            &identifier, TryOrDefault<GenericParameters>(&genericParameters),
+            &identifier,
+            TryOrDefault<std::vector<std::string>>(&genericParameters),
             &typeListMaybeVarArgs, &optionalReturnType, Token(";")},
-           MakeExternalBuiltin),
+           AddExternalBuiltinDeclaration),
       Rule({Token("extern"), Token("runtime"), &identifier,
             &typeListMaybeVarArgs, &optionalReturnType, Token(";")},
-           MakeExternalRuntime),
+           AddExternalRuntimeDeclaration),
       Rule({Optional<std::string>(
                 Sequence({Token("operator"), &externalString})),
             Token("macro"), &identifier,
-            TryOrDefault<GenericParameters>(&genericParameters),
+            TryOrDefault<std::vector<std::string>>(&genericParameters),
             &parameterListNoVararg, &optionalReturnType, optionalLabelList,
             &optionalBody},
-           MakeTorqueMacroDeclaration),
+           AddTorqueMacroDeclaration),
       Rule({CheckIf(Token("javascript")), Token("builtin"), &identifier,
-            TryOrDefault<GenericParameters>(&genericParameters),
+            TryOrDefault<std::vector<std::string>>(&genericParameters),
             &parameterListAllowVararg, &optionalReturnType, &optionalBody},
-           MakeTorqueBuiltinDeclaration),
+           AddTorqueBuiltinDeclaration),
       Rule({&identifier, &genericSpecializationTypeList,
             &parameterListAllowVararg, &optionalReturnType, optionalLabelList,
             &block},
-           MakeSpecializationDeclaration),
-      Rule({Token("struct"), &identifier, Token("{"),
-            List<NameAndTypeExpression>(Sequence({&nameAndType, Token(";")})),
-            Token("}")},
-           MakeStructDeclaration)};
-
-  // Result: Declaration*
-  Symbol moduleDeclaration = {
+           AddSpecializationDeclaration),
+      Rule(
+          {Token("struct"), &identifier, Token("{"),
+           List<NameAndType>(Sequence({&nameAndType, Token(";")})), Token("}")},
+          AddStructDeclaration),
       Rule({Token("module"), &identifier, Token("{"),
             List<Declaration*>(&declaration), Token("}")},
-           MakeExplicitModuleDeclaration)};
+           VisitModuleDeclaration)};
 
-  Symbol file = {Rule({&file, &moduleDeclaration}, AddGlobalDeclaration),
-                 Rule({&file, &declaration}, AddGlobalDeclaration), Rule({})};
+  Symbol file = {Rule({&file, &declaration}), Rule({})};
 };
 
 }  // namespace
 
-void ParseTorque(const std::string& input) { TorqueGrammar().Parse(input); }
+void ParseTorque(const std::string& input) {
+  CurrentModuleName::Scope current_module_name{QualifiedId::Empty()};
+  TorqueGrammar().Parse(input);
+}
 
 }  // namespace torque
 }  // namespace internal

@@ -43,9 +43,10 @@ class SourceFileMap : public ContextualClass<SourceFileMap> {
   std::vector<std::string> sources_;
 };
 
-inline std::string PositionAsString(SourcePosition pos) {
-  return SourceFileMap::GetSource(pos.source) + ":" +
-         std::to_string(pos.line + 1) + ":" + std::to_string(pos.column + 1);
+inline std::ostream& operator<<(std::ostream& os, SourcePosition pos) {
+  return os << SourceFileMap::GetSource(pos.source) << ":"
+            << std::to_string(pos.line + 1) << ":"
+            << std::to_string(pos.column + 1);
 }
 
 }  // namespace torque

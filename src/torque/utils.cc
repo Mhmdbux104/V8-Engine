@@ -72,12 +72,9 @@ std::string StringLiteralQuote(const std::string& s) {
   return result.str();
 }
 
-std::string CurrentPositionAsString() {
-  return PositionAsString(CurrentSourcePosition::Get());
-}
-
 [[noreturn]] void ReportError(const std::string& error) {
-  std::cerr << CurrentPositionAsString() << ": Torque error: " << error << "\n";
+  std::cerr << CurrentSourcePosition::Get() << ": Torque error: " << error
+            << "\n";
   std::abort();
 }
 
