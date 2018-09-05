@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35a51131_c5768bbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-05T08:07:13Z",
+      "side": 1,
+      "message": "Please extend the description to state what exactly is enabled by this CL. Is this just preparation for more changes, or is anything functional already?\n\nAlso, the style guide recommends against the dot at the end of the subject.",
+      "revId": "ddc78463d825cf17b40c21f9e5ba02888f94d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e558bf4_3c61774c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3040,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-05T08:07:13Z",
+      "side": 1,
+      "message": "This copy looks unneeded.",
+      "revId": "ddc78463d825cf17b40c21f9e5ba02888f94d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9b28576_8ad8308a",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-05T08:07:13Z",
+      "side": 1,
+      "message": "Please use move assignment here to avoid another copy.",
+      "revId": "ddc78463d825cf17b40c21f9e5ba02888f94d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26969ff1_6ca799a9",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-05T08:07:13Z",
+      "side": 1,
+      "message": "Can we store this as either std::string, or OwnedVector\u003cconst uint8_t\u003e?\nThe former has the advantage of readability, the second one the advantage of immutability.",
+      "revId": "ddc78463d825cf17b40c21f9e5ba02888f94d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d26af7e_6caa22f2",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-05T08:07:13Z",
+      "side": 1,
+      "message": "Please add a DCHECK that there are any functions.",
+      "revId": "ddc78463d825cf17b40c21f9e5ba02888f94d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77117d7a_75bd5a0b",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-05T08:07:13Z",
+      "side": 1,
+      "message": "The style guide recommends against \"else after return\". It saves some indentation if you skip the \"else\".",
+      "range": {
+        "startLine": 736,
+        "startChar": 0,
+        "endLine": 737,
+        "endChar": 10
+      },
+      "revId": "ddc78463d825cf17b40c21f9e5ba02888f94d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
