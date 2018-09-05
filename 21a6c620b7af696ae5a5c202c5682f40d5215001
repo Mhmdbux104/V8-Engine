@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15e011fd_ed451ead",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1852,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-05T19:40:58Z",
+      "side": 1,
+      "message": "Can\u0027t this be part of the switch statement below?",
+      "revId": "21a6c620b7af696ae5a5c202c5682f40d5215001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2023ea8_74bd61da",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-05T19:40:58Z",
+      "side": 1,
+      "message": "This is a little unfortunate. Did you do this to avoid having to find a name (I agree a name would be tricky, but I can think of at least one, \"IsNonStringLiteral\")?",
+      "revId": "21a6c620b7af696ae5a5c202c5682f40d5215001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90921d8c_7aecba0d",
+        "filename": "src/parsing/token.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-05T19:40:58Z",
+      "side": 1,
+      "message": "As I think you guessed, I\u0027m not enthusiastic about this name (nor \"BasicStrict\").\n\nSee my question on the switch statement, I\u0027m curious why this change is  necessary; the existing code at least does a good job of being understandable through context. Whereas these are \"leaking\" parser details into the Token class.",
+      "revId": "21a6c620b7af696ae5a5c202c5682f40d5215001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

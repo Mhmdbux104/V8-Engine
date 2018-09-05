@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba34af2a_e66252d2",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1858,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-05T19:40:58Z",
+      "side": 0,
+      "message": "Have you looked at the generated code for this switch? I\u0027m a little surprised that the compiler can\u0027t do better than you in optimizing it; I\u0027d at least like to have a little more detail about why that is (if you know).",
+      "revId": "78f2610345fdd14ca401d920c140f8f461b631d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
