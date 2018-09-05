@@ -1108,6 +1108,15 @@ BUILTIN(PluralRulesConstructor) {
                                                     locales, options));
 }
 
+BUILTIN(PluralRulesPrototypeSelect) {
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(JSPluralRules, plural_rules_holder,
+                 "Intl.PluralRules.prototype.select");
+  Handle<Object> number = args.atOrUndefined(isolate, 1);
+  RETURN_RESULT_OR_FAILURE(isolate, JSPluralRules::ResolvePlural(
+                                        isolate, plural_rules_holder, number));
+}
+
 BUILTIN(PluralRulesSupportedLocalesOf) {
   HandleScope scope(isolate);
   RETURN_RESULT_OR_FAILURE(
