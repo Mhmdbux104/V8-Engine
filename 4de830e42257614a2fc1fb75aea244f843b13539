@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29945247_dcebf407",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-05T11:00:01Z",
+      "side": 1,
+      "message": "shouldn\u0027t we pass \"true\" here as \"validate_utf8\", and then use \"NewStringFromUtf8\" instead of \"NewStringFromOneByte\"?",
+      "revId": "4de830e42257614a2fc1fb75aea244f843b13539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2044cdfc_83873e2e",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-05T11:00:01Z",
+      "side": 1,
+      "message": "you could actually avoid the temporary string completely by using:\nmodule_-\u003esource_map_url.assign(reinterpret_cast\u003cconst char*\u003e(url_start), url.length());",
+      "revId": "4de830e42257614a2fc1fb75aea244f843b13539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
