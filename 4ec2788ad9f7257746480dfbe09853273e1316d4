@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "781eb0f1_f70b17bd",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-05T16:13:28Z",
+      "side": 1,
+      "message": "@camillo: Should we move the declaration of kDummy* into the header? see scopes.cc:26-27\nPro: reads better because no magic numbers used\nCon: makes both constants part of the public interface because one imports it with scopes.h",
+      "revId": "4ec2788ad9f7257746480dfbe09853273e1316d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
