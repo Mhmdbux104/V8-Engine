@@ -1336,10 +1336,8 @@ namespace internal {
   CPP(StringPrototypeToUpperCaseIntl)                                  \
   /* ES #sec-string.prototype.normalize */                             \
   CPP(StringPrototypeNormalizeIntl)                                    \
-  /* ecma402 #sec-intl.numberformat */                                 \
-  CPP(NumberFormatConstructor)                                         \
-  /* ecma402 #sec-intl.numberformat.prototype.formattoparts */         \
-  CPP(NumberFormatPrototypeFormatToParts)                              \
+  /* ecma402 #sec-intl.datetimeformat */                               \
+  CPP(DateTimeFormatConstructor)                                       \
   /* ecma402 #sec-intl.datetimeformat.prototype.formattoparts */       \
   CPP(DateTimeFormatPrototypeFormatToParts)                            \
   /* ecma402 #sup-date.prototype.tolocaledatestring */                 \
@@ -1348,6 +1346,10 @@ namespace internal {
   CPP(DatePrototypeToLocaleString)                                     \
   /* ecma402 #sup-date.prototype.tolocaletimestring */                 \
   CPP(DatePrototypeToLocaleTimeString)                                 \
+  /* ecma402 #sec-intl.numberformat */                                 \
+  CPP(NumberFormatConstructor)                                         \
+  /* ecma402 #sec-intl.numberformat.prototype.formattoparts */         \
+  CPP(NumberFormatPrototypeFormatToParts)                              \
   /* ecma402 #new proposal */                                          \
   /* ecma402 #sec-intl-listformat-constructor */                       \
   CPP(ListFormatConstructor)                                           \
