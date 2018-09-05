@@ -651,6 +651,13 @@ BUILTIN(NumberFormatConstructor) {
   return *number_format;
 }
 
+BUILTIN(NumberFormatPrototypeResolvedOptions) {
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(JSNumberFormat, number_format_holder,
+                 "Intl.NumberFormat.prototype.resolvedOptions");
+  return *JSNumberFormat::ResolvedOptions(isolate, number_format_holder);
+}
+
 BUILTIN(NumberFormatPrototypeFormatNumber) {
   const char* const method = "get Intl.NumberFormat.prototype.format";
   HandleScope scope(isolate);
