@@ -34,12 +34,6 @@ class Handle;
 
 class DateFormat {
  public:
-  // Create a formatter for the specificied locale and options. Returns the
-  // resolved settings for the locale / options.
-  static Maybe<icu::SimpleDateFormat*> InitializeDateTimeFormat(
-      Isolate* isolate, Handle<String> locale, Handle<JSObject> options,
-      Handle<JSObject> resolved);
-
   // Unpacks date format object from corresponding JavaScript object.
   static icu::SimpleDateFormat* UnpackDateFormat(Handle<JSObject> obj);
 
@@ -213,10 +207,6 @@ class Intl {
   static Maybe<std::vector<std::string>> CanonicalizeLocaleList(
       Isolate* isolate, Handle<Object> locales,
       bool only_return_one_result = false);
-
-  // TODO(ftang): Remove this and use ICU to the conversion in the future
-  static void ParseExtension(Isolate* isolate, const std::string& extension,
-                             std::map<std::string, std::string>& out);
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> CreateNumberFormat(
       Isolate* isolate, Handle<String> locale, Handle<JSObject> options,
