@@ -146,23 +146,21 @@ namespace internal {
   K(FALSE_LITERAL, "false", 0)                                     \
   T(NUMBER, nullptr, 0)                                            \
   T(SMI, nullptr, 0)                                               \
-  T(STRING, nullptr, 0)                                            \
   T(BIGINT, nullptr, 0)                                            \
+  T(STRING, nullptr, 0)                                            \
                                                                    \
-  /* BEGIN AnyIdentifier. */                                       \
   /* Identifiers (not keywords or future reserved words). */       \
   T(IDENTIFIER, nullptr, 0)                                        \
   K(ASYNC, "async", 0)                                             \
-  /* Future reserved words (ECMA-262, section 7.6.1.2). */         \
-  T(FUTURE_STRICT_RESERVED_WORD, nullptr, 0)                       \
-  T(ESCAPED_STRICT_RESERVED_WORD, nullptr, 0)                      \
-  K(LET, "let", 0)                                                 \
-  K(STATIC, "static", 0)                                           \
-  K(ENUM, "enum", 0)                                               \
   /* `await` is a reserved word in module code only */             \
   K(AWAIT, "await", 0)                                             \
   K(YIELD, "yield", 0)                                             \
-  /* END AnyIdentifier. */                                         \
+  K(LET, "let", 0)                                                 \
+  K(STATIC, "static", 0)                                           \
+  /* Future reserved words (ECMA-262, section 7.6.1.2). */         \
+  T(FUTURE_STRICT_RESERVED_WORD, nullptr, 0)                       \
+  T(ESCAPED_STRICT_RESERVED_WORD, nullptr, 0)                      \
+  K(ENUM, "enum", 0)                                               \
   K(CLASS, "class", 0)                                             \
   K(CONST, "const", 0)                                             \
   K(EXPORT, "export", 0)                                           \
@@ -239,6 +237,18 @@ class Token {
 
   static bool IsAnyIdentifier(Value tok) {
     return IsInRange(tok, IDENTIFIER, YIELD);
+  }
+
+  static bool IsBasicStrictIdentifier(Value tok) {
+    return IsInRange(tok, LET, ESCAPED_STRICT_RESERVED_WORD);
+  }
+
+  static bool IsBasicIdentifier(Value tok) {
+    return IsInRange(tok, IDENTIFIER, ESCAPED_STRICT_RESERVED_WORD);
+  }
+
+  static bool IsLiteral(Value tok) {
+    return IsInRange(tok, NULL_LITERAL, STRING);
   }
 
   static bool IsAssignmentOp(Value tok) {
