@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "163d3281_3eb140b5",
+        "filename": "src/objects/js-break-iterator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-05T19:49:51Z",
+      "side": 1,
+      "message": "All the other intl objects use options_obj.. I think it\u0027s better to be consistent for now. I can rename them all in a separate CL.",
+      "parentUuid": "52399d8f_b70e5ab1",
+      "range": {
+        "startLine": 29,
+        "startChar": 43,
+        "endLine": 29,
+        "endChar": 54
+      },
+      "revId": "344df75eb83b053f0dbce295caa24574594f0acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d72438c_f0e07ec4",
         "filename": "src/objects/js-break-iterator.cc",
         "patchSetId": 7
@@ -39,6 +63,24 @@
       "revId": "344df75eb83b053f0dbce295caa24574594f0acd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fc30625_a203eccb",
+        "filename": "src/objects/js-break-iterator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-05T19:49:51Z",
+      "side": 1,
+      "message": "Done. I don\u0027t think a DCHECK is useful since the type is JSReceiver",
+      "parentUuid": "9d72438c_f0e07ec4",
+      "revId": "344df75eb83b053f0dbce295caa24574594f0acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
