@@ -425,10 +425,11 @@ class WasmInstanceObject : public JSObject {
   V(kUndefinedValueOffset, kPointerSize)                                \
   V(kNullValueOffset, kPointerSize)                                     \
   V(kCEntryStubOffset, kPointerSize)                                    \
-  V(kFirstUntaggedOffset, 0)                             /* marker */   \
+  V(kFirstUntaggedOffset, 0)                             /* marker   */ \
   V(kMemoryStartOffset, kPointerSize)                    /* untagged */ \
   V(kMemorySizeOffset, kSizetSize)                       /* untagged */ \
-  V(kMemoryMaskOffset, kSizetSize)                       /* untagged */ \
+  V(kMemoryMaskOffset, kUInt32Size)                      /* untagged */ \
+  V(kMemoryMaskPadding, kPointerSize - kUInt32Size)      /* padding  */ \
   V(kRootsArrayAddressOffset, kPointerSize)              /* untagged */ \
   V(kStackLimitAddressOffset, kPointerSize)              /* untagged */ \
   V(kRealStackLimitAddressOffset, kPointerSize)          /* untagged */ \
@@ -439,7 +440,7 @@ class WasmInstanceObject : public JSObject {
   V(kIndirectFunctionTableTargetsOffset, kPointerSize)   /* untagged */ \
   V(kJumpTableStartOffset, kPointerSize)                 /* untagged */ \
   V(kIndirectFunctionTableSizeOffset, kUInt32Size)       /* untagged */ \
-  V(k64BitArchPaddingOffset, kPointerSize - kUInt32Size) /* padding */  \
+  V(k64BitArchPaddingOffset, kPointerSize - kUInt32Size) /* padding  */ \
   V(kSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize,

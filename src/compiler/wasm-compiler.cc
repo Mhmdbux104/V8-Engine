@@ -2804,7 +2804,7 @@ void WasmGraphBuilder::InitInstanceCache(
   if (untrusted_code_mitigations_) {
     // Load the memory mask.
     instance_cache->mem_mask =
-        LOAD_INSTANCE_FIELD(MemoryMask, MachineType::UintPtr());
+        LOAD_INSTANCE_FIELD(MemoryMask, MachineType::Uint32());
   } else {
     // Explicitly set to nullptr to ensure a SEGV when we try to use it.
     instance_cache->mem_mask = nullptr;
@@ -2818,7 +2818,7 @@ void WasmGraphBuilder::PrepareInstanceCacheForLoop(
                                            instance_cache->field, control);
 
   INTRODUCE_PHI(mem_start, MachineType::PointerRepresentation());
-  INTRODUCE_PHI(mem_size, MachineRepresentation::kWord32);
+  INTRODUCE_PHI(mem_size, MachineType::PointerRepresentation());
   if (untrusted_code_mitigations_) {
     INTRODUCE_PHI(mem_mask, MachineRepresentation::kWord32);
   }
@@ -2852,8 +2852,8 @@ void WasmGraphBuilder::MergeInstanceCacheInto(WasmInstanceCacheNodes* to,
   to->mem_start = CreateOrMergeIntoPhi(MachineType::PointerRepresentation(),
                                        merge, to->mem_start, from->mem_start);
   if (untrusted_code_mitigations_) {
-    to->mem_mask = CreateOrMergeIntoPhi(MachineType::PointerRepresentation(),
-                                        merge, to->mem_mask, from->mem_mask);
+    to->mem_mask = CreateOrMergeIntoPhi(MachineRepresentation::kWord32, merge,
+                                        to->mem_mask, from->mem_mask);
   }
 }
 
@@ -3042,12 +3042,12 @@ Node* WasmGraphBuilder::SetGlobal(uint32_t index, Node* val) {
       graph()->NewNode(op, base, offset, val, Effect(), Control()));
 }
 
-Node* WasmGraphBuilder::BoundsCheckMem(uint8_t access_size, Node* index,
+Node* WasmGraphBuilder::BoundsCheckMem(uint8_t access_size, Node* index32,
                                        uint32_t offset,
                                        wasm::WasmCodePosition position,
                                        EnforceBoundsCheck enforce_check) {
   DCHECK_LE(1, access_size);
-  index = Uint32ToUintptr(index);
+  Node* index = Uint32ToUintptr(index32);
   if (FLAG_wasm_no_bounds_checks) return index;
 
   if (use_trap_handler() && enforce_check == kCanOmitBoundsCheck) {
@@ -3061,7 +3061,12 @@ Node* WasmGraphBuilder::BoundsCheckMem(uint8_t access_size, Node* index,
     TrapIfEq32(wasm::kTrapMemOutOfBounds, Int32Constant(0), 0, position);
     return mcgraph()->IntPtrConstant(0);
   }
-  uint64_t end_offset = uint64_t{offset} + access_size - 1u;
+  // The {end_offset} cannot overflow the 32-bit range, since
+  //   1) {env_->max_memory_size} is <= 4GB
+  //   2) {access_size} is >= 1
+  //   3) {offset} is <= {env_->max_memory_size - access_size}
+  //      (otherwise we would be statically OOB).
+  uint32_t end_offset = offset + (access_size - 1u);
   Node* end_offset_node = IntPtrConstant(end_offset);
 
   // The accessed memory is [index + offset, index + end_offset].
@@ -3106,7 +3111,8 @@ Node* WasmGraphBuilder::BoundsCheckMem(uint8_t access_size, Node* index,
     // In the fallthrough case, condition the index with the memory mask.
     Node* mem_mask = instance_cache_->mem_mask;
     DCHECK_NOT_NULL(mem_mask);
-    index = graph()->NewNode(m->WordAnd(), index, mem_mask);
+    index =
+        Uint32ToUintptr(graph()->NewNode(m->Word32And(), index32, mem_mask));
   }
   return index;
 }
