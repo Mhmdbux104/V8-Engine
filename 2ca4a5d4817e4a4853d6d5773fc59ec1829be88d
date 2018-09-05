@@ -39,6 +39,24 @@
       "revId": "2ca4a5d4817e4a4853d6d5773fc59ec1829be88d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d44673d7_f8ba8ff2",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18398,
+      "author": {
+        "id": 1114080
+      },
+      "writtenOn": "2018-09-05T01:26:08Z",
+      "side": 1,
+      "message": "|p0| and |p1| are rejected from the script (\"reject(\u0027ppp\u0027)\") directly. On the other hand, |p2| is rejected by the script indirectly. |p2| is rejected in the promise implementation in builtins-promise-gen.cc, so the empty script is used. Note that |p1|\u0027s rejection is not counted by |promise_reject_counter| because it has a handler.",
+      "parentUuid": "45f5fab8_a49cc46f",
+      "revId": "2ca4a5d4817e4a4853d6d5773fc59ec1829be88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
