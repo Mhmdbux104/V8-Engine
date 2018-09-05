@@ -2223,6 +2223,38 @@ TEST_F(WasmModuleCustomSectionTest, TwoKnownTwoUnknownSections) {
   CheckSections(data, data + sizeof(data), expected, arraysize(expected));
 }
 
+TEST_F(WasmModuleVerifyTest, SourceMappingURLSection) {
+#define SRC 's', 'r', 'c', '/', 'x', 'y', 'z', '.', 'c'
+  static const byte data[] = {SECTION(Unknown, 27),
+                              16,
+                              's',
+                              'o',
+                              'u',
+                              'r',
+                              'c',
+                              'e',
+                              'M',
+                              'a',
+                              'p',
+                              'p',
+                              'i',
+                              'n',
+                              'g',
+                              'U',
+                              'R',
+                              'L',
+                              9,
+                              SRC};
+  ModuleResult result = DecodeModule(data, data + sizeof(data));
+  EXPECT_TRUE(result.ok());
+  EXPECT_EQ(9u, result.val->source_map_url.size());
+  const char src[] = {SRC};
+  EXPECT_EQ(0,
+            strncmp(reinterpret_cast<char*>(result.val->source_map_url.data()),
+                    src, 9));
+#undef SRC
+}
+
 #undef WASM_FEATURE_SCOPE
 #undef WASM_FEATURE_SCOPE_VAL
 #undef EXPECT_INIT_EXPR
