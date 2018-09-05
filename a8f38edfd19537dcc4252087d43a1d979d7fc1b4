@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "fd46efa2_2cac42aa",
+        "filename": "src/optimized-compilation-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-09-05T12:24:06Z",
+      "side": 1,
+      "message": "Oh, I see, sure.",
+      "parentUuid": "6de39b61_3e4cc855",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 3
+      },
+      "revId": "a8f38edfd19537dcc4252087d43a1d979d7fc1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb6a5786_8c10e3bc",
         "filename": "src/optimized-compilation-info.cc",
         "patchSetId": 3
@@ -95,6 +119,24 @@
       "side": 1,
       "message": "Well yes, but L58 is for OPTIMIZED_CODE and this is for BYTECODE_HANDLER. Not sure what you\u0027re suggesting ;)",
       "parentUuid": "a75f354b_41c42496",
+      "revId": "a8f38edfd19537dcc4252087d43a1d979d7fc1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2338def3_fff756ed",
+        "filename": "src/optimized-compilation-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-09-05T12:24:06Z",
+      "side": 1,
+      "message": "I meant that it should be written the same way if it has the same semantics (with/without namespace qualification).",
+      "parentUuid": "176ad7ec_625e755d",
       "revId": "a8f38edfd19537dcc4252087d43a1d979d7fc1b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -171,6 +213,30 @@
       "side": 1,
       "message": "Hmm.. A negative flag (\u0027kSwitchJumpTableDisabled\u0027) doesn\u0027t seem to fit convention. And for optimized code (\u003d the standard case) jump tables are already enabled unconditionally.\n\nI simplified a bit and just disabled switch jump tables for all stub/builtin/handler kinds. There\u0027s little point to granularly switch them on/off depending on isolate-independence. Soon, everything should be an isolate-independent builtin anyway. Wdyt?",
       "parentUuid": "e2f616ab_c89e3b02",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 32
+      },
+      "revId": "a8f38edfd19537dcc4252087d43a1d979d7fc1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87303992_7e67b604",
+        "filename": "src/optimized-compilation-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-09-05T12:24:06Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "670c89d4_c30bc350",
       "range": {
         "startLine": 116,
         "startChar": 7,
