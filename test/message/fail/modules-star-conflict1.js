@@ -3,5 +3,7 @@
 // found in the LICENSE file.
 //
 // MODULE
+// Resources: test/mjsunit/modules-skip-1.js
+// Resources: test/mjsunit/modules-skip-5.js
 
 import {a} from "../../mjsunit/modules-skip-7.js";
