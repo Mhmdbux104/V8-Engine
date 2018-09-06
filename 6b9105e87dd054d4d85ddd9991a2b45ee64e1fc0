@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e5044c0_730aa576",
+        "filename": "test/mjsunit/wasm/compare-exchange-stress.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-09-06T11:08:32Z",
+      "side": 1,
+      "message": "I don\u0027t think this has to be a parameter. As far as I understand the code this is actually a constant. Maybe you could even encode it as the offset of the load instruction.",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "6b9105e87dd054d4d85ddd9991a2b45ee64e1fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bad1144_4b3c5b16",
+        "filename": "test/mjsunit/wasm/compare-exchange-stress.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-09-06T11:08:32Z",
+      "side": 1,
+      "message": "length",
+      "range": {
+        "startLine": 39,
+        "startChar": 25,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "6b9105e87dd054d4d85ddd9991a2b45ee64e1fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f7a158d_b0b00a88",
+        "filename": "test/mjsunit/wasm/compare-exchange-stress.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-09-06T11:08:32Z",
+      "side": 1,
+      "message": "Mini nit: The style guide says that comments are sentences and should end with a \".\".",
+      "revId": "6b9105e87dd054d4d85ddd9991a2b45ee64e1fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e42094da_ba3efb5f",
+        "filename": "test/mjsunit/wasm/compare-exchange-stress.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-09-06T11:08:32Z",
+      "side": 1,
+      "message": "Can you reduce line width to 80?",
+      "revId": "6b9105e87dd054d4d85ddd9991a2b45ee64e1fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27f9b582_1ec8ec05",
+        "filename": "test/mjsunit/wasm/compare-exchange-stress.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-09-06T11:08:32Z",
+      "side": 1,
+      "message": "I think it would be better to have the size in bytes here instead of the size in bits. That\u0027s also how it is used nearly everywhere. It may also be good to call the variable {size_in_bytes} instead of {size}.",
+      "range": {
+        "startLine": 171,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 12
+      },
+      "revId": "6b9105e87dd054d4d85ddd9991a2b45ee64e1fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff6d8103_2f924607",
+        "filename": "test/mjsunit/wasm/compare-exchange-stress.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-09-06T11:08:32Z",
+      "side": 1,
+      "message": "Why is it necessary to create a sequence of minimal size? Could you not just create a sequence of kSequenceLength * sizeof(int32) bytes, and for the int8 case only the first quarter of the array is used? In that case you would not need this ta_constructor, which is a bit confusing. You could also create 8 or 16 bit random numbers, in which case the arithmetic to generate the random number would be easier to read, instead of the \nMath.random() * (1 \u003c\u003c (size - 1)) * 2.",
+      "range": {
+        "startLine": 183,
+        "startChar": 25,
+        "endLine": 183,
+        "endChar": 39
+      },
+      "revId": "6b9105e87dd054d4d85ddd9991a2b45ee64e1fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
