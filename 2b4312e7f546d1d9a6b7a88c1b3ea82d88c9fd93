@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b76d33b3_43ce44f0",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2610,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-06T15:31:19Z",
+      "side": 1,
+      "message": "I\u0027d like to have test coverage for this :)\n\n[1,2].sort(AClass)\n[1,2].sort((a,b) \u003d\u003e { assert(this, globalThis), return a-b });\n\nalso test the receiver inside a normal cmp function, then bind it to some receiver and test again.",
+      "revId": "2b4312e7f546d1d9a6b7a88c1b3ea82d88c9fd93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
