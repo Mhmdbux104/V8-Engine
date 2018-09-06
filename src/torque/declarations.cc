@@ -216,7 +216,7 @@ const AbstractType* Declarations::DeclareAbstractType(
     parent_type = TypeAlias::cast(maybe_parent_type)->type();
   }
   const AbstractType* type = TypeOracle::GetAbstractType(
-      parent_type, name, generated, non_constexpr_version);
+      parent_type, name, generated, std::move(non_constexpr_version));
   DeclareType(name, type);
   return type;
 }
