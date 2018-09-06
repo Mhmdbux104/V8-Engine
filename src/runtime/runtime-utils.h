@@ -12,6 +12,13 @@
 namespace v8 {
 namespace internal {
 
+inline bool is_valid_store_from_keyed(int store_mode) {
+  return store_mode ==
+             static_cast<int>(Object::StoreFromKeyed::kMayBeStoreFromKeyed) ||
+         store_mode == static_cast<int>(
+                           Object::StoreFromKeyed::kCertainlyNotStoreFromKeyed);
+}
+
 // Cast the given object to a value of the specified type and store
 // it in a variable with the given name.  If the object is not of the
 // expected type we crash safely.
@@ -75,6 +82,16 @@ namespace internal {
   CHECK(args[index]->ToInt32(&__tmp_##name));          \
   CHECK(is_valid_language_mode(__tmp_##name));         \
   LanguageMode name = static_cast<LanguageMode>(__tmp_##name);
+
+// Assert that the given argument has a valid value for a StoreFromKeyed
+// and store it in a StoredFromKeyed variable with the given name.
+#define CONVERT_STORED_FROM_KEYED_ARG_CHECKED(name, index) \
+  CHECK(args[index]->IsNumber());                          \
+  int32_t __tmp_##name = 0;                                \
+  CHECK(args[index]->ToInt32(&__tmp_##name));              \
+  CHECK(is_valid_store_from_keyed(__tmp_##name));          \
+  Object::StoreFromKeyed name =                            \
+      static_cast<Object::StoreFromKeyed>(__tmp_##name);
 
 // Assert that the given argument is a number within the Int32 range
 // and convert it to int32_t.  If the argument is not an Int32 we crash safely.
