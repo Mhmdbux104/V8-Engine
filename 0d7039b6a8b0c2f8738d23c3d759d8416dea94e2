@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b4760726_06222eb8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-06T12:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eea8837_d28003b0",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "0d7039b6a8b0c2f8738d23c3d759d8416dea94e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5b9c971_c0d52b49",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4e7ba71b_d6a39c57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-06T12:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5b9c971_c0d52b49",
+      "range": {
+        "startLine": 13,
+        "startChar": 18,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "0d7039b6a8b0c2f8738d23c3d759d8416dea94e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05209381_0c14d212",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "0d7039b6a8b0c2f8738d23c3d759d8416dea94e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd17b7bc_bf7fb0fc",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2297,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-06T12:49:54Z",
+      "side": 1,
+      "message": "As discussed offline: removed the \"cancelled\" helper, and just resetting the \"job_\" pointer directly here.",
+      "parentUuid": "05209381_0c14d212",
+      "range": {
+        "startLine": 2297,
+        "startChar": 4,
+        "endLine": 2297,
+        "endChar": 10
+      },
+      "revId": "0d7039b6a8b0c2f8738d23c3d759d8416dea94e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
