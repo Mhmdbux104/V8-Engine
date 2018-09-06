@@ -170,6 +170,7 @@ struct V8_EXPORT_PRIVATE WasmModule {
   SignatureMap signature_map;  // canonicalizing map for signature indexes.
 
   ModuleOrigin origin = kWasmOrigin;  // origin of the module
+  mutable base::Mutex function_names_mutex;
   mutable std::unique_ptr<std::unordered_map<uint32_t, WireBytesRef>>
       function_names;
 
