@@ -403,6 +403,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
 
   TNode<Map> UnsafeCastObjectToMap(TNode<Object> p_o) { return CAST(p_o); }
 
+  TNode<JSFunction> UnsafeCastObjectToJSFunction(TNode<Object> p_o) {
+    return CAST(p_o);
+  }
+
   Node* MatchesParameterMode(Node* value, ParameterMode mode);
 
 #define PARAMETER_BINOP(OpName, IntPtrOpName, SmiOpName) \
@@ -677,6 +681,21 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
     }
     return UncheckedCast<Object>(CallJS(CodeFactory::Call(isolate()), context,
                                         callable, receiver, args...));
+  }
+
+  template <class... TArgs>
+  TNode<Object> FastCall(TNode<Context> context, TNode<Object> callable,
+                         TNode<Object> receiver, TArgs... args) {
+    // TODO(szuend): Investigate whether support for non-null/non-undefined
+    //               receivers should be added. Fail hard instead of emitting
+    //               the default call.
+    CHECK(IsUndefinedConstant(receiver) || IsNullConstant(receiver));
+
+    Callable call(isolate()->builtins()->builtin_handle(
+                      Builtins::kFastCallFunction_ReceiverIsNullOrUndefined),
+                  CallTrampolineDescriptor{});
+    return UncheckedCast<Object>(
+        CallJS(call, context, callable, receiver, args...));
   }
 
   template <class A, class F, class G>
@@ -1136,6 +1155,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
                                     SloppyTNode<Context> native_context);
   TNode<Map> LoadJSArrayElementsMap(SloppyTNode<Int32T> kind,
                                     SloppyTNode<Context> native_context);
+
+  TNode<SharedFunctionInfo> LoadSharedFunctionInfo(TNode<JSFunction> function);
+  TNode<BoolT> IsClassConstructor(TNode<SharedFunctionInfo> sfi);
+  TNode<BoolT> IsNative(TNode<SharedFunctionInfo> sfi);
+  TNode<BoolT> IsStrict(TNode<SharedFunctionInfo> sfi);
+  TNode<Int32T> LoadFormalParameterCount(TNode<SharedFunctionInfo> sfi);
 
   TNode<BoolT> IsGeneratorFunction(TNode<JSFunction> function);
   TNode<BoolT> HasPrototypeProperty(TNode<JSFunction> function, TNode<Map> map);

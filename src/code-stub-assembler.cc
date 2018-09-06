@@ -2587,6 +2587,34 @@ TNode<Map> CodeStubAssembler::LoadJSArrayElementsMap(
       LoadContextElement(native_context, Context::ArrayMapIndex(kind)));
 }
 
+TNode<SharedFunctionInfo> CodeStubAssembler::LoadSharedFunctionInfo(
+    TNode<JSFunction> function) {
+  return CAST(LoadObjectField(function, JSFunction::kSharedFunctionInfoOffset));
+}
+
+TNode<BoolT> CodeStubAssembler::IsClassConstructor(
+    TNode<SharedFunctionInfo> sfi) {
+  return IsSetWord32<SharedFunctionInfo::IsClassConstructorBit>(LoadObjectField(
+      sfi, SharedFunctionInfo::kFlagsOffset, MachineType::Uint32()));
+}
+
+TNode<BoolT> CodeStubAssembler::IsNative(TNode<SharedFunctionInfo> sfi) {
+  return IsSetWord32<SharedFunctionInfo::IsNativeBit>(LoadObjectField(
+      sfi, SharedFunctionInfo::kFlagsOffset, MachineType::Uint32()));
+}
+
+TNode<BoolT> CodeStubAssembler::IsStrict(TNode<SharedFunctionInfo> sfi) {
+  return IsSetWord32<SharedFunctionInfo::IsStrictBit>(LoadObjectField(
+      sfi, SharedFunctionInfo::kFlagsOffset, MachineType::Uint32()));
+}
+
+TNode<Int32T> CodeStubAssembler::LoadFormalParameterCount(
+    TNode<SharedFunctionInfo> sfi) {
+  return UncheckedCast<Int32T>(
+      LoadObjectField(sfi, SharedFunctionInfo::kFormalParameterCountOffset,
+                      MachineType::Uint16()));
+}
+
 TNode<BoolT> CodeStubAssembler::IsGeneratorFunction(
     TNode<JSFunction> function) {
   TNode<SharedFunctionInfo> const shared_function_info =

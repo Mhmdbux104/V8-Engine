@@ -1904,6 +1904,34 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
 }
 
 // static
+void Builtins::Generate_FastCallFunction(MacroAssembler* masm,
+                                         ConvertReceiverMode mode) {
+  CHECK(mode == ConvertReceiverMode::kNullOrUndefined);
+
+  // ----------- S t a t e -------------
+  //  -- rax : the number of arguments (not including the receiver)
+  //  -- rdi : the function to call (checked to be a JSFunction)
+  // -----------------------------------
+  StackArgumentsAccessor args(rsp, rax);
+  __ AssertFunction(rdi);
+  __ movp(rsi, FieldOperand(rdi, JSFunction::kContextOffset));
+
+  // ----------- S t a t e -------------
+  //  -- rax : the number of arguments (not including the receiver)
+  //  -- rdi : the function to call (checked to be a JSFunction)
+  //  -- rsi : the function context.
+  // -----------------------------------
+
+  // On function call, call into the debugger if necessary.
+  __ CheckDebugHook(rdi, no_reg, ParameterCount(rax), ParameterCount(rax));
+  __ LoadRoot(rdx, Heap::kUndefinedValueRootIndex);
+
+  __ movp(rcx, FieldOperand(rdi, JSFunction::kCodeOffset));
+  __ addp(rcx, Immediate(Code::kHeaderSize - kHeapObjectTag));
+  __ jmp(rcx);
+}
+
+// static
 void Builtins::Generate_CallFunction(MacroAssembler* masm,
                                      ConvertReceiverMode mode) {
   // ----------- S t a t e -------------

@@ -576,6 +576,7 @@ extern macro UnsafeCastObjectToNumberDictionary(Object): NumberDictionary;
 extern macro UnsafeCastObjectToJSReceiver(Object): JSReceiver;
 extern macro UnsafeCastObjectToJSObject(Object): JSObject;
 extern macro UnsafeCastObjectToMap(Object): Map;
+extern macro UnsafeCastObjectToJSFunction(Object): JSFunction;
 
 macro unsafe_cast<A : type>(n: Number): A;
 unsafe_cast<HeapNumber>(n: Number): HeapNumber {
@@ -626,6 +627,9 @@ unsafe_cast<Map>(o: Object): Map {
 }
 unsafe_cast<FixedArrayBase>(o: Object): FixedArrayBase {
   return UnsafeCastObjectToFixedArrayBase(o);
+}
+unsafe_cast<JSFunction>(o: Object): JSFunction {
+  return UnsafeCastObjectToJSFunction(o);
 }
 
 const kCOWMap: Map = unsafe_cast<Map>(LoadRoot(kFixedCOWArrayMapRootIndex));
@@ -760,6 +764,8 @@ extern macro Call(
 extern macro Call(
     Context, Callable, Object, Object, Object, Object, Object, Object): Object;
 
+extern macro FastCall(Context, Callable, Object, Object, Object): Object;
+
 extern macro ExtractFixedArray(FixedArrayBase, Smi, Smi, Smi): FixedArrayBase;
 
 extern builtin ExtractFastJSArray(Context, JSArray, Smi, Smi): JSArray;
@@ -809,6 +815,8 @@ extern macro IsNumber(Object): bool;
 extern macro IsExtensibleMap(Map): bool;
 extern macro IsCustomElementsReceiverInstanceType(int32): bool;
 extern macro IsFastJSArray(Object, Context): bool;
+extern macro IsJSFunction(HeapObject): bool;
+extern macro IsClassConstructor(JSFunction): bool;
 extern macro Typeof(Object): Object;
 
 // Return true iff number is NaN.
@@ -844,4 +852,35 @@ macro ToIndex(input: Object, context: Context): Number labels RangeError {
   }
 
   return value;
+}
+
+// Checks whether we can use "FastCall" instead of "Call" when calling
+// a JSFunction. This can be used for builtins where the user provides a
+// callback. The callback doesn't change during execution of the builtin, so
+// a lot of the checks that "Call" does can be done once upfront.
+type SharedFunctionInfo extends HeapObject
+generates 'TNode<SharedFunctionInfo>';
+
+extern operator
+    '.sfi' macro LoadSharedFunctionInfo(JSFunction): SharedFunctionInfo;
+extern operator '.isClassConstructor'
+macro IsClassConstructor(SharedFunctionInfo): bool;
+extern operator '.isNative' macro IsNative(SharedFunctionInfo): bool;
+extern operator '.isStrict' macro IsStrict(SharedFunctionInfo): bool;
+extern operator '.formalParameterCount'
+macro LoadFormalParameterCount(SharedFunctionInfo): int32;
+
+macro CanUseFastCallFunction(
+    callable: Callable, actualParameterCount: int32): bool {
+  if (!IsJSFunction(callable)) return false;
+
+  const function: JSFunction = unsafe_cast<JSFunction>(callable);
+  const sfi: SharedFunctionInfo = function.sfi;
+
+  if (sfi.isClassConstructor) return false;
+
+  // Receiver needs to be converted for non-native sloppy mode functions.
+  if (!sfi.isStrict && !sfi.isNative) return false;
+
+  return sfi.formalParameterCount == actualParameterCount;
 }
