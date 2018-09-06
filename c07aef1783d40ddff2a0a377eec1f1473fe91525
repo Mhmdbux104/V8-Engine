@@ -45,6 +45,30 @@
       "revId": "c07aef1783d40ddff2a0a377eec1f1473fe91525",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c186f9a_302f215f",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-09-06T07:23:17Z",
+      "side": 1,
+      "message": "Yes it\u0027s a superset. It\u0027s still quite fast. The added suites are negligible.",
+      "parentUuid": "03785a46_994ee25c",
+      "range": {
+        "startLine": 42,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "c07aef1783d40ddff2a0a377eec1f1473fe91525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
