@@ -10,14 +10,13 @@ from . import base
 
 
 class OutProc(base.OutProc):
-  def __init__(self, expected_outcomes, basepath, expected_fail):
+  def __init__(self, expected_outcomes, basepath):
     super(OutProc, self).__init__(expected_outcomes)
     self._basepath = basepath
-    self._expected_fail = expected_fail
 
   def _is_failure_output(self, output):
     fail = output.exit_code != 0
-    if fail != self._expected_fail:
+    if fail:
       return True
 
     expected_lines = []

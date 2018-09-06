@@ -36,6 +36,7 @@ from testrunner.outproc import message
 
 INVALID_FLAGS = ["--enable-slow-asserts"]
 MODULE_PATTERN = re.compile(r"^// MODULE$", flags=re.MULTILINE)
+FAIL_PATH_PREFIX = "fail"
 
 
 class TestSuite(testsuite.TestSuite):
@@ -66,6 +67,8 @@ class TestCase(testcase.D8TestCase):
     source = self.get_source()
     self._source_files = self._parse_source_files(source)
     self._source_flags = self._parse_source_flags(source)
+    if self._expected_fail():
+      self._source_flags.append("--throws")
 
   def _parse_source_files(self, source):
     files = []
@@ -99,8 +102,7 @@ class TestCase(testcase.D8TestCase):
   @property
   def output_proc(self):
     return message.OutProc(self.expected_outcomes,
-                           os.path.join(self.suite.root, self.path),
-                           self._expected_fail())
+                           os.path.join(self.suite.root, self.path))
 
 
 def GetSuite(*args, **kwargs):
