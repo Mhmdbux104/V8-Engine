@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d3348a5_3e3ea174",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-06T03:17:53Z",
+      "side": 1,
+      "message": "plural_rules",
+      "range": {
+        "startLine": 1120,
+        "startChar": 32,
+        "endLine": 1120,
+        "endChar": 51
+      },
+      "revId": "205d2cce010a888ded11c1febe55ebf41234a9a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "855d12f7_3911b050",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-06T03:17:53Z",
+      "side": 1,
+      "message": "you need to convert -0 to +0 here. Extract the number from number(number-\u003eNumber()) and convert it to positive 0 if negative then pass it to ResolvePlural. Change ResolvePlural to accept a double, not a Handle\u003cObject\u003e number",
+      "revId": "205d2cce010a888ded11c1febe55ebf41234a9a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
