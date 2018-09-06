@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8cac4513_66a06971",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-06T11:17:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecd1e833_3f1a8ec0",
+      "revId": "c1c656aaa2d649ab94414875a8b6b2ed1333c58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f95689f7_e76ae1b7",
         "filename": "src/ast/scopes.h",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "c1c656aaa2d649ab94414875a8b6b2ed1333c58d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b5c79fd_1e472e55",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-06T11:17:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f95689f7_e76ae1b7",
+      "revId": "c1c656aaa2d649ab94414875a8b6b2ed1333c58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
