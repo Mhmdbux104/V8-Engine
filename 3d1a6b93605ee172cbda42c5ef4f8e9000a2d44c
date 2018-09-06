@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e7bd1252_1750ada7",
+        "filename": "src/parsing/preparsed-scope-data-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-06T17:29:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d31c1718_0f162030",
+      "revId": "3d1a6b93605ee172cbda42c5ef4f8e9000a2d44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71c08135_83cc428a",
         "filename": "src/parsing/preparsed-scope-data-inl.h",
         "patchSetId": 17
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "848a336c_bd567f2c",
+        "filename": "src/parsing/preparsed-scope-data-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-06T17:29:55Z",
+      "side": 1,
+      "message": "I moved them into a PreParsedScopeByteDataConstants class which the two ByteData classes extend to get access to the constants. This did mean moving ProducedPreParsedScopeData::ByteData\u0027s declaration out of preparsed-scope-data.h and into the cc file (although I think that\u0027s better since it isn\u0027t needed externally anyway).",
+      "parentUuid": "71c08135_83cc428a",
+      "revId": "3d1a6b93605ee172cbda42c5ef4f8e9000a2d44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "934f17bd_c5d17381",
         "filename": "src/parsing/preparsed-scope-data-inl.h",
         "patchSetId": 17
@@ -47,6 +83,24 @@
       "writtenOn": "2018-09-04T18:49:28Z",
       "side": 1,
       "message": "Sorry it\u0027s hard to read the diff...looks like the below is all just moved from preparsed-scope-data.cc?",
+      "revId": "3d1a6b93605ee172cbda42c5ef4f8e9000a2d44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5fa2b20_0d023e68",
+        "filename": "src/parsing/preparsed-scope-data-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-06T17:29:55Z",
+      "side": 1,
+      "message": "Yes this is all moved without any changes.",
+      "parentUuid": "934f17bd_c5d17381",
       "revId": "3d1a6b93605ee172cbda42c5ef4f8e9000a2d44c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "fd22da67_f5e15866",
+        "filename": "src/parsing/preparsed-scope-data-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-06T17:29:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9b7e32c_6874e0aa",
+      "range": {
+        "startLine": 194,
+        "startChar": 47,
+        "endLine": 194,
+        "endChar": 52
+      },
+      "revId": "3d1a6b93605ee172cbda42c5ef4f8e9000a2d44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bee0409_deae343c",
         "filename": "src/parsing/preparsed-scope-data.h",
         "patchSetId": 17
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "27571c7b_2c219348",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-06T17:29:55Z",
+      "side": 1,
+      "message": "Done (forgot to update comment after a rename).",
+      "parentUuid": "1bee0409_deae343c",
+      "range": {
+        "startLine": 163,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 35
+      },
+      "revId": "3d1a6b93605ee172cbda42c5ef4f8e9000a2d44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4b727c9_61fdf2d7",
         "filename": "src/parsing/preparsed-scope-data.h",
         "patchSetId": 17
@@ -116,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "13c8282d_6f770bd2",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-06T17:29:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4b727c9_61fdf2d7",
+      "revId": "3d1a6b93605ee172cbda42c5ef4f8e9000a2d44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac0e0216_aa7af122",
         "filename": "src/zone/zone-chunk-list.h",
         "patchSetId": 17
@@ -127,6 +247,30 @@
       "writtenOn": "2018-09-04T18:49:28Z",
       "side": 1,
       "message": "This looks a little funny to me...is there maybe a const-correctness problem elsewhere instead?",
+      "range": {
+        "startLine": 158,
+        "startChar": 30,
+        "endLine": 158,
+        "endChar": 35
+      },
+      "revId": "3d1a6b93605ee172cbda42c5ef4f8e9000a2d44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b8a38a1_8be71690",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-06T17:29:55Z",
+      "side": 1,
+      "message": "This was added since I was getting the following errors on Windows:\ne:\\b\\s\\w\\ir\\cache\\builder\\v8\\third_party\\depot_tools\\win_toolchain\\vs_files\\3bc0ec615cf20ee342f3bc29bc991b5ad66d8d2c\\win_sdk\\bin\\..\\..\\VC\\Tools\\MSVC\\14.14.26428\\include\\xmemory(218): error C2678: binary \u0027*\u0027: no operator found which takes a left-hand operand of type \u0027const v8::internal::ZoneChunkListIterator\u003cT,false,false\u003e\u0027 (or there is no acceptable conversion)\n\nThis is an error deep in the MSVC standard library, where they are presumably passing the iterator as a const ref, and then dereferencing it, which they can\u0027t do unless the dereference overload is const. In this case it is const since we don\u0027t update the iterator (and the result passed back isn\u0027t part of the iterator, it is part of the ZoneChunkList, which is returned potentially as const if we are using a const_iterator. As such I think it\u0027s valid to make this const, and it doesn\u0027t cause any issues elsewhere.",
+      "parentUuid": "ac0e0216_aa7af122",
       "range": {
         "startLine": 158,
         "startChar": 30,

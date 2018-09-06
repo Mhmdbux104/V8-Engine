@@ -16,6 +16,24 @@
       "revId": "3fd1f8a7b4b9a1381f46f724973f14f11126765f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88ebfe28_1547f46d",
+        "filename": "test/cctest/unicode-helpers.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-06T17:29:55Z",
+      "side": 0,
+      "message": "Done.",
+      "parentUuid": "fd512b90_67fdd727",
+      "revId": "3fd1f8a7b4b9a1381f46f724973f14f11126765f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
