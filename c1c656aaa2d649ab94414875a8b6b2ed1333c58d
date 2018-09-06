@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "96eaf9d3_9ce5da27",
+        "filename": "src/utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1655,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-06T11:10:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7729410_ebad837a",
+      "revId": "c1c656aaa2d649ab94414875a8b6b2ed1333c58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "753800c7_ac7454d9",
         "filename": "src/utils.h",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "c1c656aaa2d649ab94414875a8b6b2ed1333c58d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d97a04ba_d34ce752",
+        "filename": "src/utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1689,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-06T11:10:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "753800c7_ac7454d9",
+      "revId": "c1c656aaa2d649ab94414875a8b6b2ed1333c58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5c8ba690_bbf3e2d2",
+        "filename": "src/utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1733,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-06T11:10:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3979ccf5_56588301",
+      "revId": "c1c656aaa2d649ab94414875a8b6b2ed1333c58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67676a9d_a29e76a3",
         "filename": "test/unittests/utils/threaded-list.cc",
         "patchSetId": 7
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "1b1fecc8_5f64a4d3",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-06T11:10:43Z",
+      "side": 1,
+      "message": "That does not work, the begin() iterator points to the location where the element is stored, i.e., the address inside list/extra_test_list, and those are not the same, where the element store there is the same.\nlast() is also not possible(without iterating the whole list) because we only know the tail location and not the last element, tracking that would cost the ThreadedList 8bytes.",
+      "parentUuid": "67676a9d_a29e76a3",
+      "revId": "c1c656aaa2d649ab94414875a8b6b2ed1333c58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43f901c6_91fb5e8e",
         "filename": "test/unittests/utils/threaded-list.cc",
         "patchSetId": 7
@@ -84,6 +156,24 @@
       "revId": "c1c656aaa2d649ab94414875a8b6b2ed1333c58d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e99f0bc7_31c3348d",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-06T11:10:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43f901c6_91fb5e8e",
+      "revId": "c1c656aaa2d649ab94414875a8b6b2ed1333c58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
